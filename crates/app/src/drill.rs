@@ -247,24 +247,23 @@ pub struct Reading {
 /// phone's, and [`record_tape_photo_with`] takes another so that a test can stand in for the reader.
 pub type Reader<'a> = dyn FnMut(&Frame, Option<&Frame>, &LabelType, Handedness) -> Reading + 'a;
 
-/// The reader the phone runs: `read_tape` with the golfer's hand, then `orient` again for a
-/// `no_new_mark`, whose outcome does not carry the sides the reader found.
+/// The reader the phone runs: `read_tape` with the golfer's hand. A `no_new_mark` carries no
+/// orientation in its outcome, and has the hand's, which is what every found label is oriented by
+/// since M47 (`Orientation::of_hand`); M46 found it again from the shaft here.
 pub fn read_photo(
     photo: &Frame,
     previous: Option<&Frame>,
     label: &LabelType,
     hand: Handedness,
 ) -> Reading {
-    let outcome = tape::read_tape(photo, previous, label, Some(hand));
+    let outcome = tape::read_tape(photo, previous, label, hand);
     let sides = match &outcome {
         tape::TapeOutcome::Read(reading) => Some(reading.orientation),
         tape::TapeOutcome::NeedsPick(pick) => Some(pick.orientation),
         tape::TapeOutcome::NotRead {
             reason: TapeRefusal::NoNewMark,
-            found: Some(found),
-        } => tape::orient(photo, found, label, Some(hand))
-            .ok()
-            .map(|(orientation, _)| orientation),
+            found: Some(_),
+        } => Some(Orientation::of_hand(hand)),
         tape::TapeOutcome::NotRead { .. } => None,
     };
     Reading { outcome, sides }

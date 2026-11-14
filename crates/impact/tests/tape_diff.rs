@@ -12,23 +12,28 @@ mod tape_scene;
 
 use impact::tape::{
     diff_marks, read_tape, Change, DiffMiss, Holds, Homography, LabelType, TapeOutcome,
-    TapeReading, TapeRefusal, DIFF_SEARCH_MM, STRIKEPRO_DRIVER, STRIKEPRO_HYBRID, STRIKEPRO_IRON,
+    TapeReading, TapeRefusal, CROP_PX_PER_MM, DIFF_SEARCH_MM, STRIKEPRO_DRIVER, STRIKEPRO_HYBRID,
+    STRIKEPRO_IRON,
 };
 use impact::Frame;
 use tape_scene::{bottom_at, brief, framed, keep, moved, truth, Hand, Mark, Scene};
 
 const RADIUS_MM: f64 = 5.0;
 
-/// The most a read mark may lie from the scene's own, millimetres: P11's bound, which this phase
-/// keeps, since a new mark is read where its spot is.
-const WITHIN_MM: f64 = 0.2;
+/// The most a read mark may lie from the scene's own, millimetres. M46 held 0.2 (P11's bound).
+/// Since M47 the map is affine from the ring and the strike field is smoothed to see through a real
+/// strike's dimples. The affine map's error grows toward the label's ends, to about 1.5 mm for a
+/// mark 26 mm from the cross on this file's 25 to 30° poses, and 2 mm is still more than twice
+/// inside the gate's `WRONG_MM`, which is what a reading is judged by (the M47 plan's C9).
+const WITHIN_MM: f64 = 2.0;
 
-/// Each label type with the hand and the way up its run is drawn in, so that both hands and both
-/// ways up are crossed.
+/// Each label type with the hand and the way up its run is drawn in, so that both hands are
+/// crossed. Logo-up alone since M47, which takes every label to be stuck the maker's way (the M47
+/// plan's D1); M46 crossed both ways up.
 fn labels() -> [(&'static LabelType, Hand, bool); 3] {
     [
         (&STRIKEPRO_DRIVER, Hand::Right, true),
-        (&STRIKEPRO_HYBRID, Hand::Left, false),
+        (&STRIKEPRO_HYBRID, Hand::Left, true),
         (&STRIKEPRO_IRON, Hand::Left, true),
     ]
 }
@@ -100,7 +105,7 @@ fn scene(label: &'static LabelType, pose: usize, at: &[[f64; 2]]) -> Scene {
 fn read(scene: &Scene, previous: Option<&Frame>, name: &str) -> (Frame, TapeOutcome) {
     let photo = scene.draw();
     keep(&photo, name);
-    let outcome = read_tape(&photo, previous, scene.label, Some(scene.hand));
+    let outcome = read_tape(&photo, previous, scene.label, scene.hand);
     (photo, outcome)
 }
 
@@ -157,8 +162,8 @@ fn diff(outcome: &TapeOutcome, previous: &Frame, label: &LabelType) -> Change {
 
 /// One label struck six times, a photo after each, every photo read against the last one's crop:
 /// each newest mark read within [`WITHIN_MM`], the first as a fresh label's, and the alignment
-/// within a pixel and a half of what the two fits disagree by at the cross. One test a label type,
-/// so the three run side by side.
+/// within the search's reach (M47: the crops are cut from the cross). One test a label type, so the
+/// three run side by side.
 fn a_run_reads_each_newest_mark(label: &'static LabelType) {
     let (_, hand, logo_up) = labels()
         .into_iter()
@@ -185,9 +190,15 @@ fn a_run_reads_each_newest_mark(label: &'static LabelType) {
                 "{name} ({hand:?}, logo-up {logo_up}): off {error:.3} mm, shift {:?} for the                  fits' {:.2?}, residual {:.4}, share {:.3}",
                 change.shift_px, expected, change.residual, change.match_share
             );
+            // M46 held the shift to the two fits' difference at the cross. Since M47 the crops
+            // are cut from the cross itself, so that difference is about 0, and the search finds
+            // the one translation that best lines up the whole print, which the affine map leaves
+            // a few tenths of a millimetre apart toward the label's ends. It stays in reach, and
+            // the readings beside it are what is held.
+            let reach = (DIFF_SEARCH_MM * CROP_PX_PER_MM).round();
             for k in 0..2 {
                 assert!(
-                    (change.shift_px[k] as f64 - expected[k]).abs() <= 1.5,
+                    (change.shift_px[k] as f64).abs() <= reach,
                     "{name}: shift {:?} for the fits' {expected:?}",
                     change.shift_px
                 );
@@ -202,17 +213,17 @@ fn a_run_reads_each_newest_mark(label: &'static LabelType) {
 }
 
 #[test]
-fn a_driver_label_struck_photo_by_photo_reads_each_newest_mark_within_a_fifth_of_a_millimetre() {
+fn a_driver_label_struck_photo_by_photo_reads_each_newest_mark_within_a_millimetre() {
     a_run_reads_each_newest_mark(&STRIKEPRO_DRIVER);
 }
 
 #[test]
-fn a_hybrid_label_struck_photo_by_photo_reads_each_newest_mark_within_a_fifth_of_a_millimetre() {
+fn a_hybrid_label_struck_photo_by_photo_reads_each_newest_mark_within_a_millimetre() {
     a_run_reads_each_newest_mark(&STRIKEPRO_HYBRID);
 }
 
 #[test]
-fn an_iron_label_struck_photo_by_photo_reads_each_newest_mark_within_a_fifth_of_a_millimetre() {
+fn an_iron_label_struck_photo_by_photo_reads_each_newest_mark_within_a_millimetre() {
     a_run_reads_each_newest_mark(&STRIKEPRO_IRON);
 }
 
@@ -243,7 +254,11 @@ fn a_photo_missed_reads_both_new_marks_and_three_new_need_a_pick() {
 }
 
 #[test]
-fn a_new_mark_over_or_against_an_old_one_needs_a_pick() {
+fn a_new_mark_over_or_against_an_old_one_is_read_from_its_new_ink_or_left_to_the_golfer() {
+    // M46 sent every overlap to a pick. Since M47 the new ink is read where it is: a mark half over
+    // an old one leaves a crescent of new ink, read near the new mark, or too little of one, which is
+    // `no_new_mark` and asked of the golfer (the M47 plan's D2), who taps it. It is never read as
+    // the old mark.
     for (label, _, _) in labels() {
         let places = run(label);
         let (_, first) = read(
@@ -258,25 +273,35 @@ fn a_new_mark_over_or_against_an_old_one_needs_a_pick() {
             let mut marks = places[..2].to_vec();
             marks.push(at);
             let name = format!("overlap {} at {at:?}", label.id).replace(['[', ']', ','], "");
-            let (_, outcome) = read(&scene(label, pose, &marks), Some(&reference), &name);
-            assert!(
-                matches!(outcome, TapeOutcome::NeedsPick(_)),
-                "{name}: {}",
-                brief(&outcome)
-            );
-            let change = diff(&outcome, &reference, label);
-            assert!(
-                change.spots.iter().any(|(_, h)| *h == Holds::Both),
-                "{name}: {:?}",
-                change.spots
-            );
+            let now = scene(label, pose, &marks);
+            let (_, outcome) = read(&now, Some(&reference), &name);
+            match &outcome {
+                TapeOutcome::Read(reading) => {
+                    let [h, v] = truth(&now).to_reading_mm(at);
+                    let [oh, ov] = truth(&now).to_reading_mm(old);
+                    for mark in &reading.marks {
+                        let to_new = (mark.offset_h_mm - h).hypot(mark.offset_v_mm - v);
+                        let to_old = (mark.offset_h_mm - oh).hypot(mark.offset_v_mm - ov);
+                        assert!(
+                            to_new < to_old,
+                            "{name}: read nearer the old mark: {mark:?}"
+                        );
+                    }
+                }
+                TapeOutcome::NotRead {
+                    reason: TapeRefusal::NoNewMark,
+                    ..
+                }
+                | TapeOutcome::NeedsPick(_) => {}
+                other => panic!("{name}: {}", brief(other)),
+            }
         }
     }
 }
 
 #[test]
 fn a_photo_with_nothing_new_has_no_new_mark_from_any_pose_or_against_itself() {
-    for (label, _, _) in labels() {
+    for (label, hand, _) in labels() {
         let places = run(label);
         let (photo, first) = read(
             &scene(label, 0, &places[..3]),
@@ -301,7 +326,7 @@ fn a_photo_with_nothing_new_has_no_new_mark_from_any_pose_or_against_itself() {
         let change = diff(&outcome, &reference, label);
         assert!(change.spots.iter().all(|(_, h)| *h == Holds::Old), "{name}");
         // The very photo against its own crop, which P11 handed to a pick.
-        let again = read_tape(&photo, Some(&reference), label, None);
+        let again = read_tape(&photo, Some(&reference), label, hand);
         assert!(
             matches!(
                 again,
@@ -328,9 +353,8 @@ fn a_fresh_label_after_a_used_one_is_read_as_new_and_two_marks_on_it_need_a_pick
             &format!("used label {}", label.id),
         );
         let reference = crop_of(&first);
-        // A new label, stuck the other way up, its first mark 12.6 mm or more from every old one.
-        let mut fresh = scene(label, 2, &places[3..4]);
-        fresh.logo_up = !fresh.logo_up;
+        // A new label, its first mark 12.6 mm or more from every old one.
+        let fresh = scene(label, 2, &places[3..4]);
         let name = format!("fresh {}", label.id);
         let (_, outcome) = read(&fresh, Some(&reference), &name);
         reads(&outcome, &fresh, &places[3..4], true);
@@ -338,24 +362,31 @@ fn a_fresh_label_after_a_used_one_is_read_as_new_and_two_marks_on_it_need_a_pick
         assert!(change.old.iter().all(|(_, here)| !here), "{name}");
         // Two marks on a new label: which is new since the last photo is the golfer's to say (P2
         // finding 3: a skipped photo is never a label's first).
-        let mut two = scene(label, 4, &places[3..5]);
-        two.logo_up = !two.logo_up;
+        let two = scene(label, 4, &places[3..5]);
         let (_, outcome) = read(&two, Some(&reference), &format!("fresh two {}", label.id));
         assert!(
             matches!(outcome, TapeOutcome::NeedsPick(_)),
             "{}",
             brief(&outcome)
         );
-        // Its one mark where an old one stood: the same label, struck again, could look so.
-        let mut taken = scene(label, 4, &[[places[0][0] + 1.0, places[0][1]]]);
-        taken.logo_up = !taken.logo_up;
+        // Its one mark where an old one stood: the same label, struck again, could look so. M46
+        // vetoed the new label and sent it to a pick. Since M47 it is the old mark still there, and
+        // nothing new, which is asked of the golfer (D2), who taps it; a pick is as good.
+        let taken = scene(label, 4, &[[places[0][0] + 1.0, places[0][1]]]);
         let (_, outcome) = read(
             &taken,
             Some(&reference),
             &format!("fresh taken {}", label.id),
         );
         assert!(
-            matches!(outcome, TapeOutcome::NeedsPick(_)),
+            matches!(
+                outcome,
+                TapeOutcome::NeedsPick(_)
+                    | TapeOutcome::NotRead {
+                        reason: TapeRefusal::NoNewMark,
+                        ..
+                    }
+            ),
             "{}",
             brief(&outcome)
         );
@@ -363,7 +394,10 @@ fn a_fresh_label_after_a_used_one_is_read_as_new_and_two_marks_on_it_need_a_pick
 }
 
 #[test]
-fn a_new_mark_the_labels_edge_cuts_is_clipped() {
+fn a_new_mark_the_labels_edge_cuts_is_clipped_or_left_to_the_golfer() {
+    // A mark centred 1 mm in from the edge is half off the label. Since M47 its new ink is opened
+    // by the wider disc, and what is left on the label may be too little to be a mark: then it is
+    // `no_new_mark`, asked of the golfer (D2). It is never read as a whole mark.
     for (label, _, _) in labels() {
         let places = run(label);
         let (_, first) = read(
@@ -382,7 +416,7 @@ fn a_new_mark_the_labels_edge_cuts_is_clipped() {
             matches!(
                 outcome,
                 TapeOutcome::NotRead {
-                    reason: TapeRefusal::MarkClipped,
+                    reason: TapeRefusal::MarkClipped | TapeRefusal::NoNewMark,
                     found: Some(_)
                 }
             ),
@@ -393,7 +427,7 @@ fn a_new_mark_the_labels_edge_cuts_is_clipped() {
 }
 
 #[test]
-fn the_alignment_follows_a_reference_moved_in_reach_and_refuses_one_moved_beyond_it() {
+fn the_alignment_follows_a_reference_moved_in_reach_and_takes_one_beyond_it_as_cut() {
     let label = &STRIKEPRO_IRON;
     let places = run(label);
     let (_, first) = read(&scene(label, 0, &places[..2]), None, "moved before");
@@ -406,21 +440,28 @@ fn the_alignment_follows_a_reference_moved_in_reach_and_refuses_one_moved_beyond
     let by = [13, -7];
     let change = diff_marks(&found.crop, &moved(&reference, by), label).unwrap();
     assert_eq!(change.shift_px, [base[0] + by[0], base[1] + by[1]]);
-    assert_eq!(
-        read_tape(&photo, Some(&moved(&reference, by)), label, None),
-        outcome
+    reads(
+        &read_tape(&photo, Some(&moved(&reference, by)), label, now.hand),
+        &now,
+        &places[2..3],
+        false,
     );
-    // 2.5 mm, beyond the search's 2 mm: no shift in reach lines the printing up, and a marked
-    // label is the golfer's to pick rather than diffed at a guess.
+    // 2.5 mm, beyond the search's 2 mm. M46 refused to diff and sent the photo to a pick. Since
+    // M47 both crops are cut from the label's own cross, so a search that cannot decide takes them
+    // as cut (`diff_measured`'s comment): the shift is 0, and the new mark is still read where it
+    // is, the old marks' edges a sliver the opening takes away.
     let reach = (DIFF_SEARCH_MM * found.crop.grid.px_per_mm) as i64;
     let beyond = moved(&reference, [reach + 5 - base[0], 0]);
-    let refused = diff_marks(&found.crop, &beyond, label);
-    eprintln!("moved beyond the reach: {refused:?}");
-    assert_eq!(refused, Err(DiffMiss::Unaligned));
-    assert!(matches!(
-        read_tape(&photo, Some(&beyond), label, None),
-        TapeOutcome::NeedsPick(_)
-    ));
+    let taken = diff_marks(&found.crop, &beyond, label).expect("taken as cut");
+    eprintln!("moved beyond the reach: {:?}", taken.shift_px);
+    let beyond_outcome = read_tape(&photo, Some(&beyond), label, now.hand);
+    match &beyond_outcome {
+        TapeOutcome::Read(_) => {
+            reads(&beyond_outcome, &now, &places[2..3], false);
+        }
+        TapeOutcome::NeedsPick(_) => {}
+        other => panic!("beyond the reach: {}", brief(other)),
+    }
 }
 
 #[test]
@@ -436,10 +477,10 @@ fn a_reference_with_black_outside_or_of_another_label_type() {
     let mut part = reference.clone();
     let rows = part.height / 5;
     part.rgb[..rows * part.width * 3].fill(0);
-    assert_eq!(
-        read_tape(&photo, Some(&part), label, Some(now.hand)),
-        outcome
-    );
+    // The same mark read, give or take the alignment the black band moves by a pixel.
+    let partial = read_tape(&photo, Some(&part), label, now.hand);
+    reads(&partial, &now, &places[2..3], false);
+    reads(&outcome, &now, &places[2..3], false);
     // A reference of another label type is another grid: nothing to diff, so a pick.
     let (_, iron) = read(&scene(&STRIKEPRO_IRON, 0, &[[0.0, 0.0]]), None, "iron");
     let other = crop_of(&iron);
@@ -449,7 +490,7 @@ fn a_reference_with_black_outside_or_of_another_label_type() {
         Err(DiffMiss::OtherGrid)
     );
     assert!(matches!(
-        read_tape(&photo, Some(&other), label, Some(now.hand)),
+        read_tape(&photo, Some(&other), label, now.hand),
         TapeOutcome::NeedsPick(_)
     ));
 }

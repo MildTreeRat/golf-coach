@@ -1,6 +1,15 @@
 //! The marks on a label: each dark spot on the squared crop large enough to be a strike's, where
 //! its middle lies, and whether the label's edge cuts it. [M46 P11]
 //!
+//! **Since M47 a mark is ink and turf, smoothed** ([`darkening`]'s doc, [`MARK_SMOOTH_MM`],
+//! [`INK_GAIN`]). The user's range session (M46 P29) showed what a strike is: blue ink with the
+//! ball's dimples left white in it, and on an iron off grass a streak of ink with turf over it. So
+//! the field below is how much a pixel is ink or turf rather than how dark it is, smoothed over
+//! about a dimple; the opening's disc is wider ([`MARK_OPEN_RADIUS_MM`]); a spot's middle is its
+//! shape's, every pixel alike; a streak may be twice as long as it is wide
+//! ([`MARK_MAX_ELONGATION`]); and a spot is clipped when much of it hugs the edge, not when any
+//! of it touches. The steps below are M46's, with those changes, and each says where it moved.
+//!
 //! # How a mark is found
 //!
 //! 1. **The label's interior.** The crop is the label's box, so its corners hold the club face or
@@ -88,8 +97,12 @@ pub const MARK_MIN_CONTRAST: f64 = 0.2;
 /// The printing's widest strokes are the logo's letters, about 1 mm across and 3 mm tall (P9
 /// finding 4), and the logo's red target, a ring about 4.7 mm across round a dot. A 4 mm disc fits
 /// in none of them, even where a soft photo runs a letter's strokes together. A ball's mark is
-/// many millimetres across. P29 brackets it at `[1.0, 3.0]`.
-pub const MARK_OPEN_RADIUS_MM: f64 = 2.0;
+/// many millimetres across.
+///
+/// **3 mm since M47.** Smoothed ([`MARK_SMOOTH_MM`]), the logo's letters and swoosh run into one
+/// band about 5 mm tall along the top edge, which a 4 mm disc fits in. A 6 mm disc does not, and
+/// every strike of the range session is 15 mm across or more (the M47 plan's P4 findings).
+pub const MARK_OPEN_RADIUS_MM: f64 = 3.0;
 
 /// The least area of a mark, square millimetres.
 ///
@@ -112,18 +125,55 @@ pub const MARK_EDGE_MARGIN_MM: f64 = 1.0;
 /// centres `d` apart come to about `√(1 + d² / r²)`, so the gate passes a pair closer than about
 /// `0.8 r`, read as one mark between them, at most `0.42 r` from each. A pair further apart is
 /// refused rather than read halfway. A real mark's own shape is unknown: a ball rolling up a
-/// lofted face may smear it. P29 brackets it at `[1.15, 1.8]`.
-pub const MARK_MAX_ELONGATION: f64 = 1.3;
+/// lofted face may smear it.
+///
+/// **2.0 since M47**, from the range session's photos (the M47 plan's P4 findings). An iron's strike
+/// off grass is a streak of ink and turf drawn up the face, longer than it is wide, and at 1.3 every
+/// one of them went to the golfer's pick. Two marks run together are what a skipped photo leaves,
+/// which the diff now sees as two new marks before this gate ever does.
+pub const MARK_MAX_ELONGATION: f64 = 2.0;
+
+/// How far the darkening is smoothed before a mark is looked for, millimetres: the half-width of a
+/// box run twice along each axis, about a Gaussian of this σ. [M47 P4]
+///
+/// **A real strike is speckled.** A driver's is blue ink with the ball's dimples left white in it,
+/// about 2 mm across and 3.5 mm apart, so the ink between them is narrower than the opening's disc
+/// ([`MARK_OPEN_RADIUS_MM`]) and the opening erased the whole strike: the one label M46 found on
+/// the range read `no_new_mark`. Smoothed over about a dimple, the speckle is a solid patch about
+/// half as dark, well over [`MARK_MIN_CONTRAST`], and a stroke of the printing, a millimetre wide at
+/// most, is spread to under a third of its darkness and falls under it.
+pub const MARK_SMOOTH_MM: f64 = 1.2;
+
+/// How much a pixel's blue beyond the white counts toward its strike: a strike's ink, about 0.45 of
+/// the white bluer than it on the range session's labels, comes to about 0.7, and the navy logo,
+/// about 0.2, to 0.3, which smoothing over its letters' gaps takes under [`MARK_MIN_CONTRAST`].
+/// [M47 P4]
+pub const INK_GAIN: f64 = 1.5;
+
+/// The most blue, over the white, that a pixel may have and still be turf. [M47 P4]
+pub const TURF_MAX_BLUE: f64 = 0.08;
+
+/// The most red a pixel may have, `(r − max(g, b)) / r`, and still be turf: the red circle and
+/// cross are about 0.75, and brown soil about 0.2. [M47 P4]
+pub const TURF_MAX_RED: f64 = 0.35;
 
 /// The width of the band the label's white is estimated from, millimetres in from the interior's
 /// rim. Wide enough to hold thousands of clean samples on every type, and narrow enough to stay
 /// near the edge, which is where the plan's P11 puts it and where a centred mark is not.
 pub const WHITE_BAND_MM: f64 = 3.0;
 
-/// How close to the interior's rim a spot must come to be cut by it, millimetres. The opening
-/// keeps a cut mark up to the rim where the rim is straight, and pulls back a little where it
-/// curves. 0.5 mm is five crop pixels.
-const CLIP_REACH_MM: f64 = 0.5;
+/// How close to the interior's rim a spot's pixel must lie to count toward [`CLIP_MAX_SHARE`],
+/// millimetres. [M47 P4]
+const CLIP_BAND_MM: f64 = 3.0;
+
+/// The most of a spot's pixels that may lie within [`CLIP_BAND_MM`] of the rim before the spot is
+/// cut by the label's edge. [M47 P4]
+///
+/// M46 called a spot clipped when any of it reached the rim. On the range session an iron's strike
+/// drew a streak of ink and turf from the ball's contact to the label's bottom edge, the leading
+/// edge's turf, so nearly every one touched the rim while its middle lay well inside the label. A
+/// spot is cut when much of it hugs the edge, which is a mark centred on the edge.
+const CLIP_MAX_SHARE: f64 = 0.35;
 
 /// The fewest band samples a white is fitted from. Every type's band holds tens of thousands at
 /// [`super::CROP_PX_PER_MM`].
@@ -159,7 +209,7 @@ pub struct Spot {
     pub area_mm2: f64,
     /// `√(λ₁ / λ₂)` of its pixels' second moments: 1 for a disc ([`MARK_MAX_ELONGATION`]).
     pub elongation: f64,
-    /// It reaches the interior's rim, so the label's edge cuts it.
+    /// Much of it hugs the interior's rim ([`CLIP_MAX_SHARE`]), so the label's edge cuts it.
     pub clipped: bool,
 }
 
@@ -277,6 +327,9 @@ pub(super) struct White {
     /// `[level, per column, per row]`, about `centre`.
     plane: [f64; 3],
     centre: [f64; 2],
+    /// The white's own blue, `b − max(r, g)`, the median over the band's kept samples: sky light
+    /// gives a label's white a blue cast that is not ink. [M47 P4]
+    pub(super) blue: f64,
 }
 
 impl White {
@@ -334,7 +387,20 @@ impl White {
         if brighter as f64 > WHITE_MAX_BRIGHTER_SHARE * samples.len() as f64 {
             return None;
         }
-        let white = White { plane, centre };
+        let blue = crate::median(
+            (0..grid.width * grid.height)
+                .filter(|&at| band.contains(&interior.inner_mm[at]))
+                .map(|at| {
+                    let rgb = &crop.frame.rgb[at * 3..at * 3 + 3];
+                    f64::from(rgb[2]) - f64::from(rgb[0].max(rgb[1]))
+                })
+                .collect(),
+        )?;
+        let white = White {
+            plane,
+            centre,
+            blue,
+        };
         let (w, h) = (grid.width as f64, grid.height as f64);
         let darkest = [[0.0, 0.0], [w, 0.0], [w, h], [0.0, h]]
             .map(|corner| white.at(corner))
@@ -344,20 +410,114 @@ impl White {
     }
 }
 
-/// Each pixel's darkening against the white, `(white − luminance) / white`, on the interior, and 0
-/// off it (the module doc's step 3).
+/// Each pixel's strike, 0 on clean label and about 1 on a ball's ink, on the interior, and 0 off it
+/// (the module doc's step 3), **smoothed** ([`MARK_SMOOTH_MM`]). Every stage after it, the spots and
+/// the diff alike, reads this field. [M46 P11; M47 P4]
+///
+/// **Since M47 it is ink and turf, not darkness.** M46 took any darkening for a mark, and the
+/// printing is dark too, which only the opening's shape told apart. Smoothed to see through a
+/// strike's dimples, the logo's letters ran into a band the opening kept. So a pixel's strike is the
+/// larger of two things a real strike leaves (the range session's photos, the M47 plan's P4
+/// findings), neither of which the printing is:
+/// - **Blue ink**: how far the pixel's blue stands above its red and green, beyond the label's own
+///   white's ([`White::blue`]), over the white, times [`INK_GAIN`]. The strike's ink is about twice
+///   as blue as the navy logo, and the black dashes and the red print have none.
+/// - **Turf**: the pixel's darkening ([`MARK_MIN_CONTRAST`]'s measure), where it is neither blue
+///   ([`TURF_MAX_BLUE`]) nor red ([`TURF_MAX_RED`]): the grey-brown soil an iron's strike leaves
+///   over its ink. The black printing is turf by this, and thin, so smoothing leaves little of it
+///   and the opening takes the rest.
 pub(super) fn darkening(crop: &Crop, interior: &Interior, white: &White) -> Vec<f64> {
     let width = crop.grid.width;
-    (0..crop.grid.width * crop.grid.height)
+    let raw: Vec<f64> = (0..crop.grid.width * crop.grid.height)
         .map(|at| {
-            if interior.holds(at) {
-                let level = white.at(pixel_centre(at, width));
-                (level - value(crop, at)) / level
+            if !interior.holds(at) {
+                return 0.0;
+            }
+            let level = white.at(pixel_centre(at, width));
+            let rgb = &crop.frame.rgb[at * 3..at * 3 + 3];
+            let [r, g, b] = [rgb[0], rgb[1], rgb[2]].map(f64::from);
+            let blue = (b - r.max(g)) - white.blue;
+            let ink = (INK_GAIN * blue / level).max(0.0);
+            let red = (r - g.max(b)) / r.max(1.0);
+            let dark = (level - luminance([rgb[0], rgb[1], rgb[2]])) / level;
+            let turf = if blue / level <= TURF_MAX_BLUE && red <= TURF_MAX_RED {
+                dark.max(0.0)
+            } else {
+                0.0
+            };
+            ink.max(turf).min(1.0)
+        })
+        .collect();
+    let radius = (MARK_SMOOTH_MM * crop.grid.px_per_mm).round() as usize;
+    smoothed(&raw, interior, crop.grid, radius)
+}
+
+/// `field` averaged over the interior by a box `2 radius + 1` wide, run twice along each axis, and
+/// 0 off the interior. Each average is over the interior's pixels in the box alone, so the rim is
+/// the mean of the label beside it and not pulled toward the 0 off it. [M47 P4]
+fn smoothed(field: &[f64], interior: &Interior, grid: CropGrid, radius: usize) -> Vec<f64> {
+    if radius == 0 {
+        return field.to_vec();
+    }
+    let (width, height) = (grid.width, grid.height);
+    let inside: Vec<f64> = (0..width * height)
+        .map(|at| if interior.holds(at) { 1.0 } else { 0.0 })
+        .collect();
+    let mut value: Vec<f64> = field.iter().zip(&inside).map(|(v, w)| v * w).collect();
+    let mut weight = inside.clone();
+    for _ in 0..2 {
+        for buffer in [&mut value, &mut weight] {
+            *buffer = box_rows(buffer, width, height, radius);
+            *buffer = box_columns(buffer, width, height, radius);
+        }
+    }
+    (0..width * height)
+        .map(|at| {
+            if inside[at] > 0.0 && weight[at] > 0.0 {
+                value[at] / weight[at]
             } else {
                 0.0
             }
         })
         .collect()
+}
+
+/// The sum over a run `2 radius + 1` long along each row, by a running sum.
+fn box_rows(values: &[f64], width: usize, height: usize, radius: usize) -> Vec<f64> {
+    let mut out = vec![0.0; values.len()];
+    for row in 0..height {
+        let line = &values[row * width..(row + 1) * width];
+        let mut sum: f64 = line[..radius.min(width)].iter().sum();
+        for x in 0..width {
+            if x + radius < width {
+                sum += line[x + radius];
+            }
+            if x > radius {
+                sum -= line[x - radius - 1];
+            }
+            out[row * width + x] = sum;
+        }
+    }
+    out
+}
+
+/// [`box_rows`] down each column.
+fn box_columns(values: &[f64], width: usize, height: usize, radius: usize) -> Vec<f64> {
+    let mut out = vec![0.0; values.len()];
+    for column in 0..width {
+        let at = |y: usize| values[y * width + column];
+        let mut sum: f64 = (0..radius.min(height)).map(at).sum();
+        for y in 0..height {
+            if y + radius < height {
+                sum += at(y + radius);
+            }
+            if y > radius {
+                sum -= at(y - radius - 1);
+            }
+            out[y * width + column] = sum;
+        }
+    }
+    out
 }
 
 /// The spots of a darkening over a crop's grid (the module doc's steps 3 to 6). Every pixel in a
@@ -406,15 +566,19 @@ pub(super) fn spot_pixels(
     components_with_pixels(&mask, min_area)
         .into_iter()
         .map(|(_, pixels)| {
+            // The spot's own middle, every pixel alike. M46 weighted each by its darkening, but a
+            // real strike's ink lets the printing show through it darker, and turf on an iron's
+            // strike is darker than its ink, so a weighted middle was pulled toward whichever lay
+            // under one side of it. [M47 P4]
+            let _ = field;
             let (mut total, mut sum) = (0.0, [0.0; 2]);
-            let mut nearest_rim = f64::INFINITY;
+            let mut on_rim = 0usize;
             for &at in &pixels {
-                let weight = field[at];
                 let [x, y] = pixel_centre(at, width);
-                total += weight;
-                sum[0] += weight * x;
-                sum[1] += weight * y;
-                nearest_rim = nearest_rim.min(interior.inner_mm[at]);
+                total += 1.0;
+                sum[0] += x;
+                sum[1] += y;
+                on_rim += usize::from(interior.inner_mm[at] < MARK_EDGE_MARGIN_MM + CLIP_BAND_MM);
             }
             let centroid_px = [sum[0] / total, sum[1] / total];
             let spot = Spot {
@@ -422,7 +586,7 @@ pub(super) fn spot_pixels(
                 centre_mm: grid.to_label_mm(centroid_px),
                 area_mm2: pixels.len() as f64 / (px * px),
                 elongation: elongation(&pixels, width),
-                clipped: nearest_rim < MARK_EDGE_MARGIN_MM + CLIP_REACH_MM,
+                clipped: on_rim as f64 > CLIP_MAX_SHARE * pixels.len() as f64,
             };
             (spot, pixels)
         })
@@ -611,7 +775,7 @@ mod tests {
             ..spot
         };
         let long = Spot {
-            elongation: 1.5,
+            elongation: MARK_MAX_ELONGATION + 0.5,
             ..spot
         };
         assert_eq!(on_a_fresh_label(&[]), Fresh::Unmarked);

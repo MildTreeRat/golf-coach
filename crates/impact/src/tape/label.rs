@@ -1,6 +1,12 @@
 //! The label finder: where a STRIKEPRO label lies in a photo of it on the club, as the four corners
 //! of its box, or no label at all. [M46 P9]
 //!
+//! **Not called by the reader since M47**, which finds a label by its print ([`super::find_by_print`]).
+//! On the user's 30 range photos (M46 P29) this finder found one label: on an iron the label lies
+//! against bright steel and the two merge into one region of the wrong proportions, and ink at the
+//! label's edge breaks the outline. It is kept runnable, with its tests, as the rejected method (the
+//! M47 plan's rule 7).
+//!
 //! # How it finds one
 //!
 //! 1. **Bright and neutral.** A label is white and opaque (P3 finding 4), so it is among the

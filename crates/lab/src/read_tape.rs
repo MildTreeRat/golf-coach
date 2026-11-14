@@ -3,9 +3,9 @@
 //!
 //! **It has no Python twin and stores nothing.** It is the M46 plan's C23, the desk tool every
 //! reader phase after it is tuned with (P9 to P12 on synthetic photos, P29 on any originals the
-//! phone keeps), and it runs the one reader the phone runs, [`impact::tape::read_tape`]. It runs it
-//! with no golfer's hand, since the desk has no golfer: the shaft alone orients each label, without
-//! the cross-check the phone makes (M46 P10).
+//! phone keeps), and it runs the one reader the phone runs, [`impact::tape::read_tape`]. Since M47
+//! the reader orients a label by the golfer's hand alone, so the desk is told it (`--hand`), where
+//! M46's shaft once oriented each label with no hand at all.
 //!
 //! Each photo is decoded by [`ocr::decode::load_image`] (JPEG and PNG in-process, HEIC through
 //! ffmpeg, as the OCR gate decodes them) into a [`Frame`] and read against the one label type the
@@ -22,13 +22,19 @@
 //! millimetres.
 //!
 //! The other refusals leave the reference where it was, because each is one a retake helps
-//! (`no_label`, `no_orientation`, `no_new_mark`, `decode_failed`): the retake is read against the
-//! same reference, and still shows the strike as new. Had the strike's own photo moved it, the
-//! retake would find nothing new. If the golfer hits again instead, the unplaced mark shows as new
-//! beside the next, and two new marks are both read (C10). `mark_clipped` is the refusal no retake
-//! helps, and it moves the reference, since otherwise its mark would be new on every photo after it
-//! and refuse each one again (P12's finding; P8 had every refusal leave it). The JSON line names the
-//! photo whose crop was the reference.
+//! (`no_label`, `no_orientation`, `decode_failed`): the retake is read against the same reference,
+//! and still shows the strike as new. Had the strike's own photo moved it, the retake would find
+//! nothing new. If the golfer hits again instead, the unplaced mark shows as new beside the next,
+//! and two new marks are both read (C10). `mark_clipped` is the refusal no retake helps, and it moves
+//! the reference, since otherwise its mark would be new on every photo after it and refuse each one
+//! again (P12's finding; P8 had every refusal leave it). The JSON line names the photo whose crop
+//! was the reference.
+//!
+//! **`no_new_mark` moves it too, since M47.** The app now asks "Missed the tape?" of every one (the
+//! M47 plan's D2), and either answer, the miss or a tap on a mark that landed on old ink, accounts
+//! for the label as photographed. Left behind, the reference held a label's first photo back: on
+//! the range session's 6 iron, a label's old mark that the first photo's reader did not count was
+//! read on the second photo as a fresh label's strike, a wrong reading (the plan's P4 findings).
 //!
 //! # The line
 //!
@@ -65,8 +71,8 @@ use contracts::drill::TapeNotRead;
 use image::imageops::{self, FilterType};
 use image::{Rgb, RgbImage};
 use impact::tape::{
-    read_tape, CropGrid, FoundLabel, Homography, LabelType, Orientation, TapeMark, TapeOutcome,
-    TapeRefusal,
+    read_tape, CropGrid, FoundLabel, Handedness, Homography, LabelType, Orientation, TapeMark,
+    TapeOutcome, TapeRefusal,
 };
 use impact::Frame;
 use serde_json::{json, Map, Value};
@@ -112,6 +118,9 @@ pub struct Request {
     pub label: &'static LabelType,
     /// Where to write the review images, when asked.
     pub review: Option<PathBuf>,
+    /// The golfer's hand, which says which end of each label is the toe (`--hand`). Required, since
+    /// M47 orients a label by the hand alone and a guessed hand is a guessed sign.
+    pub hand: Handedness,
 }
 
 /// The reader the run calls: [`read_tape`]'s signature less the hand, so a test can stand in for
@@ -224,11 +233,12 @@ fn orientation_json(orientation: Orientation) -> Value {
     })
 }
 
-/// Run the verb over every photo through [`decode_photo`] and [`read_tape`], with no hand (the
-/// module doc).
+/// Run the verb over every photo through [`decode_photo`] and [`read_tape`], with the request's
+/// hand.
 pub fn read_tape_photos(request: &Request, out: &mut dyn Write) -> io::Result<u8> {
+    let hand = request.hand;
     let mut read = |photo: &Frame, previous: Option<&Frame>, label: &LabelType| {
-        read_tape(photo, previous, label, None)
+        read_tape(photo, previous, label, hand)
     };
     read_tape_photos_with(request, &mut decode_photo, &mut read, out)
 }
@@ -281,7 +291,9 @@ pub fn read_tape_photos_with(
         }
         let accounted = match &outcome {
             TapeOutcome::Read(_) | TapeOutcome::NeedsPick(_) => true,
-            TapeOutcome::NotRead { reason, .. } => *reason == TapeRefusal::MarkClipped,
+            TapeOutcome::NotRead { reason, .. } => {
+                matches!(reason, TapeRefusal::MarkClipped | TapeRefusal::NoNewMark)
+            }
         };
         if let Some(found) = outcome.found().filter(|_| accounted) {
             reference = Some((name, found.crop.frame.clone()));
@@ -718,6 +730,7 @@ mod tests {
             sequence: true,
             label: &STRIKEPRO_IRON,
             review: None,
+            hand: Handedness::Right,
         };
         let mut out = Vec::new();
         let code = read_tape_photos_with(&request, &mut decode, &mut read, &mut out).unwrap();

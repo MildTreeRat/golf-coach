@@ -46,6 +46,7 @@ pub static STRIKEPRO_DRIVER: LabelType = LabelType {
     centre_from_top_mm: 25.1,
     inscribed_radius_mm: 24.4,
     ring_radius_mm: 23.1 / 2.0,
+    target_mm: [-0.2, 25.1 - 3.1],
     outline_mm: &DRIVER_OUTLINE,
 };
 
@@ -59,6 +60,7 @@ pub static STRIKEPRO_HYBRID: LabelType = LabelType {
     centre_from_top_mm: 17.6,
     inscribed_radius_mm: 16.8,
     ring_radius_mm: 18.3 / 2.0,
+    target_mm: [0.0, 17.6 - 4.7],
     outline_mm: &HYBRID_OUTLINE,
 };
 
@@ -73,6 +75,7 @@ pub static STRIKEPRO_IRON: LabelType = LabelType {
     centre_from_top_mm: 24.8,
     inscribed_radius_mm: 14.6,
     ring_radius_mm: 18.3 / 2.0,
+    target_mm: [0.1, 24.8 - 5.0],
     outline_mm: &IRON_OUTLINE,
 };
 

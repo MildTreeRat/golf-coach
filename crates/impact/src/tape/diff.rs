@@ -1,6 +1,14 @@
 //! What is new on a used label since the last photo: this crop diffed against the club's last.
 //! [M46 P12]
 //!
+//! **Since M47 the new marks are the new ink itself** ([`Change::new_marks`], [`Change::newest`]'s
+//! doc). On a real label a strike's ink runs into the old ink beside it, so M46's rule, a spot
+//! holding something new and nothing old, sent nearly every photo to a pick. The alignment still
+//! refines the crops by a pixel or two, and where it cannot decide, the crops are taken as cut,
+//! since both are cut from the label's own cross. A label is new only when it had marks and none
+//! is left, with no veto for a strike where an old mark stood. The steps and outcomes below are
+//! M46's; where M47 changed one, the code's comment says so.
+//!
 //! D4's rule is one photo a strike, so on a used label the strike is what has changed since the
 //! last photo. The previous crop is the club's last (C16's `last/<club>.rgb`, ADR-037 clause 3), cut
 //! at the same [`CROP_PX_PER_MM`] from the same label type, so both crops are the label's box in its
@@ -81,8 +89,9 @@
 
 use super::mark::{
     darkening, on_a_fresh_label, spot_pixels, wide_dark, Fresh, Interior, White,
-    MARK_MAX_ELONGATION, MARK_MIN_CONTRAST,
+    MARK_MAX_ELONGATION, MARK_MIN_CONTRAST, MARK_OPEN_RADIUS_MM,
 };
+use super::orient::opening;
 #[cfg(doc)]
 use super::{find_marks, CROP_PX_PER_MM};
 use super::{Crop, CropGrid, LabelType, Spot};
@@ -134,14 +143,6 @@ pub const ALIGN_MAX_SHARE: f64 = 0.7;
 /// here. Half, because a mark that stayed is all of it there, give or take its edge, and one on a
 /// label that was peeled off is none of it, unless a new mark happens to land on its place.
 const OLD_PRESENT_SHARE: f64 = 0.5;
-
-/// A spot whose centre lies this near an old mark's, millimetres in each crop's own printed frame,
-/// stands where that mark stood, and vetoes calling the label new. Two fits of one label disagree by
-/// at most the search's reach on each axis, √2 × 2 mm, and twice the reach leaves the rest for a
-/// mark's centroid moving between two photos of it. Without the veto, an alignment wrong by more
-/// than about 2.6 mm would leave even the smallest old mark less than half on itself, call the label
-/// new, and read a lone old mark as a fresh label's first strike.
-const PLACE_TAKEN_MM: f64 = 2.0 * DIFF_SEARCH_MM;
 
 /// A shift is scored only where this share of this crop's aligning pixels have a partner in the
 /// previous crop. Every shift in reach leaves most of a label to compare.
@@ -197,6 +198,10 @@ pub struct Change {
     pub old: Vec<(Spot, bool)>,
     /// This crop's spots, [`find_marks`]'s, each with what it holds.
     pub spots: Vec<(Spot, Holds)>,
+    /// **The new marks themselves**, since M47: the components of what is newly inked since the
+    /// previous crop, opened as a mark is, each a [`Spot`] in this crop. What [`Change::newest`]
+    /// reads on a label that stayed on. [M47 P4]
+    pub new_marks: Vec<Spot>,
 }
 
 /// What a photo's crop holds that is new: the reader's answer before the label and orientation are
@@ -230,37 +235,25 @@ pub(super) fn fresh(spots: &[Spot]) -> Newest {
 }
 
 impl Change {
-    /// The outcome the module doc's list gives this change.
+    /// The outcome the module doc's list gives this change. [M46 P12; M47 P4]
+    ///
+    /// **Since M47 a label that stayed on is read from its new ink**, [`Change::new_marks`], and not
+    /// from which of its spots hold something new. On a real label a strike's ink runs into the old
+    /// ink beside it, so nearly every spot held both and went to a pick (the M47 plan's P4
+    /// findings). And a label is new only when none of its old marks is still on it, with no veto
+    /// for a spot where an old mark stood: a golfer who strikes the same place twice does that on
+    /// every label, and M47's crops, cut from the print, are not the fits a false shift came from.
     pub(super) fn newest(&self) -> Newest {
         let still = self.old.iter().filter(|(_, here)| *here).count();
-        if still == 0 {
-            // A new label is called by the alignment, so it is checked without it: nothing here
-            // may stand where an old mark stood, by any fit of the label the search allows.
-            let taken = self.spots.iter().any(|(spot, _)| {
-                self.old.iter().any(|(old, _)| {
-                    let [dx, dy] = [0, 1].map(|k| spot.centre_mm[k] - old.centre_mm[k]);
-                    dx.hypot(dy) <= PLACE_TAKEN_MM
-                })
-            });
-            if taken {
-                return Newest::Pick;
-            }
+        // A label is replaced when it had marks and none is left. With none before there is
+        // nothing to lose, and the new ink is the change: a mark the previous photo's reader did
+        // not count is not read as this photo's strike (the 6 iron's second photo, the plan's P4
+        // findings).
+        if still == 0 && !self.old.is_empty() {
             let spots: Vec<Spot> = self.spots.iter().map(|(spot, _)| *spot).collect();
             return fresh(&spots);
         }
-        let unsure = self
-            .spots
-            .iter()
-            .any(|(_, holds)| matches!(holds, Holds::Both | Holds::Unclear));
-        if still < self.old.len() || unsure {
-            return Newest::Pick;
-        }
-        let new: Vec<Spot> = self
-            .spots
-            .iter()
-            .filter(|(_, holds)| *holds == Holds::New)
-            .map(|(spot, _)| *spot)
-            .collect();
+        let new = &self.new_marks;
         if new.is_empty() {
             Newest::Unmarked
         } else if new.iter().any(|spot| spot.clipped) {
@@ -269,7 +262,7 @@ impl Change {
             Newest::Pick
         } else {
             Newest::Marks {
-                spots: new,
+                spots: new.clone(),
                 new_label: false,
             }
         }
@@ -348,11 +341,21 @@ pub(super) fn diff_measured(
     };
     let then = Measured::of(&before, label)?;
     let reach = (DIFF_SEARCH_MM * grid.px_per_mm).round() as i64;
+    // Since M47 both crops are cut from the label's own cross, so they already lie within the
+    // ring's fit of each other. The search refines that by a pixel or two where the printing can
+    // say, and where it cannot (ink over much of the printing, two photos lit differently: every
+    // iron photo of the range session after its first), the crops are taken as cut rather than the
+    // photo handed to a pick. [M47 P4]
     let aligned = align(
         Level::base(grid, &now.darkening, &now.aligning()),
         Level::base(grid, &then.darkening, &then.aligning()),
         reach,
-    )?;
+    )
+    .unwrap_or(Aligned {
+        shift: [0, 0],
+        residual: f64::NAN,
+        match_share: f64::NAN,
+    });
     let shift = aligned.shift;
     let partner = |at: usize, [dx, dy]: [i64; 2]| -> Option<usize> {
         let x = (at % grid.width) as i64 + dx;
@@ -404,12 +407,34 @@ pub(super) fn diff_measured(
             )
         })
         .collect();
+    // What is newly inked: inked here by a mark's step more than at the aligned place before, on
+    // both labels' interiors, opened as a mark is, and taken in components. [M47 P4]
+    let newly: Vec<bool> = (0..grid.width * grid.height)
+        .map(|at| {
+            now.interior.holds(at)
+                && partner(at, shift).is_some_and(|there| {
+                    then.interior.holds(there)
+                        && now.darkening[at] - then.darkening[there] >= MARK_MIN_CONTRAST
+                })
+        })
+        .collect();
+    let wide_new = opening(
+        &newly,
+        grid.width,
+        grid.height,
+        MARK_OPEN_RADIUS_MM * grid.px_per_mm,
+    );
+    let new_marks = spot_pixels(&now.darkening, &wide_new, &now.interior, grid)
+        .into_iter()
+        .map(|(spot, _)| spot)
+        .collect();
     Ok(Change {
         shift_px: shift,
         residual: aligned.residual,
         match_share: aligned.match_share,
         old,
         spots,
+        new_marks,
     })
 }
 
@@ -569,30 +594,15 @@ mod tests {
         }
     }
 
-    fn change(old: &[bool], spots: &[(Spot, Holds)]) -> Change {
+    fn change(old: &[bool], spots: &[(Spot, Holds)], new_marks: &[Spot]) -> Change {
         Change {
             shift_px: [0, 0],
             residual: 0.0,
             match_share: 0.5,
             old: old.iter().map(|&here| (spot([9.0, 9.0]), here)).collect(),
             spots: spots.to_vec(),
+            new_marks: new_marks.to_vec(),
         }
-    }
-
-    #[test]
-    fn a_new_label_is_not_called_where_a_spot_stands_on_an_old_marks_place() {
-        // Every old mark gone by the alignment, and the one spot 3.9 mm from where one stood: a
-        // fit of the same label could put it there, so the golfer picks.
-        let near = [(spot([9.0 + 3.9, 9.0]), Holds::New)];
-        assert_eq!(change(&[false], &near).newest(), Newest::Pick);
-        let far = [(spot([9.0 + 4.1, 9.0]), Holds::New)];
-        assert!(matches!(
-            change(&[false], &far).newest(),
-            Newest::Marks {
-                new_label: true,
-                ..
-            }
-        ));
     }
 
     #[test]
@@ -602,82 +612,94 @@ mod tests {
             spots: vec![spot([1.0, 2.0])],
             new_label: true,
         };
-        assert_eq!(change(&[false, false], &one).newest(), fresh_one);
-        // No mark before reads the same: the label holds nothing but the new ones.
-        assert_eq!(change(&[], &one).newest(), fresh_one);
+        assert_eq!(change(&[false, false], &one, &[]).newest(), fresh_one);
         // Two marks on a new label need a pick, as on any fresh label.
         let two = [
             (spot([1.0, 2.0]), Holds::New),
             (spot([-9.0, 2.0]), Holds::New),
         ];
-        assert_eq!(change(&[false], &two).newest(), Newest::Pick);
+        assert_eq!(change(&[false], &two, &[]).newest(), Newest::Pick);
     }
 
     #[test]
-    fn on_the_same_label_one_or_two_new_spots_are_read_and_the_old_ones_are_not() {
+    fn a_strike_where_an_old_mark_stood_on_a_new_label_is_read_since_m47() {
+        // M46 vetoed a new label with a spot within 4 mm of an old mark's place, against a false
+        // shift. A golfer who strikes one place does it on every label, and M47's crops are cut
+        // from the print.
+        let near = [(spot([9.0 + 1.0, 9.0]), Holds::New)];
+        assert!(matches!(
+            change(&[false], &near, &[]).newest(),
+            Newest::Marks {
+                new_label: true,
+                ..
+            }
+        ));
+    }
+
+    #[test]
+    fn with_no_mark_before_the_new_ink_is_read_and_not_every_spot() {
+        // A spot the previous photo did not count is not this photo's strike: only the new ink is.
+        let uncounted = (spot([-31.0, -6.0]), Holds::Unclear);
+        assert_eq!(change(&[], &[uncounted], &[]).newest(), Newest::Unmarked);
+        let new = spot([1.0, 2.0]);
+        assert_eq!(
+            change(&[], &[uncounted, (new, Holds::New)], &[new]).newest(),
+            Newest::Marks {
+                spots: vec![new],
+                new_label: false
+            }
+        );
+    }
+
+    #[test]
+    fn on_the_same_label_one_or_two_new_inks_are_read_and_three_need_a_pick() {
         let old = (spot([9.0, 9.0]), Holds::Old);
-        let new = (spot([1.0, 2.0]), Holds::New);
-        let second = (spot([-12.0, 0.0]), Holds::New);
+        let (first, second, third) = (spot([1.0, 2.0]), spot([-12.0, 0.0]), spot([12.0, 0.0]));
         assert_eq!(
-            change(&[true], &[old, new]).newest(),
+            change(&[true], &[old], &[first]).newest(),
             Newest::Marks {
-                spots: vec![new.0],
+                spots: vec![first],
                 new_label: false
             }
         );
         assert_eq!(
-            change(&[true], &[new, old, second]).newest(),
+            change(&[true], &[old], &[first, second]).newest(),
             Newest::Marks {
-                spots: vec![new.0, second.0],
+                spots: vec![first, second],
                 new_label: false
             }
         );
-        assert_eq!(change(&[true], &[old]).newest(), Newest::Unmarked);
-        let third = (spot([12.0, 0.0]), Holds::New);
+        assert_eq!(change(&[true], &[old], &[]).newest(), Newest::Unmarked);
         assert_eq!(
-            change(&[true], &[new, second, third]).newest(),
+            change(&[true], &[old], &[first, second, third]).newest(),
             Newest::Pick
         );
-    }
-
-    #[test]
-    fn an_overlap_a_spot_untold_or_a_mark_gone_from_a_kept_label_needs_a_pick() {
-        let old = (spot([9.0, 9.0]), Holds::Old);
-        let new = (spot([1.0, 2.0]), Holds::New);
+        // A new strike's ink run into an old mark is read from its ink, not sent to a pick.
         let both = (spot([5.0, 5.0]), Holds::Both);
-        let unclear = (spot([5.0, 5.0]), Holds::Unclear);
-        assert_eq!(change(&[true], &[both]).newest(), Newest::Pick);
-        assert_eq!(change(&[true], &[old, new, unclear]).newest(), Newest::Pick);
-        assert_eq!(change(&[true, false], &[old, new]).newest(), Newest::Pick);
+        assert!(matches!(
+            change(&[true], &[both], &[first]).newest(),
+            Newest::Marks { .. }
+        ));
     }
 
     #[test]
-    fn a_new_spot_cut_by_the_edge_refuses_the_photo_and_a_long_one_needs_a_pick() {
+    fn a_new_ink_cut_by_the_edge_refuses_the_photo_and_a_long_one_needs_a_pick() {
         let old = (spot([9.0, 9.0]), Holds::Old);
-        let new = (spot([1.0, 2.0]), Holds::New);
-        let clipped = (
-            Spot {
-                clipped: true,
-                ..spot([0.0, -13.0])
-            },
-            Holds::New,
-        );
-        let long = (
-            Spot {
-                elongation: 1.6,
-                ..spot([-10.0, 0.0])
-            },
-            Holds::New,
-        );
-        assert_eq!(change(&[true], &[old, clipped]).newest(), Newest::Clipped);
+        let clipped = Spot {
+            clipped: true,
+            ..spot([0.0, -13.0])
+        };
+        let long = Spot {
+            elongation: MARK_MAX_ELONGATION + 0.5,
+            ..spot([-10.0, 0.0])
+        };
         assert_eq!(
-            change(&[true], &[old, new, clipped]).newest(),
+            change(&[true], &[old], &[spot([1.0, 2.0]), clipped]).newest(),
             Newest::Clipped
         );
-        assert_eq!(change(&[true], &[old, long]).newest(), Newest::Pick);
+        assert_eq!(change(&[true], &[old], &[long]).newest(), Newest::Pick);
     }
 
-    /// A level of `width × height` whose value is `f` at each pixel, every pixel aligning.
     fn level(width: usize, height: usize, f: impl Fn(i64, i64) -> f64) -> Level {
         let value = (0..width * height)
             .map(|at| f((at % width) as i64, (at / width) as i64))

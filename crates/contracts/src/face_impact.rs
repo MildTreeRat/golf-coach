@@ -51,8 +51,12 @@ use crate::{ContractError, Validate};
 /// reader, so a strike can never name a reader that did not exist.
 ///
 /// 1 (M46): the STRIKEPRO label reader as M46 ships it, gated on synthetic photos at P13, with
-///   no real strike read before P29 (the plan's P3 finding 10).
-pub const TAPE_READER_VERSION: i64 = 1;
+///   no real strike read before P29 (the plan's P3 finding 10). It read none of the user's 30
+///   range photos (M46 P29).
+/// 2 (M47): the label found by its red circle and cross and turned by its logo's target, at any
+///   turn and with the club held any way, and oriented by the golfer's hand alone (the M47 plan's
+///   P3). A strike stored at 1 was placed through M46's region finder and shaft orientation.
+pub const TAPE_READER_VERSION: i64 = 2;
 
 /// How a reading of where the face met the ball was made.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]

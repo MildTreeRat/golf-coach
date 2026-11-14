@@ -32,6 +32,14 @@
 //! used label's newest mark is read, two are read when a photo was missed, and a label whose old
 //! marks are all gone is read as new.
 //!
+//! **M47 replaced the middle of the reader** after the user's first range session read none of 30
+//! photos (M46 P29). P2 finds the label's red circle and cross (`ring.rs`, [`find_ring`]); P3 squares
+//! the label from them and turns it by its logo's target (`print.rs`, [`find_by_print`]), and
+//! [`read_tape`] orients it by the golfer's hand ([`Orientation::of_hand`]); P4 reads a strike as
+//! ink and turf, and the new marks from the new ink (`mark.rs`, `diff.rs`). The region finder
+//! ([`find_label`]) and the shaft's orientation ([`orient`]) are kept runnable and called by nothing
+//! here.
+//!
 //! # A Rust table, not `tape_labels.json`
 //!
 //! The plan's C3 asked for JSON read by `include_str!`, as `contracts::catalogue` reads its rows,
@@ -66,6 +74,7 @@ mod geometry;
 mod label;
 mod mark;
 mod orient;
+mod print;
 mod ring;
 mod tape_labels;
 
@@ -81,13 +90,17 @@ pub use label::{
     MAX_OUTSIDE_SHARE, MIN_INLIER_SHARE, MIN_OUTLINE_SUPPORT, MIN_PX_PER_MM, OUTLINE_INLIER_MM,
 };
 pub use mark::{
-    find_marks, MarkMiss, Spot, MARK_EDGE_MARGIN_MM, MARK_MAX_ELONGATION, MARK_MIN_AREA_MM2,
-    MARK_MIN_CONTRAST, MARK_OPEN_RADIUS_MM, WHITE_BAND_MM,
+    find_marks, MarkMiss, Spot, INK_GAIN, MARK_EDGE_MARGIN_MM, MARK_MAX_ELONGATION,
+    MARK_MIN_AREA_MM2, MARK_MIN_CONTRAST, MARK_OPEN_RADIUS_MM, MARK_SMOOTH_MM, TURF_MAX_BLUE,
+    TURF_MAX_RED, WHITE_BAND_MM,
 };
 pub use orient::{
     orient, OrientMiss, Shaft, HEEL_MIN_SHARE, ORIENT_PX_PER_MM, SEARCH_REACH_MM, SHAFT_DARK_RATIO,
     SHAFT_MAX_ANGLE_DEG, SHAFT_MAX_GAP_MM, SHAFT_MAX_WIDTH_MM, SHAFT_MIN_ANGLE_DEG,
     SHAFT_MIN_ASPECT, SHAFT_MIN_LENGTH_MM,
+};
+pub use print::{
+    find_by_print, PrintFit, PrintMiss, TARGET_MARGIN, TARGET_MIN_SHARE, TARGET_RADIUS_MM,
 };
 pub use ring::{
     find_ring, Conic, Ellipse, Ring, RingMiss, CROSS_MIN_REACH, CROSS_MIN_STRENGTH, DOT_SHARE,
@@ -133,6 +146,13 @@ pub struct LabelType {
     /// millimetre off here is about a tenth of every distance off. The M46 tests' renderer held it
     /// until M47 P2 moved it here as data. [M47 P2]
     pub ring_radius_mm: f64,
+    /// The middle of the logo's red target, the `⊕` in `STRIKE⊕TAPE`, in the printed frame: what
+    /// settles which way up a label lies (`print.rs`). Measured at M47 P3 on the range session's
+    /// squared crops, the same to 0.1 mm on every one: on the iron label 0.1 mm right of the cross and
+    /// 5.0 mm below the top edge (20 photos), on the driver label 0.2 mm left and 3.1 mm below (10).
+    /// The hybrid label has no photo on a club yet, and takes the 4.7 mm M46's renderer read off P3's
+    /// flat photo. [M47 P3]
+    pub target_mm: [f64; 2],
     /// The outline, counter-clockwise from the vertex nearest `+x`, about the cross. Every ray from
     /// the cross meets it once, which the test holds. It closes back to its first vertex.
     pub outline_mm: &'static [[f64; 2]],
@@ -286,6 +306,17 @@ impl Handedness {
 }
 
 impl Orientation {
+    /// A label stuck the maker's way, logo toward the top line, on a club for `hand`: the top line
+    /// is the printed top, and the toe is the printed right on a left-handed club and the printed
+    /// left on a right-handed one (C4). The label's cut fits a face only that way up, and every one
+    /// of the range session's 30 photos has it so (the M47 plan's D1). [M47 P3]
+    pub fn of_hand(hand: Handedness) -> Orientation {
+        Orientation {
+            toe_printed_right: hand == Handedness::Left,
+            top_line_printed_top: true,
+        }
+    }
+
     /// A point in the printed frame, in the reading frame.
     pub fn to_reading_mm(self, [x, y]: [f64; 2]) -> [f64; 2] {
         [
@@ -328,7 +359,8 @@ pub enum TapeRefusal {
     /// No label was found in the photo.
     NoLabel,
     /// The label was found, but the hosel and shaft were not, or they disagreed with the golfer's
-    /// hand (C4).
+    /// hand (C4). **Not answered since M47**, which orients a label by the golfer's hand alone
+    /// ([`Orientation::of_hand`]), and kept because strikes stored by M46's reader carry it.
     NoOrientation,
     /// The label was found and squared, and nothing on it is new since the last strike.
     NoNewMark,
@@ -362,15 +394,17 @@ impl TapeRefusal {
 }
 
 /// Read one photo of a label on the club: C5's reader. `previous` is the club's last crop (C16,
-/// ADR-037 clause 3), and `None` reads the label as fresh. `hand` is the golfer's, which checks the
-/// orientation the shaft gives (C4), and `None` leaves the shaft alone to decide. [M46 P8, P9, P10,
-/// P11, P12]
+/// ADR-037 clause 3), and `None` reads the label as fresh. `hand` is the golfer's, which alone says
+/// which end of the label is the toe (the M47 plan's D1). [M46 P8, P11, P12; M47 P3]
 ///
 /// A photo that is not well formed ([`Frame::is_well_formed`]) is `decode_failed`, and one in which
-/// [`find_label`] finds no label is `no_label`, whatever its [`LabelMiss`]. A found label that
-/// [`orient`] cannot orient is `no_orientation`, whatever its [`OrientMiss`], and carries the label.
-/// Orientation comes before the marks, so no mark is looked for on a label with no sides (P8's
-/// finding).
+/// [`find_by_print`] cannot square the label is `no_label`, whatever its [`PrintMiss`]. **Since M47
+/// the label is found by its red circle and cross and turned by its logo's target**, at any turn in
+/// the photo and with the club held any way, and it is oriented by [`Orientation::of_hand`]. M46's
+/// region finder ([`find_label`]) and its shaft orientation ([`orient`]) read none of the user's 30
+/// range photos (M46 P29), and are kept runnable with their tests, called by nothing here (the M47
+/// plan's rule 7). So `no_orientation` is no longer answered, and stays in [`TapeRefusal`] because
+/// stored strikes carry it.
 ///
 /// **The marks** are [`find_marks`]'s spots. A label with none is `no_new_mark`, whatever came
 /// before it. With no previous crop the label is fresh (D4): one whole spot is read, with
@@ -387,7 +421,7 @@ pub fn read_tape(
     photo: &Frame,
     previous: Option<&Frame>,
     label: &LabelType,
-    hand: Option<Handedness>,
+    hand: Handedness,
 ) -> TapeOutcome {
     if !photo.is_well_formed() {
         return TapeOutcome::NotRead {
@@ -395,7 +429,7 @@ pub fn read_tape(
             found: None,
         };
     }
-    let found = match find_label(photo, label) {
+    let found = match find_by_print(photo, label) {
         Ok((found, _)) => found,
         Err(_) => {
             return TapeOutcome::NotRead {
@@ -404,15 +438,7 @@ pub fn read_tape(
             }
         }
     };
-    let orientation = match orient(photo, &found, label, hand) {
-        Ok((orientation, _)) => orientation,
-        Err(_) => {
-            return TapeOutcome::NotRead {
-                reason: TapeRefusal::NoOrientation,
-                found: Some(found),
-            }
-        }
-    };
+    let orientation = Orientation::of_hand(hand);
     // `find_marks`, measured once for the diff to reuse.
     let Ok(measured) = Measured::of(&found.crop, label) else {
         return TapeOutcome::NeedsPick(TapePick { found, orientation });
@@ -455,7 +481,7 @@ mod tests {
             height: 2,
             rgb: vec![90; 4 * 2 * 3],
         };
-        let outcome = read_tape(&photo, Some(&photo), &STRIKEPRO_IRON, None);
+        let outcome = read_tape(&photo, Some(&photo), &STRIKEPRO_IRON, Handedness::Right);
         assert_eq!(
             outcome,
             TapeOutcome::NotRead {
@@ -469,7 +495,7 @@ mod tests {
             ..photo
         };
         assert_eq!(
-            read_tape(&short, None, &STRIKEPRO_DRIVER, Some(Handedness::Left)),
+            read_tape(&short, None, &STRIKEPRO_DRIVER, Handedness::Left),
             TapeOutcome::NotRead {
                 reason: TapeRefusal::DecodeFailed,
                 found: None

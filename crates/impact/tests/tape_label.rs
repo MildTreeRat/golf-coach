@@ -340,7 +340,7 @@ fn read_tape_answers_no_label_for_a_photo_the_finder_finds_none_in() {
     let mut empty = Scene::new(&STRIKEPRO_IRON, Camera::face_on(160.0));
     empty.no_label = true;
     assert_eq!(
-        read_tape(&empty.draw(), None, &STRIKEPRO_IRON, None),
+        read_tape(&empty.draw(), None, &STRIKEPRO_IRON, Hand::Right),
         TapeOutcome::NotRead {
             reason: TapeRefusal::NoLabel,
             found: None,

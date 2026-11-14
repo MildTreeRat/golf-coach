@@ -26,7 +26,7 @@
 //! golf-lab import-export EXPORT [--sessions-dir D] [--shots-dir D] [--golfers-dir D]
 //!                       [--drills-dir D] [--dry-run]
 //! golf-lab read-impact CLIP... [--json] [--review DIR]
-//! golf-lab read-tape PHOTO... --label T [--sequence] [--review DIR]
+//! golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]
 //! golf-lab --help
 //! ```
 //!
@@ -216,7 +216,7 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      golf-lab import-export EXPORT [--sessions-dir D] [--shots-dir D] \
                      [--golfers-dir D] [--drills-dir D] [--dry-run]\n       \
                      golf-lab read-impact CLIP... [--json] [--review DIR]
-                            golf-lab read-tape PHOTO... --label T [--sequence] [--review DIR]";
+                            golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -1224,6 +1224,7 @@ fn run_read_impact(request: &ImpactRequest) -> ExitCode {
 fn parse_read_tape(mut args: impl Iterator<Item = String>) -> Result<Option<TapeRequest>, String> {
     const VERB: &str = "read-tape";
     let (mut photos, mut sequence, mut label, mut review) = (Vec::new(), false, None, None);
+    let mut hand = None;
     while let Some(arg) = args.next() {
         let (flag, inline) = split_flag(&arg);
         match flag.as_str() {
@@ -1247,6 +1248,20 @@ fn parse_read_tape(mut args: impl Iterator<Item = String>) -> Result<Option<Tape
                     || format!("{VERB}: argument --review: expected one argument"),
                 )?))
             }
+            "--hand" => {
+                let value = inline
+                    .or_else(|| args.next())
+                    .ok_or_else(|| format!("{VERB}: argument --hand: expected one argument"))?;
+                hand = Some(match value.as_str() {
+                    "right" => impact::tape::Handedness::Right,
+                    "left" => impact::tape::Handedness::Left,
+                    other => {
+                        return Err(format!(
+                            "{VERB}: argument --hand: invalid choice: '{other}' (choose from 'right', 'left')"
+                        ))
+                    }
+                });
+            }
             "--sequence" | "-h" | "--help" if inline.is_some() => {
                 return Err(format!(
                     "{VERB}: argument {flag}: ignored explicit argument {:?}",
@@ -1261,11 +1276,15 @@ fn parse_read_tape(mut args: impl Iterator<Item = String>) -> Result<Option<Tape
             _ => photos.push(PathBuf::from(&arg)),
         }
     }
-    let missing: Vec<&str> = [(photos.is_empty(), "PHOTO"), (label.is_none(), "--label")]
-        .into_iter()
-        .filter_map(|(absent, name)| absent.then_some(name))
-        .collect();
-    let Some(label) = label.filter(|_| missing.is_empty()) else {
+    let missing: Vec<&str> = [
+        (photos.is_empty(), "PHOTO"),
+        (label.is_none(), "--label"),
+        (hand.is_none(), "--hand"),
+    ]
+    .into_iter()
+    .filter_map(|(absent, name)| absent.then_some(name))
+    .collect();
+    let (Some(label), Some(hand), false) = (label, hand, photos.is_empty()) else {
         return Err(format!(
             "{VERB}: the following arguments are required: {}",
             missing.join(", ")
@@ -1276,6 +1295,7 @@ fn parse_read_tape(mut args: impl Iterator<Item = String>) -> Result<Option<Tape
         sequence,
         label,
         review,
+        hand,
     }))
 }
 

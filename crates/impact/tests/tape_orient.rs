@@ -127,12 +127,18 @@ fn a_hand_that_disagrees_with_the_shaft_is_refused_and_keeps_the_label() {
             Err(OrientMiss::HandDisagrees),
             "{name}"
         );
-        assert_eq!(
-            read_tape(&photo, None, scene.label, Some(Hand::Left)),
-            TapeOutcome::NotRead {
-                reason: TapeRefusal::NoOrientation,
-                found: Some(found),
-            },
+        // Since M47 the reader orients a label by the golfer's hand alone (the M47 plan's D1) and
+        // asks the shaft nothing, so this refusal is `orient`'s and no longer `read_tape`'s: the
+        // unmarked label is found and holds nothing new.
+        let _ = found;
+        assert!(
+            matches!(
+                read_tape(&photo, None, scene.label, Hand::Left),
+                TapeOutcome::NotRead {
+                    reason: TapeRefusal::NoNewMark,
+                    found: Some(_),
+                }
+            ),
             "{name}"
         );
     }
@@ -159,12 +165,16 @@ fn a_photo_with_no_shaft_in_it_is_not_oriented() {
     for (name, scene) in scenes {
         let (photo, found, answer) = oriented(&scene, &name, None);
         assert_eq!(answer.map(|(o, _)| o), Err(OrientMiss::NoShaft), "{name}");
-        assert_eq!(
-            read_tape(&photo, None, scene.label, Some(scene.hand)),
-            TapeOutcome::NotRead {
-                reason: TapeRefusal::NoOrientation,
-                found: Some(found),
-            },
+        // Since M47, as above: the reader needs no shaft, so a photo without one is read.
+        let _ = found;
+        assert!(
+            matches!(
+                read_tape(&photo, None, scene.label, scene.hand),
+                TapeOutcome::NotRead {
+                    reason: TapeRefusal::NoNewMark,
+                    found: Some(_),
+                }
+            ),
             "{name}"
         );
     }

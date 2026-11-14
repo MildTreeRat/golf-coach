@@ -12,6 +12,10 @@
 //! accounted for, as the phone reads it against `last/<club>.rgb` (P12 finding 9), and in each drill
 //! one reference is moved as if the last photo's fit had placed it a millimetre off.
 //!
+//! **Since M47** every label is logo-up (the M47 plan's D1), a `no_new_mark` is allowed wherever a
+//! mark was struck, because the golfer is asked of it (D2), and [`READ_AT_LEAST`] holds how much is
+//! read. The marks are blue ink with dimples, as the range session's are.
+//!
 //! **The gate is C24's.** A reading is **wrong** when one of its marks lies more than [`WRONG_MM`]
 //! from the scene's own on either axis. It is also wrong when it reads a mark that is not new or
 //! misses one that is, when its sides are not the scene's (a guessed sign, rule 6), or when it
@@ -268,11 +272,11 @@ const DRILLS: [Drill; 4] = [
         moved_px: [8, -5],
     },
     Drill {
-        name: "square left logo-down",
+        name: "square left logo-up",
         hand: Hand::Left,
-        logo_up: false,
+        logo_up: true,
         poses: &SQUARE,
-        fresh_turned: true,
+        fresh_turned: false,
         moved_photo: 2,
         moved_px: [-12, 6],
     },
@@ -281,14 +285,14 @@ const DRILLS: [Drill; 4] = [
         hand: Hand::Left,
         logo_up: true,
         poses: &TILTED,
-        fresh_turned: true,
+        fresh_turned: false,
         moved_photo: 5,
         moved_px: [5, 11],
     },
     Drill {
-        name: "tilted right logo-down",
+        name: "tilted right logo-up",
         hand: Hand::Right,
-        logo_up: false,
+        logo_up: true,
         poses: &TILTED,
         fresh_turned: false,
         moved_photo: 9,
@@ -363,7 +367,10 @@ fn kind(outcome: &TapeOutcome) -> Expect {
 }
 
 /// What the reader owes a photo, from the strikes since the reference it is read against and
-/// whether that reference was of this label. The reader's rules (P11, P12) as the scene sees them.
+/// whether that reference was of this label. The reader's rules (P11, P12) as the scene sees them,
+/// with M47's changes: a strike over an older mark is read from its new ink, or is `no_new_mark`
+/// and tapped by the golfer, or is a pick; and a mark half off the label is `mark_clipped`, or
+/// `no_new_mark` when too little of it is left on the label to be a mark (the M47 plan's P4).
 fn expect(pending: &[Strike], fresh: bool) -> Expect {
     let marks: Vec<Strike> = pending
         .iter()
@@ -374,7 +381,7 @@ fn expect(pending: &[Strike], fresh: bool) -> Expect {
         Expect::Refused(TapeRefusal::NoNewMark)
     } else if marks.iter().any(|s| matches!(s, Strike::Clipped(_))) {
         Expect::Refused(TapeRefusal::MarkClipped)
-    } else if marks.iter().any(|s| matches!(s, Strike::Over(_))) || marks.len() > 2 {
+    } else if marks.len() > 2 {
         Expect::Pick
     } else if fresh && marks.len() == 2 {
         // Which of two marks on a new label came first is the golfer's to say (P2 finding 3).
@@ -386,6 +393,26 @@ fn expect(pending: &[Strike], fresh: bool) -> Expect {
         }
     }
 }
+
+/// Whether `got` is an answer the scene allows: what [`expect`] calls for, or one of the answers
+/// M47 leaves to the golfer where the ink cannot say (the doc above). A reading allowed here is
+/// still judged by the gate's "wrong".
+fn allows(got: Expect, pending: &[Strike], fresh: bool) -> bool {
+    let expected = expect(pending, fresh);
+    let over = pending.iter().any(|s| matches!(s, Strike::Over(_)));
+    let asked = Expect::Refused(TapeRefusal::NoNewMark);
+    // `no_new_mark` is never wrong since M47: the golfer is asked of it, and answers (D2). How
+    // often the reader asks rather than reads is held by `READ_AT_LEAST`, not here.
+    got == expected
+        || got == asked
+        || (over && (got == Expect::Pick || matches!(got, Expect::Read { .. })))
+}
+
+/// The least share of a label type's strikes the gate's drills must read, rather than ask about
+/// or refuse. Since M47 a `no_new_mark` is allowed wherever the ink cannot say (`allows`), so this
+/// is what fails a reader that starts asking where it used to read. Set at M47 P4 a little under
+/// what the reader read there (the plan's P4 findings).
+const READ_AT_LEAST: f64 = 0.7;
 
 /// How each strike ended, for the record.
 #[derive(Debug, Default, Clone, Copy)]
@@ -551,7 +578,7 @@ fn run_drill(label: &'static LabelType, drill: &Drill) -> Run {
                 crop.clone()
             }
         });
-        let outcome = read_tape(&image, previous.as_ref(), label, Some(drill.hand));
+        let outcome = read_tape(&image, previous.as_ref(), label, drill.hand);
         let expected = expect(&pending, fresh);
         let new: Vec<Mark> = pending.iter().filter_map(|s| s.mark()).collect();
         run.tally.photos += 1;
@@ -569,7 +596,7 @@ fn run_drill(label: &'static LabelType, drill: &Drill) -> Run {
             run.errors_mm.extend(errors);
         }
         let got = kind(&outcome);
-        if got != expected {
+        if !allows(got, &pending, fresh) {
             run.failures.push(format!(
                 "{name}: {got:?} where the scene calls for {expected:?} ({}){}",
                 brief(&outcome),
@@ -593,10 +620,11 @@ fn run_drill(label: &'static LabelType, drill: &Drill) -> Run {
                 true
             }
             Expect::Refused(TapeRefusal::NoNewMark) => {
-                // The golfer declares the strike off the tape (C6), and the reference stays.
+                // The golfer answers "Missed the tape?" (the M47 plan's D2): a miss, or a tap on a
+                // mark that landed on old ink. Either accounts for the label as photographed, so
+                // since M47 the reference moves on, as `golf-lab read-tape --sequence` moves it.
                 run.tally.no_new_mark += accounted;
-                pending.clear();
-                false
+                true
             }
             Expect::Refused(_) => {
                 run.tally.refused_else += accounted;
@@ -608,8 +636,6 @@ fn run_drill(label: &'static LabelType, drill: &Drill) -> Run {
             reference = outcome.found().map(|found| found.crop.frame.clone());
             pending.clear();
             fresh = false;
-        } else if matches!(got, Expect::Refused(TapeRefusal::NoNewMark)) {
-            run.tally.strikes += accounted;
         }
         photo += 1;
     }
@@ -680,6 +706,12 @@ fn gate(label: &'static LabelType) {
     eprintln!("{}", lines.join("\n"));
     assert!(failures.is_empty(), "\n{}", failures.join("\n"));
     assert_eq!(tally.wrong, 0);
+    let read_share = tally.read as f64 / tally.strikes as f64;
+    assert!(
+        read_share >= READ_AT_LEAST,
+        "{}: read {read_share:.2} of its strikes",
+        label.id
+    );
 }
 
 #[test]
@@ -850,16 +882,18 @@ fn every_strike_lands_as_its_kind_says() {
             "{}",
             label.id
         );
+        // Five since M47, which reads a strike over an older mark from its new ink (`expect`'s
+        // doc), where M46 called for a pick.
         assert_eq!(
             count(Expect::Read {
                 marks: 1,
                 new_label: false
             }),
-            4,
+            5,
             "{}",
             label.id
         );
-        assert_eq!(count(Expect::Pick), 1, "{}", label.id);
+        assert_eq!(count(Expect::Pick), 0, "{}", label.id);
         assert_eq!(
             count(Expect::Refused(TapeRefusal::MarkClipped)),
             1,

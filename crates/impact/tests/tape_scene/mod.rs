@@ -28,7 +28,8 @@
 //!   a thin swoosh that rises to [`Scene::logo_gap_mm`] from the edge (where P9 measured them on P3's
 //!   flat photo); the red circle and cross at the centre; and each type's black dashes, rings for
 //!   the driver and hybrid and a grid for the iron, with the driver's distance text.
-//! - **Marks**, darker than the white (P3 finding 8), at printed-frame millimetres.
+//! - **Marks**, at printed-frame millimetres: since M47 blue ink with white dimples in it, laid over
+//!   the label as a tint so the printing shows through, as the range session's strikes are.
 //!
 //! Each pixel is the mean of four samples, so an edge is blended as a camera blends it, and has a
 //! little fixed noise and a gentle light gradient across the photo, so no region is perfectly flat.
@@ -49,9 +50,15 @@ pub const LABEL_WHITE: [u8; 3] = [236, 236, 230];
 pub const NAVY: [u8; 3] = [35, 45, 95];
 pub const RED: [u8; 3] = [200, 40, 45];
 pub const BLACK: [u8; 3] = [30, 30, 34];
-/// A strike's mark: darker than the white and lighter than the printing (P3 finding 8). Its real
-/// colour is unknown before P29.
-pub const MARK: [u8; 3] = [120, 116, 122];
+/// A strike's ink: the blue a STRIKEPRO label shows where the ball struck it, as the range
+/// session's photos show it (the M47 plan's P4 findings). M46 drew a grey "darker mark" before any
+/// real strike was seen (P3 finding 8). [M47 P4]
+pub const MARK: [u8; 3] = [92, 112, 216];
+
+/// The ball's dimples, left white inside a strike's ink: their radius and the spacing of the
+/// hexagonal lattice they sit on, millimetres, about a golf ball's. [M47 P4]
+pub const DIMPLE_RADIUS_MM: f64 = 1.0;
+pub const DIMPLE_SPACING_MM: f64 = 3.6;
 /// An iron's face, satin steel.
 pub const STEEL: [u8; 3] = [158, 160, 165];
 /// A driver's face, painted or carbon.
@@ -527,20 +534,46 @@ impl Scene {
         }
     }
 
-    /// `base` with any mark at `printed` laid over it.
+    /// `base` with any mark at `printed` laid over it, **as a tint**: the mark multiplies what is
+    /// under it by [`MARK`] over the label's white, so on the white it is [`MARK`] and the printing
+    /// shows through it darker. A real strike's ink leaves the red circle and cross visible under it
+    /// (the M47 plan's P2 findings, driver photo 9), and M47's reader finds the label by them, so a
+    /// mark that painted over them would draw a photo no camera takes. M46 drew it opaque. [M47 P3]
     fn marked(&self, printed: [f64; 2], base: [u8; 3]) -> [u8; 3] {
         let mut colour = base;
         for mark in &self.marks {
             let from = (printed[0] - mark.centre_mm[0]).hypot(printed[1] - mark.centre_mm[1]);
             let ink = ((mark.radius_mm + MARK_RAMP_MM / 2.0 - from) / MARK_RAMP_MM).clamp(0.0, 1.0);
-            if ink > 0.0 {
+            if ink > 0.0 && !in_dimple(printed, mark.centre_mm) {
                 colour = std::array::from_fn(|k| {
-                    (f64::from(colour[k]) * (1.0 - ink) + f64::from(MARK[k]) * ink).round() as u8
+                    let tint = f64::from(MARK[k]) / f64::from(LABEL_WHITE[k]);
+                    (f64::from(colour[k]) * (1.0 - ink * (1.0 - tint))).round() as u8
                 });
             }
         }
         colour
     }
+}
+
+/// Whether a printed-frame point lies in one of a strike's dimples: a hexagonal lattice about the
+/// mark's centre, the dimples left white in its ink. [M47 P4]
+fn in_dimple([x, y]: [f64; 2], centre: [f64; 2]) -> bool {
+    let (dx, dy) = (x - centre[0], y - centre[1]);
+    let row_height = DIMPLE_SPACING_MM * 3f64.sqrt() / 2.0;
+    let row = (dy / row_height).round();
+    // The nearest lattice point in this row and in the rows either side, every other row shifted
+    // half a spacing.
+    (-1..=1).any(|k| {
+        let r = row + f64::from(k);
+        let shift = if (r as i64).rem_euclid(2) == 1 {
+            DIMPLE_SPACING_MM / 2.0
+        } else {
+            0.0
+        };
+        let column = ((dx - shift) / DIMPLE_SPACING_MM).round();
+        let (px, py) = (column * DIMPLE_SPACING_MM + shift, r * row_height);
+        (dx - px).hypot(dy - py) <= DIMPLE_RADIUS_MM
+    })
 }
 
 impl Card {

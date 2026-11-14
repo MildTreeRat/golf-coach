@@ -54,8 +54,10 @@ const PLACES: [[f64; 2]; 6] = [
     [-12.0, 9.0],
 ];
 
-/// How far a drawn mark may be read from where it was drawn: P11's bound, which P12 and P13 kept.
-const WITHIN_MM: f64 = 0.2;
+/// How far a drawn mark may be read from where it was drawn. M46 held P11's 0.2. Since M47 the
+/// reader's map is affine from the ring and its strike field smoothed, and `impact`'s own tests hold
+/// it to a millimetre on these poses (the M47 plan's P4 findings).
+const WITHIN_MM: f64 = 1.0;
 
 /// A scratch data root with an install id and a right-handed golfer, as first-run setup leaves it.
 struct Phone {
@@ -269,7 +271,10 @@ fn a_fresh_label_then_two_new_marks_then_none_declared_off_the_tape() {
         (DrillStage::Baseline, None, None)
     );
     assert_eq!(one.label_type, "strikepro_iron");
-    assert_eq!(one.reader_version, 1);
+    assert_eq!(
+        one.reader_version,
+        contracts::face_impact::TAPE_READER_VERSION
+    );
     let grid = iron_grid();
     assert_eq!(
         jpeg_size(&crop_of(&phone, "a1b2-1")),
@@ -410,28 +415,39 @@ fn two_marks_on_a_fresh_label_wait_for_a_tap_that_is_stored_where_it_was_made() 
     assert!(pick_mark(phone.root.clone(), "a1b2-1".into(), 0.5, 0.5, NOW.into()).is_err());
 }
 
-/// A mark the label's edge cuts is stored not read, with its crop, and never counted. Its mark is on
-/// the label, so the reference and the label's place advance.
+/// A mark the label's edge cuts is never read, nor counted until the golfer says. Since M47 a mark
+/// half off the label may leave too little on it to be a mark, and then it waits as `no_new_mark`,
+/// asked of the golfer (the M47 plan's D2). When the reader calls it clipped, it is stored not
+/// read with its crop, and its mark is on the label, so the reference and the label's place advance.
 #[test]
-fn a_clipped_mark_is_stored_not_read_and_advances_the_reference() {
+fn a_clipped_mark_is_never_read_and_is_stored_or_asked_of_the_golfer() {
     let phone = Phone::new();
     let edge = [17.0, bottom_at(&STRIKEPRO_IRON, 17.0) + 1.0];
     let (input, outcome) = phone.shoot(&iron(&[edge], [0.0, 0.0, 0.0]));
-    assert_eq!(outcome.status, TapeStatus::NotRead, "{outcome:?}");
     assert!(!Path::new(&input.raw_path).exists());
-    assert_eq!(
-        outcome.message.as_deref(),
-        Some(TapeNotRead::MarkClipped.sentence())
-    );
-    assert!(!outcome.retake_helps);
-    assert_eq!(outcome.strikes[0].position, "not read");
-    let clipped = phone.strike("a1b2-1");
-    assert_eq!(clipped.not_read, Some(TapeNotRead::MarkClipped));
-    assert!(crop_of(&phone, "a1b2-1").is_file());
-    assert!(phone.last().is_some());
-    let club = phone.club(ClubId::SevenIron);
-    assert!(club.block.is_empty());
-    assert_eq!(club.label.map(|label| label.n_on_label), Some(1));
+    match outcome.status {
+        TapeStatus::NotRead => {
+            assert_eq!(
+                outcome.message.as_deref(),
+                Some(TapeNotRead::MarkClipped.sentence())
+            );
+            assert!(!outcome.retake_helps);
+            assert_eq!(outcome.strikes[0].position, "not read");
+            let clipped = phone.strike("a1b2-1");
+            assert_eq!(clipped.not_read, Some(TapeNotRead::MarkClipped));
+            assert!(crop_of(&phone, "a1b2-1").is_file());
+            assert!(phone.last().is_some());
+            let club = phone.club(ClubId::SevenIron);
+            assert!(club.block.is_empty());
+            assert_eq!(club.label.map(|label| label.n_on_label), Some(1));
+        }
+        TapeStatus::NoNewMark => {
+            assert!(outcome.strikes.is_empty());
+            assert!(outcome.pending_id.is_some());
+            assert!(phone.club(ClubId::SevenIron).block.is_empty());
+        }
+        other => panic!("a mark half off the label was {other:?}: {outcome:?}"),
+    }
     assert_eq!(outcome.block_line, "Baseline: 0 of 10");
 }
 
@@ -467,27 +483,20 @@ fn a_photo_with_no_label_is_kept_as_a_jpeg_and_its_strike_stored_not_read() {
     assert_eq!(phone.last(), None);
 }
 
-/// No shaft, no sides: stored not read with the label's crop, and the reference stays, so a retake
-/// framing the hosel still shows the strike.
+/// No shaft in the photo: M46 stored it not read for its orientation. Since M47 the golfer's hand
+/// alone orients a label (the M47 plan's D1), so the strike is read, and the reference moves.
 #[test]
-fn a_photo_with_no_shaft_is_stored_not_read_with_its_crop_and_leaves_the_reference() {
+fn a_photo_with_no_shaft_is_read_by_the_golfers_hand() {
     let phone = Phone::new();
     let mut scene = iron(&PLACES[..1], [0.0, 0.0, 0.0]);
     scene.shaft = Shaft::Missing;
     let (_, outcome) = phone.shoot(&scene);
-    assert_eq!(outcome.status, TapeStatus::NotRead, "{outcome:?}");
-    assert_eq!(
-        outcome.message.as_deref(),
-        Some(TapeNotRead::NoOrientation.sentence())
-    );
-    assert!(outcome.retake_helps);
-    assert_eq!(
-        phone.strike("a1b2-1").not_read,
-        Some(TapeNotRead::NoOrientation)
-    );
-    assert!(crop_of(&phone, "a1b2-1").is_file());
-    assert_eq!(phone.last(), None);
-    assert_eq!(phone.state().labels_issued, 0);
+    assert_eq!(outcome.status, TapeStatus::Read, "{outcome:?}");
+    let strike = phone.strike("a1b2-1");
+    assert_eq!(strike.source, Some(StrikeSource::Read));
+    assert!(off_by(&scene, &strike, PLACES[0]) <= WITHIN_MM);
+    assert!(phone.last().is_some());
+    assert_eq!(phone.state().labels_issued, 1);
 }
 
 /// A raw file that is not the size it was said to be never reaches the reader.

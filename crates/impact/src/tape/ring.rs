@@ -752,7 +752,7 @@ fn solve5(mut a: [[f64; 6]; 5]) -> Option<[f64; 5]> {
 }
 
 /// Whether a pixel is the print's red (the module doc's step 2).
-fn is_red(rgb: &[u8]) -> bool {
+pub(super) fn is_red(rgb: &[u8]) -> bool {
     let [r, g, b] = [rgb[0], rgb[1], rgb[2]].map(f64::from);
     if r < RED_MIN_VALUE || r < g || r < b {
         return false;

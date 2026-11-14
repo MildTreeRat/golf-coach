@@ -64,6 +64,8 @@ fn two_photos_give_two_lines_and_their_review_images() {
         &second.to_string_lossy(),
         "--label",
         "strikepro_iron",
+        "--hand",
+        "right",
         "--sequence",
         "--review",
         &review.to_string_lossy(),
@@ -117,6 +119,7 @@ fn a_photo_that_will_not_decode_is_its_own_line() {
     let out = golf_lab(&[
         "read-tape",
         "--label=strikepro_driver",
+        "--hand=left",
         &photo.to_string_lossy(),
     ]);
     assert_eq!(out.status.code(), Some(1));
@@ -132,22 +135,37 @@ fn a_photo_that_will_not_decode_is_its_own_line() {
 fn help_is_the_usage_and_every_refusal_names_what_was_wrong() {
     let out = golf_lab(&["read-tape", "--help"]);
     assert_eq!(out.status.code(), Some(0));
-    assert!(String::from_utf8(out.stdout)
-        .unwrap()
-        .contains("golf-lab read-tape PHOTO... --label T [--sequence] [--review DIR]"));
+    assert!(String::from_utf8(out.stdout).unwrap().contains(
+        "golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]"
+    ));
 
     for (args, problem) in [
         (
             &["read-tape"][..],
-            "read-tape: the following arguments are required: PHOTO, --label",
+            "read-tape: the following arguments are required: PHOTO, --label, --hand",
         ),
         (
-            &["read-tape", "a.jpg"][..],
+            &["read-tape", "a.jpg", "--hand", "right"][..],
             "read-tape: the following arguments are required: --label",
         ),
         (
-            &["read-tape", "--label", "strikepro_iron"][..],
+            &["read-tape", "--label", "strikepro_iron", "--hand", "left"][..],
             "read-tape: the following arguments are required: PHOTO",
+        ),
+        (
+            &["read-tape", "a.jpg", "--label", "strikepro_iron"][..],
+            "read-tape: the following arguments are required: --hand",
+        ),
+        (
+            &[
+                "read-tape",
+                "a.jpg",
+                "--label",
+                "strikepro_iron",
+                "--hand",
+                "both",
+            ][..],
+            "read-tape: argument --hand: invalid choice: 'both' (choose from 'right', 'left')",
         ),
         (
             &["read-tape", "a.jpg", "--label", "iron"][..],
@@ -208,6 +226,8 @@ fn a_photo_that_is_not_there_is_refused_before_any_is_read() {
         &absent.to_string_lossy(),
         "--label",
         "strikepro_hybrid",
+        "--hand",
+        "right",
         "--review",
         &review.to_string_lossy(),
     ]);

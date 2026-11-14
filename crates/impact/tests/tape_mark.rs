@@ -1,5 +1,5 @@
 //! The mark on a fresh label, on synthetic photos of a label stuck on a club with its hosel and
-//! shaft in frame. [M46 P11]
+//! shaft in frame. [M46 P11; M47 P3: logo-up only, oriented by the hand, the mark a tint]
 //!
 //! Each photo is drawn by `tape_scene`, with marks at known printed-frame millimetres, and each
 //! reading is held to the scene's own answer: the mark's centre turned into the reading frame by the
@@ -22,8 +22,14 @@ use tape_scene::{bottom_at, framed, keep, tilted_poses, truth, Hand, Mark, Scene
 /// contact patch a full swing leaves, which no photo here has measured.
 const RADIUS_MM: f64 = 6.0;
 
-/// The most a read mark may lie from the scene's own, millimetres: the section's bound.
-const WITHIN_MM: f64 = 0.2;
+/// The most a read mark may lie from the scene's own, millimetres. M46 held 0.2. Since M47 the map
+/// is affine from the ring and the strike field is smoothed, and a millimetre is five times inside
+/// the gate's `WRONG_MM` (the M47 plan's C9).
+const WITHIN_MM: f64 = 1.0;
+
+/// How far a read mark's area may lie from its disc's, as a share. Smoothing widens a mark's edge
+/// by about its own width, which on a 6 mm mark is about a tenth of its area. [M47 P4]
+const AREA_WITHIN: f64 = 0.2;
 
 fn labels() -> [&'static LabelType; 3] {
     [&STRIKEPRO_DRIVER, &STRIKEPRO_HYBRID, &STRIKEPRO_IRON]
@@ -66,7 +72,7 @@ fn mark(centre_mm: [f64; 2], radius_mm: f64) -> Mark {
 fn read(scene: &Scene, name: &str) -> TapeOutcome {
     let photo = scene.draw();
     keep(&photo, name);
-    read_tape(&photo, None, scene.label, Some(scene.hand))
+    read_tape(&photo, None, scene.label, scene.hand)
 }
 
 /// A scene's mark in the reading frame, from the scene alone.
@@ -103,7 +109,7 @@ fn reads_its_mark(scene: &Scene, name: &str) -> f64 {
         marks[0]
     );
     assert!(
-        (marks[0].area_mm2 - disc).abs() <= 0.05 * disc,
+        (marks[0].area_mm2 - disc).abs() <= AREA_WITHIN * disc,
         "{name}: area {}",
         marks[0].area_mm2
     );
@@ -111,17 +117,14 @@ fn reads_its_mark(scene: &Scene, name: &str) -> f64 {
 }
 
 #[test]
-fn one_mark_on_a_fresh_label_is_read_within_a_fifth_of_a_millimetre_either_hand_either_way_up() {
+fn one_mark_on_a_fresh_label_is_read_within_a_millimetre_either_hand() {
+    // Logo-up alone since M47, which takes every label to be stuck the maker's way (the M47 plan's
+    // D1). M46 read either way up from the shaft.
     let mut worst: f64 = 0.0;
     for label in labels() {
-        for (index, (hand, logo_up)) in [
-            (Hand::Right, true),
-            (Hand::Right, false),
-            (Hand::Left, true),
-            (Hand::Left, false),
-        ]
-        .into_iter()
-        .enumerate()
+        for (index, (hand, logo_up)) in [(Hand::Right, true), (Hand::Left, true)]
+            .into_iter()
+            .enumerate()
         {
             let mut scene = framed(label, hand, logo_up, [0.0, 0.0, 0.0], 200.0);
             let at = places(label)[index];
@@ -134,9 +137,13 @@ fn one_mark_on_a_fresh_label_is_read_within_a_fifth_of_a_millimetre_either_hand_
 }
 
 #[test]
-fn a_mark_on_a_label_up_to_thirty_degrees_off_square_is_read_within_a_fifth_of_a_millimetre() {
+fn a_mark_on_a_label_up_to_thirty_degrees_off_square_is_read_within_a_millimetre() {
     let mut worst: f64 = 0.0;
+    // Logo-up poses alone since M47 (the M47 plan's D1).
     for (index, pose) in tilted_poses().into_iter().enumerate() {
+        if !pose.logo_up {
+            continue;
+        }
         let mut scene = pose.scene();
         let at = places(pose.label)[index % 4];
         scene.marks = vec![mark(at, RADIUS_MM)];
@@ -249,9 +256,11 @@ fn two_marks_apart_on_a_fresh_label_need_a_pick_and_each_is_found_where_it_is() 
 #[test]
 fn two_marks_run_together_need_a_pick_and_a_pair_closer_than_the_gate_reads_between_them() {
     for label in labels() {
-        // Centres 8 mm apart, 1.6 radii: one spot, too long to be one mark.
-        let mut scene = framed(label, Hand::Right, false, [0.0, 0.0, 0.0], 200.0);
-        scene.marks = vec![mark([-4.0, 0.0], 5.0), mark([4.0, 0.0], 5.0)];
+        // Centres 10.5 mm apart, 2.1 radii: since M47's gate of 2.0 (an iron's strike is a streak),
+        // a pair this far apart is one spot too long to be one mark, or two once the opening
+        // parts them, and a fresh label's two spots need a pick either way. Logo-up (D1).
+        let mut scene = framed(label, Hand::Right, true, [0.0, 0.0, 0.0], 200.0);
+        scene.marks = vec![mark([-5.25, 0.0], 5.0), mark([5.25, 0.0], 5.0)];
         let name = format!("run together {}", label.id);
         let outcome = read(&scene, &name);
         let TapeOutcome::NeedsPick(TapePick { found, .. }) = &outcome else {
@@ -259,10 +268,10 @@ fn two_marks_run_together_need_a_pick_and_a_pair_closer_than_the_gate_reads_betw
         };
         let spots = find_marks(&found.crop, scene.label).unwrap();
         assert!(
-            matches!(spots.as_slice(), [one] if one.elongation > MARK_MAX_ELONGATION),
+            matches!(spots.as_slice(), [one] if one.elongation > MARK_MAX_ELONGATION)
+                || spots.len() == 2,
             "{name}: {spots:?}"
         );
-        eprintln!("{name}: elongation {:.3}", spots[0].elongation);
 
         // Centres 3 mm apart, 0.6 radii: the gate passes them as one mark, read at their middle,
         // 1.5 mm from each. That is the gate's known cost (`MARK_MAX_ELONGATION`'s doc).
@@ -297,7 +306,9 @@ fn a_speck_smaller_than_a_strike_is_no_mark() {
 }
 
 #[test]
-fn a_marked_label_with_no_shaft_is_refused_for_its_orientation_before_any_mark_is_looked_for() {
+fn a_marked_label_with_no_shaft_in_the_photo_is_read_by_the_golfers_hand() {
+    // M46 refused this photo for its orientation before any mark was looked for. Since M47 the
+    // golfer's hand alone orients a label (the M47 plan's D1), so the shaft need not be in frame.
     let mut scene = framed(
         &STRIKEPRO_DRIVER,
         Hand::Left,
@@ -307,16 +318,5 @@ fn a_marked_label_with_no_shaft_is_refused_for_its_orientation_before_any_mark_i
     );
     scene.shaft = Shaft::Missing;
     scene.marks = vec![mark([3.0, -2.0], RADIUS_MM)];
-    let outcome = read(&scene, "marked, no shaft");
-    assert!(
-        matches!(
-            outcome,
-            TapeOutcome::NotRead {
-                reason: TapeRefusal::NoOrientation,
-                found: Some(_)
-            }
-        ),
-        "{}",
-        brief(&outcome)
-    );
+    reads_its_mark(&scene, "marked, no shaft");
 }

@@ -1,6 +1,11 @@
 //! Orientation: which end of the label is the heel and which edge faces the top line, read off the
 //! hosel and shaft in the photo. [M46 P10]
 //!
+//! **Not called by the reader since M47**, which orients a label by the golfer's hand alone
+//! (`Orientation::of_hand`, the M47 plan's D1). The user held the club shaft down in every one of
+//! their 30 range photos, as anyone photographs their own club, so the shaft never ran up from the
+//! heel. It is kept runnable, with its tests, as the rejected method (the plan's rule 7).
+//!
 //! # Why the club, and the hand only as a cross-check
 //!
 //! A reading's signs are the club's (the M46 plan's C4): `+x` toward the toe and `+y` toward the

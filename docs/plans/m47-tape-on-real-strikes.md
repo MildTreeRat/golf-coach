@@ -34,8 +34,8 @@ test, so the phases run back to back in one sitting where they can, each still c
 | **P0** | 🪟 This plan, M46's range session recorded and M46 closed, the ROADMAP | ✅ Done *(2026-11-14)* |
 | **P1** | 🪟 The 30 photos under `data/raw/strike_tape/2026-11-14/`, their inventory, and the truth drafted by eye | ✅ Done *(2026-11-14)* |
 | **P2** | 🪟 The ring finder: the label's red circle and cross, found at any turn | ✅ Done *(2026-11-14)* |
-| **P3** | 🪟 The label squared from its print, turned by its logo, and oriented by the golfer's hand | ⬜ |
-| **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ⬜ |
+| **P3** | 🪟 The label squared from its print, turned by its logo, and oriented by the golfer's hand | ✅ Done *(2026-11-14)*, with P4 |
+| **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ✅ Done *(2026-11-14)*, with P3 |
 | **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ⬜ |
 | **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ⬜ |
 | **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ⬜ |
@@ -434,3 +434,69 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
 4. **`LabelType::ring_radius_mm`** is the table's now (P3 finding 4's diameters halved), and the renderer reads
    it from there. Nothing in `read_tape` calls `find_ring` yet: that is P3.
 5. **Clippy**: `ring.rs` adds no warning. The crate's seven others are M46's (its P29 finding 4).
+
+### P3 and P4 (2026-11-14, one change)
+
+1. **Done as one change.** P3 alone left M46's mark finder reading the new crops, and its synthetic tests
+   cannot pass between the two: the opaque grey mark of M46's renderer hid the cross P3 finds the label by,
+   and drawn as real ink is (a tint the print shows through), the dark-spot finder took the print under it
+   for holes. So `TAPE_READER_VERSION` moved once, 1 to 2, for both.
+2. **The label on all 30 range photos** (`print.rs`, `find_by_print`): the ring's ellipse squared to the
+   printed circle with the cross at the origin, then the quarter turn whose disc about the logo's target
+   ([`LabelType::target_mm`]) is red. Every photo found, the right quarter scoring 0.035 to 0.15 and every
+   other quarter 0.000 (one 0.001). The crops line up photo to photo on all three clubs, looked at for all
+   30.
+   - **The map is affine, on purpose.** Built projectively from the polar of the cross, PW photo 9 came out
+     sheared by several degrees: the cross's offset from the ellipse's middle, which carries the
+     perspective, is under a pixel, and turf on an arm moves the measured cross by more. The affine map is
+     exact at the ring and off by about `x² tan θ / d` at `x` from the cross: PW photo 9, taken about 10 cm
+     away, still shows its grid a few degrees off at the label's ends, about 0.7 mm at 10 mm. A refinement
+     from the label's outline is the next step if P5 flags an edge reading.
+   - **The logo's target is data**, measured on these crops: the iron label's 0.1 mm right of the cross and
+     5.0 mm under the top edge (20 photos), the driver's 0.2 mm left and 3.1 mm under (10), the same to
+     0.1 mm on each. The hybrid's takes M46's renderer's 4.7 mm, unmeasured on a club.
+3. **Orientation is the hand's** (`Orientation::of_hand`), `read_tape` takes `hand: Handedness`, and `golf-lab
+   read-tape` takes `--hand right|left`, required. Every label on the range was stuck logo toward the top line,
+   and with the right hand every reading's sign matched the photo (the driver's first strike toe, the PW's
+   first toe).
+4. **What a strike is, on a real label** (`mark.rs`): blue ink, with the ball's dimples left white in it on
+   the driver; on an iron off grass, a streak of ink with soil over it, drawn from the contact toward the
+   leading edge. So the strike field is the larger of the pixel's blue beyond the white's (`INK_GAIN` 1.5)
+   and its darkening where it is neither blue nor red (turf), **smoothed** over about a dimple
+   (`MARK_SMOOTH_MM` 1.2). On darkness alone, smoothing ran the navy logo's letters into a band the opening
+   kept. The opening's disc is 3 mm (`MARK_OPEN_RADIUS_MM`; at 2 mm the driver's first photo went to a pick
+   on the logo band), a spot's middle is its shape's, `MARK_MAX_ELONGATION` is 2.0, and a spot is clipped when
+   over 35% of it lies within 4 mm of the rim (`CLIP_MAX_SHARE`), since an iron's streak touches the edge
+   while its middle is well inside.
+5. **The diff reads the new ink** (`diff.rs`, `Change::new_marks`): what is inked by a mark's step more than
+   at the aligned place before, opened and taken in components. Where the alignment cannot decide (every iron
+   photo after its first, ink over the print), the crops are taken as cut, since both are cut from the
+   cross. A label is new only when it had marks and none is left; M46's veto on a strike where an old mark
+   stood is gone. `no_new_mark` now moves the desk tool's reference, because the app asks of every one (D2)
+   and either answer accounts for the label as photographed. **For P6: the app must move it too**, on
+   `declare_off_tape` and on a pick of a `no_new_mark`, so the pending strike keeps its raw crop beside its
+   JPEG.
+6. **The 30, read in sequence by club with the right hand** (`golf-lab read-tape --sequence --hand right`):
+
+   | Club | Read | `no_new_mark` (asked) | `mark_clipped` | Pick |
+   |---|---|---|---|---|
+   | PW | 3 (photos 1, 4, 6) | 6 (2, 3, 5, 7, 8, 9) | 1 (10) | 0 |
+   | 6 iron | 4 (3, 6, 7, 10) | 5 (1, 2, 4, 5, 9) | 1 (8) | 0 |
+   | Driver | 5 (2, 3, 4, 7, and 1 as a fresh label) | 4 (6, 8, 9, 10) | 0 | 1 (5) |
+
+   Every one of the 12 reads lies on the ink that is new in its photo, looked at crop by crop, and none lies
+   on old ink. The two wrong readings the first cut made, 6 iron photo 2 read as a fresh label's strike from
+   an old mark its first photo had not counted, are what items 5's two rules fixed. Many of the `no_new_mark`
+   photos look like strikes landing on old ink (PW photos 7 to 9 grow the same centre patch), which the
+   golfer answers by tapping; PW photos 2 and 3 and 6 iron photo 2 look like true misses. **For P6:
+   `mark_clipped` should wait for a tap too**, as the user's point 5 asks of every strike; today it is stored
+   not read.
+7. **Synthetic tests, moved to M47's model**: the renderer draws a strike as blue ink with white dimples,
+   laid over the label as a tint; every scene is logo-up (D1: `tilted_poses`' logo-down poses are skipped,
+   the drills and runs are logo-up); readings are held to 1 mm (`tape_mark`), 2 mm (`tape_diff`, whose 30°
+   poses put the affine map's error at the label's ends near 1.5 mm), and areas to 20%. The gate
+   (`tape_synthetic`) allows `no_new_mark` wherever a mark was struck, since it is asked, holds
+   `READ_AT_LEAST` 0.7 of a label type's strikes read, and still fails on one wrong reading: 0 wrong on all
+   three types. M46's tests of `find_label` and `orient` stand, and their `read_tape` halves now say the
+   reader no longer refuses for the shaft.
+8. **Clippy**: none new in the files M47 touched; the crate's others are M46's (its P29 finding 4).
