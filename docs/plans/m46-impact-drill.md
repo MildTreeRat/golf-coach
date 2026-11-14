@@ -69,7 +69,7 @@ machine, pull on the new" as its precondition.
 | **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ✅ Done *(2026-11-13)* |
 | **P26** | 🍎 The golf-ball navigation, as a widget on its own | ✅ Done *(2026-11-13)* |
 | **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ✅ Done *(2026-11-13)* |
-| **P28** | 🍎 The whole drill on the Simulator, over synthetic photos: desk-complete | ⬜ |
+| **P28** | 🍎 The whole drill on the Simulator, over synthetic photos: desk-complete | ✅ Done *(2026-11-13)* |
 | **P29** | 🧍 The first real test: a drill session on the iPhone, exported, imported and checked at the lab | ⬜ |
 | **P30** | 🪟 Docs | ⬜ |
 | **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
@@ -3726,3 +3726,87 @@ named as skipped where they are not), then write the three records, and commit `
     - The doc-truth test passes (91).
     - No Rust changed, so neither the codegen nor a cargo gate was run, and nothing under `crates/`,
       `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker.
+
+### P28 (2026-11-13)
+
+1. **The whole drill on the Simulator, over P13's photos.** On the Mac, after P27's commit, with no Rust touched.
+   - **What runs it**: `app/integration_test/drill_flow_test.dart` drives one club, the 7i, through the widgets,
+     Swift's decode and real Rust. `app/tool/drill_flow.sh` renders the photos, runs the test through
+     `sim_test.sh`, and holds the export at the lab.
+   - **The photos** are the iron label's `square right logo-up` drill, ten of them, taken twice. The first ten are
+     the baseline, and the second ten are a ladder block (the section's padding). The second pass reads as the
+     first, because its first photo shows a label whose old mark has gone, and the reader takes that as fresh.
+   - **Each photo's outcome is held to the scene's** (P13 finding 2): read, read, read 2, `no_new_mark`, `NeedsPick`,
+     read, `mark_clipped`, read, read, read. The `no_new_mark` is declared with "Missed the tape", and the
+     `NeedsPick` is picked where the scene drew the overlap. So the run reaches:
+     - two picks and two declarations;
+     - a judged baseline and a judged block;
+     - the progress view, its heat map and its category;
+     - Settings' Export.
+   - **Navigation goes only through the ball.** The test reaches Drills by hand once, for the captures in item 5,
+     and Settings through `goTo`.
+2. **Swift's PNG decode reaches Rust as drawn**, which settles P22 finding 5's open question for an untagged PNG.
+   - All 18 stored places sit within 0.049 mm of the scene's on both axes, and the test holds them to 0.25 mm.
+     P13 measured 0.066 mm at worst on the iron through the reader alone.
+   - **Still unexercised**: a HEIC, and a photo turned by its Orientation tag.
+3. **What Rust said**, in its own words (the report, `target/m46/drill-flow.txt`):
+   - **The baseline**: "Your baseline had a strike off the tape, so how close half your strikes landed is not
+     known. No circle held 5 of your 10 strikes, so you start at the widest. Your target: 7 of 10 inside
+     14 mm." It suggested differential practice, which the test answered Not now.
+   - **The block**: "4 of 10 inside 14 mm. The level stays." The test holds the level line unchanged, which is
+     D8's middle band.
+   - **What is stored**: 22 strikes, 18 placed and 22 crops. Two of the strikes are `mark_clipped`, stored and
+     not counted. The first 11 strikes are in the baseline stage and the next 11 in the ladder.
+   - **Speed**: each photo took about 150 ms on the Simulator, from the shutter to the card. The test ran in
+     11 s after a 10 s Xcode build.
+4. **The lab keeps the drill whole, twice.**
+   - **The first import**, into empty scratch directories, copied 26 files and ignored 2: `last/7i.rgb` and
+     `.app/events.jsonl`.
+   - **The check**: every strike id and every crop in the zip is in the lab's tree, and its `state.json` is there.
+   - **The second import** copied 0 files, and a sha256 of every file in the lab's tree is unchanged.
+   - **The zip**: 1.6 MB and 28 entries. `last/7i.rgb` crosses, as P21 finding 5 says.
+5. **Calls this phase made, each with the least to go wrong.**
+   - **The photos are rendered, not committed.**
+     - `drill_flow.sh` runs P13's renderer: `TAPE_SCENE_DIR=target/m46/tape-scene cargo test --release -p impact
+       --test tape_synthetic the_iron_label`, about a second once built.
+     - The test holds photo 0 to P23's fixture byte for byte, so a renderer that has moved fails there, not
+       in the reader.
+     - Committing the other nine photos would add 12.6 MB of PNG.
+   - **The import is a script's**, as M38's `whole_flow.sh` is, because an app on the Simulator cannot start a
+     process on the Mac.
+     - So the Verify line's `sim_test.sh integration_test/drill_flow_test.dart` is run by `app/tool/drill_flow.sh`.
+     - Run alone, the test fails naming the script when the photos have not been rendered.
+   - **`DrillPhone` lives in the test, and `test_host.dart` is untouched**, against the Touch line.
+     - `WholeFlowPhone` and `ExportPhone` live in their own tests, and `test_host.dart` holds where a test finds
+       its inputs, not a phone.
+     - `DrillPhone` extends `record_test.dart`'s `TestPhone`, so the decode is the real channel's. Only the
+       camera and the share sheet are stood in for.
+   - **Setup goes through the facade**, since M38's whole flow already covers setup through the widgets.
+   - **Each block's sheet is answered Not now**, which keeps the club on the ladder for a judged ladder block.
+   - **Four captures, not kept**: `nav-open`, `nav-roll`, `drill-pick` and `progress-heat`. They are read off
+     the root layer in a debug build, into gitignored `target/m46/`.
+6. **By eye** (P26 finding 6):
+   - **The arc**: the five flags read cleanly in the Simulator's font at 402 pt, with Record's filled and bold.
+   - **The roll**: halfway, the ball sits between its rest and the Drills cup.
+   - **The pick**: the crop shows the overlapping pair on the printed left, which is the toe for a right-handed
+     club.
+   - **The heat map**: Toe is on the left and Heel on the right, and its 2 mm cells show as squares (P25
+     finding 6).
+7. **For P29**:
+   - **An off-tape strike in a baseline withholds its R50** (item 3's first sentence). Whether a golfer reads that
+     as a fault is worth a look.
+   - **The shutter's camera icon** looked faint against its pale green fill in the dark theme. The capture was
+     taken with the shutter enabled.
+   - **The header's level line wraps** at 402 pt ("Baseline · No level yet: the baseline sets it").
+   - **`app/tool/drill_flow.sh`** re-runs the whole drill on the desk, if P29 changes anything in the app.
+8. **For P30**: ARCHITECTURE §5 could name `app/tool/drill_flow.sh` beside M38's `whole_flow.sh` as the
+   drill's desk-complete check, and P13's `tape_synthetic.rs` beneath it.
+9. **For P31**: the drill's Simulator check is `app/tool/drill_flow.sh 2>&1 | tail -40`, and it needs the Mac.
+10. **Verify**:
+    - `app/tool/drill_flow.sh` passes: the Simulator test, both imports and the checks between them.
+    - `flutter analyze` is clean, and `dart format` changes nothing over 68 files.
+    - `flutter test` passes 221.
+    - `cargo test --workspace --no-fail-fast` passes: 149 test binaries, 2469 passed, 27 ignored, none failed.
+    - The doc-truth test passes (91).
+    - No Rust changed, so the codegen was not run, and nothing under `crates/`, `src/`, `tests/`, `scripts/` or
+      `spec/` is newer than the marker.
