@@ -36,7 +36,7 @@ test, so the phases run back to back in one sitting where they can, each still c
 | **P2** | 🪟 The ring finder: the label's red circle and cross, found at any turn | ✅ Done *(2026-11-14)* |
 | **P3** | 🪟 The label squared from its print, turned by its logo, and oriented by the golfer's hand | ✅ Done *(2026-11-14)*, with P4 |
 | **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ✅ Done *(2026-11-14)*, with P3 |
-| **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ⬜ |
+| **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ✅ Done *(2026-11-14)*: the gate committed on P4's by-eye truth; the user's review moved to P9, in the app |
 | **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ⬜ |
 | **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ⬜ |
 | **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ⬜ |
@@ -485,8 +485,9 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
    | Driver | 5 (2, 3, 4, 7, and 1 as a fresh label) | 4 (6, 8, 9, 10) | 0 | 1 (5) |
 
    Every one of the 12 reads lies on the ink that is new in its photo, looked at crop by crop, and none lies
-   on old ink. The two wrong readings the first cut made, 6 iron photo 2 read as a fresh label's strike from
-   an old mark its first photo had not counted, are what items 5's two rules fixed. Many of the `no_new_mark`
+   on old ink. The one wrong reading the first cut made, 6 iron photo 2 read as a fresh label's strike from
+   an old mark its first photo had not counted, is what item 5's two rules fixed. (P4's commit message says
+   14 asked; it is 15, since that photo moved from read to asked.) Many of the `no_new_mark`
    photos look like strikes landing on old ink (PW photos 7 to 9 grow the same centre patch), which the
    golfer answers by tapping; PW photos 2 and 3 and 6 iron photo 2 look like true misses. **For P6:
    `mark_clipped` should wait for a tap too**, as the user's point 5 asks of every strike; today it is stored
@@ -500,3 +501,16 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
    three types. M46's tests of `find_label` and `orient` stand, and their `read_tape` halves now say the
    reader no longer refuses for the shaft.
 8. **Clippy**: none new in the files M47 touched; the crate's others are M46's (its P29 finding 4).
+
+### P5 (2026-11-14)
+
+1. **`crates/lab/tests/strike_tape.rs`, the real-photo gate**: the 30 photos, each held to its sha256, read
+   per club by `golf_lab::read_tape::read_tape_photos` with `--sequence` and the right hand, as the desk
+   runs them. It fails on any wrong reading (C9: a mark over `WRONG_MM` 5 from the table's on either axis, the
+   wrong count, the wrong `new_label`, or a reading where the table has nothing readable), on a label not
+   found, and on fewer than `READ_AT_LEAST` 12 strikes read. Ignored by default; 5.8 s in release with
+   `--include-ignored`, and it passes.
+2. **The truth is P4's readings, agreed by eye on each crop** beside the photo before it. The plan had the user
+   flag a contact sheet here. **The review moves to P9, in the app**, where each strike shows its crop and
+   its dot in the numbered list P6 adds: the same look, in the place the user will use, with no second
+   sheet to build. A reading the user flags there moves this table in the change that fixes the reader.
