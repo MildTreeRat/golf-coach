@@ -4,6 +4,9 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 
 import '../rust/third_party/app/api/about.dart' as rust_about;
 import '../rust/third_party/app/api/about.dart' show AboutView;
+import '../rust/third_party/app/api/drill.dart' as rust_drill;
+import '../rust/third_party/app/api/drill.dart'
+    show DrillClubView, DrillView, TapeIn, TapeOutcome;
 import '../rust/third_party/app/api/export.dart' as rust_export;
 import '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
@@ -59,6 +62,19 @@ export '../rust/third_party/app/api/history.dart'
         ShotRow,
         UnscoredRow;
 export '../rust/third_party/app/api/about.dart' show AboutView;
+export '../rust/third_party/app/api/drill.dart'
+    show
+        DrillCall,
+        DrillClubView,
+        DrillStage,
+        DrillView,
+        LabelCircle,
+        LabelPoint,
+        LabelShape,
+        TapeIn,
+        TapeOutcome,
+        TapeStatus,
+        TapeStrikeCard;
 export '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
 export '../rust/third_party/app/api/profile.dart'
@@ -80,7 +96,8 @@ export '../rust/third_party/app/api/profile.dart'
 /// added. So [RustCore] is a line per call and cannot hold a rule of its own, and a fake that answers
 /// what the facade documents is a fair stand-in. Later phases add the rest of C2's rows here as their
 /// screens need them: P21 the two a read needs, P25 the last two of a shot's actions, P26 the graded
-/// profile, and P27 the export's two and `about`.
+/// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
+/// loop needs, and P24 and P25 add the rest of that plan's C15 as their screens need them.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -226,6 +243,48 @@ abstract class GolfCore {
   /// Which build of the core this is: the three version keys, the device and the crate's version.
   /// Never refuses. [M38 P27]
   Future<AboutView> about();
+
+  /// Every club in the golfer's bag, in bag order, with where each stands in the impact drill. A club
+  /// no label fits is listed with `can_start` false and a line saying so. A [Refusal] is only a drill
+  /// record that cannot be read, which is never shown as no drill. [M46 P23]
+  Future<List<DrillClubView>> drillClubs({
+    required String root,
+    required String playerId,
+  });
+
+  /// The club's drill opened where it stands, or at the start of its baseline. **Writes nothing**: the
+  /// club's first stored strike starts it. A [Refusal] is a club no label fits, a golfer not on this
+  /// phone, or a record that cannot be read. [M46 P23]
+  Future<DrillView> startDrill({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  });
+
+  /// One photo of the label, as Swift decoded it, read, stored and judged (the M46 plan's C5 and C10).
+  /// **Rust deletes the raw file whatever it answers**, a refusal included. A photo read as nothing is
+  /// `NotRead`, an answer, and a [Refusal] says what to change: a call where none is wanted or none
+  /// where one is, a club no label fits, or a store that cannot be written. [M46 P23]
+  Future<TapeOutcome> recordTapePhoto({required TapeIn photo});
+
+  /// The golfer's tap on a waiting strike's crop, [x] and [y] from 0 to 1 across the image as drawn
+  /// (C6). The strike is stored as picked, and counted. [M46 P23]
+  Future<TapeOutcome> pickMark({
+    required String root,
+    required String pendingId,
+    required double x,
+    required double y,
+    required String now,
+  });
+
+  /// "Missed the tape" for a strike waiting with no new mark (C6): stored with no position, counted,
+  /// and outside every circle. Refused for a strike whose new mark was seen. [M46 P23]
+  Future<TapeOutcome> declareOffTape({
+    required String root,
+    required String pendingId,
+    required String now,
+  });
 }
 
 /// A facade refusal: Rust's `Err(String)`, in Rust's words.
@@ -459,6 +518,57 @@ class RustCore implements GolfCore {
 
   @override
   Future<AboutView> about() => rust_about.about();
+
+  @override
+  Future<List<DrillClubView>> drillClubs({
+    required String root,
+    required String playerId,
+  }) => _refusing(() => rust_drill.drillClubs(root: root, playerId: playerId));
+
+  @override
+  Future<DrillView> startDrill({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) => _refusing(
+    () => rust_drill.startDrill(
+      root: root,
+      playerId: playerId,
+      club: club,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<TapeOutcome> recordTapePhoto({required TapeIn photo}) =>
+      _refusing(() => rust_drill.recordTapePhoto(photo: photo));
+
+  @override
+  Future<TapeOutcome> pickMark({
+    required String root,
+    required String pendingId,
+    required double x,
+    required double y,
+    required String now,
+  }) => _refusing(
+    () => rust_drill.pickMark(
+      root: root,
+      pendingId: pendingId,
+      x: x,
+      y: y,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<TapeOutcome> declareOffTape({
+    required String root,
+    required String pendingId,
+    required String now,
+  }) => _refusing(
+    () => rust_drill.declareOffTape(root: root, pendingId: pendingId, now: now),
+  );
 }
 
 Future<T> _refusing<T>(Future<T> Function() call) async {

@@ -64,7 +64,7 @@ machine, pull on the new" as its precondition.
 | **P20** | 🪟 Facade: the progress views (dots, level, pattern, heat map, roll-up) | ✅ Done *(2026-11-13)* |
 | **P21** | 🪟 Export carries `drills/`, and `golf-lab import-export` keeps it | ✅ Done *(2026-11-13)* |
 | **P22** | 🍎 Swift: the photo decoded for Rust, and the tape camera's overlay | ✅ Done *(2026-11-13)* |
-| **P23** | 🍎 The Drills page: picker, strike loop, reading card, pick and missed tape | ⬜ |
+| **P23** | 🍎 The Drills page: picker, strike loop, reading card, pick and missed tape | ✅ Done *(2026-11-13)* |
 | **P24** | 🍎 The Drills page: baseline, block end, suggestions, differential calls | ⬜ |
 | **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ⬜ |
 | **P26** | 🍎 The golf-ball navigation, as a widget on its own | ⬜ |
@@ -3278,3 +3278,90 @@ named as skipped where they are not), then write the three records, and commit `
    - The doc-truth test passes (91).
    - No Rust under `crates/` moved, and nothing under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is
      newer than the marker.
+
+### P23 (2026-11-13)
+
+1. **One strike, end to end, on the phone's UI.** On the Mac, after P22's commit, with no Rust touched.
+   - **`DrillFlow`** (`app/lib/src/state/drill_flow.dart`) holds the page's step (`topics`, `methods`,
+     `clubs`, `drill`), the clubs, the open club's `DrillView`, the last `TapeOutcome` and a problem. Its
+     loop is `RecordFlow`'s: `takePhoto(overlay: tape)`, `decodePhoto(photo.path, root: model.root)`,
+     `recordTapePhoto`, then `photo.discard()` in a `finally`. **A decoded photo is always passed on**,
+     since nothing between the decode and the call can stop it, so nothing in Dart deletes a raw file
+     (P22 finding 5).
+   - **Every answer refreshes the club's view through `start_drill`**, which writes nothing (P19
+     finding 2). So the header's stage, level and block lines are Rust's after the strike.
+   - **A refusal clears the card**, as Record's does. A pick or a declaration refused leaves the waiting
+     strike to the club's next photo, which stores it.
+   - **`GolfCore` gained five calls**: `drillClubs`, `startDrill`, `recordTapePhoto`, `pickMark` and
+     `declareOffTape`. `core_api.dart` exports every drill type the page draws.
+2. **Calls this phase made, each with the least to go wrong.**
+   - **The putter is listed, greyed out, under Rust's line** ("No STRIKEPRO label fits this club"), and a
+     tap on it calls nothing. That is what P19 shaped `can_start` for. **P3 finding 8's question is still
+     the user's**: leaving it out is a one-line filter on `can_start` in `_Clubs`, with no Rust change.
+   - **The picker's steps stay inside the tab** rather than being pushed over the app, so that P27's
+     ball can sit under the drill as it does under every page. Each step has a back arrow (`drill-back`).
+     "Impact" and "Tape: STRIKEPRO" are labels, `DrillsScreen.impact` and `.strikeTape`, as Record's
+     `deviceName` is.
+   - **The page reads Rust only when its tab is entered**, as History does (`active`). On the topics or
+     the method it reads nothing and leaves `busy` alone. Entering it after another golfer was chosen
+     closes the open club and lists the new golfer's clubs.
+   - **No `camera_opened` is logged for a drill**, because the bay report counts them
+     (`crates/app/src/bay/events.rs`) and a drill's camera would be counted as the bay's. Refusals and a
+     failed decode are logged as `error`s, prefixed `drill`, `drill camera` or `drill decode`.
+   - **A `decodePhoto` refusal shows Swift's sentence**, behind "The photo could not be opened, so nothing
+     was stored:", since no strike was stored and the shutter would otherwise look as if it did nothing.
+   - **`NeedsPick` offers no retake and no "Missed the tape"** (P18 finding 8), and the shutter stays,
+     since the next strike's photo is how a pick is skipped. **`NoNewMark`** offers "Missed the tape",
+     and "Retake" when `retake_helps`. Its crop takes a tap too, for a strike on an old mark.
+     **`NotRead`** shows Rust's sentence with no button, and the shutter is the retake. A `NotRead` with
+     no crop draws no label, since there is nothing to place on it.
+   - **The painter's colours are fixed** (`LabelPainter`), since they are drawn on white paper whichever
+     theme the app is in.
+3. **Edits beyond the Touch line**, each forced by it:
+   - `app/test/fakes.dart`: `FakeCore` implements the five calls. `drillClubLists` and `drillViews` are
+     maps, and `tapeAnswers` is one queue shared by `recordTapePhoto`, `pickMark` and `declareOffTape`.
+   - `app/test/app_test.dart`: five tabs, Drills second, Settings at index 4.
+   - **`app/test/fixtures/strikepro_iron-square-right-logo-up-photo-0.png`** (new, 1.4 MB as written,
+     about 0.3 MB in git's pack). It is P13's renderer's photo, byte for byte: `TAPE_SCENE_DIR=<dir> cargo
+     test --release -p impact --test tape_synthetic the_iron_label`, file `strikepro_iron square right
+     logo-up photo 0.png`, sha256 `2aba0aac…0e34f18f`. A fresh iron label with one mark, on a
+     right-handed club seen square and logo up. It is synthetic, so rule 10 does not cover it.
+4. **The `RustCore` test** (P3 finding 10's "For P23") stores the fixture as the 7i's first strike,
+   through the whole page. `dart:ui` decodes the PNG to raw RGBA, standing in for Swift, and the test
+   writes it under `<root>/.app/tmp/`.
+   - **What it read**: "24.0 mm toe, 3.0 mm high", the drawn place (-24, 3) mm printed, on a right-handed
+     club logo up. So an untagged PNG reaches Rust as drawn through `dart:ui`. Swift's own decode of a
+     PNG is still unmeasured (P22 finding 5).
+   - **It also pins** one dot in `drill_progress`, the crop on disk, the raw file and the photo's copy
+     deleted, and the header's "Baseline: 1 of 10". The read took under a second on the host bridge.
+   - **By eye**, in a capture that was not kept, the outline, the cross and the dot land on the crop's
+     label, its cross and its mark.
+5. **For P24**:
+   - **`DrillFlow.call` answers `null`.** C19's draw goes there, from `model.random` as `Challenge`
+     draws. Until then a club in differential practice has its photo refused with Rust's sentence. Keep
+     the call over `NotRead`, `NoNewMark` and `NeedsPick` (P18 finding 8). `TapeIn.call` is already
+     passed from it.
+   - **The card shows `block_result` and `suggestion` as lines** (`block-result`, `tape-suggestion`).
+     P24's sheet replaces them.
+   - **`answerSuggestion` and `setStage` are not in `GolfCore` yet.** After either, set the flow's view
+     from the `DrillView` it answers, as `_refresh` does.
+   - The header's lines are keyed `drill-level` and `drill-block`, and `drill-header` holds them.
+6. **For P25**: `LabelView` and `LabelPainter` (`app/lib/src/widgets/label_painter.dart`) draw the label,
+   its outline and cross, one circle and solid dots, over a crop or as paper. P25 adds hollow dots for
+   differential practice, the pattern's centre and spread, and `heat_painter.dart`. `drillProgress` and
+   `categoryProgress` are not in `GolfCore` yet.
+7. **For P27**:
+   - **The Shell has five tabs**, with Drills second (`ShellTab.drills`, `Icons.sports_golf_outlined`).
+     `app_test.dart` pins the labels, and `drills_test.dart` reaches the page by that icon.
+   - **`DrillsScreen` takes `active`**, as History does, and needs it from whatever replaces the bar.
+8. **For P28**: the fixture above, plus its siblings from the same command, are the synthetic sequence.
+   A host test decodes one with `dart:ui` as item 4 does. On the Simulator, `decodePhoto` can take the
+   PNG through Swift itself (P22 finding 5).
+9. **For P29**: the page has met no real camera. The questions to take to the iPhone are whether
+   "Photograph the label after each strike, with the hosel in view" is enough beside P22's overlay, and
+   whether a NeedsPick crop is large enough to tap a mark on, at the screen's width.
+10. **Verify**:
+    - `flutter analyze` is clean, and `dart format` changes nothing over 61 files.
+    - `flutter test` passes 185, 11 of them new in `test/drills_test.dart`.
+    - The doc-truth test passes (91).
+    - No Rust changed, so neither the codegen nor a cargo gate was run.

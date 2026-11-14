@@ -31,7 +31,7 @@ ThemeData themeOf(WidgetTester tester) =>
 
 void main() {
   testWidgets(
-    'the tabs are Record, History, Profile and Settings, and Record opens first',
+    'the tabs are Record, Drills, History, Profile and Settings, and Record opens first',
     (tester) async {
       await pumpReady(tester);
 
@@ -43,6 +43,7 @@ void main() {
       );
       expect(tester.widgetList<Text>(labels).map((text) => text.data), [
         'Record',
+        'Drills',
         'History',
         'Profile',
         'Settings',
@@ -58,11 +59,11 @@ void main() {
 
     expect(
       tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      3,
+      4,
     );
     final stack = tester.widget<IndexedStack>(find.byType(IndexedStack));
     expect(stack.index, ShellTab.settings.index);
-    expect(stack.children, hasLength(4));
+    expect(stack.children, hasLength(5));
   });
 
   testWidgets('the app is dark by default, as AppState is', (tester) async {

@@ -1,0 +1,357 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+
+import '../core/core_api.dart';
+import '../phone/phone.dart';
+import 'app_model.dart';
+
+/// Where the Drills page is: choosing what to practise, or inside one club's drill. [M46 P23]
+enum DrillStep {
+  /// What to drill. Impact alone for now, and M44's low point joins it later (D14).
+  topics,
+
+  /// How impact is measured. STRIKEPRO tape alone, the one method M46 builds (D1).
+  methods,
+
+  /// Which club, as `drill_clubs` lists the bag.
+  clubs,
+
+  /// One club's drill, between photos.
+  drill,
+}
+
+/// The Drills page's work: the picker, then one club's strike loop. A photo of the label goes in,
+/// Swift decodes it, Rust reads, stores and judges it, and the card shows Rust's words. [M46 P23]
+///
+/// **The loop is Record's** (`RecordFlow`), with a photo at a time, [busy] held while anything runs, and
+/// the photo's copy discarded once Rust has answered. Its differences are the drill's:
+///
+/// - **The camera is the tape's** (`CameraOverlay.tape`), and the photo goes through
+///   `Phone.decodePhoto` and then `record_tape_photo` rather than through Vision. The raw file Swift
+///   writes is Rust's from then on, since that call deletes it whatever it answers. So a decoded photo is
+///   always passed on, and nothing here deletes it (P22 finding 5).
+/// - **A strike can wait** (C15): `NeedsPick` and `NoNewMark` hold a `pending_id`, which [pick] and
+///   [declareOffTape] answer. Neither is a retake. The reference crop has already moved on, so a second
+///   photo of the same strike would read `no_new_mark` (P18 finding 8). Skipping the pick is taking the
+///   next strike's photo, which stores the waiting one as not picked, so nothing is lost by leaving.
+/// - **Every answer refreshes the club's [view]** through `start_drill`, which writes nothing. So the
+///   stage, the level and the block line on the page are what Rust holds after the strike, never a copy
+///   moved here.
+/// - **Nothing is logged but problems.** The bay report counts `camera_opened` (M38 P30c), and a drill's
+///   camera would be counted as the bay's. A problem is logged as an `error` naming the drill, since
+///   the sentence on screen goes at the next tap and P29 is the first time anyone sees one for real.
+///
+/// **The call is not drawn yet** (C19): a club in differential practice is P24's, and until then its
+/// photo is refused with Rust's sentence. [call] is where P24's draw goes.
+class DrillFlow extends ChangeNotifier {
+  DrillFlow({required this.model});
+
+  final AppModel model;
+
+  DrillStep _step = DrillStep.topics;
+  bool _busy = false;
+  bool _disposed = false;
+  String? _playerId;
+  List<DrillClubView>? _clubs;
+  DrillView? _view;
+  TapeOutcome? _last;
+  String? _problem;
+
+  DrillStep get step => _step;
+
+  /// A facade call or the camera is running.
+  bool get busy => _busy;
+
+  /// The bag's clubs as `drill_clubs` listed them, or none until it has answered.
+  List<DrillClubView>? get clubs => _clubs;
+
+  /// The open club's drill, as Rust last answered it, on [DrillStep.drill].
+  DrillView? get view => _view;
+
+  /// The last answer to a photo, a tap or a declaration: the card. Cleared by a refusal, so that a card
+  /// from before it cannot be taken for what was just refused, and by leaving the club.
+  TapeOutcome? get last => _last;
+
+  /// The sentence the last tap ended on with no answer to show: Rust's refusal, or Swift's.
+  String? get problem => _problem;
+
+  /// The call the next photo is hit at, when the club is in differential practice. None until P24
+  /// draws one (C19).
+  DrillCall? get call => null;
+
+  /// The strike waiting for a tap or a declaration, from the card, or none.
+  String? get pendingId => switch (_last?.status) {
+    TapeStatus.needsPick || TapeStatus.noNewMark => _last?.pendingId,
+    _ => null,
+  };
+
+  @override
+  void dispose() {
+    _disposed = true;
+    super.dispose();
+  }
+
+  /// Every change, unless the page has gone: a bridged call can answer after its tab was disposed.
+  @override
+  void notifyListeners() {
+    if (!_disposed) {
+      super.notifyListeners();
+    }
+  }
+
+  /// The tab was entered. Another golfer chosen since the page was last shown closes the club, whose
+  /// drill was the last golfer's. Otherwise the clubs are read again, or the open club's drill, since
+  /// the bag can change in Settings and nothing tells this page. On the topics or the method there is
+  /// nothing to read, and [busy] is left alone, so the first tap is not lost to a read of nothing.
+  Future<void> enter() async {
+    final golferChanged =
+        _playerId != null && _playerId != model.state.playerId;
+    if (!golferChanged &&
+        (_step == DrillStep.topics || _step == DrillStep.methods)) {
+      return;
+    }
+    await _run(() async {
+      if (golferChanged) {
+        _close();
+      }
+      switch (_step) {
+        case DrillStep.clubs:
+          await _readClubs();
+        case DrillStep.drill:
+          await _refresh();
+        case DrillStep.topics || DrillStep.methods:
+          break;
+      }
+    });
+  }
+
+  /// Impact, the one topic.
+  void chooseTopic() {
+    if (_busy) {
+      return;
+    }
+    _step = DrillStep.methods;
+    _problem = null;
+    notifyListeners();
+  }
+
+  /// STRIKEPRO tape, the one method, and the clubs read for it.
+  Future<void> chooseMethod() => _run(() async {
+    _step = DrillStep.clubs;
+    await _readClubs();
+  });
+
+  /// One step up: out of a club to the clubs, read again since its level may have moved, and from there
+  /// back through the method to the topics.
+  Future<void> back() => _run(() async {
+    switch (_step) {
+      case DrillStep.drill:
+        _close();
+        await _readClubs();
+      case DrillStep.clubs:
+        _step = DrillStep.methods;
+      case DrillStep.methods:
+        _step = DrillStep.topics;
+      case DrillStep.topics:
+        break;
+    }
+  });
+
+  /// Open [club]'s drill, or resume it. A club no label fits is not opened, since the picker shows it
+  /// only to say why.
+  Future<void> open(DrillClubView club) => _run(() async {
+    if (!club.canStart) {
+      return;
+    }
+    final playerId = model.state.playerId;
+    if (playerId == null) {
+      return;
+    }
+    try {
+      _view = await model.core.startDrill(
+        root: model.root,
+        playerId: playerId,
+        club: club.club,
+        now: model.now(),
+      );
+    } on Refusal catch (refusal) {
+      _refused('drill', refusal.message);
+      return;
+    }
+    _playerId = playerId;
+    _last = null;
+    _step = DrillStep.drill;
+  });
+
+  /// The shutter: one photo of the label, decoded, read and stored. A cancel is nothing.
+  Future<void> takePhoto() => _run(() async {
+    final view = _view;
+    final playerId = _playerId;
+    if (view == null || playerId == null) {
+      return;
+    }
+    final Photo? photo;
+    try {
+      photo = await model.phone.takePhoto(overlay: CameraOverlay.tape);
+    } on PlatformException catch (refused) {
+      _refused('drill camera', _sentenceOf(refused));
+      return;
+    }
+    if (photo == null) {
+      return;
+    }
+    try {
+      final DecodedPhoto decoded;
+      try {
+        decoded = await model.phone.decodePhoto(photo.path, root: model.root);
+      } on PlatformException catch (unreadable) {
+        // No file reached Rust, so nothing is stored and there is no card: the photo is in no count,
+        // which the sentence says rather than leave the shutter looking as if it did nothing.
+        _last = null;
+        _refused(
+          'drill decode',
+          'The photo could not be opened, so nothing was stored: '
+              '${_sentenceOf(unreadable)}',
+        );
+        return;
+      }
+      final taken = TapeIn(
+        root: model.root,
+        playerId: playerId,
+        club: view.club,
+        rawPath: decoded.rawPath,
+        width: decoded.width,
+        height: decoded.height,
+        capturedAt: photo.capturedAt,
+        now: model.now(),
+        call: call,
+      );
+      await _answer(() => model.core.recordTapePhoto(photo: taken));
+    } finally {
+      // Once Rust has answered, whatever it said, and on a photo that never reached it. Not awaited: it
+      // never throws, and the card need not wait on a delete.
+      unawaited(photo.discard());
+    }
+  });
+
+  /// The golfer's tap on the waiting strike's crop, [x] and [y] from 0 to 1 across it as drawn.
+  Future<void> pick(double x, double y) => _run(() async {
+    final pending = pendingId;
+    if (pending == null) {
+      return;
+    }
+    await _answer(
+      () => model.core.pickMark(
+        root: model.root,
+        pendingId: pending,
+        x: x,
+        y: y,
+        now: model.now(),
+      ),
+    );
+  });
+
+  /// "Missed the tape", for a strike that left no new mark.
+  Future<void> declareOffTape() => _run(() async {
+    final pending = pendingId;
+    if (_last?.status != TapeStatus.noNewMark || pending == null) {
+      return;
+    }
+    await _answer(
+      () => model.core.declareOffTape(
+        root: model.root,
+        pendingId: pending,
+        now: model.now(),
+      ),
+    );
+  });
+
+  /// [facade]'s answer as the card, and the club's drill read again after it.
+  Future<void> _answer(Future<TapeOutcome> Function() facade) async {
+    final TapeOutcome outcome;
+    try {
+      outcome = await facade();
+    } on Refusal catch (refusal) {
+      _last = null;
+      _refused('drill', refusal.message);
+      return;
+    }
+    _last = outcome;
+    notifyListeners();
+    await _refresh();
+  }
+
+  Future<void> _readClubs() async {
+    final playerId = model.state.playerId;
+    if (playerId == null) {
+      _clubs = const [];
+      return;
+    }
+    try {
+      _clubs = await model.core.drillClubs(
+        root: model.root,
+        playerId: playerId,
+      );
+    } on Refusal catch (refusal) {
+      _clubs = null;
+      _refused('drill', refusal.message);
+    }
+  }
+
+  /// The open club's drill as Rust now holds it.
+  Future<void> _refresh() async {
+    final view = _view;
+    final playerId = _playerId;
+    if (view == null || playerId == null) {
+      return;
+    }
+    try {
+      _view = await model.core.startDrill(
+        root: model.root,
+        playerId: playerId,
+        club: view.club,
+        now: model.now(),
+      );
+    } on Refusal catch (refusal) {
+      _refused('drill', refusal.message);
+    }
+  }
+
+  /// Out of the open club, back to the clubs. A strike waiting there stays waiting, and that club's next
+  /// photo stores it (P19 finding 3).
+  void _close() {
+    _view = null;
+    _last = null;
+    _playerId = null;
+    _step = DrillStep.clubs;
+  }
+
+  /// Runs [work] with [busy] set, starting from no problem, and leaves [busy] clear whatever it ends on.
+  Future<void> _run(Future<void> Function() work) async {
+    if (_busy) {
+      return;
+    }
+    _busy = true;
+    _problem = null;
+    notifyListeners();
+    try {
+      await work();
+    } finally {
+      _busy = false;
+      notifyListeners();
+    }
+  }
+
+  /// [sentence] as the tap's [problem], and logged as an `error` naming [where] (M38's D16).
+  void _refused(String where, String sentence) {
+    _problem = sentence;
+    model.logProblem(where, sentence);
+  }
+}
+
+/// Swift's sentence, which every refusal on the channel carries as its message, or its code if a
+/// refusal ever came without one.
+String _sentenceOf(PlatformException refused) =>
+    refused.message ?? refused.code;

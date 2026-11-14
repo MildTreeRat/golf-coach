@@ -112,6 +112,23 @@ class FakeCore implements GolfCore {
   /// Rust's: a test that shows a later status sets it here.
   ExportStatus status = const ExportStatus(shots: 0, shotsSince: 0);
 
+  /// Each golfer's drill clubs by player id: a list of [DrillClubView], or a `String` it refuses with.
+  /// A golfer with nothing here fails the test, since even an empty list is Rust's to say. [M46 P23]
+  final Map<String, Object> drillClubLists = {};
+
+  /// Each club's drill as `start_drill` answers it: a [DrillView], or a `String` it refuses with. A
+  /// club with nothing here fails the test. A test that shows the drill move sets the next one here,
+  /// since the fake holds no ladder.
+  final Map<String, Object> drillViews = {};
+
+  /// What each `record_tape_photo`, `pick_mark` and `declare_off_tape` answers, in the order called: a
+  /// [TapeOutcome], or a `String` it refuses with. One queue for the three, since a waiting strike's
+  /// answer follows its photo's. A call with nothing queued fails the test.
+  final List<Object> tapeAnswers = [];
+
+  /// Every photo `record_tape_photo` was given, in order.
+  final List<TapeIn> taped = [];
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -498,6 +515,89 @@ class FakeCore implements GolfCore {
   Future<AboutView> about() async {
     calls.add('about');
     return aboutView;
+  }
+
+  @override
+  Future<List<DrillClubView>> drillClubs({
+    required String root,
+    required String playerId,
+  }) async {
+    calls.add('drillClubs $playerId');
+    final answer = drillClubLists[playerId];
+    if (answer == null) {
+      throw StateError('no drill clubs for $playerId');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return List.of(answer as List<DrillClubView>);
+  }
+
+  @override
+  Future<DrillView> startDrill({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) async {
+    calls.add('startDrill $playerId $club');
+    nows.add(now);
+    final answer = drillViews[club];
+    if (answer == null) {
+      throw StateError('no drill view for $club');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as DrillView;
+  }
+
+  /// Logged as `recordTapePhoto <club> <rawPath> <call>`, the call `null` outside differential
+  /// practice.
+  @override
+  Future<TapeOutcome> recordTapePhoto({required TapeIn photo}) async {
+    calls.add(
+      'recordTapePhoto ${photo.club} ${photo.rawPath} ${photo.call?.name}',
+    );
+    nows.add(photo.now);
+    taped.add(photo);
+    return _tapeAnswer('recordTapePhoto');
+  }
+
+  /// Logged as `pickMark <pendingId> <x> <y>`.
+  @override
+  Future<TapeOutcome> pickMark({
+    required String root,
+    required String pendingId,
+    required double x,
+    required double y,
+    required String now,
+  }) async {
+    calls.add('pickMark $pendingId $x $y');
+    nows.add(now);
+    return _tapeAnswer('pickMark');
+  }
+
+  @override
+  Future<TapeOutcome> declareOffTape({
+    required String root,
+    required String pendingId,
+    required String now,
+  }) async {
+    calls.add('declareOffTape $pendingId');
+    nows.add(now);
+    return _tapeAnswer('declareOffTape');
+  }
+
+  TapeOutcome _tapeAnswer(String call) {
+    if (tapeAnswers.isEmpty) {
+      throw StateError('$call with no answer queued');
+    }
+    final answer = tapeAnswers.removeAt(0);
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as TapeOutcome;
   }
 }
 
