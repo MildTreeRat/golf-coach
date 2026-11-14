@@ -4,10 +4,12 @@
 // One channel and this repo's Swift rather than a plugin (the plan's rule 10 and C4): the app's
 // runtime dependencies are the Flutter SDK and the bridge, and every native thing it does is here, in
 // a file a person can read whole. P18 landed `documentsDir` and `readScreen`, and P20 the four that
-// `PhotoSource` answers: `cameraAvailable`, `takePhoto`, `pickPhotos` and `share`.
+// `PhotoSource` answers: `cameraAvailable`, `takePhoto`, `pickPhotos` and `share`. M46 P22 landed
+// `decodePhoto`, which `PhotoDecode` answers, and `takePhoto`'s `overlay`.
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
-// Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double.
+// Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
+// photo crosses as a path and its size, and its pixels never reach Dart (the M46 plan's C16).
 
 import Flutter
 import Foundation
@@ -27,10 +29,22 @@ enum PhoneChannel {
                 documentsDir(result)
             case "readScreen":
                 readScreen(call.arguments, result)
+            case "decodePhoto":
+                decodePhoto(call.arguments, result)
             case "cameraAvailable":
                 result(PhotoSource.cameraAvailable)
             case "takePhoto":
-                PhotoSource.takePhoto { taken in
+                // Refused before the camera is asked for, so a call Dart got wrong says so on any
+                // host, the Simulator included, whose camera waits on a prompt.
+                guard let overlay = overlay(call.arguments) else {
+                    result(
+                        FlutterError(
+                            code: "bad_arguments",
+                            message: "takePhoto takes {overlay: \"screen\" or \"tape\"}, or nothing",
+                            details: nil))
+                    return
+                }
+                PhotoSource.takePhoto(overlay: overlay) { taken in
                     // A cancel is `null`, and not an error: the golfer chose it.
                     answer(result, taken.map { taken -> Any in
                         guard let taken else { return NSNull() }
@@ -57,6 +71,15 @@ enum PhoneChannel {
                 result(FlutterMethodNotImplemented)
             }
         }
+    }
+
+    /// `takePhoto`'s overlay: the screen's when Dart names none, which is how Record called it before
+    /// the drill had a camera, and `nil` for a name that is not one.
+    private static func overlay(_ arguments: Any?) -> PhotoSource.Overlay? {
+        guard let arguments else { return .screen }
+        guard let arguments = arguments as? [String: Any] else { return nil }
+        guard let name = arguments["overlay"] else { return .screen }
+        return (name as? String).flatMap(PhotoSource.Overlay.init(rawValue:))
     }
 
     /// `{"path": String, "capturedAt": String}`: the file under `tmp/`, and its time as RFC 3339 with an
@@ -87,6 +110,40 @@ enum PhoneChannel {
             return
         }
         result(url.path)
+    }
+
+    /// `{"path": String, "root": String}` to `{"rawPath": String, "width": Int, "height": Int}`:
+    /// the photo's pixels under `<root>/.app/tmp/`, `PhotoDecode.decode`'s answer as it stands, for
+    /// Dart to pass to `record_tape_photo` unread.
+    ///
+    /// Off the main thread, as `readScreen` is and for its reason: the decode and the write of a 12 MP
+    /// photo's 48 MB take a visible moment. A photo that cannot be opened or rendered is a
+    /// `FlutterError` coded `unreadable`, and pixels that cannot be written one coded `unwritable`,
+    /// each with `PhotoDecode`'s sentence. Neither leaves a file for Rust.
+    private static func decodePhoto(_ arguments: Any?, _ result: @escaping FlutterResult) {
+        guard let arguments = arguments as? [String: Any], let path = arguments["path"] as? String,
+            let root = arguments["root"] as? String
+        else {
+            result(
+                FlutterError(
+                    code: "bad_arguments", message: "decodePhoto takes {path: String, root: String}",
+                    details: nil))
+            return
+        }
+        DispatchQueue.global(qos: .userInitiated).async {
+            let answer: Any
+            do {
+                let decoded = try PhotoDecode.decode(path: path, root: root)
+                answer =
+                    ["rawPath": decoded.rawPath, "width": decoded.width, "height": decoded.height]
+                    as [String: Any]
+            } catch let failure as PhotoDecode.Failure {
+                answer = FlutterError(code: failure.code, message: failure.description, details: nil)
+            } catch {
+                answer = FlutterError(code: "unreadable", message: "\(error)", details: nil)
+            }
+            DispatchQueue.main.async { result(answer) }
+        }
     }
 
     /// `{"path": String}` to `{"json": String, "msVision": Int}`, `ScreenReader.read`'s answer as it

@@ -27,7 +27,7 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Photographs the launch monitor's screen to read each shot's numbers.</string>
+	<string>Photographs the launch monitor's screen to read each shot's numbers, and the impact label on the club to see where each strike landed.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

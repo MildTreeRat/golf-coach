@@ -1,5 +1,5 @@
 // PhotoSource.swift: where a photo comes from, the camera or the library, and the share sheet an
-// export leaves by. [M38 P20]
+// export leaves by. [M38 P20] The tape camera's words beside the screen's [M46 P22].
 //
 // The plan's D5, C9 and C10. Each answer is a file under the app's `tmp/` and the time it was taken,
 // and `PhoneChannel` carries both to Dart, which hands them to `record_photo` as they stand.
@@ -7,6 +7,8 @@
 // **The camera is `UIImagePickerController` with its own controls hidden** (C10): an overlay holds a
 // shutter, a cancel and the words "Fill the frame with the tiles", and the shutter calls
 // `takePicture()`, so one tap goes straight to a read with no "Use Photo" step between swings. The
+// impact drill's camera is the same camera with other words (`Overlay.tape`, the M46 plan's P22), so
+// its photo is stored and timed exactly as the screen's is, and `PhotoDecode` takes it from there. The
 // image is stored as a JPEG at quality 0.95 with its Orientation tag kept, and not turned, so that the
 // reader turns it once as it turns every photo (`ScreenReader.decode`), and a landscape photo of a wide
 // monitor reads upright with the app's UI held portrait.
@@ -70,37 +72,77 @@ enum PhotoSource {
 
     static var cameraAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
 
-    /// The camera, behind C10's overlay. Answers `nil` if the golfer cancels.
-    static func takePhoto(_ done: @escaping (Result<Photo?, Failure>) -> Void) {
+    /// What the camera is pointed at, which decides the overlay's words and the refusals' sentences.
+    /// The raw values are the channel's (`takePhoto`'s `overlay`), as Dart's `CameraOverlay` names them.
+    enum Overlay: String {
+        /// The launch monitor's screen, the Record tab's (the M38 plan's C10).
+        case screen
+        /// The impact label on the club, the drill's. The reader orients the label by the hosel and
+        /// the shaft, and refuses a photo that shows neither (`no_orientation`), so the words ask for
+        /// both. Framed on the label alone, a photo shows too little shaft to be read (the M46 plan's
+        /// P10 finding 11: at least 25 mm of it beyond the hosel).
+        case tape
+
+        var hint: String {
+            switch self {
+            case .screen: return "Fill the frame with the tiles"
+            case .tape: return "Fill the frame with the club head. Keep the hosel in view, shaft up."
+            }
+        }
+
+        /// What the camera photographs, for the refusals' sentences.
+        var subject: String {
+            switch self {
+            case .screen: return "the screen"
+            case .tape: return "the label on the club"
+            }
+        }
+
+        /// What else the golfer can do without the camera: the library, for a screen photo. The drill
+        /// takes its photos from the camera alone, since each is read against the one before it.
+        var otherwise: String {
+            switch self {
+            case .screen: return " Import the photo from the library instead."
+            case .tape: return ""
+            }
+        }
+    }
+
+    /// The camera, behind C10's overlay with `overlay`'s words. Answers `nil` if the golfer cancels.
+    static func takePhoto(
+        overlay: Overlay = .screen, _ done: @escaping (Result<Photo?, Failure>) -> Void
+    ) {
         guard cameraAvailable else {
             done(
                 .failure(
                     Failure(
                         code: "no_camera",
-                        message: "This device has no camera to photograph the screen with. "
-                            + "Import the photo from the library instead.")))
+                        message: "This device has no camera to photograph \(overlay.subject) with."
+                            + overlay.otherwise)))
             return
         }
         guard active == nil else { return done(.failure(busy)) }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
-            presentCamera(done)
+            presentCamera(overlay, done)
         case .notDetermined:
             // The prompt answers on a queue of its own, and the picker has to be made on the main one.
             AVCaptureDevice.requestAccess(for: .video) { granted in
                 DispatchQueue.main.async {
-                    granted ? presentCamera(done) : done(.failure(cameraDenied))
+                    granted ? presentCamera(overlay, done) : done(.failure(cameraDenied(overlay)))
                 }
             }
         default:
-            done(.failure(cameraDenied))
+            done(.failure(cameraDenied(overlay)))
         }
     }
 
-    private static func presentCamera(_ done: @escaping (Result<Photo?, Failure>) -> Void) {
+    private static func presentCamera(
+        _ overlay: Overlay, _ done: @escaping (Result<Photo?, Failure>) -> Void
+    ) {
         guard active == nil else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
-        let session = CameraSession(reply: done, closed: { active = nil })
+        let session = CameraSession(overlay: overlay, reply: done, closed: { active = nil })
         active = session
         session.present(from: top)
     }
@@ -157,10 +199,13 @@ enum PhotoSource {
         code: "busy", message: "The camera, the library or the share sheet is already open.")
     static let noWindow = Failure(
         code: "no_window", message: "The app has no window to show the camera or the library in.")
-    static let cameraDenied = Failure(
-        code: "camera_denied",
-        message: "Golf Coach may not use the camera. Allow it in Settings, Privacy & Security, "
-            + "Camera, or import the photo from the library.")
+    static func cameraDenied(_ overlay: Overlay) -> Failure {
+        let otherwise = overlay == .screen ? ", or import the photo from the library" : ""
+        return Failure(
+            code: "camera_denied",
+            message: "Golf Coach may not use the camera. Allow it in Settings, Privacy & Security, "
+                + "Camera\(otherwise).")
+    }
 
     /// The controller to present from: the top of whatever the active window scene's root has
     /// presented, since UIKit ignores a presentation from a controller already presenting another.
@@ -194,6 +239,7 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
     UINavigationControllerDelegate
 {
     private let picker = UIImagePickerController()
+    private let overlayWords: PhotoSource.Overlay
     private let reply: (Result<PhotoSource.Photo?, PhotoSource.Failure>) -> Void
     private let closed: () -> Void
     private var answered = false
@@ -203,9 +249,11 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
     private weak var shutter: UIButton?
 
     init(
+        overlay: PhotoSource.Overlay,
         reply: @escaping (Result<PhotoSource.Photo?, PhotoSource.Failure>) -> Void,
         closed: @escaping () -> Void
     ) {
+        self.overlayWords = overlay
         self.reply = reply
         self.closed = closed
     }
@@ -214,7 +262,8 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
         picker.sourceType = .camera
         picker.cameraCaptureMode = .photo
         picker.cameraDevice = .rear
-        // A flash on a screen is a white patch where the tiles were.
+        // A flash on a screen is a white patch where the tiles were, and on a club face a glare that
+        // can hide a mark or be taken for one.
         picker.cameraFlashMode = .off
         picker.showsCameraControls = false
         picker.cameraOverlayView = overlay(frame: presenter.view.window?.bounds ?? presenter.view.bounds)
@@ -224,14 +273,16 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
     }
 
     /// C10's overlay: the words at the top, the shutter at the foot, and cancel beside it, each at
-    /// least 56 points high, as the app's own touch targets are.
+    /// least 56 points high, as the app's own touch targets are. The words wrap, since the tape's
+    /// are two sentences and wider than a phone held portrait.
     private func overlay(frame: CGRect) -> UIView {
         let view = UIView(frame: frame)
         view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.backgroundColor = .clear
 
         let hint = PaddedLabel()
-        hint.text = "Fill the frame with the tiles"
+        hint.text = overlayWords.hint
+        hint.numberOfLines = 0
         hint.font = .preferredFont(forTextStyle: .headline)
         hint.textColor = .white
         hint.backgroundColor = UIColor.black.withAlphaComponent(0.55)
@@ -262,6 +313,7 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
         NSLayoutConstraint.activate([
             hint.topAnchor.constraint(equalTo: guide.topAnchor, constant: 16),
             hint.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
+            hint.leadingAnchor.constraint(greaterThanOrEqualTo: guide.leadingAnchor, constant: 16),
             hint.heightAnchor.constraint(greaterThanOrEqualToConstant: 44),
             shutter.bottomAnchor.constraint(equalTo: guide.bottomAnchor, constant: -24),
             shutter.centerXAnchor.constraint(equalTo: guide.centerXAnchor),
@@ -396,17 +448,23 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
 }
 
 /// A label with room around its words, so the hint reads as a plate over the preview.
+///
+/// The room is taken out of the text's own rectangle, which UIKit measures a wrapped label by, and
+/// not added to `intrinsicContentSize` after it: added afterwards, the words would be wrapped to the
+/// plate's full width and then drawn into a narrower one, and a two-line hint would lose its end.
 private final class PaddedLabel: UILabel {
     private let inset = UIEdgeInsets(top: 8, left: 16, bottom: 8, right: 16)
 
-    override func drawText(in rect: CGRect) {
-        super.drawText(in: rect.inset(by: inset))
+    override func textRect(forBounds bounds: CGRect, limitedToNumberOfLines numberOfLines: Int)
+        -> CGRect
+    {
+        let text = super.textRect(forBounds: bounds.inset(by: inset), limitedToNumberOfLines: numberOfLines)
+        return text.inset(
+            by: UIEdgeInsets(top: -inset.top, left: -inset.left, bottom: -inset.bottom, right: -inset.right))
     }
 
-    override var intrinsicContentSize: CGSize {
-        let size = super.intrinsicContentSize
-        return CGSize(
-            width: size.width + inset.left + inset.right, height: size.height + inset.top + inset.bottom)
+    override func drawText(in rect: CGRect) {
+        super.drawText(in: rect.inset(by: inset))
     }
 }
 

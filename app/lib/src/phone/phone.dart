@@ -7,10 +7,11 @@ import '../rust/third_party/app/api/record.dart' show ReadSource;
 export '../rust/third_party/app/api/record.dart' show ReadSource;
 
 /// What the phone does that Dart cannot, behind one interface so that a widget test can fake it with
-/// no Swift (the plan's C22). [M38 P18, P20]
+/// no Swift (the plan's C22). [M38 P18, P20; M46 P22]
 ///
 /// P18 landed the two calls a read needs, and P20 the camera, the library and the share sheet, on
-/// the same channel. **The camera, the library and the share sheet cannot be driven by a test**, on
+/// the same channel. M46 P22 landed the drill's two: the camera with the tape's words, and
+/// [decodePhoto], the photo's pixels written where Rust takes them. **The camera, the library and the share sheet cannot be driven by a test**, on
 /// the Simulator or anywhere, since each waits for a finger: even the camera's permission prompt,
 /// which the iOS 26.2 Simulator raises, since it reports a camera. So what each does once presented is
 /// unproven until P30, on the iPhone.
@@ -33,12 +34,26 @@ abstract class Phone {
   Future<bool> cameraAvailable();
 
   /// The camera behind C10's overlay: one tap of its shutter is the photo, with no "Use Photo" step.
-  /// `null` if the golfer cancelled.
+  /// `null` if the golfer cancelled. [overlay] says what it is pointed at, which decides the
+  /// overlay's words, and is the screen's unless the drill asks for the tape's.
   ///
   /// Throws a [PlatformException] with Swift's sentence as its message: `no_camera`, `camera_denied`
   /// (the golfer said no to the camera, and Settings is where that changes), `busy` (the camera, the
   /// library or the share sheet is already up), `no_window`, `no_image` or `unwritable`.
-  Future<Photo?> takePhoto();
+  Future<Photo?> takePhoto({CameraOverlay overlay = CameraOverlay.screen});
+
+  /// The photo at [path] decoded as [readScreen] decodes it, upright and in sRGB, and its pixels
+  /// written as raw RGBA directly under `<root>/.app/tmp/`, which is the one place
+  /// `record_tape_photo` takes a photo from (the M46 plan's C16). [root] is the data root.
+  ///
+  /// **The pixels never reach Dart**: the answer is the file's path and the image's size, which Dart
+  /// passes to `record_tape_photo` as they stand. That call deletes the file whatever it answers, so
+  /// a [DecodedPhoto] not passed to it is the caller's to delete. The photo at [path] is left where
+  /// it is, for [Photo.discard].
+  ///
+  /// Throws a [PlatformException] coded `unreadable` (the photo cannot be opened or rendered) or
+  /// `unwritable` (its pixels cannot be stored), with Swift's sentence, and leaves no file for Rust.
+  Future<DecodedPhoto> decodePhoto(String path, {required String root});
 
   /// The library picker, any number of images, in the order picked. An empty pick if the golfer
   /// cancelled. A photo iOS would not hand over is a sentence in [PhotoPick.skipped] rather than an
@@ -52,6 +67,34 @@ abstract class Phone {
   ///
   /// Throws a [PlatformException] coded `no_file`, `busy`, `no_window` or `share_failed`.
   Future<bool> share(String path);
+}
+
+/// What the camera is pointed at, as the channel names it, which decides the words over the
+/// preview. [M46 P22]
+enum CameraOverlay {
+  /// The launch monitor's screen, Record's: "Fill the frame with the tiles".
+  screen,
+
+  /// The impact label on the club, the drill's: the club head with its hosel and shaft in view,
+  /// since the reader tells heel from toe by them.
+  tape,
+}
+
+/// A photo's pixels as Swift wrote them for Rust: [width] × [height] pixels, 4 bytes each, in the
+/// file at [rawPath]. [M46 P22]
+class DecodedPhoto {
+  const DecodedPhoto({
+    required this.rawPath,
+    required this.width,
+    required this.height,
+  });
+
+  /// Directly under `<root>/.app/tmp/`, where `record_tape_photo` takes it from.
+  final String rawPath;
+
+  /// The upright image's, after the photo's Orientation tag, so that a portrait is taller than wide.
+  final int width;
+  final int height;
 }
 
 /// One photo to read: a copy the app owns under its `tmp/`, and when it was taken.
@@ -158,9 +201,26 @@ class ChannelPhone implements Phone {
   }
 
   @override
-  Future<Photo?> takePhoto() async {
-    final answer = await channel.invokeMapMethod<String, Object?>('takePhoto');
+  Future<Photo?> takePhoto({
+    CameraOverlay overlay = CameraOverlay.screen,
+  }) async {
+    final answer = await channel.invokeMapMethod<String, Object?>('takePhoto', {
+      'overlay': overlay.name,
+    });
     return answer == null ? null : photoFrom(answer, ReadSource.camera);
+  }
+
+  @override
+  Future<DecodedPhoto> decodePhoto(String path, {required String root}) async {
+    final answer = await channel.invokeMapMethod<String, Object?>(
+      'decodePhoto',
+      {'path': path, 'root': root},
+    );
+    return DecodedPhoto(
+      rawPath: answer!['rawPath']! as String,
+      width: answer['width']! as int,
+      height: answer['height']! as int,
+    );
   }
 
   @override

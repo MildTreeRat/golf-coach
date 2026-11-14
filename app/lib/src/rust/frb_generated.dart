@@ -14,6 +14,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'third_party/app/api/about.dart';
 import 'third_party/app/api/bay.dart';
+import 'third_party/app/api/drill.dart';
 import 'third_party/app/api/export.dart';
 import 'third_party/app/api/history.dart';
 import 'third_party/app/api/profile.dart';
@@ -76,7 +77,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1607524976;
+  int get rustContentHash => -921654473;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -92,9 +93,23 @@ abstract class RustLibApi extends BaseApi {
 
   Future<List<String>> appApiSetupAllClubs();
 
+  Future<DrillView> appApiDrillAnswerSuggestion({
+    required String root,
+    required String playerId,
+    required String club,
+    required bool accept,
+    required String now,
+  });
+
   Future<List<BagSlot>> appApiSetupBagSlots({
     required String root,
     required String playerId,
+  });
+
+  Future<ProgressView> appApiDrillCategoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
   });
 
   Future<ShotCard> appApiReviewCorrectShot({
@@ -112,10 +127,27 @@ abstract class RustLibApi extends BaseApi {
     required String now,
   });
 
+  Future<TapeOutcome> appApiDrillDeclareOffTape({
+    required String root,
+    required String pendingId,
+    required String now,
+  });
+
   Future<void> appApiHistoryDeleteShot({
     required String root,
     required String sessionId,
     required String swingId,
+  });
+
+  Future<List<DrillClubView>> appApiDrillDrillClubs({
+    required String root,
+    required String playerId,
+  });
+
+  Future<ProgressView> appApiDrillDrillProgress({
+    required String root,
+    required String playerId,
+    required String club,
   });
 
   Future<ExportSummary> appApiExportExportSessions({
@@ -157,7 +189,17 @@ abstract class RustLibApi extends BaseApi {
     required ReadLog read,
   });
 
+  Future<TapeOutcome> appApiDrillPickMark({
+    required String root,
+    required String pendingId,
+    required double x,
+    required double y,
+    required String now,
+  });
+
   Future<RecordOutcome> appApiRecordRecordPhoto({required PhotoIn photo});
+
+  Future<TapeOutcome> appApiDrillRecordTapePhoto({required TapeIn photo});
 
   Future<List<BagSlot>> appApiSetupRemoveBagSlot({
     required String root,
@@ -199,6 +241,14 @@ abstract class RustLibApi extends BaseApi {
     required String now,
   });
 
+  Future<DrillView> appApiDrillSetStage({
+    required String root,
+    required String playerId,
+    required String club,
+    required DrillStage stage,
+    required String now,
+  });
+
   Future<AppState> appApiSetupSetState({
     required String root,
     required AppState state,
@@ -208,6 +258,13 @@ abstract class RustLibApi extends BaseApi {
     required String root,
     required String sessionId,
     required String swingId,
+  });
+
+  Future<DrillView> appApiDrillStartDrill({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
   });
 
   Future<TruthReport> appApiBayTruthReport({
@@ -280,6 +337,47 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "all_clubs", argNames: []);
 
   @override
+  Future<DrillView> appApiDrillAnswerSuggestion({
+    required String root,
+    required String playerId,
+    required String club,
+    required bool accept,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_bool(accept, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 3,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_drill_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillAnswerSuggestionConstMeta,
+        argValues: [root, playerId, club, accept, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillAnswerSuggestionConstMeta =>
+      const TaskConstMeta(
+        debugName: "answer_suggestion",
+        argNames: ["root", "playerId", "club", "accept", "now"],
+      );
+
+  @override
   Future<List<BagSlot>> appApiSetupBagSlots({
     required String root,
     required String playerId,
@@ -293,7 +391,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 3,
+            funcId: 4,
             port: port_,
           );
         },
@@ -312,6 +410,43 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     debugName: "bag_slots",
     argNames: ["root", "playerId"],
   );
+
+  @override
+  Future<ProgressView> appApiDrillCategoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(category, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 5,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillCategoryProgressConstMeta,
+        argValues: [root, playerId, category],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillCategoryProgressConstMeta =>
+      const TaskConstMeta(
+        debugName: "category_progress",
+        argNames: ["root", "playerId", "category"],
+      );
 
   @override
   Future<ShotCard> appApiReviewCorrectShot({
@@ -333,7 +468,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 4,
+            funcId: 6,
             port: port_,
           );
         },
@@ -371,7 +506,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 5,
+            funcId: 7,
             port: port_,
           );
         },
@@ -392,6 +527,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<TapeOutcome> appApiDrillDeclareOffTape({
+    required String root,
+    required String pendingId,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(pendingId, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_tape_outcome,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillDeclareOffTapeConstMeta,
+        argValues: [root, pendingId, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillDeclareOffTapeConstMeta => const TaskConstMeta(
+    debugName: "declare_off_tape",
+    argNames: ["root", "pendingId", "now"],
+  );
+
+  @override
   Future<void> appApiHistoryDeleteShot({
     required String root,
     required String sessionId,
@@ -407,7 +578,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 6,
+            funcId: 9,
             port: port_,
           );
         },
@@ -428,6 +599,76 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<List<DrillClubView>> appApiDrillDrillClubs({
+    required String root,
+    required String playerId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_drill_club_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillDrillClubsConstMeta,
+        argValues: [root, playerId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillDrillClubsConstMeta => const TaskConstMeta(
+    debugName: "drill_clubs",
+    argNames: ["root", "playerId"],
+  );
+
+  @override
+  Future<ProgressView> appApiDrillDrillProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillDrillProgressConstMeta,
+        argValues: [root, playerId, club],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillDrillProgressConstMeta => const TaskConstMeta(
+    debugName: "drill_progress",
+    argNames: ["root", "playerId", "club"],
+  );
+
+  @override
   Future<ExportSummary> appApiExportExportSessions({
     required String root,
     required String outPath,
@@ -443,7 +684,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 12,
             port: port_,
           );
         },
@@ -473,7 +714,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 8,
+            funcId: 13,
             port: port_,
           );
         },
@@ -501,7 +742,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 14,
             port: port_,
           );
         },
@@ -533,7 +774,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 15,
             port: port_,
           );
         },
@@ -562,7 +803,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 16,
             port: port_,
           );
         },
@@ -594,7 +835,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 17,
             port: port_,
           );
         },
@@ -624,7 +865,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 18,
             port: port_,
           );
         },
@@ -656,7 +897,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 19,
             port: port_,
           );
         },
@@ -690,7 +931,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 20,
             port: port_,
           );
         },
@@ -722,7 +963,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 21,
             port: port_,
           );
         },
@@ -741,6 +982,46 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "log_read", argNames: ["root", "read"]);
 
   @override
+  Future<TapeOutcome> appApiDrillPickMark({
+    required String root,
+    required String pendingId,
+    required double x,
+    required double y,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(pendingId, serializer);
+          sse_encode_f_64(x, serializer);
+          sse_encode_f_64(y, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 22,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_tape_outcome,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillPickMarkConstMeta,
+        argValues: [root, pendingId, x, y, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillPickMarkConstMeta => const TaskConstMeta(
+    debugName: "pick_mark",
+    argNames: ["root", "pendingId", "x", "y", "now"],
+  );
+
+  @override
   Future<RecordOutcome> appApiRecordRecordPhoto({required PhotoIn photo}) {
     return handler.executeNormal(
       NormalTask(
@@ -750,7 +1031,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 23,
             port: port_,
           );
         },
@@ -767,6 +1048,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kAppApiRecordRecordPhotoConstMeta =>
       const TaskConstMeta(debugName: "record_photo", argNames: ["photo"]);
+
+  @override
+  Future<TapeOutcome> appApiDrillRecordTapePhoto({required TapeIn photo}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_tape_in(photo, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_tape_outcome,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillRecordTapePhotoConstMeta,
+        argValues: [photo],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillRecordTapePhotoConstMeta =>
+      const TaskConstMeta(debugName: "record_tape_photo", argNames: ["photo"]);
 
   @override
   Future<List<BagSlot>> appApiSetupRemoveBagSlot({
@@ -786,7 +1095,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 25,
             port: port_,
           );
         },
@@ -826,7 +1135,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 26,
             port: port_,
           );
         },
@@ -866,7 +1175,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 27,
             port: port_,
           );
         },
@@ -908,7 +1217,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 28,
             port: port_,
           );
         },
@@ -948,7 +1257,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 29,
             port: port_,
           );
         },
@@ -969,6 +1278,46 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<DrillView> appApiDrillSetStage({
+    required String root,
+    required String playerId,
+    required String club,
+    required DrillStage stage,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_drill_stage(stage, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 30,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_drill_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillSetStageConstMeta,
+        argValues: [root, playerId, club, stage, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillSetStageConstMeta => const TaskConstMeta(
+    debugName: "set_stage",
+    argNames: ["root", "playerId", "club", "stage", "now"],
+  );
+
+  @override
   Future<AppState> appApiSetupSetState({
     required String root,
     required AppState state,
@@ -982,7 +1331,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 31,
             port: port_,
           );
         },
@@ -1016,7 +1365,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 32,
             port: port_,
           );
         },
@@ -1037,6 +1386,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<DrillView> appApiDrillStartDrill({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 33,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_drill_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillStartDrillConstMeta,
+        argValues: [root, playerId, club, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillStartDrillConstMeta => const TaskConstMeta(
+    debugName: "start_drill",
+    argNames: ["root", "playerId", "club", "now"],
+  );
+
+  @override
   Future<TruthReport> appApiBayTruthReport({
     required String root,
     required String photosPath,
@@ -1052,7 +1439,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 34,
             port: port_,
           );
         },
@@ -1184,9 +1571,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  DrillCall dco_decode_box_autoadd_drill_call(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_drill_call(raw);
+  }
+
+  @protected
+  DrillStage dco_decode_box_autoadd_drill_stage(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_drill_stage(raw);
+  }
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as double;
+  }
+
+  @protected
+  HeatMapView dco_decode_box_autoadd_heat_map_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_heat_map_view(raw);
   }
 
   @protected
@@ -1196,9 +1601,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  LabelCircle dco_decode_box_autoadd_label_circle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_label_circle(raw);
+  }
+
+  @protected
+  LabelPoint dco_decode_box_autoadd_label_point(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_label_point(raw);
+  }
+
+  @protected
   MishitVerdict dco_decode_box_autoadd_mishit_verdict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_mishit_verdict(raw);
+  }
+
+  @protected
+  PatternView dco_decode_box_autoadd_pattern_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_pattern_view(raw);
   }
 
   @protected
@@ -1238,6 +1661,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TapeIn dco_decode_box_autoadd_tape_in(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_tape_in(raw);
+  }
+
+  @protected
   TargetShape dco_decode_box_autoadd_target_shape(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_target_shape(raw);
@@ -1262,6 +1691,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ClubLevelRow dco_decode_club_level_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ClubLevelRow(
+      club: dco_decode_String(arr[0]),
+      stageName: dco_decode_String(arr[1]),
+      levelLine: dco_decode_String(arr[2]),
+    );
+  }
+
+  @protected
   ClubView dco_decode_club_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1278,6 +1720,53 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       strengths: dco_decode_list_finding_view(arr[7]),
       weaknesses: dco_decode_list_finding_view(arr[8]),
       nothingListed: dco_decode_opt_String(arr[9]),
+    );
+  }
+
+  @protected
+  DrillCall dco_decode_drill_call(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return DrillCall.values[raw as int];
+  }
+
+  @protected
+  DrillClubView dco_decode_drill_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return DrillClubView(
+      club: dco_decode_String(arr[0]),
+      category: dco_decode_String(arr[1]),
+      categoryName: dco_decode_String(arr[2]),
+      labelType: dco_decode_opt_String(arr[3]),
+      canStart: dco_decode_bool(arr[4]),
+      stage: dco_decode_opt_box_autoadd_drill_stage(arr[5]),
+      stageName: dco_decode_opt_String(arr[6]),
+      line: dco_decode_String(arr[7]),
+    );
+  }
+
+  @protected
+  DrillStage dco_decode_drill_stage(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return DrillStage.values[raw as int];
+  }
+
+  @protected
+  DrillView dco_decode_drill_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return DrillView(
+      club: dco_decode_String(arr[0]),
+      stage: dco_decode_drill_stage(arr[1]),
+      stageName: dco_decode_String(arr[2]),
+      levelLine: dco_decode_String(arr[3]),
+      blockLine: dco_decode_String(arr[4]),
+      suggestion: dco_decode_opt_String(arr[5]),
+      callWanted: dco_decode_bool(arr[6]),
     );
   }
 
@@ -1368,6 +1857,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  HeatMapView dco_decode_heat_map_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return HeatMapView(
+      rows: dco_decode_list_list_prim_f_64_strict(arr[0]),
+      cellWidth: dco_decode_f_64(arr[1]),
+      cellHeight: dco_decode_f_64(arr[2]),
+    );
+  }
+
+  @protected
+  HistoryRow dco_decode_history_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return HistoryRow(
+      date: dco_decode_String(arr[0]),
+      stage: dco_decode_opt_String(arr[1]),
+      from: dco_decode_String(arr[2]),
+      to: dco_decode_String(arr[3]),
+    );
+  }
+
+  @protected
   int dco_decode_i_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
@@ -1377,6 +1893,43 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 dco_decode_i_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dcoDecodeI64(raw);
+  }
+
+  @protected
+  LabelCircle dco_decode_label_circle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return LabelCircle(
+      x: dco_decode_f_64(arr[0]),
+      y: dco_decode_f_64(arr[1]),
+      rx: dco_decode_f_64(arr[2]),
+      ry: dco_decode_f_64(arr[3]),
+    );
+  }
+
+  @protected
+  LabelPoint dco_decode_label_point(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return LabelPoint(x: dco_decode_f_64(arr[0]), y: dco_decode_f_64(arr[1]));
+  }
+
+  @protected
+  LabelShape dco_decode_label_shape(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return LabelShape(
+      labelType: dco_decode_String(arr[0]),
+      aspect: dco_decode_f_64(arr[1]),
+      outline: dco_decode_list_label_point(arr[2]),
+      cross: dco_decode_label_point(arr[3]),
+    );
   }
 
   @protected
@@ -1398,9 +1951,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<ClubLevelRow> dco_decode_list_club_level_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_club_level_row).toList();
+  }
+
+  @protected
   List<ClubView> dco_decode_list_club_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_club_view).toList();
+  }
+
+  @protected
+  List<DrillClubView> dco_decode_list_drill_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_drill_club_view).toList();
   }
 
   @protected
@@ -1422,6 +1987,26 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<HistoryRow> dco_decode_list_history_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_history_row).toList();
+  }
+
+  @protected
+  List<LabelPoint> dco_decode_list_label_point(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_label_point).toList();
+  }
+
+  @protected
+  List<Float64List> dco_decode_list_list_prim_f_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_prim_f_64_strict)
+        .toList();
+  }
+
+  @protected
   List<MeasurementRow> dco_decode_list_measurement_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_measurement_row).toList();
@@ -1431,6 +2016,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<NumberRow> dco_decode_list_number_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_number_row).toList();
+  }
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as Float64List;
   }
 
   @protected
@@ -1449,6 +2040,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<ShotRow> dco_decode_list_shot_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_shot_row).toList();
+  }
+
+  @protected
+  List<StrikeDot> dco_decode_list_strike_dot(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_strike_dot).toList();
+  }
+
+  @protected
+  List<TapeStrikeCard> dco_decode_list_tape_strike_card(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_tape_strike_card).toList();
   }
 
   @protected
@@ -1535,9 +2138,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  DrillCall? dco_decode_opt_box_autoadd_drill_call(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_drill_call(raw);
+  }
+
+  @protected
+  DrillStage? dco_decode_opt_box_autoadd_drill_stage(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_drill_stage(raw);
+  }
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
+  }
+
+  @protected
+  HeatMapView? dco_decode_opt_box_autoadd_heat_map_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_heat_map_view(raw);
   }
 
   @protected
@@ -1547,9 +2168,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  LabelCircle? dco_decode_opt_box_autoadd_label_circle(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_label_circle(raw);
+  }
+
+  @protected
+  LabelPoint? dco_decode_opt_box_autoadd_label_point(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_label_point(raw);
+  }
+
+  @protected
   MishitVerdict? dco_decode_opt_box_autoadd_mishit_verdict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_mishit_verdict(raw);
+  }
+
+  @protected
+  PatternView? dco_decode_opt_box_autoadd_pattern_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_pattern_view(raw);
   }
 
   @protected
@@ -1584,6 +2223,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TargetShape? dco_decode_opt_box_autoadd_target_shape(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_target_shape(raw);
+  }
+
+  @protected
+  PatternView dco_decode_pattern_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return PatternView(
+      centre: dco_decode_label_point(arr[0]),
+      spread: dco_decode_label_circle(arr[1]),
+      centreLine: dco_decode_String(arr[2]),
+      spreadLine: dco_decode_String(arr[3]),
+      r50Line: dco_decode_String(arr[4]),
+    );
   }
 
   @protected
@@ -1639,6 +2293,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       noClubs: dco_decode_opt_String(arr[2]),
       clubs: dco_decode_list_club_view(arr[3]),
       player: dco_decode_opt_box_autoadd_player_view(arr[4]),
+    );
+  }
+
+  @protected
+  ProgressView dco_decode_progress_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 14)
+      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
+    return ProgressView(
+      title: dco_decode_String(arr[0]),
+      label: dco_decode_label_shape(arr[1]),
+      leftSide: dco_decode_String(arr[2]),
+      rightSide: dco_decode_String(arr[3]),
+      circle: dco_decode_opt_box_autoadd_label_circle(arr[4]),
+      levelLine: dco_decode_opt_String(arr[5]),
+      dots: dco_decode_list_strike_dot(arr[6]),
+      pattern: dco_decode_opt_box_autoadd_pattern_view(arr[7]),
+      patternNeeds: dco_decode_opt_String(arr[8]),
+      heatMap: dco_decode_opt_box_autoadd_heat_map_view(arr[9]),
+      heatMapNeeds: dco_decode_opt_String(arr[10]),
+      history: dco_decode_list_history_row(arr[11]),
+      clubs: dco_decode_list_club_level_row(arr[12]),
+      recordNote: dco_decode_opt_String(arr[13]),
     );
   }
 
@@ -1801,6 +2479,78 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       untracked: dco_decode_bool(arr[15]),
       photoPath: dco_decode_opt_String(arr[16]),
       leftOut: dco_decode_list_String(arr[17]),
+    );
+  }
+
+  @protected
+  StrikeDot dco_decode_strike_dot(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return StrikeDot(
+      at: dco_decode_label_point(arr[0]),
+      stage: dco_decode_drill_stage(arr[1]),
+    );
+  }
+
+  @protected
+  TapeIn dco_decode_tape_in(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return TapeIn(
+      root: dco_decode_String(arr[0]),
+      playerId: dco_decode_String(arr[1]),
+      club: dco_decode_String(arr[2]),
+      rawPath: dco_decode_String(arr[3]),
+      width: dco_decode_i_64(arr[4]),
+      height: dco_decode_i_64(arr[5]),
+      capturedAt: dco_decode_String(arr[6]),
+      now: dco_decode_String(arr[7]),
+      call: dco_decode_opt_box_autoadd_drill_call(arr[8]),
+    );
+  }
+
+  @protected
+  TapeOutcome dco_decode_tape_outcome(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return TapeOutcome(
+      status: dco_decode_tape_status(arr[0]),
+      strikes: dco_decode_list_tape_strike_card(arr[1]),
+      pendingId: dco_decode_opt_String(arr[2]),
+      cropPath: dco_decode_opt_String(arr[3]),
+      message: dco_decode_opt_String(arr[4]),
+      retakeHelps: dco_decode_bool(arr[5]),
+      blockLine: dco_decode_String(arr[6]),
+      blockResult: dco_decode_opt_String(arr[7]),
+      suggestion: dco_decode_opt_String(arr[8]),
+      label: dco_decode_label_shape(arr[9]),
+      circle: dco_decode_opt_box_autoadd_label_circle(arr[10]),
+    );
+  }
+
+  @protected
+  TapeStatus dco_decode_tape_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return TapeStatus.values[raw as int];
+  }
+
+  @protected
+  TapeStrikeCard dco_decode_tape_strike_card(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return TapeStrikeCard(
+      strikeId: dco_decode_String(arr[0]),
+      position: dco_decode_String(arr[1]),
+      verdict: dco_decode_opt_String(arr[2]),
+      dot: dco_decode_opt_box_autoadd_label_point(arr[3]),
     );
   }
 
@@ -2054,9 +2804,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  DrillCall sse_decode_box_autoadd_drill_call(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_drill_call(deserializer));
+  }
+
+  @protected
+  DrillStage sse_decode_box_autoadd_drill_stage(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_drill_stage(deserializer));
+  }
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_f_64(deserializer));
+  }
+
+  @protected
+  HeatMapView sse_decode_box_autoadd_heat_map_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_heat_map_view(deserializer));
   }
 
   @protected
@@ -2066,11 +2836,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  LabelCircle sse_decode_box_autoadd_label_circle(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_label_circle(deserializer));
+  }
+
+  @protected
+  LabelPoint sse_decode_box_autoadd_label_point(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_label_point(deserializer));
+  }
+
+  @protected
   MishitVerdict sse_decode_box_autoadd_mishit_verdict(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_mishit_verdict(deserializer));
+  }
+
+  @protected
+  PatternView sse_decode_box_autoadd_pattern_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_pattern_view(deserializer));
   }
 
   @protected
@@ -2112,6 +2904,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TapeIn sse_decode_box_autoadd_tape_in(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_tape_in(deserializer));
+  }
+
+  @protected
   TargetShape sse_decode_box_autoadd_target_shape(
     SseDeserializer deserializer,
   ) {
@@ -2145,6 +2943,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ClubLevelRow sse_decode_club_level_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_stageName = sse_decode_String(deserializer);
+    var var_levelLine = sse_decode_String(deserializer);
+    return ClubLevelRow(
+      club: var_club,
+      stageName: var_stageName,
+      levelLine: var_levelLine,
+    );
+  }
+
+  @protected
   ClubView sse_decode_club_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_club = sse_decode_String(deserializer);
@@ -2168,6 +2979,64 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       strengths: var_strengths,
       weaknesses: var_weaknesses,
       nothingListed: var_nothingListed,
+    );
+  }
+
+  @protected
+  DrillCall sse_decode_drill_call(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return DrillCall.values[inner];
+  }
+
+  @protected
+  DrillClubView sse_decode_drill_club_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_category = sse_decode_String(deserializer);
+    var var_categoryName = sse_decode_String(deserializer);
+    var var_labelType = sse_decode_opt_String(deserializer);
+    var var_canStart = sse_decode_bool(deserializer);
+    var var_stage = sse_decode_opt_box_autoadd_drill_stage(deserializer);
+    var var_stageName = sse_decode_opt_String(deserializer);
+    var var_line = sse_decode_String(deserializer);
+    return DrillClubView(
+      club: var_club,
+      category: var_category,
+      categoryName: var_categoryName,
+      labelType: var_labelType,
+      canStart: var_canStart,
+      stage: var_stage,
+      stageName: var_stageName,
+      line: var_line,
+    );
+  }
+
+  @protected
+  DrillStage sse_decode_drill_stage(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return DrillStage.values[inner];
+  }
+
+  @protected
+  DrillView sse_decode_drill_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_stage = sse_decode_drill_stage(deserializer);
+    var var_stageName = sse_decode_String(deserializer);
+    var var_levelLine = sse_decode_String(deserializer);
+    var var_blockLine = sse_decode_String(deserializer);
+    var var_suggestion = sse_decode_opt_String(deserializer);
+    var var_callWanted = sse_decode_bool(deserializer);
+    return DrillView(
+      club: var_club,
+      stage: var_stage,
+      stageName: var_stageName,
+      levelLine: var_levelLine,
+      blockLine: var_blockLine,
+      suggestion: var_suggestion,
+      callWanted: var_callWanted,
     );
   }
 
@@ -2260,6 +3129,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  HeatMapView sse_decode_heat_map_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_rows = sse_decode_list_list_prim_f_64_strict(deserializer);
+    var var_cellWidth = sse_decode_f_64(deserializer);
+    var var_cellHeight = sse_decode_f_64(deserializer);
+    return HeatMapView(
+      rows: var_rows,
+      cellWidth: var_cellWidth,
+      cellHeight: var_cellHeight,
+    );
+  }
+
+  @protected
+  HistoryRow sse_decode_history_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_date = sse_decode_String(deserializer);
+    var var_stage = sse_decode_opt_String(deserializer);
+    var var_from = sse_decode_String(deserializer);
+    var var_to = sse_decode_String(deserializer);
+    return HistoryRow(
+      date: var_date,
+      stage: var_stage,
+      from: var_from,
+      to: var_to,
+    );
+  }
+
+  @protected
   int sse_decode_i_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getInt32();
@@ -2269,6 +3166,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return deserializer.buffer.getPlatformInt64();
+  }
+
+  @protected
+  LabelCircle sse_decode_label_circle(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_x = sse_decode_f_64(deserializer);
+    var var_y = sse_decode_f_64(deserializer);
+    var var_rx = sse_decode_f_64(deserializer);
+    var var_ry = sse_decode_f_64(deserializer);
+    return LabelCircle(x: var_x, y: var_y, rx: var_rx, ry: var_ry);
+  }
+
+  @protected
+  LabelPoint sse_decode_label_point(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_x = sse_decode_f_64(deserializer);
+    var var_y = sse_decode_f_64(deserializer);
+    return LabelPoint(x: var_x, y: var_y);
+  }
+
+  @protected
+  LabelShape sse_decode_label_shape(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_labelType = sse_decode_String(deserializer);
+    var var_aspect = sse_decode_f_64(deserializer);
+    var var_outline = sse_decode_list_label_point(deserializer);
+    var var_cross = sse_decode_label_point(deserializer);
+    return LabelShape(
+      labelType: var_labelType,
+      aspect: var_aspect,
+      outline: var_outline,
+      cross: var_cross,
+    );
   }
 
   @protected
@@ -2308,6 +3238,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<ClubLevelRow> sse_decode_list_club_level_row(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ClubLevelRow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_club_level_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<ClubView> sse_decode_list_club_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -2315,6 +3259,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <ClubView>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_club_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<DrillClubView> sse_decode_list_drill_club_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <DrillClubView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_drill_club_view(deserializer));
     }
     return ans_;
   }
@@ -2356,6 +3314,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<HistoryRow> sse_decode_list_history_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <HistoryRow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_history_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<LabelPoint> sse_decode_list_label_point(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <LabelPoint>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_label_point(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<Float64List> sse_decode_list_list_prim_f_64_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Float64List>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_prim_f_64_strict(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<MeasurementRow> sse_decode_list_measurement_row(
     SseDeserializer deserializer,
   ) {
@@ -2379,6 +3375,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ans_.add(sse_decode_number_row(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getFloat64List(len_);
   }
 
   @protected
@@ -2408,6 +3411,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <ShotRow>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_shot_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<StrikeDot> sse_decode_list_strike_dot(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <StrikeDot>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_strike_dot(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<TapeStrikeCard> sse_decode_list_tape_strike_card(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <TapeStrikeCard>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tape_strike_card(deserializer));
     }
     return ans_;
   }
@@ -2548,11 +3577,50 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  DrillCall? sse_decode_opt_box_autoadd_drill_call(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_drill_call(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  DrillStage? sse_decode_opt_box_autoadd_drill_stage(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_drill_stage(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_f_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  HeatMapView? sse_decode_opt_box_autoadd_heat_map_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_heat_map_view(deserializer));
     } else {
       return null;
     }
@@ -2570,6 +3638,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  LabelCircle? sse_decode_opt_box_autoadd_label_circle(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_label_circle(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  LabelPoint? sse_decode_opt_box_autoadd_label_point(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_label_point(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   MishitVerdict? sse_decode_opt_box_autoadd_mishit_verdict(
     SseDeserializer deserializer,
   ) {
@@ -2577,6 +3671,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_mishit_verdict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  PatternView? sse_decode_opt_box_autoadd_pattern_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_pattern_view(deserializer));
     } else {
       return null;
     }
@@ -2646,6 +3753,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PatternView sse_decode_pattern_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_centre = sse_decode_label_point(deserializer);
+    var var_spread = sse_decode_label_circle(deserializer);
+    var var_centreLine = sse_decode_String(deserializer);
+    var var_spreadLine = sse_decode_String(deserializer);
+    var var_r50Line = sse_decode_String(deserializer);
+    return PatternView(
+      centre: var_centre,
+      spread: var_spread,
+      centreLine: var_centreLine,
+      spreadLine: var_spreadLine,
+      r50Line: var_r50Line,
+    );
+  }
+
+  @protected
   PhotoIn sse_decode_photo_in(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_root = sse_decode_String(deserializer);
@@ -2712,6 +3836,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       noClubs: var_noClubs,
       clubs: var_clubs,
       player: var_player,
+    );
+  }
+
+  @protected
+  ProgressView sse_decode_progress_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_title = sse_decode_String(deserializer);
+    var var_label = sse_decode_label_shape(deserializer);
+    var var_leftSide = sse_decode_String(deserializer);
+    var var_rightSide = sse_decode_String(deserializer);
+    var var_circle = sse_decode_opt_box_autoadd_label_circle(deserializer);
+    var var_levelLine = sse_decode_opt_String(deserializer);
+    var var_dots = sse_decode_list_strike_dot(deserializer);
+    var var_pattern = sse_decode_opt_box_autoadd_pattern_view(deserializer);
+    var var_patternNeeds = sse_decode_opt_String(deserializer);
+    var var_heatMap = sse_decode_opt_box_autoadd_heat_map_view(deserializer);
+    var var_heatMapNeeds = sse_decode_opt_String(deserializer);
+    var var_history = sse_decode_list_history_row(deserializer);
+    var var_clubs = sse_decode_list_club_level_row(deserializer);
+    var var_recordNote = sse_decode_opt_String(deserializer);
+    return ProgressView(
+      title: var_title,
+      label: var_label,
+      leftSide: var_leftSide,
+      rightSide: var_rightSide,
+      circle: var_circle,
+      levelLine: var_levelLine,
+      dots: var_dots,
+      pattern: var_pattern,
+      patternNeeds: var_patternNeeds,
+      heatMap: var_heatMap,
+      heatMapNeeds: var_heatMapNeeds,
+      history: var_history,
+      clubs: var_clubs,
+      recordNote: var_recordNote,
     );
   }
 
@@ -2906,6 +4065,90 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       untracked: var_untracked,
       photoPath: var_photoPath,
       leftOut: var_leftOut,
+    );
+  }
+
+  @protected
+  StrikeDot sse_decode_strike_dot(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_at = sse_decode_label_point(deserializer);
+    var var_stage = sse_decode_drill_stage(deserializer);
+    return StrikeDot(at: var_at, stage: var_stage);
+  }
+
+  @protected
+  TapeIn sse_decode_tape_in(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_root = sse_decode_String(deserializer);
+    var var_playerId = sse_decode_String(deserializer);
+    var var_club = sse_decode_String(deserializer);
+    var var_rawPath = sse_decode_String(deserializer);
+    var var_width = sse_decode_i_64(deserializer);
+    var var_height = sse_decode_i_64(deserializer);
+    var var_capturedAt = sse_decode_String(deserializer);
+    var var_now = sse_decode_String(deserializer);
+    var var_call = sse_decode_opt_box_autoadd_drill_call(deserializer);
+    return TapeIn(
+      root: var_root,
+      playerId: var_playerId,
+      club: var_club,
+      rawPath: var_rawPath,
+      width: var_width,
+      height: var_height,
+      capturedAt: var_capturedAt,
+      now: var_now,
+      call: var_call,
+    );
+  }
+
+  @protected
+  TapeOutcome sse_decode_tape_outcome(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_status = sse_decode_tape_status(deserializer);
+    var var_strikes = sse_decode_list_tape_strike_card(deserializer);
+    var var_pendingId = sse_decode_opt_String(deserializer);
+    var var_cropPath = sse_decode_opt_String(deserializer);
+    var var_message = sse_decode_opt_String(deserializer);
+    var var_retakeHelps = sse_decode_bool(deserializer);
+    var var_blockLine = sse_decode_String(deserializer);
+    var var_blockResult = sse_decode_opt_String(deserializer);
+    var var_suggestion = sse_decode_opt_String(deserializer);
+    var var_label = sse_decode_label_shape(deserializer);
+    var var_circle = sse_decode_opt_box_autoadd_label_circle(deserializer);
+    return TapeOutcome(
+      status: var_status,
+      strikes: var_strikes,
+      pendingId: var_pendingId,
+      cropPath: var_cropPath,
+      message: var_message,
+      retakeHelps: var_retakeHelps,
+      blockLine: var_blockLine,
+      blockResult: var_blockResult,
+      suggestion: var_suggestion,
+      label: var_label,
+      circle: var_circle,
+    );
+  }
+
+  @protected
+  TapeStatus sse_decode_tape_status(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return TapeStatus.values[inner];
+  }
+
+  @protected
+  TapeStrikeCard sse_decode_tape_strike_card(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_strikeId = sse_decode_String(deserializer);
+    var var_position = sse_decode_String(deserializer);
+    var var_verdict = sse_decode_opt_String(deserializer);
+    var var_dot = sse_decode_opt_box_autoadd_label_point(deserializer);
+    return TapeStrikeCard(
+      strikeId: var_strikeId,
+      position: var_position,
+      verdict: var_verdict,
+      dot: var_dot,
     );
   }
 
@@ -3151,9 +4394,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_drill_call(
+    DrillCall self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_drill_call(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_drill_stage(
+    DrillStage self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_drill_stage(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_heat_map_view(
+    HeatMapView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_heat_map_view(self, serializer);
   }
 
   @protected
@@ -3166,12 +4436,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_label_circle(
+    LabelCircle self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_label_circle(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_label_point(
+    LabelPoint self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_label_point(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_mishit_verdict(
     MishitVerdict self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_mishit_verdict(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_pattern_view(
+    PatternView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_pattern_view(self, serializer);
   }
 
   @protected
@@ -3223,6 +4520,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_tape_in(TapeIn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_tape_in(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_target_shape(
     TargetShape self,
     SseSerializer serializer,
@@ -3248,6 +4551,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_club_level_row(ClubLevelRow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.stageName, serializer);
+    sse_encode_String(self.levelLine, serializer);
+  }
+
+  @protected
   void sse_encode_club_view(ClubView self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.club, serializer);
@@ -3260,6 +4571,46 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_list_finding_view(self.strengths, serializer);
     sse_encode_list_finding_view(self.weaknesses, serializer);
     sse_encode_opt_String(self.nothingListed, serializer);
+  }
+
+  @protected
+  void sse_encode_drill_call(DrillCall self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_drill_club_view(
+    DrillClubView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.category, serializer);
+    sse_encode_String(self.categoryName, serializer);
+    sse_encode_opt_String(self.labelType, serializer);
+    sse_encode_bool(self.canStart, serializer);
+    sse_encode_opt_box_autoadd_drill_stage(self.stage, serializer);
+    sse_encode_opt_String(self.stageName, serializer);
+    sse_encode_String(self.line, serializer);
+  }
+
+  @protected
+  void sse_encode_drill_stage(DrillStage self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_drill_view(DrillView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_drill_stage(self.stage, serializer);
+    sse_encode_String(self.stageName, serializer);
+    sse_encode_String(self.levelLine, serializer);
+    sse_encode_String(self.blockLine, serializer);
+    sse_encode_opt_String(self.suggestion, serializer);
+    sse_encode_bool(self.callWanted, serializer);
   }
 
   @protected
@@ -3324,6 +4675,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_heat_map_view(HeatMapView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_list_prim_f_64_strict(self.rows, serializer);
+    sse_encode_f_64(self.cellWidth, serializer);
+    sse_encode_f_64(self.cellHeight, serializer);
+  }
+
+  @protected
+  void sse_encode_history_row(HistoryRow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.date, serializer);
+    sse_encode_opt_String(self.stage, serializer);
+    sse_encode_String(self.from, serializer);
+    sse_encode_String(self.to, serializer);
+  }
+
+  @protected
   void sse_encode_i_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putInt32(self);
@@ -3333,6 +4701,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     serializer.buffer.putPlatformInt64(self);
+  }
+
+  @protected
+  void sse_encode_label_circle(LabelCircle self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.x, serializer);
+    sse_encode_f_64(self.y, serializer);
+    sse_encode_f_64(self.rx, serializer);
+    sse_encode_f_64(self.ry, serializer);
+  }
+
+  @protected
+  void sse_encode_label_point(LabelPoint self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.x, serializer);
+    sse_encode_f_64(self.y, serializer);
+  }
+
+  @protected
+  void sse_encode_label_shape(LabelShape self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.labelType, serializer);
+    sse_encode_f_64(self.aspect, serializer);
+    sse_encode_list_label_point(self.outline, serializer);
+    sse_encode_label_point(self.cross, serializer);
   }
 
   @protected
@@ -3363,6 +4756,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_club_level_row(
+    List<ClubLevelRow> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_club_level_row(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_club_view(
     List<ClubView> self,
     SseSerializer serializer,
@@ -3371,6 +4776,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_club_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_drill_club_view(
+    List<DrillClubView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_drill_club_view(item, serializer);
     }
   }
 
@@ -3411,6 +4828,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_history_row(
+    List<HistoryRow> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_history_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_label_point(
+    List<LabelPoint> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_label_point(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_prim_f_64_strict(
+    List<Float64List> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_prim_f_64_strict(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_measurement_row(
     List<MeasurementRow> self,
     SseSerializer serializer,
@@ -3432,6 +4885,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     for (final item in self) {
       sse_encode_number_row(item, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putFloat64List(self);
   }
 
   @protected
@@ -3462,6 +4925,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_shot_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_strike_dot(
+    List<StrikeDot> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_strike_dot(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_tape_strike_card(
+    List<TapeStrikeCard> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tape_strike_card(item, serializer);
     }
   }
 
@@ -3589,12 +5076,51 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_drill_call(
+    DrillCall? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_drill_call(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_drill_stage(
+    DrillStage? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_drill_stage(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_f_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_heat_map_view(
+    HeatMapView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_heat_map_view(self, serializer);
     }
   }
 
@@ -3612,6 +5138,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_label_circle(
+    LabelCircle? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_label_circle(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_label_point(
+    LabelPoint? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_label_point(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_mishit_verdict(
     MishitVerdict? self,
     SseSerializer serializer,
@@ -3621,6 +5173,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_mishit_verdict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_pattern_view(
+    PatternView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_pattern_view(self, serializer);
     }
   }
 
@@ -3690,6 +5255,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_pattern_view(PatternView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_label_point(self.centre, serializer);
+    sse_encode_label_circle(self.spread, serializer);
+    sse_encode_String(self.centreLine, serializer);
+    sse_encode_String(self.spreadLine, serializer);
+    sse_encode_String(self.r50Line, serializer);
+  }
+
+  @protected
   void sse_encode_photo_in(PhotoIn self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.root, serializer);
@@ -3728,6 +5303,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_String(self.noClubs, serializer);
     sse_encode_list_club_view(self.clubs, serializer);
     sse_encode_opt_box_autoadd_player_view(self.player, serializer);
+  }
+
+  @protected
+  void sse_encode_progress_view(ProgressView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.title, serializer);
+    sse_encode_label_shape(self.label, serializer);
+    sse_encode_String(self.leftSide, serializer);
+    sse_encode_String(self.rightSide, serializer);
+    sse_encode_opt_box_autoadd_label_circle(self.circle, serializer);
+    sse_encode_opt_String(self.levelLine, serializer);
+    sse_encode_list_strike_dot(self.dots, serializer);
+    sse_encode_opt_box_autoadd_pattern_view(self.pattern, serializer);
+    sse_encode_opt_String(self.patternNeeds, serializer);
+    sse_encode_opt_box_autoadd_heat_map_view(self.heatMap, serializer);
+    sse_encode_opt_String(self.heatMapNeeds, serializer);
+    sse_encode_list_history_row(self.history, serializer);
+    sse_encode_list_club_level_row(self.clubs, serializer);
+    sse_encode_opt_String(self.recordNote, serializer);
   }
 
   @protected
@@ -3850,6 +5444,61 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.untracked, serializer);
     sse_encode_opt_String(self.photoPath, serializer);
     sse_encode_list_String(self.leftOut, serializer);
+  }
+
+  @protected
+  void sse_encode_strike_dot(StrikeDot self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_label_point(self.at, serializer);
+    sse_encode_drill_stage(self.stage, serializer);
+  }
+
+  @protected
+  void sse_encode_tape_in(TapeIn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.root, serializer);
+    sse_encode_String(self.playerId, serializer);
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.rawPath, serializer);
+    sse_encode_i_64(self.width, serializer);
+    sse_encode_i_64(self.height, serializer);
+    sse_encode_String(self.capturedAt, serializer);
+    sse_encode_String(self.now, serializer);
+    sse_encode_opt_box_autoadd_drill_call(self.call, serializer);
+  }
+
+  @protected
+  void sse_encode_tape_outcome(TapeOutcome self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_tape_status(self.status, serializer);
+    sse_encode_list_tape_strike_card(self.strikes, serializer);
+    sse_encode_opt_String(self.pendingId, serializer);
+    sse_encode_opt_String(self.cropPath, serializer);
+    sse_encode_opt_String(self.message, serializer);
+    sse_encode_bool(self.retakeHelps, serializer);
+    sse_encode_String(self.blockLine, serializer);
+    sse_encode_opt_String(self.blockResult, serializer);
+    sse_encode_opt_String(self.suggestion, serializer);
+    sse_encode_label_shape(self.label, serializer);
+    sse_encode_opt_box_autoadd_label_circle(self.circle, serializer);
+  }
+
+  @protected
+  void sse_encode_tape_status(TapeStatus self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_tape_strike_card(
+    TapeStrikeCard self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.strikeId, serializer);
+    sse_encode_String(self.position, serializer);
+    sse_encode_opt_String(self.verdict, serializer);
+    sse_encode_opt_box_autoadd_label_point(self.dot, serializer);
   }
 
   @protected

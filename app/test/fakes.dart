@@ -553,8 +553,8 @@ String? rustDisplay(double? loft) {
 /// The phone with no Swift behind it.
 ///
 /// The camera, the library and the reader answer what a test queues, in order: each [takePhoto] the
-/// next of [taken] (`null` is a cancel), each [pickPhotos] the next of [picks], and each [readScreen]
-/// the next of [reads]. A call with nothing queued
+/// next of [taken] (`null` is a cancel), each [pickPhotos] the next of [picks], each [readScreen]
+/// the next of [reads], and each [decodePhoto] the next of [decodes]. A call with nothing queued
 /// fails the test, since the test did not say what the golfer did. [calls] logs every call in order.
 class FakePhone implements Phone {
   FakePhone({
@@ -562,9 +562,11 @@ class FakePhone implements Phone {
     List<Photo?>? taken,
     List<PhotoPick>? picks,
     List<Object>? reads,
+    List<Object>? decodes,
   }) : taken = taken ?? [],
        picks = picks ?? [],
-       reads = reads ?? [];
+       reads = reads ?? [],
+       decodes = decodes ?? [];
 
   static const documents = '/fake/Documents';
 
@@ -575,6 +577,11 @@ class FakePhone implements Phone {
   /// What each [readScreen] answers, in order: a [ScreenRead], or a [PlatformException] it throws, as
   /// Swift's `unreadable` reaches Dart. [M38 P21]
   final List<Object> reads;
+
+  /// What each [decodePhoto] answers, in order: a [DecodedPhoto], or a [PlatformException] it
+  /// throws, as Swift's `unreadable` and `unwritable` reach Dart. No file is written: a test that
+  /// hands the answer to real Rust writes the pixels itself. [M46 P22]
+  final List<Object> decodes;
 
   /// What [share] answers: whether the golfer finished an action with the file.
   bool shareCompletes = true;
@@ -607,13 +614,30 @@ class FakePhone implements Phone {
     return camera;
   }
 
+  /// Logged as `takePhoto screen` or `takePhoto tape`, so a test can say which camera was asked for.
   @override
-  Future<Photo?> takePhoto() async {
-    calls.add('takePhoto');
+  Future<Photo?> takePhoto({
+    CameraOverlay overlay = CameraOverlay.screen,
+  }) async {
+    calls.add('takePhoto ${overlay.name}');
     if (taken.isEmpty) {
       throw StateError('takePhoto with no photo queued');
     }
     return taken.removeAt(0);
+  }
+
+  /// Logged as `decodePhoto <path> <root>`.
+  @override
+  Future<DecodedPhoto> decodePhoto(String path, {required String root}) async {
+    calls.add('decodePhoto $path $root');
+    if (decodes.isEmpty) {
+      throw StateError('decodePhoto with no decode queued');
+    }
+    final answer = decodes.removeAt(0);
+    if (answer is PlatformException) {
+      throw answer;
+    }
+    return answer as DecodedPhoto;
   }
 
   @override

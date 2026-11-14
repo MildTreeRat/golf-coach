@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/phone/phone.dart';
 
 // `ChannelPhone` against a mocked `golf/phone`, with no Swift: what each answer Swift writes becomes in
-// Dart, and `Photo.discard`. [M38 P20]
+// Dart, and `Photo.discard`. [M38 P20] The tape camera's overlay and `decodePhoto` [M46 P22].
 //
 // The other half, that Swift writes those answers, is `integration_test/phone_test.dart` as far as a
 // Simulator reaches, and P30 on the iPhone for what a finger has to drive.
@@ -74,6 +74,72 @@ void main() {
       ),
     );
   });
+
+  test(
+    'the camera is asked for the screen\'s words unless the tape\'s are named',
+    () async {
+      final calls = mock({'takePhoto': (_) => null});
+
+      await phone.takePhoto();
+      await phone.takePhoto(overlay: CameraOverlay.tape);
+
+      expect(calls.map((call) => call.arguments), [
+        {'overlay': 'screen'},
+        {'overlay': 'tape'},
+      ]);
+    },
+  );
+
+  test('a decode sends the photo and the data root, and answers Swift\'s path and size as they stand', () async {
+    final calls = mock({
+      'decodePhoto': (_) => {
+        'rawPath': '/Documents/processed/.app/tmp/tape-1.rgba',
+        'width': 3024,
+        'height': 4032,
+      },
+    });
+
+    final decoded = await phone.decodePhoto(
+      '/tmp/camera/camera-20261113-191203.jpg',
+      root: '/Documents/processed',
+    );
+
+    expect(calls.single.arguments, {
+      'path': '/tmp/camera/camera-20261113-191203.jpg',
+      'root': '/Documents/processed',
+    });
+    expect(decoded.rawPath, '/Documents/processed/.app/tmp/tape-1.rgba');
+    expect(decoded.width, 3024);
+    expect(decoded.height, 4032);
+  });
+
+  test(
+    'a photo that cannot be decoded reaches Dart as Swift\'s code and sentence',
+    () async {
+      mock({
+        'decodePhoto': (_) => throw PlatformException(
+          code: 'unreadable',
+          message: 'Core Image cannot open /tmp/camera/camera-1.jpg',
+        ),
+      });
+
+      await expectLater(
+        phone.decodePhoto(
+          '/tmp/camera/camera-1.jpg',
+          root: '/Documents/processed',
+        ),
+        throwsA(
+          isA<PlatformException>()
+              .having((error) => error.code, 'code', 'unreadable')
+              .having(
+                (error) => error.message,
+                'message',
+                contains('cannot open'),
+              ),
+        ),
+      );
+    },
+  );
 
   test('a pick keeps its order, comes from the library, and keeps what was skipped', () async {
     mock({

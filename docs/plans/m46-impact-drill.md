@@ -63,7 +63,7 @@ machine, pull on the new" as its precondition.
 | **P19** | 🪟 Facade: the drill's actions (start, stage, suggestions, calls) | ✅ Done *(2026-11-13)* |
 | **P20** | 🪟 Facade: the progress views (dots, level, pattern, heat map, roll-up) | ✅ Done *(2026-11-13)* |
 | **P21** | 🪟 Export carries `drills/`, and `golf-lab import-export` keeps it | ✅ Done *(2026-11-13)* |
-| **P22** | 🍎 Swift: the photo decoded for Rust, and the tape camera's overlay | ⬜ |
+| **P22** | 🍎 Swift: the photo decoded for Rust, and the tape camera's overlay | ✅ Done *(2026-11-13)* |
 | **P23** | 🍎 The Drills page: picker, strike loop, reading card, pick and missed tape | ⬜ |
 | **P24** | 🍎 The Drills page: baseline, block end, suggestions, differential calls | ⬜ |
 | **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ⬜ |
@@ -3203,3 +3203,78 @@ named as skipped where they are not), then write the three records, and commit `
    - The doc-truth test passes (91).
    - **Two rules were mutated, and the tests caught both.** Ignoring `last/` failed 4 tests. Writing the
      state at an equal time failed the equal-time case.
+
+### P22 (2026-11-13)
+
+1. **Swift decodes the photo for Rust, and the camera takes the tape's words.** On the Mac, after P21's
+   commit.
+   - **`decodePhoto(path, root)`** answers `{rawPath, width, height}`. `PhotoDecode.swift` (new) calls
+     `ScreenReader.decode` and `ScreenReader.Pixels` rather than copying them, so the pixels Rust reads are the
+     ones Vision reads: upright by the Orientation tag, sRGB, RGBA8. It packs each row (Core Image may pad
+     one), writes `tape-<uuid>.rgba` atomically, and leaves the photo itself for `Photo.discard`. Off the main
+     thread, as `readScreen` is. Refusals: `unreadable`, `unwritable`, `bad_arguments`, and none leaves a file.
+   - **`takePhoto`'s `overlay`**, `screen` or `tape`. Dart always sends it, and Swift takes none as the screen.
+     A name that is not one is `bad_arguments`, refused before the camera is asked for, which is what lets the
+     Simulator reach it. The tape's words are the section's. The hint now wraps: `PaddedLabel` insets its
+     `textRect`, since padding added to `intrinsicContentSize` would cut a two-line hint short. The flash stays
+     off for both. `no_camera` and `camera_denied` name the label, and leave out the library, for the tape.
+2. **One call beyond the section: Dart passes the data root.** The section has Swift write "under
+   `<Documents>/processed/.app/tmp/`". Swift takes `root` and writes under `<root>/.app/tmp/`, which is that
+   path on the phone. Two reasons:
+   - `PhoneChannel.documentsDir`'s doc makes the data root "Dart's to name". Taking it means the path Rust
+     checks (`TakenPhoto::of`, a component compare) is built from the one root Dart passes to both.
+   - A test can decode into a scratch root. `integration_test/test_host.dart` keeps the app's own
+     `Documents/processed/` out of every test.
+   - `.app/tmp` is written once in Swift (`PhotoDecode.tmpPath`), naming Rust's `Dirs::app` and `TMP_DIR`.
+3. **Edits beyond the Touch line.**
+   - **The regenerated bindings**, as the Do line asks. `codegen_check.sh` settles at **34 functions bound**,
+     the nine of `api::drill` among them.
+   - **`app/rust/Cargo.lock`** gained `impact`, `analysis`, `feedback` and `jpeg-encoder 0.7.1` (P18 finding 7).
+     `cargo test -p app --test lock_agreement` passes (7).
+   - **`Info.plist`'s `NSCameraUsageDescription`** now names the label as well as the screen, since the
+     prompt is the one place iOS says what the camera is for.
+   - **`project.pbxproj`** gained `PhotoDecode.swift` by C4's recipe: file reference `73F0F4FA93D8E22102B4FCE8`
+     and build file `DCB01B8CD6ACD8EE056CBCCA`, each checked absent first. `plutil -lint` passes, and the
+     Xcode build rewrote nothing. **Its digest is now `539a3575…2dc65e84`**, replacing M38's `7130d00c…`.
+4. **The integration test decodes a JPEG, and says so.** It is M33's portrait capture
+   `spikes/vision-ocr/captures/2026-10-07-1.jpg`, 1932 × 2576 with no Orientation tag. There is no P3 photo on
+   this clone and no HEIC in the repo (P3 finding 10, "For P22"). **Neither a HEIC nor the turn is exercised
+   here.** Both are `ScreenReader.decode`'s, unchanged.
+   - **What it pins**: the file lands directly in `<root>/.app/tmp/` at exactly `w × h × 4` bytes. A second
+     decode is a file of its own, and the photo stays.
+   - **"Rust reads its size back"**: the capture through real `record_tape_photo` at Swift's size stores
+     `no_label` and keeps a `tape-*.jpg` in `.app/failed/`. The same photo one row short stores
+     `decode_failed`. Rust deleted both raw files.
+   - **Speed**: both took well under a second on the Simulator. The whole file ran in about 1 s of test after
+     a 24 s Xcode build.
+5. **For P23**:
+   - **The loop's calls**: `takePhoto(overlay: CameraOverlay.tape)`, then
+     `decodePhoto(photo.path, root: model.root)`, then `recordTapePhoto`, then `photo.discard()`.
+     `recordTapePhoto` deletes the raw file whatever it answers. **A `DecodedPhoto` never passed to it is
+     P23's to delete**, at 48 MB for a 12 MP photo.
+   - **A `decodePhoto` refusal stores nothing**, since no file reaches Rust. Rust's `decode_failed` is reached
+     only by a raw file that is missing or the wrong size. Whether the page shows Swift's sentence, as
+     `record_flow`'s `_sentenceOf` does for `readScreen`, is P23's call. C5 lists `decode_failed` as a
+     reader outcome, and a camera photo that Core Image cannot open has not been seen.
+   - **`FakePhone`** logs `takePhoto screen` or `takePhoto tape`, and `decodePhoto <path> <root>`. It answers
+     `decodePhoto` from `decodes`: a `DecodedPhoto`, or a `PlatformException` to throw. It writes no file, so a
+     widget test passing its answer to real Rust writes the raw RGBA itself.
+   - **P13's synthetic photos are PNGs** (`tape_scene::keep`, `<name>.png`). So the `RustCore` test can take one
+     through `decodePhoto` on the Simulator rather than writing raw RGBA by hand. An untagged PNG should reach
+     Rust as drawn, being taken as sRGB, but **that is unmeasured**. If a reading moves, compare the decoded
+     bytes with the scene first.
+6. **For P23 and P25**: `HeatMapView.rows` bound as `List<Float64List>`, so P20 finding 3's fallback (flatten
+   to `values` with a `columns` count) was not needed.
+7. **For P29**: the tape overlay has run on no camera. These are unproven until the iPhone:
+   - its words, and whether a two-line hint wraps inside the safe area;
+   - whether "Fill the frame with the club head" frames 25 mm of shaft (P10 finding 11);
+   - the new `NSCameraUsageDescription` sentence.
+   On a fresh install the camera prompt shows it once.
+8. **Verify**:
+   - `flutter analyze` is clean, and `dart format` changes nothing over 56 files.
+   - `flutter test` passes 174, 3 of them new in `test/phone_test.dart`.
+   - `app/tool/sim_test.sh integration_test/phone_test.dart` passes 9, 5 of them new.
+   - `cargo build -p app --target aarch64-apple-ios` builds, and `codegen_check.sh` settles.
+   - The doc-truth test passes (91).
+   - No Rust under `crates/` moved, and nothing under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is
+     newer than the marker.

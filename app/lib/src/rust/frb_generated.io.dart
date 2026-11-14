@@ -13,6 +13,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_io.dart';
 
 import 'third_party/app/api/about.dart';
 import 'third_party/app/api/bay.dart';
+import 'third_party/app/api/drill.dart';
 import 'third_party/app/api/export.dart';
 import 'third_party/app/api/history.dart';
 import 'third_party/app/api/profile.dart';
@@ -62,13 +63,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BlendView dco_decode_box_autoadd_blend_view(dynamic raw);
 
   @protected
+  DrillCall dco_decode_box_autoadd_drill_call(dynamic raw);
+
+  @protected
+  DrillStage dco_decode_box_autoadd_drill_stage(dynamic raw);
+
+  @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  HeatMapView dco_decode_box_autoadd_heat_map_view(dynamic raw);
 
   @protected
   PlatformInt64 dco_decode_box_autoadd_i_64(dynamic raw);
 
   @protected
+  LabelCircle dco_decode_box_autoadd_label_circle(dynamic raw);
+
+  @protected
+  LabelPoint dco_decode_box_autoadd_label_point(dynamic raw);
+
+  @protected
   MishitVerdict dco_decode_box_autoadd_mishit_verdict(dynamic raw);
+
+  @protected
+  PatternView dco_decode_box_autoadd_pattern_view(dynamic raw);
 
   @protected
   PhotoIn dco_decode_box_autoadd_photo_in(dynamic raw);
@@ -89,13 +108,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ShotCard dco_decode_box_autoadd_shot_card(dynamic raw);
 
   @protected
+  TapeIn dco_decode_box_autoadd_tape_in(dynamic raw);
+
+  @protected
   TargetShape dco_decode_box_autoadd_target_shape(dynamic raw);
 
   @protected
   CardRow dco_decode_card_row(dynamic raw);
 
   @protected
+  ClubLevelRow dco_decode_club_level_row(dynamic raw);
+
+  @protected
   ClubView dco_decode_club_view(dynamic raw);
+
+  @protected
+  DrillCall dco_decode_drill_call(dynamic raw);
+
+  @protected
+  DrillClubView dco_decode_drill_club_view(dynamic raw);
+
+  @protected
+  DrillStage dco_decode_drill_stage(dynamic raw);
+
+  @protected
+  DrillView dco_decode_drill_view(dynamic raw);
 
   @protected
   EventKind dco_decode_event_kind(dynamic raw);
@@ -122,10 +159,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Handedness dco_decode_handedness(dynamic raw);
 
   @protected
+  HeatMapView dco_decode_heat_map_view(dynamic raw);
+
+  @protected
+  HistoryRow dco_decode_history_row(dynamic raw);
+
+  @protected
   int dco_decode_i_32(dynamic raw);
 
   @protected
   PlatformInt64 dco_decode_i_64(dynamic raw);
+
+  @protected
+  LabelCircle dco_decode_label_circle(dynamic raw);
+
+  @protected
+  LabelPoint dco_decode_label_point(dynamic raw);
+
+  @protected
+  LabelShape dco_decode_label_shape(dynamic raw);
 
   @protected
   List<String> dco_decode_list_String(dynamic raw);
@@ -137,7 +189,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CardRow> dco_decode_list_card_row(dynamic raw);
 
   @protected
+  List<ClubLevelRow> dco_decode_list_club_level_row(dynamic raw);
+
+  @protected
   List<ClubView> dco_decode_list_club_view(dynamic raw);
+
+  @protected
+  List<DrillClubView> dco_decode_list_drill_club_view(dynamic raw);
 
   @protected
   List<FieldEdit> dco_decode_list_field_edit(dynamic raw);
@@ -149,10 +207,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<GolferView> dco_decode_list_golfer_view(dynamic raw);
 
   @protected
+  List<HistoryRow> dco_decode_list_history_row(dynamic raw);
+
+  @protected
+  List<LabelPoint> dco_decode_list_label_point(dynamic raw);
+
+  @protected
+  List<Float64List> dco_decode_list_list_prim_f_64_strict(dynamic raw);
+
+  @protected
   List<MeasurementRow> dco_decode_list_measurement_row(dynamic raw);
 
   @protected
   List<NumberRow> dco_decode_list_number_row(dynamic raw);
+
+  @protected
+  Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
 
   @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
@@ -162,6 +232,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ShotRow> dco_decode_list_shot_row(dynamic raw);
+
+  @protected
+  List<StrikeDot> dco_decode_list_strike_dot(dynamic raw);
+
+  @protected
+  List<TapeStrikeCard> dco_decode_list_tape_strike_card(dynamic raw);
 
   @protected
   List<TargetShape> dco_decode_list_target_shape(dynamic raw);
@@ -197,13 +273,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BlendView? dco_decode_opt_box_autoadd_blend_view(dynamic raw);
 
   @protected
+  DrillCall? dco_decode_opt_box_autoadd_drill_call(dynamic raw);
+
+  @protected
+  DrillStage? dco_decode_opt_box_autoadd_drill_stage(dynamic raw);
+
+  @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  HeatMapView? dco_decode_opt_box_autoadd_heat_map_view(dynamic raw);
 
   @protected
   PlatformInt64? dco_decode_opt_box_autoadd_i_64(dynamic raw);
 
   @protected
+  LabelCircle? dco_decode_opt_box_autoadd_label_circle(dynamic raw);
+
+  @protected
+  LabelPoint? dco_decode_opt_box_autoadd_label_point(dynamic raw);
+
+  @protected
   MishitVerdict? dco_decode_opt_box_autoadd_mishit_verdict(dynamic raw);
+
+  @protected
+  PatternView? dco_decode_opt_box_autoadd_pattern_view(dynamic raw);
 
   @protected
   PlayerView? dco_decode_opt_box_autoadd_player_view(dynamic raw);
@@ -223,6 +317,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TargetShape? dco_decode_opt_box_autoadd_target_shape(dynamic raw);
 
   @protected
+  PatternView dco_decode_pattern_view(dynamic raw);
+
+  @protected
   PhotoIn dco_decode_photo_in(dynamic raw);
 
   @protected
@@ -233,6 +330,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ProfileView dco_decode_profile_view(dynamic raw);
+
+  @protected
+  ProgressView dco_decode_progress_view(dynamic raw);
 
   @protected
   ReadLog dco_decode_read_log(dynamic raw);
@@ -269,6 +369,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotRow dco_decode_shot_row(dynamic raw);
+
+  @protected
+  StrikeDot dco_decode_strike_dot(dynamic raw);
+
+  @protected
+  TapeIn dco_decode_tape_in(dynamic raw);
+
+  @protected
+  TapeOutcome dco_decode_tape_outcome(dynamic raw);
+
+  @protected
+  TapeStatus dco_decode_tape_status(dynamic raw);
+
+  @protected
+  TapeStrikeCard dco_decode_tape_strike_card(dynamic raw);
 
   @protected
   TargetShape dco_decode_target_shape(dynamic raw);
@@ -337,15 +452,35 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BlendView sse_decode_box_autoadd_blend_view(SseDeserializer deserializer);
 
   @protected
+  DrillCall sse_decode_box_autoadd_drill_call(SseDeserializer deserializer);
+
+  @protected
+  DrillStage sse_decode_box_autoadd_drill_stage(SseDeserializer deserializer);
+
+  @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  HeatMapView sse_decode_box_autoadd_heat_map_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   PlatformInt64 sse_decode_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  LabelCircle sse_decode_box_autoadd_label_circle(SseDeserializer deserializer);
+
+  @protected
+  LabelPoint sse_decode_box_autoadd_label_point(SseDeserializer deserializer);
+
+  @protected
   MishitVerdict sse_decode_box_autoadd_mishit_verdict(
     SseDeserializer deserializer,
   );
+
+  @protected
+  PatternView sse_decode_box_autoadd_pattern_view(SseDeserializer deserializer);
 
   @protected
   PhotoIn sse_decode_box_autoadd_photo_in(SseDeserializer deserializer);
@@ -368,13 +503,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ShotCard sse_decode_box_autoadd_shot_card(SseDeserializer deserializer);
 
   @protected
+  TapeIn sse_decode_box_autoadd_tape_in(SseDeserializer deserializer);
+
+  @protected
   TargetShape sse_decode_box_autoadd_target_shape(SseDeserializer deserializer);
 
   @protected
   CardRow sse_decode_card_row(SseDeserializer deserializer);
 
   @protected
+  ClubLevelRow sse_decode_club_level_row(SseDeserializer deserializer);
+
+  @protected
   ClubView sse_decode_club_view(SseDeserializer deserializer);
+
+  @protected
+  DrillCall sse_decode_drill_call(SseDeserializer deserializer);
+
+  @protected
+  DrillClubView sse_decode_drill_club_view(SseDeserializer deserializer);
+
+  @protected
+  DrillStage sse_decode_drill_stage(SseDeserializer deserializer);
+
+  @protected
+  DrillView sse_decode_drill_view(SseDeserializer deserializer);
 
   @protected
   EventKind sse_decode_event_kind(SseDeserializer deserializer);
@@ -401,10 +554,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Handedness sse_decode_handedness(SseDeserializer deserializer);
 
   @protected
+  HeatMapView sse_decode_heat_map_view(SseDeserializer deserializer);
+
+  @protected
+  HistoryRow sse_decode_history_row(SseDeserializer deserializer);
+
+  @protected
   int sse_decode_i_32(SseDeserializer deserializer);
 
   @protected
   PlatformInt64 sse_decode_i_64(SseDeserializer deserializer);
+
+  @protected
+  LabelCircle sse_decode_label_circle(SseDeserializer deserializer);
+
+  @protected
+  LabelPoint sse_decode_label_point(SseDeserializer deserializer);
+
+  @protected
+  LabelShape sse_decode_label_shape(SseDeserializer deserializer);
 
   @protected
   List<String> sse_decode_list_String(SseDeserializer deserializer);
@@ -416,7 +584,17 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<CardRow> sse_decode_list_card_row(SseDeserializer deserializer);
 
   @protected
+  List<ClubLevelRow> sse_decode_list_club_level_row(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<ClubView> sse_decode_list_club_view(SseDeserializer deserializer);
+
+  @protected
+  List<DrillClubView> sse_decode_list_drill_club_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<FieldEdit> sse_decode_list_field_edit(SseDeserializer deserializer);
@@ -428,12 +606,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<GolferView> sse_decode_list_golfer_view(SseDeserializer deserializer);
 
   @protected
+  List<HistoryRow> sse_decode_list_history_row(SseDeserializer deserializer);
+
+  @protected
+  List<LabelPoint> sse_decode_list_label_point(SseDeserializer deserializer);
+
+  @protected
+  List<Float64List> sse_decode_list_list_prim_f_64_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<MeasurementRow> sse_decode_list_measurement_row(
     SseDeserializer deserializer,
   );
 
   @protected
   List<NumberRow> sse_decode_list_number_row(SseDeserializer deserializer);
+
+  @protected
+  Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
 
   @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
@@ -443,6 +635,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<ShotRow> sse_decode_list_shot_row(SseDeserializer deserializer);
+
+  @protected
+  List<StrikeDot> sse_decode_list_strike_dot(SseDeserializer deserializer);
+
+  @protected
+  List<TapeStrikeCard> sse_decode_list_tape_strike_card(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<TargetShape> sse_decode_list_target_shape(SseDeserializer deserializer);
@@ -480,13 +680,43 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  DrillCall? sse_decode_opt_box_autoadd_drill_call(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  DrillStage? sse_decode_opt_box_autoadd_drill_stage(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  HeatMapView? sse_decode_opt_box_autoadd_heat_map_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   PlatformInt64? sse_decode_opt_box_autoadd_i_64(SseDeserializer deserializer);
 
   @protected
+  LabelCircle? sse_decode_opt_box_autoadd_label_circle(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  LabelPoint? sse_decode_opt_box_autoadd_label_point(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   MishitVerdict? sse_decode_opt_box_autoadd_mishit_verdict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PatternView? sse_decode_opt_box_autoadd_pattern_view(
     SseDeserializer deserializer,
   );
 
@@ -514,6 +744,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PatternView sse_decode_pattern_view(SseDeserializer deserializer);
+
+  @protected
   PhotoIn sse_decode_photo_in(SseDeserializer deserializer);
 
   @protected
@@ -524,6 +757,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ProfileView sse_decode_profile_view(SseDeserializer deserializer);
+
+  @protected
+  ProgressView sse_decode_progress_view(SseDeserializer deserializer);
 
   @protected
   ReadLog sse_decode_read_log(SseDeserializer deserializer);
@@ -562,6 +798,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotRow sse_decode_shot_row(SseDeserializer deserializer);
+
+  @protected
+  StrikeDot sse_decode_strike_dot(SseDeserializer deserializer);
+
+  @protected
+  TapeIn sse_decode_tape_in(SseDeserializer deserializer);
+
+  @protected
+  TapeOutcome sse_decode_tape_outcome(SseDeserializer deserializer);
+
+  @protected
+  TapeStatus sse_decode_tape_status(SseDeserializer deserializer);
+
+  @protected
+  TapeStrikeCard sse_decode_tape_strike_card(SseDeserializer deserializer);
 
   @protected
   TargetShape sse_decode_target_shape(SseDeserializer deserializer);
@@ -639,7 +890,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_drill_call(
+    DrillCall self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_drill_stage(
+    DrillStage self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_heat_map_view(
+    HeatMapView self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_i_64(
@@ -648,8 +917,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_label_circle(
+    LabelCircle self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_label_point(
+    LabelPoint self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_mishit_verdict(
     MishitVerdict self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_pattern_view(
+    PatternView self,
     SseSerializer serializer,
   );
 
@@ -684,6 +971,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_tape_in(TapeIn self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_target_shape(
     TargetShape self,
     SseSerializer serializer,
@@ -693,7 +983,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_card_row(CardRow self, SseSerializer serializer);
 
   @protected
+  void sse_encode_club_level_row(ClubLevelRow self, SseSerializer serializer);
+
+  @protected
   void sse_encode_club_view(ClubView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_drill_call(DrillCall self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_drill_club_view(DrillClubView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_drill_stage(DrillStage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_drill_view(DrillView self, SseSerializer serializer);
 
   @protected
   void sse_encode_event_kind(EventKind self, SseSerializer serializer);
@@ -720,10 +1025,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_handedness(Handedness self, SseSerializer serializer);
 
   @protected
+  void sse_encode_heat_map_view(HeatMapView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_history_row(HistoryRow self, SseSerializer serializer);
+
+  @protected
   void sse_encode_i_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_i_64(PlatformInt64 self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_label_circle(LabelCircle self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_label_point(LabelPoint self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_label_shape(LabelShape self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
@@ -735,7 +1055,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_card_row(List<CardRow> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_club_level_row(
+    List<ClubLevelRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_club_view(List<ClubView> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_drill_club_view(
+    List<DrillClubView> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_field_edit(
@@ -756,6 +1088,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_history_row(
+    List<HistoryRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_label_point(
+    List<LabelPoint> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_prim_f_64_strict(
+    List<Float64List> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_measurement_row(
     List<MeasurementRow> self,
     SseSerializer serializer,
@@ -764,6 +1114,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_number_row(
     List<NumberRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_f_64_strict(
+    Float64List self,
     SseSerializer serializer,
   );
 
@@ -781,6 +1137,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_shot_row(List<ShotRow> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_strike_dot(
+    List<StrikeDot> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_tape_strike_card(
+    List<TapeStrikeCard> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_target_shape(
@@ -840,7 +1208,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_drill_call(
+    DrillCall? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_drill_stage(
+    DrillStage? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_heat_map_view(
+    HeatMapView? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_box_autoadd_i_64(
@@ -849,8 +1235,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_label_circle(
+    LabelCircle? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_label_point(
+    LabelPoint? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_mishit_verdict(
     MishitVerdict? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_pattern_view(
+    PatternView? self,
     SseSerializer serializer,
   );
 
@@ -885,6 +1289,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_pattern_view(PatternView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_photo_in(PhotoIn self, SseSerializer serializer);
 
   @protected
@@ -895,6 +1302,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_profile_view(ProfileView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_progress_view(ProgressView self, SseSerializer serializer);
 
   @protected
   void sse_encode_read_log(ReadLog self, SseSerializer serializer);
@@ -934,6 +1344,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_shot_row(ShotRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_strike_dot(StrikeDot self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tape_in(TapeIn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tape_outcome(TapeOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tape_status(TapeStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tape_strike_card(
+    TapeStrikeCard self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_target_shape(TargetShape self, SseSerializer serializer);
