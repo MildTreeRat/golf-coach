@@ -9,6 +9,7 @@ pub mod bay;
 pub mod drill;
 pub mod export;
 pub mod history;
+pub mod powder;
 pub mod profile;
 pub mod record;
 pub mod review;

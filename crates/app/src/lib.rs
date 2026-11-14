@@ -53,6 +53,10 @@ mod card;
 pub mod drill;
 mod export;
 mod history;
+// The low-point drill's facade (M44 P10). `pub` for its one seam, `powder::record_powder_photo_with`,
+// which lets a test stand in for the powder reader until P24 wires `impact::powder`, and outside
+// `api`, so the codegen never meets it.
+pub mod powder;
 mod profile;
 mod record;
 mod state;

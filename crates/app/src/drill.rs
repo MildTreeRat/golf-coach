@@ -230,7 +230,8 @@ const PENDING_RECORD: &str = "json";
 
 /// The sentence for a drill state that cannot be read (the plan's P17 finding 4): never read as
 /// absent, because the counters every id comes from live in it.
-const UNREADABLE: &str = "The drill's record on this phone cannot be read, so nothing was stored.";
+pub(crate) const UNREADABLE: &str =
+    "The drill's record on this phone cannot be read, so nothing was stored.";
 
 /// What reads one photo: the reader's outcome, and the label's sides where the outcome found them.
 ///
@@ -1280,11 +1281,11 @@ fn stored_reason(reason: TapeRefusal) -> Result<TapeNotRead, String> {
 
 /// The photo Swift wrote for this call, Rust's once [`TakenPhoto::of`] accepts its path, and
 /// removed when this is dropped, whatever the answer (the module doc).
-struct TakenPhoto(PathBuf);
+pub(crate) struct TakenPhoto(pub(crate) PathBuf);
 
 impl TakenPhoto {
     /// Refuses a path that is not a file directly under `<root>/.app/tmp/`, touching nothing.
-    fn of(root: &Path, raw_path: &str) -> Result<TakenPhoto, String> {
+    pub(crate) fn of(root: &Path, raw_path: &str) -> Result<TakenPhoto, String> {
         let path = PathBuf::from(raw_path);
         let tmp = Dirs::of(root).app.join(TMP_DIR);
         if path.parent() != Some(tmp.as_path()) || path.file_name().is_none() {
@@ -1308,7 +1309,7 @@ impl Drop for TakenPhoto {
 /// Raw RGBA, `width × height` pixels with no header, as RGB, or `None` when the file cannot be read
 /// or is not that size: `decode_failed`. The alpha is dropped in place, since a 12 MP photo is 48 MB
 /// before it and the finder holds more than that again (the plan's P9 finding 13).
-fn decode_raw(path: &Path, width: i64, height: i64) -> Option<Frame> {
+pub(crate) fn decode_raw(path: &Path, width: i64, height: i64) -> Option<Frame> {
     let width = usize::try_from(width).ok().filter(|width| *width > 0)?;
     let height = usize::try_from(height).ok().filter(|height| *height > 0)?;
     let pixels = width.checked_mul(height)?;
@@ -1328,7 +1329,7 @@ fn decode_raw(path: &Path, width: i64, height: i64) -> Option<Frame> {
 }
 
 /// A frame as a JPEG at `quality` (C16's `jpeg-encoder`).
-fn jpeg(frame: &Frame, quality: u8) -> Result<Vec<u8>, String> {
+pub(crate) fn jpeg(frame: &Frame, quality: u8) -> Result<Vec<u8>, String> {
     let too_large = || {
         format!(
             "a {} by {} image is too large for a JPEG",
@@ -1345,7 +1346,7 @@ fn jpeg(frame: &Frame, quality: u8) -> Result<Vec<u8>, String> {
 }
 
 /// The golfer's hand, as `impact` spells it, or a refusal for a golfer not on this phone.
-fn golfer_hand(root: &Path, player_id: &str) -> Result<Handedness, String> {
+pub(crate) fn golfer_hand(root: &Path, player_id: &str) -> Result<Handedness, String> {
     let golfer = GolferStore::new(Dirs::of(root).golfers)
         .get(player_id)
         .ok_or_else(|| format!("golfer '{player_id}' is not on this phone"))?;
@@ -1822,7 +1823,7 @@ pub(crate) fn discard_pending(root: &Path, store: &DrillStore, club: ClubId) -> 
 }
 
 /// `bytes` at `path` through a `.tmp` beside it and a rename, as every store here writes.
-fn write_file(path: &Path, bytes: &[u8]) -> io::Result<()> {
+pub(crate) fn write_file(path: &Path, bytes: &[u8]) -> io::Result<()> {
     if let Some(parent) = path.parent() {
         fs::create_dir_all(parent)?;
     }

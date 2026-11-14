@@ -56,7 +56,7 @@ precondition.
 | **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ✅ Done *(2026-11-14)* |
 | **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ✅ Done *(2026-11-14)* |
 | **P9** | 🪟 `feedback::powder_rules`: the sentences | ✅ Done *(2026-11-14)* |
-| **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ⬜ |
+| **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ✅ Done *(2026-11-14)* |
 | **P11** | 🪟 Facade: the two-tap pick and "No divot" | ⬜ |
 | **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ⬜ |
 | **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ⬜ |
@@ -1252,3 +1252,93 @@ made.
    clean. The clippy count for `-p feedback --all-targets` is 0 before and after. `cargo doc -p feedback
    --no-deps` shows `rules`' four old private-link warnings and none in `powder_rules`. The doc-truth test
    passes (91).
+
+### P10 (2026-11-14)
+
+1. **C15's record path is `crates/app/src/powder.rs`**, its shapes `crates/app/src/api/powder.rs`. The api module holds
+   `PowderIn`, `PowderStatus` (`Read`, `NeedsPick`, `NoNewDivot`, `NotRead`), `PowderOutcome` (the card),
+   `PowderStrikeCard`, `StripView`, `StripSpan` and `record_powder_photo`. The seam is
+   `app::powder::record_powder_photo_with(photo, reader)`, `pub` outside `api` as the tape's is, over
+   `powder::Reader = dyn FnMut(&Frame, Option<&[u8]>, impact::tape::Handedness) -> Reading`. `Reading` is the
+   facade's own answer in `contracts`' terms: `Read { strip, new_line, divots: Vec<SeenDivot> }`, `NeedsPick {
+   strip }`, `NotRead { reason: PowderNotRead, strip: Option<Strip> }`, with `Strip { frame, line_x_px, px_per_in
+   }` and `SeenDivot { start_in, end_in }`. Judging is `analysis::powder` exactly as P8 finding 4 put it, and every
+   word is `powder_rules`' as P9 finding 3 put it. `api/mod.rs` and `lib.rs` list the two modules.
+2. **`crates/app/src/drill.rs` gained `pub(crate)` on seven items and changed nothing else**, which is a file
+   outside this phase's Files line: `UNREADABLE`, `TakenPhoto` with its field and `of`, `decode_raw`, `jpeg`,
+   `golfer_hand` and `write_file`. The Read line names `TakenPhoto` and `decode_raw` to reuse, and a second copy of
+   the photo boundary would be a second thing to drift. M46's tests pass unedited (finding 9).
+3. **Calls this phase made beyond the plan's wording**, each in `powder.rs`'s module doc:
+   - **The reference crosses the seam as the bytes stored, not as a `Frame`.** `last/line.rgb` holds no size (P7
+     finding 4), and the strip's size is the reader's (C10), so only the reader can rebuild a frame from the
+     bytes. That keeps P7 finding 4's recommended answer, the strip's size fixed by `impact::powder`'s constants,
+     and no strip constant lives in the facade.
+   - **Every strike takes the line's next place**, read or not, so `n_on_line` is the strike's order on its line
+     and is never shared. `PowderLine::n_on_line`'s contract doc defines it so ("the last strike's"), and P6
+     finding 3 asks for the first photo to open the line even unread. This departs from the tape on purpose: a
+     tape strike not read records the mark's would-be place and moves nothing.
+   - **A line opens on the drill's first photo, whatever it shows, or for a reading's first divot when the
+     reading says `new_line` against a reference.** With no reference the reader had nothing to register
+     against, so its `new_line` is ignored and the photo stays on the line in progress. Two divots with
+     `new_line` open the line with the first, as the tape's `new_label && at == 0` does.
+   - **The reference advances on `Read` and `NeedsPick` only.** It stays on `divot_clipped`, where the tape's
+     `mark_clipped` advances, because a divot that runs out of the photo is fixed by a wider photo (P6 finding 2's
+     `retake_helps`). It also stays on `no_new_divot` and every refusal. A new line replaces it whole.
+   - **No photo is kept in `.app/failed/`**, where the tape keeps one with no label: Dart keeps every powder
+     original (D16, C14).
+   - **A pending strike waits per club, as the tape's does** (C15's "as M46's are"), in `.app/powder_pending/`
+     (`powder::PENDING_DIR`), apart from `drill_pending/`. The club's next photo stores it as it stands, and
+     another club's photo leaves it waiting. It holds `kind` (`needs_pick` or `no_new_divot`), the strike as
+     stored if unresolved, and `across` (`width_px`, `line_x_px`, `px_per_in`), which turns a tap into inches.
+   - **The reader answering `not_picked`, or `Read` with no divot, is refused** (`Err`) before anything is
+     written, and the photo is removed. `NoNewDivot` with no strip is stored as not read, never held.
+   - **`NEW_LINE` shows when a strike this call stored or holds has `n_on_line == 1`**, so the drill's first photo
+     shows it even when unread. `GUESSTIMATE_NOTE` shows once per card that shows a divot's inches.
+   - **The card's geometry is across the strip only**: `StripView { line_at, window, line_label, target_side }`
+     and each card's `bar` (start to end) and `low_point_at`, as shares from the strip's left edge. A strike stores
+     no place up or down the strip, and a pick is two taps across it (C11). A strip whose width or scale cannot
+     be drawn across (`Across::of`) still stores the reader's inches, and the card goes without geometry.
+   - **`record_powder_photo` is in `api` now, and refuses every photo until P24.** It takes the photo, removes
+     it, stores nothing, and answers `Err` (`NO_READER`), because no reading is ever made up for a photo. So P14
+     binds the final signature, and P24 changes a body, not `api/`.
+4. **For P11**: a tap's share `s` is `(s * width_px - line_x_px) / px_per_in` inches through the pending's
+   `across` (absent: no tap can be placed). The two taps must land as `start <= end` (P6 finding 2): order them or
+   refuse. The pending strike's id and place were taken when the photo was, so a resolution moves no line. Check
+   the club's stage and `window_in` against the pending strike's, as the tape's `resolve` does. `Plan` has no
+   `resolved` field yet, and `PowderStatus` has no `Picked` or `NoDivot`; both are P11's. A `no_new_divot`
+   pending holds its strip and scale too, so whether a pick takes one (the tape's does, its P12 finding 9) is
+   P11's call. `powder_rules` holds no pick prompt. The tape's Dart keeps its own (`tape_card.dart`'s
+   `tapPrompt`), so P11 or P25 chooses.
+5. **For P12**: `Drill::open` writes nothing and makes the club's entry in memory, as the tape's does, so
+   `start_powder` can open through it. `fresh_powder_baseline` should call `discard_pending` before abandoning the
+   block, as the tape's `change_stage` does. `block_line`, `window_of` and `NOT_OFFERED`'s refusal (`"{NOT_OFFERED}
+   ({club})."`) are there to reuse, and `StripSpan` can carry the progress diagram's bars.
+6. **For P13**: `powder_pending/` stays home, as `drill_pending/` does. The export walks named paths, and this
+   phase named no photo folder.
+7. **For P14**: `api::powder` is a new module, so the codegen makes a new Dart file for it.
+8. **For P24**: replace `powder::record`'s body with `record_powder_photo_with(photo, &mut read_photo)`, where
+   `read_photo` rebuilds the reference's `Frame` from the bytes at `impact::powder`'s strip size and maps its
+   outcome into `Reading`: the reasons by wire name into `PowderNotRead`, never `not_picked`. Then delete
+   `NO_READER` and swap the test `record_powder_photo_refuses_every_photo_until_the_reader_is_wired` for P24's
+   test through the real reader. `api/` does not change. **For P20 and P21**: the facade needs, per reading, the
+   strip's RGB frame, `line_x_px` and `px_per_in`, plus each divot's start and end in inches (`start <= end`).
+   Strip pixels are not needed, since the card's geometry is worked from the inches.
+9. **Tests**: `crates/app/tests/powder_record.rs`, 23 tests, every photo stood in. They pin:
+   - a first divot opening the line with its strip as a JPEG of the strip's size and `last/line.rgb`;
+   - the line's places, a new line against a reference, two divots on one strip, and every club on one line and
+     one reference;
+   - the drill's first photo unread opening the line, with the reading after it staying on it;
+   - the card's words and geometry, worked by hand, and a strip with no drawable scale;
+   - a baseline judged at its tenth (start 1.5 in, `baseline_tip(5, 1.5, true)`), one that holds too few at the
+     widest, two divots over a baseline's end, and a ladder block moving in at seven and out at three;
+   - a strike not read never counted, a pick waiting and stored `not_picked`, nothing new waiting with the
+     reference kept, another club's photo leaving a strike waiting, and every reason under its own name;
+   - a raw file of the wrong size, the reader's `not_picked` and an empty reading refused, the driver, the
+     putter, a stranger, a naive time and a bad club refused with the photo removed, a path outside `tmp/`, an
+     unreadable record, `record_powder_photo` refusing until P24, and nothing of the tape's written.
+10. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's crate table do not name `app::powder`.
+11. **Verify**: `cargo test -p app` passes (lib 28, `powder_record` 23, and every other file as before:
+    `drill_record` 18, `drill_actions` 9, `drill_progress` 11, `export_roundtrip` 35). `cargo fmt --check` is
+    clean. The clippy count for `-p app --all-targets` is 18 before and after, and the one in `crates/app` is the
+    old `sort_by` in `drill.rs`. `cargo doc -p app --no-deps` shows the one old warning (`events`). The doc-truth
+    test passes (91).

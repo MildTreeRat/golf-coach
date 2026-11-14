@@ -1,0 +1,907 @@
+//! `record_powder_photo`, driven as Dart drives it: a raw RGBA file under `.app/tmp/`, strings in and
+//! a card out, against a scratch data root. [M44 P10]
+//!
+//! **Every photo here is stood in**: a tiny raw file, and a reader that answers what the test says,
+//! through `app::powder::record_powder_photo_with`, because `impact::powder` is not built until P18
+//! to P22 and is wired at P24, which adds a test through it. What is pinned is what does not depend
+//! on the pixels: the ids and the line's places, the strip and the reference, a baseline and a
+//! block judged at their tenth, two divots over a block's end, the waiting strikes, the refusals,
+//! and the card's words and geometry.
+
+use std::cell::RefCell;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+use app::api::powder::{record_powder_photo, PowderIn, PowderOutcome, PowderStatus, StripSpan};
+use app::api::setup::{create_golfer, init_state, Handedness as Hand};
+use app::powder::{record_powder_photo_with, Reading, SeenDivot, Strip, PENDING_DIR};
+use app::Dirs;
+use contracts::club::ClubId;
+use contracts::drill::{crop_file, LevelEntry};
+use contracts::intent::ClubCategory;
+use contracts::powder::{
+    PowderClubState, PowderLine, PowderNotRead, PowderSource, PowderStage, PowderState,
+    PowderStrike,
+};
+use contracts::Timestamp;
+use feedback::powder_rules::{
+    baseline_tip, block_result, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, TARGET_SIDE,
+};
+use impact::tape::Handedness;
+use impact::Frame;
+use storage::drill_store::{DrillStore, PowderStore};
+use tempfile::TempDir;
+
+const INSTALL: &str = "a1b2";
+const TAKEN: &str = "2026-11-14T09:00:00-05:00";
+const NOW: &str = "2026-11-14T09:00:05-05:00";
+
+/// The stood-in strip: 40 pixels across with the line 8 in from the left, at 8 pixels an inch, so
+/// an inch after the line is a fifth of the way further across.
+const STRIP_W: usize = 40;
+const STRIP_H: usize = 16;
+const LINE_X: f64 = 8.0;
+const PX_PER_IN: f64 = 8.0;
+
+/// Every reason the reader may give, in C8's order, and whether it got as far as cutting the strip.
+const REASONS: [(PowderNotRead, bool); 6] = [
+    (PowderNotRead::NoLine, false),
+    (PowderNotRead::NoDirection, false),
+    (PowderNotRead::NoScale, false),
+    (PowderNotRead::NoNewDivot, true),
+    (PowderNotRead::DivotClipped, true),
+    (PowderNotRead::DecodeFailed, false),
+];
+
+/// A scratch data root with an install id and a right-handed golfer, as first-run setup leaves it.
+struct Phone {
+    _dir: TempDir,
+    root: String,
+}
+
+static PHOTOS: AtomicUsize = AtomicUsize::new(0);
+
+impl Phone {
+    fn new() -> Phone {
+        let dir = tempfile::tempdir().expect("a scratch directory");
+        let root = dir.path().join("processed").display().to_string();
+        init_state(root.clone(), INSTALL.to_string()).expect("an install id");
+        create_golfer(
+            root.clone(),
+            "Aaron".to_string(),
+            Hand::Right,
+            NOW.to_string(),
+        )
+        .expect("a golfer");
+        Phone { _dir: dir, root }
+    }
+
+    fn tmp(&self) -> PathBuf {
+        Dirs::of(&self.root).app.join("tmp")
+    }
+
+    /// A 4 by 2 photo as Swift writes it: raw RGBA under `.app/tmp/`.
+    fn input(&self, club: &str) -> PowderIn {
+        fs::create_dir_all(self.tmp()).expect("tmp");
+        let n = PHOTOS.fetch_add(1, Ordering::Relaxed);
+        let path = self.tmp().join(format!("powder-{n}.rgba"));
+        fs::write(&path, vec![200; 4 * 2 * 4]).expect("a raw photo");
+        PowderIn {
+            root: self.root.clone(),
+            player_id: "aaron".to_string(),
+            club: club.to_string(),
+            raw_path: path.display().to_string(),
+            width: 4,
+            height: 2,
+            captured_at: TAKEN.to_string(),
+            now: NOW.to_string(),
+        }
+    }
+
+    /// One stood-in photo: the reader answers `reading`, whatever the pixels.
+    fn stand_in(&self, club: &str, reading: Reading) -> PowderOutcome {
+        self.try_stand_in(club, reading)
+            .unwrap_or_else(|refused| panic!("{refused}"))
+    }
+
+    fn try_stand_in(&self, club: &str, reading: Reading) -> Result<PowderOutcome, String> {
+        record_powder_photo_with(
+            self.input(club),
+            &mut |_: &Frame, _: Option<&[u8]>, _: Handedness| reading.clone(),
+        )
+    }
+
+    /// One stood-in photo that also answers what the reader was handed as the line's last strip.
+    fn handed(&self, club: &str, reading: Reading) -> (PowderOutcome, Option<Vec<u8>>) {
+        let seen = RefCell::new(None);
+        let outcome = record_powder_photo_with(
+            self.input(club),
+            &mut |_: &Frame, previous: Option<&[u8]>, hand: Handedness| {
+                assert_eq!(hand, Handedness::Right, "the golfer's hand");
+                *seen.borrow_mut() = Some(previous.map(<[u8]>::to_vec));
+                reading.clone()
+            },
+        )
+        .unwrap_or_else(|refused| panic!("{refused}"));
+        (outcome, seen.into_inner().expect("the reader was reached"))
+    }
+
+    fn store(&self) -> PowderStore {
+        PowderStore::open_powder(&self.root, "aaron").expect("a powder store")
+    }
+
+    fn state(&self) -> PowderState {
+        self.store()
+            .state()
+            .expect("a readable state")
+            .expect("a stored state")
+    }
+
+    fn club(&self, club: ClubId) -> PowderClubState {
+        self.state().clubs[&club].clone()
+    }
+
+    fn strikes(&self) -> Vec<PowderStrike> {
+        let log = self.store().all_strikes().expect("readable strikes");
+        assert_eq!(log.skipped, 0);
+        log.strikes
+    }
+
+    fn strike(&self, id: &str) -> PowderStrike {
+        self.strikes()
+            .into_iter()
+            .find(|strike| strike.strike_id == id)
+            .unwrap_or_else(|| panic!("no strike {id}"))
+    }
+
+    fn last_line(&self) -> Option<Vec<u8>> {
+        self.store().last_line().expect("a readable last strip")
+    }
+
+    fn pending(&self, id: &str) -> [PathBuf; 2] {
+        let dir = Dirs::of(&self.root).app.join(PENDING_DIR);
+        [
+            dir.join(format!("{id}.json")),
+            dir.join(format!("{id}.jpg")),
+        ]
+    }
+
+    /// Puts the 7 iron where a test starts it, as an earlier session would have left it, on a line
+    /// already taking strikes.
+    fn seed(&self, club: PowderClubState, strikes_issued: i64) {
+        let mut clubs = std::collections::BTreeMap::new();
+        clubs.insert(ClubId::SevenIron, club);
+        self.store()
+            .put_state(&PowderState {
+                player_id: "aaron".into(),
+                strikes_issued,
+                lines_issued: 1,
+                line: Some(PowderLine {
+                    line_id: "a1b2-P1".into(),
+                    n_on_line: strikes_issued.max(1),
+                }),
+                clubs,
+                updated_at: Timestamp::parse(NOW).unwrap(),
+            })
+            .expect("a seeded state");
+    }
+}
+
+/// A strip filled with `shade`, so that one strip's bytes are told from another's.
+fn strip(shade: u8) -> Strip {
+    Strip {
+        frame: Frame {
+            width: STRIP_W,
+            height: STRIP_H,
+            rgb: vec![shade; STRIP_W * STRIP_H * 3],
+        },
+        line_x_px: LINE_X,
+        px_per_in: PX_PER_IN,
+    }
+}
+
+fn read(shade: u8, new_line: bool, divots: &[(f64, f64)]) -> Reading {
+    Reading::Read {
+        strip: strip(shade),
+        new_line,
+        divots: divots
+            .iter()
+            .map(|&(start_in, end_in)| SeenDivot { start_in, end_in })
+            .collect(),
+    }
+}
+
+/// One divot on the line in progress.
+fn divot(start_in: f64) -> Reading {
+    read(10, false, &[(start_in, start_in + 2.5)])
+}
+
+fn needs_pick(shade: u8) -> Reading {
+    Reading::NeedsPick {
+        strip: strip(shade),
+    }
+}
+
+fn refused(reason: PowderNotRead) -> Reading {
+    let cut = REASONS
+        .iter()
+        .find(|(each, _)| *each == reason)
+        .is_some_and(|(_, cut)| *cut);
+    Reading::NotRead {
+        reason,
+        strip: cut.then(|| strip(99)),
+    }
+}
+
+/// Inches from the line as a share across the stood-in strip, worked by hand.
+fn share(inches: f64) -> f64 {
+    (LINE_X + inches * PX_PER_IN) / STRIP_W as f64
+}
+
+fn close(a: f64, b: f64) -> bool {
+    (a - b).abs() < 1e-12
+}
+
+/// The JPEG's size, from its baseline frame header, so a strip is checked without a decoder.
+fn jpeg_size(path: &Path) -> (usize, usize) {
+    let bytes = fs::read(path).unwrap_or_else(|e| panic!("{}: {e}", path.display()));
+    assert_eq!(&bytes[..2], [0xFF, 0xD8], "{} is no JPEG", path.display());
+    assert_eq!(&bytes[bytes.len() - 2..], [0xFF, 0xD9]);
+    let at = bytes
+        .windows(2)
+        .position(|pair| pair == [0xFF, 0xC0])
+        .expect("a baseline frame header");
+    let height = u16::from_be_bytes([bytes[at + 5], bytes[at + 6]]) as usize;
+    let width = u16::from_be_bytes([bytes[at + 7], bytes[at + 8]]) as usize;
+    (width, height)
+}
+
+fn at_level(stage: PowderStage, level: usize) -> PowderClubState {
+    PowderClubState {
+        stage,
+        level: Some(level),
+        block: Vec::new(),
+        history: Vec::new(),
+    }
+}
+
+// --- A reading ------------------------------------------------------------------------------------
+
+/// The drill's first photo: a read divot stored with its strip, the line opened, the reference
+/// written, the photo removed, and the card in `feedback`'s words.
+#[test]
+fn a_first_divot_read_opens_the_line_and_is_stored_with_its_strip() {
+    let phone = Phone::new();
+    let input = phone.input("7i");
+    let raw = input.raw_path.clone();
+    let reading = read(10, true, &[(1.2, 4.0)]);
+    let mut previous = None;
+    let outcome = record_powder_photo_with(input, &mut |_: &Frame, handed: Option<&[u8]>, _| {
+        previous = Some(handed.map(<[u8]>::to_vec));
+        reading.clone()
+    })
+    .unwrap();
+    assert_eq!(
+        previous,
+        Some(None),
+        "the drill's first photo has no reference"
+    );
+    assert_eq!(outcome.status, PowderStatus::Read, "{outcome:?}");
+    assert!(!Path::new(&raw).exists(), "the photo stays");
+
+    let one = phone.strike("a1b2-1");
+    assert_eq!(one.source, Some(PowderSource::Read));
+    assert_eq!(one.divot(), Some((1.2, 4.0)));
+    assert_eq!((one.line_id.as_str(), one.n_on_line), ("a1b2-P1", 1));
+    assert_eq!((one.stage, one.window_in), (PowderStage::Baseline, None));
+    assert_eq!(
+        (one.club, one.category),
+        (ClubId::SevenIron, ClubCategory::MidIron)
+    );
+    assert_eq!(one.reader_version, 1);
+    assert_eq!(one.captured_at, Timestamp::parse(TAKEN).unwrap());
+    let crop = phone.store().crop_path("a1b2-1");
+    assert_eq!(one.crop, Some(crop_file("a1b2-1")));
+    assert_eq!(jpeg_size(&crop), (STRIP_W, STRIP_H));
+    assert_eq!(outcome.strip_path, Some(crop.display().to_string()));
+    assert_eq!(phone.last_line(), Some(strip(10).frame.rgb));
+
+    let state = phone.state();
+    assert_eq!((state.strikes_issued, state.lines_issued), (1, 1));
+    assert_eq!(
+        state.line,
+        Some(PowderLine {
+            line_id: "a1b2-P1".into(),
+            n_on_line: 1
+        })
+    );
+    assert_eq!(state.clubs[&ClubId::SevenIron].block, ["a1b2-1"]);
+    assert_eq!(state.updated_at, Timestamp::parse(NOW).unwrap());
+
+    assert_eq!(outcome.strikes.len(), 1);
+    let card = &outcome.strikes[0];
+    assert_eq!(card.strike_id, "a1b2-1");
+    assert_eq!(
+        card.divot,
+        "Divot starts 1.2 in after the line, ends 4.0 in after it"
+    );
+    assert_eq!(card.verdict, None, "the baseline has no window");
+    assert_eq!(card.ball_first.as_deref(), Some("Ball first"));
+    assert_eq!(
+        card.low_point.as_deref(),
+        Some("Low point about 2.6 in after the line (estimated)")
+    );
+    assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
+    assert_eq!(outcome.guesstimate_note.as_deref(), Some(GUESSTIMATE_NOTE));
+    assert_eq!(outcome.block_line, "Baseline: 1 of 10");
+    assert_eq!(outcome.block_result, None);
+    assert_eq!((outcome.message, outcome.retake_helps), (None, false));
+    assert_eq!(outcome.pending_id, None);
+}
+
+/// The line goes on taking strikes against the last strip until a reading says it is new, and then
+/// the next line opens and its strip replaces the reference whole.
+#[test]
+fn the_line_takes_each_divot_in_turn_until_a_reading_says_it_is_new() {
+    let phone = Phone::new();
+    phone.stand_in("7i", read(10, true, &[(1.0, 3.0)]));
+    let (outcome, previous) = phone.handed("7i", read(20, false, &[(0.5, 2.0)]));
+    assert_eq!(
+        previous,
+        Some(strip(10).frame.rgb),
+        "read against the last strip"
+    );
+    assert_eq!(outcome.line_note, None);
+    let two = phone.strike("a1b2-2");
+    assert_eq!((two.line_id.as_str(), two.n_on_line), ("a1b2-P1", 2));
+    assert_eq!(phone.last_line(), Some(strip(20).frame.rgb));
+
+    let (outcome, previous) = phone.handed("7i", read(30, true, &[(0.8, 2.4)]));
+    assert_eq!(previous, Some(strip(20).frame.rgb));
+    assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
+    let three = phone.strike("a1b2-3");
+    assert_eq!((three.line_id.as_str(), three.n_on_line), ("a1b2-P2", 1));
+    let state = phone.state();
+    assert_eq!((state.strikes_issued, state.lines_issued), (3, 2));
+    assert_eq!(state.line.map(|line| line.line_id), Some("a1b2-P2".into()));
+    assert_eq!(phone.last_line(), Some(strip(30).frame.rgb));
+}
+
+/// A photo missed: both new divots read, each its own strike on one strip, at consecutive places,
+/// with the guesstimate said once on the card.
+#[test]
+fn two_new_divots_are_two_strikes_on_one_strip() {
+    let phone = Phone::new();
+    let outcome = phone.stand_in("7i", read(10, false, &[(1.0, 3.5), (-0.5, 2.0)]));
+    let ids: Vec<&str> = outcome
+        .strikes
+        .iter()
+        .map(|card| card.strike_id.as_str())
+        .collect();
+    assert_eq!(ids, ["a1b2-1", "a1b2-2"]);
+    let (one, two) = (phone.strike("a1b2-1"), phone.strike("a1b2-2"));
+    assert_eq!([one.n_on_line, two.n_on_line], [1, 2]);
+    assert_eq!(one.line_id, two.line_id);
+    let store = phone.store();
+    assert_eq!(
+        fs::read(store.crop_path("a1b2-1")).unwrap(),
+        fs::read(store.crop_path("a1b2-2")).unwrap()
+    );
+    assert_eq!(
+        outcome.strikes[1].ball_first.as_deref(),
+        Some("Fat: the club met the ground before the ball")
+    );
+    assert_eq!(outcome.guesstimate_note.as_deref(), Some(GUESSTIMATE_NOTE));
+    assert_eq!(outcome.block_line, "Baseline: 2 of 10");
+    assert_eq!(phone.state().line.map(|line| line.n_on_line), Some(2));
+}
+
+/// The card's geometry, worked by hand across the stood-in strip: the line, the window the photo was
+/// hit at, the divot's bar and its estimated low point.
+#[test]
+fn the_card_draws_the_line_the_window_and_each_divot_across_the_strip() {
+    let phone = Phone::new();
+    let baseline = phone.stand_in("7i", read(10, false, &[(1.0, 3.0)]));
+    let view = baseline.strip.expect("a strip");
+    assert!(close(view.line_at, share(0.0)) && close(view.line_at, 0.2));
+    assert_eq!(view.window, None, "the baseline has no window");
+    assert_eq!(
+        (view.line_label.as_str(), view.target_side.as_str()),
+        (LINE_LABEL, TARGET_SIDE)
+    );
+    let bar = baseline.strikes[0].bar.expect("a bar");
+    assert!(close(bar.from, 0.4) && close(bar.to, 0.8), "{bar:?}");
+    assert!(close(baseline.strikes[0].low_point_at.unwrap(), 0.6));
+
+    let phone = Phone::new();
+    phone.seed(at_level(PowderStage::Ladder, 3), 0);
+    let ladder = phone.stand_in("7i", read(10, false, &[(2.5, 4.0)]));
+    let window = ladder.strip.and_then(|view| view.window).expect("a window");
+    assert!(close(window.from, share(0.0)) && close(window.to, share(2.0)));
+    let card = &ladder.strikes[0];
+    assert_eq!(card.verdict.as_deref(), Some("Outside 2.0 in"));
+    assert_eq!(
+        card.bar.map(|StripSpan { from, to }| (from, to)),
+        Some((share(2.5), share(4.0)))
+    );
+}
+
+/// A strip nothing can be drawn across still stores the reader's inches, and the card goes without
+/// its geometry.
+#[test]
+fn a_strip_with_no_scale_to_draw_stores_the_inches_and_draws_nothing() {
+    let phone = Phone::new();
+    let mut flat = strip(10);
+    flat.px_per_in = 0.0;
+    let outcome = phone.stand_in(
+        "7i",
+        Reading::Read {
+            strip: flat,
+            new_line: false,
+            divots: vec![SeenDivot {
+                start_in: 1.0,
+                end_in: 2.0,
+            }],
+        },
+    );
+    assert_eq!(phone.strike("a1b2-1").divot(), Some((1.0, 2.0)));
+    assert_eq!(outcome.strip, None);
+    assert_eq!(
+        (outcome.strikes[0].bar, outcome.strikes[0].low_point_at),
+        (None, None)
+    );
+}
+
+// --- The line and the club -------------------------------------------------------------------------
+
+/// The line is the drill's (C4): a second club hits off it, reads against the first club's strip, and
+/// takes the line's next place, while each club keeps its own block.
+#[test]
+fn every_club_hits_off_one_line_and_reads_against_its_one_strip() {
+    let phone = Phone::new();
+    phone.stand_in("7i", read(10, true, &[(1.0, 3.0)]));
+    let (_, previous) = phone.handed("pw", read(20, false, &[(0.5, 1.5)]));
+    assert_eq!(previous, Some(strip(10).frame.rgb));
+    let wedge = phone.strike("a1b2-2");
+    assert_eq!((wedge.line_id.as_str(), wedge.n_on_line), ("a1b2-P1", 2));
+    assert_eq!(wedge.category, ClubCategory::Wedge);
+    let state = phone.state();
+    assert_eq!(state.clubs[&ClubId::SevenIron].block, ["a1b2-1"]);
+    assert_eq!(state.clubs[&ClubId::PitchingWedge].block, ["a1b2-2"]);
+    assert_eq!(phone.last_line(), Some(strip(20).frame.rgb));
+    let store = phone.store();
+    assert!(store.last_line_path().is_file());
+    assert_eq!(fs::read_dir(store.dir().join("last")).unwrap().count(), 1);
+}
+
+/// The drill's first photo opens the line even when it is not read (P6 finding 3), and the reading
+/// after it stays on that line: with no reference the reader had nothing to say a line is new
+/// against, so its `new_line` is not taken.
+#[test]
+fn a_first_photo_not_read_opens_the_line_and_the_reading_after_it_stays_on_it() {
+    let phone = Phone::new();
+    let outcome = phone.stand_in("7i", refused(PowderNotRead::NoLine));
+    assert_eq!(outcome.status, PowderStatus::NotRead);
+    assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
+    let one = phone.strike("a1b2-1");
+    assert_eq!((one.line_id.as_str(), one.n_on_line), ("a1b2-P1", 1));
+    assert_eq!(phone.last_line(), None);
+
+    let (_, previous) = phone.handed("7i", read(10, true, &[(1.0, 3.0)]));
+    assert_eq!(previous, None);
+    let two = phone.strike("a1b2-2");
+    assert_eq!((two.line_id.as_str(), two.n_on_line), ("a1b2-P1", 2));
+    assert_eq!(phone.state().lines_issued, 1);
+}
+
+// --- Blocks -----------------------------------------------------------------------------------------
+
+/// Ten baseline starts. The 1.5 in window holds five (0.5, 0.8, 1.2, 1.4 and 1.5, its edge) and the
+/// 1.0 in window two, so the club starts at level 4, 1.5 in. A fat start is outside every window.
+const BASELINE: [f64; 10] = [0.5, 2.2, 0.8, 3.5, 1.2, -0.5, 1.4, 4.5, 1.5, 2.8];
+
+#[test]
+fn a_baseline_judged_at_its_tenth_strike_sets_the_level_and_moves_the_club_to_the_ladder() {
+    let phone = Phone::new();
+    for (n, start) in BASELINE.iter().enumerate() {
+        let outcome = phone.stand_in("7i", divot(*start));
+        if n < 9 {
+            assert_eq!(outcome.block_line, format!("Baseline: {} of 10", n + 1));
+            assert_eq!(outcome.block_result, None);
+        } else {
+            assert_eq!(outcome.block_result, Some(baseline_tip(5, 1.5, true)));
+            assert_eq!(outcome.block_line, "Block: 0 of 10, 0 inside");
+        }
+    }
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!((club.stage, club.level), (PowderStage::Ladder, Some(4)));
+    assert!(club.block.is_empty());
+    assert_eq!(
+        club.history,
+        [LevelEntry {
+            at: Timestamp::parse(NOW).unwrap(),
+            from: None,
+            to: Some(4),
+            block: (1..=10).map(|n| format!("a1b2-{n}")).collect(),
+        }]
+    );
+
+    let outcome = phone.stand_in("7i", divot(1.0));
+    let ladder = phone.strike("a1b2-11");
+    assert_eq!(
+        (ladder.stage, ladder.window_in),
+        (PowderStage::Ladder, Some(1.5))
+    );
+    assert_eq!(outcome.strikes[0].verdict.as_deref(), Some("Inside 1.5 in"));
+    assert_eq!(outcome.block_line, "Block: 1 of 10, 1 inside");
+}
+
+/// A baseline whose widest window holds too few starts the club at the widest, and says so.
+#[test]
+fn a_baseline_the_widest_window_cannot_hold_starts_at_the_widest() {
+    let phone = Phone::new();
+    let mut outcome = None;
+    for n in 0..10 {
+        let start = if n < 4 { 3.0 } else { -1.0 };
+        outcome = Some(phone.stand_in("7i", divot(start)));
+    }
+    assert_eq!(
+        outcome.unwrap().block_result,
+        Some(baseline_tip(4, 4.0, false))
+    );
+    assert_eq!(phone.club(ClubId::SevenIron).level, Some(0));
+}
+
+/// C10's reading of a block applied to the powder drill: the first divot is the baseline's tenth,
+/// and the second opens the ladder's first block, stamped with the window the judgment left.
+#[test]
+fn two_divots_on_a_baseline_of_nine_close_it_and_open_the_next_block() {
+    let phone = Phone::new();
+    for start in &BASELINE[..9] {
+        phone.stand_in("7i", divot(*start));
+    }
+    let outcome = phone.stand_in("7i", read(10, false, &[(BASELINE[9], 4.0), (1.0, 2.0)]));
+    assert_eq!(outcome.strikes.len(), 2);
+    assert!(outcome.block_result.is_some());
+    let (tenth, next) = (phone.strike("a1b2-10"), phone.strike("a1b2-11"));
+    assert_eq!(
+        (tenth.stage, tenth.window_in),
+        (PowderStage::Baseline, None)
+    );
+    assert_eq!(
+        (next.stage, next.window_in),
+        (PowderStage::Ladder, Some(1.5))
+    );
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!(
+        club.history[0].block.last().map(String::as_str),
+        Some("a1b2-10")
+    );
+    assert_eq!(club.block, ["a1b2-11"]);
+    assert_eq!(outcome.block_line, "Block: 1 of 10, 1 inside");
+    assert_eq!(outcome.strikes[1].verdict.as_deref(), Some("Inside 1.5 in"));
+}
+
+/// A ladder block at 2.0 in: seven inside moves in a level, then three inside moves out.
+#[test]
+fn a_ladder_block_moves_in_at_seven_inside_and_out_at_three() {
+    let phone = Phone::new();
+    phone.seed(at_level(PowderStage::Ladder, 3), 0);
+    let mut outcome = None;
+    for n in 0..10 {
+        let start = if n < 7 { 1.0 } else { 3.0 };
+        outcome = Some(phone.stand_in("7i", divot(start)));
+    }
+    assert_eq!(
+        outcome.unwrap().block_result,
+        Some(block_result(7, 10, 2.0, 1.5, false, false))
+    );
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!(club.level, Some(4));
+    assert_eq!(
+        (club.history[0].from, club.history[0].to),
+        (Some(3), Some(4))
+    );
+
+    let mut outcome = None;
+    for n in 0..10 {
+        let start = if n < 3 { 1.0 } else { 2.0 };
+        outcome = Some(phone.stand_in("7i", divot(start)));
+    }
+    assert_eq!(
+        outcome.unwrap().block_result,
+        Some(block_result(3, 10, 1.5, 2.0, false, false))
+    );
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!(club.level, Some(3));
+    assert_eq!(club.history.len(), 2);
+    assert_eq!(phone.strike("a1b2-11").window_in, Some(1.5));
+}
+
+/// A strike not read is stored and never counted, so it neither fills a block nor moves a level.
+#[test]
+fn a_strike_not_read_is_stored_and_never_counted() {
+    let phone = Phone::new();
+    phone.stand_in("7i", divot(1.0));
+    let outcome = phone.stand_in("7i", refused(PowderNotRead::DivotClipped));
+    assert_eq!(outcome.status, PowderStatus::NotRead);
+    assert_eq!(outcome.block_line, "Baseline: 1 of 10");
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1"]);
+    assert_eq!(outcome.strikes[0].divot, "not read");
+    assert_eq!(
+        (
+            outcome.strikes[0].verdict.as_ref(),
+            outcome.guesstimate_note
+        ),
+        (None, None)
+    );
+}
+
+// --- Strikes that wait, and the reference ---------------------------------------------------------
+
+/// A pick: the strike waits with its strip and its scale, nothing is counted, and the reference
+/// advances, since the divot is on the grass whatever becomes of the pick. The club's next photo
+/// stores it as `not_picked`.
+#[test]
+fn a_divot_that_needs_a_pick_waits_and_the_next_photo_stores_it_not_picked() {
+    let phone = Phone::new();
+    let outcome = phone.stand_in("7i", needs_pick(40));
+    assert_eq!(outcome.status, PowderStatus::NeedsPick);
+    assert_eq!(outcome.pending_id.as_deref(), Some("a1b2-1"));
+    let [record, jpeg] = phone.pending("a1b2-1");
+    assert!(record.is_file() && jpeg.is_file());
+    assert_eq!(jpeg_size(&jpeg), (STRIP_W, STRIP_H));
+    assert_eq!(outcome.strip_path, Some(jpeg.display().to_string()));
+    assert!(outcome.strikes.is_empty());
+    assert!(outcome.strip.is_some());
+    assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
+    assert_eq!((outcome.message, outcome.retake_helps), (None, false));
+    assert!(phone.strikes().is_empty());
+    assert_eq!(phone.last_line(), Some(strip(40).frame.rgb));
+    let state = phone.state();
+    assert_eq!(
+        state.strikes_issued, 1,
+        "the id is issued when the photo is taken"
+    );
+    assert!(state.clubs[&ClubId::SevenIron].block.is_empty());
+    let held: serde_json::Value = serde_json::from_slice(&fs::read(&record).unwrap()).unwrap();
+    assert_eq!(held["kind"], "needs_pick");
+    assert_eq!(
+        (
+            held["across"]["width_px"].as_f64(),
+            held["across"]["line_x_px"].as_f64(),
+            held["across"]["px_per_in"].as_f64()
+        ),
+        (Some(STRIP_W as f64), Some(LINE_X), Some(PX_PER_IN))
+    );
+
+    let (_, previous) = phone.handed("7i", divot(1.0));
+    assert_eq!(previous, Some(strip(40).frame.rgb));
+    let waited = phone.strike("a1b2-1");
+    assert_eq!(waited.not_read, Some(PowderNotRead::NotPicked));
+    assert_eq!((waited.line_id.as_str(), waited.n_on_line), ("a1b2-P1", 1));
+    assert!(phone.store().crop_path("a1b2-1").is_file());
+    assert!(phone.pending("a1b2-1").iter().all(|path| !path.exists()));
+    assert_eq!(phone.strike("a1b2-2").n_on_line, 2);
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-2"]);
+}
+
+/// Nothing new: the strike waits for "No divot" or a retake, and the reference stays, so the
+/// retake still shows the divot as new. The retake stores the waiting strike as `no_new_divot`.
+#[test]
+fn nothing_new_waits_and_leaves_the_reference_for_the_retake() {
+    let phone = Phone::new();
+    phone.stand_in("7i", read(10, true, &[(1.0, 3.0)]));
+    let outcome = phone.stand_in("7i", refused(PowderNotRead::NoNewDivot));
+    assert_eq!(outcome.status, PowderStatus::NoNewDivot);
+    assert_eq!(outcome.pending_id.as_deref(), Some("a1b2-2"));
+    assert_eq!(
+        outcome.message.as_deref(),
+        Some(PowderNotRead::NoNewDivot.sentence())
+    );
+    assert!(outcome.retake_helps);
+    assert_eq!(outcome.guesstimate_note, None);
+    assert_eq!(outcome.line_note, None);
+    assert!(phone.pending("a1b2-2").iter().all(|path| path.is_file()));
+    assert_eq!(phone.last_line(), Some(strip(10).frame.rgb));
+
+    let (retake, previous) = phone.handed("7i", read(20, false, &[(0.6, 2.0)]));
+    assert_eq!(previous, Some(strip(10).frame.rgb), "the reference stayed");
+    assert_eq!(retake.strikes[0].strike_id, "a1b2-3");
+    let waited = phone.strike("a1b2-2");
+    assert_eq!(waited.not_read, Some(PowderNotRead::NoNewDivot));
+    assert_eq!(waited.crop, Some(crop_file("a1b2-2")));
+    assert!(phone.pending("a1b2-2").iter().all(|path| !path.exists()));
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1", "a1b2-3"]);
+}
+
+/// A club's next photo stores only that club's waiting strike, as the tape's does: another club's
+/// photo leaves it waiting.
+#[test]
+fn another_clubs_photo_leaves_a_waiting_strike_waiting() {
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    phone.stand_in("pw", divot(1.0));
+    assert!(phone.pending("a1b2-1").iter().all(|path| path.is_file()));
+    assert_eq!(phone.strikes().len(), 1);
+    phone.stand_in("7i", divot(1.0));
+    assert_eq!(
+        phone.strike("a1b2-1").not_read,
+        Some(PowderNotRead::NotPicked)
+    );
+}
+
+/// Every reason the reader gives is stored under its own name, with the strip when the reader cut
+/// one and none otherwise, and none of them moves the reference.
+#[test]
+fn every_reason_the_reader_gives_is_stored_by_its_own_name_and_leaves_the_reference() {
+    for (reason, cut) in REASONS {
+        let phone = Phone::new();
+        phone.stand_in("7i", read(10, true, &[(1.0, 3.0)]));
+        let outcome = phone.stand_in("7i", refused(reason));
+        let name = serde_json::to_value(reason).unwrap();
+        if reason == PowderNotRead::NoNewDivot {
+            assert_eq!(outcome.status, PowderStatus::NoNewDivot);
+            phone.stand_in("7i", divot(1.0));
+        } else {
+            assert_eq!(outcome.status, PowderStatus::NotRead, "{name}");
+            assert_eq!(outcome.strip_path.is_some(), cut, "{name}");
+        }
+        let stored = phone.strike("a1b2-2");
+        assert_eq!(serde_json::to_value(stored.not_read).unwrap(), name);
+        assert_eq!(stored.crop.is_some(), cut, "{name}");
+        assert_eq!(stored.n_on_line, 2, "{name}");
+        assert_eq!(outcome.message.as_deref(), Some(reason.sentence()));
+        assert_eq!(outcome.retake_helps, reason.retake_helps());
+        let counted: &[&str] = if reason == PowderNotRead::NoNewDivot {
+            &["a1b2-1", "a1b2-3"]
+        } else {
+            &["a1b2-1"]
+        };
+        assert_eq!(phone.club(ClubId::SevenIron).block, counted, "{name}");
+        if reason != PowderNotRead::NoNewDivot {
+            assert_eq!(phone.last_line(), Some(strip(10).frame.rgb), "{name}");
+        }
+    }
+}
+
+/// A raw file of the wrong size never reaches the reader, and is stored as not decoded.
+#[test]
+fn a_raw_file_of_the_wrong_size_is_stored_as_not_decoded() {
+    let phone = Phone::new();
+    let mut input = phone.input("7i");
+    input.width = 5;
+    let outcome = record_powder_photo_with(input, &mut |_: &Frame, _: Option<&[u8]>, _| {
+        panic!("the reader is not reached")
+    })
+    .unwrap();
+    assert_eq!(outcome.status, PowderStatus::NotRead);
+    let stored = phone.strike("a1b2-1");
+    assert_eq!(stored.not_read, Some(PowderNotRead::DecodeFailed));
+    assert_eq!(stored.crop, None);
+}
+
+// --- Refusals ---------------------------------------------------------------------------------------
+
+/// What only the facade gives, or what a reading cannot be, is refused before anything is written,
+/// and the photo is gone all the same.
+#[test]
+fn a_reader_answering_not_picked_or_a_reading_of_no_divot_is_refused() {
+    let phone = Phone::new();
+    for reading in [
+        Reading::NotRead {
+            reason: PowderNotRead::NotPicked,
+            strip: Some(strip(10)),
+        },
+        read(10, false, &[]),
+    ] {
+        let input = phone.input("7i");
+        let raw = input.raw_path.clone();
+        let refused =
+            record_powder_photo_with(input, &mut |_: &Frame, _: Option<&[u8]>, _| reading.clone());
+        assert!(refused.is_err(), "{reading:?}");
+        assert!(!Path::new(&raw).exists());
+    }
+    assert!(!phone.store().state_path().exists());
+    assert!(phone.strikes().is_empty());
+}
+
+/// One way a photo's input is wrong.
+type Change = fn(&mut PowderIn);
+
+/// Refused before anything is written, and the photo is gone all the same, since past the path's
+/// check it is Rust's (C14). The driver and the putter are not offered (D9).
+#[test]
+fn a_refused_photo_stores_nothing_and_is_removed() {
+    let phone = Phone::new();
+    let refusals: [(&str, Change); 5] = [
+        ("driver", |input| input.club = "driver".into()),
+        ("putter", |input| input.club = "putter".into()),
+        ("golfer", |input| input.player_id = "nobody".into()),
+        ("offset", |input| input.now = "2026-11-14T09:00:05".into()),
+        ("club", |input| input.club = "7 iron".into()),
+    ];
+    for (name, change) in refusals {
+        let mut input = phone.input("7i");
+        change(&mut input);
+        let raw = input.raw_path.clone();
+        let refused = record_powder_photo_with(input, &mut |_: &Frame, _: Option<&[u8]>, _| {
+            panic!("{name}: the reader is not reached")
+        });
+        let message = refused.expect_err(name);
+        if name == "driver" || name == "putter" {
+            assert!(message.starts_with(NOT_OFFERED), "{message}");
+            assert!(message.contains(name), "{message}");
+        }
+        assert!(!Path::new(&raw).exists(), "{name}");
+    }
+    assert!(!Path::new(&phone.root).join("drills").exists());
+}
+
+/// A path anywhere but `.app/tmp/` is refused and left alone, so a caller's bug cannot delete a
+/// store's file.
+#[test]
+fn a_photo_outside_the_apps_tmp_is_refused_and_left_where_it_is() {
+    let phone = Phone::new();
+    let elsewhere = Path::new(&phone.root).join("photo.rgba");
+    fs::write(&elsewhere, vec![255; 4 * 2 * 4]).unwrap();
+    let mut input = phone.input("7i");
+    for path in [
+        elsewhere.display().to_string(),
+        phone
+            .tmp()
+            .join("..")
+            .join("photo.rgba")
+            .display()
+            .to_string(),
+    ] {
+        input.raw_path = path.clone();
+        let refused = record_powder_photo_with(
+            input.clone(),
+            &mut |_: &Frame, _: Option<&[u8]>, _: Handedness| divot(1.0),
+        );
+        assert!(refused.is_err(), "{path}");
+    }
+    assert!(elsewhere.is_file());
+}
+
+/// A drill record that cannot be read is never read as a fresh one: the photo is refused with a
+/// sentence and the record is left as it was.
+#[test]
+fn an_unreadable_drill_record_refuses_the_photo_and_is_left_alone() {
+    let phone = Phone::new();
+    let store = phone.store();
+    fs::create_dir_all(store.dir()).unwrap();
+    fs::write(store.state_path(), "{ torn").unwrap();
+    let refused = phone.try_stand_in("7i", divot(1.0));
+    assert!(refused
+        .unwrap_err()
+        .starts_with("The drill's record on this phone cannot be read"));
+    assert_eq!(fs::read_to_string(store.state_path()).unwrap(), "{ torn");
+    assert!(!store.strikes_path().exists());
+}
+
+/// Until P24 wires the reader, the facade's call takes the photo and refuses it, storing nothing:
+/// no photo is answered with a reading nobody made.
+#[test]
+fn record_powder_photo_refuses_every_photo_until_the_reader_is_wired() {
+    let phone = Phone::new();
+    let input = phone.input("7i");
+    let raw = input.raw_path.clone();
+    let refused = record_powder_photo(input).expect_err("no reader yet");
+    assert!(refused.contains("not on this phone yet"), "{refused}");
+    assert!(!Path::new(&raw).exists());
+    assert!(!Path::new(&phone.root).join("drills").exists());
+}
+
+/// The powder drill writes only its own directory: the tape's store, beside it, is never made.
+#[test]
+fn the_powder_drill_writes_nothing_of_the_tapes() {
+    let phone = Phone::new();
+    phone.stand_in("7i", read(10, true, &[(1.0, 3.0)]));
+    phone.stand_in("7i", needs_pick(20));
+    let tape = DrillStore::open(&phone.root, "aaron").unwrap();
+    assert!(!tape.dir().exists());
+    assert!(!Dirs::of(&phone.root).app.join("drill_pending").exists());
+}
