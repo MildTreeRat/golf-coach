@@ -117,14 +117,17 @@
 //! P6 and P7 add the builders that count them. No pose measurement reaches either, so mechanics
 //! enters no grade (Decision 12).
 //!
-//! # M46 judges a drill, and feeds nothing else
+//! # M46 and M44 judge drills, and feed nothing else
 //!
 //! [`drill`] (M46 P14, P15) judges the impact drill over `contracts::drill`'s stored strikes: which
 //! count, which landed inside a circle, the level a baseline starts the ladder at, the step a block
 //! of ten earns, the pattern, a recentre block's goal, a differential call, and what the drill
-//! suggests after each block. Rust first, as [`strike`] was, with no oracle but the M46 plan's
-//! calls. A drill is untracked (ADR-034 §3), so it reads no corpus, and nothing in it reaches
-//! [`strike`]'s grades or the career half.
+//! suggests after each block. Since M44 P5 it also holds the ladder's rhythm every drill shares, and
+//! [`powder`] (M44 P8) judges the low-point drill by it over `contracts::powder`'s strikes: inside a
+//! window, ball first, the estimated low point, a baseline's start level and a block's step. Rust
+//! first, as [`strike`] was, with no oracle but each plan's calls. A drill is untracked (ADR-034
+//! §3), so neither reads a corpus, and nothing in either reaches [`strike`]'s grades or the career
+//! half.
 //!
 //! # What this crate may not reach for
 //!
@@ -149,6 +152,7 @@ pub mod flight_measure;
 pub mod measure;
 pub mod phases;
 pub mod pivot;
+pub mod powder;
 pub mod scoring;
 pub mod shot_measure;
 pub mod smoothing;

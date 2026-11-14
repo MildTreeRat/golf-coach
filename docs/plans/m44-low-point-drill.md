@@ -54,7 +54,7 @@ precondition.
 | **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ✅ Done *(2026-11-14)* |
 | **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ✅ Done *(2026-11-14)* |
 | **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ✅ Done *(2026-11-14)* |
-| **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ⬜ |
+| **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ✅ Done *(2026-11-14)* |
 | **P9** | 🪟 `feedback::powder_rules`: the sentences | ⬜ |
 | **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ⬜ |
 | **P11** | 🪟 Facade: the two-tap pick and "No divot" | ⬜ |
@@ -1117,3 +1117,67 @@ made.
    lines, none of them in `drill_store`. The "before" is P4's recorded figure, because the resumed tree
    already held this phase's change. `cargo doc -p storage --no-deps` shows the 5 warnings P4 recorded,
    with the two `[P21]` links moved down by the new doc, and no new one. The doc-truth test passes (91).
+
+### P8 (2026-11-14)
+
+1. **C5, C6, C7 and C9 are judgments in `crates/analysis/src/powder.rs`**, listed in `lib.rs`, whose paragraph
+   *M46 judges a drill* is now *M46 and M44 judge drills* and names this module (P5 finding 3's leftover). Five
+   functions: `inside(strike, window_in) -> Option<bool>` (`0 <= divot_start_in <= W`, both edges inclusive,
+   the start alone, ADR-038 clause 6), `ball_first(strike) -> Option<bool>`, `low_point_estimate(strike) ->
+   Option<f64>` (`(start + end) / 2`), `start_level(baseline, category) -> Result<Option<usize>, _>` and
+   `judge_block(block, level, category) -> Result<BlockResult, _>`, the last two being P5 finding 3's
+   `start_level_by` and `judge_block_by` over `WINDOWS_IN` and `inside`. Each judgment is a `match` on
+   `source` with no wildcard. No file outside `crates/analysis/` changed.
+2. **Four calls this phase made beyond the plan's wording**, each in the module doc:
+   - **`ball_first` answers `None` for a "No divot"**, where `inside` answers `Some(false)`. The miss is D13's
+     rule for the window. Ball first is a fact about where the club met the ground, and a declaration says
+     only that it took no turf (a thin strike can follow a club that bounced before the ball), so either
+     answer would be a guess (ADR-010 section 2). `low_point_estimate` is `None` for it too.
+   - **`ball_first` is `start >= 0`**, inclusive at the line, so it is `inside`'s near edge with no far one,
+     and a strike inside any window is ball first. A test pins that property.
+   - **`start_level` keeps the tape's `Option`** rather than applying `level_or_widest` itself, although
+     powder has no differential trigger to read the `None`. A view can then say the baseline held fewer than
+     the widest window needs, rather than showing the widest as a level the divots earned.
+   - **A block is judged at `level`'s window in today's table**, not at the `window_in` its strikes stored,
+     as the tape's is judged at its table's radius. A test pins it.
+3. **The refusals.** A category `offers` says no to is refused as `judge_block.category` or
+   `start_level.category` ("the powder drill does not offer a driver club, ..."), before the shared rhythm,
+   whatever the level and the block. The functions take a `ClubCategory`, as the tape's do, not a club. A
+   level past the table is the shared code's `judge_block.level` ("level 6 is past a table of 6 levels"), and
+   a short block or baseline is `judge_block.block` or `start_level.baseline`. There is no powder-only level
+   message, because one table means the shared one is accurate.
+4. **For P10**: a judged baseline leaves its club at `drill::level_or_widest(powder::start_level(..)?)`, and a
+   block is `powder::judge_block(&block, level, category_of(club))`, with the club's stored block ids in
+   order plus the tenth. A strike's own card verdict is `strike.window_in.and_then(|w| inside(strike, w))`,
+   which is `None` in the baseline, where there is no window. The facade composes this: no helper was added
+   for it.
+5. **For P9**: `low_point_estimate` may be negative (a fat divot that also ends before the line), zero (on
+   the line), or after the line for a fat divot that ends past it (`(-1.0 + 3.0) / 2 = 1.0`, pinned). So the
+   estimate's sentence needs "before the line" as well as "after". `ball_first == Some(false)` is the fat
+   strike's line. `BlockResult::at_widest_out` is still set for a powder block and means nothing (P5 finding
+   3). `LowPointMethod::FootPowder.sees().low_point` is `Sight::Estimated`, and a test here pins that the
+   start the ladder reads is `Measured` (P2 finding 5).
+6. **No `GroundContact` builder was added.** P2 finding 3's note is met by `low_point_estimate` being the
+   value a `GroundContact` would take as `low_point_in`. No M44 phase names a caller for one, and rule 5 keeps
+   strikes out of `ShotData`.
+7. **Tests**: `crates/analysis/tests/powder.rs`, 22 tests, every strike passing `Validate`. They pin:
+   - `inside` at both edges and a hair past, for read and picked strikes at every window; a fat start outside
+     every window; "No divot" `Some(false)` and every not-read reason `None`; and the start read, never the
+     end or the estimate.
+   - `ball_first` at the line and either side of it, `None` with no divot, and implied by inside.
+   - The estimate at C18's own card (1.2 to 4.0 in gives 2.6), a fat divot's, a divot of no length, and
+     `None` with no divot.
+   - A worked baseline with a pick, a fat start, a "No divot" and a photo not read starting at 1.5 in (level
+     4), moving to 2.0 in with a hair more, and ten on the line at the tightest. One holding four at the widest
+     names no level and starts at the widest, and ten declarations are a baseline.
+   - A worked block at 2.0 in moving in at seven, staying at six and moving out at three. Both ends of the
+     table. Judged at the level's window and not the stored one. Strikes not read change nothing.
+   - Every offered category judged alike, the others refused first. The driver and putter refused by name.
+     The level and block refusals in order. The two functions equal to the shared rhythm at every level and
+     inside count.
+   The worked cases assert C5's table and the rhythm's constants as their premise, as `tests/drill.rs`'s do.
+8. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's crate table do not name `analysis::powder`.
+9. **Verify**: `cargo test -p analysis` passes (lib 447, `powder` 22, `drill` 51, and the rest as before).
+   `cargo fmt --check` is clean. The clippy count for `-p analysis --all-targets` is 0 before and after.
+   `cargo doc -p analysis --no-deps` shows no warning in `powder.rs` or `lib.rs`. The doc-truth test passes
+   (91).
