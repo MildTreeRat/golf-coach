@@ -52,7 +52,7 @@ precondition.
 | **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ✅ Done *(2026-11-14)* |
 | **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ✅ Done *(2026-11-14)* |
 | **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ✅ Done *(2026-11-14)* |
-| **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ⬜ |
+| **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ✅ Done *(2026-11-14)* |
 | **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ⬜ |
 | **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ⬜ |
 | **P9** | 🪟 `feedback::powder_rules`: the sentences | ⬜ |
@@ -995,3 +995,61 @@ made.
    `drill_record` 9, `drill_actions` 11, `drill_progress` 18 and `export_roundtrip` 35. `cargo fmt --check` is
    clean. The clippy count for `-p analysis --all-targets` is 0 before and after. `cargo doc -p analysis
    --no-deps` shows no warning in `drill.rs`. The doc-truth test passes (91).
+
+### P6 (2026-11-14)
+
+1. **C3 to C7 are shapes in `crates/contracts/src/powder.rs`**, listed in `lib.rs` as the crate's eighth module
+   with no Python twin. The table is `WINDOWS_IN` (C5's six, carried in the module doc with "no floor cuts it in
+   M44", as P1 finding 3 asked), `window_in(level) -> Option<f64>` (`None` past the table) and `offers(category)`,
+   a `const fn` `match` with no wildcard answering D9 (true for `wood`, `hybrid` and the irons and wedges, false
+   for `driver`, `putter` and `all`). The ids are `line_id` (`<install>-P<N>`), with `drill::strike_id` and
+   `drill::crop_file` reused. The vocabulary is `PowderStage`, `PowderSource` (`read`, `picked`,
+   `declared_no_divot`) and `PowderNotRead` (C8's six and the facade's `not_picked`, each with its sentence and
+   `retake_helps`). The records are `PowderStrike` (with `counts()` and `divot()`), `PowderLine`,
+   `PowderClubState` and `PowderState`, the last three of which are `validated!` with the strike (P4 finding 3).
+   `DrillRecord` and `DrillStateDoc` are implemented as the tape's are, `counts` inherent and the trait
+   delegating. No file outside `crates/contracts/` changed, and `drill.rs` is untouched.
+2. **Four calls this phase made beyond the plan's wording**, each recorded in the module's docs:
+   - **`PowderStage` is the powder drill's own**, two variants, rather than the tape's `DrillStage` with
+     `recentre` and `differential` refused at run time (P3 finding 2 left the choice). So neither can be stored,
+     a powder strike reading `"recentre"` fails to parse, and M46's guard is not touched.
+   - **A divot's end before its start is refused** (`PowderStrike.divot_end_in`), which P2 finding 3 left to
+     this phase. The club travels toward the target through the turf, so a reversed pair is a reading with its
+     ends swapped, and judging the window on the wrong end is a wrong score. A start before the line (fat) and
+     a divot of no length are both accepted. **For P11**: two taps in the wrong order are refused by the
+     contract, so the facade orders or refuses them before storing. **For P18 to P21**: the reader answers the
+     start as the divot's end away from the target, the smaller coordinate on the strip's target axis (+ to
+     the right, C10), so `start <= end` always.
+   - **`divot_clipped` has `retake_helps` true**, unlike the tape's `mark_clipped`. A tape mark clipped by the
+     label's edge is clipped in every photo, and a divot runs out of the *photo*, which a wider one fixes. So
+     every reason but `not_picked` asks for a retake.
+   - **The tape's `LevelEntry` is the powder history's entry**, since it holds no stage, and `PowderClubState`
+     is the tape's `ClubDrillState` less its suggestion and its label.
+3. **A strike always names its line**: `line_id` is required and `n_on_line >= 1`, as a tape strike always
+   names its label, and `PowderLine.n_on_line >= 1`, so a line is issued with its first strike. **For P10**: the
+   drill's first photo issues the first line even when it is not read, and a photo not read stays on the
+   current line, because only a read can say a line is new (C12). Nothing cross-checks `lines_issued` against
+   the line, as the tape checks nothing between `labels_issued` and its labels.
+4. **What the checks are, and what is not checked.** `PowderStrike` refuses a slug that is not one, `n_on_line`
+   or `reader_version` below 1, a non-finite end, one end alone (naming the missing one), an end before its
+   start, both or neither of `source` and `not_read`, a read or picked strike with no divot or no crop, a
+   declaration or a not-read strike holding a divot, a window in the baseline or none in the ladder, a window
+   that is not positive and finite, and a crop that is not `crop_file` of its id. **Neither the category nor the
+   window is held to today's map or table**, for `drill.rs`'s reason, so a stored strike's history survives a
+   revision. `PowderState` refuses a club `offers` says no to, by `category_of`, and a level past
+   `WINDOWS_IN`, and `PowderClubState` the tape's two (no level past the first baseline, a stored block of 10).
+5. **For P8**: the level count is `WINDOWS_IN.len()`, and refusing a club `offers(category_of(club))` says no
+   to comes before the shared rhythm (P5 finding 3). Inside is `strike.divot_start_in` within `0.0..=W`, which
+   is `false` for a declaration because it holds no start, and the low point is `divot()`'s midpoint. **For
+   P12**: `offers(category_of(club))` is D9's greyed-out rule, and `PowderNotRead::sentence` is the not-read
+   card's line, so P9 need not write one.
+6. **For P18**: `tests/powder.rs` does not yet hold the reader's refusals to `PowderNotRead` by wire name,
+   because `impact::powder` does not exist. Add the test `tests/drill.rs` has for `impact::tape::TapeRefusal`,
+   over C8's six reasons in C8's order and never `not_picked`.
+7. **For P30**: `LevelEntry`'s doc in `drill.rs` still says its block is "by `TapeStrike::strike_id`", and the
+   rhythm's constants' docs say "circle". `docs/ARCHITECTURE.md` and CLAUDE.md's crate table name neither
+   `contracts::powder` nor `contracts::low_point`. Only `lib.rs`'s crate doc does.
+8. **Verify**: `cargo test -p contracts` passes (`tests/powder.rs` 42, the module's own 1, and every other test
+   file as before, `tests/drill.rs` at 44). `cargo fmt --check` is clean. The clippy count for `-p contracts
+   --all-targets` is 5 before and after, all in `crates/impact`. `cargo doc -p contracts --no-deps` shows P2's
+   three old broken links and no new one. The doc-truth test passes (91).

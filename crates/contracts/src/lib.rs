@@ -76,6 +76,9 @@
 //! **[`low_point`] is the seventh** (M44 P2): *where the club met the ground*, one shape for every
 //! method that can say, each method declaring what it sees, measured, estimated or not at all, and
 //! [`low_point::POWDER_READER_VERSION`], the foot-powder reader's version key (ADR-038 clause 1).
+//! **[`powder`] is the eighth** (M44 P6): the low-point drill's stored strike, the line it was hit
+//! off, each club's place on the window ladder and the window table, the second drill on
+//! [`drill`]'s shared core (ADR-038 clauses 4, 7 and 8). Untracked as the tape's drill is.
 //!
 //! **M29 P20 brought [`audio`]**, `contracts/audio.py`: the strike cache `{role}.audio.json`, which
 //! the lab writes once it stops being Python's (`crates/lab`). No vector family holds it, because no
@@ -149,6 +152,7 @@ pub mod low_point;
 pub mod mishit;
 pub mod pivots;
 pub mod placements;
+pub mod powder;
 pub mod shot;
 pub mod shot_result;
 pub mod strike;
