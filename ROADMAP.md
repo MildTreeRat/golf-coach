@@ -60,7 +60,8 @@ wording; only the grouping and the M4 checklist have been corrected.
 | **M38** The iPhone app | 🔄 In progress *(from 2026-11-04)*, on M33's provisional evidence by the user's decision: **GO, provisional: pasted copies, with the clips not measured** ([the log's "For M38"](spikes/vision-ocr/log.md#for-m38)), with the bay session as its real test. [The plan](docs/plans/m38-iphone-app.md) holds the phases and their state, and [the bay bars](docs/plans/m38-bay-thresholds.md) are committed before any measurement | Nothing, for P1–P28 on this Mac and its Simulator. Then the iPhone at this Mac (P29–P31), then the bay (before P32) | [§M38](#m38-the-iphone-app) |
 | **M39** Optional video on the phone | 🔒 Blocked | M38; a Mac, then the bay | [§M39](#m39-optional-video-on-the-phone) |
 | **M40** The laptop client resumes | 🔒 Blocked. M21, M24, M25 and M26 re-scoped under it, as the desktop target of the same app. It also decides `api/` (`axum` or dropped) and deletes the frozen Python | M38. M29 landed on 2026-10-29 | [§M40](#m40-the-laptop-client-resumes) |
-| **M46** Impact drill — impact tape first | 🟡 **Mostly complete** *(2026-11-14)*, **29/32 phases**, desk-complete: the tape reader, the drill history, the ladder, the Drills page, the progress views and the golf-ball navigation are built, and the whole drill runs on the Simulator over synthetic photos. **Its range session is put off by the user (the plan's D17)**: P29, the first real strikes on the iPhone, then P30's docs and P31's close. [The plan](docs/plans/m46-impact-drill.md) holds the phases and their state. **Raised 2026-11-09** by the user. A drill that records where on the face each ball was struck, read off a photo of a STRIKEPRO label after every strike (the newest mark), measured from the label's centre, with a baseline and a 7-up/3-down ladder per club, suggestions to recentre or try differential practice, dots and a heat map per club and category, and the golf-ball navigation replacing the tabs. Tape is the first **method** behind an impact-location interface (ADR-037, its P1), so later ways of measuring the strike plug in beside it. Drill strikes stay untracked and are all kept | The desk for the reader and the Rust; a tape session (P3) with no launch monitor; the Mac for the app; then the iPhone (P29). Now: **one range session** with tape, the iPhone and two clubs, deferred by the user, and a re-sign first | [§M46](#m46-impact-drill--impact-tape-first) |
+| **M46** Impact drill — impact tape first | ✅ **Closed, its range session failed** *(2026-11-14)*, 32 phases (P29 failed, P30 folded into M47). Built: the tape reader, the drill history, the ladder, the Drills page, the progress views and the golf-ball navigation, the whole drill run on the Simulator over synthetic photos. **The user's range session read none of 30 real photos** (29 `no_label`, one `no_new_mark`): the finder looked for a clean white region and the mark finder for a dark spot, where a real label sits against bright steel and a real strike is blue ink. Exit items 1 and 2 failed and are [M47](#m47-the-tape-reader-on-real-strikes)'s. [The plan](docs/plans/m46-impact-drill.md)'s D18 and P29 findings hold the session. **Raised 2026-11-09** by the user. Tape is the first **method** behind an impact-location interface (ADR-037) | — | [§M46](#m46-impact-drill--impact-tape-first) |
+| **M47** The tape reader on real strikes | 🔄 Planned *(2026-11-14)*, **0/12 phases** — [the plan](docs/plans/m47-tape-on-real-strikes.md) holds the phases. **Raised 2026-11-14** by the user after M46's range session. The label is found by its red circle and cross at any turn with the club held any way, oriented by the golfer's hand alone, and a strike is read as blue ink and turf. The drill imports tape photos from the camera roll in the order they were taken, asks "Missed the tape?" for a strike that left no mark and counts it, and numbers each club's strikes. It ends with the user's 30 range photos imported on the iPhone | The desk for the reader, the Mac for the app, then the iPhone. No range session (D5) | [§M47](#m47-the-tape-reader-on-real-strikes) |
 | **M44** Low-point and angle-of-attack drill — foot powder first | 🔄 Planned *(2026-11-14)*, **1/32 phases** — [the plan](docs/plans/m44-low-point-drill.md) holds the phases and their state. **Raised 2026-11-09** by the user. On range grass, one foot-powder line across the target line with many balls hit off it: after each swing the next ball goes on the line and a photo is taken from address. The newest divot is found against the line's previous photo, its start and end measured in guesstimated inches from the line (scaled by that ball) with an estimated low point at its middle, and a 10-strike baseline and blocks of 10 move a window, "the divot starts between the line and W in after it", in or out. M46's drill framework is generalized into a shared core first, the tape drill unchanged, and powder is the first **method** behind a low-point interface (ADR-038, its P1) | The desk for the Rust; the Mac for the app; an early range session in the app's collect mode (P16) before the reader is built, a by-eye check (P23), then a real session (P29) | [§M44](#m44-low-point-and-angle-of-attack-drill--foot-powder-first) |
 | **M45** The player's gear — find each club, and keep everything about it | ⬜ Not started, a TODO. **Raised 2026-11-09** by the user. On the phone a bag holds club slots and an optional loft, so the app knows nothing about the clubs themselves. This finds the real ones (make, model and the full specification) and **keeps every fact any source gives**, whether anything reads it yet or not. That is the user's theme, *we can never have too much data*. It brings M12's spec, catalogue and lookup to the app | M38. The desk and a Mac, with no bay needed. Planned later with plan-phases | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
 | **M29** The lab port | ✅ Done *(2026-10-29)*, **37/37 phases** — the phases and what each found are in [m29-lab-port.md](docs/plans/m29-lab-port.md). The lab is Rust, in three new crates: `crates/ocr` (the screen's recognizer through `ort`, the only crate that reaches it), `crates/mcp` (`golf-mcp`, the `rmcp` server, carrying M37's `get_strike_profile`) and `crates/lab` (`golf-lab`, the lab CLI over `crates/trigger`, ffmpeg, `crates/pose`, the reader and the engine). The OCR gate passed 12 of the 13 bay photos exactly, and the thirteenth's one value is declared. Two families, `mcp/` and `selection/`, were recorded once from frozen Python and pass. `data/` was backed up and rewritten once: the 13 shots stamped, the 15 bundles re-run at engine 17, and the frozen server reads every artifact. The LLM reaches its tools through `golf-mcp` over stdio, the frozen server's eight write routes answer 410 naming their verbs, the research record is in `archive/`, and the lab scripts, `detection/` and `frontend/` are deleted. [ADR-035's M29 addendum](docs/decisions/035-rust-everywhere-python-where-required.md) answers its four deferred questions. No engine, stage, shot, screen, audio, format, storage, career or profile vector moved, and no version key | — (desk work; done) | [§M29](#m29-the-lab-port--a-rust-lab-cli-the-rmcp-server-and-the-archive-move) |
@@ -2264,9 +2265,9 @@ on.
 
 ## M46: Impact drill — impact tape first
 
-**Status**: 🟡 Mostly complete on 2026-11-14, 29/32 phases, desk-complete. What is left is one range
-session, which the user has put off for a while (the plan's D17): P29's first real strikes on the iPhone,
-then the docs (P30) and the close (P31). Planned on 2026-11-12. **[The plan](docs/plans/m46-impact-drill.md) holds
+**Status**: ✅ Closed on 2026-11-14, its range session failed (the plan's D18). The user's session read
+none of 30 real photos, so exit items 1 and 2 failed and are carried by [M47](#m47-the-tape-reader-on-real-strikes),
+which also takes P30's docs. Everything else was built and held on the Simulator. Planned on 2026-11-12. **[The plan](docs/plans/m46-impact-drill.md) holds
 the phases, the decisions and the exit**, and where it and this section disagree, the plan wins. It
 answers the four questions below: a drill strike stays untracked and every one is kept (D5); a mark
 becomes millimetres from the STRIKEPRO label's own centre and size (D2, C3); one photo per strike,
@@ -2310,6 +2311,32 @@ it. **Where it runs**: the desk for the interface and the store, a Mac for the a
 session with tape. No launch monitor is needed.
 
 **Exit**: [the plan's Exit](docs/plans/m46-impact-drill.md#exit).
+
+---
+
+## M47: The tape reader on real strikes
+
+**Status**: 🔄 Planned on 2026-11-14, 0/12 phases. **[The plan](docs/plans/m47-tape-on-real-strikes.md) holds the
+phases, the decisions and the exit**, and where it and this section disagree, the plan wins.
+
+**The ask.** The user took M46's drill to the range with a PW, a 6 iron and a driver, and the app refused every
+photo as having no label in it. Through the desk tool, none of the 30 photos they then took with the iPhone's
+camera was read. They raised six points: the finder did not work; which way the tape or the club lies should
+not matter; the drill should import from the camera roll; their 30 photos should go into the app so they can
+see the dots and the heat map; a topped ball that leaves no mark is still a strike, and leaving it out would be
+in bad faith; and strikes should be ordered by when each photo was taken.
+
+**What it does.** The label is found by its red circle and cross, which show in all 30 photos, rather than as
+a clean white region, so the steel beside an iron label and ink at its edge no longer matter. The turn comes
+from the label's own print and the toe from the golfer's hand, with no hosel or shaft in view. A strike is
+read as new blue ink and turf on the squared label. The drill gains "From library", reading photos oldest
+first, asks "Missed the tape?" when a label shows nothing new and counts a yes as a miss, and numbers each
+club's strikes. The test is the user's 30 photos imported on the iPhone (D5).
+
+**Depends on**: M46 (the drill, its store and its views). **Where it runs**: the desk for the reader, the Mac
+for the app, then the iPhone. No range session and no launch monitor.
+
+**Exit**: [the plan's Exit](docs/plans/m47-tape-on-real-strikes.md#exit).
 
 ---
 

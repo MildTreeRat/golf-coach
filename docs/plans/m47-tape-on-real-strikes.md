@@ -1,0 +1,357 @@
+# Plan: M47 — The tape reader on real strikes, the camera roll, and the miss that counts
+
+**Tier: TARGET.** This is a plan, not a record of what was built. Verify every claim in it against code
+before acting on one. Phase findings are appended as phases close, and a finding that contradicts the plan
+wins, except that a decision (D-number) moves only with the user's word.
+
+**Planned**: 2026-11-14, on the Mac, from the user's first range session with the impact drill and the six
+points they raised after it. **Milestone**: [ROADMAP §M47](../../ROADMAP.md#m47-the-tape-reader-on-real-strikes).
+This file is the phase list, and where it and the ROADMAP disagree, **this file wins**.
+
+**Governing decisions**: [ADR-010](../decisions/010-benchmark-ranges.md) §2 (no score beats a wrong one),
+[ADR-035](../decisions/035-rust-everywhere-python-where-required.md) clauses 1 and 4 (new work is Rust),
+[ADR-037](../decisions/037-impact-location-by-method-and-drills.md) (where on the face, by method, and the
+drill framework), and [the M46 plan](m46-impact-drill.md)'s rules, which this plan keeps except where a
+decision below moves one.
+
+**Level: L3.** The tape reader's two middle stages are replaced and its version key moves
+(`TAPE_READER_VERSION`), `read_tape` takes the golfer's hand as required, and the app's drill gains the camera
+roll and a numbered strike list. No `contracts` shape a stored strike has changes, and `ANALYSIS_VERSION`,
+`SCREEN_PARSER_VERSION` and `CAREER_VERSION` do not move.
+
+**How this runs.** The user asked for the milestone to be run through and finished, then concluded with a
+test, so the phases run back to back in one sitting where they can, each still committing its own work.
+- 🪟 **any desk**: Rust and docs.
+- 🍎 **the Mac**: Flutter, Swift and the Simulator.
+- 🧍 **attended**: something only the user can do.
+
+---
+
+## Status checklist
+
+| Phase | What | State |
+|---|---|---|
+| **P0** | 🪟 This plan, M46's range session recorded and M46 closed, the ROADMAP | ✅ Done *(2026-11-14)* |
+| **P1** | 🪟 The 30 photos under `data/raw/strike_tape/2026-11-14/`, their inventory, and the truth drafted by eye | ⬜ |
+| **P2** | 🪟 The ring finder: the label's red circle and cross, found at any turn | ⬜ |
+| **P3** | 🪟 The label squared from its print, turned by its logo, and oriented by the golfer's hand | ⬜ |
+| **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ⬜ |
+| **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ⬜ |
+| **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ⬜ |
+| **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ⬜ |
+| **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ⬜ |
+| **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | ⬜ |
+| **P10** | 🪟 Docs, M46's P30 folded in | ⬜ |
+| **P11** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
+
+---
+
+## The ask, in one paragraph
+
+On 2026-11-14 the user took the impact drill to the range: a PW, a 6 iron and a driver, ten photos each of a
+STRIKEPRO label on the club. The app refused every photo with "The label was not found in the photo", though
+each held the whole label, and the user took the photos with the iPhone's camera instead. They raised six
+points: (1) the label finder did not work; (2) which way the tape or the club lies in a photo should not
+matter, only that the label was photographed; (3) the drill should import photos from the camera roll, not
+only take them; (4) their 30 photos should go into the app so that they can see the dots and the heat map; (5)
+a topped ball that leaves no mark on the tape is still a strike, and leaving it out would be in bad faith;
+and (6) strikes should be ordered by when the photo was taken, so that the first, second and third can be told.
+**M47 makes the reader work on real strikes, adds the camera roll and the counted miss, numbers the strikes,
+and ends with the 30 photos imported on the iPhone.**
+
+## What the range session found (M46 P29's result, measured 2026-11-14)
+
+Run through `golf-lab read-tape` on the Mac, the same reader the phone runs, **none of the 30 photos was read**:
+29 `no_label` and one `no_new_mark`. The finder's own miss, by a scratch build over `find_label`: 24
+`OutlineMisfit`, 4 `WrongProportions`, 1 `NoCandidate`, and the driver's first photo found (RMS 0.15 mm, 18.5
+px/mm). Three things failed, each built on synthetic photos alone (M46 P3 finding 10):
+
+1. **The finder looks for the label as one clean white region of its outline's shape.** On an iron the label
+   lies against bright, neutral steel and the two merge into a region of the wrong proportions, even on a fresh
+   label (PW photo 3). Once blue ink or turf reaches the label's edge, the region's edge stops being the
+   outline. The driver's head is black, which is why its one clean photo was found.
+2. **The mark finder looks for a dark round spot** (`MARK_MIN_CONTRAST`, `MARK_MAX_ELONGATION` 1.3). A real
+   strike is **blue ink**: on the driver a patch of blue with the ball's dimples left white in it, and on an
+   iron off grass a tall streak of blue with turf over it. The one label found read `no_new_mark`.
+3. **Orientation looks for the shaft running up from the label's heel end.** In every photo the club was held
+   shaft down, the head up, as anyone photographs their own club.
+
+What does hold: **the red circle and cross are visible in all 30**, through dirt (PW photo 10), at a small size
+(6 iron photo 5) and under a centre strike's ink (driver photo 9), and no other red is in frame but an orange
+alignment stick's faint edge. Every label is stuck the maker's way, logo toward the top line.
+
+---
+
+## Decisions (2026-11-14, the user's)
+
+- **D1 — Orientation does not matter.** The label is read at any turn in the photo and with the club held any
+  way. Which way is up comes from the label's own print, and which end is the toe from the golfer's hand. The
+  hosel and shaft are not needed. The label is taken to be stuck the maker's way, logo toward the top line,
+  which its cut makes the only fit and which all 30 photos show.
+- **D2 — A strike with no mark is asked about, every time.** When the label is found and shows nothing new, the
+  app asks "Missed the tape?". Yes stores the strike as a counted miss, outside every circle
+  (`StrikeSource::DeclaredOffTape`), with no "where". No leaves the tap and the retake.
+- **D3 — The camera roll, for tape photos only.** The drill imports any number of photos for one club, read
+  oldest first by when each was taken. Swing videos stay M39's.
+- **D4 — Strikes are numbered by when their photo was taken.** The drill's views list each club's strikes
+  1, 2, 3 in that order.
+- **D5 — The 30 photos are the test.** M47 ends with them imported on the iPhone from the camera roll and
+  checked by eye: the dots, the heat map, and any reading the user flags as wrong. No new range session.
+- **D6 — This session closes M46.** P29 is recorded as taken and failed, P30's docs fold into M47's P10, and
+  M46 closes with its exit items 1 and 2 named as failed and carried here.
+- **D7 — The truth is the user's eye** (M46 P29's settled question): each photo's reading drawn on its crop,
+  flagged strike by strike.
+- **D8 — M44's P12 was committed first** (`127540d`), so that no M47 commit carries M44's work.
+
+## Exit
+
+All of these hold:
+1. **On the 30 photos, no wrong reading** (C9): every photo is read, sent to a pick, or refused by name, and
+   no reading the user flags at P5 is wrong. The real-photo gate holds that with `--include-ignored`.
+2. **The label is found in at least 28 of the 30**, in whatever way the club was held (D1).
+3. **On the iPhone (P9)**: the 30 are imported from the camera roll, ten to a club, in the order they were
+   taken. Each club has a baseline, every no-mark photo was asked about (D2), and the progress view shows the
+   numbered strikes, the dots, and the heat map wherever a club has the strikes for one.
+4. **M46's synthetic gate still holds** on the new reader (`tape_synthetic.rs`), its photos re-rendered only
+   where P3 records why.
+5. `cargo test` for every crate touched, clippy on them, `fmt`, `flutter analyze`, `flutter test` and the
+   doc-truth test are clean (P11).
+
+---
+
+## Rules every phase keeps
+
+1. **Each phase commits its own work and never pushes.** `git add` of the phase's own paths only, never `-A`
+   or `.`. The message names the phase (`M47 P3: …`) and ends with the attribution lines. No phase runs
+   `git checkout`, `restore`, `clean`, `stash` or `reset`, or deletes a file it did not create.
+2. **Python gains nothing.** New work is Rust, plus Dart and Swift under `app/`.
+3. **`TAPE_READER_VERSION` moves once, to 2, at P3**, in the change that first makes `read_tape` answer
+   differently, and again only if a later phase changes what it answers after the version has shipped to the
+   phone (P9). `ANALYSIS_VERSION`, `SCREEN_PARSER_VERSION` and `CAREER_VERSION` stay, and no committed vector
+   moves.
+4. **Drills stay untracked** (M46 rule 5). Nothing reads a drill strike into the corpus.
+5. **No score beats a wrong one.** A mark the reader cannot place is not read, never the centre. A turn the
+   print cannot settle is refused, never guessed. A miss is a declaration, stored as one (D2).
+6. **The reader stays std only** (`crates/impact` takes no dependency), so `ort_reach.rs` keeps holding.
+7. **Rejected methods stay runnable** (`docs/README.md` §Conventions). The region finder (`find_label`) and the
+   shaft orientation (`orient`) are kept with their tests, called by nothing in `read_tape`, and their module
+   docs say what replaced them and why.
+8. **M38's boundary rules hold for every app phase**: no enum with fields in `api/`, Dart holds layout and no
+   golf, Dart parses no time and no number, and no runtime plugin.
+9. **`data/` is written in two places only**: P1's copies under gitignored `data/raw/strike_tape/2026-11-14/`,
+   and nothing else. Tests run on scratch directories.
+10. **Real photos are gitignored, and the gate on them is ignored by default**, each photo held to its sha256,
+    failing rather than passing vacuously without them (M46 rule 10, the Full Swing gates' precedent).
+
+## Verify — the commands
+
+On the Mac every command follows `. app/tool/env.sh` in the same Bash call.
+
+| Command | When |
+|---|---|
+| `cargo test -p <crate> 2>&1 \| tail -15` | every phase touching that crate |
+| `cargo clippy -p <crate> --all-targets 2>&1 \| tail -15` | same. **Not `-D warnings`**: this Mac's clippy 1.99 fails it on code M46 never touched (M46 P29 finding 4), so a phase adds no new warning and names any it finds |
+| `cargo fmt --check` | every phase touching Rust |
+| `cargo test --release -p golf-lab --test strike_tape -- --include-ignored 2>&1 \| tail -20` | P5 and every phase after it touching `impact::tape` |
+| `cargo test --release -p impact --test tape_synthetic 2>&1 \| tail -5` | every phase touching `impact::tape` |
+| `.venv/bin/python -m pytest tests/test_docs_truth.py 2>&1 \| tail -3` | every phase touching a doc |
+| `(cd app && flutter analyze 2>&1 \| tail -5 && dart format --output=none --set-exit-if-changed lib test integration_test \| tail -3)` | every phase touching Dart |
+| `(cd app && flutter test 2>&1 \| tail -5)` | every phase touching Dart |
+| `app/tool/codegen_check.sh` | P7, before its own work |
+| `app/tool/sim_test.sh integration_test/<file>.dart 2>&1 \| tail -20` | P8 |
+
+---
+
+## Calls this plan makes
+
+**C1 — The label is found by its print, not its white.** The red circle and cross about the label's centre are
+on every label type, saturated, and the one red thing in frame. So:
+1. **Red pixels** by hue and saturation, against an adaptive floor so that shade and sun both pass.
+2. **The ring** is fitted as an ellipse to the red pixels robustly (a consensus over samples, then a weighted
+   refit), so that a ring broken by ink, turf or the cross still fits on what is left. A candidate needs enough
+   of its circumference supported.
+3. **The cross** is the red inside the ring: its centre is the cross's middle, and its arms are two lines.
+
+The circle's image and its centre's image give the label's plane up to a turn and a scale, and the printed
+radius (M46 P3 finding 4's diameters, 23.1 mm on the driver label and 18.3 mm on the others, moved from the
+test renderer into `tape_labels.rs` as data) gives the scale. That map is the most accurate where it matters,
+since every reading is measured from the cross.
+
+**C2 — The turn, from the print.** The cross's arms settle the turn to a quarter. The quarter is the one whose
+label outline, cut through that map, holds the most white inside it and whose logo band is darker than its
+bottom band by M46's `LOGO_CONTRAST` test, which is what says which edge is the top. A quarter that does not
+win clearly is refused as `no_label`, never chosen (rule 5). The outline then refines the map where its edge
+is seen, and is skipped where it is not, so that the steel beside an iron label no longer matters.
+
+**C3 — Orientation is the hand's** (D1). With the turn settled the label lies logo-up in its printed frame,
+the top line at the printed top, so `Orientation { top_line_printed_top: true, toe_printed_right: hand ==
+Left }`. `read_tape` takes `hand: Handedness`, no longer an `Option`, and `golf-lab read-tape` takes `--hand
+left|right`, required. `no_orientation` stays in the wire enum, since stored strikes carry it, and is no longer
+produced.
+
+**C4 — A strike is blue ink, and turf.** On the crop, each pixel's ink is its blue chroma, `b − max(r, g)`
+over the label's own white, and a turf pixel is a dark, warm, unsaturated one where the label is printed
+white. A mark is a connected region of either, with the printing masked out where it is known (the crop is in
+the printed frame, so the print's places are the label type's). **New** is ink or turf that was not there in
+the club's previous crop, compared after the crops are aligned on the printing, as M46's `diff` does. The
+mark's place is its ink's centre, weighted by how blue each pixel is, since turf smears up the face from
+where the ball was. No round shape is asked of it, because an iron's mark is a streak.
+
+**C5 — What the reader answers is unchanged in shape.** `Read` with one or two marks, `NeedsPick`, or
+`NotRead` with `no_label`, `no_new_mark`, `mark_clipped` or `decode_failed`. A new label is still told by its
+old marks being gone. A driver strike landing on old ink may show nothing new, and is `no_new_mark`, which
+the app then asks about (D2), with the tap still offered for a mark the reader missed.
+
+**C6 — The miss is asked.** `TapeNotRead::NoNewMark`'s sentence becomes the question: "No new mark on the
+label. Did the ball miss the tape?". The card's first answer is "Missed the tape" (`declare_off_tape`), then
+"Tap the mark", then the retake, on the camera only. The facade and the stored shapes do not change.
+
+**C7 — The camera roll's order is Rust's.** Dart cannot parse a time (rule 8), and RFC 3339 times with
+offsets do not sort as text. So `api::drill::photo_order(captured_ats) -> Vec<i64>` answers the indices oldest
+first, ties kept in the order picked, and a time that will not parse refused with the photo named. The batch
+reads in that order through the existing `record_tape_photo`, one photo at a time: it **pauses** at a strike
+that waits (a pick, or the miss question) until the golfer answers, moves on past `NotRead`, and ends with how
+many were read, picked, missed and not read.
+
+**C8 — The strikes, numbered.** `ProgressView` gains `strikes: Vec<StrikeRow>`, every strike of the club
+oldest first by `captured_at` (ties by id), each with `number` from 1, `taken` ("14 Nov, 3:24 pm" at the
+photo's own offset), `position` and `verdict` as the card words them, and `dot` when it has one. A category's
+view lists none. `StrikeDot` gains `number`, so a dot can be labelled. Every word is Rust's.
+
+**C9 — The gate's "wrong"** is M46's C24: a reading more than `WRONG_MM` (5) from the truth on either axis,
+or read where the truth has no new mark. One wrong reading fails. The truth is the user's flags on P5's
+contact sheet over P1's draft: each photo's new mark, its rough place, or none. `READ_AT_LEAST` is set at
+what P5 measures.
+
+**C10 — The Simulator runs the real photos** (P8) through the library seam the integration tests already use
+to hand the picker known photos (`phone.dart`'s fake), into a fresh golfer's drill, through the real Rust
+reader.
+
+### Not in M47
+
+- **Where a miss went** (low, toe, heel). D2 keeps the miss plain.
+- **Swing video from the camera roll** (D3): M39's.
+- **The heat map's floor.** M46's C21 shows the pattern and the heat map from 10 placed strikes, and a club
+  whose ten photos hold misses will show "needs N more", which is the rule working, not a fault.
+- **Measured error (P50, P95)**: still waits for a truth finer than the eye.
+
+---
+
+## Phases
+
+### P0 — 🪟 This plan, M46's range session recorded and M46 closed, the ROADMAP
+
+**Touch**: this file; `docs/plans/m46-impact-drill.md` (checklist: P29 ✅ taken and failed, P30 folded into
+M47 P10, P31 ✅; findings for P29 and P31); `ROADMAP.md` (M46's row and section closed, M47's row and
+section). **Done when**: committed as `M47 P0: …`.
+
+### P1 — 🪟 The photos, their inventory, and the truth drafted by eye
+
+**Do**: copy the 30 photos from the user's `~/Desktop/golf/{pw,6-iron,driver}/` to
+`data/raw/strike_tape/2026-11-14/{pw,6i,driver}/`, unchanged. Record each one's sha256, pixel size and
+capture time (EXIF `DateTimeOriginal` with its offset), in capture order, as the gate's table (P5) will hold
+them. Draft the truth by eye from the photos: for each, the label's state (fresh, same label, new label) and
+the new mark's rough place or none. The draft goes in this plan's P1 findings, for P5.
+**Done when**: the inventory and the draft are in the findings. Nothing under `data/` is committed.
+
+### P2 — 🪟 The ring finder
+
+**Touch**: `crates/impact/src/tape/ring.rs` (new), `tape/mod.rs`, `tape/tape_labels.rs` (each type's
+`ring_radius_mm`, moved from `tests/tape_scene/mod.rs`, which then reads it from the table),
+`crates/impact/tests/tape_ring.rs` (new).
+**Do**: C1's three steps, as `find_ring(photo) -> Result<Ring, RingMiss>` with the ellipse, the cross's centre
+and its two arm directions in photo pixels, and the support it had. Tunables carry what they were set from.
+**Tests**: synthetic labels at any turn and tilt to 40°, the ring broken by a mark across it, no ring in a
+photo of white with no print, two rings refused. **On the 30**: a scratch run reports the ring on each.
+**Done when**: the ring is found on synthetic photos at every turn, and on at least 28 of the 30.
+
+### P3 — 🪟 The label squared from its print, turned by its logo, oriented by the hand
+
+**Touch**: `crates/impact/src/tape/print.rs` (new: the map from the ring and cross, C2's quarter, the outline's
+refinement), `tape/mod.rs` (`read_tape` calls it, `hand: Handedness`, C3), `tape/label.rs` and `tape/orient.rs`
+(module docs: kept runnable, replaced by `print`, rule 7), `crates/contracts/src/face_impact.rs`
+(`TAPE_READER_VERSION` 2), `crates/lab/src/read_tape.rs` and `crates/lab/src/bin/golf-lab.rs` (`--hand`),
+`crates/app/src/drill.rs` (the golfer's hand passed as required), `crates/impact/tests/tape_*.rs` and the lab's
+read-tape tests (the hand), `crates/impact/tests/tape_synthetic.rs` (Exit 4).
+**Done when**: `tape_synthetic` holds; the label is found on at least 28 of the 30; every crop is the label
+logo-up with its cross at the crop's cross (looked at, every one).
+
+### P4 — 🪟 The marks
+
+**Touch**: `crates/impact/src/tape/ink.rs` (new: C4's ink and turf, the print masked), `tape/mark.rs` and
+`tape/diff.rs` (fed by ink rather than darkness; elongation no longer refuses), `tape/mod.rs`,
+`crates/impact/tests/tape_mark.rs`, `tape_diff.rs`, `tape_synthetic.rs` and `tests/tape_scene/mod.rs` (a
+synthetic strike drawn as blue ink with white dimples, as a real one is).
+**Done when**: the synthetic gate holds with blue strikes, and on the 30 run in sequence per club every
+reading lies where P1's draft puts its new mark, by eye on the review crops.
+
+### P5 — 🧍 The contact sheet, the truth, and the gate
+
+**Do**: one contact sheet of the 30 in capture order, each crop with its reading ringed and a `WRONG_MM`
+square, published as an artifact for the user, who flags each wrong one. Fix what is flagged (back to P2 to
+P4, recorded), then freeze the truth as the gate's table and write `crates/lab/tests/strike_tape.rs`: each
+photo by sha256, read in sequence per club, held to C9, coverage printed, `READ_AT_LEAST` set.
+**Done when**: the user has flagged nothing still wrong, and the gate holds with `--include-ignored`.
+
+### P6 — 🪟 Facade: the miss asked for, the order, the numbered strikes
+
+**Touch**: `crates/contracts/src/drill.rs` (C6's sentence), `crates/feedback/src/drill_rules.rs` (the card's
+three answers' words and the batch's summary line, if `drill_rules` holds the card's other words),
+`crates/app/src/api/drill.rs` (`photo_order`, `StrikeRow`, `ProgressView::strikes`, `StrikeDot::number`),
+`crates/app/src/drill.rs`, `crates/app/tests/` (the drill's progress and card tests).
+**Done when**: `cargo test -p app -p contracts -p feedback` passes with pins for C6, C7 and C8.
+
+### P7 — 🍎 Codegen and the Dart
+
+**Touch**: the generated bindings; `app/lib/src/state/drill_flow.dart` (`importPhotos`: the pick, the order,
+the batch with its pauses and summary), `app/lib/src/screens/drills_screen.dart` ("From library" beside the
+shutter, the batch's progress, the miss question's three answers),
+`app/lib/src/screens/drill_progress_screen.dart` (the numbered strikes, dots labelled),
+`app/lib/src/widgets/tape_card.dart`, `label_painter.dart`, and their tests under `app/test/`.
+**Done when**: `flutter analyze`, `dart format` and `flutter test` are clean, with tests for the batch's order
+and pauses, the miss question, and the numbered list.
+
+### P8 — 🍎 The real photos on the Simulator
+
+**Touch**: `app/integration_test/drill_real_photos_test.dart` (new), reading P1's copies through the fake
+library seam when they are present and skipping by name when not.
+**Do**: a fresh golfer, PW, 6 iron and driver, each club's ten photos imported as one batch, every pause
+answered as P5's truth says, and each progress view read back: the strike count, the order, the dots.
+**Done when**: it passes on the Simulator, and its screenshots of the three progress views are looked at.
+
+### P9 — 🧍 The test on the iPhone
+
+**Precondition**: the iPhone at the Mac. The phone's `Documents/` is pulled to the scratchpad first, then the
+app is installed with `flutter run --release` (a fresh signing profile if the old one has expired, M46 P29
+finding 6).
+**What the user does**: Drills, Impact, STRIKEPRO tape, then for each of PW, 6 iron and driver, "From library"
+and that club's ten photos; answer each question; open each progress view and the heat map; flag anything
+wrong. **Done when**: Exit 3 holds, or the finding names what failed and the user decides.
+
+### P10 — 🪟 Docs
+
+**Touch**: `docs/ARCHITECTURE.md` (§1: `golf-lab read-tape --hand`, the Drills page and its library; §4:
+`drills/`), `data/README.md` (`raw/strike_tape/`), `CLAUDE.md` (the `crates/impact` sentence: the tape method;
+`TAPE_READER_VERSION` among the version keys), ADR-037 (an addendum: the label found by its print, the mark
+as ink, orientation from the hand), `docs/CONFORMANCE.md` (the strike-tape gate beside the Full Swing gates).
+This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
+
+### P11 — 🪟 Close
+
+**Touch**: `WORKLOG.md` (a new top entry), `ROADMAP.md` (M47 ✅), the memory's status note, this checklist.
+**Do**: every Verify command once, then the records, and commit `M47: …`.
+
+---
+
+## Phase findings
+
+### P0 (2026-11-14)
+
+1. **M46 is closed** by its D18: P29 taken and failed, P30 folded into P10 here, P31 done. Its P29 session
+   findings hold what the range found, and the ROADMAP's row and section say so.
+2. **M44's P12 was committed first** (`127540d`, D8). It was ticked done in its plan with its work staged and
+   not committed, and `crates/app/src/drill.rs` was among its paths. `cargo test -p app` passed on it first.
+3. **The photos are PNG-converted in the scratchpad for the scratch tools**, and `sips` writes the camera's
+   pixels without applying the EXIF turn, so the scratch masks lie on their side. The reader does not care (D1),
+   but P1's inventory names each photo's EXIF orientation, since Swift applies it on the phone and the desk's
+   decoder may not.

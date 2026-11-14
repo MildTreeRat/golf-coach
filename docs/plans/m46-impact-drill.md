@@ -70,9 +70,9 @@ machine, pull on the new" as its precondition.
 | **P26** | 🍎 The golf-ball navigation, as a widget on its own | ✅ Done *(2026-11-13)* |
 | **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ✅ Done *(2026-11-13)* |
 | **P28** | 🍎 The whole drill on the Simulator, over synthetic photos: desk-complete | ✅ Done *(2026-11-13)* |
-| **P29** | 🧍 The first real test: a drill session on the iPhone, exported, imported and checked at the lab | ⏸ **Deferred** *(2026-11-14, D17)* — the originals switch is built and committed and the app was installed; the range session is put off by the user |
-| **P30** | 🪟 Docs | ⬜ after P29 (D17) |
-| **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ after P29 (D17) |
+| **P29** | 🧍 The first real test: a drill session on the iPhone, exported, imported and checked at the lab | ❌ **Taken and failed** *(2026-11-14, D18)* — the user's range session: **none of 30 photos read**, 29 `no_label` and one `no_new_mark`. Carried by [M47](m47-tape-on-real-strikes.md) |
+| **P30** | 🪟 Docs | ➡️ **Folded into [M47](m47-tape-on-real-strikes.md)'s P10** *(2026-11-14, D18)*: the reader they would describe is being replaced |
+| **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ✅ Done *(2026-11-14, D18)* — closed with exit items 1 and 2 failed and carried by M47 |
 
 ---
 
@@ -226,6 +226,11 @@ there by `cargo test -p app`. The bindings are regenerated at P22, which runs `c
   its cup and opens the page. It ships after the Drills page, inside M46.
 - **D16 — Interleave freely with M38.** The bay is set aside for a while.
 - **D17 — The milestone is mostly complete, and its range session waits (2026-11-14).** The user's words: *"mark the milestone as mostly complete. Still needs a range session but we are going to put off a range session for a while."* P0 to P28 are done, and P29's desk half (its four questions, the originals switch and an install) is committed. P29's session, then P30 and P31, run when the user takes the session, with P29's findings item 6 as the precondition.
+- **D18 — The range session closes M46, failed (2026-11-14).** The user took the session sooner than D17
+  expected, with a PW, a 6 iron and a driver, and the reader read none of it. The user's words: *"this photo
+  session right now that I took, should 'resolve' the final phase of m46 ... We can write down that it sucked
+  and then work towards resolving it"*. So P29 is recorded as taken and failed, P30's docs fold into
+  [M47](m47-tape-on-real-strikes.md)'s P10, and P31 closes M46 with exit items 1 and 2 failed and carried by M47.
 
 ## Calls this plan makes
 
@@ -3885,3 +3890,40 @@ run sheet in item 7, then the lab's checks in item 8.
    `data/raw/`, take `.app/tape_originals/` out of it by hand for `golf-lab read-tape`, import it with `golf-lab
    import-export` into `data/processed/drills/`, check exit item 2, import it again for exit item 3, and build
    one contact sheet of every crop with its reading and a `WRONG_MM` ring for the user to flag (exit item 1).
+
+### P29, the session (2026-11-14, taken by the user and failed: D18)
+
+1. **The session.** At the range on the afternoon of 2026-11-14 (photos 15:06 to 15:49 local, −06:00), with
+   a PW, a 6 iron and a driver, not the run sheet's 7 iron and driver. The app refused each photo with
+   `no_label`'s sentence, "The label was not found in the photo. Take it again with the whole label in frame.",
+   though every one held the whole label. So the user took **ten photos a club with the iPhone's own camera**
+   (`IMG_3001` to `IMG_3043`, 4032×3024 JPEG, one 5712×4284), and AirDropped them to the Mac's
+   `~/Desktop/golf/{pw,6-iron,driver}/`. No export was made, and the run sheet's skipped and tilted photos
+   were not taken. A `divot/` folder of twelve photos beside them is M44's.
+2. **Through `golf-lab read-tape --sequence` on the Mac, none of the 30 was read**: 29 `no_label`, and the
+   driver's first photo found and then `no_new_mark`. The finder's own misses, by a scratch build over
+   `find_label`: 24 `OutlineMisfit`, 4 `WrongProportions`, 1 `NoCandidate`. The one label found fitted well
+   (RMS 0.15 mm, inliers 0.98, support 1.0, 18.5 px/mm, logo contrast 0.29), and its crop is clean.
+3. **Why the finder failed.** It finds the label as one bright, neutral region of its outline's shape. On an
+   iron, the label sits against bright steel, and the two merge into a region of the wrong proportions, even on
+   PW photo 3's fresh label. Once blue ink or turf reaches the label's edge, the region's edge is not the
+   outline. The driver's black head is why its one clean photo was found.
+4. **Why the mark finder would have failed.** A real strike is **blue ink**, not P3 finding 8's "darker mark":
+   on the driver a patch of blue with the ball's dimples left white in it, and on an iron off grass a tall streak
+   of blue with turf smeared over it, well past `MARK_MAX_ELONGATION`'s 1.3.
+5. **Why orientation would have failed.** In every photo the club is held shaft down with the head up, so P10's
+   shaft never runs up from the heel. Every label was stuck logo toward the top line.
+6. **What held.** The red circle and cross show in all 30, through dirt, at a small size and under a centre
+   strike's ink. That is M47's anchor.
+7. **The user's six points**, raised after the session, are [M47](m47-tape-on-real-strikes.md)'s ask, and its
+   D1 to D5 their answers.
+8. **Exit items**: 1 (the reader on real strikes, no wrong reading) and 2 (a baseline and two blocks on the
+   iPhone) failed. Item 3 (the export round-trips) and item 4 (the ball navigation) held at P28 and P29's desk
+   half and are not re-run. Item 5 is P31's.
+
+### P31 (2026-11-14, by D18)
+
+M46 closes here, 32 phases with P29 failed and P30 folded into M47's P10. Nothing was built at this phase:
+the records are this plan's checklist, D18 and the P29 session's findings above, and the ROADMAP's row. The
+`cargo clippy -- -D warnings` failures of P29 finding 4 are on this Mac's newer toolchain in code M46 did not
+change, and M47's Verify names them rather than fixing them.
