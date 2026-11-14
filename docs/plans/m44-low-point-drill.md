@@ -49,7 +49,7 @@ precondition.
 | **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-14)* — approved by the user |
 | **P1** | 🪟 ADR-038: low point by method, foot powder, and the shared drill core | ✅ Done *(2026-11-14)* |
 | **P2** | 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION` | ✅ Done *(2026-11-14)* |
-| **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ⬜ |
+| **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ✅ Done *(2026-11-14)* |
 | **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ⬜ |
 | **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ⬜ |
 | **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ⬜ |
@@ -845,3 +845,49 @@ made.
    sixth, `single_element_loop`, and it was fixed. `RUSTDOCFLAGS='-D warnings' cargo doc -p contracts` fails on
    three broken intra-doc links that were there before (`M6`, `shape`, `every_reason_has_a_row`), none of them
    in this module, and they are left alone (rule 15).
+
+### P3 (2026-11-14)
+
+1. **C2's contracts half is in `crates/contracts/src/drill.rs`.** `DrillRecord` (`strike_id`, `player_id`,
+   `club`, `counts`) and `DrillStateDoc` (`player_id`, `updated_at`, `strikes_issued`) are traits whose
+   supertraits are `Serialize + DeserializeOwned + Validate`, so code holding only the trait writes what the
+   contract accepts and reads through `validated!`'s checks. `TapeStrike` and `DrillState` implement them by
+   answering their fields. `DrillTopic::LowPoint` is `"low_point"`, and `PowderMethod::FootPowder` is
+   `"foot_powder"` with its own `pub const fn as_str` (P2 finding 4) and `low_point_method()`. The module doc
+   gained *The core two drills share*, which names what is shared with no trait (`BLOCK_SIZE`, `MOVE_IN_AT`,
+   `MOVE_OUT_AT`, `BASELINE_HOLDS`, `strike_id`, `crop_file`) and what is the tape's alone (`PATTERN_WINDOW`,
+   `RECENTRE_FRACTION`, `DIFFERENTIAL_AFTER_BLOCKS`, `FRESH_BASELINE_AT`, `label_id`).
+2. **The only change to an M46 line in `crates/contracts/tests/drill.rs`, beyond the import list, is one match
+   arm.** `every_variant_is_listed` is a `#[allow(dead_code)]` compile guard, not a `#[test]`, and its
+   `match topic` has no wildcard, so `DrillTopic::LowPoint` cannot compile without `| DrillTopic::LowPoint`
+   there. That is the guard doing its job. It changes no assertion, which is rule 11's line, and a comment
+   beside it says so. `LowPoint`'s wire name is pinned in a new test, not added to M46's
+   `every_wire_name_is_pinned` table, so no M46 test gains an expected value. **For P6**: the same guard
+   lists `DrillStage`, `StrikeSource`, `TapeNotRead` and `Suggestion` with no wildcard, so a variant added to
+   any of them edits M46's guard and its table. C3's `declared_no_divot` source and C8's reasons need the
+   powder drill's own enums in `contracts::powder`, not new variants of the tape's. C4's two stages can
+   reuse `DrillStage`, with `PowderStrike`'s check refusing `recentre` and `differential`, or have an enum of
+   their own. Either leaves M46 alone.
+3. **`TapeStrike::counts` stays inherent, and the trait delegates to it** with `TapeStrike::counts(self)`,
+   because a path names the inherent function before the trait's. So every M46 caller reads it with no trait
+   in scope, and a new test proves the trait's answer is the inherent one's, not a recursion. Fields and
+   trait methods share names (`strike.strike_id` the field, `strike.strike_id()` the trait's) with no clash.
+4. **For P4**: the generic store's bounds can be `R: DrillRecord, S: DrillStateDoc` and nothing more.
+   `append_strike`'s `validate()`, `check_owner` and `check_file_name`, `strikes(club)`'s filter and
+   `put_state`'s owner check each have a trait member. **Nothing ties a method enum to its topic**:
+   `TapeMethod` and `PowderMethod` have no `topic()`, because the plan did not name one, so the store's
+   directory pair is `DrillTopic::as_str()` with the method's `as_str()`, passed together, or a `topic()`
+   P4 adds. `StrikeLog` holds `Vec<TapeStrike>` and is named in the app's docs, so it becomes generic over
+   the record with the tape's spelling kept. **For P4 and P7**: the tape's reference is per club
+   (`last_path(club)`, `last/<club>.rgb`), and the powder's is one per drill (`last/line.rgb`, C12 and C13),
+   so the generic store cannot fix `last/`'s file name to a club.
+5. **For P13**: `DrillStateDoc::updated_at` answers a `Timestamp`, which is `Copy` and `Ord`, so
+   `import_export.rs`'s `theirs.updated_at > ours.updated_at` is the same comparison over the trait.
+6. **For P30**: `crates/contracts/src/lib.rs`'s line for `drill` ("the sixth") still describes the impact drill
+   alone. It is not in P3's Files line, so it was left. The four shared constants' docs still say "inside its
+   circle", which is the tape's word for what the powder drill calls a window.
+7. **Verify**: `cargo test -p contracts` passes, `tests/drill.rs` at 44 (M46's 39 unedited and 5 new).
+   Rule 11's command passes: `storage --test drill_store` 14, `analysis --test drill` 42, and the app's
+   `drill_record` 9, `drill_actions` 11, `drill_progress` 18 and `export_roundtrip` 35. `cargo fmt --check` is
+   clean. The clippy count for `-p contracts --all-targets` is 5 before and after, all in `crates/impact`.
+   `cargo doc -p contracts` shows P2's three old broken links and no new one.

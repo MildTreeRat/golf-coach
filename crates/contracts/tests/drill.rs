@@ -8,19 +8,27 @@
 //! an absent key. Each check [`Validate`] makes refuses the case it exists for, assembled in code and
 //! read from JSON. Every shipped table is C9's, cut at its label's inscribed radius as `impact::tape`
 //! measures it, which is why this crate takes `impact` as a dev-dependency.
+//!
+//! **Since M44 P3, the core two drills share**: the tape's strike and state answer `DrillRecord` and
+//! `DrillStateDoc` as their fields do, through generic code that sees only the traits, and the
+//! low-point drill's directory is spelled by its wire names. These are new tests only. M46's above
+//! are unedited (the M44 plan's rule 11), but for one arm in `every_variant_is_listed`, the compile
+//! guard that exists to fail when `DrillTopic` gains a variant.
 
 use std::collections::BTreeMap;
 use std::fmt::Debug;
 
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{
-    crop_file, label_id, ladder_radii, strike_id, AppliedLabel, ClubDrillState, DrillStage,
-    DrillState, DrillTopic, LevelEntry, StrikeCall, StrikeSource, Suggestion, TapeMethod,
-    TapeNotRead, TapeStrike, BASELINE_HOLDS, BLOCK_SIZE, DIFFERENTIAL_AFTER_BLOCKS,
-    FRESH_BASELINE_AT, MOVE_IN_AT, MOVE_OUT_AT, PATTERN_WINDOW, RECENTRE_FRACTION,
+    crop_file, label_id, ladder_radii, strike_id, AppliedLabel, ClubDrillState, DrillRecord,
+    DrillStage, DrillState, DrillStateDoc, DrillTopic, LevelEntry, PowderMethod, StrikeCall,
+    StrikeSource, Suggestion, TapeMethod, TapeNotRead, TapeStrike, BASELINE_HOLDS, BLOCK_SIZE,
+    DIFFERENTIAL_AFTER_BLOCKS, FRESH_BASELINE_AT, MOVE_IN_AT, MOVE_OUT_AT, PATTERN_WINDOW,
+    RECENTRE_FRACTION,
 };
 use contracts::face_impact::{ImpactMethod, TAPE_READER_VERSION};
 use contracts::intent::ClubCategory;
+use contracts::low_point::LowPointMethod;
 use contracts::{Timestamp, Validate};
 use impact::tape::{category_label, CategoryLabel, TapeRefusal};
 use serde::de::DeserializeOwned;
@@ -67,7 +75,9 @@ fn every_variant_is_listed(
     suggestion: Suggestion,
 ) {
     match topic {
-        DrillTopic::Impact => {}
+        // `LowPoint`'s wire name is pinned by the M44 tests at the foot, which leave M46's table
+        // as it was (the M44 plan's rule 11).
+        DrillTopic::Impact | DrillTopic::LowPoint => {}
     }
     match method {
         TapeMethod::StrikeTape => {}
@@ -975,4 +985,167 @@ fn every_club_but_the_putter_has_a_ladder() {
             "{club}"
         );
     }
+}
+
+// --- The core two drills share [M44 P3] -----------------------------------------------------------
+
+/// A variant added to the low-point drill's methods fails to compile here until its wire name is in
+/// the test below, as `every_variant_is_listed` guards M46's vocabulary.
+#[allow(dead_code)]
+fn every_powder_method_is_listed(method: PowderMethod) {
+    match method {
+        PowderMethod::FootPowder => {}
+    }
+}
+
+/// The second drill's directory is `drills/<player>/low_point/foot_powder/` (the M44 plan's C13),
+/// each segment spelled as its wire name, and a directory apart from the tape's.
+#[test]
+fn the_low_point_drills_directory_names_are_its_wire_names() {
+    pins_wire_names(&[(DrillTopic::LowPoint, "low_point")]);
+    pins_wire_names(&[(PowderMethod::FootPowder, "foot_powder")]);
+    assert_eq!(
+        serde_json::to_value(DrillTopic::LowPoint).unwrap(),
+        json!(DrillTopic::LowPoint.as_str())
+    );
+    assert_eq!(
+        serde_json::to_value(PowderMethod::FootPowder).unwrap(),
+        json!(PowderMethod::FootPowder.as_str())
+    );
+    assert_ne!(DrillTopic::LowPoint.as_str(), DrillTopic::Impact.as_str());
+}
+
+/// A powder drill's readings are `low_point`'s foot-powder readings, and the two spell it the same
+/// (the M44 plan's P2 finding 4), as a tape drill's are `face_impact`'s tape readings.
+#[test]
+fn a_powder_drill_reads_by_the_foot_powder_method() {
+    assert_eq!(
+        PowderMethod::FootPowder.low_point_method(),
+        LowPointMethod::FootPowder
+    );
+    assert_eq!(
+        serde_json::to_value(PowderMethod::FootPowder).unwrap(),
+        serde_json::to_value(LowPointMethod::FootPowder).unwrap()
+    );
+}
+
+/// What code written over any drill reads of a strike: the trait's four answers and nothing else.
+fn through_the_record<R: DrillRecord>(record: &R) -> (String, String, ClubId, bool) {
+    (
+        record.strike_id().to_string(),
+        record.player_id().to_string(),
+        record.club(),
+        record.counts(),
+    )
+}
+
+/// Every kind of tape strike answers `DrillRecord` as its fields and its own `counts` do, so a store
+/// or a merge written over the trait sees the tape as M46's code does.
+#[test]
+fn a_tape_strike_answers_the_record_trait_as_its_fields_do() {
+    for strike in [
+        read_strike(),
+        picked_strike(),
+        declared_strike(),
+        not_read_strike(),
+    ] {
+        assert_eq!(
+            through_the_record(&strike),
+            (
+                strike.strike_id.clone(),
+                strike.player_id.clone(),
+                strike.club,
+                strike.counts()
+            ),
+            "{:?}",
+            strike.source
+        );
+    }
+    // The trait's `counts` is the inherent one's answer, not a recursion into itself.
+    assert!(through_the_record(&declared_strike()).3);
+    assert!(!through_the_record(&not_read_strike()).3);
+}
+
+/// What code written over any drill reads of a state: its owner, when it was written, and the
+/// strike counter.
+fn through_the_state<S: DrillStateDoc>(state: &S) -> (String, Timestamp, i64) {
+    (
+        state.player_id().to_string(),
+        state.updated_at(),
+        state.strikes_issued(),
+    )
+}
+
+/// The tape's state answers `DrillStateDoc` as its fields do. Its `labels_issued` is the tape's
+/// own, and no trait answers it.
+#[test]
+fn a_tape_state_answers_the_state_trait_as_its_fields_do() {
+    let state = state();
+    assert_eq!(
+        through_the_state(&state),
+        (
+            state.player_id.clone(),
+            state.updated_at,
+            state.strikes_issued
+        )
+    );
+}
+
+/// Code holding only the trait writes a record that reads back as itself, through the bounds the
+/// trait carries and no others.
+fn record_round_trips<R: DrillRecord + PartialEq + Debug>(record: &R) {
+    record.validate().unwrap();
+    let line = serde_json::to_string(record).unwrap();
+    assert_eq!(serde_json::from_str::<R>(&line).unwrap(), *record);
+}
+
+fn state_round_trips<S: DrillStateDoc + PartialEq + Debug>(state: &S) {
+    state.validate().unwrap();
+    let file = serde_json::to_string(state).unwrap();
+    assert_eq!(serde_json::from_str::<S>(&file).unwrap(), *state);
+}
+
+/// Code holding only the trait validates a record by the contract's check.
+fn record_validates<R: DrillRecord>(record: &R) -> Result<(), contracts::ContractError> {
+    record.validate()
+}
+
+/// Code holding only the trait reads a record through the contract's checks.
+fn record_from<R: DrillRecord>(value: Value) -> Result<R, serde_json::Error> {
+    serde_json::from_value(value)
+}
+
+fn state_from<S: DrillStateDoc>(value: Value) -> Result<S, serde_json::Error> {
+    serde_json::from_value(value)
+}
+
+/// The traits carry the record's own contract to generic code (the module doc's core): what it
+/// writes reads back as written, and what the contract refuses, it refuses on reading and on
+/// validating, so the generic store P4 writes cannot hold a strike the tape's store would not.
+#[test]
+fn generic_code_reads_and_writes_only_through_the_contracts_checks() {
+    for strike in [
+        read_strike(),
+        picked_strike(),
+        declared_strike(),
+        not_read_strike(),
+    ] {
+        record_round_trips(&strike);
+    }
+    state_round_trips(&state());
+
+    // Placed and not read at once, which `TapeStrike`'s check refuses.
+    let both = TapeStrike {
+        not_read: Some(TapeNotRead::NoLabel),
+        ..read_strike()
+    };
+    assert!(record_validates(&both).is_err());
+    let mut line = serde_json::to_value(read_strike()).unwrap();
+    line["not_read"] = json!("no_label");
+    assert!(record_from::<TapeStrike>(line).is_err());
+
+    // A counter below zero, which `DrillState`'s check refuses.
+    let mut file = serde_json::to_value(state()).unwrap();
+    file["strikes_issued"] = json!(-1);
+    assert!(state_from::<DrillState>(file).is_err());
 }

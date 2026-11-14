@@ -1,5 +1,5 @@
 //! The impact drill's shapes: a stored strike, a club's place on the ladder, and the ladder's
-//! tables. [M46 P6]
+//! tables. And since M44, the core every drill shares. [M46 P6, M44 P3]
 //!
 //! **One spelling for three crates.** The drill store (`storage::drill_store`, P17) writes these,
 //! the drill's judgments (`analysis::drill`, P14 and P15) read them, and the app's facade
@@ -7,6 +7,38 @@
 //! copies that drift (ADR-037 clauses 5 to 9, the M46 plan's C7 to C14). **No Python twin**, as with
 //! [`crate::strike`] and [`crate::face_impact`]: the drill was designed after the pivot (ADR-034), and
 //! frozen Python never gains it (ADR-035 clause 4).
+//!
+//! # The core two drills share [M44 P3]
+//!
+//! M44's low-point drill is the second drill, and what is the same in both is named here once
+//! (ADR-038 clause 2, the M44 plan's C2). Then the store (`storage::drill_store`, M44 P4), the
+//! ladder's rhythm (`analysis::drill`, P5) and the lab's merge (`golf-lab import-export`, P13) can
+//! each be written once, over any drill, rather than once per drill:
+//!
+//! - [`DrillRecord`] is a stored strike as that code sees it: its id, its golfer, its club, and
+//!   whether it counts toward its block. [`TapeStrike`] implements it, and so will the powder drill's
+//!   strike (`contracts::powder`, P6).
+//! - [`DrillStateDoc`] is a drill's `state.json` as that code sees it: its golfer, when it was last
+//!   written, and the counter strike ids are drawn from. [`DrillState`] implements it.
+//! - **Shared without a trait**: the rhythm's constants, [`BLOCK_SIZE`], [`MOVE_IN_AT`],
+//!   [`MOVE_OUT_AT`] and [`BASELINE_HOLDS`], which the powder drill takes from M46 (the M44 plan's D7
+//!   and C6), and the ids' spelling, [`strike_id`] and [`crop_file`]. [`PATTERN_WINDOW`],
+//!   [`RECENTRE_FRACTION`], [`DIFFERENTIAL_AFTER_BLOCKS`], [`FRESH_BASELINE_AT`] and [`label_id`] are
+//!   the tape's alone, because the powder drill has no pattern, no suggestion and no label (D14).
+//! - **The second drill's directory**: [`DrillTopic::LowPoint`] and [`PowderMethod`], so that
+//!   `drills/<player_id>/low_point/foot_powder/` sits beside the tape's (C13). The powder drill's own
+//!   record and state are `contracts::powder`'s (P6), not this module's.
+//!
+//! **Each trait holds only what code shared by two drills reads**, so that no drill has to fake a
+//! member. The second counter is not on [`DrillStateDoc`] because it counts a different thing in
+//! each drill: the tape's labels, each stuck to one club's face, and the powder's lines, each hit off
+//! by every club the golfer brings to it (C4). Both traits require the record's own serde and
+//! [`Validate`], so generic code writes only what the contract accepts and reads only through its
+//! checks, as [`validated!`](crate::validated) makes every read here do.
+//!
+//! **The tape drill does not change** (the M44 plan's rule 11). The traits answer what the tape's
+//! fields and [`TapeStrike::counts`] already answer, no wire name moves, and nothing stored gains a
+//! key.
 //!
 //! # Inputs are stored, verdicts are derived
 //!
@@ -58,12 +90,14 @@
 
 use std::collections::BTreeMap;
 
+use serde::de::DeserializeOwned;
 use serde::{Deserialize, Serialize};
 
 use crate::club::{category_of, ClubId};
 use crate::face_impact::ImpactMethod;
 use crate::golfer::check_player_id;
 use crate::intent::ClubCategory;
+use crate::low_point::LowPointMethod;
 use crate::{each, ge, nested, ContractError, Timestamp, Validate};
 
 // --- The constants ------------------------------------------------------------------------------
@@ -162,18 +196,58 @@ pub fn crop_file(strike_id: &str) -> String {
     format!("crops/{strike_id}.jpg")
 }
 
+// --- The core two drills share --------------------------------------------------------------------
+
+/// A drill's stored strike, one line of its `strikes.jsonl`, as the code two drills share sees it
+/// (the module doc's core, ADR-038 clause 2). [M44 P3]
+///
+/// The supertraits are the record's own contract: generic code writes one only once
+/// [`Validate`] passes, as the tape's store already does, and reads one only through the checks
+/// [`validated!`](crate::validated) puts in its `Deserialize`.
+pub trait DrillRecord: Serialize + DeserializeOwned + Validate {
+    /// `<install>-<N>` ([`strike_id`]): what a store refuses to hold twice, what names the strike's
+    /// crop ([`crop_file`]), and what the lab's import merges by.
+    fn strike_id(&self) -> &str;
+    /// The golfer, whose directory the strike is stored in. A store refuses another golfer's.
+    fn player_id(&self) -> &str;
+    /// The club it was hit with, by which a store answers one club's strikes.
+    fn club(&self) -> ClubId;
+    /// Whether it counts toward its block. **Derived, never stored**, in every drill (the module
+    /// doc's "Inputs are stored, verdicts are derived").
+    fn counts(&self) -> bool;
+}
+
+/// A drill's `state.json` as the code two drills share sees it (the module doc's core, ADR-038
+/// clause 2). [M44 P3]
+///
+/// Its supertraits are [`DrillRecord`]'s, for its reason.
+pub trait DrillStateDoc: Serialize + DeserializeOwned + Validate {
+    /// The golfer, whose directory the state is stored in. A store refuses another golfer's.
+    fn player_id(&self) -> &str;
+    /// When it was last written. The lab's import keeps the newer of two (the M46 plan's C17, the
+    /// M44 plan's C16).
+    fn updated_at(&self) -> Timestamp;
+    /// Strike ids issued so far, so the next is [`strike_id`] of one more. The one counter every
+    /// drill has: the module doc says why a drill's second is not here.
+    fn strikes_issued(&self) -> i64;
+}
+
 // --- The vocabulary -----------------------------------------------------------------------------
 
 /// What a drill trains. The second segment of a drill's directory, `drills/<player_id>/<topic>/`
 /// (C7).
 ///
-/// **One variant in M46.** M44's low point is the next, `LowPoint`, whose foot-powder method will
-/// sit at `drills/<player_id>/low_point/foot_powder/` beside this one (ADR-037 clause 5).
+/// **Two variants since M44** (ADR-038 clause 2): the impact drill's, M46's, and the low-point
+/// drill's, whose foot-powder method sits at `drills/<player_id>/low_point/foot_powder/` beside
+/// the tape's (ADR-037 clause 5, the M44 plan's C13).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum DrillTopic {
     /// Where on the face the ball was struck.
     Impact,
+    /// Where the club met the ground: a divot's start and end from a line, and the low point
+    /// estimated between them ([`crate::low_point`]).
+    LowPoint,
 }
 
 impl DrillTopic {
@@ -181,6 +255,7 @@ impl DrillTopic {
     pub const fn as_str(self) -> &'static str {
         match self {
             DrillTopic::Impact => "impact",
+            DrillTopic::LowPoint => "low_point",
         }
     }
 }
@@ -211,6 +286,42 @@ impl TapeMethod {
     pub const fn impact_method(self) -> ImpactMethod {
         match self {
             TapeMethod::StrikeTape => ImpactMethod::StrikeTape,
+        }
+    }
+}
+
+/// How the low-point drill collects its strikes. The third segment of its directory,
+/// `drills/<player_id>/low_point/<method>/` (the M44 plan's C13). [M44 P3]
+///
+/// **One variant in M44**: a line of foot powder on grass (ADR-038 clause 3). A mat is not in M44
+/// (D1), and a launch monitor's printed low point would be a [`LowPointMethod`] and not a drill.
+/// Named for the powder rather than the topic, as [`TapeMethod`] is for the tape, because each
+/// drill's methods are their own enum.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum PowderMethod {
+    /// One straight line of foot powder sprayed across the target line, hit off one ball after
+    /// another, and photographed from address before each swing (ADR-038 clause 3).
+    FootPowder,
+}
+
+impl PowderMethod {
+    /// The wire name, which is also the directory's name. Its own function, because
+    /// [`LowPointMethod`]'s spelling is private to [`crate::low_point`], as
+    /// [`ImpactMethod`]'s is to [`crate::face_impact`]. The tests hold the two to one spelling.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            PowderMethod::FootPowder => "foot_powder",
+        }
+    }
+
+    /// The [`LowPointMethod`] this drill's readings are made by, for
+    /// [`TapeMethod::impact_method`]'s reason: how a drill gathers strikes and how one reading was
+    /// made are two questions, and a drill method added is a compile error here until its readings
+    /// are named.
+    pub const fn low_point_method(self) -> LowPointMethod {
+        match self {
+            PowderMethod::FootPowder => LowPointMethod::FootPowder,
         }
     }
 }
@@ -423,6 +534,28 @@ impl TapeStrike {
     /// The position, `(h, v)` in millimetres, when the strike has one: read or picked.
     pub fn position(&self) -> Option<(f64, f64)> {
         self.offset_h_mm.zip(self.offset_v_mm)
+    }
+}
+
+/// The tape's fields and its own [`TapeStrike::counts`], answered as they are. [M44 P3]
+impl DrillRecord for TapeStrike {
+    fn strike_id(&self) -> &str {
+        &self.strike_id
+    }
+
+    fn player_id(&self) -> &str {
+        &self.player_id
+    }
+
+    fn club(&self) -> ClubId {
+        self.club
+    }
+
+    /// The inherent [`TapeStrike::counts`], which the path `TapeStrike::counts` names before this
+    /// trait's, so this delegates rather than recursing. It stays inherent so that every M46 caller
+    /// reads it with no trait in scope (the M44 plan's rule 11).
+    fn counts(&self) -> bool {
+        TapeStrike::counts(self)
     }
 }
 
@@ -699,6 +832,22 @@ impl Validate for DrillState {
             }
         }
         Ok(())
+    }
+}
+
+/// The tape's fields, answered as they are. `labels_issued` is the tape's own (the module doc).
+/// [M44 P3]
+impl DrillStateDoc for DrillState {
+    fn player_id(&self) -> &str {
+        &self.player_id
+    }
+
+    fn updated_at(&self) -> Timestamp {
+        self.updated_at
+    }
+
+    fn strikes_issued(&self) -> i64 {
+        self.strikes_issued
     }
 }
 
