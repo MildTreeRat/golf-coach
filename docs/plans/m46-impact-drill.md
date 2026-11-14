@@ -67,7 +67,7 @@ machine, pull on the new" as its precondition.
 | **P23** | 🍎 The Drills page: picker, strike loop, reading card, pick and missed tape | ✅ Done *(2026-11-13)* |
 | **P24** | 🍎 The Drills page: baseline, block end, suggestions, differential calls | ✅ Done *(2026-11-13)* |
 | **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ✅ Done *(2026-11-13)* |
-| **P26** | 🍎 The golf-ball navigation, as a widget on its own | ⬜ |
+| **P26** | 🍎 The golf-ball navigation, as a widget on its own | ✅ Done *(2026-11-13)* |
 | **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ⬜ |
 | **P28** | 🍎 The whole drill on the Simulator, over synthetic photos: desk-complete | ⬜ |
 | **P29** | 🧍 The first real test: a drill session on the iPhone, exported, imported and checked at the lab | ⬜ |
@@ -3550,6 +3550,113 @@ named as skipped where they are not), then write the three records, and commit `
 9. **Verify**:
    - `flutter analyze` is clean, and `dart format` changes nothing over 65 files.
    - `flutter test` passes 205, 12 of them new in `test/drill_progress_test.dart`.
+   - The doc-truth test passes (91).
+   - No Rust changed, so neither the codegen nor a cargo gate was run, and nothing under `crates/`,
+     `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker.
+
+### P26 (2026-11-13)
+
+1. **`GolfNav` on its own** (`app/lib/src/ui/golf_nav.dart`). On the Mac, after P25's commit, with no
+   Rust touched. Its shape is `GolfNav(pages: List<String>, current: int, onSelected: ValueChanged<int>)`.
+   - **It is an overlay, not a bar.** It fills the box it is given, which must be bounded, and goes over
+     the pages in a `Stack`. Closed, only the ball takes a touch, so the page under it works everywhere
+     but the ball. It reads `MediaQuery.paddingOf(context).bottom` itself, so the ball rests above the
+     safe area whether or not it is mounted inside a `SafeArea`.
+   - **The ball** is `BallPainter`: a white sphere lit from the upper left, with hexagonal dimples
+     narrowed toward the rim. Inside its 56 pt target, a `Semantics(container, button, label:
+     GolfNav.ballLabel)` (`'Navigate'`), keyed `golf-nav-ball`. Its tap toggles the arc.
+   - **The arc** fans out from the ball over `GolfNav.fanDuration` (200 ms). Each green is a
+     `Semantics(container, button, selected: current, label: page)` holding a flag, a pin, the green and
+     its cup (`GreenPainter`). The current page's flag is filled in the theme's primary and set in bold.
+     A scrim covers the page, and a tap on it closes the arc. The scrim sits in a `BlockSemantics`, so
+     while the arc is open the page drops out of the semantics tree.
+   - **The roll**: `GolfNav.rollDuration` (450 ms). Three quarters of it rolls toward the cup (ease in
+     and out, turning by the distance across over the radius), and the last quarter drops the ball into
+     the cup at 0.3 of its size. Then the arc closes at once, the ball is back at rest, and `onSelected`
+     is told. While the ball rolls, no green, scrim tap or ball tap is answered, and the arc stays open.
+2. **The plan was wrong on one point, and the fix keeps C18's intent.** C18 reads "`MediaQuery.disable
+   Animations` (iOS Reduce Motion)". iOS does not set that flag. Flutter 3.47 reports Reduce Motion as
+   `AccessibilityFeatures.reduceMotion`, and `disableAnimations` is Android's "Remove animations"
+   (`MediaQueryData.disableAnimations`' own doc, `media_query.dart` line 669). **So either flag stills
+   the widget**: the fan and the roll are skipped, and a green calls `onSelected` within its tap. The
+   first flag keeps C18's letter and the second its intent. Both are tested.
+3. **Calls this phase made, each with the least to go wrong.**
+   - **The greens are spaced evenly across the screen, on a circle about the ball**, not at even angles.
+     Worked out for these sizes, even angles (160° to 20°) on a 320 pt screen overlap each outer green's
+     box with its neighbour's by 16 pt across and 13 pt down. Spaced across, no green's box reaches the
+     next at any width. The sizes:
+     - spacing `min(76, (width − 8) / 5)`;
+     - a green `min(64, spacing − 2)` wide and 76 tall;
+     - the circle's radius 2.3 spacings.
+
+     That puts the middle cup 144, 169 and 175 pt above the ball at 320, 375 and 430 wide.
+   - **The flag is a sign over its pin**, centred, not cloth hung to one side. A green is at most 64 pt
+     wide, and a flag hung from the pin's side would leave half of that for "Settings".
+   - **The current page's green rolls and selects like the others.** The parent's switch is then a
+     no-op, and one green behaving differently would need its own explanation.
+   - **A route was not used for the arc**: "tap outside" would be a pop, and the roll's page switch would
+     follow it, so the open arc would have two owners.
+   - **`GolfNav.clearance`** (72: the ball's target and an 8 pt gap above and below) is the height above
+     the safe area a page should keep clear at its foot.
+4. **Tests** (`app/test/golf_nav_test.dart`, 14 new). A host holds the page shown, as the shell will,
+   with a button of its own under the ball. They pin:
+   - closed: the ball alone, at rest above the safe area, with the page's button still answering;
+   - opening: five greens left to right on an arc, each a button with its flag, and the current one
+     selected and bold;
+   - closing by the scrim, which the page's button does not answer, and by the ball, with nothing chosen;
+   - the page out of the **live** semantics tree while open, and VoiceOver's activate
+     (`tester.semantics.tap`) working the ball and a green;
+   - the roll: halfway, the ball sits between rest and the green, nothing has been chosen, and the arc is
+     still up. One frame past 450 ms, the page is chosen, the ball is back at rest, and the new page's
+     flag is marked;
+   - mid-roll, a second green, the scrim and the ball are ignored, and the arc stays open;
+   - under each motion flag: no running animation, and the page chosen within the tap;
+   - at 320, 375 and 430 pt wide: no exception, and every green a whole 56 pt target on the screen,
+     clear of the others and of the ball;
+   - at 320 pt and twice the text size: each flag's name scaled to fit.
+
+   **Eight mutations were tried by hand**, and each was caught:
+   - no `BlockSemantics`;
+   - no roll;
+   - `disableAnimations` alone;
+   - nothing selected;
+   - a scrim that does not close;
+   - a scrim always there;
+   - a scrim that closes under a rolling ball, caught only once the test checked the arc stays up;
+   - greens wider than their spacing.
+
+   That last mutation's first try also showed that `_toggle`'s roll guard was dead code, since a roll
+   runs only with the arc open, so it was removed. **By eye**, in throwaway captures that were not kept
+   (dark, light, and mid-roll), the arc reads as five pins on greens over a darkened page, and the
+   rolling ball sits over the Settings pin on its way into the cup.
+5. **For P27**:
+   - **Mounting.** `Stack([IndexedStack, GolfNav(pages: [for (final t in ShellTab.values) t.label], current:
+     _tab.index, onSelected: (i) => setState(() => _tab = ShellTab.values[i]))])`. `ShellTab`'s icons
+     have no use then. `onSelected` fires after the roll, so every screen's `active` turns then.
+   - **The ball rests over the page's foot centre**, where the Drills page's shutter sits (P24 finding 6).
+     Padding the pages' bottom by `GolfNav.clearance` is the plain answer, and it moves every screen's
+     last row up by 72 pt.
+   - **`goTo` should tap the green through a finder scoped to `GolfNav`**:
+     `find.descendant(of: find.byType(GolfNav), matching: find.bySemanticsLabel(page))`.
+     `find.bySemanticsLabel` reads each render object's own semantics node, and a page that `BlockSemantics`
+     has taken out of the tree still holds its node. So a page widget whose label is "History" or
+     "Settings" would make an unscoped finder ambiguous (this phase's semantics test met exactly that).
+     Then `pumpAndSettle`, or a pump past `GolfNav.rollDuration`. A test that pumped once after a tab
+     tap now needs the roll's time.
+   - The block sheet, the stage dialog and the progress view are root routes, so they cover the ball
+     (P24 finding 6, P25 finding 5), and nothing there changes.
+6. **For P28**: on the Simulator, the roll and the fan are worth one look by eye, with a real font on the
+   flags. The widget tests draw names in the test font.
+7. **For P29**: take these to the phone:
+   - whether the ball over the page's foot is in the way;
+   - whether 200 ms of fan and 450 ms of roll feel slow between swings;
+   - whether Reduce Motion (Settings, Accessibility, Motion) stills both;
+   - whether the flags' names read at a 320 pt width.
+8. **For P30**: ADR-037 and ARCHITECTURE should name the two motion flags rather than C18's one (item 2),
+   the ball as an overlay with its `clearance`, and `BlockSemantics` while the arc is open.
+9. **Verify**:
+   - `flutter analyze` is clean, and `dart format` changes nothing over 67 files.
+   - `flutter test` passes 219, 14 of them new in `test/golf_nav_test.dart`.
    - The doc-truth test passes (91).
    - No Rust changed, so neither the codegen nor a cargo gate was run, and nothing under `crates/`,
      `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker.
