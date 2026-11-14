@@ -32,7 +32,7 @@ test, so the phases run back to back in one sitting where they can, each still c
 | Phase | What | State |
 |---|---|---|
 | **P0** | 🪟 This plan, M46's range session recorded and M46 closed, the ROADMAP | ✅ Done *(2026-11-14)* |
-| **P1** | 🪟 The 30 photos under `data/raw/strike_tape/2026-11-14/`, their inventory, and the truth drafted by eye | ⬜ |
+| **P1** | 🪟 The 30 photos under `data/raw/strike_tape/2026-11-14/`, their inventory, and the truth drafted by eye | ✅ Done *(2026-11-14)* |
 | **P2** | 🪟 The ring finder: the label's red circle and cross, found at any turn | ⬜ |
 | **P3** | 🪟 The label squared from its print, turned by its logo, and oriented by the golfer's hand | ⬜ |
 | **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ⬜ |
@@ -355,3 +355,55 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
    pixels without applying the EXIF turn, so the scratch masks lie on their side. The reader does not care (D1),
    but P1's inventory names each photo's EXIF orientation, since Swift applies it on the phone and the desk's
    decoder may not.
+
+### P1 (2026-11-14)
+
+1. **The 30 photos are under `data/raw/strike_tape/2026-11-14/{pw,6i,driver}/`**, copied unchanged from
+   `~/Desktop/golf/{pw,6-iron,driver}/` (gitignored by `data/raw/`). Every one is a JPEG from the iPhone's own
+   camera with EXIF orientation 6 (the pixels lie on their side, and Swift's decode turns them upright), its
+   `DateTimeOriginal` and `OffsetTimeOriginal` (−06:00) present. Three are 5712×4284, the camera's 24 MP mode.
+   In capture order, which is also the order of the `IMG_` numbers:
+
+| Club | # | Photo | Taken (−06:00) | Size | sha256 (first 12) |
+|---|---|---|---|---|---|
+| pw | 1 | `IMG_3001.jpeg` | 15:06:56 | 4032x3024 | `88efe6de405f` |
+| pw | 2 | `IMG_3002.jpeg` | 15:08:17 | 4032x3024 | `4a3d66192db7` |
+| pw | 3 | `IMG_3006.jpeg` | 15:20:34 | 4032x3024 | `a49a2179f5e2` |
+| pw | 4 | `IMG_3007.jpeg` | 15:21:21 | 4032x3024 | `7b9c97c2ce2a` |
+| pw | 5 | `IMG_3009.jpeg` | 15:22:15 | 4032x3024 | `7cf911284693` |
+| pw | 6 | `IMG_3012.jpeg` | 15:23:08 | 4032x3024 | `9bac1bd5a602` |
+| pw | 7 | `IMG_3015.jpeg` | 15:24:35 | 4032x3024 | `73f7f68ce7fb` |
+| pw | 8 | `IMG_3016.jpeg` | 15:25:28 | 5712x4284 | `4efe3c9bc4ca` |
+| pw | 9 | `IMG_3018.jpeg` | 15:26:49 | 4032x3024 | `1c44e513e6e3` |
+| pw | 10 | `IMG_3020.jpeg` | 15:27:46 | 4032x3024 | `26be04169f87` |
+| 6i | 1 | `IMG_3022.jpeg` | 15:31:14 | 4032x3024 | `ac9d456a30b5` |
+| 6i | 2 | `IMG_3024.jpeg` | 15:31:59 | 4032x3024 | `0248324c8127` |
+| 6i | 3 | `IMG_3025.jpeg` | 15:32:38 | 4032x3024 | `f97103b8f633` |
+| 6i | 4 | `IMG_3026.jpeg` | 15:33:04 | 5712x4284 | `d55f0536cad7` |
+| 6i | 5 | `IMG_3027.jpeg` | 15:33:43 | 4032x3024 | `bb48b6edcce0` |
+| 6i | 6 | `IMG_3028.jpeg` | 15:35:15 | 4032x3024 | `e33803dda00f` |
+| 6i | 7 | `IMG_3029.jpeg` | 15:36:17 | 4032x3024 | `3195ccfbf09f` |
+| 6i | 8 | `IMG_3030.jpeg` | 15:37:06 | 4032x3024 | `b2ebb54042c4` |
+| 6i | 9 | `IMG_3031.jpeg` | 15:37:40 | 4032x3024 | `6e5a9c8992ec` |
+| 6i | 10 | `IMG_3033.jpeg` | 15:38:53 | 4032x3024 | `a656fd9723d1` |
+| driver | 1 | `IMG_3034.jpeg` | 15:41:50 | 4032x3024 | `689c3c7c5315` |
+| driver | 2 | `IMG_3035.jpeg` | 15:42:43 | 4032x3024 | `06dd8c00f0c4` |
+| driver | 3 | `IMG_3036.jpeg` | 15:43:48 | 4032x3024 | `4feaee12d53a` |
+| driver | 4 | `IMG_3037.jpeg` | 15:44:29 | 5712x4284 | `0ac8bdf385d1` |
+| driver | 5 | `IMG_3038.jpeg` | 15:45:22 | 4032x3024 | `8a7ffab1754c` |
+| driver | 6 | `IMG_3039.jpeg` | 15:46:00 | 4032x3024 | `877f06406f4f` |
+| driver | 7 | `IMG_3040.jpeg` | 15:46:33 | 4032x3024 | `ac2a46c261dc` |
+| driver | 8 | `IMG_3041.jpeg` | 15:47:28 | 4032x3024 | `33d437d24548` |
+| driver | 9 | `IMG_3042.jpeg` | 15:48:41 | 4032x3024 | `48359f85e451` |
+| driver | 10 | `IMG_3043.jpeg` | 15:49:18 | 4032x3024 | `eac1f6720356` |
+
+2. **The photos interleave with M44's divot photos** (`~/Desktop/golf/divot/`, `IMG_2999` to `IMG_3023`, not
+   copied). From PW photo 4 on, a tape photo and a divot photo alternate, so each PW strike seems to have both.
+   Between PW photos 2 and 3 there are three divot photos and twelve minutes, and photo 3 is a fresh label, so
+   strikes there may have gone unphotographed on the tape. The reader's diff answers that by itself: a label
+   whose old marks are gone is new, and up to two new marks are both read.
+3. **The truth is drafted at P4, not here.** The whole photos are too coarse to say which mark is new. The
+   squared crops of one club, side by side in order, are what make a new mark plain, and those need P3's finder.
+   What the contact sheets already show, for P4 to check: labels are replaced between PW photos 2 and 3 and
+   between 6 iron photos 5 and 6, and the driver keeps one label for all ten; PW photo 2 looks like photo 1,
+   and PW photo 3 is a clean label, so both are no-mark candidates (D2's question).

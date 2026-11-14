@@ -3897,7 +3897,7 @@ run sheet in item 7, then the lab's checks in item 8.
    a PW, a 6 iron and a driver, not the run sheet's 7 iron and driver. The app refused each photo with
    `no_label`'s sentence, "The label was not found in the photo. Take it again with the whole label in frame.",
    though every one held the whole label. So the user took **ten photos a club with the iPhone's own camera**
-   (`IMG_3001` to `IMG_3043`, 4032×3024 JPEG, one 5712×4284), and AirDropped them to the Mac's
+   (`IMG_3001` to `IMG_3043`, 4032×3024 JPEG, three at 5712×4284), which reached the Mac at
    `~/Desktop/golf/{pw,6-iron,driver}/`. No export was made, and the run sheet's skipped and tilted photos
    were not taken. A `divot/` folder of twelve photos beside them is M44's.
 2. **Through `golf-lab read-tape --sequence` on the Mac, none of the 30 was read**: 29 `no_label`, and the
