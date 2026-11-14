@@ -341,6 +341,8 @@ M44 is the same pattern for a different question: *where did the club bottom out
 - **It does not inherit the ladder or the pattern by default.** Those are two-dimensional and radial, and
   a low point is one signed distance whose first question may be *before or after* the ball. Whether a
   ladder suits it, and in what units, is M44's plan's call.
+- **M44's plan made those calls, and [ADR-038](038-low-point-by-method-and-the-drill-core.md) records
+  them** (2026-11-14): a window ladder in inches with this ladder's rhythm, and the framework shared as code.
 
 ### For M45: the method interface, applied to gear
 

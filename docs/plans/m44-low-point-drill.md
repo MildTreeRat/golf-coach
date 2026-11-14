@@ -47,7 +47,7 @@ precondition.
 | Phase | What | State |
 |---|---|---|
 | **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-14)* — approved by the user |
-| **P1** | 🪟 ADR-038: low point by method, foot powder, and the shared drill core | ⬜ |
+| **P1** | 🪟 ADR-038: low point by method, foot powder, and the shared drill core | ✅ Done *(2026-11-14)* |
 | **P2** | 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION` | ⬜ |
 | **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ⬜ |
 | **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ⬜ |
@@ -778,3 +778,36 @@ made.
    - **For P16 and P29**: the free signing profile lasts 7 days, and the M46 plan's P29 findings items 5 and 6
      hold the install command and the check of its expiry. Flutter names the iPhone by its hardware UDID.
 4. **Verify**: the doc-truth test passes (91).
+
+### P1 (2026-11-14)
+
+1. **ADR-038 is written**, `docs/decisions/038-low-point-by-method-and-the-drill-core.md`, Accepted, amending no
+   ADR. Later phases cite its clauses rather than this plan's calls, and the map is: **1** the interface (C1),
+   **2** the shared core and rule 11 (C2, D8), **3** the drill on the line (D1 to D5, D9, C17), **4** the record
+   and the state (C3, C4, D6), **5** the reader's outcomes and the new-line rule (C8, C12, rule 7), **6** the
+   guesstimate, the estimate and the views (C9, C10, C18, rule 6), **7** the declarations (C7, C11, D13), **8**
+   the window ladder (D7, D14, C5, C6), **9** the store, the kept photos, the export and the facade (C13 to
+   C16, D16), **10** collect mode (D10, D15), **11** the by-eye gate (D12, C19, C20, rule 10), **12** untracked
+   (rule 5), **13** what does not change (rule 4). Options Considered holds the five the phase named (mat or
+   grass, the ball's spot or a line, a card or the ball for scale, taps or a reader, copy or generalize).
+   ADR-037's *For M44* gained one bullet pointing at it, and `docs/README.md`'s ADR table a row for it.
+2. **The doc-truth test failed when P1 started**, on `docs/README.md`'s document count: P0 committed this plan
+   without moving it (98 claimed, 99 tracked). The test counts `git ls-files`, so it passes until the new file
+   is staged, which is how P0's run saw 91 passing. P1 moved the counts for both files (100 documents, 82 in
+   `docs/`, 39 ADRs, 18 plans, and 38 decisions in the ADR section's own line). **For P30 and any phase adding
+   a tracked `.md`**: stage the new file before running the doc-truth test, and move those counts with it.
+3. **The window table is pointed at, not copied.** ADR-038 clause 8 says "six levels, from 4 in to 1 in", names
+   the plan's C5 for the values and `contracts::powder`'s table as the one to read. **For P6**: carry C5's table
+   in that module's doc, as `contracts::drill`'s doc carries the tape's uncut radii, and say there that no floor
+   cuts it in M44 (ADR-038 clause 11).
+4. **One consequence the ADR states that the plan only implies. For P8**: a window is a range of
+   `divot_start_in` alone (C5), so ADR-038 clause 6 says the ladder judges the start and never the estimated
+   low point. `analysis::powder`'s inside reads the start only. **For P29**: the ADR's Consequences name a
+   fairway wood swept clean off the turf as counting a miss under D13, so P29 is where that shows if it does.
+5. **For P2**: neither the plan nor the ADR gives `LowPointMethod`'s wire spelling. `ImpactMethod`'s
+   (`crates/contracts/src/face_impact.rs`) is the precedent to follow.
+6. **Noticed for M46, not changed here (rule 12)**: ADR-037's `docs/README.md` row still says "nothing built
+   yet", and ADR-037 clause 5's "the original photo is deleted" was reversed by M46 P29 with no addendum on
+   ADR-037. Both are M46 P30's (its docs phase). ADR-038 clause 9 cites M46 P29 for the reversal. **For P30**:
+   if M46 P30 has not run by then, do not write M46's addendum from here.
+7. **Verify**: the doc-truth test passes (91).
