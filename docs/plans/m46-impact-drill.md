@@ -66,7 +66,7 @@ machine, pull on the new" as its precondition.
 | **P22** | 🍎 Swift: the photo decoded for Rust, and the tape camera's overlay | ✅ Done *(2026-11-13)* |
 | **P23** | 🍎 The Drills page: picker, strike loop, reading card, pick and missed tape | ✅ Done *(2026-11-13)* |
 | **P24** | 🍎 The Drills page: baseline, block end, suggestions, differential calls | ✅ Done *(2026-11-13)* |
-| **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ⬜ |
+| **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ✅ Done *(2026-11-13)* |
 | **P26** | 🍎 The golf-ball navigation, as a widget on its own | ⬜ |
 | **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ⬜ |
 | **P28** | 🍎 The whole drill on the Simulator, over synthetic photos: desk-complete | ⬜ |
@@ -3460,3 +3460,96 @@ named as skipped where they are not), then write the three records, and commit `
     - `flutter test` passes 193, 8 of them new in `test/drills_test.dart`.
     - The doc-truth test passes (91).
     - No Rust changed, so neither the codegen nor a cargo gate was run.
+
+### P25 (2026-11-13)
+
+1. **The progress view on screen.** On the Mac, after P24's commit, with no Rust touched.
+   - **`DrillProgressScreen`** (`app/lib/src/screens/drill_progress_screen.dart`) is pushed over the app by
+     `showDrillProgress`, as a shot's detail is over History. It opens from the open club's header
+     (`drill-progress`, between the title and the stage menu, disabled while the page is busy). Its back
+     arrow is the `AppBar`'s `BackButton`.
+   - **Two picks** (`progress-pick-club`, `progress-pick-category`) name the club and its category by
+     `DrillClubView`'s words. Each pick is one call, `drill_progress` or `category_progress`. A view is
+     shown only under the pick it was read for, and a refusal shows Rust's sentence (`progress-problem`)
+     and is logged as `drill progress: …`.
+   - **The toggle** (`progress-toggle`, "Dots" and "Heat map") calls nothing, since Rust sends both, and
+     it is kept across the picks.
+     - *Dots* shows aimed strikes solid and differential strikes as rings, with the circle, the pattern's
+       spread and its centre as a cross turned on its side.
+     - *Heat map* shows the cells under the outline, the cross and the circle, with no dots and no pattern.
+   - **The words, each Rust's**:
+     - the title, and the level line for a club;
+     - for a category, its clubs over the label (`progress-club-<club>`: the club, then
+       `<stage> · <level>`);
+     - `left_side` and `right_side` under the label's two ends;
+     - the pattern's three lines, or `pattern_needs`, under either side of the toggle;
+     - `heat_map_needs` under the heat side only;
+     - the history rows (`history-<i>`: `<date> · <stage>` and `<from> → <to>`, with the date alone when
+       `stage` is `None`), oldest first as Rust sends them;
+     - `record_note` as a notice.
+   - **`LabelView` and `LabelPainter`** gained `hollowDots`, `centre`, `spread` and `heat`. They paint
+     paper, outline, cross, circle, rings, dots, then the spread and the centre, so that the pattern is not
+     lost under a cluster of dots. With a heat map the painter leaves the paper out, and `HeatPainter`
+     paints it under its cells.
+   - **`HeatPainter`** (`app/lib/src/widgets/heat_painter.dart`) uses a fixed ramp, ColorBrewer's five-class
+     YlOrRd, whose lowest stop is transparent. So the density's faint tail fades into the paper. Every cell
+     is drawn, clipped to the outline and not anti-aliased, so no seams show between cells.
+2. **Calls this phase made, each with the least to go wrong.**
+   - **A pushed route, not a step inside the tab.** The view belongs to a club, as a shot's detail
+     belongs to History, and leaving it should return to the drill as it was.
+   - **No legend, and no fading of old dots.** Every placed strike is drawn at the card's dot radius. Both
+     questions are for P29 (item 6).
+   - **`HistoryRow` is not exported from `core_api.dart`**, because History's widget has that name, and
+     `history_test.dart` imports both files and finds `HistoryRow` by type. The screen reads the rows by
+     inference. The test imports the generated file `show HistoryRow`.
+3. **Edits beyond the Touch line**, each forced by it:
+   - `app/lib/src/core/core_api.dart`: `GolfCore` and `RustCore` gained `drillProgress` and
+     `categoryProgress`, and five more drill types are exported.
+   - `app/test/fakes.dart`: `FakeCore` gained `drillProgresses` and `categoryProgresses`.
+   - `app/lib/src/state/drill_flow.dart`: `club` (the `DrillClubView` that was opened, which names the
+     category) and `playerId`, each cleared with the club.
+   - `app/lib/src/screens/drills_screen.dart`: the header's progress button.
+4. **Tests** (`app/test/drill_progress_test.dart`, 12 new). Over fakes, they pin:
+   - the button and Back;
+   - each absence, and the bare label;
+   - dots and rings, the circle, the pattern's lines, and the history with a stageless row;
+   - the toggle, with the paper left to the heat map and no call made;
+   - a category of two clubs listed over the label, with no level or history, and the toggle kept;
+   - `record_note`, and a refusal never shown over the other pick's view;
+   - no overflow at 320 pt.
+
+   **The painters are checked by call counts on `flutter_test`'s `TestRecordingCanvas`**, so no pixel is
+   pinned. Their ramp's ends and order are pinned too.
+
+   **Through real Rust**, the facade stores ten strikes: P23's fixture read once, then nine `NoNewMark`
+   strikes picked on a ring about the cross. The view then shows ten dots, a circle, the pattern, a heat
+   map peaking at exactly 1, one history row, and the category with the 7i listed. So the bridged
+   `List<Float64List>` reaches the painter.
+
+   **Four mutations were tried by hand, and each one was caught**:
+   - differential strikes drawn solid;
+   - paper painted over the heat map;
+   - the toggle reset by a pick;
+   - the other pick's view shown.
+
+   **By eye**, in a capture that was not kept, the strike read 24 mm toward the toe sits left of the cross
+   (right-handed), the nine picks cluster on it, and the heat map's 2 mm cells show as visible squares at
+   a phone's width.
+5. **For P26 and P27**: the progress view is a route on the root navigator, like the block sheet, so it
+   covers the ball. Nothing in it navigates between the five pages.
+6. **For P29**: take these to the phone:
+   - whether the dots need a key: rings, the turned cross, the level's circle and the spread's;
+   - whether 2 mm cells read as blocks, which `HEAT_CELL_MM` in Rust would settle;
+   - whether a long history crowds the label (any rule about which strikes to show is Rust's,
+     P20 finding 5);
+   - whether "Toe" and "Heel" under the ends read the right way round from where the golfer stands.
+7. **For P28**: the progress view is `drill-progress`, then "Heat map" in `progress-toggle`, then
+   `progress-pick-category`.
+8. **For P30**: ARCHITECTURE could name the heat map's fixed ramp and the progress view as a pushed route
+   beside a shot's detail.
+9. **Verify**:
+   - `flutter analyze` is clean, and `dart format` changes nothing over 65 files.
+   - `flutter test` passes 205, 12 of them new in `test/drill_progress_test.dart`.
+   - The doc-truth test passes (91).
+   - No Rust changed, so neither the codegen nor a cargo gate was run, and nothing under `crates/`,
+     `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker.

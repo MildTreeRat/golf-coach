@@ -6,7 +6,13 @@ import '../rust/third_party/app/api/about.dart' as rust_about;
 import '../rust/third_party/app/api/about.dart' show AboutView;
 import '../rust/third_party/app/api/drill.dart' as rust_drill;
 import '../rust/third_party/app/api/drill.dart'
-    show DrillClubView, DrillStage, DrillView, TapeIn, TapeOutcome;
+    show
+        DrillClubView,
+        DrillStage,
+        DrillView,
+        ProgressView,
+        TapeIn,
+        TapeOutcome;
 import '../rust/third_party/app/api/export.dart' as rust_export;
 import '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
@@ -62,15 +68,23 @@ export '../rust/third_party/app/api/history.dart'
         ShotRow,
         UnscoredRow;
 export '../rust/third_party/app/api/about.dart' show AboutView;
+// `HistoryRow`, the one drill type left out, is a progress view's level history row. History's own
+// `HistoryRow` widget holds that name wherever this file is imported, so the progress screen reads its
+// rows by inference and a test that builds one imports the generated file itself. [M46 P25]
 export '../rust/third_party/app/api/drill.dart'
     show
+        ClubLevelRow,
         DrillCall,
         DrillClubView,
         DrillStage,
         DrillView,
+        HeatMapView,
         LabelCircle,
         LabelPoint,
         LabelShape,
+        PatternView,
+        ProgressView,
+        StrikeDot,
         TapeIn,
         TapeOutcome,
         TapeStatus,
@@ -307,6 +321,26 @@ abstract class GolfCore {
     required String club,
     required DrillStage stage,
     required String now,
+  });
+
+  /// One club's drill progress: its strikes on its label, its circle and level, its pattern and heat
+  /// map, each with what it still needs when it is absent, and its level history. A club with no strike
+  /// answers an empty view. **Writes nothing.** A [Refusal] is a club no label fits, a golfer not on
+  /// this phone, or a record that cannot be read, which is never shown as no progress. [M46 P25]
+  Future<ProgressView> drillProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  });
+
+  /// A category's progress (D10): its clubs with a drill, their strikes pooled on its label, and each
+  /// club's level. [category] is `DrillClubView.category`'s spelling. **Writes nothing.** A [Refusal] is a
+  /// category that is not one or that no label fits, a golfer not on this phone, or a record that
+  /// cannot be read. [M46 P25]
+  Future<ProgressView> categoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
   });
 }
 
@@ -624,6 +658,28 @@ class RustCore implements GolfCore {
       club: club,
       stage: stage,
       now: now,
+    ),
+  );
+
+  @override
+  Future<ProgressView> drillProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  }) => _refusing(
+    () => rust_drill.drillProgress(root: root, playerId: playerId, club: club),
+  );
+
+  @override
+  Future<ProgressView> categoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
+  }) => _refusing(
+    () => rust_drill.categoryProgress(
+      root: root,
+      playerId: playerId,
+      category: category,
     ),
   );
 }

@@ -73,6 +73,7 @@ class DrillFlow extends ChangeNotifier {
   bool _disposed = false;
   String? _playerId;
   List<DrillClubView>? _clubs;
+  DrillClubView? _club;
   DrillView? _view;
   TapeOutcome? _last;
   String? _problem;
@@ -89,6 +90,11 @@ class DrillFlow extends ChangeNotifier {
 
   /// The open club's drill, as Rust last answered it, on [DrillStep.drill].
   DrillView? get view => _view;
+
+  /// The open club as the picker listed it, which names its category for the progress view, and the
+  /// golfer whose drill it is: both on [DrillStep.drill] alone. [M46 P25]
+  DrillClubView? get club => _club;
+  String? get playerId => _playerId;
 
   /// The last answer to a photo, a tap or a declaration: the card. Cleared by a refusal, so that a card
   /// from before it cannot be taken for what was just refused, and by leaving the club.
@@ -211,6 +217,7 @@ class DrillFlow extends ChangeNotifier {
       return;
     }
     _playerId = playerId;
+    _club = club;
     _last = null;
     _step = DrillStep.drill;
     _follow();
@@ -427,6 +434,7 @@ class DrillFlow extends ChangeNotifier {
   /// Out of the open club, back to the clubs. A strike waiting there stays waiting, and that club's next
   /// photo stores it (P19 finding 3).
   void _close() {
+    _club = null;
     _view = null;
     _last = null;
     _playerId = null;

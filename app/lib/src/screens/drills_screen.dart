@@ -4,6 +4,7 @@ import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../state/drill_flow.dart';
 import '../widgets/suggestion_sheet.dart';
+import 'drill_progress_screen.dart';
 import '../widgets/tape_card.dart';
 
 /// A drill stage as the stage menu names it: `feedback::drill_rules::stage_name`'s words, which the
@@ -49,6 +50,10 @@ String drillCallWord(DrillCall call) => switch (call) {
 /// **The confirmation is asked on every change**, with Rust's block line in it, because whether the
 /// block holds a strike is in that line's words alone, and Dart reads no golf out of a sentence (the
 /// M38 plan's rule 8). An empty block is confirmed too, and its line says "0 of 10".
+///
+/// **The progress view** [M46 P25] opens from the club's header, over the page, as a shot's detail
+/// opens over History ([showDrillProgress]). It is the club's, with its category one tap away, so it
+/// is reached from the club the golfer is drilling rather than from a list of its own.
 class DrillsScreen extends StatefulWidget {
   const DrillsScreen({super.key, required this.model, required this.active});
 
@@ -167,6 +172,16 @@ class _DrillsScreenState extends State<DrillsScreen> {
     }
   }
 
+  /// The open club's progress, over the page.
+  void _showProgress() {
+    final club = _flow.club;
+    final playerId = _flow.playerId;
+    if (club == null || playerId == null) {
+      return;
+    }
+    showDrillProgress(context, widget.model, playerId: playerId, club: club);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -174,7 +189,11 @@ class _DrillsScreenState extends State<DrillsScreen> {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Header(flow: _flow, chooseStage: _chooseStage),
+          _Header(
+            flow: _flow,
+            chooseStage: _chooseStage,
+            showProgress: _showProgress,
+          ),
           const Divider(height: 1),
           // Only an open club in differential practice holds one (`DrillFlow.call`).
           if (_flow.call case final call?) _Call(call: call),
@@ -215,12 +234,18 @@ class _DrillsScreenState extends State<DrillsScreen> {
 }
 
 /// The step's title, a back arrow past the first, and in a club's drill where it stands: its stage and
-/// level, and the baseline or block so far, each Rust's line, with the stage menu beside them.
+/// level, and the baseline or block so far, each Rust's line, with the progress view and the stage
+/// menu beside them.
 class _Header extends StatelessWidget {
-  const _Header({required this.flow, required this.chooseStage});
+  const _Header({
+    required this.flow,
+    required this.chooseStage,
+    required this.showProgress,
+  });
 
   final DrillFlow flow;
   final ValueChanged<DrillStage> chooseStage;
+  final VoidCallback showProgress;
 
   @override
   Widget build(BuildContext context) {
@@ -266,11 +291,18 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
-          if (flow.step == DrillStep.drill && view != null)
+          if (flow.step == DrillStep.drill && view != null) ...[
+            IconButton(
+              key: const ValueKey('drill-progress'),
+              tooltip: 'Progress',
+              onPressed: flow.busy ? null : showProgress,
+              icon: const Icon(Icons.insights),
+            ),
             _StageMenu(
               current: view.stage,
               onSelected: flow.busy ? null : chooseStage,
             ),
+          ],
         ],
       ),
     );

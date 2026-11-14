@@ -136,6 +136,15 @@ class FakeCore implements GolfCore {
   /// [M46 P24]
   final List<Object> drillActionAnswers = [];
 
+  /// Each club's progress as `drill_progress` answers it: a [ProgressView], or a `String` it refuses
+  /// with. A club with nothing here fails the test, since even an empty view carries Rust's sentences.
+  /// [M46 P25]
+  final Map<String, Object> drillProgresses = {};
+
+  /// Each category's progress as `category_progress` answers it, by `DrillClubView.category`'s
+  /// spelling: a [ProgressView], or a `String` it refuses with. [M46 P25]
+  final Map<String, Object> categoryProgresses = {};
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -622,6 +631,36 @@ class FakeCore implements GolfCore {
     calls.add('setStage $club ${stage.name}');
     nows.add(now);
     return _drillAction('setStage', club);
+  }
+
+  @override
+  Future<ProgressView> drillProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  }) async {
+    calls.add('drillProgress $playerId $club');
+    return _progress(drillProgresses[club], 'club $club');
+  }
+
+  @override
+  Future<ProgressView> categoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
+  }) async {
+    calls.add('categoryProgress $playerId $category');
+    return _progress(categoryProgresses[category], 'category $category');
+  }
+
+  ProgressView _progress(Object? answer, String what) {
+    if (answer == null) {
+      throw StateError('no progress for $what');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as ProgressView;
   }
 
   DrillView _drillAction(String call, String club) {
