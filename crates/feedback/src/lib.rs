@@ -15,6 +15,11 @@
 //! impact drill shows, so that the app's Dart holds no golf. It takes `analysis::drill`'s verdicts
 //! as plain numbers its caller copies across, and re-decides none of them, for the reason below.
 //!
+//! [`powder_rules`] (M44 P9) is the fourth, with no Python twin either: the low-point drill's words,
+//! a divot's start and end, the window, the estimated low point named as one, and the ladder's
+//! progress and results. It takes `analysis::powder`'s verdicts as `drill_rules` takes the tape's,
+//! and is a module of its own so that rewording one drill never edits the other's strings.
+//!
 //! # Why this is a crate and not a module of `analysis`
 //!
 //! ADR-008: modules never import each other, everything imports `contracts`. `analysis` may not
@@ -33,5 +38,6 @@
 //! rather than by a stage.
 
 pub mod drill_rules;
+pub mod powder_rules;
 pub mod profile_rules;
 pub mod rules;

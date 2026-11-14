@@ -55,7 +55,7 @@ precondition.
 | **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ✅ Done *(2026-11-14)* |
 | **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ✅ Done *(2026-11-14)* |
 | **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ✅ Done *(2026-11-14)* |
-| **P9** | 🪟 `feedback::powder_rules`: the sentences | ⬜ |
+| **P9** | 🪟 `feedback::powder_rules`: the sentences | ✅ Done *(2026-11-14)* |
 | **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ⬜ |
 | **P11** | 🪟 Facade: the two-tap pick and "No divot" | ⬜ |
 | **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ⬜ |
@@ -1181,3 +1181,74 @@ made.
    `cargo fmt --check` is clean. The clippy count for `-p analysis --all-targets` is 0 before and after.
    `cargo doc -p analysis --no-deps` shows no warning in `powder.rs` or `lib.rs`. The doc-truth test passes
    (91).
+
+### P9 (2026-11-14)
+
+1. **Every powder string is in `crates/feedback/src/powder_rules.rs`**, the crate's fourth module, listed in
+   `lib.rs` with a paragraph of its own. No file outside `crates/feedback/` changed. Functions: `divot_line(start,
+   end)`, `strike_line(&PowderStrike)`, `window_verdict(inside, w)`, `ball_first_line(bool)`,
+   `low_point_line(estimate)`, `stage_name(PowderStage)`, `window_text(w)`, `window_line(w)`, `level_line(level)
+   -> Option`, `baseline_progress(counted)`, `ladder_progress(counted, inside)`, `baseline_tip(held, start_w,
+   start_found)` and `block_result(inside, counted, from_w, to_w, at_tightest_in, at_widest_out)`. Constants:
+   `NO_DIVOT`, `GUESSTIMATE_NOTE`, `ESTIMATE_NOTE`, `NOT_OFFERED`, `NEW_LINE`, `LINE_LABEL`, `TARGET_SIDE`. As in
+   `drill_rules`, nothing re-decides a verdict: `inside`, `ball_first`, the estimate and a block's counts arrive
+   from `analysis::powder` as plain values.
+2. **Calls this phase made beyond the plan's wording**, each in the module doc:
+   - **A module of its own, not more of `drill_rules`**, so that rewording one drill never edits the other's
+     pinned strings (rule 11 for the tape). The words both drills say alike stay in `drill_rules` and are taken
+     from there: `category_name`, `skipped_lines`, `NO_LEVEL_YET` and `NO_LEVEL` (a test pins that they are
+     the tape's own). The two progress lines read as the tape's and are powder's own functions for that reason.
+   - **The divot line carries no "(guesstimate)"**, where C18's sketch did. Rule 6 says every view says so
+     *once*, and a photo with two new divots is two strikes on one card (C6), so the word is
+     `GUESSTIMATE_NOTE`, a sentence naming both of C10's accepted errors (the ball's scale, the camera's angle).
+     The low point's "(estimated)" is on every `low_point_line`, always, as rule 6 says for it.
+   - **A measured end always names its side**, however small: exactly 0 (or -0) is "on the line", a start the
+     tenth rounds to 0.0 is "under 0.1 in before the line" (or after), never "0.0 in". The ladder judges the
+     start's sign exactly, so "on the line" beside an "Outside" verdict would contradict itself. **The estimate
+     judges nothing**, so it keeps the tape's sign-of-nothing rule: one that rounds to 0.0 is "about at the
+     line", with no side. Phrasings: "Divot starts 1.2 in after the line, ends 4.0 in after it", "Low point about
+     2.6 in after the line (estimated)".
+   - **Every inch prints through `pyfmt::fixed(_, 1)`, the windows too** ("Inside 2.0 in", C18), not `g` as the
+     tape's circles do. A test pins that every `WINDOWS_IN` value prints as itself.
+   - **"(estimated)" is hard-coded and held to the sight by a test**, since `LowPointMethod::sees` is not
+     `const` and cannot be asserted at compile time (P2 finding 5's suggestion, taken as a pin rather than a
+     lookup).
+   - **`block_result` reads `at_widest_out`** for "That is the widest window, so the level stays.", although P5
+     finding 3 says powder can ignore the flag: it means nothing to powder's stages, but it is exactly why an
+     earned move out stayed. The tightest end says "narrowest window".
+   - **`baseline_tip` takes `held`**, the count of the baseline's counted strikes `inside` its start window, and
+     names the rule: "6 of your 10 baseline strikes started between the line and 1.5 in after it, the narrowest
+     window holding 5 or more. Your target: 7 of 10 inside 1.5 in." With no level found it says the club starts
+     at the widest, and how many the widest held.
+   - **Four lines the done list did not name**, for views P10 and P12 build without `crates/feedback` in their
+     Files lines: `NEW_LINE` (C12's new line shown on the card, so a wrong one is seen), `NOT_OFFERED` (D9's
+     greyed-out clubs), `LINE_LABEL` and `TARGET_SIDE` (the strip diagram), plus `ball_first_line` (P8 finding
+     5's fat line), `window_line` (what "inside" means) and `ESTIMATE_NOTE`.
+3. **For P10**: a card's lines are `strike_line` (or `divot_line`) per strike, two for a photo with two new
+   divots; `window_verdict(inside, w)` with `w = strike.window_in` and `inside = analysis::powder::inside(..,
+   w)`, shown only in the ladder; `ball_first_line(b)` when `ball_first` is `Some(b)`; `low_point_line(e)` when
+   the estimate is `Some(e)`; `GUESSTIMATE_NOTE` once per card that shows a divot's inches; `NEW_LINE` when the
+   reader said `new_line`. A not-read card's line is `PowderNotRead::sentence` (P6). A judged baseline's tip is
+   `baseline_tip(held, window_in(level), start_found)`, a judged block's `block_result` from its `BlockResult`
+   and the two levels' windows.
+4. **For P11**: the "No divot" button and a declared strike's line are both `NO_DIVOT`.
+5. **For P12**: a club `offers` says no to shows `NOT_OFFERED`; a level is `level_line(level)` (`None` past the
+   table, never for a validated state) or `drill_rules::NO_LEVEL_YET`; a history row's levels are
+   `window_text(w)` or `drill_rules::NO_LEVEL`; a category view's title is `drill_rules::category_name`; a
+   record with torn lines is `drill_rules::skipped_lines`; the strip's labels are `LINE_LABEL` and
+   `TARGET_SIDE`; its header can be `window_line(w)`; and a view showing the estimate can explain it with
+   `ESTIMATE_NOTE`. A string P12 finds missing belongs in `powder_rules`, and its finding should say it was
+   added there, since `crates/feedback` is not in its Files line.
+6. **For P29**: the words are provisional, and the real session judges them, especially "under 0.1 in", "Fat: the
+   club met the ground before the ball" and `GUESSTIMATE_NOTE`.
+7. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's crate table do not name `feedback::powder_rules` (nor
+   `drill_rules`), and `crates/feedback/Cargo.toml`'s description names only `rules` and the profile.
+8. **Tests**: `crates/feedback/tests/powder_rules.rs`, 26 tests over strikes that each pass `Validate`. Each
+   function and constant is pinned whole, both sides of the line and its edges (exactly 0, -0, under a tenth,
+   0.05), each source and every not-read reason. Three sweeps close it: no number past a tenth, no minus sign and
+   no "0.0 in" in any line or sentence, lines with no full stop and sentences ending with one, and no digit in
+   any `PowderNotRead::sentence`.
+9. **Verify**: `cargo test -p feedback` passes (`powder_rules` 26, the rest as before). `cargo fmt --check` is
+   clean. The clippy count for `-p feedback --all-targets` is 0 before and after. `cargo doc -p feedback
+   --no-deps` shows `rules`' four old private-link warnings and none in `powder_rules`. The doc-truth test
+   passes (91).
