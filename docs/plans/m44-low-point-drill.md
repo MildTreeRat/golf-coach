@@ -48,7 +48,7 @@ precondition.
 |---|---|---|
 | **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-14)* — approved by the user |
 | **P1** | 🪟 ADR-038: low point by method, foot powder, and the shared drill core | ✅ Done *(2026-11-14)* |
-| **P2** | 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION` | ⬜ |
+| **P2** | 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION` | ✅ Done *(2026-11-14)* |
 | **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ⬜ |
 | **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ⬜ |
 | **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ⬜ |
@@ -811,3 +811,37 @@ made.
    ADR-037. Both are M46 P30's (its docs phase). ADR-038 clause 9 cites M46 P29 for the reversal. **For P30**:
    if M46 P30 has not run by then, do not write M46's addendum from here.
 7. **Verify**: the doc-truth test passes (91).
+
+### P2 (2026-11-14)
+
+1. **`contracts::low_point` is C1 as code**, `crates/contracts/src/low_point.rs`, listed in `lib.rs` as the
+   crate's seventh module with no Python twin. `LowPointMethod::FootPowder` is `"foot_powder"` on the wire
+   (`snake_case`, `ImpactMethod`'s spelling, as P1 finding 5 asked), `Sight` is `"measured"`, `"estimated"` and
+   `"unseen"`, and `sees()` is a `match` with no wildcard. `GroundContact`'s four values are absent keys when
+   `None` and read a `null` as `None`, through `validated!` and `remote = "Self"` as `FaceImpact`'s are.
+   `POWDER_READER_VERSION = 1` carries its ledger in its doc, worded as `TAPE_READER_VERSION`'s.
+2. **`Validate` refuses three things**: a value on an `Unseen` quantity (so powder holds no angle of attack, not
+   even 0), a non-finite value (named in inches or degrees), and a `method_version` below 1. The third is a
+   call this phase made beyond C1's wording. `FaceImpact` checks no version, because the replay has no key,
+   but every low-point method has one, and `TapeStrike`'s `ge(reader_version, 1)` is the precedent. It is a
+   `match` on the method too, so a second method says which ledger it is on. No upper bound, so a strike
+   from a newer reader still reads.
+3. **`GroundContact` checks no relation between its values**: not that a start comes with an end, not that the
+   start is before the end, and not that an estimated low point is the divot's middle. Its doc names these as
+   the rules of one method, which belong with the method. **For P6**: C3's "both or neither" is
+   `PowderStrike`'s own check. Neither C3 nor ADR-038 says a start must come before its end, so nothing
+   refuses `divot_end_in < divot_start_in` yet. **For P8**: the midpoint (C9) is `analysis::powder`'s, and a
+   `GroundContact` built from a strike takes it as `low_point_in`, which the shape accepts.
+4. **For P3**: `PowderMethod::low_point_method()` returns `LowPointMethod::FootPowder`. `LowPointMethod::as_str`
+   is private, as `ImpactMethod`'s is, so `PowderMethod` needs its own `pub const fn as_str` for the directory
+   name, as `TapeMethod` has, and P3's test can pin that the two spellings are one.
+5. **For P9 and P12**: `LowPointMethod::FootPowder.sees().low_point` is `Sight::Estimated`. A view can take
+   the word "estimated" from the sight, so the sentences need not hard-code which quantity is an estimate.
+6. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's crate table do not name `contracts::low_point` or
+   `POWDER_READER_VERSION`. Only `lib.rs`'s crate doc does.
+7. **Verify**: `cargo test -p contracts` passes (`tests/low_point.rs` 11, the module's own 2), `cargo fmt --check`
+   is clean, and the doc-truth test passes (91). The clippy count is 5 before and after: all of them are in
+   `crates/impact` (`tape/label.rs`, `lib.rs`), reached by `-p contracts --all-targets`. A first draft added a
+   sixth, `single_element_loop`, and it was fixed. `RUSTDOCFLAGS='-D warnings' cargo doc -p contracts` fails on
+   three broken intra-doc links that were there before (`M6`, `shape`, `every_reason_has_a_row`), none of them
+   in this module, and they are left alone (rule 15).
