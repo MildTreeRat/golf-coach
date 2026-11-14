@@ -6,6 +6,12 @@
 //! and counted and not swallowing the next strike, and two clubs kept apart. Beside those, what the
 //! store refuses before writing anything, the strict state reader and its write guard, and the lock,
 //! which is what makes an id's check and its append one step when two calls race.
+//!
+//! **Since M44 P4 the store is every drill's** (`DrillStore<R, S>`, the M44 plan's C2), and the last
+//! three tests are that phase's: the tape's files byte for byte as they were written before the
+//! store was generic, read and written again through it; a second drill's directory beside the
+//! tape's; and the rules above held for that second drill, by a toy record and state. The tests
+//! above them are M46's, unedited but for their imports (the M44 plan's rule 11).
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -16,11 +22,13 @@ use std::sync::Barrier;
 
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{
-    crop_file, label_id, strike_id, AppliedLabel, ClubDrillState, DrillStage, DrillState,
-    LevelEntry, StrikeSource, Suggestion, TapeNotRead, TapeStrike,
+    crop_file, label_id, strike_id, AppliedLabel, ClubDrillState, DrillRecord, DrillStage,
+    DrillState, DrillStateDoc, DrillTopic, LevelEntry, PowderMethod, StrikeCall, StrikeSource,
+    Suggestion, TapeMethod, TapeNotRead, TapeStrike,
 };
 use contracts::face_impact::TAPE_READER_VERSION;
-use contracts::Timestamp;
+use contracts::{ge, ContractError, Timestamp, Validate};
+use serde::{Deserialize, Serialize};
 use storage::drill_store::{DrillStore, StrikeLog};
 use storage::StoreError;
 
@@ -648,4 +656,482 @@ fn racing_appends_store_each_id_once() {
         refused.load(Ordering::SeqCst),
         racers * strikes as usize - strikes as usize
     );
+}
+
+// --- Every drill's, and the tape's bytes unchanged (M44 P4) ---------------------------------------
+
+/// `strikes.jsonl` as the tape's store wrote [`written_before_p4`]'s strikes **before the store was
+/// generic**: captured from the store at `e100a1e` (M44 P3) and held as text, so a change to how the
+/// generic store spells a line fails here rather than in a phone's history.
+const STRIKES_BEFORE_P4: &str = concat!(
+    r#"{"strike_id":"a1b2-1","player_id":"aaron","club":"7i","category":"mid_iron","label_type":"strikepro_iron","label_id":"a1b2-L1","n_on_label":1,"captured_at":"2026-11-13T08:00:00Z","stage":"baseline","offset_h_mm":1.5,"offset_v_mm":-0.25,"source":"read","reader_version":1,"crop":"crops/a1b2-1.jpg"}"#,
+    "\n",
+    r#"{"strike_id":"a1b2-2","player_id":"aaron","club":"7i","category":"mid_iron","label_type":"strikepro_iron","label_id":"a1b2-L1","n_on_label":2,"captured_at":"2026-11-13T08:00:00Z","stage":"baseline","not_read":"no_label","reader_version":1}"#,
+    "\n",
+    r#"{"strike_id":"a1b2-3","player_id":"aaron","club":"7i","category":"mid_iron","label_type":"strikepro_iron","label_id":"a1b2-L1","n_on_label":3,"captured_at":"2026-11-13T08:00:00Z","stage":"baseline","source":"declared_off_tape","reader_version":1}"#,
+    "\n",
+    r#"{"strike_id":"a1b2-4","player_id":"aaron","club":"driver","category":"driver","label_type":"strikepro_wood","label_id":"a1b2-L1","n_on_label":4,"captured_at":"2026-11-13T08:00:00Z","stage":"differential","level_radius_mm":12.5,"call":"toe","offset_h_mm":-3.25,"offset_v_mm":0.1,"source":"picked","reader_version":1,"crop":"crops/a1b2-4.jpg"}"#,
+    "\n",
+);
+
+/// `state.json` as the tape's store wrote [`state`] before the store was generic, captured with
+/// [`STRIKES_BEFORE_P4`]. Pretty, two-space, and with no newline after the last brace.
+const STATE_BEFORE_P4: &str = r#"{
+  "player_id": "aaron",
+  "strikes_issued": 11,
+  "labels_issued": 2,
+  "clubs": {
+    "driver": {
+      "stage": "baseline",
+      "block": [],
+      "history": []
+    },
+    "7i": {
+      "stage": "ladder",
+      "level": 2,
+      "block": [
+        "a1b2-11"
+      ],
+      "suggestion": "recentre",
+      "history": [
+        {
+          "at": "2026-11-13T08:00:00Z",
+          "to": 2,
+          "block": [
+            "a1b2-1",
+            "a1b2-2",
+            "a1b2-3",
+            "a1b2-4",
+            "a1b2-5",
+            "a1b2-6",
+            "a1b2-7",
+            "a1b2-8",
+            "a1b2-9",
+            "a1b2-10"
+          ]
+        }
+      ],
+      "label": {
+        "label_id": "a1b2-L2",
+        "n_on_label": 3
+      }
+    }
+  },
+  "updated_at": "2026-11-13T08:00:00Z"
+}"#;
+
+/// One strike of each kind a line can hold: read, not read, declared off the tape, and a picked
+/// differential strike on another club and label type with its circle and its call.
+fn written_before_p4() -> Vec<TapeStrike> {
+    vec![
+        strike(1, ClubId::SevenIron),
+        not_read(2, ClubId::SevenIron),
+        TapeStrike {
+            offset_h_mm: None,
+            offset_v_mm: None,
+            source: Some(StrikeSource::DeclaredOffTape),
+            crop: None,
+            ..strike(3, ClubId::SevenIron)
+        },
+        TapeStrike {
+            stage: DrillStage::Differential,
+            level_radius_mm: Some(12.5),
+            call: Some(StrikeCall::Toe),
+            offset_h_mm: Some(-3.25),
+            offset_v_mm: Some(0.1),
+            source: Some(StrikeSource::Picked),
+            label_type: "strikepro_wood".into(),
+            ..strike(4, ClubId::Driver)
+        },
+    ]
+}
+
+/// The tape's store opened by the generic store's own constructor, naming its directory as any
+/// drill does, rather than by the tape's `open`.
+fn generic_tape(root: &Path) -> DrillStore<TapeStrike, DrillState> {
+    DrillStore::<TapeStrike, DrillState>::open_at(
+        root,
+        PLAYER,
+        DrillTopic::Impact,
+        TapeMethod::StrikeTape.as_str(),
+    )
+    .unwrap()
+}
+
+/// Every file under `root` with its bytes, by [`files_under`]'s names.
+fn bytes_under(root: &Path) -> Vec<(String, Vec<u8>)> {
+    files_under(root)
+        .into_iter()
+        .map(|name| {
+            let bytes = fs::read(root.join(&name)).unwrap();
+            (name, bytes)
+        })
+        .collect()
+}
+
+/// The exit's fourth clause (the M44 plan's rule 11): the tape's store writes what it wrote before
+/// it was generic, and a tape store written then is read and written again through the generic
+/// store with every file byte for byte as it was.
+#[test]
+fn a_tape_store_written_before_the_store_was_generic_reads_and_rewrites_byte_for_byte() {
+    // The tape's store, opened as every call site opens it, writes the bytes it wrote before.
+    let now = tempfile::tempdir().unwrap();
+    let tape = open(now.path());
+    for one in written_before_p4() {
+        tape.append_strike(&one).unwrap();
+    }
+    tape.put_state(&state()).unwrap();
+    assert_eq!(
+        fs::read_to_string(tape.strikes_path()).unwrap(),
+        STRIKES_BEFORE_P4
+    );
+    assert_eq!(
+        fs::read_to_string(tape.state_path()).unwrap(),
+        STATE_BEFORE_P4
+    );
+
+    // A store written before P4, with a crop and a last crop beside its record, as a phone holds it.
+    let before = tempfile::tempdir().unwrap();
+    let generic = generic_tape(before.path());
+    assert_eq!(generic.dir(), open(before.path()).dir());
+    fs::create_dir_all(generic.dir().join("crops")).unwrap();
+    fs::create_dir_all(generic.dir().join("last")).unwrap();
+    fs::write(generic.strikes_path(), STRIKES_BEFORE_P4).unwrap();
+    fs::write(generic.state_path(), STATE_BEFORE_P4).unwrap();
+    let jpeg: Vec<u8> = (0..=255).rev().collect();
+    let rgb: Vec<u8> = (0..3 * 8 * 4).map(|i| (i * 7 % 256) as u8).collect();
+    fs::write(generic.crop_path("a1b2-1"), &jpeg).unwrap();
+    fs::write(generic.crop_path("a1b2-4"), &jpeg[..17]).unwrap();
+    fs::write(generic.dir().join("last").join("7i.rgb"), &rgb).unwrap();
+    fs::write(generic.dir().join("last").join("driver.rgb"), &rgb[..12]).unwrap();
+
+    // Read through the generic store: every strike, none skipped, and the state as it was written.
+    let log = generic.all_strikes().unwrap();
+    assert_eq!(log.strikes, written_before_p4());
+    assert_eq!(log.skipped, 0);
+    let read = generic.state().unwrap().unwrap();
+    assert_eq!(read, state());
+    // The tape's club-keyed reference is the generic one named by the club's wire name.
+    let tape = open(before.path());
+    assert_eq!(
+        tape.last_path(ClubId::SevenIron),
+        generic.reference_path(ClubId::SevenIron.as_str())
+    );
+    assert_eq!(
+        generic.reference(ClubId::SevenIron.as_str()).unwrap(),
+        tape.last(ClubId::SevenIron).unwrap()
+    );
+
+    // And written again, through the generic store alone, into an empty root: the same files.
+    let again = tempfile::tempdir().unwrap();
+    let rewritten = generic_tape(again.path());
+    for one in &log.strikes {
+        rewritten.append_strike(one).unwrap();
+        if let Some(crop) = &one.crop {
+            let bytes = fs::read(generic.dir().join(crop)).unwrap();
+            rewritten.put_crop(&one.strike_id, &bytes).unwrap();
+        }
+    }
+    rewritten.put_state(&read).unwrap();
+    for club in [ClubId::SevenIron, ClubId::Driver] {
+        let reference = generic.reference(club.as_str()).unwrap().unwrap();
+        rewritten.put_reference(club.as_str(), &reference).unwrap();
+    }
+    assert_eq!(bytes_under(again.path()), bytes_under(before.path()));
+}
+
+/// A second drill's record, as little as the traits ask of one: an id, a golfer, a club and one
+/// value. **Its `Deserialize` is a plain derive**, with no `validated!`, so what it refuses is
+/// refused by the store's own check.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct ToyStrike {
+    strike_id: String,
+    player_id: String,
+    club: ClubId,
+    n: i64,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    inches: Option<f64>,
+}
+
+impl Validate for ToyStrike {
+    fn validate(&self) -> Result<(), ContractError> {
+        ge("ToyStrike.n", self.n, 1)
+    }
+}
+
+impl DrillRecord for ToyStrike {
+    fn strike_id(&self) -> &str {
+        &self.strike_id
+    }
+    fn player_id(&self) -> &str {
+        &self.player_id
+    }
+    fn club(&self) -> ClubId {
+        self.club
+    }
+    fn counts(&self) -> bool {
+        self.inches.is_some()
+    }
+}
+
+/// A second drill's state: the golfer, the counter and the time the traits ask for, and no clubs.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct ToyState {
+    player_id: String,
+    strikes_issued: i64,
+    updated_at: Timestamp,
+}
+
+impl Validate for ToyState {
+    fn validate(&self) -> Result<(), ContractError> {
+        ge("ToyState.strikes_issued", self.strikes_issued, 0)
+    }
+}
+
+impl DrillStateDoc for ToyState {
+    fn player_id(&self) -> &str {
+        &self.player_id
+    }
+    fn updated_at(&self) -> Timestamp {
+        self.updated_at
+    }
+    fn strikes_issued(&self) -> i64 {
+        self.strikes_issued
+    }
+}
+
+type ToyStore = DrillStore<ToyStrike, ToyState>;
+
+/// The toy drill at the low-point drill's directory, which is where the second drill will sit.
+fn toy_store(root: &Path, player_id: &str) -> Result<ToyStore, StoreError> {
+    ToyStore::open_at(
+        root,
+        player_id,
+        DrillTopic::LowPoint,
+        PowderMethod::FootPowder.as_str(),
+    )
+}
+
+fn toy_strike(n: i64, club: ClubId) -> ToyStrike {
+    ToyStrike {
+        strike_id: strike_id(INSTALL, n),
+        player_id: PLAYER.into(),
+        club,
+        n,
+        inches: Some(0.5 * n as f64),
+    }
+}
+
+fn toy_state() -> ToyState {
+    ToyState {
+        player_id: PLAYER.into(),
+        strikes_issued: 3,
+        updated_at: when(),
+    }
+}
+
+/// C2: a second drill's store is the same store at `<topic>/<method>/` beside the tape's, every one
+/// of its files there, and neither drill reads the other's, so one id in both is two strikes.
+#[test]
+fn a_second_drills_directory_sits_beside_the_tapes_and_neither_reads_the_others() {
+    let root = tempfile::tempdir().unwrap();
+    let tape = open(root.path());
+    let toy = toy_store(root.path(), PLAYER).unwrap();
+    assert_eq!(
+        toy.dir(),
+        root.path()
+            .join("drills")
+            .join("aaron")
+            .join("low_point")
+            .join("foot_powder")
+    );
+    assert_eq!(
+        toy.dir().parent().unwrap().parent(),
+        tape.dir().parent().unwrap().parent()
+    );
+    assert_eq!(
+        ToyStore::in_drills_at(
+            root.path().join("drills"),
+            PLAYER,
+            DrillTopic::LowPoint,
+            PowderMethod::FootPowder.as_str()
+        )
+        .unwrap()
+        .dir(),
+        toy.dir()
+    );
+    assert!(matches!(
+        toy_store(root.path(), "../aaron"),
+        Err(StoreError::Invalid(_))
+    ));
+
+    tape.append_strike(&strike(1, ClubId::SevenIron)).unwrap();
+    tape.put_state(&state()).unwrap();
+    toy.append_strike(&toy_strike(1, ClubId::SevenIron))
+        .unwrap();
+    toy.put_state(&toy_state()).unwrap();
+    toy.put_crop("a1b2-1", b"\xff\xd8 a jpeg").unwrap();
+    toy.put_reference("line", &[4, 5, 6]).unwrap();
+    assert_eq!(
+        files_under(root.path()),
+        [
+            "drills/aaron/impact/strike_tape/state.json",
+            "drills/aaron/impact/strike_tape/strikes.jsonl",
+            "drills/aaron/low_point/foot_powder/crops/a1b2-1.jpg",
+            "drills/aaron/low_point/foot_powder/last/line.rgb",
+            "drills/aaron/low_point/foot_powder/state.json",
+            "drills/aaron/low_point/foot_powder/strikes.jsonl",
+        ]
+    );
+
+    assert_eq!(
+        toy.all_strikes().unwrap(),
+        StrikeLog {
+            strikes: vec![toy_strike(1, ClubId::SevenIron)],
+            skipped: 0
+        }
+    );
+    assert_eq!(toy.state().unwrap(), Some(toy_state()));
+    assert_eq!(toy.reference("line").unwrap(), Some(vec![4, 5, 6]));
+    assert_eq!(ids(&tape.all_strikes().unwrap()), ["a1b2-1"]);
+    assert_eq!(tape.all_strikes().unwrap().skipped, 0);
+    assert_eq!(tape.state().unwrap(), Some(state()));
+    // A drill's reference is named by the drill: the tape's are clubs', and `line` is none of them.
+    assert_eq!(tape.last(ClubId::SevenIron).unwrap(), None);
+}
+
+/// The module doc's rules, held by the generic store for a drill that is not the tape: a held id
+/// refused with the file untouched, a torn line skipped and counted and not swallowing the next, a
+/// line the contract refuses skipped even with no `validated!` behind it, another golfer's strike
+/// and state refused, an id that is not a file name refused, one club's strikes, and the strict
+/// state reader and its write guard.
+#[test]
+fn every_rule_of_the_store_holds_for_a_second_drill() {
+    let root = tempfile::tempdir().unwrap();
+    let toy = toy_store(root.path(), PLAYER).unwrap();
+
+    // Refused before anything is written.
+    let unnumbered = ToyStrike {
+        n: 0,
+        ..toy_strike(1, ClubId::SevenIron)
+    };
+    assert!(matches!(
+        toy.append_strike(&unnumbered),
+        Err(StoreError::Invalid(_))
+    ));
+    let dave = ToyStrike {
+        player_id: "dave".into(),
+        ..toy_strike(1, ClubId::SevenIron)
+    };
+    match toy.append_strike(&dave) {
+        Err(StoreError::Refused(message)) => assert_eq!(
+            message,
+            "a strike of 'dave' does not belong in the drill of 'aaron'"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    let climbing = ToyStrike {
+        strike_id: "../a1b2-1".into(),
+        ..toy_strike(1, ClubId::SevenIron)
+    };
+    assert!(matches!(
+        toy.append_strike(&climbing),
+        Err(StoreError::Refused(_))
+    ));
+    match toy.put_state(&ToyState {
+        player_id: "dave".into(),
+        ..toy_state()
+    }) {
+        Err(StoreError::Refused(message)) => assert_eq!(
+            message,
+            "a state of 'dave' does not belong in the drill of 'aaron'"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    assert!(files_under(root.path()).is_empty());
+
+    // A held id refused, with the file untouched.
+    toy.append_strike(&toy_strike(1, ClubId::SevenIron))
+        .unwrap();
+    let before = fs::read(toy.strikes_path()).unwrap();
+    match toy.append_strike(&toy_strike(1, ClubId::Driver)) {
+        Err(StoreError::Refused(message)) => assert_eq!(
+            message,
+            "strike 'a1b2-1' is already stored; refusing to store it twice"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    assert_eq!(fs::read(toy.strikes_path()).unwrap(), before);
+
+    // A line the toy's plain derive reads and its contract refuses, another golfer's, a second id,
+    // and a torn last line: each skipped and counted, and the next append on a line of its own.
+    let mut refused = serde_json::to_value(toy_strike(2, ClubId::SevenIron)).unwrap();
+    refused["n"] = 0.into();
+    let torn = serde_json::to_string(&toy_strike(4, ClubId::Driver)).unwrap();
+    let mut raw = fs::File::options()
+        .append(true)
+        .open(toy.strikes_path())
+        .unwrap();
+    for line in [
+        refused.to_string(),
+        serde_json::to_string(&dave).unwrap(),
+        serde_json::to_string(&toy_strike(1, ClubId::Driver)).unwrap(),
+    ] {
+        raw.write_all(format!("{line}\n").as_bytes()).unwrap();
+    }
+    raw.write_all(&torn.as_bytes()[..torn.len() / 2]).unwrap();
+    drop(raw);
+    toy.append_strike(&toy_strike(3, ClubId::Driver)).unwrap();
+    let log = toy.all_strikes().unwrap();
+    assert_eq!(
+        log.strikes,
+        [
+            toy_strike(1, ClubId::SevenIron),
+            toy_strike(3, ClubId::Driver)
+        ]
+    );
+    assert_eq!(log.skipped, 4);
+    assert_eq!(
+        toy.parse_strikes(&fs::read(toy.strikes_path()).unwrap()),
+        log
+    );
+    let driver = toy.strikes(ClubId::Driver).unwrap();
+    assert_eq!(driver.strikes, [toy_strike(3, ClubId::Driver)]);
+    assert_eq!(driver.skipped, 4);
+
+    // The state: absent before the first, round tripping, refused by its contract after a parse
+    // that a plain derive lets through, and never written over when it does not read.
+    assert_eq!(toy.state().unwrap(), None);
+    assert!(matches!(
+        toy.put_state(&ToyState {
+            strikes_issued: -1,
+            ..toy_state()
+        }),
+        Err(StoreError::Invalid(_))
+    ));
+    toy.put_state(&toy_state()).unwrap();
+    assert_eq!(toy.state().unwrap(), Some(toy_state()));
+    assert_eq!(
+        toy.parse_state(&fs::read(toy.state_path()).unwrap()),
+        Ok(toy_state())
+    );
+    assert_eq!(
+        toy_store(root.path(), "dave")
+            .unwrap()
+            .parse_state(&fs::read(toy.state_path()).unwrap()),
+        Err("it holds the drill of 'aaron', not of 'dave'".to_string())
+    );
+    let mut negative = serde_json::to_value(toy_state()).unwrap();
+    negative["strikes_issued"] = (-1).into();
+    fs::write(toy.state_path(), negative.to_string()).unwrap();
+    let held = fs::read(toy.state_path()).unwrap();
+    assert!(matches!(toy.state(), Err(StoreError::Unreadable { .. })));
+    match toy.put_state(&toy_state()) {
+        Err(StoreError::Refused(message)) => assert!(
+            message.ends_with("exists but cannot be read; refusing to overwrite it"),
+            "{message}"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    assert_eq!(fs::read(toy.state_path()).unwrap(), held);
 }

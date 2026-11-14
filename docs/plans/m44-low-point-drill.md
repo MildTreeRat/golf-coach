@@ -50,7 +50,7 @@ precondition.
 | **P1** | 🪟 ADR-038: low point by method, foot powder, and the shared drill core | ✅ Done *(2026-11-14)* |
 | **P2** | 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION` | ✅ Done *(2026-11-14)* |
 | **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ✅ Done *(2026-11-14)* |
-| **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ⬜ |
+| **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ✅ Done *(2026-11-14)* |
 | **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ⬜ |
 | **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ⬜ |
 | **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ⬜ |
@@ -891,3 +891,61 @@ made.
    `drill_record` 9, `drill_actions` 11, `drill_progress` 18 and `export_roundtrip` 35. `cargo fmt --check` is
    clean. The clippy count for `-p contracts --all-targets` is 5 before and after, all in `crates/impact`.
    `cargo doc -p contracts` shows P2's three old broken links and no new one.
+
+### P4 (2026-11-14)
+
+1. **C2's store half is `storage::drill_store::DrillStore<R = TapeStrike, S = DrillState>`**, one `impl` bounded
+   `R: DrillRecord, S: DrillStateDoc` holding every rule of the module doc (append-only, a torn line skipped and
+   counted, a held id refused, the strict state reader and its write guard, the lock, `parse_strikes` and
+   `parse_state`). Its constructors are `open_at(root, player_id, topic, method)` and `in_drills_at(drills_dir,
+   …)`, the directory from a `DrillTopic` and the method enum's `as_str()` as a `&'static str` (P3 finding 4: no
+   method enum names its topic). A reference is `reference_path`, `reference` and `put_reference` by a `&'static
+   str` name, `last/<name>.rgb`, so nothing fixes it to a club. `StrikeLog<R = TapeStrike>` is generic the same
+   way, with a hand-written `Default` so that a record needs none. `Clone` and `Debug` are by hand for the same
+   reason, the `Debug` spelled as the old derive spelled it. No file outside `crates/storage/` changed.
+2. **The tape keeps its name by the type parameters' defaults, not by an alias or a wrapper.** An alias cannot
+   share the generic's name, and a wrapper would restate every method. `DrillStore` as a type is the tape's, and
+   `open`, `in_drills`, `last_path`, `last` and `put_last` are an `impl DrillStore<TapeStrike, DrillState>` of
+   their own, delegating to the generic ones. An expression `DrillStore::open(..)` infers its parameters from the
+   one `impl` that has an `open`, as `HashMap::new()` finds `RandomState`. **For P7**: do not name the powder
+   store's constructor `open` or `in_drills` in an `impl DrillStore<PowderStrike, PowderState>`. Two `impl`s with
+   one name make every `DrillStore::open(..)` in the workspace ambiguous (`E0034`, checked with rustc on a
+   scratch file). That fails the build, so it cannot store anywhere wrong, but it would edit M46's call sites.
+   `open_at` with `DrillTopic::LowPoint` and `PowderMethod::FootPowder.as_str()`, a constructor with another name,
+   or an alias such as `PowderStore` all work, and a *method* (not a constructor) on the powder `impl` may take any
+   name the generic `impl` does not hold. `last/line.rgb` is `reference("line")` and `put_reference("line", …)`,
+   which P7's wrapper names.
+3. **The generic readers check the contract after every parse**, a call this phase made beyond C2's wording:
+   `parse_strikes` skips a line whose `validate()` fails, and `parse_state` refuses such a state. The tape's
+   shapes already check it in their `Deserialize` (`validated!`), so for them the second check never refuses what
+   the first let through, and no answer or message moves. It means the rule is held by the store and not by
+   whether a record's `Deserialize` remembers it, and the toy test proves it with a plain derive. **For P6**:
+   `PowderStrike`, `PowderClubState` and `PowderState` should still be `validated!`, as the tape's are, because the
+   facade and the lab read them outside the store too.
+4. **The byte pin.** The tape's files were captured from the store at `e100a1e` (P3's commit) by a temporary test,
+   deleted after, and are held as text in `STRIKES_BEFORE_P4` and `STATE_BEFORE_P4` (sha256 `4af6ca44…` and
+   `88c50eb6…`). They hold a read, a not-read, a declared and a picked differential strike, and the state with
+   every club field present and absent. The pinned `state.json` ends with no newline, and lists `driver` before
+   `7i` (the `BTreeMap` follows `ClubId`'s order). The new test checks three things. The tape's `open` writes
+   those bytes. The generic store opened by `open_at` reads them with none skipped. Re-written through the generic
+   store alone into an empty root, every file comes out byte for byte, crops and last crops included.
+5. **Three new tests, and M46's fourteen unedited.** `crates/storage/tests/drill_store.rs` gained only imports
+   above its M46 tests, and a module-doc paragraph. The new tests are the byte pin, a toy drill at
+   `low_point/foot_powder/` beside the tape's (each reading only its own, so one id in both is two strikes), and
+   every store rule held for that toy.
+6. **For P13**: `crates/lab/src/import_export.rs`'s `DrillWrite` holds `Strikes(DrillStore, Vec<TapeStrike>)` and
+   `State(DrillStore, Box<DrillState>)`, the tape's types by the defaults, so merging the powder drill makes that
+   enum generic or gives it a variant per drill. `DrillStore::in_drills_at` is the generic `--drills-dir`
+   constructor, `parse_strikes` and `parse_state` are generic already, and `DrillStateDoc::updated_at` is the
+   newer-state comparison (P3 finding 5). The one static lock serves every drill (the module doc now says why).
+   `check_player_id`'s label stays `"DrillStore"` for every drill.
+7. **For P30**: `docs/ARCHITECTURE.md`, CLAUDE.md and `docs/CONFORMANCE.md` do not name `drill_store` at all, so
+   nothing there went stale. The module doc is the store's only description, and it now has *Every drill's, and
+   the tape's by default*.
+8. **Verify**: `cargo test -p storage` passes (lib 108, `drill_store` 17, `python_schemas` 1, `schemas` 3). Rule
+   11's command passes: `storage --test drill_store` 17, `analysis --test drill` 42, and the app's `drill_record`
+   9, `drill_actions` 11, `drill_progress` 18 and `export_roundtrip` 35. `golf-lab --test import_export` passes
+   (24), compiled against the generic store with no line changed. `cargo fmt --check` is clean. The clippy count
+   for `-p storage --all-targets` is 3 before and after, none in `drill_store`. `cargo doc -p storage` shows the 5
+   warnings it showed before: the two `[P21]` links in `drill_store` were already there, one moved from
+   `in_drills`'s doc to `in_drills_at`'s. The doc-truth test passes (91).

@@ -1,5 +1,5 @@
-//! The impact drill's history on disk: every strike, each club's place on the ladder, each strike's
-//! crop and each club's last crop. [M46 P17]
+//! A drill's history on disk: every strike, the drill's state, each strike's crop and the diff's
+//! references. [M46 P17, every drill's since M44 P4]
 //!
 //! **No Python twin**, as `contracts::drill`, whose shapes this writes, has none: the drill was
 //! designed after the pivot (ADR-034), and frozen Python never gains it (ADR-035 clause 4). Nor is
@@ -20,9 +20,40 @@
 //! **beside the corpus and never inside it**. The corpus reader walks `sessions/`, and nothing here
 //! is in it: a drill is untracked (ADR-034 §3, the plan's rule 5). The path's last two segments are
 //! [`DrillTopic::as_str`] and [`TapeMethod::as_str`], so a directory and its wire name cannot drift,
-//! and M44's `low_point/foot_powder/` will sit beside this one. A crop's name is
+//! and M44's `low_point/foot_powder/` sits beside this one (the M44 plan's C13). A crop's name is
 //! [`crop_file`]'s, the same text a [`TapeStrike::crop`] holds, so the record and the file cannot
 //! name two places.
+//!
+//! # Every drill's, and the tape's by default (M44 P4)
+//!
+//! The store is [`DrillStore<R, S>`](DrillStore), generic over a drill's record
+//! ([`DrillRecord`]) and its state ([`DrillStateDoc`]), and every rule below is the generic store's,
+//! so a second drill holds them by being stored here and not by restating them (ADR-038 clause 2,
+//! the M44 plan's C2). A drill's directory is `<topic>/<method>`, given to
+//! [`DrillStore::open_at`] as the [`DrillTopic`] and its method enum's `as_str()`, because no
+//! method enum names its topic (`TapeMethod` and `PowderMethod` are two enums, the M44 plan's P3
+//! finding 4).
+//!
+//! **The tape's store keeps its name and its every call site** (the M44 plan's rule 11), by the
+//! parameters' defaults: `DrillStore` written as a type is `DrillStore<TapeStrike, DrillState>`,
+//! and [`DrillStore::open`], [`DrillStore::in_drills`] and the club-keyed `last` calls are an
+//! `impl` of that type alone. An expression `DrillStore::open(..)` names no parameters and so
+//! infers them, from the one `impl` holding an `open`, which is how `HashMap::new()` finds its
+//! `RandomState`. **So a second drill's constructor is not called `open` or `in_drills`**: two
+//! `impl`s answering one name leave every `DrillStore::open(..)` in the workspace ambiguous
+//! (`E0034`), which fails the build rather than storing anywhere wrong. The tape's bytes are
+//! pinned as they were written before the store was generic, by a test holding them literally.
+//!
+//! **The contract is the store's to hold, not only the record's.** The tape's shapes check it in
+//! their `Deserialize` ([`validated!`](contracts::validated)), and the readers here check it again
+//! after every parse, so a drill whose record reads by a plain derive is held to the same rules.
+//! For the tape the second check never refuses what the first let through, so it changes no
+//! answer and no message.
+//!
+//! A reference is a file of `last/` named by its drill: the tape's are one per club
+//! (`last/<club>.rgb`, [`DrillStore::last`]), and the powder drill's one per drill (the M44 plan's
+//! C12). So the generic store names a reference by any name ([`DrillStore::reference`]), and
+//! fixes none to a club.
 //!
 //! # Append-only, and tolerant of a torn line
 //!
@@ -47,8 +78,8 @@
 //! # The state is read strictly, and never replaced unread
 //!
 //! `state.json` is written whole through `write_atomically`. **Unlike the bag store's `get`, its
-//! reader is not tolerant**: a file that does not read as a [`DrillState`] is
-//! [`StoreError::Unreadable`], and [`DrillStore::put_state`] refuses to replace it, with the bag
+//! reader is not tolerant**: a file that does not read as the drill's state (the tape's is a
+//! [`DrillState`]) is [`StoreError::Unreadable`], and [`DrillStore::put_state`] refuses to replace it, with the bag
 //! store's write guard and wording. The counters every id is drawn from live in it. Read as absent,
 //! the state would restart them at 0 and re-issue ids that the duplicate refusal would then refuse
 //! strike after strike, and its next write would replace every club's level and history with a
@@ -68,7 +99,9 @@
 //! serializes one process and not two sharing a directory. It is never held across calls, so a
 //! caller holding its own lock around several of them cannot deadlock with it. A panic while it is
 //! held poisons it, and the next caller takes it anyway, because what it guards is on disk and each
-//! write there leaves a whole file or a torn line that a read skips.
+//! write there leaves a whole file or a torn line that a read skips. **One lock serves every
+//! drill** (M44 P4): two drills' files are in two directories, so sharing it costs a wait and
+//! nothing else, where a lock per drill would be a second static for each drill added.
 //!
 //! # Another copy of the files
 //!
@@ -78,15 +111,18 @@
 //! the store cannot disagree on which lines are strikes or on what a state is. [P21]
 
 use std::collections::HashSet;
+use std::fmt;
 use std::fs;
 use std::io::{self, Write};
+use std::marker::PhantomData;
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use contracts::club::ClubId;
-use contracts::drill::{crop_file, DrillState, DrillTopic, TapeMethod, TapeStrike};
+use contracts::drill::{
+    crop_file, DrillRecord, DrillState, DrillStateDoc, DrillTopic, TapeMethod, TapeStrike,
+};
 use contracts::golfer::check_player_id;
-use contracts::Validate;
 use pyfmt::str_repr;
 
 use crate::StoreError;
@@ -94,16 +130,16 @@ use crate::StoreError;
 /// The directory every golfer's drills sit under, beside `sessions/` (C7).
 pub const DRILLS_DIR: &str = "drills";
 
-/// The strikes, one [`TapeStrike`] per line.
+/// The strikes, one record per line ([`TapeStrike`] for the tape).
 pub const STRIKES_NAME: &str = "strikes.jsonl";
 
-/// The [`DrillState`].
+/// The drill's state ([`DrillState`] for the tape).
 pub const STATE_NAME: &str = "state.json";
 
-/// The directory of each club's last crop.
+/// The directory of the diff's references: each club's last crop, for the tape.
 pub const LAST_DIR: &str = "last";
 
-/// A last crop's suffix: raw RGB, three bytes a pixel and no header (C16).
+/// A reference's suffix: raw RGB, three bytes a pixel and no header (C16).
 pub const LAST_SUFFIX: &str = ".rgb";
 
 /// One call here at a time, in this process (the module doc's "The lock").
@@ -113,46 +149,97 @@ fn one_at_a_time() -> MutexGuard<'static, ()> {
     STORING.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// What a read of `strikes.jsonl` found.
-#[derive(Debug, Clone, PartialEq, Default)]
-pub struct StrikeLog {
+/// What a read of `strikes.jsonl` found. `StrikeLog` written as a type is the tape's, as
+/// [`DrillStore`] is (the module doc).
+#[derive(Debug, Clone, PartialEq)]
+pub struct StrikeLog<R = TapeStrike> {
     /// The strikes, in the order they were appended, which is the order they were made.
-    pub strikes: Vec<TapeStrike>,
+    pub strikes: Vec<R>,
     /// The lines skipped: torn, refused by the contract, another golfer's, or an id already read
     /// (the module doc). **Counted over the whole file**, even when the strikes are one club's,
     /// because a torn line names no club.
     pub skipped: usize,
 }
 
-/// One golfer's impact drill by tape, under `<root>/drills/<player_id>/impact/strike_tape/`.
-#[derive(Debug, Clone)]
-pub struct DrillStore {
-    player_id: String,
-    dir: PathBuf,
+/// By hand, because a derived `Default` would ask the record for one, and an empty log holds none.
+impl<R> Default for StrikeLog<R> {
+    fn default() -> Self {
+        StrikeLog {
+            strikes: Vec::new(),
+            skipped: 0,
+        }
+    }
 }
 
-impl DrillStore {
-    /// The drill of `player_id` under the data root `root`. Nothing is created until a write.
+/// One golfer's drill by one method, under `<root>/drills/<player_id>/<topic>/<method>/`, whose
+/// strikes are `R` and whose state is `S`. Written as a type with no parameters, it is the impact
+/// drill by tape, under `impact/strike_tape/` (the module doc).
+pub struct DrillStore<R = TapeStrike, S = DrillState> {
+    player_id: String,
+    dir: PathBuf,
+    /// `fn() -> _` so that the store is `Send`, `Sync` and `Clone` whatever its record is: it holds
+    /// paths, never a record.
+    drill: PhantomData<fn() -> (R, S)>,
+}
+
+/// By hand, for [`PhantomData`]'s reason: a derived `Clone` would ask the record for one.
+impl<R, S> Clone for DrillStore<R, S> {
+    fn clone(&self) -> Self {
+        DrillStore {
+            player_id: self.player_id.clone(),
+            dir: self.dir.clone(),
+            drill: PhantomData,
+        }
+    }
+}
+
+/// By hand, for `Clone`'s reason, and spelled as the derive spelled it before the store was
+/// generic.
+impl<R, S> fmt::Debug for DrillStore<R, S> {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("DrillStore")
+            .field("player_id", &self.player_id)
+            .field("dir", &self.dir)
+            .finish()
+    }
+}
+
+impl<R: DrillRecord, S: DrillStateDoc> DrillStore<R, S> {
+    /// The drill `<topic>/<method>` of `player_id` under the data root `root`. Nothing is created
+    /// until a write. `method` is the drill's method enum's `as_str()` (`TapeMethod`,
+    /// `PowderMethod`), which is why it is `'static`: a directory's name is a wire name, never text
+    /// that arrived at run time.
     ///
     /// **The id must be a slug**, because it names a directory: `../aaron` would put a drill outside
     /// `drills/`. The refusal is [`check_player_id`]'s, the one every store's contract makes.
-    pub fn open(root: impl AsRef<Path>, player_id: &str) -> Result<Self, StoreError> {
-        Self::in_drills(root.as_ref().join(DRILLS_DIR), player_id)
+    pub fn open_at(
+        root: impl AsRef<Path>,
+        player_id: &str,
+        topic: DrillTopic,
+        method: &'static str,
+    ) -> Result<Self, StoreError> {
+        Self::in_drills_at(root.as_ref().join(DRILLS_DIR), player_id, topic, method)
     }
 
     /// The same store, named by the `drills/` directory itself rather than the data root above it.
     /// The lab's `import-export` takes each tree's directory as a flag of its own, `--drills-dir`
     /// beside `--sessions-dir`, and the directory it names need not be called `drills`. [P21]
-    pub fn in_drills(drills_dir: impl AsRef<Path>, player_id: &str) -> Result<Self, StoreError> {
+    pub fn in_drills_at(
+        drills_dir: impl AsRef<Path>,
+        player_id: &str,
+        topic: DrillTopic,
+        method: &'static str,
+    ) -> Result<Self, StoreError> {
         check_player_id("DrillStore", player_id).map_err(StoreError::Invalid)?;
         let dir = drills_dir
             .as_ref()
             .join(player_id)
-            .join(DrillTopic::Impact.as_str())
-            .join(TapeMethod::StrikeTape.as_str());
+            .join(topic.as_str())
+            .join(method);
         Ok(DrillStore {
             player_id: player_id.to_string(),
             dir,
+            drill: PhantomData,
         })
     }
 
@@ -181,11 +268,11 @@ impl DrillStore {
             .fold(self.dir.clone(), |path, segment| path.join(segment))
     }
 
-    /// Where a club's last crop is, `last/<club>.rgb`, by the club's wire name.
-    pub fn last_path(&self, club: ClubId) -> PathBuf {
-        self.dir
-            .join(LAST_DIR)
-            .join(format!("{}{LAST_SUFFIX}", club.as_str()))
+    /// Where the reference `name` is, `last/<name>.rgb`. The tape names its references by club
+    /// ([`DrillStore::last_path`]), and `name` is `'static` for `method`'s reason in
+    /// [`Self::open_at`]: it names a file.
+    pub fn reference_path(&self, name: &'static str) -> PathBuf {
+        self.dir.join(LAST_DIR).join(format!("{name}{LAST_SUFFIX}"))
     }
 
     /// Append one strike, as the last line of `strikes.jsonl`.
@@ -194,10 +281,10 @@ impl DrillStore {
     /// the bag store's `save` refuses a bag, since a line every reader skips is a strike lost;
     /// another golfer's strike; an id that is not a file name, since it names the strike's crop;
     /// and an id the file already holds (the module doc says why).
-    pub fn append_strike(&self, strike: &TapeStrike) -> Result<(), StoreError> {
+    pub fn append_strike(&self, strike: &R) -> Result<(), StoreError> {
         strike.validate().map_err(StoreError::Invalid)?;
-        self.check_owner(&strike.player_id, "strike")?;
-        check_file_name(&strike.strike_id)?;
+        self.check_owner(strike.player_id(), "strike")?;
+        check_file_name(strike.strike_id())?;
         let _held = one_at_a_time();
         let path = self.strikes_path();
         let held = read_or_empty(&path)?;
@@ -205,11 +292,11 @@ impl DrillStore {
             .parse_strikes(&held)
             .strikes
             .iter()
-            .any(|stored| stored.strike_id == strike.strike_id)
+            .any(|stored| stored.strike_id() == strike.strike_id())
         {
             return Err(StoreError::Refused(format!(
                 "strike {} is already stored; refusing to store it twice",
-                str_repr(&strike.strike_id)
+                str_repr(strike.strike_id())
             )));
         }
         let mut line = String::new();
@@ -230,22 +317,22 @@ impl DrillStore {
 
     /// One club's strikes, in the order they were made, and the lines of the whole file skipped.
     /// No file is an empty log.
-    pub fn strikes(&self, club: ClubId) -> Result<StrikeLog, StoreError> {
+    pub fn strikes(&self, club: ClubId) -> Result<StrikeLog<R>, StoreError> {
         let mut log = self.all_strikes()?;
-        log.strikes.retain(|strike| strike.club == club);
+        log.strikes.retain(|strike| strike.club() == club);
         Ok(log)
     }
 
     /// Every club's strikes, in the order they were made: a category's roll-up and the lab's
     /// merge read them all.
-    pub fn all_strikes(&self) -> Result<StrikeLog, StoreError> {
+    pub fn all_strikes(&self) -> Result<StrikeLog<R>, StoreError> {
         let _held = one_at_a_time();
         Ok(self.parse_strikes(&read_or_empty(&self.strikes_path())?))
     }
 
     /// The drill's state, or `None` before the first was written. A file that is not this golfer's
-    /// [`DrillState`] is [`StoreError::Unreadable`] (the module doc says why it is not tolerated).
-    pub fn state(&self) -> Result<Option<DrillState>, StoreError> {
+    /// state is [`StoreError::Unreadable`] (the module doc says why it is not tolerated).
+    pub fn state(&self) -> Result<Option<S>, StoreError> {
         let _held = one_at_a_time();
         self.read_state()
     }
@@ -254,9 +341,9 @@ impl DrillStore {
     ///
     /// Refused, with nothing written: a state the contract refuses, another golfer's, and any write
     /// over a `state.json` that does not read (the module doc says why).
-    pub fn put_state(&self, state: &DrillState) -> Result<(), StoreError> {
+    pub fn put_state(&self, state: &S) -> Result<(), StoreError> {
         state.validate().map_err(StoreError::Invalid)?;
-        self.check_owner(&state.player_id, "state")?;
+        self.check_owner(state.player_id(), "state")?;
         let _held = one_at_a_time();
         match self.read_state() {
             Ok(_) => {}
@@ -286,25 +373,25 @@ impl DrillStore {
         Ok(path)
     }
 
-    /// The club's last crop, as the raw RGB bytes it was written with, or `None` when the club has
-    /// none yet.
+    /// The reference `name`, as the raw RGB bytes it was written with, or `None` when there is none
+    /// yet.
     ///
-    /// **The bytes carry no size.** The crop's grid is the label type's at the reader's pixels per
-    /// millimetre, which the caller knows, and a reference of another size is one the reader's diff
-    /// refuses into a pick, never a reading (`impact::tape`'s `DiffMiss`).
-    pub fn last(&self, club: ClubId) -> Result<Option<Vec<u8>>, StoreError> {
+    /// **The bytes carry no size.** A reference's grid is the reader's, which the caller knows, and a
+    /// reference of another size is one the reader's diff refuses into a pick, never a reading
+    /// (`impact::tape`'s `DiffMiss`).
+    pub fn reference(&self, name: &'static str) -> Result<Option<Vec<u8>>, StoreError> {
         let _held = one_at_a_time();
-        match fs::read(self.last_path(club)) {
+        match fs::read(self.reference_path(name)) {
             Ok(bytes) => Ok(Some(bytes)),
             Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
             Err(error) => Err(error.into()),
         }
     }
 
-    /// Replace the club's last crop, atomically, since a diff against half a reference would show
+    /// Replace the reference `name`, atomically, since a diff against half a reference would show
     /// the missing half as a mark. Which outcomes advance it is the facade's (P12's finding 9).
-    pub fn put_last(&self, club: ClubId, rgb: &[u8]) -> Result<(), StoreError> {
-        let path = self.last_path(club);
+    pub fn put_reference(&self, name: &'static str, rgb: &[u8]) -> Result<(), StoreError> {
+        let path = self.reference_path(name);
         let _held = one_at_a_time();
         fs::create_dir_all(self.dir.join(LAST_DIR))?;
         crate::write_bytes_atomically(rgb, &path)?;
@@ -329,17 +416,18 @@ impl DrillStore {
     ///
     /// **Public for another copy of the file** (the module doc's last section): the bytes need not
     /// be this store's, and they are read as if they were, this golfer's strikes and no other's.
-    pub fn parse_strikes(&self, bytes: &[u8]) -> StrikeLog {
+    pub fn parse_strikes(&self, bytes: &[u8]) -> StrikeLog<R> {
         let mut log = StrikeLog::default();
         let mut seen = HashSet::new();
         for line in bytes.split(|byte| *byte == b'\n') {
             if line.iter().all(u8::is_ascii_whitespace) {
                 continue;
             }
-            match serde_json::from_slice::<TapeStrike>(line) {
+            match serde_json::from_slice::<R>(line) {
                 Ok(strike)
-                    if strike.player_id == self.player_id
-                        && seen.insert(strike.strike_id.clone()) =>
+                    if strike.validate().is_ok()
+                        && strike.player_id() == self.player_id
+                        && seen.insert(strike.strike_id().to_string()) =>
                 {
                     log.strikes.push(strike);
                 }
@@ -349,15 +437,15 @@ impl DrillStore {
         log
     }
 
-    /// A `state.json`'s bytes as this golfer's [`DrillState`], or why they are not one: the strict
-    /// reader [`Self::state`] runs, public for another copy of the file as
-    /// [`Self::parse_strikes`] is.
-    pub fn parse_state(&self, bytes: &[u8]) -> Result<DrillState, String> {
-        let state: DrillState = serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
-        if state.player_id != self.player_id {
+    /// A `state.json`'s bytes as this golfer's state, or why they are not one: the strict reader
+    /// [`Self::state`] runs, public for another copy of the file as [`Self::parse_strikes`] is.
+    pub fn parse_state(&self, bytes: &[u8]) -> Result<S, String> {
+        let state: S = serde_json::from_slice(bytes).map_err(|error| error.to_string())?;
+        state.validate().map_err(|refused| refused.to_string())?;
+        if state.player_id() != self.player_id {
             return Err(format!(
                 "it holds the drill of {}, not of {}",
-                str_repr(&state.player_id),
+                str_repr(state.player_id()),
                 str_repr(&self.player_id)
             ));
         }
@@ -365,7 +453,7 @@ impl DrillStore {
     }
 
     /// [`Self::state`] for a caller already holding the lock.
-    fn read_state(&self) -> Result<Option<DrillState>, StoreError> {
+    fn read_state(&self) -> Result<Option<S>, StoreError> {
         let path = self.state_path();
         let bytes = match fs::read(&path) {
             Ok(bytes) => bytes,
@@ -375,6 +463,47 @@ impl DrillStore {
         self.parse_state(&bytes)
             .map(Some)
             .map_err(|reason| StoreError::Unreadable { path, reason })
+    }
+}
+
+/// The impact drill by tape: its constructors and its club-keyed references, every name and
+/// signature M46 gave them (the module doc's "Every drill's").
+impl DrillStore<TapeStrike, DrillState> {
+    /// The impact drill by tape of `player_id` under the data root `root`, at
+    /// `impact/strike_tape/`: [`Self::open_at`] for the tape's [`DrillTopic`] and [`TapeMethod`].
+    pub fn open(root: impl AsRef<Path>, player_id: &str) -> Result<Self, StoreError> {
+        Self::open_at(
+            root,
+            player_id,
+            DrillTopic::Impact,
+            TapeMethod::StrikeTape.as_str(),
+        )
+    }
+
+    /// [`Self::open`] named by the `drills/` directory: [`Self::in_drills_at`] for the tape.
+    pub fn in_drills(drills_dir: impl AsRef<Path>, player_id: &str) -> Result<Self, StoreError> {
+        Self::in_drills_at(
+            drills_dir,
+            player_id,
+            DrillTopic::Impact,
+            TapeMethod::StrikeTape.as_str(),
+        )
+    }
+
+    /// Where a club's last crop is, `last/<club>.rgb`, by the club's wire name.
+    pub fn last_path(&self, club: ClubId) -> PathBuf {
+        self.reference_path(club.as_str())
+    }
+
+    /// The club's last crop, or `None` when the club has none yet: [`Self::reference`] by the
+    /// club's wire name. Its grid is the label type's at the reader's pixels per millimetre.
+    pub fn last(&self, club: ClubId) -> Result<Option<Vec<u8>>, StoreError> {
+        self.reference(club.as_str())
+    }
+
+    /// Replace the club's last crop: [`Self::put_reference`] by the club's wire name.
+    pub fn put_last(&self, club: ClubId, rgb: &[u8]) -> Result<(), StoreError> {
+        self.put_reference(club.as_str(), rgb)
     }
 }
 
