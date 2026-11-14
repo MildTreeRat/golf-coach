@@ -626,12 +626,8 @@ void main() {
           random: Random(1),
         );
         await tester.pumpWidget(GolfApp(model: model));
-        await pumpUntil(
-          tester,
-          () => find.byIcon(Icons.sports_golf_outlined).evaluate().isNotEmpty,
-        );
-        await tester.tap(find.byIcon(Icons.sports_golf_outlined));
-        await tester.pump();
+        await pumpUntil(tester, () => navBall.evaluate().isNotEmpty);
+        await goTo(tester, 'Drills', settle: false);
         expect(find.byType(DrillsScreen), findsOneWidget);
         await tester.tap(find.byKey(const ValueKey('drill-topic-impact')));
         await tester.pump();

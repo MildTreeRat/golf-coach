@@ -4,13 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
+import 'package:golf_app/src/screens/record_screen.dart';
+import 'package:golf_app/src/screens/settings_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
+import 'package:golf_app/src/ui/golf_nav.dart';
 import 'package:golf_app/src/ui/shell.dart';
 import 'package:golf_app/src/ui/theme.dart';
 
 import 'fakes.dart';
 
 // The shell and the theme over fakes, with no Rust and no Swift (C22): what D13 approved. [M38 P19]
+// Since M46 P27 the shell's pages are reached through the golf ball, as every test reaches them.
 
 Future<AppModel> pumpReady(
   WidgetTester tester, {
@@ -31,40 +35,90 @@ ThemeData themeOf(WidgetTester tester) =>
 
 void main() {
   testWidgets(
-    'the tabs are Record, Drills, History, Profile and Settings, and Record opens first',
+    'the pages are Record, Drills, History, Profile and Settings, under the ball with no tab bar, and Record opens first',
     (tester) async {
       await pumpReady(tester);
 
-      final bar = tester.widget<NavigationBar>(find.byType(NavigationBar));
-      expect(bar.selectedIndex, 0);
-      final labels = find.descendant(
-        of: find.byType(NavigationBar),
-        matching: find.byType(Text),
-      );
-      expect(tester.widgetList<Text>(labels).map((text) => text.data), [
-        'Record',
-        'Drills',
-        'History',
-        'Profile',
-        'Settings',
-      ]);
+      expect(find.byType(NavigationBar), findsNothing);
+      expect(navBall, findsOneWidget);
+      final nav = tester.widget<GolfNav>(find.byType(GolfNav));
+      expect(nav.pages, ['Record', 'Drills', 'History', 'Profile', 'Settings']);
+      expect(nav.current, 0);
+      expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 0);
     },
   );
 
-  testWidgets('a tab opens on a tap, and the others are kept', (tester) async {
-    await pumpReady(tester);
+  testWidgets(
+    'a page opens through its green once the roll is over, its flag is then the marked one, and the others are kept',
+    (tester) async {
+      await pumpReady(tester);
 
-    await tester.tap(find.byIcon(Icons.settings_outlined));
-    await tester.pumpAndSettle();
+      await goTo(tester, 'Settings');
 
-    expect(
-      tester.widget<NavigationBar>(find.byType(NavigationBar)).selectedIndex,
-      4,
-    );
-    final stack = tester.widget<IndexedStack>(find.byType(IndexedStack));
-    expect(stack.index, ShellTab.settings.index);
-    expect(stack.children, hasLength(5));
-  });
+      expect(tester.widget<GolfNav>(find.byType(GolfNav)).current, 4);
+      final stack = tester.widget<IndexedStack>(find.byType(IndexedStack));
+      expect(stack.index, ShellTab.settings.index);
+      expect(stack.children, hasLength(5));
+      expect(find.byType(SettingsScreen), findsOneWidget);
+
+      await goTo(tester, 'Record');
+      expect(
+        tester.widget<IndexedStack>(find.byType(IndexedStack)).index,
+        ShellTab.record.index,
+      );
+    },
+  );
+
+  testWidgets(
+    'the ball rests in a strip at the foot that no page reaches, above the safe area, and a snackbar shows above the ball',
+    (tester) async {
+      tester.view
+        ..physicalSize = const Size(1170, 2532)
+        ..devicePixelRatio = 3
+        ..padding = const FakeViewPadding(bottom: 34 * 3);
+      addTearDown(tester.view.reset);
+      await pumpReady(tester);
+
+      final ball = tester.getRect(navBall);
+      expect(ball.bottom, lessThanOrEqualTo(844 - 34));
+      expect(
+        tester.getRect(find.byType(IndexedStack)).bottom,
+        lessThanOrEqualTo(ball.top),
+      );
+      // Over every page alike, so the arc's scrim covers them all.
+      expect(
+        tester.getRect(find.byType(GolfNav)),
+        Offset.zero & const Size(390, 844),
+      );
+
+      ScaffoldMessenger.of(tester.element(find.byType(RecordScreen)))
+          .showSnackBar(const SnackBar(content: Text('A refusal')));
+      await tester.pumpAndSettle();
+      expect(
+        tester.getRect(find.byType(SnackBar)).bottom,
+        lessThanOrEqualTo(ball.top),
+      );
+    },
+  );
+
+  testWidgets(
+    'with the arc open the page is out of the semantics tree, and closed it is back',
+    (tester) async {
+      await pumpReady(tester);
+      // The tree itself, as the widget's own test reads it (M46 P26 finding 4).
+      final onPage = find.semantics.byLabel('From library');
+      expect(onPage, findsOne);
+
+      await tester.tap(navBall);
+      await tester.pumpAndSettle();
+      expect(onPage, findsNothing);
+      expect(find.semantics.byLabel('History'), findsOne);
+
+      await tester.tap(navBall);
+      await tester.pumpAndSettle();
+      expect(onPage, findsOne);
+    },
+  );
 
   testWidgets('the app is dark by default, as AppState is', (tester) async {
     await pumpReady(tester);

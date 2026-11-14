@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/phone/phone.dart';
+import 'package:golf_app/src/ui/golf_nav.dart';
 
 /// The facade with no Rust behind it, answering what each function's documentation says it answers
 /// (C22). [M38 P19]
@@ -842,6 +844,45 @@ class FakePhone implements Phone {
       throw fails;
     }
     return shareCompletes;
+  }
+}
+
+/// The golf ball every page is reached through, once the shell is up (the M46 plan's C18). [M46 P27]
+Finder get navBall => find.byKey(const ValueKey('golf-nav-ball'));
+
+/// Opens [page] as the golfer does: the ball, then the page's green, then the roll into its cup, which
+/// is when the shell switches the page (the M46 plan's C18). The one way a test reaches a page.
+/// [M46 P27]
+///
+/// **The green is found inside [GolfNav] alone.** `find.bySemanticsLabel` reads each render object's
+/// own node, and a page the open arc's `BlockSemantics` has taken out of the tree still holds its
+/// node, so a page showing "History" as its own label would make an unscoped finder ambiguous (M46
+/// P26 finding 5).
+///
+/// **It pumps through the fan and the roll by their own durations**, one frame past each, since an
+/// animation is done only once its time is passed, and it settles nothing first. So with [settle]
+/// false it serves a test whose page runs an animation that does not end (Record's progress bar
+/// under a held read, a call over the real bridge) and an integration test on the real clock, where
+/// a pump of a duration waits that long. Then the page's own answer is the caller's to wait for.
+Future<void> goTo(
+  WidgetTester tester,
+  String page, {
+  bool settle = true,
+}) async {
+  const frame = Duration(milliseconds: 16);
+  await tester.tap(navBall);
+  await tester.pump();
+  await tester.pump(GolfNav.fanDuration + frame);
+  await tester.tap(
+    find.descendant(
+      of: find.byType(GolfNav),
+      matching: find.bySemanticsLabel(page),
+    ),
+  );
+  await tester.pump();
+  await tester.pump(GolfNav.rollDuration + frame);
+  if (settle) {
+    await tester.pumpAndSettle();
   }
 }
 

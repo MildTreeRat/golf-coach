@@ -16,6 +16,7 @@ import 'package:golf_app/src/screens/shot_detail_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/fakes.dart' show goTo;
 import 'record_test.dart'
     show TestPhone, installId, pumpWhile, session, storedShots;
 import 'setup_test.dart' show pumpUntil;
@@ -129,7 +130,8 @@ void main() {
     final model = AppModel(core: core, phone: phone);
     await tester.pumpWidget(GolfApp(model: model));
     await pumpUntil(tester, find.text('Aaron · 7i · Fundamentals'));
-    await tapShown(tester, find.byIcon(Icons.history_outlined));
+    await tester.pumpAndSettle();
+    await goTo(tester, 'History', settle: false);
     await pumpUntil(tester, rowFor('1'));
     expect(find.byType(HistoryRow), findsNWidgets(3));
 

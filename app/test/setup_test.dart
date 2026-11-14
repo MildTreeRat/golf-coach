@@ -100,7 +100,7 @@ void main() {
     testWidgets('with no golfer is setup', (tester) async {
       await pumpApp(tester, FakeCore());
       expect(find.byType(SetupScreen), findsOneWidget);
-      expect(find.byType(NavigationBar), findsNothing);
+      expect(navBall, findsNothing);
     });
 
     testWidgets(

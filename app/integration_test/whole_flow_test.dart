@@ -22,6 +22,7 @@ import 'package:golf_app/src/ui/shell.dart';
 import 'package:golf_app/src/widgets/change_sheet.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/fakes.dart' show goTo;
 import 'export_test.dart' show zipEntries, sameBytes;
 import 'record_test.dart'
     show TestPhone, capturedAt, libraryReady, pumpWhile, storedShots;
@@ -249,7 +250,8 @@ void main() {
       expect(readCarry, isNotNull, reason: 'IMG_2889 reads its carry');
 
       // History, then one value corrected from shot 1's detail screen: run sheet step 8's path.
-      await tapShown(tester, find.byIcon(Icons.history_outlined));
+      await tester.pumpAndSettle();
+      await goTo(tester, 'History', settle: false);
       await pumpUntil(tester, byKey('session-$session'));
       final listed = await core.listSessions(root: root, playerId: playerId);
       expect(listed.map((each) => each.sessionId), [session]);
@@ -337,7 +339,8 @@ void main() {
       expect(profile.clubs.map((club) => club.club), ['7i']);
       final club = profile.clubs.single;
       expect(club.nShots, captures.length);
-      await tapShown(tester, find.byIcon(Icons.insights_outlined));
+      await tester.pumpAndSettle();
+      await goTo(tester, 'Profile', settle: false);
       await pumpUntil(tester, byKey('profile-heading'));
       await tester.pumpAndSettle();
       expect(textOf(tester, byKey('profile-heading')), '7i');
@@ -373,7 +376,8 @@ void main() {
       if (zipFile.existsSync()) {
         zipFile.deleteSync();
       }
-      await tapShown(tester, find.byIcon(Icons.settings_outlined));
+      await tester.pumpAndSettle();
+      await goTo(tester, 'Settings', settle: false);
       await pumpUntil(tester, byKey('export-shots'));
       await scrollIn(tester, 'settings-list', byKey('export-button'));
       expect(

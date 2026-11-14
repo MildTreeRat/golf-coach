@@ -68,7 +68,7 @@ machine, pull on the new" as its precondition.
 | **P24** | 🍎 The Drills page: baseline, block end, suggestions, differential calls | ✅ Done *(2026-11-13)* |
 | **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ✅ Done *(2026-11-13)* |
 | **P26** | 🍎 The golf-ball navigation, as a widget on its own | ✅ Done *(2026-11-13)* |
-| **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ⬜ |
+| **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ✅ Done *(2026-11-13)* |
 | **P28** | 🍎 The whole drill on the Simulator, over synthetic photos: desk-complete | ⬜ |
 | **P29** | 🧍 The first real test: a drill session on the iPhone, exported, imported and checked at the lab | ⬜ |
 | **P30** | 🪟 Docs | ⬜ |
@@ -3660,3 +3660,69 @@ named as skipped where they are not), then write the three records, and commit `
    - The doc-truth test passes (91).
    - No Rust changed, so neither the codegen nor a cargo gate was run, and nothing under `crates/`,
      `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker.
+
+### P27 (2026-11-13)
+
+1. **The ball over the shell** (`app/lib/src/ui/shell.dart`). On the Mac, after P26's commit, with no
+   Rust touched. The shell is `Stack([Scaffold(body: SafeArea(IndexedStack)), Positioned.fill(GolfNav)])`,
+   Record first. `ShellTab` keeps its labels and lost its icons, which had no other use. A page changes in
+   `onSelected`, after the roll, so each screen's `active` turns then.
+2. **Calls this phase made, each with the least to go wrong.**
+   - **The clearance is a strip in the Scaffold's bottom-bar slot**, not padding on each page:
+     `bottomNavigationBar: SafeArea(top: false, child: SizedBox(height: GolfNav.clearance))`. The body
+     and a snackbar both stop above that slot. With padding instead, the snackbar that Settings and the
+     bag show for a refusal would lie over the ball for its four seconds.
+   - **`GolfNav` lies over the whole Scaffold**, not inside its body. So the scrim covers the status bar
+     too, and the ball reads the app's own bottom inset, which puts it in the middle of the strip.
+   - **A transparent `Material` around `GolfNav` was tried, then dropped.** It was meant to give the flags
+     their text style, but the theme's styles are `inherit: false` with `decoration: none`, so a flag with
+     no Material above it already draws clean. A mutation without the wrapper changed nothing.
+3. **`goTo(tester, page, {settle = true})` and `navBall`** are in `app/test/fakes.dart`. `goTo` taps the
+   ball, pumps `fanDuration + 16 ms`, taps the green, pumps `rollDuration + 16 ms`, then settles when
+   asked. The green is found inside `GolfNav` by `find.bySemanticsLabel` (P26 finding 5). It pumps one
+   frame past each duration because an `AnimationController` is done only once its time has passed.
+   **With `settle: false`** it serves three cases:
+   - `history_test.dart`'s held read, whose progress bar never settles;
+   - the tests over the real bridge in `drills_test`, `drill_progress_test` and `history_test`;
+   - the integration tests, where a live binding's `pump(duration)` waits real time.
+
+   The integration tests import it as `import '../test/fakes.dart' show goTo;` and settle before it,
+   as `tapShown` did.
+4. **Every test that navigates now goes through `goTo`.** Under `test/`: app, setup, settings, profile,
+   history, drills and drill_progress. Under `integration_test/`: export, profile, shot_actions and
+   whole_flow. No test finds a tab by its icon any more, and `setup_test` now pins that setup shows no
+   ball.
+5. **Done when's grep, read as `grep -rnw NavigationBar app/lib`, finds nothing.** The literal
+   `grep NavigationBar` also matches the Scaffold slot `bottomNavigationBar:`. That slot holds the
+   shell's strip and appears in three pushed routes (bag, shot detail, review), and none of the four is a
+   tab bar. The widget's name in `golf_nav.dart`'s header comment was reworded, since the comment is no
+   longer true.
+6. **Tests.** In `test/app_test.dart`, the two tab tests are rewritten:
+   - the pages and the current one, with no tab bar;
+   - `goTo` opening Settings, then Record, with the other pages kept.
+
+   And two are new:
+   - **the strip**: the ball is above the safe area, the `IndexedStack` ends above the ball, `GolfNav`
+     covers the whole screen, and a snackbar sits above the ball;
+   - **the semantics tree in the shell's arrangement**: `BlockSemantics` still drops the page, though
+     here the page is a sibling in the outer `Stack`.
+
+   A strip of height 0 was tried by hand, and the strip test caught it.
+7. **For P28**:
+   - reach a page with `goTo(tester, page, settle: false)`, after `pumpAndSettle`, or after
+     `pumpUntil` on `navBall` at a launch;
+   - the drill's root routes (the block sheet, the stage dialog, the progress view) cover the ball, so
+     close them before a `goTo`.
+8. **For P29**: every page now ends 72 pt above the safe area. Take to the phone whether the empty
+   strip either side of the ball looks like wasted space.
+9. **For P30**: ARCHITECTURE could name the strip in the bottom-bar slot and why it is there (the
+   snackbars), beside P26 finding 8's overlay and `clearance`.
+10. **Verify**:
+    - `flutter analyze` is clean, and `dart format` changes nothing over 67 files.
+    - `flutter test` passes 221, 2 of them new in `test/app_test.dart`.
+    - On the iPhone 17 Simulator, `sim_test.sh integration_test/smoke_test.dart` passes. So do the four
+      integration tests that navigate: `profile_test`, `export_test`, `shot_actions_test` and
+      `whole_flow_test`.
+    - The doc-truth test passes (91).
+    - No Rust changed, so neither the codegen nor a cargo gate was run, and nothing under `crates/`,
+      `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker.

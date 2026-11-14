@@ -98,15 +98,9 @@ Future<AppModel> pumpApp(
   return model;
 }
 
-Future<void> enterHistory(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.history_outlined));
-  await tester.pumpAndSettle();
-}
+Future<void> enterHistory(WidgetTester tester) => goTo(tester, 'History');
 
-Future<void> enterRecord(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.photo_camera_outlined));
-  await tester.pumpAndSettle();
-}
+Future<void> enterRecord(WidgetTester tester) => goTo(tester, 'Record');
 
 Finder rowFor(String swing, {String session = today}) =>
     find.byKey(ValueKey('shot-$session-$swing'));
@@ -442,8 +436,7 @@ void main() {
       await tester.pump();
       // The read is held, so the golfer is on History before the shot is recorded. No settling while
       // it is held: the Record tab's progress bar runs until the flow is done.
-      await tester.tap(find.byIcon(Icons.history_outlined));
-      await tester.pump();
+      await goTo(tester, 'History', settle: false);
       await tester.pump(const Duration(milliseconds: 500));
       expect(find.byType(HistoryScreen), findsOneWidget);
       expect(reads(core), 1);
@@ -672,11 +665,8 @@ void main() {
           random: Random(1),
         );
         await tester.pumpWidget(GolfApp(model: model));
-        await pumpReal(
-          tester,
-          () => find.byIcon(Icons.history_outlined).evaluate().isNotEmpty,
-        );
-        await tester.tap(find.byIcon(Icons.history_outlined));
+        await pumpReal(tester, () => navBall.evaluate().isNotEmpty);
+        await goTo(tester, 'History', settle: false);
         await pumpReal(tester, () => rowFor('2').evaluate().isNotEmpty);
 
         expect(answered.single.rows.map((row) => row.swingId), ['1', '2']);

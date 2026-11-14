@@ -15,6 +15,7 @@ import 'package:golf_app/src/screens/settings_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/fakes.dart' show goTo;
 import 'record_test.dart' show TestPhone, installId, session;
 import 'setup_test.dart' show pumpUntil;
 
@@ -184,7 +185,7 @@ void main() {
       await tester.pumpWidget(GolfApp(model: model));
       await pumpUntil(tester, find.text('Aaron · 7i · Fundamentals'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.settings_outlined));
+      await goTo(tester, 'Settings', settle: false);
       await pumpUntil(tester, byKey('export-shots'));
       await scrollTo(tester, byKey('export-button'));
       expect(textAt(tester, 'export-last'), SettingsScreen.neverExported);

@@ -103,15 +103,9 @@ Future<AppModel> pumpSettings(
   return model;
 }
 
-Future<void> enterSettings(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.settings_outlined));
-  await tester.pumpAndSettle();
-}
+Future<void> enterSettings(WidgetTester tester) => goTo(tester, 'Settings');
 
-Future<void> enterRecord(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.photo_camera_outlined));
-  await tester.pumpAndSettle();
-}
+Future<void> enterRecord(WidgetTester tester) => goTo(tester, 'Record');
 
 Finder byKey(String key) => find.byKey(ValueKey(key));
 

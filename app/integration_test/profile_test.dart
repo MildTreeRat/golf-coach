@@ -14,6 +14,7 @@ import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/topic_tile.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/fakes.dart' show goTo;
 import 'record_test.dart' show TestPhone, installId;
 import 'setup_test.dart' show pumpUntil;
 
@@ -129,7 +130,7 @@ void main() {
       await tester.pumpWidget(GolfApp(model: model));
       await pumpUntil(tester, find.text('Aaron · 7i · Fundamentals'));
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.insights_outlined));
+      await goTo(tester, 'Profile', settle: false);
       await pumpUntil(tester, byKey('profile-heading'));
       await tester.pumpAndSettle();
 

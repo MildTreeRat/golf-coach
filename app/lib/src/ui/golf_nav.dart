@@ -1,7 +1,7 @@
 // The golf ball that replaces the tab bar: the M46 plan's D15 and C18. [M46 P26]
 //
-// It is a widget on its own here, and M46 P27 mounts it over the shell's pages in place of the
-// `NavigationBar`.
+// It was built as a widget on its own, and since M46 P27 the shell mounts it over its pages in place of
+// the tab bar (`shell.dart`).
 
 import 'dart:math' as math;
 import 'dart:ui' show lerpDouble;

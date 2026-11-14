@@ -171,10 +171,7 @@ FakeCore profileCore(Object profile, {List<String> bag = const ['7i']}) {
   return core;
 }
 
-Future<void> enterProfile(WidgetTester tester) async {
-  await tester.tap(find.byIcon(Icons.insights_outlined));
-  await tester.pumpAndSettle();
-}
+Future<void> enterProfile(WidgetTester tester) => goTo(tester, 'Profile');
 
 Finder byKey(String key) => find.byKey(ValueKey(key));
 

@@ -224,8 +224,7 @@ Future<AppModel> pumpDrills(
   final model = AppModel(core: core, phone: phone, random: random ?? Random(1));
   await tester.pumpWidget(GolfApp(model: model));
   await tester.pumpAndSettle();
-  await tester.tap(find.byIcon(Icons.sports_golf_outlined));
-  await tester.pumpAndSettle();
+  await goTo(tester, 'Drills');
   expect(find.byType(DrillsScreen), findsOneWidget);
   return model;
 }
@@ -756,12 +755,10 @@ void main() {
       await openClub(tester, '7i');
       expect(headerText(tester), startsWith('7i'));
 
-      await tester.tap(find.byIcon(Icons.photo_camera_outlined));
-      await tester.pumpAndSettle();
+      await goTo(tester, 'Record');
       await model.chooseGolfer('sam');
       await tester.pumpAndSettle();
-      await tester.tap(find.byIcon(Icons.sports_golf_outlined));
-      await tester.pumpAndSettle();
+      await goTo(tester, 'Drills');
 
       expect(core.calls.last, 'drillClubs sam');
       expect(find.byKey(const ValueKey('drill-club-driver')), findsOneWidget);
@@ -1322,12 +1319,8 @@ void main() {
           random: Random(1),
         );
         await tester.pumpWidget(GolfApp(model: model));
-        await pumpUntil(
-          tester,
-          () => find.byIcon(Icons.sports_golf_outlined).evaluate().isNotEmpty,
-        );
-        await tester.tap(find.byIcon(Icons.sports_golf_outlined));
-        await tester.pump();
+        await pumpUntil(tester, () => navBall.evaluate().isNotEmpty);
+        await goTo(tester, 'Drills', settle: false);
         await tester.tap(find.byKey(const ValueKey('drill-topic-impact')));
         await tester.pump();
         await tester.tap(find.byKey(const ValueKey('drill-method-tape')));
@@ -1462,12 +1455,8 @@ void main() {
           random: draws,
         );
         await tester.pumpWidget(GolfApp(model: model));
-        await pumpUntil(
-          tester,
-          () => find.byIcon(Icons.sports_golf_outlined).evaluate().isNotEmpty,
-        );
-        await tester.tap(find.byIcon(Icons.sports_golf_outlined));
-        await tester.pump();
+        await pumpUntil(tester, () => navBall.evaluate().isNotEmpty);
+        await goTo(tester, 'Drills', settle: false);
         await tester.tap(find.byKey(const ValueKey('drill-topic-impact')));
         await tester.pump();
         await tester.tap(find.byKey(const ValueKey('drill-method-tape')));
