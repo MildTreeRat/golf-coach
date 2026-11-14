@@ -1,12 +1,12 @@
 //! A drill's history on disk: every strike, the drill's state, each strike's crop and the diff's
-//! references. [M46 P17, every drill's since M44 P4]
+//! references. [M46 P17, every drill's since M44 P4, and the low-point drill's since M44 P7]
 //!
 //! **No Python twin**, as `contracts::drill`, whose shapes this writes, has none: the drill was
 //! designed after the pivot (ADR-034), and frozen Python never gains it (ADR-035 clause 4). Nor is
 //! there a vector. The store writes nothing a second implementation reproduces, so its tests on a
 //! scratch root are its gate (`crates/storage/tests/drill_store.rs`).
 //!
-//! # The layout (the M46 plan's C7)
+//! # The layout (the M46 plan's C7, and the M44 plan's C13)
 //!
 //! ```text
 //! <root>/drills/<player_id>/impact/strike_tape/
@@ -14,15 +14,22 @@
 //!   state.json             the DrillState: each club's stage, level, block, suggestion and history
 //!   crops/<strike_id>.jpg  the strike's rectified label crop, as JPEG (D6)
 //!   last/<club>.rgb        the club's last crop as raw RGB, the diff's reference (C16)
+//!
+//! <root>/drills/<player_id>/low_point/foot_powder/
+//!   strikes.jsonl          one PowderStrike per line, append-only
+//!   state.json             the PowderState: the line being hit off, and each club's stage, level,
+//!                          block and history
+//!   crops/<strike_id>.jpg  the strike's strip crop, as JPEG (C10)
+//!   last/line.rgb          the line's last strip as raw RGB, the diff's reference (C12)
 //! ```
 //!
-//! `<root>` is the data root, where `sessions/`, `shots/` and `golfers/` are, so the drill sits
+//! `<root>` is the data root, where `sessions/`, `shots/` and `golfers/` are, so a drill sits
 //! **beside the corpus and never inside it**. The corpus reader walks `sessions/`, and nothing here
 //! is in it: a drill is untracked (ADR-034 §3, the plan's rule 5). The path's last two segments are
-//! [`DrillTopic::as_str`] and [`TapeMethod::as_str`], so a directory and its wire name cannot drift,
-//! and M44's `low_point/foot_powder/` sits beside this one (the M44 plan's C13). A crop's name is
-//! [`crop_file`]'s, the same text a [`TapeStrike::crop`] holds, so the record and the file cannot
-//! name two places.
+//! [`DrillTopic::as_str`] and the method's (`TapeMethod::as_str`, [`PowderMethod::as_str`]), so a
+//! directory and its wire name cannot drift, and a golfer's drills sit side by side. A crop's name
+//! is [`crop_file`]'s, the same text a [`TapeStrike::crop`] or a [`PowderStrike::crop`] holds, so
+//! the record and the file cannot name two places.
 //!
 //! # Every drill's, and the tape's by default (M44 P4)
 //!
@@ -51,9 +58,23 @@
 //! answer and no message.
 //!
 //! A reference is a file of `last/` named by its drill: the tape's are one per club
-//! (`last/<club>.rgb`, [`DrillStore::last`]), and the powder drill's one per drill (the M44 plan's
-//! C12). So the generic store names a reference by any name ([`DrillStore::reference`]), and
-//! fixes none to a club.
+//! (`last/<club>.rgb`, [`DrillStore::last`]), and the powder drill's one per drill
+//! (`last/line.rgb`, [`DrillStore::last_line`], the M44 plan's C12). So the generic store names a
+//! reference by any name ([`DrillStore::reference`]), and fixes none to a club.
+//!
+//! # The low-point drill by foot powder (M44 P7)
+//!
+//! [`PowderStore`] is the store for [`PowderStrike`] and [`PowderState`], and it holds every rule
+//! of this module by being the generic store, with nothing restated. Its constructors are
+//! [`DrillStore::open_powder`] and [`DrillStore::powder_in_drills`], **named apart from the tape's
+//! `open` and `in_drills`** for the reason above.
+//!
+//! **Its one reference is the line's** ([`LINE_REFERENCE`], read by [`DrillStore::last_line`]),
+//! not one per club as the tape's are, because one line of powder is hit off by every club the
+//! golfer brings to it (the M44 plan's C4 and C12, ADR-038 clause 9). A label is stuck to one
+//! club's face, so the tape's last crop of another club shows another label. A line is the grass
+//! itself, so a club changed mid-line is diffed against the strip the last club left, which is the
+//! line as it now is, and a reference per club would show the other club's divots as new.
 //!
 //! # Append-only, and tolerant of a torn line
 //!
@@ -79,7 +100,8 @@
 //!
 //! `state.json` is written whole through `write_atomically`. **Unlike the bag store's `get`, its
 //! reader is not tolerant**: a file that does not read as the drill's state (the tape's is a
-//! [`DrillState`]) is [`StoreError::Unreadable`], and [`DrillStore::put_state`] refuses to replace it, with the bag
+//! [`DrillState`], the powder drill's a [`PowderState`]) is [`StoreError::Unreadable`], and
+//! [`DrillStore::put_state`] refuses to replace it, with the bag
 //! store's write guard and wording. The counters every id is drawn from live in it. Read as absent,
 //! the state would restart them at 0 and re-issue ids that the duplicate refusal would then refuse
 //! strike after strike, and its next write would replace every club's level and history with a
@@ -120,9 +142,11 @@ use std::sync::{Mutex, MutexGuard, PoisonError};
 
 use contracts::club::ClubId;
 use contracts::drill::{
-    crop_file, DrillRecord, DrillState, DrillStateDoc, DrillTopic, TapeMethod, TapeStrike,
+    crop_file, DrillRecord, DrillState, DrillStateDoc, DrillTopic, PowderMethod, TapeMethod,
+    TapeStrike,
 };
 use contracts::golfer::check_player_id;
+use contracts::powder::{PowderState, PowderStrike};
 use pyfmt::str_repr;
 
 use crate::StoreError;
@@ -130,17 +154,23 @@ use crate::StoreError;
 /// The directory every golfer's drills sit under, beside `sessions/` (C7).
 pub const DRILLS_DIR: &str = "drills";
 
-/// The strikes, one record per line ([`TapeStrike`] for the tape).
+/// The strikes, one record per line ([`TapeStrike`] for the tape, [`PowderStrike`] for foot
+/// powder).
 pub const STRIKES_NAME: &str = "strikes.jsonl";
 
-/// The drill's state ([`DrillState`] for the tape).
+/// The drill's state ([`DrillState`] for the tape, [`PowderState`] for foot powder).
 pub const STATE_NAME: &str = "state.json";
 
-/// The directory of the diff's references: each club's last crop, for the tape.
+/// The directory of the diff's references: each club's last crop for the tape, and the line's last
+/// strip for foot powder.
 pub const LAST_DIR: &str = "last";
 
 /// A reference's suffix: raw RGB, three bytes a pixel and no header (C16).
 pub const LAST_SUFFIX: &str = ".rgb";
+
+/// The powder drill's one reference, `last/line.rgb`: the line's last strip (the M44 plan's C12,
+/// the module doc's "The low-point drill by foot powder").
+pub const LINE_REFERENCE: &str = "line";
 
 /// One call here at a time, in this process (the module doc's "The lock").
 static STORING: Mutex<()> = Mutex::new(());
@@ -504,6 +534,63 @@ impl DrillStore<TapeStrike, DrillState> {
     /// Replace the club's last crop: [`Self::put_reference`] by the club's wire name.
     pub fn put_last(&self, club: ClubId, rgb: &[u8]) -> Result<(), StoreError> {
         self.put_reference(club.as_str(), rgb)
+    }
+}
+
+/// The low-point drill by foot powder, under `low_point/foot_powder/` (the M44 plan's C13): the
+/// generic store for [`PowderStrike`] and [`PowderState`], so that a caller can name it without
+/// spelling both.
+pub type PowderStore = DrillStore<PowderStrike, PowderState>;
+
+/// The low-point drill by foot powder: its constructors and its one reference, the line's (the
+/// module doc's "The low-point drill by foot powder"). **No name here is one the tape's `impl`
+/// holds**, since a second `open` would leave every `DrillStore::open(..)` ambiguous.
+impl DrillStore<PowderStrike, PowderState> {
+    /// The low-point drill by foot powder of `player_id` under the data root `root`, at
+    /// `low_point/foot_powder/`: [`Self::open_at`] for [`DrillTopic::LowPoint`] and
+    /// [`PowderMethod::FootPowder`].
+    pub fn open_powder(root: impl AsRef<Path>, player_id: &str) -> Result<Self, StoreError> {
+        Self::open_at(
+            root,
+            player_id,
+            DrillTopic::LowPoint,
+            PowderMethod::FootPowder.as_str(),
+        )
+    }
+
+    /// [`Self::open_powder`] named by the `drills/` directory: [`Self::in_drills_at`] for foot
+    /// powder, which is what the lab's merge opens (the M44 plan's C16).
+    pub fn powder_in_drills(
+        drills_dir: impl AsRef<Path>,
+        player_id: &str,
+    ) -> Result<Self, StoreError> {
+        Self::in_drills_at(
+            drills_dir,
+            player_id,
+            DrillTopic::LowPoint,
+            PowderMethod::FootPowder.as_str(),
+        )
+    }
+
+    /// Where the line's last strip is, `last/line.rgb`, **one per drill and not per club**.
+    pub fn last_line_path(&self) -> PathBuf {
+        self.reference_path(LINE_REFERENCE)
+    }
+
+    /// The line's last strip, or `None` before the drill's first: [`Self::reference`] by
+    /// [`LINE_REFERENCE`].
+    ///
+    /// **The bytes carry no size**, as [`Self::reference`] says. The tape's facade rebuilds its
+    /// grid from the label type, and a strip's is the reader's (C10), so the facade must know it
+    /// without these bytes when it hands the reference back (the M44 plan's P7 findings).
+    pub fn last_line(&self) -> Result<Option<Vec<u8>>, StoreError> {
+        self.reference(LINE_REFERENCE)
+    }
+
+    /// Replace the line's last strip, atomically: [`Self::put_reference`] by [`LINE_REFERENCE`].
+    /// Which outcomes advance it, and whether a new line replaces it, is the facade's (C12).
+    pub fn put_last_line(&self, rgb: &[u8]) -> Result<(), StoreError> {
+        self.put_reference(LINE_REFERENCE, rgb)
     }
 }
 

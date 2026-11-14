@@ -12,6 +12,10 @@
 //! store was generic, read and written again through it; a second drill's directory beside the
 //! tape's; and the rules above held for that second drill, by a toy record and state. The tests
 //! above them are M46's, unedited but for their imports (the M44 plan's rule 11).
+//!
+//! **The last four are M44 P7's**, the low-point drill's own store (`PowderStore`, the M44 plan's
+//! C13) on the real `PowderStrike` and `PowderState`: its layout, its strikes, its state, crops and
+//! one line reference, and the tape's files left as they were beside it.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -27,9 +31,14 @@ use contracts::drill::{
     Suggestion, TapeMethod, TapeNotRead, TapeStrike,
 };
 use contracts::face_impact::TAPE_READER_VERSION;
+use contracts::low_point::POWDER_READER_VERSION;
+use contracts::powder::{
+    line_id, PowderClubState, PowderLine, PowderNotRead, PowderSource, PowderStage, PowderState,
+    PowderStrike,
+};
 use contracts::{ge, ContractError, Timestamp, Validate};
 use serde::{Deserialize, Serialize};
-use storage::drill_store::{DrillStore, StrikeLog};
+use storage::drill_store::{DrillStore, PowderStore, StrikeLog, LINE_REFERENCE};
 use storage::StoreError;
 
 const INSTALL: &str = "a1b2";
@@ -1134,4 +1143,402 @@ fn every_rule_of_the_store_holds_for_a_second_drill() {
         other => panic!("expected a refusal, got {other:?}"),
     }
     assert_eq!(fs::read(toy.state_path()).unwrap(), held);
+}
+
+// --- The low-point drill by foot powder (M44 P7) --------------------------------------------------
+
+/// The `n`th powder strike, read in the baseline on `club`, the `n`th off the first line.
+fn powder(n: i64, club: ClubId) -> PowderStrike {
+    let id = strike_id(INSTALL, n);
+    PowderStrike {
+        crop: Some(crop_file(&id)),
+        strike_id: id,
+        player_id: PLAYER.into(),
+        club,
+        category: category_of(club),
+        line_id: line_id(INSTALL, 1),
+        n_on_line: n,
+        captured_at: when(),
+        stage: PowderStage::Baseline,
+        window_in: None,
+        divot_start_in: Some(0.25 * n as f64),
+        divot_end_in: Some(0.25 * n as f64 + 3.5),
+        source: Some(PowderSource::Read),
+        not_read: None,
+        reader_version: POWDER_READER_VERSION,
+    }
+}
+
+/// The `n`th, picked on the ladder against the 2.5 in window, and fat: it starts before the line.
+fn picked_fat(n: i64, club: ClubId) -> PowderStrike {
+    PowderStrike {
+        stage: PowderStage::Ladder,
+        window_in: Some(2.5),
+        divot_start_in: Some(-0.75),
+        divot_end_in: Some(2.0),
+        source: Some(PowderSource::Picked),
+        ..powder(n, club)
+    }
+}
+
+/// The `n`th, declared with no divot: no position, and the strip it was declared on kept.
+fn no_divot(n: i64, club: ClubId) -> PowderStrike {
+    PowderStrike {
+        divot_start_in: None,
+        divot_end_in: None,
+        source: Some(PowderSource::DeclaredNoDivot),
+        ..powder(n, club)
+    }
+}
+
+/// The `n`th, not read: no line in the photo, so no position, no source and no strip.
+fn powder_not_read(n: i64, club: ClubId) -> PowderStrike {
+    PowderStrike {
+        divot_start_in: None,
+        divot_end_in: None,
+        source: None,
+        not_read: Some(PowderNotRead::NoLine),
+        crop: None,
+        ..powder(n, club)
+    }
+}
+
+/// Off the second line, a seven iron on the ladder mid-block and a pitching wedge in its first
+/// baseline: every field of the state, present and absent.
+fn powder_state() -> PowderState {
+    let mut clubs = BTreeMap::new();
+    clubs.insert(
+        ClubId::SevenIron,
+        PowderClubState {
+            stage: PowderStage::Ladder,
+            level: Some(2),
+            block: vec![strike_id(INSTALL, 11)],
+            history: vec![LevelEntry {
+                at: when(),
+                from: None,
+                to: Some(2),
+                block: (1..=10).map(|n| strike_id(INSTALL, n)).collect(),
+            }],
+        },
+    );
+    clubs.insert(
+        ClubId::PitchingWedge,
+        PowderClubState {
+            stage: PowderStage::Baseline,
+            level: None,
+            block: Vec::new(),
+            history: Vec::new(),
+        },
+    );
+    PowderState {
+        player_id: PLAYER.into(),
+        strikes_issued: 11,
+        lines_issued: 2,
+        line: Some(PowderLine {
+            line_id: line_id(INSTALL, 2),
+            n_on_line: 1,
+        }),
+        clubs,
+        updated_at: when(),
+    }
+}
+
+fn open_powder(root: &Path) -> PowderStore {
+    PowderStore::open_powder(root, PLAYER).unwrap()
+}
+
+/// Append raw text to a powder store's `strikes.jsonl`, as `append_raw` does to the tape's.
+fn append_raw_powder(store: &PowderStore, text: &str) {
+    fs::create_dir_all(store.dir()).unwrap();
+    fs::File::options()
+        .create(true)
+        .append(true)
+        .open(store.strikes_path())
+        .unwrap()
+        .write_all(text.as_bytes())
+        .unwrap();
+}
+
+/// C13: the powder drill's paths exactly, its two constructors one directory, and nothing made
+/// until a write. Every write lands where C13 puts it, and the reference is `last/line.rgb`.
+#[test]
+fn the_powder_layout_is_c13s_paths_exactly_and_nothing_is_made_until_a_write() {
+    let root = tempfile::tempdir().unwrap();
+    let store = open_powder(root.path());
+    let dir = root
+        .path()
+        .join("drills")
+        .join("aaron")
+        .join("low_point")
+        .join("foot_powder");
+    assert_eq!(store.dir(), dir);
+    assert_eq!(store.strikes_path(), dir.join("strikes.jsonl"));
+    assert_eq!(store.state_path(), dir.join("state.json"));
+    assert_eq!(store.last_line_path(), dir.join("last").join("line.rgb"));
+    assert_eq!(store.last_line_path(), store.reference_path(LINE_REFERENCE));
+    assert_eq!(
+        store.crop_path("a1b2-7").as_os_str(),
+        dir.join("crops").join("a1b2-7.jpg").as_os_str()
+    );
+    assert_eq!(
+        PowderStore::powder_in_drills(root.path().join("drills"), PLAYER)
+            .unwrap()
+            .dir(),
+        dir
+    );
+    // The slug rule is the generic store's, so both constructors hold it.
+    for bad in ["../aaron", "Dave Smith", "", "aaron/../dave"] {
+        assert!(matches!(
+            PowderStore::open_powder(root.path(), bad),
+            Err(StoreError::Invalid(_))
+        ));
+        assert!(matches!(
+            PowderStore::powder_in_drills(root.path().join("drills"), bad),
+            Err(StoreError::Invalid(_))
+        ));
+    }
+    assert!(files_under(root.path()).is_empty());
+
+    store.append_strike(&powder(1, ClubId::SevenIron)).unwrap();
+    store.put_state(&powder_state()).unwrap();
+    let crop = store.put_crop("a1b2-1", b"\xff\xd8 a strip").unwrap();
+    store.put_last_line(&[1, 2, 3]).unwrap();
+    assert_eq!(crop, store.crop_path("a1b2-1"));
+    assert_eq!(
+        files_under(root.path()),
+        [
+            "drills/aaron/low_point/foot_powder/crops/a1b2-1.jpg",
+            "drills/aaron/low_point/foot_powder/last/line.rgb",
+            "drills/aaron/low_point/foot_powder/state.json",
+            "drills/aaron/low_point/foot_powder/strikes.jsonl",
+        ]
+    );
+}
+
+/// The four kinds of powder strike round trip in the order appended, each club's apart, with an
+/// absent value an absent key. A held id, a strike the contract refuses and another golfer's are
+/// refused with the file untouched, and a tape strike's line in the powder file is skipped and
+/// counted: neither drill's record reads as the other's.
+#[test]
+fn powder_strikes_round_trip_in_order_and_a_held_id_is_refused_with_the_file_untouched() {
+    let root = tempfile::tempdir().unwrap();
+    let store = open_powder(root.path());
+    assert_eq!(store.all_strikes().unwrap(), StrikeLog::default());
+
+    let made = [
+        powder(1, ClubId::SevenIron),
+        picked_fat(2, ClubId::SevenIron),
+        no_divot(3, ClubId::PitchingWedge),
+        powder_not_read(4, ClubId::SevenIron),
+    ];
+    for one in &made {
+        store.append_strike(one).unwrap();
+    }
+    let log = store.all_strikes().unwrap();
+    assert_eq!(log.strikes, made);
+    assert_eq!(log.skipped, 0);
+    let seven = store.strikes(ClubId::SevenIron).unwrap();
+    assert_eq!(
+        seven.strikes,
+        [made[0].clone(), made[1].clone(), made[3].clone()]
+    );
+    assert_eq!(
+        store.strikes(ClubId::PitchingWedge).unwrap().strikes,
+        [made[2].clone()]
+    );
+
+    // One line per strike, and what a strike does not hold is not on its line at all.
+    let text = fs::read_to_string(store.strikes_path()).unwrap();
+    let lines: Vec<serde_json::Value> = text
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(lines.len(), 4);
+    assert!(text.ends_with('\n'));
+    for key in ["window_in", "not_read"] {
+        assert!(lines[0].get(key).is_none(), "{key}");
+    }
+    assert_eq!(lines[1]["divot_start_in"], -0.75);
+    assert_eq!(lines[2]["source"], "declared_no_divot");
+    for key in ["divot_start_in", "divot_end_in", "window_in", "not_read"] {
+        assert!(lines[2].get(key).is_none(), "{key}");
+    }
+    assert_eq!(lines[3]["not_read"], "no_line");
+    for key in ["divot_start_in", "divot_end_in", "source", "crop"] {
+        assert!(lines[3].get(key).is_none(), "{key}");
+    }
+
+    // Refused, with the file as it was.
+    let before = fs::read(store.strikes_path()).unwrap();
+    match store.append_strike(&powder(1, ClubId::PitchingWedge)) {
+        Err(StoreError::Refused(message)) => assert_eq!(
+            message,
+            "strike 'a1b2-1' is already stored; refusing to store it twice"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    let start_alone = PowderStrike {
+        divot_end_in: None,
+        ..powder(5, ClubId::SevenIron)
+    };
+    assert!(matches!(
+        store.append_strike(&start_alone),
+        Err(StoreError::Invalid(_))
+    ));
+    let dave = PowderStrike {
+        player_id: "dave".into(),
+        ..powder(5, ClubId::SevenIron)
+    };
+    assert!(matches!(
+        store.append_strike(&dave),
+        Err(StoreError::Refused(_))
+    ));
+    assert_eq!(fs::read(store.strikes_path()).unwrap(), before);
+
+    // A tape strike's line is not a powder strike: skipped and counted, and the next one kept.
+    append_raw_powder(
+        &store,
+        &format!(
+            "{}\n",
+            serde_json::to_string(&strike(5, ClubId::SevenIron)).unwrap()
+        ),
+    );
+    store.append_strike(&powder(6, ClubId::SevenIron)).unwrap();
+    let log = store.all_strikes().unwrap();
+    assert_eq!(log.strikes.len(), 5);
+    assert_eq!(log.strikes[4], powder(6, ClubId::SevenIron));
+    assert_eq!(log.skipped, 1);
+}
+
+/// The state round trips and is absent before the first; a tape's state is not a powder state, so
+/// it is unreadable and never written over; a crop round trips byte for byte; and the drill holds
+/// **one** reference, the line's, replaced whole, whichever club is hitting.
+#[test]
+fn the_powder_state_and_crops_round_trip_and_the_line_holds_one_reference() {
+    let root = tempfile::tempdir().unwrap();
+    let store = open_powder(root.path());
+
+    assert_eq!(store.state().unwrap(), None);
+    store.put_state(&powder_state()).unwrap();
+    assert_eq!(store.state().unwrap(), Some(powder_state()));
+    assert_eq!(
+        store.parse_state(&fs::read(store.state_path()).unwrap()),
+        Ok(powder_state())
+    );
+    // A club the drill does not offer is refused by the contract, before anything is written.
+    let mut with_driver = powder_state();
+    with_driver.clubs.insert(
+        ClubId::Driver,
+        with_driver.clubs[&ClubId::PitchingWedge].clone(),
+    );
+    let held = fs::read(store.state_path()).unwrap();
+    assert!(matches!(
+        store.put_state(&with_driver),
+        Err(StoreError::Invalid(_))
+    ));
+    assert_eq!(fs::read(store.state_path()).unwrap(), held);
+
+    // The tape's state, where the powder drill's should be.
+    fs::write(store.state_path(), serde_json::to_string(&state()).unwrap()).unwrap();
+    let tape_state = fs::read(store.state_path()).unwrap();
+    assert!(matches!(store.state(), Err(StoreError::Unreadable { .. })));
+    match store.put_state(&powder_state()) {
+        Err(StoreError::Refused(message)) => assert!(
+            message.ends_with("exists but cannot be read; refusing to overwrite it"),
+            "{message}"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    assert_eq!(fs::read(store.state_path()).unwrap(), tape_state);
+
+    // A crop, byte for byte, and replaced whole.
+    let jpeg: Vec<u8> = (0..=255).collect();
+    let path = store.put_crop("a1b2-1", &jpeg).unwrap();
+    assert_eq!(fs::read(&path).unwrap(), jpeg);
+    store.put_crop("a1b2-1", &jpeg[..5]).unwrap();
+    assert_eq!(fs::read(&path).unwrap(), &jpeg[..5]);
+
+    // One reference for the drill: none before the first, then the last strip put, by any club.
+    assert_eq!(store.last_line().unwrap(), None);
+    let strip: Vec<u8> = (0..3 * 6 * 4).map(|i| (i * 11 % 256) as u8).collect();
+    store.append_strike(&powder(1, ClubId::SevenIron)).unwrap();
+    store.put_last_line(&strip).unwrap();
+    assert_eq!(store.last_line().unwrap(), Some(strip.clone()));
+    store
+        .append_strike(&powder(2, ClubId::PitchingWedge))
+        .unwrap();
+    store.put_last_line(&strip[..9]).unwrap();
+    assert_eq!(store.last_line().unwrap(), Some(strip[..9].to_vec()));
+    assert_eq!(
+        store.reference(LINE_REFERENCE).unwrap(),
+        store.last_line().unwrap()
+    );
+    let last: Vec<_> = fs::read_dir(store.dir().join("last"))
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+        .collect();
+    assert_eq!(last, ["line.rgb"]);
+}
+
+/// Rule 11 beside the powder drill: in one data root, the tape's store still writes the bytes it
+/// wrote before the store was generic, each drill reads only its own, and the tape's references
+/// are untouched by the line's. `DrillStore::open(..)` here still infers the tape's store, which is
+/// what naming the powder constructors apart from it keeps (the module doc).
+#[test]
+fn the_powder_store_sits_beside_the_tapes_and_leaves_the_tapes_bytes_as_they_were() {
+    let root = tempfile::tempdir().unwrap();
+    let tape = DrillStore::open(root.path(), PLAYER).unwrap();
+    let powder_store = open_powder(root.path());
+    assert_eq!(
+        powder_store.dir().parent().unwrap().parent(),
+        tape.dir().parent().unwrap().parent()
+    );
+
+    for (one, theirs) in written_before_p4().iter().zip(1..) {
+        tape.append_strike(one).unwrap();
+        powder_store
+            .append_strike(&powder(theirs, ClubId::SevenIron))
+            .unwrap();
+    }
+    tape.put_state(&state()).unwrap();
+    powder_store.put_state(&powder_state()).unwrap();
+    tape.put_last(ClubId::SevenIron, &[7, 7, 7]).unwrap();
+    powder_store.put_last_line(&[1, 2, 3]).unwrap();
+
+    assert_eq!(
+        fs::read_to_string(tape.strikes_path()).unwrap(),
+        STRIKES_BEFORE_P4
+    );
+    assert_eq!(
+        fs::read_to_string(tape.state_path()).unwrap(),
+        STATE_BEFORE_P4
+    );
+    let tape_log = tape.all_strikes().unwrap();
+    assert_eq!(tape_log.strikes, written_before_p4());
+    assert_eq!(tape_log.skipped, 0);
+    let powder_log = powder_store.all_strikes().unwrap();
+    assert_eq!(powder_log.strikes.len(), written_before_p4().len());
+    assert_eq!(powder_log.skipped, 0);
+    assert_eq!(tape.state().unwrap(), Some(state()));
+    assert_eq!(powder_store.state().unwrap(), Some(powder_state()));
+    assert_eq!(tape.last(ClubId::SevenIron).unwrap(), Some(vec![7, 7, 7]));
+    assert_eq!(powder_store.last_line().unwrap(), Some(vec![1, 2, 3]));
+
+    let files = files_under(root.path());
+    let tape_files: Vec<_> = files
+        .iter()
+        .filter(|name| name.starts_with("drills/aaron/impact/strike_tape/"))
+        .collect();
+    assert_eq!(
+        tape_files,
+        [
+            "drills/aaron/impact/strike_tape/last/7i.rgb",
+            "drills/aaron/impact/strike_tape/state.json",
+            "drills/aaron/impact/strike_tape/strikes.jsonl",
+        ]
+    );
+    assert!(files
+        .iter()
+        .all(|name| name.starts_with("drills/aaron/impact/strike_tape/")
+            || name.starts_with("drills/aaron/low_point/foot_powder/")));
 }

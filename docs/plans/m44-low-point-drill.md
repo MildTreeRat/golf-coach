@@ -53,7 +53,7 @@ precondition.
 | **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ✅ Done *(2026-11-14)* |
 | **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ✅ Done *(2026-11-14)* |
 | **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ✅ Done *(2026-11-14)* |
-| **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ⬜ |
+| **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ✅ Done *(2026-11-14)* |
 | **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ⬜ |
 | **P9** | 🪟 `feedback::powder_rules`: the sentences | ⬜ |
 | **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ⬜ |
@@ -1053,3 +1053,67 @@ made.
    file as before, `tests/drill.rs` at 44). `cargo fmt --check` is clean. The clippy count for `-p contracts
    --all-targets` is 5 before and after, all in `crates/impact`. `cargo doc -p contracts --no-deps` shows P2's
    three old broken links and no new one. The doc-truth test passes (91).
+
+### P7 (2026-11-14)
+
+1. **Resumed.** The first attempt was cut off after writing the code and the tests, so `drill_store.rs` and
+   its tests were in the tree, uncommitted. This session read them against the Files line and the done
+   criteria, kept them as they were, ran the verification, and wrote this entry and the commit.
+2. **C13's store is `storage::drill_store::PowderStore`**, an alias for `DrillStore<PowderStrike,
+   PowderState>`, plus one `impl DrillStore<PowderStrike, PowderState>` holding its constructors and its one
+   reference. The constructors are `open_powder(root, player_id)` and `powder_in_drills(drills_dir,
+   player_id)`, which are `open_at` and `in_drills_at` for `DrillTopic::LowPoint` and
+   `PowderMethod::FootPowder.as_str()`. They are **named apart from the tape's `open` and `in_drills`**
+   (P4 finding 2), so every `DrillStore::open(..)` in the workspace still infers the tape's store, and the
+   fourth new test calls one to prove it. The reference is `LINE_REFERENCE` (`"line"`), read and written
+   by `last_line_path`, `last_line` and `put_last_line` over the generic `reference_path`, `reference`
+   and `put_reference`. Every other rule (append-only, the torn line, the held id, the strict state and its
+   write guard, the lock) is the generic store's, and none is restated. The module doc gained C13's layout
+   and a section, *The low-point drill by foot powder*, which says why a line has one reference and not
+   one per club: one line is hit off by every club (C4). With a reference per club, a club changed
+   mid-line would be diffed against a strip from before the other club's divots, and those divots would
+   read as new. No file outside `crates/storage/` changed.
+3. **Which outcomes advance `last/line.rgb`, and whether a new line replaces it, is left to the facade**
+   (`put_last_line`'s doc says so). The store replaces the file whole and has no opinion on when.
+4. **For P10, P20 and P24: `last/line.rgb` holds no size**, like the tape's references (raw RGB, three bytes
+   a pixel, no header). The tape's facade rebuilds a `Frame` from the label type's fixed grid
+   (`crates/app/src/drill.rs`, `reference()`, `CropGrid::new(label, CROP_PX_PER_MM)`). C10 says the
+   strip is "long enough to hold the newest divot", so if its length varies by photo, the facade cannot
+   rebuild the `previous: Option<&Frame>` that C8 takes from the bytes alone. Either P20 fixes the strip's
+   size by constants (its length in inches before and after the line, and its band across, at
+   `STRIP_PX_PER_IN`), so the facade rebuilds it as the tape's does (**recommended**), or the size is
+   stored somewhere. The second changes C12 and C13's file, or adds a field to `PowderState`'s line, so
+   it is a plan change to raise with the user, not to improvise. Either way, bytes of the wrong length
+   must make the reader's diff refuse into a pick and never into a reading, as the tape's does (M46 P17
+   finding 5).
+5. **For P13**: `PowderStore::powder_in_drills(drills_dir, player_id)` is the merge's `--drills-dir`
+   constructor. The line's reference is under `LAST_DIR` like the tape's, so C16's "`last/` is never
+   imported" is one rule for both drills.
+6. **For P30**: the `drill_store` bullet in `crates/storage/src/lib.rs`'s crate doc still says "the impact
+   drill's history, `drills/<player_id>/impact/strike_tape/`", and has since P4. It is not on P7's Files
+   line, so it was left, following P5's precedent with `analysis`'s `lib.rs`.
+7. **Tests**: `crates/storage/tests/drill_store.rs` gained four tests at its foot, on the real
+   `PowderStrike` and `PowderState`, plus their fixtures, one import line widened and a module-doc
+   paragraph. M46's fourteen and P4's three are unedited. The four pin:
+   - C13's paths exactly, from both constructors, with the slug refusal and nothing written until the
+     first write.
+   - The four kinds of strike round tripping in order with an absent value as an absent key: read, picked
+     and fat (a negative start), declared with no divot, and not read. A held id, a strike the contract
+     refuses (one end alone) and another golfer's strike are each refused with the file untouched, and a
+     tape strike's line in the powder file is skipped and counted.
+   - The state round tripping. A club `offers` refuses (the driver) is refused by the contract before
+     anything is written. A tape state in the powder drill's place is unreadable and never written over.
+   - A crop byte for byte. **One** reference, replaced whole by whichever club hits next, so that `last/`
+     holds `line.rgb` alone.
+   - Both drills in one data root: the tape's store still writes `STRIKES_BEFORE_P4` and
+     `STATE_BEFORE_P4` byte for byte, each drill reads only its own files, and the tape's `last/7i.rgb` is
+     untouched by the line's reference.
+8. **Verify**: `cargo test -p storage` passes (lib 108, `drill_store` 21, `python_schemas` 1, `schemas` 3).
+   Rule 11's command passes: `storage --test drill_store` 21, `analysis --test drill` 51, and the app's
+   `drill_actions` 9, `drill_progress` 11, `drill_record` 18 and `export_roundtrip` 35. P4 finding 8 pairs
+   those first three counts with the wrong names; the counts themselves are the same. `golf-lab --test
+   import_export` passes (24). `cargo fmt --check` is clean. The clippy count for `-p storage
+   --all-targets` is 3, as P4 recorded. It is one `sort_by_key` in `shot_store.rs` plus its two summary
+   lines, none of them in `drill_store`. The "before" is P4's recorded figure, because the resumed tree
+   already held this phase's change. `cargo doc -p storage --no-deps` shows the 5 warnings P4 recorded,
+   with the two `[P21]` links moved down by the new doc, and no new one. The doc-truth test passes (91).
