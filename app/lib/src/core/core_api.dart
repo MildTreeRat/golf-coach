@@ -6,7 +6,7 @@ import '../rust/third_party/app/api/about.dart' as rust_about;
 import '../rust/third_party/app/api/about.dart' show AboutView;
 import '../rust/third_party/app/api/drill.dart' as rust_drill;
 import '../rust/third_party/app/api/drill.dart'
-    show DrillClubView, DrillView, TapeIn, TapeOutcome;
+    show DrillClubView, DrillStage, DrillView, TapeIn, TapeOutcome;
 import '../rust/third_party/app/api/export.dart' as rust_export;
 import '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
@@ -97,7 +97,7 @@ export '../rust/third_party/app/api/profile.dart'
 /// what the facade documents is a fair stand-in. Later phases add the rest of C2's rows here as their
 /// screens need them: P21 the two a read needs, P25 the last two of a shot's actions, P26 the graded
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
-/// loop needs, and P24 and P25 add the rest of that plan's C15 as their screens need them.
+/// loop needs, P24 the drill's two actions, and P25 adds the progress views.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -283,6 +283,29 @@ abstract class GolfCore {
   Future<TapeOutcome> declareOffTape({
     required String root,
     required String pendingId,
+    required String now,
+  });
+
+  /// The golfer's answer to the club's waiting suggestion. Accepting moves the club to the stage it
+  /// names at the same level, stores a waiting strike first and abandons the block in progress;
+  /// declining only clears it, and it is offered again after any later block for which it holds. A
+  /// [Refusal] is no suggestion waiting. [M46 P24]
+  Future<DrillView> answerSuggestion({
+    required String root,
+    required String playerId,
+    required String club,
+    required bool accept,
+    required String now,
+  });
+
+  /// The golfer's own change of stage, at the same level: a waiting strike stored first, the block in
+  /// progress abandoned and never judged, and a waiting suggestion cleared. The stage the club is in
+  /// changes nothing. A [Refusal] is a club whose first baseline has not set its level. [M46 P24]
+  Future<DrillView> setStage({
+    required String root,
+    required String playerId,
+    required String club,
+    required DrillStage stage,
     required String now,
   });
 }
@@ -568,6 +591,40 @@ class RustCore implements GolfCore {
     required String now,
   }) => _refusing(
     () => rust_drill.declareOffTape(root: root, pendingId: pendingId, now: now),
+  );
+
+  @override
+  Future<DrillView> answerSuggestion({
+    required String root,
+    required String playerId,
+    required String club,
+    required bool accept,
+    required String now,
+  }) => _refusing(
+    () => rust_drill.answerSuggestion(
+      root: root,
+      playerId: playerId,
+      club: club,
+      accept: accept,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<DrillView> setStage({
+    required String root,
+    required String playerId,
+    required String club,
+    required DrillStage stage,
+    required String now,
+  }) => _refusing(
+    () => rust_drill.setStage(
+      root: root,
+      playerId: playerId,
+      club: club,
+      stage: stage,
+      now: now,
+    ),
   );
 }
 

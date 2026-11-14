@@ -129,6 +129,13 @@ class FakeCore implements GolfCore {
   /// Every photo `record_tape_photo` was given, in order.
   final List<TapeIn> taped = [];
 
+  /// What each `answer_suggestion` and `set_stage` answers, in the order called: a [DrillView], or a
+  /// `String` it refuses with. One queue for the two, since both answer the club's new page. A call with
+  /// nothing queued fails the test. **An answered view becomes the club's in [drillViews]**, since
+  /// `start_drill` reads the state the action wrote, and Rust's next view of the club is that one.
+  /// [M46 P24]
+  final List<Object> drillActionAnswers = [];
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -587,6 +594,45 @@ class FakeCore implements GolfCore {
     calls.add('declareOffTape $pendingId');
     nows.add(now);
     return _tapeAnswer('declareOffTape');
+  }
+
+  /// Logged as `answerSuggestion <club> <accept>`. [M46 P24]
+  @override
+  Future<DrillView> answerSuggestion({
+    required String root,
+    required String playerId,
+    required String club,
+    required bool accept,
+    required String now,
+  }) async {
+    calls.add('answerSuggestion $club $accept');
+    nows.add(now);
+    return _drillAction('answerSuggestion', club);
+  }
+
+  /// Logged as `setStage <club> <stage>`. [M46 P24]
+  @override
+  Future<DrillView> setStage({
+    required String root,
+    required String playerId,
+    required String club,
+    required DrillStage stage,
+    required String now,
+  }) async {
+    calls.add('setStage $club ${stage.name}');
+    nows.add(now);
+    return _drillAction('setStage', club);
+  }
+
+  DrillView _drillAction(String call, String club) {
+    if (drillActionAnswers.isEmpty) {
+      throw StateError('$call with no answer queued');
+    }
+    final answer = drillActionAnswers.removeAt(0);
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return drillViews[club] = answer as DrillView;
   }
 
   TapeOutcome _tapeAnswer(String call) {

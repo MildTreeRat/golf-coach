@@ -65,7 +65,7 @@ machine, pull on the new" as its precondition.
 | **P21** | 🪟 Export carries `drills/`, and `golf-lab import-export` keeps it | ✅ Done *(2026-11-13)* |
 | **P22** | 🍎 Swift: the photo decoded for Rust, and the tape camera's overlay | ✅ Done *(2026-11-13)* |
 | **P23** | 🍎 The Drills page: picker, strike loop, reading card, pick and missed tape | ✅ Done *(2026-11-13)* |
-| **P24** | 🍎 The Drills page: baseline, block end, suggestions, differential calls | ⬜ |
+| **P24** | 🍎 The Drills page: baseline, block end, suggestions, differential calls | ✅ Done *(2026-11-13)* |
 | **P25** | 🍎 The progress view: dots and level, the heat map, the roll-up | ⬜ |
 | **P26** | 🍎 The golf-ball navigation, as a widget on its own | ⬜ |
 | **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ⬜ |
@@ -3363,5 +3363,100 @@ named as skipped where they are not), then write the three records, and commit `
 10. **Verify**:
     - `flutter analyze` is clean, and `dart format` changes nothing over 61 files.
     - `flutter test` passes 185, 11 of them new in `test/drills_test.dart`.
+    - The doc-truth test passes (91).
+    - No Rust changed, so neither the codegen nor a cargo gate was run.
+
+### P24 (2026-11-13)
+
+1. **The stages on the Drills page.** On the Mac, after P23's commit, with no Rust touched.
+   - **`DrillFlow`** draws the differential call (C19) as `Challenge` does: `DrillCall.values[nextInt(3)]`
+     from `model.random`, whenever the view's `call_wanted` is true and no call is held. It is passed in
+     every `TapeIn`, and **only a counted answer spends it** (`Read`, `Picked`, `OffTape`). `NotRead`,
+     `NeedsPick`, `NoNewMark`, a refusal and a failed decode keep it. A waiting strike resolved by a tap
+     or "Missed the tape" counts, so the tap spends the call its photo was taken at, which Rust holds.
+   - **A block's end** is an answer carrying `block_result`. The flow holds it as `blockEnd` until the
+     club's view has been read again, so the sheet's level is Rust's after the judgment. The page then
+     opens `BlockEndSheet` (`app/lib/src/widgets/suggestion_sheet.dart`), with:
+     - Rust's result, keyed `block-result`;
+     - the stage and level after it, `block-next`;
+     - the suggestion, if one was made, with Accept and Not now (`block-accept`, `block-decline`), or
+       Continue when there is none.
+   - **A waiting suggestion stays on the page** as `SuggestionPanel` (`drill-suggestion`) while
+     `DrillView.suggestion` holds one. That covers a resumed club and a sheet swiped away, which answers
+     nothing. Not now is `answer_suggestion(false)`, never a dismissal.
+   - **The stage menu** (`drill-stage-menu`, items `stage-<name>`) lists the four stages. The club's own
+     stage is ticked and disabled. Any other asks `stage-dialog` first, showing Rust's block line and
+     `DrillsScreen.abandons`, then calls `set_stage`. A refusal (`NO_LEVEL_TO_LEAVE`) shows as Rust
+     words it.
+   - **`answerSuggestion` and `setStage` answer the page**, which becomes `view` with no `start_drill`
+     after it (P23 finding 5). A change of stage takes down a waiting strike's card, since Rust stored
+     that strike (P19 finding 2), and the call follows the new stage.
+   - **The card no longer shows `block_result` or `suggestion`** (P23 finding 5: the sheet replaces them).
+2. **Calls this phase made, each with the least to go wrong.**
+   - **The confirmation is asked on every change of stage**, an empty block included. Whether the block
+     holds a strike is said only in `block_line`'s words, and Dart parses no sentence (rule 8). The dialog
+     shows that line, so an empty block reads "0 of 10". If P29 finds the dialog a nuisance, a
+     `block_counted` on `DrillView` would let it ask only when a strike is at stake. That is a Rust
+     facade change, so it needs the codegen.
+   - **Dart names the stages and the calls**: `drillStageWord` and `drillCallWord` in `drills_screen.dart`,
+     as M38's `modeWord` and `shapeWord` do. The facade names only the club's current stage
+     (`DrillView.stage_name`), and the menu needs all four. They copy `feedback::drill_rules`' `stage_name`
+     and `call_name`. The real-Rust test holds each of the four stage words to Rust's header. The three call
+     words are not pinned against Rust.
+   - **Leaving the club drops the call**, so a club opened again draws a fresh one, as a relaunch under a
+     challenge does. C19's "changes only after a counted strike" holds within an open club.
+   - **Accept is not confirmed**, on the sheet or on the panel. The section asks for a confirmation only on
+     the menu. But a suggestion left waiting while strikes land in the new block abandons those strikes
+     when it is accepted, and its words do not say so. That is for P29 to judge on the phone.
+   - **The sheet waits for the page**: it opens only when the flow is idle and the Drills tab is the one
+     shown, and when the tab is entered again.
+3. **Edits beyond the Touch line**, each forced by it:
+   - `app/lib/src/core/core_api.dart`: `GolfCore` and `RustCore` gained `answerSuggestion` and `setStage`.
+   - `app/test/fakes.dart`: `FakeCore` gained the two, with one queue for both, `drillActionAnswers`. An
+     answered view becomes the club's `drillViews` entry, since `start_drill` reads what the action wrote.
+   - `app/lib/src/widgets/tape_card.dart`: the two lines removed, as above.
+4. **Tests** (`app/test/drills_test.dart`, 8 new). `CallDraws` names each draw as a `DrillCall`, as
+   `challenge_test.dart`'s `Draws` does. Over fakes, they pin:
+   - a baseline completing;
+   - a move in, a move out and a stay, each with its sheet, and no sheet for a strike that judges nothing;
+   - a suggestion accepted on the sheet;
+   - Not now, then the suggestion raised again and swiped away, and declined from the panel;
+   - differential accepted from a resumed page's panel, with the call kept over `NotRead`, `NeedsPick`, a
+     refusal and `NoNewMark`, and spent by a pick, a declaration and a read;
+   - the menu's confirmation, with Keep the block changing nothing, and a change taking down a waiting
+     card and dropping the call;
+   - a refusal from `set_stage`.
+
+   **Through real Rust** (`_PixelPhone`), one test walks a whole baseline: P23's fixture read once, then the
+   same photo nine more times, each read `NoNewMark` and declared off the tape. It checks that:
+   - Rust's sheet suggests differential practice (the baseline trigger);
+   - accepting it draws the call;
+   - Rust takes the call with the next photo;
+   - the menu moves the club through Recentring, Ladder and Baseline, each matching Rust's header word.
+
+   It runs in about 2 s on the host bridge. **Two mutations were tried by hand and caught**: `NotRead`
+   spending the call, and a change of stage keeping the waiting card.
+5. **For P25**:
+   - `drillProgress` and `categoryProgress` are still not in `GolfCore`.
+   - `drillStageWord` is there if the progress view's history needs a stage word, though `HistoryRow.stage`
+     is already Rust's.
+   - Nothing on the Drills page opens the progress view yet.
+6. **For P26 and P27**:
+   - The Drills page's shutter sits at the bottom centre, where C18's ball goes.
+   - The block sheet and the stage dialog are routes on the root navigator, so they cover the ball.
+   - `DrillsScreen` still needs `active`, and now also uses it to hold a block's sheet until the tab is
+     shown.
+7. **For P28**: `_PixelPhone`'s method (one synthetic photo repeated, "Missed the tape" counting each) runs
+   a whole baseline. That can also drive the Simulator's whole-drill flow, through Swift's decode.
+8. **For P29**: take these to the phone:
+   - whether the every-change confirmation is a nuisance (item 2);
+   - whether Accept should warn when the new block already holds strikes (item 2);
+   - whether "Hit the" over Heel, Centre or Toe reads from the hitting position;
+   - whether a sheet after every tenth strike is welcome or in the way.
+9. **For P30**: ADR-037 and ARCHITECTURE could name the Dart-held stage and call words beside M38's
+   `modeWord`, and say that the confirmation is asked on every change, and why.
+10. **Verify**:
+    - `flutter analyze` is clean, and `dart format` changes nothing over 62 files.
+    - `flutter test` passes 193, 8 of them new in `test/drills_test.dart`.
     - The doc-truth test passes (91).
     - No Rust changed, so neither the codegen nor a cargo gate was run.

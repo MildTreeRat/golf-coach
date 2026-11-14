@@ -3,7 +3,27 @@ import 'package:flutter/material.dart';
 import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../state/drill_flow.dart';
+import '../widgets/suggestion_sheet.dart';
 import '../widgets/tape_card.dart';
+
+/// A drill stage as the stage menu names it: `feedback::drill_rules::stage_name`'s words, which the
+/// facade gives only for the stage the club is in (`DrillView.stage_name`). The menu names all four, so
+/// they are here as `modeWord` names a practice mode, and a test through real Rust holds each to the
+/// header's word once the club is in it. [M46 P24]
+String drillStageWord(DrillStage stage) => switch (stage) {
+  DrillStage.baseline => 'Baseline',
+  DrillStage.ladder => 'Ladder',
+  DrillStage.recentre => 'Recentring',
+  DrillStage.differential => 'Differential practice',
+};
+
+/// A differential call as the page shows it, large: `feedback::drill_rules::call_name`'s words, as
+/// `shapeWord` names a challenge's call (C19). [M46 P24]
+String drillCallWord(DrillCall call) => switch (call) {
+  DrillCall.heel => 'Heel',
+  DrillCall.centre => 'Centre',
+  DrillCall.toe => 'Toe',
+};
 
 /// The Drills page (D14): Impact, then STRIKEPRO tape, then a club, then that club's strike loop.
 /// [M46 P23]
@@ -19,6 +39,16 @@ import '../widgets/tape_card.dart';
 ///
 /// The page reads Rust only when its tab is entered, as History does, since the bag can change in
 /// Settings. A tab nobody opens costs no call.
+///
+/// **The stages** [M46 P24]: the header's block line is the baseline's or the block's progress, and a
+/// stage menu beside it changes the stage after a confirmation, since every change abandons the block
+/// in progress. A judged block opens [BlockEndSheet], a waiting suggestion stays on the page as a
+/// [SuggestionPanel], and in differential practice the call is shown large under the header, as
+/// Record shows a challenge's.
+///
+/// **The confirmation is asked on every change**, with Rust's block line in it, because whether the
+/// block holds a strike is in that line's words alone, and Dart reads no golf out of a sentence (the
+/// M38 plan's rule 8). An empty block is confirmed too, and its line says "0 of 10".
 class DrillsScreen extends StatefulWidget {
   const DrillsScreen({super.key, required this.model, required this.active});
 
@@ -31,6 +61,11 @@ class DrillsScreen extends StatefulWidget {
   static const impact = 'Impact';
   static const strikeTape = 'Tape: STRIKEPRO';
 
+  /// What a change of stage does to the block in progress (C10), under Rust's block line. It says
+  /// what the app does, as History's delete confirmation does, and judges nothing. [M46 P24]
+  static const abandons =
+      'Changing stage ends this block here. Its strikes stay stored, and it is never judged.';
+
   @override
   State<DrillsScreen> createState() => _DrillsScreenState();
 }
@@ -38,9 +73,13 @@ class DrillsScreen extends StatefulWidget {
 class _DrillsScreenState extends State<DrillsScreen> {
   late final DrillFlow _flow = DrillFlow(model: widget.model);
 
+  /// A block's sheet is up, so another waits for it to close.
+  bool _sheetUp = false;
+
   @override
   void initState() {
     super.initState();
+    _flow.addListener(_showBlockEnd);
     if (widget.active) {
       _flow.enter();
     }
@@ -51,13 +90,81 @@ class _DrillsScreenState extends State<DrillsScreen> {
     super.didUpdateWidget(old);
     if (widget.active && !old.active) {
       _flow.enter();
+      _showBlockEnd();
     }
   }
 
   @override
   void dispose() {
+    _flow.removeListener(_showBlockEnd);
     _flow.dispose();
     super.dispose();
+  }
+
+  /// The sheet of a block just judged, once the flow is idle and the page is the one shown. Its Accept
+  /// and Not now answer the suggestion after the sheet has gone, so the page's own busy line shows the
+  /// call, and a refusal lands where every other one does.
+  void _showBlockEnd() {
+    if (_sheetUp || !widget.active || _flow.busy || _flow.blockEnd == null) {
+      return;
+    }
+    final ended = _flow.takeBlockEnd()!;
+    final view = _flow.view;
+    _sheetUp = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) {
+        return;
+      }
+      final accept = await showBlockEnd(
+        context,
+        result: ended.blockResult!,
+        next: view == null ? null : '${view.stageName} · ${view.levelLine}',
+        suggestion: ended.suggestion,
+      );
+      _sheetUp = false;
+      if (accept != null && mounted) {
+        await _flow.answerSuggestion(accept: accept);
+      }
+    });
+  }
+
+  /// [stage] from the menu, after the golfer has said the block in progress may go.
+  Future<void> _chooseStage(DrillStage stage) async {
+    final view = _flow.view;
+    if (view == null || stage == view.stage) {
+      return;
+    }
+    final change = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const ValueKey('stage-dialog'),
+        title: Text('Change to ${drillStageWord(stage)}?'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(view.blockLine, key: const ValueKey('stage-dialog-block')),
+            const SizedBox(height: 12),
+            const Text(DrillsScreen.abandons),
+          ],
+        ),
+        actions: [
+          TextButton(
+            key: const ValueKey('stage-keep'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Keep the block'),
+          ),
+          TextButton(
+            key: const ValueKey('stage-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text('Change stage'),
+          ),
+        ],
+      ),
+    );
+    if (change == true && mounted) {
+      await _flow.setStage(stage);
+    }
   }
 
   @override
@@ -67,8 +174,10 @@ class _DrillsScreenState extends State<DrillsScreen> {
       builder: (context, _) => Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          _Header(flow: _flow),
+          _Header(flow: _flow, chooseStage: _chooseStage),
           const Divider(height: 1),
+          // Only an open club in differential practice holds one (`DrillFlow.call`).
+          if (_flow.call case final call?) _Call(call: call),
           Expanded(
             child: switch (_flow.step) {
               DrillStep.topics => _Choices(
@@ -106,11 +215,12 @@ class _DrillsScreenState extends State<DrillsScreen> {
 }
 
 /// The step's title, a back arrow past the first, and in a club's drill where it stands: its stage and
-/// level, and the baseline or block so far, each Rust's line.
+/// level, and the baseline or block so far, each Rust's line, with the stage menu beside them.
 class _Header extends StatelessWidget {
-  const _Header({required this.flow});
+  const _Header({required this.flow, required this.chooseStage});
 
   final DrillFlow flow;
+  final ValueChanged<DrillStage> chooseStage;
 
   @override
   Widget build(BuildContext context) {
@@ -154,6 +264,77 @@ class _Header extends StatelessWidget {
                   ),
                 ],
               ],
+            ),
+          ),
+          if (flow.step == DrillStep.drill && view != null)
+            _StageMenu(
+              current: view.stage,
+              onSelected: flow.busy ? null : chooseStage,
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The four stages, the club's own ticked and not offered, since choosing it changes nothing. A stage
+/// Rust will not move to yet (past a first baseline with no level) is offered, and its refusal names
+/// the baseline, so it is shown as it comes (P19 finding 5).
+class _StageMenu extends StatelessWidget {
+  const _StageMenu({required this.current, required this.onSelected});
+
+  final DrillStage current;
+
+  /// None while the page is busy.
+  final ValueChanged<DrillStage>? onSelected;
+
+  @override
+  Widget build(BuildContext context) => PopupMenuButton<DrillStage>(
+    key: const ValueKey('drill-stage-menu'),
+    tooltip: 'Stage',
+    icon: const Icon(Icons.tune),
+    enabled: onSelected != null,
+    onSelected: onSelected,
+    itemBuilder: (context) => [
+      for (final stage in DrillStage.values)
+        CheckedPopupMenuItem(
+          key: ValueKey('stage-${stage.name}'),
+          value: stage,
+          checked: stage == current,
+          enabled: stage != current,
+          child: Text(drillStageWord(stage)),
+        ),
+    ],
+  );
+}
+
+/// The differential call, large enough to read from the hitting position, until a strike counts under
+/// it (C19). Laid out as Record's challenge call is.
+class _Call extends StatelessWidget {
+  const _Call({required this.call});
+
+  final DrillCall call;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final on = theme.colorScheme.onPrimaryContainer;
+    return Container(
+      key: const ValueKey('drill-call'),
+      color: theme.colorScheme.primaryContainer,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Column(
+        children: [
+          Text(
+            'Hit the',
+            style: theme.textTheme.titleSmall?.copyWith(color: on),
+          ),
+          Text(
+            drillCallWord(call),
+            key: const ValueKey('drill-call-word'),
+            style: theme.textTheme.displayMedium?.copyWith(
+              color: on,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ],
@@ -228,7 +409,7 @@ class _Clubs extends StatelessWidget {
   }
 }
 
-/// A club's drill between photos: what the last tap ended on, and the card.
+/// A club's drill between photos: what the last tap ended on, a waiting suggestion, and the card.
 class _Strike extends StatelessWidget {
   const _Strike({required this.flow});
 
@@ -247,6 +428,13 @@ class _Strike extends StatelessWidget {
           const SizedBox(height: 16),
         ],
         if (flow.problem case final problem?) _Problem(text: problem),
+        if (flow.view?.suggestion case final suggestion?)
+          SuggestionPanel(
+            suggestion: suggestion,
+            onAnswer: idle
+                ? (accept) => flow.answerSuggestion(accept: accept)
+                : null,
+          ),
         if (last == null)
           flow.problem == null && idle
               ? Padding(

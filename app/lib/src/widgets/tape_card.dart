@@ -7,9 +7,12 @@ import 'label_painter.dart';
 /// plan's C20). [M46 P23]
 ///
 /// **Every word and shape on it is Rust's** (rule 8): the strikes' positions and verdicts, the sentence
-/// saying why nothing was placed, the block's result, and the label, the circle and each dot. What this
-/// adds is layout, and the three plain words a button or a prompt needs. A strike with no place has no
-/// dot, and shows as Rust words it ("off the tape", "not read"), never at the label's centre.
+/// saying why nothing was placed, and the label, the circle and each dot. What this adds is layout, and
+/// the three plain words a button or a prompt needs. A strike with no place has no dot, and shows as
+/// Rust words it ("off the tape", "not read"), never at the label's centre.
+///
+/// **A block's result and its suggestion are not on the card** [M46 P24]: they are the page's
+/// `BlockEndSheet`, which a judged block opens, and a suggestion still waiting stays on the page.
 ///
 /// What each status asks of the golfer:
 ///
@@ -58,8 +61,6 @@ class TapeCardView extends StatelessWidget {
     final waiting =
         outcome.status == TapeStatus.needsPick ||
         outcome.status == TapeStatus.noNewMark;
-    final blockResult = outcome.blockResult;
-    final suggestion = outcome.suggestion;
     return Card(
       margin: EdgeInsets.zero,
       clipBehavior: Clip.antiAlias,
@@ -123,24 +124,6 @@ class TapeCardView extends StatelessWidget {
                 ],
               ),
             ],
-            if (blockResult != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 12),
-                child: Text(
-                  blockResult,
-                  key: const ValueKey('block-result'),
-                  style: theme.textTheme.titleMedium,
-                ),
-              ),
-            if (suggestion != null)
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Text(
-                  suggestion,
-                  key: const ValueKey('tape-suggestion'),
-                  style: theme.textTheme.bodyMedium,
-                ),
-              ),
           ],
         ),
       ),

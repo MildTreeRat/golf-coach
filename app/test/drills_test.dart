@@ -21,8 +21,10 @@ import 'challenge_test.dart' show hostBridge;
 import 'fakes.dart';
 import 'record_test.dart' show at, photo;
 
-// The Drills page over fakes, with no Rust and no Swift (the M38 plan's C22), and once through real
-// Rust with a synthetic photo. [M46 P23]
+// The Drills page over fakes, with no Rust and no Swift (the M38 plan's C22), and twice through real
+// Rust with a synthetic photo. [M46 P23] The stages on it, with every differential call named: the
+// baseline's line and its end, each block's sheet, a suggestion accepted, declined and left waiting,
+// the stage menu's confirmation, and the call kept until a strike counts. [M46 P24]
 //
 // Every line, sentence and shape here is one the test gave the fake, so a page showing it is showing the
 // facade's words. What these pin is what Dart does with them: which call each tap makes, with what, and
@@ -66,6 +68,87 @@ DrillView baselineView(int counted) => DrillView(
   blockLine: 'Baseline: $counted of 10',
   callWanted: false,
 );
+
+/// A ladder page, by default at the start of a block on the 7i's fourth level.
+DrillView ladderView({
+  String level = 'Level 4 of 8: 12 mm',
+  String block = 'Block: 0 of 10, 0 inside',
+  String? suggestion,
+}) => DrillView(
+  club: '7i',
+  stage: DrillStage.ladder,
+  stageName: 'Ladder',
+  levelLine: level,
+  blockLine: block,
+  suggestion: suggestion,
+  callWanted: false,
+);
+
+DrillView recentreView() => const DrillView(
+  club: '7i',
+  stage: DrillStage.recentre,
+  stageName: 'Recentring',
+  levelLine: 'Level 4 of 8: 12 mm',
+  blockLine: 'Recentring block: 0 of 10',
+  callWanted: false,
+);
+
+/// A differential page, which wants a call with every photo.
+DrillView differentialView({
+  String block = 'Differential block: 0 of 10, 0 calls made',
+}) => DrillView(
+  club: '7i',
+  stage: DrillStage.differential,
+  stageName: 'Differential practice',
+  levelLine: 'Level 1 of 8: 22 mm',
+  blockLine: block,
+  callWanted: true,
+);
+
+/// Rust's two suggestions as `feedback::drill_rules` words them, for the fake to answer.
+const recentreWords =
+    'Your strikes sit 6.0 mm toward the toe. Move the pattern before shrinking it.';
+const differentialWords =
+    'Fewer than 5 of your 10 baseline strikes landed inside the widest circle, 22 mm. Try '
+    'differential practice: hit the spot I call.';
+
+/// One read strike on the card.
+TapeStrikeCard struck(String id, {String? verdict}) => TapeStrikeCard(
+  strikeId: id,
+  position: '2.0 mm toe, 1.0 mm high',
+  verdict: verdict,
+  dot: const LabelPoint(x: 0.55, y: 0.5),
+);
+
+/// A [Random] whose every draw the test names as a [DrillCall], answered as its index in
+/// [DrillCall.values], the three C19 draws over, and which keeps what each draw was over. A draw nobody
+/// named fails the test, as `challenge_test.dart`'s `Draws` does for a shape.
+class CallDraws implements Random {
+  CallDraws([Iterable<DrillCall> named = const []]) : _named = [...named];
+
+  final List<DrillCall> _named;
+
+  /// Each draw's `max`.
+  final List<int> over = [];
+
+  /// One more draw, named.
+  void name(DrillCall call) => _named.add(call);
+
+  @override
+  int nextInt(int max) {
+    over.add(max);
+    if (_named.isEmpty) {
+      throw StateError('a draw over $max calls with none named');
+    }
+    return DrillCall.values.indexOf(_named.removeAt(0));
+  }
+
+  @override
+  bool nextBool() => throw UnsupportedError('a call draws only ints');
+
+  @override
+  double nextDouble() => throw UnsupportedError('a call draws only ints');
+}
 
 const rawPath = '/fake/Documents/processed/.app/tmp/tape-1.rgba';
 
@@ -126,17 +209,19 @@ FakeCore drillCore() {
   return core;
 }
 
-/// The app over [core] and [phone] on an iPhone-sized screen, settled on the Drills tab.
+/// The app over [core] and [phone] on an iPhone-sized screen, settled on the Drills tab. [random] is
+/// what a differential call is drawn from.
 Future<AppModel> pumpDrills(
   WidgetTester tester,
   FakeCore core,
-  FakePhone phone,
-) async {
+  FakePhone phone, {
+  Random? random,
+}) async {
   tester.view
     ..physicalSize = const Size(1170, 2532)
     ..devicePixelRatio = 3;
   addTearDown(tester.view.reset);
-  final model = AppModel(core: core, phone: phone, random: Random(1));
+  final model = AppModel(core: core, phone: phone, random: random ?? Random(1));
   await tester.pumpWidget(GolfApp(model: model));
   await tester.pumpAndSettle();
   await tester.tap(find.byIcon(Icons.sports_golf_outlined));
@@ -178,6 +263,28 @@ Future<void> tapLabelAt(WidgetTester tester, double x, double y) async {
   await tester.tapAt(box.topLeft + Offset(box.width * x, box.height * y));
   await tester.pumpAndSettle();
 }
+
+/// The text of the [Text] keyed [key].
+String? textOf(WidgetTester tester, String key) =>
+    tester.widget<Text>(find.byKey(ValueKey(key))).data;
+
+/// The call shown large, or none.
+String? callShown(WidgetTester tester) =>
+    find.byKey(const ValueKey('drill-call-word')).evaluate().isEmpty
+    ? null
+    : textOf(tester, 'drill-call-word');
+
+/// The stage menu opened and [stage] chosen from it, which asks for the confirmation.
+Future<void> chooseStage(WidgetTester tester, DrillStage stage) async {
+  await tester.tap(find.byKey(const ValueKey('drill-stage-menu')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(ValueKey('stage-${stage.name}')));
+  await tester.pumpAndSettle();
+}
+
+Finder sheet() => find.byKey(const ValueKey('block-sheet'));
+
+Finder panel() => find.byKey(const ValueKey('drill-suggestion'));
 
 /// `pickMark <pendingId> <x> <y>`'s three, from the fake's log.
 ({String pending, double x, double y}) lastPick(FakeCore core) {
@@ -662,6 +769,471 @@ void main() {
     },
   );
 
+  group('the stages [M46 P24]', () {
+    testWidgets(
+      'the baseline\'s line counts to its tenth strike, whose sheet shows Rust\'s result and the level it sets, and Continue answers nothing',
+      (tester) async {
+        final core = drillCore();
+        core.drillViews['7i'] = baselineView(9);
+        final phone = FakePhone(
+          taken: [photo('IMG_20.HEIC')],
+          decodes: [decoded],
+        );
+        await pumpDrills(tester, core, phone);
+        await openClub(tester, '7i');
+        expect(headerText(tester), endsWith('Baseline: 9 of 10'));
+        const tip =
+            'Half your strikes landed within 14.0 mm. Your target: 7 of 10 inside 12 mm.';
+        core.tapeAnswers.add(
+          tape(
+            TapeStatus.read,
+            strikes: [struck('a1b2-10')],
+            blockLine: 'Block: 0 of 10, 0 inside',
+            blockResult: tip,
+          ),
+        );
+        core.drillViews['7i'] = ladderView();
+
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+
+        expect(sheet(), findsOneWidget);
+        expect(textOf(tester, 'block-result'), tip);
+        expect(textOf(tester, 'block-next'), 'Ladder · Level 4 of 8: 12 mm');
+        expect(find.byKey(const ValueKey('block-suggestion')), findsNothing);
+        expect(find.byKey(const ValueKey('block-accept')), findsNothing);
+        // The card under the sheet shows the strike, and the result is the sheet's alone.
+        expect(strikeLine('a1b2-10'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('tape-card')),
+            matching: find.text(tip),
+          ),
+          findsNothing,
+        );
+        expect(
+          headerText(tester),
+          '7i | Ladder · Level 4 of 8: 12 mm | Block: 0 of 10, 0 inside',
+        );
+
+        await tester.tap(find.byKey(const ValueKey('block-continue')));
+        await tester.pumpAndSettle();
+        expect(sheet(), findsNothing);
+        expect(
+          core.calls.where((c) => c.startsWith('answerSuggestion')),
+          isEmpty,
+        );
+        expect(panel(), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'each judged ladder block opens its sheet once, with Rust\'s move in, move out or stay and the level after it, and a strike that judges nothing opens none',
+      (tester) async {
+        final core = drillCore();
+        core.drillViews['7i'] = ladderView(block: 'Block: 9 of 10, 7 inside');
+        final phone = FakePhone(
+          taken: [for (var n = 21; n <= 24; n++) photo('IMG_$n.HEIC')],
+          decodes: [decoded, decoded, decoded, decoded],
+        );
+        await pumpDrills(tester, core, phone);
+        await openClub(tester, '7i');
+
+        for (final (n, result, level) in [
+          (
+            1,
+            '8 of 10 inside 12 mm. Moving in a level. Your target: 7 of 10 inside 10 mm.',
+            'Level 5 of 8: 10 mm',
+          ),
+          (
+            2,
+            '3 of 10 inside 10 mm. Moving out a level. Your target: 7 of 10 inside 12 mm.',
+            'Level 4 of 8: 12 mm',
+          ),
+          (
+            3,
+            '5 of 10 inside 12 mm. The level stays. Your target: 7 of 10 inside 12 mm.',
+            'Level 4 of 8: 12 mm',
+          ),
+        ]) {
+          core.tapeAnswers.add(
+            tape(
+              TapeStatus.read,
+              strikes: [struck('a1b2-$n', verdict: 'Inside 12 mm')],
+              blockLine: 'Block: 0 of 10, 0 inside',
+              blockResult: result,
+            ),
+          );
+          core.drillViews['7i'] = ladderView(level: level);
+          await tester.tap(drillShutter());
+          await tester.pumpAndSettle();
+
+          expect(textOf(tester, 'block-result'), result);
+          expect(textOf(tester, 'block-next'), 'Ladder · $level');
+          expect(
+            headerText(tester),
+            '7i | Ladder · $level | Block: 0 of 10, 0 inside',
+          );
+          await tester.tap(find.byKey(const ValueKey('block-continue')));
+          await tester.pumpAndSettle();
+          expect(sheet(), findsNothing, reason: result);
+        }
+
+        core.tapeAnswers.add(
+          tape(
+            TapeStatus.read,
+            strikes: [struck('a1b2-4', verdict: 'Inside 12 mm')],
+            blockLine: 'Block: 1 of 10, 1 inside',
+          ),
+        );
+        core.drillViews['7i'] = ladderView(block: 'Block: 1 of 10, 1 inside');
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(sheet(), findsNothing);
+        expect(headerText(tester), endsWith('Block: 1 of 10, 1 inside'));
+      },
+    );
+
+    testWidgets(
+      'a suggestion accepted on the block\'s sheet moves the club to the stage answer_suggestion answers, with no start_drill after it',
+      (tester) async {
+        final core = drillCore();
+        core.drillViews['7i'] = ladderView(block: 'Block: 9 of 10, 6 inside');
+        final phone = FakePhone(
+          taken: [photo('IMG_30.HEIC')],
+          decodes: [decoded],
+        );
+        await pumpDrills(tester, core, phone);
+        await openClub(tester, '7i');
+        core.tapeAnswers.add(
+          tape(
+            TapeStatus.read,
+            strikes: [struck('a1b2-30', verdict: 'Inside 12 mm')],
+            blockLine: 'Block: 0 of 10, 0 inside',
+            blockResult: '6 of 10 inside 12 mm. The level stays. Your target: 7 of 10 inside 12 mm.',
+            suggestion: recentreWords,
+          ),
+        );
+        core.drillViews['7i'] = ladderView(suggestion: recentreWords);
+        core.drillActionAnswers.add(recentreView());
+
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(textOf(tester, 'block-suggestion'), recentreWords);
+        expect(find.byKey(const ValueKey('block-continue')), findsNothing);
+        // The page under the sheet holds it too, for a sheet swiped away.
+        expect(
+          find.descendant(of: panel(), matching: find.text(recentreWords)),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.byKey(const ValueKey('block-accept')));
+        await tester.pumpAndSettle();
+
+        expect(core.calls.last, 'answerSuggestion 7i true');
+        expect(sheet(), findsNothing);
+        expect(panel(), findsNothing);
+        expect(
+          headerText(tester),
+          '7i | Recentring · Level 4 of 8: 12 mm | Recentring block: 0 of 10',
+        );
+        expect(callShown(tester), isNull, reason: 'recentring calls nothing');
+        expect(
+          strikeLine('a1b2-30'),
+          findsOneWidget,
+          reason: 'a stored card stays',
+        );
+      },
+    );
+
+    testWidgets(
+      'Not now declines, the next block raises it again, and a sheet swiped away answers nothing and leaves it on the page, where it can be declined',
+      (tester) async {
+        final core = drillCore();
+        core.drillViews['7i'] = ladderView(block: 'Block: 9 of 10, 6 inside');
+        final phone = FakePhone(
+          taken: [photo('IMG_31.HEIC'), photo('IMG_32.HEIC')],
+          decodes: [decoded, decoded],
+        );
+        await pumpDrills(tester, core, phone);
+        await openClub(tester, '7i');
+        TapeOutcome judged(String id) => tape(
+          TapeStatus.read,
+          strikes: [struck(id, verdict: 'Inside 12 mm')],
+          blockLine: 'Block: 0 of 10, 0 inside',
+          blockResult: '6 of 10 inside 12 mm. The level stays. Your target: 7 of 10 inside 12 mm.',
+          suggestion: recentreWords,
+        );
+        Iterable<String> answers() =>
+            core.calls.where((c) => c.startsWith('answerSuggestion'));
+
+        core.tapeAnswers.add(judged('a1b2-31'));
+        core.drillViews['7i'] = ladderView(suggestion: recentreWords);
+        core.drillActionAnswers.add(ladderView());
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('block-decline')));
+        await tester.pumpAndSettle();
+
+        expect(answers(), ['answerSuggestion 7i false']);
+        expect(sheet(), findsNothing);
+        expect(panel(), findsNothing);
+        expect(headerText(tester), startsWith('7i | Ladder · '));
+
+        core.tapeAnswers.add(judged('a1b2-32'));
+        core.drillViews['7i'] = ladderView(suggestion: recentreWords);
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(textOf(tester, 'block-suggestion'), recentreWords);
+        // The barrier above the sheet.
+        await tester.tapAt(const Offset(20, 20));
+        await tester.pumpAndSettle();
+
+        expect(sheet(), findsNothing);
+        expect(answers(), hasLength(1), reason: 'a swipe answers nothing');
+        expect(
+          find.descendant(of: panel(), matching: find.text(recentreWords)),
+          findsOneWidget,
+        );
+
+        core.drillActionAnswers.add(ladderView());
+        await tester.tap(find.byKey(const ValueKey('suggestion-decline')));
+        await tester.pumpAndSettle();
+        expect(answers(), [
+          'answerSuggestion 7i false',
+          'answerSuggestion 7i false',
+        ]);
+        expect(panel(), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'a club opened while differential practice waits shows it on the page, accepting it draws the call, and the call is passed with every photo and spent only by a strike that counted',
+      (tester) async {
+        final draws = CallDraws([DrillCall.toe]);
+        final core = drillCore();
+        core.drillViews['7i'] = ladderView(
+          level: 'Level 1 of 8: 22 mm',
+          suggestion: differentialWords,
+        );
+        final phone = FakePhone(
+          taken: [for (var n = 40; n <= 44; n++) photo('IMG_$n.HEIC')],
+          decodes: [decoded, decoded, decoded, decoded, decoded],
+        );
+        await pumpDrills(tester, core, phone, random: draws);
+        await openClub(tester, '7i');
+        expect(
+          find.descendant(of: panel(), matching: find.text(differentialWords)),
+          findsOneWidget,
+        );
+        expect(draws.over, isEmpty, reason: 'no call outside differential');
+        expect(callShown(tester), isNull);
+
+        core.drillActionAnswers.add(differentialView());
+        await tester.tap(find.byKey(const ValueKey('suggestion-accept')));
+        await tester.pumpAndSettle();
+        expect(core.calls.last, 'answerSuggestion 7i true');
+        expect(callShown(tester), 'Toe');
+        expect(draws.over, [3], reason: 'uniform over heel, centre and toe');
+
+        // Not read: nothing counted, so the call stands.
+        core.tapeAnswers.add(
+          tape(
+            TapeStatus.notRead,
+            strikes: const [
+              TapeStrikeCard(strikeId: 'a1b2-40', position: 'not read'),
+            ],
+            cropPath: null,
+            message: 'No label was found in the photo. Take it again.',
+            retakeHelps: true,
+          ),
+        );
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(core.taped.last.call, DrillCall.toe);
+        expect(callShown(tester), 'Toe');
+
+        // A strike waiting for a tap keeps it, and the tap spends it, since a pick counts.
+        core.tapeAnswers.addAll([
+          tape(TapeStatus.needsPick, pendingId: 'a1b2-41'),
+          tape(
+            TapeStatus.picked,
+            strikes: const [
+              TapeStrikeCard(
+                strikeId: 'a1b2-41',
+                position: '18.0 mm toe, 1.0 mm high (picked)',
+                verdict: 'Toe call: missed',
+                dot: LabelPoint(x: 0.2, y: 0.5),
+              ),
+            ],
+          ),
+        ]);
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(core.taped.last.call, DrillCall.toe);
+        expect(callShown(tester), 'Toe');
+        draws.name(DrillCall.heel);
+        await tapLabelAt(tester, 0.2, 0.5);
+        expect(callShown(tester), 'Heel');
+
+        // A refusal keeps it, and so does no new mark; "Missed the tape" counts, and spends it.
+        core.tapeAnswers.addAll([
+          'refused by the fake',
+          tape(
+            TapeStatus.noNewMark,
+            pendingId: 'a1b2-43',
+            message: 'Nothing new is on the label. Take it again.',
+            retakeHelps: true,
+          ),
+          tape(
+            TapeStatus.offTape,
+            strikes: const [
+              TapeStrikeCard(strikeId: 'a1b2-43', position: 'off the tape'),
+            ],
+          ),
+        ]);
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(find.text('refused by the fake'), findsOneWidget);
+        expect(callShown(tester), 'Heel');
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(callShown(tester), 'Heel');
+        draws.name(DrillCall.centre);
+        await tester.tap(find.byKey(const ValueKey('missed-tape')));
+        await tester.pumpAndSettle();
+        expect(callShown(tester), 'Centre');
+
+        // A read strike spends it too.
+        core.tapeAnswers.add(
+          tape(
+            TapeStatus.read,
+            strikes: [struck('a1b2-44', verdict: 'Centre call: made')],
+          ),
+        );
+        draws.name(DrillCall.toe);
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(callShown(tester), 'Toe');
+
+        expect(
+          [for (final taken in core.taped) taken.call],
+          [
+            DrillCall.toe,
+            DrillCall.toe,
+            DrillCall.heel,
+            DrillCall.heel,
+            DrillCall.centre,
+          ],
+        );
+        expect(draws.over, [3, 3, 3, 3]);
+      },
+    );
+
+    testWidgets(
+      'a stage from the menu is confirmed over Rust\'s block line first, Keep the block changes nothing, and a change takes a waiting strike\'s card down and drops the call',
+      (tester) async {
+        final draws = CallDraws([DrillCall.heel]);
+        final core = drillCore();
+        const block = 'Differential block: 6 of 10, 4 calls made';
+        core.drillViews['7i'] = differentialView(block: block);
+        final phone = FakePhone(
+          taken: [photo('IMG_50.HEIC'), photo('IMG_51.HEIC')],
+          decodes: [decoded, decoded],
+        );
+        await pumpDrills(tester, core, phone, random: draws);
+        await openClub(tester, '7i');
+        expect(callShown(tester), 'Heel');
+        core.tapeAnswers.add(
+          tape(TapeStatus.needsPick, pendingId: 'a1b2-50', blockLine: block),
+        );
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(find.text(TapeCardView.tapPrompt), findsOneWidget);
+
+        await tester.tap(find.byKey(const ValueKey('drill-stage-menu')));
+        await tester.pumpAndSettle();
+        // The club's own stage is ticked and not offered, since choosing it would change nothing.
+        final own = tester.widget<CheckedPopupMenuItem<DrillStage>>(
+          find.byKey(const ValueKey('stage-differential')),
+        );
+        expect(own.checked, isTrue);
+        expect(own.enabled, isFalse);
+        for (final word in ['Baseline', 'Ladder', 'Recentring']) {
+          expect(find.text(word), findsOneWidget);
+        }
+        await tester.tap(find.byKey(const ValueKey('stage-ladder')));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Change to Ladder?'), findsOneWidget);
+        expect(textOf(tester, 'stage-dialog-block'), block);
+        expect(find.text(DrillsScreen.abandons), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('stage-keep')));
+        await tester.pumpAndSettle();
+        expect(core.calls.where((c) => c.startsWith('setStage')), isEmpty);
+        expect(find.text(TapeCardView.tapPrompt), findsOneWidget);
+        expect(callShown(tester), 'Heel');
+
+        core.drillActionAnswers.add(ladderView(level: 'Level 1 of 8: 22 mm'));
+        await chooseStage(tester, DrillStage.ladder);
+        await tester.tap(find.byKey(const ValueKey('stage-confirm')));
+        await tester.pumpAndSettle();
+
+        expect(core.calls.last, 'setStage 7i ladder');
+        expect(
+          headerText(tester),
+          '7i | Ladder · Level 1 of 8: 22 mm | Block: 0 of 10, 0 inside',
+        );
+        expect(
+          find.byKey(const ValueKey('tape-card')),
+          findsNothing,
+          reason: 'the change stored the waiting strike, so a tap on it would be refused',
+        );
+        expect(callShown(tester), isNull);
+
+        core.tapeAnswers.add(
+          tape(
+            TapeStatus.read,
+            strikes: [struck('a1b2-51', verdict: 'Inside 22 mm')],
+            blockLine: 'Block: 1 of 10, 1 inside',
+          ),
+        );
+        await tester.tap(drillShutter());
+        await tester.pumpAndSettle();
+        expect(core.taped.last.call, isNull);
+        expect(draws.over, [3], reason: 'nothing drawn outside differential');
+      },
+    );
+
+    testWidgets(
+      'a stage Rust will not move to yet shows its refusal, and the club stays in its baseline',
+      (tester) async {
+        final core = drillCore();
+        core.drillViews['7i'] = baselineView(3);
+        const refusal =
+            'This club\'s first baseline has not set its level yet, so it stays in the baseline '
+            'until the baseline\'s last strike.';
+        core.drillActionAnswers.add(refusal);
+        final model = await pumpDrills(tester, core, FakePhone());
+        await openClub(tester, '7i');
+
+        await chooseStage(tester, DrillStage.recentre);
+        expect(find.text('Change to Recentring?'), findsOneWidget);
+        await tester.tap(find.byKey(const ValueKey('stage-confirm')));
+        await tester.pumpAndSettle();
+
+        expect(core.calls.last, 'setStage 7i recentre');
+        expect(find.text(refusal), findsOneWidget);
+        expect(
+          headerText(tester),
+          '7i | Baseline · No level yet: the baseline sets it | Baseline: 3 of 10',
+        );
+        await tester.runAsync(() => model.eventsWritten);
+        expect(core.eventsOf(EventKind.error), ['drill: $refusal']);
+      },
+    );
+  });
+
   group('through real Rust', () {
     setUpAll(
       () async =>
@@ -817,6 +1389,177 @@ void main() {
         });
       },
     );
+
+    testWidgets(
+      'a baseline judged through Rust opens its sheet with Rust\'s suggestion, accepting it draws the call Rust takes, and the menu names each stage as Rust does [M46 P24]',
+      (tester) async {
+        // The P23 fixture again. The first photo reads its mark; every photo after it is the same
+        // label, so nothing on it is new, and "Missed the tape" counts it (C6). So ten photos judge
+        // the baseline, and with nine strikes off the tape no circle holds five of them, which is the
+        // baseline's own differential trigger (C11, C13).
+        const fixture =
+            'test/fixtures/strikepro_iron-square-right-logo-up-photo-0.png';
+        const taken = '2026-11-13T09:00:00-05:00';
+        late final Directory scratch;
+        late final String root;
+        late final Uint8List rgba;
+        late final int width;
+        late final int height;
+        await tester.runAsync(() async {
+          scratch = Directory.systemTemp.createTempSync('m46-p24-');
+          root = '${scratch.path}/processed';
+          const core = RustCore();
+          await core.initState(root: root, installId: 'a1b2');
+          final golfer = await core.createGolfer(
+            root: root,
+            name: 'Aaron',
+            handedness: Handedness.right,
+            now: taken,
+          );
+          await core.setBagSlot(
+            root: root,
+            playerId: golfer.playerId,
+            club: '7i',
+            loftDeg: 34,
+            now: taken,
+          );
+          final state = await core.getState(root: root);
+          await core.setState(
+            root: root,
+            state: state.copyWith(
+              playerId: () => golfer.playerId,
+              club: () => '7i',
+            ),
+          );
+          final codec = await ui.instantiateImageCodec(
+            File(fixture).readAsBytesSync(),
+          );
+          final image = (await codec.getNextFrame()).image;
+          final bytes = await image.toByteData(
+            format: ui.ImageByteFormat.rawRgba,
+          );
+          rgba = bytes!.buffer.asUint8List();
+          width = image.width;
+          height = image.height;
+          image.dispose();
+        });
+        addTearDown(() => scratch.deleteSync(recursive: true));
+
+        tester.view
+          ..physicalSize = const Size(1170, 2532)
+          ..devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        final draws = CallDraws([DrillCall.heel]);
+        final phone = _PixelPhone(
+          scratch.path,
+          rgba: rgba,
+          width: width,
+          height: height,
+        );
+        final model = AppModel(
+          core: const RustCore(),
+          phone: phone,
+          random: draws,
+        );
+        await tester.pumpWidget(GolfApp(model: model));
+        await pumpUntil(
+          tester,
+          () => find.byIcon(Icons.sports_golf_outlined).evaluate().isNotEmpty,
+        );
+        await tester.tap(find.byIcon(Icons.sports_golf_outlined));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('drill-topic-impact')));
+        await tester.pump();
+        await tester.tap(find.byKey(const ValueKey('drill-method-tape')));
+        final seven = find.byKey(const ValueKey('drill-club-7i'));
+        await pumpUntil(tester, () => seven.evaluate().isNotEmpty);
+        await tester.tap(seven);
+        await pumpUntil(tester, () => enabled(tester, 'drill-shutter'));
+
+        await tester.tap(drillShutter());
+        await pumpUntil(
+          tester,
+          () =>
+              enabled(tester, 'drill-shutter') &&
+              headerText(tester).endsWith('Baseline: 1 of 10'),
+        );
+        for (var n = 2; n <= 10; n++) {
+          await tester.tap(drillShutter());
+          await pumpUntil(tester, () => enabled(tester, 'missed-tape'));
+          await tester.tap(find.byKey(const ValueKey('missed-tape')));
+          await pumpUntil(
+            tester,
+            () => n < 10
+                ? enabled(tester, 'drill-shutter') &&
+                      headerText(tester).endsWith('Baseline: $n of 10')
+                : sheet().evaluate().isNotEmpty,
+          );
+        }
+        await tester.pumpAndSettle();
+
+        // Rust's words, not the test's: the result, the level it set, and why it suggests what it does.
+        expect(textOf(tester, 'block-result'), isNotEmpty);
+        expect(
+          textOf(tester, 'block-next'),
+          startsWith('${drillStageWord(DrillStage.ladder)} · '),
+        );
+        expect(
+          textOf(tester, 'block-suggestion'),
+          contains('Try differential practice'),
+        );
+        expect(draws.over, isEmpty);
+
+        await tester.tap(find.byKey(const ValueKey('block-accept')));
+        await pumpUntil(
+          tester,
+          () =>
+              enabled(tester, 'drill-shutter') &&
+              headerText(tester).startsWith(
+                '7i | ${drillStageWord(DrillStage.differential)} · ',
+              ),
+        );
+        expect(panel(), findsNothing);
+        expect(callShown(tester), 'Heel');
+        expect(draws.over, [3]);
+
+        // Rust takes the call: it refuses a differential photo without one. Nothing on the label is
+        // new, so the strike waits, and the call stands.
+        await tester.tap(drillShutter());
+        await pumpUntil(tester, () => enabled(tester, 'missed-tape'));
+        expect(find.byKey(const ValueKey('drill-problem')), findsNothing);
+        expect(callShown(tester), 'Heel');
+
+        for (final stage in [
+          DrillStage.recentre,
+          DrillStage.ladder,
+          DrillStage.baseline,
+        ]) {
+          await chooseStage(tester, stage);
+          await tester.tap(find.byKey(const ValueKey('stage-confirm')));
+          await pumpUntil(
+            tester,
+            () =>
+                enabled(tester, 'drill-shutter') &&
+                headerText(tester)
+                    .startsWith('7i | ${drillStageWord(stage)} · '),
+          );
+          expect(find.byKey(const ValueKey('drill-problem')), findsNothing);
+        }
+        expect(headerText(tester), endsWith('Baseline: 0 of 10'));
+        expect(callShown(tester), isNull);
+        expect(
+          find.byKey(const ValueKey('tape-card')),
+          findsNothing,
+          reason: 'the first change stored the waiting strike',
+        );
+
+        final stored = (await tester.runAsync(
+          () => drillProgress(root: root, playerId: 'aaron', club: '7i'),
+        ))!;
+        expect(stored.dots, hasLength(1), reason: 'the one mark read');
+        expect(stored.history, hasLength(1), reason: 'the baseline judged');
+      },
+    );
   });
 }
 
@@ -843,6 +1586,52 @@ class _ScratchPhone extends FakePhone {
 
   @override
   Future<String> documentsDir() async => scratch;
+}
+
+/// A phone over a scratch directory whose camera never runs out, and whose decode writes [rgba] as
+/// Swift would, a fresh raw file under `<root>/.app/tmp/` for each photo, since Rust deletes each one.
+/// The photo itself is never written: discarding a path that is not there is nothing.
+class _PixelPhone extends _ScratchPhone {
+  _PixelPhone(
+    super.scratch, {
+    required this.rgba,
+    required this.width,
+    required this.height,
+  });
+
+  final Uint8List rgba;
+  final int width;
+  final int height;
+  int _photos = 0;
+
+  @override
+  Future<Photo?> takePhoto({
+    CameraOverlay overlay = CameraOverlay.screen,
+  }) async {
+    calls.add('takePhoto ${overlay.name}');
+    _photos++;
+    return Photo(
+      path: '$scratch/IMG_$_photos.png',
+      capturedAt:
+          '2026-11-13T09:${_photos.toString().padLeft(2, '0')}:00-05:00',
+      source: ReadSource.camera,
+    );
+  }
+
+  @override
+  Future<DecodedPhoto> decodePhoto(String path, {required String root}) async {
+    calls.add('decodePhoto $path $root');
+    final tmp = Directory('$root/.app/tmp')..createSync(recursive: true);
+    final raw = File('${tmp.path}/tape-$_photos.rgba')..writeAsBytesSync(rgba);
+    return DecodedPhoto(rawPath: raw.path, width: width, height: height);
+  }
+}
+
+/// Whether the button keyed [key] is on screen and takes a tap, which it does once the page is idle.
+bool enabled(WidgetTester tester, String key) {
+  final button = find.byKey(ValueKey(key));
+  return button.evaluate().isNotEmpty &&
+      tester.widget<ButtonStyleButton>(button).onPressed != null;
 }
 
 /// Pumps frames while real time passes, until [done]: a test whose calls cross the real bridge gets

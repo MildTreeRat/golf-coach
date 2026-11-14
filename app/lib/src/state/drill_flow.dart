@@ -43,8 +43,26 @@ enum DrillStep {
 ///   camera would be counted as the bay's. A problem is logged as an `error` naming the drill, since
 ///   the sentence on screen goes at the next tap and P29 is the first time anyone sees one for real.
 ///
-/// **The call is not drawn yet** (C19): a club in differential practice is P24's, and until then its
-/// photo is refused with Rust's sentence. [call] is where P24's draw goes.
+/// **The stages** [M46 P24]. Rust judges every block and words every result, so what is here is when
+/// each shows and which call answers it:
+///
+/// - **A block's end** is an answer carrying `block_result`. It is held as [blockEnd] until the page
+///   has shown its sheet, and only once the club's view has been read again, so the sheet's next
+///   level is Rust's after the judgment.
+/// - **A suggestion** is answered by [answerSuggestion], from that sheet or from the page while
+///   `DrillView.suggestion` waits, and **a stage** is chosen by [setStage]. Each answers the club's new
+///   page, which becomes [view] as it stands, with no `start_drill` after it.
+/// - **A change of stage stores a waiting strike** (P19 finding 2), so its card is taken down: a tap
+///   on it would be refused. Declining keeps the stage, and the card with it.
+///
+/// **The call** (C19) [M46 P24] is drawn here, uniformly over heel, centre and toe from the model's
+/// injected `Random`, as `Challenge` draws a shape, whenever the club's view wants one and none is
+/// held. It is passed with every photo, and **it changes only after a strike that counted** (`Read`,
+/// `Picked`, `OffTape`). So a photo not read, a strike waiting for a tap or a declaration, a refusal
+/// and a photo Swift cannot open all keep it, since nothing was counted under it, and a waiting strike
+/// resolved later is counted under the call its photo was taken at, which Rust holds. Leaving the
+/// differential stage drops the call, and leaving the club does too, so a club opened again draws a
+/// fresh one rather than show a stale one, as a relaunch under a challenge does.
 class DrillFlow extends ChangeNotifier {
   DrillFlow({required this.model});
 
@@ -58,6 +76,8 @@ class DrillFlow extends ChangeNotifier {
   DrillView? _view;
   TapeOutcome? _last;
   String? _problem;
+  DrillCall? _call;
+  TapeOutcome? _blockEnd;
 
   DrillStep get step => _step;
 
@@ -77,9 +97,19 @@ class DrillFlow extends ChangeNotifier {
   /// The sentence the last tap ended on with no answer to show: Rust's refusal, or Swift's.
   String? get problem => _problem;
 
-  /// The call the next photo is hit at, when the club is in differential practice. None until P24
-  /// draws one (C19).
-  DrillCall? get call => null;
+  /// The call the next photo is hit at, while the club is in differential practice, and none otherwise
+  /// (C19).
+  DrillCall? get call => _call;
+
+  /// The answer that finished a block, until the page has shown its sheet ([takeBlockEnd]).
+  TapeOutcome? get blockEnd => _blockEnd;
+
+  /// [blockEnd], handed to the page that shows its sheet, and cleared so that it shows once.
+  TapeOutcome? takeBlockEnd() {
+    final ended = _blockEnd;
+    _blockEnd = null;
+    return ended;
+  }
 
   /// The strike waiting for a tap or a declaration, from the card, or none.
   String? get pendingId => switch (_last?.status) {
@@ -183,6 +213,7 @@ class DrillFlow extends ChangeNotifier {
     _playerId = playerId;
     _last = null;
     _step = DrillStep.drill;
+    _follow();
   });
 
   /// The shutter: one photo of the label, decoded, read and stored. A cancel is nothing.
@@ -268,7 +299,64 @@ class DrillFlow extends ChangeNotifier {
     );
   });
 
-  /// [facade]'s answer as the card, and the club's drill read again after it.
+  /// The golfer's answer to the waiting suggestion, from the block's sheet or the page. Whether one
+  /// waits is Rust's to say, so a stale page asks and shows the refusal rather than do nothing.
+  Future<void> answerSuggestion({required bool accept}) => _run(
+    () => _act(
+      (view, playerId) => model.core.answerSuggestion(
+        root: model.root,
+        playerId: playerId,
+        club: view.club,
+        accept: accept,
+        now: model.now(),
+      ),
+    ),
+  );
+
+  /// The golfer's own change of stage. The stage the club is in is not asked, since Rust would change
+  /// nothing; the page confirms the rest, since each abandons the block in progress.
+  Future<void> setStage(DrillStage stage) => _run(() async {
+    if (_view?.stage == stage) {
+      return;
+    }
+    await _act(
+      (view, playerId) => model.core.setStage(
+        root: model.root,
+        playerId: playerId,
+        club: view.club,
+        stage: stage,
+        now: model.now(),
+      ),
+    );
+  });
+
+  /// [facade]'s answer as the club's page. A change of stage has stored a waiting strike, so its card
+  /// goes, and the call follows the new stage.
+  Future<void> _act(
+    Future<DrillView> Function(DrillView view, String playerId) facade,
+  ) async {
+    final view = _view;
+    final playerId = _playerId;
+    if (view == null || playerId == null) {
+      return;
+    }
+    final DrillView next;
+    try {
+      next = await facade(view, playerId);
+    } on Refusal catch (refusal) {
+      _refused('drill', refusal.message);
+      return;
+    }
+    if (next.stage != view.stage && pendingId != null) {
+      _last = null;
+    }
+    _view = next;
+    _follow();
+  }
+
+  /// [facade]'s answer as the card, and the club's drill read again after it. A strike that counted
+  /// spends the call, and an answer that finished a block is held for its sheet once the club's page
+  /// is Rust's after it.
   Future<void> _answer(Future<TapeOutcome> Function() facade) async {
     final TapeOutcome outcome;
     try {
@@ -279,8 +367,14 @@ class DrillFlow extends ChangeNotifier {
       return;
     }
     _last = outcome;
+    if (_counted(outcome.status)) {
+      _call = null;
+    }
     notifyListeners();
     await _refresh();
+    if (outcome.blockResult != null) {
+      _blockEnd = outcome;
+    }
   }
 
   Future<void> _readClubs() async {
@@ -317,6 +411,17 @@ class DrillFlow extends ChangeNotifier {
     } on Refusal catch (refusal) {
       _refused('drill', refusal.message);
     }
+    _follow();
+  }
+
+  /// The call as the club's view wants it: one drawn when it wants one and none is held, and none
+  /// outside differential practice. A held call stands, since only a counted strike spends it.
+  void _follow() {
+    if (_view?.callWanted != true) {
+      _call = null;
+    } else {
+      _call ??= DrillCall.values[model.random.nextInt(DrillCall.values.length)];
+    }
   }
 
   /// Out of the open club, back to the clubs. A strike waiting there stays waiting, and that club's next
@@ -325,6 +430,8 @@ class DrillFlow extends ChangeNotifier {
     _view = null;
     _last = null;
     _playerId = null;
+    _call = null;
+    _blockEnd = null;
     _step = DrillStep.clubs;
   }
 
@@ -350,6 +457,13 @@ class DrillFlow extends ChangeNotifier {
     model.logProblem(where, sentence);
   }
 }
+
+/// Whether a strike was counted, which is what spends a differential call (C10, C19): read, picked or
+/// declared off the tape. A strike waiting or not read was counted under nothing.
+bool _counted(TapeStatus status) => switch (status) {
+  TapeStatus.read || TapeStatus.picked || TapeStatus.offTape => true,
+  TapeStatus.needsPick || TapeStatus.noNewMark || TapeStatus.notRead => false,
+};
 
 /// Swift's sentence, which every refusal on the channel carries as its message, or its code if a
 /// refusal ever came without one.
