@@ -11,20 +11,30 @@
 //! strike the store would refuse. The tables are read from `ladder_radii` rather than copied, except
 //! where a worked case names its radii, and that case asserts them first: P29's floor removes the
 //! tightest radii (the plan's C9), and these tests should move with it rather than pin today's.
+//!
+//! **Since M44 P5 the ladder's rhythm is every drill's** (`ladder_step`, `judge_block_by` and
+//! `start_level_by`, the M44 plan's C2). The tests at the foot hold it to a toy second drill, a
+//! divot's start in inches against a table of windows that is not the M44 plan's C5, and pin that
+//! the tape's `judge_block` and `start_level` are that rhythm over the tape's table. No M46 test above
+//! them was edited (the M44 plan's rule 11).
+
+use std::cell::RefCell;
 
 use analysis::drill::{
-    call_made, counted, inside, judge_block, judge_differential, judge_recentre, level_or_widest,
-    off_centre, pattern, start_level, suggestion, BlockResult, DifferentialResult, LadderStep,
-    OffCentre, Pattern, RecentreResult,
+    call_made, counted, inside, judge_block, judge_block_by, judge_differential, judge_recentre,
+    ladder_step, level_or_widest, off_centre, pattern, start_level, start_level_by, suggestion,
+    BlockResult, DifferentialResult, LadderStep, OffCentre, Pattern, RecentreResult,
 };
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{
-    crop_file, ladder_radii, strike_id, ClubDrillState, DrillStage, LevelEntry, StrikeCall,
-    StrikeSource, Suggestion, TapeNotRead, TapeStrike, RECENTRE_FRACTION,
+    crop_file, ladder_radii, strike_id, ClubDrillState, DrillRecord, DrillStage, LevelEntry,
+    StrikeCall, StrikeSource, Suggestion, TapeNotRead, TapeStrike, BASELINE_HOLDS, BLOCK_SIZE,
+    MOVE_IN_AT, MOVE_OUT_AT, RECENTRE_FRACTION,
 };
 use contracts::face_impact::TAPE_READER_VERSION;
 use contracts::intent::ClubCategory;
 use contracts::{ContractError, Timestamp, Validate};
+use serde::{Deserialize, Serialize};
 
 const INSTALL: &str = "3fa2";
 
@@ -1341,4 +1351,280 @@ fn a_recentre_or_differential_block_is_refused_as_a_ladder_block_is() {
         judge_differential(&uncalled, 1, MID).unwrap_err().field,
         "judge_differential.block"
     );
+}
+
+// --- M44 P5: the rhythm every drill shares ------------------------------------------------------------
+
+/// A second drill's strike, as little as the rhythm asks of one: where its divot started, in inches
+/// from a line and + after it, or a declaration that there was no divot. A strike with neither was
+/// not read, and does not count. **Not `contracts::powder`'s** strike, which P6 writes, so that these
+/// tests hold the rhythm to a drill it was not written for.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+struct ToyStrike {
+    strike_id: String,
+    player_id: String,
+    club: ClubId,
+    start_in: Option<f64>,
+    declared: bool,
+}
+
+impl Validate for ToyStrike {
+    fn validate(&self) -> Result<(), ContractError> {
+        Ok(())
+    }
+}
+
+impl DrillRecord for ToyStrike {
+    fn strike_id(&self) -> &str {
+        &self.strike_id
+    }
+    fn player_id(&self) -> &str {
+        &self.player_id
+    }
+    fn club(&self) -> ClubId {
+        self.club
+    }
+    fn counts(&self) -> bool {
+        self.start_in.is_some() || self.declared
+    }
+}
+
+/// The toy's table, widest first, in inches: three levels, so a middle and both ends. Not the M44
+/// plan's C5, which is `contracts::powder`'s to hold (P6).
+const TOY_WINDOWS: [f64; 3] = [3.0, 2.0, 1.0];
+
+/// The toy's inside: the divot starts between the line and the level's window, both edges inside, so
+/// a start before the line (a fat strike) is outside, and a declaration is outside every window.
+fn toy_inside(strike: &ToyStrike, level: usize) -> bool {
+    strike
+        .start_in
+        .is_some_and(|start| (0.0..=TOY_WINDOWS[level]).contains(&start))
+}
+
+fn toy(n: i64, start_in: Option<f64>) -> ToyStrike {
+    ToyStrike {
+        strike_id: strike_id(INSTALL, n),
+        player_id: "aaron".into(),
+        club: ClubId::SevenIron,
+        start_in,
+        declared: false,
+    }
+}
+
+fn toy_declared(n: i64) -> ToyStrike {
+    ToyStrike {
+        declared: true,
+        ..toy(n, None)
+    }
+}
+
+fn toy_not_read(n: i64) -> ToyStrike {
+    toy(n, None)
+}
+
+/// A toy block of ten at `level`, numbered 1 to 10: `n_inside` starting on the line, the window's
+/// near edge, then the rest a quarter inch past its far edge.
+fn toy_block(level: usize, n_inside: usize) -> Vec<ToyStrike> {
+    (1..=10)
+        .map(|n| {
+            if n as usize <= n_inside {
+                toy(n, Some(0.0))
+            } else {
+                toy(n, Some(TOY_WINDOWS[level] + 0.25))
+            }
+        })
+        .collect()
+}
+
+fn toy_judged(block: &[ToyStrike], level: usize) -> Result<BlockResult, ContractError> {
+    judge_block_by("toy", block, level, TOY_WINDOWS.len(), toy_inside)
+}
+
+#[test]
+fn ladder_step_moves_in_at_seven_or_more_out_at_three_or_fewer_and_stays_between() {
+    assert_eq!(
+        (BLOCK_SIZE, MOVE_IN_AT, MOVE_OUT_AT),
+        (10, 7, 3),
+        "the case's premise"
+    );
+    use LadderStep::{In, Out, Stay};
+    let steps: Vec<LadderStep> = (0..=10)
+        .map(|inside| ladder_step(inside, 10).unwrap())
+        .collect();
+    assert_eq!(
+        steps,
+        [Out, Out, Out, Out, Stay, Stay, Stay, In, In, In, In]
+    );
+}
+
+#[test]
+fn ladder_step_refuses_a_block_of_anything_but_ten_and_more_inside_than_counted() {
+    for counted in [0, 9, 11] {
+        assert_eq!(
+            ladder_step(0, counted).unwrap_err().field,
+            "ladder_step.counted",
+            "{counted}"
+        );
+    }
+    assert_eq!(ladder_step(11, 10).unwrap_err().field, "ladder_step.inside");
+}
+
+#[test]
+fn a_second_drills_block_climbs_its_own_table_by_its_own_predicate() {
+    let judge = |level, n_inside| toy_judged(&toy_block(level, n_inside), level).unwrap();
+    // The middle level, each way.
+    assert_eq!(judge(1, 7), judged(7, LadderStep::In, 2, false, false));
+    assert_eq!(judge(1, 5), judged(5, LadderStep::Stay, 1, false, false));
+    assert_eq!(judge(1, 3), judged(3, LadderStep::Out, 0, false, false));
+    // Off the widest in, and off the tightest out, are ordinary steps.
+    assert_eq!(judge(0, 7), judged(7, LadderStep::In, 1, false, false));
+    assert_eq!(judge(2, 3), judged(3, LadderStep::Out, 1, false, false));
+    // A move off either end stays, and says so.
+    assert_eq!(judge(2, 10), judged(10, LadderStep::Stay, 2, true, false));
+    assert_eq!(judge(0, 0), judged(0, LadderStep::Stay, 0, false, true));
+}
+
+#[test]
+fn a_table_of_one_level_is_both_its_ends() {
+    let judge =
+        |n_inside| judge_block_by("toy", &toy_block(0, n_inside), 0, 1, toy_inside).unwrap();
+    assert_eq!(judge(7), judged(7, LadderStep::Stay, 0, true, false));
+    assert_eq!(judge(5), judged(5, LadderStep::Stay, 0, false, false));
+    assert_eq!(judge(3), judged(3, LadderStep::Stay, 0, false, true));
+}
+
+#[test]
+fn a_declaration_counts_as_outside_every_window_and_a_strike_not_read_cannot_make_up_the_tenth() {
+    // Nine on the line and a declared "no divot": ten counted, and nine inside even the widest.
+    let mut block: Vec<ToyStrike> = (1..=9).map(|n| toy(n, Some(0.0))).collect();
+    block.push(toy_declared(10));
+    for level in 0..TOY_WINDOWS.len() {
+        let result = toy_judged(&block, level).unwrap();
+        assert_eq!((result.inside, result.counted), (9, 10), "level {level}");
+    }
+    // A strike that was not read in its place leaves nine counted, and the block is refused until a
+    // tenth counted strike lands.
+    block[9] = toy_not_read(10);
+    assert_eq!(toy_judged(&block, 1).unwrap_err().field, "toy.block");
+    block.push(toy(11, Some(0.0)));
+    assert_eq!(toy_judged(&block, 1).unwrap().inside, 10);
+}
+
+#[test]
+fn the_predicate_is_asked_only_of_counted_strikes_and_a_block_only_at_its_own_level() {
+    let mut block = toy_block(1, 6);
+    block.insert(3, toy_not_read(11));
+    block.push(toy_not_read(12));
+    let counted_ids: Vec<String> = counted(&block)
+        .iter()
+        .map(|strike| strike.strike_id.clone())
+        .collect();
+    assert_eq!(counted_ids.len(), 10, "the case's premise");
+
+    let asked = RefCell::new(Vec::new());
+    let result = judge_block_by("toy", &block, 1, TOY_WINDOWS.len(), |strike, level| {
+        asked.borrow_mut().push((strike.strike_id.clone(), level));
+        toy_inside(strike, level)
+    })
+    .unwrap();
+    assert_eq!(result.inside, 6);
+    let at_one: Vec<(String, usize)> = counted_ids.iter().map(|id| (id.clone(), 1)).collect();
+    assert_eq!(asked.into_inner(), at_one);
+
+    let asked = RefCell::new(Vec::new());
+    start_level_by("toy", &block, TOY_WINDOWS.len(), |strike, level| {
+        asked.borrow_mut().push(strike.strike_id.clone());
+        toy_inside(strike, level)
+    })
+    .unwrap();
+    let asked = asked.into_inner();
+    assert!(!asked.is_empty());
+    assert!(asked.iter().all(|id| counted_ids.contains(id)), "{asked:?}");
+}
+
+/// A toy baseline's starts in inches: three inside the 1 in window (its far edge included), two more
+/// inside 2 in (its edge included), three more inside 3 in (its edge included), one fat and one
+/// declared. So the 3 in window holds 8, 2 in holds 5 and 1 in holds 3.
+fn toy_baseline() -> Vec<ToyStrike> {
+    let starts = [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 2.75, 3.0, -0.25];
+    let mut baseline: Vec<ToyStrike> = (1..)
+        .zip(starts)
+        .map(|(n, start)| toy(n, Some(start)))
+        .collect();
+    baseline.push(toy_declared(10));
+    baseline
+}
+
+#[test]
+fn a_second_drills_baseline_starts_at_the_narrowest_window_holding_five_and_names_none_below_five()
+{
+    assert_eq!(BASELINE_HOLDS, 5, "the case's premise");
+    let start = |baseline: &[ToyStrike]| start_level_by("toy", baseline, 3, toy_inside);
+    assert_eq!(start(&toy_baseline()), Ok(Some(1)));
+    // A hair past the 2 in window, the fifth start leaves it four, and the widest is the level.
+    let mut baseline = toy_baseline();
+    baseline[4] = toy(5, Some(2.000_001));
+    assert_eq!(start(&baseline), Ok(Some(0)));
+    // Four inside even the widest names no level, and the club starts at the widest.
+    let four: Vec<ToyStrike> = (1..=10)
+        .map(|n| toy(n, Some(if n <= 4 { 0.0 } else { 3.25 })))
+        .collect();
+    assert_eq!(start(&four), Ok(None));
+    assert_eq!(level_or_widest(start(&four).unwrap()), 0);
+    // Ten on the line start at the tightest.
+    let all: Vec<ToyStrike> = (1..=10).map(|n| toy(n, Some(0.0))).collect();
+    assert_eq!(start(&all), Ok(Some(2)));
+}
+
+#[test]
+fn a_second_drills_refusals_are_named_for_its_own_entry_point_in_judge_blocks_order() {
+    let block = toy_block(1, 7);
+    let nine = &block[..9];
+    let judge = |block: &[ToyStrike], level, levels| {
+        judge_block_by("toy", block, level, levels, toy_inside)
+            .unwrap_err()
+            .field
+    };
+    assert_eq!(judge(&block, 1, 0), "toy.levels");
+    assert_eq!(judge(&block, 3, 3), "toy.level");
+    assert_eq!(judge(nine, 1, 3), "toy.block");
+    // A table of no levels before a level past it, and a level past it before the block's count.
+    assert_eq!(judge(nine, 3, 0), "toy.levels");
+    assert_eq!(judge(nine, 3, 3), "toy.level");
+
+    let start =
+        |baseline: &[ToyStrike], levels| start_level_by("toy", baseline, levels, toy_inside);
+    assert_eq!(start(&block, 0).unwrap_err().field, "toy.levels");
+    assert_eq!(start(nine, 3).unwrap_err().field, "toy.baseline");
+    assert_eq!(start(nine, 0).unwrap_err().field, "toy.levels");
+}
+
+#[test]
+fn the_tapes_block_and_baseline_are_the_shared_rhythm_over_its_table_and_inside() {
+    let tape_inside =
+        |strike: &TapeStrike, level: usize| inside(strike, radii()[level]) == Some(true);
+    for level in 0..radii().len() {
+        for n_inside in 0..=10 {
+            let block = ladder_block(level, n_inside);
+            assert_eq!(
+                judge_block(&block, level, MID),
+                judge_block_by("judge_block", &block, level, radii().len(), tape_inside),
+                "level {level}, {n_inside} inside"
+            );
+        }
+    }
+    for category in LADDERED {
+        let table = ladder_radii(category);
+        assert_eq!(
+            start_level(&worked_baseline(), category),
+            start_level_by(
+                "start_level",
+                &worked_baseline(),
+                table.len(),
+                |strike, level| { inside(strike, table[level]) == Some(true) }
+            ),
+            "{}",
+            category.as_str()
+        );
+    }
 }

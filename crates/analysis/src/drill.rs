@@ -1,7 +1,8 @@
 //! The impact drill judged: which strikes count, which landed inside a circle, the level a baseline
 //! starts the ladder at, and the step a block of ten earns (M46 P14). Then where a club's strikes
 //! land and how widely (the pattern), whether a recentre block met its goal, whether a differential
-//! strike made its call, and what the drill suggests after each judged block (P15).
+//! strike made its call, and what the drill suggests after each judged block (P15). And since M44,
+//! the ladder's rhythm every drill shares. [M44 P5]
 //!
 //! **No Python twin, and none is coming**, for `contracts::drill`'s reason: the drill was designed
 //! after the pivot (ADR-034), and frozen Python never gains it (ADR-035 clause 4). Nothing records an
@@ -54,6 +55,31 @@
 //! ladder moves it. [`level_or_widest`] is that rule, spelled once, and `start_level` still answers
 //! `None` so that the trigger stays visible to [`suggestion`].
 //!
+//! # The ladder's rhythm, every drill's [M44 P5]
+//!
+//! The low-point drill (M44) climbs a table of windows as this one climbs a table of circles, by the
+//! same constants and the same ends (ADR-038 clauses 2 and 8, the M44 plan's C2), so the rhythm is
+//! written once, **over a level count and a predicate** rather than over radii. [`ladder_step`] is
+//! the step a block's inside count earns. [`judge_block_by`] applies it at a level of a table of so
+//! many levels, and [`start_level_by`] is the baseline's rule, each over any [`DrillRecord`] and the
+//! caller's "inside at this level". The tape's [`judge_block`] and [`start_level`] are those two over
+//! [`ladder_radii`] and [`inside`], and answer and refuse as they did before M44: every M46 test
+//! passes unedited (the M44 plan's rule 11). [`counted`], [`level_or_widest`], [`LadderStep`] and
+//! [`BlockResult`] are shared with them, because nothing in them was the tape's. The powder drill
+//! also starts a club whose widest window holds too few at the widest (ADR-038 clause 8), so the
+//! user's rule above is its rule as well.
+//!
+//! **The predicate answers `bool`, and is asked only of counted strikes.** A drill's own `inside`
+//! answers `None` for a strike that does not count, as [`inside`] does, and the rhythm never asks it
+//! of one, so there is no third answer for it to handle. **Refusals are named for the caller**: each
+//! shared function takes an `owner`, the name of the function its caller exposes, so the tape's
+//! refusals still read `judge_block.block` and `start_level.baseline`, which M46's tests pin, and a
+//! second drill's name its own entry point rather than the shared one.
+//!
+//! **Not shared** (the M44 plan's C2 and D14): the pattern, the suggestions, and recentre and
+//! differential judging are the tape's alone, because the powder drill has two stages, baseline and
+//! ladder.
+//!
 //! # The pattern: where the strikes sit, apart from how widely
 //!
 //! [`pattern`] takes a club's last [`PATTERN_WINDOW`] positioned strikes in the baseline, ladder and
@@ -82,9 +108,9 @@ use std::collections::HashMap;
 
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{
-    ladder_radii, ClubDrillState, DrillStage, LevelEntry, StrikeCall, StrikeSource, Suggestion,
-    TapeStrike, BASELINE_HOLDS, BLOCK_SIZE, DIFFERENTIAL_AFTER_BLOCKS, FRESH_BASELINE_AT,
-    MOVE_IN_AT, MOVE_OUT_AT, PATTERN_WINDOW, RECENTRE_FRACTION,
+    ladder_radii, ClubDrillState, DrillRecord, DrillStage, LevelEntry, StrikeCall, StrikeSource,
+    Suggestion, TapeStrike, BASELINE_HOLDS, BLOCK_SIZE, DIFFERENTIAL_AFTER_BLOCKS,
+    FRESH_BASELINE_AT, MOVE_IN_AT, MOVE_OUT_AT, PATTERN_WINDOW, RECENTRE_FRACTION,
 };
 use contracts::intent::ClubCategory;
 use contracts::strike::RATE_MINIMUM_N;
@@ -113,7 +139,10 @@ const WIDEST: usize = 0;
 
 /// The strikes that count toward a block or a baseline, in the order given (C10): read, picked or
 /// declared off the tape. A strike that was not read is stored and never counted.
-pub fn counted(strikes: &[TapeStrike]) -> Vec<&TapeStrike> {
+///
+/// Any drill's since M44 P5, by [`DrillRecord::counts`], which for a [`TapeStrike`] answers what
+/// [`TapeStrike::counts`] does.
+pub fn counted<R: DrillRecord>(strikes: &[R]) -> Vec<&R> {
     strikes.iter().filter(|strike| strike.counts()).collect()
 }
 
@@ -140,16 +169,17 @@ pub fn inside(strike: &TapeStrike, radius_mm: f64) -> Option<bool> {
 /// `Ok(None)` when even the widest circle holds fewer, which is C13's differential trigger, and names
 /// no level (the module doc). Refuses a baseline of anything but [`BLOCK_SIZE`] counted strikes and a
 /// category with no ladder.
+///
+/// [`start_level_by`] over `category`'s table and [`inside`] since M44 P5. The category is refused
+/// here, before the shared rule is asked, so that the refusal names the category.
 pub fn start_level(
     baseline: &[TapeStrike],
     category: ClubCategory,
 ) -> Result<Option<usize>, ContractError> {
     let radii = table("start_level", category)?;
-    let strikes = full_block("start_level.baseline", baseline)?;
-    // Widest first and strictly narrowing, so the last circle holding enough is the tightest one.
-    Ok(radii
-        .iter()
-        .rposition(|&radius| inside_count(&strikes, radius) >= BASELINE_HOLDS))
+    start_level_by("start_level", baseline, radii.len(), |strike, level| {
+        inside(strike, radii[level]) == Some(true)
+    })
 }
 
 /// A club's level, or the **widest** when it has none: the user's rule for a baseline whose widest
@@ -165,7 +195,8 @@ pub fn level_or_widest(level: Option<usize>) -> usize {
 }
 
 /// Which way a judged block moves the club's circle (D8). `In` is a tighter circle, a level further
-/// into the table, and `Out` a wider one.
+/// into the table, and `Out` a wider one. Every drill's since M44 P5 (the module doc), so for the
+/// powder drill it moves a window.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum LadderStep {
     In,
@@ -173,7 +204,8 @@ pub enum LadderStep {
     Stay,
 }
 
-/// One ladder block judged against its level's circle (C10).
+/// One ladder block judged against its level's circle (C10), or since M44 P5 any drill's block
+/// against its level's window or circle ([`judge_block_by`]).
 ///
 /// **Not stored.** Its caller writes the level change into the club's history (`LevelEntry`), and
 /// everything else here can be worked again from the block's strikes (the module doc).
@@ -185,12 +217,14 @@ pub struct BlockResult {
     pub counted: usize,
     /// The step taken, which is `Stay` at a table's end even where the count earned a move.
     pub step: LadderStep,
-    /// The club's level after the block, an index into [`ladder_radii`].
+    /// The club's level after the block, an index into the drill's table ([`ladder_radii`] for the
+    /// tape's).
     pub new_level: usize,
     /// The block earned a move in, at the tightest level, so it stayed.
     pub at_tightest_in: bool,
     /// The block earned a move out (at most [`MOVE_OUT_AT`] inside), at the widest level, so it
-    /// stayed. Two of these in a row is C13's differential trigger (P15).
+    /// stayed. Two of these in a row is C13's differential trigger (P15), which only the tape drill
+    /// has.
     pub at_widest_out: bool,
 }
 
@@ -201,38 +235,119 @@ pub struct BlockResult {
 ///
 /// Refuses a block of anything but [`BLOCK_SIZE`] counted strikes, a level past the table and a
 /// category with no ladder (the module doc).
+///
+/// [`judge_block_by`] over `category`'s table and [`inside`] since M44 P5. The category and the level
+/// are refused here, before the shared rhythm is asked, so that each refusal names the category.
 pub fn judge_block(
     block: &[TapeStrike],
     level: usize,
     category: ClubCategory,
 ) -> Result<BlockResult, ContractError> {
-    let (radii, radius) = level_radius("judge_block", level, category)?;
-    let strikes = full_block("judge_block.block", block)?;
-    let inside = inside_count(&strikes, radius);
-    let tightest = radii.len() - 1;
-    let (step, new_level, at_tightest_in, at_widest_out) = if inside >= MOVE_IN_AT {
-        if level < tightest {
-            (LadderStep::In, level + 1, false, false)
-        } else {
-            (LadderStep::Stay, level, true, false)
-        }
+    let (radii, _) = level_radius("judge_block", level, category)?;
+    judge_block_by("judge_block", block, level, radii.len(), |strike, level| {
+        inside(strike, radii[level]) == Some(true)
+    })
+}
+
+// --- The ladder's rhythm, every drill's (M44 P5) ------------------------------------------------------
+
+/// The step a block's inside count earns (D8), before a table's ends are applied: at least
+/// [`MOVE_IN_AT`] of its [`BLOCK_SIZE`] counted strikes inside moves in, at most [`MOVE_OUT_AT`]
+/// moves out, and anything between stays. [`judge_block_by`] applies it at a level, where a move off
+/// either end of the table stays.
+///
+/// Refuses a `counted` other than [`BLOCK_SIZE`] (`ladder_step.counted`), because the steps are
+/// counts and not shares (the module doc), and an `inside` above `counted` (`ladder_step.inside`).
+pub fn ladder_step(inside: usize, counted: usize) -> Result<LadderStep, ContractError> {
+    if counted != BLOCK_SIZE {
+        return Err(refuse("ladder_step.counted", not_a_block(counted)));
+    }
+    if inside > counted {
+        return Err(refuse(
+            "ladder_step.inside",
+            format!("{inside} strikes inside of {counted} counted"),
+        ));
+    }
+    Ok(if inside >= MOVE_IN_AT {
+        LadderStep::In
     } else if inside <= MOVE_OUT_AT {
-        if level > 0 {
-            (LadderStep::Out, level - 1, false, false)
-        } else {
-            (LadderStep::Stay, level, false, true)
-        }
+        LadderStep::Out
     } else {
-        (LadderStep::Stay, level, false, false)
-    };
+        LadderStep::Stay
+    })
+}
+
+/// One ladder block of any drill judged at `level` of a table of `levels` levels, widest first (C10,
+/// D8, ADR-038 clause 8): how many of its counted strikes are `inside_at` that level, the step
+/// [`ladder_step`] says they earn, and at either end of the table a move off it stays and says so
+/// ([`BlockResult`]).
+///
+/// `inside_at(strike, level)` is asked only of counted strikes, and only at `level` (the module doc).
+/// Refuses, under `owner`, a table of no levels (`<owner>.levels`), a level past the table
+/// (`<owner>.level`) and a block of anything but [`BLOCK_SIZE`] counted strikes (`<owner>.block`),
+/// in that order, which is [`judge_block`]'s.
+pub fn judge_block_by<R: DrillRecord>(
+    owner: &str,
+    block: &[R],
+    level: usize,
+    levels: usize,
+    inside_at: impl Fn(&R, usize) -> bool,
+) -> Result<BlockResult, ContractError> {
+    let tightest = tightest_of(owner, levels)?;
+    if level > tightest {
+        return Err(refuse(
+            &format!("{owner}.level"),
+            format!("level {level} is past a table of {levels} levels"),
+        ));
+    }
+    let strikes = full_block(&format!("{owner}.block"), block)?;
+    let n_inside = strikes
+        .iter()
+        .filter(|&&strike| inside_at(strike, level))
+        .count();
+    let (step, new_level, at_tightest_in, at_widest_out) =
+        match ladder_step(n_inside, strikes.len())? {
+            LadderStep::In if level < tightest => (LadderStep::In, level + 1, false, false),
+            LadderStep::In => (LadderStep::Stay, level, true, false),
+            LadderStep::Out if level > WIDEST => (LadderStep::Out, level - 1, false, false),
+            LadderStep::Out => (LadderStep::Stay, level, false, true),
+            LadderStep::Stay => (LadderStep::Stay, level, false, false),
+        };
     Ok(BlockResult {
-        inside,
+        inside: n_inside,
         counted: strikes.len(),
         step,
         new_level,
         at_tightest_in,
         at_widest_out,
     })
+}
+
+/// The level any drill's baseline starts its ladder at (C11, ADR-038 clause 8): the **narrowest**
+/// level of a table of `levels` levels, widest first, at which at least [`BASELINE_HOLDS`] of the
+/// baseline's [`BLOCK_SIZE`] counted strikes are `inside_at` it.
+///
+/// `Ok(None)` when not even the widest holds that many. That is not a level: the tape reads it as
+/// C13's trigger, and both drills start such a club by [`level_or_widest`] (the module doc).
+/// `inside_at` is asked only of counted strikes. Refuses, under `owner`, a table of no levels
+/// (`<owner>.levels`) and a baseline of anything but [`BLOCK_SIZE`] counted strikes
+/// (`<owner>.baseline`), in that order, which is [`start_level`]'s.
+pub fn start_level_by<R: DrillRecord>(
+    owner: &str,
+    baseline: &[R],
+    levels: usize,
+    inside_at: impl Fn(&R, usize) -> bool,
+) -> Result<Option<usize>, ContractError> {
+    tightest_of(owner, levels)?;
+    let strikes = full_block(&format!("{owner}.baseline"), baseline)?;
+    // Widest first, so the last level holding enough is the narrowest one.
+    Ok((WIDEST..levels).rev().find(|&level| {
+        strikes
+            .iter()
+            .filter(|&&strike| inside_at(strike, level))
+            .count()
+            >= BASELINE_HOLDS
+    }))
 }
 
 // --- The pattern (C12) ------------------------------------------------------------------------------
@@ -630,29 +745,33 @@ fn level_radius(
 }
 
 /// The counted strikes, refused unless there are exactly [`BLOCK_SIZE`] of them (the module doc).
-fn full_block<'a>(
+/// Any drill's since M44 P5.
+fn full_block<'a, R: DrillRecord>(
     field: &str,
-    strikes: &'a [TapeStrike],
-) -> Result<Vec<&'a TapeStrike>, ContractError> {
+    strikes: &'a [R],
+) -> Result<Vec<&'a R>, ContractError> {
     let counted = counted(strikes);
     if counted.len() != BLOCK_SIZE {
-        return Err(refuse(
-            field,
-            format!(
-                "a block is judged at exactly {BLOCK_SIZE} counted strikes (got {})",
-                counted.len()
-            ),
-        ));
+        return Err(refuse(field, not_a_block(counted.len())));
     }
     Ok(counted)
 }
 
-/// How many of `strikes` landed inside `radius_mm`. Every one is counted, so none answers `None`.
-fn inside_count(strikes: &[&TapeStrike], radius_mm: f64) -> usize {
-    strikes
-        .iter()
-        .filter(|strike| inside(strike, radius_mm) == Some(true))
-        .count()
+/// The refusal's words for a block of `got` counted strikes, one spelling for [`full_block`] and
+/// [`ladder_step`].
+fn not_a_block(got: usize) -> String {
+    format!("a block is judged at exactly {BLOCK_SIZE} counted strikes (got {got})")
+}
+
+/// A table of `levels` levels' tightest level, or a refusal for a table of none. The tape's tables
+/// are refused by [`table`] first, by category, so this refusal is a second drill's.
+fn tightest_of(owner: &str, levels: usize) -> Result<usize, ContractError> {
+    levels.checked_sub(1).ok_or_else(|| {
+        refuse(
+            &format!("{owner}.levels"),
+            "a ladder has at least one level",
+        )
+    })
 }
 
 fn refuse(field: &str, problem: impl Into<String>) -> ContractError {

@@ -51,7 +51,7 @@ precondition.
 | **P2** | 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION` | ✅ Done *(2026-11-14)* |
 | **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ✅ Done *(2026-11-14)* |
 | **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ✅ Done *(2026-11-14)* |
-| **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ⬜ |
+| **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ✅ Done *(2026-11-14)* |
 | **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ⬜ |
 | **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ⬜ |
 | **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ⬜ |
@@ -949,3 +949,49 @@ made.
    for `-p storage --all-targets` is 3 before and after, none in `drill_store`. `cargo doc -p storage` shows the 5
    warnings it showed before: the two `[P21]` links in `drill_store` were already there, one moved from
    `in_drills`'s doc to `in_drills_at`'s. The doc-truth test passes (91).
+
+### P5 (2026-11-14)
+
+1. **C2's analysis half is in `crates/analysis/src/drill.rs`**, under a module-doc section *The ladder's rhythm,
+   every drill's*. `ladder_step(inside, counted)` is the step a count earns before a table's ends.
+   `judge_block_by(owner, block, level, levels, inside_at)` applies it at a level of a table of `levels` levels,
+   widest first, and `start_level_by(owner, baseline, levels, inside_at)` is the baseline's rule, the narrowest
+   level holding `BASELINE_HOLDS`. Both are generic over `R: DrillRecord`, and the predicate is `Fn(&R, usize) ->
+   bool`, asked only of counted strikes, and in a block only at its level. `counted` is now `counted<R:
+   DrillRecord>(&[R]) -> Vec<&R>`, and every call site infers it. The tape's `judge_block` and `start_level` are
+   those two over `ladder_radii` and `inside`. `LadderStep`, `BlockResult` and `level_or_widest` are shared as
+   they were, with their docs widened. The private `inside_count` went, since nothing called it any more.
+2. **Two calls this phase made beyond C2's wording.** `ladder_step` answers `Result<LadderStep, ContractError>`,
+   not `LadderStep`, because the module's rule is that a block of anything but `BLOCK_SIZE` counted strikes is
+   refused, never judged as a share. It refuses `ladder_step.counted`, with `full_block`'s words, and an inside
+   count above the counted one as `ladder_step.inside`. Inside `judge_block_by` neither refusal can fire. Second,
+   **each shared function takes an `owner`**, the name of the caller's own entry point, and refuses under it
+   (`<owner>.levels`, `<owner>.level`, `<owner>.block`, `<owner>.baseline`), because M46's tests pin
+   `judge_block.block` and `start_level.baseline`. The order is `judge_block`'s: levels, then level, then the
+   block's count. The tape's two still refuse the category and the level through `table` and `level_radius`
+   before the shared code runs, so those messages, which name the category, are unchanged, and the shared
+   `levels` and `level` refusals never fire for the tape.
+3. **For P8**: `analysis::powder`'s block and baseline are `drill::judge_block_by("judge_block", block, level,
+   levels, |strike, level| inside(strike, window_in(level)) == Some(true))` and `drill::start_level_by(
+   "start_level", ..)`, with `level_or_widest` turning a `None` start into the widest (ADR-038 clause 8). Refuse
+   a club the drill does not offer (the driver and the putter, D9) **before** calling them, as the tape refuses
+   its category first. Otherwise the shared code refuses a table of no levels as `<owner>.levels`, which names
+   no club. The predicate must answer `false` for `declared_no_divot`, which counts, and need not handle a
+   not-read strike, which it is never asked about. `BlockResult::at_widest_out` is set for powder blocks too, and
+   it means nothing there (no differential stage), so P9 and P12 can ignore it. `counted` takes a
+   `PowderStrike` once P6 implements `DrillRecord` for it. **Also for P8**: `crates/analysis/src/lib.rs`'s
+   paragraph *M46 judges a drill, and feeds nothing else* still describes `drill` as the impact drill alone.
+   It is in P8's Files line and not in P5's, so it was left.
+4. **Tests**: `crates/analysis/tests/drill.rs` gained 9 tests at its foot, and only names in its two import
+   lists and a module-doc paragraph above M46's 42, none of which was edited. The 9 run on a toy second drill
+   (a divot's start in inches or a declaration, a table of 3, 2 and 1 in that is deliberately not C5's). They
+   pin `ladder_step`'s counts and refusals, a block's step at the middle and both ends, a table of one level,
+   a declaration counted and outside, the predicate asked of counted strikes only, the baseline's narrowest
+   level and its `None`, and the refusals' names and order. The ninth pins that the tape's `judge_block` and
+   `start_level` equal the shared rhythm over its table, at every mid-iron level and inside count, and every
+   laddered category's baseline.
+5. **Verify**: `cargo test -p analysis` passes (`drill` 51, and the rest as before). Rule 11's command passes:
+   `storage --test drill_store` 17, `analysis --test drill` 51 (M46's 42 unedited and 9 new), and the app's
+   `drill_record` 9, `drill_actions` 11, `drill_progress` 18 and `export_roundtrip` 35. `cargo fmt --check` is
+   clean. The clippy count for `-p analysis --all-targets` is 0 before and after. `cargo doc -p analysis
+   --no-deps` shows no warning in `drill.rs`. The doc-truth test passes (91).
