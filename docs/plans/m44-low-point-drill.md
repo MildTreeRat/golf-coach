@@ -1,0 +1,780 @@
+# Plan: M44 — The low-point drill: a foot-powder line on grass, the divot, and a shared drill core
+
+**Tier: TARGET.** This is a plan, not a record of what was built. Verify every claim in it against code
+before acting on one. Phase findings are appended as phases close, and a finding that contradicts the plan
+wins, except that a decision (D-number) moves only with the user's word.
+
+**Planned**: 2026-11-14, on the Mac, by interview (four rounds). **Milestone**:
+[ROADMAP §M44](../../ROADMAP.md#m44-low-point-and-angle-of-attack-drill--foot-powder-first). This file is the
+phase list, and where it and the ROADMAP disagree, **this file wins**.
+
+**Governing decisions**: [ADR-010](../decisions/010-benchmark-ranges.md) §2 (no score beats a wrong one),
+[ADR-034](../decisions/034-shot-first-phone-first.md) §3 (a drill is untracked),
+[ADR-035](../decisions/035-rust-everywhere-python-where-required.md) clauses 1 and 4 (new work is Rust),
+[ADR-037](../decisions/037-impact-location-by-method-and-drills.md) (one question, many methods; the drill
+framework; its section *For M44*), [the M38 plan](m38-iphone-app.md)'s rules 7 to 10, [the M46
+plan](m46-impact-drill.md)'s calls C5 to C17 as the pattern this one follows, and **ADR-038**, which P1 writes
+from this plan.
+
+**Level: L3.** A new `contracts` module (`low_point`), a second drill on the drill framework, the framework
+itself generalized out of M46's tape drill (the store, the record and the ladder's rhythm), a new version key
+(`POWDER_READER_VERSION`), a third reader in `crates/impact`, and a second topic on the Drills page. No
+existing wire shape changes, `ANALYSIS_VERSION`, `SCREEN_PARSER_VERSION`, `CAREER_VERSION` and
+`TAPE_READER_VERSION` do not move, and **the tape drill does not change behaviour** (rule 11).
+
+**How this runs.** Each phase is tagged with where it runs:
+- 🪟 **any desk**: Rust and docs. The Mac is the desk now, and the Windows box is fine too.
+- 🍎 **the Mac**: Flutter, Swift and the Simulator.
+- 🧍 **attended**: you do something only you can do. A `phase-runner` reports `BLOCKED` at each of these by
+  design, and you run it with `/next-phase`.
+
+**M46 is open and interleaves.** Its P29 (the tape's range session) is deferred by its D17. M44 P3 to P5
+change M46's code without changing what it does, so whenever M46 P29 runs, its install carries M44's progress
+to date, and the Drills page may already list **Low point** (from P15). Moving between machines is the user's
+to do: a phase whose tag differs from the last phase's lists "push on the old machine, pull on the new" as its
+precondition.
+
+---
+
+## Status checklist
+
+**Stop after every phase. Every time.** A phase is one session. When it is done:
+1. tick its row here, in the same change as the phase;
+2. append what it *found* under "Phase findings" at the foot, and address anything a later phase must
+   know to that phase by number ("**For P17**: …");
+3. commit (rule 2), stop, and tell the user to `/clear` and run `/next-phase`.
+
+| Phase | What | State |
+|---|---|---|
+| **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-14)* — approved by the user |
+| **P1** | 🪟 ADR-038: low point by method, foot powder, and the shared drill core | ⬜ |
+| **P2** | 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION` | ⬜ |
+| **P3** | 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary | ⬜ |
+| **P4** | 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged | ⬜ |
+| **P5** | 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged | ⬜ |
+| **P6** | 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table | ⬜ |
+| **P7** | 🪟 The powder drill's store on the shared core, and its line reference | ⬜ |
+| **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ⬜ |
+| **P9** | 🪟 `feedback::powder_rules`: the sentences | ⬜ |
+| **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ⬜ |
+| **P11** | 🪟 Facade: the two-tap pick and "No divot" | ⬜ |
+| **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ⬜ |
+| **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ⬜ |
+| **P14** | 🍎 Codegen, and Swift's powder camera overlay | ⬜ |
+| **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ⬜ |
+| **P16** | 🧍 The early session: a line and 10 to 20 swings in collect mode, exported to the Mac | ⬜ |
+| **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ⬜ |
+| **P18** | 🪟 `impact::powder`: the line | ⬜ |
+| **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ⬜ |
+| **P20** | 🪟 `impact::powder`: the divot on a fresh line | ⬜ |
+| **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ⬜ |
+| **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ⬜ |
+| **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ⬜ |
+| **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ⬜ |
+| **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ⬜ |
+| **P26** | 🍎 The baseline's end, the block sheet and the level header | ⬜ |
+| **P27** | 🍎 The powder progress view: the strip, the window and the history | ⬜ |
+| **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ⬜ |
+| **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ⬜ |
+| **P30** | 🪟 Docs | ⬜ |
+| **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
+
+---
+
+## The ask, in one paragraph
+
+The golfer opens **Drills**, picks **Low point**, then the method (**Foot powder**), then a club. At the range
+they spray **one straight line of foot powder across the target line** on the grass and hit many balls off it,
+one after another along the line. After each swing they set the **next ball on the line**, photograph from
+where they stand, and hit it. The app compares each photo with the line's previous one to find the **newest
+divot**, measures where it **starts and ends** in guesstimated inches from the line (+ after it, toward the
+target), scaled by the ball in frame, and derives an **estimated low point** at the divot's middle. A
+**baseline** of 10 strikes sets the club's **window**, "the divot starts between the line and W inches after
+it", and **blocks of 10** move the window in at 7 or more and out at 3 or fewer. A strike with no divot is
+declared and counts as a miss. Strikes are a drill's alone and never feed the shot corpus. Before the reader
+exists, a **collect mode** gathers real photos, and the reader is built and checked against them.
+
+## Exit
+
+All of these hold:
+1. **The reader works on real divots** (P22, P23): every photo of P16's early session is read, sent to a pick,
+   or refused by name, and the user's by-eye check of the contact sheet flags **no wrong reading**.
+2. **On the iPhone (P29)**: one club has a baseline and at least two judged blocks, and a club of another
+   category has a baseline. Every strike is read, picked, declared "No divot", or named not read, and the
+   progress view shows the strip, the window and the history.
+3. **The export round-trips**: the lab's `import-export` keeps every powder strike, the state and the crops
+   under `data/processed/drills/<player>/low_point/foot_powder/`, a second import of the same zip changes
+   nothing, and both photo folders ride the zip and are copied nowhere.
+4. **The tape drill is unchanged** (rule 11): M46's tests pass with no assertion edited, and a tape store
+   written before P4 reads and writes byte for byte as it did.
+5. `cargo test --workspace`, `cargo fmt`, `flutter analyze`, `flutter test` and the doc-truth test are clean,
+   and no phase added a clippy warning (rule 15) (P31).
+
+---
+
+## Rules every phase keeps
+
+1. **Stop after every phase.** One phase, one session, one gate.
+2. **Each phase commits its own work and never pushes.** One commit on `main` at the phase's end, with
+   `git add` of the phase's own paths only, never `-A` or `.`, because M38 and M46 may hold work in the tree.
+   The message names the phase (`M44 P7: …`) and ends with the attribution lines. **No phase runs
+   `git checkout`, `restore`, `clean`, `stash` or `reset`**, and none deletes a file it did not create.
+3. **Python gains nothing, and frozen Python is not touched** (ADR-035 clause 4). New work is Rust, plus
+   Dart and Swift under `app/`.
+4. **Version keys and `spec/`.** `ANALYSIS_VERSION`, `SCREEN_PARSER_VERSION`, `CAREER_VERSION` and
+   `TAPE_READER_VERSION` stay, no committed vector moves, and `devices.json` and `profiles.json` stay. **The
+   one new key is `POWDER_READER_VERSION`** (P2). Every stored powder strike carries it, and a phase that
+   changes what the powder reader produces after P22 bumps it in the same change. If a phase cannot pass
+   without moving one of the others, it reports `BLOCKED`.
+5. **Drills are untracked** (ADR-034 §3, ADR-037 clause 6). Nothing in M44 writes into `sessions/`,
+   `shots/`, the corpus, the baselines or the graded profile, and nothing reads a powder strike into them.
+   `ShotData.low_point` and `attack_angle` are never written from a divot.
+6. **No score beats a wrong one** (ADR-010 §2). A divot the reader cannot place is *not read*, never "on the
+   line". A guessed side is a guessed sign, so the reader refuses rather than guess which way the target is.
+   **An estimate is named as one**: the low point at the divot's middle (D6, C9) is derived, never stored, and
+   every view that shows it says "estimated". A divot's inches are a guesstimate (D4), and every view says so
+   once. A strike the user places by hand is a **declaration** (`source: picked` or `declared_no_divot`).
+7. **The reader is std only.** `impact::powder` lives in `crates/impact`, which takes no dependency, so
+   `crates/ocr/tests/ort_reach.rs` keeps holding. Photos are decoded at the edges: Swift on the phone (M46
+   C16), `golf-lab`'s decoder on the desk.
+8. **M38's boundary rules hold for every app phase**: its rule 7 (`api/` types, no enum with fields, no
+   `pub` helper in `api`), rule 8 (**Dart holds layout and no golf**: Rust hands every display string and
+   every geometry, and `None` shows as not read, never 0), rule 9 (Dart passes text through unparsed), and
+   rule 10 (no network, no runtime plugin, exact versions, never `flutter pub upgrade`).
+9. **`data/` is written only in two places**: P16's originals under gitignored `data/raw/powder/<date>/`,
+   and P29's zip under `data/raw/` and its import under `data/processed/drills/`. Tests run on scratch
+   directories.
+10. **Real photos are gitignored, and the gates on them are ignored by default**, the Full Swing gates'
+    precedent (`docs/CONFORMANCE.md`): each photo is held to its sha256 in the test, the gate runs with
+    `--include-ignored`, and without the photos it fails rather than passing vacuously.
+11. **The tape drill does not change behaviour.** P3 to P5 and P13 move M46's code onto the shared core:
+    every existing M46 test passes **with no assertion edited** (a test may gain an import path, never a new
+    expected value), a tape store's files are byte-identical before and after, `TAPE_READER_VERSION` stays,
+    and the tape facade's `api/` signatures stay, so its Dart bindings do not move.
+12. **What stops a phase.** The decisions are final, so a runner does not re-open them. It reports
+    `BLOCKED` if something in the plan is wrong and a decision or rule 4 or 11 stands in the way.
+13. **House style.** Comments and docs say why, a test's name says what it pins, and a new doc declares its
+    tier on its first lines. Provisional constants say whose they are and what will revise them. Pipe build
+    and test output through `tail` or `grep`.
+14. **The cheap gate is the default**: `cargo test -p <crate>` for what a phase touched. The whole workspace
+    runs only in P13, P28 and P31, and the Simulator only in phases that name it.
+15. **Clippy on this Mac's toolchain** (rustc 1.99.1): `cargo clippy -- -D warnings` already fails in code
+    M44 does not touch (the M46 plan's P29 finding 4). So a phase runs clippy without `-D warnings` on the
+    crates it touched, and holds the count of warnings under `crates/` to what it was before the phase (no new
+    warning in a line it wrote). A phase does not fix the old ones.
+
+## Verify — the commands, and when each runs
+
+The Python is `.venv/bin/python` on the Mac and `.venv/Scripts/python.exe` on Windows. On the Mac every
+command follows `. app/tool/env.sh` in the same Bash call, and `cargo` is `~/.cargo/bin/cargo` if it is not on
+`PATH`.
+
+| Command | When |
+|---|---|
+| `cargo test -p <crate> 2>&1 \| tail -15` | every phase touching that crate |
+| `cargo clippy -p <crate> --all-targets 2>&1 \| grep -c '^warning'` (before and after) | every phase touching Rust (rule 15) |
+| `cargo fmt --check` | every phase touching Rust |
+| `cargo test -p ocr --test ort_reach 2>&1 \| tail -3` | P18, P24, P31 |
+| `cargo test -p storage --test drill_store && cargo test -p analysis --test drill && cargo test -p app --test drill_record --test drill_actions --test drill_progress --test export_roundtrip 2>&1 \| grep -E '^test result\|FAILED'` | P3, P4, P5, P13 (rule 11: M46's tests, unedited) |
+| `cargo test --release -p golf-lab --test powder_real -- --include-ignored 2>&1 \| tail -20` | P22, P23, and every phase after them touching `impact::powder` |
+| `<python> -m pytest tests/test_docs_truth.py 2>&1 \| tail -3` | every phase touching a doc or the workspace's members |
+| `cargo test --workspace --no-fail-fast 2>&1 \| grep -E '^test result\|FAILED\|failed' \| tail -40` | P13, P28, P31 |
+| `(cd app && flutter analyze 2>&1 \| tail -5 && dart format --output=none --set-exit-if-changed lib test integration_test \| tail -3)` | every phase touching Dart |
+| `(cd app && flutter test 2>&1 \| tail -5)` | every phase touching Dart |
+| `app/tool/sim_test.sh integration_test/<file>.dart 2>&1 \| tail -20` | the phases naming it |
+| `app/tool/codegen_check.sh` | the first 🍎 phase after any change to `crates/app/src/api/`, run before its own work |
+| `app/tool/drill_flow.sh 2>&1 \| tail -20` | P28, P31 (the tape drill's Simulator check still holds) |
+
+**The codegen runs only on the Mac.** P10 to P12 change `crates/app/src/api/` and are tested by `cargo test -p
+app`. The bindings are regenerated at P14, which runs `codegen_check.sh` first, and again at the first 🍎 phase
+after P24 if P24 touches `api/`.
+
+---
+
+## Decisions taken in the interview (2026-11-14)
+
+- **D1 — Range grass, with real divots.** Spraying powder on a bay's mat is likely not allowed, so grass is
+  the surface: *"Definitely grass, tbd on mat. But probably not."* A mat is not in M44.
+- **D2 — The reference is a line.** One straight line of foot powder across the target line, and many balls hit
+  off it one after another: *"draw a straight line and then hit many balls off of the singular line"*.
+- **D3 — One photo per swing, and the newest divot found by comparing with the previous photo**, the tape's
+  principle (M46 D4): *"we should probably compare with the previous picture to be able to confirm which divot
+  is new"*.
+- **D4 — Distance is a guesstimate in inches**: *"Not super accurate but let's guesstimate the inches."* The
+  scale is **the next ball**: after each swing the golfer sets the next ball on the line, photographs, then
+  hits it, so a 1.68 in ball is in every photo.
+- **D5 — Photos are taken from address**, the phone's top pointing away from the golfer, and the target's side
+  comes from the golfer's handedness: left for a right-hander, right for a left-hander.
+- **D6 — A strike records the divot's start and end, and an estimated low point.** Start and end are measured
+  from the line, + after it. The low point is **estimated** at the divot's middle and labelled as an estimate.
+  No attack angle is claimed: a divot does not show one.
+- **D7 — A window ladder.** A 10-strike baseline, then blocks of 10: 7 or more inside moves the window in a
+  level, 3 or fewer moves it out, anything else stays (M46 D8's rhythm). The window is *the divot starts
+  between the line and W inches after it*, W narrowing per level.
+- **D8 — The drill framework is generalized**: M46's store, record and ladder rhythm become a shared drill core
+  with one interface, and tape and powder each have their own record. Done before M46's range session, with
+  M46's tests held unchanged and no file on disk moving.
+- **D9 — Clubs off the ground**: irons, wedges, hybrids and fairway woods. The driver and putter are listed and
+  greyed out, as the putter is in the tape drill.
+- **D10 — Real photos come early**: a small set of 10 to 20 swings **in the golf app**, before the reader is
+  built, so the reader is built against real divots.
+- **D11 — The reader is automatic, like the tape's**, with the user's tap as the last resort.
+- **D12 — The reader's truth is by eye**: a contact sheet of every photo with the line, the scale ball and the
+  divot's start and end drawn, which the user flags.
+- **D13 — "No divot" is a declaration, counted as a miss**: thin, topped or a clean pick, it counts in its block
+  and is outside every window, with no position.
+- **D14 — Stages: baseline and ladder.** No recentre or differential stage in M44.
+- **D15 — Collect mode.** Before the reader exists, the powder drill offers "Collect photos": the app's real
+  camera, overlay and export, every original kept, and no strike stored. It stays afterwards, for gathering
+  photos that improve the reader.
+- **D16 — Every photo is kept** (M46 P29's call and the user's theme, *"we can never have too much data"*): each
+  powder photo's original is moved into the data root and rides the export.
+
+## Calls this plan makes
+
+Each was taken as the option with the least to go wrong, and is approved with the plan.
+
+**C1 — The interface: `contracts::low_point`** (ADR-037's *For M44*). One answer to *where did the club meet
+the ground*, one implementation per method:
+- `LowPointMethod`: `FootPowder` alone in M44. A launch monitor's printed `low_point` and `attack_angle` would
+  be a variant later; no real device in `devices.json` prints either today.
+- `Sight { Measured, Estimated, Unseen }`, and `LowPointMethod::sees() -> LowPointSight { divot_start,
+  divot_end, low_point, attack_angle }`: foot powder is `{Measured, Measured, Estimated, Unseen}`. A `match`
+  with no wildcard, so a method added does not compile until it says what it sees.
+- `GroundContact { divot_start_in, divot_end_in, low_point_in, attack_angle_deg, method, method_version }`, each
+  an `Option`, in `ShotData`'s units where it has them (`low_point` inches + ahead of the ball, `attack_angle`
+  degrees + up). `Validate` refuses a value on a quantity its method's sight is `Unseen` for.
+- `POWDER_READER_VERSION: i64 = 1`, with the ledger doc `TAPE_READER_VERSION` has.
+
+`ShotData` does not change, and nothing converts a `GroundContact` into a shot in M44 (rule 5).
+
+**C2 — The shared drill core.** What is the same in every drill, moved out of M46's tape-only code, with the tape
+drill's behaviour and bytes unchanged (rule 11):
+- **In `contracts::drill`**: a `DrillRecord` trait (`strike_id`, `player_id`, `club`, `counts`) that
+  `TapeStrike` implements, and a `DrillStateDoc` trait (`player_id`, `updated_at`, the counters ids are drawn
+  from) that `DrillState` implements. `DrillTopic` gains `LowPoint` (`"low_point"`), and a `PowderMethod`
+  enum (`FootPowder`, `"foot_powder"`) sits beside `TapeMethod`, with `low_point_method()` the way
+  `TapeMethod::impact_method()` is.
+- **In `storage::drill_store`**: `DrillStore<R, S>` generic over the record and the state, its directory from
+  `(DrillTopic, method wire name)`, with every rule the module doc states (append-only, a torn line skipped and
+  counted, a held id refused, the state read strictly and never replaced unread, the lock). The tape's store
+  keeps its name and its every call site, as a type alias or a thin wrapper.
+- **In `analysis::drill`**: the ladder's rhythm, `ladder_step(inside, counted) -> LadderStep` (in at
+  `MOVE_IN_AT`, out at `MOVE_OUT_AT`, of `BLOCK_SIZE`) and the baseline's start-level rule (the narrowest level
+  holding `BASELINE_HOLDS`), over a level count and a predicate rather than radii. The tape's `judge_block` and
+  `start_level` call them and answer as they did.
+- **Not shared in M44**: the pattern, the suggestions and differential judging (the tape's alone, D14), and the
+  views. Two drills' views share layout in Dart and not shapes in Rust.
+
+**C3 — The record: `PowderStrike`** (`contracts::powder`): `strike_id` (`<install>-<N>`, M46's
+`strike_id()`, from the powder state's own counter), `player_id`, `club`, `category`, `line_id` (one per line
+sprayed, `<install>-P<N>`), `n_on_line`, `captured_at`, `stage`, `window_in` (absent in the baseline),
+`divot_start_in` and `divot_end_in` (`Option`, both or neither, inches from the line, + after it),
+`source` (`read` / `picked` / `declared_no_divot`), `not_read`, `reader_version`, and `crop`. **Inside, ball
+first and the low-point estimate are derived, never stored.** A start before the line is negative, which is a
+fat strike and outside every window.
+
+**C4 — The state: `PowderState`** — `player_id`, `strikes_issued`, `lines_issued`, **the current line**
+(`line_id`, its count of strikes), each club's `PowderClubState` (stage `baseline` or `ladder`, level, the block
+in progress, the level history), and `updated_at`. **The line is the drill's, not the club's**: one line is hit
+off by every club the golfer brings to it, where a tape label is stuck to one club.
+
+**C5 — The window table: the user's, provisional, confirmed at approval.** One table for every category the
+drill offers (D9), in inches, widest first: **4.0, 3.0, 2.5, 2.0, 1.5, 1.0**. A level's window is *0 ≤
+divot_start_in ≤ W*. No table for `driver` or `putter`. What revises it is P29's first real ladder, and a table
+per category is a later milestone's.
+
+**C6 — The baseline and a block.** The baseline is 10 counted strikes. Its start level is the **narrowest window
+holding at least `BASELINE_HOLDS` (5) of the 10**, and the widest when none does (there is no differential stage
+to suggest, D14). A block is 10 counted strikes, judged by C2's rhythm. A strike counts when it is `read`,
+`picked` or `declared_no_divot`, and a not-read strike is stored and not counted. A photo with two new divots
+counts both. Changing stage mid-block (the golfer's "fresh baseline") abandons the block: its strikes stay
+stored, and it is never judged.
+
+**C7 — "No divot"** (D13): offered on `no_new_divot`, stored with `source: declared_no_divot` and no position,
+counted, and outside every window.
+
+**C8 — The reader: `impact::powder::read_powder(photo: &Frame, previous: Option<&Frame>, hand: Handedness) ->
+PowderOutcome`**, std only (rule 7), reusing `impact`'s `frame`, `mask` and `component` as `impact::tape` does:
+- **`Read`**: the line (its two ends in the photo), the scale ball (centre and radius), the target's side, the
+  strip crop (C10), `new_line: bool`, and **one or two** new divots, each with its start and end in strip
+  pixels and in inches from the line.
+- **`NeedsPick`**: the line and the ball were found and the strip cut, but the new divot cannot be told apart.
+  It carries the strip, and the user taps (C11).
+- **`NotRead(reason)`**: `no_line`, `no_direction` (the line is not near the photo's vertical, so which side the
+  target is on cannot be said from the hand), `no_scale` (no ball), `no_new_divot`, `divot_clipped` (the divot
+  runs out of frame), or `decode_failed`. Each with its sentence and `retake_helps`, as `TapeNotRead` has. The
+  facade adds `not_picked`, as M46 P18 did.
+
+**C9 — The estimated low point** is `(divot_start_in + divot_end_in) / 2`, derived in `analysis::powder` and
+shown as "about 2.5 in after the line (estimated)". Provisional, the user's choice of the divot's middle (D6),
+and P29 says whether it reads as sense.
+
+**C10 — Geometry, a guesstimate on purpose** (D4). No ground-plane homography: the scale is the ball's diameter
+in photo pixels at the ball, 1.68 in (42.67 mm), taken along the target axis, which is perpendicular to the
+line. The **strip** is a band of the photo rotated so the line is vertical with the target to the right (+),
+resampled to `STRIP_PX_PER_IN` (provisional, P18) and long enough to hold the newest divot, stored as a JPEG
+crop. Perspective error is accepted and named in the views, never corrected by a guess.
+
+**C11 — The pick.** On `NeedsPick` the user taps the divot's **start, then its end**, on the strip. Rust converts
+both through the strip's geometry, and the strike is stored with `source: picked`. A pick needs the line and the
+ball, so a photo missing either is refused and not picked.
+
+**C12 — The line's reference.** `last/line.rgb`: the last photo's strip as raw RGB, one per drill (C4), the
+diff's reference. A photo that does not register with it and shows **one** divot is a **new line** (a new
+`line_id`). More than one is a pick.
+
+**C13 — The store** (C2's generic store):
+```
+drills/<player_id>/low_point/foot_powder/
+  strikes.jsonl          one PowderStrike per line, append-only
+  state.json             the PowderState
+  crops/<strike_id>.jpg  the strip crop
+  last/line.rgb          the line's last strip, the diff's reference (C12)
+```
+
+**C14 — Photos at the boundary**, as M46's C16: Swift decodes (`PhotoDecode.swift`, `.app/tmp/`), Rust reads and
+deletes the raw file, Dart never holds pixels. **The originals are kept** (D16): a drill photo moves to
+`.app/powder_originals/` and a collect photo to `.app/powder_collect/`, each by M46 P29's `Photo.keep`, and both
+are in the export's walked list. The lab counts every `.app/` entry ignored.
+
+**C15 — The facade: `crates/app/src/api/powder.rs`**, its logic in a non-`api` `crates/app/src/powder.rs`
+(rule 8):
+
+| Function | Does |
+|---|---|
+| `powder_clubs(root, player_id) -> Vec<PowderClubView>` | each bag club with its category, whether it is offered (D9), stage and level line |
+| `start_powder(root, player_id, club, now) -> PowderView` | opens or resumes the club's drill. A club with no baseline starts one |
+| `record_powder_photo(PowderIn) -> PowderOutcome` | `root, player_id, club, raw_path, width, height, captured_at, now`. Reads, stores and judges |
+| `pick_divot(root, pending_id, start_x, end_x, now) -> PowderOutcome` | the user's two taps on a `NeedsPick` strip (C11), each from 0 to 1 across it |
+| `declare_no_divot(root, pending_id, now) -> PowderOutcome` | "No divot" (C7) |
+| `fresh_powder_baseline(root, player_id, club, now) -> PowderView` | the golfer's own restart, which abandons a block (C6) |
+| `powder_progress(root, player_id, club) -> PowderProgressView` | P12 |
+| `powder_category_progress(root, player_id, category) -> PowderProgressView` | P12 |
+
+A `NeedsPick` or `no_new_divot` outcome is held as a pending strike under `.app/powder_pending/`, as M46's are.
+Collect mode needs no Rust call beyond the export (C14).
+
+**C16 — Export and the lab**: the export walks `drills/` whole already (M46 P21), and gains the two photo folders.
+`golf-lab import-export`'s drill merge is generalized over C2's store: strikes merge by `strike_id`, the state
+takes the newer `updated_at`, a crop is kept if absent, and `last/` is never imported, for each drill it knows,
+tape and powder. A second import of the same zip changes nothing.
+
+**C17 — The camera overlay**: `CameraOverlay.powder`, Swift's `.powder`: *"Stand where you address the ball,
+phone top away from you. The line, the new divot and your next ball in frame."* Final words are P14's, and
+P29 judges them.
+
+**C18 — The views** (rule 8): Rust hands every string and the **strip diagram** in normalised coordinates: the
+line, the window as a band after it, and each strike as a bar from its start to its end with a dot at its
+estimated low point. The card's lines are Rust's ("Divot starts 1.2 in after the line, ends 4.0 in after
+(guesstimate)", "Inside 2.0 in", "Low point about 2.6 in after the line (estimated)").
+
+**C19 — The desk tool: `golf-lab read-powder <photos…> [--sequence] [--hand R|L] [--review DIR]`**, as M46's C23:
+it decodes through `ocr::decode::load_image` (a HEIC through ffmpeg, or convert first with macOS's `sips -s
+format jpeg`), runs `read_powder`, prints one JSON line per photo, and with `--review` writes each photo with the
+line, the ball, the side and each divot's start and end drawn, plus one **contact sheet** of all of them
+(`contact.png`). It stores nothing.
+
+**C20 — The gate** (D12). On P16's photos, a reading is **wrong** when the user flags it on the contact sheet:
+the wrong divot, the wrong side, the start or end visibly off the divot, or the ball or line misfound. **One
+flagged reading fails the gate.** Coverage (read, picked, refused) is printed, and `READ_AT_LEAST` is set from
+what P23 accepts, so a reader that starts withholding is seen. No inch error is measured (by eye), so no floor
+cuts C5's table in M44.
+
+### Not in M44
+
+A hitting mat (D1). The attack angle, and a launch-monitor method for low point. Recentre or differential stages
+(D14), the pattern and the suggestions. A table per category (C5). Feeding strikes into the corpus or
+`ShotData.low_point` (rule 5). A ground-plane homography, LiDAR or ARKit (C10). Re-reading stored strikes when
+`POWDER_READER_VERSION` moves. A heat map for powder. Android.
+
+---
+
+## Phases
+
+### P0 — 🪟 This plan, the ROADMAP pointer, and the plan's commit
+
+**Goal**: the plan on disk, approved, and pointed at.
+**Read**: nothing more than this file.
+**Files**: `docs/plans/m44-low-point-drill.md` (this file), `ROADMAP.md` (the M44 row and section's status: 🔄
+Planned, 0/32, with the plan linked).
+**Done when**: the plan is committed with the ROADMAP pointer, approved by the user.
+**Verify**: the doc-truth test.
+
+### P1 — 🪟 ADR-038: low point by method, foot powder, and the shared drill core
+
+**Goal**: the decisions as an ADR, so later phases cite clauses rather than this plan.
+**Read**: ADR-037 (its Decision clauses 1 to 6 and *For M44*), this plan's D1 to D16 and C1 to C20.
+**Files**: `docs/decisions/038-low-point-by-method-and-the-drill-core.md` (new); one line in ADR-037's *For M44*
+pointing at it; `docs/README.md`'s ADR list if it has one.
+**Done when**: the ADR states the interface (C1), the shared core and rule 11 (C2), the drill (D2 to D7, D13,
+D14), the reader's outcomes (C8), the guesstimate and the estimate as named (rule 6, C9, C10), collect mode
+(D15) and the by-eye gate (C20), with numbered clauses, Options Considered (mat vs grass, ball vs line, card vs
+ball scale, taps vs automatic, copy vs generalize), and Deferred.
+**Verify**: the doc-truth test.
+
+### P2 — 🪟 `contracts::low_point`: the method interface and `POWDER_READER_VERSION`
+
+**Goal**: C1, as code.
+**Read**: `crates/contracts/src/face_impact.rs` whole (the pattern: `axes()`, `Validate`, the remote serde and the
+version ledger), `crates/contracts/src/lib.rs`'s module list.
+**Files**: `crates/contracts/src/low_point.rs` (new), `crates/contracts/src/lib.rs`,
+`crates/contracts/tests/low_point.rs` (new).
+**Done when**: `LowPointMethod`, `Sight`, `LowPointSight`, `GroundContact` with its `Validate` and
+`POWDER_READER_VERSION = 1` exist; tests pin foot powder's sight, refuse an attack angle on it, accept an
+estimated low point, read an absent key and a `null` as `None`, and round-trip.
+**Verify**: `cargo test -p contracts`, clippy count, `fmt`.
+
+### P3 — 🪟 The shared drill core in `contracts::drill`: the record and state traits, and the low-point vocabulary
+
+**Goal**: C2's contracts half.
+**Read**: `crates/contracts/src/drill.rs` (its module doc, the vocabulary at lines ~165–300, `TapeStrike` and
+its `counts`, `DrillState`), `crates/contracts/tests/drill.rs`.
+**Files**: `crates/contracts/src/drill.rs`, `crates/contracts/tests/drill.rs` (new tests only).
+**Done when**: `DrillRecord` and `DrillStateDoc` exist and the tape's types implement them; `DrillTopic::LowPoint`
+and `PowderMethod::FootPowder` with their wire names and `low_point_method()`; no existing test edited (rule 11).
+**Verify**: `cargo test -p contracts`, rule 11's command, clippy count, `fmt`.
+
+### P4 — 🪟 `storage::drill_store` generic over a drill's record and state, the tape's bytes unchanged
+
+**Goal**: C2's store half.
+**Read**: `crates/storage/src/drill_store.rs` whole, `crates/storage/tests/drill_store.rs`, P3's findings.
+**Files**: `crates/storage/src/drill_store.rs`, `crates/storage/tests/drill_store.rs` (new tests only); the
+tape store's callers in `crates/app/src/drill.rs`, `crates/app/src/export.rs` and
+`crates/lab/src/import_export.rs` only if a path must change (rule 11 says the names stay).
+**Done when**: `DrillStore<R, S>` holds every rule of the module doc; the tape's store is that type for
+`TapeStrike` and `DrillState` with every call site unchanged; a new test writes a tape store, and reads and
+re-writes it through the generic store with **byte-identical** files; a toy record proves a second drill's
+directory sits beside the tape's.
+**Verify**: `cargo test -p storage`, rule 11's command, clippy count, `fmt`.
+
+### P5 — 🪟 `analysis::drill`'s ladder rhythm shared, the tape's answers unchanged
+
+**Goal**: C2's analysis half.
+**Read**: `crates/analysis/src/drill.rs` (`start_level`, `LadderStep`, `BlockResult`, `judge_block`),
+`crates/analysis/tests/drill.rs`.
+**Files**: `crates/analysis/src/drill.rs`, `crates/analysis/tests/drill.rs` (new tests only).
+**Done when**: `ladder_step` and a generic start-level rule exist over a level count and a predicate; the tape's
+`judge_block` and `start_level` call them; every existing test passes unedited.
+**Verify**: `cargo test -p analysis --test drill`, rule 11's command, clippy count, `fmt`.
+
+### P6 — 🪟 `contracts::powder`: the strike, the line, the club and drill state, and the window table
+
+**Goal**: C3 to C7 as shapes.
+**Read**: `crates/contracts/src/drill.rs` (`TapeStrike`, `TapeNotRead`, `ClubDrillState`, `DrillState`, `LevelEntry`
+as the pattern), P2 and P3's findings.
+**Files**: `crates/contracts/src/powder.rs` (new), `crates/contracts/src/lib.rs`, `crates/contracts/tests/powder.rs`
+(new).
+**Done when**: `PowderStrike` (both offsets or neither, exactly one of `source` and `not_read`, a crop on every
+read or picked strike), `PowderSource`, `PowderNotRead` with sentences and `retake_helps`, `PowderClubState`,
+`PowderState` with its current line, `line_id()`, and `window_in(level)` over C5's table with the clubs it
+offers (D9); both traits of P3 implemented; tests pin each refusal and the table.
+**Verify**: `cargo test -p contracts`, clippy count, `fmt`.
+
+### P7 — 🪟 The powder drill's store on the shared core, and its line reference
+
+**Goal**: C13 on disk.
+**Read**: P4's findings, `crates/storage/src/drill_store.rs`'s generic store.
+**Files**: `crates/storage/src/drill_store.rs` (the powder alias or wrapper, `last/line.rgb`'s reader and writer),
+`crates/storage/tests/drill_store.rs` (new tests).
+**Done when**: a powder store opens at `drills/<player>/low_point/foot_powder/`, appends, reads, refuses a held id,
+keeps state and crops, and holds one `last/line.rgb`; the tape's store is untouched.
+**Verify**: `cargo test -p storage`, rule 11's command, clippy count, `fmt`.
+
+### P8 — 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point
+
+**Goal**: C5, C6, C7 and C9 as judgments.
+**Read**: P5 and P6's findings, `crates/analysis/src/drill.rs`'s shared rhythm.
+**Files**: `crates/analysis/src/powder.rs` (new), `crates/analysis/src/lib.rs`, `crates/analysis/tests/powder.rs`
+(new).
+**Done when**: `inside(strike, window)`, `ball_first(strike)`, `low_point_estimate(strike)`, the baseline's start
+level and a block's judgment exist through C2's rhythm; "No divot" is outside every window; a fat strike
+(negative start) is outside; tests pin a worked baseline and a worked block each way.
+**Verify**: `cargo test -p analysis`, clippy count, `fmt`.
+
+### P9 — 🪟 `feedback::powder_rules`: the sentences
+
+**Goal**: every string the powder views show (C18), Rust's (rule 8).
+**Read**: `crates/feedback/src/drill_rules.rs` (the pattern and its number formatting), P8's findings.
+**Files**: `crates/feedback/src/powder_rules.rs` (new), `crates/feedback/src/lib.rs`,
+`crates/feedback/tests/powder_rules.rs` (new).
+**Done when**: the divot line, the window verdict, the estimate line (always "estimated"), the guesstimate note,
+"No divot", the level line, baseline and block progress, the baseline tip and the block result exist, each
+pinned by a test; inches to one decimal; no number in a refusal's sentence.
+**Verify**: `cargo test -p feedback`, clippy count, `fmt`.
+
+### P10 — 🪟 Facade: `record_powder_photo` over an injected reader
+
+**Goal**: a photo in, a stored and judged strike out, with the reader injected (the real one lands at P24).
+**Read**: `crates/app/src/drill.rs`'s record path (`Reader`, `read_photo`, `record_tape_photo_with`,
+`TakenPhoto`, `decode_raw`, pending strikes) and `crates/app/src/api/drill.rs`'s `TapeIn`/`TapeOutcome`,
+`crates/app/tests/drill_record.rs`, P6 to P9's findings.
+**Files**: `crates/app/src/api/powder.rs` (new: `PowderIn`, `PowderOutcome`, the card), `crates/app/src/powder.rs`
+(new), `crates/app/src/api/mod.rs`, `crates/app/src/lib.rs`, `crates/app/tests/powder_record.rs` (new).
+**Done when**: `record_powder_photo_with(photo, reader)` decodes, reads, stores a read strike with its crop,
+holds a pending strike on `NeedsPick` or `no_new_divot`, stores a refusal as not read, advances `last/line.rgb`,
+issues a new line on `new_line`, judges a full baseline or block, and deletes the raw file on every answer;
+tests over injected readings cover each.
+**Verify**: `cargo test -p app`, clippy count, `fmt`.
+
+### P11 — 🪟 Facade: the two-tap pick and "No divot"
+
+**Goal**: C7 and C11.
+**Read**: P10's findings, `crates/app/src/drill.rs`'s `pick` and `declare`.
+**Files**: `crates/app/src/api/powder.rs`, `crates/app/src/powder.rs`, `crates/app/tests/powder_record.rs`.
+**Done when**: `pick_divot` turns two taps into inches through the pending strip's geometry and stores `picked`;
+`declare_no_divot` stores the declaration; a pending strike the next photo or a restart discards is stored as
+`not_picked`; tests cover each, and a pick on a strike that is not pending is refused.
+**Verify**: `cargo test -p app`, clippy count, `fmt`.
+
+### P12 — 🪟 Facade: the clubs, starting a drill, and the progress view
+
+**Goal**: C15's other functions and C18's views.
+**Read**: `crates/app/src/api/drill.rs`'s views (`DrillClubView`, `DrillView`, `ProgressView`), P10 and P11's
+findings.
+**Files**: `crates/app/src/api/powder.rs`, `crates/app/src/powder.rs`, `crates/app/tests/powder_progress.rs` (new).
+**Done when**: `powder_clubs` lists the bag with the driver and putter not offered; `start_powder` and
+`fresh_powder_baseline`; `powder_progress` and `powder_category_progress` hand the strip diagram in normalised
+coordinates, the level line and the history, with Rust's strings only; tests pin each.
+**Verify**: `cargo test -p app`, clippy count, `fmt`.
+
+### P13 — 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it
+
+**Goal**: C16.
+**Read**: `crates/app/src/export.rs`'s `listed`, `crates/lab/src/import_export.rs`'s drill merge (`Plan::drills`,
+`Plan::drill`), `crates/app/tests/export_roundtrip.rs`'s drill tests, P4 and P7's findings.
+**Files**: `crates/app/src/export.rs`, `crates/app/src/powder.rs` (the two folder names), `crates/lab/src/import_export.rs`,
+`crates/app/tests/export_roundtrip.rs` and `crates/lab/tests/import_export.rs` (new tests only).
+**Done when**: the zip holds the powder drill and both photo folders; the lab merges the powder drill by the
+tape's rules through the shared store, never imports `last/`, ignores both folders, and a second import changes
+nothing; every tape test passes unedited (rule 11).
+**Verify**: `cargo test -p app -p golf-lab`, rule 11's command, `cargo test --workspace`, clippy count, `fmt`.
+
+### P14 — 🍎 Codegen, and Swift's powder camera overlay
+
+**Goal**: the bindings for P10 to P12, and C17.
+**Read**: `app/ios/Runner/PhotoSource.swift`'s `Overlay` and its tape case, `app/lib/src/phone/phone.dart`'s
+`CameraOverlay`, the M46 plan's P22 findings.
+**Files**: `app/lib/src/rust/…` (generated), `app/ios/Runner/PhotoSource.swift`, `app/lib/src/phone/phone.dart`,
+`app/test/phone_test.dart`, `app/integration_test/phone_test.dart` if the overlay is reachable there.
+**Done when**: `codegen_check.sh` settles, the powder overlay shows its words on the Simulator, and the tape's and
+screen's overlays are unchanged.
+**Verify**: `codegen_check.sh`, analyze, format, `flutter test`, `sim_test.sh integration_test/phone_test.dart`,
+`cargo build -p app --target aarch64-apple-ios`.
+
+### P15 — 🍎 The Drills page: Low point, Foot powder, and collect mode
+
+**Goal**: what P16 needs: the topic, the method, and collect mode (D15). The club loop is P25's.
+**Read**: `app/lib/src/screens/drills_screen.dart` (`DrillStep`, `_Choices`), `app/lib/src/state/drill_flow.dart`
+(the shutter, `Photo.keep`, `tapeOriginalsPath`), `app/test/drills_test.dart`.
+**Files**: `app/lib/src/screens/drills_screen.dart`, `app/lib/src/state/drill_flow.dart` or a new
+`powder_flow.dart`, `app/lib/src/screens/powder_collect_screen.dart` (new), `app/test/powder_test.dart` (new).
+**Done when**: Drills lists Impact and **Low point**; Low point lists **Foot powder**; Foot powder offers **Collect
+photos** and the clubs (the clubs open nothing until P25, and say so); collect mode takes a photo with the powder
+overlay, keeps it in `.app/powder_collect/` with its own count on screen, and never calls the reader; the tape
+drill's tests pass unedited.
+**Verify**: analyze, format, `flutter test`.
+
+### P16 — 🧍 The early session: a line and 10 to 20 swings in collect mode, exported to the Mac
+
+**Precondition (yours)**: the iPhone at the Mac for a `--release` install (`flutter run --release -d <UDID>
+--no-resident` from `app/`, the M46 plan's P29 findings items 5 and 6, a fresh signing profile if the old one has
+expired), then grass, foot powder, balls and one iron.
+**The run sheet** (the session prints it in its reply):
+1. Spray one straight line of powder across your target line, about a metre long.
+2. Ball on the line at one end. Hit it. Set the next ball on the line a few inches along, stand where you
+   address it, phone top away from you, and take the photo in **Collect photos**. Hit that ball. Repeat.
+3. **10 to 20 swings.** Twice, hit two balls before taking a photo (never right after spraying a line). Once,
+   take a photo after a swing that took no divot, if one happens.
+4. Spray a second line partway, and keep going on it.
+5. Export, and AirDrop the zip to the Mac.
+**What the session does**: copies the zip to `data/raw/powder/<date>/`, extracts `.app/powder_collect/` beside
+it, records each photo's sha256 in `data/raw/powder/<date>/photos.json`, and notes which photos are the two
+skipped ones and the second line's first, from the user's word.
+**Done when**: the photos are on the desk with their digests and notes.
+**Verify**: the photo count and digests in the findings.
+
+### P17 — 🪟 `golf-lab read-powder`: the desk tool and its contact sheet
+
+**Goal**: C19, with a stub reader, so P18 to P22 each have a tool to look through.
+**Read**: `crates/lab/src/read_tape.rs` (the pattern: `Request`, `decode_photo`, `json_line`,
+`read_tape_photos_with`, `write_review`), `crates/lab/src/bin/golf_lab.rs`'s `read-tape` parse, P16's findings.
+**Files**: `crates/lab/src/read_powder.rs` (new), `crates/lab/src/lib.rs`, `crates/lab/src/bin/golf_lab.rs`,
+`crates/lab/tests/read_powder.rs` (new).
+**Done when**: the verb decodes P16's photos, prints a JSON line each through an injected reader, and with
+`--review` writes each photo's review image and `contact.png`; tests run it over synthetic frames.
+**Verify**: `cargo test -p golf-lab --test read_powder`, clippy count, `fmt`.
+
+### P18 — 🪟 `impact::powder`: the line
+
+**Goal**: the powder line found in a photo: a long, bright, low-saturation band on grass, its two ends and its
+angle.
+**Read**: `crates/impact/src/{frame,mask,component}.rs`, `crates/impact/src/tape/label.rs`'s approach (fitted
+outline, tunables with brackets), P16 and P17's findings.
+**Files**: `crates/impact/src/powder/mod.rs` and `line.rs` (new), `crates/impact/src/lib.rs`,
+`crates/impact/tests/powder_line.rs` (new), synthetic scenes under `crates/impact/tests/powder_scene/`.
+**Done when**: the line is found on every P16 photo by eye through `read-powder --review` (the stub reader now
+calls the line finder), and on synthetic scenes to a stated bound; `no_line` on a photo with none; each tunable
+documented with its bracket.
+**Verify**: `cargo test -p impact`, `ort_reach`, clippy count, `fmt`, `read-powder --review` over P16's photos.
+
+### P19 — 🪟 `impact::powder`: the scale ball and the target's side
+
+**Goal**: the next ball found near the line (centre and radius, so pixels per inch), and the target's side from
+the hand and the line's angle (C8's `no_direction`).
+**Read**: P18's findings, `crates/impact/src/ball.rs` (M42's ball finder, to reuse what fits).
+**Files**: `crates/impact/src/powder/ball.rs` and `side.rs` (new), `crates/impact/tests/powder_ball.rs` (new).
+**Done when**: the ball and the side are right on every P16 photo by eye, and on synthetic scenes; `no_scale` and
+`no_direction` refuse where they should.
+**Verify**: as P18.
+
+### P20 — 🪟 `impact::powder`: the divot on a fresh line
+
+**Goal**: on a line's first photo, the one divot found: turned turf and broken powder after or across the line,
+its start and end along the target axis in strip inches, and the strip crop (C10).
+**Read**: P18 and P19's findings, `crates/impact/src/tape/mark.rs`'s approach.
+**Files**: `crates/impact/src/powder/divot.rs` and `strip.rs` (new), `crates/impact/tests/powder_divot.rs` (new).
+**Done when**: each P16 photo that is a line's first reads its divot right by eye; `divot_clipped` and
+`no_new_divot` refuse where they should; synthetic scenes to a stated bound.
+**Verify**: as P18.
+
+### P21 — 🪟 `impact::powder`: the newest divot, against the line's last photo
+
+**Goal**: D3 and C12: the newest divot by registering the photo's strip to the previous one (the line and the
+older divots as the anchor), one or two new divots, a pick when it cannot tell, and a new line when it does not
+register.
+**Read**: P20's findings, `crates/impact/src/tape/diff.rs` (`diff_marks`, `Change`, `DiffMiss`, its tunables).
+**Files**: `crates/impact/src/powder/diff.rs` (new), `crates/impact/tests/powder_diff.rs` (new).
+**Done when**: P16's sequence reads each newest divot right by eye, both skipped photos read as two new divots,
+and the second line's first photo reads as a new line; synthetic scenes cover a pick.
+**Verify**: as P18, with `read-powder --sequence`.
+
+### P22 — 🪟 The reader end to end on P16's photos and synthetic cases, and its gate
+
+**Goal**: `read_powder` whole (C8), and the real-photo gate written (C20, rule 10).
+**Read**: P18 to P21's findings, `crates/impact/tests/tape_synthetic.rs` and `crates/lab/tests/read_tape.rs` as the
+pattern.
+**Files**: `crates/impact/src/powder/mod.rs`, `crates/impact/tests/powder_synthetic.rs` (new),
+`crates/lab/tests/powder_real.rs` (new, ignored by default, each photo held to its sha256).
+**Done when**: the synthetic gate passes; the real gate runs `--include-ignored` over P16's photos in order and
+writes the contact sheet; `READ_AT_LEAST` is left for P23; `POWDER_READER_VERSION` is 1, and from here a change
+to what the reader produces bumps it (rule 4).
+**Verify**: `cargo test -p impact`, the real gate's command, clippy count, `fmt`.
+
+### P23 — 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set
+
+**Precondition (yours)**: ten minutes at the Mac with the contact sheet.
+**What the session does**: opens `contact.png` (and each review image on request) for the user; records each
+flag; if any reading is flagged wrong, says which stage misread and stops for the user's call (a fix is a later
+phase's, inserted before P24); otherwise sets `READ_AT_LEAST` to the gate's coverage and commits it.
+**Done when**: no flagged reading, and the floor is set, or the finding names what failed and the user decides.
+**Verify**: the real gate's command passes with the floor.
+
+### P24 — 🪟 The reader wired into the facade: the strip crop and the line's reference
+
+**Goal**: the app reads with `impact::powder`, not an injected stub.
+**Read**: P10 to P12's and P22's findings, `crates/app/src/drill.rs`'s `read_photo` (the tape's wiring).
+**Files**: `crates/app/src/powder.rs`, `crates/app/tests/powder_record.rs` (a test through the real reader on a
+synthetic photo).
+**Done when**: `record_powder_photo` reads through `read_powder`, stores the strip crop as JPEG and the line's raw
+strip as `last/line.rgb`, and a synthetic sequence stores the strikes the scene calls for.
+**Verify**: `cargo test -p app`, `ort_reach`, clippy count, `fmt`.
+
+### P25 — 🍎 The powder strike loop: shutter, reading card, pick and "No divot"
+
+**Goal**: one club's loop on the Drills page.
+**Read**: P14, P15 and P24's findings, `app/lib/src/state/drill_flow.dart` and `app/lib/src/widgets/tape_card.dart`
+(the pattern), `codegen_check.sh` first if P24 touched `api/`.
+**Files**: `app/lib/src/state/powder_flow.dart`, `app/lib/src/screens/drills_screen.dart`,
+`app/lib/src/widgets/powder_card.dart` (new), `app/lib/src/widgets/strip_painter.dart` (new),
+`app/test/powder_test.dart`.
+**Done when**: a club opens its loop; the shutter takes a photo with the powder overlay, decodes it, records it and
+keeps the original in `.app/powder_originals/`; the card shows Rust's lines; a pick takes two taps on the strip;
+"No divot" is offered on `no_new_divot`; tests through fakes and one through real Rust on a synthetic photo.
+**Verify**: analyze, format, `flutter test`.
+
+### P26 — 🍎 The baseline's end, the block sheet and the level header
+
+**Goal**: the ladder on screen.
+**Read**: P25's findings, the tape's block sheet in `drills_screen.dart` (M46 P24).
+**Files**: `app/lib/src/screens/drills_screen.dart`, `app/lib/src/state/powder_flow.dart`, `app/test/powder_test.dart`.
+**Done when**: the header shows Rust's level line and block progress, a sheet shows each judged baseline and block,
+and "Fresh baseline" asks before it abandons a block.
+**Verify**: analyze, format, `flutter test`.
+
+### P27 — 🍎 The powder progress view: the strip, the window and the history
+
+**Goal**: C18's diagram on screen, per club and per category.
+**Read**: P12's and P26's findings, `app/lib/src/screens/drill_progress_screen.dart` (M46 P25).
+**Files**: `app/lib/src/screens/powder_progress_screen.dart` (new), `app/lib/src/widgets/strip_painter.dart`,
+`app/test/powder_progress_test.dart` (new).
+**Done when**: the view draws the line, the window band and each strike's bar and estimate dot from Rust's
+normalised geometry, lists the history, and switches to the category roll-up.
+**Verify**: analyze, format, `flutter test`.
+
+### P28 — 🍎 The whole powder drill on the Simulator: desk-complete
+
+**Goal**: the powder drill end to end on the Simulator, over synthetic photos (and P16's, if they decode there),
+through the lab's import twice, as M46's P28.
+**Read**: P25 to P27's findings, `app/tool/drill_flow.sh` and `app/integration_test/drill_flow_test.dart`.
+**Files**: `app/tool/powder_flow.sh` (new), `app/integration_test/powder_flow_test.dart` (new).
+**Done when**: a baseline, a judged block, a pick, a "No divot", the progress view and Export, reached through the
+ball; both imports clean; `drill_flow.sh` (the tape's) still holds; the workspace passes.
+**Verify**: `powder_flow.sh`, `drill_flow.sh`, `cargo test --workspace`, `flutter test`, doc-truth.
+
+### P29 — 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab
+
+**Precondition (yours)**: the iPhone at the Mac for a `--release` install (a fresh profile if needed), then
+grass, powder, balls and two clubs of different categories (an iron and a wedge, or an iron and a hybrid).
+**What you do**: on club A a baseline and at least two blocks; on club B a baseline; open both progress views;
+export and AirDrop.
+**What the session does**: imports the zip with `golf-lab import-export` into `data/processed/drills/`, checks
+exit item 2 (every strike accounted for, levels, history), imports it again for exit item 3, extracts the
+originals to `data/raw/powder/<date>/`, and builds a contact sheet of every strike's crop with its reading for
+the user to flag. It notes the "For P29" questions earlier phases left for the phone.
+**Done when**: exit items 2 and 3 hold, no strike is flagged wrong, or the finding names what failed and the user
+decides.
+
+### P30 — 🪟 Docs
+
+**Goal**: the docs say what M44 built.
+**Read**: every "For P30" finding.
+**Files**: `docs/ARCHITECTURE.md` (§1 the new verb, §2 the new modules, §4 the store, §5 the gates),
+`CLAUDE.md`'s crate sentences for `impact`, `contracts`, `storage`, `analysis`, `feedback`, `app` and `lab`,
+`docs/CONFORMANCE.md`'s gates if the real gate belongs there, ADR-038's addenda from the findings.
+**Done when**: the doc-truth test passes and every "For P30" finding is answered.
+**Verify**: the doc-truth test.
+
+### P31 — 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit
+
+**Goal**: M44 closed.
+**Read**: the checklist, every "For P31" finding.
+**Files**: `WORKLOG.md`, `ROADMAP.md`, this plan's checklist, memory if anything durable was learned.
+**Done when**: exit items 1 to 5 hold, the WORKLOG has its entry, the ROADMAP row is ✅, and the close commit is
+made.
+**Verify**: `cargo test --workspace`, clippy count, `fmt`, `flutter analyze`, `flutter test`, `drill_flow.sh`,
+`powder_flow.sh`, doc-truth.
+
+---
+
+## Phase findings
+
+### P0 (2026-11-14)
+
+1. **The plan was approved as written**, the window table included (C5: 4, 3, 2.5, 2, 1.5 and 1 in after the
+   line, for every club offered). Four interview rounds; the answers are D1 to D16.
+2. **The ROADMAP's M44 row and section now point here**, at 🔄 Planned, 1/32. The section's older text is the
+   TODO as raised, and it says the plan's decisions replace it, since the interview moved the drill from a mat
+   to grass and from the ball's spot to a line.
+3. **What the research found that the plan rests on**, for the phases that cite it:
+   - **For P3 to P5**: M46's framework is tape-only in code. `storage::drill_store::DrillStore` is fixed to
+     `impact/strike_tape` and `TapeStrike`, `DrillState` holds the tape's label counter, and
+     `analysis::drill::judge_block` takes radii. Hence C2.
+   - **For P13**: `golf-lab import-export`'s `Plan::drills` (`crates/lab/src/import_export.rs`) already takes any
+     drill tree it does not know by the plain file rule, so a powder tree imports before P13. It does not merge
+     `strikes.jsonl`, which is what P13 adds.
+   - **For P1**: no real device in `crates/contracts/devices.json` prints `low_point` or `attack_angle` (only the
+     `synthetic` device does), so a launch-monitor method is not in M44.
+   - **For P16 and P29**: the free signing profile lasts 7 days, and the M46 plan's P29 findings items 5 and 6
+     hold the install command and the check of its expiry. Flutter names the iPhone by its hardware UDID.
+4. **Verify**: the doc-truth test passes (91).
