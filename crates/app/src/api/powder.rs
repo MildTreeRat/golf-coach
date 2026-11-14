@@ -1,6 +1,8 @@
 //! The low-point drill by foot powder: one photo of the line in, the strikes it stored and the
 //! card's words and geometry out [M44 P10]. Then the golfer's two declarations on a strike that
-//! waits: two taps where its divot starts and ends, and "No divot" [M44 P11].
+//! waits: two taps where its divot starts and ends, and "No divot" [M44 P11]. Then the drill's
+//! actions, the clubs it runs on, a club's drill opened and the golfer's fresh baseline, and the
+//! progress views, a club's and its category's, with the strip diagram they draw [M44 P12].
 //!
 //! The shapes Dart sees and one-line calls (the M38 plan's rule 7). `crate::powder` holds what they
 //! do, in what order and why, and every word on the card is `feedback::powder_rules`' or
@@ -14,8 +16,19 @@
 //! divot, the line and the window are each a place or a span across it. Nothing is placed up or
 //! down the strip, because a strike stores only where its divot starts and ends from the line,
 //! and a pick is two taps across it (C11), each taken in the same frame. Dart scales a share by the
-//! width it draws the strip at, and a tap by the same width back, and works out nothing. A span may run past either edge, a window wider than the strip for one,
-//! so the painter clips to it.
+//! width it draws the strip at, and a tap by the same width back, and works out nothing. A span may
+//! run past either edge, a window wider than the strip for one, so the painter clips to it.
+//!
+//! # Drawing the progress diagram (C18) [M44 P12]
+//!
+//! A progress view has no photo, so its **strip diagram** is drawn in shapes of the same kinds, a
+//! [`StripView`] and a [`StripSpan`] per divot, across a frame of inches rather than of pixels: 0 at
+//! the diagram's left edge and 1 at its right, the line upright and the target to the right, as on a
+//! strip. The diagram runs from at least `crate::powder::DIAGRAM_BEFORE_IN` before the line to
+//! `DIAGRAM_AFTER_IN` after it, widened to hold every divot it draws and the window, so **nothing
+//! in a progress view runs past its edge**. Up and down mean nothing in it either: Dart lays the bars
+//! out, one a row or over one another, and places each across by Rust's shares alone. One painter can
+//! draw the card's strip and the view's diagram.
 
 /// One photo of the powder line and the next ball, decoded by Swift (C14).
 #[derive(Debug, Clone, PartialEq)]
@@ -191,4 +204,200 @@ pub fn declare_no_divot(
     now: String,
 ) -> Result<PowderOutcome, String> {
     crate::powder::declare(&root, &pending_id, &now)
+}
+
+// --- The drill's actions [M44 P12] ------------------------------------------------------------------
+
+/// Where a club is in the powder drill, as `contracts::powder::PowderStage` spells it. Declared here
+/// rather than taken from `contracts`, as `api::drill::DrillStage` is, because the codegen binds only
+/// what `app::api` holds. Two stages, since the powder drill has no recentring or differential
+/// stage (D14).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum PowderStage {
+    /// Ten counted strikes hit with no window, which set the club's level.
+    Baseline,
+    /// Blocks of ten against the club's window, moving in, out or staying.
+    Ladder,
+}
+
+/// One club of the golfer's bag, as the powder drill's club picker lists it.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PowderClubView {
+    /// `ClubId`'s spelling, which [`start_powder`] takes.
+    pub club: String,
+    /// The club's category as `ClubCategory` spells it (`mid_iron`), which
+    /// [`powder_category_progress`] takes.
+    pub category: String,
+    /// The category in words ("Mid irons"), the title [`powder_category_progress`] gives it.
+    pub category_name: String,
+    /// Whether [`start_powder`] opens this club: false for the driver and the putter, which the
+    /// drill does not offer (D9) and lists greyed out, so that the picker can say why.
+    pub can_start: bool,
+    /// Where the club is in the drill, or `None` before its first strike is stored and for a club
+    /// the drill does not offer.
+    pub stage: Option<PowderStage>,
+    /// [`PowderClubView::stage`] in words ("Ladder"), with it.
+    pub stage_name: Option<String>,
+    /// The line under the club's name: its level ("Level 4 of 6: 2.0 in"), "No level yet: the
+    /// baseline sets it", or why the drill does not offer it.
+    pub line: String,
+}
+
+/// One club's drill as its page shows it, between photos.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PowderView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    pub stage: PowderStage,
+    /// The stage in words ("Baseline").
+    pub stage_name: String,
+    /// The club's level ("Level 4 of 6: 2.0 in"), or "No level yet: the baseline sets it". A fresh
+    /// baseline keeps the level until its tenth strike sets the next.
+    pub level_line: String,
+    /// The window the club's next strike is judged against, in words ("Window: the divot starts
+    /// between the line and 2.0 in after it"). `None` in the baseline, which is hit with no window,
+    /// a fresh baseline included.
+    pub window_line: Option<String>,
+    /// The baseline or block so far ("Block: 6 of 10, 4 inside"), as the card's after a photo.
+    pub block_line: String,
+}
+
+/// Every club in the golfer's bag, in bag order, with where each is in the powder drill. The
+/// driver and the putter are listed and cannot start (D9). Empty when the golfer has no bag.
+///
+/// `Err` only when the drill's record on this phone cannot be read, which is never shown as no
+/// drill.
+pub fn powder_clubs(root: String, player_id: String) -> Result<Vec<PowderClubView>, String> {
+    crate::powder::clubs(&root, &player_id)
+}
+
+/// Open the club's drill, or resume it where it stands. A club with no drill yet is shown at the
+/// start of its baseline, and **nothing is written**: the club's first stored strike starts it
+/// (`record_powder_photo`), so opening a club and leaving it leaves no trace.
+///
+/// Refused for a club the drill does not offer, a golfer not on this phone, or a record that cannot
+/// be read.
+pub fn start_powder(
+    root: String,
+    player_id: String,
+    club: String,
+    now: String,
+) -> Result<PowderView, String> {
+    crate::powder::start(&root, &player_id, &club, &now)
+}
+
+/// The golfer's own restart (C6): the club starts a fresh baseline at the level it has, which the
+/// baseline's tenth strike replaces. The block or baseline in progress is abandoned, its strikes
+/// stored and never judged, and a strike waiting for the golfer is stored as it stands, so a pick
+/// or "No divot" on it afterwards is refused. From the baseline it restarts the baseline. With
+/// nothing in progress and the club in its baseline, nothing but a waiting strike is written.
+///
+/// Refused for a club the drill does not offer, a golfer not on this phone, or a record that cannot
+/// be read.
+pub fn fresh_powder_baseline(
+    root: String,
+    player_id: String,
+    club: String,
+    now: String,
+) -> Result<PowderView, String> {
+    crate::powder::fresh_baseline(&root, &player_id, &club, &now)
+}
+
+// --- The progress views [M44 P12] -------------------------------------------------------------------
+
+/// One divot on the progress diagram (the module doc's frame): a bar from where it started to where
+/// it ended, and a dot at its estimated low point.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PowderBar {
+    pub strike_id: String,
+    /// The stage it was hit in: a baseline strike was hit with no window, so it can be drawn apart.
+    pub stage: PowderStage,
+    /// The divot, from its start to its end, across the diagram.
+    pub bar: StripSpan,
+    /// The estimated low point across the diagram, the divot's middle (C9): the dot on the bar.
+    pub low_point_at: f64,
+}
+
+/// One judged baseline or block in a club's level history, in words.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PowderHistoryRow {
+    /// The day it was judged, `2026-11-14`, at the phone's offset when it was.
+    pub date: String,
+    /// The block's stage ("Ladder"), or `None` when the record holds none of its strikes any more: a
+    /// line left out ([`PowderProgressView::record_note`]).
+    pub stage: Option<String>,
+    /// The window before ("2.0 in"), or "no level" before the club's first baseline set one.
+    pub from: String,
+    /// The window after.
+    pub to: String,
+}
+
+/// One club in a category's view.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PowderClubRow {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// Its stage in words ("Ladder").
+    pub stage_name: String,
+    /// Its level line ("Level 4 of 6: 2.0 in"), or "No level yet: the baseline sets it".
+    pub level_line: String,
+}
+
+/// A club's powder progress, or a category's pooled over its clubs (C18).
+///
+/// The strip diagram is drawn in the module doc's frame: the line, the club's window as a band
+/// after it, and each divot as a bar with a dot at its estimated low point. A strike declared "No
+/// divot", or not read, has no place on the line and no bar.
+#[derive(Debug, Clone, PartialEq)]
+pub struct PowderProgressView {
+    /// The club ("7i"), or the category ("Mid irons").
+    pub title: String,
+    /// The line and the club's window across the diagram, with their labels. Its window is the
+    /// club's level's, in a fresh baseline too, as the level line is, and `None` before the club's
+    /// first baseline sets a level and for a category, whose clubs each have their own
+    /// ([`PowderProgressView::clubs`]).
+    pub strip: StripView,
+    /// The club's window in words, [`PowderProgressView::strip`]'s band, or `None` with it.
+    pub window_line: Option<String>,
+    /// The club's level line. `None` for a category.
+    pub level_line: Option<String>,
+    /// Every divot, read or picked, oldest first.
+    pub bars: Vec<PowderBar>,
+    /// That the bars' inches are a guesstimate, said once (the plan's rule 6), when any bar is drawn.
+    pub guesstimate_note: Option<String>,
+    /// What the dots' estimated low point is, when any bar is drawn (C9, rule 6).
+    pub estimate_note: Option<String>,
+    /// The club's judged baselines and blocks, oldest first. Empty for a category.
+    pub history: Vec<PowderHistoryRow>,
+    /// A category's clubs with a drill, in bag order. Empty for a club.
+    pub clubs: Vec<PowderClubRow>,
+    /// Lines of the drill's record that could not be read and are not in this view, or `None`.
+    pub record_note: Option<String>,
+}
+
+/// One club's progress: its divots on the diagram, its window and level, and its level history. A
+/// club with no strikes answers the line alone. **Writes nothing.**
+///
+/// Refused for a club the drill does not offer, a golfer not on this phone, or a record that cannot
+/// be read.
+pub fn powder_progress(
+    root: String,
+    player_id: String,
+    club: String,
+) -> Result<PowderProgressView, String> {
+    crate::powder::club_progress(&root, &player_id, &club)
+}
+
+/// A category's progress: every club of it with a drill, their divots pooled on one diagram, and
+/// each club's level listed. `category` is [`PowderClubView::category`]'s spelling. **Writes
+/// nothing.**
+///
+/// Refused for a category that does not exist or that the drill does not offer, a golfer not on
+/// this phone, or a record that cannot be read.
+pub fn powder_category_progress(
+    root: String,
+    player_id: String,
+    category: String,
+) -> Result<PowderProgressView, String> {
+    crate::powder::category_progress(&root, &player_id, &category)
 }

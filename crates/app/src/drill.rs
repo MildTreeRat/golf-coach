@@ -1410,7 +1410,7 @@ pub const HEAT_SIGMA_MM: f64 = 3.0;
 
 /// The refusal for a progress view over a drill state that cannot be read (the plan's P17 finding
 /// 4): never shown as no progress.
-const UNREADABLE_PROGRESS: &str =
+pub(crate) const UNREADABLE_PROGRESS: &str =
     "The drill's record on this phone cannot be read, so its progress cannot be shown.";
 
 /// What a progress view reads, read strictly and once: the golfer's hand, the drill's state, and

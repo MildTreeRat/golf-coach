@@ -1,7 +1,7 @@
 //! The low-point drill by foot powder, on the phone: one photo of the line to the divots it shows,
 //! stored with the strip each was read on, and the club's baseline or block judged when it fills
 //! [M44 P10]. Then the golfer's two declarations on a strike that waits, two taps and "No divot"
-//! [M44 P11].
+//! [M44 P11]. Then the drill's actions and its progress views [M44 P12].
 //!
 //! This adds no reading, judging, storing or wording of its own. The photo is read by the reader
 //! it is given (`impact::powder::read_powder` from P24), the baseline and a block are judged by
@@ -112,6 +112,54 @@
 //! As the tape's (`crate::drill`'s doc says why each step is where it is): the counters first, alone;
 //! then the pending strike, the crops and the strikes; then the reference, then the state with the
 //! line, the blocks and the levels. The whole call holds `crate::record::one_writer()`.
+//!
+//! # The drill's actions (C6, C15, M44 P12)
+//!
+//! **Opening a club writes nothing** (`start`), as the tape's: a club with no drill state is shown
+//! at the start of its baseline, as `Drill::open` makes it in memory, and its first stored strike
+//! writes it. So browsing the picker leaves `state.json` as it was, and `powder_clubs` lists a club
+//! as started only once it has a strike.
+//!
+//! **The one change of stage is the golfer's fresh baseline** (`fresh_baseline`), since the powder
+//! drill suggests nothing (D14) and the ladder is reached only by a judged baseline. It goes as the
+//! tape's `Drill::change_stage` does:
+//!
+//! 1. the club's waiting strike is stored as it stands (`discard_pending`): a `NeedsPick` as
+//!    `not_picked` and a `no_new_divot` as itself, so a pick or "No divot" after the restart is
+//!    refused as nothing waiting (the plan's P11 finding 4). The resolve's own stage-and-window check
+//!    would not catch it alone, because a fresh baseline from the baseline moves neither;
+//! 2. the block or baseline in progress is abandoned: its strikes stay stored and are never judged;
+//! 3. the club goes to its baseline **at the level it has**, which the baseline's tenth strike
+//!    replaces with the level it sets, as a tape club's fresh baseline does.
+//!
+//! **It differs from the tape's `set_stage` in one way, on purpose**: asked from the baseline it
+//! restarts the baseline, where choosing the tape's stage a club is already in changes nothing. A
+//! fresh baseline is the golfer saying the strikes so far do not count, which is as true of a
+//! baseline as of a block. With nothing in progress and the club already in its baseline, the state
+//! is not written, so a club with no drill state still has none.
+//!
+//! **The line does not move**: it is the drill's, not the club's (C4), and still lies on the grass.
+//!
+//! # The progress views (C18, M44 P12)
+//!
+//! `powder_progress` and `powder_category_progress` read the record strictly and write nothing, under
+//! `one_writer()` as `start` does, so a view never sees half of a strike being stored.
+//!
+//! - **The diagram is a strip of one unit an inch** (`Across::diagram`), so the card's strip and the
+//!   view's diagram are drawn through one formula, `Across::share`, into the same shapes. It runs from
+//!   [`DIAGRAM_BEFORE_IN`] before the line to [`DIAGRAM_AFTER_IN`] after it, widened to hold every bar
+//!   and the window, so no bar is clipped and the line never sits on an edge. A guesstimate drawn past
+//!   the frame would hide the one divot most worth seeing, the far fat or long one.
+//! - **The bars are every divot**, read or picked, in store order for a club, which for one club is
+//!   photo order, and in photo order for a category, stably, because a strike waiting for the golfer
+//!   is stored when it is resolved, which can follow another club's photo (the tape's reason).
+//! - **The window is the club's level's**, in a fresh baseline too, matching the level line, where a
+//!   `PowderView`'s `window_line` is the window its next strike is judged against, none in a baseline.
+//!   A category has none, since each of its clubs has its own.
+//! - **Each view says once that the inches are a guesstimate and what the estimate is** (rule 6),
+//!   when it draws any bar, and neither when it draws none.
+//! - **Lines the record could not read** are left out and named (`record_note`), never dropped
+//!   silently.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -129,28 +177,45 @@ use contracts::powder::{
     PowderStage, PowderState, PowderStrike,
 };
 use contracts::Timestamp;
+use feedback::drill_rules::{category_name, skipped_lines, NO_LEVEL, NO_LEVEL_YET};
 use feedback::powder_rules::{
-    ball_first_line, baseline_progress, baseline_tip, block_result, ladder_progress,
-    low_point_line, strike_line, window_verdict, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE,
-    NOT_OFFERED, NO_DIVOT, TAP_END, TAP_START, TARGET_SIDE,
+    ball_first_line, baseline_progress, baseline_tip, block_result, ladder_progress, level_line,
+    low_point_line, stage_name, strike_line, window_line, window_text, window_verdict,
+    ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END,
+    TAP_START, TARGET_SIDE,
 };
 use impact::tape::Handedness;
 use impact::Frame;
 use serde::{Deserialize, Serialize};
+use storage::bag_store::BagStore;
 use storage::drill_store::PowderStore;
 use storage::StoreError;
 
 use crate::api::powder::{
-    PowderIn, PowderOutcome, PowderStatus, PowderStrikeCard, StripSpan, StripView,
+    PowderBar, PowderClubRow, PowderClubView, PowderHistoryRow, PowderIn, PowderOutcome,
+    PowderProgressView, PowderStage as StageView, PowderStatus, PowderStrikeCard, PowderView,
+    StripSpan, StripView,
 };
 use crate::drill::{
     decode_raw, golfer_hand, jpeg, write_file, TakenPhoto, CROP_JPEG_QUALITY, UNREADABLE,
+    UNREADABLE_PROGRESS,
 };
 use crate::record::one_writer;
-use crate::{club_id, parse_now, state};
+use crate::{club_id, parse_now, state, Dirs};
 
 /// The pending strikes' directory, under `Dirs::app` (the module doc), apart from the tape's.
 pub const PENDING_DIR: &str = "powder_pending";
+
+/// The least the progress diagram shows before the line, in inches (the module doc's progress
+/// views). **Provisional, this phase's**: room for a fat start a little past the ball's own width,
+/// so the line is never on the diagram's edge. What revises it is P27's first look at the diagram.
+pub const DIAGRAM_BEFORE_IN: f64 = 2.0;
+
+/// The least the progress diagram shows after the line, in inches. **Provisional, this phase's**:
+/// the widest window (4.0 in, C5) with room for a divot started near its far edge to end on the
+/// diagram. A divot running further widens the diagram rather than being clipped. What revises it is
+/// P27's first look, then P29's real divots.
+pub const DIAGRAM_AFTER_IN: f64 = 6.0;
 
 /// What a pending strike's strip and record are named by: `<id>.jpg` and `<id>.json`.
 const PENDING_JPEG: &str = "jpg";
@@ -767,6 +832,125 @@ impl Drill {
             block_result: plan.judged.clone(),
         })
     }
+
+    /// The club's page between photos (C15's `PowderView`). `strikes` are the club's.
+    fn view(&self, state: &PowderState, strikes: &[PowderStrike]) -> PowderView {
+        let club = self.club_state(state);
+        PowderView {
+            club: self.club.as_str().to_string(),
+            stage: stage_view(club.stage),
+            stage_name: stage_name(club.stage).to_string(),
+            level_line: level_text(club.level),
+            window_line: window_of(club).map(window_line),
+            block_line: block_line(club, strikes),
+        }
+    }
+
+    /// The state written whole, stamped `now`: an action's one write.
+    fn save(&self, next: &mut PowderState, now: Timestamp) -> Result<(), String> {
+        next.updated_at = now;
+        self.store
+            .put_state(next)
+            .map_err(|error| format!("could not store the drill's state: {error}"))
+    }
+}
+
+// --- The drill's actions (C6, C15) [M44 P12] -----------------------------------------------------
+
+/// `powder_clubs`' body: the bag in bag order, each club with whether the drill offers it and its
+/// place in the drill.
+pub(crate) fn clubs(root: &str, player_id: &str) -> Result<Vec<PowderClubView>, String> {
+    let root = Path::new(root);
+    let Some(bag) = BagStore::new(Dirs::of(root).golfers).get(player_id) else {
+        return Ok(Vec::new());
+    };
+    let state = PowderStore::open_powder(root, player_id)
+        .map_err(|refused| refused.to_string())?
+        .state()
+        .map_err(|unreadable| format!("{UNREADABLE} {unreadable}"))?;
+    Ok(bag
+        .club_ids()
+        .into_iter()
+        .map(|club| {
+            let category = category_of(club);
+            let offered = offers(category);
+            // A validated `PowderState` holds no club the drill does not offer, so the filter only
+            // says which line such a club shows.
+            let held = state
+                .as_ref()
+                .and_then(|state| state.clubs.get(&club))
+                .filter(|_| offered);
+            let line = match (offered, held) {
+                (false, _) => NOT_OFFERED.to_string(),
+                (true, Some(held)) => level_text(held.level),
+                (true, None) => NO_LEVEL_YET.to_string(),
+            };
+            PowderClubView {
+                club: club.as_str().to_string(),
+                category: category.as_str().to_string(),
+                category_name: category_name(category).to_string(),
+                can_start: offered,
+                stage: held.map(|held| stage_view(held.stage)),
+                stage_name: held.map(|held| stage_name(held.stage).to_string()),
+                line,
+            }
+        })
+        .collect())
+}
+
+/// `start_powder`'s body. Writes nothing (the module doc's actions).
+pub(crate) fn start(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    now: &str,
+) -> Result<PowderView, String> {
+    let _one_at_a_time = one_writer();
+    let now = parse_now(now)?;
+    let club = club_id(club)?;
+    let drill = Drill::open(Path::new(root), player_id, club, now)?;
+    Ok(drill.view(&drill.state, &drill.club_strikes()?))
+}
+
+/// `fresh_powder_baseline`'s body, in the module doc's three steps.
+pub(crate) fn fresh_baseline(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    now: &str,
+) -> Result<PowderView, String> {
+    let _one_at_a_time = one_writer();
+    let now = parse_now(now)?;
+    let club = club_id(club)?;
+    let root = PathBuf::from(root);
+    let drill = Drill::open(&root, player_id, club, now)?;
+    discard_pending(&root, &drill.store, club)?;
+    let mut next = drill.state.clone();
+    let held = drill.club_state_mut(&mut next);
+    held.stage = PowderStage::Baseline;
+    held.block.clear();
+    // `Drill::open` made the entry of a club with no drill state, in its baseline with no block, so
+    // a restart with nothing to abandon compares equal and leaves `state.json` as it was.
+    if next != drill.state {
+        drill.save(&mut next, now)?;
+    }
+    Ok(drill.view(&next, &drill.club_strikes()?))
+}
+
+/// A club's level line, or [`NO_LEVEL_YET`] before its first baseline sets one. A validated
+/// `PowderState` holds no level past the table, so `level_line`'s `None` is only ever that case's.
+fn level_text(level: Option<usize>) -> String {
+    level
+        .and_then(level_line)
+        .unwrap_or_else(|| NO_LEVEL_YET.to_string())
+}
+
+/// The stage as Dart sees it.
+fn stage_view(stage: PowderStage) -> StageView {
+    match stage {
+        PowderStage::Baseline => StageView::Baseline,
+        PowderStage::Ladder => StageView::Ladder,
+    }
 }
 
 /// The window a strike in this club's stage is judged against: none in the baseline (C6). A
@@ -888,6 +1072,17 @@ impl Across {
     fn inches(self, share: f64) -> f64 {
         (share * self.width_px - self.line_x_px) / self.px_per_in
     }
+
+    /// The progress diagram from `from_in` to `to_in` inches from the line (`from_in < 0 < to_in`),
+    /// as a strip of one unit an inch, so that [`Across::share`] places a view's bars as it places a
+    /// card's (the module doc's progress views).
+    fn diagram(from_in: f64, to_in: f64) -> Across {
+        Across {
+            width_px: to_in - from_in,
+            line_x_px: -from_in,
+            px_per_in: 1.0,
+        }
+    }
 }
 
 /// One stored strike on the card, its divot drawn across the strip through `across`.
@@ -924,6 +1119,189 @@ fn strip_view(across: Across, window_in: Option<f64>) -> StripView {
         line_label: LINE_LABEL.to_string(),
         target_side: TARGET_SIDE.to_string(),
     }
+}
+
+// --- The progress views (C18) [M44 P12] ----------------------------------------------------------
+
+/// What a progress view reads, read strictly and once: the drill's state, and every stored strike in
+/// the order it was stored.
+struct Record {
+    state: Option<PowderState>,
+    strikes: Vec<PowderStrike>,
+    /// `StrikeLog::skipped`: lines that could not be read, counted over the whole file.
+    skipped: usize,
+}
+
+impl Record {
+    fn read(root: &Path, player_id: &str) -> Result<Record, String> {
+        // The hand draws nothing here, since every strip is turned target-right whichever hand took
+        // it (C10). It is read for its refusal, a golfer not on this phone.
+        golfer_hand(root, player_id)?;
+        let store =
+            PowderStore::open_powder(root, player_id).map_err(|refused| refused.to_string())?;
+        let state = store
+            .state()
+            .map_err(|unreadable| format!("{UNREADABLE_PROGRESS} {unreadable}"))?;
+        let log = store.all_strikes().map_err(|failed| failed.to_string())?;
+        Ok(Record {
+            state,
+            strikes: log.strikes,
+            skipped: log.skipped,
+        })
+    }
+}
+
+/// The view every progress view starts from: `strikes`' divots on the diagram, about the line and
+/// `window_in`. The level line and history, or the category's clubs, are its caller's to add.
+fn progress(
+    title: String,
+    strikes: &[&PowderStrike],
+    window_in: Option<f64>,
+    skipped: usize,
+) -> PowderProgressView {
+    // A read or picked strike holds its divot and so its estimate (`PowderStrike`'s check), and a
+    // declaration or a strike not read holds neither: it has no place on the line.
+    let divots: Vec<(&PowderStrike, (f64, f64), f64)> = strikes
+        .iter()
+        .filter_map(|strike| Some((*strike, strike.divot()?, low_point_estimate(strike)?)))
+        .collect();
+    let from = divots
+        .iter()
+        .map(|(_, (start, _), _)| *start)
+        .fold(-DIAGRAM_BEFORE_IN, f64::min);
+    let to = divots
+        .iter()
+        .map(|(_, (_, end), _)| *end)
+        .chain(window_in)
+        .fold(DIAGRAM_AFTER_IN, f64::max);
+    let across = Across::diagram(from, to);
+    let bars: Vec<PowderBar> = divots
+        .iter()
+        .map(|(strike, (start, end), estimate)| PowderBar {
+            strike_id: strike.strike_id.clone(),
+            stage: stage_view(strike.stage),
+            bar: StripSpan {
+                from: across.share(*start),
+                to: across.share(*end),
+            },
+            low_point_at: across.share(*estimate),
+        })
+        .collect();
+    let drawn = !bars.is_empty();
+    PowderProgressView {
+        title,
+        strip: strip_view(across, window_in),
+        window_line: window_in.map(window_line),
+        level_line: None,
+        bars,
+        guesstimate_note: drawn.then(|| GUESSTIMATE_NOTE.to_string()),
+        estimate_note: drawn.then(|| ESTIMATE_NOTE.to_string()),
+        history: Vec::new(),
+        clubs: Vec::new(),
+        record_note: skipped_lines(skipped),
+    }
+}
+
+/// A club's judged baselines and blocks as rows, each level as its window. A level is read through
+/// today's table, as every level line is.
+fn history(held: &PowderClubState, strikes: &[&PowderStrike]) -> Vec<PowderHistoryRow> {
+    let window = |level: Option<usize>| match level.and_then(window_in) {
+        Some(window) => window_text(window),
+        None => NO_LEVEL.to_string(),
+    };
+    held.history
+        .iter()
+        .map(|entry| PowderHistoryRow {
+            date: entry.at.date_ymd(),
+            // A judged block holds one stage (the module doc's blocks), so its first strike found
+            // names it.
+            stage: entry
+                .block
+                .iter()
+                .find_map(|id| strikes.iter().find(|strike| strike.strike_id == *id))
+                .map(|strike| stage_name(strike.stage).to_string()),
+            from: window(entry.from),
+            to: window(entry.to),
+        })
+        .collect()
+}
+
+/// `powder_progress`'s body. Writes nothing.
+pub(crate) fn club_progress(
+    root: &str,
+    player_id: &str,
+    club: &str,
+) -> Result<PowderProgressView, String> {
+    let _one_at_a_time = one_writer();
+    let club = club_id(club)?;
+    if !offers(category_of(club)) {
+        return Err(format!("{NOT_OFFERED} ({club})."));
+    }
+    let record = Record::read(Path::new(root), player_id)?;
+    let strikes: Vec<&PowderStrike> = record
+        .strikes
+        .iter()
+        .filter(|strike| strike.club == club)
+        .collect();
+    let held = record
+        .state
+        .as_ref()
+        .and_then(|state| state.clubs.get(&club));
+    let level = held.and_then(|held| held.level);
+    let mut view = progress(
+        club.as_str().to_string(),
+        &strikes,
+        level.and_then(window_in),
+        record.skipped,
+    );
+    view.level_line = Some(level_text(level));
+    view.history = held.map(|held| history(held, &strikes)).unwrap_or_default();
+    Ok(view)
+}
+
+/// `powder_category_progress`'s body. Its clubs are those of the category with a drill state, in
+/// bag order, whether or not they are in the bag today, since their strikes are in the pool. Writes
+/// nothing.
+pub(crate) fn category_progress(
+    root: &str,
+    player_id: &str,
+    category: &str,
+) -> Result<PowderProgressView, String> {
+    let _one_at_a_time = one_writer();
+    let wire = category;
+    let category: ClubCategory = serde_json::from_value(serde_json::Value::from(wire))
+        .map_err(|_| format!("'{wire}' is not a club category"))?;
+    if !offers(category) {
+        return Err(format!("{NOT_OFFERED} ({wire})."));
+    }
+    let record = Record::read(Path::new(root), player_id)?;
+    let mut strikes: Vec<&PowderStrike> = record
+        .strikes
+        .iter()
+        .filter(|strike| category_of(strike.club) == category)
+        .collect();
+    strikes.sort_by_key(|strike| strike.captured_at);
+    let mut view = progress(
+        category_name(category).to_string(),
+        &strikes,
+        None,
+        record.skipped,
+    );
+    if let Some(state) = &record.state {
+        view.clubs = ClubId::ALL
+            .into_iter()
+            .filter(|club| category_of(*club) == category)
+            .filter_map(|club| {
+                let held = state.clubs.get(&club)?;
+                Some(PowderClubRow {
+                    club: club.as_str().to_string(),
+                    stage_name: stage_name(held.stage).to_string(),
+                    level_line: level_text(held.level),
+                })
+            })
+            .collect();
+    }
+    Ok(view)
 }
 
 // --- Pending strikes ------------------------------------------------------------------------------

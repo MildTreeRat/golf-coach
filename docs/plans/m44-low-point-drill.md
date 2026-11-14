@@ -58,7 +58,7 @@ precondition.
 | **P9** | 🪟 `feedback::powder_rules`: the sentences | ✅ Done *(2026-11-14)* |
 | **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ✅ Done *(2026-11-14)* |
 | **P11** | 🪟 Facade: the two-tap pick and "No divot" | ✅ Done *(2026-11-14)* |
-| **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ⬜ |
+| **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ✅ Done *(2026-11-14)* |
 | **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ⬜ |
 | **P14** | 🍎 Codegen, and Swift's powder camera overlay | ⬜ |
 | **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ⬜ |
@@ -1410,3 +1410,87 @@ made.
    (`powder_rules` 27). `cargo fmt --check` is clean. The clippy count for `-p app --all-targets` is 18 before and
    after, and for `-p feedback --all-targets` 0. `cargo doc -p app --no-deps` shows the one old warning (`events`),
    and `-p feedback` `rules`' four old ones. The doc-truth test passes (91).
+
+### P12 (2026-11-14)
+
+1. **C15's other five functions are in `crates/app/src/api/powder.rs`**, their bodies in `crate::powder`:
+   `powder_clubs(root, player_id)`, `start_powder(root, player_id, club, now)`, `fresh_powder_baseline(root,
+   player_id, club, now)`, `powder_progress(root, player_id, club)` and `powder_category_progress(root, player_id,
+   category)`, each `Result<_, String>`. The shapes are `PowderStage` (`Baseline`, `Ladder`, the api's own, as
+   `api::drill::DrillStage` is), `PowderClubView`, `PowderView`, `PowderBar`, `PowderHistoryRow`, `PowderClubRow`
+   and `PowderProgressView`, none shared with the tape's (C2: views share layout in Dart, not shapes in Rust).
+   `powder.rs` gained `Drill::view` and `Drill::save`, the bodies `clubs`, `start`, `fresh_baseline`,
+   `club_progress` and `category_progress`, a `Record` reader, `progress` and `history`, `level_text` and
+   `stage_view`, `Across::diagram`, two provisional constants and two module-doc sections, *The drill's actions*
+   and *The progress views*. **Every string is one `feedback` already had** (P9 finding 5's list): no string was
+   added to `powder_rules`. The refusal for a club or category the drill does not offer is P10's
+   `"{NOT_OFFERED} ({club})."`.
+2. **`crates/app/src/drill.rs` changed one word**, outside this phase's Files line: `UNREADABLE_PROGRESS` is
+   `pub(crate)`, so the powder views refuse an unreadable state in the tape's words ("The drill's record on this
+   phone cannot be read, so its progress cannot be shown.") rather than a second copy. M46's tests pass unedited.
+3. **Calls this phase made beyond the plan's wording**, each in `powder.rs`'s module doc or the api docs:
+   - **A fresh baseline from the baseline restarts it**, where the tape's `set_stage` to the stage a club is in
+     changes nothing. C6 names the fresh baseline the golfer's "restart", which is as true of a baseline as of a
+     block, and P11 finding 4's case (a pick after a restart from the baseline) only exists if it does. The three
+     steps are the tape's `change_stage`'s: `discard_pending` first, then the block cleared, then the stage set to
+     the baseline **at the level the club has**, which the baseline's tenth replaces. With nothing in progress and
+     the club already in its baseline the state is not written, so a club with no drill state still has none.
+     The line does not move (C4).
+   - **Two windows, on purpose.** `PowderView::window_line` is the window the club's next strike is judged
+     against (`window_of`), so it is `None` in any baseline. A progress view's `strip.window` and `window_line`
+     are the club's **level's** window, in a fresh baseline too, so the band matches the level line beside it.
+     A category has neither, as the tape's category has no circle.
+   - **The diagram's frame (C18)** is a strip of one unit an inch (`Across::diagram`), so the card's strip and the
+     view's diagram come from one formula (`Across::share`) as the same shapes, `StripView` and `StripSpan`. It
+     runs from at least `DIAGRAM_BEFORE_IN` (2.0) before the line to `DIAGRAM_AFTER_IN` (6.0) after it, both
+     **provisional, this phase's**, and **widens to hold every bar and the window**, so nothing in a view is
+     clipped: a guesstimate past the frame would hide the far fat or long divot most worth seeing. Up and down
+     mean nothing: a strike stores no place along the line.
+   - **Each bar carries its `strike_id` and its `stage`**, as the tape's `StrikeDot` carries its stage, so a
+     baseline strike (hit with no window) can be drawn apart. A bar carries no inside-or-out flag: the band shows
+     it against the current window, and a strike hit at an older window would be judged against one no longer
+     drawn. A "No divot" or a strike not read has no bar.
+   - **The notes are said once a view, when any bar is drawn**: `GUESSTIMATE_NOTE` and `ESTIMATE_NOTE` (rule 6),
+     neither on a view with no bar.
+   - **The views read the golfer for its refusal only**: every strip is turned target-right whichever hand took it
+     (C10), so a left-hander's view equals a right-hander's, which a test pins. A category pools by
+     `category_of(strike.club)` and orders by `captured_at`, stably, as the tape's does and for its reason; a
+     club's view is in store order.
+4. **For P13**: P12 adds nothing on disk. `fresh_powder_baseline` writes only `state.json`, and through
+   `discard_pending` a waiting strike and its crop, all under the drill's own directory.
+5. **For P14**: the codegen binds the five functions and seven shapes above, so Dart gains `PowderStage` beside
+   `DrillStage`, and a `switch` over it has two cases.
+6. **For P25 and P26**: open a club with `start_powder`, which writes nothing; its `PowderView` is the header
+   (`level_line`, `window_line` when there is one, `block_line`). `fresh_powder_baseline` abandons whatever is in
+   progress, a baseline's strikes included, so P26's "asks before it abandons a block" should ask whenever the
+   `block_line` shows a strike counted, in either stage, and the answer is the `PowderView` after it.
+   `powder_clubs`' `can_start` is false for the driver and the putter, whose `line` says why.
+7. **For P27**: draw `strip.line_at`, `strip.window` as a band, and each `bars[i].bar` with a dot at
+   `low_point_at`, all as shares across the diagram's width, `strip_painter.dart` serving both the card and the
+   view. Bars are oldest first; laying them in rows or over one another is Dart's. Show `guesstimate_note` and
+   `estimate_note` when present, `window_line` and `level_line` when present, `history` as rows (`date`, `stage`,
+   `from`, `to`), `clubs` for a category, and `record_note`.
+8. **For P29**: `DIAGRAM_BEFORE_IN` and `DIAGRAM_AFTER_IN` are provisional, and the real session judges whether the
+   frame reads, and whether a fresh baseline from the baseline is what the golfer expects.
+9. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's crate table do not name `app::powder`'s actions or views.
+10. **Tests**: `crates/app/tests/powder_progress.rs`, 14 tests, every photo stood in through
+    `record_powder_photo_with`. They pin: the worked cases' premise (C5's table and the two diagram constants);
+    the bag in bag order with the driver and putter not offered, a club listed as started only from its first
+    strike and at its level after its baseline, the two refused by `start_powder` and `fresh_powder_baseline`, and
+    no bag listing nothing; `start_powder` writing nothing and resuming the block, then the ladder's level, window
+    and block lines, with a stranger, a bad club and a naive time refused; a fresh baseline from the ladder
+    abandoning three strikes that are never judged, keeping the level until the new baseline's tenth moves it
+    from level 5 to 6, keeping the line, stamping `updated_at`, and writing nothing of the tape's; a waiting
+    `NeedsPick` and a waiting `no_new_divot` each stored by a restart from the baseline, with the pick and the
+    "No divot" after it refused as nothing waiting; a restart with nothing to abandon writing nothing; a club's
+    diagram worked by hand to the bit (a read divot, a pick, a "No divot" and a photo not read); the diagram
+    widening for a fat start and a long divot; a club's window band, its words and its two history rows in a fresh
+    baseline; a club with no divot showing the line alone; a category pooling in photo order against store order
+    and listing its clubs; a left-hander's view equal to a right-hander's; a torn line named in both views; and
+    each view's refusals with the state never written over. Three deliberate breaks (no `discard_pending` in the
+    restart, the state always written, the category unsorted) were each caught, then reverted.
+11. **Verify**: `cargo test -p app` passes (lib 28, `powder_progress` 14, `powder_record` 33, and every other file as
+    before: `drill_record` 18, `drill_actions` 9, `drill_progress` 11, `export_roundtrip` 35). `cargo fmt --check`
+    is clean. The clippy count for `-p app --all-targets` is 18 before and after. `cargo doc -p app --no-deps`
+    shows the one old warning (`events`); a first draft linked the private `Across::diagram` from the module doc
+    and was fixed. The doc-truth test passes (91).
