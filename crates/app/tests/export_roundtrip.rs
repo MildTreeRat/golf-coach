@@ -37,7 +37,7 @@ use app::api::setup::{
     create_golfer, get_state, init_state, set_bag_slot, set_state, AppState, Handedness,
     PracticeMode,
 };
-use app::drill::{record_tape_photo_with, Reading, PENDING_DIR};
+use app::drill::{record_tape_photo_with, Reading, PENDING_DIR, TAPE_ORIGINALS_DIR};
 use app::{engine_versions, Dirs, DEVICE};
 use contracts::career::CareerCorpus;
 use contracts::golfer::Handedness as StoredHandedness;
@@ -1443,6 +1443,44 @@ fn a_drill_goes_in_the_zip_and_a_strike_waiting_for_a_tap_stays_home() {
     assert!(
         names.iter().all(|name| !name.contains(PENDING_DIR)),
         "{names:?}"
+    );
+}
+
+/// The user's call at P29: every drill photo is kept under `.app/tape_originals/` and goes in the
+/// zip, so the desk can re-read the session, and the lab counts it ignored and copies it nowhere,
+/// since a photo is no store's. The directory's name is the one Dart's `tapeOriginalsPath` spells.
+#[test]
+fn a_kept_drill_photo_goes_in_the_zip_and_the_lab_copies_it_nowhere() {
+    assert_eq!(TAPE_ORIGINALS_DIR, "tape_originals");
+    let phone = Phone::new();
+    phone.strike(read_at(1.0));
+    let kept = phone.dirs().app.join(TAPE_ORIGINALS_DIR);
+    fs::create_dir_all(&kept).expect("the kept photos' directory");
+    fs::write(
+        kept.join("camera-20261114-101500.jpg"),
+        b"\xff\xd8 a camera's jpeg",
+    )
+    .expect("a kept photo");
+
+    let names = entry_names(&phone.export());
+    assert!(
+        names.contains(&".app/tape_originals/camera-20261114-101500.jpg".to_string()),
+        "{names:?}"
+    );
+
+    let lab = Lab::new();
+    let imported = lab.import(&phone.zip_path());
+    imported.clean();
+    let ignored = names
+        .iter()
+        .filter(|name| name.starts_with(".app/") || name.starts_with(&format!("{DRILL}/last/")))
+        .count();
+    imported.tally(names.len() - ignored, 0, 0, ignored);
+    assert!(
+        lab.files()
+            .keys()
+            .all(|name| !name.contains(TAPE_ORIGINALS_DIR)),
+        "a kept photo reached the lab's stores"
     );
 }
 

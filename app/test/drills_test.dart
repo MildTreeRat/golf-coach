@@ -14,6 +14,7 @@ import 'package:golf_app/src/rust/third_party/app/api/drill.dart'
     show drillProgress;
 import 'package:golf_app/src/screens/drills_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
+import 'package:golf_app/src/state/drill_flow.dart' show tapeOriginalsPath;
 import 'package:golf_app/src/widgets/label_painter.dart';
 import 'package:golf_app/src/widgets/tape_card.dart';
 
@@ -298,6 +299,12 @@ Finder panel() => find.byKey(const ValueKey('drill-suggestion'));
 }
 
 void main() {
+  test('a drill photo is kept where Rust\'s TAPE_ORIGINALS_DIR says the export walks [M46 P29]', () {
+    // `crates/app/tests/export_roundtrip.rs` pins the Rust side's name, so a rename on either side
+    // fails one of the two.
+    expect(tapeOriginalsPath, '.app/tape_originals');
+  });
+
   testWidgets(
     'the picker is Impact, then STRIKEPRO tape, then the bag with Rust\'s lines, and a club no label fits is listed and does not open',
     (tester) async {
@@ -1367,6 +1374,19 @@ void main() {
           () => drillProgress(root: root, playerId: 'aaron', club: '7i'),
         ))!;
         expect(stored.dots, hasLength(1));
+        // Kept since P29, by a move that is not awaited. Each of its steps' answers arrives on the real
+        // event loop and its next step runs in the test's fake zone, so it moves only between a real
+        // wait and a pump, which is what this alternates.
+        final kept = File('$root/$tapeOriginalsPath/IMG_TAPE.png');
+        for (var i = 0; i < 100; i++) {
+          if ((await tester.runAsync(() async => kept.existsSync()))!) {
+            break;
+          }
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+        }
         await tester.runAsync(() async {
           expect(File(label.cropPath!).existsSync(), isTrue);
           expect(
@@ -1374,10 +1394,11 @@ void main() {
             isFalse,
             reason: 'Rust deletes the raw file',
           );
+          expect(kept.existsSync(), isTrue, reason: 'the photo is kept (P29)');
           expect(
             File(copy.path).existsSync(),
             isFalse,
-            reason: 'the photo is discarded',
+            reason: 'moved out of tmp/, not copied',
           );
         });
       },
@@ -1579,7 +1600,7 @@ class _ScratchPhone extends FakePhone {
 
 /// A phone over a scratch directory whose camera never runs out, and whose decode writes [rgba] as
 /// Swift would, a fresh raw file under `<root>/.app/tmp/` for each photo, since Rust deletes each one.
-/// The photo itself is never written: discarding a path that is not there is nothing.
+/// The photo itself is never written: keeping a path that is not there is nothing.
 class _PixelPhone extends _ScratchPhone {
   _PixelPhone(
     super.scratch, {

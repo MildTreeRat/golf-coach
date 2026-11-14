@@ -19,6 +19,12 @@
 //! tap is under `.app/drill_pending/` and stays home, so every crop that goes is a stored strike's,
 //! save one whose strike a crash cut off (the M46 plan's P18 finding 6).
 //!
+//! **Since M46 P29 it holds `.app/tape_originals/` too**: every drill photo as the camera wrote it,
+//! kept by the user's word at P29 rather than deleted as the plan's C16 had it, so the desk can re-read
+//! a session through `golf-lab read-tape` and a real-photo gate has photos to be held to. Dart moves
+//! each one there once Rust has answered (`Photo.keep`). It is under `.app/`, so the lab counts it
+//! ignored and copies it nowhere, and the originals are taken out of the zip by hand.
+//!
 //! **What a crash or the store's own working left behind does not go** ([`left_behind`]): a dotted
 //! name, which covers `sessions/.incoming/`, and a `.tmp` or `.part`. The lab would ignore each as
 //! well, by the same list, and counting them there is only noise for someone reading its tally. A
@@ -61,6 +67,7 @@ use zip::write::{FullFileOptions, ZipWriter};
 use zip::CompressionMethod;
 
 use crate::api::export::{ExportStatus, ExportSummary};
+use crate::drill::TAPE_ORIGINALS_DIR;
 use crate::history::clock_of;
 use crate::record::{one_writer, EVENTS_NAME, READS_NAME};
 use crate::{parse_now, state, Dirs};
@@ -160,6 +167,7 @@ fn listed(root: &Path, dirs: &Dirs) -> io::Result<BTreeMap<String, PathBuf>> {
         &dirs.drills,
         &dirs.app.join("boxes"),
         &dirs.app.join("failed"),
+        &dirs.app.join(TAPE_ORIGINALS_DIR),
     ] {
         walk(root, tree, &mut files)?;
     }

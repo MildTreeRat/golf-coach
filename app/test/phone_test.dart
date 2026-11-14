@@ -250,4 +250,67 @@ void main() {
       expect(await directory.exists(), isFalse);
     });
   });
+
+  group('keep', () {
+    late Directory scratch;
+    setUp(() async {
+      scratch = await Directory.systemTemp.createTemp('m46-keep-');
+    });
+    tearDown(() async {
+      if (await scratch.exists()) {
+        await scratch.delete(recursive: true);
+      }
+    });
+
+    Photo photoAt(String path) => Photo(
+      path: path,
+      capturedAt: '2026-11-14T10:15:00-05:00',
+      source: ReadSource.camera,
+    );
+
+    test(
+      'moves the copy under its own name and removes its empty directory',
+      () async {
+        final taken = await Directory('${scratch.path}/camera').create();
+        final file = await File('${taken.path}/camera-20261114-101500.jpg')
+            .writeAsString('jpeg');
+        final kept = '${scratch.path}/root/.app/tape_originals';
+
+        await photoAt(file.path).keep(kept);
+
+        expect(await file.exists(), isFalse);
+        expect(await taken.exists(), isFalse);
+        expect(
+          await File('$kept/camera-20261114-101500.jpg').readAsString(),
+          'jpeg',
+        );
+      },
+    );
+
+    test(
+      'numbers a second photo with the same name rather than replace the first',
+      () async {
+        final kept = await Directory('${scratch.path}/kept').create();
+        await File('${kept.path}/camera-1.jpg').writeAsString('first');
+        final file = await File('${scratch.path}/camera-1.jpg')
+            .writeAsString('second');
+
+        await photoAt(file.path).keep(kept.path);
+
+        expect(await File('${kept.path}/camera-1.jpg').readAsString(), 'first');
+        expect(
+          await File('${kept.path}/camera-1-2.jpg').readAsString(),
+          'second',
+        );
+      },
+    );
+
+    test('does not throw for a photo that is already gone', () async {
+      final kept = '${scratch.path}/kept';
+
+      await photoAt('${scratch.path}/gone/camera-1.jpg').keep(kept);
+
+      expect(await Directory(kept).list().isEmpty, isTrue);
+    });
+  });
 }

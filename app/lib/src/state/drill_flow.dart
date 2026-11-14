@@ -7,6 +7,11 @@ import '../core/core_api.dart';
 import '../phone/phone.dart';
 import 'app_model.dart';
 
+/// Where every drill photo is kept, below the data root, once Rust has answered: the user's call at
+/// P29, against the plan's C16, so the desk can re-read a session. The export walks it by the name
+/// `crates/app/src/drill.rs`'s `TAPE_ORIGINALS_DIR` spells, and the lab copies it nowhere. [M46 P29]
+const tapeOriginalsPath = '.app/tape_originals';
+
 /// Where the Drills page is: choosing what to practise, or inside one club's drill. [M46 P23]
 enum DrillStep {
   /// What to drill. Impact alone for now, and M44's low point joins it later (D14).
@@ -26,7 +31,7 @@ enum DrillStep {
 /// Swift decodes it, Rust reads, stores and judges it, and the card shows Rust's words. [M46 P23]
 ///
 /// **The loop is Record's** (`RecordFlow`), with a photo at a time, [busy] held while anything runs, and
-/// the photo's copy discarded once Rust has answered. Its differences are the drill's:
+/// the photo's copy moved out of `tmp/` once Rust has answered. Its differences are the drill's:
 ///
 /// - **The camera is the tape's** (`CameraOverlay.tape`), and the photo goes through
 ///   `Phone.decodePhoto` and then `record_tape_photo` rather than through Vision. The raw file Swift
@@ -268,9 +273,10 @@ class DrillFlow extends ChangeNotifier {
       );
       await _answer(() => model.core.recordTapePhoto(photo: taken));
     } finally {
-      // Once Rust has answered, whatever it said, and on a photo that never reached it. Not awaited: it
-      // never throws, and the card need not wait on a delete.
-      unawaited(photo.discard());
+      // Once Rust has answered, whatever it said, and on a photo that never reached it, which is the
+      // one most worth having at the desk. Kept rather than discarded since P29. Not awaited: it never
+      // throws, and the card need not wait on a move.
+      unawaited(photo.keep('${model.root}/$tapeOriginalsPath'));
     }
   });
 

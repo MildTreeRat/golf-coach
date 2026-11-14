@@ -70,9 +70,9 @@ machine, pull on the new" as its precondition.
 | **P26** | 🍎 The golf-ball navigation, as a widget on its own | ✅ Done *(2026-11-13)* |
 | **P27** | 🍎 The ball replaces the tab bar, and every test is moved onto it | ✅ Done *(2026-11-13)* |
 | **P28** | 🍎 The whole drill on the Simulator, over synthetic photos: desk-complete | ✅ Done *(2026-11-13)* |
-| **P29** | 🧍 The first real test: a drill session on the iPhone, exported, imported and checked at the lab | ⬜ |
-| **P30** | 🪟 Docs | ⬜ |
-| **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
+| **P29** | 🧍 The first real test: a drill session on the iPhone, exported, imported and checked at the lab | ⏸ **Deferred** *(2026-11-14, D17)* — the originals switch is built and committed and the app was installed; the range session is put off by the user |
+| **P30** | 🪟 Docs | ⬜ after P29 (D17) |
+| **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ after P29 (D17) |
 
 ---
 
@@ -225,6 +225,7 @@ there by `cargo test -p app`. The bindings are regenerated at P22, which runs `c
   Tapping it fans an arc of five greens, each with a flag naming its page. Tapping a green rolls the ball into
   its cup and opens the page. It ships after the Drills page, inside M46.
 - **D16 — Interleave freely with M38.** The bay is set aside for a while.
+- **D17 — The milestone is mostly complete, and its range session waits (2026-11-14).** The user's words: *"mark the milestone as mostly complete. Still needs a range session but we are going to put off a range session for a while."* P0 to P28 are done, and P29's desk half (its four questions, the originals switch and an install) is committed. P29's session, then P30 and P31, run when the user takes the session, with P29's findings item 6 as the precondition.
 
 ## Calls this plan makes
 
@@ -992,6 +993,17 @@ hits a label.** It takes over every real-photo check the plan had placed earlier
   them;
 - whether the run sheet's steps 5 and 6 (a deliberately skipped photo, and photos off square) are repeated
   in the app.
+
+**Settled with the user on 2026-11-14**, each the recommended option:
+- **The originals are kept.** Every drill photo the camera wrote is moved to `.app/tape_originals/` once Rust
+  has answered (`Photo.keep`), and rides the export, against C16's delete. The lab counts it ignored.
+- **The truth is by eye, and the error waits.** Each stored crop with its reading drawn and a `WRONG_MM` ring,
+  flagged strike by strike by the user. P50 and P95 are not measured here, so C9's floor and
+  `TAPE_ERROR_P95_MM` stay unset, and the kept originals and crops let a later phase measure them with no
+  second session.
+- **Step 5 yes, step 6 changed.** Skip a photo twice, never on a fresh label. Instead of a second, tilted photo
+  of a strike already photographed square, a few strikes' **only** photo is taken 20 to 30° off square, since a
+  second photo of one strike reads `no_new_mark` and leaves a pending strike.
 
 The floor and any `READ_AT_LEAST` this phase sets change shipped constants, so it commits them as P13 would
 have done, and rule 4's `TAPE_READER_VERSION` rule holds.
@@ -3810,3 +3822,66 @@ named as skipped where they are not), then write the three records, and commit `
     - The doc-truth test passes (91).
     - No Rust changed, so the codegen was not run, and nothing under `crates/`, `src/`, `tests/`, `scripts/` or
       `spec/` is newer than the marker.
+
+### P29 (2026-11-14, deferred by D17: the desk half is committed, and the session and the lab's checks wait)
+
+**Resuming this phase?** Everything above the session is done and committed (D17): the change in item 2 and its
+tests. The install has expired by then (item 5). What is left is item 6's re-sign, the user's session with the
+run sheet in item 7, then the lab's checks in item 8.
+
+1. **The four questions, settled with the user**: the P29 section's "Settled with the user on 2026-11-14".
+2. **The originals are kept: one small change before the install.** P18's finding pointed at `TakenPhoto`'s
+   `Drop`, but that file is Swift's raw RGBA, 48 MB at 12 MP. What is worth keeping is the camera's own JPEG
+   (quality 0.95, `PhotoSource.store`), which `golf-lab read-tape` decodes with no ffmpeg. So the switch went
+   where that JPEG was deleted, in Dart:
+   - `Photo.keep(directory)` (`app/lib/src/phone/phone.dart`) moves the copy under its own name, numbering a
+     second photo of the same second `-2`, and never throws. `drill_flow.dart`'s shutter calls it in place of
+     `discard`, so a photo Swift could not decode is kept too, the one most worth having at the desk.
+   - `tapeOriginalsPath` (`.app/tape_originals`, Dart) and `TAPE_ORIGINALS_DIR` (`crates/app/src/drill.rs`) name
+     the directory, each pinned in its own language's test. `export.rs`'s C16 list walks it, and the lab counts
+     every entry ignored (dotted path), so no lab change was needed.
+   - **Tests**: `phone_test.dart`'s `keep` group (3), a pin in `drills_test.dart`, the real-Rust first-strike test
+     now asserting the photo kept rather than discarded, and `export_roundtrip.rs`'s
+     `a_kept_drill_photo_goes_in_the_zip_and_the_lab_copies_it_nowhere`.
+   - **A widget-test trap**: an unawaited chain of `dart:io` calls moves only between a real wait and a pump in
+     `testWidgets`, so the real-Rust test alternates `runAsync` delays and `pump`s. `discard` passed without it
+     because it is one call.
+   - **What it costs**: the originals accumulate on the phone, and every export carries all of them (C16's export
+     is cumulative). `drill_flow.sh`'s zip of 20 synthetic photos was 30 MB. That is the user's theme, "we can
+     never have too much data", and nothing prunes them.
+3. **Verify, before the install**: `flutter analyze` clean, `dart format` changed nothing, `flutter test` passes
+   225 (4 new), `cargo test -p app` passes 407, `cargo fmt --check` clean, and `app/tool/drill_flow.sh` held: 22
+   strikes, 20 kept originals in the zip, both imports clean and the second changing nothing.
+4. **For P31: `cargo clippy -- -D warnings` fails on this Mac's toolchain** (rustc and clippy 1.99.1,
+   2026-10-13), in code no phase of M46 touched since it was written: `impact` (4: `sort_by_key`, two
+   `needless_range_loop`, `manual_is_multiple_of`), `storage` (1), `ocr`'s `cv/clahe.rs:47` and
+   `crates/app/src/drill.rs:1656` (`sort_by_key`). Newer lints, as M33's P0 found. P29's change adds none.
+5. **The install**: `flutter run --release -d 00008130-000131212E01001C --no-resident` at
+   **2026-11-14 09:20 −06:00**, on an iPhone 15 Pro Max on iOS 26.6.2. Flutter names the phone by its hardware
+   UDID, not `devicectl`'s CoreDevice id (`030C139C-…`). The golfer, the bag and `.app/state.json` survived it.
+   The phone's `Documents/` was pulled first, to the session's scratchpad (9 files, 4.3 MB).
+   **The signing profile was reused, not renewed: it expires 2026-11-15 18:02 UTC (12:02 CST)**, M38 P29's
+   profile, so the app stops launching then.
+6. **For P29's resume: re-sign before the session.** The install of item 5 expires on 2026-11-15, so the session
+   starts with a fresh install: `flutter run --release -d 00008130-000131212E01001C --no-resident` from `app/`,
+   after `. app/tool/env.sh`. If Xcode reuses the expired profile, the launch is refused, and a fresh profile is
+   the fix (M38 P29 findings 4 and 5). Pull the phone's `Documents/` first, since a reinstall keeps the data but
+   a delete does not. Check the expiry with `security cms -D -i build/ios/iphoneos/Runner.app/embedded.mobileprovision`.
+7. **The run sheet the user was given**, with the settled questions applied. The 7 iron (iron label, mid iron)
+   and the driver (driver label) are the exit's two categories, from a bag of 4i to 9i, PW, driver and putter:
+   1. A fresh label on each. Ball, then Drills, Impact, STRIKEPRO tape, 7i.
+   2. The 7 iron: a 10-strike baseline, then at least two ladder blocks. Photograph the label after every
+      strike, hosel in view.
+   3. The driver: a 10-strike baseline.
+   4. Skip a photo twice, on two different labels, never on a label's first photo.
+   5. A few strikes' only photo 20 to 30° off square, about two per club, noted.
+   6. A new label at 6 to 10 marks, or when it lifts. Tap the mark when asked. "Missed the tape" only for a
+      real miss.
+   7. Answer suggestions as the user likes, and open the progress views and the heat map.
+   8. Settings, Export, and AirDrop the zip to the Mac.
+   About 40 strikes: 4 or 5 iron labels and 1 or 2 driver labels. The impressions to note are the "For P29"
+   items of the P22 to P28 findings, listed in that reply as questions.
+8. **What the session does with the zip**, unchanged from the section: copy the zip under the gitignored
+   `data/raw/`, take `.app/tape_originals/` out of it by hand for `golf-lab read-tape`, import it with `golf-lab
+   import-export` into `data/processed/drills/`, check exit item 2, import it again for exit item 3, and build
+   one contact sheet of every crop with its reading and a `WRONG_MM` ring for the user to flag (exit item 1).

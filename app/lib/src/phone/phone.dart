@@ -140,6 +140,38 @@ class Photo {
       // Not empty, or already gone.
     }
   }
+
+  /// Moves the copy into [directory] under its own name, made if missing, then removes its directory
+  /// under `tmp/` as [discard] does. [M46 P29]
+  ///
+  /// The drill keeps every photo it took (the user's call at P29, against the plan's C16), so the desk
+  /// can re-read a session. A camera photo's name is when it was taken, so a name already there is
+  /// one second's second photo, and it gets `-2`, `-3` before its suffix rather than replacing a kept
+  /// photo. **Never throws**: a photo that cannot be moved is deleted as [discard] deletes it, since the
+  /// strike's crop is still its record.
+  Future<void> keep(String directory) async {
+    final file = File(path);
+    try {
+      final into = await Directory(directory).create(recursive: true);
+      final name = file.uri.pathSegments.last;
+      final dot = name.lastIndexOf('.');
+      final stem = dot > 0 ? name.substring(0, dot) : name;
+      final suffix = dot > 0 ? name.substring(dot) : '';
+      var target = File('${into.path}/$name');
+      for (var n = 2; await target.exists(); n++) {
+        target = File('${into.path}/$stem-$n$suffix');
+      }
+      try {
+        await file.rename(target.path);
+      } on FileSystemException {
+        // Another volume: a copy, and the delete below.
+        await file.copy(target.path);
+      }
+    } on FileSystemException {
+      // Gone, or the directory cannot be made. The crop is the strike's record either way.
+    }
+    await discard();
+  }
 }
 
 /// What a library pick answered.

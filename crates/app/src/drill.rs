@@ -213,6 +213,14 @@ pub const FAILED_JPEG_QUALITY: u8 = 90;
 /// The pending strikes' directory, under `Dirs::app` (the module doc).
 pub const PENDING_DIR: &str = "drill_pending";
 
+/// Where Dart keeps every drill photo as the camera wrote it, under `Dirs::app`, once this module has
+/// answered (`Photo.keep`). The user chose at P29 to keep the originals rather than delete them as the
+/// plan's C16 had it, so the desk can re-read a session and a real-photo gate has photos. Nothing here
+/// reads it. The export walks it, and `tapeOriginalsPath` in `app/lib/src/state/drill_flow.dart`
+/// spells the same name, pinned on each side by `tests/export_roundtrip.rs` and
+/// `app/test/drills_test.dart`. [M46 P29]
+pub const TAPE_ORIGINALS_DIR: &str = "tape_originals";
+
 /// Where Swift writes each photo for this call, under `Dirs::app` (C16).
 pub const TMP_DIR: &str = "tmp";
 

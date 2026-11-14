@@ -5,6 +5,33 @@ This is your "pick up where I left off" document.
 
 ---
 
+## 2026-11-14 — M46 P22–P29: the impact drill, desk-complete and paused before its range session
+
+**Duration**: 2026-11-13 to 2026-11-14, on the Mac. P22 to P28 ran under `/orchestrate`, one commit each, and
+P29's desk half ran attended. **M46 is mostly complete, 29/32 phases**, and the user has put its range
+session off for a while (the plan's D17). Nothing is pushed.
+
+**To pick up where this left off, read the M46 plan's checklist, D17, and its "P29 (2026-11-14, …)" findings**
+(`grep -n '^### P29 (' docs/plans/m46-impact-drill.md`). Not this entry, and not the plan end to end.
+
+**What was built.** The Drills page on the phone (P22 to P25): Swift decodes the label photo for Rust, then the
+picker, the strike loop, the pick and "Missed the tape", the baseline, the ladder's block sheets, suggestions,
+differential calls, and the progress view with its dots and heat map. Then the golf-ball navigation, as a
+widget (P26) and in place of the tab bar (P27). P28 ran the whole drill on the Simulator over synthetic
+photos, through the lab's import twice, with every placed strike within 0.049 mm of where it was drawn.
+
+**P29's desk half.** The user settled its four questions: the originals are kept, the truth is by eye with the
+error measured later, and two photos are skipped on purpose while a few are taken off square. Keeping the
+originals was one small change: `Photo.keep` moves each drill photo into `.app/tape_originals/`, which the
+export carries and the lab ignores. The app was reinstalled on the iPhone, but on a signing profile that
+expires on 2026-11-15, so the session starts with a re-sign (findings item 6).
+
+**Left open.** P29's session and its lab checks, then P30 (docs) and P31 (close). The "For P29" UX questions
+from P22 to P28 wait on the phone. `cargo clippy -- -D warnings` fails on this Mac's newer toolchain in code
+M46 did not change (findings item 4, for P31).
+
+---
+
 ## 2026-11-12 — M43 P23: LLM evaluation and observability
 
 **Duration**: 2026-11-09 to 2026-11-12, twenty-four phases (P0–P23). M43 goes ✅ **24/24** and is
