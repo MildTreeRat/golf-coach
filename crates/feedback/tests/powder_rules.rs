@@ -20,7 +20,8 @@ use feedback::drill_rules;
 use feedback::powder_rules::{
     ball_first_line, baseline_progress, baseline_tip, block_result, divot_line, ladder_progress,
     level_line, low_point_line, stage_name, strike_line, window_line, window_text, window_verdict,
-    ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TARGET_SIDE,
+    ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END,
+    TAP_START, TARGET_SIDE,
 };
 
 const INSTALL: &str = "3fa2";
@@ -258,6 +259,13 @@ fn the_card_and_diagram_have_their_fixed_lines() {
     assert_eq!(TARGET_SIDE, "Target");
 }
 
+/// The pick's two prompts [M44 P11]: the start first, then the end, each a line.
+#[test]
+fn the_pick_asks_for_the_divots_start_then_its_end() {
+    assert_eq!(TAP_START, "Tap where the new divot starts");
+    assert_eq!(TAP_END, "Now tap where it ends");
+}
+
 // --- Where the club is -----------------------------------------------------------------------------
 
 #[test]
@@ -417,6 +425,8 @@ fn every_line() -> Vec<String> {
         NO_DIVOT.to_string(),
         NOT_OFFERED.to_string(),
         NEW_LINE.to_string(),
+        TAP_START.to_string(),
+        TAP_END.to_string(),
         LINE_LABEL.to_string(),
         TARGET_SIDE.to_string(),
         ball_first_line(true).to_string(),

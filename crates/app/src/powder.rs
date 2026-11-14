@@ -1,6 +1,7 @@
 //! The low-point drill by foot powder, on the phone: one photo of the line to the divots it shows,
-//! stored with the strip each was read on, and the club's baseline or block judged when it fills.
-//! [M44 P10]
+//! stored with the strip each was read on, and the club's baseline or block judged when it fills
+//! [M44 P10]. Then the golfer's two declarations on a strike that waits, two taps and "No divot"
+//! [M44 P11].
 //!
 //! This adds no reading, judging, storing or wording of its own. The photo is read by the reader
 //! it is given (`impact::powder::read_powder` from P24), the baseline and a block are judged by
@@ -65,7 +66,34 @@
 //! `.app/powder_pending/`, apart from the tape's `drill_pending/`, as the tape's are held: its id
 //! issued when the photo is taken, holding the strike **as it is stored if nobody resolves it** (not
 //! read, `not_picked` or `no_new_divot`, with its strip), and the strip's scale, which turns a tap
-//! into inches (P11). The club's next photo stores it as it stands, as the tape's next photo does.
+//! into inches. The club's next photo stores it as it stands, as the tape's next photo does.
+//!
+//! # The golfer's two declarations (C7, C11, M44 P11)
+//!
+//! `pick_divot` and `declare_no_divot` resolve a waiting strike into a stored one, counted, its id
+//! and its place on the line kept from the photo, so neither moves the line. Both are refused, with
+//! the strike left waiting, when the club's stage or window has changed since the photo, as the
+//! tape's are: a strike is judged at the window it was hit at, and that window is no longer the
+//! club's. The club's next photo then stores it as it stands.
+//!
+//! - **A pick takes a `NeedsPick` alone** (C11), where the tape's `pick_mark` also takes a
+//!   `no_new_mark` (the M46 plan's P12 finding 9). The reason is the reference: it stays on
+//!   `no_new_divot` (above), and a pending strike holds its strip as a JPEG, never as the raw bytes a
+//!   reference must be. So a divot picked on a `no_new_divot` photo would still be new against the
+//!   reference the next photo is read with, and once the reader sees it there it would be counted a
+//!   second time. Left alone, the retake that the kept reference is for reads it, or the club's next
+//!   photo reads it as a missed photo's second divot (C6), each once. A `NeedsPick` advanced the
+//!   reference when its photo was taken, so its pick is never seen again.
+//! - **"No divot" takes a `no_new_divot` alone** (C7), as the tape's "missed the tape" takes only a
+//!   `no_new_mark`: a photo whose new divot was seen took turf. The declaration keeps its strip as its
+//!   crop, which `PowderStrike` allows, so the photo it was declared on stays with it.
+//! - **Each tap is a share across the strip** from its left edge, turned into inches through the
+//!   strip's scale the pending strike holds. **The two are put in order**: a divot's start is its end
+//!   away from the target, and the strip is turned with the target to the right (C10), so the start
+//!   is the left tap whichever came first, and `PowderStrike` refuses an end before its start (the
+//!   plan's P6 finding 2). Ordering them loses nothing, since the order the taps came in says nothing
+//!   the strip does not. Two taps on one place are a divot of no length, which `PowderStrike` accepts
+//!   as it accepts the reader's.
 //!
 //! # Blocks (C6)
 //!
@@ -104,7 +132,7 @@ use contracts::Timestamp;
 use feedback::powder_rules::{
     ball_first_line, baseline_progress, baseline_tip, block_result, ladder_progress,
     low_point_line, strike_line, window_verdict, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE,
-    NOT_OFFERED, TARGET_SIDE,
+    NOT_OFFERED, NO_DIVOT, TAP_END, TAP_START, TARGET_SIDE,
 };
 use impact::tape::Handedness;
 use impact::Frame;
@@ -131,6 +159,22 @@ const PENDING_RECORD: &str = "json";
 /// The refusal every photo meets until P24 wires the reader (`record`'s doc).
 const NO_READER: &str = "The foot-powder reader is not on this phone yet, so the photo was not \
                          read and nothing was stored.";
+
+/// A waiting strike that can no longer be resolved, because its club has moved on (the module doc).
+const MOVED_ON: &str = "This club's stage or window has changed since the photo, so its strike \
+                        cannot be placed now. The club's next photo stores it as not read.";
+
+/// A pick on a strike waiting with nothing new (the module doc says why it is refused).
+const NOTHING_TO_TAP: &str = "Nothing new was seen by the line in this photo, so there is no \
+                              divot to tap. Say there was no divot, or take the photo again.";
+
+/// "No divot" on a strike whose new divot was seen.
+const DIVOT_SEEN: &str = "A new divot was seen by the line in this photo, so the club took turf. \
+                          Tap where it starts and where it ends.";
+
+/// A pick on a strip the reader handed no scale with (`Across::of`).
+const NO_SCALE_TO_TAP: &str = "This photo's strip has no scale to place a tap by, so its divot \
+                               cannot be picked. Take the next photo.";
 
 // --- The reader's seam (C8) ----------------------------------------------------------------------
 
@@ -309,6 +353,111 @@ pub fn record_powder_photo_with(
             }
         }
     };
+    drill.commit(&mut next, now, &plan)?;
+    drill.answer(&next, &club_strikes, &plan, status)
+}
+
+// --- The golfer's two declarations (C7, C11) ------------------------------------------------------
+
+/// `pick_divot`'s body: two taps, each 0 to 1 across the strip from its left edge, the start's
+/// first as the golfer was asked, though either order makes the same divot (the module doc).
+pub(crate) fn pick(
+    root: &str,
+    pending_id: &str,
+    start_x: f64,
+    end_x: f64,
+    now: &str,
+) -> Result<PowderOutcome, String> {
+    for tap in [start_x, end_x] {
+        if !(tap.is_finite() && (0.0..=1.0).contains(&tap)) {
+            return Err(format!(
+                "a tap is from 0 to 1 across the strip, and {tap} is not on it"
+            ));
+        }
+    }
+    resolve(root, pending_id, Declared::Pick([start_x, end_x]), now)
+}
+
+/// `declare_no_divot`'s body.
+pub(crate) fn declare(root: &str, pending_id: &str, now: &str) -> Result<PowderOutcome, String> {
+    resolve(root, pending_id, Declared::NoDivot, now)
+}
+
+/// What the golfer said of a waiting strike.
+enum Declared {
+    /// The two taps, each 0 to 1 across the strip, in the order they were made.
+    Pick([f64; 2]),
+    NoDivot,
+}
+
+/// A waiting strike resolved by the golfer's declaration (the module doc), stored, counted and, at
+/// a block's tenth, judged.
+fn resolve(
+    root: &str,
+    pending_id: &str,
+    declared: Declared,
+    now: &str,
+) -> Result<PowderOutcome, String> {
+    let _one_at_a_time = one_writer();
+    let now = parse_now(now)?;
+    let root = PathBuf::from(root);
+    let pending = read_pending(&root, pending_id)?
+        .ok_or_else(|| format!("no strike is waiting under '{pending_id}'"))?;
+    let mut strike = pending.strike.clone();
+    let drill = Drill::open(&root, &strike.player_id, strike.club, now)?;
+    let mut next = drill.state.clone();
+    let club = drill.club_state(&next);
+    if club.stage != strike.stage || window_of(club) != strike.window_in {
+        return Err(MOVED_ON.to_string());
+    }
+    let mut club_strikes = drill.club_strikes()?;
+    if club_strikes.iter().any(|held| held.strike_id == pending_id) {
+        // An earlier call stored it and was cut off before it took the pending away.
+        remove_pending(&root, pending_id)?;
+        return Err(format!("strike '{pending_id}' is already stored"));
+    }
+
+    strike.not_read = None;
+    let status = match declared {
+        Declared::Pick(taps) => {
+            if pending.kind != PendingKind::NeedsPick {
+                return Err(NOTHING_TO_TAP.to_string());
+            }
+            // Held to `Across::of`'s test again, since the record is a file on the phone.
+            let across = pending
+                .across
+                .filter(Across::drawable)
+                .ok_or(NO_SCALE_TO_TAP)?;
+            let [a, b] = taps.map(|tap| across.inches(tap));
+            strike.divot_start_in = Some(a.min(b));
+            strike.divot_end_in = Some(a.max(b));
+            strike.source = Some(PowderSource::Picked);
+            PowderStatus::Picked
+        }
+        Declared::NoDivot => {
+            if pending.kind != PendingKind::NoNewDivot {
+                return Err(DIVOT_SEEN.to_string());
+            }
+            strike.source = Some(PowderSource::DeclaredNoDivot);
+            PowderStatus::NoDivot
+        }
+    };
+    let crop = fs::read(pending_path(&root, pending_id, PENDING_JPEG)).ok();
+    if crop.is_none() {
+        if strike.source == Some(PowderSource::Picked) {
+            return Err(format!(
+                "the strip strike '{pending_id}' waited with is gone, so no tap on it can be stored"
+            ));
+        }
+        strike.crop = None;
+    }
+    let mut plan = Plan {
+        resolved: Some(pending_id.to_string()),
+        // Nothing is drawn across a strip that is gone.
+        across: pending.across.filter(|_| crop.is_some()),
+        ..Plan::default()
+    };
+    drill.land(&mut next, &mut club_strikes, &mut plan, strike, crop, now)?;
     drill.commit(&mut next, now, &plan)?;
     drill.answer(&next, &club_strikes, &plan, status)
 }
@@ -555,7 +704,11 @@ impl Drill {
         }
         self.store
             .put_state(next)
-            .map_err(|error| failed("the drill's state", error))
+            .map_err(|error| failed("the drill's state", error))?;
+        if let Some(id) = &plan.resolved {
+            remove_pending(&self.root, id)?;
+        }
+        Ok(())
     }
 
     /// The card (C18): the strikes stored, the waiting one, and the club's block as it now stands.
@@ -600,6 +753,11 @@ impl Drill {
             strip: plan.across.map(|across| strip_view(across, hit_at)),
             message: plan.reason.map(|reason| reason.sentence().to_string()),
             retake_helps: plan.reason.is_some_and(PowderNotRead::retake_helps),
+            tap_prompts: match status {
+                PowderStatus::NeedsPick => vec![TAP_START.to_string(), TAP_END.to_string()],
+                _ => Vec::new(),
+            },
+            no_divot_label: (status == PowderStatus::NoNewDivot).then(|| NO_DIVOT.to_string()),
             line_note: shown
                 .iter()
                 .any(|strike| strike.n_on_line == 1)
@@ -673,6 +831,8 @@ struct Plan {
     strikes: Vec<(PowderStrike, Option<Vec<u8>>)>,
     /// A strike to hold for the golfer, and its strip's JPEG.
     pending: Option<(Pending, Vec<u8>)>,
+    /// The pending strike this call resolved, to take away once it is stored.
+    resolved: Option<String>,
     /// The line's next reference, raw RGB.
     reference: Option<Vec<u8>>,
     /// Why the photo placed nothing, for the card.
@@ -687,7 +847,7 @@ struct Plan {
 
 /// How inches from the line land across a strip: its width, where the line runs, and its scale,
 /// all in the strip's pixels. Kept with a pending strike, since its JPEG holds none of them and a tap
-/// on it is turned into inches through them (P11).
+/// on it is turned into inches through them ([`Across::inches`]).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 struct Across {
     width_px: f64,
@@ -700,21 +860,33 @@ impl Across {
     /// scale that is not a finite number. The strike's inches are the reader's own and are stored
     /// whatever this answers; only the drawing goes without.
     fn of(strip: &Strip) -> Option<Across> {
-        let across = Across {
+        Some(Across {
             width_px: strip.frame.width as f64,
             line_x_px: strip.line_x_px,
             px_per_in: strip.px_per_in,
-        };
-        let drawable = across.width_px > 0.0
-            && across.line_x_px.is_finite()
-            && across.px_per_in.is_finite()
-            && across.px_per_in > 0.0;
-        drawable.then_some(across)
+        })
+        .filter(Across::drawable)
+    }
+
+    /// A width, a line and a scale that are finite numbers, and a width and scale above nothing, so
+    /// that a share and an inch each turn into the other as a finite number.
+    fn drawable(&self) -> bool {
+        self.width_px.is_finite()
+            && self.width_px > 0.0
+            && self.line_x_px.is_finite()
+            && self.px_per_in.is_finite()
+            && self.px_per_in > 0.0
     }
 
     /// Inches from the line, + after it, as a share across the strip from its left edge.
     fn share(self, inches: f64) -> f64 {
         (self.line_x_px + inches * self.px_per_in) / self.width_px
+    }
+
+    /// A share across the strip from its left edge, a tap, as inches from the line: `share`'s
+    /// inverse (the plan's P10 finding 4).
+    fn inches(self, share: f64) -> f64 {
+        (share * self.width_px - self.line_x_px) / self.px_per_in
     }
 }
 
@@ -760,8 +932,8 @@ fn strip_view(across: Across, window_in: Option<f64>) -> StripView {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 struct Pending {
     kind: PendingKind,
-    /// The strip's scale, which turns a tap into inches (P11). Absent for a strip nothing can be
-    /// drawn across ([`Across::of`]), which then takes no tap.
+    /// The strip's scale, which turns a tap into inches. Absent for a strip nothing can be drawn
+    /// across ([`Across::of`]), which then takes no tap.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     across: Option<Across>,
     /// The strike as it is stored if nobody resolves it: not read, with its reason and its strip.

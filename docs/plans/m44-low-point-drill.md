@@ -57,7 +57,7 @@ precondition.
 | **P8** | 🪟 `analysis::powder`: inside the window, the baseline, a block, the estimated low point | ✅ Done *(2026-11-14)* |
 | **P9** | 🪟 `feedback::powder_rules`: the sentences | ✅ Done *(2026-11-14)* |
 | **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ✅ Done *(2026-11-14)* |
-| **P11** | 🪟 Facade: the two-tap pick and "No divot" | ⬜ |
+| **P11** | 🪟 Facade: the two-tap pick and "No divot" | ✅ Done *(2026-11-14)* |
 | **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ⬜ |
 | **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ⬜ |
 | **P14** | 🍎 Codegen, and Swift's powder camera overlay | ⬜ |
@@ -1342,3 +1342,71 @@ made.
     clean. The clippy count for `-p app --all-targets` is 18 before and after, and the one in `crates/app` is the
     old `sort_by` in `drill.rs`. `cargo doc -p app --no-deps` shows the one old warning (`events`). The doc-truth
     test passes (91).
+
+### P11 (2026-11-14)
+
+1. **C7 and C11 are `api::powder::pick_divot(root, pending_id, start_x, end_x, now)` and `declare_no_divot(root,
+   pending_id, now)`**, over `crate::powder`'s `pick`, `declare` and one `resolve`, the tape's shape. `PowderStatus`
+   gained `Picked` and `NoDivot`, and `PowderOutcome` two fields, `tap_prompts` (the two prompts on `NeedsPick`,
+   empty otherwise) and `no_divot_label` (`NO_DIVOT` on `NoNewDivot`, `None` otherwise). `powder.rs` gained
+   `Plan::resolved` (the pending is taken away after the state is written, as the tape's is), `Across::drawable`
+   and `Across::inches` (P10 finding 4's formula, `share`'s inverse), and a module-doc section, *The golfer's two
+   declarations*. `crate::drill` is untouched.
+2. **Calls this phase made beyond the plan's wording**, each in `powder.rs`'s module doc:
+   - **A pick takes a `NeedsPick` alone, and refuses a `no_new_divot`**, where the tape's `pick_mark` takes both (P10
+     finding 4 left it here). The reference stays on `no_new_divot` (P10), and a pending holds its strip as a JPEG,
+     never as the raw bytes a reference must be, so a divot picked there would still be new against the next
+     photo's reference, and counted twice once the reader saw it. Left alone, the retake the kept reference is for
+     reads it, or the next photo reads it as a missed photo's second divot (C6). This is C11's wording ("On
+     `NeedsPick` the user taps") taken literally. **"No divot" takes a `no_new_divot` alone** (C7), as the tape's
+     "missed the tape" refuses a `NeedsPick`.
+   - **The two taps are put in order**, not refused: the start is the end away from the target, which is the left
+     tap on a strip turned target-right (C10), so the order they came in says nothing the strip does not. Two taps on
+     one place are a divot of no length, which `PowderStrike` accepts (P6 finding 2). A tap is finite and within
+     `0..=1`, both edges on the strip, or the call is refused before anything is read.
+   - **Refused, with the strike left waiting and nothing written**: a tap off the strip; a pick on a `no_new_divot`
+     or "No divot" on a `NeedsPick`; the club's stage or window changed since the photo (the tape's rule, its
+     sentence with "window" for "level"); a strip with no scale, the pending's `across` held to `Across::of`'s test
+     again since it is a file on the phone; and a pick whose strip JPEG is gone. An id no strike waits under, or one
+     that is no strike id, is `read_pending`'s refusal. A pending already stored (a call cut off) is taken away and
+     refused, as the tape's is.
+   - **Neither declaration moves the line or the reference**: the id and the place were taken with the photo (P10),
+     and a `NeedsPick` already advanced the reference. A "No divot" keeps its strip as its crop (`PowderStrike`
+     allows it), and goes without one if the JPEG is gone, when the card draws no strip either.
+   - **The facade's refusal sentences are constants in `powder.rs`** (`MOVED_ON`, `NOTHING_TO_TAP`, `DIVOT_SEEN`,
+     `NO_SCALE_TO_TAP`), as the tape's are inline in `drill.rs` and P10's `NO_READER` is. They are `Err`s, never a
+     card's line.
+3. **`crates/feedback` gained `powder_rules::TAP_START` ("Tap where the new divot starts") and `TAP_END` ("Now tap
+   where it ends")**, outside this phase's Files line, as P9 finding 5 allowed a later phase to add a missing string.
+   P10 finding 4 left the prompt to P11 or P25. Taking it here keeps rule 8 (Rust hands every display string, where
+   the tape's Dart keeps its own `tapPrompt`) and lets P14's codegen bind the field, so P25 needs no Rust.
+   `tests/powder_rules.rs` pins both and adds them to its sweep of lines (27 tests).
+4. **For P12**: the done line's "a pending strike ... a restart discards is stored as `not_picked`" is half yours,
+   since the restart is `fresh_powder_baseline`. Call `discard_pending(&root, &drill.store, club)` before abandoning
+   the block (P10 finding 5), and pin that a waiting `NeedsPick` is then stored `not_picked` (a `no_new_divot` as
+   `no_new_divot`), and that a pick on it afterwards is refused with "no strike is waiting". `resolve`'s
+   stage-or-window check is not enough alone: a fresh baseline from the baseline moves neither, so without the
+   discard a pick after it would land in the new baseline a strike hit in the abandoned one.
+5. **For P14**: `api::powder` gained `pick_divot`, `declare_no_divot`, `PowderStatus::Picked` and `NoDivot`, and
+   `PowderOutcome::tap_prompts` (`Vec<String>`) and `no_divot_label`, so a Dart `switch` over `PowderStatus` has six
+   cases.
+6. **For P25**: on `NeedsPick`, show `tap_prompts[0]` until the first tap and `tap_prompts[1]` until the second, then
+   call `pick_divot` with both shares across the image at `strip_path`, in either order. On `NoNewDivot`, offer a
+   button labelled `no_divot_label` and, when `retake_helps`, a retake; it takes no tap. An `Err` from either call
+   leaves the strike waiting, and its string is a sentence to show. A second tap on the first's spot stores a divot
+   of no length, so whether Dart lets a second tap undo the first is P25's layout call.
+7. **For P29**: the prompts and the four refusal sentences are provisional, and the real session judges them.
+8. **Tests**: `crates/app/tests/powder_record.rs` gained ten, through the `api` functions as Dart calls them, plus
+   helpers `pick`, `declare` and `written` (every file under `drills/` and `powder_pending/`, to show a refusal
+   wrote nothing). They pin: a pick stored in inches worked by hand, with its id, place, strip, card, geometry and
+   prompts; taps in either order, a fat pick and a divot of no length; both strip edges taking a tap and four taps
+   off it refused; a picked tenth judging the baseline; "No divot" stored, counted, outside the window, with its
+   strip and the reference kept; each declaration refusing the other's wait; picks and declarations on ids not
+   waiting (never issued, read, resolved, stored by the next photo, malformed); a stage and a window changed since
+   the photo, then the next photo storing the strike as it waited; a cut-off call's leftover; and a pick with no
+   strip, no scale or a changed scale, beside "No divot" with no strip. P10's 23 are unedited.
+9. **Verify**: `cargo test -p app` passes (lib 28, `powder_record` 33, and every other file as before: `drill_record`
+   18, `drill_actions` 9, `drill_progress` 11, `export_roundtrip` 35). `cargo test -p feedback` passes
+   (`powder_rules` 27). `cargo fmt --check` is clean. The clippy count for `-p app --all-targets` is 18 before and
+   after, and for `-p feedback --all-targets` 0. `cargo doc -p app --no-deps` shows the one old warning (`events`),
+   and `-p feedback` `rules`' four old ones. The doc-truth test passes (91).

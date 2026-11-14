@@ -86,6 +86,15 @@ use contracts::powder::{PowderSource, PowderStage, PowderStrike, WINDOWS_IN};
 /// every window, which the window verdict says.
 pub const NO_DIVOT: &str = "No divot";
 
+/// The two prompts over a strip waiting for the golfer's pick (C11), the first tap's and then the
+/// second's [M44 P11]. Here and not in Dart, as the tape's `tapPrompt` is, for the module doc's
+/// reason. The facade puts the start first and the end second whichever way round the golfer taps,
+/// because the start is the end away from the target, the left one on the strip, so the prompts'
+/// order is a help to the golfer and decides nothing.
+pub const TAP_START: &str = "Tap where the new divot starts";
+/// See [`TAP_START`].
+pub const TAP_END: &str = "Now tap where it ends";
+
 /// Rule 6's guesstimate, said once on every view that shows a divot's inches (the module doc). It
 /// names both of C10's accepted errors: the scale is the ball's, and perspective is not corrected.
 pub const GUESSTIMATE_NOTE: &str = "Inches are a guesstimate: each photo is scaled by the ball in \

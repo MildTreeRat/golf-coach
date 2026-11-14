@@ -1,19 +1,24 @@
 //! `record_powder_photo`, driven as Dart drives it: a raw RGBA file under `.app/tmp/`, strings in and
-//! a card out, against a scratch data root. [M44 P10]
+//! a card out, against a scratch data root [M44 P10]. Then the golfer's two declarations on a strike
+//! that waits, `pick_divot` and `declare_no_divot` [M44 P11].
 //!
 //! **Every photo here is stood in**: a tiny raw file, and a reader that answers what the test says,
 //! through `app::powder::record_powder_photo_with`, because `impact::powder` is not built until P18
 //! to P22 and is wired at P24, which adds a test through it. What is pinned is what does not depend
 //! on the pixels: the ids and the line's places, the strip and the reference, a baseline and a
 //! block judged at their tenth, two divots over a block's end, the waiting strikes, the refusals,
-//! and the card's words and geometry.
+//! and the card's words and geometry. A declaration resolves what a stood-in photo left waiting, so
+//! its taps are worked by hand across the stood-in strip.
 
 use std::cell::RefCell;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
-use app::api::powder::{record_powder_photo, PowderIn, PowderOutcome, PowderStatus, StripSpan};
+use app::api::powder::{
+    declare_no_divot, pick_divot, record_powder_photo, PowderIn, PowderOutcome, PowderStatus,
+    StripSpan,
+};
 use app::api::setup::{create_golfer, init_state, Handedness as Hand};
 use app::powder::{record_powder_photo_with, Reading, SeenDivot, Strip, PENDING_DIR};
 use app::Dirs;
@@ -26,7 +31,8 @@ use contracts::powder::{
 };
 use contracts::Timestamp;
 use feedback::powder_rules::{
-    baseline_tip, block_result, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, TARGET_SIDE,
+    baseline_tip, block_result, window_verdict, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE,
+    NOT_OFFERED, NO_DIVOT, TAP_END, TAP_START, TARGET_SIDE,
 };
 use impact::tape::Handedness;
 use impact::Frame;
@@ -157,6 +163,44 @@ impl Phone {
 
     fn last_line(&self) -> Option<Vec<u8>> {
         self.store().last_line().expect("a readable last strip")
+    }
+
+    /// The golfer's two taps on the strike waiting under `id`, each a share across its strip.
+    fn pick(&self, id: &str, start_x: f64, end_x: f64) -> Result<PowderOutcome, String> {
+        pick_divot(
+            self.root.clone(),
+            id.to_string(),
+            start_x,
+            end_x,
+            NOW.to_string(),
+        )
+    }
+
+    /// "No divot" on the strike waiting under `id`.
+    fn declare(&self, id: &str) -> Result<PowderOutcome, String> {
+        declare_no_divot(self.root.clone(), id.to_string(), NOW.to_string())
+    }
+
+    /// Everything the drill has written, by path, to show that a refusal changed none of it.
+    fn written(&self) -> Vec<(PathBuf, Vec<u8>)> {
+        fn walk(dir: &Path, into: &mut Vec<(PathBuf, Vec<u8>)>) {
+            let Ok(entries) = fs::read_dir(dir) else {
+                return;
+            };
+            for entry in entries {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    walk(&path, into);
+                } else {
+                    into.push((path.clone(), fs::read(&path).unwrap()));
+                }
+            }
+        }
+        let mut files = Vec::new();
+        walk(&Path::new(&self.root).join("drills"), &mut files);
+        walk(&Dirs::of(&self.root).app.join(PENDING_DIR), &mut files);
+        files.sort();
+        files
     }
 
     fn pending(&self, id: &str) -> [PathBuf; 2] {
@@ -904,4 +948,346 @@ fn the_powder_drill_writes_nothing_of_the_tapes() {
     let tape = DrillStore::open(&phone.root, "aaron").unwrap();
     assert!(!tape.dir().exists());
     assert!(!Dirs::of(&phone.root).app.join("drill_pending").exists());
+}
+
+// --- The golfer's two declarations [P11] ------------------------------------------------------------
+
+/// Two taps on a waiting strip (C11), turned into inches through the strip's scale: stored as picked
+/// with the strip it waited with, counted, and the waiting strike taken away. Its id and its place on
+/// the line are the photo's, and the reference is the one the photo advanced.
+#[test]
+fn two_taps_on_a_waiting_strip_store_a_picked_divot_in_inches_from_the_line() {
+    let phone = Phone::new();
+    let waiting = phone.stand_in("7i", needs_pick(40));
+    assert_eq!(waiting.tap_prompts, [TAP_START, TAP_END]);
+    assert_eq!(waiting.no_divot_label, None);
+    let held = fs::read(&phone.pending("a1b2-1")[1]).unwrap();
+
+    let outcome = phone.pick("a1b2-1", share(1.0), share(3.0)).unwrap();
+    assert_eq!(outcome.status, PowderStatus::Picked, "{outcome:?}");
+    let picked = phone.strike("a1b2-1");
+    assert_eq!(picked.source, Some(PowderSource::Picked));
+    assert_eq!(picked.not_read, None);
+    let (start, end) = picked.divot().expect("a divot");
+    assert!(close(start, 1.0) && close(end, 3.0), "{start}, {end}");
+    assert_eq!((picked.line_id.as_str(), picked.n_on_line), ("a1b2-P1", 1));
+    assert_eq!(
+        (picked.stage, picked.window_in),
+        (PowderStage::Baseline, None)
+    );
+    assert_eq!(picked.crop, Some(crop_file("a1b2-1")));
+    let crop = phone.store().crop_path("a1b2-1");
+    assert_eq!(fs::read(&crop).unwrap(), held, "the strip it waited with");
+    assert!(phone.pending("a1b2-1").iter().all(|path| !path.exists()));
+    let state = phone.state();
+    assert_eq!((state.strikes_issued, state.lines_issued), (1, 1));
+    assert_eq!(state.line.map(|line| line.n_on_line), Some(1));
+    assert_eq!(state.clubs[&ClubId::SevenIron].block, ["a1b2-1"]);
+    assert_eq!(phone.last_line(), Some(strip(40).frame.rgb));
+
+    assert_eq!(outcome.pending_id, None);
+    assert_eq!(outcome.strip_path, Some(crop.display().to_string()));
+    assert_eq!(outcome.strikes.len(), 1);
+    let card = &outcome.strikes[0];
+    assert_eq!(card.strike_id, "a1b2-1");
+    assert_eq!(
+        card.divot,
+        "Divot starts 1.0 in after the line, ends 3.0 in after it (picked)"
+    );
+    assert_eq!(card.verdict, None, "the baseline has no window");
+    assert_eq!(card.ball_first.as_deref(), Some("Ball first"));
+    assert_eq!(
+        card.low_point.as_deref(),
+        Some("Low point about 2.0 in after the line (estimated)")
+    );
+    let bar = card.bar.expect("a bar");
+    assert!(close(bar.from, 0.4) && close(bar.to, 0.8), "{bar:?}");
+    assert!(close(card.low_point_at.unwrap(), 0.6));
+    assert!(close(outcome.strip.expect("a strip").line_at, 0.2));
+    assert_eq!(outcome.guesstimate_note.as_deref(), Some(GUESSTIMATE_NOTE));
+    assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
+    assert_eq!(outcome.block_line, "Baseline: 1 of 10");
+    assert_eq!((outcome.message, outcome.retake_helps), (None, false));
+    assert!(outcome.tap_prompts.is_empty());
+    assert_eq!(outcome.no_divot_label, None);
+}
+
+/// Taps in either order make one divot, starting at the left tap, since the strip has the target to
+/// its right. A start before the line is fat, picked as a reading would have it, and two taps on one
+/// place are a divot of no length, which the contract accepts.
+#[test]
+fn taps_in_either_order_make_one_divot_starting_at_the_left_tap() {
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    let outcome = phone.pick("a1b2-1", share(2.0), share(-0.5)).unwrap();
+    let (start, end) = phone.strike("a1b2-1").divot().unwrap();
+    assert!(close(start, -0.5) && close(end, 2.0), "{start}, {end}");
+    assert_eq!(
+        outcome.strikes[0].ball_first.as_deref(),
+        Some("Fat: the club met the ground before the ball")
+    );
+    let bar = outcome.strikes[0].bar.unwrap();
+    assert!(close(bar.from, 0.1) && close(bar.to, 0.6), "{bar:?}");
+
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    phone.pick("a1b2-1", 0.5, 0.5).unwrap();
+    let (start, end) = phone.strike("a1b2-1").divot().unwrap();
+    assert_eq!(start, end);
+    assert!(close(start, 1.5), "{start}");
+}
+
+/// Both edges of the strip take a tap, and nothing past them does: a tap off the strip is refused,
+/// nothing is written, and the strike keeps waiting.
+#[test]
+fn a_tap_off_the_strip_is_refused_and_the_strike_keeps_waiting() {
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    let before = phone.written();
+    for (start, end) in [
+        (-0.1, 0.5),
+        (0.5, 1.1),
+        (f64::NAN, 0.5),
+        (0.5, f64::INFINITY),
+    ] {
+        let answer = phone.pick("a1b2-1", start, end).expect_err("off the strip");
+        assert!(answer.contains("from 0 to 1 across the strip"), "{answer}");
+    }
+    assert_eq!(phone.written(), before);
+
+    phone.pick("a1b2-1", 0.0, 1.0).unwrap();
+    let (start, end) = phone.strike("a1b2-1").divot().unwrap();
+    assert!(close(start, -1.0) && close(end, 4.0), "{start}, {end}");
+}
+
+/// A pick is counted as a reading is: a baseline's tenth, picked, judges the baseline.
+#[test]
+fn a_picked_tenth_strike_judges_the_baseline() {
+    let phone = Phone::new();
+    for start in &BASELINE[..9] {
+        phone.stand_in("7i", divot(*start));
+    }
+    let waiting = phone.stand_in("7i", needs_pick(40));
+    assert_eq!(waiting.block_line, "Baseline: 9 of 10");
+    let outcome = phone
+        .pick("a1b2-10", share(BASELINE[9]), share(BASELINE[9] + 1.0))
+        .unwrap();
+    assert_eq!(outcome.block_result, Some(baseline_tip(5, 1.5, true)));
+    assert_eq!(outcome.block_line, "Block: 0 of 10, 0 inside");
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!((club.stage, club.level), (PowderStage::Ladder, Some(4)));
+    assert_eq!(
+        club.history[0].block,
+        (1..=10).map(|n| format!("a1b2-{n}")).collect::<Vec<_>>()
+    );
+}
+
+/// "No divot" (C7, D13), offered on a photo with nothing new: stored as a declaration with no
+/// position and the strip it waited with, counted, and outside the window it was hit at. The
+/// reference stays, since the photo showed nothing new to account for.
+#[test]
+fn no_divot_is_stored_as_a_declaration_counted_and_outside_the_window() {
+    let phone = Phone::new();
+    phone.seed(at_level(PowderStage::Ladder, 3), 0);
+    phone.stand_in("7i", read(10, false, &[(1.0, 3.0)]));
+    let waiting = phone.stand_in("7i", refused(PowderNotRead::NoNewDivot));
+    assert_eq!(waiting.no_divot_label.as_deref(), Some(NO_DIVOT));
+    assert!(waiting.tap_prompts.is_empty());
+    let held = fs::read(&phone.pending("a1b2-2")[1]).unwrap();
+
+    let outcome = phone.declare("a1b2-2").unwrap();
+    assert_eq!(outcome.status, PowderStatus::NoDivot, "{outcome:?}");
+    let declared = phone.strike("a1b2-2");
+    assert_eq!(declared.source, Some(PowderSource::DeclaredNoDivot));
+    assert_eq!((declared.divot(), declared.not_read), (None, None));
+    assert_eq!(
+        (declared.stage, declared.window_in),
+        (PowderStage::Ladder, Some(2.0))
+    );
+    assert_eq!(declared.crop, Some(crop_file("a1b2-2")));
+    assert_eq!(fs::read(phone.store().crop_path("a1b2-2")).unwrap(), held);
+    assert!(phone.pending("a1b2-2").iter().all(|path| !path.exists()));
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1", "a1b2-2"]);
+    assert_eq!(phone.last_line(), Some(strip(10).frame.rgb));
+
+    let card = &outcome.strikes[0];
+    assert_eq!(card.divot, NO_DIVOT);
+    assert_eq!(card.verdict, Some(window_verdict(false, 2.0)));
+    assert_eq!(
+        (card.ball_first.as_ref(), card.low_point.as_ref()),
+        (None, None)
+    );
+    assert_eq!((card.bar, card.low_point_at), (None, None));
+    assert_eq!(outcome.guesstimate_note, None);
+    assert_eq!(outcome.block_line, "Block: 2 of 10, 1 inside");
+    assert_eq!((outcome.message, outcome.retake_helps), (None, false));
+    assert_eq!(outcome.pending_id, None);
+    let window = outcome
+        .strip
+        .and_then(|view| view.window)
+        .expect("a window");
+    assert!(close(window.to, share(2.0)), "{window:?}");
+    assert_eq!(outcome.no_divot_label, None);
+}
+
+/// A pick takes only a divot the reader saw and could not tell apart, and "No divot" only a photo
+/// with nothing new (`crate::powder`'s doc says why a pick takes no `no_new_divot`): each refuses
+/// the other's, writes nothing, and leaves the strike waiting for the right one.
+#[test]
+fn a_pick_and_no_divot_each_refuse_the_other_kind_of_waiting_strike() {
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    let before = phone.written();
+    let answer = phone.declare("a1b2-1").expect_err("a divot was seen");
+    assert!(answer.contains("Tap where it starts"), "{answer}");
+    assert_eq!(phone.written(), before);
+    assert_eq!(
+        phone.pick("a1b2-1", 0.4, 0.8).unwrap().status,
+        PowderStatus::Picked
+    );
+
+    let phone = Phone::new();
+    phone.stand_in("7i", refused(PowderNotRead::NoNewDivot));
+    let before = phone.written();
+    let answer = phone.pick("a1b2-1", 0.4, 0.8).expect_err("nothing new");
+    assert!(answer.contains("no divot to tap"), "{answer}");
+    assert_eq!(phone.written(), before);
+    assert_eq!(
+        phone.declare("a1b2-1").unwrap().status,
+        PowderStatus::NoDivot
+    );
+}
+
+/// A declaration names a waiting strike and nothing else: an id never issued, a strike read and
+/// stored, one already resolved, one the club's next photo stored as not picked, and an id that is
+/// no strike id are each refused, and nothing is written.
+#[test]
+fn a_pick_or_declaration_on_a_strike_that_is_not_waiting_is_refused() {
+    let phone = Phone::new();
+    phone.stand_in("7i", divot(1.0));
+    phone.stand_in("7i", needs_pick(20));
+    phone.pick("a1b2-2", 0.4, 0.6).unwrap();
+    phone.stand_in("7i", needs_pick(30));
+    phone.stand_in("7i", divot(1.0));
+    assert_eq!(
+        phone.strike("a1b2-3").not_read,
+        Some(PowderNotRead::NotPicked)
+    );
+    let before = phone.written();
+    for id in ["a1b2-1", "a1b2-2", "a1b2-3", "a1b2-9"] {
+        let picked = phone.pick(id, 0.4, 0.6).expect_err(id);
+        assert!(picked.contains("no strike is waiting"), "{picked}");
+        let declared = phone.declare(id).expect_err(id);
+        assert!(declared.contains("no strike is waiting"), "{declared}");
+    }
+    for id in ["", "../a1b2-1", "a1b2 1"] {
+        let picked = phone.pick(id, 0.4, 0.6).expect_err(id);
+        assert!(picked.contains("is not a strike id"), "{picked}");
+        assert!(phone.declare(id).is_err(), "{id}");
+    }
+    assert_eq!(phone.written(), before);
+}
+
+/// A strike is resolved only into the club as it was when its photo was taken, as the tape's is: a
+/// stage or a window changed since refuses the declaration, writes nothing, and the club's next
+/// photo stores the strike as it waited.
+#[test]
+fn a_waiting_strike_whose_club_has_moved_on_is_refused_and_stored_by_the_next_photo() {
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    let mut moved = phone.state();
+    moved
+        .clubs
+        .insert(ClubId::SevenIron, at_level(PowderStage::Ladder, 3));
+    phone.store().put_state(&moved).unwrap();
+    let before = phone.written();
+    let answer = phone.pick("a1b2-1", 0.4, 0.8).expect_err("a new stage");
+    assert!(answer.contains("changed since the photo"), "{answer}");
+    assert_eq!(phone.written(), before);
+    phone.stand_in("7i", divot(1.0));
+    assert_eq!(
+        phone.strike("a1b2-1").not_read,
+        Some(PowderNotRead::NotPicked)
+    );
+
+    let phone = Phone::new();
+    phone.seed(at_level(PowderStage::Ladder, 3), 0);
+    phone.stand_in("7i", refused(PowderNotRead::NoNewDivot));
+    let mut moved = phone.state();
+    moved
+        .clubs
+        .insert(ClubId::SevenIron, at_level(PowderStage::Ladder, 4));
+    phone.store().put_state(&moved).unwrap();
+    let answer = phone.declare("a1b2-1").expect_err("a new window");
+    assert!(answer.contains("changed since the photo"), "{answer}");
+    phone.stand_in("7i", divot(1.0));
+    assert_eq!(
+        phone.strike("a1b2-1").not_read,
+        Some(PowderNotRead::NoNewDivot)
+    );
+}
+
+/// A call cut off after storing the strike and before taking the waiting one away: the next try is
+/// refused, takes the leftover away, and stores nothing twice.
+#[test]
+fn a_waiting_strike_already_stored_is_taken_away_and_not_stored_twice() {
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    let leftover: Vec<(PathBuf, Vec<u8>)> = phone
+        .pending("a1b2-1")
+        .into_iter()
+        .map(|path| {
+            let bytes = fs::read(&path).unwrap();
+            (path, bytes)
+        })
+        .collect();
+    phone.pick("a1b2-1", 0.4, 0.8).unwrap();
+    for (path, bytes) in &leftover {
+        fs::write(path, bytes).unwrap();
+    }
+    let answer = phone.pick("a1b2-1", 0.4, 0.8).expect_err("stored already");
+    assert!(answer.contains("already stored"), "{answer}");
+    assert!(phone.pending("a1b2-1").iter().all(|path| !path.exists()));
+    assert_eq!(phone.strikes().len(), 1);
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1"]);
+}
+
+/// A pick is placed on its strip by its strip's scale, so with the strip gone, or no scale to place
+/// a tap by, it is refused and the strike waits for the next photo. A scale changed on the phone is
+/// held to the test the reader's was. "No divot" needs neither, and goes without the strip.
+#[test]
+fn a_pick_needs_its_strip_and_its_scale_and_no_divot_goes_without_the_strip() {
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    let [record, jpeg] = phone.pending("a1b2-1");
+    fs::remove_file(&jpeg).unwrap();
+    let answer = phone.pick("a1b2-1", 0.4, 0.8).expect_err("no strip");
+    assert!(answer.contains("is gone"), "{answer}");
+    assert!(phone.strikes().is_empty());
+    assert!(record.is_file());
+
+    let phone = Phone::new();
+    let mut flat = strip(40);
+    flat.px_per_in = f64::NAN;
+    phone.stand_in("7i", Reading::NeedsPick { strip: flat });
+    let answer = phone.pick("a1b2-1", 0.4, 0.8).expect_err("no scale");
+    assert!(answer.contains("no scale"), "{answer}");
+
+    let phone = Phone::new();
+    phone.stand_in("7i", needs_pick(40));
+    let [record, _] = phone.pending("a1b2-1");
+    let mut held: serde_json::Value = serde_json::from_slice(&fs::read(&record).unwrap()).unwrap();
+    held["across"]["px_per_in"] = serde_json::json!(0.0);
+    fs::write(&record, serde_json::to_vec(&held).unwrap()).unwrap();
+    let answer = phone.pick("a1b2-1", 0.4, 0.8).expect_err("a changed scale");
+    assert!(answer.contains("no scale"), "{answer}");
+    assert!(phone.strikes().is_empty());
+
+    let phone = Phone::new();
+    phone.stand_in("7i", refused(PowderNotRead::NoNewDivot));
+    fs::remove_file(&phone.pending("a1b2-1")[1]).unwrap();
+    let outcome = phone.declare("a1b2-1").unwrap();
+    assert_eq!(phone.strike("a1b2-1").crop, None);
+    assert_eq!((outcome.strip_path, outcome.strip), (None, None));
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1"]);
 }
