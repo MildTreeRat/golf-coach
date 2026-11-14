@@ -33,7 +33,7 @@ test, so the phases run back to back in one sitting where they can, each still c
 |---|---|---|
 | **P0** | 🪟 This plan, M46's range session recorded and M46 closed, the ROADMAP | ✅ Done *(2026-11-14)* |
 | **P1** | 🪟 The 30 photos under `data/raw/strike_tape/2026-11-14/`, their inventory, and the truth drafted by eye | ✅ Done *(2026-11-14)* |
-| **P2** | 🪟 The ring finder: the label's red circle and cross, found at any turn | ⬜ |
+| **P2** | 🪟 The ring finder: the label's red circle and cross, found at any turn | ✅ Done *(2026-11-14)* |
 | **P3** | 🪟 The label squared from its print, turned by its logo, and oriented by the golfer's hand | ⬜ |
 | **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ⬜ |
 | **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ⬜ |
@@ -407,3 +407,30 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
    What the contact sheets already show, for P4 to check: labels are replaced between PW photos 2 and 3 and
    between 6 iron photos 5 and 6, and the driver keeps one label for all ten; PW photo 2 looks like photo 1,
    and PW photo 3 is a clean label, so both are no-mark candidates (D2's question).
+
+### P2 (2026-11-14)
+
+1. **`impact::tape::find_ring` finds the ring and cross in all 30 range photos** and on every synthetic
+   test (`tests/tape_ring.rs`, 7: every type face-on, twelve turns of the photo, the six tilted poses either
+   way up, a mark across the ring, no label, two labels refused, bad pixels). About 20 ms a 12 MP photo on the
+   Mac, release build. Each overlay was looked at: the ellipse lies on the printed ring in every one.
+2. **Four things the first cut got wrong on the real photos**, each fixed and recorded in `ring.rs`'s docs:
+   - **The logo's red target is a ring with a cross in it too** (a dot in a broken circle with four ticks),
+     and scored as a second ring. It is told apart by its solid middle (`DOT_SHARE`) and by being a fifth
+     of the label ring's size (`TARGET_SHARE`), not by the cross's strength, since a cross under turf
+     scored as low as 0.51 (PW photo 8) and the target as high as 0.6.
+   - **Red is judged at the photo's own pixels, then shrunk** by taking any red in a block. Averaging first
+     broke a thin ring on a small label into pieces (PW photo 5: 49 of 180 rays).
+   - **Every thin stroke along a ray is a candidate**, not the first. A candidate's middle is a red
+     component's centroid, which ink over the cross moves off the middle, and from there most rays met an
+     arm first. A small wrong ellipse through an arc and an arm then won on rays; **coverage**, the share
+     of the ellipse itself on red (`RING_MIN_COVERAGE`), is what accepts a ring and chooses between two.
+   - **Turf over the cross**: when the arms' lines do not meet near the middle (PW photos 6, 8 and 10), the
+     ellipse's middle is the centre, which a tilt moves under 0.2 mm, and the arms come from the cross's
+     four-fold phase (`Ring::arms_met` says which).
+3. **On the 30**: coverage 0.76 to 1.00, the arms met in 26, and the ring's radius 152 to 340 photo pixels
+   (8 to 15 working pixels a millimetre). Driver rings show a tilt (axis ratio about 0.84) and iron rings
+   almost none, which is how the user held each club.
+4. **`LabelType::ring_radius_mm`** is the table's now (P3 finding 4's diameters halved), and the renderer reads
+   it from there. Nothing in `read_tape` calls `find_ring` yet: that is P3.
+5. **Clippy**: `ring.rs` adds no warning. The crate's seven others are M46's (its P29 finding 4).

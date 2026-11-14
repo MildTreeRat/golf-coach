@@ -66,6 +66,7 @@ mod geometry;
 mod label;
 mod mark;
 mod orient;
+mod ring;
 mod tape_labels;
 
 use crate::frame::Frame;
@@ -87,6 +88,11 @@ pub use orient::{
     orient, OrientMiss, Shaft, HEEL_MIN_SHARE, ORIENT_PX_PER_MM, SEARCH_REACH_MM, SHAFT_DARK_RATIO,
     SHAFT_MAX_ANGLE_DEG, SHAFT_MAX_GAP_MM, SHAFT_MAX_WIDTH_MM, SHAFT_MIN_ANGLE_DEG,
     SHAFT_MIN_ASPECT, SHAFT_MIN_LENGTH_MM,
+};
+pub use ring::{
+    find_ring, Conic, Ellipse, Ring, RingMiss, CROSS_MIN_REACH, CROSS_MIN_STRENGTH, DOT_SHARE,
+    MIN_AXIS_RATIO, MIN_RING_RADIUS_PX, RAYS, RED_HUE_SPREAD, RED_MIN_SHARE, RED_MIN_VALUE,
+    RING_MIN_COVERAGE, RING_MIN_SUPPORT, STROKE_SHARE, TARGET_SHARE, WORK_SIDE_PX,
 };
 pub use tape_labels::{
     CATEGORY_LABELS, LABEL_TYPES, PROVENANCE, STRIKEPRO_DRIVER, STRIKEPRO_HYBRID, STRIKEPRO_IRON,
@@ -121,6 +127,12 @@ pub struct LabelType {
     /// A ladder radius above it is trimmed (the M46 plan's C9), so that a strike declared off the
     /// tape is outside every circle (C6).
     pub inscribed_radius_mm: f64,
+    /// The red circle printed about the cross, to its stroke's middle: P3 finding 4's diameters,
+    /// 23.1 mm on the driver label and 18.3 mm on the hybrid and iron labels, halved. **It is the
+    /// scale of every reading since M47**, which finds the label by this circle (`ring.rs`), so a
+    /// millimetre off here is about a tenth of every distance off. The M46 tests' renderer held it
+    /// until M47 P2 moved it here as data. [M47 P2]
+    pub ring_radius_mm: f64,
     /// The outline, counter-clockwise from the vertex nearest `+x`, about the cross. Every ray from
     /// the cross meets it once, which the test holds. It closes back to its first vertex.
     pub outline_mm: &'static [[f64; 2]],

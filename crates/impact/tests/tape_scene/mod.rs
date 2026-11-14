@@ -598,14 +598,11 @@ fn lie_up() -> [f64; 2] {
     [LIE_DEG.to_radians().cos(), LIE_DEG.to_radians().sin()]
 }
 
-/// The radius of the red circle printed about a label type's cross, millimetres: P3 finding 4's
-/// diameters, 23.1 on the driver label and 18.3 on the others. A mark whose edge runs along it
-/// reads off by the stroke (P12 finding 6). [M46 P13]
+/// The radius of the red circle printed about a label type's cross, millimetres: the table's since
+/// M47 P2 (`LabelType::ring_radius_mm`), kept as a function so every test that drew with it still
+/// reads it here. A mark whose edge runs along it reads off by the stroke (P12 finding 6). [M46 P13]
 pub fn ring_radius_mm(label: &LabelType) -> f64 {
-    match label.id {
-        "strikepro_driver" => 23.1 / 2.0,
-        _ => 18.3 / 2.0,
-    }
+    label.ring_radius_mm
 }
 
 /// Whether a printed-frame point is inside the label's box, which holds its outline: a cheap test
