@@ -30,7 +30,7 @@ two xcconfigs), one Dart screen, `app/pubspec.yaml`, `.gitignore` and two new fi
 | **P2** | 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig | ✅ Done *(2026-11-14)* |
 | **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ✅ Done *(2026-11-14)* |
 | **P4** | 🍎 The welcome: Peely waving on the setup screen | ✅ Done *(2026-11-15)* |
-| **P5** | 🧍 On the iPhone: installed over the data, and the user looks | ⬜ |
+| **P5** | 🧍 On the iPhone: installed over the data, and the user looks | ✅ Done *(2026-11-15)* |
 | **P6** | 🪟 Close: WORKLOG, ROADMAP and the close commit | ⬜ |
 
 ---
@@ -596,3 +596,61 @@ M48 is done when all of these hold:
    `app/tool/peely.json`, the new test and this plan. `pubspec.lock` did not move. `git check-ignore -v`
    names `app/assets/peely/.gitignore:3` for `welcome.png`, `.gitignore:82–85` for the originals, both
    sets and `Peely.xcconfig`, and `.gitignore:70` (`target/`) for the screenshots and logs.
+
+### P5 (2026-11-15), the session's half: installed, waiting on the user's eyes
+
+The phase is still 🔄. The session did its part, and steps 1–4 are the user's. The runner had no way to
+reach the user, so **the session that resumes P5 starts at the user's answers** and does not reinstall
+unless a change is asked for.
+1. **The checks before installing.** `peely_fetch.sh --check` exited 0 (icon, launch and welcome hold).
+   `xcrun devicectl list devices` named one phone, connected: **iPhone 15 Pro Max (iPhone16,2), iOS 26.6.2
+   (23G90)**, `030C139C-71FF-59F5-8BD6-1946865359F6`. `Signing.xcconfig` is present and ignored by
+   `.gitignore:75`.
+2. **A pull before the install, which the plan did not ask for.** It is read-only on the phone. The app's
+   `Documents/` was copied to `target/m48/device-before-20261115-001312/`: 83 files, 87 MB, all under
+   `processed/`. That is a backup `device_restore.sh` can take as its argument if the data is ever lost.
+3. **`device_restore.sh` with no argument**: the release build ran from 00:13:31 to 00:13:57, 24.7 MB, and
+   was installed at **2026-11-15 00:13:57 -0600**. The script then **exited 3** and blamed trust. The phone
+   was in fact **locked**: run by hand, `devicectl device process launch` answered
+   `FBSOpenApplicationErrorDomain error 7`, "Unable to launch dev.golfcoach.lab because the device was
+   not, or could not be, unlocked". So nothing has said whether trust was kept. Trust should hold, since
+   the install was over the team's existing app, and that only goes wrong after an uninstall. Opening the
+   app from the home screen will settle it. The script's message reports any refused launch as a trust
+   problem. That is M38's script, outside M48's Touch, and it is noted here rather than changed. The log is
+   `target/m48/p5-device-restore.log`.
+4. **The container survived the install.** A second pull after it, `target/m48/device-after-20261115/`, is
+   `diff -r` identical to the first (83 files). The app has not run since the install, so this proves that
+   the install kept the data. It does not prove that History, Profile and Drills read it. That is the user's
+   step 4.
+5. **The installed bundle is the fetched one.** `Info.plist` names `PeelyIcon60x60` (and `PeelyIcon76x76` for
+   iPad). `assetutil --info` on `Assets.car` names `PeelyIcon` and `PeelyLaunch`. The bundle's
+   `flutter_assets/assets/peely/welcome.png` has the tool's SHA-256 (`0ae5605d…5470`), beside the 209-byte
+   placeholder (P4 finding 5).
+6. **The launch-screen snapshot has not been written yet.** P3 finding 7 expected the script's launch to
+   write it, and the lock stopped that launch, so the user's first open from the home screen writes it. The
+   install was over the pre-P3 storyboard, the case that refreshed on the Simulator. If the old white
+   screen shows anyway, P3 finding 7 applies: restart the phone once, then stop and ask. Do not delete the
+   app.
+7. **Rule 3 holds**: `git status --porcelain` names only this plan. The pulls and the log are ignored by
+   `.gitignore:70` (`target/`).
+
+### P5 (2026-11-15), the user's half: the answer (resumed)
+
+The phase was **resumed** from its 🔄 marker (00:12). The session's half above was done and left nothing
+half-written: after the marker only this plan had changed in git's eyes, so nothing was reinstalled.
+1. **The user's words.** The orchestrator put steps 1–4 to the user on 2026-11-15, and they answered **"Yes to
+   all four"**, on the **iPhone 15 Pro Max (iPhone16,2), iOS 26.6.2 (23G90)**, with the release build
+   installed at 2026-11-15 00:13:57 -0600. The icon is the Peelosopher, the launch screen is the Peelosopher
+   on dark, and Peely waves above "Who is swinging?" with the field and Continue above the keyboard. The
+   shots and strikes are all still in History, Profile and Drills. The answer did not say whether the
+   phone needed the restart from step 2.
+2. **No change was asked for.** H stays 48 (P4 finding 7) and the launch fraction stays 0.7 (P3). P4's
+   three options for a larger Peely go unused.
+3. **Trust held.** Item 3's open question is settled: the app opened from the home screen, which it
+   could not have done without trust. So the script's exit 3 really was the lock. D8 holds, and so does
+   Exit 5: the install was over the app, and the container came through `diff -r` identical.
+4. **For P6**: `app/tool/device_restore.sh` reports any refused launch as a trust problem, and here the
+   cause was a locked phone (`FBSOpenApplicationErrorDomain error 7`). That is M38's script, outside
+   M48's Touch. It is worth one line in the WORKLOG's follow-ups, not a fix in M48. The two container
+   pulls, `target/m48/device-before-20261115-001312/` and `device-after-20261115/`, are git-ignored and
+   can go once M48 closes.
