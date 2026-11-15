@@ -37,7 +37,7 @@ test, so the phases run back to back in one sitting where they can, each still c
 | **P3** | 🪟 The label squared from its print, turned by its logo, and oriented by the golfer's hand | ✅ Done *(2026-11-14)*, with P4 |
 | **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ✅ Done *(2026-11-14)*, with P3 |
 | **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ✅ Done *(2026-11-14)*: the gate committed on P4's by-eye truth; the user's review moved to P9, in the app |
-| **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ⬜ |
+| **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ✅ Done *(2026-11-14)* |
 | **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ⬜ |
 | **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ⬜ |
 | **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | ⬜ |
@@ -514,3 +514,33 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
    flag a contact sheet here. **The review moves to P9, in the app**, where each strike shows its crop and
    its dot in the numbered list P6 adds: the same look, in the place the user will use, with no second
    sheet to build. A reading the user flags there moves this table in the change that fixes the reader.
+
+### P6 (2026-11-14)
+
+1. **The question** (C6): `TapeNotRead::NoNewMark`'s sentence is "No new mark on the label. Did the ball miss
+   the tape? If not, tap where it struck, or take it again." It keeps "take it again" because a retake still
+   helps a blurred photo, and `contracts`' test pins a retake sentence to `retake_helps`. The buttons' words
+   are Dart's (P7), as M46 placed them.
+2. **An answered `no_new_mark` moves the reference** (P4 finding 5): the waiting strike keeps its crop as raw
+   RGB beside its JPEG (`.app/drill_pending/<id>.rgb`), and `declare_off_tape`, or a tap on it, makes that the
+   club's `last/<club>.rgb`. A retake, or the next photo with no answer, leaves the reference, as before.
+3. **A clipped mark waits for a tap** (P4 finding 6), as every strike counts: a `PendingKind::Clipped`
+   answered `NeedsPick`, with the clipped sentence ("…so it was not placed. Tap where the ball met the face.")
+   as its message and no retake. The reference moves at once, as a pick's does. Unanswered, the next photo
+   stores it as it stood, `mark_clipped`. "Missed the tape" is refused on it, since a mark was seen.
+4. **`photo_order(captured_at) -> Vec<i64>`** (C7): the indices oldest first by the instant, ties in the
+   order given, an unparseable time refused by its place ("photo 2 was taken at no time: …").
+5. **The numbered strikes** (C8): `ProgressView::strikes`, a club's every strike in capture order (ties by
+   the strike id's issue number), each `StrikeRow` with `number`, `strike_id`, `taken` ("Nov 13, 4:30 pm",
+   at the photo's own offset), the card's `position` and `verdict`, its `dot` on its own crop (logo-up, by
+   the golfer's hand) and its `crop_path`. `StrikeDot` gains `number`. A category's view lists none.
+6. **Tests**: `drill_progress.rs` gains the numbering (three photos stored out of capture order, across two
+   offsets) and the batch order; `drill_record.rs` the clipped tap, the reference moved by "Missed the tape",
+   and `every_reason…` taking `mark_clipped` as waiting; the pending helper now names the raw crop.
+7. **Missed at P3+P4, fixed here**: `contracts`' tests pinned `TAPE_READER_VERSION` at 1 (`face_impact.rs`'s
+   ledger test and two wire pins, `drill.rs`'s two), and `storage`'s byte-for-byte fixture took today's
+   version where its bytes were written at 1. The ledger test is now "the last entry" at 2, the pins read
+   the constant, and the fixture's strikes are kept at 1, the version they were written at. P3+P4 ran
+   `impact`, `golf-lab` and `app` and not these; P11's workspace run is what catches the rest.
+8. **Verify**: `cargo test -p app -p contracts -p storage -p analysis -p feedback` pass; clippy adds nothing
+   in `app` or `contracts`. The bindings are regenerated at P7, on the codegen.

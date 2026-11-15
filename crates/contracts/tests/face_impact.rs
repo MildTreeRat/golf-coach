@@ -122,7 +122,7 @@ fn the_wire_names_are_pinned() {
         serde_json::to_value(tape(Some(8.4), Some(-2.1))).unwrap(),
         json!({
             "offset_h_mm": 8.4, "offset_v_mm": -2.1,
-            "method": "strike_tape", "method_version": 1,
+            "method": "strike_tape", "method_version": TAPE_READER_VERSION,
         })
     );
     // And the other way, with every key spelled as it is written.
@@ -150,7 +150,7 @@ fn an_unread_axis_is_an_absent_key_and_a_null_still_reads_as_absent() {
 
     let read: FaceImpact = serde_json::from_value(json!({
         "offset_h_mm": null, "offset_v_mm": null,
-        "method": "strike_tape", "method_version": 1,
+        "method": "strike_tape", "method_version": TAPE_READER_VERSION,
     }))
     .unwrap();
     assert_eq!(read, tape(None, None));
@@ -163,8 +163,9 @@ fn an_unknown_method_is_refused() {
 }
 
 /// The ledger starts at 1, and 0 is no entry (the constant's doc). Bumping it is a deliberate act
-/// with a ledger line beside it, so this line moves with that line, in the same change.
+/// with a ledger line beside it, so this line moves with that line, in the same change: 2 since M47,
+/// the reader that finds a label by its print and reads a strike as ink (the M47 plan's P3 and P4).
 #[test]
-fn the_tape_reader_version_is_the_first_entry_on_its_ledger() {
-    assert_eq!(TAPE_READER_VERSION, 1);
+fn the_tape_reader_version_is_the_last_entry_on_its_ledger() {
+    assert_eq!(TAPE_READER_VERSION, 2);
 }

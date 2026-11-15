@@ -177,11 +177,14 @@ impl Phone {
             .expect("a readable last crop")
     }
 
-    fn pending(&self, id: &str) -> [PathBuf; 2] {
+    /// A waiting strike's record and crop, and since M47 its raw crop, which only a `no_new_mark`
+    /// keeps.
+    fn pending(&self, id: &str) -> [PathBuf; 3] {
         let dir = Dirs::of(&self.root).app.join(PENDING_DIR);
         [
             dir.join(format!("{id}.json")),
             dir.join(format!("{id}.jpg")),
+            dir.join(format!("{id}.rgb")),
         ]
     }
 
@@ -364,7 +367,11 @@ fn a_fresh_label_then_two_new_marks_then_none_declared_off_the_tape() {
     assert_eq!(club.block, ["a1b2-1", "a1b2-2", "a1b2-3", "a1b2-4"]);
     assert_eq!(club.label.map(|label| label.n_on_label), Some(3));
     assert_eq!(outcome.block_line, "Baseline: 4 of 10");
-    assert_eq!(phone.last(), Some(after_two));
+    // Since M47 the answer makes the waiting photo's crop the reference (the plan's P6): the label
+    // as photographed is accounted for, so a mark it holds is not read again as the next strike's.
+    let answered = phone.last().expect("the club's last crop");
+    assert_ne!(answered, after_two, "the answer moved the reference");
+    assert_eq!(answered.len(), grid.width * grid.height * 3);
 }
 
 /// Two marks on a label the club has no crop of cannot be told apart. The crop waits for a tap, the
@@ -382,7 +389,9 @@ fn two_marks_on_a_fresh_label_wait_for_a_tap_that_is_stored_where_it_was_made() 
         (None, false)
     );
     assert!(phone.strikes().is_empty());
-    assert!(phone.pending("a1b2-1").iter().all(|path| path.is_file()));
+    assert!(phone.pending("a1b2-1")[..2]
+        .iter()
+        .all(|path| path.is_file()));
     assert!(
         phone.last().is_some(),
         "the mark is on the label either way"
@@ -578,7 +587,7 @@ fn refused(reason: TapeRefusal) -> Reading {
             reason,
             found: past_the_finder.then(found),
         },
-        sides: (reason == TapeRefusal::NoNewMark).then_some(SIDES),
+        sides: matches!(reason, TapeRefusal::NoNewMark | TapeRefusal::MarkClipped).then_some(SIDES),
     }
 }
 
@@ -726,7 +735,9 @@ fn the_next_photo_stores_a_waiting_strike_as_not_read() {
     let phone = Phone::new();
     let waiting = phone.stand_in("7i", None, refused(TapeRefusal::NoNewMark));
     assert_eq!(waiting.status, TapeStatus::NoNewMark);
-    assert!(phone.pending("a1b2-1").iter().all(|path| path.is_file()));
+    assert!(phone.pending("a1b2-1")[..2]
+        .iter()
+        .all(|path| path.is_file()));
     let retake = phone.stand_in("7i", None, read(&[(1.0, 0.0)]));
     assert_eq!(retake.strikes[0].strike_id, "a1b2-2");
     let discarded = phone.strike("a1b2-1");
@@ -788,6 +799,14 @@ fn every_reason_the_reader_gives_is_stored_by_its_own_name() {
         if reason == TapeRefusal::NoNewMark {
             assert_eq!(outcome.status, TapeStatus::NoNewMark);
             phone.stand_in("7i", None, read(&[(1.0, 0.0)]));
+        } else if reason == TapeRefusal::MarkClipped {
+            // Waits for a tap since M47 (the plan's P6), and the next photo stores it as it stands.
+            assert_eq!(outcome.status, TapeStatus::NeedsPick);
+            assert_eq!(
+                outcome.message.as_deref(),
+                Some(TapeNotRead::MarkClipped.sentence())
+            );
+            phone.stand_in("7i", None, read(&[(1.0, 0.0)]));
         } else {
             assert_eq!(outcome.status, TapeStatus::NotRead, "{}", reason.as_str());
         }
@@ -797,13 +816,36 @@ fn every_reason_the_reader_gives_is_stored_by_its_own_name() {
     }
 }
 
+/// A mark the label's edge cuts waits for the golfer's tap since M47, as every strike counts (the
+/// plan's P6): its mark is on the label, so the reference moves at once; the tap stores it picked and
+/// counted; and "missed the tape" is refused, since a mark was seen.
+#[test]
+fn a_clipped_mark_waits_for_a_tap_and_counts_once_tapped() {
+    let phone = Phone::new();
+    let outcome = phone.stand_in("7i", None, refused(TapeRefusal::MarkClipped));
+    assert_eq!(outcome.status, TapeStatus::NeedsPick);
+    assert_eq!(outcome.pending_id.as_deref(), Some("a1b2-1"));
+    assert!(!outcome.retake_helps);
+    assert!(phone.last().is_some(), "the reference moved");
+    let missed = declare_off_tape(phone.root.clone(), "a1b2-1".into(), NOW.into());
+    assert!(missed.unwrap_err().contains("Tap the new mark"));
+    let tapped = pick_mark(phone.root.clone(), "a1b2-1".into(), 0.5, 0.9, NOW.into()).unwrap();
+    assert_eq!(tapped.status, TapeStatus::Picked);
+    let stored = phone.strike("a1b2-1");
+    assert_eq!(stored.source, Some(StrikeSource::Picked));
+    assert!(stored.position().is_some());
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1"]);
+}
+
 #[test]
 fn the_declarations_refuse_what_they_cannot_mean() {
     let phone = Phone::new();
     phone.stand_in("7i", None, needs_pick());
     let declared = declare_off_tape(phone.root.clone(), "a1b2-1".into(), NOW.into());
     assert!(declared.unwrap_err().contains("Tap the new mark"));
-    assert!(phone.pending("a1b2-1").iter().all(|path| path.is_file()));
+    assert!(phone.pending("a1b2-1")[..2]
+        .iter()
+        .all(|path| path.is_file()));
     for (x, y) in [(-0.1, 0.5), (0.5, 1.5), (f64::NAN, 0.5)] {
         assert!(pick_mark(phone.root.clone(), "a1b2-1".into(), x, y, NOW.into()).is_err());
     }

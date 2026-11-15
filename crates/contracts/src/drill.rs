@@ -411,13 +411,17 @@ impl TapeNotRead {
                 "The label was found, but not which way the club was facing. Take it again with the \
                  hosel and some of the shaft in frame."
             }
+            // Asked of every strike that left nothing new since M47 (the M47 plan's D2 and C6): a
+            // topped ball is a strike, and the golfer says so, or taps a mark that landed on old ink.
             TapeNotRead::NoNewMark => {
-                "No new mark was found on the label. If the ball hit the tape, take it again closer \
-                 and sharper. If it missed the tape, say so."
+                "No new mark on the label. Did the ball miss the tape? If not, tap where it \
+                 struck, or take it again."
             }
+            // Since M47 a clipped mark waits for the golfer's tap, as every strike counts (the
+            // plan's P6). Stored as it stands, the sentence still says why it was not placed.
             TapeNotRead::MarkClipped => {
-                "The new mark runs off the edge of the label, so where the ball met the face cannot \
-                 be placed. Another photo would show the same edge."
+                "The new mark runs off the edge of the label, so it was not placed. Tap where the \
+                 ball met the face."
             }
             TapeNotRead::DecodeFailed => "The photo could not be opened. Take it again.",
             TapeNotRead::NotPicked => {

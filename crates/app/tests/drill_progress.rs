@@ -14,7 +14,7 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use analysis::drill::pattern;
 use app::api::drill::{
-    category_progress, drill_progress, pick_mark, set_stage, ClubLevelRow, DrillCall,
+    category_progress, drill_progress, photo_order, pick_mark, set_stage, ClubLevelRow, DrillCall,
     DrillStage as StageView, HistoryRow, LabelCircle, LabelPoint, ProgressView, TapeIn,
     TapeOutcome, TapeStatus,
 };
@@ -85,6 +85,24 @@ impl Phone {
 
     /// One photo of `club`, read as `reading` says, taken one second after the last.
     fn photo(&self, club: &str, call: Option<DrillCall>, reading: Reading) -> TapeOutcome {
+        let n = PHOTOS.load(Ordering::Relaxed);
+        let taken = format!(
+            "2026-11-13T{:02}:{:02}:{:02}-05:00",
+            8 + n / 3600,
+            n / 60 % 60,
+            n % 60
+        );
+        self.photo_at(club, call, &taken, reading)
+    }
+
+    /// One photo of `club` taken at `captured_at`, read as `reading` says. [M47 P6]
+    fn photo_at(
+        &self,
+        club: &str,
+        call: Option<DrillCall>,
+        captured_at: &str,
+        reading: Reading,
+    ) -> TapeOutcome {
         let n = PHOTOS.fetch_add(1, Ordering::Relaxed);
         let tmp = Dirs::of(&self.root).app.join("tmp");
         fs::create_dir_all(&tmp).expect("tmp");
@@ -97,12 +115,7 @@ impl Phone {
             raw_path: raw.display().to_string(),
             width: 4,
             height: 2,
-            captured_at: format!(
-                "2026-11-13T{:02}:{:02}:{:02}-05:00",
-                8 + n / 3600,
-                n / 60 % 60,
-                n % 60
-            ),
+            captured_at: captured_at.into(),
             now: NOW.into(),
             call,
         };
@@ -308,6 +321,7 @@ fn a_club_shows_its_pattern_and_heat_map_from_its_tenth_placed_strike() {
             heat_map: None,
             heat_map_needs: heat_map_needs(0),
             history: Vec::new(),
+            strikes: Vec::new(),
             clubs: Vec::new(),
             record_note: None,
         }
@@ -741,4 +755,67 @@ fn a_view_is_refused_where_no_label_fits_or_the_record_cannot_be_read() {
         "7i".into()
     ))
     .starts_with("The drill's record on this phone cannot be read"));
+}
+
+/// The strikes a club's view lists are numbered by when their photos were taken, not the order they
+/// were stored in, and each dot carries its strike's number (the M47 plan's D4 and C8). [M47 P6]
+#[test]
+fn a_clubs_strikes_are_numbered_by_when_their_photos_were_taken() {
+    let phone = Phone::new(Handedness::Right, &["7i"]);
+    // Stored second, third and first by the time each photo was taken.
+    phone.photo_at(
+        "7i",
+        None,
+        "2026-11-13T10:00:00-05:00",
+        read((4.0, 0.0), SIDES),
+    );
+    phone.photo_at("7i", None, "2026-11-13T16:30:00Z", read((-6.0, 2.0), SIDES));
+    phone.photo_at(
+        "7i",
+        None,
+        "2026-11-13T09:15:00-05:00",
+        read((1.0, -1.0), SIDES),
+    );
+    let view = phone.club("7i");
+    let listed: Vec<(i64, &str, &str)> = view
+        .strikes
+        .iter()
+        .map(|row| (row.number, row.strike_id.as_str(), row.taken.as_str()))
+        .collect();
+    assert_eq!(
+        listed,
+        [
+            (1, "a1b2-3", "Nov 13, 9:15 am"),
+            (2, "a1b2-1", "Nov 13, 10:00 am"),
+            (3, "a1b2-2", "Nov 13, 4:30 pm"),
+        ]
+    );
+    assert!(view.strikes.iter().all(|row| row.dot.is_some()));
+    assert_eq!(view.strikes[0].position, "1.0 mm toe, 1.0 mm low");
+    // The dots, in store order, carry the numbers the list gives their strikes.
+    let numbers: Vec<i64> = view.dots.iter().map(|dot| dot.number).collect();
+    assert_eq!(numbers, [2, 3, 1]);
+    // A category's view lists no strikes of its own.
+    assert!(phone.category("mid_iron").strikes.is_empty());
+}
+
+/// A library batch is read oldest first, whatever offset each time is written in and whatever order
+/// the golfer picked them in; a time that does not parse is refused by its place. [M47 P6]
+#[test]
+fn a_batch_of_photos_is_put_in_the_order_they_were_taken() {
+    let order = photo_order(vec![
+        "2026-11-14T15:24:35-06:00".into(),
+        "2026-11-14T21:06:56Z".into(),
+        "2026-11-14T14:00:00-06:00".into(),
+        "2026-11-14T15:24:35-06:00".into(),
+    ])
+    .unwrap();
+    // 21:06:56Z is 15:06:56 at −06:00, between the third and the first; the last ties the first and
+    // keeps its place after it.
+    assert_eq!(order, [2, 1, 0, 3]);
+    assert_eq!(photo_order(Vec::new()).unwrap(), Vec::<i64>::new());
+    let refused = photo_order(vec!["2026-11-14T15:24:35-06:00".into(), "yesterday".into()]);
+    assert!(refused
+        .unwrap_err()
+        .starts_with("photo 2 was taken at no time"));
 }

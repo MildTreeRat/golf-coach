@@ -732,17 +732,23 @@ const STATE_BEFORE_P4: &str = r#"{
 /// One strike of each kind a line can hold: read, not read, declared off the tape, and a picked
 /// differential strike on another club and label type with its circle and its call.
 fn written_before_p4() -> Vec<TapeStrike> {
+    // Written by M46's reader, version 1, as the bytes below were: the version is a stored value
+    // that moved at M47 (`TAPE_READER_VERSION` 2), and these strikes keep theirs.
+    let at_one = |strike: TapeStrike| TapeStrike {
+        reader_version: 1,
+        ..strike
+    };
     vec![
-        strike(1, ClubId::SevenIron),
-        not_read(2, ClubId::SevenIron),
-        TapeStrike {
+        at_one(strike(1, ClubId::SevenIron)),
+        at_one(not_read(2, ClubId::SevenIron)),
+        at_one(TapeStrike {
             offset_h_mm: None,
             offset_v_mm: None,
             source: Some(StrikeSource::DeclaredOffTape),
             crop: None,
             ..strike(3, ClubId::SevenIron)
-        },
-        TapeStrike {
+        }),
+        at_one(TapeStrike {
             stage: DrillStage::Differential,
             level_radius_mm: Some(12.5),
             call: Some(StrikeCall::Toe),
@@ -751,7 +757,7 @@ fn written_before_p4() -> Vec<TapeStrike> {
             source: Some(StrikeSource::Picked),
             label_type: "strikepro_wood".into(),
             ..strike(4, ClubId::Driver)
-        },
+        }),
     ]
 }
 

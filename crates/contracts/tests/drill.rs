@@ -257,7 +257,7 @@ fn a_read_strike_writes_every_field_c8_names_by_its_wire_name() {
         "strike_id": "3fa2-17", "player_id": "aaron", "club": "7i", "category": "mid_iron",
         "label_type": "strikepro_iron", "label_id": "3fa2-L3", "n_on_label": 4,
         "captured_at": WHEN, "stage": "ladder", "level_radius_mm": 12.0,
-        "offset_h_mm": 8.4, "offset_v_mm": -2.1, "source": "read", "reader_version": 1,
+        "offset_h_mm": 8.4, "offset_v_mm": -2.1, "source": "read", "reader_version": TAPE_READER_VERSION,
         "crop": "crops/3fa2-17.jpg",
     });
     assert_eq!(serde_json::to_value(read_strike()).unwrap(), wire);
@@ -274,7 +274,7 @@ fn a_strike_not_read_writes_an_absent_value_as_an_absent_key() {
     let wire = json!({
         "strike_id": "3fa2-17", "player_id": "aaron", "club": "7i", "category": "mid_iron",
         "label_type": "strikepro_iron", "label_id": "3fa2-L3", "n_on_label": 4,
-        "captured_at": WHEN, "stage": "baseline", "not_read": "no_label", "reader_version": 1,
+        "captured_at": WHEN, "stage": "baseline", "not_read": "no_label", "reader_version": TAPE_READER_VERSION,
     });
     assert_eq!(serde_json::to_value(not_read_strike()).unwrap(), wire);
     assert_eq!(

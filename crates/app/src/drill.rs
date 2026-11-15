@@ -30,9 +30,14 @@
 //! Each photo is read against `last/<club>.rgb`, raw RGB at the label type's crop grid, because a
 //! JPEG's artefacts would show up in a diff as marks. It advances on `Read`, on `NeedsPick` (whatever
 //! becomes of the pick, since its mark is on the label either way) and on `mark_clipped`: every
-//! outcome whose new marks are accounted for. It stays on `no_label`, `no_orientation`, `no_new_mark`
-//! and `decode_failed`, so that a retake still shows the strike. This is the rule P13's gate held the
-//! reader to, and `golf-lab read-tape --sequence` keeps it too.
+//! outcome whose new marks are accounted for. It stays on `no_label`, `no_orientation` and
+//! `decode_failed`, so that a retake still shows the strike.
+//!
+//! **A `no_new_mark` advances it once the golfer answers** (M47 P6): "Missed the tape?" is asked of
+//! every one (the M47 plan's D2), and either answer, the miss or a tap on a mark on old ink, accounts
+//! for the label as photographed, so the waiting strike keeps its crop raw beside its JPEG and the
+//! answer makes it the reference. A retake, or the next photo with no answer, leaves it where it was.
+//! `golf-lab read-tape --sequence` takes every `no_new_mark` as answered.
 //!
 //! # The two counters (C8)
 //!
@@ -46,7 +51,8 @@
 //!
 //! # Strikes that wait for the golfer (C15)
 //!
-//! A `NeedsPick`, or a `no_new_mark` with the label found, is held as a **pending** strike, under
+//! A `NeedsPick`, a `no_new_mark` with the label found, or since M47 a `mark_clipped` (whose mark the
+//! golfer taps, as every strike counts), is held as a **pending** strike, under
 //! `.app/drill_pending/` (which stays home: the export walks named paths, `crate::export`). Its id is
 //! a strike id, issued when the photo is taken, and it holds the strike **as it is stored if nobody
 //! resolves it**: not read, with its crop. `pick_mark` and `declare_off_tape` resolve it, and the
@@ -192,8 +198,8 @@ use storage::StoreError;
 
 use crate::api::drill::{
     ClubLevelRow, DrillCall, DrillClubView, DrillStage as StageView, DrillView, HeatMapView,
-    HistoryRow, LabelCircle, LabelPoint, LabelShape, PatternView, ProgressView, StrikeDot, TapeIn,
-    TapeOutcome, TapeStatus, TapeStrikeCard,
+    HistoryRow, LabelCircle, LabelPoint, LabelShape, PatternView, ProgressView, StrikeDot,
+    StrikeRow, TapeIn, TapeOutcome, TapeStatus, TapeStrikeCard,
 };
 use crate::record::one_writer;
 use crate::{club_id, parse_now, state, Dirs};
@@ -226,6 +232,9 @@ pub const TMP_DIR: &str = "tmp";
 
 /// What a pending strike's crop and record are named by: `<id>.jpg` and `<id>.json`.
 const PENDING_JPEG: &str = "jpg";
+/// A waiting strike's crop as raw RGB, beside its JPEG: the club's next reference once the golfer
+/// answers a `no_new_mark` (the module doc's reference). [M47 P6]
+const PENDING_RAW: &str = "rgb";
 const PENDING_RECORD: &str = "json";
 
 /// The sentence for a drill state that cannot be read (the plan's P17 finding 4): never read as
@@ -261,7 +270,7 @@ pub fn read_photo(
         tape::TapeOutcome::Read(reading) => Some(reading.orientation),
         tape::TapeOutcome::NeedsPick(pick) => Some(pick.orientation),
         tape::TapeOutcome::NotRead {
-            reason: TapeRefusal::NoNewMark,
+            reason: TapeRefusal::NoNewMark | TapeRefusal::MarkClipped,
             found: Some(_),
         } => Some(Orientation::of_hand(hand)),
         tape::TapeOutcome::NotRead { .. } => None,
@@ -365,6 +374,7 @@ pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<Ta
             plan.reason = Some(reason);
             match (reason, crop) {
                 (TapeNotRead::NoNewMark, Some(crop)) => {
+                    plan.pending_raw = found.map(|found| found.crop.frame.rgb);
                     plan.pending = Some((
                         Pending {
                             kind: PendingKind::NoNewMark,
@@ -374,6 +384,20 @@ pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<Ta
                         crop,
                     ));
                     TapeStatus::NoNewMark
+                }
+                // Since M47 a clipped mark waits for a tap like a pick (the plan's P6): its mark is
+                // on the label, so the reference moves now.
+                (TapeNotRead::MarkClipped, Some(crop)) => {
+                    plan.reference = found.map(|found| found.crop.frame.rgb);
+                    plan.pending = Some((
+                        Pending {
+                            kind: PendingKind::Clipped,
+                            sides: reading.sides.map(Sides::of),
+                            strike,
+                        },
+                        crop,
+                    ));
+                    TapeStatus::NeedsPick
                 }
                 (_, crop) => {
                     if clipped {
@@ -458,6 +482,7 @@ fn resolve(
 
     strike.not_read = None;
     let mut drawn = None;
+    let mut plan_reference = None;
     let status = match declared {
         Declared::Pick([x, y]) => {
             let sides = pending.sides.ok_or(
@@ -471,8 +496,8 @@ fn resolve(
             strike.offset_h_mm = Some(h);
             strike.offset_v_mm = Some(v);
             strike.source = Some(StrikeSource::Picked);
-            // A `NeedsPick`'s place was kept when its photo was taken; a `no_new_mark`'s mark is on
-            // the label only now that the golfer says so.
+            // A `NeedsPick`'s or a clipped mark's place was kept when its photo was taken; a
+            // `no_new_mark`'s mark is on the label only now that the golfer says so.
             if pending.kind == PendingKind::NoNewMark {
                 (strike.label_id, strike.n_on_label) = drill.place(&mut next, false, true);
             }
@@ -491,6 +516,14 @@ fn resolve(
             TapeStatus::OffTape
         }
     };
+    // An answered `no_new_mark`, a miss or a tap on old ink, accounts for the label as photographed,
+    // so its crop is the club's reference from here (the plan's P4 finding 5). Left behind, a mark
+    // the reader had not counted came back as the next photo's strike.
+    if pending.kind == PendingKind::NoNewMark {
+        if let Ok(raw) = fs::read(pending_path(&root, pending_id, PENDING_RAW)) {
+            plan_reference = Some(raw);
+        }
+    }
     let crop = fs::read(pending_path(&root, pending_id, PENDING_JPEG)).ok();
     if crop.is_none() {
         if strike.source == Some(StrikeSource::Picked) {
@@ -503,6 +536,7 @@ fn resolve(
     let mut plan = Plan {
         resolved: Some(pending_id.to_string()),
         sides: drawn,
+        reference: plan_reference,
         ..Plan::default()
     };
     drill.land(&mut next, &mut club_strikes, &mut plan, strike, crop, now)?;
@@ -793,7 +827,7 @@ impl Drill {
                 .map_err(|error| failed("the drill's counters", error))?;
         }
         if let Some((pending, crop)) = &plan.pending {
-            write_pending(&self.root, pending, crop)
+            write_pending(&self.root, pending, crop, plan.pending_raw.as_deref())
                 .map_err(|error| format!("could not hold the strike for the golfer: {error}"))?;
         }
         for (strike, crop) in &plan.strikes {
@@ -1181,6 +1215,9 @@ struct Plan {
     strikes: Vec<(TapeStrike, Option<Vec<u8>>)>,
     /// A strike to hold for the golfer, and its crop's JPEG.
     pending: Option<(Pending, Vec<u8>)>,
+    /// The held strike's crop as raw RGB, for a `no_new_mark`, so that the golfer's answer can make
+    /// it the club's reference. [M47 P6]
+    pending_raw: Option<Vec<u8>>,
     /// The club's next reference, raw RGB.
     reference: Option<Vec<u8>>,
     /// A photo kept in `.app/failed/`: its name and its JPEG.
@@ -1467,10 +1504,12 @@ fn progress(
     let grid = CropGrid::new(label, CROP_PX_PER_MM);
     let drawn = face_on(hand);
     let printed = |(h, v): (f64, f64)| drawn.to_printed_mm([h, v]);
+    let numbers = numbered(strikes);
     let dots = strikes
         .iter()
         .filter_map(|strike| {
             Some(StrikeDot {
+                number: numbers(&strike.strike_id),
                 at: across(&grid, printed(strike.position()?)),
                 stage: stage_view(strike.stage),
             })
@@ -1517,9 +1556,98 @@ fn progress(
         heat_map,
         heat_map_needs,
         history: Vec::new(),
+        strikes: Vec::new(),
         clubs: Vec::new(),
         record_note: skipped_lines(skipped),
     }
+}
+
+/// `strikes` in the order their photos were taken, ties by the order they were issued (the strike
+/// id's number): the order the golfer took them in (the M47 plan's D4). [M47 P6]
+fn in_capture_order<'a>(strikes: &[&'a TapeStrike]) -> Vec<&'a TapeStrike> {
+    let mut ordered = strikes.to_vec();
+    ordered.sort_by(|a, b| {
+        a.captured_at
+            .cmp(&b.captured_at)
+            .then_with(|| issued(&a.strike_id).cmp(&issued(&b.strike_id)))
+    });
+    ordered
+}
+
+/// A strike id's issue number, `<install>-<N>`'s `N`, or 0 for one that has none.
+fn issued(strike_id: &str) -> u64 {
+    strike_id
+        .rsplit('-')
+        .next()
+        .and_then(|n| n.parse().ok())
+        .unwrap_or(0)
+}
+
+/// Each strike's number among `strikes` by [`in_capture_order`], from 1, looked up by id.
+fn numbered<'a>(strikes: &[&'a TapeStrike]) -> impl Fn(&str) -> i64 + 'a {
+    let order: Vec<String> = in_capture_order(strikes)
+        .into_iter()
+        .map(|strike| strike.strike_id.clone())
+        .collect();
+    move |id: &str| {
+        order
+            .iter()
+            .position(|held| held == id)
+            .map_or(0, |at| at as i64 + 1)
+    }
+}
+
+/// A club's strikes as the progress view lists them, numbered by [`in_capture_order`], each worded
+/// as the card words it and drawn on its own crop, logo-up, by the golfer's hand. [M47 P6]
+fn strike_rows(
+    strikes: &[&TapeStrike],
+    hand: Handedness,
+    label: &LabelType,
+    store: &DrillStore,
+) -> Vec<StrikeRow> {
+    let grid = CropGrid::new(label, CROP_PX_PER_MM);
+    in_capture_order(strikes)
+        .into_iter()
+        .enumerate()
+        .map(|(at, strike)| {
+            let card = card(strike, Some(Orientation::of_hand(hand)), &grid);
+            StrikeRow {
+                number: at as i64 + 1,
+                strike_id: strike.strike_id.clone(),
+                taken: taken_text(&strike.captured_at),
+                position: card.position,
+                verdict: card.verdict,
+                dot: card.dot,
+                crop_path: strike
+                    .crop
+                    .as_ref()
+                    .map(|_| store.crop_path(&strike.strike_id).display().to_string()),
+            }
+        })
+        .collect()
+}
+
+/// When a photo was taken, at its own offset: "Nov 14, 3:24 pm". [M47 P6]
+fn taken_text(at: &Timestamp) -> String {
+    // `isoformat` writes the local time at the value's own offset: `2026-11-14T15:24:35-06:00`.
+    let text = at.isoformat();
+    let field = |from: usize, to: usize| text.get(from..to).and_then(|f| f.parse::<u32>().ok());
+    let (Some(month), Some(day), Some(hour), Some(minute)) =
+        (field(5, 7), field(8, 10), field(11, 13), field(14, 16))
+    else {
+        return text;
+    };
+    const MONTHS: [&str; 12] = [
+        "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+    ];
+    let name = MONTHS[(month.clamp(1, 12) - 1) as usize];
+    let (twelve, half) = match hour {
+        0 => (12, "am"),
+        1..=11 => (hour, "am"),
+        12 => (12, "pm"),
+        _ => (hour - 12, "pm"),
+    };
+    format!("{name} {day}, {twelve}:{minute:02} {half}")
 }
 
 /// C21's heat map of `strikes`, printed-frame millimetres: each cell's sum of a Gaussian of
@@ -1627,7 +1755,23 @@ pub(crate) fn club_progress(
     view.history = held
         .map(|held| history(held, &strikes, category))
         .unwrap_or_default();
+    let store =
+        DrillStore::open(Path::new(root), player_id).map_err(|refused| refused.to_string())?;
+    view.strikes = strike_rows(&strikes, record.hand, label, &store);
     Ok(view)
+}
+
+/// `photo_order`'s body. [M47 P6]
+pub(crate) fn photo_order(captured_at: &[String]) -> Result<Vec<i64>, String> {
+    let mut times = Vec::with_capacity(captured_at.len());
+    for (at, text) in captured_at.iter().enumerate() {
+        let time = Timestamp::parse(text)
+            .map_err(|refused| format!("photo {} was taken at no time: {refused}", at + 1))?;
+        times.push((time, at));
+    }
+    // Stable, so photos taken in the same instant keep the order they were picked in.
+    times.sort_by(|a, b| a.0.cmp(&b.0));
+    Ok(times.into_iter().map(|(_, at)| at as i64).collect())
 }
 
 /// `category_progress`'s body (D10). Its clubs are those of the category with a drill state, in bag
@@ -1697,6 +1841,9 @@ struct Pending {
 enum PendingKind {
     NeedsPick,
     NoNewMark,
+    /// A mark cut by the label's edge, waiting for the golfer's tap since M47 (the plan's P6): its
+    /// mark is on the label, so the reference moved when the photo was read, as a pick's does.
+    Clipped,
 }
 
 /// An `Orientation`, which `impact` keeps free of `serde`.
@@ -1750,9 +1897,17 @@ fn read_pending(root: &Path, id: &str) -> Result<Option<Pending>, String> {
     }
 }
 
-/// The crop first, then the record that names it, each renamed into place whole.
-fn write_pending(root: &Path, pending: &Pending, crop: &[u8]) -> io::Result<()> {
+/// The crops first, then the record that names them, each renamed into place whole.
+fn write_pending(
+    root: &Path,
+    pending: &Pending,
+    crop: &[u8],
+    raw: Option<&[u8]>,
+) -> io::Result<()> {
     let id = &pending.strike.strike_id;
+    if let Some(raw) = raw {
+        write_file(&pending_path(root, id, PENDING_RAW), raw)?;
+    }
     write_file(&pending_path(root, id, PENDING_JPEG), crop)?;
     let record = serde_json::to_vec_pretty(pending).map_err(io::Error::other)?;
     write_file(&pending_path(root, id, PENDING_RECORD), &record)
@@ -1761,7 +1916,7 @@ fn write_pending(root: &Path, pending: &Pending, crop: &[u8]) -> io::Result<()> 
 /// The record first, so a crash between the two leaves a crop no record names, never a record
 /// naming a crop that is gone.
 fn remove_pending(root: &Path, id: &str) -> Result<(), String> {
-    for suffix in [PENDING_RECORD, PENDING_JPEG] {
+    for suffix in [PENDING_RECORD, PENDING_JPEG, PENDING_RAW] {
         match fs::remove_file(pending_path(root, id, suffix)) {
             Ok(()) => {}
             Err(error) if error.kind() == io::ErrorKind::NotFound => {}

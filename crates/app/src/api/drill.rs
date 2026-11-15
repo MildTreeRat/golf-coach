@@ -159,6 +159,15 @@ pub fn declare_off_tape(
     crate::drill::declare(&root, &pending_id, &now)
 }
 
+/// The order to read a batch of photos from the library in (the M47 plan's D3 and C7): the indices
+/// of `captured_at`, oldest first, ties kept in the order given. Each read is diffed against the one
+/// before, so the order is the strikes' own. Here and not in Dart, which parses no time (the M38
+/// plan's rule 9), and because RFC 3339 times with offsets do not sort as text. A time that does not
+/// parse is refused, naming its place. [M47 P6]
+pub fn photo_order(captured_at: Vec<String>) -> Result<Vec<i64>, String> {
+    crate::drill::photo_order(&captured_at)
+}
+
 // --- The drill's actions [M46 P19] ------------------------------------------------------------------
 
 /// Where a club is in the drill, as `contracts::drill::DrillStage` spells it. Declared here rather
@@ -313,6 +322,9 @@ pub struct LabelShape {
 /// One strike placed on the label.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct StrikeDot {
+    /// The strike's place in the club's strikes by when its photo was taken, from 1: the number
+    /// [`StrikeRow::number`] lists it under, so a dot can be labelled. [M47 P6]
+    pub number: i64,
     pub at: LabelPoint,
     /// The stage it was hit in. A differential strike was aimed off centre on purpose (C12), so it is
     /// drawn apart, and it is in neither the pattern nor the heat map.
@@ -363,6 +375,25 @@ pub struct HistoryRow {
     pub to: String,
 }
 
+/// One of a club's strikes, numbered by when its photo was taken (the M47 plan's D4 and C8). [M47 P6]
+#[derive(Debug, Clone, PartialEq)]
+pub struct StrikeRow {
+    /// From 1, oldest photo first, ties by the order the strikes were issued.
+    pub number: i64,
+    pub strike_id: String,
+    /// When the photo was taken, at the photo's own offset: "Nov 14, 3:24 pm".
+    pub taken: String,
+    /// Where it landed, as the card words it ("8.4 mm toe, 2.1 mm high"), "(picked)" after a tap,
+    /// "off the tape" or "not read".
+    pub position: String,
+    /// Against the circle it was hit at, as the card words it, or `None`.
+    pub verdict: Option<String>,
+    /// Its dot on its own crop, in the crop's frame, or `None` for a strike with no place.
+    pub dot: Option<LabelPoint>,
+    /// Its stored crop, a JPEG, or `None` when no label was found.
+    pub crop_path: Option<String>,
+}
+
 /// One club in a category's view.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ClubLevelRow {
@@ -409,6 +440,9 @@ pub struct ProgressView {
     pub heat_map_needs: Option<String>,
     /// The club's judged blocks, oldest first. Empty for a category.
     pub history: Vec<HistoryRow>,
+    /// Every one of the club's strikes, numbered oldest photo first, the read, picked, missed and
+    /// not read alike (D4). Empty for a category. [M47 P6]
+    pub strikes: Vec<StrikeRow>,
     /// A category's clubs with a drill, in bag order. Empty for a club.
     pub clubs: Vec<ClubLevelRow>,
     /// Lines of the drill's record that could not be read and are not in this view, or `None`.
