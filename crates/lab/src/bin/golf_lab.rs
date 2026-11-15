@@ -27,6 +27,7 @@
 //!                       [--drills-dir D] [--dry-run]
 //! golf-lab read-impact CLIP... [--json] [--review DIR]
 //! golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]
+//! golf-lab read-powder PHOTO|FOLDER... --hand right|left [--sequence] [--review DIR]
 //! golf-lab --help
 //! ```
 //!
@@ -158,6 +159,20 @@
 //! is read, since with `--sequence` it would change what every later photo is read against; one
 //! that is there and will not decode is its own `decode_failed` line. Exit codes: 0 every photo
 //! read, 1 any needing a pick or not read, 2 usage or a photo not there.
+//!
+//! # `read-powder` (M44 P17)
+//!
+//! No script: where the club met the ground, read off each photo of a foot-powder line and its
+//! divots and printed as one JSON object a line (`golf_lab::read_powder`'s module doc). An argument
+//! that is a folder is read in the order its `captured.jsonl` says its photos were taken, and every
+//! photo it could not place by that record is named on stderr. `--hand` is **required**, where the
+//! M44 plan's C19 bracketed it, as `read-tape`'s is: the target's side comes from the hand (D5), so a
+//! guessed hand is a guessed sign on every distance. `--sequence` reads each photo against the strip
+//! of the last one read or picked before it, and `--review DIR` writes each photo's review images
+//! under `DIR/<stem>/` and the contact sheet `DIR/contact.png`. Nothing is stored. A photo or folder
+//! that is not there is refused before any is read; one that will not decode is its own
+//! `decode_failed` line. Exit codes: 0 every photo read, 1 any needing a pick or not read, 2 usage,
+//! a path not there, or no photo to read.
 
 use std::io::{self, Write};
 use std::path::PathBuf;
@@ -180,6 +195,10 @@ use golf_lab::import_export::{import_export, Request as ExportRequest};
 use golf_lab::pipeline::{PipelineOptions, Tools, VIEWS};
 use golf_lab::pose::{keypoints_for, Sidecar};
 use golf_lab::read_impact::{is_clip, read_impact_clips, Request as ImpactRequest};
+use golf_lab::read_powder::{
+    list_photos, missing_photo as missing_powder_photo, read_powder_photos,
+    Request as PowderRequest,
+};
 use golf_lab::read_tape::{missing_photo, read_tape_photos, Request as TapeRequest};
 use golf_lab::reanalyze::{reanalyze, Request as ReanalyzeRequest};
 use golf_lab::report::{print_report, print_swings};
@@ -216,7 +235,9 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      golf-lab import-export EXPORT [--sessions-dir D] [--shots-dir D] \
                      [--golfers-dir D] [--drills-dir D] [--dry-run]\n       \
                      golf-lab read-impact CLIP... [--json] [--review DIR]
-                            golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]";
+                            golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]\n       \
+                     golf-lab read-powder PHOTO|FOLDER... --hand right|left [--sequence] \
+                     [--review DIR]";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -326,6 +347,17 @@ fn main() -> ExitCode {
         },
         Some("read-tape") => match parse_read_tape(args) {
             Ok(Some(request)) => run_read_tape(&request),
+            Ok(None) => {
+                println!("{USAGE}");
+                ExitCode::SUCCESS
+            }
+            Err(problem) => {
+                usage(&problem);
+                ExitCode::from(2)
+            }
+        },
+        Some("read-powder") => match parse_read_powder(args) {
+            Ok(Some(request)) => run_read_powder(&request),
             Ok(None) => {
                 println!("{USAGE}");
                 ExitCode::SUCCESS
@@ -1312,6 +1344,101 @@ fn run_read_tape(request: &TapeRequest) -> ExitCode {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
             eprintln!("golf-lab read-tape: writing the report or the review: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// `read-powder`'s photos and flags, argparse's way, as `read-tape`'s less `--label`. `Ok(None)` is
+/// `--help`.
+fn parse_read_powder(
+    mut args: impl Iterator<Item = String>,
+) -> Result<Option<PowderRequest>, String> {
+    const VERB: &str = "read-powder";
+    let (mut photos, mut sequence, mut review, mut hand) = (Vec::new(), false, None, None);
+    while let Some(arg) = args.next() {
+        let (flag, inline) = split_flag(&arg);
+        match flag.as_str() {
+            "--review" => {
+                review = Some(PathBuf::from(inline.or_else(|| args.next()).ok_or_else(
+                    || format!("{VERB}: argument --review: expected one argument"),
+                )?))
+            }
+            "--hand" => {
+                let value = inline
+                    .or_else(|| args.next())
+                    .ok_or_else(|| format!("{VERB}: argument --hand: expected one argument"))?;
+                hand = Some(match value.as_str() {
+                    "right" => impact::powder::Handedness::Right,
+                    "left" => impact::powder::Handedness::Left,
+                    other => {
+                        return Err(format!(
+                            "{VERB}: argument --hand: invalid choice: '{other}' (choose from 'right', 'left')"
+                        ))
+                    }
+                });
+            }
+            "--sequence" | "-h" | "--help" if inline.is_some() => {
+                return Err(format!(
+                    "{VERB}: argument {flag}: ignored explicit argument {:?}",
+                    inline.unwrap_or_default()
+                ))
+            }
+            "--sequence" => sequence = true,
+            "-h" | "--help" => return Ok(None),
+            other if other.starts_with('-') && other != "-" => {
+                return Err(format!("{VERB}: unrecognized arguments: {other}"))
+            }
+            _ => photos.push(PathBuf::from(&arg)),
+        }
+    }
+    let missing: Vec<&str> = [(photos.is_empty(), "PHOTO"), (hand.is_none(), "--hand")]
+        .into_iter()
+        .filter_map(|(absent, name)| absent.then_some(name))
+        .collect();
+    let (Some(hand), false) = (hand, photos.is_empty()) else {
+        return Err(format!(
+            "{VERB}: the following arguments are required: {}",
+            missing.join(", ")
+        ));
+    };
+    Ok(Some(PowderRequest {
+        photos,
+        sequence,
+        review,
+        hand,
+    }))
+}
+
+/// Run `read-powder`: every path checked to be there, the folders listed in the order their photos
+/// were taken with every note on stderr, then one line a photo on stdout.
+fn run_read_powder(request: &PowderRequest) -> ExitCode {
+    const VERB: &str = "golf-lab read-powder";
+    if let Some(photo) = missing_powder_photo(request) {
+        eprintln!(
+            "{VERB}: {} not found, so no photo was read",
+            spelled(photo).display()
+        );
+        return ExitCode::from(2);
+    }
+    let listing = match list_photos(&request.photos) {
+        Ok(listing) => listing,
+        Err(error) => {
+            eprintln!("{VERB}: listing the photos: {error}");
+            return ExitCode::FAILURE;
+        }
+    };
+    for note in &listing.notes {
+        eprintln!("{VERB}: {note}");
+    }
+    if listing.photos.is_empty() {
+        eprintln!("{VERB}: no photo to read, so none was read");
+        return ExitCode::from(2);
+    }
+    match read_powder_photos(request, &listing.photos, &mut io::stdout().lock()) {
+        Ok(code) => ExitCode::from(code),
+        Err(error) => {
+            eprintln!("{VERB}: writing the report or the review: {error}");
             ExitCode::FAILURE
         }
     }

@@ -74,6 +74,15 @@
 //! The tape's reader is to reuse `frame`, `mask` and `component` (the plan's C1) and to stay std
 //! only, as this crate is. Since P4 the module holds the labels' geometry, and the reader lands in
 //! P7 to P13.
+//!
+//! # A second question: where the club met the ground (M44)
+//!
+//! [`powder`] is not about the face. It reads where the club met the ground, off a photo of a
+//! foot-powder line on grass and the divots across it, for the low-point drill (the M44 plan's C8,
+//! ADR-038), and it lives here because it is a drill photo read as the tape's are: std only, on the
+//! phone's path, with `frame`, `mask` and `component` to reuse (the plan's rule 7). Its scale is the
+//! next ball, set on the line before each photo. Since P17 the module holds what the reader
+//! answers and a stub that finds no line, and the stages land in P18 to P22.
 
 mod ball;
 mod component;
@@ -81,6 +90,7 @@ mod contact;
 mod frame;
 mod head;
 mod mask;
+pub mod powder;
 mod shaft;
 pub mod tape;
 

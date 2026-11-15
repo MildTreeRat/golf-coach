@@ -64,7 +64,7 @@ precondition.
 | **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ✅ Done *(2026-11-15)* |
 | **P15b** | 🍎 "From library" in collect mode, oldest first by when each photo was taken (D17, D18) | ✅ Done *(2026-11-15)* |
 | **P16** | 🪟 The early photos: the user's 2026-11-14 divots from `~/Desktop/golf/divot/`, on the desk in date order (D19) | ✅ Done *(2026-11-15)* |
-| **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ⬜ |
+| **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ✅ Done *(2026-11-15)* |
 | **P18** | 🪟 `impact::powder`: the line | ⬜ |
 | **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ⬜ |
 | **P20** | 🪟 `impact::powder`: the divot on a fresh line | ⬜ |
@@ -1915,3 +1915,130 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
 11. **Verify**: the digests in `photos.json` match `shasum -a 256` of the copies and of the originals, all 12. The
     doc-truth test passes (91). No Rust, Dart or Python moved, and `data/` is gitignored, so the commit carries
     only this plan.
+
+### P17 (2026-11-15)
+
+1. **The verb is built**: `golf-lab read-powder PHOTO|FOLDER... --hand right|left [--sequence] [--review DIR]`, in
+   `crates/lab/src/read_powder.rs` and wired in `crates/lab/src/bin/golf_lab.rs`. It decodes each photo through
+   `read_tape::decode_photo` (so `ocr::decode::load_image`), runs `impact::powder::read_powder`, and prints one
+   JSON line a photo. It stores nothing. Exit codes are `read-tape`'s, 0 all read, 1 any pick or refusal, and 2
+   for usage, a path not there, or no photo to read. **A smoke run on P16's folder** (`--sequence --review` into
+   `/tmp`, nothing under `data/`) read all 12 in date order. Each was `no_line`, the stub's answer, with nothing on
+   stderr, in 5.4 s with `--release`. It wrote a 1200 × 1600 review per photo and a 1960 × 1502 `contact.png`.
+2. **The stub, and C8's shapes, are in `crates/impact/src/powder/mod.rs`**, with `pub mod powder` and a crate-doc
+   paragraph in `crates/impact/src/lib.rs`. Neither file is on P17's Files line. This follows the M46 plan's P8
+   finding 2, the same case. The verb prints whatever the reader answers, so the reader's shape is the verb's,
+   and P18's "the stub reader now calls the line finder" lands in P18's own `mod.rs`. **For P18**: `mod.rs`
+   exists, so edit it rather than create it. Replace `read_powder`'s `no_line` with the line finder, and extend
+   any shape below as each stage needs. A new field means a line in `json_line`, and a stroke in `draw_scene`
+   if it should be drawn. The shapes, std only, with 5 unit tests:
+   - `PowderOutcome::{Read(PowderReading), NeedsPick(PowderPick), NotRead { reason, line, ball, side, strip }}`,
+     with `refused(reason)`, and `line()`, `ball()`, `side()` and `strip()` whatever the outcome.
+   - `Scene { line, ball, side, strip }`, which is all of a `Read` and of a `NeedsPick`.
+     `PowderReading { scene, new_line, divots }` and `PowderPick { scene }`.
+   - `FoundLine { ends }`, in photo pixels. `ScaleBall { centre_px, radius_px }`. `TargetSide { toward }`, a unit
+     vector across the line toward the target in photo pixels (`[-1, 0]` for a right-hander with the line up the
+     photo, D5).
+   - `Strip { frame, line_x_px, px_per_in, map }`, and `StripMap { origin_px, across_px, along_px }` with
+     `to_photo_px`: an affine map from a strip pixel back into the photo, which is how a review draws a divot on the
+     photo it came from. C10 says the strip is the photo turned and resampled, so the map is a similarity.
+     **For P20**: fill it, or the photo's review cannot place a divot.
+   - `Divot { start_px, end_px, start_in, end_in }`: start and end as **points** on the strip, so they can be
+     drawn. C8 left that open.
+   - `PowderRefusal`: C8's six, with `ALL` and `as_str()`. `golf_lab::read_powder::not_read` maps each to
+     `contracts::powder::PowderNotRead` by wire name, and a unit test walks `ALL` through it.
+   - `Handedness` is the tape's, re-exported, because one golfer has one hand. There is no `BALL_DIAMETER_IN`
+     yet: the scale is P19's.
+3. **What P17 settled that C8 left open** (a later phase may revise any of these):
+   - **`NotRead` carries each stage's answer**: the line on `no_direction` and `no_scale`, and the whole scene with
+     its strip on `no_new_divot` and `divot_clipped`. This is the tape's reason (M46 P8 finding 3): the facade
+     holds a `no_new_divot` strike pending with its strip (C15), and a refusal is tuned by what its review shows.
+     **For P18 to P21**: set every stage you got past.
+   - **`previous` stays C8's `Option<&Frame>`.** On the desk it is the last outcome's own strip, so the desk never
+     rebuilds a frame from bytes. **For P20 and P24**: P7 finding 4 still stands. The facade's `Reader` takes
+     `last/line.rgb`'s bytes, so the strip's size must come from constants, or be stored, before P24 can hand the
+     reader a `Frame`. The desk tool does not test that.
+4. **`--hand` is required**, though C19 brackets it, and it is spelled `right|left` as `read-tape`'s is. The side
+   comes from the hand (D5), so a defaulted hand would give a guessed sign on every distance.
+5. **Folders, as P15b finding 7 asked.** An argument that is a folder is read in its record's order. A photo
+   named on the command line is read where it stands. `list_photos` does the work:
+   - A photo is a file of `PHOTO_EXTENSIONS` (`jpg`, `jpeg`, `png`, `heic`, `heif`, any case) that is not dotted.
+     `photos.json` and `captured.jsonl` are not photos.
+   - Photos are ordered by `captured_at`, by instant, through `Timestamp::parse`, in a stable sort.
+   - Each of these is named on stderr: a line that does not parse (skipped and counted, with its line number), a
+     line naming a photo not in the folder, a second line for one photo (its first line is kept), and every
+     fallback.
+   - **The fallbacks**: a `camera-YYYYMMDD-HHMMSS` name (with `-2` and on) is its wall clock. Otherwise a JPEG's
+     EXIF `DateTimeOriginal` is used, with `OffsetTimeOriginal` when present. The EXIF is read by a small reader in
+     `read_powder.rs` (`exif_time`, first APP1 only, either byte order). No crate had one: `ocr`'s JPEG decoder
+     reads only the orientation. A HEIC gets no fallback time, and is named rather than guessed.
+   - **A decision P15b left open: a wall clock has no offset.** It is read at the offset every line of the record
+     shares, which is the phone's zone that day. With no line, or lines in more than one offset, it is read at
+     `+00:00`, and its note says so ("a guess"). A photo with no time at all is read after every photo with one,
+     by name.
+   - Each line carries `captured_at` (`isoformat`) and `captured_from` (`record`, `camera_name`, `exif`). Both
+     are `null` for a photo named on the command line.
+   - P16's folder exercised none of these fallbacks, as its finding 8 foresaw. The tests do, on names, line order
+     and instants that each disagree.
+6. **`--sequence` follows the phone's rule, not `read-tape`'s.** The reference advances on `Read` and `NeedsPick`
+   only. That is `crates/app/src/powder.rs`'s C12 rule from P10, under which `no_new_divot` and `divot_clipped`
+   keep it. `read-tape` also advances its reference on `mark_clipped` and `no_new_mark`. The M46 plan's P8 finding
+   5 asked that the desk and the phone keep one rule, so here the powder drill's phone is the one followed. **For
+   P21 and P24**: if the phone's rule moves, the desk follows it in the one `if let` at the foot of
+   `read_powder_photos_with`'s loop. A photo that did not decode is read against nothing, and its `previous` is
+   `null`.
+7. **The review**: `DIR/<stem>/photo.png` (shrunk to 1600) and `strip.png` (at its own size, when a strip was
+   cut). Both are cleared before each run, as `read-tape`'s are.
+   - What is drawn: the line in yellow, the ball ringed in cyan, a red arrow from the line's middle toward the
+     target, the strip's outline in white, and each divot as an orange bar from a green start to a magenta end.
+   - **`DIR/contact.png` is D12's sheet.** It holds every photo's tile, up to 480 on its long side, in the lines'
+     order, as near square as whole columns allow (12 photos make 4 × 3). The overlay is drawn again at the tile's
+     scale, so no stroke thins away in the shrink. Each tile is numbered from 1, with its line's number, and sits
+     over a bar coloured by its outcome: green read, amber pick, red not read, grey not decoded. A photo that did
+     not decode keeps an empty cell, so the numbers stay the lines'.
+   - The `image` crate draws no text, so the numbers are a 3 × 5 digit font in `read_powder.rs`.
+   - **For P23**: flag a tile by its number. The number is its JSON line.
+8. **`crates/lab/src/read_tape.rs` was edited, off the Files line**, so that the two verbs share their drawing
+   rather than copy it. `rgb_image` and `polygon` became `pub(crate)`. `review_photo`'s body moved into
+   `shrink_to_fit(image, max_side)` unchanged, and `review_photo` calls it with `REVIEW_MAX_SIDE`. The output is
+   byte for byte the same. `read-tape`'s 7 unit and 4 binary tests pass unedited (rule 11). This is M46 P8's
+   precedent with `read_impact`'s `ring`, `disc` and `segment`, which the powder review uses too.
+9. **By eye, from the first contact sheet. For P18 to P20**:
+   - The grass is **dormant tan**, the divots are dark-brown soil, and the powder is a pale, white-blue band, which
+     shows less contrast on tan than it would on green. In IMG_2999 (tile 1) the line is faint.
+   - **The balls are yellow range balls, not white.** **For P19**: `impact::ball`'s white class
+     (`WHITE_MIN`, `WHITE_SPREAD`) will not find them, so a yellow class is needed.
+   - **IMG_2999 and IMG_3003 have a basket of yellow balls in frame**, so the scale ball must be told from the
+     basket's by its nearness to the line.
+   - Also in frame, in some photos: an orange alignment stick, a blue powder can and the golfer's white shoes. The
+     shoes and the can are bright, and must not pass for powder (P18).
+10. **For P22**: decoding all 12 photos takes about 5 s in `--release`. The real gate should run in release, as the
+    Verify table already says.
+11. **For P30**:
+    - `CLAUDE.md`'s list of golf-lab's verbs (the `golf-lab analyze` comment in Commands) and
+      `docs/ARCHITECTURE.md` §1 name neither `read-tape` nor `read-powder`.
+    - `golf_lab.rs`'s `USAGE` has had a literal line break before `read-tape`'s line since M46, which prints that
+      line 28 spaces in. It was left as found. `read-powder`'s line follows it with the usual continuation, and
+      `tests/golf_lab.rs` and `tests/read_tape.rs` pass.
+12. **Tests**: `crates/lab/tests/read_powder.rs`, 7 tests.
+    - Run as the binary:
+      - two drawn PNGs give two `no_line` lines, their reviews and the sheet with two red bars;
+      - two folders and a lone photo in one run are read as a folder, the photo, then the folder. The first folder
+        has three offsets, a torn line, a missing photo, a doubled line, a dotted file, `photos.json` and a photo
+        with no time. The second has one offset and a camera photo read at it;
+      - a photo that will not decode gives a grey bar and an empty cell;
+      - `--help` and eight usage refusals;
+      - a missing path, and an empty folder.
+    - As the library, `list_photos` on a record in two offsets. Then `read_powder_photos_with` over a reader that
+      answers in the test. It checks a reading's every field, the reference's rule over six photos, the drawn
+      pixels on the photo, the strip and the sheet, and a stale strip removed.
+    - The module has 8 unit tests: the reason walk, camera names, EXIF in both byte orders and refused heads, a
+      folder with no record placed by EXIF, offsets, the grid, and the digits.
+    - Two deliberate breaks were each caught and reverted. Advancing the reference on every strip failed the
+      sequence test. Sorting a folder by name failed both folder tests.
+13. **Verify**:
+    - `cargo test -p golf-lab` passes: 85 unit and every test binary, `read_tape` and `read_powder` included.
+    - `cargo test -p impact` passes (61 unit, 5 of them new), and so do `ort_reach` and the doc-truth test (91).
+    - Clippy's warning counts are unchanged: `impact` 6 and `golf-lab` 19, before and after, both from code M44 does
+      not touch.
+    - `cargo fmt --check` is clean, and `cargo doc` gives no warning in the new files.

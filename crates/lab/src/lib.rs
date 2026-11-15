@@ -88,6 +88,13 @@
 //!   one JSON line a photo, with review images of the found label, the crop and its marks. Its
 //!   reader is a stub that finds no label until M46 P9. `tests/read_tape.rs` runs the binary on
 //!   photos it draws.
+//! - [`read_powder`] (M44 P17): `golf-lab read-powder`, no Python twin: where the club met the
+//!   ground, off photos of a foot-powder line and its divots, through `ocr::decode::load_image` and
+//!   `impact::powder::read_powder`, one JSON line a photo, with review images and a contact sheet of
+//!   the line, the ball, the side and each divot. A folder is read in the order its record says its
+//!   photos were taken. Its reader is a stub that finds no line until M44 P18.
+//!   `tests/read_powder.rs` runs the binary on photos it draws, and the verb over a reader that
+//!   answers in the test.
 //!
 //! **No render** (the plan's C4): no verb here writes `aligned.mp4`.
 
@@ -105,6 +112,7 @@ pub mod import_export;
 pub mod pipeline;
 pub mod pose;
 pub mod read_impact;
+pub mod read_powder;
 pub mod read_tape;
 pub mod reanalyze;
 pub mod report;

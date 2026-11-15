@@ -354,30 +354,34 @@ pub fn write_review(
 /// The photo as an image no longer than [`REVIEW_MAX_SIDE`] on either side, and the scale from the
 /// photo's pixels to its pixels on each axis.
 fn review_photo(photo: &Frame) -> io::Result<(RgbImage, [f64; 2])> {
-    let image = rgb_image(photo)?;
+    Ok(shrink_to_fit(rgb_image(photo)?, REVIEW_MAX_SIDE))
+}
+
+/// The image no longer than `max_side` on either side, and the scale from its pixels to the
+/// result's on each axis. `read-powder`'s review and contact sheet shrink by it too. [M44 P17]
+pub(crate) fn shrink_to_fit(image: RgbImage, max_side: u32) -> (RgbImage, [f64; 2]) {
     let (width, height) = image.dimensions();
     let longest = width.max(height);
-    if longest <= REVIEW_MAX_SIDE {
-        return Ok((image, [1.0, 1.0]));
+    if longest <= max_side {
+        return (image, [1.0, 1.0]);
     }
     let shrink = |side: u32| {
-        ((u64::from(side) * u64::from(REVIEW_MAX_SIDE) + u64::from(longest) / 2)
-            / u64::from(longest))
-        .max(1) as u32
+        ((u64::from(side) * u64::from(max_side) + u64::from(longest) / 2) / u64::from(longest))
+            .max(1) as u32
     };
     let (small_width, small_height) = (shrink(width), shrink(height));
     let small = imageops::resize(&image, small_width, small_height, FilterType::Triangle);
-    Ok((
+    (
         small,
         [
             f64::from(small_width) / f64::from(width),
             f64::from(small_height) / f64::from(height),
         ],
-    ))
+    )
 }
 
 /// A frame's pixels as an image, refusing one that is not `width × height × 3`.
-fn rgb_image(frame: &Frame) -> io::Result<RgbImage> {
+pub(crate) fn rgb_image(frame: &Frame) -> io::Result<RgbImage> {
     RgbImage::from_raw(
         u32::try_from(frame.width).map_err(io::Error::other)?,
         u32::try_from(frame.height).map_err(io::Error::other)?,
@@ -437,7 +441,7 @@ fn draw_cross_and_arrows(
 }
 
 /// A closed polygon's edges.
-fn polygon(image: &mut RgbImage, points: &[[f64; 2]], colour: Rgb<u8>) {
+pub(crate) fn polygon(image: &mut RgbImage, points: &[[f64; 2]], colour: Rgb<u8>) {
     for (index, &from) in points.iter().enumerate() {
         segment(image, from, points[(index + 1) % points.len()], colour);
     }
