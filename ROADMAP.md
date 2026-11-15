@@ -62,6 +62,7 @@ wording; only the grouping and the M4 checklist have been corrected.
 | **M40** The laptop client resumes | 🔒 Blocked. M21, M24, M25 and M26 re-scoped under it, as the desktop target of the same app. It also decides `api/` (`axum` or dropped) and deletes the frozen Python | M38. M29 landed on 2026-10-29 | [§M40](#m40-the-laptop-client-resumes) |
 | **M46** Impact drill — impact tape first | ✅ **Closed, its range session failed** *(2026-11-14)*, 32 phases (P29 failed, P30 folded into M47). Built: the tape reader, the drill history, the ladder, the Drills page, the progress views and the golf-ball navigation, the whole drill run on the Simulator over synthetic photos. **The user's range session read none of 30 real photos** (29 `no_label`, one `no_new_mark`): the finder looked for a clean white region and the mark finder for a dark spot, where a real label sits against bright steel and a real strike is blue ink. Exit items 1 and 2 failed and are [M47](#m47-the-tape-reader-on-real-strikes)'s. [The plan](docs/plans/m46-impact-drill.md)'s D18 and P29 findings hold the session. **Raised 2026-11-09** by the user. Tape is the first **method** behind an impact-location interface (ADR-037) | — | [§M46](#m46-impact-drill--impact-tape-first) |
 | **M47** The tape reader on real strikes | 🔄 Planned *(2026-11-14)*, **0/12 phases** — [the plan](docs/plans/m47-tape-on-real-strikes.md) holds the phases. **Raised 2026-11-14** by the user after M46's range session. The label is found by its red circle and cross at any turn with the club held any way, oriented by the golfer's hand alone, and a strike is read as blue ink and turf. The drill imports tape photos from the camera roll in the order they were taken, asks "Missed the tape?" for a strike that left no mark and counts it, and numbers each club's strikes. It ends with the user's 30 range photos imported on the iPhone | The desk for the reader, the Mac for the app, then the iPhone. No range session (D5) | [§M47](#m47-the-tape-reader-on-real-strikes) |
+| **M49** The tape, seen better — before and after, and a reader that learns | ⬜ Not started, a TODO. **Raised 2026-11-14** by the user, for **much later**. Two parts. **A**: when the drill asks for a tap, show the label as it was before this strike and as it is now, as a before/after the golfer flips between or side by side, whichever they choose. **B**: the reader sees what the golfer sees, above all a strike landed on old ink, which it now asks about; "if it's obvious to me it should be obvious to the app". B waits for data, and every tap the golfer makes is a labelled example of it | A: the Mac and the phone. B: many sessions of kept strikes first | [§M49](#m49-the-tape-seen-better--before-and-after-and-a-reader-that-learns) |
 | **M44** Low-point and angle-of-attack drill — foot powder first | 🔄 Planned *(2026-11-14)*, **1/32 phases** — [the plan](docs/plans/m44-low-point-drill.md) holds the phases and their state. **Raised 2026-11-09** by the user. On range grass, one foot-powder line across the target line with many balls hit off it: after each swing the next ball goes on the line and a photo is taken from address. The newest divot is found against the line's previous photo, its start and end measured in guesstimated inches from the line (scaled by that ball) with an estimated low point at its middle, and a 10-strike baseline and blocks of 10 move a window, "the divot starts between the line and W in after it", in or out. M46's drill framework is generalized into a shared core first, the tape drill unchanged, and powder is the first **method** behind a low-point interface (ADR-038, its P1) | The desk for the Rust; the Mac for the app; an early range session in the app's collect mode (P16) before the reader is built, a by-eye check (P23), then a real session (P29) | [§M44](#m44-low-point-and-angle-of-attack-drill--foot-powder-first) |
 | **M45** The player's gear — find each club, and keep everything about it | ⬜ Not started, a TODO. **Raised 2026-11-09** by the user. On the phone a bag holds club slots and an optional loft, so the app knows nothing about the clubs themselves. This finds the real ones (make, model and the full specification) and **keeps every fact any source gives**, whether anything reads it yet or not. That is the user's theme, *we can never have too much data*. It brings M12's spec, catalogue and lookup to the app | M38. The desk and a Mac, with no bay needed. Planned later with plan-phases | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
 | **M29** The lab port | ✅ Done *(2026-10-29)*, **37/37 phases** — the phases and what each found are in [m29-lab-port.md](docs/plans/m29-lab-port.md). The lab is Rust, in three new crates: `crates/ocr` (the screen's recognizer through `ort`, the only crate that reaches it), `crates/mcp` (`golf-mcp`, the `rmcp` server, carrying M37's `get_strike_profile`) and `crates/lab` (`golf-lab`, the lab CLI over `crates/trigger`, ffmpeg, `crates/pose`, the reader and the engine). The OCR gate passed 12 of the 13 bay photos exactly, and the thirteenth's one value is declared. Two families, `mcp/` and `selection/`, were recorded once from frozen Python and pass. `data/` was backed up and rewritten once: the 13 shots stamped, the 15 bundles re-run at engine 17, and the frozen server reads every artifact. The LLM reaches its tools through `golf-mcp` over stdio, the frozen server's eight write routes answer 410 naming their verbs, the research record is in `archive/`, and the lab scripts, `detection/` and `frontend/` are deleted. [ADR-035's M29 addendum](docs/decisions/035-rust-everywhere-python-where-required.md) answers its four deferred questions. No engine, stage, shot, screen, audio, format, storage, career or profile vector moved, and no version key | — (desk work; done) | [§M29](#m29-the-lab-port--a-rust-lab-cli-the-rmcp-server-and-the-archive-move) |
@@ -2337,6 +2338,47 @@ club's strikes. The test is the user's 30 photos imported on the iPhone (D5).
 for the app, then the iPhone. No range session and no launch monitor.
 
 **Exit**: [the plan's Exit](docs/plans/m47-tape-on-real-strikes.md#exit).
+
+---
+
+## M49: The tape, seen better — before and after, and a reader that learns
+
+**Status**: ⬜ Not started, a TODO raised by the user on 2026-11-14, after M47, **for much later**. Not
+planned yet: plan-phases writes its plan, and that plan sets the exit.
+
+**The ask, in the user's words**: "it's asking me to click on where I think the ball hit, but I would like
+it if it could show me both images side by side as an option. Like have a before and after and also a side
+by side view and I can select either of those. Also the app should probably get better in the future at
+reading where the ball hit. Sometimes the app misses it when I use the same tape for a while but its obvious
+to me. If its obvious to me we should make it obvious to the app. We should do this wayyy later though. This
+will likely be way more easy with more data."
+
+**A — before and after, for the tap.** When a strike waits for the golfer (a pick, "Missed the tape?", a
+mark cut by the edge), the card shows the crop to tap on alone. This shows the label **as it was before this
+strike** beside it, two ways the golfer chooses between: a before/after the golfer flips between on one
+label, and the two side by side. The tap is still taken on the "after". It needs no new reading and could be
+pulled forward on the user's word.
+- **The "before" exists already**: the club's reference crop (`last/<club>.rgb`, `crates/app/src/drill.rs`),
+  which every strike is diffed against, and every stored strike's own crop (`crops/<strike_id>.jpg`). Both
+  are cut in the label's printed frame on one grid, so they line up pixel for pixel. What is missing is
+  handing the before to the card: `TapeOutcome` names one crop today.
+
+**B — a reader that sees what the golfer sees.** On M47's 30 range photos, 15 strikes came out "no new
+mark", and many look like strikes landed on old ink, plain to the eye and under the change the diff looks
+for (the M47 plan's P4 findings, item 6). The reader should catch more of these, and refuse rather than
+guess where it cannot (ADR-010 §2).
+- **Why later**: what tells a new strike on old ink from no strike is not yet known, and the way to learn it
+  is many real examples with the answer beside them. **Every tap the golfer makes on a "no new mark" is
+  exactly that**: a before crop, an after crop and where the ball hit, kept under the user's theme, "we can
+  never have too much data". So B is planned once enough sessions are kept, and A makes those taps better.
+- **What is kept today**: every strike, read or not, with its crop and its source (read, picked, declared);
+  every original photo, in `.app/tape_originals/`, carried by the export; and the strike-tape gate
+  (`crates/lab/tests/strike_tape.rs`) as the floor a new reader must hold.
+- **Rules that stand**: a reading is never a guess (ADR-037 clause 4), a change to what the reader answers
+  moves `TAPE_READER_VERSION`, and the gate's table moves only on the user's flags.
+
+**Depends on**: M47. **Where it runs**: A on the Mac and the phone; B at the desk on kept sessions, then
+the phone.
 
 ---
 
