@@ -62,9 +62,9 @@
       "wiki_sha1": "5c0c596a40b733bb153592b12a166689dccd485d",
       "from": "The Fortnite wiki's 'Peely (Party Hub Icon) - Outfit - Fortnite.png', #4 on the contact sheet the user chose from (M48 P0). url and wiki_sha1 are the wiki API's imageinfo for the file, with format=original appended; sha256 is the download's, which matched that sha1 at planning and again in P1.",
       "derived": {
-        "size": 600,
+        "size": 144,
         "alpha": true,
-        "from": "Downscaled with sips, which writes the palette PNG as 8-bit RGBA and keeps its transparency (P1 measured 42% of pixels fully clear before and after). 600 covers a drawn height of 200 points at 3x; the plan starts the drawn height at 160, 480 px, and P4 sets it, changing this if 3 times it passes 600."
+        "from": "Downscaled with sips, which writes the palette PNG as 8-bit RGBA and keeps its transparency (P1 measured 42% of pixels fully clear before and after). Three times PeelyWelcome.height in app/lib/src/screens/setup_screen.dart, the pixels a 3x screen draws, and app/test/setup_welcome_test.dart pins the two together. P4 set the height to 48 points, down from the plan's 160, so that the Name field and Continue stay above the keyboard on the iPhone 17 Simulator; P1 had written 600 to cover up to 200."
       }
     }
   }

@@ -27,3 +27,8 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  # Peely waving on the setup screen (M48 P4). The directory is git-ignored but for its .gitignore,
+  # which keeps it present in a clone that never ran app/tool/peely_fetch.sh, so the build finds it
+  # either way and the screen draws nothing when welcome.png is absent (the M48 plan's D6).
+  assets:
+    - assets/peely/

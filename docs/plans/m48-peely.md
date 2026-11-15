@@ -29,7 +29,7 @@ two xcconfigs), one Dart screen, `app/pubspec.yaml`, `.gitignore` and two new fi
 | **P1** | 🍎 The manifest and the fetch tool: three pinned images, kept out of git | ✅ Done *(2026-11-14)* |
 | **P2** | 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig | ✅ Done *(2026-11-14)* |
 | **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ✅ Done *(2026-11-14)* |
-| **P4** | 🍎 The welcome: Peely waving on the setup screen | ⬜ |
+| **P4** | 🍎 The welcome: Peely waving on the setup screen | ✅ Done *(2026-11-15)* |
 | **P5** | 🧍 On the iPhone: installed over the data, and the user looks | ⬜ |
 | **P6** | 🪟 Close: WORKLOG, ROADMAP and the close commit | ⬜ |
 
@@ -532,3 +532,67 @@ M48 is done when all of these hold:
    originals, both sets and `Peely.xcconfig`, `app/assets/peely/.gitignore:3` for `welcome.png`, and
    `.gitignore:70` (`target/`) for the screenshots and logs. Peely was fetched again at the end and
    `--check` exits 0.
+
+### P4 (2026-11-15)
+
+1. **The welcome is D4.** `PeelyWelcome` in `app/lib/src/screens/setup_screen.dart` is the list's first
+   child: a `Center` holding `Image.asset('assets/peely/welcome.png', key: ValueKey('peely-welcome'))` at
+   `PeelyWelcome.height`, with `excludeFromSemantics: true` and an `errorBuilder` that draws
+   `SizedBox.shrink()`. `pubspec.yaml` names `assets/peely/` under `flutter: assets:`. Settings' Add a
+   golfer pushes the same screen, so Peely waves there too, and `settings_test.dart` passes unchanged.
+2. **One departure from the Do line, so that "no gap" holds.** A spacer box after the picture would
+   outlive a failed load as a gap. So the space below Peely is the image's own `frameBuilder`, a bottom
+   `Padding`, and a failed load never reaches it (Flutter's `_ImageState.build` returns the
+   `errorBuilder`'s widget first). While the picture decodes, the frame builder already holds its
+   height, so a fetched clone's question never jumps down. The space is **16, not the list's 24**,
+   because every point of it is a point Peely cannot have (finding 3).
+3. **H is 48, not 160, measured from Simulator screenshots** (iPhone 17, iOS 26.2, the device `sim_test.sh`
+   runs and the smallest the repo tests on; the iPhone 16e is installed but no Simulator test runs on it). The software
+   keyboard came up at once with no setting changed. Its top is at 540 of 874 points. The list starts
+   at 118, and the distance from the question's top to Continue's bottom is 324, because the field, the
+   hand and Continue each sit at the theme's 56-point `touchTarget`. With the list's 24 of padding, that
+   leaves 74 for Peely and the gap. At 160, all of Continue sat under the keyboard. At 72 (gap 24), its
+   lower 22 points did. At 48 (gap 16), Continue's bottom edge is at 530, ten points clear, and the
+   field is at 262–318. **The manifest**: `welcome.derived.size` is now 144 (3·H), down from 600.
+   The tool re-ran and wrote 144×144 RGBA, 28,118 bytes, and `--check` exits 0. A third test reads the
+   committed manifest and pins `derived.size == 3 × PeelyWelcome.height`, so the two cannot drift.
+4. **`app/test/setup_welcome_test.dart` holds three tests**, and none of them reads the real asset. Each
+   widget test brings a `CachingAssetBundle` under `DefaultAssetBundle`. The bundle answers an empty
+   `AssetManifest.bin`, and then either a 1×1 PNG for the welcome or Flutter's "Unable to load asset".
+   The fetched test decodes the stand-in under `tester.runAsync` before pumping, because a codec never
+   finishes on the fake clock. It pins a `RawImage` with an image, at H by H, and the question
+   `listPadding + H + gap` below the list's top. The unfetched test pins no `RawImage`, the keyed `Image`
+   at `Size.zero` (found with `skipOffstage: false`, since a zero-height list child counts as
+   offstage), the question at the list's own padding (read from the `ListView`, not retyped), and no
+   exception. `flutter test` passes all 233 (230 and these 3), both fetched and after `--clean`.
+   `flutter analyze` is clean, and both files are `dart format`ted.
+5. **The built `flutter_assets/assets/peely/` holds `welcome.png`** (the same SHA-256 as the tool's
+   output) **and the placeholder `.gitignore`, 209 bytes, which `AssetManifest.bin` also names.** It was
+   not skipped. This is harmless, since nothing loads it. Listing `welcome.png` by name instead would make
+   a clone with nothing fetched fail to build, so the directory entry stays. **For P5 and D7**: the
+   release bundle carries that one comment file beside the picture.
+6. **Rule 4, proved.** After `--clean`, `app/assets/peely/` held only `.gitignore`. `flutter analyze`
+   was clean and `flutter test` passed 233. The arm64 build (P2 finding 2's `flutter run -d <iPhone 17>
+   --debug --no-resident`) exited 0, and its `flutter_assets/assets/peely/` held only `.gitignore`.
+   Flutter's asset copy dropped the earlier `welcome.png`, unlike P2's stale icon files in `Runner.app`.
+   The Simulator showed setup with no picture and nothing above the question but the list's padding.
+   Fetched again, `--check` exits 0, the gate passes, and `app/tool/sim_test.sh
+   integration_test/setup_test.dart` passes (1 test, real Rust). That script shut the Simulator down.
+7. **For P5**: H is **48 points**. The screenshots with the keyboard up are
+   `target/m48/p4-setup-peely.png` (fetched) and `target/m48/p4-setup-clean.png` (`--clean`), both
+   git-ignored by `target/`. **SendUserFile was not among this runner's tools**, so they were not sent.
+   On the user's iPhone 15 Pro Max, which is taller, Continue will have more room than on the iPhone 17,
+   and Peely will still be 48 points tall. If the user wants him larger, that is a decision. Three
+   options:
+   - a larger H, which on an iPhone-17-sized screen puts Continue, and soon the hand toggle, under the
+     keyboard (the keyboard's ✓ key still submits);
+   - Peely beside the question rather than above it;
+   - H chosen per screen height.
+
+   **Reckoned, not measured**: a refusal shown under the field (`errorMaxLines: 3`) pushes Continue down
+   by its height. Ten points of clearance will not cover one line, so after a refusal Continue's lower
+   edge may sit under the keyboard. The list scrolls, and ✓ submits.
+8. **Rule 3 holds**: `git status --porcelain` names only `setup_screen.dart`, `pubspec.yaml`,
+   `app/tool/peely.json`, the new test and this plan. `pubspec.lock` did not move. `git check-ignore -v`
+   names `app/assets/peely/.gitignore:3` for `welcome.png`, `.gitignore:82–85` for the originals, both
+   sets and `Peely.xcconfig`, and `.gitignore:70` (`target/`) for the screenshots and logs.

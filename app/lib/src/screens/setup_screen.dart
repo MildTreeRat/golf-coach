@@ -66,6 +66,7 @@ class _SetupScreenState extends State<SetupScreen> {
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: [
+            const PeelyWelcome(),
             Text('Who is swinging?', style: text.headlineSmall),
             const SizedBox(height: 24),
             TextField(
@@ -109,6 +110,60 @@ class _SetupScreenState extends State<SetupScreen> {
       ),
     );
   }
+}
+
+/// Peely waving above the question, the first thing a new golfer sees, here and in Settings' Add a
+/// golfer alike (the M48 plan's D4). A picture and no words, so it is hidden from semantics. [M48 P4]
+///
+/// **A clone that never fetched him draws nothing, and leaves no gap** (D6). The picture is Epic
+/// Games' art in a public repo, so `app/tool/peely_fetch.sh` writes it into a git-ignored directory
+/// (D5) and the asset may simply be missing: [Image.errorBuilder] then draws nothing. The space below
+/// the picture is drawn by [Image.frameBuilder] rather than by a box beside it, because a failed load
+/// never reaches the frame builder, so the question sits at the top exactly as it did before M48. A
+/// box beside it would outlive the picture as a gap.
+///
+/// While the picture is still decoding the frame builder already holds its height, so a fetched
+/// clone's question never jumps down as Peely arrives; only a clone with no Peely sees the space
+/// close, once, when the load fails.
+class PeelyWelcome extends StatelessWidget {
+  const PeelyWelcome({super.key});
+
+  /// Where `app/tool/peely_fetch.sh` writes the picture, under the asset directory `pubspec.yaml`
+  /// names, which its committed `.gitignore` keeps present in every clone.
+  static const asset = 'assets/peely/welcome.png';
+
+  /// How tall Peely is drawn, in points: as tall as leaves the Name field and Continue above the
+  /// keyboard, which `autofocus` raises at once, on the iPhone 17 Simulator `sim_test.sh` runs, the
+  /// smallest screen the repo tests on (P4). Measured there from screenshots: the list starts at 118
+  /// of 874 points and the keyboard's top is at 540, and from the question's top to Continue's bottom
+  /// is 324, the field, the hand and Continue each at the theme's 56-point `touchTarget`
+  /// (`ui/theme.dart`). With the list's 24 of padding that leaves 74 for Peely and [gap]. The plan's
+  /// 160 put all of Continue under the keyboard, and 72 still hid its lower 22 points. At 48
+  /// Continue's bottom edge sits at 530, ten points clear. The user's iPhone 15 Pro Max is taller,
+  /// so it has room to spare.
+  ///
+  /// The manifest's `welcome.derived.size` is three times this, the pixels a 3x screen draws, and a
+  /// test pins the two together.
+  static const height = 48.0;
+
+  /// The space between Peely and the question: 16 rather than the list's 24, since every point of
+  /// it is a point Peely cannot have.
+  static const gap = 16.0;
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: Image.asset(
+      asset,
+      key: const ValueKey('peely-welcome'),
+      height: height,
+      excludeFromSemantics: true,
+      frameBuilder: (_, image, _, _) => Padding(
+        padding: const EdgeInsets.only(bottom: gap),
+        child: image,
+      ),
+      errorBuilder: (_, _, _) => const SizedBox.shrink(),
+    ),
+  );
 }
 
 /// How a handedness reads in a sentence.
