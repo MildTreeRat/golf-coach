@@ -28,7 +28,7 @@ two xcconfigs), one Dart screen, `app/pubspec.yaml`, `.gitignore` and two new fi
 | **P0** | 🪟 This plan, the ROADMAP's M48 row and section, M40's distribution note, the doc map's count | ✅ Done *(2026-11-14)* |
 | **P1** | 🍎 The manifest and the fetch tool: three pinned images, kept out of git | ✅ Done *(2026-11-14)* |
 | **P2** | 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig | ✅ Done *(2026-11-14)* |
-| **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ⬜ |
+| **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ✅ Done *(2026-11-14)* |
 | **P4** | 🍎 The welcome: Peely waving on the setup screen | ⬜ |
 | **P5** | 🧍 On the iPhone: installed over the data, and the user looks | ⬜ |
 | **P6** | 🪟 Close: WORKLOG, ROADMAP and the close commit | ⬜ |
@@ -468,3 +468,67 @@ M48 is done when all of these hold:
 5. **Rule 3 holds**: `git status --porcelain` names only the two xcconfigs, `project.pbxproj` and this plan.
    `git check-ignore -v` names `.gitignore:82–85` for the originals, both sets and `Peely.xcconfig`,
    `app/assets/peely/.gitignore:3` for `welcome.png`, and `.gitignore:70` (`target/`) for the screenshots.
+
+### P3 (2026-11-14)
+
+1. **The launch screen is D3.** The storyboard's view is `#10140F` (sRGB 16, 20, 15 over 255). That is
+   `golfTheme(Brightness.dark).colorScheme.surface` as Flutter 3.47.9 computes it, printed from Dart and
+   not picked by eye, and it is also the dark theme's `scaffoldBackgroundColor`. The image view names
+   `PeelyLaunch`, `scaleAspectFit`, centred, its width 0.7 of the view's and square by a 1:1 aspect
+   constraint. `<resources>` names `PeelyLaunch` at 341.33 points square (1024 px at the set's 3x, P1
+   finding 7). `Info.plist` allows portrait alone on iPhone and iPad, so a width fraction never runs past
+   the height. An XML comment in the storyboard says where the colour comes from and what pins it.
+2. **`app/test/launch_screen_test.dart` holds three tests.** The first checks the storyboard's one
+   background colour against the surface to the nearest 1/255 (each component rounded to a byte), and
+   checks that it is sRGB with alpha 1. The second checks that the dark theme's scaffold colour equals
+   its surface, so that the first keeps meaning "no flash". The third checks that the storyboard names
+   `PeelyLaunch`, aspect-fit, and no longer names `LaunchImage`. `flutter test` passes all 230 (227 and
+   these 3), `flutter analyze` is clean, and the file is `dart format`ted.
+3. **`LaunchImage.imageset` is deleted** with `git rm`: its `Contents.json` and a 1×1 clear PNG at three
+   scales. Nothing else in `app/` named it. This is rule 3's one allowed tracked-image change.
+4. **D6's risk: no error, and no warning either.** `ibtool` compiles the image view's image by name and
+   does not resolve it against the catalog. The compiled view nib is 2,487 bytes and holds a
+   `UIImageNibPlaceholder` naming `PeelyLaunch`, with no pixels. `flutter run -v` printed nothing under
+   `CompileStoryboard` or `LinkStoryboards` with Peely fetched, nor after `--clean` with the storyboard
+   touched so that `CompileStoryboard` ran again. Both builds exited 0. `assetutil --info` on the built
+   `Assets.car` names `PeelyIcon` and `PeelyLaunch` when fetched, and `AppIcon` alone after `--clean`. The
+   fallback (a second storyboard chosen by build setting) is not needed. The logs are
+   `target/m48/p3-build-peely-final.log` and `target/m48/p3-build-clean-final.log`, git-ignored.
+5. **On the Simulator** (iPhone 17, iOS 26.2, built by P2 finding 2's arm64 `flutter run`), a burst of
+   `simctl io screenshot` straight after `simctl launch` caught the launch screen in its second or third
+   frame. It showed the Peelosopher full length, centred, on the dark surface, then the loading scaffold,
+   then setup. A pixel at (60, 1400) reads `10140f` on the launch frame and on every Flutter frame after
+   it, so there is no flash. The pre-P3 storyboard, built once for comparison, launched white and passed
+   through a `656865` crossfade frame. After `--clean`, with the cache cleared (finding 6), the launch
+   frame is the dark surface with no picture. The screenshots are `target/m48/p3-launch-peely.png`,
+   `p3-launch-clean.png` and `p3-launch-clean-stale.png` (finding 6). **SendUserFile was not among this
+   runner's tools**, so they were not sent. The Simulator was shut down at the end.
+6. **The launch-screen cache, measured.** The snapshot is a `.ktx` under the app data container's
+   `Library/SplashBoard/Snapshots/`, and the first launch after an install is what writes it.
+   - Before the first screenshot, P2's app was removed with `simctl uninstall`, and Peely showed.
+   - Installing **over** the app, with no uninstall, from the pre-P3 storyboard to P3's refreshed it on
+     the first launch. This is P5's case.
+   - Installing over from `--clean` to fetched (the picture added, the storyboard unchanged) refreshed it.
+   - **The stale case**: fetched to `--clean`, with `simctl uninstall` before the install. The launch
+     screen still showed Peely, though the installed `Assets.car` held no `PeelyLaunch`, and a Simulator
+     shutdown and boot did not clear it. Deleting `Library/SplashBoard` in the container (from the host,
+     with the app terminated) did, and the next launch drew the surface alone.
+
+   So **a launch-screen screenshot proves nothing about a build until the snapshot is known to be
+   fresh**. Read the built `Assets.car` (`xcrun --sdk iphonesimulator assetutil --info
+   …/Runner.app/Assets.car`), or delete `Library/SplashBoard` before launching.
+7. **For P5**: the phone's app has the pre-P3 storyboard, so `device_restore.sh` installing over it is
+   the case that refreshed on the Simulator with no uninstall. The script launches the app once
+   installed, and that launch writes the new snapshot. Expect the dark surface and the Peelosopher. If the
+   phone still shows the old white screen, the one measured cure is that `Library/SplashBoard` folder,
+   which on a phone only the app's own code can delete, and that code is outside M48's scope. Restarting
+   the phone is the usual advice, and it is untested here: a Simulator reboot did not clear the stale
+   case. Deleting the app would clear it, and D8 rules that out. If the launch screen is stale, stop and
+   ask rather than delete anything.
+8. **For P4**: `flutter test` counts 230 now. A launch screen left stale by rule 4's `--clean` (finding 6)
+   says nothing about the welcome, because the setup screen is drawn by Flutter and not cached.
+9. **Rule 3 holds**: `git status --porcelain` names only the four deleted `LaunchImage.imageset` files, the
+   storyboard, the new test and this plan. `git check-ignore -v` names `.gitignore:82–85` for the
+   originals, both sets and `Peely.xcconfig`, `app/assets/peely/.gitignore:3` for `welcome.png`, and
+   `.gitignore:70` (`target/`) for the screenshots and logs. Peely was fetched again at the end and
+   `--check` exits 0.
