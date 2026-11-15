@@ -1,7 +1,7 @@
 # Documentation map
 
-100 markdown documents: 82 in `docs/` — 21 here at the top level (including this map), 39 ADRs,
-3 archived, 1 in `proposals/`, 18 in `plans/` — plus 18 outside it (the four at the repo root, and
+101 markdown documents: 83 in `docs/` — 21 here at the top level (including this map), 39 ADRs,
+3 archived, 1 in `proposals/`, 19 in `plans/` — plus 18 outside it (the four at the repo root, and
 one each in `archive/`, `data/` and `spec/`, two in `evals/`, nine in `spikes/`). This page says
 which one to read, and — just as importantly — which ones are records of the past rather than
 descriptions of the present.

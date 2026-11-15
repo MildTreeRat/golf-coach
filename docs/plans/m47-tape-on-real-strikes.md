@@ -40,8 +40,8 @@ test, so the phases run back to back in one sitting where they can, each still c
 | **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ✅ Done *(2026-11-14)* |
 | **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ✅ Done *(2026-11-14)* |
 | **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ✅ Done *(2026-11-14)* |
-| **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | ⬜ |
-| **P10** | 🪟 Docs, M46's P30 folded in | ⬜ |
+| **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | 🔄 The build is on the iPhone *(2026-11-14)*; the import is the user's |
+| **P10** | 🪟 Docs, M46's P30 folded in | ✅ Done *(2026-11-14)* |
 | **P11** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
 
 ---
@@ -599,3 +599,28 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
    them from 10 placed strikes; the user's taps on the phone add placed strikes.
 5. **A skipped last photo stays waiting** until the club's next photo or a change of stage stores it, as a
    camera's skipped pick does (M46 P18); the test counts it as waiting.
+
+### P9, before the user's session (2026-11-14)
+
+1. **The phone's data was pulled first**, to `target/m47/device-backup-20261114-223638/` (20 files, 29 MB): the
+   golfer, the bag and the drill's four strikes from the range, all `no_label`, with their originals. Three of
+   those originals, taken in the app at 15:06, are the same strike as `IMG_3001`, and the new reader reads them
+   at (10.3, 0.3), (10.4, 0.6) and (10.4, 0.5) against `IMG_3001`'s (10.2, 0.7): **four photos of one strike
+   within half a millimetre**, the reader's first measure of repeatability. The fourth (16:33) still finds no
+   label. They stay on the phone as `not read` strikes, and will show in the PW's numbered list ahead of the
+   import's first.
+2. **The release build is installed** (`devicectl device install app`, keeping the container). `flutter run`
+   built and signed it and then could not launch it, and `devicectl` could not either, **because the phone was
+   locked**. The signing profile was reused, **expiring 2026-11-15 18:02 UTC (12:02 CST)**: the app stops
+   opening then until it is re-signed (M46 P29 finding 6).
+
+### P10 (2026-11-14)
+
+1. **The docs say what was built** (M46's P30 folded in): `docs/ARCHITECTURE.md` §1 has `golf-lab read-tape`
+   with `--hand`, and §4 a row for the drill history under `data/processed/drills/`; `data/README.md` has
+   `raw/strike_tape/` and `processed/drills/`; `docs/CONFORMANCE.md` §2 has the strike-tape gate beside the Full
+   Swing gates; `CLAUDE.md` has `impact::tape` in the crate's sentence, `read-tape` among the lab's verbs, and
+   `TAPE_READER_VERSION` as the fourth version key; ADR-037 has an M47 addendum; and `docs/README.md` counts
+   this plan. The doc-truth test passes (91).
+2. **The Drills page itself is in ARCHITECTURE only by the drill store**: the app's pages are M38's plan's, and
+   `docs/ARCHITECTURE.md` describes the lab and the store, not the app's screens.

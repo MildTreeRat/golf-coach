@@ -378,3 +378,36 @@ strike-location grade, and revising `CENTERED_RADIUS_MM`; any tape but STRIKEPRO
 driver target away from face centre, such as high on the toe; high and low calls in differential
 practice; re-reading stored crops when `TAPE_READER_VERSION` moves; M44's low point; a heat map at the
 lab; improving M42's replay reader; and Android.
+
+## Addendum — M47: the tape reader on real strikes (2026-11-14)
+
+M46's reader was built and gated on synthetic photos alone (its plan's P3 finding 10), and the user's first
+range session read none of 30 real photos through it (M46 P29, its D18). [M47](../plans/m47-tape-on-real-strikes.md)
+rebuilt the middle of the reader on those photos. What moved in this decision, as built:
+
+- **Clause 3's reader finds the label by its print, not its white.** `impact::tape::find_ring` finds the red
+  circle and cross about the label's centre, at any turn, through ink and turf, and `find_by_print` squares
+  the label to its printed circle (affinely, since the perspective a ring and its centre carry is under a
+  pixel) and turns it by the quarter that puts the logo's red target where the label prints it. On an iron
+  the label lies against bright steel, which the old region finder could not part it from. M46's
+  `find_label` is kept runnable and called by nothing.
+- **Orientation is the golfer's hand, not the club.** `read_tape(photo, previous, label, hand)` takes the
+  hand as required and orients a label by it alone (`Orientation::of_hand`), the label taken to be stuck
+  logo toward the top line, the only way its cut fits a face (M47's D1). Every range photo was taken with
+  the club shaft down, so M46's shaft orientation never saw a shaft run up. `orient` is kept runnable and
+  called by nothing, and `no_orientation` is no longer answered.
+- **A strike is blue ink and turf, and the new mark is the new ink.** A STRIKEPRO strike is blue, with the
+  ball's dimples left white in it; an iron's, off grass, is a streak with soil over it. The mark finder
+  reads ink and turf, smoothed over a dimple, and the diff reads the newly inked area itself, so a strike
+  run into old ink is read rather than sent to a pick.
+- **Clause 4's declarations widen** (M47's D2 and P6). `no_new_mark` is asked as a question, "Did the ball
+  miss the tape?", and either answer, the miss or a tap on old ink, makes that photo the club's reference. A
+  mark cut by the label's edge waits for a tap too, since every strike counts.
+- **The reader's version is 2** (`TAPE_READER_VERSION`), and its real-photo gate is
+  `crates/lab/tests/strike_tape.rs` (CONFORMANCE §2), beside the synthetic one. On the 30: every label found,
+  12 strikes read and none wrong, the rest asked, clipped or picked; the same in the camera's Display P3 and
+  in the sRGB the phone decodes to.
+
+Still deferred: the measured error (P50, P95), which needs a truth finer than the eye; a perspective
+refinement from the label's outline, which a reading near a label's end may want; and everything in the
+list above.

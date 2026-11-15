@@ -1230,6 +1230,21 @@ the OCR gate's command, which takes the whole `ocr` package.
 (today five refusals, ADR-034's M42 addendum), because `read_clip_grid` is what the importer runs and
 the M42 plan's decision 3 set accuracy aside. `crates/impact` is gated on frames its own tests draw.
 
+### The strike-tape gate — no family of its own
+
+M47's, beside the Full Swing gates and ignored by default for their reason: the photos are in gitignored
+`data/raw/strike_tape/2026-11-14/`. `crates/lab/tests/strike_tape.rs` reads the user's first range session,
+ten photos each of a PW, a 6 iron and a driver, through `golf-lab read-tape`'s own run with `--sequence` and
+the right hand, each photo held to its digest first. **No vector and no Python twin**: the truth is a table
+of what each photo's new ink is, read by eye on its crop (the M47 plan's P4 and P5).
+
+It fails on any **wrong** reading, C9's: a mark more than 5 mm off the table on either axis, or read where
+the table has nothing readable. An answer asked of the golfer (`no_new_mark`), a pick or a refusal is never
+wrong, and a floor, `READ_AT_LEAST`, holds how many it reads, so a reader that starts asking where it read
+is seen. Every label must also be found. `cargo test --release -p golf-lab --test strike_tape --
+--include-ignored` runs it in seconds. The reader's synthetic gate is `crates/impact/tests/tape_synthetic.rs`,
+run by plain `cargo test`.
+
 ## 3. The rules
 
 Implemented twice, once per side of the freeze, and each is unit-tested against the differences it

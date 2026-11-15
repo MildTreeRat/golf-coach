@@ -9,13 +9,18 @@ data/
 │   ├── shot_screens/  # photos of the launch-monitor screen, import-photos' default
 │   │                  #   directory; since M42 also Live Photo pairs, IMG_n.HEIC and
 │   │                  #   IMG_n.MOV, each with an IMG_n.json sidecar
-│   └── impact-review/ # per clip, the frames golf-lab read-impact --review wrote (M42)
+│   ├── impact-review/ # per clip, the frames golf-lab read-impact --review wrote (M42)
+│   └── strike_tape/   # photos of a STRIKEPRO label on the club, by session date and club:
+│                      #   2026-11-12/ the flat photo the labels were measured off (M46 P3),
+│                      #   2026-11-14/{pw,6i,driver}/ the range session the tape gate holds (M47)
 ├── processed/   # extracted keypoints, labeled images, intermediate artifacts (gitignored)
 │   ├── sessions/      # one directory per swing bundle + its analysis artifacts, under a
 │   │                  #   session.json holding two cursors, golfer and club (ADR-024), and a
 │   │                  #   third, intent, that only Rust writes (M35)
 │   ├── shots/         # parsed launch-monitor shots, content-addressed
 │   ├── golfers/       # per golfer: the registry record, and the declared bag beside it
+│   ├── drills/        # per golfer, topic and method: the drill history a phone's export
+│   │                  #   carries (M46, ADR-037), merged by golf-lab import-export
 │   └── conversations/ # follow-up conversation transcripts, one per conversation (ADR-020)
 ├── models/      # trained model weights, *.pt/*.onnx                        (gitignored)
 │   └── ocr/           # the lab reader's three ONNX models and the recognizer's dictionary
@@ -64,6 +69,11 @@ makes two shots of one swing (ADR-034's M42 addendum), so choose one per Live Ph
 wrote for each clip, for the user's own look at the impact reader, whose accuracy M42 did not judge:
 a reading's contact frame and two either side, or a refusal's every fifth frame, with the ball it
 chose ringed in magenta. A re-run replaces a clip's `frame-NNN.png` files and nothing reads them.
+
+`raw/strike_tape/2026-11-14/{pw,6i,driver}/` holds the user's first range session with the impact
+drill, ten iPhone camera JPEGs a club, unchanged: what `crates/lab/tests/strike_tape.rs` reads, each
+held to its sha256 there (the M47 plan's P1 has the inventory). They are Display P3; the phone reads
+them in sRGB, and the reader reads both alike (M47 P8).
 
 `golfers/` holds two record kinds per player, kept apart by suffix: `<player_id>.golfer.json`
 (name and handedness) and `<player_id>.bag.json` (the declared bag — ADR-024). A bag is the one
