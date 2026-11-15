@@ -1,2 +1,9 @@
 #include "Generated.xcconfig"
 #include? "Signing.xcconfig"
+
+// The icon set is named here and not in project.pbxproj, because a target's own setting beats its base
+// xcconfig and nothing could override it. AppIcon is Flutter's tracked default. The git-ignored
+// Peely.xcconfig, written by app/tool/peely_fetch.sh, names PeelyIcon, and as the later assignment it wins
+// wherever Peely has been fetched; a clone without it builds AppIcon (the M48 plan's D5 and D6).
+ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon
+#include? "Peely.xcconfig"

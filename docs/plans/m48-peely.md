@@ -27,7 +27,7 @@ two xcconfigs), one Dart screen, `app/pubspec.yaml`, `.gitignore` and two new fi
 |---|---|---|
 | **P0** | 🪟 This plan, the ROADMAP's M48 row and section, M40's distribution note, the doc map's count | ✅ Done *(2026-11-14)* |
 | **P1** | 🍎 The manifest and the fetch tool: three pinned images, kept out of git | ✅ Done *(2026-11-14)* |
-| **P2** | 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig | ⬜ |
+| **P2** | 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig | ✅ Done *(2026-11-14)* |
 | **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ⬜ |
 | **P4** | 🍎 The welcome: Peely waving on the setup screen | ⬜ |
 | **P5** | 🧍 On the iPhone: installed over the data, and the user looks | ⬜ |
@@ -434,3 +434,37 @@ M48 is done when all of these hold:
    everything from `app/.peely/` with no download. `git check-ignore -v` names `.gitignore:82–85` for the
    originals, the two sets and the xcconfig, and `app/assets/peely/.gitignore:3` for `welcome.png`.
    `git status --porcelain` showed only the four new or changed files and this plan.
+
+### P2 (2026-11-14)
+
+1. **The icon is chosen by the xcconfigs now.** The Runner target's three `ASSETCATALOG_COMPILER_APPICON_NAME
+   = AppIcon;` lines are gone from `project.pbxproj`, and `Debug.xcconfig` and `Release.xcconfig` each end
+   with a comment, `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon` and `#include? "Peely.xcconfig"`, after the
+   untouched `Signing.xcconfig` include. With Peely fetched, `xcodebuild -showBuildSettings` resolves
+   `PeelyIcon` for Debug, Release and Profile (Profile through `Release.xcconfig`).
+2. **The plan's build command fails, and not because of this phase.** `flutter build ios --simulator --debug`
+   stops in the native-assets hook: `The rust-toolchain.toml does not include the target x86_64-apple-ios`.
+   A generic Simulator build asks for both architectures, and `app/rust/rust-toolchain.toml` names only
+   arm64 ones. This is the M38 plan's P17 finding 4, which already called a fourth target the user's
+   decision. So, as M38 did, every build here was arm64-only, through `flutter run -d <iPhone 17 udid>
+   --debug --no-resident </dev/null`. That writes the same `build/ios/iphonesimulator/Runner.app` the
+   Verify line reads, installs it and launches it, and then exits. No tracked file changed to make it build.
+   **For P3 and P4**: use that command (or `sim_test.sh`'s build) wherever the plan says `flutter build ios
+   --simulator --debug`. Do not add `x86_64-apple-ios`, because that is the user's call.
+3. **Proved both ways.** With Peely fetched, the built `Info.plist` names `PeelyIcon` under `CFBundleIcons` and
+   `CFBundleIcons~ipad` (`PeelyIcon60x60`, `PeelyIcon76x76`), as P1 finding 6 predicted. After `--clean`
+   (no `Peely.xcconfig`, no `PeelyIcon` set), the same build succeeds and names `AppIcon` in both. Peely was
+   fetched again afterwards, `--check` exits 0, `flutter analyze` is clean and `flutter test` passes all 227.
+   **The build tree is incremental**: after `--clean`, `Runner.app` still held the earlier
+   `PeelyIcon60x60@2x.png` loose files beside the new `AppIcon` ones, because Xcode does not remove a stale
+   product. The `Info.plist` decides which icon is shown, so this is harmless. It also means **a stale file in
+   `Runner.app` proves nothing about what a fresh clone gets**. Read the `Info.plist`.
+4. **For P5, what the Simulator showed** (iPhone 17, iOS 26.2): the home screen's "Golf Coach" icon was the
+   Peelosopher's bust, filling the rounded square edge to edge with the white background visible, and
+   sharp at the Simulator's 3x. The `--clean` build showed Flutter's default icon in the same place, under
+   the same name. The screenshots are `target/m48/p2-home-peely.png` and `target/m48/p2-home-clean.png`,
+   both git-ignored by `target/`. **SendUserFile was not among this runner's tools**, so the screenshots were
+   not sent. The phase report names the paths instead. The Simulator was shut down at the end.
+5. **Rule 3 holds**: `git status --porcelain` names only the two xcconfigs, `project.pbxproj` and this plan.
+   `git check-ignore -v` names `.gitignore:82–85` for the originals, both sets and `Peely.xcconfig`,
+   `app/assets/peely/.gitignore:3` for `welcome.png`, and `.gitignore:70` (`target/`) for the screenshots.
