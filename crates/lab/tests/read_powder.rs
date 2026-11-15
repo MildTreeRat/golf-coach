@@ -1,12 +1,15 @@
 //! `golf-lab read-powder`, run as the binary on photos and folders this test draws, and as the
-//! library over a reader that answers in the test. [M44 P17]
+//! library over a reader that answers in the test. [M44 P17; the line P18]
 //!
 //! The done-when of the M44 plan's P17: the verb prints a JSON line a photo through an injected
 //! reader, and with `--review` writes each photo's review images and `contact.png`, over synthetic
-//! frames. Every photo the binary reads here is `no_line`, which is the stub's answer until P18, so
-//! what the verb prints and draws for a scene, a reading and a pick is held over outcomes built by
-//! hand ([`a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_found`]). No
-//! real photo is read here: P16's are gitignored, and the gate that reads them is P22's
+//! frames. The photos the binary reads for the verb's own workings hold no powder, so each is
+//! `no_line` whatever the reader's stages become. Since P18 one drawn photo holds a line, which the
+//! reader finds and the verb prints, draws and turns
+//! ([`a_drawn_line_across_the_photo_is_found_and_its_turned_review_stands_it_up`]). What the verb
+//! prints and draws for a whole scene, a reading and a pick is held over outcomes built by hand
+//! ([`a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_found`]). No real
+//! photo is read here: P16's are gitignored, and the gate that reads them is P22's
 //! `tests/powder_real.rs` (rule 10).
 //!
 //! **A folder's order** is held on names, line order and instants that each disagree, because P16's
@@ -22,7 +25,7 @@ use golf_lab::read_powder::{
     contact_cell, contact_grid, list_photos, read_powder_photos_with, Listed, Request, TimeFrom,
     BALL_COLOUR, CONTACT_BAR_PX, CONTACT_GAP_PX, CONTACT_SHEET, CONTACT_TILE_PX, DIVOT_END_COLOUR,
     DIVOT_START_COLOUR, LINE_COLOUR, NOT_READ_BAR, PHOTO_REVIEW, PICK_BAR, READ_BAR,
-    SHEET_BACKGROUND, STRIP_COLOUR, STRIP_REVIEW, UNDECODED_BAR,
+    SHEET_BACKGROUND, STRIP_COLOUR, STRIP_REVIEW, TURNED_REVIEW, UNDECODED_BAR,
 };
 use image::{Rgb, RgbImage};
 use impact::powder::{
@@ -39,13 +42,17 @@ fn golf_lab(args: &[&str]) -> Output {
         .expect("golf-lab runs")
 }
 
-/// A photo of grass with a pale band up its middle, `width` by `height`: enough to look like a
-/// powder line, though the stub finds none.
+/// A band up a photo that is no powder: a dry straw colour, with less blue than red and green, so
+/// a review can be told to be the photo by it and the reader finds no line in it. [M44 P18: P17
+/// drew a bluish white, which the line finder now finds]
+const STRAW: Rgb<u8> = Rgb([235, 215, 150]);
+
+/// A photo of grass with a straw band up its middle, `width` by `height`.
 fn draw_photo(path: &Path, width: u32, height: u32) {
     let mut image = RgbImage::from_pixel(width, height, Rgb([40, 90, 35]));
     for y in 0..height {
         for x in width / 2 - 3..width / 2 + 3 {
-            image.put_pixel(x, y, Rgb([235, 235, 228]));
+            image.put_pixel(x, y, STRAW);
         }
     }
     image.save(path).unwrap();
@@ -127,7 +134,7 @@ fn two_photos_give_two_lines_their_reviews_and_the_contact_sheet() {
         assert_eq!(photo.dimensions(), size, "{stem}");
         assert_eq!(
             photo.get_pixel(size.0 / 2, size.1 / 2),
-            &Rgb([235, 235, 228]),
+            &STRAW,
             "{stem}: nothing found, nothing drawn"
         );
         assert!(
@@ -145,9 +152,90 @@ fn two_photos_give_two_lines_their_reviews_and_the_contact_sheet() {
     let [left, top] = contact_cell(0, 2);
     assert_eq!(
         sheet.get_pixel(left + CONTACT_TILE_PX / 2, top + CONTACT_TILE_PX / 2),
-        &Rgb([235, 235, 228])
+        &STRAW
     );
     assert_eq!(sheet.get_pixel(left + 10, top + 100), &SHEET_BACKGROUND);
+}
+
+/// The reader's own line finder, through the binary: a bluish-white band across a photo of tan grass
+/// is found, printed with its width and its turn, and turned up the photo in [`TURNED_REVIEW`]. The
+/// ball is the next stage (P19), so the photo is `no_scale` with its line. [M44 P18]
+#[test]
+fn a_drawn_line_across_the_photo_is_found_and_its_turned_review_stands_it_up() {
+    let dir = tempfile::tempdir().unwrap();
+    let photo = dir.path().join("across.png");
+    let mut image = RgbImage::from_pixel(300, 200, Rgb([150, 135, 100]));
+    for y in 96..104 {
+        for x in 20..280 {
+            image.put_pixel(x, y, Rgb([214, 222, 233]));
+        }
+    }
+    image.save(&photo).unwrap();
+    let review = dir.path().join("review");
+    let out = golf_lab(&[
+        "read-powder",
+        &photo.to_string_lossy(),
+        "--hand",
+        "right",
+        "--review",
+        &review.to_string_lossy(),
+    ]);
+    assert!(out.stderr.is_empty(), "{}", stderr(&out));
+    assert_eq!(out.status.code(), Some(1));
+    let line = &lines(&out)[0];
+    assert_eq!(line["outcome"], "not_read");
+    assert_eq!(line["reason"], "no_scale");
+    assert_eq!(line["sentence"], PowderNotRead::NoScale.sentence());
+    assert!(line.get("ball").is_none() && line.get("strip").is_none());
+    // Across the photo: a quarter turn stands it up, one way or the other as its last hair of tilt
+    // says, and the end that is up then is the first.
+    let found = &line["line"];
+    let turn = found["turn_deg"].as_f64().unwrap();
+    assert!(
+        (turn - 90.0).abs() < 0.5 || (turn + 90.0).abs() < 0.5,
+        "{found}"
+    );
+    let mut ends: Vec<[f64; 2]> = serde_json::from_value(found["ends"].clone()).unwrap();
+    assert_eq!(ends[0][0] < ends[1][0], turn > 0.0, "{found}");
+    ends.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    for (end, x) in ends.iter().zip([20.0, 280.0]) {
+        assert!(
+            (end[0] - x).abs() < 6.0 && (end[1] - 100.0).abs() < 1.0,
+            "{found}"
+        );
+    }
+    assert!(found["width_px"].as_f64().unwrap() >= 8.0, "{found}");
+
+    let shot = image::open(review.join("across").join(PHOTO_REVIEW))
+        .unwrap()
+        .to_rgb8();
+    assert_eq!(shot.get_pixel(150, 100), &LINE_COLOUR);
+    // Turned a quarter, the photo stands 200 wide and 300 high, a pixel more each way for the
+    // turn's thousandth of a degree, and the line runs straight up it.
+    let turned = image::open(review.join("across").join(TURNED_REVIEW))
+        .unwrap()
+        .to_rgb8();
+    let (width, height) = turned.dimensions();
+    assert!(
+        (200..=201).contains(&width) && (300..=301).contains(&height),
+        "{width} × {height}"
+    );
+    let drawn: Vec<(u32, u32)> = turned
+        .enumerate_pixels()
+        .filter(|(_, _, pixel)| **pixel == LINE_COLOUR)
+        .map(|(x, y, _)| (x, y))
+        .collect();
+    let rows: Vec<u32> = drawn.iter().map(|&(_, y)| y).collect();
+    let columns: Vec<u32> = drawn.iter().map(|&(x, _)| x).collect();
+    assert!(
+        rows.iter().max().unwrap() - rows.iter().min().unwrap() > 240,
+        "the line runs up the turned photo"
+    );
+    let (left, right) = (columns.iter().min().unwrap(), columns.iter().max().unwrap());
+    assert!(
+        (95..=105).contains(left) && (95..=105).contains(right),
+        "on one column at the photo's middle row, turned: {left} to {right}"
+    );
 }
 
 /// One line of a folder's record, as Dart writes it.
@@ -435,6 +523,7 @@ fn scene(tag: u8) -> Scene {
     Scene {
         line: FoundLine {
             ends: [[100.5, 20.5], [100.5, 140.5]],
+            width_px: 6.0,
         },
         ball: ScaleBall {
             centre_px: [100.5, 120.5],
@@ -574,7 +663,7 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
     assert_eq!(read_line["outcome"], "read");
     assert_eq!(
         read_line["line"],
-        json!({ "ends": [[100.5, 20.5], [100.5, 140.5]] })
+        json!({ "ends": [[100.5, 20.5], [100.5, 140.5]], "width_px": 6.0, "turn_deg": 0.0 })
     );
     assert_eq!(
         read_line["ball"],
@@ -645,6 +734,13 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
     assert_eq!(no_scale.get_pixel(108, 120), &Rgb([GREY; 3]), "no ball");
     assert!(!review.join("e").join(STRIP_REVIEW).exists());
     assert!(!review.join("c").exists(), "c was never decoded");
+    // A found line is turned up its review: here it runs up the photo already, so no turn at all.
+    let turned = image::open(review.join("e").join(TURNED_REVIEW))
+        .unwrap()
+        .to_rgb8();
+    assert_eq!(turned.dimensions(), (200, 160));
+    assert_eq!(turned.get_pixel(100, 40), &LINE_COLOUR);
+    assert_eq!(turned.get_pixel(30, 30), &Rgb([GREY; 3]));
 
     // The sheet: each photo's bar by its outcome, in the lines' order, and the reading's tile
     // with its divot drawn.

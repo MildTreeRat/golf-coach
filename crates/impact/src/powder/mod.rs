@@ -2,13 +2,14 @@
 //! across it: the low-point drill's reader, `contracts::low_point`'s `LowPointMethod::FootPowder`
 //! (the M44 plan's C8, ADR-038). [M44 P17]
 //!
-//! **P17 lands what the reader answers and nothing that reads a photo**, as the tape's P8 did (the
-//! M46 plan's P8 finding 2): [`PowderOutcome`] is C8's three, and [`read_powder`] is a stub that
-//! finds no line in any photo, so that `golf-lab read-powder` is built over the shapes the stages
+//! **P17 landed what the reader answers and nothing that reads a photo**, as the tape's P8 did (the
+//! M46 plan's P8 finding 2): [`PowderOutcome`] is C8's three, and [`read_powder`] was a stub that
+//! found no line in any photo, so that `golf-lab read-powder` is built over the shapes the stages
 //! fill. Each stage replaces or extends the shape it answers, and the desk tool prints and draws
 //! whatever they hold:
 //!
-//! - P18 finds the line ([`FoundLine`]);
+//! - P18 finds the line ([`FoundLine`], [`find_line`]) at any turn, and turns a photo so the line
+//!   runs up it ([`recentre`]), in `line.rs`;
 //! - P19 the scale ball ([`ScaleBall`]) and the target's side ([`TargetSide`]);
 //! - P20 cuts the strip ([`Strip`]) and finds the divot on a fresh line ([`Divot`]);
 //! - P21 finds the newest divot against the line's last strip, and says when a line is new;
@@ -30,13 +31,24 @@
 //! As the tape's: this crate cannot see `contracts`, so a refusal's sentence and its `retake_helps`
 //! are `contracts::powder::PowderNotRead`'s, mapped across by [`PowderRefusal::as_str`], and every
 //! reason is in [`PowderRefusal::ALL`] so that the mapping can be walked. The golfer's hand is the
-//! tape's [`Handedness`], since one golfer has one hand in both drills; it says which side of the
-//! line the target is on (D5): the photo's left for a right-hander and its right for a left-hander,
-//! with the photo taken from address, the phone's top away from the golfer.
+//! tape's [`Handedness`], since one golfer has one hand in both drills. C8 took the side the target
+//! is on from it (D5: the photo's left for a right-hander, with the phone's top away from the
+//! golfer). **Since D21 the side is the photo's**, from the side of the line a line's first divot
+//! runs further onto, and the golfer is asked only when that does not show (P19 to P21); the hand
+//! stays in the signature until P19 says what it is still for.
 
 use crate::Frame;
 
+mod line;
+
 pub use crate::tape::Handedness;
+pub use line::{
+    find_line, recentre, Recentred, ANGLE_STEPS, HALF_WIDTH_SHARES, LINE_DENSITY_MIN,
+    LINE_FLANK_RATIO, LINE_MAX_GAP_SHARE, LINE_MIN_ASPECT, LINE_MIN_COVERAGE,
+    LINE_MIN_LENGTH_SHARE, LINE_MIN_STRONG_SHARE, LINE_WEAK_DENSITY_MIN, LINE_WORK_SIDE_PX,
+    POWDER_COOL_MIN, POWDER_LUM_RATIO, POWDER_SAT_MAX, SOLID_MAX_ASPECT, SOLID_MIN_AREA_SHARE,
+    SOLID_MIN_FILL, SOLID_SHARE,
+};
 
 /// What [`read_powder`] answers for one photo: the M44 plan's C8. [M44 P17]
 #[derive(Debug, Clone, PartialEq)]
@@ -140,11 +152,57 @@ pub struct PowderPick {
     pub scene: Scene,
 }
 
-/// The powder line in the photo: its two ends, in the photo's pixels. Their order is the finder's
-/// and means nothing. [M44 P17]
+/// The powder line in the photo: its two ends and its width, in the photo's pixels, at whatever
+/// turn the phone held it. [M44 P17; its width and turn P18]
+///
+/// [`find_line`] gives the end that is up once the photo is turned by [`FoundLine::turn_deg`]
+/// first. Nothing else depends on the order: [`FoundLine::up`] and [`FoundLine::turn_deg`] answer
+/// the same for the ends either way round.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct FoundLine {
     pub ends: [[f64; 2]; 2],
+    /// The band that held the line best, across it (`line.rs`'s step 4): a width from the ladder,
+    /// not a measured edge.
+    pub width_px: f64,
+}
+
+impl FoundLine {
+    /// The line's direction that points up the photo once it is turned by [`FoundLine::turn_deg`]:
+    /// a unit vector in the photo's pixels, of the two along the line the one less than a quarter
+    /// turn from the photo's up, or the one pointing left when the line lies exactly across.
+    pub fn up(&self) -> [f64; 2] {
+        let [a, b] = self.ends;
+        let (dx, dy) = (a[0] - b[0], a[1] - b[1]);
+        let length = dx.hypot(dy);
+        let unit = if length > 0.0 {
+            [dx / length, dy / length]
+        } else {
+            [0.0, -1.0]
+        };
+        // Clockwise from the photo's up, in [−90°, 90°): flipped half a turn when outside.
+        let bearing = unit[0].atan2(-unit[1]).to_degrees();
+        if (-90.0..90.0).contains(&bearing) {
+            unit
+        } else {
+            [-unit[0], -unit[1]]
+        }
+    }
+
+    /// The recentre (D21 step 1): how far to turn the photo clockwise, in degrees, so that the line
+    /// runs up it. In `(−90, 90]`, the smaller of the two turns that stand it up; the other is half a
+    /// turn more, and which of the two puts the target on the right is the side's to say (P19).
+    pub fn turn_deg(&self) -> f64 {
+        let [x, y] = self.up();
+        let turn = -x.atan2(-y).to_degrees();
+        // `up` keeps its bearing in [−90°, 90°), so the turn is in (−90°, 90°]; a zero is +0.
+        turn + 0.0
+    }
+
+    /// Its length end to end, photo pixels.
+    pub fn length_px(&self) -> f64 {
+        let [a, b] = self.ends;
+        (a[0] - b[0]).hypot(a[1] - b[1])
+    }
 }
 
 /// The next ball, set on the line before the photo (D4): the photo's only scale, a 1.68 in ball's
@@ -201,6 +259,22 @@ impl StripMap {
             self.origin_px[1] + x * self.across_px[1] + y * self.along_px[1],
         ]
     }
+
+    /// A point in the photo's pixels, in the strip's: [`StripMap::to_photo_px`] undone. `None` when
+    /// the map has collapsed to a line or a point, which no map the reader makes has. [M44 P18]
+    pub fn from_photo_px(&self, [x, y]: [f64; 2]) -> Option<[f64; 2]> {
+        let [a, c] = self.across_px;
+        let [b, d] = self.along_px;
+        let determinant = a * d - b * c;
+        if determinant.abs() < 1e-12 {
+            return None;
+        }
+        let (dx, dy) = (x - self.origin_px[0], y - self.origin_px[1]);
+        Some([
+            (d * dx - b * dy) / determinant,
+            (a * dy - c * dx) / determinant,
+        ])
+    }
 }
 
 /// One new divot on the strip. [M44 P17]
@@ -223,8 +297,10 @@ pub struct Divot {
 pub enum PowderRefusal {
     /// No powder line was found in the photo.
     NoLine,
-    /// The line was found, but not near the photo's vertical, so which side the target is on
-    /// cannot be said from the golfer's hand (C8, rule 6).
+    /// The line was found, but which side of it the target is on cannot be said (rule 6). C8 gave
+    /// this for a line not near the photo's vertical; **since D21** a line is found at any turn, and
+    /// this is a line whose first divot does not show the front, with no side carried along the line
+    /// or given by the golfer (P19 to P21).
     NoDirection,
     /// No ball was found, so the photo has no scale (C10).
     NoScale,
@@ -263,18 +339,29 @@ impl PowderRefusal {
 }
 
 /// Read one photo of the powder line: C8's reader. `previous` is the line's last strip (C12), and
-/// `None` reads the photo as a fresh line's. `hand` is the golfer's, which says which side the
-/// target is on (D5). [M44 P17]
+/// `None` reads the photo as a fresh line's. `hand` is the golfer's (the module doc's *the hand*).
+/// [M44 P17; the line P18]
 ///
-/// **A stub until P18.** A photo that is not well formed ([`Frame::is_well_formed`]) is
-/// `decode_failed`, and every other is `no_line`: no stage reads a photo yet, and a photo is never
-/// answered with a line nobody found (ADR-010 §2).
+/// **The line alone, until P19.** A photo that is not well formed ([`Frame::is_well_formed`]) is
+/// `decode_failed`, and one with no line ([`find_line`]) is `no_line`. A photo whose line is found
+/// is `no_scale` with the line: the ball is the next stage, no stage looks for it yet, and a photo
+/// is never answered with a ball nobody found (ADR-010 §2). P19 replaces that refusal with the
+/// stage.
 pub fn read_powder(photo: &Frame, previous: Option<&Frame>, hand: Handedness) -> PowderOutcome {
     let _ = (previous, hand);
     if !photo.is_well_formed() {
         return PowderOutcome::refused(PowderRefusal::DecodeFailed);
     }
-    PowderOutcome::refused(PowderRefusal::NoLine)
+    let Some(line) = find_line(photo) else {
+        return PowderOutcome::refused(PowderRefusal::NoLine);
+    };
+    PowderOutcome::NotRead {
+        reason: PowderRefusal::NoScale,
+        line: Some(line),
+        ball: None,
+        side: None,
+        strip: None,
+    }
 }
 
 #[cfg(test)]
@@ -290,14 +377,46 @@ mod tests {
     }
 
     #[test]
-    fn the_stub_finds_no_line_in_any_well_formed_photo() {
-        let photo = grey(8, 6);
+    fn a_photo_with_no_powder_has_no_line_whatever_is_beside_it() {
+        let photo = grey(80, 60);
         for (previous, hand) in [(None, Handedness::Right), (Some(&photo), Handedness::Left)] {
             assert_eq!(
                 read_powder(&photo, previous, hand),
                 PowderOutcome::refused(PowderRefusal::NoLine)
             );
         }
+    }
+
+    #[test]
+    fn a_found_line_is_no_scale_with_the_line_until_the_ball_is_looked_for() {
+        // Tan grass with a bluish-white band up its middle, 8 pixels wide.
+        let (width, height) = (120, 160);
+        let mut rgb = Vec::with_capacity(width * height * 3);
+        for _ in 0..height {
+            for x in 0..width {
+                let colour = if (56..64).contains(&x) {
+                    [215, 222, 232]
+                } else {
+                    [150, 135, 100]
+                };
+                rgb.extend(colour);
+            }
+        }
+        let photo = Frame { width, height, rgb };
+        let outcome = read_powder(&photo, None, Handedness::Right);
+        let PowderOutcome::NotRead {
+            reason: PowderRefusal::NoScale,
+            line: Some(line),
+            ball: None,
+            side: None,
+            strip: None,
+        } = outcome
+        else {
+            panic!("{outcome:?}");
+        };
+        assert!(line.turn_deg().abs() < 1e-6, "{line:?}");
+        assert!((line.ends[0][0] - 60.0).abs() < 1.0, "{line:?}");
+        assert!(line.ends[0][1] < line.ends[1][1], "the up end first");
     }
 
     #[test]
@@ -333,9 +452,59 @@ mod tests {
     }
 
     #[test]
+    fn a_strip_point_comes_back_from_the_photo_through_its_map() {
+        let map = StripMap {
+            origin_px: [100.0, 50.0],
+            across_px: [0.0, 2.0],
+            along_px: [-2.0, 0.0],
+        };
+        assert_eq!(map.from_photo_px([90.0, 70.0]), Some([10.0, 5.0]));
+        let flat = StripMap {
+            along_px: [0.0, 4.0],
+            ..map
+        };
+        assert_eq!(flat.from_photo_px([90.0, 70.0]), None);
+    }
+
+    #[test]
+    fn the_turn_stands_the_line_up_whichever_way_its_ends_are_given() {
+        let line = |ends| FoundLine {
+            ends,
+            width_px: 6.0,
+        };
+        // Up the photo: no turn. Across it: a quarter turn clockwise, the left end up.
+        for (ends, turn, up) in [
+            ([[50.0, 10.0], [50.0, 90.0]], 0.0, [0.0, -1.0]),
+            ([[10.0, 50.0], [90.0, 50.0]], 90.0, [-1.0, 0.0]),
+            // Leaning right at the top, 30° from the vertical: turned 30° back anticlockwise.
+            (
+                [[60.0, 0.0], [60.0 - 50.0, 50.0 * 3f64.sqrt()]],
+                -30.0,
+                [0.5, -(3f64.sqrt()) / 2.0],
+            ),
+        ] {
+            for ends in [ends, [ends[1], ends[0]]] {
+                let found = line(ends);
+                assert!(
+                    (found.turn_deg() - turn).abs() < 1e-9,
+                    "{ends:?}: {}",
+                    found.turn_deg()
+                );
+                let [x, y] = found.up();
+                assert!(
+                    (x - up[0]).abs() < 1e-9 && (y - up[1]).abs() < 1e-9,
+                    "{ends:?}"
+                );
+            }
+        }
+        assert_eq!(line([[0.0, 0.0], [30.0, 40.0]]).length_px(), 50.0);
+    }
+
+    #[test]
     fn a_refusal_past_the_line_keeps_what_it_found_and_a_reading_its_whole_scene() {
         let line = FoundLine {
             ends: [[10.0, 0.0], [10.0, 40.0]],
+            width_px: 4.0,
         };
         let refused = PowderOutcome::NotRead {
             reason: PowderRefusal::NoScale,

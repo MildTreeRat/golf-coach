@@ -50,7 +50,8 @@
 //! One JSON object a photo: `photo` (the file name), `previous`, `captured_at` and `captured_from`
 //! (the time a folder's listing placed it by and where that came from, `null` for a photo named on
 //! the command line), and `outcome` (`read`, `needs_pick` or `not_read`). Then whatever of the
-//! scene the reader found: `line` (its `ends`), `ball` (`centre_px`, `radius_px`), `side`
+//! scene the reader found: `line` (its `ends`, the up end first, its `width_px`, and `turn_deg`, the
+//! clockwise turn that stands it up the photo, D21's recentre), `ball` (`centre_px`, `radius_px`), `side`
 //! (`toward`, a unit vector) and `strip` (its size, `line_x_px`, `px_per_in` and the `map` back into
 //! the photo). A reading adds `new_line` and `divots`, each its `start_px` and `end_px` on the strip
 //! and its `start_in` and `end_in` from the line; a refusal is its `reason`, the golfer's
@@ -60,10 +61,13 @@
 //! # Review images and the contact sheet
 //!
 //! `--review DIR` writes, under `DIR/<stem>/`:
-//! - [`PHOTO_REVIEW`]: the photo, shrunk to fit [`REVIEW_MAX_SIDE`], with the line in yellow, the
-//!   ball ringed in cyan, an arrow from the line's middle toward the target in red, the strip's
-//!   outline in white, and each divot from its start (green) to its end (magenta). Written for every
-//!   photo that decoded, so a refusal is looked at too.
+//! - [`PHOTO_REVIEW`]: the photo, shrunk to fit [`REVIEW_MAX_SIDE`], with the line in yellow (its up
+//!   end the larger disc), the ball ringed in cyan, an arrow from the line's middle toward the
+//!   target in red, the strip's outline in white, and each divot from its start (green) to its end
+//!   (magenta). Written for every photo that decoded, so a refusal is looked at too.
+//! - [`TURNED_REVIEW`]: the photo turned by the line's `turn_deg` (`impact::powder::recentre`), so
+//!   the line, drawn in yellow, runs up it: D21's recentre, as the reader turns the photo. Written
+//!   whenever a line was found. [M44 P18]
 //! - [`STRIP_REVIEW`]: the strip at its own size, with the line and each divot. Written whenever a
 //!   strip was cut.
 //!
@@ -81,7 +85,7 @@ use std::path::{Path, PathBuf};
 use contracts::powder::PowderNotRead;
 use contracts::Timestamp;
 use image::{Rgb, RgbImage};
-use impact::powder::{read_powder, Handedness, PowderOutcome, PowderRefusal, Strip};
+use impact::powder::{read_powder, recentre, Handedness, PowderOutcome, PowderRefusal, Strip};
 use impact::Frame;
 use serde_json::{json, Map, Value};
 
@@ -92,6 +96,9 @@ pub use crate::read_tape::{decode_photo, PHOTO_REVIEW, REVIEW_MAX_SIDE};
 
 /// The strip's review image's file name.
 pub const STRIP_REVIEW: &str = "strip.png";
+
+/// The turned photo's review image's file name: the photo with its line standing up it. [M44 P18]
+pub const TURNED_REVIEW: &str = "turned.png";
 
 /// The contact sheet's file name, at the review directory's top.
 pub const CONTACT_SHEET: &str = "contact.png";
@@ -125,6 +132,9 @@ const DIGIT_CELL_PX: u32 = 4;
 /// The target's arrow, as a share of the drawn image's longest side, so it reads the same on the
 /// review and on the sheet whatever the photo's size.
 const ARROW_SHARE: f64 = 0.08;
+
+/// The line's up end's disc, as a multiple of the other end's. [M44 P18]
+const UP_END_SCALE: f64 = 1.8;
 
 pub const LINE_COLOUR: Rgb<u8> = Rgb([255, 255, 0]);
 pub const BALL_COLOUR: Rgb<u8> = Rgb([0, 255, 255]);
@@ -574,7 +584,14 @@ pub fn json_line(
         json!(photo.captured_from.map(TimeFrom::as_str)),
     );
     if let Some(found) = outcome.line() {
-        line.insert("line".into(), json!({ "ends": found.ends }));
+        line.insert(
+            "line".into(),
+            json!({
+                "ends": found.ends,
+                "width_px": found.width_px,
+                "turn_deg": found.turn_deg(),
+            }),
+        );
     }
     if let Some(ball) = outcome.ball() {
         line.insert(
@@ -720,7 +737,7 @@ pub fn read_powder_photos_with(
 
 /// Remove the review files a previous run left in `dir`, if it is there.
 fn clear_review(dir: &Path) -> io::Result<()> {
-    for name in [PHOTO_REVIEW, STRIP_REVIEW] {
+    for name in [PHOTO_REVIEW, STRIP_REVIEW, TURNED_REVIEW] {
         let path = dir.join(name);
         if path.is_file() {
             fs::remove_file(path)?;
@@ -751,6 +768,20 @@ pub fn write_review(dir: &Path, photo: &Frame, outcome: &PowderOutcome) -> io::R
             .save(dir.join(STRIP_REVIEW))
             .map_err(io::Error::other)?;
     }
+    if let Some(line) = outcome.line() {
+        let turned = recentre(photo, line, REVIEW_MAX_SIDE as usize);
+        let mut image = rgb_image(&turned.frame)?;
+        let ends = line.ends.map(|end| turned.map.from_photo_px(end));
+        if let [Some(up), Some(down)] = ends {
+            let radius = end_radius(&image);
+            segment(&mut image, up, down, LINE_COLOUR);
+            disc(&mut image, up, radius * UP_END_SCALE, LINE_COLOUR);
+            disc(&mut image, down, radius, LINE_COLOUR);
+        }
+        image
+            .save(dir.join(TURNED_REVIEW))
+            .map_err(io::Error::other)?;
+    }
     review
         .save(dir.join(PHOTO_REVIEW))
         .map_err(io::Error::other)?;
@@ -776,9 +807,9 @@ fn draw_scene(image: &mut RgbImage, [sx, sy]: [f64; 2], outcome: &PowderOutcome)
     if let Some(line) = outcome.line() {
         let [a, b] = line.ends.map(to_image);
         segment(image, a, b, LINE_COLOUR);
-        for end in [a, b] {
-            disc(image, end, radius, LINE_COLOUR);
-        }
+        // The up end, `ends[0]`, larger: which way the turn stands the line.
+        disc(image, a, radius * UP_END_SCALE, LINE_COLOUR);
+        disc(image, b, radius, LINE_COLOUR);
         if let Some(side) = outcome.side() {
             let middle = [(a[0] + b[0]) / 2.0, (a[1] + b[1]) / 2.0];
             let length = ARROW_SHARE * f64::from(image.width().max(image.height()));

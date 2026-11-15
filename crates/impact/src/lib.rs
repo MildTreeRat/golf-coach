@@ -82,7 +82,8 @@
 //! ADR-038), and it lives here because it is a drill photo read as the tape's are: std only, on the
 //! phone's path, with `frame`, `mask` and `component` to reuse (the plan's rule 7). Its scale is the
 //! next ball, set on the line before each photo. Since P17 the module holds what the reader
-//! answers and a stub that finds no line, and the stages land in P18 to P22.
+//! answers, and the stages land in P18 to P22: since P18 it finds the line at any turn and turns a
+//! photo so the line runs up it (`powder::find_line`, `powder::recentre`), and the ball is next.
 
 mod ball;
 mod component;

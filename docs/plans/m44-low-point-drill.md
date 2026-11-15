@@ -65,7 +65,7 @@ precondition.
 | **P15b** | 🍎 "From library" in collect mode, oldest first by when each photo was taken (D17, D18) | ✅ Done *(2026-11-15)* |
 | **P16** | 🪟 The early photos: the user's 2026-11-14 divots from `~/Desktop/golf/divot/`, on the desk in date order (D19) | ✅ Done *(2026-11-15)* |
 | **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ✅ Done *(2026-11-15)* |
-| **P18** | 🪟 `impact::powder`: the line | ⬜ |
+| **P18** | 🪟 `impact::powder`: the line | ✅ Done *(2026-11-15)* |
 | **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ⬜ |
 | **P20** | 🪟 `impact::powder`: the divot on a fresh line | ⬜ |
 | **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ⬜ |
@@ -259,6 +259,23 @@ before it, that could be because the user "missed" and didn't even take a divot.
 - **D20 — No change from the photo before can be a miss**: a swing that took no divot leaves the turf as the
   previous photo showed it. The reader answers that as no new divot (`no_new_divot`, D13's "No divot"), never by
   forcing the nearest difference into a divot.
+- **D21 — The target's side comes from the photo, and the golfer is asked only when it cannot** (asked after
+  P16, which found the line running across 8 of the 12 photos and the golfer's feet at the top of `IMG_2999`):
+  *"have the app recenter the picture. Additionally it should try to get "which way is front" from the first
+  picture and see if the divot extends further. If you are still uncertain, you could still ask the user "which
+  direction were you hitting in?""* So, in order:
+  1. **Recentre.** The line is found at whatever turn the phone held it, and the photo is turned so the line runs
+     up it (P18). A line across the photo is no longer a refusal. Only which end of the target axis is the
+     front is left open.
+  2. **The front, from a line's first photo.** The side of the line the divot extends further onto is the
+     target's side, since a divot starts about the line and runs forward (P19, with P20's divot). Every later
+     photo on that line inherits the side through its registration to the photo before (P21), and not from the
+     hand. The hand with D5's "phone top away" is not trusted alone: `IMG_2999` is held the other way round and
+     would read backwards with no sign of it.
+  3. **Asked when still uncertain.** When the first photo's divot does not extend clearly further to one side
+     (no divot, a divot centred on the line, or a margin the phase sets and documents with its bracket), the
+     reader answers `no_direction`, and the app asks *"Which direction were you hitting in?"*: one tap, kept for
+     that line (P24, P25). On the desk, a line's side can be given to `read-powder` by hand, for P22's gate.
 
 ## Calls this plan makes
 
@@ -332,7 +349,8 @@ PowderOutcome`**, std only (rule 7), reusing `impact`'s `frame`, `mask` and `com
 - **`NeedsPick`**: the line and the ball were found and the strip cut, but the new divot cannot be told apart.
   It carries the strip, and the user taps (C11).
 - **`NotRead(reason)`**: `no_line`, `no_direction` (the line is not near the photo's vertical, so which side the
-  target is on cannot be said from the hand), `no_scale` (no ball), `no_new_divot`, `divot_clipped` (the divot
+  target is on cannot be said from the hand; **since D21**, the line's first divot does not show the front and no
+  side is carried from the line or given by the golfer), `no_scale` (no ball), `no_new_divot`, `divot_clipped` (the divot
   runs out of frame), or `decode_failed`. Each with its sentence and `retake_helps`, as `TapeNotRead` has. The
   facade adds `not_picked`, as M46 P18 did.
 
@@ -675,6 +693,9 @@ skipped ones and the second line's first, from the user's word.
 
 **Goal**: the powder line found in a photo: a long, bright, low-saturation band on grass, its two ends and its
 angle.
+**Since D21**: at any turn, not only near the photo's vertical, and the photo turned so the line runs up it
+(the recentre), the turn part of the line's answer and drawn on the review image. A line across the photo is
+found, never refused for its angle.
 **Read**: `crates/impact/src/{frame,mask,component}.rs`, `crates/impact/src/tape/label.rs`'s approach (fitted
 outline, tunables with brackets), P16 and P17's findings.
 **Files**: `crates/impact/src/powder/mod.rs` and `line.rs` (new), `crates/impact/src/lib.rs`,
@@ -688,6 +709,11 @@ documented with its bracket.
 
 **Goal**: the next ball found near the line (centre and radius, so pixels per inch), and the target's side from
 the hand and the line's angle (C8's `no_direction`).
+**Since D21**: the side is not taken from the hand. It is the side of the line the first photo's divot extends
+further onto (D21 step 2), so P19 builds the side's rule and its margin over the recentred photo, with a
+divot extent it can measure without P20's full divot finder, or else leaves the rule to P20 and says so in its
+findings. Later photos inherit it at P21. Below the margin it is `no_direction`, and the desk tool takes a
+line's side by hand (D21 step 3).
 **Read**: P18's findings, `crates/impact/src/ball.rs` (M42's ball finder, to reuse what fits).
 **Files**: `crates/impact/src/powder/ball.rs` and `side.rs` (new), `crates/impact/tests/powder_ball.rs` (new).
 **Done when**: the ball and the side are right on every P16 photo by eye, and on synthetic scenes; `no_scale` and
@@ -763,7 +789,8 @@ keeps the original in `.app/powder_originals/`; the card shows Rust's lines; a p
 "No divot" is offered on `no_new_divot`; tests through fakes and one through real Rust on a synthetic photo.
 Since D17 and D18, "From library" sits beside the loop's shutter as the tape's does (`DrillFlow.importPhotos`):
 any number of photos, read oldest first through `photoOrder`, one at a time, pausing at a pick or a "No divot"
-and going on once it is answered.
+and going on once it is answered. Since D21, `no_direction` asks *"Which direction were you hitting in?"* with
+one tap, and the answer is kept for that line.
 **Verify**: analyze, format, `flutter test`.
 
 ### P26 — 🍎 The baseline's end, the block sheet and the level header
@@ -2042,3 +2069,127 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - Clippy's warning counts are unchanged: `impact` 6 and `golf-lab` 19, before and after, both from code M44 does
       not touch.
     - `cargo fmt --check` is clean, and `cargo doc` gives no warning in the new files.
+
+### P18 (2026-11-15)
+
+1. **Resumed, from nothing.** The cut-off attempt (marker 13:08) left nothing in the tree: `find … -newermt` listed
+   only this plan, whose other changes are the orchestrator's D21 notes. A second runner, launched by mistake, stopped
+   and wrote nothing in the repo. Its one prototype finding was weighed and agrees with what P18 measured: white shoes
+   must be dropped as solid blobs, and IMG_3004's pale blades are rejected only by thresholds that sit close to them
+   (finding 5).
+2. **The line finder is built**: `crates/impact/src/powder/line.rs`, `find_line(photo) -> Option<FoundLine>`, std
+   only. The module doc holds the seven steps, which are:
+   - Powder by colour at the photo's own pixels: `b − max(r, g)` at least `POWDER_COOL_MIN` above the photo's median
+     pixel's, not dark, not saturated.
+   - A ≤ 600-pixel working copy of powder shares.
+   - Solid compact white things (shoes, the can's label) cleared.
+   - Bands at 180 turns and 8 widths, cut into stretches. A stretch is strong or weak line when its flanks are clear,
+     a weak one counting only beside strong ones (hysteresis).
+   - The run with the most strong line, gaps bridged.
+   - The line refined through the stretches' middles.
+
+   `read_powder` now answers `decode_failed`, `no_line`, or **`no_scale` with the line** (P17 finding 3: every stage
+   got past), since no stage looks for the ball yet. **For P19**: replace that `NotRead` in `read_powder` with the
+   ball stage.
+3. **What the line's answer gained** (in `powder/mod.rs`):
+   - `FoundLine.width_px`, and `up()`, `turn_deg()` and `length_px()`.
+   - `StripMap::from_photo_px`, the map undone.
+   - `recentre(photo, line, max_side) -> Recentred { frame, map }`: D21 step 1, the whole photo turned clockwise by
+     `turn_deg`, shrunk to fit, black outside.
+   - `turn_deg` is in `(−90, 90]`, the smaller of the two turns that stand the line up. `ends[0]` is the end that is
+     up after it. `up()` and `turn_deg()` answer alike for the ends either way round.
+   - **For P19 and P21**: a line near the photo's horizontal flips the sign of its turn with its last hair of tilt
+     (IMG_3011 −89.8°, IMG_3014 +88.6°, and the lab's drawn test line −89.999°). So which end is "up", and which
+     side is right after the turn, can change between two photos of one line. Carry the target's side as
+     `TargetSide.toward`, a direction in the photo, and never as "left or right of the turned line".
+   - **For P20**: `line.rs`'s `pub(crate) fn resample(photo, &StripMap, width, height)` is the sampler the strip
+     should use (up to 4 × 4 bilinear samples a pixel). `Recentred.map`'s `x` runs to the right of the turned line,
+     which is not yet toward the target. `width_px` is the ladder's band (2 × half-width × block), not a measured edge.
+     It is 60 to 600 photo pixels on P16's photos, up to about 1.5 times the powder's own width, so treat it as an
+     outer bound when masking the line out of a divot.
+4. **On P16's 12 photos, by eye**, through `read-powder --sequence --review` (into `/tmp`, nothing under `data/`):
+   every photo's answer below was looked at on the contact sheet and on crops of its review. The ends are in photo
+   pixels.
+
+   | Photo | Answer | Turn | Width | What it lies on |
+   |---|---|---|---|---|
+   | IMG_2999 | line | 2.2° | 100 | the line up the photo, through the divot to the ball |
+   | IMG_3003 | line | 4.3° | 60 | the faint short line from the ball down past the divot's end, the shoes and can cleared |
+   | IMG_3004 | `no_line` | | | right (D19): flecks only |
+   | IMG_3005 | line | −1.5° | 140 | the short stretch below the ball, not the can's label |
+   | IMG_3008 | line | −89.3° | 200 | the old line across the trough, a dense piece left and a sparse one right |
+   | IMG_3011 | line | −89.8° | 200 | the fresh unbroken line, not the old pieces above it |
+   | IMG_3013 | line | −84.6° | 200 | the line through both its pieces, which really lies 5° off the horizontal |
+   | IMG_3014 | line | 88.6° | 420 | the third, freshest line, not the two older ones |
+   | IMG_3017 | line | 89.5° | 420 | the lowest line, both sides of the trough |
+   | IMG_3019 | line | 89.6° | 600 | the lowest, brightest line |
+   | IMG_3021 | line | 88.7° | 600 | both pieces across the wide trough |
+   | IMG_3023 | line | −88.4° | 420 | the fresh line, end to end |
+
+   `turned.png` stands each of the 11 lines up its photo. The 12 photos take 9.6 s in `--release`, decoding and
+   reviews included (P17's stub took 5.4 s). So the finder, with the recentre at the review's 1600 pixels, costs
+   about 0.35 s a photo at 24 MP, most of it two passes over every pixel. **For P24**: that is the phone's cost too,
+   unless the photo is decoded smaller.
+5. **The tunables.** Each was swept one at a time on P16's photos, with every answer held, and its doc gives the range
+   as its bracket. Those not swept say so.
+   - **Two are tight.** `POWDER_COOL_MIN` holds at 12 to 14 (set 13), and `LINE_MIN_STRONG_SHARE` at 0.07 to 0.09
+     (set 0.08). In each, IMG_3003's faint line is lost on one side of the range and IMG_3004's pale blades become a
+     line on the other.
+   - `SOLID_MIN_FILL` is 0.45 to 0.52. Powder runs fill at most 0.44, and the shoes and labels 0.52 to 0.78.
+   - **For P22 and P23**: these three are where a new photo set will move the reader first. IMG_3003 and IMG_3004 are
+     the photos that guard them, so the gate should name both.
+6. **What was tried and dropped, each measured on P16's photos**:
+   - The colour threshold at 20, one density threshold, and no solid filter. That found 9, missing IMG_3003 (too
+     faint) and IMG_3008 (one piece sparse).
+   - At 12, with weak line counted and no strong floor of its own (a run needed only half its length strong),
+     IMG_3004's blades became a line. `LINE_MIN_STRONG_SHARE` is that floor.
+   - Without the solid filter, IMG_3005's line ran 18° off through the can's label (`tests/powder_line.rs` holds the
+     case, 9° off on its scene).
+   - Refining by the principal axis of the band's powder tilted IMG_3021's line about 5° off its two pieces, because
+     one piece is a broad fan. That method is kept runnable as `refine_by_principal_axis` and called by nothing. The
+     stretch-middles fit replaced it.
+   - Ranking runs by stretches of any strength let a long weak band beat a strong line. Strong stretches rank first.
+7. **Synthetic scenes**: `crates/impact/tests/powder_scene/mod.rs`, a renderer that P19 to P22 extend.
+   - It draws tan grass, pale blades and dark gaps (near misses on colour), sprayed lines with a cover share, divots,
+     shoes, balls and a stick.
+   - It reuses `tape_scene`'s PNG writer through `#[path]`. `POWDER_SCENE_DIR` keeps a scene's photo.
+   - `crates/impact/tests/powder_line.rs` has 10 tests:
+     - 15 turns, each with the recentre checked;
+     - a divot across the line, and the dense and sparse pieces;
+     - a white thing off the line's end, and shoes, balls and a stick with and without a line;
+     - fresh over old, faint, short and spilled lines;
+     - a 1800 × 2400 photo.
+   - **The stated bound**: turn within 0.25°, the drawn middle within 0.1 of the width from the found axis, and each
+     end within 0.012 of the long side. The worst measured were 0.15°, 0.05 and 0.008.
+   - Two deliberate breaks were each caught and reverted. With the solid filter off, the things test fails. With weak
+     line off, the dense-and-sparse test fails, an end 330 px short.
+   - The file takes about 18 s in a debug build, most of it the 15 turns.
+8. **The desk tool** (`crates/lab/src/read_powder.rs`, off the Files line, as P17 finding 2 foresaw):
+   - The JSON's `line` gains `width_px` and `turn_deg`.
+   - The photo review draws the up end's disc larger.
+   - A third review image, `turned.png` (`TURNED_REVIEW`), is the photo recentred with the line drawn up it. It is
+     written whenever a line is found and cleared with the others.
+   - `crates/lab/tests/read_powder.rs`:
+     - P17's `draw_photo` band was bluish white (235, 235, 228), which the finder now finds. It is straw now, so those
+       tests stay about the verb's workings.
+     - The sequence test's line JSON gained the two fields, and checks a `turned.png`.
+     - A new binary test reads a drawn line across a photo: `no_scale` with the line, ±90° and the ends, and the line
+       on one column of `turned.png`.
+     - No other expected value moved.
+9. **`crates/contracts/tests/powder.rs`** (off the Files line, as P6 finding 6 asked): the new test holds
+   `impact::powder::PowderRefusal::ALL` to `PowderNotRead` by wire name, in C8's order, less `not_picked`. It is
+   `tests/drill.rs`'s test for the tape.
+10. **`no_direction` since D21.** P18 rewrote `impact::powder::PowderRefusal::NoDirection`'s doc and the module doc's
+    *the hand*.
+    - **For P19**: `contracts::powder::PowderNotRead::NoDirection`'s doc and its golfer's sentence still give C8's
+      reason ("it does not run up the photo … phone's top pointing away from you"), which is no longer why it is
+      answered. Rewrite both with the side rule, toward D21 step 3's question.
+    - `read_powder` still takes `hand` and ignores it. Whether it keeps any use is P19's to say.
+11. **Verify**:
+    - `cargo test -p impact` passes: 70 unit (9 new) and every test binary, `powder_line` among them.
+    - `cargo test -p contracts --test powder` passes (43, one new), and so do `cargo test -p golf-lab`
+      (`read_powder` 8), `ort_reach` and the doc-truth test (91).
+    - Clippy's counts are unchanged: `impact` 6, `golf-lab` 19, `contracts` 5.
+    - `cargo fmt --check` is clean, and `cargo doc -p impact` warns about nothing in `powder/`.
+12. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's `impact` sentence should name the line finder and the
+    recentre, and §1's `read-powder` entry its `turned.png`.

@@ -10,9 +10,9 @@
 //! the clubs it offers are D9's, and the two traits of the shared core answer as the fields do,
 //! through code that sees only the traits.
 //!
-//! **The reader's reasons are not pinned here yet**: `impact::powder` does not exist before P18, so
-//! the test that holds its refusals to [`PowderNotRead`] by wire name, as `tests/drill.rs` holds
-//! `impact::tape`'s, is the reader's phase's to add.
+//! **The reader's reasons** are held to [`PowderNotRead`] by wire name, one for one less the facade's
+//! own, as `tests/drill.rs` holds `impact::tape`'s, since `impact::powder` landed (P18). `impact` is
+//! this crate's dev-dependency already, for the tape's tables.
 
 use std::collections::BTreeMap;
 use std::fmt::Debug;
@@ -29,6 +29,7 @@ use contracts::powder::{
     PowderStage, PowderState, PowderStrike, WINDOWS_IN,
 };
 use contracts::{Timestamp, Validate};
+use impact::powder::PowderRefusal;
 use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::{json, Value};
@@ -91,6 +92,37 @@ const EVERY_REASON: [(PowderNotRead, &str); 7] = [
     (PowderNotRead::DecodeFailed, "decode_failed"),
     (PowderNotRead::NotPicked, "not_picked"),
 ];
+
+/// The one reason the reader never gives: the app's facade stores it for a pick the golfer
+/// discarded (C8, as M46 P18's is).
+const FACADES_OWN: PowderNotRead = PowderNotRead::NotPicked;
+
+/// The reader's reasons are these, by wire name, one for one and in C8's order, less the facade's
+/// own. `impact` cannot see this crate, so `golf-lab read-powder` and the facade (P24) each map an
+/// `impact::powder::PowderRefusal` across by its `as_str`. A reason added on either side, or
+/// spelled apart, fails here before it reaches a stored strike. [M44 P18, as P6's finding 6 asked]
+#[test]
+fn every_reason_the_reader_gives_is_one_of_these_by_wire_name() {
+    let from_reader: Vec<PowderNotRead> = PowderRefusal::ALL
+        .iter()
+        .map(|reason| {
+            serde_json::from_value(json!(reason.as_str()))
+                .unwrap_or_else(|_| panic!("{} is no PowderNotRead", reason.as_str()))
+        })
+        .collect();
+    let ours: Vec<PowderNotRead> = EVERY_REASON
+        .iter()
+        .map(|(reason, _)| *reason)
+        .filter(|reason| *reason != FACADES_OWN)
+        .collect();
+    assert_eq!(from_reader, ours);
+    assert!(
+        PowderRefusal::ALL
+            .iter()
+            .all(|reason| reason.as_str() != "not_picked"),
+        "the reader gives the facade's own reason"
+    );
+}
 
 #[test]
 fn every_wire_name_is_pinned() {
