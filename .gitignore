@@ -74,6 +74,16 @@ target/
 # include it with `#include?`, which lets a clone without one still build for the Simulator.
 app/ios/Flutter/Signing.xcconfig
 
+# Peely, the app's icon, launch picture and welcome (M48). This repo is public and Peely is Epic
+# Games' art, so app/tool/peely.json pins each picture by digest and app/tool/peely_fetch.sh writes
+# the bytes only on the machine that builds the app (the M48 plan's D5). Its originals, the two
+# catalog sets and the xcconfig that names the icon are ignored here; the welcome picture is
+# ignored by app/assets/peely/.gitignore, which keeps that asset directory in every clone.
+app/.peely/
+app/ios/Runner/Assets.xcassets/PeelyIcon.appiconset/
+app/ios/Runner/Assets.xcassets/PeelyLaunch.imageset/
+app/ios/Flutter/Peely.xcconfig
+
 # Eval runs (M43, ADR-036 §9). `results.jsonl`, `change.md`, `errors.jsonl` and `_state.json`
 # are committed, and the tests read `_state.json`. The traces are the full messages with
 # thinking, most of the bytes, and stay on the machine that ran them. The lite report builder

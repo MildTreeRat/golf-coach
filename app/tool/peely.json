@@ -1,0 +1,71 @@
+{
+  "_comment": [
+    "The three pictures of Peely the app wears (M48), each pinned by SHA-256 (the M48 plan's D5 and",
+    "D10). Read by app/tool/peely_fetch.sh through plutil, so this is the one copy. The pictures",
+    "themselves are not committed: this repo is public and Peely is Epic Games' art, so the tool puts",
+    "each original in app/.peely/ byte for byte and derives what the app reads into git-ignored places,",
+    "refusing by name an original whose digest disagrees with this one. Personal use only: any",
+    "distribution replaces all three first (D7, ROADMAP M40).",
+    "Each 'from' says where a constant came from (ADR-022: committed data carries its source).",
+    "The wiki's CDN answers a plain request for a .png with a WebP transcode, and with the uploaded PNG",
+    "only when format=original is asked for, so every url carries it (D10). wiki_sha1 is the wiki's own",
+    "record of the upload, from its API, kept beside sha256 as a second witness: a download must match",
+    "both. bytes, width and height are what the original measured, for a person; the digests decide.",
+    "'derived' is what the tool writes from the original: its square size in pixels, and whether it",
+    "keeps an alpha channel, both checked by --check. It is the one place to change a size."
+  ],
+  "images": {
+    "icon": {
+      "for": "the app icon (D2), the user's own picture as it is",
+      "original": "icon.jpeg",
+      "path": "~/Desktop/peelosopher.jpeg",
+      "bytes": 16626,
+      "width": 360,
+      "height": 360,
+      "format": "JPEG, RGB, no alpha",
+      "sha256": "c4f8d5c064d1e10e7c2713da2512e3e4eb1ea86bb258bbeee7dfebc9b359c51b",
+      "from": "The user put it on the Mac's Desktop when they raised M48 (2026-11-14), a bust of Fortnite's Peelosopher Bananocrates on white, cut off at the shoulders. It has no URL, so 'path' is where the tool copies it from when app/.peely/ lacks it, and --icon names another. Measured at planning and again in P1.",
+      "derived": {
+        "size": 1024,
+        "alpha": false,
+        "from": "Xcode's single-size app icon is one 1024 master and no other size. Upscaled once from 360, which costs nothing on the phone, whose home screen draws 60 points at 3x, 180 px. No alpha, because iOS fills an icon's transparent pixels with black; sips writes this JPEG's PNG as RGB with none, so nothing is flattened (P1)."
+      }
+    },
+    "launch": {
+      "for": "the launch screen (D3), the Peelosopher full length, transparent around the figure",
+      "original": "launch.png",
+      "url": "https://static.wikia.nocookie.net/fortnite/images/a/a4/Peelosopher_Bananocrates_%28Featured%29_-_Outfit_-_Fortnite.png/revision/latest?cb=20240425035051&format=original",
+      "page": "https://fortnite.fandom.com/wiki/File:Peelosopher_Bananocrates_(Featured)_-_Outfit_-_Fortnite.png",
+      "bytes": 350634,
+      "width": 1024,
+      "height": 1024,
+      "format": "PNG, 8-bit RGBA",
+      "sha256": "24ca992a1de902c6e435a5ec255b6ca7033f276422747d221c7bee9040b629a2",
+      "wiki_sha1": "fad73674fd6cc32b6cd24346df4ff2591b3f2ae8",
+      "from": "The Fortnite wiki's 'Peelosopher Bananocrates (Featured) - Outfit - Fortnite.png', #1 on the contact sheet the user chose from (M48 P0). url and wiki_sha1 are the wiki API's imageinfo for the file (api.php?action=query&prop=imageinfo&iiprop=url|sha1|size), with format=original appended; sha256 is the download's, which matched that sha1 at planning and again in P1.",
+      "derived": {
+        "size": 1024,
+        "alpha": true,
+        "from": "Copied byte for byte, because a size equal to the original's is a copy. A smaller copy is not worth it: the launch screen draws it at 0.7 of the view's width (P3), which on the widest iPhone, 440 points at 3x, is 924 px, so 1024 is about what the largest phone needs and a cut would be upscaled there (P1)."
+      }
+    },
+    "welcome": {
+      "for": "the setup screen (D4), Peely waving, above 'Who is swinging?'",
+      "original": "welcome.png",
+      "url": "https://static.wikia.nocookie.net/fortnite/images/3/36/Peely_%28Party_Hub_Icon%29_-_Outfit_-_Fortnite.png/revision/latest?cb=20230105222728&format=original",
+      "page": "https://fortnite.fandom.com/wiki/File:Peely_(Party_Hub_Icon)_-_Outfit_-_Fortnite.png",
+      "bytes": 391681,
+      "width": 1600,
+      "height": 1600,
+      "format": "PNG, 8-bit palette with transparency",
+      "sha256": "c4a2f35359e8568300cd03536e7cef0f96560325270838f69cf9771025179eb7",
+      "wiki_sha1": "5c0c596a40b733bb153592b12a166689dccd485d",
+      "from": "The Fortnite wiki's 'Peely (Party Hub Icon) - Outfit - Fortnite.png', #4 on the contact sheet the user chose from (M48 P0). url and wiki_sha1 are the wiki API's imageinfo for the file, with format=original appended; sha256 is the download's, which matched that sha1 at planning and again in P1.",
+      "derived": {
+        "size": 600,
+        "alpha": true,
+        "from": "Downscaled with sips, which writes the palette PNG as 8-bit RGBA and keeps its transparency (P1 measured 42% of pixels fully clear before and after). 600 covers a drawn height of 200 points at 3x; the plan starts the drawn height at 160, 480 px, and P4 sets it, changing this if 3 times it passes 600."
+      }
+    }
+  }
+}

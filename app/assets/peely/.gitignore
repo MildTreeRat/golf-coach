@@ -1,0 +1,4 @@
+# Peely waving, written here by app/tool/peely_fetch.sh and never committed (the M48 plan's D5).
+# This file is all that is tracked, so the asset directory exists in every clone, fetched or not.
+*
+!.gitignore

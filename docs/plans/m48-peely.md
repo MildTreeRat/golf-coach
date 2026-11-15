@@ -26,7 +26,7 @@ two xcconfigs), one Dart screen, `app/pubspec.yaml`, `.gitignore` and two new fi
 | Phase | What | State |
 |---|---|---|
 | **P0** | 🪟 This plan, the ROADMAP's M48 row and section, M40's distribution note, the doc map's count | ✅ Done *(2026-11-14)* |
-| **P1** | 🍎 The manifest and the fetch tool: three pinned images, kept out of git | ⬜ |
+| **P1** | 🍎 The manifest and the fetch tool: three pinned images, kept out of git | ✅ Done *(2026-11-14)* |
 | **P2** | 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig | ⬜ |
 | **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ⬜ |
 | **P4** | 🍎 The welcome: Peely waving on the setup screen | ⬜ |
@@ -377,3 +377,60 @@ M48 is done when all of these hold:
    only until the CDN changed its transcoder.
 4. **The candidates were downloaded during planning** to the planning session's scratch directory, which
    is gone. Nothing from them is in the repo. P1 fetches again from the manifest.
+
+### P1 (2026-11-14)
+
+1. **Every planning measurement holds.** The user's `~/Desktop/peelosopher.jpeg` is 16,626 bytes, 360×360
+   RGB JPEG with no alpha, at the pinned SHA-256. Both wiki downloads with `format=original` match the
+   table's bytes, sizes and SHA-256, and the wiki API's `imageinfo` still records the same SHA-1 and size
+   for each file. A plain request for #1 still answers `image/webp`, 108,848 bytes (D10).
+2. **The tool is `app/tool/peely_fetch.sh`, POSIX `sh`** (this Mac's `/bin/sh` is bash 3.2), reading
+   `app/tool/peely.json` with `plutil -extract … raw`. It checks the manifest for every key it needs before
+   it fetches anything. It does this because a lookup that failed inside `$(...)` would read as an empty
+   pin. A download or copy lands as `<name>.part` and is moved into `app/.peely/` only after both digests
+   hold. So a refusal never overwrites a kept original. **A refused picture loses all of its outputs**,
+   and for the icon that includes `Peely.xcconfig`. The outputs are derived afresh on every run, so a size
+   changed in the manifest lands on the next run. **`PEELY_MANIFEST=<file>`** points the tool at another
+   manifest, and that is how the refusal was tested.
+3. **Proved**: from nothing (`rm -rf app/.peely`, `--clean`), one run fetched all three and wrote every
+   output. A second run printed `kept in app/.peely/, not fetched again` three times. A third run used a
+   `curl` shim that fails and `HOME` pointed away from the Desktop, and it still succeeded, so a later
+   run needs neither the network nor the Desktop. `--check` exits 0. A copied manifest with launch's
+   SHA-256 and welcome's wiki SHA-1 each off by one character refused both by name, with both digests and
+   the URL, and exited 1. It left neither the `PeelyLaunch` set nor `welcome.png`, and the kept originals
+   were untouched. `--icon` pointing at the wrong file, with no icon kept, refused it by name and removed
+   the icon set and the xcconfig. A missing Desktop file is refused with "name it with --icon PATH".
+4. **The outputs, for P2–P4** (sips on macOS 26.2 is deterministic here: two runs, same bytes):
+
+   | Output | Size | Bytes | Alpha | SHA-256 (informational, not pinned) |
+   |---|---|---|---|---|
+   | `app/ios/Runner/Assets.xcassets/PeelyIcon.appiconset/icon.png` | 1024×1024 RGB | 757,996 | no | `21c1aecf…3c11` |
+   | `app/ios/Runner/Assets.xcassets/PeelyLaunch.imageset/launch.png` | 1024×1024 RGBA | 350,634 | yes | the original's |
+   | `app/assets/peely/welcome.png` | 600×600 RGBA | 350,436 | yes | `f83b09ab…b12b` |
+
+   Beside them are each set's `Contents.json` and `app/ios/Flutter/Peely.xcconfig`. Derived digests are
+   not pinned, because they belong to a sips version and not to the source.
+5. **The icon needed no flattening.** `sips -s format png -z 1024 1024` writes the JPEG as RGB PNG,
+   `hasAlpha: no`, and all four corners are opaque white. The tool re-measures `hasAlpha` after every write
+   and in `--check`, against the manifest's `derived.alpha`. The welcome keeps its transparency: the
+   palette PNG becomes 8-bit RGBA, with clear corners and 42.2% of pixels fully clear (42.5% in the
+   original). The launch PNG is copied, because the manifest's size equals the original's width. **A
+   smaller launch copy is not worth it**: at P3's 0.7 of the view's width, the widest iPhone (440 points
+   at 3x) draws it at 924 px.
+6. **`actool` compiles both sets cleanly** (run by hand into a scratch directory, `--app-icon PeelyIcon`,
+   deployment target 16.0). It printed no warning, and its partial Info.plist names `PeelyIcon` under both
+   `CFBundleIcons` and `CFBundleIcons~ipad`. **For P2**: that is what the Runner build should show once
+   the xcconfigs include `Peely.xcconfig`. The comment the tool writes into that file already describes
+   P2's `#include?`, and P2 makes it true. Until P2, the file is written and nothing reads it.
+7. **For P3**: `PeelyLaunch.imageset/Contents.json` declares the one image as universal `"scale" : "3x"`.
+   Its intrinsic size is therefore 341 points, close to its drawn size, should a constraint ever leave it
+   to that. actool compiled it at scale 3.
+8. **For P4**: `app/assets/peely/` exists with only `.gitignore` tracked (`*`, `!.gitignore`, under a
+   two-line comment). `pubspec.yaml` does not name it yet. The manifest's `welcome.derived.size` is 600,
+   which covers H up to 200. If 3·H passes 600, edit that number and re-run the tool. Its `from` note says
+   the same.
+9. **For P2–P4 (rule 4)**: `app/tool/peely_fetch.sh --clean` leaves only the two tracked sets in the
+   catalog and an empty `app/assets/peely/` apart from its `.gitignore`. A plain re-run restores
+   everything from `app/.peely/` with no download. `git check-ignore -v` names `.gitignore:82–85` for the
+   originals, the two sets and the xcconfig, and `app/assets/peely/.gitignore:3` for `welcome.png`.
+   `git status --porcelain` showed only the four new or changed files and this plan.
