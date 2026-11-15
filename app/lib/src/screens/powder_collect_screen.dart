@@ -4,13 +4,15 @@ import '../state/powder_flow.dart';
 import '../widgets/drill_problem.dart';
 
 /// Collect mode (the M44 plan's D15): the powder drill's camera before its reader exists, and after
-/// it, for gathering the photos that improve it. [M44 P15]
+/// it, for gathering the photos that improve it. [M44 P15] With "From library" beside the shutter,
+/// for photos already taken (D17). [M44 P15b]
 ///
 /// **Laid out as the tape drill's loop is**, for a glance between swings: what to do and what has been
-/// kept at the top, and the shutter large at the thumb. **No Rust is called here** (C15), so every word
-/// is the app's: there is no reading, no strike and no block, and the count is of photos kept, the one
-/// thing the shutter does. Each photo goes into [powderCollectPath] whole, and the export carries the
-/// folder (C14).
+/// kept at the top, and the shutter large at the thumb with the library beside it. **No Rust word is
+/// shown here** (C15), so every word is the app's: there is no reading, no strike and no block, and
+/// the count is of photos kept, the one thing either button does. Each photo goes into
+/// [powderCollectPath] whole, oldest first from the library (D18), with its time beside it in
+/// [powderCollectRecord], and the export carries the folder (C14).
 ///
 /// A step inside the Drills tab, under its header and back arrow, rather than a page pushed over the
 /// app, as the tape's club loop is.
@@ -85,8 +87,10 @@ class PowderCollectView extends StatelessWidget {
   }
 }
 
-/// The shutter, the tape drill's size, at the thumb. No library beside it: a collect photo is taken
-/// where the line is, from address, and the camera's words say how (the plan's P14 finding 2).
+/// The shutter, the tape drill's size, at the thumb, and "From library" beside it, as the tape's loop
+/// has it (the M47 plan's D3). The library was left out at first, since a collect photo is taken from
+/// address with the camera's words (the plan's P14 finding 2), until the user's own divot photos,
+/// taken with the iPhone's Camera before collect mode existed, needed a way in (D17). [M44 P15b]
 class _Shutter extends StatelessWidget {
   const _Shutter({required this.flow});
 
@@ -94,23 +98,44 @@ class _Shutter extends StatelessWidget {
 
   static const size = 88.0;
 
+  /// The library's button, the tape loop's words.
+  static const fromLibrary = 'From library';
+
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-    child: Center(
-      child: SizedBox.square(
-        dimension: size,
-        child: FilledButton(
-          key: const ValueKey('powder-collect-shutter'),
-          onPressed: flow.busy ? null : flow.takePhoto,
-          style: FilledButton.styleFrom(
-            shape: const CircleBorder(),
-            padding: EdgeInsets.zero,
-            minimumSize: const Size.square(size),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Spacer(),
+        SizedBox.square(
+          dimension: size,
+          child: FilledButton(
+            key: const ValueKey('powder-collect-shutter'),
+            onPressed: flow.busy ? null : flow.takePhoto,
+            style: FilledButton.styleFrom(
+              shape: const CircleBorder(),
+              padding: EdgeInsets.zero,
+              minimumSize: const Size.square(size),
+            ),
+            child: const Icon(Icons.photo_camera, size: 40),
           ),
-          child: const Icon(Icons.photo_camera, size: 40),
         ),
-      ),
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 16),
+              child: OutlinedButton.icon(
+                key: const ValueKey('powder-collect-library'),
+                onPressed: flow.busy ? null : flow.importPhotos,
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text(fromLibrary),
+              ),
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

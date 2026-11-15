@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
@@ -19,7 +20,9 @@ import 'drills_test.dart' show drillCore, enabled, headerText, pumpUntil;
 import 'fakes.dart';
 
 // The low-point drill on the Drills page before its reader exists: the topic, the method, its clubs
-// listed and not yet opened, and collect mode (the M44 plan's D15). [M44 P15]
+// listed and not yet opened, and collect mode (the M44 plan's D15). [M44 P15] Collect mode's "From
+// library", kept oldest first by when each photo was taken, each time written beside the photos
+// (D17, D18). [M44 P15b]
 //
 // Collect mode runs over a scratch directory, since what it does is move a photo into a folder and count
 // the folder, which a widget test's clock does not run: each test waits on the real event loop through
@@ -50,12 +53,29 @@ FakeCore powderCore() =>
 
 /// A phone over a scratch directory whose camera answers [shots] in order: a name is a photo written
 /// under `<scratch>/tmp/` as Swift writes a camera's, `null` a cancel, a [PlatformException] Swift's
-/// refusal, and a [Photo] handed over as it stands.
+/// refusal, and a [Photo] handed over as it stands. Its library answers [library] in order: a
+/// [PhotoPick], or a [PlatformException] Swift's refusal. [M44 P15b]
 class CollectPhone extends FakePhone {
-  CollectPhone(this.scratch, List<Object?> shots) : _shots = [...shots];
+  CollectPhone(this.scratch, List<Object?> shots, {List<Object>? library})
+    : _shots = [...shots],
+      _library = [...?library];
 
   final String scratch;
   final List<Object?> _shots;
+  final List<Object> _library;
+
+  @override
+  Future<PhotoPick> pickPhotos() async {
+    calls.add('pickPhotos');
+    if (_library.isEmpty) {
+      throw StateError('pickPhotos with no pick queued');
+    }
+    final pick = _library.removeAt(0);
+    if (pick is PlatformException) {
+      throw pick;
+    }
+    return pick as PhotoPick;
+  }
 
   @override
   Future<String> documentsDir() async => scratch;
@@ -144,14 +164,55 @@ Future<void> shoot(WidgetTester tester) async {
 String? textOf(WidgetTester tester, String key) =>
     tester.widget<Text>(find.byKey(ValueKey(key))).data;
 
-/// The file names in [folder], sorted, or none if it was never made.
+/// The photos' names in [folder], sorted, or none if it was never made: every file but
+/// [powderCollectRecord], which is not a photo. [M44 P15b]
 List<String> namesIn(String folder) {
   final dir = Directory(folder);
   if (!dir.existsSync()) {
     return const [];
   }
-  return [for (final entry in dir.listSync()) entry.uri.pathSegments.last]
-    ..sort();
+  return [
+    for (final entry in dir.listSync())
+      if (entry.uri.pathSegments.last != powderCollectRecord)
+        entry.uri.pathSegments.last,
+  ]..sort();
+}
+
+/// [powderCollectRecord]'s lines in [folder], in the order written, or none if it was never written.
+/// [M44 P15b]
+List<Map<String, Object?>> recordIn(String folder) {
+  final file = File('$folder/$powderCollectRecord');
+  if (!file.existsSync()) {
+    return const [];
+  }
+  return [
+    for (final line in file.readAsLinesSync())
+      (jsonDecode(line) as Map).cast<String, Object?>(),
+  ];
+}
+
+/// One record line, as [PowderFlow] writes it.
+Map<String, Object?> line(String photo, String at, String source) => {
+  'photo': photo,
+  'captured_at': at,
+  'source': source,
+};
+
+/// A library photo copied under `<scratch>/tmp/library/` in a directory of its own, as Swift's picker
+/// copies each, named for its asset and taken at [at].
+Photo picked(String scratch, String name, String at) {
+  final dir = Directory('$scratch/tmp/library/${name.split('.').first}')
+    ..createSync(recursive: true);
+  final file = File('${dir.path}/$name')
+    ..writeAsBytesSync([0xff, 0xd8, 0xff, 0xd9]);
+  return Photo(path: file.path, capturedAt: at, source: ReadSource.library_);
+}
+
+/// "From library" tapped, and the page once the batch has landed or been refused.
+Future<void> fromLibrary(WidgetTester tester) async {
+  await tester.tap(find.byKey(const ValueKey('powder-collect-library')));
+  await tester.pump();
+  await pumpUntil(tester, () => enabled(tester, 'powder-collect-library'));
 }
 
 void main() {
@@ -333,6 +394,12 @@ void main() {
         'IMG_0002.jpg',
         'IMG_EARLIER.jpg',
       ]);
+      // Each camera photo's time beside it, under the name it landed as; the earlier visit's photo,
+      // kept before the record existed, has no line. [M44 P15b]
+      expect(recordIn(folder), [
+        for (final name in ['IMG_0001.jpg', 'IMG_0002.jpg', 'IMG_0002-2.jpg'])
+          line(name, '2026-11-15T10:00:00-05:00', 'camera'),
+      ]);
       // No decode, no reader and no strike: the facade heard nothing from collect mode.
       expect(
         phone.calls.where((c) => c.startsWith('takePhoto')).toList(),
@@ -408,6 +475,191 @@ void main() {
     },
   );
 
+  testWidgets(
+    'collect mode\'s From library keeps a pick oldest first by photo_order, never in the order picked, each counted and its time written beside it',
+    (tester) async {
+      final core = powderCore()
+        // The fake answers the order Rust would: y, then z, then x.
+        ..photoOrderAnswer = [1, 2, 0];
+      final scratch = Directory.systemTemp.createTempSync('m44-p15b-');
+      addTearDown(() => scratch.deleteSync(recursive: true));
+      final folder = '${scratch.path}/processed/$powderCollectPath';
+      final x = picked(
+        scratch.path,
+        'IMG_3001.JPG',
+        '2026-11-14T16:20:00-05:00',
+      );
+      final y = picked(
+        scratch.path,
+        'IMG_3020.JPG',
+        '2026-11-14T16:06:00-05:00',
+      );
+      final z = picked(
+        scratch.path,
+        'IMG_3005.JPG',
+        '2026-11-14T16:10:00-05:00',
+      );
+      const skipped = 'IMG_3007: not an image iOS can hand over.';
+      final phone = CollectPhone(
+        scratch.path,
+        ['IMG_0009.jpg'],
+        library: [
+          PhotoPick.none,
+          PhotoPick(photos: [x, y, z], skipped: const [skipped]),
+        ],
+      );
+      final model = await pumpPowder(tester, core, phone);
+      await openFootPowder(tester);
+      await openCollect(tester);
+      final button = find.byKey(const ValueKey('powder-collect-library'));
+      expect(
+        find.descendant(of: button, matching: find.text('From library')),
+        findsOneWidget,
+      );
+      expect(enabled(tester, 'powder-collect-library'), isTrue);
+      final asked = core.calls.length;
+
+      // A cancel is nothing: no order asked for, no file and no sentence.
+      await fromLibrary(tester);
+      expect(phone.calls.last, 'pickPhotos');
+      expect(core.calls.skip(asked), isEmpty);
+      expect(textOf(tester, 'powder-collected'), '0');
+      expect(namesIn(folder), isEmpty);
+      expect(recordIn(folder), isEmpty);
+      expect(find.byKey(const ValueKey('drill-problem')), findsNothing);
+
+      await fromLibrary(tester);
+      // Rust is asked once, with the times in the order picked, and nothing else is asked of it.
+      expect(core.calls.skip(asked), ['photoOrder 3']);
+      expect(core.ordered.single, [x.capturedAt, y.capturedAt, z.capturedAt]);
+      expect(textOf(tester, 'powder-collected'), '3');
+      expect(
+        textOf(tester, 'powder-held'),
+        '3 kept on this phone for the next export',
+      );
+      expect(namesIn(folder), ['IMG_3001.JPG', 'IMG_3005.JPG', 'IMG_3020.JPG']);
+      // Kept, and so written, oldest first: neither the order picked nor the names' order.
+      expect(recordIn(folder), [
+        line('IMG_3020.JPG', y.capturedAt, 'library'),
+        line('IMG_3005.JPG', z.capturedAt, 'library'),
+        line('IMG_3001.JPG', x.capturedAt, 'library'),
+      ]);
+      expect(
+        Directory('${scratch.path}/tmp/library').listSync(),
+        isEmpty,
+        reason: 'each copy moved out of tmp/ and its directory removed',
+      );
+      // The photo iOS would not hand over is shown and logged, never dropped silently.
+      expect(textOfProblem(tester), skipped);
+      await tester.runAsync(() => model.eventsWritten);
+      expect(errorsLogged(core), ['powder library: $skipped']);
+
+      // The camera's path after it is as it was, its line after the library's.
+      await shoot(tester);
+      expect(phone.calls.last, 'takePhoto powder');
+      expect(find.byKey(const ValueKey('drill-problem')), findsNothing);
+      expect(textOf(tester, 'powder-collected'), '4');
+      expect(
+        textOf(tester, 'powder-held'),
+        '4 kept on this phone for the next export',
+      );
+      expect(
+        recordIn(folder).last,
+        line('IMG_0009.jpg', '2026-11-15T10:00:00-05:00', 'camera'),
+      );
+      expect(phone.calls.where((c) => c.startsWith('decodePhoto')), isEmpty);
+      expect(core.calls.skip(asked), ['photoOrder 3']);
+    },
+  );
+
+  testWidgets(
+    'From library shows Swift\'s refusal, keeps none of a batch whose order Rust refuses, and names a photo it could not keep while keeping the rest',
+    (tester) async {
+      final core = powderCore();
+      final scratch = Directory.systemTemp.createTempSync('m44-p15b-');
+      addTearDown(() => scratch.deleteSync(recursive: true));
+      final folder = '${scratch.path}/processed/$powderCollectPath';
+      const busy =
+          'The camera, the library or the share sheet is already open.';
+      final early = picked(
+        scratch.path,
+        'IMG_2999.JPG',
+        '2026-11-14T16:06:00-05:00',
+      );
+      final odd = picked(scratch.path, 'IMG_3000.JPG', 'sometime');
+      final first = picked(
+        scratch.path,
+        'IMG_3003.JPG',
+        '2026-11-14T16:12:00-05:00',
+      );
+      final second = picked(
+        scratch.path,
+        'IMG_3004.JPG',
+        '2026-11-14T16:14:00-05:00',
+      );
+      // Gone before it could be moved.
+      final gone = Photo(
+        path: '${scratch.path}/tmp/library/IMG_GONE/IMG_GONE.JPG',
+        capturedAt: '2026-11-14T16:13:00-05:00',
+        source: ReadSource.library_,
+      );
+      final phone = CollectPhone(
+        scratch.path,
+        const [],
+        library: [
+          PlatformException(code: 'busy', message: busy),
+          PhotoPick(photos: [early, odd], skipped: const []),
+          PhotoPick(photos: [first, gone, second], skipped: const []),
+        ],
+      );
+      final model = await pumpPowder(tester, core, phone);
+      await openFootPowder(tester);
+      await openCollect(tester);
+
+      await fromLibrary(tester);
+      expect(textOfProblem(tester), busy);
+      expect(textOf(tester, 'powder-collected'), '0');
+
+      core.photoOrderAnswer = 'photo 2 was taken at no time: sometime';
+      await fromLibrary(tester);
+      expect(
+        textOfProblem(tester),
+        'None of the 2 photos was kept, since the order they were taken in is '
+        'not known: photo 2 was taken at no time: sometime',
+      );
+      expect(textOf(tester, 'powder-collected'), '0');
+      expect(namesIn(folder), isEmpty);
+      expect(recordIn(folder), isEmpty);
+      // Each copy discarded: the library still holds the originals.
+      for (final copy in [early, odd]) {
+        expect(File(copy.path).existsSync(), isFalse);
+      }
+
+      core.photoOrderAnswer = null;
+      await fromLibrary(tester);
+      expect(
+        textOfProblem(tester),
+        'IMG_GONE.JPG could not be kept, so it is not on this phone and will '
+        'not be in the export. Import it again.',
+      );
+      expect(textOf(tester, 'powder-collected'), '2');
+      expect(
+        textOf(tester, 'powder-held'),
+        '2 kept on this phone for the next export',
+      );
+      expect(recordIn(folder), [
+        line('IMG_3003.JPG', first.capturedAt, 'library'),
+        line('IMG_3004.JPG', second.capturedAt, 'library'),
+      ]);
+      await tester.runAsync(() => model.eventsWritten);
+      expect(errorsLogged(core), [
+        'powder library: $busy',
+        startsWith('powder library: None of the 2 photos was kept'),
+        startsWith('powder collect: IMG_GONE.JPG could not be kept'),
+      ]);
+    },
+  );
+
   group('through real Rust', () {
     setUpAll(
       () async =>
@@ -478,6 +730,83 @@ void main() {
           'Not offered: the drill is for clubs hit off the turf',
         );
         expect(find.byKey(const ValueKey('drill-problem')), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'From library keeps a pick in the order Rust\'s photo_order gives, by the instant each was taken across offsets, not by the order picked, the names or the text',
+      (tester) async {
+        const now = '2026-11-15T10:00:00-05:00';
+        late final Directory scratch;
+        await tester.runAsync(() async {
+          scratch = Directory.systemTemp.createTempSync('m44-p15b-');
+          final root = '${scratch.path}/processed';
+          const core = RustCore();
+          await core.initState(root: root, installId: 'a1b2');
+          final golfer = await core.createGolfer(
+            root: root,
+            name: 'Aaron',
+            handedness: Handedness.right,
+            now: now,
+          );
+          await core.setBagSlot(
+            root: root,
+            playerId: golfer.playerId,
+            club: '7i',
+            now: now,
+          );
+          final state = await core.getState(root: root);
+          await core.setState(
+            root: root,
+            state: state.copyWith(
+              playerId: () => golfer.playerId,
+              club: () => '7i',
+            ),
+          );
+        });
+        addTearDown(() => scratch.deleteSync(recursive: true));
+        final folder = '${scratch.path}/processed/$powderCollectPath';
+        // Picked a, b, c. By name a, c, b; by the text c, a, b; by the instant b (21:06 UTC), c (21:10),
+        // a (21:20), which is the order kept.
+        final a = picked(
+          scratch.path,
+          'IMG_3001.JPG',
+          '2026-11-14T16:20:00-05:00',
+        );
+        final b = picked(
+          scratch.path,
+          'IMG_3020.JPG',
+          '2026-11-14T21:06:00+00:00',
+        );
+        final c = picked(
+          scratch.path,
+          'IMG_3005.JPG',
+          '2026-11-14T16:10:00-05:00',
+        );
+        await pumpPowder(
+          tester,
+          const RustCore(),
+          CollectPhone(
+            scratch.path,
+            const [],
+            library: [
+              PhotoPick(photos: [a, b, c], skipped: const []),
+            ],
+          ),
+        );
+        await openFootPowder(tester);
+        await openCollect(tester);
+        await fromLibrary(tester);
+        await pumpUntil(
+          tester,
+          () => textOf(tester, 'powder-collected') == '3',
+        );
+        expect(find.byKey(const ValueKey('drill-problem')), findsNothing);
+        expect(recordIn(folder), [
+          line('IMG_3020.JPG', b.capturedAt, 'library'),
+          line('IMG_3005.JPG', c.capturedAt, 'library'),
+          line('IMG_3001.JPG', a.capturedAt, 'library'),
+        ]);
       },
     );
   });

@@ -156,12 +156,13 @@ class Photo {
   /// photo. **Never throws**: a photo that cannot be moved is deleted as [discard] deletes it, since the
   /// strike's crop is still its record.
   ///
-  /// Whether the photo is now in [directory]. The drill does not wait to hear, since its crop is the
-  /// record; collect mode does, since the kept photo is all it has to show for the shutter, and it
-  /// counts only what landed. [M44 P15]
-  Future<bool> keep(String directory) async {
+  /// The name the photo is now kept under in [directory], `-2` and all, or `null` if it is not there.
+  /// The drill does not wait to hear, since its crop is the record; collect mode does, since the kept
+  /// photo is all it has to show for the shutter, it counts only what landed [M44 P15], and it writes
+  /// the photo's time beside it under the name it landed as [M44 P15b].
+  Future<String?> keep(String directory) async {
     final file = File(path);
-    var kept = false;
+    String? kept;
     try {
       final into = await Directory(directory).create(recursive: true);
       final name = file.uri.pathSegments.last;
@@ -178,7 +179,7 @@ class Photo {
         // Another volume: a copy, and the delete below.
         await file.copy(target.path);
       }
-      kept = true;
+      kept = target.uri.pathSegments.last;
     } on FileSystemException {
       // Gone, or the directory cannot be made. The crop is the strike's record either way.
     }

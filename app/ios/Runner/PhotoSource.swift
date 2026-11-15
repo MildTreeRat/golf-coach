@@ -113,9 +113,10 @@ enum PhotoSource {
             }
         }
 
-        /// What else the golfer can do without the camera: the library, for a screen photo. Each drill
-        /// takes its photos from the camera alone, since each is read against the one before it, and
-        /// the powder drill's collect mode keeps what the camera took, so has no library either.
+        /// What else the golfer can do without the camera: the library, for a screen photo. A drill's
+        /// sentence names nothing, though the tape's loop (the M47 plan's D3) and the powder drill's
+        /// collect mode (the M44 plan's D17) each hold "From library" beside the shutter, where the
+        /// golfer sees it, and the powder loop gains it at the M44 plan's P25.
         var otherwise: String {
             switch self {
             case .screen: return " Import the photo from the library instead."

@@ -62,7 +62,8 @@ precondition.
 | **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ✅ Done *(2026-11-15)* |
 | **P14** | 🍎 Codegen, and Swift's powder camera overlay | ✅ Done *(2026-11-15)* |
 | **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ✅ Done *(2026-11-15)* |
-| **P16** | 🧍 The early session: a line and 10 to 20 swings in collect mode, exported to the Mac | ⬜ |
+| **P15b** | 🍎 "From library" in collect mode, oldest first by when each photo was taken (D17, D18) | ✅ Done *(2026-11-15)* |
+| **P16** | 🪟 The early photos: the user's 2026-11-14 divots from `~/Desktop/golf/divot/`, on the desk in date order (D19) | ⬜ |
 | **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ⬜ |
 | **P18** | 🪟 `impact::powder`: the line | ⬜ |
 | **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ⬜ |
@@ -229,6 +230,35 @@ after P24 if P24 touches `api/`.
   photos that improve the reader.
 - **D16 — Every photo is kept** (M46 P29's call and the user's theme, *"we can never have too much data"*): each
   powder photo's original is moved into the data root and rides the export.
+
+### The user's redirect (2026-11-15, after P15)
+
+Asked at P16's boundary, the user answered with a folder rather than a range session: *"on the desktop there is
+a folder called golf. it has divot marks. Please add functionality to import divot marks from library as well
+as from the actual camera. Additionally please import those divots and ensure when selected from library they
+are imported based on their date. Then you may go ahead and use those divots and pictures to try and make our
+reader better. Please note that sometimes if it looks like there is not divot change from a picture and the one
+before it, that could be because the user "missed" and didn't even take a divot."*
+
+- **D17 — Powder photos come from the library too, not only the camera.** Collect mode gains "From library"
+  beside its shutter now (P15b), against P14 finding 2's "no library beside it", and the strike loop gains it
+  at P25, as the tape's loop has it (M47 D3, `DrillFlow.importPhotos`).
+- **D18 — A library batch is taken oldest first, by when each photo was taken**, never in the order picked or by
+  file name: `photo_order` (the M47 plan's C7, `crates/app/src/drill.rs`) over each photo's `capturedAt` (C9,
+  `PhotoTime`). A kept collect photo carries its time where the desk can read it back, since a library photo
+  keeps its asset's own name (`IMG_2999`), which is not its time.
+- **D19 — P16's photos are the user's own, from 2026-11-14**, not a session in collect mode: the 12 JPEGs in
+  `~/Desktop/golf/divot/` (`IMG_2999` to `IMG_3023`, 21:06 to 21:31 UTC). They were taken with the iPhone's
+  Camera app before any overlay existed, so framing, zoom and the phone's turn vary from photo to photo: the line
+  runs up the photo in some and across it in others, the golfer's feet are at the top of `IMG_2999` and at the
+  bottom of `IMG_3003`, `IMG_3004` is close enough that little of the line shows, and `IMG_3023` is a fresh patch
+  of grass on a new line. A refusal (`no_line`, `no_scale`, `no_direction`) on a photo that truly lacks the thing
+  is a right answer. The same folder holds the session's STRIKEPRO photos (`pw/`, `6-iron/`, `driver/`), taken
+  between the divots: by time, the divots up to `IMG_3021` follow PW tape photos and `IMG_3023` follows the
+  first 6-iron's, which is each divot's club. The tape photos are not M44's to import.
+- **D20 — No change from the photo before can be a miss**: a swing that took no divot leaves the turf as the
+  previous photo showed it. The reader answers that as no new divot (`no_new_divot`, D13's "No divot"), never by
+  forcing the nearest difference into a divot.
 
 ## Calls this plan makes
 
@@ -575,7 +605,43 @@ overlay, keeps it in `.app/powder_collect/` with its own count on screen, and ne
 drill's tests pass unedited.
 **Verify**: analyze, format, `flutter test`.
 
-### P16 — 🧍 The early session: a line and 10 to 20 swings in collect mode, exported to the Mac
+### P15b — 🍎 "From library" in collect mode, oldest first by when each photo was taken
+
+**Goal**: D17 and D18 in collect mode: a "From library" button beside the shutter that keeps any number of library
+photos in `.app/powder_collect/`, oldest first, each with its time readable on the desk.
+**Read**: D17 and D18, `app/lib/src/state/drill_flow.dart`'s `importPhotos` (the pattern: `pickPhotos`,
+`photoOrder`, the skipped sentences logged), `app/lib/src/phone/phone.dart`'s `Photo.keep` (a camera photo's
+name is its time; a library photo's is its asset's), `app/lib/src/screens/drills_screen.dart`'s `_Shutter` (the
+tape's "From library" beside it), `app/lib/src/state/powder_flow.dart`, `app/lib/src/screens/powder_collect_screen.dart`.
+**Files**: `app/lib/src/state/powder_flow.dart`, `app/lib/src/screens/powder_collect_screen.dart`,
+`app/lib/src/phone/phone.dart` if keeping a photo under its time needs it, `app/test/powder_test.dart`.
+**Done when**: collect mode shows "From library" beside the shutter; a pick of photos in any order is kept oldest
+first through `photoOrder`, each counted in "this visit" and the folder's count; each kept photo's capture time
+can be read back from what is in the folder (by its name or a record beside it: the phase's call, written in its
+findings for P16 and P17) so the desk orders a collect folder by time and not by name; a photo iOS would not hand
+over is a logged sentence, never a silent drop; a cancel is nothing; the camera's path is unchanged; the tape
+drill's tests pass unedited. A test picks photos out of time order through the fakes and finds them kept oldest
+first. The words "No library beside it" in `powder_collect_screen.dart`'s doc are corrected.
+**Verify**: analyze, format, `flutter test`.
+
+### P16 — 🪟 The early photos: the user's 2026-11-14 divots, on the desk in date order (D19)
+
+**Replaced** by the user's redirect (D19): no range session. The photos are the 12 JPEGs in
+`~/Desktop/golf/divot/`.
+**What the session does**: copies each into `data/raw/powder/2026-11-14/` under its own name, unchanged (digest
+before and after equal); orders them by when each was taken (EXIF `DateTimeOriginal` with its offset, as C9 reads
+a time; the file's creation date only where EXIF has none, and said so), never by name; and writes
+`data/raw/powder/2026-11-14/photos.json` with, per photo in that order: name, sha256, captured-at, pixel size,
+and the club by D19's interleave (the nearest earlier tape photo's folder in `~/Desktop/golf/`). Then looks at
+each photo (downscaled) and notes in the findings, as a first guess for P23 to confirm: which photos start a new
+line, which show no change from the one before (D20's misses), and which lack the line or the ball altogether.
+If P15b's findings name a time-carrying name or record for collect photos, the desk folder uses the same, so
+P17 reads one shape.
+**Done when**: the 12 photos are in `data/raw/powder/2026-11-14/` in date order with `photos.json`, and the
+findings hold the count, the digests' file, and the by-eye notes.
+**Verify**: the digests in `photos.json` match `shasum -a 256` of the copies and of the originals.
+
+#### P16 as first planned (superseded by D19, kept for a later session in collect mode)
 
 **Precondition (yours)**: the iPhone at the Mac for a `--release` install (`flutter run --release -d <UDID>
 --no-resident` from `app/`, the M46 plan's P29 findings items 5 and 6, a fresh signing profile if the old one has
@@ -647,6 +713,10 @@ register.
 **Files**: `crates/impact/src/powder/diff.rs` (new), `crates/impact/tests/powder_diff.rs` (new).
 **Done when**: P16's sequence reads each newest divot right by eye, both skipped photos read as two new divots,
 and the second line's first photo reads as a new line; synthetic scenes cover a pick.
+**Since D19 and D20**: P16's photos are the user's 2026-11-14 set, not the run sheet's, so "both skipped photos"
+and "the second line's first" are whichever photos P16's findings name, and a case the set lacks (two new divots,
+say) is held by a synthetic scene instead. A photo with no change from the one before reads as no new divot
+(D20), a miss and not a forced divot, and a synthetic pair holds that too.
 **Verify**: as P18, with `read-powder --sequence`.
 
 ### P22 — 🪟 The reader end to end on P16's photos and synthetic cases, and its gate
@@ -691,6 +761,9 @@ strip as `last/line.rgb`, and a synthetic sequence stores the strikes the scene 
 **Done when**: a club opens its loop; the shutter takes a photo with the powder overlay, decodes it, records it and
 keeps the original in `.app/powder_originals/`; the card shows Rust's lines; a pick takes two taps on the strip;
 "No divot" is offered on `no_new_divot`; tests through fakes and one through real Rust on a synthetic photo.
+Since D17 and D18, "From library" sits beside the loop's shutter as the tape's does (`DrillFlow.importPhotos`):
+any number of photos, read oldest first through `photoOrder`, one at a time, pausing at a pick or a "No divot"
+and going on once it is answered.
 **Verify**: analyze, format, `flutter test`.
 
 ### P26 — 🍎 The baseline's end, the block sheet and the level header
@@ -1698,3 +1771,73 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     240: P14's 234 and this phase's six. The doc-truth test passes (91). No Rust moved: nothing under `crates/`,
     `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy count and `cargo fmt`
     had nothing to hold, and the codegen had nothing to settle.
+
+### P15b (2026-11-15)
+
+1. **The page, as built.** Collect mode's shutter has **From library** beside it (`powder-collect-library`, the
+   tape loop's words and layout, `_Shutter.fromLibrary`), calling `PowderFlow.importPhotos`. A pick is ordered
+   by `photo_order` (M47's C7, `crates/app/src/drill.rs`) over Swift's `capturedAt`, asked once per batch, and
+   each photo is kept in that order, counted in "this visit" as it lands, with the folder counted once at the end.
+   A cancel asks nothing and changes nothing. So collect mode now makes **one Rust call**, `photo_order`, against
+   C15's "no Rust call beyond the export": it reads no photo and stores nothing, and D18 names it.
+2. **The call: a record beside the photos, not a name.** `.app/powder_collect/captured.jsonl`
+   (`powderCollectRecord` in `app/lib/src/state/powder_flow.dart`), one JSON line appended per photo kept, from
+   **either** button: `{"photo":"IMG_2999.HEIC","captured_at":"2026-11-14T16:06:12-05:00","source":"library"}`,
+   the photo's name in the folder (`-2` and all, so `Photo.keep` now answers the name it landed as, `Future<String?>`),
+   Swift's time as it stands (rule 9: Dart writes the text and parses none), and `camera` or `library`. Why a
+   record: a library photo keeps its asset's name, which is not its time, and renaming it would lose the name the
+   golfer knows it by; a camera photo's name (`camera-20261115-092500.jpg`) is a wall clock with no offset; and
+   P16 copies its photos under their own names, which only a record leaves room for. So the camera's photos get a
+   line too, and the folder has one shape. The file is not dotted, so `export.rs`'s `left_behind` lets it ride the
+   zip with the photos, and the lab counts it ignored as it does every `.app/` entry. `held` does not count it.
+   A photo kept before this phase has no line.
+3. **The camera's path** keeps its overlay, folder, names, counts and sentence. It gains its line in the record,
+   and a sentence if that line cannot be written. That sentence names the photo, which is still counted since it
+   is on the phone and in the export. P15's collect test needed one helper change, not an assertion: `namesIn`
+   lists photos and skips the record. It also gained an additive check of the camera photos' three lines.
+   `drills_test.dart` and `phone_test.dart` are unedited and pass.
+4. **Nothing is dropped silently.** Swift's `skipped` sentences are each logged `powder library: …` and shown.
+   A photo that could not be kept is named (`IMG_GONE.JPG could not be kept, …. Import it again.`), logged
+   `powder collect: …`, and the rest of the batch is kept. A `photo_order` refusal keeps none of the batch,
+   discards every copy (the library still holds the originals), and says so with Rust's sentence. Swift's picker
+   refusal (`busy`) is shown and logged. One tap's several sentences show together, one per line, in the one
+   problem box.
+5. **One edit beyond the Files line**: in `app/ios/Runner/PhotoSource.swift`, the comment on `Overlay.otherwise`
+   said collect mode has no library. Only the comment changed. The powder camera's `no_camera` and `camera_denied`
+   sentences still name no library.
+6. **For P16**: write `data/raw/powder/2026-11-14/captured.jsonl` beside the copies, in the same shape, one line per
+   photo in date order, with `"source": "library"`. They are the Camera app's photos, framed with no overlay, as a
+   library pick's are. `captured_at` should be what Swift's `PhotoTime.capturedAt` would answer: EXIF
+   `DateTimeOriginal` with `OffsetTimeOriginal`, in whole seconds, as RFC 3339 with the offset (`+00:00`, never
+   `Z`). `photos.json` stays P16's, with the digests, sizes and clubs. Then P17 reads one shape from a collect
+   folder and from the desk's.
+7. **For P17**: order a folder by `captured.jsonl`'s `captured_at`, never by name or by line order, parsed by
+   `contracts::time::Timestamp::parse` (what `photo_order` uses), in a stable sort so that ties keep line order.
+   A line that does not parse (a crash cuts at most the last line) is skipped and counted. A photo with no line,
+   kept before P15b, has its time named as a fallback: a `camera-YYYYMMDD-HHMMSS` name is its wall clock with no
+   offset, else EXIF. A line naming a photo that is not there is named too. An unzipped export's
+   `.app/powder_collect/` holds the photos and the record together.
+8. **For P25**: the loop's From library is the tape's `DrillFlow.importPhotos` pattern, each photo read in
+   `photo_order`'s order. A strike stores its own `captured_at`, so the loop needs no record, and its photos keep
+   to `powderOriginalsPath` with none. Collect mode's `_Shutter` is the layout to copy. Also decide whether the
+   powder camera's `no_camera` and `camera_denied` sentences (`PhotoSource.Overlay.otherwise`, `cameraDenied`)
+   should name the library, now that both powder steps have one.
+9. **For P29**: no test can drive the native picker (M38 C22), so From library in collect mode is unproven on a
+   device until it is used there. The picker, its copies and their times are what Record and the tape loop
+   already use.
+10. **Tests**: `app/test/powder_test.dart` gained three:
+    - Through the fakes, a pick out of time order is kept in the order `photo_order` answers, not in pick order or
+      name order. It checks the times Rust was given (pick order), the record's lines, the counts, the copies
+      gone from `tmp/`, a skipped photo shown and logged, a cancel that does nothing, and the camera's photo after
+      it.
+    - Swift's refusal; a batch whose order Rust refuses, with none kept; and a photo gone before its move, named
+      while the rest are kept.
+    - Through real Rust, three photos across two offsets, kept by instant. The pick order, the name order and the
+      text order are each different from the instant order.
+
+    Two deliberate breaks were each caught, then reverted. Keeping in pick order failed both ordering tests.
+    Counting the record as a photo failed three tests.
+11. **Verify**: `flutter analyze` is clean, and `dart format` changes nothing over 76 files. `flutter test` passes
+    243, P15's 240 and this phase's three. The doc-truth test passes (91). No Rust moved: nothing under `crates/`,
+    `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy count, `cargo fmt` and
+    the codegen had nothing to hold.
