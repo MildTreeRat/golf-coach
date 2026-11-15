@@ -35,7 +35,7 @@ abstract class Phone {
 
   /// The camera behind C10's overlay: one tap of its shutter is the photo, with no "Use Photo" step.
   /// `null` if the golfer cancelled. [overlay] says what it is pointed at, which decides the
-  /// overlay's words, and is the screen's unless the drill asks for the tape's.
+  /// overlay's words, and is the screen's unless a drill asks for its own.
   ///
   /// Throws a [PlatformException] with Swift's sentence as its message: `no_camera`, `camera_denied`
   /// (the golfer said no to the camera, and Settings is where that changes), `busy` (the camera, the
@@ -70,7 +70,8 @@ abstract class Phone {
 }
 
 /// What the camera is pointed at, as the channel names it, which decides the words over the
-/// preview. [M46 P22]
+/// preview. The words are Swift's, and each name is Swift's `PhotoSource.Overlay` raw value.
+/// [M46 P22] The powder line's [M44 P14].
 enum CameraOverlay {
   /// The launch monitor's screen, Record's: "Fill the frame with the tiles".
   screen,
@@ -78,6 +79,11 @@ enum CameraOverlay {
   /// The impact label on the club, the drill's: the club head with its hosel and shaft in view,
   /// since the reader tells heel from toe by them.
   tape,
+
+  /// The foot-powder line on the grass, the low-point drill's and its collect mode's: taken from
+  /// address with the phone's top away from the golfer, so the line runs up the photo and the
+  /// target's side follows from the hand, with the new divot and the next ball, the scale, in frame.
+  powder,
 }
 
 /// A photo's pixels as Swift wrote them for Rust: [width] × [height] pixels, 4 bytes each, in the

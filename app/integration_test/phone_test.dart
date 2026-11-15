@@ -27,6 +27,8 @@ import 'test_host.dart' show repo;
 // answered from outside: a `simctl privacy grant` before the run did not survive the test's install. So
 // `no_camera`, the one refusal `takePhoto` gives before asking, is reached by no host here. Its
 // `overlay` is reached as far as its refusal, which comes before the camera is asked for. [M46 P22]
+// That refusal lists Swift's overlays, so it is what holds Swift's names to Dart's `CameraOverlay`,
+// the powder line's among them. [M44 P14]
 //
 // **`decodePhoto` runs whole** [M46 P22]: a photo through `ScreenReader.decode` to raw RGBA under a
 // scratch root's `.app/tmp/`, and that file through real Rust's `record_tape_photo`. The photo is
@@ -110,6 +112,31 @@ void main() {
           ),
         ),
       );
+    },
+  );
+
+  testWidgets(
+    'the refusal lists Swift\'s overlays, and they are Dart\'s CameraOverlay names in order',
+    (tester) async {
+      // The one place Swift's `PhotoSource.Overlay` can be read without the camera's prompt: a
+      // name Dart has and Swift lacks would be refused at the shutter, and one Swift has and Dart
+      // lacks could never be asked for.
+      final names = [
+        for (final overlay in CameraOverlay.values) '"${overlay.name}"',
+      ].join(', ');
+      await expectLater(
+        ChannelPhone.channel.invokeMethod<Object?>('takePhoto', {
+          'overlay': 'driving_range',
+        }),
+        throwsA(
+          isA<PlatformException>().having(
+            (error) => error.message,
+            'message',
+            'takePhoto takes {overlay: one of $names}, or nothing',
+          ),
+        ),
+      );
+      expect(names, contains('"powder"'));
     },
   );
 

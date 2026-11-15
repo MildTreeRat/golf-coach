@@ -5,7 +5,8 @@
 // runtime dependencies are the Flutter SDK and the bridge, and every native thing it does is here, in
 // a file a person can read whole. P18 landed `documentsDir` and `readScreen`, and P20 the four that
 // `PhotoSource` answers: `cameraAvailable`, `takePhoto`, `pickPhotos` and `share`. M46 P22 landed
-// `decodePhoto`, which `PhotoDecode` answers, and `takePhoto`'s `overlay`.
+// `decodePhoto`, which `PhotoDecode` answers, and `takePhoto`'s `overlay`, which M44 P14 gave the
+// powder line's words.
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
 // Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
@@ -40,7 +41,10 @@ enum PhoneChannel {
                     result(
                         FlutterError(
                             code: "bad_arguments",
-                            message: "takePhoto takes {overlay: \"screen\" or \"tape\"}, or nothing",
+                            message: "takePhoto takes {overlay: one of "
+                                + PhotoSource.Overlay.allCases.map { "\"\($0.rawValue)\"" }
+                                    .joined(separator: ", ")
+                                + "}, or nothing",
                             details: nil))
                     return
                 }

@@ -60,7 +60,7 @@ precondition.
 | **P11** | 🪟 Facade: the two-tap pick and "No divot" | ✅ Done *(2026-11-14)* |
 | **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ✅ Done *(2026-11-14)* |
 | **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ✅ Done *(2026-11-15)* |
-| **P14** | 🍎 Codegen, and Swift's powder camera overlay | ⬜ |
+| **P14** | 🍎 Codegen, and Swift's powder camera overlay | ✅ Done *(2026-11-15)* |
 | **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ⬜ |
 | **P16** | 🧍 The early session: a line and 10 to 20 swings in collect mode, exported to the Mac | ⬜ |
 | **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ⬜ |
@@ -1563,3 +1563,61 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    one above P12's 18 is `crates/app/src/drill.rs:1773`, a `sort_by` M47 P6 wrote (`99e9817`). The "before" is
    P12's figure, since the resumed tree already held this phase's change. `cargo doc -p golf-lab -p app --no-deps`
    shows no warning in a file this phase touched. The doc-truth test passes (91).
+
+### P14 (2026-11-15)
+
+1. **The codegen changed nothing**, as M47 P7's note said it would. `app/tool/codegen_check.sh`, run before any
+   other work, settled at **43 functions bound**, and no file under `app/lib/src/rust/` or `app/rust/src/` moved.
+   `api::powder`'s Dart is `app/lib/src/rust/third_party/app/api/powder.dart`, from M47 P7's commit.
+2. **The overlay is `PhotoSource.Overlay.powder`, and Dart's `CameraOverlay.powder`.** Its words: *"Stand where you
+   address the ball, phone top away from you. Keep the line, the new divot and your next ball in frame."* That is
+   C17's draft with "Keep" added, since the draft's second sentence had no verb, as the tape's second sentence
+   has "Keep". The case's doc ties each clause to the refusal it heads off (`no_direction`, `no_scale`,
+   `divot_clipped`). Its `subject` is "the powder line" (`no_camera`'s sentence), and its `otherwise` is empty, as
+   the tape's is: no library, for the drill or for collect mode. The flash stays off. The screen's and the tape's
+   words, subjects and refusals did not change.
+3. **Edits beyond the Files line**, each small:
+   - **`app/ios/Runner/PhoneChannel.swift`**: `takePhoto`'s `bad_arguments` sentence named `"screen" or "tape"` by
+     hand. It now lists `Overlay.allCases` (the enum is `CaseIterable`), so a fourth overlay needs no edit there,
+     and the Simulator's test reads Swift's names from it (item 5).
+   - **`app/ios/Runner/Info.plist`'s `NSCameraUsageDescription`** names the foot-powder line too, by M46 P22's
+     reasoning: the prompt is the one place iOS says what the camera is for. `plutil -lint` passes.
+     `project.pbxproj` did not change, so its digest stays.
+4. **The powder overlay was shown on the Simulator**, which M38 P20 and M46 P22 found no way to do. The recipe,
+   run once and not committed: a one-off entry point under the git-ignored `app/build/` that calls
+   `takePhoto(overlay:)` two seconds after its first frame, installed by `flutter run --no-resident -d <udid> -t
+   <entry> --dart-define=OVERLAY=<name>`; then `xcrun simctl privacy <udid> grant camera dev.golfcoach.lab`
+   **after** the install (a grant before it does not survive, as M38 found, and the grant ends the running app);
+   then `simctl launch`, seven seconds, and `simctl io screenshot`.
+   - `flutter build ios --simulator` cannot do it: it builds `x86_64` too, which `rust-toolchain.toml` does not
+     list. `flutter run` builds the one architecture.
+   - With the grant, the picker presents, overlay and all, and the Simulator still raises a camera prompt over
+     the middle of the preview. The words, the shutter and Cancel show around it. A screenshot taken straight
+     after the launch caught the picker mid-slide.
+   - **The powder words wrap to three lines** inside the safe area on the iPhone 17, with the shutter and Cancel
+     at the foot as before. The tape's are two lines and the screen's one, as before. The screenshots are
+     `target/m44/p14-powder-overlay.png`, `p14-tape-overlay.png` and `p14-screen-overlay.png`, git-ignored by
+     `target/`.
+   - Afterwards the grant was reset, the Simulator shut down, and the entry point deleted. The run had pointed
+     the git-ignored `ios/Flutter/Generated.xcconfig` at the entry (`FLUTTER_TARGET`, `DART_DEFINES`), so
+     `flutter build ios --config-only --simulator` set it back to `lib/main.dart`, and `sim_test.sh` ran again
+     after it.
+5. **Tests**, both additive:
+   - `app/test/phone_test.dart`: the powder camera is asked for as `{overlay: powder}`, and `CameraOverlay`'s
+     names are `screen`, `tape`, `powder`, in Swift's order.
+   - `app/integration_test/phone_test.dart`: on the Simulator, a name that is not an overlay is refused with a
+     sentence listing Swift's overlays, which must equal Dart's `CameraOverlay` names in order. It is the one hold
+     on Swift's names a test can reach without the camera's prompt, so a name added on one side alone fails it.
+6. **For P15**: the collect camera is `takePhoto(overlay: CameraOverlay.powder)`, and `FakePhone` (and the
+   drills tests' own phones) already log `takePhoto powder` with no change. P13 finding 5 holds for the two
+   folders' Dart spelling.
+7. **For P29**: unproven until a camera at the range: whether the words get the line running up the photo, and
+   whether three lines of hint, a translucent black box over the top of the preview, hide the line's far end.
+   The new `NSCameraUsageDescription` shows only on a fresh install, and the iPhone has already granted the
+   camera, so P29 will not see it.
+8. **Verify**: `codegen_check.sh` settles (43 bound). `flutter analyze` is clean and `dart format` changes nothing
+   over 72 files. `flutter test` passes 234, one of them new. `app/tool/sim_test.sh
+   integration_test/phone_test.dart` passes 10, one of them new, before and after the overlay's screenshots.
+   `cargo build -p app --target aarch64-apple-ios` builds. The doc-truth test passes (91). No Rust moved: nothing
+   under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy count
+   and `cargo fmt` had nothing to hold.

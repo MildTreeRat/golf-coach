@@ -5,7 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/phone/phone.dart';
 
 // `ChannelPhone` against a mocked `golf/phone`, with no Swift: what each answer Swift writes becomes in
-// Dart, and `Photo.discard`. [M38 P20] The tape camera's overlay and `decodePhoto` [M46 P22].
+// Dart, and `Photo.discard`. [M38 P20] The tape camera's overlay and `decodePhoto` [M46 P22], and the
+// powder line's overlay [M44 P14].
 //
 // The other half, that Swift writes those answers, is `integration_test/phone_test.dart` as far as a
 // Simulator reaches, and P30 on the iPhone for what a finger has to drive.
@@ -89,6 +90,20 @@ void main() {
       ]);
     },
   );
+
+  test('the powder line\'s camera is asked for by the name Swift\'s overlay takes, beside the other two', () async {
+    final calls = mock({'takePhoto': (_) => null});
+
+    await phone.takePhoto(overlay: CameraOverlay.powder);
+
+    expect(calls.single.arguments, {'overlay': 'powder'});
+    // Swift's `PhotoSource.Overlay` raw values, in its order: a name added on one side alone is
+    // refused by the other as `bad_arguments`, which the Simulator's test reaches.
+    expect(
+      [for (final overlay in CameraOverlay.values) overlay.name],
+      ['screen', 'tape', 'powder'],
+    );
+  });
 
   test('a decode sends the photo and the data root, and answers Swift\'s path and size as they stand', () async {
     final calls = mock({

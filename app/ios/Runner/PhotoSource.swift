@@ -1,5 +1,6 @@
 // PhotoSource.swift: where a photo comes from, the camera or the library, and the share sheet an
-// export leaves by. [M38 P20] The tape camera's words beside the screen's [M46 P22].
+// export leaves by. [M38 P20] The tape camera's words beside the screen's [M46 P22], and the
+// powder line's [M44 P14].
 //
 // The plan's D5, C9 and C10. Each answer is a file under the app's `tmp/` and the time it was taken,
 // and `PhoneChannel` carries both to Dart, which hands them to `record_photo` as they stand.
@@ -7,8 +8,9 @@
 // **The camera is `UIImagePickerController` with its own controls hidden** (C10): an overlay holds a
 // shutter, a cancel and the words "Fill the frame with the tiles", and the shutter calls
 // `takePicture()`, so one tap goes straight to a read with no "Use Photo" step between swings. The
-// impact drill's camera is the same camera with other words (`Overlay.tape`, the M46 plan's P22), so
-// its photo is stored and timed exactly as the screen's is, and `PhotoDecode` takes it from there. The
+// impact drill's camera is the same camera with other words (`Overlay.tape`, the M46 plan's P22), and
+// so is the low-point drill's (`Overlay.powder`, the M44 plan's C17), so each drill's photo is stored
+// and timed exactly as the screen's is, and `PhotoDecode` takes it from there. The
 // image is stored as a JPEG at quality 0.95 with its Orientation tag kept, and not turned, so that the
 // reader turns it once as it turns every photo (`ScreenReader.decode`), and a landscape photo of a wide
 // monitor reads upright with the app's UI held portrait.
@@ -74,7 +76,8 @@ enum PhotoSource {
 
     /// What the camera is pointed at, which decides the overlay's words and the refusals' sentences.
     /// The raw values are the channel's (`takePhoto`'s `overlay`), as Dart's `CameraOverlay` names them.
-    enum Overlay: String {
+    /// `CaseIterable` so that the channel's refusal of a name that is not one lists them all.
+    enum Overlay: String, CaseIterable {
         /// The launch monitor's screen, the Record tab's (the M38 plan's C10).
         case screen
         /// The impact label on the club, the drill's. The reader orients the label by the hosel and
@@ -82,11 +85,22 @@ enum PhotoSource {
         /// both. Framed on the label alone, a photo shows too little shaft to be read (the M46 plan's
         /// P10 finding 11: at least 25 mm of it beyond the hosel).
         case tape
+        /// The foot-powder line on the grass, the low-point drill's (the M44 plan's C17). Each clause
+        /// of its words heads off one of the reader's refusals (C8). Taken from address with the
+        /// phone's top away from the golfer, the line runs up the photo and the target is on the
+        /// side the golfer's hand says (D5), where a line far from the photo's vertical is
+        /// `no_direction`. The next ball is the scale (D4), and a photo without it is `no_scale`. A
+        /// divot that runs out of frame is `divot_clipped`. Unproven on a camera until the M44
+        /// plan's P29, which judges them.
+        case powder
 
         var hint: String {
             switch self {
             case .screen: return "Fill the frame with the tiles"
             case .tape: return "Fill the frame with the club head. Keep the hosel in view, shaft up."
+            case .powder:
+                return "Stand where you address the ball, phone top away from you. "
+                    + "Keep the line, the new divot and your next ball in frame."
             }
         }
 
@@ -95,15 +109,17 @@ enum PhotoSource {
             switch self {
             case .screen: return "the screen"
             case .tape: return "the label on the club"
+            case .powder: return "the powder line"
             }
         }
 
-        /// What else the golfer can do without the camera: the library, for a screen photo. The drill
-        /// takes its photos from the camera alone, since each is read against the one before it.
+        /// What else the golfer can do without the camera: the library, for a screen photo. Each drill
+        /// takes its photos from the camera alone, since each is read against the one before it, and
+        /// the powder drill's collect mode keeps what the camera took, so has no library either.
         var otherwise: String {
             switch self {
             case .screen: return " Import the photo from the library instead."
-            case .tape: return ""
+            case .tape, .powder: return ""
             }
         }
     }
