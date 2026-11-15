@@ -154,6 +154,11 @@ class FakeCore implements GolfCore {
   /// spelling: a [ProgressView], or a `String` it refuses with. [M46 P25]
   final Map<String, Object> categoryProgresses = {};
 
+  /// Each golfer's powder drill clubs by player id: a list of [PowderClubView], or a `String` it
+  /// refuses with. A golfer with nothing here fails the test, since even an empty list is Rust's to
+  /// say. [M44 P15]
+  final Map<String, Object> powderClubLists = {};
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -683,6 +688,22 @@ class FakeCore implements GolfCore {
       throw Refusal(answer);
     }
     return answer as ProgressView;
+  }
+
+  @override
+  Future<List<PowderClubView>> powderClubs({
+    required String root,
+    required String playerId,
+  }) async {
+    calls.add('powderClubs $playerId');
+    final answer = powderClubLists[playerId];
+    if (answer == null) {
+      throw StateError('no powder clubs for $playerId');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return List.of(answer as List<PowderClubView>);
   }
 
   DrillView _drillAction(String call, String club) {

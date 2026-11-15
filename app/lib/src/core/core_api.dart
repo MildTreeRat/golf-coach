@@ -17,6 +17,8 @@ import '../rust/third_party/app/api/export.dart' as rust_export;
 import '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
 import '../rust/third_party/app/api/history.dart' as rust_history;
+import '../rust/third_party/app/api/powder.dart' as rust_powder;
+import '../rust/third_party/app/api/powder.dart' show PowderClubView;
 import '../rust/third_party/app/api/profile.dart' as rust_profile;
 import '../rust/third_party/app/api/profile.dart' show ProfileView;
 import '../rust/third_party/app/api/history.dart'
@@ -92,6 +94,10 @@ export '../rust/third_party/app/api/drill.dart'
         TapeStrikeCard;
 export '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
+// The powder drill's, as its screens need them: the club picker's at M44 P15, and the rest with the
+// strike loop (P25) and the progress view (P27).
+export '../rust/third_party/app/api/powder.dart'
+    show PowderClubView, PowderStage;
 export '../rust/third_party/app/api/profile.dart'
     show
         BlendView,
@@ -112,7 +118,8 @@ export '../rust/third_party/app/api/profile.dart'
 /// what the facade documents is a fair stand-in. Later phases add the rest of C2's rows here as their
 /// screens need them: P21 the two a read needs, P25 the last two of a shot's actions, P26 the graded
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
-/// loop needs, P24 the drill's two actions, and P25 adds the progress views.
+/// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
+/// drill's club picker, and its P25 and P27 add the rest of `api::powder` as its screens do.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -347,6 +354,15 @@ abstract class GolfCore {
     required String root,
     required String playerId,
     required String category,
+  });
+
+  /// Every club in the golfer's bag, in bag order, with where each stands in the low-point drill. The
+  /// driver and the putter are listed with `can_start` false and a line saying why (the M44 plan's
+  /// D9). A [Refusal] is only a drill record that cannot be read, which is never shown as no drill.
+  /// [M44 P15]
+  Future<List<PowderClubView>> powderClubs({
+    required String root,
+    required String playerId,
   });
 }
 
@@ -696,6 +712,13 @@ class RustCore implements GolfCore {
       category: category,
     ),
   );
+
+  @override
+  Future<List<PowderClubView>> powderClubs({
+    required String root,
+    required String playerId,
+  }) =>
+      _refusing(() => rust_powder.powderClubs(root: root, playerId: playerId));
 }
 
 Future<T> _refusing<T>(Future<T> Function() call) async {

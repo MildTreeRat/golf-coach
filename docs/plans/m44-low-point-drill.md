@@ -61,7 +61,7 @@ precondition.
 | **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ✅ Done *(2026-11-14)* |
 | **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ✅ Done *(2026-11-15)* |
 | **P14** | 🍎 Codegen, and Swift's powder camera overlay | ✅ Done *(2026-11-15)* |
-| **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ⬜ |
+| **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ✅ Done *(2026-11-15)* |
 | **P16** | 🧍 The early session: a line and 10 to 20 swings in collect mode, exported to the Mac | ⬜ |
 | **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ⬜ |
 | **P18** | 🪟 `impact::powder`: the line | ⬜ |
@@ -1621,3 +1621,80 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    `cargo build -p app --target aarch64-apple-ios` builds. The doc-truth test passes (91). No Rust moved: nothing
    under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy count
    and `cargo fmt` had nothing to hold.
+
+### P15 (2026-11-15)
+
+1. **The page, as built.** Drills lists **Impact** and **Low point** (`drill-topic-impact`, `drill-topic-low-point`).
+   Low point lists **Foot powder** alone (`drill-method-powder`) under the header "Low point". Foot powder's page
+   holds **Collect photos** (`powder-collect`) first, then a line saying a club opens once the divot reader is
+   built (`DrillsScreen.clubsLater`), then the bag from `powder_clubs`. Each club shows Rust's line and is greyed
+   (`powder-club-<club>`, `enabled: false`), the 7i that can start as well as the putter Rust calls not offered.
+   Collect mode is its own step, `PowderCollectView` in `app/lib/src/screens/powder_collect_screen.dart`. Every
+   step stays inside the tab under the one header and back arrow, as the tape's steps do.
+2. **The structure: `PowderFlow`** (`app/lib/src/state/powder_flow.dart`), owned by `DrillFlow` as
+   `DrillFlow.powder`. `DrillFlow` holds the picker above it: the topic, a Dart `DrillTopic { impact, lowPoint }`
+   (Rust's `contracts::drill::DrillTopic` is not bridged, so the names do not clash), and the method. On the new
+   `DrillStep.powder` it hands the page to `PowderFlow`, whose `PowderStep { clubs, collect }` says which step
+   shows. `DrillFlow.enter()` and `back()` pass to `powder.enter()` and `powder.back()` there, and `back()` returns
+   `false` at the powder flow's top step, which takes the page up to Low point's methods. `DrillFlow.busy` counts
+   `powder.busy`, and `DrillFlow` passes on every `PowderFlow` change, so the page still listens to one flow.
+   `chooseMethod()` is now `chooseTape()`, and `chooseTopic` takes the topic. Only the screen called either.
+3. **Edits beyond the Files line**, each small:
+   - **`app/lib/src/core/core_api.dart`**: `GolfCore.powderClubs` and `RustCore`'s one line for it. The file also
+     exports `PowderClubView` and `PowderStage` now. The rest of `api::powder` is left for the phases whose
+     screens call it.
+   - **`app/test/fakes.dart`**, additive only: `FakeCore.powderClubLists` and `powderClubs`, logged as
+     `powderClubs <player>`.
+   - **`app/lib/src/phone/phone.dart`**: `Photo.keep` returns `Future<bool>`, true when the photo landed in the
+     folder. The tape's one caller still does not await it, so nothing it does changed.
+   - **`app/lib/src/widgets/drill_problem.dart`** (new): `drills_screen.dart`'s private `_Problem`, moved out as
+     `DrillProblem` with the same key (`drill-problem`) and look. The tape's steps, Foot powder's page and collect
+     mode share it, and so can P25's card.
+4. **Collect mode** (D15) takes photos from the camera alone, with no library button (P14 finding 2). It calls
+   `takePhoto(overlay: CameraOverlay.powder)`, then **awaits** `photo.keep('<root>/.app/powder_collect')`, since the
+   kept photo is the only thing it can show for the shutter. It makes **no Rust call** (C15): no decode, no reader,
+   no strike. It shows two counts: `collected`, the photos kept this visit, which starts at 0 each time the mode
+   opens, and `held`, the folder's files as Dart lists them after each photo, so photos from an earlier visit still
+   show. A folder never made holds 0, and a folder that cannot be listed shows a sentence, never 0. Every word on
+   the page is Dart's (`PowderCollectView.howTo` and `.kept`, `DrillsScreen.collectLine`). Only problems are
+   logged, as on the tape's drill: `powder camera: <Swift's sentence>`, `powder collect: The photo could not be
+   kept…` (which is then not counted), and `powder drill: <Rust's refusal>` for `powder_clubs`.
+5. **The two folders' Dart spellings**, `powderOriginalsPath` (`.app/powder_originals`) and `powderCollectPath`
+   (`.app/powder_collect`), are constants in `powder_flow.dart`, and `powder_test.dart`'s first test pins both
+   against `export_roundtrip.rs`'s Rust names (P13 finding 5).
+6. **For P25**:
+   - The loop is a third `PowderStep`, handled in `PowderFlow.enter()` and `back()`. `back()` returns `true` for
+     any step below `clubs`. `drill_flow.dart` need not change.
+   - The club tiles become `enabled: club.canStart` with an `onTap`, and `DrillsScreen.clubsLater` and its line go.
+   - `powder_test.dart`'s first test asserts that every club is greyed and that a tap calls nothing. That is this
+     phase's own test, written for the state before P25, so P25 changes it.
+   - Keep each drill photo at `powderOriginalsPath`.
+   - `GolfCore` needs the rest of `api::powder` (`startPowder`, `recordPowderPhoto`, `pickDivot`,
+     `declareNoDivot`, `freshPowderBaseline`), each added to `RustCore` and `FakeCore` as `powderClubs` was.
+7. **For P16**: the path is Drills → Low point → Foot powder → Collect photos → the shutter. The page shows "N
+   photos this visit" and "M kept on this phone for the next export". Swift names each photo for the second it was
+   taken, and a second photo in the same second is kept as `-2`. Collect mode uses the powder overlay, so P14
+   finding 7's questions are first answered at P16, before P29: does the hint get the line running up the photo,
+   and do its three lines hide the line's far end?
+8. **For P28**: neither `app/tool/drill_flow.sh` nor the Simulator ran here, since P15 names neither. The tape's
+   keys did not change (`drill-topic-impact`, `drill-method-tape`), so the tape's Simulator check should hold.
+   P28 runs it.
+9. **Tests**: `app/test/powder_test.dart` (new), six tests.
+   - The two folders' names.
+   - The picker: Impact and Low point; Low point's one method; nothing asked of Rust before Foot powder; the clubs
+     with the fake's lines, all greyed; a club tap calling nothing; back to the topics; the clubs read again on
+     return; and Impact still reaching the tape.
+   - A `powder_clubs` refusal shown and logged, with Collect photos still offered, and an empty bag's sentence.
+   - Collect mode over a scratch directory: four camera answers (two photos, a cancel and a same-second
+     duplicate), each kept and counted, a photo from an earlier visit in the folder's count, no decode, no facade
+     call and no error, and reopening counting this visit from 0.
+   - Swift's camera refusal, and a photo gone before it could be kept, each shown, logged and not counted.
+   - One test through real Rust: `powder_clubs`' own lines for a 7i and a driver (`NOT_OFFERED`).
+
+   Two deliberate breaks were each caught, then reverted: collect mode keeping into `powderOriginalsPath` failed
+   the collect test, and club tiles enabled by `canStart` failed the picker test. `drills_test.dart` is unedited
+   and passes.
+10. **Verify**: `flutter analyze` is clean, and `dart format` changes nothing over 76 files. `flutter test` passes
+    240: P14's 234 and this phase's six. The doc-truth test passes (91). No Rust moved: nothing under `crates/`,
+    `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy count and `cargo fmt`
+    had nothing to hold, and the codegen had nothing to settle.

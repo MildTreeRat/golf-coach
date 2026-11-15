@@ -6,25 +6,41 @@ import 'package:flutter/services.dart';
 import '../core/core_api.dart';
 import '../phone/phone.dart';
 import 'app_model.dart';
+import 'powder_flow.dart';
 
 /// Where every drill photo is kept, below the data root, once Rust has answered: the user's call at
 /// P29, against the plan's C16, so the desk can re-read a session. The export walks it by the name
 /// `crates/app/src/drill.rs`'s `TAPE_ORIGINALS_DIR` spells, and the lab copies it nowhere. [M46 P29]
 const tapeOriginalsPath = '.app/tape_originals';
 
+/// What the golfer drills: the Drills page's first choice, a label of the picker and nothing Rust works
+/// out. Each is ADR-037's one question with its methods behind it. [M44 P15]
+enum DrillTopic {
+  /// Where on the face the ball was struck: M46's drill, by STRIKEPRO tape.
+  impact,
+
+  /// Where the club met the ground: M44's drill, by a foot-powder line.
+  lowPoint,
+}
+
 /// Where the Drills page is: choosing what to practise, or inside one club's drill. [M46 P23]
 enum DrillStep {
-  /// What to drill. Impact alone for now, and M44's low point joins it later (D14).
+  /// What to drill: Impact, and Low point since M44 P15.
   topics,
 
-  /// How impact is measured. STRIKEPRO tape alone, the one method M46 builds (D1).
+  /// How the chosen topic is measured: STRIKEPRO tape for impact, the one method M46 builds (D1), and
+  /// foot powder for low point, M44's.
   methods,
 
-  /// Which club, as `drill_clubs` lists the bag.
+  /// Which club for the tape, as `drill_clubs` lists the bag.
   clubs,
 
-  /// One club's drill, between photos.
+  /// One club's tape drill, between photos.
   drill,
+
+  /// Foot powder, from its clubs to collect mode: [DrillFlow.powder]'s page, which says which step it
+  /// is on. [M44 P15]
+  powder,
 }
 
 /// The Drills page's work: the picker, then one club's strike loop. A photo of the label goes in,
@@ -68,12 +84,23 @@ enum DrillStep {
 /// resolved later is counted under the call its photo was taken at, which Rust holds. Leaving the
 /// differential stage drops the call, and leaving the club does too, so a club opened again draws a
 /// fresh one rather than show a stale one, as a relaunch under a challenge does.
+///
+/// **The powder drill is a flow of its own** [M44 P15], [powder], since its record, its reader and its
+/// views are its own (the M44 plan's C2: two drills share layout in Dart and not shapes). This flow
+/// holds the picker above it, the topic and the method, and on [DrillStep.powder] hands [enter] and
+/// [back] to it, and passes its every change on, so the page listens to one flow.
 class DrillFlow extends ChangeNotifier {
-  DrillFlow({required this.model});
+  DrillFlow({required this.model}) : powder = PowderFlow(model: model) {
+    powder.addListener(notifyListeners);
+  }
 
   final AppModel model;
 
+  /// The foot-powder method's flow, which owns the page on [DrillStep.powder]. [M44 P15]
+  final PowderFlow powder;
+
   DrillStep _step = DrillStep.topics;
+  DrillTopic _topic = DrillTopic.impact;
   bool _busy = false;
   bool _disposed = false;
   String? _playerId;
@@ -89,12 +116,15 @@ class DrillFlow extends ChangeNotifier {
 
   DrillStep get step => _step;
 
+  /// The topic chosen, whose methods [DrillStep.methods] lists. Impact until another is chosen.
+  DrillTopic get topic => _topic;
+
   /// Where a library batch has got to while it runs or waits for an answer: photo [index] of [total],
   /// counted from 1, oldest first. `null` outside a batch. [M47 P7]
   ({int index, int total})? get batch => _batch;
 
-  /// A facade call or the camera is running.
-  bool get busy => _busy;
+  /// A facade call or the camera is running, here or in [powder].
+  bool get busy => _busy || powder.busy;
 
   /// The bag's clubs as `drill_clubs` listed them, or none until it has answered.
   List<DrillClubView>? get clubs => _clubs;
@@ -137,6 +167,8 @@ class DrillFlow extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
+    powder.removeListener(notifyListeners);
+    powder.dispose();
     super.dispose();
   }
 
@@ -151,8 +183,12 @@ class DrillFlow extends ChangeNotifier {
   /// The tab was entered. Another golfer chosen since the page was last shown closes the club, whose
   /// drill was the last golfer's. Otherwise the clubs are read again, or the open club's drill, since
   /// the bag can change in Settings and nothing tells this page. On the topics or the method there is
-  /// nothing to read, and [busy] is left alone, so the first tap is not lost to a read of nothing.
+  /// nothing to read, and [busy] is left alone, so the first tap is not lost to a read of nothing. On
+  /// foot powder the entry is [powder]'s, since no tape club is open there.
   Future<void> enter() async {
+    if (_step == DrillStep.powder) {
+      return powder.enter();
+    }
     final golferChanged =
         _playerId != null && _playerId != model.state.playerId;
     if (!golferChanged &&
@@ -168,43 +204,67 @@ class DrillFlow extends ChangeNotifier {
           await _readClubs();
         case DrillStep.drill:
           await _refresh();
-        case DrillStep.topics || DrillStep.methods:
+        case DrillStep.topics || DrillStep.methods || DrillStep.powder:
           break;
       }
     });
   }
 
-  /// Impact, the one topic.
-  void chooseTopic() {
-    if (_busy) {
+  /// [topic], whose methods are listed next.
+  void chooseTopic(DrillTopic topic) {
+    if (busy) {
       return;
     }
+    _topic = topic;
     _step = DrillStep.methods;
     _problem = null;
     notifyListeners();
   }
 
-  /// STRIKEPRO tape, the one method, and the clubs read for it.
-  Future<void> chooseMethod() => _run(() async {
+  /// STRIKEPRO tape, impact's one method, and the clubs read for it.
+  Future<void> chooseTape() => _run(() async {
     _step = DrillStep.clubs;
     await _readClubs();
   });
 
-  /// One step up: out of a club to the clubs, read again since its level may have moved, and from there
-  /// back through the method to the topics.
-  Future<void> back() => _run(() async {
-    switch (_step) {
-      case DrillStep.drill:
-        _close();
-        await _readClubs();
-      case DrillStep.clubs:
-        _step = DrillStep.methods;
-      case DrillStep.methods:
-        _step = DrillStep.topics;
-      case DrillStep.topics:
-        break;
+  /// Foot powder, low point's one method: its page is [powder]'s from here, its clubs read for it.
+  /// [M44 P15]
+  Future<void> choosePowder() async {
+    if (busy) {
+      return;
     }
-  });
+    _step = DrillStep.powder;
+    _problem = null;
+    notifyListeners();
+    await powder.enter();
+  }
+
+  /// One step up: out of a club to the clubs, read again since its level may have moved, and from there
+  /// back through the method to the topics. On foot powder, [powder]'s own steps come first, and its
+  /// first step goes up to low point's methods.
+  Future<void> back() async {
+    if (_step == DrillStep.powder) {
+      if (busy || await powder.back()) {
+        return;
+      }
+      _step = DrillStep.methods;
+      notifyListeners();
+      return;
+    }
+    await _run(() async {
+      switch (_step) {
+        case DrillStep.drill:
+          _close();
+          await _readClubs();
+        case DrillStep.clubs:
+          _step = DrillStep.methods;
+        case DrillStep.methods:
+          _step = DrillStep.topics;
+        case DrillStep.topics || DrillStep.powder:
+          break;
+      }
+    });
+  }
 
   /// Open [club]'s drill, or resume it. A club no label fits is not opened, since the picker shows it
   /// only to say why.

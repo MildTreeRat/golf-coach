@@ -3,8 +3,11 @@ import 'package:flutter/material.dart';
 import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../state/drill_flow.dart';
+import '../state/powder_flow.dart';
+import '../widgets/drill_problem.dart';
 import '../widgets/suggestion_sheet.dart';
 import 'drill_progress_screen.dart';
+import 'powder_collect_screen.dart';
 import '../widgets/tape_card.dart';
 
 /// A drill stage as the stage menu names it: `feedback::drill_rules::stage_name`'s words, which the
@@ -27,7 +30,7 @@ String drillCallWord(DrillCall call) => switch (call) {
 };
 
 /// The Drills page (D14): Impact, then STRIKEPRO tape, then a club, then that club's strike loop.
-/// [M46 P23]
+/// [M46 P23] Or Low point, then Foot powder, then collect mode or a club [M44 P15].
 ///
 /// **The picker is a page of its own and not a sheet**, since the drill is where the golfer stays
 /// between strikes, and the steps are kept inside this tab rather than pushed over the app, so that
@@ -54,6 +57,11 @@ String drillCallWord(DrillCall call) => switch (call) {
 /// **The progress view** [M46 P25] opens from the club's header, over the page, as a shot's detail
 /// opens over History ([showDrillProgress]). It is the club's, with its category one tap away, so it
 /// is reached from the club the golfer is drilling rather than from a list of its own.
+///
+/// **Low point** [M44 P15] lists one method, Foot powder, whose page is [PowderFlow]'s: "Collect
+/// photos" first, since collect mode (the M44 plan's D15) is all it does before the divot reader is
+/// built, and then the bag's clubs with Rust's lines, listed and greyed out, and a line above them
+/// saying they open later. That page and collect mode are steps inside this tab, as the tape's are.
 class DrillsScreen extends StatefulWidget {
   const DrillsScreen({super.key, required this.model, required this.active});
 
@@ -62,9 +70,23 @@ class DrillsScreen extends StatefulWidget {
   /// Whether this is the tab shown. Entering it reads the clubs, or the open club, again.
   final bool active;
 
-  /// The one topic, and the one method: labels of the picker, and nothing Rust works out.
+  /// The topics, and each one's method: labels of the picker, and nothing Rust works out.
   static const impact = 'Impact';
   static const strikeTape = 'Tape: STRIKEPRO';
+  static const lowPoint = 'Low point';
+  static const footPowder = 'Foot powder';
+
+  /// Collect mode's entry on Foot powder's page, and what it does (D15): no Rust call is made there,
+  /// so these words are the app's, as the picker's labels are. [M44 P15]
+  static const collectPhotos = 'Collect photos';
+  static const collectLine =
+      'Photos of the line and your divots, kept for the export. Nothing is read or scored.';
+
+  /// Above the powder drill's clubs until the strike loop exists (P25), which is what makes them open.
+  /// [M44 P15]
+  static const clubsLater =
+      'Practising a club opens here once the divot reader is built. Until then, collect photos for '
+      'it.';
 
   /// What a change of stage does to the block in progress (C10), under Rust's block line. It says
   /// what the app does, as History's delete confirmation does, and judges nothing. [M46 P24]
@@ -205,18 +227,30 @@ class _DrillsScreenState extends State<DrillsScreen> {
                   _Choice(
                     key: const ValueKey('drill-topic-impact'),
                     title: DrillsScreen.impact,
-                    onTap: _flow.chooseTopic,
+                    onTap: () => _flow.chooseTopic(DrillTopic.impact),
+                  ),
+                  _Choice(
+                    key: const ValueKey('drill-topic-low-point'),
+                    title: DrillsScreen.lowPoint,
+                    onTap: () => _flow.chooseTopic(DrillTopic.lowPoint),
                   ),
                 ],
               ),
               DrillStep.methods => _Choices(
                 flow: _flow,
                 choices: [
-                  _Choice(
-                    key: const ValueKey('drill-method-tape'),
-                    title: DrillsScreen.strikeTape,
-                    onTap: _flow.chooseMethod,
-                  ),
+                  switch (_flow.topic) {
+                    DrillTopic.impact => _Choice(
+                      key: const ValueKey('drill-method-tape'),
+                      title: DrillsScreen.strikeTape,
+                      onTap: _flow.chooseTape,
+                    ),
+                    DrillTopic.lowPoint => _Choice(
+                      key: const ValueKey('drill-method-powder'),
+                      title: DrillsScreen.footPowder,
+                      onTap: _flow.choosePowder,
+                    ),
+                  },
                 ],
               ),
               DrillStep.clubs => _Clubs(flow: _flow),
@@ -224,6 +258,10 @@ class _DrillsScreenState extends State<DrillsScreen> {
                 padding: const EdgeInsets.all(16),
                 child: _Strike(flow: _flow),
               ),
+              DrillStep.powder => switch (_flow.powder.step) {
+                PowderStep.clubs => _PowderClubs(flow: _flow.powder),
+                PowderStep.collect => PowderCollectView(flow: _flow.powder),
+              },
             },
           ),
           if (_flow.step == DrillStep.drill) _Shutter(flow: _flow),
@@ -253,9 +291,16 @@ class _Header extends StatelessWidget {
     final view = flow.view;
     final title = switch (flow.step) {
       DrillStep.topics => 'Drills',
-      DrillStep.methods => DrillsScreen.impact,
+      DrillStep.methods => switch (flow.topic) {
+        DrillTopic.impact => DrillsScreen.impact,
+        DrillTopic.lowPoint => DrillsScreen.lowPoint,
+      },
       DrillStep.clubs => DrillsScreen.strikeTape,
       DrillStep.drill => view?.club ?? DrillsScreen.strikeTape,
+      DrillStep.powder => switch (flow.powder.step) {
+        PowderStep.clubs => DrillsScreen.footPowder,
+        PowderStep.collect => DrillsScreen.collectPhotos,
+      },
     };
     return Padding(
       padding: const EdgeInsets.fromLTRB(4, 8, 16, 8),
@@ -393,7 +438,7 @@ class _Choices extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ListView(
     children: [
-      if (flow.problem case final problem?) _Problem(text: problem),
+      if (flow.problem case final problem?) DrillProblem(text: problem),
       for (final choice in choices)
         ListTile(
           key: choice.key,
@@ -417,7 +462,7 @@ class _Clubs extends StatelessWidget {
     final clubs = flow.clubs;
     return ListView(
       children: [
-        if (flow.problem case final problem?) _Problem(text: problem),
+        if (flow.problem case final problem?) DrillProblem(text: problem),
         if (clubs == null && flow.busy) const LinearProgressIndicator(),
         if (clubs != null && clubs.isEmpty)
           const Padding(
@@ -459,7 +504,7 @@ class _Strike extends StatelessWidget {
           const LinearProgressIndicator(),
           const SizedBox(height: 16),
         ],
-        if (flow.problem case final problem?) _Problem(text: problem),
+        if (flow.problem case final problem?) DrillProblem(text: problem),
         if (flow.batch case final batch? when batch.index > 0)
           Padding(
             padding: const EdgeInsets.only(bottom: 12),
@@ -504,23 +549,60 @@ class _Strike extends StatelessWidget {
   }
 }
 
-class _Problem extends StatelessWidget {
-  const _Problem({required this.text});
+/// Foot powder's page [M44 P15]: "Collect photos", then the bag's clubs, each with Rust's line beneath,
+/// as the tape's are listed. **No club opens yet**: the strike loop is P25's, so every club is greyed
+/// out and the line above them says when they open. The driver and the putter carry Rust's line saying
+/// the drill does not offer them (D9), which still holds once the rest open.
+class _PowderClubs extends StatelessWidget {
+  const _PowderClubs({required this.flow});
 
-  final String text;
+  final PowderFlow flow;
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      key: const ValueKey('drill-problem'),
-      margin: const EdgeInsets.fromLTRB(0, 0, 0, 12),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: colors.errorContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(text, style: TextStyle(color: colors.onErrorContainer)),
+    final theme = Theme.of(context);
+    final clubs = flow.clubs;
+    return ListView(
+      children: [
+        if (flow.problem case final problem?)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: DrillProblem(text: problem),
+          ),
+        ListTile(
+          key: const ValueKey('powder-collect'),
+          leading: const Icon(Icons.photo_camera_outlined),
+          title: const Text(DrillsScreen.collectPhotos),
+          subtitle: const Text(DrillsScreen.collectLine),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: flow.busy ? null : flow.collect,
+        ),
+        const Divider(),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          child: Text(
+            DrillsScreen.clubsLater,
+            key: const ValueKey('powder-clubs-later'),
+            style: theme.textTheme.bodyMedium,
+          ),
+        ),
+        if (clubs == null && flow.busy) const LinearProgressIndicator(),
+        if (clubs != null && clubs.isEmpty)
+          const Padding(
+            padding: EdgeInsets.fromLTRB(24, 32, 24, 0),
+            child: Text(
+              'No clubs in the bag. Add them in Settings.',
+              textAlign: TextAlign.center,
+            ),
+          ),
+        for (final club in clubs ?? const <PowderClubView>[])
+          ListTile(
+            key: ValueKey('powder-club-${club.club}'),
+            enabled: false,
+            title: Text(club.club),
+            subtitle: Text(club.line),
+          ),
+      ],
     );
   }
 }
