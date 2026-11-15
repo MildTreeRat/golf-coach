@@ -1494,3 +1494,10 @@ made.
     is clean. The clippy count for `-p app --all-targets` is 18 before and after. `cargo doc -p app --no-deps`
     shows the one old warning (`events`); a first draft linked the private `Across::diagram` from the module doc
     and was fixed. The doc-truth test passes (91).
+
+### For P14, from M47 P7 (2026-11-14)
+
+**The powder bindings are already generated.** M47 P7 ran `app/tool/codegen_check.sh` for its own `api::drill`
+changes, and the generator binds everything `rust_input` reaches, so `api::powder`'s P10 to P12 functions were
+bound with it: `app/lib/src/rust/third_party/app/api/powder.dart` and the powder half of `frb_generated.*` are in
+M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and Dart work are untouched.

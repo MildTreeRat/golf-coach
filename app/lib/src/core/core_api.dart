@@ -85,6 +85,7 @@ export '../rust/third_party/app/api/drill.dart'
         PatternView,
         ProgressView,
         StrikeDot,
+        StrikeRow,
         TapeIn,
         TapeOutcome,
         TapeStatus,
@@ -281,6 +282,11 @@ abstract class GolfCore {
   /// `NotRead`, an answer, and a [Refusal] says what to change: a call where none is wanted or none
   /// where one is, a club no label fits, or a store that cannot be written. [M46 P23]
   Future<TapeOutcome> recordTapePhoto({required TapeIn photo});
+
+  /// The order to read a batch of library photos in: the indices of [capturedAt], oldest first, ties
+  /// in the order given. Rust's, since Dart parses no time (rule 9). A [Refusal] names a time that
+  /// does not parse. [M47 P7]
+  Future<List<int>> photoOrder({required List<String> capturedAt});
 
   /// The golfer's tap on a waiting strike's crop, [x] and [y] from 0 to 1 across the image as drawn
   /// (C6). The strike is stored as picked, and counted. [M46 P23]
@@ -626,6 +632,14 @@ class RustCore implements GolfCore {
   }) => _refusing(
     () => rust_drill.declareOffTape(root: root, pendingId: pendingId, now: now),
   );
+
+  @override
+  Future<List<int>> photoOrder({required List<String> capturedAt}) async {
+    final order = await _refusing(
+      () => rust_drill.photoOrder(capturedAt: capturedAt),
+    );
+    return [for (final at in order) at.toInt()];
+  }
 
   @override
   Future<DrillView> answerSuggestion({

@@ -7,7 +7,7 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Read one photo of the label on the club, store what it shows, and judge the block when it is
 /// full (`crate::drill`'s doc).
@@ -45,6 +45,14 @@ Future<TapeOutcome> declareOffTape({
   pendingId: pendingId,
   now: now,
 );
+
+/// The order to read a batch of photos from the library in (the M47 plan's D3 and C7): the indices
+/// of `captured_at`, oldest first, ties kept in the order given. Each read is diffed against the one
+/// before, so the order is the strikes' own. Here and not in Dart, which parses no time (the M38
+/// plan's rule 9), and because RFC 3339 times with offsets do not sort as text. A time that does not
+/// parse is refused, naming its place. [M47 P6]
+Future<Int64List> photoOrder({required List<String> capturedAt}) =>
+    RustLib.instance.api.appApiDrillPhotoOrder(capturedAt: capturedAt);
 
 /// Every club in the golfer's bag, in bag order, with where each is in the drill. A club no label
 /// fits is listed and cannot start. Empty when the golfer has no bag.
@@ -566,6 +574,10 @@ class ProgressView {
   /// The club's judged blocks, oldest first. Empty for a category.
   final List<HistoryRow> history;
 
+  /// Every one of the club's strikes, numbered oldest photo first, the read, picked, missed and
+  /// not read alike (D4). Empty for a category. [M47 P6]
+  final List<StrikeRow> strikes;
+
   /// A category's clubs with a drill, in bag order. Empty for a club.
   final List<ClubLevelRow> clubs;
 
@@ -585,6 +597,7 @@ class ProgressView {
     this.heatMap,
     this.heatMapNeeds,
     required this.history,
+    required this.strikes,
     required this.clubs,
     this.recordNote,
   });
@@ -603,6 +616,7 @@ class ProgressView {
       heatMap.hashCode ^
       heatMapNeeds.hashCode ^
       history.hashCode ^
+      strikes.hashCode ^
       clubs.hashCode ^
       recordNote.hashCode;
 
@@ -623,30 +637,95 @@ class ProgressView {
           heatMap == other.heatMap &&
           heatMapNeeds == other.heatMapNeeds &&
           history == other.history &&
+          strikes == other.strikes &&
           clubs == other.clubs &&
           recordNote == other.recordNote;
 }
 
 /// One strike placed on the label.
 class StrikeDot {
+  /// The strike's place in the club's strikes by when its photo was taken, from 1: the number
+  /// [`StrikeRow::number`] lists it under, so a dot can be labelled. [M47 P6]
+  final PlatformInt64 number;
   final LabelPoint at;
 
   /// The stage it was hit in. A differential strike was aimed off centre on purpose (C12), so it is
   /// drawn apart, and it is in neither the pattern nor the heat map.
   final DrillStage stage;
 
-  const StrikeDot({required this.at, required this.stage});
+  const StrikeDot({
+    required this.number,
+    required this.at,
+    required this.stage,
+  });
 
   @override
-  int get hashCode => at.hashCode ^ stage.hashCode;
+  int get hashCode => number.hashCode ^ at.hashCode ^ stage.hashCode;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is StrikeDot &&
           runtimeType == other.runtimeType &&
+          number == other.number &&
           at == other.at &&
           stage == other.stage;
+}
+
+/// One of a club's strikes, numbered by when its photo was taken (the M47 plan's D4 and C8). [M47 P6]
+class StrikeRow {
+  /// From 1, oldest photo first, ties by the order the strikes were issued.
+  final PlatformInt64 number;
+  final String strikeId;
+
+  /// When the photo was taken, at the photo's own offset: "Nov 14, 3:24 pm".
+  final String taken;
+
+  /// Where it landed, as the card words it ("8.4 mm toe, 2.1 mm high"), "(picked)" after a tap,
+  /// "off the tape" or "not read".
+  final String position;
+
+  /// Against the circle it was hit at, as the card words it, or `None`.
+  final String? verdict;
+
+  /// Its dot on its own crop, in the crop's frame, or `None` for a strike with no place.
+  final LabelPoint? dot;
+
+  /// Its stored crop, a JPEG, or `None` when no label was found.
+  final String? cropPath;
+
+  const StrikeRow({
+    required this.number,
+    required this.strikeId,
+    required this.taken,
+    required this.position,
+    this.verdict,
+    this.dot,
+    this.cropPath,
+  });
+
+  @override
+  int get hashCode =>
+      number.hashCode ^
+      strikeId.hashCode ^
+      taken.hashCode ^
+      position.hashCode ^
+      verdict.hashCode ^
+      dot.hashCode ^
+      cropPath.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is StrikeRow &&
+          runtimeType == other.runtimeType &&
+          number == other.number &&
+          strikeId == other.strikeId &&
+          taken == other.taken &&
+          position == other.position &&
+          verdict == other.verdict &&
+          dot == other.dot &&
+          cropPath == other.cropPath;
 }
 
 /// One photo of the label on the club, decoded by Swift (C16).

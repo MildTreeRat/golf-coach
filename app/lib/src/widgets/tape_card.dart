@@ -21,8 +21,11 @@ import 'label_painter.dart';
 /// - **`NeedsPick`**: a tap on the new mark, on the crop. **No retake** (P18 finding 8): the reference
 ///   has moved on, so a second photo of this strike would read as nothing new. The next strike's photo
 ///   is how a pick is skipped.
-/// - **`NoNewMark`**: "Missed the tape", or a retake when Rust says one helps. A tap on the crop is
-///   taken too, for a strike that landed on an old mark.
+/// - **`NoNewMark`**: Rust's question, "Did the ball miss the tape?" (the M47 plan's D2), answered
+///   "Missed the tape", or by a tap on the crop for a strike that landed on old ink, or a retake when
+///   Rust says one helps.
+/// - **Inside a library batch** [M47 P7]: "Skip" in place of the retake, on any waiting strike, since a
+///   library photo cannot be taken again; the batch's next photo stores it as it stands.
 /// - **`NotRead`**: Rust's sentence. The strike is stored and not counted, and the shutter is the
 ///   retake.
 class TapeCardView extends StatelessWidget {
@@ -32,6 +35,8 @@ class TapeCardView extends StatelessWidget {
     this.onPick,
     this.onOffTape,
     this.onRetake,
+    this.onSkip,
+    this.inBatch = false,
   });
 
   final TapeOutcome outcome;
@@ -42,8 +47,15 @@ class TapeCardView extends StatelessWidget {
   /// "Missed the tape", or none while the page is busy.
   final VoidCallback? onOffTape;
 
-  /// "Retake", or none while the page is busy.
+  /// "Retake", or none while the page is busy or inside a library batch.
   final VoidCallback? onRetake;
+
+  /// "Skip", inside a library batch alone: the waiting strike left as it stands. [M47 P7]
+  final VoidCallback? onSkip;
+
+  /// Whether a library batch is running, which shows "Skip" where the camera's card shows "Retake".
+  /// [M47 P7]
+  final bool inBatch;
 
   /// The prompt over a crop waiting for a tap.
   static const tapPrompt = 'Tap the new mark';
@@ -51,6 +63,8 @@ class TapeCardView extends StatelessWidget {
   static const missedTape = 'Missed the tape';
 
   static const retake = 'Retake';
+
+  static const skip = 'Skip';
 
   @override
   Widget build(BuildContext context) {
@@ -104,22 +118,31 @@ class TapeCardView extends StatelessWidget {
                 onTap: waiting ? onPick : null,
               ),
             for (final strike in outcome.strikes) _StrikeLine(strike: strike),
-            if (outcome.status == TapeStatus.noNewMark) ...[
+            if (waiting) ...[
               const SizedBox(height: 12),
               Wrap(
                 spacing: 12,
                 runSpacing: 8,
                 children: [
-                  FilledButton(
-                    key: const ValueKey('missed-tape'),
-                    onPressed: onOffTape,
-                    child: const Text(missedTape),
-                  ),
-                  if (outcome.retakeHelps)
+                  if (outcome.status == TapeStatus.noNewMark)
+                    FilledButton(
+                      key: const ValueKey('missed-tape'),
+                      onPressed: onOffTape,
+                      child: const Text(missedTape),
+                    ),
+                  if (outcome.status == TapeStatus.noNewMark &&
+                      outcome.retakeHelps &&
+                      !inBatch)
                     OutlinedButton(
                       key: const ValueKey('retake'),
                       onPressed: onRetake,
                       child: const Text(retake),
+                    ),
+                  if (inBatch)
+                    OutlinedButton(
+                      key: const ValueKey('skip'),
+                      onPressed: onSkip,
+                      child: const Text(skip),
                     ),
                 ],
               ),

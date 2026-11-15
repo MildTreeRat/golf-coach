@@ -738,6 +738,112 @@ void main() {
     },
   );
 
+  testWidgets('a library batch is read in the order Rust gives, pauses at a strike that waits, and goes on '
+      'once the golfer answers [M47 P7]', (tester) async {
+    final core = drillCore();
+    // Picked newest first; Rust puts them oldest first.
+    Photo at(String name, String when) => Photo(
+      path: '/fake/tmp/$name',
+      capturedAt: when,
+      source: ReadSource.library_,
+    );
+    final phone = FakePhone(
+      picks: [
+        PhotoPick(
+          photos: [
+            at('IMG_3.JPG', '2026-11-14T15:27:46-06:00'),
+            at('IMG_1.JPG', '2026-11-14T15:06:56-06:00'),
+            at('IMG_2.JPG', '2026-11-14T15:08:17-06:00'),
+          ],
+          skipped: const [],
+        ),
+      ],
+      decodes: [decoded, decoded, decoded],
+    );
+    await pumpDrills(tester, core, phone);
+    await openClub(tester, '7i');
+    core.photoOrderAnswer = const [1, 2, 0];
+    core.tapeAnswers.addAll([
+      tape(TapeStatus.read),
+      tape(
+        TapeStatus.noNewMark,
+        pendingId: 'a1b2-2',
+        message: 'No new mark on the label. Did the ball miss the tape?',
+        retakeHelps: true,
+      ),
+      tape(TapeStatus.offTape),
+      tape(TapeStatus.read),
+    ]);
+
+    await tester.tap(find.byKey(const ValueKey('drill-library')));
+    await tester.pumpAndSettle();
+
+    // The first two read, the second waits: the batch stops there, and says where it is.
+    expect(core.ordered.single, [
+      '2026-11-14T15:27:46-06:00',
+      '2026-11-14T15:06:56-06:00',
+      '2026-11-14T15:08:17-06:00',
+    ]);
+    expect(core.taped.map((photo) => photo.capturedAt), [
+      '2026-11-14T15:06:56-06:00',
+      '2026-11-14T15:08:17-06:00',
+    ]);
+    expect(textOf(tester, 'drill-batch'), 'Photo 2 of 3');
+    expect(find.byKey(const ValueKey('missed-tape')), findsOneWidget);
+    expect(find.byKey(const ValueKey('skip')), findsOneWidget);
+    expect(
+      find.byKey(const ValueKey('retake')),
+      findsNothing,
+      reason: 'a library photo has no retake',
+    );
+
+    // The golfer's answer, then the last photo.
+    await tester.tap(find.byKey(const ValueKey('missed-tape')));
+    await tester.pumpAndSettle();
+    expect(core.calls, contains('declareOffTape a1b2-2'));
+    expect(
+      core.taped.map((photo) => photo.capturedAt).last,
+      '2026-11-14T15:27:46-06:00',
+    );
+    expect(find.byKey(const ValueKey('drill-batch')), findsNothing);
+    // Every library photo's copy is kept, as the camera's are.
+    expect(
+      phone.calls.where((call) => call.startsWith('decodePhoto')),
+      hasLength(3),
+    );
+  });
+
+  testWidgets(
+    'Skip leaves a waiting strike as it stands and reads the batch\'s next photo [M47 P7]',
+    (tester) async {
+      final core = drillCore();
+      final phone = FakePhone(
+        picks: [
+          PhotoPick(
+            photos: [photo('IMG_1.JPG'), photo('IMG_2.JPG')],
+            skipped: const [],
+          ),
+        ],
+        decodes: [decoded, decoded],
+      );
+      await pumpDrills(tester, core, phone);
+      await openClub(tester, '7i');
+      core.tapeAnswers.addAll([
+        tape(TapeStatus.needsPick, pendingId: 'a1b2-1'),
+        tape(TapeStatus.read),
+      ]);
+      await tester.tap(find.byKey(const ValueKey('drill-library')));
+      await tester.pumpAndSettle();
+      expect(textOf(tester, 'drill-batch'), 'Photo 1 of 2');
+
+      await tester.tap(find.byKey(const ValueKey('skip')));
+      await tester.pumpAndSettle();
+      expect(core.taped, hasLength(2));
+      expect(core.calls.where((call) => call.startsWith('pickMark')), isEmpty);
+      expect(find.byKey(const ValueKey('drill-batch')), findsNothing);
+    },
+  );
+
   testWidgets('the camera\'s refusal is Swift\'s sentence', (tester) async {
     final core = drillCore();
     const sentence = 'The camera is off for this app. Settings turns it on.';

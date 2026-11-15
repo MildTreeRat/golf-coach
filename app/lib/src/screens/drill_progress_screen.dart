@@ -73,6 +73,9 @@ class DrillProgressScreen extends StatefulWidget {
 
   static const historyTitle = 'Level history';
 
+  /// The club's strikes, numbered by when each photo was taken (the M47 plan's D4). [M47 P7]
+  static const strikesTitle = 'Strikes';
+
   @override
   State<DrillProgressScreen> createState() => _DrillProgressScreenState();
 }
@@ -265,6 +268,11 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
               for (final dot in view.dots)
                 if (dot.stage != DrillStage.differential) dot.at,
           ],
+          dotNumbers: [
+            if (dots)
+              for (final dot in view.dots)
+                if (dot.stage != DrillStage.differential) dot.number.toInt(),
+          ],
           hollowDots: [
             if (dots)
               for (final dot in view.dots)
@@ -345,7 +353,67 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
               ),
           ],
         ),
+      // Last, since it is the longest: a session's every strike, under its summary.
+      if (view.strikes.isNotEmpty)
+        _Section(
+          title: DrillProgressScreen.strikesTitle,
+          children: [
+            for (final row in view.strikes)
+              _StrikeRowView(
+                key: ValueKey('progress-strike-${row.number}'),
+                row: row,
+                label: view.label,
+              ),
+          ],
+        ),
     ];
+  }
+}
+
+/// One strike in the numbered list: its number, when its photo was taken, where it landed and its
+/// verdict, each as Rust words it, and its own crop with its dot, small, to check by eye. [M47 P7]
+class _StrikeRowView extends StatelessWidget {
+  const _StrikeRowView({super.key, required this.row, required this.label});
+
+  final StrikeRow row;
+  final LabelShape label;
+
+  /// The crop's width in the list, logical pixels: enough to see the dot on the ink.
+  static const thumbWidth = 120.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final verdict = row.verdict;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SizedBox(
+            width: 32,
+            child: Text('${row.number}', style: theme.textTheme.titleMedium),
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(row.position, style: theme.textTheme.bodyLarge),
+                Text(
+                  [row.taken, ?verdict].join(' · '),
+                  style: theme.textTheme.bodySmall,
+                ),
+              ],
+            ),
+          ),
+          if (row.cropPath case final crop?)
+            SizedBox(
+              width: thumbWidth,
+              child: LabelView(label: label, cropPath: crop, dots: [?row.dot]),
+            ),
+        ],
+      ),
+    );
   }
 }
 

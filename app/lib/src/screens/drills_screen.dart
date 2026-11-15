@@ -460,6 +460,15 @@ class _Strike extends StatelessWidget {
           const SizedBox(height: 16),
         ],
         if (flow.problem case final problem?) _Problem(text: problem),
+        if (flow.batch case final batch? when batch.index > 0)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              'Photo ${batch.index} of ${batch.total}',
+              key: const ValueKey('drill-batch'),
+              style: theme.textTheme.titleMedium,
+            ),
+          ),
         if (flow.view?.suggestion case final suggestion?)
           SuggestionPanel(
             suggestion: suggestion,
@@ -472,8 +481,8 @@ class _Strike extends StatelessWidget {
               ? Padding(
                   padding: const EdgeInsets.only(top: 24),
                   child: Text(
-                    'Photograph the label after each strike, with the hosel '
-                    'in view. The reading shows here.',
+                    'Photograph the label after each strike, any way up, or '
+                    'bring them in from your library. The reading shows here.',
                     textAlign: TextAlign.center,
                     style: theme.textTheme.bodyLarge,
                   ),
@@ -484,7 +493,11 @@ class _Strike extends StatelessWidget {
             outcome: last,
             onPick: idle ? flow.pick : null,
             onOffTape: idle ? flow.declareOffTape : null,
+            // A library photo has no retake: the batch's next photo is how a waiting strike is
+            // left as it stands. [M47 P7]
             onRetake: idle ? flow.takePhoto : null,
+            onSkip: idle ? flow.skipWaiting : null,
+            inBatch: flow.batch != null,
           ),
       ],
     );
@@ -513,7 +526,8 @@ class _Problem extends StatelessWidget {
 }
 
 /// The shutter, large, at the thumb: the next strike's photo. It is there while a strike waits for a
-/// tap too, since the next photo is how a pick is skipped (P18 finding 8).
+/// tap too, since the next photo is how a pick is skipped (P18 finding 8). Beside it, "From library",
+/// for photos already taken (the M47 plan's D3).
 class _Shutter extends StatelessWidget {
   const _Shutter({required this.flow});
 
@@ -522,23 +536,44 @@ class _Shutter extends StatelessWidget {
   /// Record's shutter's size, since it is the same one tap between swings.
   static const size = 88.0;
 
+  /// The library's button, beside the shutter. [M47 P7]
+  static const fromLibrary = 'From library';
+
   @override
   Widget build(BuildContext context) => Padding(
     padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
-    child: Center(
-      child: SizedBox.square(
-        dimension: size,
-        child: FilledButton(
-          key: const ValueKey('drill-shutter'),
-          onPressed: flow.busy ? null : flow.takePhoto,
-          style: FilledButton.styleFrom(
-            shape: const CircleBorder(),
-            padding: EdgeInsets.zero,
-            minimumSize: const Size.square(size),
+    child: Row(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        const Spacer(),
+        SizedBox.square(
+          dimension: size,
+          child: FilledButton(
+            key: const ValueKey('drill-shutter'),
+            onPressed: flow.busy ? null : flow.takePhoto,
+            style: FilledButton.styleFrom(
+              shape: const CircleBorder(),
+              padding: EdgeInsets.zero,
+              minimumSize: const Size.square(size),
+            ),
+            child: const Icon(Icons.photo_camera, size: 40),
           ),
-          child: const Icon(Icons.photo_camera, size: 40),
         ),
-      ),
+        Expanded(
+          child: Align(
+            alignment: Alignment.centerLeft,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 16),
+              child: OutlinedButton.icon(
+                key: const ValueKey('drill-library'),
+                onPressed: flow.busy ? null : flow.importPhotos,
+                icon: const Icon(Icons.photo_library_outlined),
+                label: const Text(fromLibrary),
+              ),
+            ),
+          ),
+        ),
+      ],
     ),
   );
 }

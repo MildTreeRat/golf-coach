@@ -17,6 +17,7 @@ import 'third_party/app/api/bay.dart';
 import 'third_party/app/api/drill.dart';
 import 'third_party/app/api/export.dart';
 import 'third_party/app/api/history.dart';
+import 'third_party/app/api/powder.dart';
 import 'third_party/app/api/profile.dart';
 import 'third_party/app/api/record.dart';
 import 'third_party/app/api/review.dart';
@@ -77,7 +78,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -921654473;
+  int get rustContentHash => -65622774;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -127,6 +128,12 @@ abstract class RustLibApi extends BaseApi {
     required String now,
   });
 
+  Future<PowderOutcome> appApiPowderDeclareNoDivot({
+    required String root,
+    required String pendingId,
+    required String now,
+  });
+
   Future<TapeOutcome> appApiDrillDeclareOffTape({
     required String root,
     required String pendingId,
@@ -157,6 +164,13 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<ExportStatus> appApiExportExportStatus({required String root});
+
+  Future<PowderView> appApiPowderFreshPowderBaseline({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  });
 
   Future<AppState> appApiSetupGetState({required String root});
 
@@ -189,6 +203,16 @@ abstract class RustLibApi extends BaseApi {
     required ReadLog read,
   });
 
+  Future<Int64List> appApiDrillPhotoOrder({required List<String> capturedAt});
+
+  Future<PowderOutcome> appApiPowderPickDivot({
+    required String root,
+    required String pendingId,
+    required double startX,
+    required double endX,
+    required String now,
+  });
+
   Future<TapeOutcome> appApiDrillPickMark({
     required String root,
     required String pendingId,
@@ -197,7 +221,28 @@ abstract class RustLibApi extends BaseApi {
     required String now,
   });
 
+  Future<PowderProgressView> appApiPowderPowderCategoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
+  });
+
+  Future<List<PowderClubView>> appApiPowderPowderClubs({
+    required String root,
+    required String playerId,
+  });
+
+  Future<PowderProgressView> appApiPowderPowderProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  });
+
   Future<RecordOutcome> appApiRecordRecordPhoto({required PhotoIn photo});
+
+  Future<PowderOutcome> appApiPowderRecordPowderPhoto({
+    required PowderIn photo,
+  });
 
   Future<TapeOutcome> appApiDrillRecordTapePhoto({required TapeIn photo});
 
@@ -261,6 +306,13 @@ abstract class RustLibApi extends BaseApi {
   });
 
   Future<DrillView> appApiDrillStartDrill({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  });
+
+  Future<PowderView> appApiPowderStartPowder({
     required String root,
     required String playerId,
     required String club,
@@ -527,7 +579,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
-  Future<TapeOutcome> appApiDrillDeclareOffTape({
+  Future<PowderOutcome> appApiPowderDeclareNoDivot({
     required String root,
     required String pendingId,
     required String now,
@@ -543,6 +595,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             generalizedFrbRustBinding,
             serializer,
             funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_outcome,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderDeclareNoDivotConstMeta,
+        argValues: [root, pendingId, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderDeclareNoDivotConstMeta => const TaskConstMeta(
+    debugName: "declare_no_divot",
+    argNames: ["root", "pendingId", "now"],
+  );
+
+  @override
+  Future<TapeOutcome> appApiDrillDeclareOffTape({
+    required String root,
+    required String pendingId,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(pendingId, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
             port: port_,
           );
         },
@@ -578,7 +666,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 10,
             port: port_,
           );
         },
@@ -612,7 +700,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 11,
             port: port_,
           );
         },
@@ -648,7 +736,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 12,
             port: port_,
           );
         },
@@ -684,7 +772,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 13,
             port: port_,
           );
         },
@@ -714,7 +802,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 14,
             port: port_,
           );
         },
@@ -733,6 +821,45 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "export_status", argNames: ["root"]);
 
   @override
+  Future<PowderView> appApiPowderFreshPowderBaseline({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 15,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderFreshPowderBaselineConstMeta,
+        argValues: [root, playerId, club, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderFreshPowderBaselineConstMeta =>
+      const TaskConstMeta(
+        debugName: "fresh_powder_baseline",
+        argNames: ["root", "playerId", "club", "now"],
+      );
+
+  @override
   Future<AppState> appApiSetupGetState({required String root}) {
     return handler.executeNormal(
       NormalTask(
@@ -742,7 +869,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 16,
             port: port_,
           );
         },
@@ -774,7 +901,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 17,
             port: port_,
           );
         },
@@ -803,7 +930,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 18,
             port: port_,
           );
         },
@@ -835,7 +962,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 19,
             port: port_,
           );
         },
@@ -865,7 +992,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 20,
             port: port_,
           );
         },
@@ -897,7 +1024,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 21,
             port: port_,
           );
         },
@@ -931,7 +1058,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 22,
             port: port_,
           );
         },
@@ -963,7 +1090,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 23,
             port: port_,
           );
         },
@@ -980,6 +1107,74 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kAppApiRecordLogReadConstMeta =>
       const TaskConstMeta(debugName: "log_read", argNames: ["root", "read"]);
+
+  @override
+  Future<Int64List> appApiDrillPhotoOrder({required List<String> capturedAt}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_list_String(capturedAt, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_prim_i_64_strict,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillPhotoOrderConstMeta,
+        argValues: [capturedAt],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillPhotoOrderConstMeta =>
+      const TaskConstMeta(debugName: "photo_order", argNames: ["capturedAt"]);
+
+  @override
+  Future<PowderOutcome> appApiPowderPickDivot({
+    required String root,
+    required String pendingId,
+    required double startX,
+    required double endX,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(pendingId, serializer);
+          sse_encode_f_64(startX, serializer);
+          sse_encode_f_64(endX, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 25,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_outcome,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPickDivotConstMeta,
+        argValues: [root, pendingId, startX, endX, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPickDivotConstMeta => const TaskConstMeta(
+    debugName: "pick_divot",
+    argNames: ["root", "pendingId", "startX", "endX", "now"],
+  );
 
   @override
   Future<TapeOutcome> appApiDrillPickMark({
@@ -1001,7 +1196,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 26,
             port: port_,
           );
         },
@@ -1022,6 +1217,113 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<PowderProgressView> appApiPowderPowderCategoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(category, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 27,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPowderCategoryProgressConstMeta,
+        argValues: [root, playerId, category],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPowderCategoryProgressConstMeta =>
+      const TaskConstMeta(
+        debugName: "powder_category_progress",
+        argNames: ["root", "playerId", "category"],
+      );
+
+  @override
+  Future<List<PowderClubView>> appApiPowderPowderClubs({
+    required String root,
+    required String playerId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 28,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_powder_club_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPowderClubsConstMeta,
+        argValues: [root, playerId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPowderClubsConstMeta => const TaskConstMeta(
+    debugName: "powder_clubs",
+    argNames: ["root", "playerId"],
+  );
+
+  @override
+  Future<PowderProgressView> appApiPowderPowderProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 29,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPowderProgressConstMeta,
+        argValues: [root, playerId, club],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPowderProgressConstMeta => const TaskConstMeta(
+    debugName: "powder_progress",
+    argNames: ["root", "playerId", "club"],
+  );
+
+  @override
   Future<RecordOutcome> appApiRecordRecordPhoto({required PhotoIn photo}) {
     return handler.executeNormal(
       NormalTask(
@@ -1031,7 +1333,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 30,
             port: port_,
           );
         },
@@ -1050,6 +1352,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "record_photo", argNames: ["photo"]);
 
   @override
+  Future<PowderOutcome> appApiPowderRecordPowderPhoto({
+    required PowderIn photo,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_powder_in(photo, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 31,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_outcome,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderRecordPowderPhotoConstMeta,
+        argValues: [photo],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderRecordPowderPhotoConstMeta =>
+      const TaskConstMeta(
+        debugName: "record_powder_photo",
+        argNames: ["photo"],
+      );
+
+  @override
   Future<TapeOutcome> appApiDrillRecordTapePhoto({required TapeIn photo}) {
     return handler.executeNormal(
       NormalTask(
@@ -1059,7 +1394,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 32,
             port: port_,
           );
         },
@@ -1095,7 +1430,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 33,
             port: port_,
           );
         },
@@ -1135,7 +1470,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 34,
             port: port_,
           );
         },
@@ -1175,7 +1510,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 35,
             port: port_,
           );
         },
@@ -1217,7 +1552,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 28,
+            funcId: 36,
             port: port_,
           );
         },
@@ -1257,7 +1592,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 29,
+            funcId: 37,
             port: port_,
           );
         },
@@ -1297,7 +1632,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 30,
+            funcId: 38,
             port: port_,
           );
         },
@@ -1331,7 +1666,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 31,
+            funcId: 39,
             port: port_,
           );
         },
@@ -1365,7 +1700,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 32,
+            funcId: 40,
             port: port_,
           );
         },
@@ -1403,7 +1738,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 33,
+            funcId: 41,
             port: port_,
           );
         },
@@ -1424,6 +1759,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<PowderView> appApiPowderStartPowder({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 42,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderStartPowderConstMeta,
+        argValues: [root, playerId, club, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderStartPowderConstMeta => const TaskConstMeta(
+    debugName: "start_powder",
+    argNames: ["root", "playerId", "club", "now"],
+  );
+
+  @override
   Future<TruthReport> appApiBayTruthReport({
     required String root,
     required String photosPath,
@@ -1439,7 +1812,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 34,
+            funcId: 43,
             port: port_,
           );
         },
@@ -1637,6 +2010,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderIn dco_decode_box_autoadd_powder_in(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_powder_in(raw);
+  }
+
+  @protected
+  PowderStage dco_decode_box_autoadd_powder_stage(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_powder_stage(raw);
+  }
+
+  @protected
   ReadLog dco_decode_box_autoadd_read_log(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_read_log(raw);
@@ -1658,6 +2043,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ShotCard dco_decode_box_autoadd_shot_card(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_shot_card(raw);
+  }
+
+  @protected
+  StripSpan dco_decode_box_autoadd_strip_span(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_strip_span(raw);
+  }
+
+  @protected
+  StripView dco_decode_box_autoadd_strip_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_strip_view(raw);
   }
 
   @protected
@@ -2019,9 +2416,45 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<PowderBar> dco_decode_list_powder_bar(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_powder_bar).toList();
+  }
+
+  @protected
+  List<PowderClubRow> dco_decode_list_powder_club_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_powder_club_row).toList();
+  }
+
+  @protected
+  List<PowderClubView> dco_decode_list_powder_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_powder_club_view).toList();
+  }
+
+  @protected
+  List<PowderHistoryRow> dco_decode_list_powder_history_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_powder_history_row).toList();
+  }
+
+  @protected
+  List<PowderStrikeCard> dco_decode_list_powder_strike_card(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_powder_strike_card).toList();
+  }
+
+  @protected
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as Float64List;
+  }
+
+  @protected
+  Int64List dco_decode_list_prim_i_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dcoDecodeInt64List(raw);
   }
 
   @protected
@@ -2046,6 +2479,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<StrikeDot> dco_decode_list_strike_dot(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_strike_dot).toList();
+  }
+
+  @protected
+  List<StrikeRow> dco_decode_list_strike_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_strike_row).toList();
   }
 
   @protected
@@ -2198,6 +2637,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderStage? dco_decode_opt_box_autoadd_powder_stage(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_powder_stage(raw);
+  }
+
+  @protected
   (String, String)? dco_decode_opt_box_autoadd_record_string_string(
     dynamic raw,
   ) {
@@ -2217,6 +2662,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ShotCard? dco_decode_opt_box_autoadd_shot_card(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_shot_card(raw);
+  }
+
+  @protected
+  StripSpan? dco_decode_opt_box_autoadd_strip_span(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_strip_span(raw);
+  }
+
+  @protected
+  StripView? dco_decode_opt_box_autoadd_strip_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_strip_view(raw);
   }
 
   @protected
@@ -2276,6 +2733,170 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderBar dco_decode_powder_bar(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return PowderBar(
+      strikeId: dco_decode_String(arr[0]),
+      stage: dco_decode_powder_stage(arr[1]),
+      bar: dco_decode_strip_span(arr[2]),
+      lowPointAt: dco_decode_f_64(arr[3]),
+    );
+  }
+
+  @protected
+  PowderClubRow dco_decode_powder_club_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return PowderClubRow(
+      club: dco_decode_String(arr[0]),
+      stageName: dco_decode_String(arr[1]),
+      levelLine: dco_decode_String(arr[2]),
+    );
+  }
+
+  @protected
+  PowderClubView dco_decode_powder_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return PowderClubView(
+      club: dco_decode_String(arr[0]),
+      category: dco_decode_String(arr[1]),
+      categoryName: dco_decode_String(arr[2]),
+      canStart: dco_decode_bool(arr[3]),
+      stage: dco_decode_opt_box_autoadd_powder_stage(arr[4]),
+      stageName: dco_decode_opt_String(arr[5]),
+      line: dco_decode_String(arr[6]),
+    );
+  }
+
+  @protected
+  PowderHistoryRow dco_decode_powder_history_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return PowderHistoryRow(
+      date: dco_decode_String(arr[0]),
+      stage: dco_decode_opt_String(arr[1]),
+      from: dco_decode_String(arr[2]),
+      to: dco_decode_String(arr[3]),
+    );
+  }
+
+  @protected
+  PowderIn dco_decode_powder_in(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return PowderIn(
+      root: dco_decode_String(arr[0]),
+      playerId: dco_decode_String(arr[1]),
+      club: dco_decode_String(arr[2]),
+      rawPath: dco_decode_String(arr[3]),
+      width: dco_decode_i_64(arr[4]),
+      height: dco_decode_i_64(arr[5]),
+      capturedAt: dco_decode_String(arr[6]),
+      now: dco_decode_String(arr[7]),
+    );
+  }
+
+  @protected
+  PowderOutcome dco_decode_powder_outcome(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 13)
+      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    return PowderOutcome(
+      status: dco_decode_powder_status(arr[0]),
+      strikes: dco_decode_list_powder_strike_card(arr[1]),
+      pendingId: dco_decode_opt_String(arr[2]),
+      stripPath: dco_decode_opt_String(arr[3]),
+      strip: dco_decode_opt_box_autoadd_strip_view(arr[4]),
+      message: dco_decode_opt_String(arr[5]),
+      retakeHelps: dco_decode_bool(arr[6]),
+      tapPrompts: dco_decode_list_String(arr[7]),
+      noDivotLabel: dco_decode_opt_String(arr[8]),
+      lineNote: dco_decode_opt_String(arr[9]),
+      guesstimateNote: dco_decode_opt_String(arr[10]),
+      blockLine: dco_decode_String(arr[11]),
+      blockResult: dco_decode_opt_String(arr[12]),
+    );
+  }
+
+  @protected
+  PowderProgressView dco_decode_powder_progress_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 10)
+      throw Exception('unexpected arr length: expect 10 but see ${arr.length}');
+    return PowderProgressView(
+      title: dco_decode_String(arr[0]),
+      strip: dco_decode_strip_view(arr[1]),
+      windowLine: dco_decode_opt_String(arr[2]),
+      levelLine: dco_decode_opt_String(arr[3]),
+      bars: dco_decode_list_powder_bar(arr[4]),
+      guesstimateNote: dco_decode_opt_String(arr[5]),
+      estimateNote: dco_decode_opt_String(arr[6]),
+      history: dco_decode_list_powder_history_row(arr[7]),
+      clubs: dco_decode_list_powder_club_row(arr[8]),
+      recordNote: dco_decode_opt_String(arr[9]),
+    );
+  }
+
+  @protected
+  PowderStage dco_decode_powder_stage(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return PowderStage.values[raw as int];
+  }
+
+  @protected
+  PowderStatus dco_decode_powder_status(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return PowderStatus.values[raw as int];
+  }
+
+  @protected
+  PowderStrikeCard dco_decode_powder_strike_card(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return PowderStrikeCard(
+      strikeId: dco_decode_String(arr[0]),
+      divot: dco_decode_String(arr[1]),
+      verdict: dco_decode_opt_String(arr[2]),
+      ballFirst: dco_decode_opt_String(arr[3]),
+      lowPoint: dco_decode_opt_String(arr[4]),
+      bar: dco_decode_opt_box_autoadd_strip_span(arr[5]),
+      lowPointAt: dco_decode_opt_box_autoadd_f_64(arr[6]),
+    );
+  }
+
+  @protected
+  PowderView dco_decode_powder_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return PowderView(
+      club: dco_decode_String(arr[0]),
+      stage: dco_decode_powder_stage(arr[1]),
+      stageName: dco_decode_String(arr[2]),
+      levelLine: dco_decode_String(arr[3]),
+      windowLine: dco_decode_opt_String(arr[4]),
+      blockLine: dco_decode_String(arr[5]),
+    );
+  }
+
+  @protected
   PracticeMode dco_decode_practice_mode(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return PracticeMode.values[raw as int];
@@ -2300,8 +2921,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ProgressView dco_decode_progress_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 14)
-      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
+    if (arr.length != 15)
+      throw Exception('unexpected arr length: expect 15 but see ${arr.length}');
     return ProgressView(
       title: dco_decode_String(arr[0]),
       label: dco_decode_label_shape(arr[1]),
@@ -2315,8 +2936,9 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       heatMap: dco_decode_opt_box_autoadd_heat_map_view(arr[9]),
       heatMapNeeds: dco_decode_opt_String(arr[10]),
       history: dco_decode_list_history_row(arr[11]),
-      clubs: dco_decode_list_club_level_row(arr[12]),
-      recordNote: dco_decode_opt_String(arr[13]),
+      strikes: dco_decode_list_strike_row(arr[12]),
+      clubs: dco_decode_list_club_level_row(arr[13]),
+      recordNote: dco_decode_opt_String(arr[14]),
     );
   }
 
@@ -2486,11 +3108,55 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   StrikeDot dco_decode_strike_dot(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return StrikeDot(
+      number: dco_decode_i_64(arr[0]),
+      at: dco_decode_label_point(arr[1]),
+      stage: dco_decode_drill_stage(arr[2]),
+    );
+  }
+
+  @protected
+  StrikeRow dco_decode_strike_row(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return StrikeRow(
+      number: dco_decode_i_64(arr[0]),
+      strikeId: dco_decode_String(arr[1]),
+      taken: dco_decode_String(arr[2]),
+      position: dco_decode_String(arr[3]),
+      verdict: dco_decode_opt_String(arr[4]),
+      dot: dco_decode_opt_box_autoadd_label_point(arr[5]),
+      cropPath: dco_decode_opt_String(arr[6]),
+    );
+  }
+
+  @protected
+  StripSpan dco_decode_strip_span(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
     if (arr.length != 2)
       throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
-    return StrikeDot(
-      at: dco_decode_label_point(arr[0]),
-      stage: dco_decode_drill_stage(arr[1]),
+    return StripSpan(
+      from: dco_decode_f_64(arr[0]),
+      to: dco_decode_f_64(arr[1]),
+    );
+  }
+
+  @protected
+  StripView dco_decode_strip_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return StripView(
+      lineAt: dco_decode_f_64(arr[0]),
+      window: dco_decode_opt_box_autoadd_strip_span(arr[1]),
+      lineLabel: dco_decode_String(arr[2]),
+      targetSide: dco_decode_String(arr[3]),
     );
   }
 
@@ -2878,6 +3544,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderIn sse_decode_box_autoadd_powder_in(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_powder_in(deserializer));
+  }
+
+  @protected
+  PowderStage sse_decode_box_autoadd_powder_stage(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_powder_stage(deserializer));
+  }
+
+  @protected
   ReadLog sse_decode_box_autoadd_read_log(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_read_log(deserializer));
@@ -2901,6 +3581,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ShotCard sse_decode_box_autoadd_shot_card(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_shot_card(deserializer));
+  }
+
+  @protected
+  StripSpan sse_decode_box_autoadd_strip_span(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_strip_span(deserializer));
+  }
+
+  @protected
+  StripView sse_decode_box_autoadd_strip_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_strip_view(deserializer));
   }
 
   @protected
@@ -3378,10 +4070,85 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<PowderBar> sse_decode_list_powder_bar(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <PowderBar>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_powder_bar(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<PowderClubRow> sse_decode_list_powder_club_row(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <PowderClubRow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_powder_club_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<PowderClubView> sse_decode_list_powder_club_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <PowderClubView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_powder_club_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<PowderHistoryRow> sse_decode_list_powder_history_row(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <PowderHistoryRow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_powder_history_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<PowderStrikeCard> sse_decode_list_powder_strike_card(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <PowderStrikeCard>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_powder_strike_card(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var len_ = sse_decode_i_32(deserializer);
     return deserializer.buffer.getFloat64List(len_);
+  }
+
+  @protected
+  Int64List sse_decode_list_prim_i_64_strict(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getInt64List(len_);
   }
 
   @protected
@@ -3423,6 +4190,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <StrikeDot>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_strike_dot(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<StrikeRow> sse_decode_list_strike_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <StrikeRow>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_strike_row(deserializer));
     }
     return ans_;
   }
@@ -3703,6 +4482,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderStage? sse_decode_opt_box_autoadd_powder_stage(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_powder_stage(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   (String, String)? sse_decode_opt_box_autoadd_record_string_string(
     SseDeserializer deserializer,
   ) {
@@ -3734,6 +4526,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_shot_card(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  StripSpan? sse_decode_opt_box_autoadd_strip_span(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_strip_span(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  StripView? sse_decode_opt_box_autoadd_strip_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_strip_view(deserializer));
     } else {
       return null;
     }
@@ -3816,6 +4634,209 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderBar sse_decode_powder_bar(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_strikeId = sse_decode_String(deserializer);
+    var var_stage = sse_decode_powder_stage(deserializer);
+    var var_bar = sse_decode_strip_span(deserializer);
+    var var_lowPointAt = sse_decode_f_64(deserializer);
+    return PowderBar(
+      strikeId: var_strikeId,
+      stage: var_stage,
+      bar: var_bar,
+      lowPointAt: var_lowPointAt,
+    );
+  }
+
+  @protected
+  PowderClubRow sse_decode_powder_club_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_stageName = sse_decode_String(deserializer);
+    var var_levelLine = sse_decode_String(deserializer);
+    return PowderClubRow(
+      club: var_club,
+      stageName: var_stageName,
+      levelLine: var_levelLine,
+    );
+  }
+
+  @protected
+  PowderClubView sse_decode_powder_club_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_category = sse_decode_String(deserializer);
+    var var_categoryName = sse_decode_String(deserializer);
+    var var_canStart = sse_decode_bool(deserializer);
+    var var_stage = sse_decode_opt_box_autoadd_powder_stage(deserializer);
+    var var_stageName = sse_decode_opt_String(deserializer);
+    var var_line = sse_decode_String(deserializer);
+    return PowderClubView(
+      club: var_club,
+      category: var_category,
+      categoryName: var_categoryName,
+      canStart: var_canStart,
+      stage: var_stage,
+      stageName: var_stageName,
+      line: var_line,
+    );
+  }
+
+  @protected
+  PowderHistoryRow sse_decode_powder_history_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_date = sse_decode_String(deserializer);
+    var var_stage = sse_decode_opt_String(deserializer);
+    var var_from = sse_decode_String(deserializer);
+    var var_to = sse_decode_String(deserializer);
+    return PowderHistoryRow(
+      date: var_date,
+      stage: var_stage,
+      from: var_from,
+      to: var_to,
+    );
+  }
+
+  @protected
+  PowderIn sse_decode_powder_in(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_root = sse_decode_String(deserializer);
+    var var_playerId = sse_decode_String(deserializer);
+    var var_club = sse_decode_String(deserializer);
+    var var_rawPath = sse_decode_String(deserializer);
+    var var_width = sse_decode_i_64(deserializer);
+    var var_height = sse_decode_i_64(deserializer);
+    var var_capturedAt = sse_decode_String(deserializer);
+    var var_now = sse_decode_String(deserializer);
+    return PowderIn(
+      root: var_root,
+      playerId: var_playerId,
+      club: var_club,
+      rawPath: var_rawPath,
+      width: var_width,
+      height: var_height,
+      capturedAt: var_capturedAt,
+      now: var_now,
+    );
+  }
+
+  @protected
+  PowderOutcome sse_decode_powder_outcome(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_status = sse_decode_powder_status(deserializer);
+    var var_strikes = sse_decode_list_powder_strike_card(deserializer);
+    var var_pendingId = sse_decode_opt_String(deserializer);
+    var var_stripPath = sse_decode_opt_String(deserializer);
+    var var_strip = sse_decode_opt_box_autoadd_strip_view(deserializer);
+    var var_message = sse_decode_opt_String(deserializer);
+    var var_retakeHelps = sse_decode_bool(deserializer);
+    var var_tapPrompts = sse_decode_list_String(deserializer);
+    var var_noDivotLabel = sse_decode_opt_String(deserializer);
+    var var_lineNote = sse_decode_opt_String(deserializer);
+    var var_guesstimateNote = sse_decode_opt_String(deserializer);
+    var var_blockLine = sse_decode_String(deserializer);
+    var var_blockResult = sse_decode_opt_String(deserializer);
+    return PowderOutcome(
+      status: var_status,
+      strikes: var_strikes,
+      pendingId: var_pendingId,
+      stripPath: var_stripPath,
+      strip: var_strip,
+      message: var_message,
+      retakeHelps: var_retakeHelps,
+      tapPrompts: var_tapPrompts,
+      noDivotLabel: var_noDivotLabel,
+      lineNote: var_lineNote,
+      guesstimateNote: var_guesstimateNote,
+      blockLine: var_blockLine,
+      blockResult: var_blockResult,
+    );
+  }
+
+  @protected
+  PowderProgressView sse_decode_powder_progress_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_title = sse_decode_String(deserializer);
+    var var_strip = sse_decode_strip_view(deserializer);
+    var var_windowLine = sse_decode_opt_String(deserializer);
+    var var_levelLine = sse_decode_opt_String(deserializer);
+    var var_bars = sse_decode_list_powder_bar(deserializer);
+    var var_guesstimateNote = sse_decode_opt_String(deserializer);
+    var var_estimateNote = sse_decode_opt_String(deserializer);
+    var var_history = sse_decode_list_powder_history_row(deserializer);
+    var var_clubs = sse_decode_list_powder_club_row(deserializer);
+    var var_recordNote = sse_decode_opt_String(deserializer);
+    return PowderProgressView(
+      title: var_title,
+      strip: var_strip,
+      windowLine: var_windowLine,
+      levelLine: var_levelLine,
+      bars: var_bars,
+      guesstimateNote: var_guesstimateNote,
+      estimateNote: var_estimateNote,
+      history: var_history,
+      clubs: var_clubs,
+      recordNote: var_recordNote,
+    );
+  }
+
+  @protected
+  PowderStage sse_decode_powder_stage(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return PowderStage.values[inner];
+  }
+
+  @protected
+  PowderStatus sse_decode_powder_status(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return PowderStatus.values[inner];
+  }
+
+  @protected
+  PowderStrikeCard sse_decode_powder_strike_card(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_strikeId = sse_decode_String(deserializer);
+    var var_divot = sse_decode_String(deserializer);
+    var var_verdict = sse_decode_opt_String(deserializer);
+    var var_ballFirst = sse_decode_opt_String(deserializer);
+    var var_lowPoint = sse_decode_opt_String(deserializer);
+    var var_bar = sse_decode_opt_box_autoadd_strip_span(deserializer);
+    var var_lowPointAt = sse_decode_opt_box_autoadd_f_64(deserializer);
+    return PowderStrikeCard(
+      strikeId: var_strikeId,
+      divot: var_divot,
+      verdict: var_verdict,
+      ballFirst: var_ballFirst,
+      lowPoint: var_lowPoint,
+      bar: var_bar,
+      lowPointAt: var_lowPointAt,
+    );
+  }
+
+  @protected
+  PowderView sse_decode_powder_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_stage = sse_decode_powder_stage(deserializer);
+    var var_stageName = sse_decode_String(deserializer);
+    var var_levelLine = sse_decode_String(deserializer);
+    var var_windowLine = sse_decode_opt_String(deserializer);
+    var var_blockLine = sse_decode_String(deserializer);
+    return PowderView(
+      club: var_club,
+      stage: var_stage,
+      stageName: var_stageName,
+      levelLine: var_levelLine,
+      windowLine: var_windowLine,
+      blockLine: var_blockLine,
+    );
+  }
+
+  @protected
   PracticeMode sse_decode_practice_mode(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
@@ -3854,6 +4875,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_heatMap = sse_decode_opt_box_autoadd_heat_map_view(deserializer);
     var var_heatMapNeeds = sse_decode_opt_String(deserializer);
     var var_history = sse_decode_list_history_row(deserializer);
+    var var_strikes = sse_decode_list_strike_row(deserializer);
     var var_clubs = sse_decode_list_club_level_row(deserializer);
     var var_recordNote = sse_decode_opt_String(deserializer);
     return ProgressView(
@@ -3869,6 +4891,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       heatMap: var_heatMap,
       heatMapNeeds: var_heatMapNeeds,
       history: var_history,
+      strikes: var_strikes,
       clubs: var_clubs,
       recordNote: var_recordNote,
     );
@@ -4071,9 +5094,54 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   StrikeDot sse_decode_strike_dot(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_number = sse_decode_i_64(deserializer);
     var var_at = sse_decode_label_point(deserializer);
     var var_stage = sse_decode_drill_stage(deserializer);
-    return StrikeDot(at: var_at, stage: var_stage);
+    return StrikeDot(number: var_number, at: var_at, stage: var_stage);
+  }
+
+  @protected
+  StrikeRow sse_decode_strike_row(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_number = sse_decode_i_64(deserializer);
+    var var_strikeId = sse_decode_String(deserializer);
+    var var_taken = sse_decode_String(deserializer);
+    var var_position = sse_decode_String(deserializer);
+    var var_verdict = sse_decode_opt_String(deserializer);
+    var var_dot = sse_decode_opt_box_autoadd_label_point(deserializer);
+    var var_cropPath = sse_decode_opt_String(deserializer);
+    return StrikeRow(
+      number: var_number,
+      strikeId: var_strikeId,
+      taken: var_taken,
+      position: var_position,
+      verdict: var_verdict,
+      dot: var_dot,
+      cropPath: var_cropPath,
+    );
+  }
+
+  @protected
+  StripSpan sse_decode_strip_span(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_f_64(deserializer);
+    var var_to = sse_decode_f_64(deserializer);
+    return StripSpan(from: var_from, to: var_to);
+  }
+
+  @protected
+  StripView sse_decode_strip_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_lineAt = sse_decode_f_64(deserializer);
+    var var_window = sse_decode_opt_box_autoadd_strip_span(deserializer);
+    var var_lineLabel = sse_decode_String(deserializer);
+    var var_targetSide = sse_decode_String(deserializer);
+    return StripView(
+      lineAt: var_lineAt,
+      window: var_window,
+      lineLabel: var_lineLabel,
+      targetSide: var_targetSide,
+    );
   }
 
   @protected
@@ -4487,6 +5555,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_powder_in(
+    PowderIn self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_powder_in(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_powder_stage(
+    PowderStage self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_powder_stage(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_read_log(ReadLog self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_read_log(self, serializer);
@@ -4517,6 +5603,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_shot_card(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_strip_span(
+    StripSpan self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_strip_span(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_strip_view(
+    StripView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_strip_view(self, serializer);
   }
 
   @protected
@@ -4888,6 +5992,66 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_powder_bar(
+    List<PowderBar> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_powder_bar(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_powder_club_row(
+    List<PowderClubRow> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_powder_club_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_powder_club_view(
+    List<PowderClubView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_powder_club_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_powder_history_row(
+    List<PowderHistoryRow> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_powder_history_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_powder_strike_card(
+    List<PowderStrikeCard> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_powder_strike_card(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_prim_f_64_strict(
     Float64List self,
     SseSerializer serializer,
@@ -4895,6 +6059,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     serializer.buffer.putFloat64List(self);
+  }
+
+  @protected
+  void sse_encode_list_prim_i_64_strict(
+    Int64List self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putInt64List(self);
   }
 
   @protected
@@ -4937,6 +6111,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_strike_dot(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_strike_row(
+    List<StrikeRow> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_strike_row(item, serializer);
     }
   }
 
@@ -5203,6 +6389,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_powder_stage(
+    PowderStage? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_powder_stage(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_record_string_string(
     (String, String)? self,
     SseSerializer serializer,
@@ -5238,6 +6437,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_shot_card(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_strip_span(
+    StripSpan? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_strip_span(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_strip_view(
+    StripView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_strip_view(self, serializer);
     }
   }
 
@@ -5290,6 +6515,140 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_powder_bar(PowderBar self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.strikeId, serializer);
+    sse_encode_powder_stage(self.stage, serializer);
+    sse_encode_strip_span(self.bar, serializer);
+    sse_encode_f_64(self.lowPointAt, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_club_row(
+    PowderClubRow self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.stageName, serializer);
+    sse_encode_String(self.levelLine, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_club_view(
+    PowderClubView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.category, serializer);
+    sse_encode_String(self.categoryName, serializer);
+    sse_encode_bool(self.canStart, serializer);
+    sse_encode_opt_box_autoadd_powder_stage(self.stage, serializer);
+    sse_encode_opt_String(self.stageName, serializer);
+    sse_encode_String(self.line, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_history_row(
+    PowderHistoryRow self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.date, serializer);
+    sse_encode_opt_String(self.stage, serializer);
+    sse_encode_String(self.from, serializer);
+    sse_encode_String(self.to, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_in(PowderIn self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.root, serializer);
+    sse_encode_String(self.playerId, serializer);
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.rawPath, serializer);
+    sse_encode_i_64(self.width, serializer);
+    sse_encode_i_64(self.height, serializer);
+    sse_encode_String(self.capturedAt, serializer);
+    sse_encode_String(self.now, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_outcome(PowderOutcome self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_powder_status(self.status, serializer);
+    sse_encode_list_powder_strike_card(self.strikes, serializer);
+    sse_encode_opt_String(self.pendingId, serializer);
+    sse_encode_opt_String(self.stripPath, serializer);
+    sse_encode_opt_box_autoadd_strip_view(self.strip, serializer);
+    sse_encode_opt_String(self.message, serializer);
+    sse_encode_bool(self.retakeHelps, serializer);
+    sse_encode_list_String(self.tapPrompts, serializer);
+    sse_encode_opt_String(self.noDivotLabel, serializer);
+    sse_encode_opt_String(self.lineNote, serializer);
+    sse_encode_opt_String(self.guesstimateNote, serializer);
+    sse_encode_String(self.blockLine, serializer);
+    sse_encode_opt_String(self.blockResult, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_progress_view(
+    PowderProgressView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.title, serializer);
+    sse_encode_strip_view(self.strip, serializer);
+    sse_encode_opt_String(self.windowLine, serializer);
+    sse_encode_opt_String(self.levelLine, serializer);
+    sse_encode_list_powder_bar(self.bars, serializer);
+    sse_encode_opt_String(self.guesstimateNote, serializer);
+    sse_encode_opt_String(self.estimateNote, serializer);
+    sse_encode_list_powder_history_row(self.history, serializer);
+    sse_encode_list_powder_club_row(self.clubs, serializer);
+    sse_encode_opt_String(self.recordNote, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_stage(PowderStage self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_status(PowderStatus self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_strike_card(
+    PowderStrikeCard self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.strikeId, serializer);
+    sse_encode_String(self.divot, serializer);
+    sse_encode_opt_String(self.verdict, serializer);
+    sse_encode_opt_String(self.ballFirst, serializer);
+    sse_encode_opt_String(self.lowPoint, serializer);
+    sse_encode_opt_box_autoadd_strip_span(self.bar, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.lowPointAt, serializer);
+  }
+
+  @protected
+  void sse_encode_powder_view(PowderView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_powder_stage(self.stage, serializer);
+    sse_encode_String(self.stageName, serializer);
+    sse_encode_String(self.levelLine, serializer);
+    sse_encode_opt_String(self.windowLine, serializer);
+    sse_encode_String(self.blockLine, serializer);
+  }
+
+  @protected
   void sse_encode_practice_mode(PracticeMode self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
@@ -5320,6 +6679,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_heat_map_view(self.heatMap, serializer);
     sse_encode_opt_String(self.heatMapNeeds, serializer);
     sse_encode_list_history_row(self.history, serializer);
+    sse_encode_list_strike_row(self.strikes, serializer);
     sse_encode_list_club_level_row(self.clubs, serializer);
     sse_encode_opt_String(self.recordNote, serializer);
   }
@@ -5449,8 +6809,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   @protected
   void sse_encode_strike_dot(StrikeDot self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.number, serializer);
     sse_encode_label_point(self.at, serializer);
     sse_encode_drill_stage(self.stage, serializer);
+  }
+
+  @protected
+  void sse_encode_strike_row(StrikeRow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.number, serializer);
+    sse_encode_String(self.strikeId, serializer);
+    sse_encode_String(self.taken, serializer);
+    sse_encode_String(self.position, serializer);
+    sse_encode_opt_String(self.verdict, serializer);
+    sse_encode_opt_box_autoadd_label_point(self.dot, serializer);
+    sse_encode_opt_String(self.cropPath, serializer);
+  }
+
+  @protected
+  void sse_encode_strip_span(StripSpan self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.from, serializer);
+    sse_encode_f_64(self.to, serializer);
+  }
+
+  @protected
+  void sse_encode_strip_view(StripView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.lineAt, serializer);
+    sse_encode_opt_box_autoadd_strip_span(self.window, serializer);
+    sse_encode_String(self.lineLabel, serializer);
+    sse_encode_String(self.targetSide, serializer);
   }
 
   @protected

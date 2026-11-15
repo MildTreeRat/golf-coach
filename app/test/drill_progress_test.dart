@@ -55,6 +55,7 @@ const emptyClub = ProgressView(
   patternNeeds: patternNeedsTen,
   heatMapNeeds: heatNeedsTen,
   history: [],
+  strikes: [],
   clubs: [],
 );
 
@@ -81,11 +82,49 @@ final heat = HeatMapView(
 /// Three strikes aimed at centre and two in differential practice, the last two out of order on
 /// purpose, since the painter is handed them by stage and not by place.
 const dots = [
-  StrikeDot(at: LabelPoint(x: 0.4, y: 0.5), stage: DrillStage.baseline),
-  StrikeDot(at: LabelPoint(x: 0.5, y: 0.6), stage: DrillStage.ladder),
-  StrikeDot(at: LabelPoint(x: 0.1, y: 0.5), stage: DrillStage.differential),
-  StrikeDot(at: LabelPoint(x: 0.55, y: 0.5), stage: DrillStage.recentre),
-  StrikeDot(at: LabelPoint(x: 0.9, y: 0.5), stage: DrillStage.differential),
+  StrikeDot(
+    number: 1,
+    at: LabelPoint(x: 0.4, y: 0.5),
+    stage: DrillStage.baseline,
+  ),
+  StrikeDot(
+    number: 2,
+    at: LabelPoint(x: 0.5, y: 0.6),
+    stage: DrillStage.ladder,
+  ),
+  StrikeDot(
+    number: 3,
+    at: LabelPoint(x: 0.1, y: 0.5),
+    stage: DrillStage.differential,
+  ),
+  StrikeDot(
+    number: 4,
+    at: LabelPoint(x: 0.55, y: 0.5),
+    stage: DrillStage.recentre,
+  ),
+  StrikeDot(
+    number: 5,
+    at: LabelPoint(x: 0.9, y: 0.5),
+    stage: DrillStage.differential,
+  ),
+];
+
+/// Two of the club's strikes as Rust lists them, numbered by when each photo was taken: one read, and
+/// one the golfer said missed the tape, which has no place and no crop. [M47 P7]
+const strikeRows = [
+  StrikeRow(
+    number: 1,
+    strikeId: 'a1b2-1',
+    taken: 'Nov 14, 3:06 pm',
+    position: '10.2 mm toe, 0.7 mm high',
+    dot: LabelPoint(x: 0.36, y: 0.6),
+  ),
+  StrikeRow(
+    number: 2,
+    strikeId: 'a1b2-2',
+    taken: 'Nov 14, 3:08 pm',
+    position: 'off the tape',
+  ),
 ];
 
 /// A club on the ladder with all of it: dots of both kinds, its circle, the pattern and the heat map,
@@ -109,6 +148,7 @@ ProgressView clubView({String? recordNote}) => ProgressView(
     ),
     HistoryRow(date: '2026-11-13', from: '12 mm', to: '10 mm'),
   ],
+  strikes: strikeRows,
   clubs: const [],
   recordNote: recordNote,
 );
@@ -129,6 +169,7 @@ ProgressView midIrons() => ProgressView(
     cellHeight: 1,
   ),
   history: const [],
+  strikes: const [],
   clubs: const [
     ClubLevelRow(
       club: '7i',

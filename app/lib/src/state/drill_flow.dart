@@ -84,8 +84,14 @@ class DrillFlow extends ChangeNotifier {
   String? _problem;
   DrillCall? _call;
   TapeOutcome? _blockEnd;
+  final List<Photo> _queue = [];
+  ({int index, int total})? _batch;
 
   DrillStep get step => _step;
+
+  /// Where a library batch has got to while it runs or waits for an answer: photo [index] of [total],
+  /// counted from 1, oldest first. `null` outside a batch. [M47 P7]
+  ({int index, int total})? get batch => _batch;
 
   /// A facade call or the camera is running.
   bool get busy => _busy;
@@ -228,11 +234,10 @@ class DrillFlow extends ChangeNotifier {
     _follow();
   });
 
-  /// The shutter: one photo of the label, decoded, read and stored. A cancel is nothing.
+  /// The shutter: one photo of the label, decoded, read and stored. A cancel is nothing. A batch still
+  /// waiting is left behind, its photos discarded: the camera's strike is the next one.
   Future<void> takePhoto() => _run(() async {
-    final view = _view;
-    final playerId = _playerId;
-    if (view == null || playerId == null) {
+    if (_view == null || _playerId == null) {
       return;
     }
     final Photo? photo;
@@ -244,6 +249,119 @@ class DrillFlow extends ChangeNotifier {
     }
     if (photo == null) {
       return;
+    }
+    _dropBatch();
+    await _record(photo);
+  });
+
+  /// "From library" (the M47 plan's D3): any number of photos of the label, read **oldest first** by
+  /// when each was taken (`photo_order`, C7), one at a time, as if each had been the shutter's. The
+  /// batch **pauses** at a strike that waits for the golfer, a tap or "Missed the tape?", and goes on
+  /// once it is answered ([pick], [declareOffTape]) or skipped ([skipWaiting]). A cancel is nothing.
+  ///
+  /// Refused whole under differential practice when more than one is picked, as Record refuses a batch
+  /// under a challenge: each strike there is hit at its own call, and the photos were taken before any
+  /// call was drawn. [M47 P7]
+  Future<void> importPhotos() => _run(() async {
+    if (_view == null || _playerId == null) {
+      return;
+    }
+    final PhotoPick pick;
+    try {
+      pick = await model.phone.pickPhotos();
+    } on PlatformException catch (refused) {
+      _refused('drill library', _sentenceOf(refused));
+      return;
+    }
+    for (final skipped in pick.skipped) {
+      model.logProblem('drill library', skipped);
+    }
+    final photos = pick.photos;
+    if (photos.isEmpty) {
+      return;
+    }
+    if (call != null && photos.length > 1) {
+      for (final copy in photos) {
+        unawaited(copy.discard());
+      }
+      _refused(
+        'drill library',
+        'Differential practice calls one strike at a time, so import one '
+            'photo for each call. None of the ${photos.length} photos was '
+            'recorded.',
+      );
+      return;
+    }
+    final List<int> order;
+    try {
+      order = await model.core.photoOrder(
+        capturedAt: [for (final photo in photos) photo.capturedAt],
+      );
+    } on Refusal catch (refusal) {
+      for (final copy in photos) {
+        unawaited(copy.discard());
+      }
+      _refused('drill library', refusal.message);
+      return;
+    }
+    _dropBatch();
+    _queue.addAll([for (final at in order) photos[at]]);
+    _batch = (index: 0, total: photos.length);
+    await _continueBatch();
+  });
+
+  /// The waiting strike left as it stands, and the batch's next photo read: the next photo stores it
+  /// as not read, as a camera's next photo does. Only inside a batch, which has no retake. [M47 P7]
+  Future<void> skipWaiting() => _run(() async {
+    if (_batch == null) {
+      return;
+    }
+    await _continueBatch();
+  });
+
+  /// The batch's photos read in turn until one waits for the golfer, a refusal stops it, or none is
+  /// left.
+  Future<void> _continueBatch() async {
+    final batch = _batch;
+    if (batch == null) {
+      return;
+    }
+    var index = batch.index;
+    while (_queue.isNotEmpty) {
+      final photo = _queue.removeAt(0);
+      index += 1;
+      _batch = (index: index, total: batch.total);
+      notifyListeners();
+      if (!await _record(photo)) {
+        // A refusal stands for every photo after it, as on Record. Each is a copy, and the library
+        // still holds the original.
+        _dropBatch();
+        return;
+      }
+      if (pendingId != null) {
+        return;
+      }
+    }
+    _batch = null;
+  }
+
+  /// A batch's photos not yet read, discarded, and the batch over.
+  void _dropBatch() {
+    for (final rest in _queue) {
+      unawaited(rest.discard());
+    }
+    _queue.clear();
+    _batch = null;
+  }
+
+  /// One photo, from the shutter or the library, decoded, read and stored, and kept once Rust has
+  /// answered. Whether Rust answered, which a refusal or an undecodable photo is not.
+  Future<bool> _record(Photo photo) async {
+    final view = _view;
+    final playerId = _playerId;
+    if (view == null || playerId == null) {
+      unawaited(photo.discard());
+      return false;
     }
     try {
       final DecodedPhoto decoded;
@@ -258,7 +376,7 @@ class DrillFlow extends ChangeNotifier {
           'The photo could not be opened, so nothing was stored: '
               '${_sentenceOf(unreadable)}',
         );
-        return;
+        return false;
       }
       final taken = TapeIn(
         root: model.root,
@@ -272,13 +390,15 @@ class DrillFlow extends ChangeNotifier {
         call: call,
       );
       await _answer(() => model.core.recordTapePhoto(photo: taken));
+      return _last != null;
     } finally {
       // Once Rust has answered, whatever it said, and on a photo that never reached it, which is the
-      // one most worth having at the desk. Kept rather than discarded since P29. Not awaited: it never
-      // throws, and the card need not wait on a move.
+      // one most worth having at the desk. Kept rather than discarded since P29, a library photo's
+      // copy too (the user's "we can never have too much data"). Not awaited: it never throws, and
+      // the card need not wait on a move.
       unawaited(photo.keep('${model.root}/$tapeOriginalsPath'));
     }
-  });
+  }
 
   /// The golfer's tap on the waiting strike's crop, [x] and [y] from 0 to 1 across it as drawn.
   Future<void> pick(double x, double y) => _run(() async {
@@ -295,9 +415,13 @@ class DrillFlow extends ChangeNotifier {
         now: model.now(),
       ),
     );
+    if (_last != null) {
+      await _continueBatch();
+    }
   });
 
-  /// "Missed the tape", for a strike that left no new mark.
+  /// "Missed the tape", for a strike that left no new mark: the answer to the card's question (the M47
+  /// plan's D2). Inside a batch, the batch goes on after it, as after a [pick].
   Future<void> declareOffTape() => _run(() async {
     final pending = pendingId;
     if (_last?.status != TapeStatus.noNewMark || pending == null) {
@@ -310,6 +434,9 @@ class DrillFlow extends ChangeNotifier {
         now: model.now(),
       ),
     );
+    if (_last != null) {
+      await _continueBatch();
+    }
   });
 
   /// The golfer's answer to the waiting suggestion, from the block's sheet or the page. Whether one
@@ -440,6 +567,7 @@ class DrillFlow extends ChangeNotifier {
   /// Out of the open club, back to the clubs. A strike waiting there stays waiting, and that club's next
   /// photo stores it (P19 finding 3).
   void _close() {
+    _dropBatch();
     _club = null;
     _view = null;
     _last = null;

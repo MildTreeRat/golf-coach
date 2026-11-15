@@ -46,6 +46,13 @@ class FakeCore implements GolfCore {
   /// Every `now` the app passed, to check its spelling.
   final List<String> nows = [];
 
+  /// What `photo_order` answers: the indices in reading order, or none to answer them as given. A
+  /// `String` refuses. [M47 P7]
+  Object? photoOrderAnswer;
+
+  /// Every list of times `photo_order` was given, in order. [M47 P7]
+  final List<List<String>> ordered = [];
+
   /// What each `record_photo` answers, in order: a [RecordOutcome], or a `String` it refuses with. A
   /// call with nothing queued fails the test, since the test did not say what Rust answered. [M38 P21]
   final List<Object> recordAnswers = [];
@@ -605,6 +612,19 @@ class FakeCore implements GolfCore {
     calls.add('declareOffTape $pendingId');
     nows.add(now);
     return _tapeAnswer('declareOffTape');
+  }
+
+  /// Logged as `photoOrder <n>`. [M47 P7]
+  @override
+  Future<List<int>> photoOrder({required List<String> capturedAt}) async {
+    calls.add('photoOrder ${capturedAt.length}');
+    ordered.add(capturedAt);
+    final answer = photoOrderAnswer;
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as List<int>? ??
+        [for (var at = 0; at < capturedAt.length; at++) at];
   }
 
   /// Logged as `answerSuggestion <club> <accept>`. [M46 P24]

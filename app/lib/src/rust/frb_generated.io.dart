@@ -16,6 +16,7 @@ import 'third_party/app/api/bay.dart';
 import 'third_party/app/api/drill.dart';
 import 'third_party/app/api/export.dart';
 import 'third_party/app/api/history.dart';
+import 'third_party/app/api/powder.dart';
 import 'third_party/app/api/profile.dart';
 import 'third_party/app/api/record.dart';
 import 'third_party/app/api/review.dart';
@@ -96,6 +97,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlayerView dco_decode_box_autoadd_player_view(dynamic raw);
 
   @protected
+  PowderIn dco_decode_box_autoadd_powder_in(dynamic raw);
+
+  @protected
+  PowderStage dco_decode_box_autoadd_powder_stage(dynamic raw);
+
+  @protected
   ReadLog dco_decode_box_autoadd_read_log(dynamic raw);
 
   @protected
@@ -106,6 +113,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotCard dco_decode_box_autoadd_shot_card(dynamic raw);
+
+  @protected
+  StripSpan dco_decode_box_autoadd_strip_span(dynamic raw);
+
+  @protected
+  StripView dco_decode_box_autoadd_strip_view(dynamic raw);
 
   @protected
   TapeIn dco_decode_box_autoadd_tape_in(dynamic raw);
@@ -222,7 +235,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<NumberRow> dco_decode_list_number_row(dynamic raw);
 
   @protected
+  List<PowderBar> dco_decode_list_powder_bar(dynamic raw);
+
+  @protected
+  List<PowderClubRow> dco_decode_list_powder_club_row(dynamic raw);
+
+  @protected
+  List<PowderClubView> dco_decode_list_powder_club_view(dynamic raw);
+
+  @protected
+  List<PowderHistoryRow> dco_decode_list_powder_history_row(dynamic raw);
+
+  @protected
+  List<PowderStrikeCard> dco_decode_list_powder_strike_card(dynamic raw);
+
+  @protected
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
+
+  @protected
+  Int64List dco_decode_list_prim_i_64_strict(dynamic raw);
 
   @protected
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
@@ -235,6 +266,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<StrikeDot> dco_decode_list_strike_dot(dynamic raw);
+
+  @protected
+  List<StrikeRow> dco_decode_list_strike_row(dynamic raw);
 
   @protected
   List<TapeStrikeCard> dco_decode_list_tape_strike_card(dynamic raw);
@@ -303,6 +337,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlayerView? dco_decode_opt_box_autoadd_player_view(dynamic raw);
 
   @protected
+  PowderStage? dco_decode_opt_box_autoadd_powder_stage(dynamic raw);
+
+  @protected
   (String, String)? dco_decode_opt_box_autoadd_record_string_string(
     dynamic raw,
   );
@@ -312,6 +349,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotCard? dco_decode_opt_box_autoadd_shot_card(dynamic raw);
+
+  @protected
+  StripSpan? dco_decode_opt_box_autoadd_strip_span(dynamic raw);
+
+  @protected
+  StripView? dco_decode_opt_box_autoadd_strip_view(dynamic raw);
 
   @protected
   TargetShape? dco_decode_opt_box_autoadd_target_shape(dynamic raw);
@@ -324,6 +367,39 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlayerView dco_decode_player_view(dynamic raw);
+
+  @protected
+  PowderBar dco_decode_powder_bar(dynamic raw);
+
+  @protected
+  PowderClubRow dco_decode_powder_club_row(dynamic raw);
+
+  @protected
+  PowderClubView dco_decode_powder_club_view(dynamic raw);
+
+  @protected
+  PowderHistoryRow dco_decode_powder_history_row(dynamic raw);
+
+  @protected
+  PowderIn dco_decode_powder_in(dynamic raw);
+
+  @protected
+  PowderOutcome dco_decode_powder_outcome(dynamic raw);
+
+  @protected
+  PowderProgressView dco_decode_powder_progress_view(dynamic raw);
+
+  @protected
+  PowderStage dco_decode_powder_stage(dynamic raw);
+
+  @protected
+  PowderStatus dco_decode_powder_status(dynamic raw);
+
+  @protected
+  PowderStrikeCard dco_decode_powder_strike_card(dynamic raw);
+
+  @protected
+  PowderView dco_decode_powder_view(dynamic raw);
 
   @protected
   PracticeMode dco_decode_practice_mode(dynamic raw);
@@ -372,6 +448,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   StrikeDot dco_decode_strike_dot(dynamic raw);
+
+  @protected
+  StrikeRow dco_decode_strike_row(dynamic raw);
+
+  @protected
+  StripSpan dco_decode_strip_span(dynamic raw);
+
+  @protected
+  StripView dco_decode_strip_view(dynamic raw);
 
   @protected
   TapeIn dco_decode_tape_in(dynamic raw);
@@ -489,6 +574,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlayerView sse_decode_box_autoadd_player_view(SseDeserializer deserializer);
 
   @protected
+  PowderIn sse_decode_box_autoadd_powder_in(SseDeserializer deserializer);
+
+  @protected
+  PowderStage sse_decode_box_autoadd_powder_stage(SseDeserializer deserializer);
+
+  @protected
   ReadLog sse_decode_box_autoadd_read_log(SseDeserializer deserializer);
 
   @protected
@@ -501,6 +592,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotCard sse_decode_box_autoadd_shot_card(SseDeserializer deserializer);
+
+  @protected
+  StripSpan sse_decode_box_autoadd_strip_span(SseDeserializer deserializer);
+
+  @protected
+  StripView sse_decode_box_autoadd_strip_view(SseDeserializer deserializer);
 
   @protected
   TapeIn sse_decode_box_autoadd_tape_in(SseDeserializer deserializer);
@@ -625,7 +722,33 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<NumberRow> sse_decode_list_number_row(SseDeserializer deserializer);
 
   @protected
+  List<PowderBar> sse_decode_list_powder_bar(SseDeserializer deserializer);
+
+  @protected
+  List<PowderClubRow> sse_decode_list_powder_club_row(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PowderClubView> sse_decode_list_powder_club_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PowderHistoryRow> sse_decode_list_powder_history_row(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<PowderStrikeCard> sse_decode_list_powder_strike_card(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
+
+  @protected
+  Int64List sse_decode_list_prim_i_64_strict(SseDeserializer deserializer);
 
   @protected
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
@@ -638,6 +761,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<StrikeDot> sse_decode_list_strike_dot(SseDeserializer deserializer);
+
+  @protected
+  List<StrikeRow> sse_decode_list_strike_row(SseDeserializer deserializer);
 
   @protected
   List<TapeStrikeCard> sse_decode_list_tape_strike_card(
@@ -726,6 +852,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PowderStage? sse_decode_opt_box_autoadd_powder_stage(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   (String, String)? sse_decode_opt_box_autoadd_record_string_string(
     SseDeserializer deserializer,
   );
@@ -737,6 +868,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotCard? sse_decode_opt_box_autoadd_shot_card(SseDeserializer deserializer);
+
+  @protected
+  StripSpan? sse_decode_opt_box_autoadd_strip_span(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  StripView? sse_decode_opt_box_autoadd_strip_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   TargetShape? sse_decode_opt_box_autoadd_target_shape(
@@ -751,6 +892,41 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PlayerView sse_decode_player_view(SseDeserializer deserializer);
+
+  @protected
+  PowderBar sse_decode_powder_bar(SseDeserializer deserializer);
+
+  @protected
+  PowderClubRow sse_decode_powder_club_row(SseDeserializer deserializer);
+
+  @protected
+  PowderClubView sse_decode_powder_club_view(SseDeserializer deserializer);
+
+  @protected
+  PowderHistoryRow sse_decode_powder_history_row(SseDeserializer deserializer);
+
+  @protected
+  PowderIn sse_decode_powder_in(SseDeserializer deserializer);
+
+  @protected
+  PowderOutcome sse_decode_powder_outcome(SseDeserializer deserializer);
+
+  @protected
+  PowderProgressView sse_decode_powder_progress_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PowderStage sse_decode_powder_stage(SseDeserializer deserializer);
+
+  @protected
+  PowderStatus sse_decode_powder_status(SseDeserializer deserializer);
+
+  @protected
+  PowderStrikeCard sse_decode_powder_strike_card(SseDeserializer deserializer);
+
+  @protected
+  PowderView sse_decode_powder_view(SseDeserializer deserializer);
 
   @protected
   PracticeMode sse_decode_practice_mode(SseDeserializer deserializer);
@@ -801,6 +977,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   StrikeDot sse_decode_strike_dot(SseDeserializer deserializer);
+
+  @protected
+  StrikeRow sse_decode_strike_row(SseDeserializer deserializer);
+
+  @protected
+  StripSpan sse_decode_strip_span(SseDeserializer deserializer);
+
+  @protected
+  StripView sse_decode_strip_view(SseDeserializer deserializer);
 
   @protected
   TapeIn sse_decode_tape_in(SseDeserializer deserializer);
@@ -950,6 +1135,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_powder_in(
+    PowderIn self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_powder_stage(
+    PowderStage self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_read_log(ReadLog self, SseSerializer serializer);
 
   @protected
@@ -967,6 +1164,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_shot_card(
     ShotCard self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_strip_span(
+    StripSpan self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_strip_view(
+    StripView self,
     SseSerializer serializer,
   );
 
@@ -1118,8 +1327,44 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_powder_bar(
+    List<PowderBar> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_powder_club_row(
+    List<PowderClubRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_powder_club_view(
+    List<PowderClubView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_powder_history_row(
+    List<PowderHistoryRow> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_powder_strike_card(
+    List<PowderStrikeCard> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_prim_f_64_strict(
     Float64List self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_prim_i_64_strict(
+    Int64List self,
     SseSerializer serializer,
   );
 
@@ -1141,6 +1386,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_strike_dot(
     List<StrikeDot> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_strike_row(
+    List<StrikeRow> self,
     SseSerializer serializer,
   );
 
@@ -1265,6 +1516,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_powder_stage(
+    PowderStage? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_record_string_string(
     (String, String)? self,
     SseSerializer serializer,
@@ -1283,6 +1540,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_strip_span(
+    StripSpan? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_strip_view(
+    StripView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_target_shape(
     TargetShape? self,
     SseSerializer serializer,
@@ -1296,6 +1565,51 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_player_view(PlayerView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_powder_bar(PowderBar self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_powder_club_row(PowderClubRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_powder_club_view(
+    PowderClubView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_powder_history_row(
+    PowderHistoryRow self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_powder_in(PowderIn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_powder_outcome(PowderOutcome self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_powder_progress_view(
+    PowderProgressView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_powder_stage(PowderStage self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_powder_status(PowderStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_powder_strike_card(
+    PowderStrikeCard self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_powder_view(PowderView self, SseSerializer serializer);
 
   @protected
   void sse_encode_practice_mode(PracticeMode self, SseSerializer serializer);
@@ -1347,6 +1661,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_strike_dot(StrikeDot self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_strike_row(StrikeRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_strip_span(StripSpan self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_strip_view(StripView self, SseSerializer serializer);
 
   @protected
   void sse_encode_tape_in(TapeIn self, SseSerializer serializer);

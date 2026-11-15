@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -921654473;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -65622774;
 
 // Section: executor
 
@@ -309,6 +309,42 @@ fn wire__app__api__setup__create_golfer_impl(
         },
     )
 }
+fn wire__app__api__powder__declare_no_divot_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "declare_no_divot",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_pending_id = <String>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        app::api::powder::declare_no_divot(api_root, api_pending_id, api_now)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__drill__declare_off_tape_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -514,6 +550,47 @@ fn wire__app__api__export__export_status_impl(
             move |context| {
                 transform_result_sse::<_, ()>((move || {
                     let output_ok = Ok::<_, ()>(app::api::export::export_status(api_root))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__powder__fresh_powder_baseline_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "fresh_powder_baseline",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::fresh_powder_baseline(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_now,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -790,6 +867,82 @@ fn wire__app__api__record__log_read_impl(
         },
     )
 }
+fn wire__app__api__drill__photo_order_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "photo_order",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_captured_at = <Vec<String>>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::drill::photo_order(api_captured_at)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__powder__pick_divot_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "pick_divot",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_pending_id = <String>::sse_decode(&mut deserializer);
+            let api_start_x = <f64>::sse_decode(&mut deserializer);
+            let api_end_x = <f64>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::pick_divot(
+                        api_root,
+                        api_pending_id,
+                        api_start_x,
+                        api_end_x,
+                        api_now,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__drill__pick_mark_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -833,6 +986,115 @@ fn wire__app__api__drill__pick_mark_impl(
         },
     )
 }
+fn wire__app__api__powder__powder_category_progress_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "powder_category_progress",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_category = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::powder_category_progress(
+                        api_root,
+                        api_player_id,
+                        api_category,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__powder__powder_clubs_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "powder_clubs",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::powder_clubs(api_root, api_player_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__powder__powder_progress_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "powder_progress",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        app::api::powder::powder_progress(api_root, api_player_id, api_club)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__record__record_photo_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -860,6 +1122,39 @@ fn wire__app__api__record__record_photo_impl(
             move |context| {
                 transform_result_sse::<_, String>((move || {
                     let output_ok = app::api::record::record_photo(api_photo)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__powder__record_powder_photo_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "record_powder_photo",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_photo = <app::api::powder::PowderIn>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::record_powder_photo(api_photo)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1266,6 +1561,43 @@ fn wire__app__api__drill__start_drill_impl(
         },
     )
 }
+fn wire__app__api__powder__start_powder_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "start_powder",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        app::api::powder::start_powder(api_root, api_player_id, api_club, api_now)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__bay__truth_report_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1508,6 +1840,95 @@ const _: fn() = || {
         let _: Option<String> = PlayerView.nothing_listed;
     }
     {
+        let PowderBar = None::<app::api::powder::PowderBar>.unwrap();
+        let _: String = PowderBar.strike_id;
+        let _: app::api::powder::PowderStage = PowderBar.stage;
+        let _: app::api::powder::StripSpan = PowderBar.bar;
+        let _: f64 = PowderBar.low_point_at;
+    }
+    {
+        let PowderClubRow = None::<app::api::powder::PowderClubRow>.unwrap();
+        let _: String = PowderClubRow.club;
+        let _: String = PowderClubRow.stage_name;
+        let _: String = PowderClubRow.level_line;
+    }
+    {
+        let PowderClubView = None::<app::api::powder::PowderClubView>.unwrap();
+        let _: String = PowderClubView.club;
+        let _: String = PowderClubView.category;
+        let _: String = PowderClubView.category_name;
+        let _: bool = PowderClubView.can_start;
+        let _: Option<app::api::powder::PowderStage> = PowderClubView.stage;
+        let _: Option<String> = PowderClubView.stage_name;
+        let _: String = PowderClubView.line;
+    }
+    {
+        let PowderHistoryRow = None::<app::api::powder::PowderHistoryRow>.unwrap();
+        let _: String = PowderHistoryRow.date;
+        let _: Option<String> = PowderHistoryRow.stage;
+        let _: String = PowderHistoryRow.from;
+        let _: String = PowderHistoryRow.to;
+    }
+    {
+        let PowderIn = None::<app::api::powder::PowderIn>.unwrap();
+        let _: String = PowderIn.root;
+        let _: String = PowderIn.player_id;
+        let _: String = PowderIn.club;
+        let _: String = PowderIn.raw_path;
+        let _: i64 = PowderIn.width;
+        let _: i64 = PowderIn.height;
+        let _: String = PowderIn.captured_at;
+        let _: String = PowderIn.now;
+    }
+    {
+        let PowderOutcome = None::<app::api::powder::PowderOutcome>.unwrap();
+        let _: app::api::powder::PowderStatus = PowderOutcome.status;
+        let _: Vec<app::api::powder::PowderStrikeCard> = PowderOutcome.strikes;
+        let _: Option<String> = PowderOutcome.pending_id;
+        let _: Option<String> = PowderOutcome.strip_path;
+        let _: Option<app::api::powder::StripView> = PowderOutcome.strip;
+        let _: Option<String> = PowderOutcome.message;
+        let _: bool = PowderOutcome.retake_helps;
+        let _: Vec<String> = PowderOutcome.tap_prompts;
+        let _: Option<String> = PowderOutcome.no_divot_label;
+        let _: Option<String> = PowderOutcome.line_note;
+        let _: Option<String> = PowderOutcome.guesstimate_note;
+        let _: String = PowderOutcome.block_line;
+        let _: Option<String> = PowderOutcome.block_result;
+    }
+    {
+        let PowderProgressView = None::<app::api::powder::PowderProgressView>.unwrap();
+        let _: String = PowderProgressView.title;
+        let _: app::api::powder::StripView = PowderProgressView.strip;
+        let _: Option<String> = PowderProgressView.window_line;
+        let _: Option<String> = PowderProgressView.level_line;
+        let _: Vec<app::api::powder::PowderBar> = PowderProgressView.bars;
+        let _: Option<String> = PowderProgressView.guesstimate_note;
+        let _: Option<String> = PowderProgressView.estimate_note;
+        let _: Vec<app::api::powder::PowderHistoryRow> = PowderProgressView.history;
+        let _: Vec<app::api::powder::PowderClubRow> = PowderProgressView.clubs;
+        let _: Option<String> = PowderProgressView.record_note;
+    }
+    {
+        let PowderStrikeCard = None::<app::api::powder::PowderStrikeCard>.unwrap();
+        let _: String = PowderStrikeCard.strike_id;
+        let _: String = PowderStrikeCard.divot;
+        let _: Option<String> = PowderStrikeCard.verdict;
+        let _: Option<String> = PowderStrikeCard.ball_first;
+        let _: Option<String> = PowderStrikeCard.low_point;
+        let _: Option<app::api::powder::StripSpan> = PowderStrikeCard.bar;
+        let _: Option<f64> = PowderStrikeCard.low_point_at;
+    }
+    {
+        let PowderView = None::<app::api::powder::PowderView>.unwrap();
+        let _: String = PowderView.club;
+        let _: app::api::powder::PowderStage = PowderView.stage;
+        let _: String = PowderView.stage_name;
+        let _: String = PowderView.level_line;
+        let _: Option<String> = PowderView.window_line;
+        let _: String = PowderView.block_line;
+    }
+    {
         let ProfileView = None::<app::api::profile::ProfileView>.unwrap();
         let _: String = ProfileView.player_id;
         let _: String = ProfileView.preamble;
@@ -1529,6 +1950,7 @@ const _: fn() = || {
         let _: Option<app::api::drill::HeatMapView> = ProgressView.heat_map;
         let _: Option<String> = ProgressView.heat_map_needs;
         let _: Vec<app::api::drill::HistoryRow> = ProgressView.history;
+        let _: Vec<app::api::drill::StrikeRow> = ProgressView.strikes;
         let _: Vec<app::api::drill::ClubLevelRow> = ProgressView.clubs;
         let _: Option<String> = ProgressView.record_note;
     }
@@ -1612,8 +2034,31 @@ const _: fn() = || {
     }
     {
         let StrikeDot = None::<app::api::drill::StrikeDot>.unwrap();
+        let _: i64 = StrikeDot.number;
         let _: app::api::drill::LabelPoint = StrikeDot.at;
         let _: app::api::drill::DrillStage = StrikeDot.stage;
+    }
+    {
+        let StrikeRow = None::<app::api::drill::StrikeRow>.unwrap();
+        let _: i64 = StrikeRow.number;
+        let _: String = StrikeRow.strike_id;
+        let _: String = StrikeRow.taken;
+        let _: String = StrikeRow.position;
+        let _: Option<String> = StrikeRow.verdict;
+        let _: Option<app::api::drill::LabelPoint> = StrikeRow.dot;
+        let _: Option<String> = StrikeRow.crop_path;
+    }
+    {
+        let StripSpan = None::<app::api::powder::StripSpan>.unwrap();
+        let _: f64 = StripSpan.from;
+        let _: f64 = StripSpan.to;
+    }
+    {
+        let StripView = None::<app::api::powder::StripView>.unwrap();
+        let _: f64 = StripView.line_at;
+        let _: Option<app::api::powder::StripSpan> = StripView.window;
+        let _: String = StripView.line_label;
+        let _: String = StripView.target_side;
     }
     {
         let TapeIn = None::<app::api::drill::TapeIn>.unwrap();
@@ -2341,6 +2786,70 @@ impl SseDecode for Vec<app::api::profile::NumberRow> {
     }
 }
 
+impl SseDecode for Vec<app::api::powder::PowderBar> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::powder::PowderBar>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<app::api::powder::PowderClubRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::powder::PowderClubRow>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<app::api::powder::PowderClubView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::powder::PowderClubView>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<app::api::powder::PowderHistoryRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::powder::PowderHistoryRow>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<app::api::powder::PowderStrikeCard> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::powder::PowderStrikeCard>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2348,6 +2857,18 @@ impl SseDecode for Vec<f64> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<f64>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<i64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<i64>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2396,6 +2917,18 @@ impl SseDecode for Vec<app::api::drill::StrikeDot> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<app::api::drill::StrikeDot>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<app::api::drill::StrikeRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::drill::StrikeRow>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -2663,6 +3196,17 @@ impl SseDecode for Option<app::api::profile::PlayerView> {
     }
 }
 
+impl SseDecode for Option<app::api::powder::PowderStage> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<app::api::powder::PowderStage>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<(String, String)> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2690,6 +3234,28 @@ impl SseDecode for Option<app::api::record::ShotCard> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<app::api::record::ShotCard>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<app::api::powder::StripSpan> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<app::api::powder::StripSpan>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<app::api::powder::StripView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<app::api::powder::StripView>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -2772,6 +3338,230 @@ impl SseDecode for app::api::profile::PlayerView {
     }
 }
 
+impl SseDecode for app::api::powder::PowderBar {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_strikeId = <String>::sse_decode(deserializer);
+        let mut var_stage = <app::api::powder::PowderStage>::sse_decode(deserializer);
+        let mut var_bar = <app::api::powder::StripSpan>::sse_decode(deserializer);
+        let mut var_lowPointAt = <f64>::sse_decode(deserializer);
+        return app::api::powder::PowderBar {
+            strike_id: var_strikeId,
+            stage: var_stage,
+            bar: var_bar,
+            low_point_at: var_lowPointAt,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderClubRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_club = <String>::sse_decode(deserializer);
+        let mut var_stageName = <String>::sse_decode(deserializer);
+        let mut var_levelLine = <String>::sse_decode(deserializer);
+        return app::api::powder::PowderClubRow {
+            club: var_club,
+            stage_name: var_stageName,
+            level_line: var_levelLine,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderClubView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_club = <String>::sse_decode(deserializer);
+        let mut var_category = <String>::sse_decode(deserializer);
+        let mut var_categoryName = <String>::sse_decode(deserializer);
+        let mut var_canStart = <bool>::sse_decode(deserializer);
+        let mut var_stage = <Option<app::api::powder::PowderStage>>::sse_decode(deserializer);
+        let mut var_stageName = <Option<String>>::sse_decode(deserializer);
+        let mut var_line = <String>::sse_decode(deserializer);
+        return app::api::powder::PowderClubView {
+            club: var_club,
+            category: var_category,
+            category_name: var_categoryName,
+            can_start: var_canStart,
+            stage: var_stage,
+            stage_name: var_stageName,
+            line: var_line,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderHistoryRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_date = <String>::sse_decode(deserializer);
+        let mut var_stage = <Option<String>>::sse_decode(deserializer);
+        let mut var_from = <String>::sse_decode(deserializer);
+        let mut var_to = <String>::sse_decode(deserializer);
+        return app::api::powder::PowderHistoryRow {
+            date: var_date,
+            stage: var_stage,
+            from: var_from,
+            to: var_to,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderIn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_root = <String>::sse_decode(deserializer);
+        let mut var_playerId = <String>::sse_decode(deserializer);
+        let mut var_club = <String>::sse_decode(deserializer);
+        let mut var_rawPath = <String>::sse_decode(deserializer);
+        let mut var_width = <i64>::sse_decode(deserializer);
+        let mut var_height = <i64>::sse_decode(deserializer);
+        let mut var_capturedAt = <String>::sse_decode(deserializer);
+        let mut var_now = <String>::sse_decode(deserializer);
+        return app::api::powder::PowderIn {
+            root: var_root,
+            player_id: var_playerId,
+            club: var_club,
+            raw_path: var_rawPath,
+            width: var_width,
+            height: var_height,
+            captured_at: var_capturedAt,
+            now: var_now,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_status = <app::api::powder::PowderStatus>::sse_decode(deserializer);
+        let mut var_strikes = <Vec<app::api::powder::PowderStrikeCard>>::sse_decode(deserializer);
+        let mut var_pendingId = <Option<String>>::sse_decode(deserializer);
+        let mut var_stripPath = <Option<String>>::sse_decode(deserializer);
+        let mut var_strip = <Option<app::api::powder::StripView>>::sse_decode(deserializer);
+        let mut var_message = <Option<String>>::sse_decode(deserializer);
+        let mut var_retakeHelps = <bool>::sse_decode(deserializer);
+        let mut var_tapPrompts = <Vec<String>>::sse_decode(deserializer);
+        let mut var_noDivotLabel = <Option<String>>::sse_decode(deserializer);
+        let mut var_lineNote = <Option<String>>::sse_decode(deserializer);
+        let mut var_guesstimateNote = <Option<String>>::sse_decode(deserializer);
+        let mut var_blockLine = <String>::sse_decode(deserializer);
+        let mut var_blockResult = <Option<String>>::sse_decode(deserializer);
+        return app::api::powder::PowderOutcome {
+            status: var_status,
+            strikes: var_strikes,
+            pending_id: var_pendingId,
+            strip_path: var_stripPath,
+            strip: var_strip,
+            message: var_message,
+            retake_helps: var_retakeHelps,
+            tap_prompts: var_tapPrompts,
+            no_divot_label: var_noDivotLabel,
+            line_note: var_lineNote,
+            guesstimate_note: var_guesstimateNote,
+            block_line: var_blockLine,
+            block_result: var_blockResult,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderProgressView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_title = <String>::sse_decode(deserializer);
+        let mut var_strip = <app::api::powder::StripView>::sse_decode(deserializer);
+        let mut var_windowLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_levelLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_bars = <Vec<app::api::powder::PowderBar>>::sse_decode(deserializer);
+        let mut var_guesstimateNote = <Option<String>>::sse_decode(deserializer);
+        let mut var_estimateNote = <Option<String>>::sse_decode(deserializer);
+        let mut var_history = <Vec<app::api::powder::PowderHistoryRow>>::sse_decode(deserializer);
+        let mut var_clubs = <Vec<app::api::powder::PowderClubRow>>::sse_decode(deserializer);
+        let mut var_recordNote = <Option<String>>::sse_decode(deserializer);
+        return app::api::powder::PowderProgressView {
+            title: var_title,
+            strip: var_strip,
+            window_line: var_windowLine,
+            level_line: var_levelLine,
+            bars: var_bars,
+            guesstimate_note: var_guesstimateNote,
+            estimate_note: var_estimateNote,
+            history: var_history,
+            clubs: var_clubs,
+            record_note: var_recordNote,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderStage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => app::api::powder::PowderStage::Baseline,
+            1 => app::api::powder::PowderStage::Ladder,
+            _ => unreachable!("Invalid variant for PowderStage: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => app::api::powder::PowderStatus::Read,
+            1 => app::api::powder::PowderStatus::Picked,
+            2 => app::api::powder::PowderStatus::NoDivot,
+            3 => app::api::powder::PowderStatus::NeedsPick,
+            4 => app::api::powder::PowderStatus::NoNewDivot,
+            5 => app::api::powder::PowderStatus::NotRead,
+            _ => unreachable!("Invalid variant for PowderStatus: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderStrikeCard {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_strikeId = <String>::sse_decode(deserializer);
+        let mut var_divot = <String>::sse_decode(deserializer);
+        let mut var_verdict = <Option<String>>::sse_decode(deserializer);
+        let mut var_ballFirst = <Option<String>>::sse_decode(deserializer);
+        let mut var_lowPoint = <Option<String>>::sse_decode(deserializer);
+        let mut var_bar = <Option<app::api::powder::StripSpan>>::sse_decode(deserializer);
+        let mut var_lowPointAt = <Option<f64>>::sse_decode(deserializer);
+        return app::api::powder::PowderStrikeCard {
+            strike_id: var_strikeId,
+            divot: var_divot,
+            verdict: var_verdict,
+            ball_first: var_ballFirst,
+            low_point: var_lowPoint,
+            bar: var_bar,
+            low_point_at: var_lowPointAt,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::PowderView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_club = <String>::sse_decode(deserializer);
+        let mut var_stage = <app::api::powder::PowderStage>::sse_decode(deserializer);
+        let mut var_stageName = <String>::sse_decode(deserializer);
+        let mut var_levelLine = <String>::sse_decode(deserializer);
+        let mut var_windowLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_blockLine = <String>::sse_decode(deserializer);
+        return app::api::powder::PowderView {
+            club: var_club,
+            stage: var_stage,
+            stage_name: var_stageName,
+            level_line: var_levelLine,
+            window_line: var_windowLine,
+            block_line: var_blockLine,
+        };
+    }
+}
+
 impl SseDecode for app::api::setup::PracticeMode {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -2819,6 +3609,7 @@ impl SseDecode for app::api::drill::ProgressView {
         let mut var_heatMap = <Option<app::api::drill::HeatMapView>>::sse_decode(deserializer);
         let mut var_heatMapNeeds = <Option<String>>::sse_decode(deserializer);
         let mut var_history = <Vec<app::api::drill::HistoryRow>>::sse_decode(deserializer);
+        let mut var_strikes = <Vec<app::api::drill::StrikeRow>>::sse_decode(deserializer);
         let mut var_clubs = <Vec<app::api::drill::ClubLevelRow>>::sse_decode(deserializer);
         let mut var_recordNote = <Option<String>>::sse_decode(deserializer);
         return app::api::drill::ProgressView {
@@ -2834,6 +3625,7 @@ impl SseDecode for app::api::drill::ProgressView {
             heat_map: var_heatMap,
             heat_map_needs: var_heatMapNeeds,
             history: var_history,
+            strikes: var_strikes,
             clubs: var_clubs,
             record_note: var_recordNote,
         };
@@ -3066,11 +3858,63 @@ impl SseDecode for app::api::history::ShotRow {
 impl SseDecode for app::api::drill::StrikeDot {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_number = <i64>::sse_decode(deserializer);
         let mut var_at = <app::api::drill::LabelPoint>::sse_decode(deserializer);
         let mut var_stage = <app::api::drill::DrillStage>::sse_decode(deserializer);
         return app::api::drill::StrikeDot {
+            number: var_number,
             at: var_at,
             stage: var_stage,
+        };
+    }
+}
+
+impl SseDecode for app::api::drill::StrikeRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_number = <i64>::sse_decode(deserializer);
+        let mut var_strikeId = <String>::sse_decode(deserializer);
+        let mut var_taken = <String>::sse_decode(deserializer);
+        let mut var_position = <String>::sse_decode(deserializer);
+        let mut var_verdict = <Option<String>>::sse_decode(deserializer);
+        let mut var_dot = <Option<app::api::drill::LabelPoint>>::sse_decode(deserializer);
+        let mut var_cropPath = <Option<String>>::sse_decode(deserializer);
+        return app::api::drill::StrikeRow {
+            number: var_number,
+            strike_id: var_strikeId,
+            taken: var_taken,
+            position: var_position,
+            verdict: var_verdict,
+            dot: var_dot,
+            crop_path: var_cropPath,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::StripSpan {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_from = <f64>::sse_decode(deserializer);
+        let mut var_to = <f64>::sse_decode(deserializer);
+        return app::api::powder::StripSpan {
+            from: var_from,
+            to: var_to,
+        };
+    }
+}
+
+impl SseDecode for app::api::powder::StripView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_lineAt = <f64>::sse_decode(deserializer);
+        let mut var_window = <Option<app::api::powder::StripSpan>>::sse_decode(deserializer);
+        let mut var_lineLabel = <String>::sse_decode(deserializer);
+        let mut var_targetSide = <String>::sse_decode(deserializer);
+        return app::api::powder::StripView {
+            line_at: var_lineAt,
+            window: var_window,
+            line_label: var_lineLabel,
+            target_side: var_targetSide,
         };
     }
 }
@@ -3361,33 +4205,44 @@ fn pde_ffi_dispatcher_primary_impl(
         5 => wire__app__api__drill__category_progress_impl(port, ptr, rust_vec_len, data_len),
         6 => wire__app__api__review__correct_shot_impl(port, ptr, rust_vec_len, data_len),
         7 => wire__app__api__setup__create_golfer_impl(port, ptr, rust_vec_len, data_len),
-        8 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
-        10 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
-        13 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
-        15 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
-        24 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        26 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
-        28 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
-        29 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
-        30 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
-        31 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
-        34 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
+        8 => wire__app__api__powder__declare_no_divot_impl(port, ptr, rust_vec_len, data_len),
+        9 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
+        10 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
+        11 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
+        12 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
+        13 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
+        15 => wire__app__api__powder__fresh_powder_baseline_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
+        17 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
+        25 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
+        27 => {
+            wire__app__api__powder__powder_category_progress_impl(port, ptr, rust_vec_len, data_len)
+        }
+        28 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
+        30 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        34 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
+        40 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
+        42 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -4149,6 +5004,285 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::profile::PlayerView>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderBar> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.strike_id.into_into_dart().into_dart(),
+            self.0.stage.into_into_dart().into_dart(),
+            self.0.bar.into_into_dart().into_dart(),
+            self.0.low_point_at.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderBar>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderBar>>
+    for app::api::powder::PowderBar
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderBar> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderClubRow> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.club.into_into_dart().into_dart(),
+            self.0.stage_name.into_into_dart().into_dart(),
+            self.0.level_line.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderClubRow>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderClubRow>>
+    for app::api::powder::PowderClubRow
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderClubRow> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderClubView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.club.into_into_dart().into_dart(),
+            self.0.category.into_into_dart().into_dart(),
+            self.0.category_name.into_into_dart().into_dart(),
+            self.0.can_start.into_into_dart().into_dart(),
+            self.0.stage.into_into_dart().into_dart(),
+            self.0.stage_name.into_into_dart().into_dart(),
+            self.0.line.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderClubView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderClubView>>
+    for app::api::powder::PowderClubView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderClubView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderHistoryRow> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.date.into_into_dart().into_dart(),
+            self.0.stage.into_into_dart().into_dart(),
+            self.0.from.into_into_dart().into_dart(),
+            self.0.to.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderHistoryRow>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderHistoryRow>>
+    for app::api::powder::PowderHistoryRow
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderHistoryRow> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderIn> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.root.into_into_dart().into_dart(),
+            self.0.player_id.into_into_dart().into_dart(),
+            self.0.club.into_into_dart().into_dart(),
+            self.0.raw_path.into_into_dart().into_dart(),
+            self.0.width.into_into_dart().into_dart(),
+            self.0.height.into_into_dart().into_dart(),
+            self.0.captured_at.into_into_dart().into_dart(),
+            self.0.now.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderIn>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderIn>>
+    for app::api::powder::PowderIn
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderIn> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderOutcome> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.status.into_into_dart().into_dart(),
+            self.0.strikes.into_into_dart().into_dart(),
+            self.0.pending_id.into_into_dart().into_dart(),
+            self.0.strip_path.into_into_dart().into_dart(),
+            self.0.strip.into_into_dart().into_dart(),
+            self.0.message.into_into_dart().into_dart(),
+            self.0.retake_helps.into_into_dart().into_dart(),
+            self.0.tap_prompts.into_into_dart().into_dart(),
+            self.0.no_divot_label.into_into_dart().into_dart(),
+            self.0.line_note.into_into_dart().into_dart(),
+            self.0.guesstimate_note.into_into_dart().into_dart(),
+            self.0.block_line.into_into_dart().into_dart(),
+            self.0.block_result.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderOutcome>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderOutcome>>
+    for app::api::powder::PowderOutcome
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderOutcome> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderProgressView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.title.into_into_dart().into_dart(),
+            self.0.strip.into_into_dart().into_dart(),
+            self.0.window_line.into_into_dart().into_dart(),
+            self.0.level_line.into_into_dart().into_dart(),
+            self.0.bars.into_into_dart().into_dart(),
+            self.0.guesstimate_note.into_into_dart().into_dart(),
+            self.0.estimate_note.into_into_dart().into_dart(),
+            self.0.history.into_into_dart().into_dart(),
+            self.0.clubs.into_into_dart().into_dart(),
+            self.0.record_note.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderProgressView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderProgressView>>
+    for app::api::powder::PowderProgressView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderProgressView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderStage> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            app::api::powder::PowderStage::Baseline => 0.into_dart(),
+            app::api::powder::PowderStage::Ladder => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderStage>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderStage>>
+    for app::api::powder::PowderStage
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderStage> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderStatus> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            app::api::powder::PowderStatus::Read => 0.into_dart(),
+            app::api::powder::PowderStatus::Picked => 1.into_dart(),
+            app::api::powder::PowderStatus::NoDivot => 2.into_dart(),
+            app::api::powder::PowderStatus::NeedsPick => 3.into_dart(),
+            app::api::powder::PowderStatus::NoNewDivot => 4.into_dart(),
+            app::api::powder::PowderStatus::NotRead => 5.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderStatus>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderStatus>>
+    for app::api::powder::PowderStatus
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderStatus> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderStrikeCard> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.strike_id.into_into_dart().into_dart(),
+            self.0.divot.into_into_dart().into_dart(),
+            self.0.verdict.into_into_dart().into_dart(),
+            self.0.ball_first.into_into_dart().into_dart(),
+            self.0.low_point.into_into_dart().into_dart(),
+            self.0.bar.into_into_dart().into_dart(),
+            self.0.low_point_at.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderStrikeCard>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderStrikeCard>>
+    for app::api::powder::PowderStrikeCard
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderStrikeCard> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.club.into_into_dart().into_dart(),
+            self.0.stage.into_into_dart().into_dart(),
+            self.0.stage_name.into_into_dart().into_dart(),
+            self.0.level_line.into_into_dart().into_dart(),
+            self.0.window_line.into_into_dart().into_dart(),
+            self.0.block_line.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderView>>
+    for app::api::powder::PowderView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::setup::PracticeMode> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         match self.0 {
@@ -4211,6 +5345,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::drill::ProgressView>
             self.0.heat_map.into_into_dart().into_dart(),
             self.0.heat_map_needs.into_into_dart().into_dart(),
             self.0.history.into_into_dart().into_dart(),
+            self.0.strikes.into_into_dart().into_dart(),
             self.0.clubs.into_into_dart().into_dart(),
             self.0.record_note.into_into_dart().into_dart(),
         ]
@@ -4505,6 +5640,7 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::history::ShotRow>>
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::drill::StrikeDot> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
+            self.0.number.into_into_dart().into_dart(),
             self.0.at.into_into_dart().into_dart(),
             self.0.stage.into_into_dart().into_dart(),
         ]
@@ -4519,6 +5655,76 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::drill::StrikeDot>>
     for app::api::drill::StrikeDot
 {
     fn into_into_dart(self) -> FrbWrapper<app::api::drill::StrikeDot> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::drill::StrikeRow> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.number.into_into_dart().into_dart(),
+            self.0.strike_id.into_into_dart().into_dart(),
+            self.0.taken.into_into_dart().into_dart(),
+            self.0.position.into_into_dart().into_dart(),
+            self.0.verdict.into_into_dart().into_dart(),
+            self.0.dot.into_into_dart().into_dart(),
+            self.0.crop_path.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::drill::StrikeRow>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::drill::StrikeRow>>
+    for app::api::drill::StrikeRow
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::drill::StrikeRow> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::StripSpan> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.from.into_into_dart().into_dart(),
+            self.0.to.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::StripSpan>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::StripSpan>>
+    for app::api::powder::StripSpan
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::StripSpan> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::StripView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.line_at.into_into_dart().into_dart(),
+            self.0.window.into_into_dart().into_dart(),
+            self.0.line_label.into_into_dart().into_dart(),
+            self.0.target_side.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::StripView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::StripView>>
+    for app::api::powder::StripView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::StripView> {
         self.into()
     }
 }
@@ -5339,12 +6545,72 @@ impl SseEncode for Vec<app::api::profile::NumberRow> {
     }
 }
 
+impl SseEncode for Vec<app::api::powder::PowderBar> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::powder::PowderBar>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<app::api::powder::PowderClubRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::powder::PowderClubRow>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<app::api::powder::PowderClubView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::powder::PowderClubView>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<app::api::powder::PowderHistoryRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::powder::PowderHistoryRow>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<app::api::powder::PowderStrikeCard> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::powder::PowderStrikeCard>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<f64> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <f64>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<i64> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <i64>::sse_encode(item, serializer);
         }
     }
 }
@@ -5385,6 +6651,16 @@ impl SseEncode for Vec<app::api::drill::StrikeDot> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <app::api::drill::StrikeDot>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<app::api::drill::StrikeRow> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::drill::StrikeRow>::sse_encode(item, serializer);
         }
     }
 }
@@ -5616,6 +6892,16 @@ impl SseEncode for Option<app::api::profile::PlayerView> {
     }
 }
 
+impl SseEncode for Option<app::api::powder::PowderStage> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <app::api::powder::PowderStage>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<(String, String)> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -5642,6 +6928,26 @@ impl SseEncode for Option<app::api::record::ShotCard> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <app::api::record::ShotCard>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<app::api::powder::StripSpan> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <app::api::powder::StripSpan>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<app::api::powder::StripView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <app::api::powder::StripView>::sse_encode(value, serializer);
         }
     }
 }
@@ -5694,6 +7000,158 @@ impl SseEncode for app::api::profile::PlayerView {
     }
 }
 
+impl SseEncode for app::api::powder::PowderBar {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.strike_id, serializer);
+        <app::api::powder::PowderStage>::sse_encode(self.stage, serializer);
+        <app::api::powder::StripSpan>::sse_encode(self.bar, serializer);
+        <f64>::sse_encode(self.low_point_at, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderClubRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.club, serializer);
+        <String>::sse_encode(self.stage_name, serializer);
+        <String>::sse_encode(self.level_line, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderClubView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.club, serializer);
+        <String>::sse_encode(self.category, serializer);
+        <String>::sse_encode(self.category_name, serializer);
+        <bool>::sse_encode(self.can_start, serializer);
+        <Option<app::api::powder::PowderStage>>::sse_encode(self.stage, serializer);
+        <Option<String>>::sse_encode(self.stage_name, serializer);
+        <String>::sse_encode(self.line, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderHistoryRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.date, serializer);
+        <Option<String>>::sse_encode(self.stage, serializer);
+        <String>::sse_encode(self.from, serializer);
+        <String>::sse_encode(self.to, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderIn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.root, serializer);
+        <String>::sse_encode(self.player_id, serializer);
+        <String>::sse_encode(self.club, serializer);
+        <String>::sse_encode(self.raw_path, serializer);
+        <i64>::sse_encode(self.width, serializer);
+        <i64>::sse_encode(self.height, serializer);
+        <String>::sse_encode(self.captured_at, serializer);
+        <String>::sse_encode(self.now, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderOutcome {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <app::api::powder::PowderStatus>::sse_encode(self.status, serializer);
+        <Vec<app::api::powder::PowderStrikeCard>>::sse_encode(self.strikes, serializer);
+        <Option<String>>::sse_encode(self.pending_id, serializer);
+        <Option<String>>::sse_encode(self.strip_path, serializer);
+        <Option<app::api::powder::StripView>>::sse_encode(self.strip, serializer);
+        <Option<String>>::sse_encode(self.message, serializer);
+        <bool>::sse_encode(self.retake_helps, serializer);
+        <Vec<String>>::sse_encode(self.tap_prompts, serializer);
+        <Option<String>>::sse_encode(self.no_divot_label, serializer);
+        <Option<String>>::sse_encode(self.line_note, serializer);
+        <Option<String>>::sse_encode(self.guesstimate_note, serializer);
+        <String>::sse_encode(self.block_line, serializer);
+        <Option<String>>::sse_encode(self.block_result, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderProgressView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.title, serializer);
+        <app::api::powder::StripView>::sse_encode(self.strip, serializer);
+        <Option<String>>::sse_encode(self.window_line, serializer);
+        <Option<String>>::sse_encode(self.level_line, serializer);
+        <Vec<app::api::powder::PowderBar>>::sse_encode(self.bars, serializer);
+        <Option<String>>::sse_encode(self.guesstimate_note, serializer);
+        <Option<String>>::sse_encode(self.estimate_note, serializer);
+        <Vec<app::api::powder::PowderHistoryRow>>::sse_encode(self.history, serializer);
+        <Vec<app::api::powder::PowderClubRow>>::sse_encode(self.clubs, serializer);
+        <Option<String>>::sse_encode(self.record_note, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderStage {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                app::api::powder::PowderStage::Baseline => 0,
+                app::api::powder::PowderStage::Ladder => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for app::api::powder::PowderStatus {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                app::api::powder::PowderStatus::Read => 0,
+                app::api::powder::PowderStatus::Picked => 1,
+                app::api::powder::PowderStatus::NoDivot => 2,
+                app::api::powder::PowderStatus::NeedsPick => 3,
+                app::api::powder::PowderStatus::NoNewDivot => 4,
+                app::api::powder::PowderStatus::NotRead => 5,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for app::api::powder::PowderStrikeCard {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.strike_id, serializer);
+        <String>::sse_encode(self.divot, serializer);
+        <Option<String>>::sse_encode(self.verdict, serializer);
+        <Option<String>>::sse_encode(self.ball_first, serializer);
+        <Option<String>>::sse_encode(self.low_point, serializer);
+        <Option<app::api::powder::StripSpan>>::sse_encode(self.bar, serializer);
+        <Option<f64>>::sse_encode(self.low_point_at, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::PowderView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.club, serializer);
+        <app::api::powder::PowderStage>::sse_encode(self.stage, serializer);
+        <String>::sse_encode(self.stage_name, serializer);
+        <String>::sse_encode(self.level_line, serializer);
+        <Option<String>>::sse_encode(self.window_line, serializer);
+        <String>::sse_encode(self.block_line, serializer);
+    }
+}
+
 impl SseEncode for app::api::setup::PracticeMode {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -5738,6 +7196,7 @@ impl SseEncode for app::api::drill::ProgressView {
         <Option<app::api::drill::HeatMapView>>::sse_encode(self.heat_map, serializer);
         <Option<String>>::sse_encode(self.heat_map_needs, serializer);
         <Vec<app::api::drill::HistoryRow>>::sse_encode(self.history, serializer);
+        <Vec<app::api::drill::StrikeRow>>::sse_encode(self.strikes, serializer);
         <Vec<app::api::drill::ClubLevelRow>>::sse_encode(self.clubs, serializer);
         <Option<String>>::sse_encode(self.record_note, serializer);
     }
@@ -5908,8 +7367,40 @@ impl SseEncode for app::api::history::ShotRow {
 impl SseEncode for app::api::drill::StrikeDot {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.number, serializer);
         <app::api::drill::LabelPoint>::sse_encode(self.at, serializer);
         <app::api::drill::DrillStage>::sse_encode(self.stage, serializer);
+    }
+}
+
+impl SseEncode for app::api::drill::StrikeRow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.number, serializer);
+        <String>::sse_encode(self.strike_id, serializer);
+        <String>::sse_encode(self.taken, serializer);
+        <String>::sse_encode(self.position, serializer);
+        <Option<String>>::sse_encode(self.verdict, serializer);
+        <Option<app::api::drill::LabelPoint>>::sse_encode(self.dot, serializer);
+        <Option<String>>::sse_encode(self.crop_path, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::StripSpan {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <f64>::sse_encode(self.from, serializer);
+        <f64>::sse_encode(self.to, serializer);
+    }
+}
+
+impl SseEncode for app::api::powder::StripView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <f64>::sse_encode(self.line_at, serializer);
+        <Option<app::api::powder::StripSpan>>::sse_encode(self.window, serializer);
+        <String>::sse_encode(self.line_label, serializer);
+        <String>::sse_encode(self.target_side, serializer);
     }
 }
 

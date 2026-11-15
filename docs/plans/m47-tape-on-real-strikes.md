@@ -38,7 +38,7 @@ test, so the phases run back to back in one sitting where they can, each still c
 | **P4** | 🪟 The marks: new blue ink and turf, read off the crop and diffed | ✅ Done *(2026-11-14)*, with P3 |
 | **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ✅ Done *(2026-11-14)*: the gate committed on P4's by-eye truth; the user's review moved to P9, in the app |
 | **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ✅ Done *(2026-11-14)* |
-| **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ⬜ |
+| **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ✅ Done *(2026-11-14)* |
 | **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ⬜ |
 | **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | ⬜ |
 | **P10** | 🪟 Docs, M46's P30 folded in | ⬜ |
@@ -544,3 +544,28 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
    `impact`, `golf-lab` and `app` and not these; P11's workspace run is what catches the rest.
 8. **Verify**: `cargo test -p app -p contracts -p storage -p analysis -p feedback` pass; clippy adds nothing
    in `app` or `contracts`. The bindings are regenerated at P7, on the codegen.
+
+### P7 (2026-11-14)
+
+1. **Codegen**: `app/tool/codegen_check.sh` settled and compiling, 43 functions, all from the two `api`
+   modules. **It also bound M44's `api::powder`** (P10 to P12), whose bindings its own P14 had not generated
+   yet: the generator binds whatever `rust_input` reaches. So `app/lib/src/rust/third_party/app/api/powder.dart`
+   and the powder half of `frb_generated.*` are in this commit, and M44's plan has a note for its P14.
+2. **The batch** (`drill_flow.dart`): "From library" picks any number of photos, `photo_order` puts them oldest
+   first, and each is read as the shutter's photo is (`_record`, which `takePhoto` now shares). It **pauses** at
+   a strike that waits, a pick or the miss question, and goes on after `pick` or `declareOffTape` answers, or
+   after `skipWaiting`, which leaves the waiting strike to be stored as it stands by the next photo. A refusal,
+   leaving the club, or the shutter drops the rest of the batch (its copies discarded; the library keeps the
+   originals). Under differential practice a batch of more than one is refused whole, as Record refuses one
+   under a challenge. Every library photo's copy is kept in `.app/tape_originals/`, as the camera's is.
+3. **The page** (`drills_screen.dart`, `tape_card.dart`): "From library" beside the shutter; "Photo i of n"
+   while a batch runs or waits; the card's answers are "Missed the tape", a tap on the crop, and "Retake" on
+   the camera or "Skip" in a batch (`TapeCardView.inBatch`). The empty page's hint no longer asks for the
+   hosel ("…any way up, or bring them in from your library.").
+4. **The progress page** (`drill_progress_screen.dart`, `label_painter.dart`): every dot carries its number
+   (`LabelView.dotNumbers`, drawn on a pale halo beside the dot), and a "Strikes" section lists each strike by
+   number with its time, position, verdict and its own crop with its dot. It is the page's last section, since
+   it is the longest.
+5. **Tests**: `flutter test` passes 227, two new in `drills_test.dart` (the batch's order, its pause and its
+   resumption on "Missed the tape"; Skip), and `drill_progress_test.dart`'s fixtures carry numbers and two
+   strike rows. `flutter analyze` and `dart format` are clean.

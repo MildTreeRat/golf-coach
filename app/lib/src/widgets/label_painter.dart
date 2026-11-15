@@ -25,6 +25,7 @@ class LabelView extends StatelessWidget {
     this.cropPath,
     this.circle,
     this.dots = const [],
+    this.dotNumbers = const [],
     this.hollowDots = const [],
     this.centre,
     this.spread,
@@ -42,6 +43,10 @@ class LabelView extends StatelessWidget {
 
   /// Where the strikes landed.
   final List<LabelPoint> dots;
+
+  /// Each of [dots]' strike number, drawn beside it, by index; none drawn past its end. Rust's numbers
+  /// (`StrikeDot.number`), by when each photo was taken (the M47 plan's D4). [M47 P7]
+  final List<int> dotNumbers;
 
   /// Where strikes aimed off centre on purpose landed, drawn as rings: differential practice's, which
   /// are in neither the pattern nor the heat map (C12). [M46 P25]
@@ -88,6 +93,7 @@ class LabelView extends StatelessWidget {
                   label: label,
                   circle: circle,
                   dots: dots,
+                  dotNumbers: dotNumbers,
                   hollowDots: hollowDots,
                   centre: centre,
                   spread: spread,
@@ -126,6 +132,7 @@ class LabelPainter extends CustomPainter {
     required this.label,
     this.circle,
     this.dots = const [],
+    this.dotNumbers = const [],
     this.hollowDots = const [],
     this.centre,
     this.spread,
@@ -135,6 +142,9 @@ class LabelPainter extends CustomPainter {
   final LabelShape label;
   final LabelCircle? circle;
   final List<LabelPoint> dots;
+
+  /// [LabelView.dotNumbers]. [M47 P7]
+  final List<int> dotNumbers;
   final List<LabelPoint> hollowDots;
   final LabelPoint? centre;
   final LabelCircle? spread;
@@ -202,11 +212,14 @@ class LabelPainter extends CustomPainter {
       canvas.drawCircle(at(dot.x, dot.y), dotRadius, stroke(dotColour, 2.5));
     }
 
-    for (final dot in dots) {
+    for (final (i, dot) in dots.indexed) {
       final spot = at(dot.x, dot.y);
       canvas
         ..drawCircle(spot, dotRadius, Paint()..color = dotColour)
         ..drawCircle(spot, dotRadius, stroke(dotEdgeColour, 1.5));
+      if (i < dotNumbers.length) {
+        _number(canvas, spot, dotNumbers[i]);
+      }
     }
 
     // The pattern over the dots, since it is one mark among many of them and its centre sits where they
@@ -228,6 +241,31 @@ class LabelPainter extends CustomPainter {
     }
   }
 
+  /// A strike's number up and to the right of its dot, dark on a pale halo so it reads on the label's
+  /// paper and on a strike's ink alike. [M47 P7]
+  void _number(Canvas canvas, Offset spot, int number) {
+    final text = TextPainter(
+      text: TextSpan(
+        text: '$number',
+        style: const TextStyle(
+          color: dotEdgeColour,
+          fontSize: 11,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final corner = spot + Offset(dotRadius + 1, -dotRadius - text.height + 4);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        (corner & text.size).inflate(1.5),
+        const Radius.circular(3),
+      ),
+      Paint()..color = paperColour.withValues(alpha: 0.85),
+    );
+    text.paint(canvas, corner);
+  }
+
   @override
   bool shouldRepaint(LabelPainter old) =>
       old.label != label ||
@@ -236,5 +274,6 @@ class LabelPainter extends CustomPainter {
       old.centre != centre ||
       old.spread != spread ||
       !listEquals(old.dots, dots) ||
+      !listEquals(old.dotNumbers, dotNumbers) ||
       !listEquals(old.hollowDots, hollowDots);
 }
