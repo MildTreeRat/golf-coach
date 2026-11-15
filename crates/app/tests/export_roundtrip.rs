@@ -12,6 +12,12 @@
 //! path, a stood-in reader answering for the pixels as `tests/drill_record.rs` stands one in, and
 //! merged at the lab by the same verb. The plan's exit 3 is the pair of drill tests at the foot.
 //!
+//! **Since M44 P13 the low-point drill goes too** (the M44 plan's C16): strikes recorded through
+//! `record_powder_photo_with` with a reader stood in as `tests/powder_record.rs` stands one in, the
+//! golfer's two declarations through their own `api` calls, and the drill's two photo folders,
+//! `.app/powder_originals/` and `.app/powder_collect/`, written as Dart's `Photo.keep` writes them.
+//! The M44 plan's exit 3 is the pair of powder tests at the foot.
+//!
 //! **Everything read off the six captures here is provisional: pasted copies** (rule 12). They are
 //! chat-pasted JPEGs and not the originals, by M33's decision of 2026-11-04. Those files are read and
 //! never written (rule 5), and each is copied into the scratch root first.
@@ -28,6 +34,7 @@ use app::api::export::{export_sessions, export_status, ExportStatus, ExportSumma
 use app::api::history::{
     delete_shot, set_shot_club, set_shot_intent, set_shot_mishit, MishitVerdict,
 };
+use app::api::powder::{declare_no_divot, pick_divot, PowderIn, PowderOutcome, PowderStatus};
 use app::api::record::{
     log_event, log_read, record_photo, AppEvent, EventKind, PhotoIn, ReadLog, ReadSource,
     RecordOutcome, RecordStatus, ShotCard,
@@ -38,6 +45,9 @@ use app::api::setup::{
     PracticeMode,
 };
 use app::drill::{record_tape_photo_with, Reading, PENDING_DIR, TAPE_ORIGINALS_DIR};
+use app::powder::{
+    self, record_powder_photo_with, SeenDivot, Strip, POWDER_COLLECT_DIR, POWDER_ORIGINALS_DIR,
+};
 use app::{engine_versions, Dirs, DEVICE};
 use contracts::career::CareerCorpus;
 use contracts::golfer::Handedness as StoredHandedness;
@@ -54,7 +64,7 @@ use screen::profile::DeviceProfile;
 use serde_json::Value;
 use storage::bundle_store::SwingBundleStore;
 use storage::corpus::read_corpus;
-use storage::drill_store::DrillStore;
+use storage::drill_store::{DrillStore, PowderStore};
 use storage::golfer_store::GolferStore;
 use storage::manifest::{Role, SwingManifest};
 use storage::shot_store::{hash_image, ShotStore};
@@ -1557,4 +1567,304 @@ fn a_later_export_appends_its_new_strikes_and_its_newer_state_replaces_the_labs(
          {RECORDED})"
     ));
     assert_eq!(files_below(&lab.dirs.drills), phone.drill_files());
+}
+
+// ---------------------------------------------------------------------- the low-point drill (M44)
+
+/// `aaron`'s low-point drill by foot powder below the data root, as the lab's report names it.
+const POWDER: &str = "drills/aaron/low_point/foot_powder";
+
+static POWDER_PHOTOS: AtomicUsize = AtomicUsize::new(0);
+
+/// The stood-in strip, as `tests/powder_record.rs` stands one in: 40 pixels across with the line 8
+/// in from the left, at 8 pixels an inch.
+fn powder_strip() -> Strip {
+    Strip {
+        frame: Frame {
+            width: 40,
+            height: 16,
+            rgb: vec![118; 40 * 16 * 3],
+        },
+        line_x_px: 8.0,
+        px_per_in: 8.0,
+    }
+}
+
+/// New divots on the line in progress, each starting at one of `starts` inches and 3.5 in long.
+fn divots_at(starts: &[f64]) -> powder::Reading {
+    powder::Reading::Read {
+        strip: powder_strip(),
+        new_line: false,
+        divots: starts
+            .iter()
+            .map(|&start| SeenDivot {
+                start_in: start,
+                end_in: start + 3.5,
+            })
+            .collect(),
+    }
+}
+
+impl Phone {
+    /// One photo of the line with the 7 iron, recorded at `now` as Dart records it, the reader
+    /// answering `reading` whatever the pixels.
+    fn powder_at(&self, reading: powder::Reading, now: &str) -> PowderOutcome {
+        let tmp = self.dirs().app.join("tmp");
+        fs::create_dir_all(&tmp).expect("tmp");
+        let n = POWDER_PHOTOS.fetch_add(1, Ordering::Relaxed);
+        let raw = tmp.join(format!("powder-{n}.rgba"));
+        fs::write(&raw, [200u8; 4 * 2 * 4]).expect("a raw photo");
+        let input = PowderIn {
+            root: self.root.clone(),
+            player_id: "aaron".to_string(),
+            club: "7i".to_string(),
+            raw_path: raw.display().to_string(),
+            width: 4,
+            height: 2,
+            captured_at: now.to_string(),
+            now: now.to_string(),
+        };
+        record_powder_photo_with(input, &mut |_: &Frame, _: Option<&[u8]>, _| reading.clone())
+            .unwrap_or_else(|refused| panic!("{refused}"))
+    }
+
+    fn powder(&self, reading: powder::Reading) -> PowderOutcome {
+        self.powder_at(reading, RECORDED)
+    }
+
+    fn powder_store(&self) -> PowderStore {
+        PowderStore::open_powder(&self.root, "aaron").expect("a powder store")
+    }
+
+    /// The powder drill's files as the lab should hold them: all but `last/`, the line's strip.
+    fn powder_files(&self) -> BTreeMap<String, Vec<u8>> {
+        let mut files = files_below(&self.dirs().drills);
+        files.retain(|name, _| !name.starts_with("aaron/low_point/foot_powder/last/"));
+        files
+    }
+
+    /// A photo the camera wrote, kept under `.app/<dir>/` as Dart's `Photo.keep` keeps one.
+    fn keep(&self, dir: &str, name: &str) {
+        let kept = self.dirs().app.join(dir);
+        fs::create_dir_all(&kept).expect("the kept photos' directory");
+        fs::write(kept.join(name), b"\xff\xd8 a camera's jpeg").expect("a kept photo");
+    }
+}
+
+impl Lab {
+    fn powder_store(&self) -> PowderStore {
+        PowderStore::powder_in_drills(&self.dirs.drills, "aaron").expect("a powder store")
+    }
+}
+
+/// The zip's entries the lab counts ignored: the app's own, and each drill's reference.
+fn ignored_by_the_lab(names: &[String]) -> usize {
+    names
+        .iter()
+        .filter(|name| {
+            name.starts_with(".app/")
+                || name.starts_with(&format!("{DRILL}/last/"))
+                || name.starts_with(&format!("{POWDER}/last/"))
+        })
+        .count()
+}
+
+/// C16: the powder drill's tree goes whole, the line's strip with it, and a strike waiting for the
+/// golfer stays home under `.app/powder_pending/`, so every crop that goes is a stored strike's.
+#[test]
+fn a_powder_drill_goes_in_the_zip_its_lines_strip_with_it_and_a_strike_waiting_stays_home() {
+    let phone = Phone::new();
+    phone.powder(divots_at(&[0.5]));
+    let waiting = phone.powder(powder::Reading::NeedsPick {
+        strip: powder_strip(),
+    });
+    assert_eq!(waiting.status, PowderStatus::NeedsPick);
+    let pending = phone.dirs().app.join(powder::PENDING_DIR);
+    assert_eq!(fs::read_dir(&pending).expect("a strike waiting").count(), 2);
+
+    let names = entry_names(&phone.export());
+    let drill: Vec<&str> = names
+        .iter()
+        .filter(|name| name.starts_with("drills/"))
+        .map(String::as_str)
+        .collect();
+    assert_eq!(
+        drill,
+        [
+            format!("{POWDER}/crops/a1b2-1.jpg"),
+            format!("{POWDER}/last/line.rgb"),
+            format!("{POWDER}/state.json"),
+            format!("{POWDER}/strikes.jsonl"),
+        ]
+    );
+    assert!(
+        names.iter().all(|name| !name.contains(powder::PENDING_DIR)),
+        "{names:?}"
+    );
+}
+
+/// D15, D16 and C14: every powder drill photo and every collect photo is kept under its own folder
+/// and goes in the zip, so the desk can re-read a session and gather photos for the reader, and the
+/// lab counts both ignored and copies them nowhere. The folders' names are the ones Dart must spell.
+#[test]
+fn kept_powder_and_collect_photos_go_in_the_zip_and_the_lab_copies_them_nowhere() {
+    assert_eq!(
+        (POWDER_ORIGINALS_DIR, POWDER_COLLECT_DIR),
+        ("powder_originals", "powder_collect")
+    );
+    let phone = Phone::new();
+    phone.powder(divots_at(&[0.5]));
+    phone.keep(POWDER_ORIGINALS_DIR, "camera-20261115-093000.jpg");
+    phone.keep(POWDER_COLLECT_DIR, "camera-20261115-092500.jpg");
+
+    let names = entry_names(&phone.export());
+    for kept in [
+        ".app/powder_originals/camera-20261115-093000.jpg",
+        ".app/powder_collect/camera-20261115-092500.jpg",
+    ] {
+        assert!(names.contains(&kept.to_string()), "{kept}: {names:?}");
+    }
+    let ignored = ignored_by_the_lab(&names);
+    assert_eq!(
+        ignored, 3,
+        "the two kept photos and the line's strip: {names:?}"
+    );
+
+    let lab = Lab::new();
+    let imported = lab.import(&phone.zip_path());
+    imported.clean();
+    imported.tally(names.len() - ignored, 0, 0, ignored);
+    assert!(
+        lab.files().keys().all(|name| {
+            !name.contains(POWDER_ORIGINALS_DIR) && !name.contains(POWDER_COLLECT_DIR)
+        }),
+        "a kept photo reached the lab's stores"
+    );
+}
+
+/// The early session's export (the M44 plan's P16): collect mode stores no strike and makes no
+/// shot, so a phone holding a golfer and collect photos alone still exports, and the lab takes the
+/// golfer and counts the photos ignored.
+#[test]
+fn a_golfer_with_only_collect_photos_exports_and_imports_clean() {
+    let phone = Phone::new();
+    phone.keep(POWDER_COLLECT_DIR, "camera-20261115-092500.jpg");
+    phone.keep(POWDER_COLLECT_DIR, "camera-20261115-092540.jpg");
+
+    let summary = phone.export_at(EXPORTED);
+    assert_eq!(summary.shots, 0);
+    let names = entry_names(&phone.zip_path());
+    assert!(
+        names.iter().all(|name| !name.starts_with("drills/")),
+        "collect mode stores no strike: {names:?}"
+    );
+    assert_eq!(ignored_by_the_lab(&names), 2, "{names:?}");
+
+    let lab = Lab::new();
+    let imported = lab.import(&phone.zip_path());
+    imported.clean();
+    imported.tally(names.len() - 2, 0, 0, 2);
+    assert_eq!(lab.files(), phone.stored());
+}
+
+/// The M44 plan's exit 3 at the desk: every powder strike (read, two off one photo, not read,
+/// picked and declared), the state and every crop cross to the lab, `last/` does not, and a second
+/// import of the same zip changes no byte.
+#[test]
+fn a_powder_drill_exported_and_imported_keeps_every_strike_the_state_and_every_crop() {
+    let phone = Phone::new();
+    phone.powder(divots_at(&[0.5]));
+    phone.powder(divots_at(&[-1.0, 1.5]));
+    phone.powder(powder::Reading::NotRead {
+        reason: contracts::powder::PowderNotRead::NoScale,
+        strip: None,
+    });
+    let waiting = phone.powder(powder::Reading::NeedsPick {
+        strip: powder_strip(),
+    });
+    let picked = pick_divot(
+        phone.root.clone(),
+        waiting.pending_id.expect("a strike waiting for a pick"),
+        0.3,
+        0.6,
+        RECORDED.to_string(),
+    )
+    .expect("a pick");
+    assert_eq!(picked.status, PowderStatus::Picked);
+    let waiting = phone.powder(powder::Reading::NotRead {
+        reason: contracts::powder::PowderNotRead::NoNewDivot,
+        strip: Some(powder_strip()),
+    });
+    declare_no_divot(
+        phone.root.clone(),
+        waiting.pending_id.expect("a strike waiting for 'No divot'"),
+        RECORDED.to_string(),
+    )
+    .expect("a declaration");
+
+    let strikes = phone
+        .powder_store()
+        .all_strikes()
+        .expect("the phone's strikes");
+    assert_eq!(strikes.strikes.len(), 6);
+    let crops = strikes
+        .strikes
+        .iter()
+        .filter(|strike| strike.crop.is_some())
+        .count();
+    assert_eq!(crops, 5, "all but the photo with no scale");
+    let lab = Lab::new();
+    let names = entry_names(&phone.export());
+    let ignored = ignored_by_the_lab(&names);
+    assert_eq!(ignored, 1, "the line's strip: {names:?}");
+
+    let imported = lab.import(&phone.zip_path());
+    imported.clean();
+    imported.says(&format!("new       {POWDER}/crops (5 file(s))"));
+    imported.says(&format!("new       {POWDER}/strikes.jsonl (6 strike(s))"));
+    imported.says(&format!("new       {POWDER}/state.json"));
+    imported.tally(names.len() - ignored, 0, 0, ignored);
+    assert_eq!(
+        lab.powder_store().all_strikes().expect("the lab's"),
+        strikes
+    );
+    assert_eq!(
+        lab.powder_store().state().expect("the lab's state"),
+        phone.powder_store().state().expect("the phone's state")
+    );
+    assert_eq!(files_below(&lab.dirs.drills), phone.powder_files());
+    assert!(!lab.powder_store().last_line_path().exists());
+    assert_eq!(lab.files().len(), names.len() - ignored);
+
+    let held = lab.files();
+    let again = lab.import(&phone.zip_path());
+    again.clean();
+    again.tally(0, names.len() - ignored, 0, ignored);
+    assert_eq!(lab.files(), held, "a second import changes nothing");
+}
+
+/// The phone's next export holds the first powder strikes again (C16's export is cumulative): the
+/// lab appends only the new one and its crop, and the phone's newer state replaces the lab's.
+#[test]
+fn a_later_powder_export_appends_its_new_strikes_and_its_newer_state_replaces_the_labs() {
+    let phone = Phone::new();
+    phone.powder(divots_at(&[0.5]));
+    phone.powder(divots_at(&[1.0]));
+    let lab = Lab::new();
+    lab.import(&phone.export()).clean();
+
+    phone.powder_at(divots_at(&[1.5]), LATER);
+    let again = lab.import(&phone.export());
+    again.clean();
+    again.says(&format!(
+        "added     {POWDER}/crops (1 new file(s), 2 identical)"
+    ));
+    again.says(&format!(
+        "added     {POWDER}/strikes.jsonl (1 new strike(s), 2 held)"
+    ));
+    again.says(&format!(
+        "replaced  {POWDER}/state.json: the export's was written later ({LATER}, the store's \
+         {RECORDED})"
+    ));
+    assert_eq!(files_below(&lab.dirs.drills), phone.powder_files());
 }

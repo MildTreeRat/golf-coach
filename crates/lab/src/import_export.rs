@@ -65,11 +65,18 @@
 //! Either is printed, so a correction made on the phone that the stored copy lacks is seen rather
 //! than lost quietly.
 //!
-//! # A drill (M46 P21, the M46 plan's C17)
+//! # A drill (M46 P21, the M46 plan's C17; the M44 plan's C16)
 //!
-//! Each golfer's tape drill, `drills/<player_id>/impact/strike_tape/`, is **merged** rather than
-//! copied, through the lab's own [`DrillStore`], whose readers judge the export's bytes as they judge
-//! the store's own files ([`DrillStore::parse_strikes`], [`DrillStore::parse_state`]):
+//! Each golfer's drill of a kind this verb knows is **merged** rather than copied, through the lab's
+//! own [`DrillStore`] for that drill, whose readers judge the export's bytes as they judge the
+//! store's own files ([`DrillStore::parse_strikes`], [`DrillStore::parse_state`]). Two are known:
+//! the tape drill, `drills/<player_id>/impact/strike_tape/` (M46 P21), and since M44 P13 the
+//! low-point drill by foot powder, `drills/<player_id>/low_point/foot_powder/`, through
+//! [`PowderStore`]. **Both go by one set of rules**, written once over the shared core's two traits
+//! ([`DrillRecord`], [`DrillStateDoc`]), so the second drill is a store opened and nothing else: each
+//! store's reader decides what is a strike of its own drill, so a tape strike's line in the powder
+//! drill's file is skipped and counted, and a tape state in its place does not read. Any other tree
+//! below `drills/` goes by bytes, file by file, until its own rule is written:
 //!
 //! - **`strikes.jsonl`, by `strike_id`.** A strike the store does not hold is appended, in the
 //!   export's order, and **a held id is kept** as the store holds it, as a shot of a stored photo is.
@@ -82,8 +89,9 @@
 //!   conflict, since the store's writer refuses to write over it and so does this verb: it holds the
 //!   counters every id is drawn from (`storage::drill_store`'s module doc).
 //! - **`crops/`.** A crop the store lacks is copied, and one it holds stays, by the held id's rule.
-//! - **`last/`**, each club's last crop, is the phone's reference for that club's next photo. It is
-//!   ignored and counted, since the lab takes no photo and the crops are the strikes' record.
+//! - **`last/`**, the phone's reference for the next photo: each club's last crop for the tape, and
+//!   the line's last strip (`last/line.rgb`) for foot powder. It is ignored and counted, since the
+//!   lab takes no photo and the crops are the strikes' record.
 //!
 //! Each of the first three prints one line with its counts, and any other file of the tree goes by
 //! bytes. The strikes and the state are written after every copied file, the drill's crops among
@@ -124,13 +132,17 @@ use std::io::{self, Read, Write};
 use std::path::{Path, PathBuf};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use contracts::drill::{crop_file, DrillState, DrillTopic, TapeMethod, TapeStrike};
+use contracts::drill::{
+    crop_file, DrillRecord, DrillStateDoc, DrillTopic, PowderMethod, TapeMethod,
+};
 use contracts::golfer::Golfer;
 use contracts::shot::ShotData;
 use golf_core::session::session_holding;
 use storage::bag_store;
 use storage::bundle_store::SwingBundleStore;
-use storage::drill_store::{DrillStore, DRILLS_DIR, LAST_DIR, STATE_NAME, STRIKES_NAME};
+use storage::drill_store::{
+    DrillStore, PowderStore, DRILLS_DIR, LAST_DIR, STATE_NAME, STRIKES_NAME,
+};
 use storage::golfer_store::{self, GolferStore};
 use storage::manifest::{Role, SwingManifest, MANIFEST_NAME};
 use storage::shot_store::{self, ShotStore};
@@ -244,7 +256,7 @@ pub fn import_export(
     }
     for (done, write) in plan.drill_writes.iter().enumerate() {
         if let Err(why) = write.run() {
-            failed(err, &write.dest(), &why, plan.writes.len() + done)?;
+            failed(err, &write.dest, &why, plan.writes.len() + done)?;
             return Ok(2);
         }
     }
@@ -922,30 +934,56 @@ impl Plan {
 
 /// A drill's merge (the module doc's "A drill").
 impl Plan {
-    /// `drills/`: each golfer's tape drill is merged, and any other file of the tree, M44's low
-    /// point's one day, goes by the plain rule until its own rule is written.
+    /// `drills/`: each golfer's drill of a kind [`KnownDrill`] names is merged, and any other file
+    /// of the tree goes by the plain rule until its own rule is written. The drills are merged in
+    /// path order, golfer by golfer, so the report reads as the tree does.
     fn drills(&mut self, export: &mut Export, indices: Vec<usize>, root: &Path) {
-        let (topic, method) = (DrillTopic::Impact.as_str(), TapeMethod::StrikeTape.as_str());
-        let mut tape: BTreeMap<String, Vec<usize>> = BTreeMap::new();
+        let mut known: BTreeMap<(String, KnownDrill), Vec<usize>> = BTreeMap::new();
         for index in indices {
             let parts = &export.items[index].parts;
-            if parts.len() > 4 && parts[2] == topic && parts[3] == method {
-                tape.entry(parts[1].clone()).or_default().push(index);
+            let drill = (parts.len() > 4)
+                .then(|| KnownDrill::at(&parts[2], &parts[3]))
+                .flatten();
+            if let Some(drill) = drill {
+                known
+                    .entry((parts[1].clone(), drill))
+                    .or_default()
+                    .push(index);
             } else {
                 let dest = below(root, &parts[1..]);
                 self.file(export, index, dest);
             }
         }
-        for (player_id, indices) in tape {
-            self.drill(export, &player_id, indices, root);
+        for ((player_id, drill), indices) in known {
+            let drills_dir = spelled(root);
+            match drill {
+                KnownDrill::Tape => {
+                    let store = DrillStore::in_drills(drills_dir, &player_id);
+                    self.drill(export, store, indices, root);
+                }
+                KnownDrill::Powder => {
+                    let store = PowderStore::powder_in_drills(drills_dir, &player_id);
+                    self.drill(export, store, indices, root);
+                }
+            }
         }
     }
 
-    /// One golfer's tape drill: its other files by bytes, then its crops, its strikes and its state,
-    /// in the order they are written.
-    fn drill(&mut self, export: &mut Export, player_id: &str, indices: Vec<usize>, root: &Path) {
+    /// One golfer's drill, through its store: its other files by bytes, then its crops, its strikes
+    /// and its state, in the order they are written. `store` is the drill's own constructor's answer,
+    /// which refuses a name that is no golfer's id.
+    fn drill<R, S>(
+        &mut self,
+        export: &mut Export,
+        store: Result<DrillStore<R, S>, StoreError>,
+        indices: Vec<usize>,
+        root: &Path,
+    ) where
+        R: DrillRecord + PartialEq + 'static,
+        S: DrillStateDoc + 'static,
+    {
         let rel = export.items[indices[0]].parts[..4].join("/");
-        let store = match DrillStore::in_drills(spelled(root), player_id) {
+        let store = match store {
             Ok(store) => store,
             Err(why) => {
                 return self
@@ -1019,7 +1057,11 @@ impl Plan {
 
     /// A drill's `strikes.jsonl`, merged by id: the strikes the store lacks are appended, and a held
     /// id is kept as stored.
-    fn strikes(&mut self, export: &mut Export, index: usize, store: &DrillStore) {
+    fn strikes<R, S>(&mut self, export: &mut Export, index: usize, store: &DrillStore<R, S>)
+    where
+        R: DrillRecord + PartialEq + 'static,
+        S: DrillStateDoc + 'static,
+    {
         let rel = export.items[index].rel();
         let theirs = match export.bytes(index) {
             Ok(bytes) => store.parse_strikes(&bytes),
@@ -1033,14 +1075,14 @@ impl Plan {
                     .push(format!("{rel}: the store's strikes cannot be read ({why})"))
             }
         };
-        let by_id: BTreeMap<&str, &TapeStrike> = ours
+        let by_id: BTreeMap<&str, &R> = ours
             .strikes
             .iter()
-            .map(|strike| (strike.strike_id.as_str(), strike))
+            .map(|strike| (strike.strike_id(), strike))
             .collect();
         let (mut new, mut same, mut other) = (Vec::new(), 0, 0);
         for strike in theirs.strikes {
-            match by_id.get(strike.strike_id.as_str()) {
+            match by_id.get(strike.strike_id()) {
                 None => new.push(strike),
                 Some(stored) if **stored == strike => same += 1,
                 Some(_) => other += 1,
@@ -1067,7 +1109,7 @@ impl Plan {
         self.lines.push(format!("{status:<9} {rel} ({counts})"));
         if !new.is_empty() {
             self.drill_writes
-                .push(DrillWrite::Strikes(store.clone(), new));
+                .push(DrillWrite::strikes(store.clone(), new));
         } else if other == 0 {
             self.identical += 1;
         } else {
@@ -1077,7 +1119,11 @@ impl Plan {
 
     /// A drill's `state.json`, by `updated_at`: the export's is written where the store holds none
     /// or an older one, and the store's stays otherwise.
-    fn state(&mut self, export: &mut Export, index: usize, store: DrillStore) {
+    fn state<R, S>(&mut self, export: &mut Export, index: usize, store: DrillStore<R, S>)
+    where
+        R: DrillRecord + 'static,
+        S: DrillStateDoc + 'static,
+    {
         let rel = export.items[index].rel();
         let dest = store.state_path();
         let judged = match stored(export, index, &dest) {
@@ -1123,22 +1169,58 @@ impl Plan {
         };
         match ours {
             None => self.lines.push(format!("new       {rel}")),
-            Some(ours) if theirs.updated_at > ours.updated_at => self.lines.push(format!(
+            Some(ours) if theirs.updated_at() > ours.updated_at() => self.lines.push(format!(
                 "replaced  {rel}: the export's was written later ({}, the store's {})",
-                theirs.updated_at, ours.updated_at
+                theirs.updated_at(),
+                ours.updated_at()
             )),
             Some(ours) => {
                 self.lines.push(format!(
                     "kept      {rel}: the store's was written at or after the export's ({}, the \
                      export's {}), and it stays",
-                    ours.updated_at, theirs.updated_at
+                    ours.updated_at(),
+                    theirs.updated_at()
                 ));
                 self.left += 1;
                 return;
             }
         }
-        self.drill_writes
-            .push(DrillWrite::State(store, Box::new(theirs)));
+        self.drill_writes.push(DrillWrite::state(store, theirs));
+    }
+}
+
+/// The drills [`Plan::drills`] merges, each by its directory below a golfer's, in the order those
+/// directories sort (`impact` before `low_point`), so the merge's lines follow the tree. A drill
+/// added to the app is added here with its store's constructor in [`Plan::drills`]; until then its
+/// tree goes by bytes, which a second import of the same zip still leaves unchanged.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+enum KnownDrill {
+    /// `impact/strike_tape/`, the M46 plan's C17.
+    Tape,
+    /// `low_point/foot_powder/`, the M44 plan's C16.
+    Powder,
+}
+
+impl KnownDrill {
+    const ALL: [KnownDrill; 2] = [KnownDrill::Tape, KnownDrill::Powder];
+
+    /// Its `<topic>/<method>` below a golfer's directory, in the contract's wire names, which are
+    /// what each store's constructor joins.
+    fn names(self) -> (&'static str, &'static str) {
+        match self {
+            KnownDrill::Tape => (DrillTopic::Impact.as_str(), TapeMethod::StrikeTape.as_str()),
+            KnownDrill::Powder => (
+                DrillTopic::LowPoint.as_str(),
+                PowderMethod::FootPowder.as_str(),
+            ),
+        }
+    }
+
+    /// The drill stored at `<topic>/<method>`, or `None` for a tree no rule here is written for.
+    fn at(topic: &str, method: &str) -> Option<KnownDrill> {
+        Self::ALL
+            .into_iter()
+            .find(|drill| drill.names() == (topic, method))
     }
 }
 
@@ -1155,28 +1237,48 @@ fn is_crop(rest: &[String]) -> bool {
 }
 
 /// A write a drill's merge makes through the lab's [`DrillStore`], after every copy (the module doc).
-enum DrillWrite {
-    /// The export's strikes the store does not hold, in the export's order.
-    Strikes(DrillStore, Vec<TapeStrike>),
-    /// The export's state, where the store holds none or one written earlier.
-    State(DrillStore, Box<DrillState>),
+///
+/// **The store rides inside the write**, because each drill's store is typed by its own record and
+/// state, and one import's list holds every drill's writes in the order they run. An enum with a
+/// strikes and a state variant per drill was the other way (M46's had the tape's two): it grows two
+/// variants and two match arms with every drill, each the same call on another type.
+struct DrillWrite {
+    /// The file the write lands in, which a failure names.
+    dest: PathBuf,
+    write: Box<dyn Fn() -> Result<(), StoreError>>,
 }
 
 impl DrillWrite {
-    fn dest(&self) -> PathBuf {
-        match self {
-            DrillWrite::Strikes(store, _) => store.strikes_path(),
-            DrillWrite::State(store, _) => store.state_path(),
+    /// The export's strikes the store does not hold, appended in the export's order.
+    fn strikes<R, S>(store: DrillStore<R, S>, strikes: Vec<R>) -> DrillWrite
+    where
+        R: DrillRecord + 'static,
+        S: DrillStateDoc + 'static,
+    {
+        DrillWrite {
+            dest: store.strikes_path(),
+            write: Box::new(move || {
+                strikes
+                    .iter()
+                    .try_for_each(|strike| store.append_strike(strike))
+            }),
+        }
+    }
+
+    /// The export's state, where the store holds none or one written earlier.
+    fn state<R, S>(store: DrillStore<R, S>, state: S) -> DrillWrite
+    where
+        R: DrillRecord + 'static,
+        S: DrillStateDoc + 'static,
+    {
+        DrillWrite {
+            dest: store.state_path(),
+            write: Box::new(move || store.put_state(&state)),
         }
     }
 
     fn run(&self) -> Result<(), StoreError> {
-        match self {
-            DrillWrite::Strikes(store, strikes) => strikes
-                .iter()
-                .try_for_each(|strike| store.append_strike(strike)),
-            DrillWrite::State(store, state) => store.put_state(state),
-        }
+        (self.write)()
     }
 }
 

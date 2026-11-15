@@ -25,6 +25,14 @@
 //! each one there once Rust has answered (`Photo.keep`). It is under `.app/`, so the lab counts it
 //! ignored and copies it nowhere, and the originals are taken out of the zip by hand.
 //!
+//! **Since M44 P13 the low-point drill rides the same list** (the M44 plan's C16). Its tree,
+//! `drills/<player_id>/low_point/foot_powder/`, is under `drills/` and so walked whole already,
+//! `last/line.rgb` with it, and the lab merges it by the tape's rules through its own store. Its two
+//! photo folders are named here: `.app/powder_originals/`, every drill photo as the camera wrote it,
+//! and `.app/powder_collect/`, every photo collect mode took (`crate::powder`'s two constants, D15
+//! and D16). Both are under `.app/`, so the lab counts them ignored, as the tape's originals are. A
+//! strike waiting for the golfer under `.app/powder_pending/` stays home, as the tape's does.
+//!
 //! **What a crash or the store's own working left behind does not go** ([`left_behind`]): a dotted
 //! name, which covers `sessions/.incoming/`, and a `.tmp` or `.part`. The lab would ignore each as
 //! well, by the same list, and counting them there is only noise for someone reading its tally. A
@@ -69,6 +77,7 @@ use zip::CompressionMethod;
 use crate::api::export::{ExportStatus, ExportSummary};
 use crate::drill::TAPE_ORIGINALS_DIR;
 use crate::history::clock_of;
+use crate::powder::{POWDER_COLLECT_DIR, POWDER_ORIGINALS_DIR};
 use crate::record::{one_writer, EVENTS_NAME, READS_NAME};
 use crate::{parse_now, state, Dirs};
 
@@ -168,6 +177,8 @@ fn listed(root: &Path, dirs: &Dirs) -> io::Result<BTreeMap<String, PathBuf>> {
         &dirs.app.join("boxes"),
         &dirs.app.join("failed"),
         &dirs.app.join(TAPE_ORIGINALS_DIR),
+        &dirs.app.join(POWDER_ORIGINALS_DIR),
+        &dirs.app.join(POWDER_COLLECT_DIR),
     ] {
         walk(root, tree, &mut files)?;
     }

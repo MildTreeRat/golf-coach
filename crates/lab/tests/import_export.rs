@@ -3,7 +3,9 @@
 //! conflict, deduped by photo and read from a zip. [M29 P31] A golfer and a bag that differ from the
 //! lab's go by M38's D6. [M38 P12] A golfer's impact drill merges by M46's C17: its strikes by id, its
 //! state by when it was written, its crops where the lab lacks one, and its last crops never.
-//! [M46 P21]
+//! [M46 P21] A golfer's low-point drill by foot powder merges by the same rules through its own
+//! store, beside the tape's, its line's last strip never imported, and a drill tree no rule is
+//! written for still goes by bytes. [M44 P13]
 //!
 //! No Python twin, and no committed vector: the phone does not exist yet (M38). So the export is
 //! what M38's phone will write, a `data/processed` subtree as `crates/storage` writes it (the M29
@@ -25,6 +27,11 @@ use contracts::drill::{
     TapeStrike,
 };
 use contracts::face_impact::TAPE_READER_VERSION;
+use contracts::low_point::POWDER_READER_VERSION;
+use contracts::powder::{
+    line_id, PowderClubState, PowderLine, PowderNotRead, PowderSource, PowderStage, PowderState,
+    PowderStrike,
+};
 use contracts::shot::ShotData;
 use contracts::swing::{ANALYSIS_VERSION, COMPARABLE_FROM};
 use contracts::Timestamp;
@@ -36,7 +43,7 @@ use screen::ScreenInput;
 use serde_json::Value;
 use storage::bag_store::BagStore;
 use storage::corpus::{read_corpus, EngineVersions};
-use storage::drill_store::DrillStore;
+use storage::drill_store::{DrillStore, PowderStore};
 use storage::golfer_store::GolferStore;
 use storage::manifest::{load_manifest, manifest_path, save_manifest};
 use storage::session_meta::set_current_club;
@@ -1047,6 +1054,392 @@ fn a_drill_whose_crop_cannot_be_written_is_named_and_a_re_run_finishes_it() {
         "{out}"
     );
     assert_eq!(files(lab.path()), but_last(phone.path()));
+}
+
+// ---------------------------------------------------------------------- the low-point drill (M44)
+
+/// `aaron`'s low-point drill by foot powder below `drills/`, as each line of the report names it.
+const POWDER: &str = "drills/aaron/low_point/foot_powder";
+
+/// The `n`th powder strike on the 7 iron, read in the baseline off the first line: what
+/// `record_powder_photo` stores.
+fn powder_strike(n: i64) -> PowderStrike {
+    let id = strike_id("a1b2", n);
+    PowderStrike {
+        crop: Some(crop_file(&id)),
+        strike_id: id,
+        player_id: "aaron".into(),
+        club: ClubId::SevenIron,
+        category: category_of(ClubId::SevenIron),
+        line_id: line_id("a1b2", 1),
+        n_on_line: n,
+        captured_at: EARLIER.parse().unwrap(),
+        stage: PowderStage::Baseline,
+        window_in: None,
+        divot_start_in: Some(0.25 * n as f64),
+        divot_end_in: Some(0.25 * n as f64 + 3.5),
+        source: Some(PowderSource::Read),
+        not_read: None,
+        reader_version: POWDER_READER_VERSION,
+    }
+}
+
+/// Every fourth photo finds no line: stored, not counted, and with no strip to crop.
+fn powder_counts(n: i64) -> bool {
+    n % 4 != 0
+}
+
+fn powder_on_line(n: i64) -> PowderStrike {
+    if powder_counts(n) {
+        return powder_strike(n);
+    }
+    PowderStrike {
+        divot_start_in: None,
+        divot_end_in: None,
+        source: None,
+        not_read: Some(PowderNotRead::NoLine),
+        crop: None,
+        ..powder_strike(n)
+    }
+}
+
+/// The powder drill's state after `strikes` photos of the 7 iron's baseline, written at `at`.
+fn powder_state(strikes: i64, at: &str) -> PowderState {
+    let club = PowderClubState {
+        stage: PowderStage::Baseline,
+        level: None,
+        block: (1..=strikes)
+            .filter(|n| powder_counts(*n))
+            .map(|n| strike_id("a1b2", n))
+            .collect(),
+        history: Vec::new(),
+    };
+    PowderState {
+        player_id: "aaron".into(),
+        strikes_issued: strikes,
+        lines_issued: 1,
+        line: Some(PowderLine {
+            line_id: line_id("a1b2", 1),
+            n_on_line: strikes,
+        }),
+        clubs: BTreeMap::from([(ClubId::SevenIron, club)]),
+        updated_at: at.parse().unwrap(),
+    }
+}
+
+/// The powder drill under the data root `root`.
+fn powder_store(root: &Path) -> PowderStore {
+    PowderStore::open_powder(root, "aaron").unwrap()
+}
+
+/// Powder photos `from..=to` stored through the powder store's own writers, each strike with its
+/// strip where it has one, then the line's last strip and the state written at `at`: the files a
+/// photo leaves.
+fn powder_on(root: &Path, from: i64, to: i64, at: &str) {
+    let store = powder_store(root);
+    for n in from..=to {
+        let strike = powder_on_line(n);
+        if strike.crop.is_some() {
+            let crop = format!("the strip of {}", strike.strike_id);
+            store.put_crop(&strike.strike_id, crop.as_bytes()).unwrap();
+        }
+        store.append_strike(&strike).unwrap();
+    }
+    store.put_last_line(&[118; 3 * 40 * 16]).unwrap();
+    store.put_state(&powder_state(to, at)).unwrap();
+}
+
+/// Every file under `root` but both drills' references, which the lab never imports.
+fn but_references(root: &Path) -> BTreeMap<String, Vec<u8>> {
+    let mut held = files(root);
+    held.retain(|name, _| {
+        !name.starts_with(&format!("{DRILL}/last/"))
+            && !name.starts_with(&format!("{POWDER}/last/"))
+    });
+    held
+}
+
+/// The plan's exit 3 at the lab: a powder drill merges beside the tape's in one import, each through
+/// its own store and in path order, its line's strip never imported, and a second import changes
+/// nothing.
+#[test]
+fn a_powder_drill_merges_beside_the_tapes_and_a_second_import_changes_nothing() {
+    let phone = Phone::new();
+    strike_on(phone.path(), 1, 3, EARLIER);
+    powder_on(phone.path(), 1, 4, EARLIER);
+    let lab = tempfile::tempdir().unwrap();
+
+    let mut dry = request(phone.path(), lab.path());
+    dry.dry_run = true;
+    let (code, out, _) = run(&dry);
+    assert_eq!(code, 0, "{out}");
+    assert!(
+        out.ends_with(
+            "\n\nDry run: 17 file(s) would be copied; 0 identical, 0 left as stored, 2 ignored. \
+             Nothing was written.\n"
+        ),
+        "{out}"
+    );
+    assert_eq!(fs::read_dir(lab.path()).unwrap().count(), 0);
+
+    let (code, out, err) = run(&request(phone.path(), lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    let expected = [
+        line("new", &format!("{DRILL}/crops (3 file(s))")),
+        line("new", &format!("{DRILL}/strikes.jsonl (3 strike(s))")),
+        line("new", &format!("{DRILL}/state.json")),
+        line("new", &format!("{POWDER}/crops (3 file(s))")),
+        line("new", &format!("{POWDER}/strikes.jsonl (4 strike(s))")),
+        line("new", &format!("{POWDER}/state.json")),
+    ];
+    let mut at = 0;
+    for want in &expected {
+        let found = out[at..].find(want.as_str()).unwrap_or_else(|| {
+            panic!("{want:?} after byte {at}, in the write order: {out}");
+        });
+        at += found + want.len();
+    }
+    assert!(
+        out.ends_with("\n\n17 file(s) copied; 0 identical, 0 left as stored, 2 ignored.\n"),
+        "{out}"
+    );
+    assert_eq!(files(lab.path()), but_references(phone.path()));
+    assert!(!powder_store(lab.path()).last_line_path().exists());
+    let (ours, theirs) = (powder_store(lab.path()), powder_store(phone.path()));
+    assert_eq!(ours.all_strikes().unwrap(), theirs.all_strikes().unwrap());
+    assert_eq!(ours.all_strikes().unwrap().strikes.len(), 4);
+    assert_eq!(ours.state().unwrap(), Some(powder_state(4, EARLIER)));
+
+    let held = files(lab.path());
+    let written = modified(&ours.strikes_path());
+    let (code, out, err) = run(&request(phone.path(), lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    for want in [
+        line("identical", &format!("{POWDER}/crops (3 file(s))")),
+        line(
+            "identical",
+            &format!("{POWDER}/strikes.jsonl (4 strike(s))"),
+        ),
+        line("identical", &format!("{POWDER}/state.json")),
+    ] {
+        assert!(out.contains(&want), "{want:?}: {out}");
+    }
+    assert!(
+        out.ends_with("\n\n0 file(s) copied; 17 identical, 0 left as stored, 2 ignored.\n"),
+        "{out}"
+    );
+    assert_eq!(
+        (files(lab.path()), modified(&ours.strikes_path())),
+        (held, written)
+    );
+}
+
+/// The phone's later export: the powder strikes the lab lacks are appended, a photo not read among
+/// them with no crop to copy, and the newer state replaces the lab's.
+#[test]
+fn a_later_powder_export_appends_its_new_strikes_and_its_newer_state_replaces_the_labs() {
+    let phone = Phone::new();
+    powder_on(phone.path(), 1, 3, EARLIER);
+    let lab = tempfile::tempdir().unwrap();
+    assert_eq!(run(&request(phone.path(), lab.path())).0, 0);
+    powder_on(phone.path(), 4, 6, LATER);
+
+    let (code, out, err) = run(&request(phone.path(), lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    for want in [
+        line(
+            "added",
+            &format!("{POWDER}/crops (2 new file(s), 3 identical)"),
+        ),
+        line(
+            "added",
+            &format!("{POWDER}/strikes.jsonl (3 new strike(s), 3 held)"),
+        ),
+        line(
+            "replaced",
+            &format!(
+                "{POWDER}/state.json: the export's was written later ({LATER}, the store's \
+                 {EARLIER})"
+            ),
+        ),
+    ] {
+        assert!(out.contains(&want), "{want:?}: {out}");
+    }
+    assert!(
+        out.ends_with("\n\n4 file(s) copied; 10 identical, 0 left as stored, 1 ignored.\n"),
+        "{out}"
+    );
+    assert_eq!(files(lab.path()), but_references(phone.path()));
+    assert_eq!(
+        powder_store(lab.path()).state().unwrap(),
+        Some(powder_state(6, LATER))
+    );
+}
+
+/// What the lab holds of the powder drill stays, by the tape's rules: a strike under a held id with
+/// other values, a crop held with other bytes, a strike the phone never had, and a state written
+/// after the phone's.
+#[test]
+fn a_held_powder_strike_a_held_crop_and_a_later_state_stay_as_the_labs() {
+    let phone = Phone::new();
+    powder_on(phone.path(), 1, 3, EARLIER);
+    let lab = tempfile::tempdir().unwrap();
+    let store = powder_store(lab.path());
+    let theirs = PowderStrike {
+        divot_start_in: Some(-1.0),
+        divot_end_in: Some(1.0),
+        source: Some(PowderSource::Picked),
+        ..powder_strike(2)
+    };
+    store.append_strike(&theirs).unwrap();
+    store.append_strike(&powder_strike(9)).unwrap();
+    store.put_crop("a1b2-1", b"the lab's own strip").unwrap();
+    store.put_state(&powder_state(9, LATER)).unwrap();
+    let state = fs::read(store.state_path()).unwrap();
+
+    let (code, out, err) = run(&request(phone.path(), lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    for want in [
+        line(
+            "added",
+            &format!(
+                "{POWDER}/crops (2 new file(s), 0 identical, 1 held with other bytes, which stay)"
+            ),
+        ),
+        line(
+            "added",
+            &format!(
+                "{POWDER}/strikes.jsonl (2 new strike(s), 1 held, 1 held under its id with other \
+                 values, which stay)"
+            ),
+        ),
+        line(
+            "kept",
+            &format!(
+                "{POWDER}/state.json: the store's was written at or after the export's ({LATER}, \
+                 the export's {EARLIER}), and it stays"
+            ),
+        ),
+    ] {
+        assert!(out.contains(&want), "{want:?}: {out}");
+    }
+    assert!(
+        out.ends_with("\n\n10 file(s) copied; 0 identical, 2 left as stored, 1 ignored.\n"),
+        "{out}"
+    );
+    let strikes = store.all_strikes().unwrap().strikes;
+    let ids: Vec<&str> = strikes
+        .iter()
+        .map(|strike| strike.strike_id.as_str())
+        .collect();
+    assert_eq!(ids, ["a1b2-2", "a1b2-9", "a1b2-1", "a1b2-3"]);
+    assert_eq!(strikes[0], theirs, "the held id");
+    assert_eq!(
+        fs::read(store.crop_path("a1b2-1")).unwrap(),
+        b"the lab's own strip"
+    );
+    assert_eq!(fs::read(store.state_path()).unwrap(), state);
+}
+
+/// Each drill's file is read by its own store's reader: a tape strike's line in the powder drill's
+/// strikes is skipped and counted beside a torn line, and a tape state where the powder drill's
+/// goes does not read, so it refuses as a torn one does. A powder state the lab holds that does not
+/// read is a conflict, and a powder drill under a name that is no golfer's refuses.
+#[test]
+fn a_tape_line_or_state_in_the_powder_drill_is_not_its_and_a_name_that_does_not_read_refuses() {
+    let phone = Phone::new();
+    powder_on(phone.path(), 1, 3, EARLIER);
+    let phones = powder_store(phone.path());
+    let mut lines = fs::read(phones.strikes_path()).unwrap();
+    lines.extend(serde_json::to_string(&tape_strike(4)).unwrap().as_bytes());
+    lines.extend(b"\n{\"strike_id\": \"a1b2-5\", ");
+    fs::write(phones.strikes_path(), lines).unwrap();
+    let lab = tempfile::tempdir().unwrap();
+    let (code, out, err) = run(&request(phone.path(), lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    assert!(
+        out.contains(&line(
+            "new",
+            &format!(
+                "{POWDER}/strikes.jsonl (3 strike(s), 2 line(s) skipped as the store skips them)"
+            )
+        )),
+        "{out}"
+    );
+    assert_eq!(powder_store(lab.path()).all_strikes().unwrap().skipped, 0);
+    assert!(!drill_store(lab.path()).strikes_path().exists());
+
+    let refused = |lab: &Path, code: u8| {
+        let before = files(lab);
+        let (got, out, err) = run(&request(phone.path(), lab));
+        assert_eq!(got, code, "{out}{err}");
+        assert_eq!(files(lab), before, "nothing written");
+        err
+    };
+    let theirs = powder_store(lab.path()).state_path();
+    fs::write(&theirs, "{\"player_id\": \"aaron\", ").unwrap();
+    let err = refused(lab.path(), 1);
+    assert!(
+        err.contains(&format!(
+            "\n  {POWDER}/state.json -> {}: the store's does not read (",
+            theirs.display()
+        )),
+        "{err}"
+    );
+
+    let fresh = tempfile::tempdir().unwrap();
+    let tape_state = serde_json::to_string(&drill_state(3, LATER)).unwrap();
+    fs::write(phones.state_path(), tape_state).unwrap();
+    let err = refused(fresh.path(), 2);
+    assert!(
+        err.contains(&format!(
+            "\n  {POWDER}/state.json: not a drill state the store reads ("
+        )),
+        "{err}"
+    );
+    fs::remove_file(phones.state_path()).unwrap();
+
+    let dave = phone.path().join("drills").join("Dave Smith");
+    fs::create_dir_all(dave.join("low_point").join("foot_powder")).unwrap();
+    fs::write(
+        dave.join("low_point")
+            .join("foot_powder")
+            .join("state.json"),
+        "{}",
+    )
+    .unwrap();
+    let err = refused(fresh.path(), 2);
+    assert!(
+        err.contains("\n  drills/Dave Smith/low_point/foot_powder: not a golfer's drill ("),
+        "{err}"
+    );
+}
+
+/// A tree below `drills/` that no merge rule is written for, a low-point method the app does not
+/// have, still goes file by file by bytes: copied where new, and a conflict where its bytes differ,
+/// never merged by a powder drill's rules.
+#[test]
+fn a_drill_tree_no_rule_is_written_for_still_goes_by_bytes() {
+    let phone = Phone::new();
+    let other = phone
+        .path()
+        .join("drills")
+        .join("aaron")
+        .join("low_point")
+        .join("launch_monitor");
+    fs::create_dir_all(&other).unwrap();
+    fs::write(other.join("state.json"), "{\"written\": 1}").unwrap();
+    let lab = tempfile::tempdir().unwrap();
+    let (code, out, err) = run(&request(phone.path(), lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    let name = "drills/aaron/low_point/launch_monitor/state.json";
+    assert!(out.contains(&line("new", name)), "{out}");
+    assert_eq!(files(lab.path()), files(phone.path()));
+
+    fs::write(other.join("state.json"), "{\"written\": 2}").unwrap();
+    let (code, out, err) = run(&request(phone.path(), lab.path()));
+    assert_eq!(code, 1, "{out}{err}");
+    assert!(err.contains(&format!("\n  {name} -> ")), "{err}");
 }
 
 // ----------------------------------------------------------------------------------- M38's D6

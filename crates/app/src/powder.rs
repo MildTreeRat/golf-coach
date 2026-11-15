@@ -206,6 +206,19 @@ use crate::{club_id, parse_now, state, Dirs};
 /// The pending strikes' directory, under `Dirs::app` (the module doc), apart from the tape's.
 pub const PENDING_DIR: &str = "powder_pending";
 
+/// Where Dart keeps every powder drill photo as the camera wrote it, under `Dirs::app`, once this
+/// module has answered (`Photo.keep`, D16 and C14), apart from the tape's
+/// (`crate::drill::TAPE_ORIGINALS_DIR`) so that `golf-lab read-powder` is handed one drill's photos.
+/// Nothing here reads it. The export walks it and the lab copies it nowhere, as the tape's, and
+/// `tests/export_roundtrip.rs` pins the name Dart must spell. [M44 P13]
+pub const POWDER_ORIGINALS_DIR: &str = "powder_originals";
+
+/// Where Dart keeps each photo collect mode takes (D15, C14): the camera's original, with no Rust
+/// call and no strike stored. Apart from the drill's originals, because a collect photo was never
+/// read and its line has no state, so the desk reads the two folders differently. The export walks
+/// it and the lab copies it nowhere. [M44 P13]
+pub const POWDER_COLLECT_DIR: &str = "powder_collect";
+
 /// The least the progress diagram shows before the line, in inches (the module doc's progress
 /// views). **Provisional, this phase's**: room for a fat start a little past the ball's own width,
 /// so the line is never on the diagram's edge. What revises it is P27's first look at the diagram.

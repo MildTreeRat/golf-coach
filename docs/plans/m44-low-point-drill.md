@@ -59,7 +59,7 @@ precondition.
 | **P10** | 🪟 Facade: `record_powder_photo` over an injected reader | ✅ Done *(2026-11-14)* |
 | **P11** | 🪟 Facade: the two-tap pick and "No divot" | ✅ Done *(2026-11-14)* |
 | **P12** | 🪟 Facade: the clubs, starting a drill, and the progress view | ✅ Done *(2026-11-14)* |
-| **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ⬜ |
+| **P13** | 🪟 Export carries the powder drill and both photo folders, and `golf-lab import-export` merges it | ✅ Done *(2026-11-15)* |
 | **P14** | 🍎 Codegen, and Swift's powder camera overlay | ⬜ |
 | **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ⬜ |
 | **P16** | 🧍 The early session: a line and 10 to 20 swings in collect mode, exported to the Mac | ⬜ |
@@ -1501,3 +1501,65 @@ made.
 changes, and the generator binds everything `rust_input` reaches, so `api::powder`'s P10 to P12 functions were
 bound with it: `app/lib/src/rust/third_party/app/api/powder.dart` and the powder half of `frb_generated.*` are in
 M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and Dart work are untouched.
+
+### P13 (2026-11-15)
+
+1. **Resumed.** The first attempt (marker 01:09) was cut off after writing the lab's merge, the export's two
+   folders and their constants, and the lab's five tests, all uncommitted and not yet formatted. This session
+   read them against the Files line and the done criteria, kept them, ran `cargo fmt` over them (three files
+   moved, layout only), wrote the app's five tests, ran the verification, and wrote this entry and the commit.
+2. **C16's lab half is `Plan::drills` keyed by a private `KnownDrill`** (`Tape`, `Powder`) in
+   `crates/lab/src/import_export.rs`, each matched by its `<topic>/<method>` in the contract's wire names
+   (`DrillTopic::as_str`, `TapeMethod`/`PowderMethod::as_str`), and opened by its own constructor:
+   `DrillStore::in_drills` and `PowderStore::powder_in_drills`, over `--drills-dir`. `Plan::drill`, `strikes`
+   and `state` are generic over `R: DrillRecord + PartialEq` and `S: DrillStateDoc`, so the rules are written
+   once: strikes by `DrillRecord::strike_id`, the state by `DrillStateDoc::updated_at` (P3 finding 5), a crop
+   kept if held, `last/` ignored and counted by the one `LAST_DIR` arm, `last/line.rgb` with it (P7 finding 5).
+   Each store's reader decides what is its drill's, so a tape strike's line in the powder file is skipped and
+   counted, and a tape state in the powder drill's place does not read. Any other tree below `drills/` still
+   goes by bytes. The drills merge in path order, so the report prints the tape's lines before the powder's
+   (`impact` < `low_point`). A third drill is a `KnownDrill` variant and one arm in `Plan::drills`.
+3. **`DrillWrite` is a struct now, not an enum** (P4 finding 6's choice): the file it lands in and a boxed
+   closure owning its typed store. An enum would grow two variants and two match arms per drill, each the same
+   call on another type. Its doc says why. The `'static` bounds are the closure's.
+4. **C16's phone half**: `listed` (`crates/app/src/export.rs`) walks `.app/powder_originals/` and
+   `.app/powder_collect/`, named by `app::powder::POWDER_ORIGINALS_DIR` and `POWDER_COLLECT_DIR`. Both are under
+   `.app/`, so the lab counts them ignored and copies them nowhere. `.app/powder_pending/` stays home (P11 finding
+   6). A JPEG or HEIC there is stored, not deflated (only `.json` and `.jsonl` are).
+5. **For P15 (and P25)**: Dart must spell the two folders `.app/powder_originals` and `.app/powder_collect`, as
+   `app/lib/src/state/drill_flow.dart` spells the tape's `tapeOriginalsPath`, and keep each photo there by
+   `Photo.keep` once Rust has answered (collect mode makes no Rust call, so it keeps at once). The Rust names are
+   pinned by `export_roundtrip.rs`; nothing pins Dart's spelling against them, so a test on the Dart side should.
+6. **For P16**: a phone holding a golfer and collect photos alone exports, since `NOTHING_YET` refuses only a
+   phone with nothing outside `.app/` and the golfer is under `golfers/`. The lab takes the golfer and counts the
+   photos ignored. A test pins it. The originals reach `data/raw/powder/<date>/` by hand, unzipped from the
+   zip's `.app/powder_collect/`, as the tape's are.
+7. **Tests**, all additive (rule 11: the only lines removed from either test file are one import widened in each
+   and the lab module doc's `[M46 P21]` line, rewrapped):
+   - `crates/lab/tests/import_export.rs` gained five, on stores written through `PowderStore`'s own writers: a
+     powder drill merging beside the tape's in one import, in write order, its `last/` never imported and a
+     second import identical; a later export appending three (a photo not read among them, with no crop) and its
+     newer state replacing the lab's; a held id with other values, a held crop with other bytes, a strike the
+     phone never had and a later state all staying the lab's; a tape strike's line and a torn line skipped and
+     counted in the powder file, a powder state the lab holds that does not read a conflict, a tape state in the
+     export's powder place refused, and a powder drill under a name that is no golfer's refused; and a tree no
+     rule is written for (`low_point/launch_monitor/`) going by bytes, new and then a conflict.
+   - `crates/app/tests/export_roundtrip.rs` gained five, every strike recorded through
+     `record_powder_photo_with` with a stood-in reader and the declarations through `pick_divot` and
+     `declare_no_divot`: the powder tree in the zip with `last/line.rgb` and a waiting strike left home; both
+     photo folders in the zip, their names pinned, counted ignored and copied nowhere; a golfer with only collect
+     photos exporting and importing clean (finding 6); the exit's round trip of six strikes (read, two off one
+     photo, not read, picked, declared), the state and five crops, `last/` not crossing and a second import
+     identical; and a later export appending one strike and its crop with the newer state replacing the lab's.
+   Two deliberate breaks were each caught, then reverted byte for byte: `listed` without `.app/powder_collect/`
+   (two app tests fail), and `KnownDrill::ALL` without `Powder` (four lab tests fail, the by-bytes tree still
+   passing).
+8. **Verify**: `cargo test -p app -p golf-lab` passes (`export_roundtrip` 40, `golf-lab --test import_export` 29,
+   every other file as before). Rule 11's command passes: `storage --test drill_store` 21, `analysis --test drill`
+   51, and the app's `drill_actions` 9, `drill_progress` 13, `drill_record` 19 and `export_roundtrip` 40 (M47
+   P3+P4 and P6 added the two since P12's counts, with no M44 change). `cargo test --workspace --no-fail-fast`
+   passes: 157 test binaries, 2667 passed, 28 ignored, none failed. `cargo fmt --check` is clean. The clippy count
+   for `-p app --all-targets` is 19 and for `-p golf-lab --all-targets` 19, none in a file this phase touched; the
+   one above P12's 18 is `crates/app/src/drill.rs:1773`, a `sort_by` M47 P6 wrote (`99e9817`). The "before" is
+   P12's figure, since the resumed tree already held this phase's change. `cargo doc -p golf-lab -p app --no-deps`
+   shows no warning in a file this phase touched. The doc-truth test passes (91).
