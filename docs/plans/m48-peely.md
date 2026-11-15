@@ -1,0 +1,379 @@
+# Plan: M48 — Peely: the app's icon, its launch screen and its welcome
+
+**Tier: TARGET.** This is a plan, not a record of what was built. Verify every claim in it against code
+before acting on one. Phase findings are appended as phases close, and a finding that contradicts the plan
+wins, except that a decision (D-number) moves only with the user's word.
+
+**Planned**: 2026-11-14, on the Mac, from the user's ask: "m48. Peely is on the Desktop", where Peely is
+`~/Desktop/peelosopher.jpeg`, a 360×360 JPEG of Fortnite's *Peelosopher Bananocrates* bust on white.
+**Milestone**: [ROADMAP §M48](../../ROADMAP.md#m48-peely--the-apps-icon-its-launch-screen-and-its-welcome).
+This file is the phase list, and where it and the ROADMAP disagree, **this file wins**.
+
+**Level: L1 for the engine, local to the app shell.** No Rust changes, no `contracts` shape, no version
+key (`ANALYSIS_VERSION`, `SCREEN_PARSER_VERSION`, `CAREER_VERSION` and `TAPE_READER_VERSION` all stay
+where they are), and no vector. What it touches is `app/ios/` (the asset catalog, the launch storyboard and
+two xcconfigs), one Dart screen, `app/pubspec.yaml`, `.gitignore` and two new files in `app/tool/`.
+
+**How this runs.** Small phases, one gate each, each committing its own work.
+- 🪟 **any desk**: docs.
+- 🍎 **the Mac**: Flutter, Xcode and the Simulator. Every 🍎 phase starts with `. app/tool/env.sh`.
+- 🧍 **attended**: something only the user can do.
+
+---
+
+## Status checklist
+
+| Phase | What | State |
+|---|---|---|
+| **P0** | 🪟 This plan, the ROADMAP's M48 row and section, M40's distribution note, the doc map's count | ✅ Done *(2026-11-14)* |
+| **P1** | 🍎 The manifest and the fetch tool: three pinned images, kept out of git | ⬜ |
+| **P2** | 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig | ⬜ |
+| **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ⬜ |
+| **P4** | 🍎 The welcome: Peely waving on the setup screen | ⬜ |
+| **P5** | 🧍 On the iPhone: installed over the data, and the user looks | ⬜ |
+| **P6** | 🪟 Close: WORKLOG, ROADMAP and the close commit | ⬜ |
+
+---
+
+## The ask, in one paragraph
+
+The user put a picture of Peely, Fortnite's banana, in the *Peelosopher Bananocrates* outfit, on the Mac's
+Desktop and raised M48 with it. The app on their iPhone still wears Flutter's default blue icon and a blank
+white launch screen. In the interview they asked for three things: **that picture as the app icon**, as it
+is; **a full-length Peelosopher on the launch screen**; and **Peely waving on the setup screen** ("Who is
+swinging?"), the first thing a new golfer sees. The launch and welcome pictures were picked from a contact
+sheet of variants found online (the Fortnite wiki), as the user asked: "try and see if you can find
+different variations of him online for the launch and in-app mascot. The app icon should be the one I
+found."
+
+## Non-goals
+
+Each was offered in the interview and not chosen. A later milestone may take any of them up.
+- **No coach persona.** The Claude coaching text does not speak as "the Peelosopher". No prompt changes,
+  and the coach eval does not move.
+- **No other mascot spots**: not the empty History, Profile or Drills pages, not the drill block's sheet,
+  not beside an import's progress bar.
+- **No words**: the welcome is a picture only. No greeting line, no speech bubble.
+- **No new display name**: the app stays "Golf Coach" (the M38 plan's C19).
+- **No dark or tinted icon variants.** One icon image. iOS tints it itself if the user picks tinted icons.
+
+---
+
+## Decisions
+
+- **D1 — Scope is three places**: the app icon, the launch screen, and the setup screen. Nothing else in the
+  app changes (see Non-goals).
+- **D2 — The icon is the user's own picture, as it is.** `~/Desktop/peelosopher.jpeg`, SHA-256
+  `c4f8d5c064d1e10e7c2713da2512e3e4eb1ea86bb258bbeee7dfebc9b359c51b`, 360×360, RGB with no alpha, white
+  background, cut off at the shoulders. It is upscaled once to the 1024×1024 master Xcode's single-size icon
+  needs. That costs nothing on the phone, because the home screen draws a 60-point icon at 3x, 180 px,
+  half the source. No recomposition, no cut-out, no new background. The output must have **no alpha
+  channel**, because iOS fills an icon's transparent pixels with black.
+- **D3 — The launch screen is #1, the full-length Peelosopher, on the app's dark surface.** It is the wiki's
+  `File:Peelosopher Bananocrates (Featured) - Outfit - Fortnite.png`: 1024×1024 RGBA, transparent around
+  the figure. It sits centred and aspect-fit, and the background is **the dark theme's
+  `colorScheme.surface`**, the colour of the `Stage.loading` scaffold `app/lib/main.dart` paints first. The
+  launch screen therefore hands over to the app with no flash. The colour is derived from
+  `golfTheme(Brightness.dark)` (`app/lib/src/ui/theme.dart`) and pinned by a test. It is never retyped by
+  eye. It stays dark even when the user's Appearance is Light, because a launch screen is static and dark
+  is the app's default (`Appearance.dark`).
+- **D4 — The welcome is #4, Peely waving, picture only.** It is the wiki's `File:Peely (Party Hub Icon) -
+  Outfit - Fortnite.png`: 1600×1600, a palette PNG with transparency. It goes above "Who is swinging?" on
+  `SetupScreen` (`app/lib/src/screens/setup_screen.dart`). That one screen is both the first run's setup
+  and Settings → Add a golfer (its doc comment, P27), so Peely waves in both, as the user chose.
+- **D5 — No Peely image ever enters git.** `github.com/MildTreeRat/golf-coach` is **public** (the GitHub
+  API answered 200 unauthenticated on 2026-11-14), and Peely is Epic Games' art. A committed manifest pins
+  each image by SHA-256, as `crates/ocr/models.json` pins the OCR weights. A fetch tool downloads the two
+  wiki images, copies the user's icon from a path, checks every hash, and writes the derived files into
+  git-ignored places. **Every phase's done criteria include that `git status --porcelain` shows no image
+  under `app/`, and that `git check-ignore` names each output.**
+- **D6 — A clone with no Peely still builds, and every test stays green.** With nothing fetched, the app
+  shows Flutter's default icon, the launch screen shows the dark surface with no picture, and the setup
+  screen shows no picture and leaves no gap. So:
+  - **The icon** is chosen by build setting. `ASSETCATALOG_COMPILER_APPICON_NAME` leaves
+    `project.pbxproj` for `app/ios/Flutter/Debug.xcconfig` and `Release.xcconfig`, as `AppIcon` (the
+    tracked Flutter default). A git-ignored `Peely.xcconfig`, written by the fetch tool, overrides it with
+    `PeelyIcon` through `#include? "Peely.xcconfig"`. This is the same optional-include pattern
+    `Signing.xcconfig` already uses (the M38 plan's C19). The `PeelyIcon.appiconset` directory is
+    git-ignored whole.
+  - **The launch picture** is a named image, `PeelyLaunch`, in a git-ignored `PeelyLaunch.imageset`. P3
+    proves that the storyboard builds without it. If it does not, P3 stops and asks (see P3).
+  - **The welcome picture** is `Image.asset` with an `errorBuilder` that draws nothing, from an asset
+    directory that a committed placeholder keeps present in every clone.
+- **D7 — Personal use only, and the plan says so where it will be read.** Using Peely on the user's own
+  phone under the free Personal Team signing is fine. **Any distribution** must replace the icon, the
+  launch picture and the welcome picture first: TestFlight, the App Store, or an install on anyone else's
+  phone. That is M26's work, now under M40. P0 writes that into ROADMAP §M40.
+- **D8 — The last check is the user's eyes on their own iPhone (P5)**, with the release build installed
+  **over** the app by `app/tool/device_restore.sh` (no argument), which keeps the app's container and every
+  shot and strike in it. **Never `flutter test -d <phone>` or `flutter drive` on the phone**: both
+  uninstall the app when they end, and that deletes its data (the M38 plan's P30 findings 6 and 10).
+- **D9 — No new dependency** (the M38 plan's rule 10: the Flutter SDK and the bridge alone at run time).
+  No `flutter_launcher_icons`, no image package. The fetch tool uses only what macOS ships: `curl`,
+  `shasum`, `sips` (resize and format) and `plutil` (to read the JSON manifest). It is macOS-only, which
+  costs nothing, because an iOS build is too. **No Python** (ADR-035 clause 1: Python stays only where it
+  is required).
+- **D10 — The wiki serves WebP unless asked for the original.** Found at planning: `static.wikia.nocookie.net`
+  answers a plain request for a `.png` with a **WebP transcode** (108,848 bytes for #1), and answers the
+  same URL with `&format=original` appended with the uploaded PNG (350,634 bytes). That PNG's SHA-1 equals
+  the wiki's own recorded `sha1` for the file. So every manifest URL carries `format=original`, and the
+  manifest keeps the wiki's SHA-1 beside our SHA-256 as a second witness. If a hash disagrees, the tool
+  **refuses by name** and writes nothing for that image. It never falls back to whatever bytes arrived.
+
+### What was measured at planning (P1 confirms each one, and does not trust it)
+
+| Image | For | Source | Bytes | Size | SHA-256 | Wiki SHA-1 |
+|---|---|---|---|---|---|---|
+| `icon` | the app icon (D2) | the user's `~/Desktop/peelosopher.jpeg` | 16,626 | 360×360 JPEG | `c4f8d5c064d1e10e7c2713da2512e3e4eb1ea86bb258bbeee7dfebc9b359c51b` | — |
+| `launch` | the launch screen (D3) | `https://static.wikia.nocookie.net/fortnite/images/a/a4/Peelosopher_Bananocrates_%28Featured%29_-_Outfit_-_Fortnite.png/revision/latest?cb=20240425035051&format=original` | 350,634 | 1024×1024 RGBA PNG | `24ca992a1de902c6e435a5ec255b6ca7033f276422747d221c7bee9040b629a2` | `fad73674fd6cc32b6cd24346df4ff2591b3f2ae8` |
+| `welcome` | the setup screen (D4) | `https://static.wikia.nocookie.net/fortnite/images/3/36/Peely_%28Party_Hub_Icon%29_-_Outfit_-_Fortnite.png/revision/latest?cb=20230105222728&format=original` | 391,681 | 1600×1600 palette PNG | `c4a2f35359e8568300cd03536e7cef0f96560325270838f69cf9771025179eb7` | `5c0c596a40b733bb153592b12a166689dccd485d` |
+
+The wiki's file pages, for a person: `https://fortnite.fandom.com/wiki/File:Peelosopher_Bananocrates_(Featured)_-_Outfit_-_Fortnite.png`
+and `https://fortnite.fandom.com/wiki/File:Peely_(Party_Hub_Icon)_-_Outfit_-_Fortnite.png`. The wiki's
+API (`https://fortnite.fandom.com/api.php?action=query&titles=File:<name>&prop=imageinfo&iiprop=url|sha1|size`)
+answers without a key. The HTML wiki pages answered WebFetch with HTTP 402, but `curl` reads the API and
+the CDN.
+
+### Where every output lives (all git-ignored except the placeholder)
+
+| Path | What | Written by |
+|---|---|---|
+| `app/tool/peely.json` | the manifest: each image's source, bytes, size, SHA-256, wiki SHA-1, and what it is for. **Committed** | P1, by hand |
+| `app/tool/peely_fetch.sh` | the fetch tool. **Committed** | P1 |
+| `app/.peely/` | the originals as fetched, byte for byte (the user's theme: keep every source) | the tool |
+| `app/ios/Runner/Assets.xcassets/PeelyIcon.appiconset/` | `Contents.json` (a single universal 1024 entry) and the 1024×1024 PNG with no alpha | the tool |
+| `app/ios/Runner/Assets.xcassets/PeelyLaunch.imageset/` | `Contents.json` and the launch PNG | the tool |
+| `app/ios/Flutter/Peely.xcconfig` | `ASSETCATALOG_COMPILER_APPICON_NAME = PeelyIcon` | the tool |
+| `app/assets/peely/welcome.png` | the welcome picture, downscaled from 1600 to a size P1 records | the tool |
+| `app/assets/peely/.gitignore` | `*` then `!.gitignore`, so the directory exists in every clone and nothing else in it is tracked. **Committed** | P1 |
+
+---
+
+## Rules
+
+1. **Stop after every phase. Every time.** Mark the phase ✅ in the checklist above, append its findings
+   under `## Phase findings` as `### Pn (date)`, and address anything a later phase needs to it by number
+   ("**For P4**: …").
+2. **Each phase commits its own work**, and only its own. The message starts `M48 Pn:` and ends with the
+   attribution lines the session's system reminder gives.
+3. **No image in git** (D5). Before every commit, `git status --porcelain` must name no `.png`, `.jpg`,
+   `.jpeg` or `.webp` under `app/` except files that were tracked before M48. P3 may delete the tracked
+   `LaunchImage.imageset` (see P3), and that is the one tracked image change allowed.
+4. **A clone with nothing fetched builds and passes** (D6). P2, P3 and P4 each prove it by running
+   `app/tool/peely_fetch.sh --clean`, building and testing, then fetching again.
+5. **Nothing runs on the phone that uninstalls the app** (D8). P5 installs with `device_restore.sh` alone.
+6. **If something in this plan turns out wrong, stop and ask** rather than improvising, above all if a
+   build refuses a missing image (D6).
+
+## Verify commands
+
+```bash
+. app/tool/env.sh                                   # every 🍎 phase, first; Flutter is not on PATH otherwise
+app/tool/peely_fetch.sh                             # fetch, check and write everything (P1 on)
+app/tool/peely_fetch.sh --check                     # exit 0 only if every output is present and every hash holds
+app/tool/peely_fetch.sh --clean                     # remove the derived outputs, keep app/.peely/ (D6's proof)
+cd app && flutter analyze && flutter test           # the Dart gate
+cd app && flutter build ios --simulator --debug     # no signing needed; the .app is build/ios/iphonesimulator/Runner.app
+plutil -p app/build/ios/iphonesimulator/Runner.app/Info.plist | grep -A4 CFBundleIcons   # which icon set was compiled in
+app/tool/sim_test.sh integration_test/setup_test.dart 2>&1 | tail -20                   # the setup flow through real Rust
+git status --porcelain && git check-ignore -v <path>                                    # rule 3
+.venv/bin/python -m pytest tests/test_docs_truth.py # P0 and P6: the doc map's count
+```
+
+---
+
+## Phases
+
+### P0 — 🪟 This plan, the ROADMAP's M48 row and section, M40's distribution note, the doc map's count
+
+**Goal**: other sessions can see M48 and where it stands.
+**Read**: nothing beyond the interview. This file is P0's output.
+**Touch**: `docs/plans/m48-peely.md` (new), `ROADMAP.md` (the status row between M47 and M49, a §M48 section
+between §M47 and §M49, one line in §M40 for D7, and *Last Updated*), `docs/README.md` (the count: one more
+document in `plans/`, in `docs/`, and in the total).
+**Done when**: the docs truth test is green with this file staged (`git add` first, because the count is
+`git ls-files`), and the commit `M48 P0: …` is made.
+
+### P1 — 🍎 The manifest and the fetch tool: three pinned images, kept out of git
+
+**Goal**: one command puts every Peely file where P2–P4 need it, from pinned sources, and none of it is
+tracked.
+**Read**: D2, D3, D4, D5, D9, D10 and the two tables above; `crates/ocr/models.json`'s `_comment`, for the
+manifest's style (each constant says where it came from); `app/tool/env.sh` and `app/tool/sim_test.sh`'s
+header, for the house style of a tool script (a header that says why, `set -eu`, nothing that waits on
+stdin); `.gitignore` near line 75 (`app/ios/Flutter/Signing.xcconfig`), where the new ignores go.
+**Touch**: `app/tool/peely.json` (new), `app/tool/peely_fetch.sh` (new, executable),
+`app/assets/peely/.gitignore` (new), `.gitignore`.
+**The tool**:
+- `peely_fetch.sh [--icon PATH] [--check | --clean]`. `--icon` defaults to `~/Desktop/peelosopher.jpeg`.
+  When `app/.peely/` already holds the icon original with the pinned hash, no path is needed at all, so a
+  later run never depends on the Desktop.
+- Fetch (or copy) each original into `app/.peely/` under its manifest name. Skip an original already there
+  whose hash holds. Check SHA-256, and for wiki images also SHA-1, against the manifest. On a mismatch,
+  name the image, both hashes and the URL, and exit non-zero.
+- Derive the outputs with `sips`:
+  - **icon**: 1024×1024 PNG with **no alpha**. Check with `sips -g hasAlpha`. If sips keeps an alpha
+    channel, flatten it, and record how in the findings.
+  - **launch**: the original 1024 PNG, copied. Record whether a smaller copy is worth it.
+  - **welcome**: downscaled so that its drawn size at 3x is covered. P4 sets the drawn size. Start at 600
+    px, and P4 may change it.
+- Write each `Contents.json` and `Peely.xcconfig`. Read the manifest with `plutil -extract … raw` and not
+  with Python (D9).
+- `--check` writes nothing and exits 0 only when every output is present and every original's hash holds.
+  `--clean` removes the derived outputs and keeps `app/.peely/`.
+**Done when**: from nothing (`rm -rf app/.peely` and `--clean`), one run writes every output in the table
+above, a second run downloads nothing, and `--check` exits 0. A deliberately wrong hash (a temporary edit to a copy
+of the manifest, or an env override if the tool has one) is refused by name and leaves no output for that
+image. `git status --porcelain` shows only the four committed files, and `git check-ignore -v` names a
+rule for each output and for `app/.peely/`. The icon PNG has `hasAlpha: no` and the welcome PNG keeps its
+transparency. **For P2–P4**, record each output's path, size and bytes.
+
+### P2 — 🍎 The app icon: the user's Peelosopher, chosen by an optional xcconfig
+
+**Goal**: with Peely fetched, the app's home-screen icon is D2's picture. Without it, the icon is Flutter's
+default, and both builds succeed (D6).
+**Read**: P1's findings; D2, D6; `app/ios/Flutter/Debug.xcconfig` and `Release.xcconfig` (two lines each);
+`app/ios/Runner.xcodeproj/project.pbxproj`. The Runner target's three configurations each hold
+`ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;` (Profile near line 397, Debug near 578, Release near 600).
+Find them by grep, not by line. Each has a `baseConfigurationReference` to one of the two xcconfigs, and
+Profile's is `Release.xcconfig`.
+**Touch**: `project.pbxproj` (three lines removed), `Debug.xcconfig`, `Release.xcconfig`.
+**Do**: delete the three target-level settings, because a target's own setting beats its base xcconfig. Give
+each xcconfig `ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon` followed by `#include? "Peely.xcconfig"`, so
+the include's later assignment wins when the file exists. Keep `#include? "Signing.xcconfig"` where it is.
+Add a comment line in each xcconfig saying why, in the house style.
+**Done when**: `flutter build ios --simulator --debug` with Peely fetched gives a `Runner.app` whose
+`Info.plist` names `PeelyIcon` under `CFBundleIcons` (and `CFBundleIcons~ipad`, if present). After
+`--clean`, the same build names `AppIcon`. Fetch again afterwards. Installed on a booted Simulator
+(`xcrun simctl install booted …`), a home-screen screenshot (`xcrun simctl io booted screenshot`) shows
+the Peelosopher. Send it to the user with SendUserFile, and keep it out of git (put it under `target/`).
+`flutter test` stays green. Shut the Simulator down at the end. **For P5**, record what the Simulator
+showed.
+
+### P3 — 🍎 The launch screen: the Peelosopher full length on the app's dark surface
+
+**Goal**: the launch screen is D3: the dark surface, with the Peelosopher centred on it.
+**Read**: P1's findings; D3, D6; `app/ios/Runner/Base.lproj/LaunchScreen.storyboard` (about 40 lines: today
+a white view and a centred `LaunchImage` image view); `app/lib/main.dart` around `Stage.loading`, to see
+what paints the first frame; `app/lib/src/ui/theme.dart` (`golfTheme`, `seed`).
+**Touch**: `LaunchScreen.storyboard`, a new Dart test (for example `app/test/launch_screen_test.dart`), and
+possibly `app/ios/Runner/Assets.xcassets/LaunchImage.imageset/` (deleted: Flutter's template image, a
+blank one, which nothing names once the storyboard names `PeelyLaunch`).
+**Do**:
+- Set the view's `backgroundColor` to the sRGB components of `golfTheme(Brightness.dark).colorScheme.surface`.
+  Compute them in Dart, and do not guess them.
+- Point the image view at `PeelyLaunch`, with `scaleAspectFit`, centred, and its width a fixed fraction of
+  the view's. Start at 0.7 and square, because the source is square. Update the storyboard's `<resources>`
+  entry to match.
+- The test reads the storyboard as text and checks its background colour against
+  `golfTheme(Brightness.dark).colorScheme.surface`, to the nearest 1/255. If the seed ever moves, the test
+  fails rather than the launch screen flashing.
+**The risk this phase owns (D6)**: whether Xcode builds a storyboard that names an image the catalog lacks.
+Expect a warning at most, but **prove it**: `--clean`, build, and record what `xcodebuild` or `flutter
+build` printed. If it is an **error**, stop and ask. The fallback to propose is the icon's pattern: a
+tracked `LaunchScreen.storyboard` with no image, a second storyboard with Peely, and
+`UILaunchStoryboardName` set from a build setting that `Peely.xcconfig` overrides.
+**Done when**: the test passes and `flutter test` is green. Both builds succeed (with Peely fetched, and
+after `--clean`), and what the build printed is recorded. On the Simulator, a screenshot taken during
+launch shows the Peelosopher on the dark surface. Take it by launching with `xcrun simctl launch` and
+capturing at once, or record a video with `xcrun simctl io booted recordVideo` and pull a frame. Send it to
+the user. **Launch screens are cached**: erase or reinstall the Simulator app before the screenshot, and
+record what it took. **For P5**, say what clears the cache on a device without deleting the app.
+
+### P4 — 🍎 The welcome: Peely waving on the setup screen
+
+**Goal**: `SetupScreen` shows D4's Peely above "Who is swinging?" when the picture is fetched, and nothing
+at all, with no gap, when it is not.
+**Read**: P1's findings; D4, D6; `app/lib/src/screens/setup_screen.dart` (118 lines); `app/test/setup_test.dart`
+and `app/test/fakes.dart` (how screens are pumped with no Rust); `app/test/settings_test.dart` (Add a
+golfer pushes the same screen); `app/pubspec.yaml`'s `flutter:` block; `app/integration_test/setup_test.dart`.
+**Touch**: `setup_screen.dart`, `pubspec.yaml` (`assets: - assets/peely/`), `app/test/setup_test.dart` (or a
+new test beside it).
+**Do**:
+- A `Center` holding `Image.asset('assets/peely/welcome.png', key: ValueKey('peely-welcome'), height: H,
+  errorBuilder: (_, _, _) => const SizedBox.shrink())`, first in the `ListView`, followed by the existing
+  spacing. Choose H so that the Name field and Continue stay visible above the keyboard, which comes up at
+  once because the field has `autofocus`. Start at 160 and adjust on the Simulator's smallest iPhone that
+  the repo tests use. Record H **for P1's welcome size** (3·H px covers 3x). If H changes P1's downscale,
+  edit the manifest's derived size and re-run the tool in this phase.
+- The picture is decorative: give it `excludeFromSemantics: true`.
+**Tests**: wrap the screen in a `DefaultAssetBundle`, once over a bundle that has the image and once over one
+that throws for it. Pin that the first draws `peely-welcome` at height H, and that the second draws no
+image and leaves the question at the top as before (compare the question's offset with an unchanged
+screen, or with no picture at all). These tests must pass whether or not the developer has fetched Peely,
+so neither may read the real asset.
+**Done when**: `flutter analyze` and `flutter test` are green. They are also green after `--clean`.
+`flutter build ios --simulator --debug` succeeds both ways. List the built `flutter_assets/assets/peely/`
+and confirm it holds `welcome.png`, and record whether the placeholder `.gitignore` was bundled too. A
+hidden file should be skipped. If it is not, it is harmless, but say so. `sim_test.sh
+integration_test/setup_test.dart` passes. A Simulator screenshot of setup with the keyboard up is sent to
+the user. **For P5**, record H and the screenshot's path.
+
+### P5 — 🧍 On the iPhone: installed over the data, and the user looks
+
+**Goal**: the user sees all three on their own phone, and every shot and strike on it survives the install.
+**Read**: D8; the findings of P2, P3 and P4; `app/tool/device_restore.sh`'s header (with no argument it
+builds the release app and installs it over the app on the phone, keeping the container);
+`app/ios/Flutter/Signing.xcconfig` exists (`git check-ignore` names it). The M38 plan's C20 and P30
+findings are the history, if something fails.
+**The session does**: `app/tool/peely_fetch.sh --check` first, which must exit 0. Then `xcrun devicectl
+list devices` to find the phone, then `app/tool/device_restore.sh` with **no argument**. Record the
+build's time and whether the phone kept its trust.
+**The user does**, on the phone:
+1. Look at the home screen: is the icon the Peelosopher?
+2. Open the app: is the launch screen the Peelosopher on dark? If the old white screen shows, **restart the
+   phone and open it again** before judging, because iOS caches launch screens. P3's finding says what
+   else clears the cache.
+3. Settings → **Add a golfer**: is Peely waving above "Who is swinging?", with the field and Continue
+   visible over the keyboard? Then **go back without creating a golfer**.
+4. Open History, Profile and Drills: are their shots and strikes all there?
+**Done when**: the user answers yes to 1–4, or names what to change. A change to size or placement is made
+in this phase if it is small: the launch fraction from P3, or H from P4. Re-install with
+`device_restore.sh` and ask again. A change to which picture is used, or where it goes, is a decision: stop
+and record it for the user. Record the device, the iOS version and the user's words.
+
+### P6 — 🪟 Close: WORKLOG, ROADMAP and the close commit
+
+**Goal**: M48 is recorded as done.
+**Read**: every phase's findings; the top `WORKLOG.md` entry, for the form; ROADMAP's M48 row and section.
+**Touch**: `WORKLOG.md` (a new top entry), `ROADMAP.md` (M48 ✅ with the date and the phase count, its
+section's status, and *Last Updated*), this plan's checklist. Touch the memory only if something
+non-obvious turned up that the repo does not record. The image-pinning pattern is in this plan and in the
+manifest, so it needs no memory.
+**Done when**: the docs truth test is green, `git status --porcelain` names no image (rule 3), and the
+commit `M48 P6: …` is made.
+
+---
+
+## Exit
+
+M48 is done when all of these hold:
+1. With Peely fetched, the user's iPhone shows D2's picture as the app's icon, D3's Peelosopher on the
+   dark surface at launch, and D4's Peely waving on the setup screen, in both its uses, and the user has
+   said so (P5).
+2. A clone with nothing fetched builds for the Simulator and passes `flutter analyze` and `flutter test`,
+   showing Flutter's default icon, a dark launch screen and a setup screen with no picture and no gap (D6;
+   P2–P4).
+3. No Peely image is tracked by git, and `app/tool/peely.json` pins every one of them (D5).
+4. ROADMAP §M40 says that any distribution replaces all three pictures first (D7).
+5. No shot, strike or setting on the user's phone was lost (D8).
+
+---
+
+## Phase findings
+
+### P0 (2026-11-14)
+
+1. **The interview's answers are D1–D10.** The user chose the icon, the launch screen and an in-app
+   mascot, and asked for variants found online for the last two. A contact sheet of twelve candidates
+   from the Fortnite wiki was sent to them, and from it they chose #1 (the full-length Peelosopher) for
+   launch and #4 (Peely waving) for the setup screen alone, out of four offered spots. They chose the dark
+   surface for the launch background, keeping the images out of git with a fetch step, graceful absence,
+   a picture with no words, Peely in both of setup's uses, and the iPhone as the last check.
+2. **The repo is public** (D5), which is why no image is committed. The user knows Peely is Epic Games'
+   art and chose personal use, with a note for distribution (D7).
+3. **The wiki's CDN transcodes to WebP** unless `format=original` is asked for (D10). Without that flag the
+   downloaded bytes match no hash the wiki publishes, so a pin taken from a plain download would hold
+   only until the CDN changed its transcoder.
+4. **The candidates were downloaded during planning** to the planning session's scratch directory, which
+   is gone. Nothing from them is in the repo. P1 fetches again from the manifest.

@@ -62,6 +62,7 @@ wording; only the grouping and the M4 checklist have been corrected.
 | **M40** The laptop client resumes | 🔒 Blocked. M21, M24, M25 and M26 re-scoped under it, as the desktop target of the same app. It also decides `api/` (`axum` or dropped) and deletes the frozen Python | M38. M29 landed on 2026-10-29 | [§M40](#m40-the-laptop-client-resumes) |
 | **M46** Impact drill — impact tape first | ✅ **Closed, its range session failed** *(2026-11-14)*, 32 phases (P29 failed, P30 folded into M47). Built: the tape reader, the drill history, the ladder, the Drills page, the progress views and the golf-ball navigation, the whole drill run on the Simulator over synthetic photos. **The user's range session read none of 30 real photos** (29 `no_label`, one `no_new_mark`): the finder looked for a clean white region and the mark finder for a dark spot, where a real label sits against bright steel and a real strike is blue ink. Exit items 1 and 2 failed and are [M47](#m47-the-tape-reader-on-real-strikes)'s. [The plan](docs/plans/m46-impact-drill.md)'s D18 and P29 findings hold the session. **Raised 2026-11-09** by the user. Tape is the first **method** behind an impact-location interface (ADR-037) | — | [§M46](#m46-impact-drill--impact-tape-first) |
 | **M47** The tape reader on real strikes | 🔄 Planned *(2026-11-14)*, **0/12 phases** — [the plan](docs/plans/m47-tape-on-real-strikes.md) holds the phases. **Raised 2026-11-14** by the user after M46's range session. The label is found by its red circle and cross at any turn with the club held any way, oriented by the golfer's hand alone, and a strike is read as blue ink and turf. The drill imports tape photos from the camera roll in the order they were taken, asks "Missed the tape?" for a strike that left no mark and counts it, and numbers each club's strikes. It ends with the user's 30 range photos imported on the iPhone | The desk for the reader, the Mac for the app, then the iPhone. No range session (D5) | [§M47](#m47-the-tape-reader-on-real-strikes) |
+| **M48** Peely — the app's icon, its launch screen and its welcome | 🔄 Planned *(2026-11-14)*, **1/7 phases** — [the plan](docs/plans/m48-peely.md) holds the phases. **Raised 2026-11-14** by the user, with a picture of Peely, Fortnite's banana in the *Peelosopher* outfit, on the Desktop. That picture becomes the app's icon as it is, a full-length Peelosopher goes on the launch screen over the app's dark surface, and Peely waves above "Who is swinging?" on setup. The repo is public, so no Peely image enters git: a committed manifest pins each one by hash and a fetch tool writes them into ignored places, and a clone without them still builds and passes. For the user's own phone only, and any distribution replaces all three first (§M40) | The Mac and its Simulator, then the iPhone for one look (P5). No range, no launch monitor | [§M48](#m48-peely--the-apps-icon-its-launch-screen-and-its-welcome) |
 | **M49** The tape, seen better — before and after, and a reader that learns | ⬜ Not started, a TODO. **Raised 2026-11-14** by the user, for **much later**. Two parts. **A**: when the drill asks for a tap, show the label as it was before this strike and as it is now, as a before/after the golfer flips between or side by side, whichever they choose. **B**: the reader sees what the golfer sees, above all a strike landed on old ink, which it now asks about; "if it's obvious to me it should be obvious to the app". B waits for data, and every tap the golfer makes is a labelled example of it | A: the Mac and the phone. B: many sessions of kept strikes first | [§M49](#m49-the-tape-seen-better--before-and-after-and-a-reader-that-learns) |
 | **M44** Low-point and angle-of-attack drill — foot powder first | 🔄 Planned *(2026-11-14)*, **1/32 phases** — [the plan](docs/plans/m44-low-point-drill.md) holds the phases and their state. **Raised 2026-11-09** by the user. On range grass, one foot-powder line across the target line with many balls hit off it: after each swing the next ball goes on the line and a photo is taken from address. The newest divot is found against the line's previous photo, its start and end measured in guesstimated inches from the line (scaled by that ball) with an estimated low point at its middle, and a 10-strike baseline and blocks of 10 move a window, "the divot starts between the line and W in after it", in or out. M46's drill framework is generalized into a shared core first, the tape drill unchanged, and powder is the first **method** behind a low-point interface (ADR-038, its P1) | The desk for the Rust; the Mac for the app; an early range session in the app's collect mode (P16) before the reader is built, a by-eye check (P23), then a real session (P29) | [§M44](#m44-low-point-and-angle-of-attack-drill--foot-powder-first) |
 | **M45** The player's gear — find each club, and keep everything about it | ⬜ Not started, a TODO. **Raised 2026-11-09** by the user. On the phone a bag holds club slots and an optional loft, so the app knows nothing about the clubs themselves. This finds the real ones (make, model and the full specification) and **keeps every fact any source gives**, whether anything reads it yet or not. That is the user's theme, *we can never have too much data*. It brings M12's spec, catalogue and lookup to the app | M38. The desk and a Mac, with no bay needed. Planned later with plan-phases | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
@@ -2254,6 +2255,8 @@ the second of the two moments
 [ADR-035 clause 5](docs/decisions/035-rust-everywhere-python-where-required.md#5-the-lab-port-is-m29-re-scoped)
 splits "retire" into, and M29 is the first.
 
+**Before any distribution, replace Peely** ([M48](#m48-peely--the-apps-icon-its-launch-screen-and-its-welcome), its plan's D7). The app's icon, its launch picture and its setup picture are Epic Games' art, used on the user's own phone under Personal Team signing. TestFlight, the App Store, or an install on anyone else's phone needs pictures of the project's own first. They are never in git (`app/tool/peely.json` pins them), so a build from a clean clone already has none.
+
 **Depends on**: M38 and M29. **Where it runs**: later, on a laptop with the cameras M21 was waiting
 on.
 
@@ -2338,6 +2341,32 @@ club's strikes. The test is the user's 30 photos imported on the iPhone (D5).
 for the app, then the iPhone. No range session and no launch monitor.
 
 **Exit**: [the plan's Exit](docs/plans/m47-tape-on-real-strikes.md#exit).
+
+---
+
+## M48: Peely — the app's icon, its launch screen and its welcome
+
+**Status**: 🔄 Planned on 2026-11-14, 1/7 phases. **[The plan](docs/plans/m48-peely.md) holds the phases, the
+decisions and the exit**, and where it and this section disagree, the plan wins.
+
+**The ask.** "m48. Peely is on the Desktop": a 360×360 picture of Peely, Fortnite's banana, in the
+*Peelosopher Bananocrates* outfit. In the interview the user asked for that picture as the app icon, as it
+is, and for variants found online for the launch screen and an in-app mascot. From a contact sheet of the
+Fortnite wiki's renders they picked the full-length Peelosopher for launch, and Peely waving for the setup
+screen alone.
+
+**What it does.** The icon replaces Flutter's default. The launch screen is the app's dark surface, the
+colour its first frame paints, with the Peelosopher centred on it. Peely waves above "Who is swinging?", on
+first run and on Settings → Add a golfer, with no words added. **No image enters git**, because the repo is
+public and Peely is Epic Games' art: `app/tool/peely.json` pins each image by SHA-256 (and the wiki's SHA-1),
+and `app/tool/peely_fetch.sh` fetches them and writes every derived file into git-ignored places. The icon
+is chosen through an optional `Peely.xcconfig`, so a clone with nothing fetched still builds and passes,
+with the default icon and no Peely.
+
+**Depends on**: M38's app (built), with M47's build already on the phone. **Where it runs**: the Mac and
+its Simulator, then the iPhone for one look, installed over the app's data.
+
+**Exit**: [the plan's Exit](docs/plans/m48-peely.md#exit).
 
 ---
 
