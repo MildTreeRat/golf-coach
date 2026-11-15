@@ -5,6 +5,43 @@ This is your "pick up where I left off" document.
 
 ---
 
+## 2026-11-15 — M48 P0–P6: Peely, the app's icon, its launch screen and its welcome
+
+**Duration**: 2026-11-14 to 2026-11-15, on the Mac. P1 to P5 ran under `/orchestrate`, one commit each, and
+P5's look on the phone and P6 ran attended. **M48 is complete, 7/7 phases.** Nothing is pushed.
+
+**To pick up where this left off**: nothing in M48 is open. If Peely changes, read the plan's decisions and the
+findings for the phase that owns the picture (`grep -n '^### P[0-9] (' docs/plans/m48-peely.md`). Not this
+entry, and not the plan end to end.
+
+**What was built.** The user's Peelosopher is the app's icon, a full-length Peelosopher sits on the launch
+screen over the dark surface the app paints first (`#10140F`, pinned by `app/test/launch_screen_test.dart`),
+and Peely waves above "Who is swinging?" on setup. The repo is public and Peely is Epic Games' art, so no
+picture is in git. `app/tool/peely.json` pins all three by hash, and `app/tool/peely_fetch.sh` fetches them
+and writes every derived file into ignored places. The icon is chosen through an optional
+`Peely.xcconfig`. A clone with nothing fetched builds and passes, and shows the default icon, a dark launch
+screen and no Peely. On the iPhone 15 Pro Max, `device_restore.sh` installed over the app and its
+container came through `diff -r` identical. The user said yes to all four checks.
+
+**What moved from the plan.** The welcome is 48 points tall, not 160: at 160 the keyboard covers Continue on
+an iPhone 17-sized screen (P4 finding 3). The user saw it on the phone and asked for no change.
+
+**Left open, none of it M48's.**
+- `flutter build ios --simulator --debug` fails, because `app/rust/rust-toolchain.toml` has no
+  `x86_64-apple-ios`. Every build here was arm64-only through `flutter run` (P2 finding 2, M38's P17
+  finding 4). Adding the target is the user's call.
+- `app/tool/device_restore.sh` reports any refused launch as a trust problem (exit 3). Here the cause was a
+  locked phone (P5 finding 3).
+- After a refused name, Continue may sit partly under the keyboard on an iPhone 17-sized screen. That is
+  reckoned, not measured (P4 finding 7). The list scrolls, and ✓ submits.
+- Before any distribution, all three pictures are replaced (ROADMAP §M40, D7).
+- `target/m48/` holds two git-ignored pulls of the phone's data, 87 MB each, plus the screenshots and logs.
+  They can be deleted.
+- M47 is still open: P9 is on the phone and P11 has not run. That is why its ROADMAP row still reads
+  0/12, and M47's P11 corrects it.
+
+---
+
 ## 2026-11-14 — M46 P22–P29: the impact drill, desk-complete and paused before its range session
 
 **Duration**: 2026-11-13 to 2026-11-14, on the Mac. P22 to P28 ran under `/orchestrate`, one commit each, and

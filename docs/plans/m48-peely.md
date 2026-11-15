@@ -31,7 +31,7 @@ two xcconfigs), one Dart screen, `app/pubspec.yaml`, `.gitignore` and two new fi
 | **P3** | 🍎 The launch screen: the Peelosopher full length on the app's dark surface | ✅ Done *(2026-11-14)* |
 | **P4** | 🍎 The welcome: Peely waving on the setup screen | ✅ Done *(2026-11-15)* |
 | **P5** | 🧍 On the iPhone: installed over the data, and the user looks | ✅ Done *(2026-11-15)* |
-| **P6** | 🪟 Close: WORKLOG, ROADMAP and the close commit | ⬜ |
+| **P6** | 🪟 Close: WORKLOG, ROADMAP and the close commit | ✅ Done *(2026-11-15)* |
 
 ---
 
@@ -654,3 +654,16 @@ half-written: after the marker only this plan had changed in git's eyes, so noth
    M48's Touch. It is worth one line in the WORKLOG's follow-ups, not a fix in M48. The two container
    pulls, `target/m48/device-before-20261115-001312/` and `device-after-20261115/`, are git-ignored and
    can go once M48 closes.
+
+### P6 (2026-11-15)
+
+1. **M48 is recorded as done.** `WORKLOG.md` has a new top entry, and its *Left open* list gathers every
+   follow-up the phases named: the missing `x86_64-apple-ios` target (P2 finding 2), `device_restore.sh`
+   calling a locked phone a trust problem (P5 finding 3), Continue after a refused name (P4 finding 7),
+   the distribution rule (D7), and the git-ignored `target/m48/` pulls. `ROADMAP.md`'s M48 row and
+   section read ✅ 7/7 with the user's answer and the two changes from the plan (H 48, arm64-only
+   builds), and *Last Updated* is 2026-11-15. §M40's distribution note was P0's and needed no change.
+2. **Noticed, not touched**: the ROADMAP's M47 row still reads 🔄 0/12, because M47 is still open (P9 on
+   the phone, P11 not yet run) and its close owns that row. The WORKLOG entry says so.
+3. **The memory is untouched.** Nothing non-obvious turned up that the repo does not already record:
+   the pinning pattern is in this plan and the manifest, and the user's answer is in P5's findings.
