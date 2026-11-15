@@ -39,7 +39,7 @@ test, so the phases run back to back in one sitting where they can, each still c
 | **P5** | 🧍 The contact sheet: the user flags wrong readings, the truth is frozen, and the real-photo gate committed | ✅ Done *(2026-11-14)*: the gate committed on P4's by-eye truth; the user's review moved to P9, in the app |
 | **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ✅ Done *(2026-11-14)* |
 | **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ✅ Done *(2026-11-14)* |
-| **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ⬜ |
+| **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ✅ Done *(2026-11-14)* |
 | **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | ⬜ |
 | **P10** | 🪟 Docs, M46's P30 folded in | ⬜ |
 | **P11** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
@@ -569,3 +569,33 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
 5. **Tests**: `flutter test` passes 227, two new in `drills_test.dart` (the batch's order, its pause and its
    resumption on "Missed the tape"; Skip), and `drill_progress_test.dart`'s fixtures carry numbers and two
    strike rows. `flutter analyze` and `dart format` are clean.
+
+### P8 (2026-11-14)
+
+1. **`app/integration_test/drill_real_photos_test.dart`**: a fresh right-handed golfer with a PW, a 6 iron and a
+   driver; each club's ten handed to the library picker **newest first**, each with its real capture time, read
+   through "From library", Swift's own decode and the real Rust reader; every "Missed the tape?" answered yes
+   and every pick skipped. It holds each club's ten strikes stored (or one left waiting as a batch's skipped
+   last photo), every reading within `WRONG_MM` of the gate's table, and the progress view numbered 1 to n in
+   capture order, and captures each club's progress view (under `target/m46/`, `drill_flow_test.dart`'s
+   `capture`). Without the photos it prints `SKIPPED` and checks nothing. **It passes, in 26 s.**
+2. **The Simulator found what the desk could not: the phone's decode renders a photo in sRGB**, where the desk
+   reads the camera's Display P3 values as they are. In sRGB, PW photo 8's turf over the cross turned red
+   enough (redness 0.36 to 0.40) to drown the cross's four-fold strength (0.26 against P3's 0.51), and the
+   photo was `no_label`. `RED_MIN_SHARE` moved 0.35 to 0.45: the printed red is about 0.65 at a stroke's middle.
+   With it, all 30 read the same in P3 (the gate) and in lossless sRGB copies (`sips -m` to the sRGB profile,
+   saved as PNG): every label found, the same 12 reads within 0.8 mm. **A JPEG re-saved after the conversion
+   is not a fair copy**: its chroma subsampling smears the logo target's thin red strokes, and PW photo 10 lost
+   its turn there; the phone decodes the camera's own file once. `ring.rs` also gained `DOT_BAND_MAX_SHARE`:
+   the logo's target is a solid dot **in clear white**, so a middle filled with turf is not taken for it.
+   `TAPE_READER_VERSION` stays 2, which no phone has stored a strike under yet (rule 3).
+3. **What it stored, club by club** (read, declared off the tape, waiting or not picked):
+   - PW: 3 read (photos 1, 4, 6), 6 missed, photo 10 clipped and left waiting by the batch's skip.
+   - 6 iron: 4 read (3, 6, 7, 10), 5 missed, photo 8 clipped, stored as such by photo 9.
+   - Driver: 5 read (1 to 4, 7), 4 missed, photo 5's pick stored `not_picked` by photo 6.
+4. **The progress views look right by eye**: numbered dots on the label face-on (toe on the left for the right
+   hand: the driver's strike 1, "16.7 mm toe", sits left of the cross), and each strike listed with its time and
+   its crop with its dot on the new ink. The pattern and heat map say "needs N more", since M46's C21 shows
+   them from 10 placed strikes; the user's taps on the phone add placed strikes.
+5. **A skipped last photo stays waiting** until the club's next photo or a change of stage stores it, as a
+   camera's skipped pick does (M46 P18); the test counts it as waiting.

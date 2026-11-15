@@ -62,9 +62,12 @@ pub const WORK_SIDE_PX: usize = 1600;
 pub const RED_MIN_VALUE: f64 = 60.0;
 
 /// How far red must stand above green and blue, as a share of red: `(r − max(g, b)) / r`. The
-/// printed red is 0.6 to 0.8 in sun and shade, brown turf about 0.25, and a white blurred into the
-/// ring's edge about 0.35, which is where the stroke's edge stops counting.
-pub const RED_MIN_SHARE: f64 = 0.35;
+/// printed red is about 0.65 at its stroke's middle, and dark reddish-brown soil about 0.36 to 0.40:
+/// the phone's decode, which renders a photo in sRGB, turns the soil of an iron's turf redder than the
+/// camera's Display P3 values do, and at 0.35 it filled PW photo 8's cross until no cross was left to
+/// see (the M47 plan's P8 findings). At 0.45 the soil is out and the stroke's middle in, and the 30
+/// range photos read the same in either colour space.
+pub const RED_MIN_SHARE: f64 = 0.45;
 
 /// How near green and blue must be, as a share of red's lead over the smaller: `|g − b| ≤ spread ×
 /// (r − min(g, b))`. A pure red has them equal. An orange alignment stick, `(255, 140, 0)`, has
@@ -115,6 +118,17 @@ pub const DOT_SHARE: f64 = 0.85;
 
 /// The disc [`DOT_SHARE`] is judged over, as a share of the ring's radius in its squared frame.
 const DOT_RADIUS: f64 = 0.2;
+
+/// The most of the band between a dot and its ring ([`DOT_BAND`]) that may be red for the red to be
+/// the logo's target. The target's dot sits in white, crossed only by its four ticks, so the band is
+/// mostly clear. Turf over the label's cross fills the middle and the band alike, and the phone's
+/// decode turns reddish-brown soil red: PW photo 8 of the range session, in sRGB, filled the middle
+/// and was taken for the target until this was asked too (the M47 plan's P8 findings). [M47 P8]
+pub const DOT_BAND_MAX_SHARE: f64 = 0.35;
+
+/// The band [`DOT_BAND_MAX_SHARE`] is judged over, as shares of the ring's radius: clear of the
+/// target's dot, at about 0.35, and short of its ring.
+const DOT_BAND: (f64, f64) = (0.45, 0.8);
 
 /// The farthest the arms' meeting may lie from the ellipse's middle, as a share of its radius in the
 /// squared frame, before the ellipse's middle is taken instead. A tilt moves them apart by a few
@@ -542,6 +556,7 @@ fn cross(mask: &Mask, ellipse: &Ellipse) -> Option<Cross> {
     // Each red pixel inside, in the squared frame: the ring is the unit circle about the origin.
     let mut squared: Vec<[f64; 2]> = Vec::new();
     let (mut dot, mut dot_red) = (0usize, 0usize);
+    let (mut band, mut band_red) = (0usize, 0usize);
     for y in y0..y1 {
         for x in x0..x1 {
             let d = [x as f64 + 0.5 - cx, y as f64 + 0.5 - cy];
@@ -555,13 +570,20 @@ fn cross(mask: &Mask, ellipse: &Ellipse) -> Option<Cross> {
                 dot += 1;
                 dot_red += usize::from(red);
             }
+            if (DOT_BAND.0..=DOT_BAND.1).contains(&rho) {
+                band += 1;
+                band_red += usize::from(red);
+            }
             if red && rho <= CROSS_WITHIN {
                 squared.push(s);
             }
         }
     }
-    // The logo's target has a solid dot where the label's cross has two thin strokes.
-    if squared.len() < 8 || (dot > 0 && dot_red as f64 >= DOT_SHARE * dot as f64) {
+    // The logo's target has a solid dot in clear white where the label's cross has two thin strokes,
+    // and turf over the cross fills the white round it too.
+    let solid_dot = dot > 0 && dot_red as f64 >= DOT_SHARE * dot as f64;
+    let clear_band = band > 0 && band_red as f64 <= DOT_BAND_MAX_SHARE * band as f64;
+    if squared.len() < 8 || (solid_dot && clear_band) {
         return None;
     }
     let (mut re, mut im, mut weight) = (0.0, 0.0, 0.0);
