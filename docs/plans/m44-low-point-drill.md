@@ -63,7 +63,7 @@ precondition.
 | **P14** | 🍎 Codegen, and Swift's powder camera overlay | ✅ Done *(2026-11-15)* |
 | **P15** | 🍎 The Drills page: Low point, Foot powder, and collect mode | ✅ Done *(2026-11-15)* |
 | **P15b** | 🍎 "From library" in collect mode, oldest first by when each photo was taken (D17, D18) | ✅ Done *(2026-11-15)* |
-| **P16** | 🪟 The early photos: the user's 2026-11-14 divots from `~/Desktop/golf/divot/`, on the desk in date order (D19) | ⬜ |
+| **P16** | 🪟 The early photos: the user's 2026-11-14 divots from `~/Desktop/golf/divot/`, on the desk in date order (D19) | ✅ Done *(2026-11-15)* |
 | **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ⬜ |
 | **P18** | 🪟 `impact::powder`: the line | ⬜ |
 | **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ⬜ |
@@ -1841,3 +1841,77 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     243, P15's 240 and this phase's three. The doc-truth test passes (91). No Rust moved: nothing under `crates/`,
     `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy count, `cargo fmt` and
     the codegen had nothing to hold.
+
+### P16 (2026-11-15)
+
+1. **The photos, on the desk.** The 12 JPEGs of `~/Desktop/golf/divot/` are in `data/raw/powder/2026-11-14/`
+   under their own names (`IMG_2999.jpeg` to `IMG_3023.jpeg`, with the folder's `.jpeg`), copied by `cp -p` and
+   unchanged. `shasum -a 256` of the copies, of the originals and the digests in `photos.json` agree on all 12.
+   Nothing else was copied. The tape photos (`pw/`, `6-iron/`, `driver/`) were read for their times alone (D19).
+2. **The order is EXIF's, and on this set it is also the names'.** Every photo has `DateTimeOriginal` and
+   `OffsetTimeOriginal` (`-06:00`), so no file date was used: 15:06:01 to 15:31:23 `-06:00`, which is D19's 21:06
+   to 21:31 UTC. Name order equals time order here, so these photos cannot catch a folder reader that sorts by
+   name, and P17's test needs its own out-of-order case. `SubSecTimeOriginal` is kept in `photos.json` and left
+   out of `captured_at`, as Swift leaves it out.
+3. **Two files beside the photos** (P15b finding 6):
+   - `captured.jsonl` is collect mode's shape: one line per photo in date order, compact as Dart's `jsonEncode`
+     writes it, e.g. `{"photo":"IMG_2999.jpeg","captured_at":"2026-11-14T15:06:01-06:00","source":"library"}`.
+   - `photos.json` holds, per photo and in that order: `name`, `sha256` and `bytes`; `captured_at`, with
+     `captured_at_from: "exif_with_offset"` and the three EXIF fields it came from; the size upright (`width`
+     4284, `height` 5712, the EXIF orientation applied as `ocr::decode::load_image` applies it) and as stored
+     (5712 × 4284); `exif_orientation`; the camera and its 35 mm focal length; `club` and `club_from` (which tape
+     photo, and how many seconds away); and `tape_photos_since_previous`. Its top-level keys say what each field
+     means.
+4. **The clubs**: 11 photos are the PW's (`pw`). IMG_3023 is the 6-iron's (`6i`), taken 9 s after
+   `6-iron/IMG_3022`. **D19's wording misses IMG_2999**, because no tape photo comes before it. It was taken 55 s
+   before the first tape photo, `pw/IMG_3001`, and every tape photo before the first 6-iron's is the PW's, so
+   IMG_2999 is `pw` and its `club_from` says why. That is a note, not a block: the club comes out the same
+   either way. IMG_3000, 3010 and 3032 are in no folder.
+5. **What a decoder is handed** (for P17 and P18): every photo is a baseline JPEG (SOF0) with one EXIF segment and
+   an MPF segment. The MPF segment indexes an iPhone's second image after the first EOI, which a decoder that stops
+   there never reads. Every photo is 24 MP from the main camera (6.765 mm, 24 mm equivalent), so none is zoomed,
+   and the closeness D19 saw is distance. Each is stored landscape and shown portrait: 11 have orientation 6, and
+   **IMG_2999 alone has 8**, with the phone turned the other way. That is why its feet are at the top.
+6. **By eye: a first guess for P23 to confirm.** These are from downscaled copies with the orientation applied.
+   "Up the photo" means the line is near the photo's vertical, as C8 means it. "Tape" counts the tape photos
+   since the previous divot photo. It hints at swings and is not a count of them: IMG_3005 shows turf taken
+   since IMG_3003 with no tape photo in between.
+
+   | Photo | Tape | Line | Ball | The divot, and the guess |
+   |---|---|---|---|---|
+   | IMG_2999 | first | up the photo; clear and long | on the line, below the divot | one divot, across the line and on both sides of it. The first photo, so a new line. The feet and the alignment stick are at the **top** |
+   | IMG_3003 | 2 | up the photo; faint and short, at the divot's right end | just above the divot, by the line | one long divot, from the line to the photo's left edge (`divot_clipped`?). The feet and the stick are at the bottom, and the basket and powder can at the top. No rope shows, so it is not obviously 2999's spot: likely a new line, or `no_line` |
+   | IMG_3004 | 0 | a few flecks only | large, near the top | a close-up of dark turf. `no_line` is likely right (D19) |
+   | IMG_3005 | 0 | up the photo; a short stretch at the divot's right edge | on the line, above the divot | dark turf from the line to the left edge, in two lobes and more than 3003 shows |
+   | IMG_3008 | 2 | **across the photo**, broken by a trough | right of the trough | a trough running up the photo, across the line and off the top edge. A new spot. `no_direction` by C8 |
+   | IMG_3011 | 1 | across: the old line's ends on either side of the trough, and **a fresh, unbroken line** below the trough's end | right, on the fresh line | the trough stops at the fresh line: a new line, with nothing across it yet |
+   | IMG_3013 | 1 | across; 3011's fresh line is now broken | left | a new divot through the fresh line |
+   | IMG_3014 | 0 | across: a **third**, unbroken line at the trough's end | right | a new line with nothing across it: no swing since 3013, or D20's miss |
+   | IMG_3017 | 2 | across; the third line is now broken | left | a new divot through it. It may be two swings' divots in one trough (a pick) |
+   | IMG_3019 | 1 | across: the lowest line is bright and nearly whole, and the trough stops at it | left | perhaps a fourth line with nothing across it: D20's miss, or a divot inside the old trough |
+   | IMG_3021 | 1 | across; the lowest line is now crossed | left | a new divot running past the line |
+   | IMG_3023 | 1 (6-iron) | across, fresh and unbroken, on a fresh patch | right, above the line | one short scuffed divot on one side of the line, not reaching it: a new line with one divot. The stick at the left edge runs up the photo, and the rope runs across the top |
+
+   **Lines, as a guess**: 2999's line; 3003 to 3005, probably one spot; the trough of 3008 to 3021, one spot
+   sprayed again and again, with a fresh line behind the trough's end at 3011, at 3014 and perhaps at 3019, each
+   then crossed; and 3023's line. **The ball is in all 12.** Only IMG_3004 looks to lack the line.
+7. **For P19 (and P22)**: by C8, 8 of the 12 are `no_direction` (IMG_3008 onward, where the line runs across the
+   photo). So on this set the reader can place a divot on at most IMG_2999, 3003 and 3005. D19 calls that a right
+   answer, and it means P22's gate tests the divot on few real photos. Also, **IMG_2999's line runs up the photo
+   with the golfer at the top**. D5's "phone top away from the golfer" does not hold there, so a side taken from
+   the hand alone gives the wrong sign. By C20 that is a wrong reading, not a refusal. Its EXIF orientation (8)
+   is no evidence of the golfer's side either: a phone looking straight down has no up, and iOS guesses from
+   the last tilt. In the photo, the side shows in the shoes and in the alignment stick at the toes. C8 takes the
+   side from the hand alone, and moving that is a decision, so how the reader avoids this is P19's question.
+   **For P23**: check IMG_2999's side first.
+8. **For P17**: this folder's `captured.jsonl` is the shape P15b finding 7 reads. Every photo has a line, so
+   the fallbacks (no line, a `camera-` name, EXIF) get no exercise here. The photos are 24 MP and 11 to 15 MB
+   each, which is the cost of decoding all 12 in an ignored gate (rule 10).
+9. **For P29**: these are the Camera app's photos, with no overlay, so P15 finding 7's overlay questions are
+   still open. What the set does show is why the hint matters: 8 of 12 have the line across the photo.
+10. **How it was done**: this Mac has no `exiftool` and no Pillow. The EXIF was read and the two files were written
+    by stdlib scripts in a scratch directory outside the repo, and `sips` made the downscaled copies for viewing.
+    Nothing was added to the repo.
+11. **Verify**: the digests in `photos.json` match `shasum -a 256` of the copies and of the originals, all 12. The
+    doc-truth test passes (91). No Rust, Dart or Python moved, and `data/` is gitignored, so the commit carries
+    only this plan.
