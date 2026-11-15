@@ -27,7 +27,7 @@
 //!                       [--drills-dir D] [--dry-run]
 //! golf-lab read-impact CLIP... [--json] [--review DIR]
 //! golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]
-//! golf-lab read-powder PHOTO|FOLDER... --hand right|left [--sequence] [--review DIR]
+//! golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... [--sequence] [--review DIR]
 //! golf-lab --help
 //! ```
 //!
@@ -165,9 +165,11 @@
 //! No script: where the club met the ground, read off each photo of a foot-powder line and its
 //! divots and printed as one JSON object a line (`golf_lab::read_powder`'s module doc). An argument
 //! that is a folder is read in the order its `captured.jsonl` says its photos were taken, and every
-//! photo it could not place by that record is named on stderr. `--hand` is **required**, where the
-//! M44 plan's C19 bracketed it, as `read-tape`'s is: the target's side comes from the hand (D5), so a
-//! guessed hand is a guessed sign on every distance. `--sequence` reads each photo against the strip
+//! photo it could not place by that record is named on stderr. **There is no `--hand`** since M44
+//! P19: the reader takes the target's side off the photo's divot (the plan's D21), and `--toward
+//! PHOTO=DIRECTION` gives one photo's side by hand where it cannot (`up`, `down`, `left` or
+//! `right` in the photo shown upright), one naming no photo read being a usage error. P17 required
+//! `--hand`, which C19 bracketed, because the side then came from it. `--sequence` reads each photo against the strip
 //! of the last one read or picked before it, and `--review DIR` writes each photo's review images
 //! under `DIR/<stem>/` and the contact sheet `DIR/contact.png`. Nothing is stored. A photo or folder
 //! that is not there is refused before any is read; one that will not decode is its own
@@ -196,8 +198,8 @@ use golf_lab::pipeline::{PipelineOptions, Tools, VIEWS};
 use golf_lab::pose::{keypoints_for, Sidecar};
 use golf_lab::read_impact::{is_clip, read_impact_clips, Request as ImpactRequest};
 use golf_lab::read_powder::{
-    list_photos, missing_photo as missing_powder_photo, read_powder_photos,
-    Request as PowderRequest,
+    list_photos, missing_photo as missing_powder_photo, read_powder_photos, unmatched_toward,
+    Request as PowderRequest, Toward,
 };
 use golf_lab::read_tape::{missing_photo, read_tape_photos, Request as TapeRequest};
 use golf_lab::reanalyze::{reanalyze, Request as ReanalyzeRequest};
@@ -236,8 +238,8 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      [--golfers-dir D] [--drills-dir D] [--dry-run]\n       \
                      golf-lab read-impact CLIP... [--json] [--review DIR]
                             golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]\n       \
-                     golf-lab read-powder PHOTO|FOLDER... --hand right|left [--sequence] \
-                     [--review DIR]";
+                     golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... \
+                     [--sequence] [--review DIR]";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -1349,13 +1351,13 @@ fn run_read_tape(request: &TapeRequest) -> ExitCode {
     }
 }
 
-/// `read-powder`'s photos and flags, argparse's way, as `read-tape`'s less `--label`. `Ok(None)` is
-/// `--help`.
+/// `read-powder`'s photos and flags, argparse's way, as `read-tape`'s less `--label` and, since
+/// M44 P19, less `--hand` and with `--toward`, repeatable. `Ok(None)` is `--help`.
 fn parse_read_powder(
     mut args: impl Iterator<Item = String>,
 ) -> Result<Option<PowderRequest>, String> {
     const VERB: &str = "read-powder";
-    let (mut photos, mut sequence, mut review, mut hand) = (Vec::new(), false, None, None);
+    let (mut photos, mut sequence, mut review, mut toward) = (Vec::new(), false, None, Vec::new());
     while let Some(arg) = args.next() {
         let (flag, inline) = split_flag(&arg);
         match flag.as_str() {
@@ -1364,19 +1366,21 @@ fn parse_read_powder(
                     || format!("{VERB}: argument --review: expected one argument"),
                 )?))
             }
-            "--hand" => {
+            "--toward" => {
                 let value = inline
                     .or_else(|| args.next())
-                    .ok_or_else(|| format!("{VERB}: argument --hand: expected one argument"))?;
-                hand = Some(match value.as_str() {
-                    "right" => impact::powder::Handedness::Right,
-                    "left" => impact::powder::Handedness::Left,
-                    other => {
-                        return Err(format!(
-                            "{VERB}: argument --hand: invalid choice: '{other}' (choose from 'right', 'left')"
-                        ))
-                    }
-                });
+                    .ok_or_else(|| format!("{VERB}: argument --toward: expected one argument"))?;
+                let parsed = value
+                    .rsplit_once('=')
+                    .filter(|(photo, _)| !photo.is_empty())
+                    .and_then(|(photo, word)| Some((photo.to_string(), Toward::parse(word)?)));
+                let Some(given) = parsed else {
+                    return Err(format!(
+                        "{VERB}: argument --toward: invalid value: '{value}' (expected \
+                         PHOTO=up|down|left|right)"
+                    ));
+                };
+                toward.push(given);
             }
             "--sequence" | "-h" | "--help" if inline.is_some() => {
                 return Err(format!(
@@ -1392,21 +1396,16 @@ fn parse_read_powder(
             _ => photos.push(PathBuf::from(&arg)),
         }
     }
-    let missing: Vec<&str> = [(photos.is_empty(), "PHOTO"), (hand.is_none(), "--hand")]
-        .into_iter()
-        .filter_map(|(absent, name)| absent.then_some(name))
-        .collect();
-    let (Some(hand), false) = (hand, photos.is_empty()) else {
+    if photos.is_empty() {
         return Err(format!(
-            "{VERB}: the following arguments are required: {}",
-            missing.join(", ")
+            "{VERB}: the following arguments are required: PHOTO"
         ));
-    };
+    }
     Ok(Some(PowderRequest {
         photos,
         sequence,
         review,
-        hand,
+        toward,
     }))
 }
 
@@ -1433,6 +1432,10 @@ fn run_read_powder(request: &PowderRequest) -> ExitCode {
     }
     if listing.photos.is_empty() {
         eprintln!("{VERB}: no photo to read, so none was read");
+        return ExitCode::from(2);
+    }
+    if let Some(named) = unmatched_toward(request, &listing.photos) {
+        eprintln!("{VERB}: --toward names {named}, which is no photo read, so none was read");
         return ExitCode::from(2);
     }
     match read_powder_photos(request, &listing.photos, &mut io::stdout().lock()) {

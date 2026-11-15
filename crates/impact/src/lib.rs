@@ -83,7 +83,10 @@
 //! phone's path, with `frame`, `mask` and `component` to reuse (the plan's rule 7). Its scale is the
 //! next ball, set on the line before each photo. Since P17 the module holds what the reader
 //! answers, and the stages land in P18 to P22: since P18 it finds the line at any turn and turns a
-//! photo so the line runs up it (`powder::find_line`, `powder::recentre`), and the ball is next.
+//! photo so the line runs up it (`powder::find_line`, `powder::recentre`), and since P19 the yellow
+//! range ball by the line (`powder::find_scale_ball`) and the target's side, read off the soil the
+//! divot left by the line (`powder::find_side`) or given by the golfer (`powder::given_side`). It
+//! takes no hand: the side is the photo's (the plan's D21). The strip and the divot are next.
 
 mod ball;
 mod component;

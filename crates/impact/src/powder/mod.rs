@@ -10,7 +10,8 @@
 //!
 //! - P18 finds the line ([`FoundLine`], [`find_line`]) at any turn, and turns a photo so the line
 //!   runs up it ([`recentre`]), in `line.rs`;
-//! - P19 the scale ball ([`ScaleBall`]) and the target's side ([`TargetSide`]);
+//! - P19 the scale ball ([`ScaleBall`], [`find_scale_ball`]) in `ball.rs`, and the target's side
+//!   ([`TargetSide`], [`find_side`], or [`given_side`] when the golfer gives it) in `side.rs`;
 //! - P20 cuts the strip ([`Strip`]) and finds the divot on a fresh line ([`Divot`]);
 //! - P21 finds the newest divot against the line's last strip, and says when a line is new;
 //! - P22 joins them into [`read_powder`] whole.
@@ -26,28 +27,39 @@
 //! takes (`contracts::powder`'s divot start and end). [`StripMap`] carries a strip pixel back into
 //! the photo, which is how a review draws a divot on the photo it was read from.
 //!
-//! # No sentences, and the hand
+//! # No sentences, and no hand
 //!
 //! As the tape's: this crate cannot see `contracts`, so a refusal's sentence and its `retake_helps`
 //! are `contracts::powder::PowderNotRead`'s, mapped across by [`PowderRefusal::as_str`], and every
-//! reason is in [`PowderRefusal::ALL`] so that the mapping can be walked. The golfer's hand is the
-//! tape's [`Handedness`], since one golfer has one hand in both drills. C8 took the side the target
-//! is on from it (D5: the photo's left for a right-hander, with the phone's top away from the
-//! golfer). **Since D21 the side is the photo's**, from the side of the line a line's first divot
-//! runs further onto, and the golfer is asked only when that does not show (P19 to P21); the hand
-//! stays in the signature until P19 says what it is still for.
+//! reason is in [`PowderRefusal::ALL`] so that the mapping can be walked.
+//!
+//! **The reader takes no hand.** C8 took the side the target is on from the golfer's hand (D5: the
+//! photo's left for a right-hander, with the phone's top away from the golfer). **Since D21 the side
+//! is the photo's**, from the side of the line a line's first divot runs further onto (`side.rs`),
+//! and the golfer is asked only when that does not show: their answer is [`read_powder`]'s `given`,
+//! a direction in the photo, and no rule here needs to know which hand swung. P19 took the hand out
+//! of the signature for that reason (the plan's P19 findings).
 
 use crate::Frame;
 
+mod ball;
 mod line;
+mod side;
 
-pub use crate::tape::Handedness;
+pub use ball::{
+    find_scale_ball, BALL_BLOCK_SHARE, BALL_DIAMETER_IN, BALL_FILL, BALL_HUE_DEG, BALL_MAX_ASPECT,
+    BALL_MAX_GAP, BALL_SAT_MIN, BALL_SIZE_SHARES, BALL_VALUE_MIN, BALL_WORK_SIDE_PX,
+};
 pub use line::{
     find_line, recentre, Recentred, ANGLE_STEPS, HALF_WIDTH_SHARES, LINE_DENSITY_MIN,
     LINE_FLANK_RATIO, LINE_MAX_GAP_SHARE, LINE_MIN_ASPECT, LINE_MIN_COVERAGE,
     LINE_MIN_LENGTH_SHARE, LINE_MIN_STRONG_SHARE, LINE_WEAK_DENSITY_MIN, LINE_WORK_SIDE_PX,
     POWDER_COOL_MIN, POWDER_LUM_RATIO, POWDER_SAT_MAX, SOLID_MAX_ASPECT, SOLID_MIN_AREA_SHARE,
     SOLID_MIN_FILL, SOLID_SHARE,
+};
+pub use side::{
+    divot_reach, find_side, given_side, side_from_reach, DivotReach, SoilSide, SIDE_MARGIN,
+    SIDE_NEAR_IN, SOIL_BLOCK_IN, SOIL_LUM_RATIO, SOIL_MIN_AREA_SQ_IN, SOIL_REF_PERCENTILE,
 };
 
 /// What [`read_powder`] answers for one photo: the M44 plan's C8. [M44 P17]
@@ -63,9 +75,11 @@ pub enum PowderOutcome {
     ///
     /// Each stage's answer is here when the reader got past it, so a refusal's review shows what
     /// was found before it, which is how a refusal is tuned (the tape's reason, the M46 plan's P8
-    /// finding 3): the line on `no_direction` and `no_scale`, and the whole scene with its strip on
-    /// `no_new_divot` and `divot_clipped`, where the facade holds a `no_new_divot` strike pending
-    /// with its strip (C15). Nothing on `no_line` or `decode_failed`.
+    /// finding 3): the line on `no_scale`, the line and the ball on `no_direction`, and the whole
+    /// scene with its strip on `no_new_divot` and `divot_clipped`, where the facade holds a
+    /// `no_new_divot` strike pending with its strip (C15). Nothing on `no_line` or `decode_failed`.
+    /// Until P20 cuts the strip, `no_new_divot` is [`read_powder`]'s stand-in past the side, with
+    /// the line, the ball and the side and no strip.
     NotRead {
         reason: PowderRefusal,
         line: Option<FoundLine>,
@@ -215,12 +229,38 @@ pub struct ScaleBall {
     pub radius_px: f64,
 }
 
-/// Which side of the line the target is on, in the photo. [M44 P17]
+/// Which side of the line the target is on, in the photo. [M44 P17; `from` P19]
+///
+/// **A direction in the photo, never "left or right of the turned line"**: a line near the photo's
+/// horizontal flips the sign of its turn with its last hair of tilt (the plan's P18 finding 3), so
+/// two photos of one line can turn opposite ways, and only a direction in each photo survives that.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct TargetSide {
-    /// A unit vector in the photo's pixels, across the line and toward the target: the photo's
-    /// `+x` for a line running up it and a left-hander, `-x` for a right-hander (D5).
+    /// A unit vector in the photo's pixels, across the line and toward the target: for a line
+    /// running up the photo, `[1, 0]` when the target is to its right and `[-1, 0]` to its left.
     pub toward: [f64; 2],
+    /// Where the side came from.
+    pub from: SideFrom,
+}
+
+/// Where a [`TargetSide`] came from (D21). [M44 P19]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum SideFrom {
+    /// The photo's own soil by the line (D21 step 2, [`find_side`]).
+    Divot,
+    /// The golfer's answer to "Which direction were you hitting in?" (D21 step 3, [`given_side`]),
+    /// a declaration as a pick is.
+    Given,
+}
+
+impl SideFrom {
+    /// How the desk tool's JSON spells it.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            SideFrom::Divot => "divot",
+            SideFrom::Given => "given",
+        }
+    }
 }
 
 /// The strip (C10): a band of the photo along the line, turned so that the line runs down it with
@@ -297,12 +337,15 @@ pub struct Divot {
 pub enum PowderRefusal {
     /// No powder line was found in the photo.
     NoLine,
-    /// The line was found, but which side of it the target is on cannot be said (rule 6). C8 gave
-    /// this for a line not near the photo's vertical; **since D21** a line is found at any turn, and
-    /// this is a line whose first divot does not show the front, with no side carried along the line
-    /// or given by the golfer (P19 to P21).
+    /// The line and the ball were found, but which side of the line the target is on cannot be said
+    /// (rule 6). C8 gave this for a line not near the photo's vertical; **since D21** a line is
+    /// found at any turn, and this is a photo whose soil by the line does not show the front
+    /// ([`find_side`]: none by it, a divot centred on it, or the short side running out of the
+    /// photo), with no side given by the golfer ([`given_side`]) and, from P21, none carried along
+    /// the line.
     NoDirection,
-    /// No ball was found, so the photo has no scale (C10).
+    /// The line was found and no ball by it, so the photo has no scale (C10). Comes before
+    /// `no_direction`, since the side is measured in inches at the ball.
     NoScale,
     /// The scene was found, and nothing by the line is new since its last strip: D13's "No divot",
     /// and D20's miss.
@@ -339,27 +382,58 @@ impl PowderRefusal {
 }
 
 /// Read one photo of the powder line: C8's reader. `previous` is the line's last strip (C12), and
-/// `None` reads the photo as a fresh line's. `hand` is the golfer's (the module doc's *the hand*).
-/// [M44 P17; the line P18]
+/// `None` reads the photo as a fresh line's. `given` is the golfer's answer to "Which direction
+/// were you hitting in?" (D21 step 3) as a direction in the photo's pixels, when they gave one: it
+/// wins over the photo's own side, as a declaration does, and one lying along the line says nothing
+/// ([`given_side`]). [M44 P17; the line P18; the ball and the side P19]
 ///
-/// **The line alone, until P19.** A photo that is not well formed ([`Frame::is_well_formed`]) is
-/// `decode_failed`, and one with no line ([`find_line`]) is `no_line`. A photo whose line is found
-/// is `no_scale` with the line: the ball is the next stage, no stage looks for it yet, and a photo
-/// is never answered with a ball nobody found (ADR-010 §2). P19 replaces that refusal with the
-/// stage.
-pub fn read_powder(photo: &Frame, previous: Option<&Frame>, hand: Handedness) -> PowderOutcome {
-    let _ = (previous, hand);
+/// **The stages so far, in order**, each refusal keeping what came before it (the module doc):
+/// a photo that is not well formed ([`Frame::is_well_formed`]) is `decode_failed`; one with no line
+/// ([`find_line`]) is `no_line`; no ball by the line ([`find_scale_ball`]) is `no_scale` with the
+/// line; and no side, given or read ([`find_side`]), is `no_direction` with the line and the ball.
+///
+/// **Past the side, `no_new_divot` until P20**, with the line, the ball and the side and no strip:
+/// the strip and the divot are the next stage, nothing cuts or looks for them yet, and a photo is
+/// never answered with a divot nobody placed (ADR-010 §2). It stands for "not yet looked for" as
+/// P18's `no_scale` did, and P20 replaces it with the stage.
+pub fn read_powder(
+    photo: &Frame,
+    previous: Option<&Frame>,
+    given: Option<[f64; 2]>,
+) -> PowderOutcome {
+    let _ = previous;
     if !photo.is_well_formed() {
         return PowderOutcome::refused(PowderRefusal::DecodeFailed);
     }
     let Some(line) = find_line(photo) else {
         return PowderOutcome::refused(PowderRefusal::NoLine);
     };
+    let Some(ball) = find_scale_ball(photo, &line) else {
+        return PowderOutcome::NotRead {
+            reason: PowderRefusal::NoScale,
+            line: Some(line),
+            ball: None,
+            side: None,
+            strip: None,
+        };
+    };
+    let side = given
+        .and_then(|toward| given_side(&line, toward))
+        .or_else(|| find_side(photo, &line, &ball));
+    let Some(side) = side else {
+        return PowderOutcome::NotRead {
+            reason: PowderRefusal::NoDirection,
+            line: Some(line),
+            ball: Some(ball),
+            side: None,
+            strip: None,
+        };
+    };
     PowderOutcome::NotRead {
-        reason: PowderRefusal::NoScale,
+        reason: PowderRefusal::NoNewDivot,
         line: Some(line),
-        ball: None,
-        side: None,
+        ball: Some(ball),
+        side: Some(side),
         strip: None,
     }
 }
@@ -379,16 +453,16 @@ mod tests {
     #[test]
     fn a_photo_with_no_powder_has_no_line_whatever_is_beside_it() {
         let photo = grey(80, 60);
-        for (previous, hand) in [(None, Handedness::Right), (Some(&photo), Handedness::Left)] {
+        for (previous, given) in [(None, None), (Some(&photo), Some([1.0, 0.0]))] {
             assert_eq!(
-                read_powder(&photo, previous, hand),
+                read_powder(&photo, previous, given),
                 PowderOutcome::refused(PowderRefusal::NoLine)
             );
         }
     }
 
     #[test]
-    fn a_found_line_is_no_scale_with_the_line_until_the_ball_is_looked_for() {
+    fn a_found_line_with_no_ball_by_it_is_no_scale_with_the_line() {
         // Tan grass with a bluish-white band up its middle, 8 pixels wide.
         let (width, height) = (120, 160);
         let mut rgb = Vec::with_capacity(width * height * 3);
@@ -403,7 +477,7 @@ mod tests {
             }
         }
         let photo = Frame { width, height, rgb };
-        let outcome = read_powder(&photo, None, Handedness::Right);
+        let outcome = read_powder(&photo, None, Some([1.0, 0.0]));
         let PowderOutcome::NotRead {
             reason: PowderRefusal::NoScale,
             line: Some(line),
@@ -424,7 +498,7 @@ mod tests {
         let mut photo = grey(8, 6);
         photo.rgb.pop();
         assert_eq!(
-            read_powder(&photo, None, Handedness::Right),
+            read_powder(&photo, None, None),
             PowderOutcome::refused(PowderRefusal::DecodeFailed)
         );
     }
@@ -524,6 +598,7 @@ mod tests {
             },
             side: TargetSide {
                 toward: [-1.0, 0.0],
+                from: SideFrom::Divot,
             },
             strip: Strip {
                 frame: grey(4, 4),

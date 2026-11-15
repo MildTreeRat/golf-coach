@@ -66,7 +66,7 @@ precondition.
 | **P16** | 🪟 The early photos: the user's 2026-11-14 divots from `~/Desktop/golf/divot/`, on the desk in date order (D19) | ✅ Done *(2026-11-15)* |
 | **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ✅ Done *(2026-11-15)* |
 | **P18** | 🪟 `impact::powder`: the line | ✅ Done *(2026-11-15)* |
-| **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ⬜ |
+| **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ✅ Done *(2026-11-15)* |
 | **P20** | 🪟 `impact::powder`: the divot on a fresh line | ⬜ |
 | **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ⬜ |
 | **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ⬜ |
@@ -2193,3 +2193,142 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - `cargo fmt --check` is clean, and `cargo doc -p impact` warns about nothing in `powder/`.
 12. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's `impact` sentence should name the line finder and the
     recentre, and §1's `read-powder` entry its `turned.png`.
+
+### P19 (2026-11-15)
+
+1. **The ball is built**: `crates/impact/src/powder/ball.rs`, `find_scale_ball(photo, line) -> Option<ScaleBall>`, std
+   only, with `BALL_DIAMETER_IN` (1.68) and `ScaleBall::px_per_in()`. M42's `crate::ball` was not reused: it finds a
+   white ball chained across a clip's frames, and P16's are yellow range balls in one photo (P17 finding 9). Its
+   shape test (a square box, filled about π/4) is kept, on a yellow class of its own. The module doc holds the four
+   steps:
+   - a ≤ 1000-pixel working copy of ball-colour shares;
+   - discs by size, aspect and fill;
+   - the disc nearest the line's segment, within `BALL_MAX_GAP` (3) of its own diameters;
+   - measured at the photo's pixels, each row filled first to last so the stripes and a blade across it count.
+2. **On P16's photos, by eye**: the ball is found and ringed tight on all 11 with a line (crops of IMG_2999,
+   IMG_3014 and IMG_3021 looked at full size). The radii in photo pixels are:
+
+   | Photo | 2999 | 3003 | 3005 | 3008 | 3011 | 3013 | 3014 | 3017 | 3019 | 3021 | 3023 |
+   |---|---|---|---|---|---|---|---|---|---|---|---|
+   | Radius | 70.4 | 98.1 | 159.0 | 238.0 | 279.5 | 246.3 | 348.2 | 281.8 | 336.9 | 302.3 | 267.6 |
+   | px / in | 83.9 | 116.8 | 189.3 | 283.3 | 332.7 | 293.2 | 414.6 | 335.5 | 401.1 | 359.9 | 318.6 |
+
+   The baskets' balls in IMG_2999 and IMG_3003 lie 10 and 8 diameters off their lines, and are passed over by distance.
+   Next balls sit 0.1 to 1.1 diameters off (IMG_3017 the furthest).
+3. **The yellow powder can's cap is ball-coloured at a looser hue.** Measured, 2nd to 98th percentile:
+   - the balls are 60 to 74;
+   - the cap is 42 to 57.6 (IMG_3003, IMG_3005), and from above it is a disc;
+   - the orange stick is 26 to 44.
+
+   So `BALL_HUE_DEG`'s low end is 58, bracket `[57.6, 60]`. A pixel half ball and half tan grass lies at about 59, so
+   58 also counts the ball's edge where it is: at 50 every radius grew by up to 2 % and the cap became ball. **For P22**:
+   a can stood by the line is the case to hold, and IMG_3003 and IMG_3005 are the photos with the cap in frame.
+4. **The side's rule is P19's, not left to P20** (the section allowed either). `crates/impact/src/powder/side.rs`:
+   - `divot_reach(photo, line, ball) -> Option<DivotReach>` measures **the soil by the line**, without P20's divot
+     finder. Blocks are 0.4 in at the ball, and soil is a block's mean luminance at most `SOIL_LUM_RATIO` (0.6) of the
+     90th-percentile block's. Runs of at least 1 sq in that come within 3 in of the line's band, between its ends,
+     count. Each side gets its reach, its area, and whether the photo's edge cuts it where it reaches furthest.
+   - `side_from_reach` is D21 step 2's rule: the side whose soil covers more **and** reaches further, by an area of at
+     least `SIDE_MARGIN` (1.5) times the other's, with the other side not clipped. Anything else is no side.
+   - `find_side` is the two together. The module doc says why both measures: a reach alone is one block, and an area
+     alone lets a wide, fat start outweigh a long forward run.
+   - Every tunable names its bracket. **Two are tight.** `SOIL_LUM_RATIO` is `[0.59, 0.61]`: below it IMG_3014's soil
+     leaves its line, and above it IMG_2999's two measures part. Each of those is `no_direction`, and no setting from
+     0.55 to 0.7 turns a side. **`SOIL_MIN_AREA_SQ_IN` at 2 turns IMG_3021 to the wrong side**, because its trough
+     above the line is light soil in pieces under 2 sq in. It is the one tunable swept that turns a side rather than
+     refusing it, and its bracket is `[0.5, 1.5]`. **For P22 and P23**: IMG_2999 and IMG_3021 are the photos that
+     guard the side's tunables, as IMG_3003 and IMG_3004 guard the line's (P18 finding 5).
+5. **The side on P16's photos** (`toward` in the photo; "up" is the photo's top as shown). Each cell is its reach
+   and its area:
+
+   | Photo | Side | Target side's soil | Other side's soil |
+   |---|---|---|---|
+   | IMG_2999 | right | 6.5 in, 27.0 sq in | 5.4 in, 14.1 sq in |
+   | IMG_3003 | left | 17.9 in (clipped), 79.7 sq in | 2.4 in, 5.0 sq in |
+   | IMG_3005 | left | 12.6 in (clipped), 49.4 sq in | 1.0 in, 1.4 sq in |
+   | IMG_3008 | up | 9.7 in (clipped), 34.2 sq in | 2.4 in, 4.5 sq in |
+   | IMG_3011 | up | 9.6 in (clipped), 24.3 sq in | none |
+   | IMG_3013 | up | 12.2 in (clipped), 32.9 sq in | 3.6 in, 7.6 sq in |
+   | IMG_3014 | up | 4.6 in, 3.8 sq in | none |
+   | IMG_3017 | up | 6.8 in, 17.8 sq in | 0.8 in, 1.1 sq in |
+   | IMG_3019 | up | 4.0 in, 3.5 sq in | none |
+   | IMG_3021 | up | 4.1 in, 3.8 sq in | 2.0 in, 2.2 sq in |
+   | IMG_3023 | up | 5.2 in, 4.5 sq in | none |
+
+   No photo is `no_direction` at these settings.
+6. **Why "up" is taken to be right for the trough (IMG_3008 to IMG_3021). For P23: check these first, with IMG_2999.**
+   Nothing in those photos shows the golfer. These were weighed:
+   - **Where the golfer stands, in the other photos.** It shows independently in four: IMG_2999's shoes at the top, so
+     a right-hander's target is right. IMG_3003's shoes and IMG_3005's stick at the bottom, so left. IMG_3023's stick
+     up its left edge, at the toes, so up. The rule agrees on all four.
+   - **The scale ball.** In those four the golfer set it on the target's side of the line (IMG_3005 only just). In all
+     seven trough photos it sits on the line's upper side.
+   - **Fat starts.** The new soil below each crossed fresh line is short: IMG_3013 3.6 in, IMG_3017 0.8 in, IMG_3021
+     2.0 in. Those are fat starts like IMG_2999's 5.4 in before its line. Each fresh line (IMG_3011, IMG_3014,
+     IMG_3019) is sprayed at the trough's back end and hit into it.
+   - **Against it**: a dark shoe in IMG_3008's bottom-right corner (the golfer's are white), and a reading of the soil
+     below each fresh line as forward divots. If P23 finds the trough's target down, all seven are wrong together.
+     Then the remedy is P21's inheritance, not a tuning, because the rule cannot tell a trough ahead of a fresh line
+     from one behind it (side.rs's module doc).
+7. **The hand is gone from the reader** (P18 finding 10 left it to P19). D21 says the hand with "phone top away" is
+   not trusted alone, and nothing in the side's rule needs it.
+   - `read_powder(photo, previous, given: Option<[f64; 2]>)`. `given` is the golfer's answer to "Which direction were
+     you hitting in?", a direction in the photo's pixels. It **wins** over the photo's own side, as a declaration does,
+     and one within 30° of the line says nothing (`given_side`).
+   - `TargetSide` gained `from: SideFrom::{Divot, Given}`, and `pub use crate::tape::Handedness` left `impact::powder`.
+   - **For P24**: the facade's seam, `crates/app/src/powder.rs`'s `Reader`, still passes `Handedness` (line 303).
+     Rewire it to pass the line's given side when the golfer has answered. The hand is still read there for other
+     uses.
+   - **For P21**: when the facade keeps a given side for a line, it is passed with each photo of that line. A side
+     carried by registration should take precedence over a later photo's own soil, by finding 6.
+8. **The stand-in past the side**: `read_powder` answers `no_new_divot` with the line, the ball and the side, and no
+   strip, as P18's `no_scale` stood for the ball. Every P16 photo with a line now reads so, and IMG_3004 stays `no_line`.
+   **For P20**: replace it with the strip and the divot. Cut the strip with its `+x` along `side.toward`, never by the
+   turn's own sense (P18 finding 3, kept in `TargetSide`'s doc). P20's divot may then replace `divot_reach`'s soil
+   as the side's measure. If it does, re-run finding 5's table. A one-block closing of the soil, which would join
+   IMG_3021's trough pieces, is the first thing to try there.
+9. **The desk tool** (`crates/lab/src/read_powder.rs` and `golf_lab.rs`, off the Files line, as P18's were):
+   - **`--hand` is removed and `--toward PHOTO=up|down|left|right` added**, repeatable. `PHOTO` is a file name or a
+     stem, and the direction is in the photo shown upright (D21 step 3's desk form). The last one naming a photo wins.
+   - A name that is no photo read is exit 2 (`unmatched_toward`), and a malformed value is a usage error.
+   - `Reader` is now `read_powder`'s whole signature, and each photo is handed its own `--toward`.
+   - The JSON's `ball` gained `px_per_in`, and its `side` gained `from`.
+   - `crates/lab/tests/read_powder.rs` (M44's own, so rule 11 does not bind it): `--hand` left every invocation, and
+     the usage test's refusals are `--toward`'s, plus one showing `--hand` is now unrecognised. The library test hands
+     b and d a `--toward` and holds what each photo's reader received. Its JSON expectations gained the two fields.
+   - One new binary test: a drawn ball by a drawn line is `no_direction` with its ball, `--toward across=down` gives
+     a `given` side, and a `--toward` naming no photo is refused.
+10. **`contracts::powder::PowderNotRead::NoDirection`'s doc and sentence** were rewritten toward D21 step 3, as P18
+    finding 10 asked: *"The line was found, but the divot does not show which way you were hitting. Say which
+    direction you were hitting in, or take it again with the whole divot in frame."* No test held the old words.
+    **For P25**: `app/ios/Runner/PhotoSource.swift` (lines 90 to 92) and `app/lib/src/phone/phone.dart` (line 84)
+    still describe `no_direction` as a line not up the photo. Correct them with the question's UI.
+11. **Synthetic scenes**: `crates/impact/tests/powder_ball.rs`, 7 tests, over P18's `powder_scene` unchanged.
+    - **The ball**: at four turns and three sizes, past a seven-ball basket and loose balls, and none within reach
+      (`no_scale`, with a stick beside the line).
+    - **The side**: a fat-started divot at five turns, each way; a divot starting after the line (IMG_3023's case); and
+      three that are `no_direction`: a divot centred on the line, no divot, and a divot whose short side runs off the
+      photo, its measure checked as clipped.
+    - **The given side**: it wins over the divot, one along the line says nothing, and it alone sets a bare line's.
+    - **The stated bound**: centre within 0.05 of the radius, radius within 2 %, side within 0.5°. The worst measured
+      were 0.002, 0.9 % and 0.03°.
+    - Three deliberate breaks were each caught and reverted: the farthest disc taken, the side's sign flipped, and the
+      clipped test dropped.
+    - Unit tests: 3 in `ball.rs` (the colour class, hue, the scale) and 3 in `side.rs` (the rule, its refusals, a
+      given direction).
+12. **Cost**: on a 24 MP photo in `--release`, the ball takes about 67 ms and the side about 140 ms. The 12 photos
+    take 11.2 s through `read-powder --sequence --review`, against P18's 9.6 s. **For P24**: about 0.55 s a photo on
+    the desk with the line.
+13. **For P30**:
+    - `docs/ARCHITECTURE.md` §1's `read-powder` entry should name `--toward` and the absence of `--hand`.
+    - CLAUDE.md's and ARCHITECTURE's `impact` sentences should name the scale ball and the side.
+14. **Verify**:
+    - `cargo test -p impact` passes: 76 unit (6 new) and every test binary, `powder_ball` (7) and `powder_line` (10)
+      among them.
+    - `cargo test -p golf-lab` passes: `read_powder` 9, one new. So do `cargo test -p contracts`, `cargo test -p app
+      --test powder_record`, `ort_reach` and the doc-truth test (91).
+    - Clippy's counts are unchanged: `impact` 6, `golf-lab` 19, `contracts` 5. P19's three new warnings were fixed in
+      its own lines.
+    - `cargo fmt --check` is clean, and `cargo doc` warns about nothing in `powder/` or `read_powder.rs`.
+    - `read-powder --sequence --review` over P16's photos was looked at on the contact sheet, into `/tmp`, with
+      nothing under `data/`. A scratch test used for the sweeps was deleted before the commit.

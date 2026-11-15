@@ -5,8 +5,20 @@
 //! **It has no Python twin and stores nothing.** It is the M44 plan's C19, the desk tool the reader
 //! is built and checked with (P18 to P22 tune each stage through it, and P23's by-eye check is its
 //! contact sheet, D12), and it runs the one reader the phone runs, [`impact::powder::read_powder`],
-//! which until P18 is a stub that finds no line. It follows `read-tape` ([`crate::read_tape`]),
+//! whose stages land one a phase (its module doc). It follows `read-tape` ([`crate::read_tape`]),
 //! whose decoder, review size and drawing it shares.
+//!
+//! # `--toward`: a side given by hand
+//!
+//! The reader takes the target's side off the photo's own divot (the M44 plan's D21 step 2), and
+//! takes no hand. Where a photo does not show it the reader answers `no_direction`, and the phone
+//! asks the golfer "Which direction were you hitting in?" (D21 step 3). **`--toward PHOTO=DIRECTION`
+//! is that answer on the desk**, for P22's gate: `PHOTO` is a photo's file name or its stem, and
+//! `DIRECTION` is `up`, `down`, `left` or `right` in the photo as it is shown upright (its
+//! `photo.png` review), handed to the reader as `given` ([`Toward::vector`]). It wins over the
+//! photo's own side, as the golfer's word does on the phone, and the line's `side.from` says which
+//! it was. One may be given for each photo, and one naming no photo read is a usage error
+//! ([`unmatched_toward`]). [M44 P19]
 //!
 //! # Photos and folders
 //!
@@ -51,8 +63,9 @@
 //! (the time a folder's listing placed it by and where that came from, `null` for a photo named on
 //! the command line), and `outcome` (`read`, `needs_pick` or `not_read`). Then whatever of the
 //! scene the reader found: `line` (its `ends`, the up end first, its `width_px`, and `turn_deg`, the
-//! clockwise turn that stands it up the photo, D21's recentre), `ball` (`centre_px`, `radius_px`), `side`
-//! (`toward`, a unit vector) and `strip` (its size, `line_x_px`, `px_per_in` and the `map` back into
+//! clockwise turn that stands it up the photo, D21's recentre), `ball` (`centre_px`, `radius_px`,
+//! and `px_per_in`, the scale it gives), `side` (`toward`, a unit vector in the photo, and `from`,
+//! `divot` or `given`) and `strip` (its size, `line_x_px`, `px_per_in` and the `map` back into
 //! the photo). A reading adds `new_line` and `divots`, each its `start_px` and `end_px` on the strip
 //! and its `start_in` and `end_in` from the line; a refusal is its `reason`, the golfer's
 //! `sentence` and `retake_helps` (`contracts::powder::PowderNotRead`'s, by wire name), and the
@@ -85,7 +98,7 @@ use std::path::{Path, PathBuf};
 use contracts::powder::PowderNotRead;
 use contracts::Timestamp;
 use image::{Rgb, RgbImage};
-use impact::powder::{read_powder, recentre, Handedness, PowderOutcome, PowderRefusal, Strip};
+use impact::powder::{read_powder, recentre, PowderOutcome, PowderRefusal, Strip};
 use impact::Frame;
 use serde_json::{json, Map, Value};
 
@@ -159,14 +172,87 @@ pub struct Request {
     pub sequence: bool,
     /// Where to write the review images and the contact sheet, when asked.
     pub review: Option<PathBuf>,
-    /// The golfer's hand, which says which side of the line the target is on (D5). Required, as
-    /// `read-tape`'s is: a guessed hand is a guessed sign on every distance.
-    pub hand: Handedness,
+    /// The target's direction given by hand for a photo, by its file name or stem, in the order
+    /// given (the module doc's `--toward`). [M44 P19]
+    pub toward: Vec<(String, Toward)>,
 }
 
-/// The reader the run calls: [`read_powder`]'s signature less the hand, so a test can stand in for
-/// it.
-pub type Reader<'a> = dyn FnMut(&Frame, Option<&Frame>) -> PowderOutcome + 'a;
+impl Request {
+    /// The direction given for this photo, when one was: the last `--toward` naming its file name
+    /// or its stem.
+    pub fn toward_for(&self, photo: &Path) -> Option<Toward> {
+        let name = crate::file_name(photo);
+        let stem = photo
+            .file_stem()
+            .map(|stem| stem.to_string_lossy().into_owned());
+        self.toward
+            .iter()
+            .rev()
+            .find(|(named, _)| *named == name || Some(named) == stem.as_ref())
+            .map(|&(_, toward)| toward)
+    }
+}
+
+/// A direction in a photo as it is shown upright: `--toward`'s four words. [M44 P19]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Toward {
+    Up,
+    Down,
+    Left,
+    Right,
+}
+
+impl Toward {
+    /// Every direction, in the order the usage error names them.
+    pub const ALL: [Toward; 4] = [Toward::Up, Toward::Down, Toward::Left, Toward::Right];
+
+    /// The word `--toward` takes.
+    pub const fn as_str(self) -> &'static str {
+        match self {
+            Toward::Up => "up",
+            Toward::Down => "down",
+            Toward::Left => "left",
+            Toward::Right => "right",
+        }
+    }
+
+    /// The word's direction, if it is one.
+    pub fn parse(word: &str) -> Option<Toward> {
+        Toward::ALL
+            .into_iter()
+            .find(|toward| toward.as_str() == word)
+    }
+
+    /// A unit vector in the photo's pixels, `x` right and `y` down: the reader's `given`.
+    pub const fn vector(self) -> [f64; 2] {
+        match self {
+            Toward::Up => [0.0, -1.0],
+            Toward::Down => [0.0, 1.0],
+            Toward::Left => [-1.0, 0.0],
+            Toward::Right => [1.0, 0.0],
+        }
+    }
+}
+
+/// The first `--toward` name that is no photo the listing holds, by file name or stem: a usage
+/// error, since a side meant for a photo that is not read is a typo that would leave its photo
+/// `no_direction` with no sign of why. [M44 P19]
+pub fn unmatched_toward<'a>(request: &'a Request, photos: &[Listed]) -> Option<&'a str> {
+    request
+        .toward
+        .iter()
+        .map(|(named, _)| named.as_str())
+        .find(|named| {
+            !photos.iter().any(|photo| {
+                crate::file_name(&photo.path) == *named
+                    || photo.path.file_stem().is_some_and(|stem| stem == *named)
+            })
+        })
+}
+
+/// The reader the run calls: [`read_powder`]'s signature, so a test can stand in for it. The third
+/// argument is the photo's `--toward`, as a direction ([`Toward::vector`]). [M44 P17; `given` P19]
+pub type Reader<'a> = dyn FnMut(&Frame, Option<&Frame>, Option<[f64; 2]>) -> PowderOutcome + 'a;
 
 /// Where a listed photo's time came from (the module doc).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -596,11 +682,18 @@ pub fn json_line(
     if let Some(ball) = outcome.ball() {
         line.insert(
             "ball".into(),
-            json!({ "centre_px": ball.centre_px, "radius_px": ball.radius_px }),
+            json!({
+                "centre_px": ball.centre_px,
+                "radius_px": ball.radius_px,
+                "px_per_in": ball.px_per_in(),
+            }),
         );
     }
     if let Some(side) = outcome.side() {
-        line.insert("side".into(), json!({ "toward": side.toward }));
+        line.insert(
+            "side".into(),
+            json!({ "toward": side.toward, "from": side.from.as_str() }),
+        );
     }
     if let Some(strip) = outcome.strip() {
         line.insert(
@@ -653,16 +746,13 @@ pub fn json_line(
     Value::Object(line)
 }
 
-/// Run the verb over the listed photos through [`decode_photo`] and [`read_powder`], with the
-/// request's hand.
+/// Run the verb over the listed photos through [`decode_photo`] and [`read_powder`].
 pub fn read_powder_photos(
     request: &Request,
     photos: &[Listed],
     out: &mut dyn Write,
 ) -> io::Result<u8> {
-    let hand = request.hand;
-    let mut read = |photo: &Frame, previous: Option<&Frame>| read_powder(photo, previous, hand);
-    read_powder_photos_with(request, photos, &mut decode_photo, &mut read, out)
+    read_powder_photos_with(request, photos, &mut decode_photo, &mut read_powder, out)
 }
 
 /// Run the verb over the listed photos with the decoder and reader given, printing one line a photo
@@ -687,7 +777,11 @@ pub fn read_powder_photos_with(
             .as_ref()
             .filter(|_| request.sequence && decoded.is_ok());
         let outcome = match &decoded {
-            Ok(frame) => read(frame, previous.map(|(_, strip)| strip)),
+            Ok(frame) => read(
+                frame,
+                previous.map(|(_, strip)| strip),
+                request.toward_for(&photo.path).map(Toward::vector),
+            ),
             Err(_) => PowderOutcome::refused(PowderRefusal::DecodeFailed),
         };
         let line = json_line(

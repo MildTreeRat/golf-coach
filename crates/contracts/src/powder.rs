@@ -167,9 +167,14 @@ pub enum PowderSource {
 pub enum PowderNotRead {
     /// No powder line was found in the photo.
     NoLine,
-    /// The line was found, but not near the photo's vertical, so which side the target is on cannot
-    /// be said from the golfer's hand. A guessed side is a guessed sign on every distance, so the
-    /// reader refuses (the plan's rule 6).
+    /// The line and the ball were found, but which side of the line the target is on cannot be said.
+    /// A guessed side is a guessed sign on every distance, so the reader refuses (the plan's rule 6).
+    /// C8 gave this for a line not near the photo's vertical, read with the golfer's hand; **since
+    /// D21** the side is the photo's, from the side of the line its divot runs further onto
+    /// (`impact::powder`'s `find_side`), and this is a photo where that does not show: no divot by
+    /// the line, one centred on it, or its short side running out of the photo. The app then asks
+    /// "Which direction were you hitting in?" (D21 step 3), and the answer is kept for the line.
+    /// [M44 P6; since D21, P19]
     NoDirection,
     /// No ball was found, so the photo has no scale to turn pixels into inches (C10).
     NoScale,
@@ -196,9 +201,9 @@ impl PowderNotRead {
                 "The powder line was not found in the photo. Take it again with the line in frame."
             }
             PowderNotRead::NoDirection => {
-                "The line was found, but it does not run up the photo, so which side the target is \
-                 on cannot be told. Take it again from where you address the ball, with the \
-                 phone's top pointing away from you."
+                "The line was found, but the divot does not show which way you were hitting. Say \
+                 which direction you were hitting in, or take it again with the whole divot in \
+                 frame."
             }
             PowderNotRead::NoScale => {
                 "No ball was found by the line, so the photo has no scale. Take it again with your \

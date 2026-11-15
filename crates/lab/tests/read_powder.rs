@@ -23,14 +23,14 @@ use std::process::{Command, Output};
 use contracts::powder::PowderNotRead;
 use golf_lab::read_powder::{
     contact_cell, contact_grid, list_photos, read_powder_photos_with, Listed, Request, TimeFrom,
-    BALL_COLOUR, CONTACT_BAR_PX, CONTACT_GAP_PX, CONTACT_SHEET, CONTACT_TILE_PX, DIVOT_END_COLOUR,
-    DIVOT_START_COLOUR, LINE_COLOUR, NOT_READ_BAR, PHOTO_REVIEW, PICK_BAR, READ_BAR,
-    SHEET_BACKGROUND, STRIP_COLOUR, STRIP_REVIEW, TURNED_REVIEW, UNDECODED_BAR,
+    Toward, BALL_COLOUR, CONTACT_BAR_PX, CONTACT_GAP_PX, CONTACT_SHEET, CONTACT_TILE_PX,
+    DIVOT_END_COLOUR, DIVOT_START_COLOUR, LINE_COLOUR, NOT_READ_BAR, PHOTO_REVIEW, PICK_BAR,
+    READ_BAR, SHEET_BACKGROUND, STRIP_COLOUR, STRIP_REVIEW, TURNED_REVIEW, UNDECODED_BAR,
 };
 use image::{Rgb, RgbImage};
 use impact::powder::{
-    Divot, FoundLine, Handedness, PowderOutcome, PowderPick, PowderReading, PowderRefusal,
-    ScaleBall, Scene, Strip, StripMap, TargetSide,
+    Divot, FoundLine, PowderOutcome, PowderPick, PowderReading, PowderRefusal, ScaleBall, Scene,
+    SideFrom, Strip, StripMap, TargetSide,
 };
 use impact::Frame;
 use serde_json::{json, Value};
@@ -102,8 +102,6 @@ fn two_photos_give_two_lines_their_reviews_and_the_contact_sheet() {
         "read-powder",
         &first.to_string_lossy(),
         &second.to_string_lossy(),
-        "--hand",
-        "right",
         "--sequence",
         "--review",
         &review.to_string_lossy(),
@@ -158,8 +156,8 @@ fn two_photos_give_two_lines_their_reviews_and_the_contact_sheet() {
 }
 
 /// The reader's own line finder, through the binary: a bluish-white band across a photo of tan grass
-/// is found, printed with its width and its turn, and turned up the photo in [`TURNED_REVIEW`]. The
-/// ball is the next stage (P19), so the photo is `no_scale` with its line. [M44 P18]
+/// is found, printed with its width and its turn, and turned up the photo in [`TURNED_REVIEW`]. No
+/// ball is drawn by it, so the photo is `no_scale` with its line. [M44 P18]
 #[test]
 fn a_drawn_line_across_the_photo_is_found_and_its_turned_review_stands_it_up() {
     let dir = tempfile::tempdir().unwrap();
@@ -175,8 +173,6 @@ fn a_drawn_line_across_the_photo_is_found_and_its_turned_review_stands_it_up() {
     let out = golf_lab(&[
         "read-powder",
         &photo.to_string_lossy(),
-        "--hand",
-        "right",
         "--review",
         &review.to_string_lossy(),
     ]);
@@ -286,7 +282,6 @@ fn a_folder_is_read_in_the_order_its_photos_were_taken_and_every_misplaced_photo
         &mixed.to_string_lossy(),
         &alone.to_string_lossy(),
         &one_zone.to_string_lossy(),
-        "--hand=left",
     ]);
     assert_eq!(out.status.code(), Some(1), "{}", stderr(&out));
     let lines = lines(&out);
@@ -390,8 +385,6 @@ fn a_photo_that_will_not_decode_is_its_own_line_and_its_cell_is_empty() {
     let review = dir.path().join("review");
     let out = golf_lab(&[
         "read-powder",
-        "--hand",
-        "left",
         &photo.to_string_lossy(),
         "--review",
         &review.to_string_lossy(),
@@ -418,41 +411,54 @@ fn help_is_the_usage_and_every_refusal_names_what_was_wrong() {
     let out = golf_lab(&["read-powder", "--help"]);
     assert_eq!(out.status.code(), Some(0));
     assert!(String::from_utf8(out.stdout).unwrap().contains(
-        "golf-lab read-powder PHOTO|FOLDER... --hand right|left [--sequence] [--review DIR]"
+        "golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... \
+         [--sequence] [--review DIR]"
     ));
 
     for (args, problem) in [
         (
             &["read-powder"][..],
-            "read-powder: the following arguments are required: PHOTO, --hand",
-        ),
-        (
-            &["read-powder", "a.jpg"][..],
-            "read-powder: the following arguments are required: --hand",
-        ),
-        (
-            &["read-powder", "--hand", "right"][..],
             "read-powder: the following arguments are required: PHOTO",
         ),
         (
-            &["read-powder", "a.jpg", "--hand", "R"][..],
-            "read-powder: argument --hand: invalid choice: 'R' (choose from 'right', 'left')",
+            &["read-powder", "--toward", "a=left"][..],
+            "read-powder: the following arguments are required: PHOTO",
         ),
         (
-            &["read-powder", "a.jpg", "--hand"][..],
-            "read-powder: argument --hand: expected one argument",
+            &["read-powder", "a.jpg", "--toward"][..],
+            "read-powder: argument --toward: expected one argument",
         ),
         (
-            &["read-powder", "a.jpg", "--hand", "right", "--review"][..],
+            &["read-powder", "a.jpg", "--toward", "a"][..],
+            "read-powder: argument --toward: invalid value: 'a' (expected \
+             PHOTO=up|down|left|right)",
+        ),
+        (
+            &["read-powder", "a.jpg", "--toward=a=sideways"][..],
+            "read-powder: argument --toward: invalid value: 'a=sideways' (expected \
+             PHOTO=up|down|left|right)",
+        ),
+        (
+            &["read-powder", "a.jpg", "--toward", "=left"][..],
+            "read-powder: argument --toward: invalid value: '=left' (expected \
+             PHOTO=up|down|left|right)",
+        ),
+        (
+            &["read-powder", "a.jpg", "--review"][..],
             "read-powder: argument --review: expected one argument",
         ),
         (
-            &["read-powder", "a.jpg", "--hand", "right", "--sequence=yes"][..],
+            &["read-powder", "a.jpg", "--sequence=yes"][..],
             "read-powder: argument --sequence: ignored explicit argument \"yes\"",
         ),
         (
-            &["read-powder", "a.jpg", "--hand", "right", "--label", "x"][..],
+            &["read-powder", "a.jpg", "--label", "x"][..],
             "read-powder: unrecognized arguments: --label",
+        ),
+        // The hand is gone since P19: the side is the photo's, or given by --toward.
+        (
+            &["read-powder", "a.jpg", "--hand", "right"][..],
+            "read-powder: unrecognized arguments: --hand",
         ),
     ] {
         let out = golf_lab(args);
@@ -478,8 +484,6 @@ fn a_path_that_is_not_there_is_refused_before_any_is_read_and_so_is_an_empty_fol
         "read-powder",
         &there.to_string_lossy(),
         &absent.to_string_lossy(),
-        "--hand",
-        "right",
         "--review",
         &review.to_string_lossy(),
     ]);
@@ -496,7 +500,7 @@ fn a_path_that_is_not_there_is_refused_before_any_is_read_and_so_is_an_empty_fol
     let empty = dir.path().join("empty");
     fs::create_dir(&empty).unwrap();
     fs::write(empty.join("captured.jsonl"), "").unwrap();
-    let out = golf_lab(&["read-powder", &empty.to_string_lossy(), "--hand", "left"]);
+    let out = golf_lab(&["read-powder", &empty.to_string_lossy()]);
     assert_eq!(out.status.code(), Some(2));
     assert!(out.stdout.is_empty());
     let stderr_text = stderr(&out);
@@ -504,6 +508,74 @@ fn a_path_that_is_not_there_is_refused_before_any_is_read_and_so_is_an_empty_fol
     assert!(
         stderr_text.ends_with("golf-lab read-powder: no photo to read, so none was read\n"),
         "{stderr_text}"
+    );
+}
+
+/// The reader's ball and side, through the binary: a drawn line across tan grass with a yellow ball
+/// by it and no divot has its ball and no side of its own (`no_direction`), and `--toward` gives
+/// it one, printed as `given`; past the side the reader answers P19's stand-in `no_new_divot` until
+/// P20 cuts the strip. A `--toward` naming no photo read is refused before any is. [M44 P19]
+#[test]
+fn a_side_given_by_hand_reaches_the_reader_and_one_naming_no_photo_is_refused() {
+    let dir = tempfile::tempdir().unwrap();
+    let photo = dir.path().join("across.png");
+    let mut image = RgbImage::from_pixel(300, 200, Rgb([150, 135, 100]));
+    for y in 96..104 {
+        for x in 20..280 {
+            image.put_pixel(x, y, Rgb([214, 222, 233]));
+        }
+    }
+    for y in 110..150 {
+        for x in 130..170 {
+            if (f64::from(x) + 0.5 - 150.0).hypot(f64::from(y) + 0.5 - 130.0) <= 12.0 {
+                image.put_pixel(x, y, Rgb([216, 228, 52]));
+            }
+        }
+    }
+    image.save(&photo).unwrap();
+
+    let out = golf_lab(&["read-powder", &photo.to_string_lossy()]);
+    assert_eq!(out.status.code(), Some(1), "{}", stderr(&out));
+    let line = &lines(&out)[0];
+    assert_eq!(line["reason"], "no_direction", "{line}");
+    assert_eq!(line["sentence"], PowderNotRead::NoDirection.sentence());
+    let ball = &line["ball"];
+    let centre: [f64; 2] = serde_json::from_value(ball["centre_px"].clone()).unwrap();
+    assert!(
+        (centre[0] - 150.0).abs() < 0.5 && (centre[1] - 130.0).abs() < 0.5,
+        "{ball}"
+    );
+    assert!(
+        (ball["radius_px"].as_f64().unwrap() - 12.0).abs() < 0.5,
+        "{ball}"
+    );
+    assert!(line.get("side").is_none(), "{line}");
+
+    let out = golf_lab(&[
+        "read-powder",
+        &photo.to_string_lossy(),
+        "--toward",
+        "across=down",
+    ]);
+    assert_eq!(out.status.code(), Some(1), "{}", stderr(&out));
+    let line = &lines(&out)[0];
+    assert_eq!(line["reason"], "no_new_divot", "{line}");
+    assert_eq!(line["side"]["from"], "given", "{line}");
+    let toward: [f64; 2] = serde_json::from_value(line["side"]["toward"].clone()).unwrap();
+    assert!(toward[0].abs() < 0.02 && toward[1] > 0.999, "{line}");
+    assert!(line.get("strip").is_none(), "{line}");
+
+    let out = golf_lab(&[
+        "read-powder",
+        &photo.to_string_lossy(),
+        "--toward",
+        "IMG_9=left",
+    ]);
+    assert_eq!(out.status.code(), Some(2));
+    assert!(out.stdout.is_empty());
+    assert_eq!(
+        stderr(&out),
+        "golf-lab read-powder: --toward names IMG_9, which is no photo read, so none was read\n"
     );
 }
 
@@ -531,6 +603,7 @@ fn scene(tag: u8) -> Scene {
         },
         side: TargetSide {
             toward: [-1.0, 0.0],
+            from: SideFrom::Divot,
         },
         strip: Strip {
             frame: Frame {
@@ -595,10 +668,12 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
         }
     };
     let against = RefCell::new(Vec::new());
-    let mut read = |photo: &Frame, previous: Option<&Frame>| {
+    let given = RefCell::new(Vec::new());
+    let mut read = |photo: &Frame, previous: Option<&Frame>, toward: Option<[f64; 2]>| {
         against
             .borrow_mut()
             .push(previous.map(|strip| strip.rgb[0]));
+        given.borrow_mut().push(toward);
         let tag = photo.rgb[0];
         let scene = scene(tag);
         match tag {
@@ -624,11 +699,16 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
             },
         }
     };
+    // A side given by hand for d, by its stem, and for b twice, by its file name, the last winning.
     let request = Request {
         photos: Vec::new(),
         sequence: true,
         review: Some(review.clone()),
-        hand: Handedness::Right,
+        toward: vec![
+            ("b.png".into(), Toward::Up),
+            ("d".into(), Toward::Right),
+            ("b.png".into(), Toward::Left),
+        ],
     };
     let mut out = Vec::new();
     let code =
@@ -639,6 +719,11 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
     assert_eq!(
         *against.borrow(),
         [None, Some(1), Some(1), Some(2), Some(2)]
+    );
+    // Each photo is handed its own --toward, as a direction in the photo, and c never reached it.
+    assert_eq!(
+        *given.borrow(),
+        [None, Some([-1.0, 0.0]), Some([1.0, 0.0]), None, None]
     );
     let lines: Vec<Value> = String::from_utf8(out)
         .unwrap()
@@ -667,9 +752,12 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
     );
     assert_eq!(
         read_line["ball"],
-        json!({ "centre_px": [100.5, 120.5], "radius_px": 8.0 })
+        json!({ "centre_px": [100.5, 120.5], "radius_px": 8.0, "px_per_in": 16.0 / 1.68 })
     );
-    assert_eq!(read_line["side"], json!({ "toward": [-1.0, 0.0] }));
+    assert_eq!(
+        read_line["side"],
+        json!({ "toward": [-1.0, 0.0], "from": "divot" })
+    );
     assert_eq!(
         read_line["strip"],
         json!({
@@ -776,6 +864,7 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
     };
     let photos = vec![listed("a.png"), listed("e.png"), listed("f.png")];
     against.borrow_mut().clear();
+    given.borrow_mut().clear();
     let mut out = Vec::new();
     let code =
         read_powder_photos_with(&request, &photos[..1], &mut decode, &mut read, &mut out).unwrap();
