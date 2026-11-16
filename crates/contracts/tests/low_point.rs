@@ -194,9 +194,9 @@ fn an_unknown_method_is_refused() {
 }
 
 /// The ledger starts at 1, and 0 is no entry (the constant's doc). Bumping it is a deliberate act
-/// with a ledger line beside it, so this line moves with that line, in the same change: 2 is the
-/// reader that reads each photo against the last photo's whole line (the M44 plan's P23b).
+/// with a ledger line beside it, so this line moves with that line, in the same change: 3 is the
+/// reader that registers on the turf with the soil left out (the M44 plan's P28b).
 #[test]
 fn the_powder_reader_version_is_the_last_entry_on_its_ledger() {
-    assert_eq!(POWDER_READER_VERSION, 2);
+    assert_eq!(POWDER_READER_VERSION, 3);
 }

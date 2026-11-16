@@ -686,17 +686,17 @@ fn a_wide_photo_reads_after_a_wide_one_and_is_a_pick_after_a_close_one() {
 }
 
 #[test]
-fn two_new_divots_three_balls_on_from_the_last_strip_can_register_onto_two_old_ones() {
-    // A limit P24 found, wiring the reader into the facade, pinned so that a change to it is seen
-    // (the plan's P24 findings). `up_the_photo`'s first swings with the swing that took no divot
-    // photographed *before* the two that were not: the no-divot photo leaves the reference on the
-    // second photo's line (C12), so the last photo is aimed 12 in further along the line than the
-    // photo its reference came from, and its two new divots lie 4 in apart, as the reference's two
-    // old ones do. The registration then takes the shift that lays the new pair over the old, 12 in
-    // (240 strip pixels) from the true one: there the soil matches and only the faint pale grass
-    // does not, where at the true shift both new divots are soil over the reference's grass. Its
-    // rival share is 0.80, under `DIFF_MAX_RIVAL`, so it stands, and the photo is `no_new_divot`.
-    // The same turf photographed 2 or 4 in further back registers truly and reads both divots.
+fn two_new_divots_three_balls_on_from_the_last_strip_are_both_read() {
+    // A limit P24 found wiring the reader into the facade, and P28b's fix (the plan's P24 and P28b
+    // findings). `up_the_photo`'s first swings with the swing that took no divot photographed
+    // *before* the two that were not: the no-divot photo leaves the reference on the second photo's
+    // line (C12), so the last photo is aimed 12 in further along the line than the photo its
+    // reference came from, and its two new divots lie 4 in apart, as the reference's two old ones
+    // do. Until P28b the registration took the shift that laid the new pair over the old, 12 in
+    // (240 strip pixels) from the true one, where the soil matched and only the faint pale grass did
+    // not, and the photo was `no_new_divot`. Since P28b the soil is left out of both strips, so the
+    // turf alone registers: at the true shift, where the old divots lie off this photo, with none
+    // to hold, and both new divots read.
     let steps = vec![
         Ball(-16.0),
         Swing([-0.6, 4.4], 2.0),
@@ -712,8 +712,7 @@ fn two_new_divots_three_balls_on_from_the_last_strip_can_register_onto_two_old_o
         Ball(0.0),
         Swing([0.9, 5.6], 1.7),
         Ball(4.0),
-        // Two new divots, which the scene calls to be read.
-        shot(15.0, 31.0, NotRead(NoNewDivot, Some(Carried))),
+        shot(15.0, 31.0, read(Carried)),
     ];
     let run = run_drill("pattern", 1, &steps);
     for line in &run.lines {

@@ -46,8 +46,10 @@
 //!   way round registered ([`impact::powder::register`]), since a photo that registers neither way
 //!   is a new line and the miss says why. The plan's P21 findings 5 and 6. **Two pairs are also held
 //!   against the 24 in strip** ([`Against::Strip`]), P22's reference: the diff's tunables were swept
-//!   on it (P21 finding 4), and their guards there are IMG_3005 against IMG_3003 and IMG_3013
-//!   against IMG_2999, which against the whole line miss earlier (the plan's P23b findings).
+//!   on it (P21 finding 4), and their guards there were IMG_3005 against IMG_3003 and IMG_3013
+//!   against IMG_2999, which against the whole line miss earlier (the plan's P23b findings). Since
+//!   P28b, which leaves the soil out of the registration, neither registers against the 24 in strip
+//!   either, and the tunables' guards are the whole-line pairs of one turf (the plan's P28b findings).
 //! - **In sequence** ([`SEQUENCE`]): the folder through [`read_powder_photos`], listed by its
 //!   `captured.jsonl` in the order the photos were taken, with `--review` into
 //!   `target/tmp/powder_real/`. **Its `contact.png` is D12's sheet**, which the user flags at P23.
@@ -300,14 +302,15 @@ const fn pair_on_strip(
     }
 }
 
-use DiffMiss::{AnotherLine, Gone, Unaligned, Unlike};
+use DiffMiss::{AnotherLine, Unaligned, Unlike};
 use SideFrom::{Carried, Divot};
 use Toward::Down;
 
 /// The plan's P21 findings 5 and 6: each photo against the one before, then the four pairs those
 /// findings name besides, each against its predecessor's whole line; and two of them again against
-/// the 24 in strip, for the guards. The guards are P21 finding 4's, and the rows P23b moved are its
-/// findings'.
+/// the 24 in strip, for the guards. The guards were P21 finding 4's, the rows P23b moved are its
+/// findings', and since P28b, which leaves the soil out of the registration, the guards are its
+/// re-sweep's (`diff.rs`'s tunables) and every row it moved says so.
 const PAIRS: [Pair; 16] = [
     // Since P23b `Unaligned` both ways, where IMG_2999's 24 in strip was `AnotherLine` to the right.
     pair(
@@ -317,29 +320,33 @@ const PAIRS: [Pair; 16] = [
         Some(Divot),
         [(Left, Some(Unaligned)), (Right, Some(Unaligned))],
     ),
-    // Since P23b a new line, `divot_clipped` as a line's first, where against IMG_3003's 24 in strip
-    // (the next row) it registers 1.15 in across and is no new divot. Against IMG_3003's whole
-    // line, 31 in, the best shift lies 2.45 in across and keeps 0.20 of the old soil, a false one.
-    // IMG_3003 is framed at 117 px an inch and IMG_3005 at 189, so perspective, which the scale at
-    // the ball does not take out, is the likely cause, unmeasured (the plan's P23b findings).
+    // Since P23b a new line, `divot_clipped` as a line's first. Against IMG_3003's whole line, 31
+    // in, the best shift lay 2.45 in across and kept 0.20 of the old soil, a false one; since P28b,
+    // the soil left out, no shift is picked out either way (its own way's best is 0.83 of the
+    // median). IMG_3003 is framed at 117 px an inch and IMG_3005 at 189, so perspective, which the
+    // scale at the ball does not take out, is the likely cause, unmeasured (the plan's P23b findings).
     pair(
         "IMG_3003.jpeg",
         "IMG_3005.jpeg",
         NotRead(DivotClipped),
         Some(Divot),
-        [(Left, Some(AnotherLine)), (Right, Some(Unaligned))],
+        [(Left, Some(Unaligned)), (Right, Some(Unaligned))],
     ),
-    // The least sure pair, 1.15 in across, against the 24 in strip: guards `DIFF_LINE_BAND_IN`,
-    // `DIFF_ACROSS_IN`, `DIFF_MAX_RIVAL`, `DIFF_SLACK_IN` and `DIFF_PART_MIN_SQ_IN`, and
-    // `DIFF_MIN_CORRELATION`'s high end.
+    // The least sure pair, 1.15 in across against the 24 in strip, which until P28b registered,
+    // no new divot, and guarded `DIFF_LINE_BAND_IN`, `DIFF_ACROSS_IN`, `DIFF_MAX_RIVAL`,
+    // `DIFF_SLACK_IN` and `DIFF_PART_MIN_SQ_IN`, and `DIFF_MIN_CORRELATION`'s high end. Since P28b, on
+    // the turf alone, its best shift is a false one, 0.78 of the median, and it is a new line, a
+    // refusal for a refusal. At `DIFF_MAX_SHARE` 0.8 that shift is `Unlike` instead.
     pair_on_strip(
         "IMG_3003.jpeg",
         "IMG_3005.jpeg",
-        NotRead(NoNewDivot),
-        Some(Carried),
-        [(Left, None), (Right, Some(Unaligned))],
+        NotRead(DivotClipped),
+        Some(Divot),
+        [(Left, Some(Unaligned)), (Right, Some(Unaligned))],
     ),
-    // Guards `DIFF_KEPT_SHARE`: at 0.65 a new line.
+    // Guards `DIFF_KEPT_SHARE` (at 0.65 a new line, kept 0.62), `DIFF_MIN_CORRELATION`'s high end
+    // (0.47 on the turf alone, so at 0.5 a new line), and `DIFF_MAX_SHARE`'s and `DIFF_MIN_OVERLAP`'s
+    // (at 0.65 and 0.5, a new line).
     pair(
         "IMG_3005.jpeg",
         "IMG_3008.jpeg",
@@ -347,13 +354,15 @@ const PAIRS: [Pair; 16] = [
         Some(Carried),
         [(Up, None), (Down, Some(Unaligned))],
     ),
-    // A line re-sprayed behind the last on the same turf: a new line (P21 finding 6).
+    // A line re-sprayed behind the last on the same turf: a new line (P21 finding 6). Since P28b its
+    // other way round lines its patches up, 0.17 correlated, so `Unlike`: at a floor of 0.15 it
+    // registers, against the photo's own soil, and the photo is `no_direction`.
     pair(
         "IMG_3008.jpeg",
         "IMG_3011.jpeg",
         NotRead(DivotClipped),
         Some(Divot),
-        [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
+        [(Up, Some(Unaligned)), (Down, Some(Unlike))],
     ),
     pair(
         "IMG_3011.jpeg",
@@ -378,7 +387,9 @@ const PAIRS: [Pair; 16] = [
         Some(Carried),
         [(Up, None), (Down, Some(Unaligned))],
     ),
-    // D20's miss, or a divot inside the trough (P21 finding 7).
+    // D20's miss, or a divot inside the trough (P21 finding 7). Since P28b it guards
+    // `DIFF_KEPT_SHARE`'s high end (kept 0.61), `DIFF_PART_MIN_SQ_IN`'s low end (at 0.5 a sliver of
+    // old soil is not kept, and the photo is a new line's pick) and `DIFF_MAX_SHARE`'s (0.67).
     pair(
         "IMG_3017.jpeg",
         "IMG_3019.jpeg",
@@ -386,7 +397,7 @@ const PAIRS: [Pair; 16] = [
         Some(Carried),
         [(Up, None), (Down, Some(Unaligned))],
     ),
-    // Guards `DIFF_KEPT_SHARE`'s high end: at 0.65 IMG_3019's pair is a pick.
+    // Until P28b it guarded `DIFF_KEPT_SHARE`'s high end, which the row above does now.
     pair(
         "IMG_3019.jpeg",
         "IMG_3021.jpeg",
@@ -394,22 +405,24 @@ const PAIRS: [Pair; 16] = [
         Some(Carried),
         [(Up, None), (Down, Some(Unaligned))],
     ),
-    // The 6-iron's fresh line on fresh grass: a new line, read.
+    // The 6-iron's fresh line on fresh grass: a new line, read. Its other way round lies across,
+    // `AnotherLine` since P28b where it was `Unaligned`.
     pair(
         "IMG_3021.jpeg",
         "IMG_3023.jpeg",
         Read([1.6, 5.45], true),
         Some(Divot),
-        [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
+        [(Up, Some(Unaligned)), (Down, Some(AnotherLine))],
     ),
-    // Other turf the cost and the kept share let through: `DIFF_MIN_CORRELATION`'s only guard
-    // (P21 finding 9), here and at IMG_2999 → IMG_3013 against the 24 in strip.
+    // Other turf the share lets through: `DIFF_MIN_CORRELATION`'s low end (P21 finding 9), at 0.19
+    // on the turf alone since P28b, so at 0.15 it registers and is a pick. Its other way round lies
+    // across, `AnotherLine` since P28b where it was `Unaligned`.
     pair(
         "IMG_3019.jpeg",
         "IMG_3023.jpeg",
         Read([1.6, 5.45], true),
         Some(Divot),
-        [(Up, Some(Unlike)), (Down, Some(Unaligned))],
+        [(Up, Some(Unlike)), (Down, Some(AnotherLine))],
     ),
     // Since P23b `Unaligned` both ways, where against IMG_2999's 24 in strip (the next row) it is
     // `Unlike` the photo's own way round.
@@ -420,29 +433,32 @@ const PAIRS: [Pair; 16] = [
         Some(Divot),
         [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
     ),
-    // At 0.45, `DIFF_MIN_CORRELATION`'s low end, it registers: a pick.
+    // Until P28b `Unlike` its own way round, and at 0.45, `DIFF_MIN_CORRELATION`'s low end then, it
+    // registered: a pick. Since P28b the turf picks no shift out (0.81 of the median).
     pair_on_strip(
         "IMG_2999.jpeg",
         "IMG_3013.jpeg",
         NotRead(DivotClipped),
         Some(Divot),
-        [(Up, Some(Unlike)), (Down, Some(Unaligned))],
+        [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
     ),
-    // A line sprayed beside the last on the same turf (P21 finding 6).
+    // A line sprayed beside the last on the same turf (P21 finding 6). Until P28b `AnotherLine`;
+    // on the turf alone the best shift lies on the search's edge, 3 in across, so `Unaligned`.
     pair(
         "IMG_3008.jpeg",
         "IMG_3013.jpeg",
         NotRead(DivotClipped),
         Some(Divot),
-        [(Up, Some(AnotherLine)), (Down, Some(Unaligned))],
+        [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
     ),
     // Since P23b `Gone` the photo's own way round, where IMG_3005's 24 in strip was `AnotherLine`.
+    // Since P28b no shift is picked out, `Unaligned`.
     pair(
         "IMG_3005.jpeg",
         "IMG_3011.jpeg",
         NotRead(DivotClipped),
         Some(Divot),
-        [(Up, Some(Gone)), (Down, Some(Unaligned))],
+        [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
     ),
 ];
 
@@ -747,11 +763,12 @@ fn each_photo_as_a_lines_first_and_against_the_photo_before_reads_nothing_wrong(
                         Ok(at) => {
                             eprintln!(
                                 "  {way:?}: registers, shift {:?} px, share {:.2}, rival {:.2}, \
-                                 kept {:.2}, correlation {:.2}",
+                                 kept {}, correlation {:.2}",
                                 at.shift_px,
                                 at.match_share,
                                 at.rival_share,
-                                at.kept_share,
+                                at.kept_share
+                                    .map_or("none".to_owned(), |kept| format!("{kept:.2}")),
                                 at.correlation
                             );
                             (way, None)

@@ -232,26 +232,28 @@ fn a_new_divot_run_into_an_old_one_is_a_pick() {
 }
 
 #[test]
-fn a_new_divot_running_off_the_photo_is_clipped_and_an_old_trough_off_it_is_not() {
+fn a_new_divot_off_a_photo_showing_too_little_turf_to_register_is_a_pick_and_an_old_trough_off_it_is_not(
+) {
     let previous = last_strip(&hit_once(), first_pose(), None, "first");
     // The second photo framed so the photo's right edge is 4 in after the line: a new divot from 1
-    // to 6 in runs off it.
+    // to 6 in runs off it. Until P28b the old divot lined the two photos up, and the new one was
+    // `divot_clipped`. Since P28b the soil is left out of the registration, and the turf this photo
+    // shares, `TURF`'s sparse patches before the line and 3 in after it, does not pick a shift out
+    // (its best is 0.79 of the median, over `DIFF_MAX_SHARE`). So the photo is a new line's, and two
+    // runs on a new line are the golfer's pick. On the drills' denser turf the same framing still
+    // registers and is `divot_clipped` (`powder_synthetic.rs`'s `up_the_photo`).
     let pose = Pose::new(0.0, 23.8).at([PHOTO_SIZE as f64 - 4.0 * 23.8, 400.0]);
     let world = hit_once()
         .with_divot([1.0, 6.0], 2.0, 3.0)
         .with_ball([0.2, 8.0]);
     let frame = photo(&world, pose);
     let outcome = read_powder(&frame, Some(&previous), None);
-    if !matches!(
-        outcome,
-        PowderOutcome::NotRead {
-            reason: PowderRefusal::DivotClipped,
-            strip: Some(_),
-            ..
+    match &outcome {
+        PowderOutcome::NeedsPick(pick) => assert_eq!(pick.scene.side.from, SideFrom::Divot),
+        _ => {
+            keep(&frame, "clipped");
+            panic!("clipped: {}", describe(&outcome));
         }
-    ) {
-        keep(&frame, "clipped");
-        panic!("clipped: {}", describe(&outcome));
     }
     // The old divot runs off the same frame (it reaches 4 in) and the new one lies whole inside it:
     // the old one is old, clipped or not, and the new one is read.
@@ -329,27 +331,60 @@ fn a_photo_of_a_fresh_line_on_new_turf_is_read_as_a_new_line() {
 }
 
 #[test]
-fn a_fresh_line_whose_one_divot_matches_the_last_strips_is_taken_for_it() {
-    // The module doc's limit, pinned so that a change to it is seen: one old divot and one fresh
-    // one of its shape line up, and the fresh line's divot is old. "No divot" is the golfer's word.
+fn a_fresh_line_whose_one_divot_matches_the_last_strips_is_read_as_a_new_line() {
+    // Until P28b this was the module doc's limit, pinned: one old divot and one fresh one of its
+    // shape lined up, and the fresh line's divot was old, `no_new_divot`. Since P28b the soil is left
+    // out of the registration, and on even grass nothing else lines up, so the photo registers
+    // neither way round and its one divot is read as a new line's, as it is.
     let previous = last_strip(&hit_once().on_even_grass(), first_pose(), None, "first");
+    let span = [-1.0, 4.0];
     let fresh = World::line()
         .on_even_grass()
-        .with_divot([-1.0, 4.0], 2.0, 5.0)
+        .with_divot(span, 2.0, 5.0)
         .with_ball([0.2, 11.0]);
-    let frame = photo(&fresh, Pose::new(30.0, 23.0));
+    let pose = Pose::new(30.0, 23.0);
+    let frame = photo(&fresh, pose);
     let outcome = read_powder(&frame, Some(&previous), None);
-    assert!(
-        matches!(
-            outcome,
-            PowderOutcome::NotRead {
-                reason: PowderRefusal::NoNewDivot,
-                ..
-            }
-        ),
-        "{}",
-        describe(&outcome)
-    );
+    let PowderOutcome::Read(reading) = &outcome else {
+        panic!("{}", describe(&outcome));
+    };
+    assert!(reading.new_line);
+    assert_eq!(reading.scene.side.from, SideFrom::Divot);
+    let [divot] = reading.divots.as_slice() else {
+        panic!("{:?}", reading.divots);
+    };
+    let miss = (divot.start_in - span[0])
+        .abs()
+        .max((divot.end_in - span[1]).abs());
+    assert!(miss <= ENDS_WITHIN_IN, "{divot:?}");
+}
+
+#[test]
+fn a_miss_on_even_grass_reads_the_old_divot_as_a_new_lines() {
+    // The limit P28b leaves, pinned so that a change to it is seen (the module doc's *What it
+    // cannot tell*, and the plan's P28b findings): the twin of the test above, a used line on even
+    // grass photographed after a swing that took no divot (D20). The registration leaves the soil
+    // out, and even grass holds nothing else to line up on, so the photo registers neither way round
+    // and is read as a new line's, its old divot as new. Until P28b the old divot itself lined the
+    // two up, and the photo was `no_new_divot`. P16's real turf registers on its own (P28b's real
+    // gate); P29's session is the measure of how often turf is this bare.
+    let even = hit_once().on_even_grass();
+    let previous = last_strip(&even, first_pose(), None, "first");
+    let world = even.with_ball([0.2, 8.0]);
+    for (n, pose) in second_poses().into_iter().enumerate().take(3) {
+        let frame = photo(&world, pose);
+        let outcome = read_powder(&frame, Some(&previous), None);
+        let PowderOutcome::Read(reading) = &outcome else {
+            keep(&frame, &format!("even-miss-{n}"));
+            panic!("even-miss-{n}: {}", describe(&outcome));
+        };
+        assert!(reading.new_line, "even-miss-{n}");
+        let [divot] = reading.divots.as_slice() else {
+            panic!("even-miss-{n}: {:?}", reading.divots);
+        };
+        let miss = (divot.start_in + 1.0).abs().max((divot.end_in - 4.0).abs());
+        assert!(miss <= ENDS_WITHIN_IN, "even-miss-{n}: {divot:?}");
+    }
 }
 
 #[test]

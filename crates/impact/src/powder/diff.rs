@@ -21,19 +21,26 @@
 //!    photo's search strip, and up to [`DIFF_SEARCH_ACROSS_IN`] either way across it, coarse to fine
 //!    over a pyramid, for the least mean difference over the pixels both see. **The line's own band
 //!    is left out** ([`DIFF_LINE_BAND_IN`]): each strip puts its line down its own column, so the
-//!    powder would line the two lines up whatever the turf said, and the anchor is the turf, the
-//!    older divots above all, which the last strip was centred on. A shift counts only where it
-//!    leaves [`DIFF_MIN_OVERLAP`] of the last strip, and of its soil, over this photo. Then, in
-//!    order, the best shift is refused:
+//!    powder would line the two lines up whatever the turf said. **So is the soil, in both strips**
+//!    ([`super::SOIL_LUM_RATIO`] or darker, since P28b): a new divot is soil in this photo over the
+//!    last strip's grass, so soil in the cost penalises the true shift by every new divot and draws
+//!    the shift that lays the new divots over old ones. Two new divots 4 in apart, photographed
+//!    three balls on, lay over two old ones 4 in apart 12 in back, and the photo was no new divot
+//!    (the plan's P24 finding 4). The anchor is the turf alone: its paler and darker grass at the
+//!    soil's scale, which lines up each of P16's pairs of one turf as the soil did (the plan's P28b
+//!    findings). A shift counts only where it leaves [`DIFF_MIN_OVERLAP`] of the last strip's turf
+//!    over this photo's; until P28b half of its soil had to lie over this photo too, which a photo
+//!    framed past the older divots cannot give. Then, in order, the best shift is refused:
 //!    - as [`DiffMiss::Unaligned`] on the search's edge across, where the turf may line up further
 //!      still, or when the turf did not pick it out ([`DIFF_MAX_SHARE`]);
 //!    - as [`DiffMiss::AnotherLine`] when it puts the last strip's line more than
 //!      [`DIFF_ACROSS_IN`] from this photo's: a line sprayed beside the last, on the same turf;
-//!    - as [`DiffMiss::Gone`] when one of the last strip's divots is not soil here
-//!      ([`DIFF_KEPT_SHARE`]): a divot never leaves the turf;
-//!    - as [`DiffMiss::Unlike`] when the two turfs do not vary together
-//!      ([`DIFF_MIN_CORRELATION`]): other turf whose soil happens to lie where the last strip's did,
-//!      which on P16's photos the cost and the kept share both let through.
+//!    - as [`DiffMiss::Gone`] when one of the last strip's divots that this photo sees is not soil
+//!      here ([`DIFF_KEPT_SHARE`]): a divot never leaves the turf. A photo that sees none of them,
+//!      framed past them, has none to hold, and stands on the turf alone;
+//!    - as [`DiffMiss::Unlike`] when the two turfs do not vary together, the soil left out here
+//!      too ([`DIFF_MIN_CORRELATION`]): other turf whose patches happen to line up, which on P16's
+//!      photos the share lets through.
 //! 3. **Each run, new or old.** The runs are the fresh line's (`divot.rs`'s steps, on the photo's
 //!    own soil floor), and each pixel of a run is **old** where the last strip had soil, and **new**
 //!    where the place has grown [`DIFF_DARKER`] darker since and lies more than [`DIFF_SLACK_IN`]
@@ -84,9 +91,14 @@
 //! - **A new divot inside an old one.** Soil on soil is not new, so a divot taken wholly inside an
 //!   old trough is no new divot, and one running out of it holds both and is a pick. P16's trough
 //!   (IMG_3008 to IMG_3021) is many divots in one place, which the drill as planned is not.
-//! - **A fresh line whose one divot matches the last strip's in shape and place**, as a new line on
-//!   new turf can by chance: it registers, its divot is old, and the photo is no new divot. The
-//!   golfer's "No divot" is a declaration, so the refusal is theirs to answer, not a reading.
+//! - **A used line on turf with nothing but soil to line up on.** Since P28b the soil is left out of
+//!   the registration, so on even grass a photo of the line registers neither way round and is read
+//!   as a new line's: after a swing that took no divot (D20), its old divot reads as new, with
+//!   `new_line`. **That is a wrong reading**, and it is pinned in `tests/powder_diff.rs` so that a
+//!   change to it is seen. Until P28b the old divot lined the photo up and it was no new divot; the
+//!   case it got wrong instead, a fresh line whose one divot matched the last strip's, now reads as
+//!   the new line it is. P16's turf registers on its own, and how bare a range's turf gets is P29's
+//!   to measure (the plan's P28b findings).
 //! - **A turn or a scale between the two strips.** Only a translation is searched. Each strip is
 //!   cut along its own line at its own ball's scale, so the two lie within those finds of each
 //!   other: P18's line within a quarter degree on its scenes, and P19's ball within 2 %. Over 12 in
@@ -126,6 +138,12 @@ use crate::mask::Mask;
 // one at a time over both: twelve pairs of P16's photos, read one against another's strip, and the
 // synthetic file. Each names its bracket, as `divot.rs`'s do, and "every answer held" means every
 // pair's outcome and every synthetic test.
+//
+// **Re-swept at P28b**, when the registration left the soil out (the plan's P28b findings): each one
+// at a time, either side, over the real gate's sixteen pairs and its sequence
+// (`crates/lab/tests/powder_real.rs`), `tests/powder_diff.rs` and `tests/powder_synthetic.rs`'s
+// drills. "Every answer held" is every outcome and every synthetic test; a registration's refusal
+// turning into another refusal on a pair that registered neither way is named where it happened.
 
 /// How far across the line the turf may put the last strip's line from this photo's for the two to
 /// be one line, inches. Each strip puts its own line down its own column, so two strips of one line
@@ -133,38 +151,53 @@ use crate::mask::Mask;
 /// its band at most about an inch and a half wide on P16's photos. A line re-sprayed beside the old
 /// one on the same turf lies further, and is another line ([`DiffMiss::AnotherLine`]): P16's
 /// IMG_3011 is about 3 in behind IMG_3008's line. Bracket `(1.15, 2.5]`, every answer held from 1.5
-/// to 2.5: at 1 IMG_3005's line, 1.15 in from IMG_3003's, is another. Provisional, P21's.
+/// to 2.5: at 1 IMG_3005's line, 1.15 in from IMG_3003's, is another. Provisional, P21's. **At
+/// P28b** IMG_3005 no longer registers with IMG_3003, and the pairs that do lie 0.05 to 0.3 in
+/// across: every answer held at 1.15 and at 2.5 (where IMG_3023's other way round against IMG_3019
+/// is `Gone`, not `AnotherLine`).
 pub const DIFF_ACROSS_IN: f64 = 1.5;
 
 /// How far across the line the registration searches either way, inches: past
 /// [`DIFF_ACROSS_IN`], so that the turf of a line re-sprayed beside the last is lined up where it
 /// truly lies and the line called another, rather than a best shift taken at a reach too short for
 /// it. A best shift on this reach's edge is refused, since the turf may line up further still.
-/// Swept at 2 and 4, every answer held. Provisional, P21's.
+/// Swept at 2 and 4, every answer held. Provisional, P21's. At P28b likewise, with four refusals
+/// turned `AnotherLine` at 4.
 pub const DIFF_SEARCH_ACROSS_IN: f64 = 3.0;
 
 /// How far either side of a strip's line column the registration leaves out, inches. Each strip
 /// puts its own line down that column, so the powder would line the two lines up whatever the turf
 /// said, and whether they are one line is the question the registration answers (the module doc's
-/// step 2). About the half-width of P16's bands. **Tight**: bracket `(0.5, 1)`. At 0.5 and at 1
-/// IMG_3005 no longer registers with IMG_3003 (the pair is the least sure of the six, at 1.15 in
-/// across), and at 1 the synthetic old divot off the photo's edge is lost too. Provisional, P21's.
+/// step 2). About the half-width of P16's bands. **Tight** at P21: bracket `(0.5, 1)`. At 0.5 and at
+/// 1 IMG_3005 no longer registered with IMG_3003 (the pair was the least sure of the six, at 1.15 in
+/// across), and at 1 the synthetic old divot off the photo's edge was lost too. Provisional, P21's.
+/// **At P28b** that pair registers at no band, and every answer held at 0.5 and at 1, with two
+/// refusals' reasons moved at each.
 pub const DIFF_LINE_BAND_IN: f64 = 0.75;
 
 /// The most the best shift's cost may be of the median over every shift searched, at the
-/// pyramid's top, for the turf to have picked the shift out. A shift that lines the older divots
-/// up leaves the grass's texture and the new divot; every other leaves the older divots twice over
-/// as well, so the share is well under 1 on one turf and near 1 when nothing lines up. P16's six
-/// pairs of one turf are 0.43 to 0.63. Swept at 0.65 and 0.9, every answer held: the tests after it
-/// do the refusing. Provisional, P21's.
+/// pyramid's top, for the turf to have picked the shift out. The shift that lines the turf up leaves
+/// the grass's own grain; every other leaves its paler and darker patches out of place as well, so
+/// the share is well under 1 on one turf and near 1 when nothing lines up. At P21, with the soil in
+/// the cost, P16's six pairs of one turf were 0.43 to 0.63, and 0.65 and 0.9 answered alike. **Since
+/// P28b the soil is left out**, the share is the turf's alone, and it decides: P16's five pairs of
+/// one turf that register are 0.50 to 0.67, and other turf 0.62 to 0.93. **Tight**: bracket `(0.7,
+/// 0.8)`. At 0.65 IMG_3008 and IMG_3019 no longer register (both 0.67); at 0.7 the synthetic new
+/// divot inside an old one off the photo's edge (`tests/powder_diff.rs`) is a pick, not read; at
+/// 0.8 the synthetic photo showing 3 in of turf after its line registers, `divot_clipped` where it
+/// is a pick (two refusals' reasons move on the real pairs too). Provisional, P21's; P28b's.
 pub const DIFF_MAX_SHARE: f64 = 0.75;
 
-/// The least share of the last strip's seen pixels a shift must leave over this photo's seen pixels
-/// for its cost to be counted: two photos framed differently share less than all of the strip.
-/// Half of its soil must lie over them too, as [`DIFF_KEPT_SHARE`] counts a divot only where half
-/// of it is seen, because a shift that leaves the older divots off the photo matches grass with
-/// grass, which is any shift. Bracket `(0.2, 0.5]`: at 0.2 the synthetic photo framed so its old
-/// divot runs off the edge registers at a wrong shift. Provisional, P21's.
+/// The least share of the last strip's seen turf a shift must leave over this photo's seen turf for
+/// its cost to be counted: two photos framed differently share less than all of the strip. Until
+/// P28b half of the last strip's soil had to lie over this photo too, because with the soil in the
+/// cost a shift leaving the older divots off the photo matched grass with grass, which was any
+/// shift. Since P28b the soil is out of the cost and the turf is the anchor, so a photo framed past
+/// the older divots registers on the turf it shares (the plan's P24 finding 4). Bracket at P21 `(0.2,
+/// 0.5]`. **At P28b** `(0.2, 0.5)`: at 0.2 eight of `tests/powder_diff.rs`'s twelve tests fail,
+/// and at 0.5 IMG_3008 and IMG_3019 no longer register, the synthetic new divot inside an old one
+/// off the photo's edge is a pick, and `up_the_photo`'s clipping photo is a pick and its retake no
+/// new divot, where both should read. Provisional, P21's.
 pub const DIFF_MIN_OVERLAP: f64 = 0.35;
 
 /// The least share of the last strip's soil, where this photo sees it at the registered shift, that
@@ -172,43 +205,52 @@ pub const DIFF_MIN_OVERLAP: f64 = 0.35;
 /// a label"). Half, because an old divot is all of it there, give or take its edge, and on other
 /// turf it is there only where a divot happens to lie. Bracket `[0.35, 0.63)`: at 0.65 IMG_3008 no
 /// longer registers with IMG_3005 (its least-kept divot is 0.63 kept) and IMG_3019's pair becomes a
-/// pick. Provisional, P21's.
+/// pick. Provisional, P21's. **Since P28b** it holds only the divots this photo sees at the shift,
+/// and a photo that sees none has none to hold ([`Registered::kept_share`] is `None`). Re-swept,
+/// bracket `[0.35, 0.61)`: at 0.65 the same two pairs move, now kept 0.62 and 0.61.
 pub const DIFF_KEPT_SHARE: f64 = 0.5;
 
 /// The least correlation of this photo's turf with the last strip's at the best shift, the line's
-/// band left out, for the two to be one turf. Two photos of one turf vary together, its divots and
-/// its darker and paler grass alike, and two of other turf do not, however their soil happens to
-/// lie. On P16's photos the six pairs of one turf are 0.63 to 0.77, and the two pairs of other turf
-/// that the cost and the kept share let through are 0.34 (IMG_3019 to IMG_3023) and 0.49 (IMG_2999
-/// to IMG_3013); a photo against its own strip is 1.00. Bracket `(0.49, 0.63)`: at 0.45 IMG_3013
-/// registers with IMG_2999 (a pick), and at 0.65 IMG_3005 and IMG_3017 no longer register and the
-/// synthetic photo missed loses a pose. The grass's own
-/// texture, finer than the soil's smoothing, does not correlate between two real photos at all
-/// (0.01 to 0.13 on the six), so this is the turf at the soil's scale. Provisional, P21's.
-pub const DIFF_MIN_CORRELATION: f64 = 0.55;
+/// band and the soil left out (since P28b), for the two to be one turf. Two photos of one turf vary
+/// together, its darker and paler grass alike, and two of other turf do not. The grass's own
+/// texture, finer than the soil's smoothing, does not correlate between two real photos at all (0.01
+/// to 0.13 on P21's six), so this is the turf at the soil's scale.
+///
+/// At P21 the soil was in it, and the floor was 0.55: one turf's six pairs were 0.63 to 0.77, other
+/// turf's 0.34 and 0.49. **Since P28b the soil is out**, which takes the divots' own agreement away,
+/// and the floor is re-set on the turf alone: P16's five pairs of one turf that register are 0.47
+/// (IMG_3008 to IMG_3005) to 0.65, and other turf that the share lets through 0.17 (IMG_3011 to
+/// IMG_3008, the wrong way round) and 0.19 (IMG_3023 to IMG_3019); the synthetic pairs of one turf
+/// are 0.60 and up, and of other turf 0.36 and down. Bracket `(0.19, 0.47)`, every answer held at
+/// 0.2 and 0.45: at 0.15 IMG_3023 registers with IMG_3019, a pick where its fresh line reads, and at
+/// 0.5 IMG_3008 no longer registers with IMG_3005. Provisional, P28b's; P29's whole-line pairs
+/// revise it.
+pub const DIFF_MIN_CORRELATION: f64 = 0.35;
 
 /// How far round the last strip's soil a pixel is neither new nor old, inches (the module doc's
 /// step 3): a registration a strip pixel or two out, the scale's 2 %, and a divot's edge
 /// crumbling between swings. Bracket `(0.15, 0.5]`: at 0.15 the edge round IMG_3003's divot is new
-/// on IMG_3005, and its pair is a pick, not no new divot. Provisional, P21's.
+/// on IMG_3005, and its pair is a pick, not no new divot. Provisional, P21's. **At P28b** that pair
+/// no longer registers, and every answer held at 0.15 and 0.5: no real pair guards it now.
 pub const DIFF_SLACK_IN: f64 = 0.3;
 
 /// How much darker, relative to its own photo's grass, a place must have grown since the last strip
 /// for this photo's soil there to be new: the tape's "newly dark" (`tape::diff`'s change, a mark's
 /// step). A step and not a level, because P16's IMG_3005 took its upper lobe of turf where IMG_3003
 /// showed dark grass already at loose soil's level, which a level calls old. Swept at 0.1 and 0.2,
-/// every answer held. Provisional, P21's.
+/// every answer held, at P21 and at P28b. Provisional, P21's.
 pub const DIFF_DARKER: f64 = 0.15;
 
 /// The least area, square inches, of a run's new part for it to hold something new, and of its old
 /// part for it to hold an old divot: `side.rs`'s [`super::SOIL_MIN_AREA_SQ_IN`], a divot being
 /// larger and a shadow under a clump of blades not. Bracket `(0.5, 1.5]`: at 0.5 IMG_3005's and
-/// IMG_3019's pairs are picks, not no new divot, on slivers round old soil. Provisional, P21's.
+/// IMG_3019's pairs are picks, not no new divot, on slivers round old soil. Provisional, P21's. At
+/// P28b the same bracket: at 0.5 IMG_3019's pair is a new line's pick, a sliver of old soil not kept.
 pub const DIFF_PART_MIN_SQ_IN: f64 = 1.0;
 
 /// How far along the line from the best shift another must lie to be its rival, inches: past the
 /// best's own basin, which at the pyramid's top is a block or two either way. Swept at 1 and 2.5,
-/// every answer held. Provisional, P21's.
+/// every answer held, at P21 and at P28b. Provisional, P21's.
 pub const DIFF_RIVAL_APART_IN: f64 = 1.5;
 
 /// The most [`Registered::rival_share`] may be for the registration to say which of this photo's
@@ -218,12 +260,14 @@ pub const DIFF_RIVAL_APART_IN: f64 = 1.5;
 /// 0.57 to 0.86, a photo against its own strip 0.04, a synthetic photo with two new divots up to
 /// 0.86, and a line of two like divots on the synthetic scenes' even grass 0.957 and up. Bracket
 /// `(0.86, 0.95]`: at 0.85 IMG_3005's pair is a pick and the synthetic photo missed loses a pose.
-/// Provisional, P21's.
+/// Provisional, P21's. **At P28b**, on the turf alone, P16's five pairs that register are 0.60 to
+/// 0.82, and like divots on even grass register no more. Bracket `(0.85, 0.95]`: at 0.85 the
+/// synthetic photo missed loses a pose, and so does the synthetic new divot on a used line.
 pub const DIFF_MAX_RIVAL: f64 = 0.9;
 
 /// The least ratio of the other way round's cost to the registered way's for the side to be
 /// carried, when both register. **Not exercised**: no pair of P16's photos, and no synthetic one,
-/// registers both ways round, so 1.1 and 1.5 answered alike. Provisional, P21's.
+/// registers both ways round, so 1.1 and 1.5 answered alike, at P21 and at P28b. Provisional, P21's.
 pub const DIFF_SIDE_MARGIN: f64 = 1.25;
 
 /// A pixel at least this bright in its brightest channel, and with at least [`THING_SATURATION`] of
@@ -283,10 +327,12 @@ pub struct Registered {
     /// well in two places, as a line of like divots evenly spaced can. 0 with no rival.
     pub rival_share: f64,
     /// The least share, over the last strip's divots this photo sees, of a divot that is soil here
-    /// at the shift: at least [`DIFF_KEPT_SHARE`].
-    pub kept_share: f64,
-    /// The correlation of the two turfs at the shift, the line left out: at least
-    /// [`DIFF_MIN_CORRELATION`].
+    /// at the shift: at least [`DIFF_KEPT_SHARE`]. `None` when this photo sees none of them, at
+    /// least half of one, at the shift: a photo framed past the older divots has none to hold, and
+    /// is registered on the turf alone (since P28b; until then it was [`DiffMiss::Gone`]).
+    pub kept_share: Option<f64>,
+    /// The correlation of the two turfs at the shift, the line and (since P28b) the soil left out:
+    /// at least [`DIFF_MIN_CORRELATION`].
     pub correlation: f64,
 }
 
@@ -422,14 +468,15 @@ impl Relative {
         })
     }
 
-    /// Itself with the band [`DIFF_LINE_BAND_IN`] either side of the line's column unseen: the turf
-    /// the registration searches on.
-    fn without_line(&self) -> Relative {
+    /// Itself with the band [`DIFF_LINE_BAND_IN`] either side of the line's column unseen, and every
+    /// pixel of soil ([`SOIL_LUM_RATIO`] or darker): the turf the registration searches on (the module
+    /// doc's step 2). [M44 P21; the soil since P28b]
+    fn turf(&self) -> Relative {
         let band = DIFF_LINE_BAND_IN * STRIP_PX_PER_IN;
         let mut turf = self.clone();
         for (index, value) in turf.value.iter_mut().enumerate() {
             let x = (index % self.width) as f64 + 0.5;
-            if (x - STRIP_LINE_X_PX).abs() <= band {
+            if (x - STRIP_LINE_X_PX).abs() <= band || *value <= SOIL_LUM_RATIO {
                 *value = f64::NAN;
             }
         }
@@ -438,14 +485,6 @@ impl Relative {
 
     fn seen(&self) -> usize {
         self.value.iter().filter(|v| !v.is_nan()).count()
-    }
-
-    /// How many of its pixels are soil or loose soil: the older divots the registration anchors on.
-    fn soil(&self) -> usize {
-        self.value
-            .iter()
-            .filter(|&&v| v <= LOOSE_SOIL_RATIO)
-            .count()
     }
 
     /// Each 2 × 2 block's mean over its seen pixels, seen when two or more are. An odd last row or
@@ -506,16 +545,15 @@ impl Relative {
     }
 
     /// The mean absolute difference between the last strip's pixel `p` (`self`) and `p + shift` on
-    /// `current`, over the pairs both see, or `None` when fewer than `needed[0]` are, or fewer than
-    /// `needed[1]` of them are the last strip's soil.
-    fn cost(&self, current: &Relative, [dx, dy]: [i64; 2], needed: [usize; 2]) -> Option<f64> {
+    /// `current`, over the pairs both see, or `None` when fewer than `needed` are.
+    fn cost(&self, current: &Relative, [dx, dy]: [i64; 2], needed: usize) -> Option<f64> {
         let from = (-dx).max(0);
         let to = (current.width as i64 - dx).min(self.width as i64);
         if to <= from {
             return None;
         }
         let (from, span) = (from as usize, (to - from) as usize);
-        let (mut sum, mut count, mut soil) = (0.0, 0usize, 0usize);
+        let (mut sum, mut count) = (0.0, 0usize);
         for y in 0..self.height {
             let there = y as i64 + dy;
             if !(0..current.height as i64).contains(&there) {
@@ -528,11 +566,10 @@ impl Relative {
                 if !difference.is_nan() {
                     sum += difference;
                     count += 1;
-                    soil += usize::from(*a <= LOOSE_SOIL_RATIO);
                 }
             }
         }
-        (count >= needed[0].max(1) && soil >= needed[1]).then(|| sum / count as f64)
+        (count >= needed.max(1)).then(|| sum / count as f64)
     }
 }
 
@@ -574,7 +611,7 @@ pub fn register(search: &SearchStrip, previous: &Frame) -> Result<Registered, Di
 }
 
 fn register_relative(now: &Relative, then: &Relative) -> Result<Registered, DiffMiss> {
-    let mut pyramid = vec![(now.without_line(), then.without_line())];
+    let mut pyramid = vec![(now.turf(), then.turf())];
     for _ in 0..PYRAMID_STEPS {
         let (now, then) = pyramid.last().expect("the base is there");
         let next = (now.halved(), then.halved());
@@ -588,12 +625,11 @@ fn register_relative(now: &Relative, then: &Relative) -> Result<Registered, Diff
     for (step, (now, then)) in pyramid.iter().enumerate().rev() {
         let scale = 1_i64 << step;
         let limit = reach.div_euclid(scale) + i64::from(reach.rem_euclid(scale) != 0);
-        // Both the last strip and its older divots, the anchor along the line, must lie over this
-        // photo for a shift to count: one leaving the divots off it matches grass with grass.
-        let needed = [
-            (DIFF_MIN_OVERLAP * then.seen() as f64).ceil() as usize,
-            then.soil().div_ceil(2),
-        ];
+        // Enough of the last strip's turf must lie over this photo's for a shift's cost to say
+        // anything. Until P28b half of its soil had to as well, the older divots being the anchor
+        // along the line; the turf is the anchor now, and a photo framed past the older divots, as
+        // the next ball's is three balls on, has to register on the turf it shares.
+        let needed = (DIFF_MIN_OVERLAP * then.seen() as f64).ceil() as usize;
         let top = step == PYRAMID_STEPS;
         let (rows, columns) = if top {
             (-(then.height as i64)..=now.height as i64, -limit..=limit)
@@ -639,8 +675,10 @@ fn register_relative(now: &Relative, then: &Relative) -> Result<Registered, Diff
     if shift[0].abs() as f64 > DIFF_ACROSS_IN * STRIP_PX_PER_IN {
         return Err(DiffMiss::AnotherLine);
     }
-    let kept_share = kept(now, then, shift).ok_or(DiffMiss::Gone)?;
-    if kept_share < DIFF_KEPT_SHARE {
+    // A divot never leaves the turf, so every older divot this photo sees at the shift must be
+    // soil here. One that sees none of them has none to hold, and stands on the turf alone.
+    let kept_share = kept(now, then, shift);
+    if kept_share.is_some_and(|share| share < DIFF_KEPT_SHARE) {
         return Err(DiffMiss::Gone);
     }
     let (now_turf, then_turf) = &pyramid[0];
@@ -912,7 +950,7 @@ mod tests {
                 cost: 0.05,
                 match_share: 0.4,
                 rival_share: 0.5,
-                kept_share: 0.9,
+                kept_share: Some(0.9),
                 correlation: 0.7,
             },
             runs: runs.to_vec(),
@@ -1026,23 +1064,26 @@ mod tests {
     }
 
     #[test]
-    fn the_registration_finds_the_old_divots_along_the_line_and_refuses_another_line() {
-        // A strip's line down column 160 and two old divots after it, on grass at 0.9; the search
-        // strip is the same turf 400 rows longer, the last strip lying `truth` along it.
+    fn the_registration_lines_the_turf_up_with_the_divots_left_out_and_refuses_another_line() {
+        // A strip's line down column 160 and two old divots after it, on grass in patches 2 in
+        // square, each paler or darker by a hash of its place, with a finer grain over them; the
+        // search strip is the same turf 400 rows longer, the last strip lying `truth` along it.
         let turf = |x: i64, y: i64| {
             let line = (x - 160).abs() <= 8;
             let divot = |cx: i64, cy: i64| {
                 let (u, v) = ((x - cx) as f64 / 60.0, (y - cy) as f64 / 25.0);
                 u * u + v * v <= 1.0
             };
+            let hash = |a: i64, b: i64| {
+                ((a * 7919 + b * 104_729) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15) >> 40
+            };
             if divot(200, 300) || divot(230, 420) {
                 0.45
             } else if line {
                 1.2
             } else {
-                // Grass's grain, by a hash of the place, so no two places along it match.
-                let h = ((x * 7919 + y * 104_729) as u64).wrapping_mul(0x9E37_79B9_7F4A_7C15);
-                0.9 + 0.04 * ((h >> 40) % 5) as f64 / 4.0 - 0.02
+                let patch = 0.86 + 0.04 * (hash(x.div_euclid(40), y.div_euclid(40)) % 3) as f64;
+                patch + 0.04 * (hash(x, y) % 5) as f64 / 4.0 - 0.02
             }
         };
         let (width, height) = (STRIP_WIDTH_PX, STRIP_HEIGHT_PX);
@@ -1051,9 +1092,17 @@ mod tests {
             let now = relative(width, height + 400, |x, y| turf(x - truth[0], y - truth[1]));
             let at = register_relative(&now, &then).expect("registered");
             assert_eq!(at.shift_px, truth);
-            assert!(at.kept_share > 0.99, "{at:?}");
+            assert!(at.kept_share.is_some_and(|kept| kept > 0.99), "{at:?}");
             assert!(at.match_share < DIFF_MAX_SHARE, "{at:?}");
         }
+        // Framed past both old divots, the photo shares only turf with the last strip: it lines up
+        // on that alone, with no divot to hold (P28b; until then a shift had to keep half of the
+        // last strip's soil over this photo, and none here does).
+        let then = relative(width, height, turf);
+        let now = relative(width, 450, |x, y| turf(x, y - 200));
+        let at = register_relative(&now, &then).expect("registered on the turf");
+        assert_eq!(at.shift_px, [0, 200]);
+        assert_eq!(at.kept_share, None, "{at:?}");
         // The same turf with the line 2.5 in away: the best shift is on the reach's edge.
         let then = relative(width, height, turf);
         let now = relative(width, height, |x, y| {

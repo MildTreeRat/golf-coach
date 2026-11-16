@@ -70,7 +70,14 @@ use crate::{ge, ContractError, Validate};
 ///   in the photo, so a divot the last photo showed is never one the reference did not see (the
 ///   plan's P22 finding 3, the user's option (a) at P23). The 24 in strip stays the crop. No strike
 ///   was stored at 1: the facade did not read through the reader before P24.
-pub const POWDER_READER_VERSION: i64 = 2;
+/// 3 (M44 P28b): the registration lines the two strips' turf up with the soil left out of both, as
+///   the line's band already was, and a photo that sees none of the last strip's divots registers on
+///   the turf alone. Two new divots photographed three balls on from the last strip are read, where
+///   at 2 they lay over the two old ones and the photo was `no_new_divot` (the plan's P24 finding 4,
+///   the user's option (a)). On even grass, with nothing but soil to line up on, a photo registers
+///   neither way and is a new line's. Strikes at 2 were stored only on the Simulator (P28's drawn
+///   drill): no phone read one.
+pub const POWDER_READER_VERSION: i64 = 3;
 
 /// How a reading of where the club met the ground was made.
 ///

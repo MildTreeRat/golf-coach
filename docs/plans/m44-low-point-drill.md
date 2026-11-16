@@ -77,7 +77,7 @@ precondition.
 | **P26** | 🍎 The baseline's end, the block sheet and the level header | ✅ Done *(2026-11-16)* |
 | **P27** | 🍎 The powder progress view: the strip, the window and the history | ✅ Done *(2026-11-16)* |
 | **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ✅ Done *(2026-11-16)* — `drill_flow.sh` waived to M47 P11 (finding 8) |
-| **P28b** | 🪟 `impact::powder`: the strip registers on turf with the soil masked out, and `POWDER_READER_VERSION` 3 | ⬜ |
+| **P28b** | 🪟 `impact::powder`: the strip registers on turf with the soil masked out, and `POWDER_READER_VERSION` 3 | ✅ Done *(2026-11-16)* — no reading on the sheet moved; a trade for the user before P29 (finding 6) |
 | **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ⬜ |
 | **P30** | 🪟 Docs | ⬜ |
 | **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
@@ -3467,3 +3467,133 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    `app/test/fixtures/powder-no-direction-photo-0.png` byte for byte. A registration change that moves either
    drill's outcomes also moves the `baseline` and `block` tables (`Drawn`) in `powder_flow_test.dart`. That
    test is M44's, so P28b re-pins it in the same change, and rule 11 does not bar it.
+
+### P28b (2026-11-16)
+
+1. **The registration leaves the soil out.** `diff.rs`'s `Relative::turf` is the strip's relative turf with
+   the line's band *and* every pixel at `SOIL_LUM_RATIO` (0.6) or darker unseen, in both strips, and the
+   pyramid, the cost, the share, the rival and the correlation all run on it. `kept` (a divot never leaves
+   the turf) and `judge` (each run new or old) still read the soil, unmasked. `POWDER_READER_VERSION` is 3,
+   with its ledger entry, and the contracts pin follows it.
+2. **Two calls beyond the plan's wording, both needed for the pin to read, and both in `diff.rs`'s module
+   doc:**
+   - **The soil-overlap rule is gone.** Until P28b a shift counted only where half of the last strip's soil
+     lay over this photo. In P24 finding 4's drill the true shift leaves both old divots off the photo (the
+     last photo is aimed 12 in further along), so the rule made the true shift inadmissible however well the
+     turf matched. `DIFF_MIN_OVERLAP` now counts the last strip's turf over this photo's turf alone.
+   - **`Registered::kept_share` is `Option<f64>`**: `None` when this photo sees none of the last strip's
+     divots (half of one, at the shift), where it was `DiffMiss::Gone`. Such a photo stands on the turf, the
+     share, the rival and the correlation.
+   - With both, and the soil out, the correlation that the soil had carried fell on real one-turf pairs, so
+     `DIFF_MIN_CORRELATION` is **0.35** (was 0.55), re-set on the turf alone (finding 5).
+3. **The level the soil is masked at was measured, then taken as the reader's own soil.** With knobs (deleted)
+   over P21's pairs and the real pairs: at 0.5 and 0.55 the soil's smoothed edge, above the level, still
+   drew the synthetic pairs (`two_new_divots_are_read_when_a_photo_was_missed`, and at 0.5
+   `a_new_divot_on_a_used_line…`, fail); at 0.65 and 0.7, and with a margin of 0.15 or 0.3 in round the
+   soil, the real pairs lost turf and one to three of the five one-turf pairs stopped registering (measured
+   at the old 0.55 floor); at 0.6 with no margin all five register at their P23b shifts. So the mask is
+   `SOIL_LUM_RATIO`, no new tunable, no margin.
+4. **The synthetic gate.**
+   - `two_new_divots_three_balls_on_from_the_last_strip_can_register_onto_two_old_ones` is renamed
+     `…_are_both_read`: step 14 reads [−0.9, 3.7] and [1.0, 5.5] for drawn [−1.0, 3.8] and [0.9, 5.6],
+     carried, registered at the true shift, where neither old divot lies whole in the photo.
+   - The drills are unchanged: 17 read, 1 picked, 6 refused, and framed wider 17, 2, 5; ends P50 0.15 in,
+     P95 0.20 in, worst 0.20 in. `a_wide_photo_reads_after_a_wide_one_and_is_a_pick_after_a_close_one` holds.
+   - **P21's pairs (`powder_diff.rs`), two moved and one added**:
+     - `a_fresh_line_whose_one_divot_matches_the_last_strips_is_taken_for_it` → `…_is_read_as_a_new_line`.
+       The module doc's old limit is gone: on even grass nothing but soil lines up, so the fresh line does not
+       register and its divot reads, [−0.85, 3.85] for [−1, 4], `new_line`.
+     - `a_new_divot_running_off_the_photo_is_clipped_and_an_old_trough_off_it_is_not` →
+       `a_new_divot_off_a_photo_showing_too_little_turf_to_register_is_a_pick_and_an_old_trough_off_it_is_not`.
+       On `TURF`'s sparse patches, with the photo cut 4 in after the line, the turf picks no shift out (0.79 of
+       the median), so the photo is a new line's, and two runs are a pick (side from `Divot`). A refusal for a
+       pick. The drills' denser turf still answers that framing `divot_clipped`, carried. Its second half (the
+       old trough off the photo, the new divot read, carried) holds.
+     - **New: `a_miss_on_even_grass_reads_the_old_divot_as_a_new_lines`**, the limit P28b leaves (finding 6).
+   - `diff.rs`'s unit test is renamed
+     `the_registration_lines_the_turf_up_with_the_divots_left_out_and_refuses_another_line`: its grass gained
+     2 in patches (it was a per-pixel grain alone, which nothing lines up on with the soil out), and a case
+     framed past both old divots registers at [0, 200] with `kept_share` `None`.
+5. **The real gate passes with P23's floor (2). No reading on the contact sheet moved**: the sequence holds
+   every row as P23b wrote it (IMG_2999 −5.9 to 7.15, IMG_3023 1.6 to 5.45), so the phase did not stop for
+   the user's eye, and `target/tmp/powder_real/contact.png` was rewritten with the same outcomes. **Every
+   pair's outcome held but one**, and no row reads anything new:
+   - **The five whole-line pairs of one turf register as before**, each within 2 px (0.1 in) of P23b's shift,
+     with the same outcomes: IMG_3008/3005 [−2, 7] (pick; share 0.67, rival 0.76, kept 0.62, correlation
+     0.47), IMG_3013/3011 [2, 200] (pick; 0.58, 0.74, 0.89, 0.57), IMG_3017/3014 [6, 224] (pick; 0.56, 0.70,
+     0.89, 0.55), IMG_3019/3017 [−6, 179] (no new divot; 0.67, 0.82, 0.61, 0.51), IMG_3021/3019 [1, 214]
+     (pick; 0.50, 0.60, 0.85, 0.65). So P16's turf lines up on its own, without the soil.
+   - **Moved**: IMG_3005 against IMG_3003's 24 in strip, `no_new_divot` carried at P23b, is now
+     `divot_clipped` as a new line: on the turf alone its best shift is a false one (0.78 of the median, at
+     [28, 10] for P23b's [23, 53]). A refusal for a refusal. It was the guard of five tunables (finding 7).
+   - Registration reasons only, on pairs that register neither way: IMG_3005/3003's line (`AnotherLine` →
+     `Unaligned`), IMG_3011/3008 the other way round (`Unaligned` → `Unlike`, 0.17), IMG_3011/3005 (`Gone` →
+     `Unaligned`), IMG_3013/2999's strip (`Unlike` → `Unaligned`), IMG_3013/3008 (`AnotherLine` →
+     `Unaligned`, its best on the search's 3 in edge), and IMG_3023 against IMG_3021 and IMG_3019 the other
+     way round (`Unaligned` → `AnotherLine`).
+   - The table's `Gone` import went with its last row, and each moved row's comment says what it was.
+6. **The trade, for the user and P29.** Left out of the cost, the soil can no longer line up a photo whose
+   turf holds nothing else. On even grass a used line's photo registers neither way round and is a new line's,
+   so **a miss (D20) on bare turf reads its old divot as a new divot, with `new_line`: a wrong reading**, where
+   until P28b the old divot lined it up and it was `no_new_divot`. Pinned by
+   `a_miss_on_even_grass_reads_the_old_divot_as_a_new_lines`, and named in the module doc's *What it cannot
+   tell*. P23b finding 5 named the same risk for any photo that fails to register; P28b moves it from framing
+   to bare turf. On P16's turf every pair of one turf still registers (finding 5). At `DIFF_MAX_SHARE` 0.9 the
+   synthetic even-grass miss registers at one of its poses, carried, and is a pick, so bare turf sits near
+   the share's edge. **Options, if P29 shows it** (none taken here; the plan decided (a)):
+   - (a) a fresh-line reading of a photo that failed to register only *by the share* (nothing picked out,
+     not `AnotherLine`, `Gone` or `Unlike`) is the golfer's pick, not `new_line`: bare turf costs a tap, and a
+     truly new line on bare turf costs one too;
+   - (b) register on the turf first, and only where the turf picks nothing out, on the soil as before P28b:
+     the pin and the miss both answer right, but the P24 limit comes back on bare turf;
+   - (c) leave it, and let P29 measure how often range turf is this bare.
+7. **The re-sweep** (each tunable either side, over the real gate, P21's pairs and P22's drills; each tunable's
+   doc in `diff.rs` carries its bracket and what moved):
+   - **Held at both ends**: `DIFF_ACROSS_IN` (1.15, 2.5), `DIFF_SEARCH_ACROSS_IN` (2, 4), `DIFF_LINE_BAND_IN`
+     (0.5, 1; it was tight at P21), `DIFF_SLACK_IN` (0.15, 0.5), `DIFF_DARKER` (0.1, 0.2),
+     `DIFF_RIVAL_APART_IN` (1, 2.5), `DIFF_SIDE_MARGIN` (1.1, 1.5; still not exercised), each with at most
+     registration reasons moving on pairs that register neither way.
+   - **`DIFF_MIN_CORRELATION` 0.35**, bracket (0.19, 0.47): held at 0.2 and 0.45; at 0.15 IMG_3023 registers
+     onto IMG_3019's turf (a pick where its fresh line reads) and IMG_3011 onto IMG_3008's the wrong way
+     (`no_direction`); at 0.5 IMG_3008/3005 is lost.
+   - **`DIFF_MAX_SHARE` 0.75, now tight**, (0.7, 0.8): at 0.65 IMG_3008/3005 and IMG_3019/3017 (both 0.67)
+     are lost; at 0.7 the synthetic old-trough-off-the-photo half is a pick; at 0.8 the sparse-turf clipped
+     photo registers and is `divot_clipped` (P21's old answer) and two real reasons move. At P21 the share did
+     no refusing; on the turf alone it does.
+   - `DIFF_MIN_OVERLAP` 0.35, (0.2, 0.5): at 0.2 eight of P21's twelve pairs fail; at 0.5 the two real pairs
+     above are lost and `up_the_photo`'s clipping photo and its retake answer wrong (a pick, and no new divot
+     where it should read).
+   - `DIFF_KEPT_SHARE` 0.5, [0.35, 0.61): at 0.65 the same two real pairs, kept 0.62 and 0.61.
+   - `DIFF_MAX_RIVAL` 0.9, (0.85, 0.95]: at 0.85 two of P21's pairs lose a pose.
+   - `DIFF_PART_MIN_SQ_IN` 1.0, (0.5, 1.5]: at 0.5 IMG_3019/3017 drops a sliver of old soil from `kept` and is
+     a new line's pick.
+   - **Guards lost on real photos**: IMG_3005/3003 on the 24 in strip no longer registers, so `DIFF_SLACK_IN`
+     has no real guard now, and `DIFF_LINE_BAND_IN`, `DIFF_ACROSS_IN` and `DIFF_MAX_RIVAL` have none at their
+     low ends; P21's synthetic pairs still guard `DIFF_MAX_RIVAL`. `DIFF_MIN_CORRELATION`, `DIFF_MAX_SHARE`,
+     `DIFF_MIN_OVERLAP`, `DIFF_KEPT_SHARE` and `DIFF_PART_MIN_SQ_IN` are guarded by IMG_3008/3005 and
+     IMG_3019/3017, and the table's comments say which row guards what.
+8. **For P29**: finding 6's trade, first. Each registered pair's share, rival, kept and correlation on the
+   phone's photos (the real gate prints them), since the turf alone now decides and `DIFF_MAX_SHARE` is tight.
+   P24 finding 6's questions stand.
+9. **For P30**: CLAUDE.md's and ARCHITECTURE's `impact` sentences can say that the registration lines the turf
+   up with the soil left out since P28b (`POWDER_READER_VERSION` 3); ADR-038's addendum should record P24
+   finding 4's option (a) and finding 6's trade; CONFORMANCE's powder-gate section should say that the two
+   24 in strip rows guard nothing since P28b, and name P28b's pins (the three-balls-on read and the
+   even-grass miss).
+10. **Off the Files line**: `crates/impact/tests/powder_diff.rs` (finding 4), `crates/contracts/tests/low_point.rs`
+    (the pin), and the gate's print of `kept_share` in `powder_real.rs`, which is `none` when it is `None`.
+11. **Verify**:
+    - `cargo test -p impact` passes: 87 unit tests and every test binary, among them `powder_diff` (12, one
+      new) and `powder_synthetic` (4).
+    - `cargo test -p contracts` passes (16 binaries).
+    - `cargo test --release -p golf-lab --test powder_real -- --include-ignored` passes with the floor (2),
+      in 17.2 s.
+    - `cargo test -p app` passes: `powder_record` 37, `powder_progress` 14, and M46's as they were:
+      `drill_record` 19, `drill_actions` 9, `drill_progress` 13, `export_roundtrip` 40. Nothing app-side pins
+      the version by value, and nothing there moved.
+    - `app/tool/powder_flow.sh` held on the Simulator: 23 strikes on 4 lines, 18 placed, worst read end 0.200
+      in, both imports clean, as at P28. Neither drill's outcomes moved, so `powder_flow_test.dart`'s `Drawn`
+      tables needed no re-pin (P28 finding 9).
+    - Clippy's counts are unchanged: `impact` 6, `contracts` 5, `golf-lab` 19. `cargo fmt --check` is clean,
+      `cargo doc` warns about nothing in `powder/` or `low_point`, and the doc-truth test passes (91).
+    - The sweep's knobs and debug prints were scaffolding, deleted before the commit, as was a scratch test.
