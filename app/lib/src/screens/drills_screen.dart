@@ -9,6 +9,7 @@ import '../widgets/powder_card.dart';
 import '../widgets/suggestion_sheet.dart';
 import 'drill_progress_screen.dart';
 import 'powder_collect_screen.dart';
+import 'powder_progress_screen.dart';
 import '../widgets/tape_card.dart';
 
 /// A drill stage as the stage menu names it: `feedback::drill_rules::stage_name`'s words, which the
@@ -74,6 +75,10 @@ String drillCallWord(DrillCall call) => switch (call) {
 /// stage a golfer chooses: the ladder is reached by the baseline's tenth strike alone. It is asked
 /// over Rust's block line on every tap, as a change of stage is, since whether the block holds a
 /// strike is in that line's words alone.
+///
+/// **The powder progress view** [M44 P27] opens from the club's header beside "Fresh baseline", where
+/// the tape's sits beside its stage menu, over the page ([showPowderProgress]). It is the club's, with
+/// its category one tap away, as the tape's is.
 class DrillsScreen extends StatefulWidget {
   const DrillsScreen({super.key, required this.model, required this.active});
 
@@ -297,6 +302,17 @@ class _DrillsScreenState extends State<DrillsScreen> {
     showDrillProgress(context, widget.model, playerId: playerId, club: club);
   }
 
+  /// The open powder club's progress, over the page. [M44 P27]
+  void _showPowderProgress() {
+    final powder = _flow.powder;
+    final club = powder.club;
+    final playerId = powder.playerId;
+    if (club == null || playerId == null) {
+      return;
+    }
+    showPowderProgress(context, widget.model, playerId: playerId, club: club);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -309,6 +325,7 @@ class _DrillsScreenState extends State<DrillsScreen> {
             chooseStage: _chooseStage,
             showProgress: _showProgress,
             chooseFresh: _chooseFresh,
+            showPowderProgress: _showPowderProgress,
           ),
           const Divider(height: 1),
           // Only an open club in differential practice holds one (`DrillFlow.call`).
@@ -386,20 +403,22 @@ class _DrillsScreenState extends State<DrillsScreen> {
 /// The step's title, a back arrow past the first, and in a club's drill where it stands: its stage and
 /// level, and the baseline or block so far, each Rust's line, with the progress view and the stage
 /// menu beside them. In a powder club's loop [M44 P26], its stage and level, the window the next
-/// strike is judged against when it has one, and the baseline or block so far, with "Fresh baseline"
-/// beside them.
+/// strike is judged against when it has one, and the baseline or block so far, with the progress view
+/// [M44 P27] and "Fresh baseline" beside them.
 class _Header extends StatelessWidget {
   const _Header({
     required this.flow,
     required this.chooseStage,
     required this.showProgress,
     required this.chooseFresh,
+    required this.showPowderProgress,
   });
 
   final DrillFlow flow;
   final ValueChanged<DrillStage> chooseStage;
   final VoidCallback showProgress;
   final VoidCallback chooseFresh;
+  final VoidCallback showPowderProgress;
 
   @override
   Widget build(BuildContext context) {
@@ -475,13 +494,20 @@ class _Header extends StatelessWidget {
               ],
             ),
           ),
-          if (powder != null)
+          if (powder != null) ...[
+            IconButton(
+              key: const ValueKey('powder-progress'),
+              tooltip: 'Progress',
+              onPressed: flow.busy ? null : showPowderProgress,
+              icon: const Icon(Icons.insights),
+            ),
             IconButton(
               key: const ValueKey('powder-fresh'),
               tooltip: DrillsScreen.freshBaseline,
               onPressed: flow.busy ? null : chooseFresh,
               icon: const Icon(Icons.restart_alt),
             ),
+          ],
           if (flow.step == DrillStep.drill && view != null) ...[
             IconButton(
               key: const ValueKey('drill-progress'),

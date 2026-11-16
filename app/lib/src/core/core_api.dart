@@ -19,7 +19,12 @@ import '../rust/third_party/app/api/export.dart'
 import '../rust/third_party/app/api/history.dart' as rust_history;
 import '../rust/third_party/app/api/powder.dart' as rust_powder;
 import '../rust/third_party/app/api/powder.dart'
-    show PowderClubView, PowderIn, PowderOutcome, PowderView;
+    show
+        PowderClubView,
+        PowderIn,
+        PowderOutcome,
+        PowderProgressView,
+        PowderView;
 import '../rust/third_party/app/api/profile.dart' as rust_profile;
 import '../rust/third_party/app/api/profile.dart' show ProfileView;
 import '../rust/third_party/app/api/history.dart'
@@ -96,13 +101,17 @@ export '../rust/third_party/app/api/drill.dart'
 export '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
 // The powder drill's, as its screens need them: the club picker's at M44 P15, the strike loop's at
-// P25, and the progress view's with P27.
+// P25, and the progress view's at P27.
 export '../rust/third_party/app/api/powder.dart'
     show
         PhotoTap,
+        PowderBar,
+        PowderClubRow,
         PowderClubView,
+        PowderHistoryRow,
         PowderIn,
         PowderOutcome,
+        PowderProgressView,
         PowderStage,
         PowderStatus,
         PowderStrikeCard,
@@ -130,7 +139,7 @@ export '../rust/third_party/app/api/profile.dart'
 /// screens need them: P21 the two a read needs, P25 the last two of a shot's actions, P26 the graded
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
 /// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
-/// drill's club picker, its P25 the strike loop's five, and its P27 adds the two progress views.
+/// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -420,6 +429,26 @@ abstract class GolfCore {
     required String playerId,
     required String club,
     required String now,
+  });
+
+  /// One club's powder progress: its divots on the diagram, the line and its level's window, its level
+  /// and window lines, and its judged baselines and blocks. A club with no divot answers the line
+  /// alone. **Writes nothing.** A [Refusal] is a club the drill does not offer, a golfer not on this
+  /// phone, or a record that cannot be read, which is never shown as no progress. [M44 P27]
+  Future<PowderProgressView> powderProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  });
+
+  /// A category's powder progress: its clubs with a drill, their divots pooled on one diagram, and each
+  /// club's level. [category] is `PowderClubView.category`'s spelling. **Writes nothing.** A [Refusal]
+  /// is a category that is not one or that the drill does not offer, a golfer not on this phone, or a
+  /// record that cannot be read. [M44 P27]
+  Future<PowderProgressView> powderCategoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
   });
 }
 
@@ -835,6 +864,29 @@ class RustCore implements GolfCore {
       playerId: playerId,
       club: club,
       now: now,
+    ),
+  );
+
+  @override
+  Future<PowderProgressView> powderProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  }) => _refusing(
+    () =>
+        rust_powder.powderProgress(root: root, playerId: playerId, club: club),
+  );
+
+  @override
+  Future<PowderProgressView> powderCategoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
+  }) => _refusing(
+    () => rust_powder.powderCategoryProgress(
+      root: root,
+      playerId: playerId,
+      category: category,
     ),
   );
 }

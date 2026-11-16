@@ -178,6 +178,16 @@ class FakeCore implements GolfCore {
   /// [powderViews], or a `String` it refuses with. [M44 P25]
   final List<Object> powderActionAnswers = [];
 
+  /// Each club's powder progress as `powder_progress` answers it: a [PowderProgressView], or a `String`
+  /// it refuses with. A club with nothing here fails the test, since even a view with no divot carries
+  /// Rust's line and words. [M44 P27]
+  final Map<String, Object> powderProgresses = {};
+
+  /// Each category's powder progress as `powder_category_progress` answers it, by
+  /// `PowderClubView.category`'s spelling: a [PowderProgressView], or a `String` it refuses with.
+  /// [M44 P27]
+  final Map<String, Object> powderCategoryProgresses = {};
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -799,6 +809,39 @@ class FakeCore implements GolfCore {
       throw Refusal(answer);
     }
     return powderViews[club] = answer as PowderView;
+  }
+
+  @override
+  Future<PowderProgressView> powderProgress({
+    required String root,
+    required String playerId,
+    required String club,
+  }) async {
+    calls.add('powderProgress $playerId $club');
+    return _powderProgress(powderProgresses[club], 'club $club');
+  }
+
+  @override
+  Future<PowderProgressView> powderCategoryProgress({
+    required String root,
+    required String playerId,
+    required String category,
+  }) async {
+    calls.add('powderCategoryProgress $playerId $category');
+    return _powderProgress(
+      powderCategoryProgresses[category],
+      'category $category',
+    );
+  }
+
+  PowderProgressView _powderProgress(Object? answer, String what) {
+    if (answer == null) {
+      throw StateError('no powder progress for $what');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as PowderProgressView;
   }
 
   PowderOutcome _powderAnswer(String call) {

@@ -75,7 +75,7 @@ precondition.
 | **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ✅ Done *(2026-11-16)* — a reader limit found and pinned (finding 4), for the user before P29 |
 | **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ✅ Done *(2026-11-16)* |
 | **P26** | 🍎 The baseline's end, the block sheet and the level header | ✅ Done *(2026-11-16)* |
-| **P27** | 🍎 The powder progress view: the strip, the window and the history | ⬜ |
+| **P27** | 🍎 The powder progress view: the strip, the window and the history | ✅ Done *(2026-11-16)* |
 | **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ⬜ |
 | **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ⬜ |
 | **P30** | 🪟 Docs | ⬜ |
@@ -3284,3 +3284,96 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    passes 255: P25's 250 and this phase's five. The doc-truth test passes. No Rust source moved: nothing
    under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy
    count and `cargo fmt` had nothing to hold.
+
+### P27 (2026-11-16)
+
+1. **The progress view, as built.** No Rust moved and no binding changed: `powder_progress` and
+   `powder_category_progress` were bound with M47 P7's codegen (the finding *For P14, from M47 P7*).
+   - **`PowderProgressScreen`** (`app/lib/src/screens/powder_progress_screen.dart`, new) is pushed over the
+     Drills page by `showPowderProgress`, as the tape's `showDrillProgress` pushes its own. It opens from
+     the loop's header (`powder-progress`, `Icons.insights`, tooltip "Progress"), left of `powder-fresh`,
+     as the tape's sits left of its stage menu. Back returns to the loop as it was left.
+   - **The view, top to bottom**: the club and its category as two picks, then Rust's title, level line
+     and window line. Then the record's note, a category's clubs, and the diagram. Under the diagram come
+     its two notes, then the level history. It reads `powder_progress` on opening and
+     `powder_category_progress` on the category's pick (`PowderClubView.category`'s spelling), once each.
+     It shows only the latest read, and only under the pick it was read for, as the tape's view does. A
+     refusal shows Rust's sentence in place of the view, logged as `powder progress`.
+   - **The diagram is `StripDiagram`**, new in `app/lib/src/widgets/strip_painter.dart`. It has two boxes,
+     both drawn by P25's `StripPainter` on paper. The top box (`diagram-words`, 28 pt) holds the line, the
+     band and Rust's two words. Beneath it, `diagram-bars` holds every bar in a row of its own, oldest at
+     the top, with the line and the band running down every row.
+2. **Calls this phase made**, each in the doc of the class it shapes:
+   - **The rows shrink as divots gather** (`StripDiagram.rowFor`). Each row is the card's 28 pt until the
+     bars fill `fitsHeight` (320 pt), then shrinks, to `minRow` (6 pt) at the least. Beyond that point,
+     about 53 bars, the diagram grows again. So a club's first five blocks are seen whole at a glance,
+     and a long history never squeezes a bar under its dot. **Provisional, this phase's**, as P12's
+     diagram frame is.
+   - **A baseline's bars are drawn as a block's are**, though each `PowderBar` carries its stage. The
+     tape's view draws a differential strike apart because it was aimed off centre, so its circle does
+     not judge it. A baseline divot is aimed where a block's is, just after the line. Dart reads neither
+     `PowderBar.stage` nor `strike_id`.
+   - **No toggle, no numbered strike list and no inch scale.** Rust sends no second picture of the
+     strikes, no strike rows and no ticks. The band, with the window line above it, is the diagram's
+     only measure of inches, and Dart works out none (rule 8).
+   - **A view with no divot shows the line alone**, with no sentence of Dart's about it. Rust sends no
+     "needs N more" line for this drill, unlike the tape's.
+   - **Keys and Dart's words are the tape view's where they mean the same**, since the two views are
+     never on screen together. The shared keys are `progress-list`, `progress-pick-club`,
+     `progress-pick-category`, `progress-problem`, `progress-title`, `progress-level`, `progress-note`,
+     `progress-club-<club>` and `history-<i>`. The shared words are "Progress", "Reading the drill's
+     progress.", "Clubs" and "Level history".
+3. **Edits beyond the Files line**, each small:
+   - `app/lib/src/widgets/progress_parts.dart` (new): the tape view's four private layout widgets, moved out
+     unchanged and made public (`ProgressSection`, `ProgressLine`, `ProgressPlain`, `ProgressNotice`).
+     Beside them is `ProgressHistoryLine`, the history row the tape's view built inline. Both views now
+     use them, which is C2's "two drills' views share layout in Dart". `drill_progress_screen.dart` lost
+     its copies, and M46's `drill_progress_test.dart` passes with no line edited (rule 11).
+   - `app/lib/src/screens/drills_screen.dart`: the header's button and `_showPowderProgress`, from
+     `PowderFlow.club` and `.playerId` (P26 finding 5 foresaw it).
+   - `app/lib/src/core/core_api.dart`: `powderProgress` and `powderCategoryProgress`, each one line in
+     `RustCore`. It also exports `PowderBar`, `PowderClubRow`, `PowderHistoryRow` and `PowderProgressView`.
+   - `app/test/fakes.dart`, additive only: `FakeCore.powderProgresses` and `powderCategoryProgresses`, and
+     the two calls, logged `powderProgress <player> <club>` and `powderCategoryProgress <player> <category>`.
+4. **Tests**: `app/test/powder_progress_test.dart` (new), 10 tests.
+   - Through the fakes:
+     - the button is absent from Foot powder's club list, and in the loop it sits left of Fresh baseline.
+       It opens the powder view, not the tape's, with one read, and Back reads nothing;
+     - a club's diagram is handed Rust's strip and every bar and dot in Rust's order, three rows at the
+       card's height. The words' box draws the labels, and the bars' box draws the line and band under
+       its bars. Both notes are said once, under the diagram, and the two history rows are listed, one
+       with no stage;
+     - a club with no divot shows the line alone: no bars box, note, window or history, and no text but
+       the picks, the title and the level line;
+     - the category's call, its two clubs over the pooled diagram with no window, level or history, and
+       the club one tap back;
+     - a record note, and a category refusal shown and logged in place of the club's view;
+     - `rowFor`'s steps (28 pt to 11 bars, 16 at 20, 320 pt at 53, 6 from 54);
+     - sixty bars in 360 pt, and neither view overflowing at 320 points wide;
+     - the painter's calls on a recording canvas, for the bars' box and for the words' box.
+   - Through real Rust, on P25's fixture: the photo is recorded through the facade with the direction tap,
+     and nine "No divot"s judge the baseline. The page then opens the view from the loop's header. It
+     shows Rust's level, window, both notes and the history row "2026-11-14 · Baseline | no level → 4.0
+     in", with one bar against the band. In the band's own inches, the bar runs from 2 in before the line
+     to 2 in after it, with its dot at the line, each within a quarter inch. The category pools that bar
+     with no band. About two seconds.
+   - **Deliberate breaks, each caught and reverted.** Each break and what failed:
+     - the bars reversed: the club's test and the category's;
+     - the category's pick read as the club's: the category's test, the refusal's and the real one;
+     - rows that never shrink: the rows' test and the sixty bars' test;
+     - the notes above the diagram: the club's test.
+5. **For P28**: the progress view opens from the loop's header (`powder-progress`). Its keys are listed in
+   finding 2, plus `progress-window`, `progress-strip`, `diagram-words`, `diagram-bars`,
+   `progress-guesstimate` and `progress-estimate`. The real test's recipe is the cheapest way to a
+   club with a level: the facade called directly, no page, the fixture with the tap at (0.425, 0.425), then
+   nine "No divot"s.
+6. **For P29**, unproven until the phone:
+   - whether the diagram reads with no inch scale, the band and the window line its only measure;
+   - whether oldest at the top is the right way round, and whether the rows read at 6 pt;
+   - whether a golfer wants the baseline's bars drawn apart;
+   - whether the `insights` icon reads as "Progress" without its tooltip, as P26 finding 7 asks of
+     the restart icon.
+7. **Verify**: `flutter analyze` is clean, and `dart format` changes nothing over 81 files. `flutter test`
+   passes 265: P26's 255 and this phase's ten, with `drill_progress_test.dart` unedited. The doc-truth
+   test passes (91). No Rust source moved: nothing under `crates/`, `src/`, `tests/`, `scripts/` or
+   `spec/` is newer than the marker, so rule 15's clippy count and `cargo fmt` had nothing to hold.

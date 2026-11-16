@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../widgets/label_painter.dart';
+import '../widgets/progress_parts.dart';
 import 'review_screen.dart' show Pick;
 
 /// Push [club]'s drill progress over the Drills page, for [playerId]'s drill, as History pushes a
@@ -177,11 +178,14 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
             ),
           ),
           if (problem != null)
-            _Notice(key: const ValueKey('progress-problem'), text: problem)
+            ProgressNotice(
+              key: const ValueKey('progress-problem'),
+              text: problem,
+            )
           else if (view == null)
             // No spinner, as the Profile tab has none: an endless animation keeps a widget test from
             // settling, and a read is quick.
-            const _Plain(text: DrillProgressScreen.reading)
+            const ProgressPlain(text: DrillProgressScreen.reading)
           else
             ..._progress(context, view),
         ],
@@ -216,9 +220,9 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
         ),
       ),
       if (view.recordNote case final note?)
-        _Notice(key: const ValueKey('progress-note'), text: note),
+        ProgressNotice(key: const ValueKey('progress-note'), text: note),
       if (view.clubs.isNotEmpty)
-        _Section(
+        ProgressSection(
           title: DrillProgressScreen.clubsTitle,
           children: [
             for (final row in view.clubs)
@@ -303,59 +307,48 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
         ),
       ),
       if (!dots && heatNeeds != null)
-        _Plain(key: const ValueKey('heat-needs'), text: heatNeeds),
+        ProgressPlain(key: const ValueKey('heat-needs'), text: heatNeeds),
       if (pattern != null || patternNeeds != null)
-        _Section(
+        ProgressSection(
           title: DrillProgressScreen.patternTitle,
           children: [
             if (pattern != null) ...[
-              _Line(
+              ProgressLine(
                 key: const ValueKey('pattern-centre'),
                 text: pattern.centreLine,
               ),
-              _Line(
+              ProgressLine(
                 key: const ValueKey('pattern-spread'),
                 text: pattern.spreadLine,
               ),
-              _Line(key: const ValueKey('pattern-r50'), text: pattern.r50Line),
+              ProgressLine(
+                key: const ValueKey('pattern-r50'),
+                text: pattern.r50Line,
+              ),
             ] else if (patternNeeds != null)
-              _Line(key: const ValueKey('pattern-needs'), text: patternNeeds),
+              ProgressLine(
+                key: const ValueKey('pattern-needs'),
+                text: patternNeeds,
+              ),
           ],
         ),
       if (view.history.isNotEmpty)
-        _Section(
+        ProgressSection(
           title: DrillProgressScreen.historyTitle,
           children: [
             for (final (i, row) in view.history.indexed)
-              Padding(
+              ProgressHistoryLine(
                 key: ValueKey('history-$i'),
-                padding: const EdgeInsets.only(bottom: 6),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      child: Text(
-                        // A block whose strikes the record no longer holds has no stage Rust can name,
-                        // so its date stands alone rather than beside a guess.
-                        switch (row.stage) {
-                          final stage? => '${row.date} · $stage',
-                          null => row.date,
-                        },
-                        style: theme.textTheme.bodyMedium,
-                      ),
-                    ),
-                    Text(
-                      '${row.from} → ${row.to}',
-                      style: theme.textTheme.bodyMedium,
-                    ),
-                  ],
-                ),
+                date: row.date,
+                stage: row.stage,
+                from: row.from,
+                to: row.to,
               ),
           ],
         ),
       // Last, since it is the longest: a session's every strike, under its summary.
       if (view.strikes.isNotEmpty)
-        _Section(
+        ProgressSection(
           title: DrillProgressScreen.strikesTitle,
           children: [
             for (final row in view.strikes)
@@ -413,70 +406,6 @@ class _StrikeRowView extends StatelessWidget {
             ),
         ],
       ),
-    );
-  }
-}
-
-class _Section extends StatelessWidget {
-  const _Section({required this.title, required this.children});
-
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 20, 16, 0),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.titleSmall),
-        const SizedBox(height: 8),
-        ...children,
-      ],
-    ),
-  );
-}
-
-class _Line extends StatelessWidget {
-  const _Line({super.key, required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.only(bottom: 4),
-    child: Text(text, style: Theme.of(context).textTheme.bodyMedium),
-  );
-}
-
-class _Plain extends StatelessWidget {
-  const _Plain({super.key, required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-    child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
-  );
-}
-
-class _Notice extends StatelessWidget {
-  const _Notice({super.key, required this.text});
-
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
-    return Container(
-      margin: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-      padding: const EdgeInsets.all(12),
-      decoration: BoxDecoration(
-        color: colors.errorContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Text(text, style: TextStyle(color: colors.onErrorContainer)),
     );
   }
 }

@@ -30,7 +30,7 @@ typedef StripBar = ({StripSpan span, double? lowPointAt});
 /// right. [taps] are the taps taken so far, drawn as marks, so the golfer sees where the first of a
 /// pick's two landed.
 ///
-/// P27's progress view draws its strip diagram with the same [StripPainter], with no photo.
+/// The progress view draws its diagram with the same [StripPainter], with no photo ([StripDiagram]).
 class PowderStripView extends StatelessWidget {
   const PowderStripView({
     super.key,
@@ -124,6 +124,71 @@ class PowderStripView extends StatelessWidget {
       ],
     );
   }
+}
+
+/// The progress view's diagram (the M44 plan's C18): the line and the club's window across a strip of
+/// paper, the line's and the target's words along its top, and every divot beneath as a bar from its
+/// start to its end with a dot at its estimated low point, a row each, oldest at the top. [M44 P27]
+///
+/// **Every shape is Rust's**, as on the card: `PowderProgressView.strip` and each `PowderBar`, shares
+/// across a frame of one unit an inch that Rust widened to hold every bar and the window, so nothing
+/// is clipped and nothing here is measured. The line and the band run down the words' strip and every
+/// bar's row, so each divot is seen against them.
+///
+/// **The rows shrink as divots gather**, from [PowderStripView.barRow] each, the card's, down to
+/// [minRow], so that up to [fitsHeight]'s worth of a club's divots are seen whole at a glance, and a
+/// long history grows the diagram again rather than squeezing a bar under its dot. Up and down mean
+/// nothing but the order: a strike stores no place along the line.
+///
+/// **A baseline's bars are drawn as a block's are**, though each carries its stage. The tape's view
+/// draws a differential strike apart because it was aimed off the label's centre, so its circle does
+/// not judge it. A baseline's divot is aimed where a block's is, just after the line, so the band
+/// says as much about it as about any.
+class StripDiagram extends StatelessWidget {
+  const StripDiagram({super.key, required this.strip, this.bars = const []});
+
+  /// The line and the window, across the diagram.
+  final StripView strip;
+
+  /// The divots, oldest first.
+  final List<StripBar> bars;
+
+  /// The words' strip along the top, logical pixels: one line of [StripPainter]'s words.
+  static const wordsHeight = 28.0;
+
+  /// The height the bars are fitted into before their rows reach [minRow], logical pixels.
+  static const fitsHeight = 320.0;
+
+  /// The thinnest row a bar is given, logical pixels: a 2 px bar and its dot, apart from the next.
+  static const minRow = 6.0;
+
+  /// The row each of [count] bars is given: the card's, until [fitsHeight] is filled, then less, to
+  /// [minRow] at the least.
+  static double rowFor(int count) => count == 0
+      ? 0
+      : (fitsHeight / count).clamp(minRow, PowderStripView.barRow);
+
+  @override
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      SizedBox(
+        key: const ValueKey('diagram-words'),
+        height: wordsHeight,
+        child: CustomPaint(
+          painter: StripPainter(strip: strip, labels: true, paper: true),
+        ),
+      ),
+      if (bars.isNotEmpty)
+        SizedBox(
+          key: const ValueKey('diagram-bars'),
+          height: rowFor(bars.length) * bars.length,
+          child: CustomPaint(
+            painter: StripPainter(strip: strip, bars: bars, paper: true),
+          ),
+        ),
+    ],
+  );
 }
 
 /// Paints the strip's shapes in the box it is given: the window as a band, the line, each bar in a row
