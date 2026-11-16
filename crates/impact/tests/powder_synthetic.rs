@@ -25,16 +25,18 @@
 //!   the golfer's answer read with it (D21 step 3); every later photo carries that side by its
 //!   registration and is passed no answer.
 //!
-//! **Each photo is framed about the line's last strip**: at 28 to 32 px an inch an 800 px photo
-//! shows about 26 in of the line, a little more than the strip's 24 (`STRIP_ALONG_IN`), aimed
-//! between the newest divot and the next ball, as the overlay asks ("The line, the new divot and
-//! your next ball in frame", C17). **A photo showing more of the line than that is the reader's
-//! limit**, pinned on its own
-//! ([`a_wide_photo_showing_a_divot_the_last_strip_never_reached_is_a_pick`]): a divot further back
-//! than the last strip reaches is one it never saw, so the photo is the golfer's pick. At P22 the
-//! same drills framed at 21 to 25 px an inch, about 35 in of line, picked one photo that way, a
-//! second photo of an unchanged turf, and that pick's strip, centred on the old divot, became the
-//! reference, so the photo after it picked too (the plan's P22 findings).
+//! **Each photo is aimed between the newest divot and the next ball**, as the overlay asks ("The
+//! line, the new divot and your next ball in frame", C17), at 28 to 32 px an inch, where an 800 px
+//! photo shows about 26 in of the line, a little more than the strip's 24 (`STRIP_ALONG_IN`).
+//! **The same drills run again framed wider** ([`every_drill_framed_at_about_35_in_of_line_reads_too`]),
+//! at 21 to 25 px an inch, about 35 in of line. At P22 they failed: the line's last strip was the
+//! 24 in strip centred on its newest divot, so a second photo of an unchanged turf showed a sliver
+//! of the first divot 20 in back that the reference never saw, and was a pick, and that pick's
+//! strip, centred on the old divot, became the reference, so the photo after it picked too (the
+//! plan's P22 finding 3). **Since P23b the reference is the last photo's whole search strip**, and
+//! they pass. What is left of the limit is pinned on its own
+//! ([`a_wide_photo_reads_after_a_wide_one_and_is_a_pick_after_a_close_one`]): a photo framed
+//! further back along the line than the one before shows divots the last photo never did.
 //!
 //! **The gate is C20's, on drawn truth.** A reading is **wrong** when its divots are not the new
 //! ones in count, when an end lies more than [`ENDS_WITHIN_IN`] from the drawn one, when its side is
@@ -53,6 +55,7 @@ mod powder_scene;
 
 use std::thread;
 
+use impact::powder::Strip;
 use impact::powder::{
     read_powder, PowderOutcome, PowderRefusal, SideFrom, STRIP_HEIGHT_PX, STRIP_WIDTH_PX,
 };
@@ -124,13 +127,15 @@ enum Step {
     /// A swing that took no divot (D13, D20): it lifts the ball and leaves the turf as it was.
     Miss,
     /// A photo: its turn and scale, its framing, whether the golfer's answer to "Which direction
-    /// were you hitting in?" is passed with it, and what it calls for.
+    /// were you hitting in?" is passed with it, what it calls for, and what it calls for framed
+    /// [`WIDER_BY_PPI`] wider when that is not the same ([`wider`]).
     Photo {
         turn_deg: f64,
         ppi: f64,
         framing: Framing,
         given: bool,
         expect: Expect,
+        when_wider: Option<Expect>,
     },
 }
 
@@ -144,6 +149,7 @@ fn shot(turn_deg: f64, ppi: f64, expect: Expect) -> Step {
         framing: Aimed,
         given: false,
         expect,
+        when_wider: None,
     }
 }
 
@@ -154,6 +160,7 @@ fn framed(turn_deg: f64, ppi: f64, framing: Framing, expect: Expect) -> Step {
         framing,
         given: false,
         expect,
+        when_wider: None,
     }
 }
 
@@ -164,6 +171,29 @@ fn answered(turn_deg: f64, ppi: f64, expect: Expect) -> Step {
         framing: Aimed,
         given: true,
         expect,
+        when_wider: None,
+    }
+}
+
+/// `photo` calling for `expect` when framed [`WIDER_BY_PPI`] wider ([`wider`]).
+fn when_wider(photo: Step, expect: Expect) -> Step {
+    match photo {
+        Step::Photo {
+            turn_deg,
+            ppi,
+            framing,
+            given,
+            expect: closer,
+            ..
+        } => Step::Photo {
+            turn_deg,
+            ppi,
+            framing,
+            given,
+            expect: closer,
+            when_wider: Some(expect),
+        },
+        step => step,
     }
 }
 
@@ -266,6 +296,15 @@ fn same_way(toward: [f64; 2], expected: [f64; 2]) -> bool {
     toward[0] * expected[0] + toward[1] * expected[1] >= SIDE_WITHIN_DEG.to_radians().cos()
 }
 
+/// Whether a strip's reference is the photo's line as P23b cuts it: the strip's width, well formed,
+/// and at least as long as the strip, since every photo here shows more of the line than 24 in.
+fn holds_its_photos_line(strip: &Strip) -> bool {
+    let reference = &strip.reference;
+    reference.width == STRIP_WIDTH_PX
+        && reference.height >= STRIP_HEIGHT_PX
+        && reference.is_well_formed()
+}
+
 /// What is wrong with `outcome`, held to `expect` and the divots struck since the reference: an
 /// empty list when nothing is. Each read end's miss is pushed onto `errors`.
 fn judge(
@@ -290,6 +329,13 @@ fn judge(
             wrong.push(format!(
                 "its strip is {} × {}",
                 strip.frame.width, strip.frame.height
+            ));
+        }
+        if !holds_its_photos_line(strip) {
+            wrong.push(format!(
+                "its reference is {} × {}, not its search strip's whole width and at least the \
+                 strip's length",
+                strip.reference.width, strip.reference.height
             ));
         }
     }
@@ -368,6 +414,7 @@ fn run_drill(name: &str, first_turf: u64, steps: &[Step]) -> Run {
                 framing,
                 given,
                 expect,
+                ..
             } => {
                 let pose = Pose::new(*turn_deg, *ppi);
                 let between = (newest[1] + ball_along) / 2.0;
@@ -403,10 +450,11 @@ fn run_drill(name: &str, first_turf: u64, steps: &[Step]) -> Run {
                     PowderOutcome::NeedsPick(_) => run.picked += 1,
                     PowderOutcome::NotRead { .. } => run.refused += 1,
                 }
-                // The phone's rule: the reference moves on a reading or a pick.
+                // The phone's rule: the reference moves on a reading or a pick, to the strip's whole
+                // line (P23b).
                 if let PowderOutcome::Read(_) | PowderOutcome::NeedsPick(_) = &outcome {
                     if let Some(strip) = outcome.strip() {
-                        reference = Some(strip.frame.clone());
+                        reference = Some(strip.reference.clone());
                         pending.clear();
                     }
                 }
@@ -491,8 +539,15 @@ fn across_the_photo() -> Vec<Step> {
         Swing([0.0, 4.0], 1.9),
         Ball(6.0),
         shot(-90.0, 32.0, read(Carried)),
-        // A second photo of the same turf: nothing new.
-        shot(80.0, 30.0, NotRead(NoNewDivot, Some(Carried))),
+        // A second photo of the same turf: nothing new. Framed wider it is the golfer's pick: at 23 px
+        // an inch against the photo before's 25, it shows about 1.4 in more of the line at each end,
+        // and at its far end a sliver of the line's first divot, which that photo, its reference,
+        // did not reach. The one photo of the wider drills the whole-line reference leaves a pick
+        // (the plan's P23b findings), where at P22 this pick's strip made the next photo one too.
+        when_wider(
+            shot(80.0, 30.0, NotRead(NoNewDivot, Some(Carried))),
+            Pick(Carried),
+        ),
         Swing([0.3, 5.2], 2.0),
         Ball(10.0),
         shot(90.0, 30.0, read(Carried)),
@@ -533,15 +588,63 @@ fn quantile(sorted: &[f64], p: f64) -> f64 {
     sorted[((sorted.len() - 1) as f64 * p).round() as usize]
 }
 
+/// The three drills (the module doc).
+const DRILLS: [Drill; 3] = [
+    ("up", 1, up_the_photo),
+    ("across", 2, across_the_photo),
+    ("top", 3, golfer_at_the_top),
+];
+
+/// How many fewer pixels an inch every photo of the wider drills is: 28 to 32 become 21 to 25, about
+/// 35 in of the line in an 800 px photo, the framing P22 finding 3 measured failing.
+const WIDER_BY_PPI: f64 = 7.0;
+
+/// `steps` with every photo framed [`WIDER_BY_PPI`] wider, calling for what it calls for so framed
+/// ([`when_wider`]), and nothing else changed.
+fn wider(steps: Vec<Step>) -> Vec<Step> {
+    steps
+        .into_iter()
+        .map(|step| match step {
+            Step::Photo {
+                turn_deg,
+                ppi,
+                framing,
+                given,
+                expect,
+                when_wider,
+            } => Step::Photo {
+                turn_deg,
+                ppi: ppi - WIDER_BY_PPI,
+                framing,
+                given,
+                expect: when_wider.unwrap_or(expect),
+                when_wider: None,
+            },
+            step => step,
+        })
+        .collect()
+}
+
 #[test]
 fn every_drill_is_read_end_to_end_with_no_wrong_reading() {
-    let drills: [Drill; 3] = [
-        ("up", 1, up_the_photo),
-        ("across", 2, across_the_photo),
-        ("top", 3, golfer_at_the_top),
-    ];
-    let runs: Vec<Run> = drills
-        .map(|(name, seed, steps)| thread::spawn(move || run_drill(name, seed, &steps())))
+    hold_drills("", |steps| steps);
+}
+
+#[test]
+fn every_drill_framed_at_about_35_in_of_line_reads_too() {
+    // P22 finding 3's failure, which P23b's whole-line reference answers: every outcome the drills
+    // call for at the closer framing is called for here too, but one, a photo framed wider than
+    // its reference (`across_the_photo`'s second photo of the same turf).
+    hold_drills("wider ", wider);
+}
+
+/// Runs every drill, each on its own thread, with its steps through `frame`, prints the record, and
+/// fails on any wrong reading.
+fn hold_drills(prefix: &'static str, frame: fn(Vec<Step>) -> Vec<Step>) {
+    let runs: Vec<Run> = DRILLS
+        .map(|(name, seed, steps)| {
+            thread::spawn(move || run_drill(&format!("{prefix}{name}"), seed, &frame(steps())))
+        })
         .into_iter()
         .map(|handle| handle.join().expect("a drill runs"))
         .collect();
@@ -569,26 +672,26 @@ fn every_drill_is_read_end_to_end_with_no_wrong_reading() {
     assert!(wrong.is_empty(), "wrong readings:\n{}", wrong.join("\n"));
 }
 
-/// Five swings along a line, each photographed close and read, then a sixth: the module doc's
+/// Five swings along a line, each photographed at `ppi` and read, then a sixth: the module doc's
 /// limit's set-up (the test below).
-fn along_a_line(last: Step) -> Vec<Step> {
+fn along_a_line(ppi: f64, last: Step) -> Vec<Step> {
     vec![
         Ball(-20.0),
         Swing([-0.5, 4.5], 2.0),
         Ball(-16.0),
-        shot(0.0, 30.0, read(Divot)),
+        shot(0.0, ppi, read(Divot)),
         Swing([0.6, 5.2], 1.8),
         Ball(-12.0),
-        shot(10.0, 30.0, read(Carried)),
+        shot(10.0, ppi, read(Carried)),
         Swing([-0.9, 3.9], 2.1),
         Ball(-8.0),
-        shot(-10.0, 30.0, read(Carried)),
+        shot(-10.0, ppi, read(Carried)),
         Swing([0.8, 5.5], 1.7),
         Ball(-4.0),
-        shot(5.0, 30.0, read(Carried)),
+        shot(5.0, ppi, read(Carried)),
         Swing([-0.2, 4.7], 1.9),
         Ball(0.0),
-        shot(-5.0, 30.0, read(Carried)),
+        shot(-5.0, ppi, read(Carried)),
         Swing([0.4, 5.0], 2.0),
         Ball(4.0),
         last,
@@ -596,18 +699,23 @@ fn along_a_line(last: Step) -> Vec<Step> {
 }
 
 #[test]
-fn a_wide_photo_showing_a_divot_the_last_strip_never_reached_is_a_pick() {
-    // `diff.rs`'s *What it cannot tell*, pinned so that a change to it is seen: the line's last strip
-    // is 24 in of the line centred on its newest divot, so a photo showing the line further back
-    // than that shows a run the strip never saw, which is the golfer's to tell apart. The sixth
-    // swing photographed close is read; photographed from further off, at about the scale a phone
-    // held at the chest gives, it shows the first divot, 20 in back, and is a pick.
+fn a_wide_photo_reads_after_a_wide_one_and_is_a_pick_after_a_close_one() {
+    // `diff.rs`'s *What it cannot tell*, pinned so that a change to it is seen. The sixth swing
+    // photographed from further off, at about the scale a phone held at the chest gives, shows the
+    // first divot, 20 in back. Until P23b the line's last strip was 24 in of the line centred on its
+    // newest divot, so that photo was a pick whatever came before it (the plan's P22 finding 3).
+    // Since P23b the last strip is the last photo's whole line: after five photos taken as wide,
+    // which showed every divot, it reads; after five taken close, the first divot is one the last
+    // photo never showed, and it is still the golfer's to tell apart.
     let branches = [
-        ("close", shot(0.0, 30.0, read(Carried))),
-        ("wide", shot(0.0, 16.0, Pick(Carried))),
+        ("close", 30.0, shot(0.0, 30.0, read(Carried))),
+        ("wide", 16.0, shot(0.0, 16.0, read(Carried))),
+        ("wide after close", 30.0, shot(0.0, 16.0, Pick(Carried))),
     ];
     let runs: Vec<Run> = branches
-        .map(|(name, last)| thread::spawn(move || run_drill(name, 7, &along_a_line(last))))
+        .map(|(name, ppi, last)| {
+            thread::spawn(move || run_drill(name, 7, &along_a_line(ppi, last)))
+        })
         .into_iter()
         .map(|handle| handle.join().expect("a drill runs"))
         .collect();

@@ -63,9 +63,14 @@ use crate::{ge, ContractError, Validate};
 /// 0 is not an entry, as it is not one on the tape's ledger: the ledger starts at the first reader,
 /// so a strike can never name a reader that did not exist.
 ///
-/// 1 (M44): the foot-powder reader as M44 ships it, checked by eye on P16's photos at P22 and P23
-///   (ADR-038 clause 11), with no inch error measured against a truth.
-pub const POWDER_READER_VERSION: i64 = 1;
+/// 1 (M44): the foot-powder reader as P22 gated it, checked by eye on P16's photos at P23
+///   (ADR-038 clause 11), with no inch error measured against a truth. It read each photo against
+///   the line's last strip of 24 in, centred on that photo's newest divot.
+/// 2 (M44 P23b): the line's last strip is its photo's whole search strip, as long as the line ran
+///   in the photo, so a divot the last photo showed is never one the reference did not see (the
+///   plan's P22 finding 3, the user's option (a) at P23). The 24 in strip stays the crop. No strike
+///   was stored at 1: the facade did not read through the reader before P24.
+pub const POWDER_READER_VERSION: i64 = 2;
 
 /// How a reading of where the club met the ground was made.
 ///

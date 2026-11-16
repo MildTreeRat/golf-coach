@@ -1,16 +1,24 @@
 //! The strip (C10): a band of the photo along the line, turned so the line runs down it with the
 //! target to the right, and resampled at a fixed scale taken from the ball. [M44 P20]
 //!
-//! # A fixed size, so the facade can rebuild a reference from bytes
+//! # A fixed size for the crop, and a fixed width for the reference
 //!
-//! The strip a reading was made on becomes the line's last strip, `last/line.rgb` (C12), stored as
-//! raw RGB with no header and no size (the plan's P7 finding 4), and the next photo's diff reads it
-//! back. So the strip is always the same size: [`STRIP_WIDTH_PX`] × [`STRIP_HEIGHT_PX`], at
+//! The strip is always the same size: [`STRIP_WIDTH_PX`] × [`STRIP_HEIGHT_PX`], at
 //! [`STRIP_PX_PER_IN`], from [`STRIP_BEFORE_IN`] before the line to [`STRIP_AFTER_IN`] after it and
-//! [`STRIP_ALONG_IN`] along it, with the line down column [`STRIP_LINE_X_PX`]. A caller holding the
-//! bytes rebuilds the frame from these constants alone, as the tape's facade rebuilds a label's crop
-//! from its type's grid, and a byte count that is not theirs is not a strip (P7 finding 4's "bytes
-//! of the wrong length", which P21 refuses into a pick).
+//! [`STRIP_ALONG_IN`] along it, with the line down column [`STRIP_LINE_X_PX`]. It is the strike's
+//! crop, and what the golfer picks on (C11).
+//!
+//! **The line's reference is not the strip** (since P23b). The photo a reading or a pick was made on
+//! leaves the line's last strip, `last/line.rgb` (C12), stored as raw RGB with no header and no size
+//! (the plan's P7 finding 4), and the next photo's diff reads it back. Until P23b that was the strip
+//! itself, 24 in of the line centred on its newest divot, so a later photo framed wider showed older
+//! divots the reference had never seen, and was the golfer's pick however plainly its new divot read
+//! (the plan's P22 finding 3). It is now the **whole search strip** the photo saw
+//! ([`SearchStrip::reference`]): the strip's width and geometry across the line, and as long as the
+//! line ran in the photo. Its width is [`STRIP_WIDTH_PX`] and its height is whatever its photo gave,
+//! so a caller holding the bytes rebuilds the frame from the width and the byte count, and a count
+//! that is not a whole number of rows is not a reference (P7 finding 4's "bytes of the wrong
+//! length", which P21 refuses into a pick).
 //!
 //! # Where it lies along the line
 //!
@@ -61,9 +69,10 @@ pub const STRIP_BEFORE_IN: f64 = 8.0;
 pub const STRIP_AFTER_IN: f64 = 14.0;
 
 /// How long a stretch of the line the strip shows, inches, centred on the divot. A divot is 1 to 3
-/// in wide, so this holds it with the next ball beside it in most photos, and the older divots
-/// either side of it that the diff (P21) registers by. Swept at 16 and 32, every answer held.
-/// Provisional, P20's.
+/// in wide, so this holds it with the next ball beside it in most photos. Swept at 16 and 32, every
+/// answer held. Provisional, P20's. **Since P23b it is the crop's length alone**: the diff registers
+/// against the last photo's whole search strip ([`SearchStrip::reference`]), not against 24 in of
+/// it.
 pub const STRIP_ALONG_IN: f64 = 24.0;
 
 /// The strip's width, pixels: [`STRIP_BEFORE_IN`] and [`STRIP_AFTER_IN`] at [`STRIP_PX_PER_IN`].
@@ -164,10 +173,32 @@ impl SearchStrip {
         })
     }
 
+    /// The line's reference this photo leaves (C12, since P23b): every row of this search strip
+    /// that holds a pixel on the photo, whole, so [`STRIP_WIDTH_PX`] wide and as tall as the line
+    /// ran in the photo, with the half strip past each end the photo saw. The rows wholly off the
+    /// photo are left out, being black and unseen, which keeps `last/line.rgb` to what the photo
+    /// showed. Pixels off the photo in a row it saw stay black, as the strip's are, which is how the
+    /// diff tells them unseen (`diff.rs`'s step 1). [M44 P23b]
+    pub fn reference(&self) -> Frame {
+        let width = self.frame.width;
+        let seen = |y: &usize| self.on_photo[y * width..(y + 1) * width].contains(&true);
+        let rows = 0..self.frame.height;
+        let (first, last) = match (rows.clone().find(seen), rows.rev().find(seen)) {
+            (Some(first), Some(last)) => (first, last + 1),
+            _ => (0, 0),
+        };
+        let row_bytes = width * 3;
+        Frame {
+            width,
+            height: last - first,
+            rgb: self.frame.rgb[first * row_bytes..last * row_bytes].to_vec(),
+        }
+    }
+
     /// The strip: [`STRIP_HEIGHT_PX`] of this one's rows centred on `row` as nearly as whole rows
     /// allow, and the first of them, so that a point on this strip is `y − first` on the strip.
     /// Rows outside this one, which a centre within the line's or the ball's reach never asks for,
-    /// are black.
+    /// are black. It carries the whole search strip's [`SearchStrip::reference`] beside it.
     pub fn window(&self, row: f64) -> (Strip, usize) {
         let height = self.frame.height;
         let first = (row - STRIP_HEIGHT_PX as f64 / 2.0).round().max(0.0) as usize;
@@ -194,6 +225,7 @@ impl SearchStrip {
                     height: STRIP_HEIGHT_PX,
                     rgb,
                 },
+                reference: self.reference(),
                 line_x_px: STRIP_LINE_X_PX,
                 px_per_in: STRIP_PX_PER_IN,
                 map,
@@ -284,5 +316,55 @@ mod tests {
         let first_row = &search.on_photo[..STRIP_WIDTH_PX];
         assert!(first_row[..360].iter().all(|&on| on));
         assert!(first_row[360..].iter().all(|&on| !on));
+        // Every row of this search strip lies on the photo, so the reference is the whole of it,
+        // and the strip carries it, whichever window it is.
+        assert_eq!(search.reference(), search.frame);
+        assert_eq!(strip.reference, search.frame);
+    }
+
+    #[test]
+    fn the_reference_is_the_search_strips_rows_the_photo_saw() {
+        // A line up the middle of a 300 × 400 photo, 10 photo pixels an inch at the ball, so the
+        // search strip runs a half strip, 12 in or 120 photo pixels, past each end of the line, and
+        // the ends lie 40 photo pixels from the photo's edges: 80 photo pixels a side of the search
+        // strip, 160 of its rows, lie off the photo.
+        let line = FoundLine {
+            ends: [[150.0, 40.0], [150.0, 360.0]],
+            width_px: 6.0,
+        };
+        let ball = ScaleBall {
+            centre_px: [150.0, 200.0],
+            radius_px: 8.4,
+        };
+        let side = TargetSide {
+            toward: [1.0, 0.0],
+            from: SideFrom::Given,
+        };
+        let photo = photo(300, 400);
+        let search = SearchStrip::cut(&photo, &line, &ball, &side).unwrap();
+        assert_eq!(search.frame.height, 640 + 2 * 240);
+        let reference = search.reference();
+        assert_eq!(reference.width, STRIP_WIDTH_PX);
+        assert!(reference.is_well_formed());
+        // The photo's 400 rows are 800 of the search strip's, each row seen by its pixel centres.
+        assert_eq!(reference.height, 800, "{}", reference.height);
+        let row = STRIP_WIDTH_PX * 3;
+        let first = (0..search.frame.height)
+            .find(|&y| {
+                search.on_photo[y * STRIP_WIDTH_PX..(y + 1) * STRIP_WIDTH_PX].contains(&true)
+            })
+            .unwrap();
+        assert_eq!(first, 160);
+        assert_eq!(
+            reference.rgb[..],
+            search.frame.rgb[first * row..(first + 800) * row]
+        );
+        // The strip is still its fixed size, centred where it is asked, and holds the reference.
+        let (strip, _) = search.window(search.ball_row);
+        assert_eq!(
+            (strip.frame.width, strip.frame.height),
+            (STRIP_WIDTH_PX, STRIP_HEIGHT_PX)
+        );
+        assert_eq!(strip.reference, reference);
     }
 }

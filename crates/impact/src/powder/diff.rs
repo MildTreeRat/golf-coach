@@ -3,9 +3,10 @@
 //!
 //! D3 is one photo a swing, compared with the photo before, so on a line already hit off the newest
 //! divot is what has changed since the line's last strip (C12's `last/line.rgb`). That strip arrives
-//! as bare RGB at the strip's fixed size (`strip.rs`), and the photo arrives whole, so the diff runs
-//! on this photo's [`SearchStrip`], the strip's geometry along the line's whole length, and finds
-//! where along it the last strip lies.
+//! as bare RGB, [`STRIP_WIDTH_PX`] wide and, since P23b, as long as the line ran in its photo: the
+//! last photo's whole search strip ([`SearchStrip::reference`]), not the 24 in strip its golfer saw.
+//! The photo arrives whole, so the diff runs on this photo's [`SearchStrip`], the strip's geometry
+//! along the line's whole length, and finds where along it the last strip lies.
 //!
 //! # How the newest divot is found
 //!
@@ -88,26 +89,32 @@
 //!   golfer's "No divot" is a declaration, so the refusal is theirs to answer, not a reading.
 //! - **A turn or a scale between the two strips.** Only a translation is searched. Each strip is
 //!   cut along its own line at its own ball's scale, so the two lie within those finds of each
-//!   other: P18's line within a quarter degree on its scenes, and P19's ball within 2 %. Over half
-//!   the strip's 24 in, 2 % is half an inch, which the smoothing and [`DIFF_SLACK_IN`] take up.
+//!   other: P18's line within a quarter degree on its scenes, and P19's ball within 2 %. Over 12 in
+//!   either side of where the two line up best, 2 % is a quarter inch, which the smoothing and
+//!   [`DIFF_SLACK_IN`] take up. **Since P23b the last strip is the whole line its photo saw**, 45.5
+//!   in on P16's IMG_2999, where 2 % is 0.45 in at its ends, past the slack, and perspective's own
+//!   error (C10 takes none out) grows the same way. An old divot that far out can then show an
+//!   edge as new, which holds both and makes the photo a pick; reading an old divot as new would
+//!   take an error near a divot's width. P29's real session is the measure (the plan's P23b
+//!   findings, where IMG_3005 no longer registers with IMG_3003's 31 in).
 //! - **Soil the last strip already showed, darker now.** A place that was soil is old whatever it
 //!   looks like since, so a divot taken where the last strip shows a scrape reads as that scrape.
-//! - **A divot further along the line than the last strip reaches.** The last strip is
-//!   [`super::STRIP_ALONG_IN`] of the line, centred on its photo's newest divot, and a photo shows
-//!   as much of the line as it was framed to: a phone held at the chest shows two or three times
-//!   that. An older divot the last strip never saw is [`Holds::Unclear`], so the photo is the
-//!   golfer's pick however plainly its new divot reads, and a pick's strip, centred on every run
-//!   to be told apart, can become a reference centred on the old divot, which makes the next
-//!   photo's new divot one the strip never saw. The end-to-end drills frame their photos to about
-//!   the strip's length and pin the limit on its own (`tests/powder_synthetic.rs`, the plan's P22
-//!   findings). [M44 P22]
+//! - **A divot further along the line than the last photo showed.** An older divot the last strip
+//!   never saw is [`Holds::Unclear`], so the photo is the golfer's pick however plainly its new
+//!   divot reads. Until P23b the last strip was [`super::STRIP_ALONG_IN`] of the line, centred on
+//!   its photo's newest divot, while a phone held at the chest shows two or three times that, so a
+//!   photo framed so was a pick once the line held divots a foot behind the newest, and a pick's
+//!   strip, centred on the old divot, could make the next photo a pick too (the plan's P22 finding
+//!   3). **Since P23b the last strip is its photo's whole search strip**, so this is left only to a
+//!   photo framed further back along the line than the one before it, whose oldest divots the last
+//!   photo did not show. `tests/powder_synthetic.rs` pins both: a wide photo after a wide one reads,
+//!   and a wide photo after a close one is a pick. [M44 P22; P23b]
 
 use super::divot::{box_mean, box_sum, run_of, runs_with_pixels, SoilMap};
 use super::strip::SearchStrip;
 use super::{
     FoundLine, ScaleBall, SideFrom, SoilRun, TargetSide, LOOSE_SOIL_RATIO, SOIL_LUM_RATIO,
-    SOIL_REF_PERCENTILE, SOIL_SMOOTH_IN, STRIP_HEIGHT_PX, STRIP_LINE_X_PX, STRIP_PX_PER_IN,
-    STRIP_WIDTH_PX,
+    SOIL_REF_PERCENTILE, SOIL_SMOOTH_IN, STRIP_LINE_X_PX, STRIP_PX_PER_IN, STRIP_WIDTH_PX,
 };
 use crate::component::components_with_pixels;
 use crate::frame::{luminance, Frame, Rect};
@@ -241,8 +248,9 @@ const VALUE_CAP: f64 = 1.5;
 /// Why a photo's strip could not be registered to the line's last. [M44 P21]
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DiffMiss {
-    /// The last strip is not the strip's size, or not well formed: the plan's P7 finding 4's bytes
-    /// of the wrong length.
+    /// The last strip is not [`STRIP_WIDTH_PX`] wide, has no rows, or is not well formed: the plan's
+    /// P7 finding 4's bytes of the wrong length, which since P23b is a count that is not a whole
+    /// number of rows (its height is its photo's, so no one height is a strip's).
     OtherSize,
     /// One strip shows no turf to measure against.
     NoGrass,
@@ -292,7 +300,7 @@ pub enum Holds {
     /// Both: a new divot run into an old one, or an old one grown.
     Both,
     /// Too little of it seen by the last strip to say, as a divot further along the line than the
-    /// last strip reaches; or too little of it new or old, with more new than old, as a new divot
+    /// last photo showed; or too little of it new or old, with more new than old, as a new divot
     /// lying mostly in the slack round an old one.
     Unclear,
 }
@@ -528,11 +536,11 @@ impl Relative {
     }
 }
 
-/// Whether `previous` is a strip: the fixed size `strip.rs` cuts, well formed.
+/// Whether `previous` is a last strip: [`STRIP_WIDTH_PX`] wide, at least a row tall, and well
+/// formed. Any height is one, since P23b's reference is as long as its photo's line, and a P22 strip
+/// of [`super::STRIP_HEIGHT_PX`] rows is one too, a line's reference that showed 24 in of it.
 pub(super) fn is_a_strip(previous: &Frame) -> bool {
-    previous.width == STRIP_WIDTH_PX
-        && previous.height == STRIP_HEIGHT_PX
-        && previous.is_well_formed()
+    previous.width == STRIP_WIDTH_PX && previous.height > 0 && previous.is_well_formed()
 }
 
 /// The last strip's turf: every pixel but pure black is seen (the module doc's step 1).
@@ -884,6 +892,7 @@ pub(super) fn against(
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::powder::STRIP_HEIGHT_PX;
 
     fn run(clipped: bool, end_clear: bool) -> SoilRun {
         SoilRun {
@@ -964,7 +973,7 @@ mod tests {
     }
 
     #[test]
-    fn a_last_strip_of_another_size_or_all_black_is_not_a_strip() {
+    fn a_last_strip_of_another_width_no_rows_or_all_black_is_not_a_strip() {
         let other = Frame {
             width: STRIP_WIDTH_PX + 1,
             height: STRIP_HEIGHT_PX,
@@ -977,6 +986,26 @@ mod tests {
             rgb: vec![120; 5],
         };
         assert_eq!(last_strip(&short), Err(DiffMiss::OtherSize));
+        let empty = Frame {
+            width: STRIP_WIDTH_PX,
+            height: 0,
+            rgb: Vec::new(),
+        };
+        assert_eq!(last_strip(&empty), Err(DiffMiss::OtherSize));
+        // Any height is a last strip since P23b: the line as long as its photo ran it.
+        for height in [
+            1,
+            STRIP_HEIGHT_PX - 1,
+            STRIP_HEIGHT_PX,
+            3 * STRIP_HEIGHT_PX + 7,
+        ] {
+            let grass = Frame {
+                width: STRIP_WIDTH_PX,
+                height,
+                rgb: vec![120; STRIP_WIDTH_PX * height * 3],
+            };
+            assert!(last_strip(&grass).is_ok(), "{height} rows");
+        }
         let black = Frame {
             width: STRIP_WIDTH_PX,
             height: STRIP_HEIGHT_PX,

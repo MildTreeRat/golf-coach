@@ -23,7 +23,10 @@
 //!   as a line's first, pair by pair and in sequence (`crates/lab/tests/powder_real.rs`, ignored
 //!   by default, rule 10). Its stages needed no change for it. **From P22 a change to what the
 //!   reader answers bumps `contracts::low_point::POWDER_READER_VERSION`** (the plan's rule 4), and
-//!   the real gate's tables, which hold every photo's outcome exactly, move in the same change.
+//!   the real gate's tables, which hold every photo's outcome exactly, move in the same change;
+//! - P23b makes the line's reference the last photo's whole search strip, not its 24 in strip
+//!   ([`Strip::reference`], [`SearchStrip::reference`]), so the diff sees every divot the last
+//!   photo saw. The strip the golfer sees and picks on is unchanged, and the version is 2.
 //!
 //! # Coordinates
 //!
@@ -293,12 +296,22 @@ impl SideFrom {
 }
 
 /// The strip (C10): a band of the photo along the line, turned so that the line runs down it with
-/// the target to the right, resampled at a scale taken from the ball. Its pixels become the line's
-/// last strip (`last/line.rgb`, C12) and the strike's crop. [M44 P17]
+/// the target to the right, resampled at a scale taken from the ball. Its pixels are the strike's
+/// crop, the 24 in the golfer sees and picks on (C11), and it carries the line's reference beside
+/// them. [M44 P17; `reference` P23b]
 #[derive(Debug, Clone, PartialEq)]
 pub struct Strip {
-    /// The strip's pixels, RGB.
+    /// The strip's pixels, RGB: [`STRIP_WIDTH_PX`] × [`STRIP_HEIGHT_PX`], always.
     pub frame: Frame,
+    /// The line's reference this photo leaves (C12's `last/line.rgb`): the whole search strip the
+    /// strip is a window of, every row of it the photo saw, so [`STRIP_WIDTH_PX`] wide and as tall
+    /// as the line ran in the photo ([`SearchStrip::reference`]). The next photo of the line is read
+    /// against it. **Since P23b, not the strip's own pixels**: a 24 in reference left every divot
+    /// further back than a foot from the newest unseen, so a photo framed wider than the strip was
+    /// the golfer's pick however plainly its new divot read (the plan's P22 finding 3, the user's
+    /// option (a) at P23). Its height is not fixed, and a caller holding its bytes rebuilds it from
+    /// [`STRIP_WIDTH_PX`] and their count.
+    pub reference: Frame,
     /// Where the line runs down the strip, pixels from its left edge.
     pub line_x_px: f64,
     /// The strip's pixels an inch, across it, along the target axis.
@@ -441,8 +454,10 @@ impl PowderRefusal {
 /// `no_new_divot`, and two, or one whose soil runs on past its end, are the golfer's pick.
 ///
 /// Every answer past the side carries its strip, a window of the search strip's rows centred on the
-/// divots read, or on the runs to be picked from, or else on the ball's foot. The side and the soil
-/// share one floor ([`soil_floor`]), so the photo is cut into soil blocks once.
+/// divots read, or on the runs to be picked from, or else on the ball's foot, and the strip carries
+/// the line's reference, the search strip whole ([`Strip::reference`], since P23b): what the next
+/// photo is read against once this one is a reading or a pick. The side and the soil share one
+/// floor ([`soil_floor`]), so the photo is cut into soil blocks once.
 pub fn read_powder(
     photo: &Frame,
     previous: Option<&Frame>,
@@ -753,6 +768,7 @@ mod tests {
             },
             strip: Strip {
                 frame: grey(4, 4),
+                reference: grey(4, 9),
                 line_x_px: 2.0,
                 px_per_in: 1.0,
                 map: StripMap {

@@ -37,13 +37,17 @@
 //!
 //! - **As a line's first** ([`PHOTOS`]): every photo with no previous strip, the side off its own
 //!   soil (D21 step 2). The plan's P18, P19 and P20 tables.
-//! - **Pair by pair** ([`PAIRS`]): a photo against the strip its predecessor cut as a line's
-//!   first, which is the drill as planned (one photo a swing, each against the last), and which
-//!   the phone's rule mostly does not give these photos: it moves the reference only on a reading
-//!   or a pick, so in sequence IMG_3003 to IMG_3019 are all read against IMG_2999's strip (the
-//!   plan's P21 finding 8). Each pair holds the outcome and where its side came from, and how each
+//! - **Pair by pair** ([`PAIRS`]): a photo against the line's last strip its predecessor left as a
+//!   line's first (since P23b that photo's whole search strip, `Strip::reference`, not the 24 in
+//!   strip on its review), which is the drill as planned (one photo a swing, each against the
+//!   last), and which the phone's rule mostly does not give these photos: it moves the reference
+//!   only on a reading or a pick, so in sequence IMG_3003 to IMG_3019 are all read against
+//!   IMG_2999's (the plan's P21 finding 8). Each pair holds the outcome and where its side came from, and how each
 //!   way round registered ([`impact::powder::register`]), since a photo that registers neither way
-//!   is a new line and the miss says why. The plan's P21 findings 5 and 6.
+//!   is a new line and the miss says why. The plan's P21 findings 5 and 6. **Two pairs are also held
+//!   against the 24 in strip** ([`Against::Strip`]), P22's reference: the diff's tunables were swept
+//!   on it (P21 finding 4), and their guards there are IMG_3005 against IMG_3003 and IMG_3013
+//!   against IMG_2999, which against the whole line miss earlier (the plan's P23b findings).
 //! - **In sequence** ([`SEQUENCE`]): the folder through [`read_powder_photos`], listed by its
 //!   `captured.jsonl` in the order the photos were taken, with `--review` into
 //!   `target/tmp/powder_real/`. **Its `contact.png` is D12's sheet**, which the user flags at P23.
@@ -243,10 +247,21 @@ const PHOTOS: [Photo; 12] = [
 /// How one way round of a pair registered: `None` where it did, else its miss.
 type Way = (Toward, Option<DiffMiss>);
 
-/// A photo read against the strip another cut as a line's first.
+/// Which last strip a pair reads against, of the two its predecessor's read as a line's first cut.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Against {
+    /// Its whole line, `Strip::reference`: the reader's last strip since P23b.
+    Line,
+    /// Its 24 in strip, the last strip until P23b, and still one the reader takes: the one a photo
+    /// showing 24 in of the line leaves. Kept for the tunables' guards that stand on it.
+    Strip,
+}
+
+/// A photo read against a last strip another photo left as a line's first.
 struct Pair {
     strip_of: &'static str,
     photo: &'static str,
+    against: Against,
     answer: Answer,
     /// `Carried` where it registered, `Divot` where it was read as a new line's.
     from: Option<SideFrom>,
@@ -264,30 +279,60 @@ const fn pair(
     Pair {
         strip_of,
         photo,
+        against: Against::Line,
         answer,
         from,
         ways,
     }
 }
 
-use DiffMiss::{AnotherLine, Unaligned, Unlike};
+/// A pair read against the 24 in strip ([`Against::Strip`]).
+const fn pair_on_strip(
+    strip_of: &'static str,
+    photo: &'static str,
+    answer: Answer,
+    from: Option<SideFrom>,
+    ways: [Way; 2],
+) -> Pair {
+    Pair {
+        against: Against::Strip,
+        ..pair(strip_of, photo, answer, from, ways)
+    }
+}
+
+use DiffMiss::{AnotherLine, Gone, Unaligned, Unlike};
 use SideFrom::{Carried, Divot};
 use Toward::Down;
 
 /// The plan's P21 findings 5 and 6: each photo against the one before, then the four pairs those
-/// findings name besides. The guards are P21 finding 4's.
-const PAIRS: [Pair; 14] = [
+/// findings name besides, each against its predecessor's whole line; and two of them again against
+/// the 24 in strip, for the guards. The guards are P21 finding 4's, and the rows P23b moved are its
+/// findings'.
+const PAIRS: [Pair; 16] = [
+    // Since P23b `Unaligned` both ways, where IMG_2999's 24 in strip was `AnotherLine` to the right.
     pair(
         "IMG_2999.jpeg",
         "IMG_3003.jpeg",
         NotRead(DivotClipped),
         Some(Divot),
-        [(Left, Some(Unaligned)), (Right, Some(AnotherLine))],
+        [(Left, Some(Unaligned)), (Right, Some(Unaligned))],
     ),
-    // The least sure pair, 1.15 in across: guards `DIFF_LINE_BAND_IN`, `DIFF_ACROSS_IN`,
-    // `DIFF_MAX_RIVAL`, `DIFF_SLACK_IN` and `DIFF_PART_MIN_SQ_IN`, and `DIFF_MIN_CORRELATION`'s
-    // high end.
+    // Since P23b a new line, `divot_clipped` as a line's first, where against IMG_3003's 24 in strip
+    // (the next row) it registers 1.15 in across and is no new divot. Against IMG_3003's whole
+    // line, 31 in, the best shift lies 2.45 in across and keeps 0.20 of the old soil, a false one.
+    // IMG_3003 is framed at 117 px an inch and IMG_3005 at 189, so perspective, which the scale at
+    // the ball does not take out, is the likely cause, unmeasured (the plan's P23b findings).
     pair(
+        "IMG_3003.jpeg",
+        "IMG_3005.jpeg",
+        NotRead(DivotClipped),
+        Some(Divot),
+        [(Left, Some(AnotherLine)), (Right, Some(Unaligned))],
+    ),
+    // The least sure pair, 1.15 in across, against the 24 in strip: guards `DIFF_LINE_BAND_IN`,
+    // `DIFF_ACROSS_IN`, `DIFF_MAX_RIVAL`, `DIFF_SLACK_IN` and `DIFF_PART_MIN_SQ_IN`, and
+    // `DIFF_MIN_CORRELATION`'s high end.
+    pair_on_strip(
         "IMG_3003.jpeg",
         "IMG_3005.jpeg",
         NotRead(NoNewDivot),
@@ -358,7 +403,7 @@ const PAIRS: [Pair; 14] = [
         [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
     ),
     // Other turf the cost and the kept share let through: `DIFF_MIN_CORRELATION`'s only guard
-    // (P21 finding 9), here and at IMG_2999 → IMG_3013.
+    // (P21 finding 9), here and at IMG_2999 → IMG_3013 against the 24 in strip.
     pair(
         "IMG_3019.jpeg",
         "IMG_3023.jpeg",
@@ -366,7 +411,17 @@ const PAIRS: [Pair; 14] = [
         Some(Divot),
         [(Up, Some(Unlike)), (Down, Some(Unaligned))],
     ),
+    // Since P23b `Unaligned` both ways, where against IMG_2999's 24 in strip (the next row) it is
+    // `Unlike` the photo's own way round.
     pair(
+        "IMG_2999.jpeg",
+        "IMG_3013.jpeg",
+        NotRead(DivotClipped),
+        Some(Divot),
+        [(Up, Some(Unaligned)), (Down, Some(Unaligned))],
+    ),
+    // At 0.45, `DIFF_MIN_CORRELATION`'s low end, it registers: a pick.
+    pair_on_strip(
         "IMG_2999.jpeg",
         "IMG_3013.jpeg",
         NotRead(DivotClipped),
@@ -381,12 +436,13 @@ const PAIRS: [Pair; 14] = [
         Some(Divot),
         [(Up, Some(AnotherLine)), (Down, Some(Unaligned))],
     ),
+    // Since P23b `Gone` the photo's own way round, where IMG_3005's 24 in strip was `AnotherLine`.
     pair(
         "IMG_3005.jpeg",
         "IMG_3011.jpeg",
         NotRead(DivotClipped),
         Some(Divot),
-        [(Up, Some(AnotherLine)), (Down, Some(Unaligned))],
+        [(Up, Some(Gone)), (Down, Some(Unaligned))],
     ),
 ];
 
@@ -649,8 +705,9 @@ fn both_ways(photo: &Frame) -> Vec<(TargetSide, SearchStrip)> {
 #[ignore = "reads P16's 12 gitignored divot photos; run with --include-ignored, in release"]
 fn each_photo_as_a_lines_first_and_against_the_photo_before_reads_nothing_wrong() {
     let mut findings = Findings::default();
-    // Each photo's strip as a line's first, for the pairs that read against it.
-    let mut strips: Vec<(&str, Frame)> = Vec::new();
+    // The two last strips each photo leaves as a line's first, for the pairs that read against
+    // them: its whole line, the reader's since P23b, and its 24 in strip ([`Against`]).
+    let mut strips: Vec<(&str, Frame, Frame)> = Vec::new();
     let mut read = 0;
     for photo in &PHOTOS {
         let frame = decode(photo.file);
@@ -665,10 +722,17 @@ fn each_photo_as_a_lines_first_and_against_the_photo_before_reads_nothing_wrong(
             got,
         );
         for pair in PAIRS.iter().filter(|pair| pair.photo == photo.file) {
-            let what = format!("{} against {}'s strip", pair.photo, pair.strip_of);
-            let (_, previous) = strips
+            let what = match pair.against {
+                Against::Line => format!("{} against {}'s line", pair.photo, pair.strip_of),
+                Against::Strip => format!("{} against {}'s 24 in strip", pair.photo, pair.strip_of),
+            };
+            let previous = strips
                 .iter()
-                .find(|(file, _)| *file == pair.strip_of)
+                .find(|(file, ..)| *file == pair.strip_of)
+                .map(|(_, line, strip)| match pair.against {
+                    Against::Line => line,
+                    Against::Strip => strip,
+                })
                 .unwrap_or_else(|| panic!("{what}: no strip"));
             let outcome = read_powder(&frame, Some(previous), None);
             let got = answer_of(&outcome);
@@ -711,7 +775,7 @@ fn each_photo_as_a_lines_first_and_against_the_photo_before_reads_nothing_wrong(
             }
         }
         if let Some(strip) = outcome.strip() {
-            strips.push((photo.file, strip.frame.clone()));
+            strips.push((photo.file, strip.reference.clone(), strip.frame.clone()));
         }
     }
     eprintln!("{read} of 12 photos read a divot as a line's first");

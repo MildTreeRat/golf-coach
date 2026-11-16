@@ -25,6 +25,7 @@ use app::Dirs;
 use contracts::club::ClubId;
 use contracts::drill::{crop_file, LevelEntry};
 use contracts::intent::ClubCategory;
+use contracts::low_point::POWDER_READER_VERSION;
 use contracts::powder::{
     PowderClubState, PowderLine, PowderNotRead, PowderSource, PowderStage, PowderState,
     PowderStrike,
@@ -343,7 +344,7 @@ fn a_first_divot_read_opens_the_line_and_is_stored_with_its_strip() {
         (one.club, one.category),
         (ClubId::SevenIron, ClubCategory::MidIron)
     );
-    assert_eq!(one.reader_version, 1);
+    assert_eq!(one.reader_version, POWDER_READER_VERSION);
     assert_eq!(one.captured_at, Timestamp::parse(TAKEN).unwrap());
     let crop = phone.store().crop_path("a1b2-1");
     assert_eq!(one.crop, Some(crop_file("a1b2-1")));

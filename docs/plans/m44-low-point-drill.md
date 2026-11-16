@@ -71,7 +71,7 @@ precondition.
 | **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ✅ Done *(2026-11-15)* |
 | **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ✅ Done *(2026-11-15)* |
 | **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ✅ Done *(2026-11-16)* — no tile flagged, `READ_AT_LEAST = Some(2)` |
-| **P23b** | 🪟 `impact::powder`: the line's reference is the last photo's whole line, and `POWDER_READER_VERSION` 2 | ⬜ |
+| **P23b** | 🪟 `impact::powder`: the line's reference is the last photo's whole line, and `POWDER_READER_VERSION` 2 | ✅ Done *(2026-11-16)* — no reading on the sheet moved |
 | **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ⬜ |
 | **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ⬜ |
 | **P26** | 🍎 The baseline's end, the block sheet and the level header | ⬜ |
@@ -2847,3 +2847,119 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    - `cargo test --release -p golf-lab --test powder_real -- --include-ignored` passes with the floor (2, in 15.6 s).
    - Clippy's count for `golf-lab` is 19, unchanged.
    - `cargo fmt --check` is clean.
+
+### P23b (2026-11-16)
+
+1. **The line's reference is the last photo's whole line.** `SearchStrip::reference`
+   (`crates/impact/src/powder/strip.rs`) is the search strip's every row that holds a pixel on the photo,
+   `STRIP_WIDTH_PX` wide and as tall as the line ran in the photo, with the half strip past each end the photo
+   saw. Rows wholly off the photo are left out, and off-photo pixels in a row it saw stay black, so the diff
+   still tells them unseen. **It rides on `Strip`, as `Strip::reference`, beside the crop's `frame`**, not as a
+   field of `Scene` and `NotRead`:
+   - every outcome that cut a strip carries it, so the real gate's pairs can read the reference a refusal left;
+   - no exhaustive `NotRead` pattern in the tests moved.
+   - The crop is unchanged: `strip.frame`, 440 × 480, centred where it was.
+   - `diff.rs`'s `is_a_strip` takes any height of one row or more at `STRIP_WIDTH_PX`. So a P22 strip of 480
+     rows is still a last strip. "Bytes of the wrong length" (P7 finding 4) is now a count that is not a whole
+     number of rows, and `DiffMiss::OtherSize`'s doc says so.
+   - `POWDER_READER_VERSION` is 2, with its ledger entry, and the contracts pin is renamed
+     `the_powder_reader_version_is_the_last_entry_on_its_ledger`.
+   - **On P16's photos** the reference is 910 rows (45.5 in, 1.2 MB) on IMG_2999, 620 on IMG_3003 and 605 on
+     IMG_3005, and 213 to 327 rows (10.7 to 16.4 in) on the eight close ones. So for most of them it is
+     *shorter* than the old fixed 633,600 bytes, which held black rows past the photo's edge.
+2. **The synthetic gate** (`crates/impact/tests/powder_synthetic.rs`, the drills now read against
+   `strip.reference`):
+   - `every_drill_is_read_end_to_end_with_no_wrong_reading` is unchanged: 17 read, 1 picked, 6 refused; ends
+     P50 0.15 in, P95 0.20 in, worst 0.20 in.
+   - **New: `every_drill_framed_at_about_35_in_of_line_reads_too`**, the same three drills at 21 to 25 px an
+     inch (`WIDER_BY_PPI` 7), the framing P22 finding 3 measured failing: 17 read, 2 picked, 5 refused, ends
+     as above. **P22's cascade is gone**: across step 20 reads. **Across step 17 is still a pick**, and the step
+     says so (`when_wider`). Framed at 23 px an inch against its reference's 25, that second photo of an
+     unchanged turf shows about 1.4 in more of the line at each end, and at its far end a sliver of the line's
+     first divot, which the reference photo did not reach. Checked: at 25 px an inch it is `no_new_divot`.
+     This is the decided design's own limit, not a plan change. P22 finding 3(a) put it as "a run the last
+     photo never saw", which is still `Holds::Unclear`.
+   - **The pin is renamed `a_wide_photo_reads_after_a_wide_one_and_is_a_pick_after_a_close_one`**, with three
+     branches:
+     - close after close (30 px an inch): read, as before;
+     - wide after wide (every photo at 16): read, the plan's "the wide photo reads";
+     - wide after close: still a pick, the limit's remainder.
+   - Every drill's strip is 440 × 480, and every reference is 440 wide and at least 480 tall
+     (`holds_its_photos_line`).
+3. **`powder_diff.rs` keeps P21's pairs on the 24 in strip**, a last strip the reader still takes. Only the
+   not-a-strip case's input changed: a byte count that is not a whole number of rows. **Measured first with the
+   helper on the reference**: 10 of 11 passed. The even-grass twins' first pose read the new divot right (−0.85
+   to 3.85 in, drawn −1 to 4) at a rival of 0.895, under `DIFF_MAX_RIVAL`'s 0.9. On even grass the two shifts
+   differ only in how much of the longer strip lies over the photo, and a cost is a mean, so the reading came
+   from the overlap and not the turf. That is a pick turned into a reading by luck, so the pairs stay on the
+   strip, and the helper's doc says why.
+   - **For P29**: on whole-line references the rival rule is held only by real turf. No synthetic case guards it
+     there.
+4. **The real gate passes with P23's floor** (2, in 16.8 s). **No reading on the contact sheet moved**: the
+   sequence holds every row as P22 wrote it, with IMG_2999 at −5.9 to 7.15 in and IMG_3023 at 1.6 to 5.45 in,
+   so the phase did not stop for the user's eye. `target/tmp/powder_real/contact.png` was rewritten with the
+   same outcomes. No pair's reading moved either. **What moved, all in the pairs** (`PAIRS`, now 16):
+   - **IMG_3005 against IMG_3003's line no longer registers.** The left way round is `AnotherLine`: the best
+     shift lies 2.45 in across and keeps 0.20 of the old soil, a false one. So the photo is a new line,
+     `divot_clipped` from `divot`, where P22 had `no_new_divot` carried. That is a refusal for a refusal.
+     IMG_3003 is framed at 117 px an inch and IMG_3005 at 189, and over IMG_3003's 31 in the scale at the ball
+     does not hold. Perspective is the likely cause, and it is unmeasured.
+   - IMG_3003 against IMG_2999's line: `Unaligned` both ways (the right way was `AnotherLine`).
+   - IMG_3011 against IMG_3005's line: `Gone` up (was `AnotherLine`).
+   - IMG_3013 against IMG_2999's line: `Unaligned` up (was `Unlike`).
+   - The five pairs that register still do. Their shifts across are as P21 measured (0.2, 0.15, 0.3, 0.25 and
+     0.05 in), and share, rival, kept and correlation are within 0.05 of P21's.
+   - **Two rows are added against the 24 in strip** (`Against::Strip`, `pair_on_strip`): IMG_3005 against
+     IMG_3003's, and IMG_3013 against IMG_2999's, both P22's rows unchanged. They keep the guards of the
+     tunables P21 swept on 24 in strips (P21 finding 4): the band, `DIFF_ACROSS_IN`, `DIFF_MAX_RIVAL`,
+     `DIFF_SLACK_IN`, `DIFF_PART_MIN_SQ_IN`, and both ends of `DIFF_MIN_CORRELATION`. Against the whole line,
+     both pairs miss earlier. No tunable was re-swept on whole-line references; that is P29's data to do it on.
+5. **The trade the real pair shows. For P24, P29 and the user**:
+   - The whole-line reference reads a wide photo after a wide one.
+   - A *closer* photo after a much wider one can now fail to register where the 24 in strip did, as IMG_3005
+     after IMG_3003 does. It is then read as a new line's. That gave a refusal here. But on a used line with only
+     an old divot whole in view (a miss, D20), a fresh-line read could read that old divot as new, with
+     `new_line`. Any photo that fails to register carried that risk before; the longer reference makes failing
+     likelier when framing differs a lot.
+   - `diff.rs`'s *What it cannot tell* now says the scale's error grows over a longer reference: on IMG_2999's
+     45.5 in, 2 % is 0.45 in at its ends, past `DIFF_SLACK_IN`'s 0.3 in.
+   - If P29 shows it, one fix is to register on a 24 in window and judge runs on the whole line. The stored bytes
+     carry no offset, so the window's place would have to be stored (a `contracts` change) or the reference
+     padded so that its middle is the window. Not done here: the plan decided the reference, and the gate
+     passes.
+6. **For P24**:
+   - Store `outcome.strip().reference`'s bytes as `last/line.rgb` on a Read or a NeedsPick, and `strip.frame`
+     as the crop, 440 × 480 as before.
+   - Rebuild a reference as `Frame { width: STRIP_WIDTH_PX, height: len / (STRIP_WIDTH_PX × 3), rgb }`. A
+     count that is not a whole number of rows is not well formed, and the reader answers a pick itself.
+   - P23 finding 5 stands: `crates/app/src/powder.rs`'s module doc (*The reference (C12)*) is P24's to correct.
+   - `crates/app/tests/powder_record.rs` now pins `reader_version` to `POWDER_READER_VERSION`, not a literal 1.
+7. **Off the Files line**:
+   - The lab's `read_powder.rs`: `--sequence` moves to `strip.reference`, and its module doc says so.
+   - The lab's `tests/read_powder.rs`: its stood-in strip carries a 300-row reference, and the reader asserts
+     that what it is handed is that reference.
+   - `crates/impact/tests/powder_diff.rs` (finding 3).
+   - `crates/contracts/tests/low_point.rs` and `crates/contracts/tests/powder.rs`: four and two wire literals
+     `1` now follow `POWDER_READER_VERSION`, as `tests/drill.rs` follows `TAPE_READER_VERSION`.
+   - `crates/app/tests/powder_record.rs` (finding 6).
+   - Its unit tests: `strip.rs` gains one (the reference's rows), and `diff.rs`'s not-a-strip test is renamed for
+     its new cases (no rows, any height).
+8. **For P30**:
+   - CLAUDE.md's and ARCHITECTURE's `impact` sentences should say that the line's reference is the last photo's
+     whole line since P23b, and that the crop is the 24 in strip.
+   - ADR-038's addendum should record option (a), with finding 5's trade.
+   - CONFORMANCE's powder-gate section (P22 finding 10) should name the two pairs held on the 24 in strip.
+9. **Cost**:
+   - The real gate takes 16.8 s in `--release`, against 15.6 s.
+   - The synthetic file takes 3.8 s in `--release`, and 54 s in a debug build with its third test, against 40 s.
+10. **Verify**:
+    - `cargo test -p impact` passes: 87 unit tests (1 new) and every test binary, among them `powder_synthetic`
+      (3) and `powder_diff` (11).
+    - `cargo test -p contracts` passes (16 binaries).
+    - `cargo test --release -p golf-lab --test powder_real -- --include-ignored` passes with the floor.
+    - `cargo test -p golf-lab` passes, and so do every test that stamps the version: `analysis --test powder`,
+      `feedback --test powder_rules`, `storage --test drill_store`, and `app`'s `powder_record`,
+      `powder_progress`, `export_roundtrip` and the three tape tests.
+    - `ort_reach` and the doc-truth test (91) pass.
+    - Clippy's counts are unchanged: `impact` 6, `contracts` 5, `golf-lab` 19, `app` 19.
+    - `cargo fmt --check` is clean, and `cargo doc` warns about nothing in `powder/` or `low_point`.

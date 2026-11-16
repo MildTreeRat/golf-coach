@@ -144,13 +144,13 @@ fn the_wire_names_are_pinned() {
         serde_json::to_value(powder(Some(1.2), Some(4.0), Some(2.6))).unwrap(),
         json!({
             "divot_start_in": 1.2, "divot_end_in": 4.0, "low_point_in": 2.6,
-            "method": "foot_powder", "method_version": 1,
+            "method": "foot_powder", "method_version": POWDER_READER_VERSION,
         })
     );
     // And the other way, with every key spelled as it is written.
     let read: GroundContact = serde_json::from_value(json!({
         "divot_start_in": -0.5, "divot_end_in": 3.0,
-        "method": "foot_powder", "method_version": 1,
+        "method": "foot_powder", "method_version": POWDER_READER_VERSION,
     }))
     .unwrap();
     assert_eq!(read, powder(Some(-0.5), Some(3.0), None));
@@ -174,13 +174,13 @@ fn an_unread_quantity_is_an_absent_key_and_a_null_still_reads_as_absent() {
     assert!(!written.to_string().contains("null"));
 
     let absent: GroundContact = serde_json::from_value(json!({
-        "method": "foot_powder", "method_version": 1,
+        "method": "foot_powder", "method_version": POWDER_READER_VERSION,
     }))
     .unwrap();
     assert_eq!(absent, powder(None, None, None));
     let null: GroundContact = serde_json::from_value(json!({
         "divot_start_in": null, "divot_end_in": null, "low_point_in": null,
-        "attack_angle_deg": null, "method": "foot_powder", "method_version": 1,
+        "attack_angle_deg": null, "method": "foot_powder", "method_version": POWDER_READER_VERSION,
     }))
     .unwrap();
     assert_eq!(null, powder(None, None, None));
@@ -194,8 +194,9 @@ fn an_unknown_method_is_refused() {
 }
 
 /// The ledger starts at 1, and 0 is no entry (the constant's doc). Bumping it is a deliberate act
-/// with a ledger line beside it, so this line moves with that line, in the same change.
+/// with a ledger line beside it, so this line moves with that line, in the same change: 2 is the
+/// reader that reads each photo against the last photo's whole line (the M44 plan's P23b).
 #[test]
-fn the_powder_reader_version_is_the_first_entry_on_its_ledger() {
-    assert_eq!(POWDER_READER_VERSION, 1);
+fn the_powder_reader_version_is_the_last_entry_on_its_ledger() {
+    assert_eq!(POWDER_READER_VERSION, 2);
 }

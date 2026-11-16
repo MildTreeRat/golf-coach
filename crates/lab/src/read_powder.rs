@@ -49,9 +49,12 @@
 //! # `--sequence`: the reference is the line's last strip
 //!
 //! Without it, every photo is read as a fresh line's (`previous: None`). With it, a photo is read
-//! against the strip of the latest photo before it that came out [`PowderOutcome::Read`] or
-//! [`PowderOutcome::NeedsPick`], which is the phone's rule for `last/line.rgb` (C12, the module doc
-//! of `crates/app/src/powder.rs`): a pick's divot is on the grass whatever becomes of it. Every
+//! against the line's reference left by the latest photo before it that came out
+//! [`PowderOutcome::Read`] or [`PowderOutcome::NeedsPick`], which is the phone's rule for
+//! `last/line.rgb` (C12, the module doc of `crates/app/src/powder.rs`): a pick's divot is on the
+//! grass whatever becomes of it. **Since P23b the reference is that photo's whole search strip**
+//! (`impact::powder::Strip::reference`), as long as the line ran in it, and not the 24 in strip
+//! its review draws. Every
 //! refusal leaves the reference where it was, `no_new_divot` and `divot_clipped` included, so a
 //! retake still shows the divot as new. **This departs from `read-tape` on purpose**, which moves
 //! its reference on `mark_clipped` and `no_new_mark` too: the desk follows its own drill's phone
@@ -822,7 +825,7 @@ pub fn read_powder_photos_with(
         }
         if let PowderOutcome::Read(_) | PowderOutcome::NeedsPick(_) = &outcome {
             if let Some(strip) = outcome.strip() {
-                reference = Some((name, strip.frame.clone()));
+                reference = Some((name, strip.reference.clone()));
             }
         }
     }

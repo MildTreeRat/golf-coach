@@ -227,7 +227,7 @@ fn a_read_strike_writes_every_field_c3_names_by_its_wire_name() {
         "strike_id": "3fa2-41", "player_id": "aaron", "club": "7i", "category": "mid_iron",
         "line_id": "3fa2-P2", "n_on_line": 6, "captured_at": WHEN, "stage": "ladder",
         "window_in": 2.0, "divot_start_in": 1.2, "divot_end_in": 4.0, "source": "read",
-        "reader_version": 1, "crop": "crops/3fa2-41.jpg",
+        "reader_version": POWDER_READER_VERSION, "crop": "crops/3fa2-41.jpg",
     });
     assert_eq!(serde_json::to_value(read_strike()).unwrap(), wire);
     assert_eq!(
@@ -265,7 +265,7 @@ fn a_strike_not_read_writes_an_absent_value_as_an_absent_key() {
     let wire = json!({
         "strike_id": "3fa2-41", "player_id": "aaron", "club": "7i", "category": "mid_iron",
         "line_id": "3fa2-P2", "n_on_line": 6, "captured_at": WHEN, "stage": "baseline",
-        "not_read": "no_scale", "reader_version": 1,
+        "not_read": "no_scale", "reader_version": POWDER_READER_VERSION,
     });
     assert_eq!(serde_json::to_value(not_read_strike()).unwrap(), wire);
     assert_eq!(

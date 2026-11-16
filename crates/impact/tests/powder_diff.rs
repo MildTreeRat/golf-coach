@@ -2,10 +2,11 @@
 //! photos of a powder line on dormant grass. [M44 P21]
 //!
 //! Each pair is one patch of turf, a [`World`] in inches, drawn twice by `powder_scene` through two
-//! camera poses ([`Pose`], both `powder_scene`'s since P22, which moved them there): a turn, a scale and a place in the photo, as two photos taken from where
-//! the golfer stood are. The first photo is read as a fresh line's and its strip is the line's last
-//! (C12); the second is read against it. So which divot is new, where it starts and ends, and which
-//! side the target is on, are the test's to know. The real-photo check is P16's photos of
+//! camera poses ([`Pose`], both `powder_scene`'s since P22, which moved them there): a turn, a scale
+//! and a place in the photo, as two photos taken from where the golfer stood are. The first photo is
+//! read as a fresh line's and its 24 in strip is the line's last (C12, and [`last_strip`] for why
+//! not the reader's whole-line reference since P23b); the second is read against it. So which divot is new, where it starts
+//! and ends, and which side the target is on, are the test's to know. The real-photo check is P16's photos of
 //! 2026-11-14, read pair by pair at P21 (the M44 plan's P21 findings), and gated from P22.
 //!
 //! **The bound**, on every reading here: each end within [`ENDS_WITHIN_IN`] of the drawn one, as
@@ -25,8 +26,19 @@ use powder_scene::{keep, photo, Pose, World, PHOTO_SIZE};
 /// How far a read divot's start or end may lie from the drawn one, inches: `powder_divot.rs`'s.
 const ENDS_WITHIN_IN: f64 = 0.35;
 
-/// The strip a fresh read of `world` from `pose` cuts, which becomes the line's last: from a
-/// reading, or from a pick when `given` is needed to say the side.
+/// The strip a fresh read of `world` from `pose` cuts, as the line's last: from a reading, or from a
+/// pick when `given` is needed to say the side.
+///
+/// **The 24 in strip, not the reader's reference** (P23b). Since P23b the reader leaves its photo's
+/// whole search strip as the line's last ([`Strip::reference`]), and these pairs keep P21's 24 in
+/// one, which is still a last strip, the one a photo showing 24 in of the line leaves. It holds the
+/// diff's rules where the last strip lies wholly over the second photo at every shift that matters,
+/// so that two shifts compare on the turf alone: against the whole line, the even-grass twins'
+/// first pose registers with a rival of 0.895, under [`impact::powder::DIFF_MAX_RIVAL`], because
+/// on even grass the two shifts differ only in how much of the longer strip each leaves over the
+/// photo, and a cost is a mean over what it leaves. It reads the new divot right by that alone (the
+/// plan's P23b findings). The drills read against the
+/// reader's own reference (`powder_synthetic.rs`), and so does the real gate.
 fn last_strip(world: &World, pose: Pose, given: Option<[f64; 2]>, name: &str) -> Frame {
     let frame = photo(world, pose);
     let outcome = read_powder(&frame, None, given);
@@ -256,16 +268,19 @@ fn a_new_divot_running_off_the_photo_is_clipped_and_an_old_trough_off_it_is_not(
 
 #[test]
 fn a_last_strip_that_is_no_strip_sends_the_photo_to_a_pick_never_a_reading() {
-    // P7 finding 4: bytes of the wrong length, or a strip of nothing but black.
+    // P7 finding 4: bytes of the wrong length, or a strip of nothing but black. Since P23b a last
+    // strip is any number of whole rows, so the wrong length is one that is not, framed as a caller
+    // rebuilding it from the bytes would frame it.
     let world = hit_once()
         .with_divot([-0.5, 4.5], 2.0, 3.0)
         .with_ball([0.2, 8.0]);
     let frame = photo(&world, first_pose());
+    let ragged = STRIP_WIDTH_PX * (STRIP_HEIGHT_PX - 1) * 3 + 5;
     for previous in [
         Frame {
             width: STRIP_WIDTH_PX,
-            height: STRIP_HEIGHT_PX - 1,
-            rgb: vec![120; STRIP_WIDTH_PX * (STRIP_HEIGHT_PX - 1) * 3],
+            height: ragged / (STRIP_WIDTH_PX * 3),
+            rgb: vec![120; ragged],
         },
         Frame {
             width: STRIP_WIDTH_PX,

@@ -591,13 +591,20 @@ fn a_side_given_by_hand_reaches_the_reader_and_one_naming_no_photo_is_refused() 
 const PHOTO: (usize, usize) = (200, 160);
 const GREY: u8 = 60;
 
+/// The stood-in reference's height: the line as long as the stood-in photo ran it, longer than the
+/// strip's 120 rows.
+const REFERENCE_ROWS: usize = 300;
+
 /// A scene on a 200 × 160 photo, for a right-hander: the line up the photo at `x` 100.5, the ball
 /// on it at the bottom, the target to the photo's left, and a 40 × 120 strip turned so that its `+x`
 /// runs toward the target, `x` 20 on the line, four pixels an inch. The strip's first byte is
-/// `tag`, so what a photo is read against is seen by it.
+/// `tag`, and so is its reference's, so what a photo is read against is seen by it; the reference
+/// is [`REFERENCE_ROWS`] tall, so that it is seen to be the reference and not the strip (P23b).
 fn scene(tag: u8) -> Scene {
     let mut strip = vec![90; 40 * 120 * 3];
     strip[0] = tag;
+    let mut reference = vec![90; 40 * REFERENCE_ROWS * 3];
+    reference[0] = tag;
     Scene {
         line: FoundLine {
             ends: [[100.5, 20.5], [100.5, 140.5]],
@@ -616,6 +623,11 @@ fn scene(tag: u8) -> Scene {
                 width: 40,
                 height: 120,
                 rgb: strip,
+            },
+            reference: Frame {
+                width: 40,
+                height: REFERENCE_ROWS,
+                rgb: reference,
             },
             line_x_px: 20.0,
             px_per_in: 4.0,
@@ -676,6 +688,8 @@ fn a_sequence_reads_against_the_last_read_or_picked_strip_and_draws_what_was_fou
     let against = RefCell::new(Vec::new());
     let given = RefCell::new(Vec::new());
     let mut read = |photo: &Frame, previous: Option<&Frame>, toward: Option<[f64; 2]>| {
+        // Since P23b the reference is the strip's whole line, never the strip itself.
+        assert!(previous.is_none_or(|strip| strip.height == REFERENCE_ROWS));
         against
             .borrow_mut()
             .push(previous.map(|strip| strip.rgb[0]));
