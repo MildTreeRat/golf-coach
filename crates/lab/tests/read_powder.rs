@@ -30,7 +30,8 @@ use golf_lab::read_powder::{
 use image::{Rgb, RgbImage};
 use impact::powder::{
     Divot, FoundLine, PowderOutcome, PowderPick, PowderReading, PowderRefusal, ScaleBall, Scene,
-    SideFrom, Strip, StripMap, TargetSide,
+    SideFrom, Strip, StripMap, TargetSide, STRIP_HEIGHT_PX, STRIP_LINE_X_PX, STRIP_PX_PER_IN,
+    STRIP_WIDTH_PX,
 };
 use impact::Frame;
 use serde_json::{json, Value};
@@ -513,8 +514,9 @@ fn a_path_that_is_not_there_is_refused_before_any_is_read_and_so_is_an_empty_fol
 
 /// The reader's ball and side, through the binary: a drawn line across tan grass with a yellow ball
 /// by it and no divot has its ball and no side of its own (`no_direction`), and `--toward` gives
-/// it one, printed as `given`; past the side the reader answers P19's stand-in `no_new_divot` until
-/// P20 cuts the strip. A `--toward` naming no photo read is refused before any is. [M44 P19]
+/// it one, printed as `given`; past the side, with no soil by the line, the reader cuts its strip and
+/// answers `no_new_divot` with it (P20). A `--toward` naming no photo read is refused before any is.
+/// [M44 P19; the strip P20]
 #[test]
 fn a_side_given_by_hand_reaches_the_reader_and_one_naming_no_photo_is_refused() {
     let dir = tempfile::tempdir().unwrap();
@@ -563,7 +565,11 @@ fn a_side_given_by_hand_reaches_the_reader_and_one_naming_no_photo_is_refused() 
     assert_eq!(line["side"]["from"], "given", "{line}");
     let toward: [f64; 2] = serde_json::from_value(line["side"]["toward"].clone()).unwrap();
     assert!(toward[0].abs() < 0.02 && toward[1] > 0.999, "{line}");
-    assert!(line.get("strip").is_none(), "{line}");
+    let strip = &line["strip"];
+    assert_eq!(strip["width"], json!(STRIP_WIDTH_PX), "{line}");
+    assert_eq!(strip["height"], json!(STRIP_HEIGHT_PX), "{line}");
+    assert_eq!(strip["line_x_px"], json!(STRIP_LINE_X_PX), "{line}");
+    assert_eq!(strip["px_per_in"], json!(STRIP_PX_PER_IN), "{line}");
 
     let out = golf_lab(&[
         "read-powder",

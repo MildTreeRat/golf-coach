@@ -12,7 +12,9 @@
 //!   runs up it ([`recentre`]), in `line.rs`;
 //! - P19 the scale ball ([`ScaleBall`], [`find_scale_ball`]) in `ball.rs`, and the target's side
 //!   ([`TargetSide`], [`find_side`], or [`given_side`] when the golfer gives it) in `side.rs`;
-//! - P20 cuts the strip ([`Strip`]) and finds the divot on a fresh line ([`Divot`]);
+//! - P20 cuts the strip ([`Strip`], [`SearchStrip`]) at a fixed size ([`STRIP_WIDTH_PX`],
+//!   [`STRIP_HEIGHT_PX`]) in `strip.rs`, and finds the divot on a fresh line ([`soil_runs`],
+//!   [`on_a_fresh_line`], [`Divot`]) in `divot.rs`;
 //! - P21 finds the newest divot against the line's last strip, and says when a line is new;
 //! - P22 joins them into [`read_powder`] whole.
 //!
@@ -43,12 +45,18 @@
 use crate::Frame;
 
 mod ball;
+mod divot;
 mod line;
 mod side;
+mod strip;
 
 pub use ball::{
     find_scale_ball, BALL_BLOCK_SHARE, BALL_DIAMETER_IN, BALL_FILL, BALL_HUE_DEG, BALL_MAX_ASPECT,
     BALL_MAX_GAP, BALL_SAT_MIN, BALL_SIZE_SHARES, BALL_VALUE_MIN, BALL_WORK_SIDE_PX,
+};
+pub use divot::{
+    on_a_fresh_line, soil_runs, Fresh, SoilRun, DIVOT_END_CLEAR_IN, DIVOT_END_MIN_IN,
+    DIVOT_NEAR_IN, DIVOT_RUNS_ON_SHARE, LOOSE_SOIL_RATIO, SOIL_SMOOTH_IN,
 };
 pub use line::{
     find_line, recentre, Recentred, ANGLE_STEPS, HALF_WIDTH_SHARES, LINE_DENSITY_MIN,
@@ -58,8 +66,13 @@ pub use line::{
     SOLID_MIN_FILL, SOLID_SHARE,
 };
 pub use side::{
-    divot_reach, find_side, given_side, side_from_reach, DivotReach, SoilSide, SIDE_MARGIN,
-    SIDE_NEAR_IN, SOIL_BLOCK_IN, SOIL_LUM_RATIO, SOIL_MIN_AREA_SQ_IN, SOIL_REF_PERCENTILE,
+    divot_reach, find_side, given_side, side_from_reach, soil_floor, DivotReach, SoilSide,
+    SIDE_MARGIN, SIDE_NEAR_IN, SOIL_BLOCK_IN, SOIL_LUM_RATIO, SOIL_MIN_AREA_SQ_IN,
+    SOIL_REF_PERCENTILE,
+};
+pub use strip::{
+    SearchStrip, STRIP_AFTER_IN, STRIP_ALONG_IN, STRIP_BEFORE_IN, STRIP_HEIGHT_PX, STRIP_LINE_X_PX,
+    STRIP_PX_PER_IN, STRIP_WIDTH_PX,
 };
 
 /// What [`read_powder`] answers for one photo: the M44 plan's C8. [M44 P17]
@@ -78,8 +91,6 @@ pub enum PowderOutcome {
     /// finding 3): the line on `no_scale`, the line and the ball on `no_direction`, and the whole
     /// scene with its strip on `no_new_divot` and `divot_clipped`, where the facade holds a
     /// `no_new_divot` strike pending with its strip (C15). Nothing on `no_line` or `decode_failed`.
-    /// Until P20 cuts the strip, `no_new_divot` is [`read_powder`]'s stand-in past the side, with
-    /// the line, the ball and the side and no strip.
     NotRead {
         reason: PowderRefusal,
         line: Option<FoundLine>,
@@ -350,7 +361,9 @@ pub enum PowderRefusal {
     /// The scene was found, and nothing by the line is new since its last strip: D13's "No divot",
     /// and D20's miss.
     NoNewDivot,
-    /// The new divot runs out of the photo, so one of its ends cannot be placed.
+    /// The new divot runs out of the photo, so one of its ends cannot be placed. Since P20 also a
+    /// divot whose soil runs on past its end through loose soil that runs out of the photo, as an
+    /// old trough's does, and one running past the strip's own reach (`strip.rs`).
     DivotClipped,
     /// The photo is not pixels this reader can read: from [`read_powder`], a frame that is not well
     /// formed ([`Frame::is_well_formed`]); from a caller, a photo that would not decode.
@@ -385,17 +398,24 @@ impl PowderRefusal {
 /// `None` reads the photo as a fresh line's. `given` is the golfer's answer to "Which direction
 /// were you hitting in?" (D21 step 3) as a direction in the photo's pixels, when they gave one: it
 /// wins over the photo's own side, as a declaration does, and one lying along the line says nothing
-/// ([`given_side`]). [M44 P17; the line P18; the ball and the side P19]
+/// ([`given_side`]). [M44 P17; the line P18; the ball and the side P19; the strip and the divot
+/// P20]
 ///
 /// **The stages so far, in order**, each refusal keeping what came before it (the module doc):
 /// a photo that is not well formed ([`Frame::is_well_formed`]) is `decode_failed`; one with no line
 /// ([`find_line`]) is `no_line`; no ball by the line ([`find_scale_ball`]) is `no_scale` with the
-/// line; and no side, given or read ([`find_side`]), is `no_direction` with the line and the ball.
+/// line; and no side, given or read ([`find_side`]'s rule), is `no_direction` with the line and
+/// the ball. Past the side the search strip is cut ([`SearchStrip`]), the soil by the line is found
+/// on it ([`soil_runs`]), and the fresh-line rule ([`on_a_fresh_line`]) answers: one run whole is a
+/// reading of one divot, one cut by the photo's edge is `divot_clipped`, none is `no_new_divot`,
+/// and two, or one whose soil runs on past its end, are the golfer's pick. Every answer past the
+/// side carries its strip, a window of the search strip's rows centred on the divot, or on the
+/// runs, or else on the ball's foot.
 ///
-/// **Past the side, `no_new_divot` until P20**, with the line, the ball and the side and no strip:
-/// the strip and the divot are the next stage, nothing cuts or looks for them yet, and a photo is
-/// never answered with a divot nobody placed (ADR-010 §2). It stands for "not yet looked for" as
-/// P18's `no_scale` did, and P20 replaces it with the stage.
+/// **`previous` is not yet read** (P21's): every photo is read as a fresh line's, so a reading's
+/// `new_line` is never set, and a line's later photo, with its older divots by the line, is read
+/// as if they were all new (two runs are a pick, one is a divot). The side and the soil share one
+/// floor ([`soil_floor`]), so the photo is cut into soil blocks once.
 pub fn read_powder(
     photo: &Frame,
     previous: Option<&Frame>,
@@ -417,9 +437,13 @@ pub fn read_powder(
             strip: None,
         };
     };
+    let blocks = side::SoilBlocks::of(photo, &ball);
     let side = given
         .and_then(|toward| given_side(&line, toward))
-        .or_else(|| find_side(photo, &line, &ball));
+        .or_else(|| {
+            let reach = side::reach_of(blocks.as_ref()?, &line, &ball)?;
+            side_from_reach(&reach)
+        });
     let Some(side) = side else {
         return PowderOutcome::NotRead {
             reason: PowderRefusal::NoDirection,
@@ -429,12 +453,83 @@ pub fn read_powder(
             strip: None,
         };
     };
-    PowderOutcome::NotRead {
-        reason: PowderRefusal::NoNewDivot,
-        line: Some(line),
-        ball: Some(ball),
-        side: Some(side),
-        strip: None,
+    // A found ball's scale is always one, so the search strip is always cut; were it not, the
+    // photo has no scale to place a divot by.
+    let Some(search) = SearchStrip::cut(photo, &line, &ball, &side) else {
+        return PowderOutcome::NotRead {
+            reason: PowderRefusal::NoScale,
+            line: Some(line),
+            ball: None,
+            side: None,
+            strip: None,
+        };
+    };
+    // A photo too small for three soil blocks a side cannot say what soil is, so its divot is the
+    // golfer's to pick; no photo holding a ball and a line is that small.
+    let runs = blocks.map(|blocks| soil_runs(&search, blocks.floor));
+    let fresh = runs.as_deref().map_or(Fresh::Pick, on_a_fresh_line);
+    let scene = |row: f64| {
+        let (strip, first) = search.window(row);
+        (
+            Scene {
+                line,
+                ball,
+                side,
+                strip,
+            },
+            first as f64,
+        )
+    };
+    match fresh {
+        Fresh::Divot(run) => {
+            let (scene, first) = scene(run.middle_row());
+            let divot = Divot {
+                start_px: [run.start_px[0], run.start_px[1] - first],
+                end_px: [run.end_px[0], run.end_px[1] - first],
+                start_in: run.start_in(),
+                end_in: run.end_in(),
+            };
+            PowderOutcome::Read(PowderReading {
+                scene,
+                new_line: false,
+                divots: vec![divot],
+            })
+        }
+        Fresh::Pick => {
+            // The middle of every run, so the golfer sees what is to be told apart.
+            let rows = runs
+                .iter()
+                .flatten()
+                .fold(None, |span: Option<[f64; 2]>, run| {
+                    Some(span.map_or(run.rows, |[top, bottom]| {
+                        [top.min(run.rows[0]), bottom.max(run.rows[1])]
+                    }))
+                });
+            let row = rows.map_or(search.ball_row, |[top, bottom]| (top + bottom) / 2.0);
+            PowderOutcome::NeedsPick(PowderPick {
+                scene: scene(row).0,
+            })
+        }
+        Fresh::Clipped(run) => {
+            let (scene, _) = scene(run.middle_row());
+            PowderOutcome::NotRead {
+                reason: PowderRefusal::DivotClipped,
+                line: Some(line),
+                ball: Some(ball),
+                side: Some(side),
+                strip: Some(scene.strip),
+            }
+        }
+        Fresh::NoDivot => {
+            let (scene, _) = scene(search.ball_row);
+            PowderOutcome::NotRead {
+                reason: PowderRefusal::NoNewDivot,
+                line: Some(line),
+                ball: Some(ball),
+                side: Some(side),
+                strip: Some(scene.strip),
+            }
+        }
     }
 }
 

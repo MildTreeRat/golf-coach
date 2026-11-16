@@ -103,18 +103,13 @@ fn holds_side(side: &TargetSide, toward: [f64; 2], name: &str) {
     );
 }
 
-/// The reader's answer past the side: P19's stand-in `no_new_divot`, with the line, the ball and
-/// the side and no strip, until P20 cuts it. Returns the side.
+/// The side the reader settled, whatever P20's divot made of the photo past it (a reading, a pick,
+/// or a refusal with its strip). Returns the side.
 fn read_side(photo: &Frame, given: Option<[f64; 2]>, name: &str) -> TargetSide {
-    match read_powder(photo, None, given) {
-        PowderOutcome::NotRead {
-            reason: PowderRefusal::NoNewDivot,
-            line: Some(_),
-            ball: Some(_),
-            side: Some(side),
-            strip: None,
-        } => side,
-        outcome => {
+    let outcome = read_powder(photo, None, given);
+    match (outcome.side(), outcome.strip()) {
+        (Some(side), Some(_)) => *side,
+        _ => {
             keep(photo, name);
             panic!("{name}: {outcome:?}")
         }

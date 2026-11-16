@@ -15,7 +15,9 @@
 //! - **Powder lines** ([`Line`]): a band of bluish white, sprayed, so only [`Line::cover`] of its
 //!   pixels are powder and the grass shows through the rest.
 //! - **Divots** ([`Divot`]): dark soil over the grass and the powder, which breaks a line where it
-//!   crosses it.
+//!   crosses it. [`Divot::across`] places one by inches from a line, as the reader measures it.
+//! - **Loose soil** ([`Scene::loose`]): turned soil with dead grass through it, lighter than a
+//!   divot's and darker than grass, under the divots: what P16's troughs run on into. [M44 P20]
 //! - **Things**: white shoes ([`Scene::shoes`], solid ellipses), yellow range balls, and an orange
 //!   alignment stick, each a colour P16's photos hold.
 //!
@@ -36,6 +38,8 @@ pub const DARK_GAP: [u8; 3] = [92, 82, 64];
 pub const GREEN: [u8; 3] = [108, 124, 78];
 pub const POWDER: [u8; 3] = [214, 222, 233];
 pub const SOIL: [u8; 3] = [78, 62, 46];
+/// Between the reader's soil floor and its loose-soil one on this grass (`LOOSE_SOIL_RATIO`).
+pub const LOOSE_SOIL: [u8; 3] = [104, 88, 64];
 pub const SHOE: [u8; 3] = [238, 240, 243];
 pub const BALL: [u8; 3] = [216, 228, 52];
 pub const STICK: [u8; 3] = [236, 132, 32];
@@ -110,6 +114,44 @@ pub struct Divot {
     pub width_px: f64,
 }
 
+impl Divot {
+    /// A divot across `line`, its long axis across it, from `from_in` to `to_in` inches from the
+    /// line's axis along `toward` (a unit vector across the line), `width_in` wide, its middle
+    /// `along_in` inches along the line from the line's middle (toward [`Line::along`]), at `ppi`
+    /// photo pixels an inch.
+    pub fn across(
+        line: &Line,
+        toward: [f64; 2],
+        [from_in, to_in]: [f64; 2],
+        width_in: f64,
+        along_in: f64,
+        ppi: f64,
+    ) -> Divot {
+        let middle = (from_in + to_in) / 2.0 * ppi;
+        let along = line.along();
+        Divot {
+            centre: [
+                line.centre[0] + toward[0] * middle + along[0] * along_in * ppi,
+                line.centre[1] + toward[1] * middle + along[1] * along_in * ppi,
+            ],
+            angle_deg: toward[0].atan2(-toward[1]).to_degrees(),
+            length_px: (to_in - from_in) * ppi,
+            width_px: width_in * ppi,
+        }
+    }
+
+    /// Whether a photo point lies in it.
+    pub fn holds(&self, at: [f64; 2]) -> bool {
+        in_ellipse(
+            self.centre,
+            self.angle_deg,
+            self.length_px,
+            self.width_px,
+            at,
+        )
+    }
+}
+
 /// A solid ellipse of one colour.
 #[derive(Debug, Clone, Copy)]
 pub struct Blob {
@@ -128,13 +170,15 @@ fn in_ellipse(centre: [f64; 2], angle_deg: f64, length: f64, width: f64, [x, y]:
     (along / (length / 2.0)).powi(2) + (across / (width / 2.0)).powi(2) <= 1.0
 }
 
-/// One photo: grass, then lines, then divots, then things, each over the last.
+/// One photo: grass, then lines, then loose soil, then divots, then things, each over the last.
 #[derive(Debug, Clone, Default)]
 pub struct Scene {
     pub width: usize,
     pub height: usize,
     pub lines: Vec<Line>,
     pub divots: Vec<Divot>,
+    /// Patches of loose soil, drawn under the divots. [M44 P20]
+    pub loose: Vec<Divot>,
     pub shoes: Vec<Blob>,
     /// Balls: centre and radius.
     pub balls: Vec<([f64; 2], f64)>,
@@ -212,6 +256,9 @@ impl Scene {
             )
         }) {
             return SOIL;
+        }
+        if self.loose.iter().any(|patch| patch.holds(at)) {
+            return LOOSE_SOIL;
         }
         let draw = hash(column, row, 1);
         for line in &self.lines {

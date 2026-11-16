@@ -86,7 +86,10 @@
 //! photo so the line runs up it (`powder::find_line`, `powder::recentre`), and since P19 the yellow
 //! range ball by the line (`powder::find_scale_ball`) and the target's side, read off the soil the
 //! divot left by the line (`powder::find_side`) or given by the golfer (`powder::given_side`). It
-//! takes no hand: the side is the photo's (the plan's D21). The strip and the divot are next.
+//! takes no hand: the side is the photo's (the plan's D21). Since P20 it cuts the strip, a fixed
+//! size so a stored one is rebuilt from its bytes (`powder::STRIP_WIDTH_PX`), and reads the divot
+//! on a line's first photo (`powder::soil_runs`, `powder::on_a_fresh_line`). The newest divot
+//! against the line's last strip is next.
 
 mod ball;
 mod component;

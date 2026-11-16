@@ -67,7 +67,7 @@ precondition.
 | **P17** | 🪟 `golf-lab read-powder`: the desk tool and its contact sheet | ✅ Done *(2026-11-15)* |
 | **P18** | 🪟 `impact::powder`: the line | ✅ Done *(2026-11-15)* |
 | **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ✅ Done *(2026-11-15)* |
-| **P20** | 🪟 `impact::powder`: the divot on a fresh line | ⬜ |
+| **P20** | 🪟 `impact::powder`: the divot on a fresh line | ✅ Done *(2026-11-15)* |
 | **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ⬜ |
 | **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ⬜ |
 | **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ⬜ |
@@ -2332,3 +2332,111 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - `cargo fmt --check` is clean, and `cargo doc` warns about nothing in `powder/` or `read_powder.rs`.
     - `read-powder --sequence --review` over P16's photos was looked at on the contact sheet, into `/tmp`, with
       nothing under `data/`. A scratch test used for the sweeps was deleted before the commit.
+
+### P20 (2026-11-15)
+
+1. **Resumed.** The cut-off attempt (marker 17:55) had left the phase's code whole in the tree: `strip.rs`,
+   `divot.rs` and `tests/powder_divot.rs` new, and `mod.rs`, `side.rs`, `lib.rs`, `powder_ball.rs`,
+   `powder_scene/mod.rs` and the lab's `tests/read_powder.rs` edited, with no finding written. It was read against
+   the Files line and kept as it stood: it built, `fmt` was clean, and every test passed. This session re-ran the
+   verify list, looked at the review by eye, re-swept three of the tunables' bracket ends (finding 5), and wrote
+   these findings. No code changed.
+2. **The strip has a fixed size, as P7 finding 4 recommended** (`crates/impact/src/powder/strip.rs`):
+   `STRIP_PX_PER_IN` 20, `STRIP_BEFORE_IN` 8, `STRIP_AFTER_IN` 14 and `STRIP_ALONG_IN` 24, so every strip is
+   `STRIP_WIDTH_PX` 440 × `STRIP_HEIGHT_PX` 480, with the line down column `STRIP_LINE_X_PX` 160 and the target
+   to the right (`+x` along `side.toward`, as P19 finding 8 asked). **For P24**: `last/line.rgb` is 633,600 bytes,
+   and the facade rebuilds its `Frame` from these constants alone. No plan change was needed.
+   - **Where along the line the strip lies.** The reader first cuts a `SearchStrip`, the same geometry along the
+     line's whole length plus half a strip past each end and the ball, finds the soil on it, and then takes the
+     strip as a 480-row window of it (`SearchStrip::window`), centred on the divot, on the span of every run for a
+     pick, or on the ball's foot when there is no soil. Centring on the ball alone would have cut IMG_2999's divot,
+     which lies about 10 in along the line from the ball. A window of whole rows keeps the strip's pixels exactly
+     the search strip's.
+   - **A close photo leaves the strip partly black.** IMG_3023's photo is 13.4 in across, so its 24 in strip shows
+     the photo in its middle and black rows and columns round it. Off-photo pixels are `[0, 0, 0]`, and the strip
+     carries no mask of them. **For P21**: the reference read back from bytes has no `on_photo` either, so the diff
+     must treat pure black as unseen (or the plan must store a mask, which is a plan change), and never as soil.
+3. **The divot** (`crates/impact/src/powder/divot.rs`, its module doc holds the five steps): soil by the photo's
+   own floor, the one the side uses (`side::SoilBlocks`, so the photo is cut into blocks once and `soil_floor` is
+   public), smoothed over a 0.45 in box; runs of at least `SOIL_MIN_AREA_SQ_IN` within `DIVOT_NEAR_IN` (3 in) of the
+   line beside its found length; start and end at the first and last columns holding `DIVOT_END_MIN_IN` of it, each
+   placed on the divot's middle; clipped when it touches a pixel off the photo or the search strip's edge; and
+   **its end against grass**: the band 1 in past its end may hold at most `DIVOT_RUNS_ON_SHARE` of *loose soil*
+   (`LOOSE_SOIL_RATIO` of the grass). A run whose end is not clear is part of a larger patch: `divot_clipped` when
+   that loose soil floods out of the photo or the strip, else a pick. `on_a_fresh_line` is the tape's
+   `on_a_fresh_label`: one run whole is a reading, one clipped is `divot_clipped`, none is `no_new_divot`, two or
+   more are a pick. A run is never split or joined.
+   - `PowderRefusal::DivotClipped`'s doc now also names a run whose loose soil runs out, and one past the strip's
+     reach. **For P24 and P25**: `contracts::powder::PowderNotRead::DivotClipped`'s sentence ("Take it again with
+     the whole divot in frame", `retake_helps` true) is right for IMG_3003 and IMG_3005, but not for an old trough
+     running out of the photo, nor for a divot reaching past the strip's 8 in before or 14 in after the line, where
+     no retake helps. If P21 leaves either reachable on the phone, the sentence needs a second reason or a wider
+     wording (a `contracts` change, so that phase's to make and say).
+4. **On P16's 12 photos, by eye** (`read-powder --sequence --review` into `/tmp`, nothing under `data/`; the contact
+   sheet, and the strip and photo reviews of both readings looked at full size). `previous` is not yet read, so
+   each photo is read as a line's first:
+
+   | Photo | Answer | Divot, in from the line | Right? |
+   |---|---|---|---|
+   | IMG_2999 | read | −5.9 to 7.15 | yes: both ends on the one dark patch across the line, a fat start |
+   | IMG_3003 | `divot_clipped` | | yes: the divot runs to the photo's left edge (P16 finding 6) |
+   | IMG_3004 | `no_line` | | yes (P18) |
+   | IMG_3005 | `divot_clipped` | | yes: dark turf from the line to the left edge |
+   | IMG_3008 | `divot_clipped` | | yes: the trough runs off the top edge |
+   | IMG_3011 | `divot_clipped` | | a refusal where the truth is "no divot yet" (finding 6) |
+   | IMG_3013 | `divot_clipped` | | a refusal: the new divot is inside the trough |
+   | IMG_3014 | `divot_clipped` | | a refusal where the truth is "no divot yet" |
+   | IMG_3017 | `divot_clipped` | | a refusal: inside the trough |
+   | IMG_3019 | pick | | the golfer's to place (P16: perhaps no divot yet) |
+   | IMG_3021 | pick | | the golfer's to place |
+   | IMG_3023 | read | 1.6 to 5.45 | yes: both ends on the dark scuff after the line, which does not reach it |
+
+   No photo reads a wrong divot. The sides are P19's table unchanged (finding 5 there): P20 did not replace
+   `divot_reach` as the side's measure, which P19 finding 8 allowed, and shares only its floor.
+5. **The tunables**, each with its bracket in its doc. Swept by the cut-off attempt; this session re-ran three bracket
+   ends and each answered as its doc says: `SOIL_SMOOTH_IN` at 0.15 turns IMG_3023 into a pick; `LOOSE_SOIL_RATIO` at
+   0.65 turns IMG_3017 from `divot_clipped` into a pick, and at 0.75 turns IMG_3019 from a pick into
+   `divot_clipped`. At none of the three did a reading move or a refusal become a reading. **For P22 and P23**:
+   IMG_3023 guards `SOIL_SMOOTH_IN`, and IMG_3017 and IMG_3019 guard `LOOSE_SOIL_RATIO`, as IMG_3003 and IMG_3004
+   guard the line's tunables and IMG_2999 and IMG_3021 the side's. `STRIP_BEFORE_IN` is guarded by IMG_2999, whose
+   start at −5.9 in is clipped by a strip only 6 in deep. Moving any `STRIP_*` constant after P22 moves the stored
+   strip's size, so it bumps `POWDER_READER_VERSION` (rule 4).
+6. **What a fresh-line read cannot tell, and P21's to settle.** **For P21**: a fresh line sprayed at an old trough's
+   end (IMG_3011, IMG_3014, and perhaps IMG_3019) shows the trough as soil by the line, so read alone it is
+   `divot_clipped` or a pick, never `no_new_divot`. That is a refusal and not a wrong reading (C20), but D20's
+   answer for those photos is "no divot yet", which only the previous photo can give: the trough is in its strip.
+   P21 should hold that IMG_3011 and IMG_3014 read as no new divot, or as a new line, against IMG_3008's and
+   IMG_3013's strips, and say which, because the plan's C12 calls a photo that does not register and shows one divot
+   a new line, and these show a fresh line by an old divot.
+   - **For P21**: each photo's strip is placed on its own divot (finding 2), so two strips of one line lie at
+     different places along it. The diff must register along the line (the older divots as the anchor) as well as
+     across it, and a new divot may lie partly outside the reference's 24 in.
+   - `read_powder` still ignores `previous`, and a reading's `new_line` is never set. Its doc says so.
+7. **Synthetic scenes**: `crates/impact/tests/powder_divot.rs`, 6 tests, over `powder_scene` with two additions
+   (`Divot::across`, placing a divot by inches from a line, and `Scene::loose`, loose soil drawn under the divots):
+   - one divot at 5 turns, each side, and 3 spans (a fat start, one after the line, a long fat one), each end drawn
+     back onto the drawn divot through the strip's map;
+   - the strip centred on a divot 17 in along the line from the ball;
+   - a bare line `no_new_divot` with its strip centred on the ball, and soil 4 in past the line ignored;
+   - a divot off the photo's edge `divot_clipped`, two divots a pick, and loose soil past a divot's end a pick in the
+     photo and `divot_clipped` out of it, with the same divot reading once the loose soil is gone.
+   - **The stated bound**: each end within 0.35 in of the drawn one (`ENDS_WITHIN_IN`). The worst measured is
+     0.250 in, the smoothing at a divot's round tip.
+   - Unit tests: 2 in `strip.rs` (the size, the search strip's geometry and its window) and 3 in `divot.rs` (inches,
+     the fresh-line rule, the box mean).
+8. **Off the Files line**, as P18's and P19's were: `powder/mod.rs` (the module list, `read_powder`'s stages past
+   the side, the re-exports), `lib.rs`'s crate doc, `side.rs` (`SoilBlocks` and `reach_of` split out of
+   `divot_reach` unchanged, and `soil_floor`), `tests/powder_ball.rs` (its `read_side` helper took P19's stand-in
+   `no_new_divot` with no strip, and now takes the side from any outcome carrying a strip; no expected value moved),
+   and the lab's `tests/read_powder.rs` (the bare line's JSON now holds the strip's size where it held none). The
+   lab's `read_powder.rs` needed nothing: it printed and drew strips and divots from P17.
+9. **Cost**: the 12 photos take 11.5 s through `read-powder --sequence --review` in `--release`, against P19's 11.2 s.
+10. **For P30**: CLAUDE.md's and ARCHITECTURE's `impact` sentences should name the strip, its fixed size, and the
+    divot on a fresh line. `lib.rs`'s crate doc already does.
+11. **Verify**:
+    - `cargo test -p impact` passes: 81 unit (5 new) and every test binary, `powder_divot` (6), `powder_ball` (7) and
+      `powder_line` (10) among them.
+    - `cargo test -p golf-lab` passes (`read_powder` 9), and so do `cargo test -p contracts --test powder` (43),
+      `ort_reach` and the doc-truth test (91).
+    - Clippy's counts are unchanged: `impact` 6, `golf-lab` 19.
+    - `cargo fmt --check` is clean, and `cargo doc -p impact` warns about nothing in `powder/`.

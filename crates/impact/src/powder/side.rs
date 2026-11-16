@@ -131,28 +131,76 @@ pub fn find_side(photo: &Frame, line: &FoundLine, ball: &ScaleBall) -> Option<Ta
 /// The soil by the line, side by side (steps 1 to 3), or `None` when there is none by it or the
 /// photo is too small to hold a block. [M44 P19]
 pub fn divot_reach(photo: &Frame, line: &FoundLine, ball: &ScaleBall) -> Option<DivotReach> {
-    let ppi = ball.px_per_in();
-    if !photo.is_well_formed() || !ppi.is_finite() || ppi <= 0.0 {
-        return None;
-    }
-    let k = ((SOIL_BLOCK_IN * ppi).round() as usize).max(1);
-    let (width, height) = (photo.width / k, photo.height / k);
-    if width < 3 || height < 3 {
-        return None;
-    }
-    let mut sums = vec![0f64; width * height];
-    for y in 0..height * k {
-        let row = (y / k) * width;
-        for x in 0..width * k {
-            sums[row + x / k] += luminance(photo.pixel(x, y));
+    reach_of(&SoilBlocks::of(photo, ball)?, line, ball)
+}
+
+/// The most luminance a block of soil has in this photo, at the ball's scale (step 1): what the
+/// side and the divot both call soil. `None` as [`divot_reach`] is. [M44 P20]
+pub fn soil_floor(photo: &Frame, ball: &ScaleBall) -> Option<f64> {
+    SoilBlocks::of(photo, ball).map(|blocks| blocks.floor)
+}
+
+/// The photo cut into soil blocks (step 1): each block's mean luminance, and the most a block of
+/// soil may have. The divot on the strip (`divot.rs`) is soil by the same floor, so that one photo
+/// has one idea of what soil is. [M44 P19; shared P20]
+#[derive(Debug, Clone, PartialEq)]
+pub(crate) struct SoilBlocks {
+    /// A block's side, photo pixels.
+    k: usize,
+    /// Blocks across and down.
+    width: usize,
+    height: usize,
+    means: Vec<f64>,
+    /// [`SOIL_LUM_RATIO`] of the photo's bright grass: a block, or a strip pixel smoothed over as
+    /// much, at most this luminance is soil.
+    pub(crate) floor: f64,
+}
+
+impl SoilBlocks {
+    /// The blocks at the ball's scale, or `None` when the scale is not one or the photo holds
+    /// fewer than three blocks a side.
+    pub(crate) fn of(photo: &Frame, ball: &ScaleBall) -> Option<SoilBlocks> {
+        let ppi = ball.px_per_in();
+        if !photo.is_well_formed() || !ppi.is_finite() || ppi <= 0.0 {
+            return None;
         }
+        let k = ((SOIL_BLOCK_IN * ppi).round() as usize).max(1);
+        let (width, height) = (photo.width / k, photo.height / k);
+        if width < 3 || height < 3 {
+            return None;
+        }
+        let mut sums = vec![0f64; width * height];
+        for y in 0..height * k {
+            let row = (y / k) * width;
+            for x in 0..width * k {
+                sums[row + x / k] += luminance(photo.pixel(x, y));
+            }
+        }
+        let block = (k * k) as f64;
+        let means: Vec<f64> = sums.iter().map(|sum| sum / block).collect();
+        let mut sorted = means.clone();
+        sorted.sort_by(f64::total_cmp);
+        let reference = sorted[((sorted.len() - 1) as f64 * SOIL_REF_PERCENTILE).round() as usize];
+        Some(SoilBlocks {
+            k,
+            width,
+            height,
+            means,
+            floor: SOIL_LUM_RATIO * reference,
+        })
     }
-    let block = (k * k) as f64;
-    let means: Vec<f64> = sums.iter().map(|sum| sum / block).collect();
-    let mut sorted = means.clone();
-    sorted.sort_by(f64::total_cmp);
-    let reference = sorted[((sorted.len() - 1) as f64 * SOIL_REF_PERCENTILE).round() as usize];
-    let floor = SOIL_LUM_RATIO * reference;
+}
+
+/// Steps 2 and 3 over the photo's blocks.
+pub(crate) fn reach_of(
+    blocks: &SoilBlocks,
+    line: &FoundLine,
+    ball: &ScaleBall,
+) -> Option<DivotReach> {
+    let ppi = ball.px_per_in();
+    let SoilBlocks {
+        k, width, height, ..
+    } = *blocks;
     let mask = Mask {
         rect: Rect {
             x0: 0,
@@ -160,7 +208,11 @@ pub fn divot_reach(photo: &Frame, line: &FoundLine, ball: &ScaleBall) -> Option<
             x1: width,
             y1: height,
         },
-        bits: means.iter().map(|&mean| mean <= floor).collect(),
+        bits: blocks
+            .means
+            .iter()
+            .map(|&mean| mean <= blocks.floor)
+            .collect(),
     };
 
     let up = line.up();
