@@ -18,7 +18,8 @@ import '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
 import '../rust/third_party/app/api/history.dart' as rust_history;
 import '../rust/third_party/app/api/powder.dart' as rust_powder;
-import '../rust/third_party/app/api/powder.dart' show PowderClubView;
+import '../rust/third_party/app/api/powder.dart'
+    show PowderClubView, PowderIn, PowderOutcome, PowderView;
 import '../rust/third_party/app/api/profile.dart' as rust_profile;
 import '../rust/third_party/app/api/profile.dart' show ProfileView;
 import '../rust/third_party/app/api/history.dart'
@@ -94,10 +95,20 @@ export '../rust/third_party/app/api/drill.dart'
         TapeStrikeCard;
 export '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
-// The powder drill's, as its screens need them: the club picker's at M44 P15, and the rest with the
-// strike loop (P25) and the progress view (P27).
+// The powder drill's, as its screens need them: the club picker's at M44 P15, the strike loop's at
+// P25, and the progress view's with P27.
 export '../rust/third_party/app/api/powder.dart'
-    show PowderClubView, PowderStage;
+    show
+        PhotoTap,
+        PowderClubView,
+        PowderIn,
+        PowderOutcome,
+        PowderStage,
+        PowderStatus,
+        PowderStrikeCard,
+        PowderView,
+        StripSpan,
+        StripView;
 export '../rust/third_party/app/api/profile.dart'
     show
         BlendView,
@@ -119,7 +130,7 @@ export '../rust/third_party/app/api/profile.dart'
 /// screens need them: P21 the two a read needs, P25 the last two of a shot's actions, P26 the graded
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
 /// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
-/// drill's club picker, and its P25 and P27 add the rest of `api::powder` as its screens do.
+/// drill's club picker, its P25 the strike loop's five, and its P27 adds the two progress views.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -363,6 +374,52 @@ abstract class GolfCore {
   Future<List<PowderClubView>> powderClubs({
     required String root,
     required String playerId,
+  });
+
+  /// The club's powder drill opened where it stands, or at the start of its baseline. **Writes
+  /// nothing**: the club's first stored strike starts it. A [Refusal] is a club the drill does not
+  /// offer, a golfer not on this phone, or a record that cannot be read. [M44 P25]
+  Future<PowderView> startPowder({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  });
+
+  /// One photo of the powder line, as Swift decoded it, read, stored and judged (the M44 plan's C8,
+  /// C15). **Rust deletes the raw file whatever it answers**, a refusal included. A photo read as
+  /// nothing is `NotRead`, an answer, and a [Refusal] says what to change: a time with no offset, a
+  /// club the drill does not offer, a tap off the photo, or a store that cannot be written. With
+  /// `toward`, the golfer's answer to `direction_prompt` on this same photo. [M44 P25]
+  Future<PowderOutcome> recordPowderPhoto({required PowderIn photo});
+
+  /// The golfer's two taps on a waiting strike's strip (C11), [startX] and [endX] from 0 to 1 across
+  /// the image at `strip_path`, in either order. The strike is stored as picked, and counted. A
+  /// [Refusal] leaves the strike waiting. [M44 P25]
+  Future<PowderOutcome> pickDivot({
+    required String root,
+    required String pendingId,
+    required double startX,
+    required double endX,
+    required String now,
+  });
+
+  /// "No divot" for a strike waiting with nothing new by the line (C7): stored with no position,
+  /// counted, and outside every window. Refused for a strike whose new divot was seen. [M44 P25]
+  Future<PowderOutcome> declareNoDivot({
+    required String root,
+    required String pendingId,
+    required String now,
+  });
+
+  /// The golfer's own restart (C6): the baseline or block in progress abandoned, its strikes stored
+  /// and never judged, and a waiting strike stored as it stands. Added with the loop's calls, for
+  /// P26's "Fresh baseline". [M44 P25]
+  Future<PowderView> freshPowderBaseline({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
   });
 }
 
@@ -719,6 +776,67 @@ class RustCore implements GolfCore {
     required String playerId,
   }) =>
       _refusing(() => rust_powder.powderClubs(root: root, playerId: playerId));
+
+  @override
+  Future<PowderView> startPowder({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) => _refusing(
+    () => rust_powder.startPowder(
+      root: root,
+      playerId: playerId,
+      club: club,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<PowderOutcome> recordPowderPhoto({required PowderIn photo}) =>
+      _refusing(() => rust_powder.recordPowderPhoto(photo: photo));
+
+  @override
+  Future<PowderOutcome> pickDivot({
+    required String root,
+    required String pendingId,
+    required double startX,
+    required double endX,
+    required String now,
+  }) => _refusing(
+    () => rust_powder.pickDivot(
+      root: root,
+      pendingId: pendingId,
+      startX: startX,
+      endX: endX,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<PowderOutcome> declareNoDivot({
+    required String root,
+    required String pendingId,
+    required String now,
+  }) => _refusing(
+    () =>
+        rust_powder.declareNoDivot(root: root, pendingId: pendingId, now: now),
+  );
+
+  @override
+  Future<PowderView> freshPowderBaseline({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) => _refusing(
+    () => rust_powder.freshPowderBaseline(
+      root: root,
+      playerId: playerId,
+      club: club,
+      now: now,
+    ),
+  );
 }
 
 Future<T> _refusing<T>(Future<T> Function() call) async {

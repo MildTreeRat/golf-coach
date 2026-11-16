@@ -96,6 +96,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PhotoIn dco_decode_box_autoadd_photo_in(dynamic raw);
 
   @protected
+  PhotoTap dco_decode_box_autoadd_photo_tap(dynamic raw);
+
+  @protected
   PlayerView dco_decode_box_autoadd_player_view(dynamic raw);
 
   @protected
@@ -336,6 +339,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PatternView? dco_decode_opt_box_autoadd_pattern_view(dynamic raw);
 
   @protected
+  PhotoTap? dco_decode_opt_box_autoadd_photo_tap(dynamic raw);
+
+  @protected
   PlayerView? dco_decode_opt_box_autoadd_player_view(dynamic raw);
 
   @protected
@@ -366,6 +372,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PhotoIn dco_decode_photo_in(dynamic raw);
+
+  @protected
+  PhotoTap dco_decode_photo_tap(dynamic raw);
 
   @protected
   PlayerView dco_decode_player_view(dynamic raw);
@@ -571,6 +580,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PhotoIn sse_decode_box_autoadd_photo_in(SseDeserializer deserializer);
+
+  @protected
+  PhotoTap sse_decode_box_autoadd_photo_tap(SseDeserializer deserializer);
 
   @protected
   PlayerView sse_decode_box_autoadd_player_view(SseDeserializer deserializer);
@@ -849,6 +861,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PhotoTap? sse_decode_opt_box_autoadd_photo_tap(SseDeserializer deserializer);
+
+  @protected
   PlayerView? sse_decode_opt_box_autoadd_player_view(
     SseDeserializer deserializer,
   );
@@ -891,6 +906,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PhotoIn sse_decode_photo_in(SseDeserializer deserializer);
+
+  @protected
+  PhotoTap sse_decode_photo_tap(SseDeserializer deserializer);
 
   @protected
   PlayerView sse_decode_player_view(SseDeserializer deserializer);
@@ -1129,6 +1147,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_photo_in(PhotoIn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_photo_tap(
+    PhotoTap self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_player_view(
@@ -1512,6 +1536,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_photo_tap(
+    PhotoTap? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_player_view(
     PlayerView? self,
     SseSerializer serializer,
@@ -1564,6 +1594,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_photo_in(PhotoIn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_photo_tap(PhotoTap self, SseSerializer serializer);
 
   @protected
   void sse_encode_player_view(PlayerView self, SseSerializer serializer);

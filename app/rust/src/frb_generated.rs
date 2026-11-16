@@ -1828,6 +1828,11 @@ const _: fn() = || {
         let _: Option<app::api::setup::TargetShape> = PhotoIn.challenge_call;
     }
     {
+        let PhotoTap = None::<app::api::powder::PhotoTap>.unwrap();
+        let _: f64 = PhotoTap.x;
+        let _: f64 = PhotoTap.y;
+    }
+    {
         let PlayerView = None::<app::api::profile::PlayerView>.unwrap();
         let _: String = PlayerView.basis;
         let _: i64 = PlayerView.n_shots;
@@ -1879,6 +1884,7 @@ const _: fn() = || {
         let _: i64 = PowderIn.height;
         let _: String = PowderIn.captured_at;
         let _: String = PowderIn.now;
+        let _: Option<app::api::powder::PhotoTap> = PowderIn.toward;
     }
     {
         let PowderOutcome = None::<app::api::powder::PowderOutcome>.unwrap();
@@ -1891,6 +1897,7 @@ const _: fn() = || {
         let _: bool = PowderOutcome.retake_helps;
         let _: Vec<String> = PowderOutcome.tap_prompts;
         let _: Option<String> = PowderOutcome.no_divot_label;
+        let _: Option<String> = PowderOutcome.direction_prompt;
         let _: Option<String> = PowderOutcome.line_note;
         let _: Option<String> = PowderOutcome.guesstimate_note;
         let _: String = PowderOutcome.block_line;
@@ -3185,6 +3192,17 @@ impl SseDecode for Option<app::api::drill::PatternView> {
     }
 }
 
+impl SseDecode for Option<app::api::powder::PhotoTap> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<app::api::powder::PhotoTap>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
 impl SseDecode for Option<app::api::profile::PlayerView> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3312,6 +3330,15 @@ impl SseDecode for app::api::record::PhotoIn {
     }
 }
 
+impl SseDecode for app::api::powder::PhotoTap {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_x = <f64>::sse_decode(deserializer);
+        let mut var_y = <f64>::sse_decode(deserializer);
+        return app::api::powder::PhotoTap { x: var_x, y: var_y };
+    }
+}
+
 impl SseDecode for app::api::profile::PlayerView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -3417,6 +3444,7 @@ impl SseDecode for app::api::powder::PowderIn {
         let mut var_height = <i64>::sse_decode(deserializer);
         let mut var_capturedAt = <String>::sse_decode(deserializer);
         let mut var_now = <String>::sse_decode(deserializer);
+        let mut var_toward = <Option<app::api::powder::PhotoTap>>::sse_decode(deserializer);
         return app::api::powder::PowderIn {
             root: var_root,
             player_id: var_playerId,
@@ -3426,6 +3454,7 @@ impl SseDecode for app::api::powder::PowderIn {
             height: var_height,
             captured_at: var_capturedAt,
             now: var_now,
+            toward: var_toward,
         };
     }
 }
@@ -3442,6 +3471,7 @@ impl SseDecode for app::api::powder::PowderOutcome {
         let mut var_retakeHelps = <bool>::sse_decode(deserializer);
         let mut var_tapPrompts = <Vec<String>>::sse_decode(deserializer);
         let mut var_noDivotLabel = <Option<String>>::sse_decode(deserializer);
+        let mut var_directionPrompt = <Option<String>>::sse_decode(deserializer);
         let mut var_lineNote = <Option<String>>::sse_decode(deserializer);
         let mut var_guesstimateNote = <Option<String>>::sse_decode(deserializer);
         let mut var_blockLine = <String>::sse_decode(deserializer);
@@ -3456,6 +3486,7 @@ impl SseDecode for app::api::powder::PowderOutcome {
             retake_helps: var_retakeHelps,
             tap_prompts: var_tapPrompts,
             no_divot_label: var_noDivotLabel,
+            direction_prompt: var_directionPrompt,
             line_note: var_lineNote,
             guesstimate_note: var_guesstimateNote,
             block_line: var_blockLine,
@@ -4976,6 +5007,27 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::record::PhotoIn>>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PhotoTap> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.x.into_into_dart().into_dart(),
+            self.0.y.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PhotoTap>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PhotoTap>>
+    for app::api::powder::PhotoTap
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PhotoTap> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::profile::PlayerView> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -5109,6 +5161,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderIn> {
             self.0.height.into_into_dart().into_dart(),
             self.0.captured_at.into_into_dart().into_dart(),
             self.0.now.into_into_dart().into_dart(),
+            self.0.toward.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -5137,6 +5190,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderOutcom
             self.0.retake_helps.into_into_dart().into_dart(),
             self.0.tap_prompts.into_into_dart().into_dart(),
             self.0.no_divot_label.into_into_dart().into_dart(),
+            self.0.direction_prompt.into_into_dart().into_dart(),
             self.0.line_note.into_into_dart().into_dart(),
             self.0.guesstimate_note.into_into_dart().into_dart(),
             self.0.block_line.into_into_dart().into_dart(),
@@ -6882,6 +6936,16 @@ impl SseEncode for Option<app::api::drill::PatternView> {
     }
 }
 
+impl SseEncode for Option<app::api::powder::PhotoTap> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <app::api::powder::PhotoTap>::sse_encode(value, serializer);
+        }
+    }
+}
+
 impl SseEncode for Option<app::api::profile::PlayerView> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -6985,6 +7049,14 @@ impl SseEncode for app::api::record::PhotoIn {
     }
 }
 
+impl SseEncode for app::api::powder::PhotoTap {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <f64>::sse_encode(self.x, serializer);
+        <f64>::sse_encode(self.y, serializer);
+    }
+}
+
 impl SseEncode for app::api::profile::PlayerView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -7053,6 +7125,7 @@ impl SseEncode for app::api::powder::PowderIn {
         <i64>::sse_encode(self.height, serializer);
         <String>::sse_encode(self.captured_at, serializer);
         <String>::sse_encode(self.now, serializer);
+        <Option<app::api::powder::PhotoTap>>::sse_encode(self.toward, serializer);
     }
 }
 
@@ -7068,6 +7141,7 @@ impl SseEncode for app::api::powder::PowderOutcome {
         <bool>::sse_encode(self.retake_helps, serializer);
         <Vec<String>>::sse_encode(self.tap_prompts, serializer);
         <Option<String>>::sse_encode(self.no_divot_label, serializer);
+        <Option<String>>::sse_encode(self.direction_prompt, serializer);
         <Option<String>>::sse_encode(self.line_note, serializer);
         <Option<String>>::sse_encode(self.guesstimate_note, serializer);
         <String>::sse_encode(self.block_line, serializer);

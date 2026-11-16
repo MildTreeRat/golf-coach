@@ -87,11 +87,12 @@ enum PhotoSource {
         case tape
         /// The foot-powder line on the grass, the low-point drill's (the M44 plan's C17). Each clause
         /// of its words heads off one of the reader's refusals (C8). Taken from address with the
-        /// phone's top away from the golfer, the line runs up the photo and the target is on the
-        /// side the golfer's hand says (D5), where a line far from the photo's vertical is
-        /// `no_direction`. The next ball is the scale (D4), and a photo without it is `no_scale`. A
-        /// divot that runs out of frame is `divot_clipped`. Unproven on a camera until the M44
-        /// plan's P29, which judges them.
+        /// phone's top away from the golfer (D5), the line runs up the photo, though since D21 the
+        /// reader finds it at any turn and takes the target's side from the line's first divot, not
+        /// the hand: when the divot does not show it, the photo is `no_direction`, and the drill's
+        /// loop asks the golfer for one tap on the photo (the plan's P25). The next ball is the
+        /// scale (D4), and a photo without it is `no_scale`. A divot that runs out of frame is
+        /// `divot_clipped`. Unproven on a camera until the M44 plan's P29, which judges them.
         case powder
 
         var hint: String {
@@ -114,9 +115,9 @@ enum PhotoSource {
         }
 
         /// What else the golfer can do without the camera: the library, for a screen photo. A drill's
-        /// sentence names nothing, though the tape's loop (the M47 plan's D3) and the powder drill's
-        /// collect mode (the M44 plan's D17) each hold "From library" beside the shutter, where the
-        /// golfer sees it, and the powder loop gains it at the M44 plan's P25.
+        /// sentence names nothing, because the tape's loop (the M47 plan's D3), the powder drill's
+        /// collect mode (the M44 plan's D17) and its loop (its P25) each hold "From library" beside
+        /// the shutter, where the golfer reads the sentence.
         var otherwise: String {
             switch self {
             case .screen: return " Import the photo from the library instead."

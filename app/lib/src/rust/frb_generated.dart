@@ -2004,6 +2004,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PhotoTap dco_decode_box_autoadd_photo_tap(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_photo_tap(raw);
+  }
+
+  @protected
   PlayerView dco_decode_box_autoadd_player_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_player_view(raw);
@@ -2631,6 +2637,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PhotoTap? dco_decode_opt_box_autoadd_photo_tap(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_photo_tap(raw);
+  }
+
+  @protected
   PlayerView? dco_decode_opt_box_autoadd_player_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_player_view(raw);
@@ -2714,6 +2726,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PhotoTap dco_decode_photo_tap(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return PhotoTap(x: dco_decode_f_64(arr[0]), y: dco_decode_f_64(arr[1]));
+  }
+
+  @protected
   PlayerView dco_decode_player_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -2794,8 +2815,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PowderIn dco_decode_powder_in(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 8)
-      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return PowderIn(
       root: dco_decode_String(arr[0]),
       playerId: dco_decode_String(arr[1]),
@@ -2805,6 +2826,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       height: dco_decode_i_64(arr[5]),
       capturedAt: dco_decode_String(arr[6]),
       now: dco_decode_String(arr[7]),
+      toward: dco_decode_opt_box_autoadd_photo_tap(arr[8]),
     );
   }
 
@@ -2812,8 +2834,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PowderOutcome dco_decode_powder_outcome(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 13)
-      throw Exception('unexpected arr length: expect 13 but see ${arr.length}');
+    if (arr.length != 14)
+      throw Exception('unexpected arr length: expect 14 but see ${arr.length}');
     return PowderOutcome(
       status: dco_decode_powder_status(arr[0]),
       strikes: dco_decode_list_powder_strike_card(arr[1]),
@@ -2824,10 +2846,11 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       retakeHelps: dco_decode_bool(arr[6]),
       tapPrompts: dco_decode_list_String(arr[7]),
       noDivotLabel: dco_decode_opt_String(arr[8]),
-      lineNote: dco_decode_opt_String(arr[9]),
-      guesstimateNote: dco_decode_opt_String(arr[10]),
-      blockLine: dco_decode_String(arr[11]),
-      blockResult: dco_decode_opt_String(arr[12]),
+      directionPrompt: dco_decode_opt_String(arr[9]),
+      lineNote: dco_decode_opt_String(arr[10]),
+      guesstimateNote: dco_decode_opt_String(arr[11]),
+      blockLine: dco_decode_String(arr[12]),
+      blockResult: dco_decode_opt_String(arr[13]),
     );
   }
 
@@ -3535,6 +3558,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PhotoIn sse_decode_box_autoadd_photo_in(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_photo_in(deserializer));
+  }
+
+  @protected
+  PhotoTap sse_decode_box_autoadd_photo_tap(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_photo_tap(deserializer));
   }
 
   @protected
@@ -4469,6 +4498,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PhotoTap? sse_decode_opt_box_autoadd_photo_tap(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_photo_tap(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   PlayerView? sse_decode_opt_box_autoadd_player_view(
     SseDeserializer deserializer,
   ) {
@@ -4609,6 +4649,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PhotoTap sse_decode_photo_tap(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_x = sse_decode_f_64(deserializer);
+    var var_y = sse_decode_f_64(deserializer);
+    return PhotoTap(x: var_x, y: var_y);
+  }
+
+  @protected
   PlayerView sse_decode_player_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_basis = sse_decode_String(deserializer);
@@ -4708,6 +4756,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_height = sse_decode_i_64(deserializer);
     var var_capturedAt = sse_decode_String(deserializer);
     var var_now = sse_decode_String(deserializer);
+    var var_toward = sse_decode_opt_box_autoadd_photo_tap(deserializer);
     return PowderIn(
       root: var_root,
       playerId: var_playerId,
@@ -4717,6 +4766,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       height: var_height,
       capturedAt: var_capturedAt,
       now: var_now,
+      toward: var_toward,
     );
   }
 
@@ -4732,6 +4782,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_retakeHelps = sse_decode_bool(deserializer);
     var var_tapPrompts = sse_decode_list_String(deserializer);
     var var_noDivotLabel = sse_decode_opt_String(deserializer);
+    var var_directionPrompt = sse_decode_opt_String(deserializer);
     var var_lineNote = sse_decode_opt_String(deserializer);
     var var_guesstimateNote = sse_decode_opt_String(deserializer);
     var var_blockLine = sse_decode_String(deserializer);
@@ -4746,6 +4797,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       retakeHelps: var_retakeHelps,
       tapPrompts: var_tapPrompts,
       noDivotLabel: var_noDivotLabel,
+      directionPrompt: var_directionPrompt,
       lineNote: var_lineNote,
       guesstimateNote: var_guesstimateNote,
       blockLine: var_blockLine,
@@ -5543,6 +5595,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_box_autoadd_photo_in(PhotoIn self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_photo_in(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_photo_tap(
+    PhotoTap self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_photo_tap(self, serializer);
   }
 
   @protected
@@ -6376,6 +6437,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_photo_tap(
+    PhotoTap? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_photo_tap(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_player_view(
     PlayerView? self,
     SseSerializer serializer,
@@ -6501,6 +6575,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_photo_tap(PhotoTap self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_f_64(self.x, serializer);
+    sse_encode_f_64(self.y, serializer);
+  }
+
+  @protected
   void sse_encode_player_view(PlayerView self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.basis, serializer);
@@ -6572,6 +6653,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_64(self.height, serializer);
     sse_encode_String(self.capturedAt, serializer);
     sse_encode_String(self.now, serializer);
+    sse_encode_opt_box_autoadd_photo_tap(self.toward, serializer);
   }
 
   @protected
@@ -6586,6 +6668,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.retakeHelps, serializer);
     sse_encode_list_String(self.tapPrompts, serializer);
     sse_encode_opt_String(self.noDivotLabel, serializer);
+    sse_encode_opt_String(self.directionPrompt, serializer);
     sse_encode_opt_String(self.lineNote, serializer);
     sse_encode_opt_String(self.guesstimateNote, serializer);
     sse_encode_String(self.blockLine, serializer);

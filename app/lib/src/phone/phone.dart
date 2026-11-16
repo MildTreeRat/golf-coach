@@ -81,8 +81,10 @@ enum CameraOverlay {
   tape,
 
   /// The foot-powder line on the grass, the low-point drill's and its collect mode's: taken from
-  /// address with the phone's top away from the golfer, so the line runs up the photo and the
-  /// target's side follows from the hand, with the new divot and the next ball, the scale, in frame.
+  /// address with the phone's top away from the golfer, with the new divot and the next ball, the
+  /// scale, in frame. The hand says nothing of the target's side: the reader finds the line at any
+  /// turn and takes the side from the line's first divot, and when it cannot (`no_direction`) the
+  /// drill's loop asks the golfer for one tap on the photo (the M44 plan's D21). [M44 P25]
   powder,
 }
 

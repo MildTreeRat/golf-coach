@@ -5,6 +5,7 @@ import '../state/app_model.dart';
 import '../state/drill_flow.dart';
 import '../state/powder_flow.dart';
 import '../widgets/drill_problem.dart';
+import '../widgets/powder_card.dart';
 import '../widgets/suggestion_sheet.dart';
 import 'drill_progress_screen.dart';
 import 'powder_collect_screen.dart';
@@ -59,9 +60,10 @@ String drillCallWord(DrillCall call) => switch (call) {
 /// is reached from the club the golfer is drilling rather than from a list of its own.
 ///
 /// **Low point** [M44 P15] lists one method, Foot powder, whose page is [PowderFlow]'s: "Collect
-/// photos" first, since collect mode (the M44 plan's D15) is all it does before the divot reader is
-/// built, and then the bag's clubs with Rust's lines, listed and greyed out, and a line above them
-/// saying they open later. That page and collect mode are steps inside this tab, as the tape's are.
+/// photos" first (the M44 plan's D15), then the bag's clubs with Rust's lines, the driver and the
+/// putter greyed out. That page, collect mode and a club's strike loop are steps inside this tab, as
+/// the tape's are. **The powder loop** [M44 P25] is laid out as the tape's: the club at the top, the
+/// last card ([PowderCardView]) in the middle, and the shutter with "From library" at the thumb.
 class DrillsScreen extends StatefulWidget {
   const DrillsScreen({super.key, required this.model, required this.active});
 
@@ -82,11 +84,12 @@ class DrillsScreen extends StatefulWidget {
   static const collectLine =
       'Photos of the line and your divots, kept for the export. Nothing is read or scored.';
 
-  /// Above the powder drill's clubs until the strike loop exists (P25), which is what makes them open.
-  /// [M44 P15]
-  static const clubsLater =
-      'Practising a club opens here once the divot reader is built. Until then, collect photos for '
-      'it.';
+  /// What the powder loop shows before its first card: what to do between swings, from collect mode's
+  /// words (D4, D5), as the tape's loop says it. The app's words, since no Rust call has answered yet.
+  /// [M44 P25]
+  static const powderHowTo =
+      'After each swing, set the next ball on the line, stand where you address it, and photograph '
+      'the line, or bring photos in from your library. The reading shows here.';
 
   /// What a change of stage does to the block in progress (C10), under Rust's block line. It says
   /// what the app does, as History's delete confirmation does, and judges nothing. [M46 P24]
@@ -261,10 +264,28 @@ class _DrillsScreenState extends State<DrillsScreen> {
               DrillStep.powder => switch (_flow.powder.step) {
                 PowderStep.clubs => _PowderClubs(flow: _flow.powder),
                 PowderStep.collect => PowderCollectView(flow: _flow.powder),
+                PowderStep.drill => SingleChildScrollView(
+                  padding: const EdgeInsets.all(16),
+                  child: _PowderStrike(flow: _flow.powder),
+                ),
               },
             },
           ),
-          if (_flow.step == DrillStep.drill) _Shutter(flow: _flow),
+          if (_flow.step == DrillStep.drill)
+            _Shutter(
+              shutterKey: 'drill-shutter',
+              libraryKey: 'drill-library',
+              onShoot: _flow.busy ? null : _flow.takePhoto,
+              onLibrary: _flow.busy ? null : _flow.importPhotos,
+            ),
+          if (_flow.step == DrillStep.powder &&
+              _flow.powder.step == PowderStep.drill)
+            _Shutter(
+              shutterKey: 'powder-shutter',
+              libraryKey: 'powder-library',
+              onShoot: _flow.busy ? null : _flow.powder.takePhoto,
+              onLibrary: _flow.busy ? null : _flow.powder.importPhotos,
+            ),
         ],
       ),
     );
@@ -300,6 +321,7 @@ class _Header extends StatelessWidget {
       DrillStep.powder => switch (flow.powder.step) {
         PowderStep.clubs => DrillsScreen.footPowder,
         PowderStep.collect => DrillsScreen.collectPhotos,
+        PowderStep.drill => flow.powder.view?.club ?? DrillsScreen.footPowder,
       },
     };
     return Padding(
@@ -550,9 +572,8 @@ class _Strike extends StatelessWidget {
 }
 
 /// Foot powder's page [M44 P15]: "Collect photos", then the bag's clubs, each with Rust's line beneath,
-/// as the tape's are listed. **No club opens yet**: the strike loop is P25's, so every club is greyed
-/// out and the line above them says when they open. The driver and the putter carry Rust's line saying
-/// the drill does not offer them (D9), which still holds once the rest open.
+/// as the tape's are listed. A club that can start opens its strike loop [M44 P25], and the driver and
+/// the putter are greyed out with Rust's line saying the drill does not offer them (D9).
 class _PowderClubs extends StatelessWidget {
   const _PowderClubs({required this.flow});
 
@@ -560,7 +581,6 @@ class _PowderClubs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final clubs = flow.clubs;
     return ListView(
       children: [
@@ -578,14 +598,6 @@ class _PowderClubs extends StatelessWidget {
           onTap: flow.busy ? null : flow.collect,
         ),
         const Divider(),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-          child: Text(
-            DrillsScreen.clubsLater,
-            key: const ValueKey('powder-clubs-later'),
-            style: theme.textTheme.bodyMedium,
-          ),
-        ),
         if (clubs == null && flow.busy) const LinearProgressIndicator(),
         if (clubs != null && clubs.isEmpty)
           const Padding(
@@ -598,9 +610,73 @@ class _PowderClubs extends StatelessWidget {
         for (final club in clubs ?? const <PowderClubView>[])
           ListTile(
             key: ValueKey('powder-club-${club.club}'),
-            enabled: false,
+            enabled: club.canStart,
             title: Text(club.club),
             subtitle: Text(club.line),
+            trailing: club.canStart ? const Icon(Icons.chevron_right) : null,
+            onTap: flow.busy || !club.canStart ? null : () => flow.open(club),
+          ),
+      ],
+    );
+  }
+}
+
+/// A club's powder loop between photos [M44 P25]: what the last tap ended on, where a library batch has
+/// got to, and the card, laid out as the tape's [_Strike] is.
+class _PowderStrike extends StatelessWidget {
+  const _PowderStrike({required this.flow});
+
+  final PowderFlow flow;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final last = flow.last;
+    final asked = flow.asked;
+    final idle = !flow.busy;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (flow.busy) ...[
+          const LinearProgressIndicator(),
+          const SizedBox(height: 16),
+        ],
+        if (flow.problem case final problem?) DrillProblem(text: problem),
+        if (flow.batch case final batch? when batch.index > 0)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: Text(
+              'Photo ${batch.index} of ${batch.total}',
+              key: const ValueKey('powder-batch'),
+              style: theme.textTheme.titleMedium,
+            ),
+          ),
+        if (last == null)
+          flow.problem == null && idle
+              ? Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: Text(
+                    DrillsScreen.powderHowTo,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodyLarge,
+                  ),
+                )
+              : const SizedBox.shrink()
+        else
+          PowderCardView(
+            outcome: last,
+            pickStart: flow.pickStart,
+            directionPhoto: asked?.path,
+            directionAspect: asked == null || asked.height == 0
+                ? 1
+                : asked.width / asked.height,
+            inBatch: flow.batch != null,
+            onStripTap: idle ? flow.tapStrip : null,
+            onStartAgain: idle ? flow.startAgain : null,
+            onNoDivot: idle ? flow.declareNoDivot : null,
+            onRetake: idle ? flow.takePhoto : null,
+            onSkip: idle ? flow.skipWaiting : null,
+            onDirection: idle ? flow.answerDirection : null,
           ),
       ],
     );
@@ -609,11 +685,22 @@ class _PowderClubs extends StatelessWidget {
 
 /// The shutter, large, at the thumb: the next strike's photo. It is there while a strike waits for a
 /// tap too, since the next photo is how a pick is skipped (P18 finding 8). Beside it, "From library",
-/// for photos already taken (the M47 plan's D3).
+/// for photos already taken (the M47 plan's D3). The tape's loop and the powder loop's [M44 P25], each
+/// keyed for its drill.
 class _Shutter extends StatelessWidget {
-  const _Shutter({required this.flow});
+  const _Shutter({
+    required this.shutterKey,
+    required this.libraryKey,
+    required this.onShoot,
+    required this.onLibrary,
+  });
 
-  final DrillFlow flow;
+  final String shutterKey;
+  final String libraryKey;
+
+  /// None while the page is busy, as with [onLibrary].
+  final VoidCallback? onShoot;
+  final VoidCallback? onLibrary;
 
   /// Record's shutter's size, since it is the same one tap between swings.
   static const size = 88.0;
@@ -631,8 +718,8 @@ class _Shutter extends StatelessWidget {
         SizedBox.square(
           dimension: size,
           child: FilledButton(
-            key: const ValueKey('drill-shutter'),
-            onPressed: flow.busy ? null : flow.takePhoto,
+            key: ValueKey(shutterKey),
+            onPressed: onShoot,
             style: FilledButton.styleFrom(
               shape: const CircleBorder(),
               padding: EdgeInsets.zero,
@@ -647,8 +734,8 @@ class _Shutter extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.only(left: 16),
               child: OutlinedButton.icon(
-                key: const ValueKey('drill-library'),
-                onPressed: flow.busy ? null : flow.importPhotos,
+                key: ValueKey(libraryKey),
+                onPressed: onLibrary,
                 icon: const Icon(Icons.photo_library_outlined),
                 label: const Text(fromLibrary),
               ),

@@ -7,17 +7,18 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Read one photo of the powder line, store what it shows, and judge the club's baseline or block
 /// when it is full (`crate::powder`'s doc).
 ///
-/// `Err` is a refusal or a failure, never a photo read as nothing, which is `NotRead`: a time with
-/// no offset, a club the drill does not offer, a golfer not on this phone, a drill record that
-/// cannot be read, or a store that cannot be written.
+/// The photo is read by `impact::powder::read_powder` against the line's last strip [M44 P24]. A
+/// photo recorded with the golfer's answer ([`PowderIn::toward`]) has its line found twice, once to
+/// read the tap's side and once by the reader.
 ///
-/// **Until the reader is wired (M44 P24) every photo is refused**, removed and nothing stored,
-/// because no reading is ever made up for one (`crate::powder::record`).
+/// `Err` is a refusal or a failure, never a photo read as nothing, which is `NotRead`: a time with
+/// no offset, a club the drill does not offer, a golfer not on this phone, a tap off the photo, a
+/// drill record that cannot be read, or a store that cannot be written.
 Future<PowderOutcome> recordPowderPhoto({required PowderIn photo}) =>
     RustLib.instance.api.appApiPowderRecordPowderPhoto(photo: photo);
 
@@ -138,6 +139,27 @@ Future<PowderProgressView> powderCategoryProgress({
   playerId: playerId,
   category: category,
 );
+
+/// A tap on the photo itself, as decoded into [`PowderIn::raw_path`]: `x` from 0 at its left edge
+/// to 1 at its right, `y` from 0 at its top to 1 at its bottom, the photo upright as the golfer saw
+/// it. [M44 P24]
+class PhotoTap {
+  final double x;
+  final double y;
+
+  const PhotoTap({required this.x, required this.y});
+
+  @override
+  int get hashCode => x.hashCode ^ y.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PhotoTap &&
+          runtimeType == other.runtimeType &&
+          x == other.x &&
+          y == other.y;
+}
 
 /// One divot on the progress diagram (the module doc's frame): a bar from where it started to where
 /// it ended, and a dot at its estimated low point.
@@ -308,8 +330,9 @@ class PowderIn {
   /// The data root, `<Documents>/processed/` on the phone.
   final String root;
 
-  /// The golfer whose drill this is, a golfer on this phone: their hand says which side of the
-  /// line the target is on (D5).
+  /// The golfer whose drill this is, a golfer on this phone. **Their hand says nothing** about
+  /// which side of the line the target is on: since D21 that is the photo's own, or the golfer's
+  /// answer ([`PowderIn::toward`]).
   final String playerId;
 
   /// `ClubId`'s own spelling (`7i`). A club the drill does not offer, the driver or the putter,
@@ -330,6 +353,17 @@ class PowderIn {
   /// When it was recorded, RFC 3339 with an offset.
   final String now;
 
+  /// The golfer's answer to "Which direction were you hitting in?" (D21 step 3): their one tap on
+  /// **this photo**, on the target's side of the line [M44 P24]. Only which side of the line the
+  /// tap lies on is read from it, and it wins over what the photo shows, as a declaration does.
+  /// A tap on the powder itself says no side, and the photo is read as if there were none.
+  ///
+  /// **Pass it only when recording again the photo a `no_direction` card asked about**, and with
+  /// no other: the line's next photos carry the side from it by registration (the plan's P22
+  /// finding 9), and a tap made on one photo names a side in that photo's pixels alone. A photo
+  /// recorded with it is a new strike, as a retake is, and the one the card stored stays not read.
+  final PhotoTap? toward;
+
   const PowderIn({
     required this.root,
     required this.playerId,
@@ -339,6 +373,7 @@ class PowderIn {
     required this.height,
     required this.capturedAt,
     required this.now,
+    this.toward,
   });
 
   @override
@@ -350,7 +385,8 @@ class PowderIn {
       width.hashCode ^
       height.hashCode ^
       capturedAt.hashCode ^
-      now.hashCode;
+      now.hashCode ^
+      toward.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -364,7 +400,8 @@ class PowderIn {
           width == other.width &&
           height == other.height &&
           capturedAt == other.capturedAt &&
-          now == other.now;
+          now == other.now &&
+          toward == other.toward;
 }
 
 /// The answer to one photo: the reading card (C18).
@@ -405,6 +442,11 @@ class PowderOutcome {
   /// other status.
   final String? noDivotLabel;
 
+  /// What the golfer is asked over the photo on a `no_direction` card, for one tap on the target's
+  /// side of the line, and `None` on every other card [M44 P24]. The answer is the same photo
+  /// recorded again with [`PowderIn::toward`]: Swift decodes the kept original once more.
+  final String? directionPrompt;
+
   /// "New line: this strike is the first on it", when a strike this photo stored or holds opened
   /// a line, so that a line taken for new by mistake is seen (C12).
   final String? lineNote;
@@ -430,6 +472,7 @@ class PowderOutcome {
     required this.retakeHelps,
     required this.tapPrompts,
     this.noDivotLabel,
+    this.directionPrompt,
     this.lineNote,
     this.guesstimateNote,
     required this.blockLine,
@@ -447,6 +490,7 @@ class PowderOutcome {
       retakeHelps.hashCode ^
       tapPrompts.hashCode ^
       noDivotLabel.hashCode ^
+      directionPrompt.hashCode ^
       lineNote.hashCode ^
       guesstimateNote.hashCode ^
       blockLine.hashCode ^
@@ -466,6 +510,7 @@ class PowderOutcome {
           retakeHelps == other.retakeHelps &&
           tapPrompts == other.tapPrompts &&
           noDivotLabel == other.noDivotLabel &&
+          directionPrompt == other.directionPrompt &&
           lineNote == other.lineNote &&
           guesstimateNote == other.guesstimateNote &&
           blockLine == other.blockLine &&
@@ -588,7 +633,9 @@ enum PowderStatus {
   /// why, unlike the tape's `NoNewMark`).
   noNewDivot,
 
-  /// Nothing was placed, and `message` says why. The strike is stored, and never counted.
+  /// Nothing was placed, and `message` says why. The strike is stored, and never counted. On
+  /// `no_direction` the card also asks which way the golfer was hitting
+  /// ([`PowderOutcome::direction_prompt`]).
   notRead,
 }
 

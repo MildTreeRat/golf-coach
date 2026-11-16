@@ -73,7 +73,7 @@ precondition.
 | **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ✅ Done *(2026-11-16)* — no tile flagged, `READ_AT_LEAST = Some(2)` |
 | **P23b** | 🪟 `impact::powder`: the line's reference is the last photo's whole line, and `POWDER_READER_VERSION` 2 | ✅ Done *(2026-11-16)* — no reading on the sheet moved |
 | **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ✅ Done *(2026-11-16)* — a reader limit found and pinned (finding 4), for the user before P29 |
-| **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ⬜ |
+| **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ✅ Done *(2026-11-16)* |
 | **P26** | 🍎 The baseline's end, the block sheet and the level header | ⬜ |
 | **P27** | 🍎 The powder progress view: the strip, the window and the history | ⬜ |
 | **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ⬜ |
@@ -3088,3 +3088,109 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - Clippy's counts are unchanged: `app` 19, `impact` 6, `feedback` 0. `cargo fmt --check` is clean, and
       `cargo doc -p app --no-deps` shows the one old warning (`events`).
     - The real gate was not run: `impact::powder`'s source did not change, and `POWDER_READER_VERSION` stays 2.
+
+### P25 (2026-11-16)
+
+1. **The codegen settled first**, since P24 had changed `api::powder`. `app/tool/codegen_check.sh` settled at 43
+   functions bound. Its first generate moved `app/lib/src/rust/frb_generated{,.io,.web}.dart`,
+   `app/lib/src/rust/third_party/app/api/powder.dart` and `app/rust/src/frb_generated.rs` for `PhotoTap`,
+   `PowderIn.toward` and `PowderOutcome.direction_prompt`, and they ride this phase's commit.
+2. **The loop, as built.** Foot powder's clubs open when Rust's `can_start` says so (`powder-club-<club>`). The
+   driver and the putter stay greyed with Rust's line. `DrillsScreen.clubsLater` and its line are gone.
+   - A club opens through `start_powder` into `PowderStep.drill`, the third step of `PowderFlow`. The club is the
+     header's title.
+   - Until the first card the page shows Dart's how-to (`DrillsScreen.powderHowTo`). The shutter and "From
+     library" sit at the thumb (`powder-shutter`, `powder-library`).
+   - `drills_screen.dart`'s `_Shutter` now takes its keys and callbacks, so the tape's loop and the powder loop
+     share one widget. The tape's keys did not change.
+   - The card is `PowderCardView` (`app/lib/src/widgets/powder_card.dart`). The strip is `PowderStripView`,
+     drawn by `StripPainter` (`app/lib/src/widgets/strip_painter.dart`).
+3. **Calls this phase made**, each in the doc of the class it shapes:
+   - **The bars go beneath the strip's photo, one row each, not over it.** Rust gives a divot's span across the
+     strip but not its height in it. The line and the window are drawn over the photo, since each is only a
+     place across it.
+   - **The strip's photo fills the card's width at its own shape**, so a share across the view is the same
+     share across the JPEG, which is what `pick_divot` takes. Dart does not hold the strip's 440 × 480: a
+     160 pt box shows until the JPEG is read.
+   - **A pick's first tap is held in the flow** (`PowderFlow.pickStart`) and marked on the strip, and the card
+     then shows Rust's second prompt. A **"Start again"** button (`pick-again`, Dart's words) takes the first
+     tap back, so a slip is not stored as a divot of no length (P11 finding 6 left this layout call to P25).
+     Both taps go to `pick_divot` in the order tapped.
+   - **The direction question's photo is kept at once, and the keep is awaited.** Every other photo's move
+     is not awaited, as on the tape's loop. The question is asked over the kept original
+     (`.app/powder_originals/<name>`, held as `PowderFlow.asked`):
+     - The photo is drawn in a box at its decoded width over height, the image filling it (`BoxFit.fill`,
+       decoded 1200 px wide for the screen). One tap's shares across and down that box are `toward`.
+     - The answer decodes the kept original again and records it with `toward`. The shutter, the retake and a
+       batch never pass `toward`.
+     - If Rust asks again (a tap on the line), the question is asked over the same photo, and the photo is not
+       kept twice.
+     - If the photo cannot be kept, the question is not shown, and a sentence says to take it again (logged
+       `powder keep`).
+   - **A refusal takes the card down**, as on the tape's loop, a pick's or "No divot"'s refusal included. P11
+     finding 6's "the strike stays waiting" still holds in Rust, and the next photo stores it.
+   - **Library photos iOS skipped are shown as well as logged**, as in collect mode. The tape's loop only
+     logs them.
+   - **The powder camera's `no_camera` and `camera_denied` sentences still name no library** (P15b finding 8's
+     question). Both powder steps hold "From library" beside the shutter, where the golfer reads the
+     sentence, which is the tape's reason. Only the comment in `PhotoSource.swift` changed.
+   - **The header's level and block lines, the block's sheet and "Fresh baseline" are left to P26.**
+     `PowderFlow.view` is held for them, refreshed by `start_powder` after every answer.
+4. **Edits beyond the Files line**, each small:
+   - `app/lib/src/core/core_api.dart`: `startPowder`, `recordPowderPhoto`, `pickDivot`, `declareNoDivot` and
+     `freshPowderBaseline`, each one line in `RustCore`, and the `api::powder` shapes the loop needs, exported.
+     `freshPowderBaseline` is not called yet. It is bound for P26, as P15 finding 6 listed it.
+   - `app/test/fakes.dart`, additive only: `FakeCore.powderViews`, `powderAnswers`, `powdered`,
+     `powderActionAnswers` and the five calls. They are logged as `startPowder <player> <club>`,
+     `recordPowderPhoto <club> <rawPath> <toward>`, `pickDivot <id> <start> <end>`, `declareNoDivot <id>` and
+     `freshPowderBaseline <club>`.
+   - Comments only, as P19 finding 10 asked: `app/lib/src/phone/phone.dart`'s `CameraOverlay.powder`, and
+     `.powder` and `otherwise` in `app/ios/Runner/PhotoSource.swift`, no longer say the target's side follows
+     from the hand.
+   - `app/test/fixtures/powder-no-direction-photo-0.png` (new, 1.9 MB, sha256 `485ec43d…b533332d`) is P24's
+     golfer-at-the-top photo. It was written by `powder_scene::write_png` from a scratch test in
+     `crates/app/tests/`, since deleted, which also checked the photo through `record_powder_photo`: it reads
+     `no_direction`, then `Read` with the tap at (0.425, 0.425). No Rust source moved.
+5. **Tests**: `app/test/powder_test.dart` gained seven. Its first test changed, as P15 finding 6 said it would:
+   the 7i is enabled and the putter greyed, a tap on the putter calls nothing, and the "clubs later" line is gone.
+   - Through the fakes:
+     - a club opening, and the shutter's photo through the powder overlay and the decode, with `PowderIn`'s
+       fields and no `toward`, the club read again, the card's lines and strip, and the original kept;
+     - a pick: two taps under Rust's prompts, Start again, and the taps sent in the order tapped;
+     - "No divot", with a retake and no tap;
+     - the direction question over the kept original: the tap's shares sent as `toward` with the same photo's
+       second decode, the question asked again after a tap on the line, and the photo kept once;
+     - "From library" read oldest first, pausing at a pick and at the direction question, with Skip, and every
+       photo kept;
+     - the camera's, Swift's and Rust's refusals, and a club Rust will not open.
+   - Through real Rust, on the fixture: the card asks, and the tap at (0.425, 0.425) of the photo's box reads its
+     divot as 2 in either side of the line, within a quarter inch at each end. The divot is centred on the line,
+     so this test cannot say which side the tap gave. The fake test holds the shares sent, and `powder_record.rs`
+     holds the side.
+   - **Deliberate breaks, each caught and reverted.** Swapping the tap's x and y failed the direction test.
+     Never keeping the photo for the question failed three tests: the direction test, the batch and the real one.
+6. **For P26**: hold `block_result` in `PowderFlow._answer`, as `DrillFlow._answer` holds `blockEnd`.
+   `PowderFlow.view` is the header's: `stageName`, `levelLine`, `windowLine` and `blockLine`.
+   `freshPowderBaseline` is bound in `GolfCore` and the fakes, where `powderActionAnswers` becomes the club's
+   `powderViews`. A fresh baseline stores a waiting strike (P12 finding 4), so take the card down when one waits
+   (`PowderFlow._clearCard`), as the tape's `_act` does.
+7. **For P27**: `StripPainter(strip:, bars:, paper: true)` draws a strip with no photo, its bars in rows that fill
+   the box. A `PowderBar` maps to `(span: bar.bar, lowPointAt: bar.lowPointAt)` (`StripBar`). `labels: true`
+   draws `lineLabel` by the line's top and `targetSide` at the right edge.
+8. **For P28**: the loop's keys are `powder-club-<club>`, `powder-shutter`, `powder-library`, `powder-card`,
+   `powder-message`, `powder-line-note`, `powder-strip`, `tap-prompt`, `pick-again`, `no-divot`, `retake`, `skip`,
+   `direction-prompt`, `direction-photo`, `powder-guesstimate`, `powder-batch` and `strike-<id>`. Three of them
+   (`tap-prompt`, `retake`, `skip`) are the tape card's keys too, never on the page together. The fixture can
+   stand in for a Simulator photo.
+9. **For P29**, unproven until the phone:
+   - whether Flutter draws the kept original upright, as Swift's decode reads it (a camera JPEG's EXIF
+     orientation, a library HEIC). The direction tap's box is drawn at the decoded shape, so a photo drawn
+     unturned would look squeezed and its tap's shares would be wrong;
+   - whether a golfer scrolls to the lower half of a portrait photo under the question;
+   - the strip's 160 pt box until its JPEG is read, and whether "Start again" is needed.
+   - `record_powder_photo` runs on the bridge's worker pool, not the UI thread, so a slow read shows only the
+     busy bar. P24 finding 4's reader limit stands, since no fix phase has run.
+10. **Verify**: `codegen_check.sh` settles (43 bound). `flutter analyze` is clean, and `dart format` changes nothing
+    over 78 files. `flutter test` passes 250: P15b's 243 and this phase's seven. The doc-truth test passes (91).
+    No Rust source moved: nothing under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is newer than the
+    marker, so rule 15's clippy count and `cargo fmt` had nothing to hold.

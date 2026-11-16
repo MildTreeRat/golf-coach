@@ -159,6 +159,23 @@ class FakeCore implements GolfCore {
   /// say. [M44 P15]
   final Map<String, Object> powderClubLists = {};
 
+  /// Each club's powder drill as `start_powder` answers it: a [PowderView], or a `String` it refuses
+  /// with. A club with nothing here fails the test, and a test that shows the drill move sets the next
+  /// one here, since the fake holds no ladder. [M44 P25]
+  final Map<String, Object> powderViews = {};
+
+  /// What each `record_powder_photo`, `pick_divot` and `declare_no_divot` answers, in the order called:
+  /// a [PowderOutcome], or a `String` it refuses with. One queue for the three, as [tapeAnswers] is. A
+  /// call with nothing queued fails the test. [M44 P25]
+  final List<Object> powderAnswers = [];
+
+  /// Every photo `record_powder_photo` was given, in order. [M44 P25]
+  final List<PowderIn> powdered = [];
+
+  /// What each `fresh_powder_baseline` answers, in order: a [PowderView], which becomes the club's in
+  /// [powderViews], or a `String` it refuses with. [M44 P25]
+  final List<Object> powderActionAnswers = [];
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -704,6 +721,93 @@ class FakeCore implements GolfCore {
       throw Refusal(answer);
     }
     return List.of(answer as List<PowderClubView>);
+  }
+
+  @override
+  Future<PowderView> startPowder({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) async {
+    calls.add('startPowder $playerId $club');
+    nows.add(now);
+    final answer = powderViews[club];
+    if (answer == null) {
+      throw StateError('no powder view for $club');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as PowderView;
+  }
+
+  /// Logged as `recordPowderPhoto <club> <rawPath> <toward>`, the toward `null` or `<x>,<y>`.
+  @override
+  Future<PowderOutcome> recordPowderPhoto({required PowderIn photo}) async {
+    final toward = photo.toward;
+    calls.add(
+      'recordPowderPhoto ${photo.club} ${photo.rawPath} '
+      '${toward == null ? null : '${toward.x},${toward.y}'}',
+    );
+    nows.add(photo.now);
+    powdered.add(photo);
+    return _powderAnswer('recordPowderPhoto');
+  }
+
+  /// Logged as `pickDivot <pendingId> <startX> <endX>`.
+  @override
+  Future<PowderOutcome> pickDivot({
+    required String root,
+    required String pendingId,
+    required double startX,
+    required double endX,
+    required String now,
+  }) async {
+    calls.add('pickDivot $pendingId $startX $endX');
+    nows.add(now);
+    return _powderAnswer('pickDivot');
+  }
+
+  @override
+  Future<PowderOutcome> declareNoDivot({
+    required String root,
+    required String pendingId,
+    required String now,
+  }) async {
+    calls.add('declareNoDivot $pendingId');
+    nows.add(now);
+    return _powderAnswer('declareNoDivot');
+  }
+
+  @override
+  Future<PowderView> freshPowderBaseline({
+    required String root,
+    required String playerId,
+    required String club,
+    required String now,
+  }) async {
+    calls.add('freshPowderBaseline $club');
+    nows.add(now);
+    if (powderActionAnswers.isEmpty) {
+      throw StateError('freshPowderBaseline with no answer queued');
+    }
+    final answer = powderActionAnswers.removeAt(0);
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return powderViews[club] = answer as PowderView;
+  }
+
+  PowderOutcome _powderAnswer(String call) {
+    if (powderAnswers.isEmpty) {
+      throw StateError('$call with no answer queued');
+    }
+    final answer = powderAnswers.removeAt(0);
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as PowderOutcome;
   }
 
   DrillView _drillAction(String call, String club) {
