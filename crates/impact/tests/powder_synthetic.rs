@@ -50,6 +50,12 @@
 //!
 //! A debug build draws and reads an 800 px photo in two to three seconds, so the drills run on
 //! their own threads.
+//!
+//! **The Simulator's drill is drawn here** [M44 P28]: with `POWDER_DRILL_DIR` set, every photo of
+//! every drill is kept as `<drill> photo <k>.png` (`powder_scene::keep_drill_photo`), and
+//! `app/tool/powder_flow.sh` hands the app `up`'s and `top`'s, so the photos the phone's chain reads
+//! are the ones this gate holds the reader to. `top photo 0` is the app's committed fixture,
+//! `app/test/fixtures/powder-no-direction-photo-0.png`, byte for byte.
 
 mod powder_scene;
 
@@ -60,7 +66,7 @@ use impact::powder::{
     read_powder, PowderOutcome, PowderRefusal, SideFrom, STRIP_HEIGHT_PX, STRIP_WIDTH_PX,
 };
 use impact::Frame;
-use powder_scene::{keep, photo, turf, Pose, PHOTO_SIZE};
+use powder_scene::{keep, keep_drill_photo, photo, turf, Pose, PHOTO_SIZE};
 
 /// How far a read divot's start or end may lie from the drawn one, inches: `powder_divot.rs`'s and
 /// `powder_diff.rs`'s.
@@ -338,6 +344,8 @@ fn run_drill(name: &str, first_turf: u64, steps: &[Step]) -> Run {
     // Where the last swing's divot lies, inches across and along, for a photo to aim at.
     let mut newest = [2.0, 0.0];
     let mut ball_along = 0.0;
+    // The drill's photos so far, which names each kept for the Simulator's drill (P28).
+    let mut photos = 0;
     for (n, step) in steps.iter().enumerate() {
         match step {
             FreshLine(seed) => {
@@ -376,6 +384,8 @@ fn run_drill(name: &str, first_turf: u64, steps: &[Step]) -> Run {
                     ]),
                 };
                 let frame = photo(&world, pose);
+                keep_drill_photo(&frame, name, photos);
+                photos += 1;
                 let target = pose.target();
                 let outcome = read_powder(&frame, reference.as_ref(), given.then_some(target));
                 let wrong = judge(&outcome, *expect, &pending, target, &mut run.errors);

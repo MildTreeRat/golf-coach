@@ -328,6 +328,19 @@ pub fn keep(frame: &Frame, name: &str) {
     }
 }
 
+/// When `POWDER_DRILL_DIR` names a directory, keeps every photo of a drill there as `<drill> photo
+/// <k>.png`, `k` counting the drill's photos from 0, whatever was read from it: what
+/// `app/tool/powder_flow.sh` hands the app on the Simulator, the tape's `TAPE_SCENE_DIR` for this
+/// drill. Unset, as in every ordinary run, it does nothing. [M44 P28]
+pub fn keep_drill_photo(frame: &Frame, drill: &str, k: usize) {
+    if let Some(dir) = std::env::var_os("POWDER_DRILL_DIR") {
+        let dir = std::path::PathBuf::from(dir);
+        std::fs::create_dir_all(&dir).expect("POWDER_DRILL_DIR can be made");
+        write_png(frame, &dir.join(format!("{drill} photo {k}.png")))
+            .expect("the photo is written");
+    }
+}
+
 // --- Worlds and poses ----------------------------------------------------------------------------
 //
 // [M44 P21, in `powder_diff.rs`; moved here at P22, so that the end-to-end drills draw their turf as

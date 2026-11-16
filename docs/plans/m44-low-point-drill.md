@@ -76,7 +76,8 @@ precondition.
 | **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ✅ Done *(2026-11-16)* |
 | **P26** | 🍎 The baseline's end, the block sheet and the level header | ✅ Done *(2026-11-16)* |
 | **P27** | 🍎 The powder progress view: the strip, the window and the history | ✅ Done *(2026-11-16)* |
-| **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ⬜ |
+| **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ✅ Done *(2026-11-16)* — `drill_flow.sh` waived to M47 P11 (finding 8) |
+| **P28b** | 🪟 `impact::powder`: the strip registers on turf with the soil masked out, and `POWDER_READER_VERSION` 3 | ⬜ |
 | **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ⬜ |
 | **P30** | 🪟 Docs | ⬜ |
 | **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
@@ -856,6 +857,30 @@ through the lab's import twice, as M46's P28.
 **Done when**: a baseline, a judged block, a pick, a "No divot", the progress view and Export, reached through the
 ball; both imports clean; `drill_flow.sh` (the tape's) still holds; the workspace passes.
 **Verify**: `powder_flow.sh`, `drill_flow.sh`, `cargo test --workspace`, `flutter test`, doc-truth.
+**Amended (the user, 2026-11-16, on P28 finding 6)**: `drill_flow.sh` is not P28's to hold. M47's tape changes
+(`1a7f536`) broke it, and M47's close (its P11) re-pins its fixture and its `drawn` table. P28 is done on its other
+criteria, and M46's Simulator test stays unedited here (rule 11).
+
+### P28b — 🪟 `impact::powder`: the strip registers on turf with the soil masked out, and `POWDER_READER_VERSION` 3
+
+**Goal**: the user's option (a) on P24 finding 4 (2026-11-16). A photo's strip registers against the line's
+reference with the soil left out of both strips, as the line already is (`without_line`), so divots neither draw
+nor penalise a shift and the turf alone registers. Two new divots photographed three balls on from the last strip
+then read, instead of registering onto two old ones 12 in back as `no_new_divot`. The tunables are re-swept on
+P21's pairs and P22's drills.
+**Read**: P24 finding 4; P23b's section and findings (the shape this phase copies); `crates/impact/src/powder/`
+(`diff.rs`, `strip.rs`); `crates/contracts/src/low_point.rs`'s version ledger.
+**Files**: `crates/impact/src/powder/` (the registration), `crates/contracts/src/low_point.rs`
+(`POWDER_READER_VERSION` to 3, with its ledger entry), `crates/impact/tests/powder_synthetic.rs`
+(`two_new_divots_three_balls_on_from_the_last_strip_can_register_onto_two_old_ones` becomes the pin that both
+divots read, renamed to say so), `crates/lab/tests/powder_real.rs` (only the outcomes the change moves, in the same
+change as the version, rule 4), and any app-side pin the version moves.
+**Done when**: registration leaves soil out of both strips; `POWDER_READER_VERSION` is 3; the synthetic gate passes
+with the three-balls-on pair read; the real gate passes with P23's floor, every outcome it moved named in the
+findings; `powder_flow.sh` still holds. **If a reading on the contact sheet moves**, the phase stops `BLOCKED` for
+the user to look at the sheet again, as P23b's rule (D12, C20).
+**Verify**: `cargo test -p impact`, `cargo test -p contracts`, `cargo test -p app`, the real gate's command,
+`powder_flow.sh`, clippy count, `fmt`.
 
 ### P29 — 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab
 
@@ -889,6 +914,8 @@ decides.
 made.
 **Verify**: `cargo test --workspace`, clippy count, `fmt`, `flutter analyze`, `flutter test`, `drill_flow.sh`,
 `powder_flow.sh`, doc-truth.
+**Amended (the user, 2026-11-16, on P28 finding 6)**: `drill_flow.sh` is M47's to fix, at its P11. If it still
+fails here, the phase stops for the user to waive it, and does not edit M46's test.
 
 ---
 
@@ -3034,6 +3061,7 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
        the synthetic.
      - The phase recommends (a), because the answer is a refusal the golfer cannot retake away. Inserting the phase
        is the user's call, as P23b was.
+   - **Decided (the user, 2026-11-16)**: (a). The fix phase is P28b, inserted with its row and section before P29.
 5. **For P25**:
    - Run `app/tool/codegen_check.sh` first: `api::powder` gained `PhotoTap`, `PowderIn.toward` and
      `PowderOutcome.direction_prompt`, and its docs changed. No `PowderStatus` case was added.
@@ -3377,3 +3405,65 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    passes 265: P26's 255 and this phase's ten, with `drill_progress_test.dart` unedited. The doc-truth
    test passes (91). No Rust source moved: nothing under `crates/`, `src/`, `tests/`, `scripts/` or
    `spec/` is newer than the marker, so rule 15's clippy count and `cargo fmt` had nothing to hold.
+
+### P28 (2026-11-16) — resumed and done, `drill_flow.sh` waived (finding 8)
+
+1. **The powder drill holds on the Simulator.** `app/tool/powder_flow.sh` (new) and
+   `app/integration_test/powder_flow_test.dart` (new) passed on their first run, both imports and every
+   check between them included. The report is `target/m44/powder-flow.txt`, and the captures
+   (`powder-pick.png`, `powder-direction.png`, `powder-progress.png`) are under `target/m44/`.
+2. **The photos are the P22 gate's drills, rendered, not committed**, as the tape's are:
+   - `powder_scene::keep_drill_photo` (new) keeps every photo `run_drill` reads as `<drill> photo <k>.png`
+     when `POWDER_DRILL_DIR` is set. The script runs `every_drill_is_read_end_to_end_with_no_wrong_reading`
+     with it in `--release`, about 3 s. The two test files are off the Files line, and no assertion in
+     them moved.
+   - `top photo 0` is P25's fixture byte for byte, and the test holds it so.
+3. **The run, one club (7i)**:
+   - **Baseline**: `up`'s eleven photos. That is three reads, two divots on one photo, "No divot", a
+     `divot_clipped` and its retake, a pick, a `no_line` and its retake, then a fresh line hit twice. Ten
+     strikes count, and the sheet set Level 3 of 6, 2.5 in.
+   - **Ladder block**: `top`'s `no_direction`, answered with the tap at (0.425, 0.425), then three more on
+     that line. Then `up`'s first four again, read as a new line, ending in "No divot", which is the
+     block's tenth. Rust's result: "4 of 10 inside 2.5 in. The level stays."
+   - **The pick**: two taps at Rust's `line_at` plus inches over the strip's 22 in (`STRIP_BEFORE_IN` +
+     `STRIP_AFTER_IN`). The test holds `line_at` to 8/22.
+   - **Then** the progress view (18 bars, two history rows), the category, and Settings' Export.
+4. **What it measured**:
+   - Through Swift's decode, every read divot end lies within 0.200 in of the scene's, against the gate's
+     0.35. Each photo reads in about 215–237 ms on the Simulator, and the `no_line` photo in 81 ms.
+   - 23 strikes on 4 lines, 18 placed, 21 crops and 19 originals (the direction photo kept once).
+   - The zip is 38.6 MB with 46 entries. The first import copies 25 files and ignores 21: the 19
+     originals, `last/line.rgb` and `.app/events.jsonl`. No original and no `last/` reaches the lab.
+   - The second import copies nothing and changes no byte.
+5. **Also verified**: `flutter analyze` is clean, and `dart format` changes nothing over 82 files.
+   `flutter test` passes 265. The doc-truth test passes (91), and `cargo fmt --check` is clean.
+   `cargo test --workspace` passes 2,762 tests across 164 binaries, with 30 ignored and none failed.
+   `impact`'s clippy count holds at 6. **Left uncommitted** for the resumed P28 (rule 2).
+6. **Blocked: `app/tool/drill_flow.sh`, the tape's check, fails, and M44 did not break it.** M47 P3+P4
+   (`1a7f536`) moved the tape renderer and the reader:
+   - photo 0 is no longer the committed fixture
+     `app/test/fixtures/strikepro_iron-square-right-logo-up-photo-0.png`, so the byte check fails;
+   - with that check removed (a scratch copy, run once on the Simulator and deleted), photo 4, the mark over
+     an older one, reads where `drill_flow_test.dart`'s `drawn` table calls for a pick. That is M47's
+     intent: `tape_synthetic.rs` now asserts no pick on the iron label.
+   - Making the check hold means editing M46's Simulator test (its fixture check and its table, and likely
+     its pick), which rule 11 bars M44 from doing. Per rule 12 the runner stopped, and the choice is the
+     user's. **P31** runs the same script.
+7. **For P29**: in the progress capture, the widest bar's round cap runs a few pixels past the diagram's
+   right edge (the 0.7 to 7.4 in divot). The card gives a declared "No divot" Rust's verdict "Outside 2.5
+   in".
+8. **Decided (the user, 2026-11-16), on finding 6**: M47's close (its P11) fixes `drill_flow.sh`, and P28 is
+   ticked without it. P28's and P31's sections say so. On P24 finding 4 the user took (a): P28b follows P28.
+9. **Resumed at 13:44 and ticked on finding 8.** No code changed after the first attempt, which left its work
+   uncommitted. That work is the two new app files and the two `crates/impact/tests/` files (finding 2), plus
+   M47 P11's note from finding 8. The resumed session re-ran the checks against the same tree:
+   - `powder_flow.sh` held again, with the same 23 strikes on 4 lines and a worst read end of 0.200 in;
+   - `cargo test --workspace` passes 2,762 across 164 binaries, 30 ignored and none failed;
+   - `cargo fmt --check`, `flutter analyze` and `dart format` (82 files) are clean, and `flutter test`
+     passes 265.
+
+   `drill_flow.sh` was not run. It is M47's to fix (finding 8). **For P28b**: `powder_flow.sh` renders its
+   photos from `every_drill_is_read_end_to_end_with_no_wrong_reading`, and the test holds `top photo 0` to
+   `app/test/fixtures/powder-no-direction-photo-0.png` byte for byte. A registration change that moves either
+   drill's outcomes also moves the `baseline` and `block` tables (`Drawn`) in `powder_flow_test.dart`. That
+   test is M44's, so P28b re-pins it in the same change, and rule 11 does not bar it.

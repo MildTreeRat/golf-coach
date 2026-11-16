@@ -340,6 +340,10 @@ This is M46's P30 as well (D6). **Done when**: the doc-truth test passes.
 
 **Touch**: `WORKLOG.md` (a new top entry), `ROADMAP.md` (M47 ✅), the memory's status note, this checklist.
 **Do**: every Verify command once, then the records, and commit `M47: …`.
+**Also (the user, 2026-11-16, on M44's P28 finding 6)**: `app/tool/drill_flow.sh` has failed since P3+P4
+(`1a7f536`). Photo 0 no longer matches `app/test/fixtures/strikepro_iron-square-right-logo-up-photo-0.png`, and
+photo 4 reads where `drill_flow_test.dart`'s `drawn` table expects a pick, which is this milestone's intent. Re-pin
+the fixture check and the table here; M44's P28 finding 6 has the detail, and M44's P31 runs the same script.
 
 ---
 
