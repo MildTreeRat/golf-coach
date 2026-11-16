@@ -64,6 +64,16 @@ String drillCallWord(DrillCall call) => switch (call) {
 /// putter greyed out. That page, collect mode and a club's strike loop are steps inside this tab, as
 /// the tape's are. **The powder loop** [M44 P25] is laid out as the tape's: the club at the top, the
 /// last card ([PowderCardView]) in the middle, and the shutter with "From library" at the thumb.
+///
+/// **The powder ladder** [M44 P26] is the tape's stages with one action. The header holds Rust's
+/// stage and level, the window the next strike is judged against when there is one, and the
+/// baseline or block so far (`PowderView`). Each judged baseline and block opens the tape's
+/// [BlockEndSheet] with Rust's result and the level it leaves the club at, one sheet after another
+/// when a library batch judged more than one. The powder drill suggests nothing (D14), so the
+/// sheet's one button carries on. In the tape's stage menu's place is **"Fresh baseline"**, the one
+/// stage a golfer chooses: the ladder is reached by the baseline's tenth strike alone. It is asked
+/// over Rust's block line on every tap, as a change of stage is, since whether the block holds a
+/// strike is in that line's words alone.
 class DrillsScreen extends StatefulWidget {
   const DrillsScreen({super.key, required this.model, required this.active});
 
@@ -95,6 +105,17 @@ class DrillsScreen extends StatefulWidget {
   /// what the app does, as History's delete confirmation does, and judges nothing. [M46 P24]
   static const abandons =
       'Changing stage ends this block here. Its strikes stay stored, and it is never judged.';
+
+  /// The powder loop's restart (C6), the button's tooltip and the confirmation's. [M44 P26]
+  static const freshBaseline = 'Fresh baseline';
+
+  /// What a fresh baseline does to the baseline or block in progress, under Rust's line for it, and
+  /// to the strike waiting for the golfer when one does. The app's words, as [abandons] is, saying
+  /// what Rust does and judging nothing. [M44 P26]
+  static const freshAbandons =
+      'A fresh baseline ends it here. Its strikes stay stored, and it is never judged.';
+  static const freshStoresWaiting =
+      'The strike waiting for your answer is stored as it stands, and not counted.';
 
   @override
   State<DrillsScreen> createState() => _DrillsScreenState();
@@ -133,13 +154,29 @@ class _DrillsScreenState extends State<DrillsScreen> {
 
   /// The sheet of a block just judged, once the flow is idle and the page is the one shown. Its Accept
   /// and Not now answer the suggestion after the sheet has gone, so the page's own busy line shows the
-  /// call, and a refusal lands where every other one does.
+  /// call, and a refusal lands where every other one does. The tape's block, or the powder loop's
+  /// oldest held one [M44 P26], whose next sheet follows once this one has gone.
   void _showBlockEnd() {
-    if (_sheetUp || !widget.active || _flow.busy || _flow.blockEnd == null) {
+    if (_sheetUp || !widget.active || _flow.busy) {
       return;
     }
-    final ended = _flow.takeBlockEnd()!;
-    final view = _flow.view;
+    final String result;
+    final String? next;
+    final String? suggestion;
+    if (_flow.blockEnd != null) {
+      final ended = _flow.takeBlockEnd()!;
+      final view = _flow.view;
+      result = ended.blockResult!;
+      next = view == null ? null : '${view.stageName} · ${view.levelLine}';
+      suggestion = ended.suggestion;
+    } else if (_flow.powder.takeBlockEnd() case final ended?) {
+      final after = ended.after;
+      result = ended.result;
+      next = after == null ? null : '${after.stageName} · ${after.levelLine}';
+      suggestion = null;
+    } else {
+      return;
+    }
     _sheetUp = true;
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) {
@@ -147,14 +184,18 @@ class _DrillsScreenState extends State<DrillsScreen> {
       }
       final accept = await showBlockEnd(
         context,
-        result: ended.blockResult!,
-        next: view == null ? null : '${view.stageName} · ${view.levelLine}',
-        suggestion: ended.suggestion,
+        result: result,
+        next: next,
+        suggestion: suggestion,
       );
       _sheetUp = false;
-      if (accept != null && mounted) {
+      if (!mounted) {
+        return;
+      }
+      if (accept != null) {
         await _flow.answerSuggestion(accept: accept);
       }
+      _showBlockEnd();
     });
   }
 
@@ -197,6 +238,55 @@ class _DrillsScreenState extends State<DrillsScreen> {
     }
   }
 
+  /// "Fresh baseline" for the open powder club, after the golfer has said the baseline or block in
+  /// progress may go. Asked on every tap, an empty block too, whose line says "0 of 10". [M44 P26]
+  Future<void> _chooseFresh() async {
+    final powder = _flow.powder;
+    final view = powder.view;
+    if (view == null) {
+      return;
+    }
+    final waiting = powder.waiting;
+    final fresh = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        key: const ValueKey('fresh-dialog'),
+        title: const Text('Start a fresh baseline?'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(view.blockLine, key: const ValueKey('fresh-dialog-block')),
+            const SizedBox(height: 12),
+            const Text(DrillsScreen.freshAbandons),
+            if (waiting) ...[
+              const SizedBox(height: 12),
+              const Text(
+                DrillsScreen.freshStoresWaiting,
+                key: ValueKey('fresh-dialog-waiting'),
+              ),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            key: const ValueKey('fresh-keep'),
+            onPressed: () => Navigator.of(context).pop(false),
+            child: const Text('Keep going'),
+          ),
+          TextButton(
+            key: const ValueKey('fresh-confirm'),
+            onPressed: () => Navigator.of(context).pop(true),
+            child: const Text(DrillsScreen.freshBaseline),
+          ),
+        ],
+      ),
+    );
+    if (fresh == true && mounted) {
+      await powder.freshBaseline();
+    }
+  }
+
   /// The open club's progress, over the page.
   void _showProgress() {
     final club = _flow.club;
@@ -218,6 +308,7 @@ class _DrillsScreenState extends State<DrillsScreen> {
             flow: _flow,
             chooseStage: _chooseStage,
             showProgress: _showProgress,
+            chooseFresh: _chooseFresh,
           ),
           const Divider(height: 1),
           // Only an open club in differential practice holds one (`DrillFlow.call`).
@@ -294,22 +385,30 @@ class _DrillsScreenState extends State<DrillsScreen> {
 
 /// The step's title, a back arrow past the first, and in a club's drill where it stands: its stage and
 /// level, and the baseline or block so far, each Rust's line, with the progress view and the stage
-/// menu beside them.
+/// menu beside them. In a powder club's loop [M44 P26], its stage and level, the window the next
+/// strike is judged against when it has one, and the baseline or block so far, with "Fresh baseline"
+/// beside them.
 class _Header extends StatelessWidget {
   const _Header({
     required this.flow,
     required this.chooseStage,
     required this.showProgress,
+    required this.chooseFresh,
   });
 
   final DrillFlow flow;
   final ValueChanged<DrillStage> chooseStage;
   final VoidCallback showProgress;
+  final VoidCallback chooseFresh;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final view = flow.view;
+    final powder =
+        flow.step == DrillStep.powder && flow.powder.step == PowderStep.drill
+        ? flow.powder.view
+        : null;
     final title = switch (flow.step) {
       DrillStep.topics => 'Drills',
       DrillStep.methods => switch (flow.topic) {
@@ -355,9 +454,34 @@ class _Header extends StatelessWidget {
                     style: theme.textTheme.titleMedium,
                   ),
                 ],
+                if (powder != null) ...[
+                  Text(
+                    '${powder.stageName} · ${powder.levelLine}',
+                    key: const ValueKey('powder-level'),
+                    style: theme.textTheme.bodyMedium,
+                  ),
+                  if (powder.windowLine case final window?)
+                    Text(
+                      window,
+                      key: const ValueKey('powder-window'),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                  Text(
+                    powder.blockLine,
+                    key: const ValueKey('powder-block'),
+                    style: theme.textTheme.titleMedium,
+                  ),
+                ],
               ],
             ),
           ),
+          if (powder != null)
+            IconButton(
+              key: const ValueKey('powder-fresh'),
+              tooltip: DrillsScreen.freshBaseline,
+              onPressed: flow.busy ? null : chooseFresh,
+              icon: const Icon(Icons.restart_alt),
+            ),
           if (flow.step == DrillStep.drill && view != null) ...[
             IconButton(
               key: const ValueKey('drill-progress'),

@@ -74,7 +74,7 @@ precondition.
 | **P23b** | 🪟 `impact::powder`: the line's reference is the last photo's whole line, and `POWDER_READER_VERSION` 2 | ✅ Done *(2026-11-16)* — no reading on the sheet moved |
 | **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ✅ Done *(2026-11-16)* — a reader limit found and pinned (finding 4), for the user before P29 |
 | **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ✅ Done *(2026-11-16)* |
-| **P26** | 🍎 The baseline's end, the block sheet and the level header | ⬜ |
+| **P26** | 🍎 The baseline's end, the block sheet and the level header | ✅ Done *(2026-11-16)* |
 | **P27** | 🍎 The powder progress view: the strip, the window and the history | ⬜ |
 | **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ⬜ |
 | **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ⬜ |
@@ -3194,3 +3194,93 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     over 78 files. `flutter test` passes 250: P15b's 243 and this phase's seven. The doc-truth test passes (91).
     No Rust source moved: nothing under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is newer than the
     marker, so rule 15's clippy count and `cargo fmt` had nothing to hold.
+
+### P26 (2026-11-16)
+
+1. **The ladder on screen, as built.** No Rust moved and no binding changed: P12's `PowderView`,
+   `PowderOutcome.block_result` and `fresh_powder_baseline` were all the page needed.
+   - **The header** of a powder club's loop holds Rust's lines under the club: `stageName · levelLine`
+     (`powder-level`), the `windowLine` when the club has one (`powder-window`, never in a baseline), and the
+     `blockLine` (`powder-block`). These are `PowderFlow.view`, read again after every answer.
+   - **Each judged baseline and block opens the tape's `BlockEndSheet`** with Rust's result
+     (`block-result`) and `stageName · levelLine` after the judgment (`block-next`). It has no suggestion
+     (D14), so its one button is Continue (`block-continue`).
+   - **"Fresh baseline"** is an icon button (`powder-fresh`, `Icons.restart_alt`, tooltip "Fresh baseline")
+     in the place of the tape's stage menu. Its dialog is `fresh-dialog`: Rust's block line
+     (`fresh-dialog-block`), `DrillsScreen.freshAbandons`, and `DrillsScreen.freshStoresWaiting`
+     (`fresh-dialog-waiting`) when a strike waits. "Keep going" is `fresh-keep`, and the confirm is
+     `fresh-confirm`.
+2. **Calls this phase made**, each in the doc of the class it shapes:
+   - **Every judged block is held, in the order judged** (`PowderFlow.blockEnds`, `PowderBlockEnd`). Each
+     is held with the club's `PowderView` as `start_powder` answered straight after it, and the page shows
+     one sheet after another. The tape's flow holds the last only (`DrillFlow.blockEnd`). A library batch
+     is read through without a pause at a block's end, so a batch of 20 photos or more can judge two
+     blocks, and "a sheet shows each" needs every one held. `_showBlockEnd` now looks again once a sheet
+     closes, which changes nothing for the tape, whose single slot is empty by then. **An observation
+     for the user, not changed** (rule 11 holds the tape): the tape's loop, given a library batch that
+     judges two blocks (M47 P7), shows only the last one's sheet. Its history still holds both.
+   - **The confirmation is asked on every tap**, not "whenever the `block_line` shows a strike counted"
+     (P12 finding 6). Whether a strike counted is in the words of Rust's line alone, and Dart reads no golf
+     out of a sentence (rule 8). The tape's stage menu asks on every change for the same reason, an empty
+     block too.
+   - **One button, not a menu.** The tape's menu offers four stages. The powder drill offers one: the
+     ladder is reached only by the baseline's tenth strike, and there is no other stage (D14).
+   - **A fresh baseline takes down any card that waits**, a pick, a "No divot" or the direction question.
+     Rust stores a waiting strike as it stands (P12 finding 4), so a tap on a pick or a "No divot" card
+     would be refused. The direction question goes too, though Rust would take its answer: the answer
+     records the photo again as a new strike, which would count in the fresh baseline when the swing came
+     before the restart. **A batch paused at that card ends there**, and its remaining photos are not
+     read: they are copies, discarded, and the library still has the originals. A card with nothing
+     waiting stays, as the tape's stored card does. A refusal changes nothing.
+3. **Edits beyond the Files line**, each small:
+   - `app/lib/src/widgets/suggestion_sheet.dart`: a doc comment only. `BlockEndSheet` now says the powder
+     drill opens it too, with no suggestion.
+   - `app/test/fakes.dart`, additive only: a `powderAnswers` entry can be a function, called when its turn
+     comes. This lets a test move the club's `powderViews` between two photos of one batch.
+4. **Tests**: `app/test/powder_test.dart` gained five, in a new group *the ladder on screen* and in *through
+   real Rust*. P25's first test now expects the whole header, not the title alone, since P25 finding 3 left
+   the header's lines to this phase. Its helpers gained `baselineAt`, `ladderAt` and `powder(blockResult:)`.
+   `_FixturePhone` now takes a list of photos.
+   - Through the fakes:
+     - the header's lines in the baseline and on the ladder; the baseline's tenth strike opening a sheet
+       with Rust's result and the level it set, and nothing else; the window joining the header; and a
+       strike that judges nothing opening no sheet;
+     - a library batch that judges three blocks (in, out, stays) and one strike that judges nothing, read
+       through without a pause, then three sheets, oldest first, each with its own level after. One sheet
+       is swiped away, and the next still follows;
+     - Fresh baseline over a batch paused at a pick: Rust's block line and the waiting sentence, Keep going
+       changing nothing, then the confirm showing Rust's page with no `start_powder` after it. The card is
+       gone, the batch is ended with its two unread copies deleted, and the one read photo is kept;
+     - a fresh baseline Rust refuses, shown and logged, with the direction question left standing; one
+       confirmed, which takes the question down without recording its photo again; and a stored card,
+       which stays, with no waiting sentence in its dialog.
+   - Through real Rust, on P25's fixture: one photo answered by the direction tap, then nine of the same
+     turf declared "No divot". That judges the baseline, and its sheet shows Rust's sentence, worked from
+     the scene: "No window held 5 of your 10 baseline strikes, so you start at the widest: 0 started
+     between the line and 4.0 in after it. Your target: 7 of 10 inside 4.0 in.", with "Ladder · Level 1 of
+     6: 4.0 in". The header then gains Rust's window. One "No divot" counts on the ladder, and a fresh
+     baseline is taken over a waiting strike. That gives "Baseline · Level 1 of 6: 4.0 in | Baseline: 0
+     of 10", and `powder_progress` holds one bar and one history row. Twelve photos read in about two
+     seconds.
+   - **Deliberate breaks, each caught and reverted.** Each break and the test that failed:
+     - no second look once a sheet closes: the batch test;
+     - the card kept on a fresh baseline: both fresh tests and the real one;
+     - the batch kept on a fresh baseline: the batch's fresh test;
+     - one block end held, as the tape holds it: the batch test;
+     - the view after a block read when its sheet shows rather than when it was judged: the batch test.
+5. **For P27**: the progress view opens from the header, beside `powder-fresh`, where the tape's
+   `drill-progress` sits next to its stage menu. So P27 touches `drills_screen.dart`'s `_Header`, which is
+   outside its Files line. `PowderFlow.club` (with its `category`) and `PowderFlow.playerId` are held for it.
+6. **For P28**: this phase's keys are `powder-level`, `powder-window`, `powder-block`, `powder-fresh`,
+   `fresh-dialog`, `fresh-dialog-block`, `fresh-dialog-waiting`, `fresh-keep` and `fresh-confirm`. The
+   sheet's keys are `block-sheet`, `block-result`, `block-next` and `block-continue`. Three things make a
+   baseline cheap to reach: the fixture, a direction tap, and nine "No divot"s.
+7. **For P29**:
+   - whether the restart icon reads as "Fresh baseline" without its tooltip, which iOS shows only on a long
+     press;
+   - whether the window line, which wraps in the header, crowds the card;
+   - whether one sheet after another after a long library batch is welcome, or should be one sheet.
+8. **Verify**: `flutter analyze` is clean, and `dart format` changes nothing over 78 files. `flutter test`
+   passes 255: P25's 250 and this phase's five. The doc-truth test passes. No Rust source moved: nothing
+   under `crates/`, `src/`, `tests/`, `scripts/` or `spec/` is newer than the marker, so rule 15's clippy
+   count and `cargo fmt` had nothing to hold.

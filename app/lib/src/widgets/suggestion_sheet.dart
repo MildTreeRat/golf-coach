@@ -15,7 +15,9 @@ Future<bool?> showBlockEnd(
 );
 
 /// A judged block: Rust's result, the stage and level it leaves the club at, and its suggestion if it
-/// made one, with Accept and Not now. With none, the one button carries on. [M46 P24]
+/// made one, with Accept and Not now. With none, the one button carries on. [M46 P24] The powder
+/// drill's judged baselines and blocks open it too (`PowderOutcome.block_result`), never with a
+/// suggestion, since that drill makes none (the M44 plan's D14). [M44 P26]
 ///
 /// **Every sentence on it is Rust's** (rule 8): the block's result with its next target
 /// (`TapeOutcome.block_result`), the club's stage and level after it (`DrillView`), and the

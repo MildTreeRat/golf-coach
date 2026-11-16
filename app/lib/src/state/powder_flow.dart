@@ -58,6 +58,12 @@ typedef DirectionPhoto = ({
   String capturedAt,
 });
 
+/// A judged baseline or block, held for its sheet: Rust's result and next target
+/// (`PowderOutcome.block_result`), and the club's drill as `start_powder` answered straight after
+/// it, which is the stage and level the judgment left the club at, or none if it could not be read
+/// again. [M44 P26]
+typedef PowderBlockEnd = ({String result, PowderView? after});
+
 /// The low-point drill's foot-powder method: the page the Drills page hands over to once Foot powder
 /// is chosen ([DrillStep.powder]), from the clubs to collect mode. [M44 P15]
 ///
@@ -95,8 +101,19 @@ typedef DirectionPhoto = ({
 /// - **No call**: the powder drill has no differential stage (D14), so a library batch of any size is
 ///   read as it is.
 ///
-/// **The block's end, the header's lines and "Fresh baseline" are P26's**, and the progress view P27's.
-/// [view] is held and refreshed here for them.
+/// **The ladder** [M44 P26]. Rust judges every baseline and block and words every result, so what is
+/// here is when each shows and which call answers it, as on the tape's (`DrillFlow`):
+///
+/// - **The header is [view]**: its stage, level, window and block lines, Rust's after every answer.
+/// - **A judged baseline or block** is an answer carrying `block_result`, held in [blockEnds] with
+///   the club's drill as it stood straight after, until the page has shown its sheet. **Every one is
+///   held, in the order judged**, where the tape's flow holds the last: a library batch is read
+///   through without a pause at a block's end, and one of twenty photos or more ends two blocks,
+///   each of which has its sheet. There is no suggestion to answer (D14), so a sheet answers nothing.
+/// - **"Fresh baseline"** ([freshBaseline]) is the golfer's own restart (C6), asked by the page
+///   first. Its answer is the club's page, with no `start_powder` after it.
+///
+/// The progress view is P27's.
 class PowderFlow extends ChangeNotifier {
   PowderFlow({required this.model});
 
@@ -117,8 +134,17 @@ class PowderFlow extends ChangeNotifier {
   DirectionPhoto? _asked;
   final List<Photo> _queue = [];
   ({int index, int total})? _batch;
+  final List<PowderBlockEnd> _blockEnds = [];
 
   PowderStep get step => _step;
+
+  /// The baselines and blocks judged since the page last showed a sheet, oldest first. [M44 P26]
+  List<PowderBlockEnd> get blockEnds => List.unmodifiable(_blockEnds);
+
+  /// The oldest of [blockEnds], handed to the page that shows its sheet, and dropped so that it shows
+  /// once, or none. [M44 P26]
+  PowderBlockEnd? takeBlockEnd() =>
+      _blockEnds.isEmpty ? null : _blockEnds.removeAt(0);
 
   /// The open club as the picker listed it, and the golfer whose drill it is: on [PowderStep.drill]
   /// alone. [M44 P25]
@@ -531,6 +557,42 @@ class PowderFlow extends ChangeNotifier {
     await _goOn();
   });
 
+  /// "Fresh baseline", once the page has asked: the golfer's own restart (C6), from the ladder or
+  /// from the baseline itself. The baseline or block in progress is abandoned, its strikes stored
+  /// and never judged, and the club keeps its level until the new baseline's tenth strike sets the
+  /// next (P12 finding 3). The answer is the club's page as it stands. [M44 P26]
+  ///
+  /// **A strike waiting for the golfer is stored as it stands**, by Rust, so its card is taken down:
+  /// a pick or "No divot" on it would be refused. A direction question goes too, though Rust would
+  /// take its answer, because the answer records the photo again as a new strike, which would be
+  /// counted in the fresh baseline when it was hit before the restart. For that reason a batch paused
+  /// at it ends here, its photos left unread: each is a copy, and the library still holds the
+  /// original. Refused, nothing changes, and the card stays.
+  Future<void> freshBaseline() => _run(() async {
+    final view = _view;
+    final playerId = _playerId;
+    if (view == null || playerId == null) {
+      return;
+    }
+    final PowderView next;
+    try {
+      next = await model.core.freshPowderBaseline(
+        root: model.root,
+        playerId: playerId,
+        club: view.club,
+        now: model.now(),
+      );
+    } on Refusal catch (refusal) {
+      _refused('powder drill', refusal.message);
+      return;
+    }
+    if (waiting) {
+      _clearCard();
+    }
+    _dropBatch();
+    _view = next;
+  });
+
   /// After an answer to a waiting strike: the batch's next photo, unless the answer was refused or
   /// waits again.
   Future<void> _goOn() async {
@@ -642,7 +704,8 @@ class PowderFlow extends ChangeNotifier {
   }
 
   /// [facade]'s answer as the card, and the club's drill read again after it. A refusal takes the card
-  /// down: the strike it showed may still wait in Rust, and the next photo stores it.
+  /// down: the strike it showed may still wait in Rust, and the next photo stores it. An answer that
+  /// judged a baseline or block is held for its sheet with the club's drill as it now stands.
   Future<void> _answer(Future<PowderOutcome> Function() facade) async {
     final PowderOutcome outcome;
     try {
@@ -655,15 +718,19 @@ class PowderFlow extends ChangeNotifier {
     _clearCard();
     _last = outcome;
     notifyListeners();
-    await _refresh();
+    final read = await _refresh();
+    if (outcome.blockResult case final result?) {
+      _blockEnds.add((result: result, after: read ? _view : null));
+    }
   }
 
-  /// The open club's drill as Rust now holds it.
-  Future<void> _refresh() async {
+  /// The open club's drill as Rust now holds it. Whether it was read: a refusal leaves [view] as it
+  /// was.
+  Future<bool> _refresh() async {
     final view = _view;
     final playerId = _playerId;
     if (view == null || playerId == null) {
-      return;
+      return false;
     }
     try {
       _view = await model.core.startPowder(
@@ -672,8 +739,10 @@ class PowderFlow extends ChangeNotifier {
         club: view.club,
         now: model.now(),
       );
+      return true;
     } on Refusal catch (refusal) {
       _refused('powder drill', refusal.message);
+      return false;
     }
   }
 
@@ -684,10 +753,12 @@ class PowderFlow extends ChangeNotifier {
     _asked = null;
   }
 
-  /// Out of collect mode or the open club, back to the clubs.
+  /// Out of collect mode or the open club, back to the clubs. A sheet not yet shown goes with the club,
+  /// as on the tape's: its result is in the club's history.
   void _close() {
     _dropBatch();
     _clearCard();
+    _blockEnds.clear();
     _club = null;
     _view = null;
     _playerId = null;

@@ -166,7 +166,9 @@ class FakeCore implements GolfCore {
 
   /// What each `record_powder_photo`, `pick_divot` and `declare_no_divot` answers, in the order called:
   /// a [PowderOutcome], or a `String` it refuses with. One queue for the three, as [tapeAnswers] is. A
-  /// call with nothing queued fails the test. [M44 P25]
+  /// call with nothing queued fails the test. [M44 P25] Or a function answering one, called when its
+  /// turn comes, for a test whose club moves between two photos of one library batch, which sets the
+  /// club's next [powderViews] there. [M44 P26]
   final List<Object> powderAnswers = [];
 
   /// Every photo `record_powder_photo` was given, in order. [M44 P25]
@@ -803,7 +805,8 @@ class FakeCore implements GolfCore {
     if (powderAnswers.isEmpty) {
       throw StateError('$call with no answer queued');
     }
-    final answer = powderAnswers.removeAt(0);
+    final queued = powderAnswers.removeAt(0);
+    final answer = queued is Object Function() ? queued() : queued;
     if (answer is String) {
       throw Refusal(answer);
     }

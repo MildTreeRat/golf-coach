@@ -12,6 +12,8 @@ import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/phone/phone.dart';
 import 'package:golf_app/src/rust/frb_generated.dart';
+import 'package:golf_app/src/rust/third_party/app/api/powder.dart'
+    as rust_powder;
 import 'package:golf_app/src/screens/drills_screen.dart';
 import 'package:golf_app/src/screens/powder_collect_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
@@ -20,14 +22,15 @@ import 'package:golf_app/src/widgets/powder_card.dart';
 import 'package:golf_app/src/widgets/strip_painter.dart';
 
 import 'challenge_test.dart' show hostBridge;
-import 'drills_test.dart' show drillCore, enabled, headerText, pumpUntil;
+import 'drills_test.dart' show drillCore, enabled, headerText, pumpUntil, sheet;
 import 'fakes.dart';
 
 // The low-point drill on the Drills page: the topic, the method, its clubs, and collect mode (the M44
 // plan's D15). [M44 P15] Collect mode's "From library", kept oldest first by when each photo was taken,
 // each time written beside the photos (D17, D18). [M44 P15b] A club's strike loop: the shutter, the
 // reading card, the pick's two taps, "No divot", the direction question, and "From library" read
-// oldest first. [M44 P25]
+// oldest first. [M44 P25] The ladder on screen: the header's lines, each judged baseline and block's
+// sheet, and "Fresh baseline". [M44 P26]
 //
 // Collect mode runs over a scratch directory, since what it does is move a photo into a folder and count
 // the folder, which a widget test's clock does not run: each test waits on the real event loop through
@@ -275,6 +278,7 @@ PowderOutcome powder(
   String? lineNote,
   String? guesstimateNote,
   String blockLine = 'Baseline: 1 of 10',
+  String? blockResult,
 }) => PowderOutcome(
   status: status,
   strikes: strikes,
@@ -289,6 +293,7 @@ PowderOutcome powder(
   lineNote: lineNote,
   guesstimateNote: guesstimateNote,
   blockLine: blockLine,
+  blockResult: blockResult,
 );
 
 /// A `no_direction` card, with no strip, as Rust answers one.
@@ -300,6 +305,34 @@ PowderOutcome asking(String id) => powder(
   message: noDirection,
   retakeHelps: true,
   directionPrompt: whichDirection,
+);
+
+/// The 7i's drill in its baseline with [n] strikes counted, at [level], in Rust's words: no window,
+/// since a baseline is hit with none. [M44 P26]
+PowderView baselineAt(
+  int n, {
+  String level = 'No level yet: the baseline sets it',
+}) => PowderView(
+  club: '7i',
+  stage: PowderStage.baseline,
+  stageName: 'Baseline',
+  levelLine: level,
+  blockLine: 'Baseline: $n of 10',
+);
+
+/// The 7i's drill on the ladder at [level], whose window is [window], with [block] so far, in Rust's
+/// words. [M44 P26]
+PowderView ladderAt(
+  String level,
+  String window, {
+  String block = 'Block: 0 of 10, 0 inside',
+}) => PowderView(
+  club: '7i',
+  stage: PowderStage.ladder,
+  stageName: 'Ladder',
+  levelLine: level,
+  windowLine: 'Window: the divot starts between the line and $window after it',
+  blockLine: block,
 );
 
 /// [powderCore] with the 7i's drill to open, and the answers each photo, pick or declaration gets.
@@ -853,7 +886,10 @@ void main() {
         await pumpPowder(tester, core, phone);
         await openPowderClub(tester);
         expect(core.calls.last, 'startPowder aaron 7i');
-        expect(headerText(tester), '7i');
+        expect(
+          headerText(tester),
+          '7i | Baseline · No level yet: the baseline sets it | Baseline: 0 of 10',
+        );
         expect(find.text(DrillsScreen.powderHowTo), findsOneWidget);
         expect(
           find.descendant(
@@ -1334,6 +1370,370 @@ void main() {
     );
   });
 
+  group('the ladder on screen [M44 P26]', () {
+    const tip =
+        '6 of your 10 baseline strikes started between the line and 2.5 in after it, the '
+        'narrowest window holding 5 or more. Your target: 7 of 10 inside 2.5 in.';
+
+    testWidgets(
+      'the header holds Rust\'s stage, level and block lines, the baseline\'s tenth opens a sheet with Rust\'s result and the level it sets, the window joins the header, and Continue answers nothing',
+      (tester) async {
+        final scratch = Directory.systemTemp.createTempSync('m44-p26-');
+        addTearDown(() => scratch.deleteSync(recursive: true));
+        final root = '${scratch.path}/processed';
+        final core = loopCore([
+          powder(
+            PowderStatus.read,
+            strikes: const [readStrike],
+            blockLine: 'Block: 0 of 10, 0 inside',
+            blockResult: tip,
+          ),
+          powder(
+            PowderStatus.read,
+            strikes: const [
+              PowderStrikeCard(
+                strikeId: 'a1b2-2',
+                divot:
+                    'Divot starts 1.0 in after the line, ends 3.0 in after it',
+                verdict: 'Inside 2.5 in',
+              ),
+            ],
+            blockLine: 'Block: 1 of 10, 1 inside',
+          ),
+        ])..powderViews['7i'] = baselineAt(9);
+        final phone = CollectPhone(scratch.path, [
+          'IMG_0010.jpg',
+          'IMG_0011.jpg',
+        ])..decodes.addAll([decodedAt(root, 1), decodedAt(root, 2)]);
+        await pumpPowder(tester, core, phone);
+        await openPowderClub(tester);
+        expect(
+          headerText(tester),
+          '7i | Baseline · No level yet: the baseline sets it | Baseline: 9 of 10',
+        );
+        expect(shown('powder-window'), isFalse, reason: 'a baseline has none');
+        expect(shown('powder-fresh'), isTrue);
+
+        core.powderViews['7i'] = ladderAt('Level 3 of 6: 2.5 in', '2.5 in');
+        await shootStrike(tester);
+        await tester.pumpAndSettle();
+
+        expect(sheet(), findsOneWidget);
+        expect(textOf(tester, 'block-result'), tip);
+        expect(textOf(tester, 'block-next'), 'Ladder · Level 3 of 6: 2.5 in');
+        // The powder drill suggests nothing (D14), so the sheet's one button carries on.
+        for (final key in [
+          'block-suggestion',
+          'block-accept',
+          'block-decline',
+        ]) {
+          expect(shown(key), isFalse, reason: key);
+        }
+        // The card under the sheet shows the strike, and the result is the sheet's alone.
+        expect(strikeLines(tester, 'a1b2-1').first, readStrike.divot);
+        expect(
+          find.descendant(
+            of: find.byKey(const ValueKey('powder-card')),
+            matching: find.text(tip),
+          ),
+          findsNothing,
+        );
+        expect(
+          headerText(tester),
+          '7i | Ladder · Level 3 of 6: 2.5 in | Window: the divot starts between the line '
+          'and 2.5 in after it | Block: 0 of 10, 0 inside',
+        );
+
+        await tester.tap(find.byKey(const ValueKey('block-continue')));
+        await tester.pumpAndSettle();
+        expect(sheet(), findsNothing);
+
+        // A strike that judges nothing opens none, and the header follows Rust's block line.
+        core.powderViews['7i'] = ladderAt(
+          'Level 3 of 6: 2.5 in',
+          '2.5 in',
+          block: 'Block: 1 of 10, 1 inside',
+        );
+        await shootStrike(tester);
+        await tester.pumpAndSettle();
+        expect(sheet(), findsNothing);
+        expect(headerText(tester), endsWith('Block: 1 of 10, 1 inside'));
+        expect(
+          core.calls.where((c) => c.startsWith('answerSuggestion')),
+          isEmpty,
+        );
+        await keptAs(tester, root, ['IMG_0010.jpg', 'IMG_0011.jpg']);
+        expect(errorsLogged(core), isEmpty);
+      },
+    );
+
+    testWidgets(
+      'a library batch that judges three blocks opens their sheets once the batch is over, oldest first, each with Rust\'s move and the level it left the club at, a sheet swiped away showing the next',
+      (tester) async {
+        final scratch = Directory.systemTemp.createTempSync('m44-p26-');
+        addTearDown(() => scratch.deleteSync(recursive: true));
+        final root = '${scratch.path}/processed';
+        const moves = [
+          (
+            '8 of 10 inside 2.5 in. Moving in a level. Your target: 7 of 10 inside 2.0 in.',
+            'Level 4 of 6: 2.0 in',
+            '2.0 in',
+          ),
+          (
+            '3 of 10 inside 2.0 in. Moving out a level. Your target: 7 of 10 inside 2.5 in.',
+            'Level 3 of 6: 2.5 in',
+            '2.5 in',
+          ),
+          (
+            '5 of 10 inside 2.5 in. The level stays. Your target: 7 of 10 inside 2.5 in.',
+            'Level 3 of 6: 2.5 in',
+            '2.5 in',
+          ),
+        ];
+        final core = loopCore([]);
+        // Each photo's answer moves the club as Rust's judgment would, before the page reads it again.
+        PowderOutcome Function() judged(
+          int n,
+          String? result,
+          PowderView after,
+        ) => () {
+          core.powderViews['7i'] = after;
+          return powder(
+            PowderStatus.read,
+            strikes: [PowderStrikeCard(strikeId: 'a1b2-$n', divot: 'read $n')],
+            blockLine: after.blockLine,
+            blockResult: result,
+          );
+        };
+        core.powderViews['7i'] = ladderAt(
+          'Level 3 of 6: 2.5 in',
+          '2.5 in',
+          block: 'Block: 9 of 10, 8 inside',
+        );
+        core.powderAnswers.addAll([
+          judged(1, moves[0].$1, ladderAt(moves[0].$2, moves[0].$3)),
+          judged(2, moves[1].$1, ladderAt(moves[1].$2, moves[1].$3)),
+          judged(
+            3,
+            null,
+            ladderAt(
+              moves[1].$2,
+              moves[1].$3,
+              block: 'Block: 1 of 10, 1 inside',
+            ),
+          ),
+          judged(4, moves[2].$1, ladderAt(moves[2].$2, moves[2].$3)),
+        ]);
+        final photos = [
+          for (var n = 1; n <= 4; n++)
+            picked(scratch.path, 'IMG_31$n.JPG', '2026-11-14T16:1$n:00-05:00'),
+        ];
+        final phone = CollectPhone(
+          scratch.path,
+          const [],
+          library: [PhotoPick(photos: photos, skipped: const [])],
+        )..decodes.addAll([for (var n = 1; n <= 4; n++) decodedAt(root, n)]);
+        await pumpPowder(tester, core, phone);
+        await openPowderClub(tester);
+
+        await press(tester, 'powder-library');
+        await tester.pumpAndSettle();
+        expect(core.powdered, hasLength(4), reason: 'read through, no pause');
+        expect(shown('powder-batch'), isFalse, reason: 'the batch is over');
+        expect(strikeLines(tester, 'a1b2-4'), ['read 4']);
+
+        for (final (at, (result, level, window)) in moves.indexed) {
+          expect(sheet(), findsOneWidget, reason: result);
+          expect(textOf(tester, 'block-result'), result);
+          expect(textOf(tester, 'block-next'), 'Ladder · $level');
+          if (at == 1) {
+            // Swiped away, which answers nothing: the next sheet follows.
+            await tester.tapAt(const Offset(20, 20));
+          } else {
+            await tester.tap(find.byKey(const ValueKey('block-continue')));
+          }
+          await tester.pumpAndSettle();
+          expect(
+            find.text(result),
+            findsNothing,
+            reason: 'each sheet shows once',
+          );
+          if (at == 2) {
+            expect(
+              headerText(tester),
+              '7i | Ladder · $level | Window: the divot starts between the line and $window '
+              'after it | Block: 0 of 10, 0 inside',
+            );
+          }
+        }
+        expect(sheet(), findsNothing);
+        await keptAs(tester, root, [
+          for (var n = 1; n <= 4; n++) 'IMG_31$n.JPG',
+        ]);
+        expect(errorsLogged(core), isEmpty);
+      },
+    );
+
+    testWidgets(
+      'Fresh baseline is asked over Rust\'s block line first, Keep going changes nothing, and a fresh baseline takes a waiting pick\'s card down, ends the batch paused at it and shows Rust\'s page',
+      (tester) async {
+        final scratch = Directory.systemTemp.createTempSync('m44-p26-');
+        addTearDown(() => scratch.deleteSync(recursive: true));
+        final root = '${scratch.path}/processed';
+        const block = 'Block: 6 of 10, 4 inside';
+        final core =
+            loopCore([
+                powder(
+                  PowderStatus.needsPick,
+                  pendingId: 'a1b2-7',
+                  tapPrompts: const [tapStart, tapEnd],
+                  blockLine: block,
+                ),
+              ])
+              ..powderViews['7i'] = ladderAt(
+                'Level 4 of 6: 2.0 in',
+                '2.0 in',
+                block: block,
+              );
+        final photos = [
+          for (var n = 1; n <= 3; n++)
+            picked(scratch.path, 'IMG_32$n.JPG', '2026-11-14T16:2$n:00-05:00'),
+        ];
+        final phone = CollectPhone(
+          scratch.path,
+          const [],
+          library: [PhotoPick(photos: photos, skipped: const [])],
+        )..decodes.add(decodedAt(root, 1));
+        await pumpPowder(tester, core, phone);
+        await openPowderClub(tester);
+        await press(tester, 'powder-library');
+        expect(textOf(tester, 'powder-batch'), 'Photo 1 of 3');
+        expect(textOf(tester, 'tap-prompt'), tapStart);
+
+        await tester.tap(find.byKey(const ValueKey('powder-fresh')));
+        await tester.pumpAndSettle();
+        expect(find.text('Start a fresh baseline?'), findsOneWidget);
+        expect(textOf(tester, 'fresh-dialog-block'), block);
+        expect(find.text(DrillsScreen.freshAbandons), findsOneWidget);
+        expect(
+          textOf(tester, 'fresh-dialog-waiting'),
+          DrillsScreen.freshStoresWaiting,
+        );
+        await tester.tap(find.byKey(const ValueKey('fresh-keep')));
+        await tester.pumpAndSettle();
+        expect(core.calls.where((c) => c.startsWith('freshPowder')), isEmpty);
+        expect(textOf(tester, 'tap-prompt'), tapStart);
+        expect(textOf(tester, 'powder-batch'), 'Photo 1 of 3');
+
+        core.powderActionAnswers.add(
+          baselineAt(0, level: 'Level 4 of 6: 2.0 in'),
+        );
+        await tester.tap(find.byKey(const ValueKey('powder-fresh')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('fresh-confirm')));
+        await tester.pumpAndSettle();
+
+        expect(core.calls.last, 'freshPowderBaseline 7i');
+        expect(
+          headerText(tester),
+          '7i | Baseline · Level 4 of 6: 2.0 in | Baseline: 0 of 10',
+          reason: 'Rust\'s page, with no start_powder after it',
+        );
+        expect(
+          shown('powder-card'),
+          isFalse,
+          reason:
+              'Rust stored the waiting strike, so a tap on it would be refused',
+        );
+        expect(shown('powder-batch'), isFalse, reason: 'the batch ended');
+        expect(core.powdered, hasLength(1), reason: 'the rest left unread');
+        expect(find.text(DrillsScreen.powderHowTo), findsOneWidget);
+        // The two photos left were copies, discarded; the one read was kept.
+        await pumpUntil(
+          tester,
+          () => photos.skip(1).every((photo) => !File(photo.path).existsSync()),
+        );
+        await keptAs(tester, root, ['IMG_321.JPG']);
+        expect(errorsLogged(core), isEmpty);
+      },
+    );
+
+    testWidgets(
+      'a fresh baseline Rust refuses is shown and logged with the card left as it was, one confirmed takes a direction question down unanswered, and a stored card stays',
+      (tester) async {
+        final scratch = Directory.systemTemp.createTempSync('m44-p26-');
+        addTearDown(() => scratch.deleteSync(recursive: true));
+        final root = '${scratch.path}/processed';
+        const refusal = 'The golfer is not on this phone.';
+        final core =
+            loopCore([
+                asking('a1b2-4'),
+                powder(
+                  PowderStatus.read,
+                  strikes: const [readStrike],
+                  blockLine: 'Baseline: 1 of 10',
+                ),
+              ])
+              ..powderViews['7i'] = baselineAt(3)
+              ..powderActionAnswers.addAll([
+                refusal,
+                baselineAt(0),
+                baselineAt(0),
+              ]);
+        final phone = CollectPhone(scratch.path, [
+          'IMG_0040.jpg',
+          'IMG_0041.jpg',
+        ])..decodes.addAll([decodedAt(root, 1), decodedAt(root, 2)]);
+        final model = await pumpPowder(tester, core, phone);
+        await openPowderClub(tester);
+        await tester.tap(find.byKey(const ValueKey('powder-shutter')));
+        await tester.pump();
+        await pumpUntil(tester, () => shown('direction-prompt'));
+        await pumpUntil(tester, () => enabled(tester, 'powder-shutter'));
+
+        Future<void> fresh() async {
+          await tester.tap(find.byKey(const ValueKey('powder-fresh')));
+          await tester.pumpAndSettle();
+          await tester.tap(find.byKey(const ValueKey('fresh-confirm')));
+          await tester.pumpAndSettle();
+        }
+
+        await fresh();
+        expect(textOfProblem(tester), refusal);
+        expect(textOf(tester, 'direction-prompt'), whichDirection);
+        expect(headerText(tester), endsWith('Baseline: 3 of 10'));
+
+        await fresh();
+        expect(shown('direction-prompt'), isFalse);
+        expect(shown('powder-card'), isFalse);
+        expect(shown('drill-problem'), isFalse);
+        expect(headerText(tester), endsWith('Baseline: 0 of 10'));
+        expect(
+          core.powdered,
+          hasLength(1),
+          reason: 'the question\'s photo is not recorded again',
+        );
+
+        // Nothing waits under a stored strike's card, so the dialog does not say so, and it stays.
+        await shootStrike(tester);
+        expect(strikeLines(tester, 'a1b2-1').first, readStrike.divot);
+        await tester.tap(find.byKey(const ValueKey('powder-fresh')));
+        await tester.pumpAndSettle();
+        expect(shown('fresh-dialog-waiting'), isFalse);
+        await tester.tap(find.byKey(const ValueKey('fresh-confirm')));
+        await tester.pumpAndSettle();
+        expect(strikeLines(tester, 'a1b2-1').first, readStrike.divot);
+        expect(
+          core.calls.where((c) => c.startsWith('freshPowderBaseline')),
+          hasLength(3),
+        );
+        await keptAs(tester, root, ['IMG_0040.jpg', 'IMG_0041.jpg']);
+        await tester.runAsync(() => model.eventsWritten);
+        expect(errorsLogged(core), ['powder drill: $refusal']);
+      },
+    );
+  });
+
   group('through real Rust', () {
     setUpAll(
       () async =>
@@ -1540,11 +1940,13 @@ void main() {
         addTearDown(() => scratch.deleteSync(recursive: true));
         final phone = _FixturePhone(
           scratch.path,
-          photo: Photo(
-            path: '${scratch.path}/IMG_POWDER.png',
-            capturedAt: taken,
-            source: ReadSource.camera,
-          ),
+          photos: [
+            Photo(
+              path: '${scratch.path}/IMG_POWDER.png',
+              capturedAt: taken,
+              source: ReadSource.camera,
+            ),
+          ],
           rgba: rgba,
         );
         await pumpPowder(tester, const RustCore(), phone);
@@ -1599,6 +2001,172 @@ void main() {
         expect(originalsIn(root), ['IMG_POWDER.png']);
       },
     );
+
+    testWidgets(
+      'a baseline judged through Rust opens its sheet with Rust\'s result and the level it sets, the header gains Rust\'s window, and a fresh baseline from the ladder abandons the block and stores the strike waiting [M44 P26]',
+      (tester) async {
+        // P25's fixture again (its test above says what the scene is). The first photo asks which way,
+        // and the tap reads its divot from 2 in before the line to 2 in after it: a fat strike,
+        // outside every window. Every photo after it is the same turf, so nothing by the line is
+        // new, and "No divot" counts it (C7). So ten photos judge the baseline, and with none of its
+        // strikes inside any window, no window holds five, and the club starts at the widest (C6).
+        const fixture = 'test/fixtures/powder-no-direction-photo-0.png';
+        const count = 12;
+        late final Directory scratch;
+        late final String root;
+        late final String playerId;
+        late final Uint8List rgba;
+        await tester.runAsync(() async {
+          scratch = Directory.systemTemp.createTempSync('m44-p26-');
+          root = '${scratch.path}/processed';
+          const core = RustCore();
+          await core.initState(root: root, installId: 'a1b2');
+          final golfer = await core.createGolfer(
+            root: root,
+            name: 'Aaron',
+            handedness: Handedness.right,
+            now: '2026-11-14T09:00:00-05:00',
+          );
+          playerId = golfer.playerId;
+          await core.setBagSlot(
+            root: root,
+            playerId: playerId,
+            club: '7i',
+            now: '2026-11-14T09:00:00-05:00',
+          );
+          final state = await core.getState(root: root);
+          await core.setState(
+            root: root,
+            state: state.copyWith(playerId: () => playerId, club: () => '7i'),
+          );
+          final codec = await ui.instantiateImageCodec(
+            File(fixture).readAsBytesSync(),
+          );
+          final image = (await codec.getNextFrame()).image;
+          rgba = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!
+              .buffer
+              .asUint8List();
+          image.dispose();
+          for (var n = 1; n <= count; n++) {
+            File(fixture).copySync('${scratch.path}/IMG_P$n.png');
+          }
+        });
+        addTearDown(() => scratch.deleteSync(recursive: true));
+        final phone = _FixturePhone(
+          scratch.path,
+          photos: [
+            for (var n = 1; n <= count; n++)
+              Photo(
+                path: '${scratch.path}/IMG_P$n.png',
+                capturedAt:
+                    '2026-11-14T09:${n.toString().padLeft(2, '0')}:00-05:00',
+                source: ReadSource.camera,
+              ),
+          ],
+          rgba: rgba,
+        );
+        await pumpPowder(tester, const RustCore(), phone);
+        await openFootPowder(tester);
+        await pumpUntil(tester, () => shown('powder-club-7i'));
+        await tester.tap(find.byKey(const ValueKey('powder-club-7i')));
+        await pumpUntil(tester, () => enabled(tester, 'powder-shutter'));
+        expect(
+          headerText(tester),
+          '7i | Baseline · No level yet: the baseline sets it | Baseline: 0 of 10',
+        );
+
+        await tester.tap(find.byKey(const ValueKey('powder-shutter')));
+        await pumpUntil(tester, () => shown('direction-prompt'));
+        await tapDirectionAt(tester, 0.425, 0.425);
+        await pumpUntil(
+          tester,
+          () => headerText(tester).endsWith('Baseline: 1 of 10'),
+        );
+
+        /// The next photo, which shows nothing new, declared "No divot".
+        Future<void> noDivotAgain() async {
+          await tester.tap(find.byKey(const ValueKey('powder-shutter')));
+          await pumpUntil(tester, () => enabled(tester, 'no-divot'));
+          await press(tester, 'no-divot');
+        }
+
+        for (var n = 2; n <= 10; n++) {
+          await noDivotAgain();
+          await pumpUntil(
+            tester,
+            () => n < 10
+                ? headerText(tester).endsWith('Baseline: $n of 10')
+                : sheet().evaluate().isNotEmpty,
+          );
+        }
+        await tester.pumpAndSettle();
+
+        // Rust's words, worked from the scene: the result, and the level it set.
+        expect(
+          textOf(tester, 'block-result'),
+          'No window held 5 of your 10 baseline strikes, so you start at the widest: 0 started '
+          'between the line and 4.0 in after it. Your target: 7 of 10 inside 4.0 in.',
+        );
+        expect(textOf(tester, 'block-next'), 'Ladder · Level 1 of 6: 4.0 in');
+        await tester.tap(find.byKey(const ValueKey('block-continue')));
+        await tester.pumpAndSettle();
+        expect(
+          headerText(tester),
+          '7i | Ladder · Level 1 of 6: 4.0 in | Window: the divot starts between the line and '
+          '4.0 in after it | Block: 0 of 10, 0 inside',
+        );
+
+        // One counted in the ladder's first block, and the next photo left waiting.
+        await noDivotAgain();
+        await pumpUntil(
+          tester,
+          () => headerText(tester).endsWith('Block: 1 of 10, 0 inside'),
+        );
+        await tester.tap(find.byKey(const ValueKey('powder-shutter')));
+        await pumpUntil(tester, () => enabled(tester, 'no-divot'));
+
+        await tester.tap(find.byKey(const ValueKey('powder-fresh')));
+        await tester.pumpAndSettle();
+        expect(
+          textOf(tester, 'fresh-dialog-block'),
+          'Block: 1 of 10, 0 inside',
+        );
+        expect(shown('fresh-dialog-waiting'), isTrue);
+        await tester.tap(find.byKey(const ValueKey('fresh-confirm')));
+        await pumpUntil(
+          tester,
+          () =>
+              enabled(tester, 'powder-shutter') &&
+              headerText(tester).startsWith('7i | Baseline · '),
+        );
+        expect(
+          headerText(tester),
+          '7i | Baseline · Level 1 of 6: 4.0 in | Baseline: 0 of 10',
+          reason: 'the level stays until the new baseline sets one',
+        );
+        expect(shown('powder-card'), isFalse);
+        expect(shown('drill-problem'), isFalse);
+
+        final stored = (await tester.runAsync(
+          () => rust_powder.powderProgress(
+            root: root,
+            playerId: playerId,
+            club: '7i',
+          ),
+        ))!;
+        expect(stored.bars, hasLength(1), reason: 'the one divot read');
+        expect(
+          stored.history,
+          hasLength(1),
+          reason: 'the baseline judged, the abandoned block never',
+        );
+        await keptAs(
+          tester,
+          root,
+          [for (var n = 1; n <= count; n++) 'IMG_P$n.png']..sort(),
+        );
+      },
+    );
   });
 }
 
@@ -1618,13 +2186,17 @@ String? textOfProblem(WidgetTester tester) => tester
     )
     .data;
 
-/// A phone over a scratch directory whose camera hands over [photo] once, and whose decode writes
+/// A phone over a scratch directory whose camera hands over [photos] in order, and whose decode writes
 /// [rgba] as Swift would, a fresh raw file under `<root>/.app/tmp/` each time, since Rust deletes each.
 /// It decodes only a photo that is there, and logs each path it was given in [decoded], so a test
-/// sees that the direction's answer is read from the kept original. [M44 P25]
+/// sees that the direction's answer is read from the kept original. [M44 P25] Every photo is the one
+/// fixture's pixels, so a line photographed again shows nothing new. [M44 P26]
 class _FixturePhone extends CollectPhone {
-  _FixturePhone(String scratch, {required Photo photo, required this.rgba})
-    : super(scratch, [photo]);
+  _FixturePhone(
+    String scratch, {
+    required List<Photo> photos,
+    required this.rgba,
+  }) : super(scratch, photos);
 
   final Uint8List rgba;
   final List<String> decoded = [];
