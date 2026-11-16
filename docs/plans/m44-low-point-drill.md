@@ -68,7 +68,7 @@ precondition.
 | **P18** | 🪟 `impact::powder`: the line | ✅ Done *(2026-11-15)* |
 | **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ✅ Done *(2026-11-15)* |
 | **P20** | 🪟 `impact::powder`: the divot on a fresh line | ✅ Done *(2026-11-15)* |
-| **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ⬜ |
+| **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ✅ Done *(2026-11-15)* |
 | **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ⬜ |
 | **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ⬜ |
 | **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ⬜ |
@@ -2440,3 +2440,203 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
       `ort_reach` and the doc-truth test (91).
     - Clippy's counts are unchanged: `impact` 6, `golf-lab` 19.
     - `cargo fmt --check` is clean, and `cargo doc -p impact` warns about nothing in `powder/`.
+
+### P21 (2026-11-15)
+
+1. **The diff is built**: `crates/impact/src/powder/diff.rs`, and `read_powder` now reads `previous`, the line's last
+   strip. The module doc holds the steps, the outcomes and what it cannot tell:
+   - **Each strip's turf, relative to its own grass**: luminance smoothed as the soil's is, over the strip's
+     90th-percentile pixel. Unseen is off the photo, pure black on the last strip (P20 finding 2), or a strongly
+     coloured thing (`is_a_thing`: the ball, the stick, a shoe).
+   - **The registration** (`register`): every whole-pixel shift along this photo's search strip, and 3 in either way
+     across it, coarse to fine over a pyramid, for the least mean difference. **The line's own band is left out**: each
+     strip puts its line down its own column, so the powder would line two lines up whatever the turf said. That
+     departs from this section's goal line ("the line and the older divots as the anchor"): the line anchors only in
+     that `DIFF_ACROSS_IN` holds the turf to put the last strip's line on this photo's. A best
+     shift is then refused as `Unaligned` (on the search's edge, or `DIFF_MAX_SHARE`), `AnotherLine` (the turf puts the
+     last strip's line more than `DIFF_ACROSS_IN` from this one's), `Gone` (one of the last strip's divots is not soil
+     here, each held on its own) or `Unlike` (`DIFF_MIN_CORRELATION`).
+   - **Each run, new or old** (`Holds`). A pixel is old where the last strip had soil. It is new where the place has
+     grown `DIFF_DARKER` darker since and lies more than `DIFF_SLACK_IN` from that soil.
+   - **A new divot is the fresh line's run, measured whole on this photo**, the tape's reason (its module doc). One
+     change: its flood through loose soil does not pass the last strip's soil or loose soil.
+   - **The outcomes** (`Change::newest`):
+     - every run old: `no_new_divot` (D20);
+     - a new run clipped: `divot_clipped`;
+     - a pick for any of: a run holding both, an unclear run, more than two new runs, a new run whose end runs on, or a
+       registration that is not unique along the line (`DIFF_MAX_RIVAL`);
+     - one or two whole new runs: read.
+2. **The side is carried by the registration, and a photo that registers neither way is a new line** (private
+   `against`):
+   - The search strip is cut both ways round, and the way that registers is the line's. It is `SideFrom::Carried`, new,
+     spelt `carried` in the desk JSON. A given side wins, and only its way round is tried.
+   - **A carried side the photo's own soil opposes is `no_direction`**, and so is a photo that registers both ways
+     within `DIFF_SIDE_MARGIN`. This departs from P19 finding 7's "carried takes precedence" where the photo's own soil
+     says otherwise. A false registration would otherwise give a wrong sign with no sign of it, and rule 6 refuses a
+     guessed sign. Where the photo's own soil shows no side (a centred divot), the carried side is taken. No carried
+     side opposes its photo's own on P16's photos (finding 5), so the rule costs nothing there.
+   - Registering neither way, the photo is read as a fresh line's (P20's rule), and a reading says `new_line: true`.
+     A refusal or a pick carries no `new_line`, as C8's shapes have it.
+   - **A last strip that is not a strip** (not 440 × 480, not well formed, or all black) sends the photo to a pick,
+     never a reading (P7 finding 4).
+3. **What P16's pairs and the synthetic scenes changed on the way**:
+   - **Each divot is kept on its own.** A pooled kept share let through a shift that laid one old divot over another,
+     so each is now held as the tape holds each old mark.
+   - **The turf's correlation is the guard against other turf.** Two false registrations survived the cost and the
+     kept share, IMG_2999 → IMG_3013 (kept 0.84) and IMG_3019 → IMG_3023 (0.57), both other turf. Two measures did
+     not separate them: the kept share at the soil level, and the grass's fine texture, which does not correlate
+     between two real photos at all (0.01 to 0.13 on the six true pairs). The correlation of the two turfs at the
+     soil's scale does: true pairs 0.63 to 0.77, the false ones 0.49 and 0.34, and a photo against its own strip
+     1.00.
+   - **New is a darkening step.** "Old" at first meant soil or loose soil on the last strip, which called IMG_3005's
+     upper lobe old: IMG_3003 shows dark grass there at loose soil's level. Now new is the tape's "newly dark", and
+     old only where the last strip had soil.
+   - **Like divots evenly spaced are ambiguous along the line.** On the synthetic even grass, the last strip's one
+     divot lined up as well on the old divot as on the new one beside it. A wrong shift then read the old divot as
+     new. `Registered::rival_share` compares the best cost with the best more than 1.5 in along, and above
+     `DIFF_MAX_RIVAL` (0.9) the photo is a pick. P16's true pairs are 0.57 to 0.86, and the synthetic twins 0.957 and
+     up.
+   - **Half the last strip's soil must lie over the photo**, beside 35 % of its seen pixels. With the seen share
+     alone, a shift that left the old divot off the photo matched grass with grass, and won.
+4. **The tunables**: each doc names its bracket, swept one at a time over twelve of P16's pairs and the synthetic file
+   in `release`. Where a bracket ends, these photos moved:
+
+   | Tunable | Set | Bracket | What moves at its ends |
+   |---|---|---|---|
+   | `DIFF_ACROSS_IN` | 1.5 in | (1.15, 2.5] | at 1, IMG_3005 against IMG_3003 is another line |
+   | `DIFF_SEARCH_ACROSS_IN` | 3 in | [2, 4] | nothing |
+   | `DIFF_LINE_BAND_IN` | 0.75 in | **(0.5, 1)**, tight | at both, IMG_3005 no longer registers; at 1 a synthetic test fails |
+   | `DIFF_MAX_SHARE` | 0.75 | [0.65, 0.9] | nothing: the later tests do the refusing |
+   | `DIFF_MIN_OVERLAP` | 0.35 | (0.2, 0.5] | at 0.2 the synthetic old divot off the edge registers wrongly |
+   | `DIFF_KEPT_SHARE` | 0.5 | [0.35, 0.63) | at 0.65 IMG_3008 against IMG_3005 is a new line, IMG_3019's a pick |
+   | `DIFF_MIN_CORRELATION` | 0.55 | (0.49, 0.63) | at 0.45 IMG_3013 registers with IMG_2999; at 0.65 IMG_3005 and IMG_3017 lose theirs |
+   | `DIFF_SLACK_IN` | 0.3 in | (0.15, 0.5] | at 0.15 IMG_3005's pair is a pick |
+   | `DIFF_DARKER` | 0.15 | [0.1, 0.2] | nothing |
+   | `DIFF_PART_MIN_SQ_IN` | 1 sq in | (0.5, 1.5] | at 0.5 IMG_3005's and IMG_3019's pairs are picks |
+   | `DIFF_RIVAL_APART_IN` | 1.5 in | [1, 2.5] | nothing |
+   | `DIFF_MAX_RIVAL` | 0.9 | (0.86, 0.95] | at 0.85 IMG_3005's pair is a pick, and the synthetic photo missed loses a pose |
+   | `DIFF_SIDE_MARGIN` | 1.25 | not exercised | no pair registers both ways round |
+
+   **IMG_3005 against IMG_3003 is the least sure pair** (1.15 in across, rival 0.86, correlation 0.64). It guards the
+   band and four others, as IMG_3003 and IMG_3004 guard the line's tunables (P18 finding 5).
+5. **On P16's photos, pair by pair**, through a scratch test deleted before the commit. Each strip is the earlier
+   photo read as a fresh line's. Sides are in the photo shown upright. The registration column gives shift across,
+   share, rival, kept and correlation.
+
+   | Strip → photo | Answer | The registration |
+   |---|---|---|
+   | 2999 → 3003 | `divot_clipped`, a fresh line's | neither way (`Gone`, `Unaligned`) |
+   | 3003 → 3005 | `no_new_divot`, carried left | 1.15 in, 0.55, 0.86, 0.90, 0.64 |
+   | 3005 → 3008 | pick, carried up | 0.2 in, 0.48, 0.64, 0.63, 0.77 |
+   | 3008 → 3011 | `divot_clipped`, a fresh line's | the turf lines up about 3 in across, on the search's edge |
+   | 3011 → 3013 | pick, carried up | 0.15 in, 0.43, 0.57, 0.91, 0.76 |
+   | 3013 → 3014 | `divot_clipped`, a fresh line's | about 3 in across, on the edge |
+   | 3014 → 3017 | pick, carried up | 0.3 in, 0.53, 0.71, 0.92, 0.63 |
+   | 3017 → 3019 | `no_new_divot`, carried up | 0.25 in, 0.63, 0.77, 0.61, 0.72 |
+   | 3019 → 3021 | pick, carried up | 0.05 in, 0.51, 0.63, 0.85, 0.67 |
+   | 3021 → 3023 | read, `new_line`, 1.6 to 5.45 in | neither way |
+   | 3019 → 3023 | the same | `Unlike` (0.34) |
+   | 2999 → 3013 | `divot_clipped`, a fresh line's | `Unlike` (0.49) |
+
+   Every carried side is the side P19 read off each photo's own soil. The picks are all troughs: new soil joined to
+   old. IMG_3021's new divot runs from before its line into the trough, so its end is the golfer's to place. **No pair
+   reads a wrong divot.**
+6. **P20 finding 6's question, answered: IMG_3011 against IMG_3008's strip, and IMG_3014 against IMG_3013's, are new
+   lines.**
+   - Each line was re-sprayed behind the last on the same turf, and the turf lines up about 3 in across, on the
+     search's edge, so neither registers.
+   - Each is read as a fresh line: `divot_clipped`, as P20 found, the old trough running out of the photo.
+   - So are IMG_3013 against IMG_3008's strip (`AnotherLine`) and IMG_3011 against IMG_3005's.
+   - Neither can be "no new divot", since C8's refusal carries no `new_line`.
+7. **P16's guesses that the pairs revise. For P23**:
+   - **IMG_3008 is IMG_3005's turf, not a new spot** (P16 finding 6 guessed new). It registers 0.2 in across with a
+     correlation of 0.77, and the aligned strips show the same two lobes and the same broken line. Its ball lies within
+     an inch of IMG_3005's. Two tape photos lie between them, and the pair is a pick (new soil in the trough).
+   - **IMG_3019 is IMG_3017's line**, 0.25 in across, not a fourth (P16 guessed perhaps a fourth). It reads
+     `no_new_divot`: D20's miss, or a divot inside the trough.
+   - **IMG_3005 against IMG_3003 is `no_new_divot`**, where P16 saw an upper lobe taken since. On the registered strips
+     IMG_3003 already shows soil there (17,900 of the run's 20,800 pixels lie on its soil). Either P16's eye or the
+     reader's floor is wrong here. A refusal is not a wrong reading, but look at it.
+8. **`--sequence` on P16's photos** follows the phone's rule (P17 finding 6): the reference moves on a reading or a pick
+   only. So IMG_3003 to IMG_3019 are all read against IMG_2999's strip, which none registers with:
+
+   | Photo | 2999 | 3003 | 3004 | 3005 | 3008 | 3011 | 3013 | 3014 | 3017 | 3019 | 3021 | 3023 |
+   |---|---|---|---|---|---|---|---|---|---|---|---|---|
+   | Against | none | 2999 | 2999 | 2999 | 2999 | 2999 | 2999 | 2999 | 2999 | 2999 | 3019 | 3021 |
+   | Answer | read | clipped | `no_line` | clipped | clipped | clipped | clipped | clipped | clipped | pick | pick, carried | read, `new_line` |
+
+   - Two photos are read: IMG_2999 (−5.9 to 7.15 in, a fresh line's) and IMG_3023 (1.6 to 5.45 in, a new line's).
+     Both are right by eye on the contact sheet (into `/tmp`, nothing under `data/`).
+   - "Both skipped photos" and "the second line's first" were the run sheet's; P16's set holds neither as a case
+     here. Its new lines are IMG_3023, and IMG_3011 and IMG_3014 by their pairs (finding 6).
+   - Two new divots in grass are held by `tests/powder_diff.rs` instead (finding 9), as D19 allowed.
+9. **Synthetic pairs**: `crates/impact/tests/powder_diff.rs`, 11 tests.
+   - **The scenes.** One patch of turf (`World`, in inches) is drawn twice through two camera poses (`Pose`: a turn, a
+     scale and a place). `powder_scene` gained `Scene::pale`, patches of pale grass both photos of one turf share. Real
+     turf has that pattern (finding 3), and the even grass did not.
+   - **What they hold**:
+     - one new divot at five poses (turns 0° to 200°, 21 to 25 px an inch), its side carried, worst end 0.20 in
+       against the 0.35 in bound;
+     - two new divots, a photo missed (C6);
+     - nothing new: `no_new_divot` with its strip and carried side (D20);
+     - picks: a new divot run into an old one, and like divots on even grass;
+     - a new divot off the photo's edge `divot_clipped`, and an old divot off it ignored while a new one is read;
+     - a last strip of the wrong size, or all black: a pick;
+     - a fresh line on other turf: a new line, read with `new_line`;
+     - a fresh line whose one divot matches the last strip's: `no_new_divot`, pinned as the module doc's limit;
+     - the carried side where each photo alone is `no_direction`;
+     - a carried side the photo's soil opposes: `no_direction`, with the golfer's given side then winning.
+   - Unit tests: 5 in `diff.rs` (the outcomes, things, a strip that is not one, the registration along the line and a
+     line elsewhere).
+   - **Deliberate breaks**, each reverted. With the rival rule off, the even-grass twins fail. With the opposition
+     guard off, the opposed-side test fails. Two breaks no synthetic test catches:
+     - The costlier way round taken: no pair registers both ways.
+     - The correlation rule off. A synthetic case of other turf whose soil covers the last divot was tried, and the
+       share refused it first, so it was dropped rather than kept passing for the wrong reason.
+     **For P22**: the real gate is the only guard of `DIFF_MIN_CORRELATION`.
+10. **Off the Files line**, as earlier phases' were:
+    - `powder/mod.rs`: `read_powder`'s flow, `answer` (P20's tail, shared), `SideFrom::Carried`, the re-exports and
+      `NoDirection`'s doc.
+    - `powder/divot.rs`: `SoilMap`, `runs_with_pixels`, `run_of` and its flood's `blocked`, and `box_mean` and
+      `box_sum` shared. `soil_runs` answers as it did.
+    - `lib.rs`'s crate doc and `tests/powder_scene/mod.rs` (`pale`).
+    - The lab's `read_powder.rs` module doc: `carried`, and what `--sequence` now does. The verb's code did not
+      change.
+    - P20's tests pass with no expected value moved.
+11. **For P22**:
+    - Gate the pairs of finding 5 at library level, beside `--sequence`, since the phone's rule leaves most photos
+      read against IMG_2999. Hold IMG_3005 against IMG_3003 (the band, `DIFF_ACROSS_IN`, `DIFF_MAX_RIVAL`).
+      Hold IMG_2999 → IMG_3013 and IMG_3019 → IMG_3023 as `Unlike`, and IMG_3011 against IMG_3008 and IMG_3014
+      against IMG_3013 as new lines.
+    - The strip is still built by P20's `answer` from either rule (`Newest`), so `read_powder` is whole for C8.
+      `POWDER_READER_VERSION` stays 1 until P22's gate.
+12. **For P24**:
+    - **The reference**: build `Frame { width: STRIP_WIDTH_PX, height: STRIP_HEIGHT_PX, rgb }` from
+      `last/line.rgb`'s bytes, whatever their length. One that is not a strip's size is not well formed, and the reader
+      answers a pick itself (P7 finding 4).
+    - **The side**: pass the line's given side once the golfer has answered (P19 finding 7). `no_direction` now also
+      comes from a carried side that the photo's own soil opposes, and the same question answers it.
+    - **`new_line`** is only on a `Read` against a reference. With no reference the reader never sets it, which P10's
+      rule already ignores.
+    - **The reference rule** (moves on a reading or a pick only) is unchanged. On a line sprayed at an old trough's
+      end, every photo is `divot_clipped` as a fresh line's and the reference never moves (IMG_3003 to IMG_3017,
+      finding 8). The drill as planned, on fresh grass, does not do that.
+13. **For P24 and P25** (P20 finding 3's question): on a registered photo, an old trough running out of the photo is
+    old and never clipped. So `divot_clipped` there is a new divot running out, which a retake helps. **Both of P20's
+    cases stay reachable on a line's first photo**: an old trough at a fresh line (IMG_3011, IMG_3014), and a divot
+    past the strip's reach. The sentence question stands for those.
+14. **Cost**: `read-powder --sequence --review` over the 12 photos takes 12.0 s in `--release`, against P20's 11.5 s.
+    Ten of them were read against a reference: two search strips cut, two registrations, and the soil map once.
+15. **For P30**: CLAUDE.md's and ARCHITECTURE's `impact` sentences should name the diff: registration to the line's
+    last strip, the side carried by it, and a new line. §1's `read-powder` entry should name `carried` and what
+    `--sequence` now does. `lib.rs`'s crate doc already does.
+16. **Verify**:
+    - `cargo test -p impact` passes: 86 unit tests (5 new) and every test binary, `powder_diff` (11), `powder_divot`
+      (6), `powder_ball` (7) and `powder_line` (10) among them.
+    - `cargo test -p golf-lab` passes (`read_powder` 9), and so do `cargo test -p contracts --test powder` (43),
+      `ort_reach` and the doc-truth test (91).
+    - Clippy's counts are unchanged: `impact` 6, `golf-lab` 19. P21's five new warnings were fixed in its own lines:
+      a negated comparison, the `Against` variant boxed, and three closures.
+    - `cargo fmt --check` is clean, and `cargo doc -p impact` warns about nothing in `powder/`.
+    - `read-powder --sequence --review` over P16's photos was looked at on the contact sheet, into `/tmp`, with
+      nothing under `data/`. The scratch test the pairs and the sweeps ran through was deleted before the commit.

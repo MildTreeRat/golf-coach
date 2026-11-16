@@ -137,16 +137,50 @@ impl SoilRun {
 /// Every run of soil by the line on `search`, at the photo's soil `floor`, in the order a row-major
 /// scan meets them (the module doc's steps). [M44 P20]
 pub fn soil_runs(search: &SearchStrip, floor: f64) -> Vec<SoilRun> {
-    let (width, height) = (search.frame.width, search.frame.height);
-    if width != STRIP_WIDTH_PX || search.on_photo.len() != width * height || height == 0 {
-        return Vec::new();
+    SoilMap::of(search, floor).map_or_else(Vec::new, |map| {
+        runs_with_pixels(search, &map)
+            .into_iter()
+            .map(|(run, _)| run)
+            .collect()
+    })
+}
+
+/// A search strip's soil, step 1: each pixel's smoothed luminance, and the two levels it is held
+/// to. What the diff (`diff.rs`) reads a run's pixels against, so a run is found once. [M44 P21]
+#[derive(Debug, Clone, PartialEq)]
+pub(super) struct SoilMap {
+    /// Each pixel's luminance, smoothed over [`SOIL_SMOOTH_IN`] each way on the photo's pixels;
+    /// infinite where none of the box is on the photo.
+    pub(super) smoothed: Vec<f64>,
+    /// The photo's soil floor: a pixel at most this is soil.
+    pub(super) floor: f64,
+    /// The loose-soil level, [`LOOSE_SOIL_RATIO`] of the grass: step 5's.
+    pub(super) loose: f64,
+}
+
+impl SoilMap {
+    /// The map of `search` at the photo's soil `floor`, or `None` when the search strip is not the
+    /// strip's width or holds no rows.
+    pub(super) fn of(search: &SearchStrip, floor: f64) -> Option<SoilMap> {
+        let (width, height) = (search.frame.width, search.frame.height);
+        if width != STRIP_WIDTH_PX || search.on_photo.len() != width * height || height == 0 {
+            return None;
+        }
+        let radius = (SOIL_SMOOTH_IN * STRIP_PX_PER_IN).round() as usize;
+        let lum: Vec<f64> = (0..width * height)
+            .map(|index| luminance(search.frame.pixel(index % width, index / width)))
+            .collect();
+        Some(SoilMap {
+            smoothed: box_mean(&lum, &search.on_photo, width, height, radius),
+            floor,
+            loose: floor / SOIL_LUM_RATIO * LOOSE_SOIL_RATIO,
+        })
     }
-    let radius = (SOIL_SMOOTH_IN * STRIP_PX_PER_IN).round() as usize;
-    let lum: Vec<f64> = (0..width * height)
-        .map(|index| luminance(search.frame.pixel(index % width, index / width)))
-        .collect();
-    let smoothed = box_mean(&lum, &search.on_photo, width, height, radius);
-    let loose = floor / SOIL_LUM_RATIO * LOOSE_SOIL_RATIO;
+}
+
+/// [`soil_runs`] with each run's pixels, indices into the search strip. [M44 P21]
+pub(super) fn runs_with_pixels(search: &SearchStrip, map: &SoilMap) -> Vec<(SoilRun, Vec<usize>)> {
+    let (width, height) = (search.frame.width, search.frame.height);
     let mask = Mask {
         rect: Rect {
             x0: 0,
@@ -154,16 +188,16 @@ pub fn soil_runs(search: &SearchStrip, floor: f64) -> Vec<SoilRun> {
             x1: width,
             y1: height,
         },
-        bits: smoothed
+        bits: map
+            .smoothed
             .iter()
             .zip(&search.on_photo)
-            .map(|(&value, &on)| on && value <= floor)
+            .map(|(&value, &on)| on && value <= map.floor)
             .collect(),
     };
     let px_sq_in = 1.0 / (STRIP_PX_PER_IN * STRIP_PX_PER_IN);
     let min_area = (SOIL_MIN_AREA_SQ_IN / px_sq_in).ceil().max(1.0) as usize;
     let near = DIVOT_NEAR_IN * STRIP_PX_PER_IN;
-    let end_min = ((DIVOT_END_MIN_IN * STRIP_PX_PER_IN).round() as usize).max(1);
     let [first_row, last_row] = search.line_rows;
     let mut runs = Vec::new();
     for (_, pixels) in components_with_pixels(&mask, min_area) {
@@ -172,21 +206,25 @@ pub fn soil_runs(search: &SearchStrip, floor: f64) -> Vec<SoilRun> {
             (x - STRIP_LINE_X_PX).abs() <= near && y >= first_row && y <= last_row
         });
         if by_line {
-            runs.push(run_of(&pixels, search, &smoothed, loose, end_min));
+            runs.push((run_of(&pixels, search, map, None), pixels));
         }
     }
     runs
 }
 
-/// Steps 3 to 5 for one run's pixels.
-fn run_of(
+/// Steps 3 to 5 for one run's pixels. Step 5's flood may not pass a pixel `blocked` holds: the
+/// diff blocks the soil the line's last strip already showed, so that a new divot running on into
+/// an old trough is not cut by the photo's edge where only the trough is (`diff.rs`). [M44 P20;
+/// `blocked` P21]
+pub(super) fn run_of(
     pixels: &[usize],
     search: &SearchStrip,
-    smoothed: &[f64],
-    loose: f64,
-    end_min: usize,
+    map: &SoilMap,
+    blocked: Option<&[bool]>,
 ) -> SoilRun {
     let width = search.frame.width;
+    let (smoothed, loose) = (&map.smoothed, map.loose);
+    let end_min = ((DIVOT_END_MIN_IN * STRIP_PX_PER_IN).round() as usize).max(1);
     let mut columns = vec![0usize; width];
     let (mut top, mut bottom) = (usize::MAX, 0);
     let mut clipped = false;
@@ -237,7 +275,7 @@ fn run_of(
     }
     let end_clear = held > 0 && soil as f64 <= DIVOT_RUNS_ON_SHARE * held as f64;
     if !end_clear && !clipped {
-        clipped = runs_out(pixels, search, smoothed, loose);
+        clipped = runs_out(pixels, search, smoothed, loose, blocked);
     }
     SoilRun {
         start_px: [first as f64, middle_at(first, first + span)],
@@ -268,8 +306,14 @@ fn at_an_edge(search: &SearchStrip, index: usize) -> bool {
 }
 
 /// Whether the loose soil a run lies in reaches the photo's edge or the strip's: a flood from the
-/// run through every pixel at most `loose` (step 5).
-fn runs_out(pixels: &[usize], search: &SearchStrip, smoothed: &[f64], loose: f64) -> bool {
+/// run through every pixel at most `loose` that `blocked` does not hold (step 5).
+fn runs_out(
+    pixels: &[usize],
+    search: &SearchStrip,
+    smoothed: &[f64],
+    loose: f64,
+    blocked: Option<&[bool]>,
+) -> bool {
     let (width, height) = (search.frame.width, search.frame.height);
     let mut seen = vec![false; width * height];
     let mut stack: Vec<usize> = pixels.to_vec();
@@ -288,7 +332,8 @@ fn runs_out(pixels: &[usize], search: &SearchStrip, smoothed: &[f64], loose: f64
             (y + 1 < height).then(|| index + width),
         ];
         for next in neighbours.into_iter().flatten() {
-            if !seen[next] && search.on_photo[next] && smoothed[next] <= loose {
+            let open = blocked.is_none_or(|blocked| !blocked[next]);
+            if !seen[next] && open && search.on_photo[next] && smoothed[next] <= loose {
                 seen[next] = true;
                 stack.push(next);
             }
@@ -325,7 +370,13 @@ pub fn on_a_fresh_line(runs: &[SoilRun]) -> Fresh {
 /// Each pixel's mean over the on-photo pixels of the `(2r + 1)²` box round it, by running sums
 /// along rows then columns. A pixel with none on the photo is left at infinity, which no floor
 /// passes.
-fn box_mean(values: &[f64], on: &[bool], width: usize, height: usize, radius: usize) -> Vec<f64> {
+pub(super) fn box_mean(
+    values: &[f64],
+    on: &[bool],
+    width: usize,
+    height: usize,
+    radius: usize,
+) -> Vec<f64> {
     let weighted: Vec<f64> = values
         .iter()
         .zip(on)
@@ -341,7 +392,7 @@ fn box_mean(values: &[f64], on: &[bool], width: usize, height: usize, radius: us
 }
 
 /// Each pixel's sum over the `(2r + 1)²` box round it, clipped at the edges.
-fn box_sum(values: &[f64], width: usize, height: usize, radius: usize) -> Vec<f64> {
+pub(super) fn box_sum(values: &[f64], width: usize, height: usize, radius: usize) -> Vec<f64> {
     let mut rows = vec![0.0; values.len()];
     for y in 0..height {
         let row = &values[y * width..(y + 1) * width];

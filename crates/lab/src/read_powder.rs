@@ -57,6 +57,11 @@
 //! its reference on `mark_clipped` and `no_new_mark` too: the desk follows its own drill's phone
 //! (the M46 plan's P8 finding 5). The JSON line names the photo whose strip was the reference.
 //!
+//! **Since P21 the reader registers each photo to that strip** (`impact::powder`'s `diff.rs`): a
+//! photo that registers takes the line's side, `side.from` `carried`, and only its new soil is read;
+//! one that does not is a new line, read as a fresh line's, and a reading of it says `new_line`. A
+//! fresh line's photo reads the side off its own soil (`divot`), as without `--sequence`. [M44 P21]
+//!
 //! # The line
 //!
 //! One JSON object a photo: `photo` (the file name), `previous`, `captured_at` and `captured_from`
@@ -65,11 +70,12 @@
 //! scene the reader found: `line` (its `ends`, the up end first, its `width_px`, and `turn_deg`, the
 //! clockwise turn that stands it up the photo, D21's recentre), `ball` (`centre_px`, `radius_px`,
 //! and `px_per_in`, the scale it gives), `side` (`toward`, a unit vector in the photo, and `from`,
-//! `divot` or `given`) and `strip` (its size, `line_x_px`, `px_per_in` and the `map` back into
-//! the photo). A reading adds `new_line` and `divots`, each its `start_px` and `end_px` on the strip
-//! and its `start_in` and `end_in` from the line; a refusal is its `reason`, the golfer's
-//! `sentence` and `retake_helps` (`contracts::powder::PowderNotRead`'s, by wire name), and the
-//! decoder's `error` when there is one. The strip's pixels are the review's, not the line's.
+//! `divot`, `given` or, since P21, `carried`) and `strip` (its size, `line_x_px`, `px_per_in` and
+//! the `map` back into the photo). A reading adds `new_line` and `divots`, each its `start_px` and
+//! `end_px` on the strip and its `start_in` and `end_in` from the line; a refusal is its `reason`,
+//! the golfer's `sentence` and `retake_helps` (`contracts::powder::PowderNotRead`'s, by wire
+//! name), and the decoder's `error` when there is one. The strip's pixels are the review's, not the
+//! line's.
 //!
 //! # Review images and the contact sheet
 //!

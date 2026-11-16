@@ -18,6 +18,10 @@
 //!   crosses it. [`Divot::across`] places one by inches from a line, as the reader measures it.
 //! - **Loose soil** ([`Scene::loose`]): turned soil with dead grass through it, lighter than a
 //!   divot's and darker than grass, under the divots: what P16's troughs run on into. [M44 P20]
+//! - **Pale grass** ([`Scene::pale`]): patches where the pale blades are thick, under the lines,
+//!   the turf's own pattern at the soil's scale, which two photos of one patch of grass share and
+//!   the diff registers on besides the divots (P21 found real turf to vary so, and its grain not to
+//!   correlate between photos). [M44 P21]
 //! - **Things**: white shoes ([`Scene::shoes`], solid ellipses), yellow range balls, and an orange
 //!   alignment stick, each a colour P16's photos hold.
 //!
@@ -170,7 +174,8 @@ fn in_ellipse(centre: [f64; 2], angle_deg: f64, length: f64, width: f64, [x, y]:
     (along / (length / 2.0)).powi(2) + (across / (width / 2.0)).powi(2) <= 1.0
 }
 
-/// One photo: grass, then lines, then loose soil, then divots, then things, each over the last.
+/// One photo: grass and its pale patches, then lines, then loose soil, then divots, then things,
+/// each over the last.
 #[derive(Debug, Clone, Default)]
 pub struct Scene {
     pub width: usize,
@@ -179,6 +184,8 @@ pub struct Scene {
     pub divots: Vec<Divot>,
     /// Patches of loose soil, drawn under the divots. [M44 P20]
     pub loose: Vec<Divot>,
+    /// Patches of pale grass, drawn under the lines. [M44 P21]
+    pub pale: Vec<Divot>,
     pub shoes: Vec<Blob>,
     /// Balls: centre and radius.
     pub balls: Vec<([f64; 2], f64)>,
@@ -270,10 +277,16 @@ impl Scene {
                 return POWDER;
             }
         }
+        // Pale grass: more than half its pixels pale blades.
+        let pale = if self.pale.iter().any(|patch| patch.holds(at)) {
+            0.55
+        } else {
+            0.18
+        };
         match hash(column, row, 2) {
-            share if share < 0.18 => PALE_BLADE,
-            share if share < 0.30 => DARK_GAP,
-            share if share < 0.36 => GREEN,
+            share if share < pale => PALE_BLADE,
+            share if share < pale + 0.12 => DARK_GAP,
+            share if share < pale + 0.18 => GREEN,
             _ => TAN,
         }
     }
