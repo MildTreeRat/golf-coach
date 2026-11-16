@@ -70,7 +70,8 @@ precondition.
 | **P20** | 🪟 `impact::powder`: the divot on a fresh line | ✅ Done *(2026-11-15)* |
 | **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ✅ Done *(2026-11-15)* |
 | **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ✅ Done *(2026-11-15)* |
-| **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ⬜ |
+| **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ✅ Done *(2026-11-16)* — no tile flagged, `READ_AT_LEAST = Some(2)` |
+| **P23b** | 🪟 `impact::powder`: the line's reference is the last photo's whole line, and `POWDER_READER_VERSION` 2 | ⬜ |
 | **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ⬜ |
 | **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ⬜ |
 | **P26** | 🍎 The baseline's end, the block sheet and the level header | ⬜ |
@@ -765,6 +766,40 @@ flag; if any reading is flagged wrong, says which stage misread and stops for th
 phase's, inserted before P24); otherwise sets `READ_AT_LEAST` to the gate's coverage and commits it.
 **Done when**: no flagged reading, and the floor is set, or the finding names what failed and the user decides.
 **Verify**: the real gate's command passes with the floor.
+**Decided by the user (2026-11-16), on P22's finding 3**: option (a). The reader keeps the last photo's
+*whole* length of line as the reference, not the 24 in it keeps now. That is a fix phase inserted after P23
+and before P24, and it moves `POWDER_READER_VERSION` to 2. Option (b), changing only the overlay's words,
+and option (c), leaving it for P29 to measure, were declined. P23 adds the fix phase's row and section when
+it closes, and sets the gate's floor as above. The fix phase then re-runs the real gate against that floor.
+**The by-eye check, answered by the user (2026-11-16)**: **none**. No tile on P22's `contact.png` (the 12 written
+by P22's gate run, with the reader unchanged since) is a wrong reading. That covers the two readings, tile 1
+(IMG_2999) and tile 12 (IMG_3023), and the line and ball on the picks (10, 11) and the refusals. So the session
+records no flag, sets `READ_AT_LEAST = Some(2)` in `crates/lab/tests/powder_real.rs`, adds the fix phase's row
+and section for option (a) above, re-runs the real gate with the floor, and commits.
+
+### P23b — 🪟 `impact::powder`: the line's reference is the last photo's whole line, and `POWDER_READER_VERSION` 2
+
+**Goal**: the user's option (a) on P22's finding 3 (P23's section). The line's reference becomes the last photo's
+whole search strip as that photo saw it: `STRIP_WIDTH_PX` wide and as tall as the line runs in that photo, not the
+`STRIP_ALONG_IN` (24 in) window centred on its newest divot. Soil the last photo saw is then compared, not
+`Holds::Unclear`, so a photo framed like IMG_2999 (about 51 × 68 in) still reads once a line holds divots more than
+a foot behind the newest. A pick then no longer cascades by becoming a reference centred on an old divot. **The 24 in
+window stays the crop the golfer sees and picks on** (C10, C11). This amends C12's "the last photo's strip", and P20's
+fixed-size reference (P20 finding 2, P21 finding 12).
+**Read**: P20 finding 2, P21 finding 12, P22 findings 3, 4 and 9, and P23's findings;
+`crates/impact/src/powder/strip.rs`, `diff.rs` and `mod.rs`; `crates/contracts/src/low_point.rs`'s version ledger.
+**Files**: `crates/impact/src/powder/{strip,diff,mod}.rs` (the reader's answer carries the reference beside the crop),
+`crates/contracts/src/low_point.rs` (`POWDER_READER_VERSION` to 2, with its ledger entry),
+`crates/impact/tests/powder_synthetic.rs` (`a_wide_photo_showing_a_divot_the_last_strip_never_reached_is_a_pick`
+becomes the pin that the wide photo reads, renamed to say so; and a drill framed at about 35 in of line, which P22
+finding 3 measured failing, now passes), `crates/lab/tests/powder_real.rs` (only the outcomes the change moves, in
+the same change as the version, rule 4).
+**Done when**: the line's last strip is the whole line its photo saw, and the 24 in crop is unchanged;
+`POWDER_READER_VERSION` is 2; the synthetic gate passes with the wide photo read; the real gate passes with P23's
+floor, and every outcome it moved is named in the findings. **If a reading on the contact sheet moves** (a divot's
+count, side or ends, or a pick or refusal turned into a reading), the phase stops `BLOCKED` for the user to look at
+the sheet again before it closes. Only their eye is the gate (D12, C20), and the floor moves only with their word.
+**Verify**: `cargo test -p impact`, `cargo test -p contracts`, the real gate's command, clippy count, `fmt`.
 
 ### P24 — 🪟 The reader wired into the facade: the strip crop and the line's reference
 
@@ -2784,3 +2819,31 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - The contact sheet the real gate wrote was looked at: 12 tiles in date order. Tiles 1 and 12 are green, with the
       divot drawn on the dark patch across IMG_2999's line and on the scuff after IMG_3023's. Tiles 10 and 11 are
       amber, and the rest red.
+
+### P23 (2026-11-16)
+
+1. **The by-eye check: no tile flagged.** P22's `target/tmp/powder_real/contact.png` was current, written by P22's
+   gate run with the reader unchanged since (`9137df5`). The user's answer, *none*, covers the two readings (tile 1,
+   IMG_2999; tile 12, IMG_3023) and the line and ball on the picks (tiles 10 and 11, IMG_3019 and IMG_3021) and on the
+   refusals. Exit 1 holds as of this phase. The check ran in two steps: `/orchestrate`'s phase-runner reported
+   `BLOCKED` at this 🧍 phase, as designed, and the question was put to the user there. The answer was recorded in
+   P23's section, and the phase was then run with `/next-phase`.
+2. **`READ_AT_LEAST = Some(2)`** in `crates/lab/tests/powder_real.rs`, the sequence's coverage as P22 measured it.
+   Its doc and the module doc's *Coverage* line say who set it and when. It stays an `Option`, so that a change moving
+   the tables has to look at the sheet again before moving the floor. **A deliberate break**: at `Some(3)` the
+   sequence test fails with "2 read, under 3", so the floor is live. Reverted.
+3. **The fix phase for option (a) is P23b**, inserted with its row and section before P24, as P23's section said.
+   `POWDER_READER_VERSION` stays 1 here and moves at P23b. Nothing in the reader changed in P23.
+4. **For P23b**:
+   - The floor counts the sequence's divots read, and P23b should raise it, not lower it. If the whole-line reference
+     turns tile 10 or 11 (a pick) into a reading, that is a new reading on the sheet, so the phase stops for the user's
+     eye (P23b's *Done when*), and the floor moves to the new count only with their word.
+   - The failure message in the real gate already says that a moved outcome bumps the version with the table.
+5. **For P24**: after P23b, `last/line.rgb` is not a fixed size. Its height is the line's length in the last photo
+   over `STRIP_WIDTH_PX × 3` bytes a row, so the facade stores the reference the reader hands back beside the crop.
+   It must not derive the reference from the 24 in crop, and must not assume the crop's size. `crates/app/src/powder.rs`'s
+   module doc (*The reference (C12)*) describes the old strip and is P24's to correct.
+6. **Verify**:
+   - `cargo test --release -p golf-lab --test powder_real -- --include-ignored` passes with the floor (2, in 15.6 s).
+   - Clippy's count for `golf-lab` is 19, unchanged.
+   - `cargo fmt --check` is clean.

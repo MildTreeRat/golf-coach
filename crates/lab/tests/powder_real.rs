@@ -31,7 +31,7 @@
 //! table together** (the plan's rule 4), after the contact sheet has been looked at again.
 //!
 //! **Coverage** is printed, the divots read in sequence as the phone reads them, and held at no
-//! fewer than [`READ_AT_LEAST`] once the by-eye check has set it (the plan's P23).
+//! fewer than [`READ_AT_LEAST`], which the user's by-eye check set at the plan's P23.
 //!
 //! # The three readings
 //!
@@ -89,10 +89,12 @@ const SPAN_SLACK_IN: f64 = 0.001;
 /// line lies 5° off the horizontal, so its side 5° off up.
 const SIDE_WITHIN_DEG: f64 = 20.0;
 
-/// The fewest divots the sequence must read, as the phone reads it: set by the user's by-eye check
-/// at P23 from the coverage it accepts, so that a reader that starts withholding is seen. `None`
-/// until then, while the tables hold every outcome exactly.
-const READ_AT_LEAST: Option<usize> = None;
+/// The fewest divots the sequence must read, as the phone reads it, so that a reader that starts
+/// withholding is seen. The user set it at the plan's P23 (2026-11-16), at the coverage P22
+/// measured: no tile of the contact sheet was flagged, so both readings, IMG_2999's and IMG_3023's,
+/// stand. It stays an `Option` because a reader change that moves the tables has to look at the sheet
+/// again before it moves the floor.
+const READ_AT_LEAST: Option<usize> = Some(2);
 
 const DIR: &str = "data/raw/powder/2026-11-14";
 
