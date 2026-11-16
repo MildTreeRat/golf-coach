@@ -18,7 +18,12 @@
 //! - P21 finds the newest divot against the line's last strip ([`diff_strips`], [`register`],
 //!   [`Change`]), carries the target's side along the line by the same registration, and says when
 //!   a line is new, in `diff.rs`;
-//! - P22 joins them into [`read_powder`] whole.
+//! - P22 holds [`read_powder`] whole, end to end: on synthetic drills, a session's photos read
+//!   in turn by the phone's rule (`tests/powder_synthetic.rs`), and on P16's twelve real photos,
+//!   as a line's first, pair by pair and in sequence (`crates/lab/tests/powder_real.rs`, ignored
+//!   by default, rule 10). Its stages needed no change for it. **From P22 a change to what the
+//!   reader answers bumps `contracts::low_point::POWDER_READER_VERSION`** (the plan's rule 4), and
+//!   the real gate's tables, which hold every photo's outcome exactly, move in the same change.
 //!
 //! # Coordinates
 //!

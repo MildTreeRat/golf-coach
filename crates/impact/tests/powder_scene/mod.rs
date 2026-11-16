@@ -25,10 +25,19 @@
 //! - **Things**: white shoes ([`Scene::shoes`], solid ellipses), yellow range balls, and an orange
 //!   alignment stick, each a colour P16's photos hold.
 //!
+//! # One turf, many photos
+//!
+//! A [`World`] is a patch of turf in inches, the line up its middle, and a [`Pose`] is where a photo
+//! of it was taken from: a turn, a scale and a place. [`photo`] draws one through the other, so two
+//! photos of one turf share its divots and its pale grass and not its grain, as two real photos do.
+//! P21's pairs (`powder_diff.rs`) drew them first, and P22's drills (`powder_synthetic.rs`) draw a
+//! whole session's. [M44 P21; moved here at P22]
+//!
 //! Every pixel has a fixed grain of −3 to +3 levels, so no region is flat.
 
 #![allow(dead_code)] // Each test file that includes this module uses part of it.
 
+use impact::powder::BALL_DIAMETER_IN;
 use impact::Frame;
 
 #[path = "../tape_scene/mod.rs"]
@@ -317,4 +326,163 @@ pub fn keep(frame: &Frame, name: &str) {
         std::fs::create_dir_all(&dir).expect("POWDER_SCENE_DIR can be made");
         write_png(frame, &dir.join(format!("{name}.png"))).expect("the photo is written");
     }
+}
+
+// --- Worlds and poses ----------------------------------------------------------------------------
+//
+// [M44 P21, in `powder_diff.rs`; moved here at P22, so that the end-to-end drills draw their turf as
+// the pairs do rather than by a second copy.]
+
+/// The side of a photo a [`Pose`] is taken in, pixels.
+pub const PHOTO_SIZE: usize = 800;
+
+/// The turf's patches of pale grass, inches: centre, length, width and turn. Two photos of one patch
+/// of grass share them, and a line on fresh grass has its own.
+pub const TURF: [([f64; 2], f64, f64, f64); 10] = [
+    ([-9.0, -12.0], 4.0, 2.0, 30.0),
+    ([6.0, -14.0], 3.0, 2.5, 80.0),
+    ([-5.0, -6.0], 3.0, 1.5, 120.0),
+    ([9.0, -3.0], 4.0, 2.0, 10.0),
+    ([-11.0, 2.0], 3.0, 2.0, 60.0),
+    ([6.5, 9.0], 3.5, 2.0, 150.0),
+    ([-7.0, 12.0], 4.0, 1.8, 20.0),
+    ([11.0, 13.0], 3.0, 2.5, 100.0),
+    ([2.0, -10.0], 2.5, 1.5, 45.0),
+    ([-3.0, 15.0], 3.0, 2.0, 170.0),
+];
+
+/// A patch of turf in inches: the line up its middle (`x` across it toward the target, `y` down it,
+/// the line's middle at the origin), its divots, its loose soil, its pale grass, and the next ball.
+#[derive(Debug, Clone)]
+pub struct World {
+    pub line_length_in: f64,
+    /// Patches of pale grass, [`TURF`]'s.
+    pub pale: Vec<([f64; 2], f64, f64, f64)>,
+    /// Each divot's start and end across the line, its width, and its middle along the line.
+    pub divots: Vec<([f64; 2], f64, f64)>,
+    /// Patches of loose soil, as divots are given.
+    pub loose: Vec<([f64; 2], f64, f64)>,
+    /// The next ball's centre, inches, or none set yet. [`None` M44 P22]
+    pub ball: Option<[f64; 2]>,
+}
+
+impl World {
+    /// A fresh line 26 in long on [`TURF`], with the next ball on it, 2 in down from its middle.
+    pub fn line() -> World {
+        World {
+            line_length_in: 26.0,
+            pale: TURF.to_vec(),
+            divots: Vec::new(),
+            loose: Vec::new(),
+            ball: Some([0.2, 2.0]),
+        }
+    }
+
+    pub fn with_divot(mut self, span: [f64; 2], width_in: f64, along_in: f64) -> World {
+        self.divots.push((span, width_in, along_in));
+        self
+    }
+
+    pub fn with_ball(mut self, ball: [f64; 2]) -> World {
+        self.ball = Some(ball);
+        self
+    }
+
+    /// The same, on other grass: the turf's patches turned half a turn about the line's middle.
+    pub fn elsewhere(mut self) -> World {
+        for (centre, _, _, turn) in &mut self.pale {
+            *centre = [-centre[1] * 0.8, centre[0] * 1.2];
+            *turn += 90.0;
+        }
+        self
+    }
+
+    /// The same, on even grass with no pattern at all.
+    pub fn on_even_grass(mut self) -> World {
+        self.pale.clear();
+        self
+    }
+}
+
+/// Where a photo was taken from: the world turned `turn_deg` clockwise, at `ppi` photo pixels an
+/// inch, its origin at `origin` in the photo.
+#[derive(Debug, Clone, Copy)]
+pub struct Pose {
+    pub turn_deg: f64,
+    pub ppi: f64,
+    pub origin: [f64; 2],
+}
+
+impl Pose {
+    pub fn new(turn_deg: f64, ppi: f64) -> Pose {
+        Pose {
+            turn_deg,
+            ppi,
+            origin: [PHOTO_SIZE as f64 / 2.0, PHOTO_SIZE as f64 / 2.0],
+        }
+    }
+
+    pub fn at(self, origin: [f64; 2]) -> Pose {
+        Pose { origin, ..self }
+    }
+
+    /// The same turn and scale, placed so that the world's `point` is at the photo's middle: a
+    /// photo aimed at it. [M44 P22]
+    pub fn looking_at(self, point: [f64; 2]) -> Pose {
+        let [x, y] = self.turn(point);
+        let middle = PHOTO_SIZE as f64 / 2.0;
+        self.at([middle - self.ppi * x, middle - self.ppi * y])
+    }
+
+    /// A direction in the world, in the photo.
+    pub fn turn(self, [x, y]: [f64; 2]) -> [f64; 2] {
+        let (sin, cos) = self.turn_deg.to_radians().sin_cos();
+        [x * cos - y * sin, x * sin + y * cos]
+    }
+
+    /// A point in the world, in the photo's pixels.
+    pub fn place(self, point: [f64; 2]) -> [f64; 2] {
+        let [x, y] = self.turn(point);
+        [self.origin[0] + self.ppi * x, self.origin[1] + self.ppi * y]
+    }
+
+    /// The world's target direction, `+x`, in the photo.
+    pub fn target(self) -> [f64; 2] {
+        self.turn([1.0, 0.0])
+    }
+}
+
+/// The photo of `world` from `pose`.
+pub fn photo(world: &World, pose: Pose) -> Frame {
+    let line = Line::new(
+        pose.place([0.0, 0.0]),
+        pose.turn_deg,
+        world.line_length_in * pose.ppi,
+        0.7 * pose.ppi,
+    );
+    let patch = |&([from, to], width, along): &([f64; 2], f64, f64)| Divot {
+        centre: pose.place([(from + to) / 2.0, along]),
+        angle_deg: 90.0 + pose.turn_deg,
+        length_px: (to - from) * pose.ppi,
+        width_px: width * pose.ppi,
+    };
+    let mut scene = Scene::grass(PHOTO_SIZE, PHOTO_SIZE).with_line(line);
+    scene.divots = world.divots.iter().map(patch).collect();
+    scene.loose = world.loose.iter().map(patch).collect();
+    scene.pale = world
+        .pale
+        .iter()
+        .map(|&(centre, length, width, turn)| Divot {
+            centre: pose.place(centre),
+            angle_deg: turn + pose.turn_deg,
+            length_px: length * pose.ppi,
+            width_px: width * pose.ppi,
+        })
+        .collect();
+    if let Some(ball) = world.ball {
+        scene
+            .balls
+            .push((pose.place(ball), BALL_DIAMETER_IN / 2.0 * pose.ppi));
+    }
+    scene.draw()
 }

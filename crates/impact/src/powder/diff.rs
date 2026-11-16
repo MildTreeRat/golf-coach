@@ -92,6 +92,15 @@
 //!   the strip's 24 in, 2 % is half an inch, which the smoothing and [`DIFF_SLACK_IN`] take up.
 //! - **Soil the last strip already showed, darker now.** A place that was soil is old whatever it
 //!   looks like since, so a divot taken where the last strip shows a scrape reads as that scrape.
+//! - **A divot further along the line than the last strip reaches.** The last strip is
+//!   [`super::STRIP_ALONG_IN`] of the line, centred on its photo's newest divot, and a photo shows
+//!   as much of the line as it was framed to: a phone held at the chest shows two or three times
+//!   that. An older divot the last strip never saw is [`Holds::Unclear`], so the photo is the
+//!   golfer's pick however plainly its new divot reads, and a pick's strip, centred on every run
+//!   to be told apart, can become a reference centred on the old divot, which makes the next
+//!   photo's new divot one the strip never saw. The end-to-end drills frame their photos to about
+//!   the strip's length and pin the limit on its own (`tests/powder_synthetic.rs`, the plan's P22
+//!   findings). [M44 P22]
 
 use super::divot::{box_mean, box_sum, run_of, runs_with_pixels, SoilMap};
 use super::strip::SearchStrip;

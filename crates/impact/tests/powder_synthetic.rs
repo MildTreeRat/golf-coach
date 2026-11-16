@@ -1,0 +1,621 @@
+//! The powder reader end to end, on synthetic drills with a known truth: the M44 plan's P22 gate.
+//! [M44 P22]
+//!
+//! P18 to P21 each held one stage on its own scenes (`powder_line.rs`, `powder_ball.rs`,
+//! `powder_divot.rs`, `powder_diff.rs`). This holds [`read_powder`] whole, as a session uses it:
+//! a line sprayed on one patch of turf, ball after ball hit off it a few inches apart, and a photo
+//! after each swing from wherever the golfer stood, each read against the line's last strip by
+//! **the phone's rule**: the reference moves on a reading or a pick and on nothing else (C12, the
+//! module doc of `crates/app/src/powder.rs`, and `golf-lab read-powder --sequence`'s). So the
+//! drills hold what a single pair cannot: a refusal that leaves the reference behind, a retake
+//! after it, a pick that moves it, and a fresh line sprayed mid-session.
+//!
+//! Three drills, each on its own turf and its own thread:
+//!
+//! - **Up the photo** ([`up_the_photo`]): turns within 25° of the line running up it. The first
+//!   divot read off its own soil; one a swing after it, carried; a photo missed, so two new; a
+//!   swing that took no divot (D20); a divot run off the photo's edge and its retake; a divot run
+//!   into the last (a pick); a photo with no line in it and its retake; then a fresh line on other
+//!   turf, read as a new line, and one swing on it.
+//! - **Across the photo** ([`across_the_photo`]): turns within 10° of the line lying across it,
+//!   D21's commonest case on the user's photos (8 of P16's 12). A photo before the next ball was
+//!   set (`no_scale`) and its retake, and a second photo of an unchanged turf.
+//! - **The golfer at the top** ([`golfer_at_the_top`]): turns near half a turn, as IMG_2999's.
+//!   The line's first divot centred on it, so the photo cannot say the side (`no_direction`), and
+//!   the golfer's answer read with it (D21 step 3); every later photo carries that side by its
+//!   registration and is passed no answer.
+//!
+//! **Each photo is framed about the line's last strip**: at 28 to 32 px an inch an 800 px photo
+//! shows about 26 in of the line, a little more than the strip's 24 (`STRIP_ALONG_IN`), aimed
+//! between the newest divot and the next ball, as the overlay asks ("The line, the new divot and
+//! your next ball in frame", C17). **A photo showing more of the line than that is the reader's
+//! limit**, pinned on its own
+//! ([`a_wide_photo_showing_a_divot_the_last_strip_never_reached_is_a_pick`]): a divot further back
+//! than the last strip reaches is one it never saw, so the photo is the golfer's pick. At P22 the
+//! same drills framed at 21 to 25 px an inch, about 35 in of line, picked one photo that way, a
+//! second photo of an unchanged turf, and that pick's strip, centred on the old divot, became the
+//! reference, so the photo after it picked too (the plan's P22 findings).
+//!
+//! **The gate is C20's, on drawn truth.** A reading is **wrong** when its divots are not the new
+//! ones in count, when an end lies more than [`ENDS_WITHIN_IN`] from the drawn one, when its side is
+//! not the drawn target's or comes from the wrong place, or when it says `new_line` where none was
+//! sprayed or misses one that was. Every photo's outcome is also held to what its scene calls for,
+//! so a reader that starts withholding fails here rather than passing with nothing read.
+//!
+//! **The record**: each drill's outcomes, and the ends' errors at P50 and P95, printed with
+//! `--nocapture` for the plan's findings. A synthetic error is not the reader's real one, so it sets
+//! no floor: `READ_AT_LEAST` is the real gate's, set at P23 (`crates/lab/tests/powder_real.rs`).
+//!
+//! A debug build draws and reads an 800 px photo in two to three seconds, so the drills run on
+//! their own threads.
+
+mod powder_scene;
+
+use std::thread;
+
+use impact::powder::{
+    read_powder, PowderOutcome, PowderRefusal, SideFrom, STRIP_HEIGHT_PX, STRIP_WIDTH_PX,
+};
+use impact::Frame;
+use powder_scene::{keep, photo, Pose, World, PHOTO_SIZE};
+
+/// How far a read divot's start or end may lie from the drawn one, inches: `powder_divot.rs`'s and
+/// `powder_diff.rs`'s.
+const ENDS_WITHIN_IN: f64 = 0.35;
+
+/// How far a side may lie from the drawn target's direction, degrees: `powder_diff.rs`'s.
+const SIDE_WITHIN_DEG: f64 = 1.0;
+
+/// The powder line every drill sprays, inches: longer than a photo is wide, as a line sprayed for a
+/// session is, so it runs off both ends of every photo.
+const LINE_LENGTH_IN: f64 = 50.0;
+
+/// Where the next ball sits across the line, inches: on it, a little after, as P16's do.
+const BALL_ACROSS_IN: f64 = 0.2;
+
+/// How far after the line a clipping photo's edge lies, inches: past every older divot's end, and
+/// inside the long divot it clips, so that only the new divot runs off the photo.
+const CLIPPED_AT_IN: f64 = 6.0;
+
+/// How far after the line a close-up's near edge lies, inches, so that no line is in it.
+const AWAY_EDGE_IN: f64 = 2.5;
+
+/// The share of a turf's grid cells left without a patch of pale grass ([`turf`]).
+const TURF_SKIP: f64 = 0.4;
+
+/// What the scene calls for, for one photo.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Expect {
+    /// Every divot struck since the reference, read, with the side from where it says.
+    Read { new_line: bool, from: SideFrom },
+    /// The golfer's pick, with the side from where it says.
+    Pick(SideFrom),
+    /// A refusal, with the side, when one was settled before it.
+    NotRead(PowderRefusal, Option<SideFrom>),
+}
+
+use Expect::{NotRead, Pick, Read};
+use PowderRefusal::{DivotClipped, NoDirection, NoLine, NoNewDivot, NoScale};
+use SideFrom::{Carried, Divot, Given};
+
+/// How a photo is framed.
+#[derive(Debug, Clone, Copy)]
+enum Framing {
+    /// Aimed at the newest divot and the next ball.
+    Aimed,
+    /// Its edge [`CLIPPED_AT_IN`] after the line, through the newest divot: the turn must be a
+    /// whole quarter, so that the edge lies square to the target.
+    Clipping,
+    /// Close up after the newest divot, at three times the scale, its near edge [`AWAY_EDGE_IN`]
+    /// after the line, so no line is in it.
+    Away,
+}
+
+/// One thing that happens at the line, in order.
+#[derive(Debug, Clone)]
+enum Step {
+    /// A fresh line sprayed on other turf: the turf, its line and its divots are new.
+    FreshLine(u64),
+    /// The next ball set on the line, this far along it, inches.
+    Ball(f64),
+    /// A swing at the ball: a divot from and to inches after the line, this wide, its middle where
+    /// the ball was. It lifts the ball.
+    Swing([f64; 2], f64),
+    /// A swing that took no divot (D13, D20): it lifts the ball and leaves the turf as it was.
+    Miss,
+    /// A photo: its turn and scale, its framing, whether the golfer's answer to "Which direction
+    /// were you hitting in?" is passed with it, and what it calls for.
+    Photo {
+        turn_deg: f64,
+        ppi: f64,
+        framing: Framing,
+        given: bool,
+        expect: Expect,
+    },
+}
+
+use Framing::{Aimed, Away, Clipping};
+use Step::{Ball, FreshLine, Miss, Swing};
+
+fn shot(turn_deg: f64, ppi: f64, expect: Expect) -> Step {
+    Step::Photo {
+        turn_deg,
+        ppi,
+        framing: Aimed,
+        given: false,
+        expect,
+    }
+}
+
+fn framed(turn_deg: f64, ppi: f64, framing: Framing, expect: Expect) -> Step {
+    Step::Photo {
+        turn_deg,
+        ppi,
+        framing,
+        given: false,
+        expect,
+    }
+}
+
+fn answered(turn_deg: f64, ppi: f64, expect: Expect) -> Step {
+    Step::Photo {
+        turn_deg,
+        ppi,
+        framing: Aimed,
+        given: true,
+        expect,
+    }
+}
+
+const fn read(from: SideFrom) -> Expect {
+    Read {
+        new_line: false,
+        from,
+    }
+}
+
+/// A unit draw in `[0, 1)` from a seed and two counters.
+fn unit(seed: u64, n: u64, k: u64) -> f64 {
+    let mut h = seed
+        .wrapping_mul(0x9E37_79B9_7F4A_7C15)
+        .wrapping_add(n.wrapping_mul(0xC2B2_AE3D_27D4_EB4F))
+        .wrapping_add(k.wrapping_mul(0x1656_67B1_9E37_79F9));
+    h ^= h >> 31;
+    h = h.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    h ^= h >> 29;
+    (h >> 11) as f64 / (1u64 << 53) as f64
+}
+
+/// A patch of turf for a whole line: pale grass on a jittered grid over the line's length and the
+/// strip's reach either side, about one patch to 35 sq in. That is twice `powder_scene::TURF`'s
+/// density: real turf is distinctive (the plan's P21 finding 3), and at `TURF`'s density one pair of
+/// these drills had too little near its line to register on (the plan's P22 findings).
+fn turf(seed: u64) -> World {
+    let mut pale = Vec::new();
+    let mut n = 0;
+    for row in -6..=6 {
+        for column in -3..=3 {
+            n += 1;
+            let draw = |k| unit(seed, n, k);
+            if draw(0) < TURF_SKIP {
+                continue;
+            }
+            pale.push((
+                [
+                    f64::from(column) * 4.5 + (draw(1) - 0.5) * 3.0,
+                    f64::from(row) * 5.0 + (draw(2) - 0.5) * 3.5,
+                ],
+                2.5 + 2.0 * draw(3),
+                1.5 + draw(4),
+                180.0 * draw(5),
+            ));
+        }
+    }
+    World {
+        line_length_in: LINE_LENGTH_IN,
+        pale,
+        divots: Vec::new(),
+        loose: Vec::new(),
+        ball: None,
+    }
+}
+
+/// One drill's photos, as they came out.
+#[derive(Debug, Default)]
+struct Run {
+    lines: Vec<String>,
+    wrong: Vec<String>,
+    errors: Vec<f64>,
+    read: usize,
+    picked: usize,
+    refused: usize,
+}
+
+/// An outcome in a line, without its strip's pixels.
+fn describe(outcome: &PowderOutcome) -> String {
+    let side = |side: Option<&impact::powder::TargetSide>| {
+        side.map_or("none".to_owned(), |side| {
+            format!(
+                "[{:.2}, {:.2}] {}",
+                side.toward[0],
+                side.toward[1],
+                side.from.as_str()
+            )
+        })
+    };
+    match outcome {
+        PowderOutcome::Read(reading) => format!(
+            "read new_line={} side {} divots {:?}",
+            reading.new_line,
+            side(Some(&reading.scene.side)),
+            reading
+                .divots
+                .iter()
+                .map(|divot| [divot.start_in, divot.end_in])
+                .collect::<Vec<_>>()
+        ),
+        PowderOutcome::NeedsPick(pick) => format!("pick side {}", side(Some(&pick.scene.side))),
+        PowderOutcome::NotRead { reason, .. } => {
+            format!("not read {} side {}", reason.as_str(), side(outcome.side()))
+        }
+    }
+}
+
+/// The direction `toward` lies within [`SIDE_WITHIN_DEG`] of `expected`.
+fn same_way(toward: [f64; 2], expected: [f64; 2]) -> bool {
+    toward[0] * expected[0] + toward[1] * expected[1] >= SIDE_WITHIN_DEG.to_radians().cos()
+}
+
+/// What is wrong with `outcome`, held to `expect` and the divots struck since the reference: an
+/// empty list when nothing is. Each read end's miss is pushed onto `errors`.
+fn judge(
+    outcome: &PowderOutcome,
+    expect: Expect,
+    pending: &[[f64; 2]],
+    target: [f64; 2],
+    errors: &mut Vec<f64>,
+) -> Vec<String> {
+    let mut wrong = Vec::new();
+    let from = outcome.side().map(|side| side.from);
+    if let Some(side) = outcome.side() {
+        if !same_way(side.toward, target) {
+            wrong.push(format!(
+                "its side {:?} is not the target's {target:?}",
+                side.toward
+            ));
+        }
+    }
+    if let Some(strip) = outcome.strip() {
+        if (strip.frame.width, strip.frame.height) != (STRIP_WIDTH_PX, STRIP_HEIGHT_PX) {
+            wrong.push(format!(
+                "its strip is {} × {}",
+                strip.frame.width, strip.frame.height
+            ));
+        }
+    }
+    match (expect, outcome) {
+        (
+            Read {
+                new_line,
+                from: want,
+            },
+            PowderOutcome::Read(reading),
+        ) => {
+            if reading.new_line != new_line {
+                wrong.push(format!("new_line {} for {new_line}", reading.new_line));
+            }
+            if from != Some(want) {
+                wrong.push(format!("its side is from {from:?} for {want:?}"));
+            }
+            let mut found: Vec<[f64; 2]> = reading
+                .divots
+                .iter()
+                .map(|divot| [divot.start_in, divot.end_in])
+                .collect();
+            let mut drawn = pending.to_vec();
+            found.sort_by(|a, b| a[0].total_cmp(&b[0]));
+            drawn.sort_by(|a, b| a[0].total_cmp(&b[0]));
+            if found.len() != drawn.len() {
+                wrong.push(format!("{found:?} for {drawn:?}"));
+            } else {
+                for (found, drawn) in found.iter().zip(&drawn) {
+                    let miss = (found[0] - drawn[0]).abs().max((found[1] - drawn[1]).abs());
+                    errors.push(miss);
+                    if miss > ENDS_WITHIN_IN {
+                        wrong.push(format!("{found:?} for {drawn:?}"));
+                    }
+                }
+            }
+        }
+        (Pick(want), PowderOutcome::NeedsPick(_)) if from == Some(want) => {}
+        (NotRead(reason, want), PowderOutcome::NotRead { reason: got, .. })
+            if *got == reason && from == want => {}
+        _ => wrong.push(format!("the scene calls for {expect:?}")),
+    }
+    wrong
+}
+
+/// A drill through the reader by the phone's rule (the module doc).
+fn run_drill(name: &str, first_turf: u64, steps: &[Step]) -> Run {
+    let mut run = Run::default();
+    let mut world = turf(first_turf);
+    // The line's last strip, and the divots struck since it was cut.
+    let mut reference: Option<Frame> = None;
+    let mut pending: Vec<[f64; 2]> = Vec::new();
+    // Where the last swing's divot lies, inches across and along, for a photo to aim at.
+    let mut newest = [2.0, 0.0];
+    let mut ball_along = 0.0;
+    for (n, step) in steps.iter().enumerate() {
+        match step {
+            FreshLine(seed) => {
+                world = turf(*seed);
+                pending.clear();
+            }
+            Ball(along) => {
+                ball_along = *along;
+                world.ball = Some([BALL_ACROSS_IN, *along]);
+            }
+            Swing(span, width) => {
+                world.divots.push((*span, *width, ball_along));
+                pending.push(*span);
+                newest = [(span[0] + span[1]) / 2.0, ball_along];
+                world.ball = None;
+            }
+            Miss => world.ball = None,
+            Step::Photo {
+                turn_deg,
+                ppi,
+                framing,
+                given,
+                expect,
+            } => {
+                let pose = Pose::new(*turn_deg, *ppi);
+                let between = (newest[1] + ball_along) / 2.0;
+                let pose = match framing {
+                    Aimed => pose.looking_at([2.0, between]),
+                    Clipping => {
+                        pose.looking_at([CLIPPED_AT_IN - PHOTO_SIZE as f64 / 2.0 / ppi, newest[1]])
+                    }
+                    Away => Pose::new(*turn_deg, 3.0 * ppi).looking_at([
+                        AWAY_EDGE_IN + PHOTO_SIZE as f64 / 2.0 / (3.0 * ppi),
+                        newest[1],
+                    ]),
+                };
+                let frame = photo(&world, pose);
+                let target = pose.target();
+                let outcome = read_powder(&frame, reference.as_ref(), given.then_some(target));
+                let wrong = judge(&outcome, *expect, &pending, target, &mut run.errors);
+                run.lines.push(format!(
+                    "{name} {n:2}: {} (turn {turn_deg}°, {ppi} px/in, {} pending)",
+                    describe(&outcome),
+                    pending.len()
+                ));
+                if !wrong.is_empty() {
+                    keep(&frame, &format!("{name}-{n}"));
+                    run.wrong.push(format!(
+                        "{name} step {n}: {} — {}",
+                        describe(&outcome),
+                        wrong.join("; ")
+                    ));
+                }
+                match &outcome {
+                    PowderOutcome::Read(_) => run.read += 1,
+                    PowderOutcome::NeedsPick(_) => run.picked += 1,
+                    PowderOutcome::NotRead { .. } => run.refused += 1,
+                }
+                // The phone's rule: the reference moves on a reading or a pick.
+                if let PowderOutcome::Read(_) | PowderOutcome::NeedsPick(_) = &outcome {
+                    if let Some(strip) = outcome.strip() {
+                        reference = Some(strip.frame.clone());
+                        pending.clear();
+                    }
+                }
+            }
+        }
+    }
+    run
+}
+
+/// Turns within 25° of the line running up the photo (the module doc).
+fn up_the_photo() -> Vec<Step> {
+    vec![
+        Ball(-16.0),
+        Swing([-0.6, 4.4], 2.0),
+        Ball(-12.0),
+        shot(5.0, 30.0, read(Divot)),
+        Swing([0.4, 5.1], 1.8),
+        Ball(-8.0),
+        shot(-20.0, 29.0, read(Carried)),
+        // The golfer forgot a photo: two new divots on the next.
+        Swing([-1.0, 3.8], 2.1),
+        Ball(-4.0),
+        Swing([0.9, 5.6], 1.7),
+        Ball(0.0),
+        shot(15.0, 31.0, read(Carried)),
+        // No divot: the turf is as the last photo showed it.
+        Miss,
+        Ball(4.0),
+        shot(0.0, 30.0, NotRead(NoNewDivot, Some(Carried))),
+        // A divot run off the photo's edge, then the retake. The next ball is set close, so that
+        // the next divot runs into this one.
+        Swing([0.5, 7.5], 2.0),
+        Ball(5.6),
+        framed(0.0, 30.0, Clipping, NotRead(DivotClipped, Some(Carried))),
+        shot(-10.0, 29.0, read(Carried)),
+        // A divot run into the last one: which soil is new is the golfer's.
+        Swing([2.2, 6.8], 2.0),
+        Ball(10.0),
+        shot(20.0, 30.0, Pick(Carried)),
+        // A photo with no line in it, then the retake.
+        Swing([-0.4, 4.6], 1.9),
+        Ball(14.0),
+        framed(-5.0, 30.0, Away, NotRead(NoLine, None)),
+        shot(-5.0, 30.0, read(Carried)),
+        // A fresh line on other turf, hit once, then again.
+        FreshLine(11),
+        Ball(-2.0),
+        Swing([0.5, 5.5], 1.6),
+        Ball(2.5),
+        shot(
+            10.0,
+            30.0,
+            Read {
+                new_line: true,
+                from: Divot,
+            },
+        ),
+        Swing([-0.3, 4.9], 2.0),
+        Ball(6.5),
+        shot(-15.0, 31.0, read(Carried)),
+    ]
+}
+
+/// Turns within 10° of the line lying across the photo (the module doc).
+fn across_the_photo() -> Vec<Step> {
+    vec![
+        Ball(-14.0),
+        Swing([-0.8, 4.2], 2.0),
+        Ball(-10.0),
+        shot(90.0, 30.0, read(Divot)),
+        Swing([0.6, 5.4], 1.8),
+        Ball(-6.0),
+        shot(-88.0, 29.0, read(Carried)),
+        // The photo taken before the next ball was set, then the retake with it.
+        Swing([-0.2, 4.6], 2.1),
+        shot(92.0, 31.0, NotRead(NoScale, None)),
+        Ball(-2.0),
+        shot(85.0, 30.0, read(Carried)),
+        Swing([1.0, 5.8], 1.7),
+        Ball(2.0),
+        shot(-95.0, 28.0, read(Carried)),
+        Swing([0.0, 4.0], 1.9),
+        Ball(6.0),
+        shot(-90.0, 32.0, read(Carried)),
+        // A second photo of the same turf: nothing new.
+        shot(80.0, 30.0, NotRead(NoNewDivot, Some(Carried))),
+        Swing([0.3, 5.2], 2.0),
+        Ball(10.0),
+        shot(90.0, 30.0, read(Carried)),
+    ]
+}
+
+/// Turns near half a turn, the line's first divot centred on it (the module doc).
+fn golfer_at_the_top() -> Vec<Step> {
+    vec![
+        Ball(-12.0),
+        Swing([-2.0, 2.0], 2.0),
+        Ball(-8.0),
+        // The photo cannot say the side, so the golfer is asked, and the photo read with the answer.
+        shot(180.0, 30.0, NotRead(NoDirection, None)),
+        answered(180.0, 30.0, read(Given)),
+        Swing([0.5, 5.0], 1.8),
+        Ball(-4.0),
+        shot(170.0, 29.0, read(Carried)),
+        Swing([-0.5, 4.5], 2.0),
+        Ball(0.0),
+        Swing([0.8, 5.6], 1.7),
+        Ball(4.0),
+        shot(195.0, 31.0, read(Carried)),
+        Swing([-1.0, 3.5], 2.2),
+        Ball(8.0),
+        shot(160.0, 30.0, read(Carried)),
+    ]
+}
+
+/// A drill: its name, the seed of its first turf, and its steps.
+type Drill = (&'static str, u64, fn() -> Vec<Step>);
+
+/// The value at quantile `p` of sorted values.
+fn quantile(sorted: &[f64], p: f64) -> f64 {
+    if sorted.is_empty() {
+        return f64::NAN;
+    }
+    sorted[((sorted.len() - 1) as f64 * p).round() as usize]
+}
+
+#[test]
+fn every_drill_is_read_end_to_end_with_no_wrong_reading() {
+    let drills: [Drill; 3] = [
+        ("up", 1, up_the_photo),
+        ("across", 2, across_the_photo),
+        ("top", 3, golfer_at_the_top),
+    ];
+    let runs: Vec<Run> = drills
+        .map(|(name, seed, steps)| thread::spawn(move || run_drill(name, seed, &steps())))
+        .into_iter()
+        .map(|handle| handle.join().expect("a drill runs"))
+        .collect();
+    let mut wrong = Vec::new();
+    let mut errors = Vec::new();
+    for run in &runs {
+        for line in &run.lines {
+            println!("{line}");
+        }
+        wrong.extend(run.wrong.iter().cloned());
+        errors.extend(&run.errors);
+    }
+    errors.sort_by(f64::total_cmp);
+    let (read, picked, refused) = runs.iter().fold((0, 0, 0), |(r, p, n), run| {
+        (r + run.read, p + run.picked, n + run.refused)
+    });
+    println!(
+        "{read} read, {picked} picked, {refused} refused; {} ends, P50 {:.3} in, P95 {:.3} in, worst \
+         {:.3} in",
+        errors.len(),
+        quantile(&errors, 0.5),
+        quantile(&errors, 0.95),
+        errors.last().copied().unwrap_or(f64::NAN)
+    );
+    assert!(wrong.is_empty(), "wrong readings:\n{}", wrong.join("\n"));
+}
+
+/// Five swings along a line, each photographed close and read, then a sixth: the module doc's
+/// limit's set-up (the test below).
+fn along_a_line(last: Step) -> Vec<Step> {
+    vec![
+        Ball(-20.0),
+        Swing([-0.5, 4.5], 2.0),
+        Ball(-16.0),
+        shot(0.0, 30.0, read(Divot)),
+        Swing([0.6, 5.2], 1.8),
+        Ball(-12.0),
+        shot(10.0, 30.0, read(Carried)),
+        Swing([-0.9, 3.9], 2.1),
+        Ball(-8.0),
+        shot(-10.0, 30.0, read(Carried)),
+        Swing([0.8, 5.5], 1.7),
+        Ball(-4.0),
+        shot(5.0, 30.0, read(Carried)),
+        Swing([-0.2, 4.7], 1.9),
+        Ball(0.0),
+        shot(-5.0, 30.0, read(Carried)),
+        Swing([0.4, 5.0], 2.0),
+        Ball(4.0),
+        last,
+    ]
+}
+
+#[test]
+fn a_wide_photo_showing_a_divot_the_last_strip_never_reached_is_a_pick() {
+    // `diff.rs`'s *What it cannot tell*, pinned so that a change to it is seen: the line's last strip
+    // is 24 in of the line centred on its newest divot, so a photo showing the line further back
+    // than that shows a run the strip never saw, which is the golfer's to tell apart. The sixth
+    // swing photographed close is read; photographed from further off, at about the scale a phone
+    // held at the chest gives, it shows the first divot, 20 in back, and is a pick.
+    let branches = [
+        ("close", shot(0.0, 30.0, read(Carried))),
+        ("wide", shot(0.0, 16.0, Pick(Carried))),
+    ];
+    let runs: Vec<Run> = branches
+        .map(|(name, last)| thread::spawn(move || run_drill(name, 7, &along_a_line(last))))
+        .into_iter()
+        .map(|handle| handle.join().expect("a drill runs"))
+        .collect();
+    for run in &runs {
+        for line in &run.lines {
+            println!("{line}");
+        }
+    }
+    let wrong: Vec<&String> = runs.iter().flat_map(|run| &run.wrong).collect();
+    assert!(wrong.is_empty(), "{wrong:#?}");
+}

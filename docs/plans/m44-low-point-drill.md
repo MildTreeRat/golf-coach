@@ -69,7 +69,7 @@ precondition.
 | **P19** | 🪟 `impact::powder`: the scale ball and the target's side | ✅ Done *(2026-11-15)* |
 | **P20** | 🪟 `impact::powder`: the divot on a fresh line | ✅ Done *(2026-11-15)* |
 | **P21** | 🪟 `impact::powder`: the newest divot, against the line's last photo | ✅ Done *(2026-11-15)* |
-| **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ⬜ |
+| **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ✅ Done *(2026-11-15)* |
 | **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ⬜ |
 | **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ⬜ |
 | **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ⬜ |
@@ -2640,3 +2640,147 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - `cargo fmt --check` is clean, and `cargo doc -p impact` warns about nothing in `powder/`.
     - `read-powder --sequence --review` over P16's photos was looked at on the contact sheet, into `/tmp`, with
       nothing under `data/`. The scratch test the pairs and the sweeps ran through was deleted before the commit.
+
+### P22 (2026-11-15)
+
+1. **The two gates are written, and the reader needed no change for them.** `read_powder` was whole for C8 after
+   P21 (its finding 11), and P22 moved none of its stages. `powder/mod.rs`'s module doc now says what P22 holds and
+   that from here a change to what the reader answers bumps `POWDER_READER_VERSION`.
+   - `crates/impact/tests/powder_synthetic.rs` (new, 2 tests, in the default run): whole sessions through the reader.
+   - `crates/lab/tests/powder_real.rs` (new, 2 tests, ignored by default): P16's 12 photos, each held to its sha256
+     first, so the gate fails without them (rule 10).
+2. **The synthetic gate: three drills, each a session on its own turf and thread**, read in turn by the phone's rule
+   (the reference moves on a reading or a pick only):
+   - **Up the photo** (turns within 25°): the first divot read off its own soil, then one carried; a photo missed, so
+     two new divots; a swing with no divot (D20); a long divot run off the photo's edge, then its retake; a divot run
+     into the last (a pick); a photo with no line in it, then its retake; then a fresh line on other turf, read as
+     `new_line`, and one swing on it.
+   - **Across the photo** (turns within 10° of ±90°, D21's commonest case): a photo before the next ball was set
+     (`no_scale`) and its retake, and a second photo of an unchanged turf (`no_new_divot`).
+   - **The golfer at the top** (turns 160° to 195°): the line's first divot centred on it, so `no_direction`; the same
+     photo read with the golfer's answer (`given`); every later photo carries that side by registration, passed no
+     answer.
+   - **What it holds**: every photo's outcome is the one its scene calls for. A reading is wrong when its divots are
+     not the new ones in count, an end lies more than 0.35 in from the drawn one (`ENDS_WITHIN_IN`, P20's and
+     P21's), its side is more than 1° off the drawn target or comes from the wrong place, or `new_line` is wrong.
+   - **The record**: 17 read, 1 picked and 6 refused, all as called for. The 19 ends have P50 0.15 in, P95 0.20 in,
+     and worst 0.20 in.
+   - **The scenes**: a 50 in line runs off both ends of every photo. Each turf is pale grass on a jittered grid
+     (`turf(seed)`, about one patch to 35 sq in), twice `TURF`'s density, because P21 found real turf distinctive (its
+     finding 3). The first draft, at `TURF`'s density, left one pair (across, step 6) with too little near its line:
+     its best shift's share was 0.751 against `DIFF_MAX_SHARE`'s 0.75, so it read as a new line and a pick.
+   - **The clipped photo** cuts a long divot (0.5 to 7.5 in) at 6 in, past every older divot's end. The first draft
+     cut every divot at 3.5 in alike, which left the strips lining up nearly as well 4 in along (rival 0.99), a pick.
+   - **Framing**: each photo is aimed between the newest divot and the next ball, at 28 to 32 px an inch. That is
+     about 26 in of line in an 800 px photo, just over the strip's 24 in. Finding 3 says why.
+3. **The reader's limit the drills found: a photo showing more of the line than the last strip reaches. For P23 (the
+   user's call), P24 and P29.**
+   - **The cause.** The line's last strip is `STRIP_ALONG_IN` (24 in) of the line, centred on its photo's newest
+     divot. A run of soil the last strip never saw is `Holds::Unclear`, so the photo is the golfer's pick, however
+     plainly its new divot reads.
+   - **Why a pick can cascade.** A pick's strip is centred on every run to be told apart, so it can become a
+     reference centred on the old divot. The next photo's new divot then lies where that strip never reached, and it
+     is a pick too.
+   - **Measured.** The same drills framed at 21 to 25 px an inch (about 35 in of line) failed on just this. A second
+     photo of an unchanged turf (across, step 17) picked on a sliver of the first divot, 20 in back, which the
+     reference did not reach. The photo after it (step 20) picked too, against a reference centred on that sliver.
+   - **Pinned.** `a_wide_photo_showing_a_divot_the_last_strip_never_reached_is_a_pick` holds it on its own, as P21
+     pinned its limit. Five swings are each photographed close and read. The sixth is read when photographed close,
+     and is a pick when photographed at 16 px an inch, with its new divot still judged `New` and the two oldest
+     `Unclear`. `diff.rs`'s *What it cannot tell* now names it (a doc change, off the Files line).
+   - **Why it matters on the phone.** P16's photos are 84 to 415 px an inch on 24 MP. IMG_2999, at 84, is 51 × 68 in,
+     two to three times the strip, and a phone held at the chest from address frames about that. So in P29's
+     session, once a line holds divots more than about a foot behind the newest, every photo framed like IMG_2999
+     would be a pick. The plan allows a pick (exit 2), so nothing is wrong, but a session of picks is not the drill
+     D11 asked for ("automatic, like the tape's").
+   - **The options, for the user at P23.** P23's own rule already allows a fix phase inserted before P24:
+     - (a) **Recommended: make the line's reference the last photo's whole search strip as the photo saw it.** That
+       is `STRIP_WIDTH_PX` wide and as tall as the line in that photo. `last/line.rgb`'s height is then its length over
+       `STRIP_WIDTH_PX × 3`, and the 24 in window stays the crop the golfer sees and picks on. A run the last photo
+       never saw would then be turf the golfer never photographed. It changes C12's "the last photo's strip", P20's
+       fixed-size reference (P20 finding 2, P21 finding 12), and the reader's answer, which would need to carry the
+       reference beside the crop. A change after P22 bumps `POWDER_READER_VERSION` to 2 (rule 4), harmless before P24
+       stores a strike.
+     - (b) Words only: C17's overlay asks for about a foot of line either side of the next ball (P25, judged at
+       P29). No reader change, and it relies on the golfer.
+     - (c) Leave it, and let P29 measure how often it picks.
+4. **The real gate: P16's 12 photos, read three ways.**
+   - **As a line's first** (`PHOTOS`): every photo with no previous strip. It holds the outcome and refusal reason,
+     the line's turn, the ball's radius and the side, as P18 to P20 found them. That is 2 read (IMG_2999 −5.9 to
+     7.15 in, IMG_3023 1.6 to 5.45 in), 2 picks, and 8 refused.
+   - **Pair by pair** (`PAIRS`): P21 finding 5's twelve pairs and finding 6's two more, each photo against the strip
+     its predecessor cut as a line's first. It holds the outcome, where the side came from (`carried` when it
+     registered, `divot` when it was read as a new line's), and each way round's registration through
+     `impact::powder::register`, named by the side it puts the target on in the upright photo. These are the drill
+     as planned, which the phone's rule mostly does not give these photos.
+   - **In sequence** (`SEQUENCE`): the folder through `golf_lab::read_powder::read_powder_photos`, listed by its
+     `captured.jsonl` (held to date order, with no listing note), with `--review` into
+     `target/tmp/powder_real/`. That is P21 finding 8's table: the photo each was read against, its outcome, and
+     where its side came from. **It writes `target/tmp/powder_real/contact.png`, D12's sheet**, and each photo's
+     reviews beside it, rewritten on every run. Nothing goes under `data/`.
+   - **Wrong (C20) and moved are both failures, named apart.**
+     - A reading is **wrong** when the table has nothing readable there. It is also wrong when its divot count,
+       side or `new_line` differ from the table's, when an end is more than `WRONG_IN` (0.5 in, provisional, P22's)
+       off, or when its line's turn is more than 2° off or its ball's radius more than 5 % off (misfound).
+     - **Moved** is any other difference beyond a float's slack between machines: 0.01° of turn, 0.01 px of
+       radius, 0.001 in of an end, on values recorded to their last digit, and an end lying on the strip's
+       twentieth of an inch.
+     - The tables hold every outcome exactly, because the tunables' guards (P18 finding 5, P19 findings 3 and 4,
+       P20 finding 5, P21 finding 4, each named on its row) guard only if a refusal turning into another refusal
+       fails. The failure message says that a moved outcome bumps `POWDER_READER_VERSION` with the table.
+   - **`READ_AT_LEAST` is `Option<usize>`, `None`**, left for P23. The sequence reads 2 divots. **For P23**: set it to
+     `Some(2)` if the sheet passes, or to what the user accepts.
+   - **Every reading the gate makes is on the sheet.** Across all three ways the only readings are IMG_2999's and
+     IMG_3023's (as a line's first, in sequence, and against IMG_3021's and IMG_3019's strips, the same span). Every
+     other answer is a pick or a refusal, never wrong. The sheet's 12 tiles are the sequence's lines in order. IMG_2999
+     is tile 1 (green), IMG_3021 and IMG_3019 are tiles 11 and 10 (amber), and IMG_3023 is tile 12 (green).
+5. **P21's table, corrected where the gate measured otherwise** (the outcomes are unchanged):
+   - IMG_2999 → IMG_3003 registers neither way, but the misses are `AnotherLine` with the target to the photo's
+     right (against its own soil) and `Unaligned` to its left, not P21's `Gone` and `Unaligned`.
+   - IMG_3011 against IMG_3005's strip is `AnotherLine` up and `Unaligned` down. P21 finding 6 named it a new line
+     without its miss.
+   - Every other pair registers or misses as P21 found. IMG_3011 against IMG_3008's and IMG_3014 against IMG_3013's
+     are `Unaligned` both ways, so they are new lines. IMG_2999 → IMG_3013 and IMG_3019 → IMG_3023 are `Unlike` the
+     photo's own way round. IMG_3008 → IMG_3013 is `AnotherLine`.
+   - The registered pairs' shift, share, rival, kept and correlation are printed with `--nocapture` and match P21's.
+6. **Deliberate breaks, each caught and reverted.**
+   - `DIFF_MIN_CORRELATION` at 0.45 and `POWDER_COOL_MIN` at 15 together failed both real tests. They named IMG_3003 as
+     `no_line` and IMG_2999's start a strip pixel out (−5.95), both from the colour, and IMG_3013 a carried pick
+     against IMG_2999's strip, from the correlation, with every reference after it moved.
+   - `read_powder` never setting `new_line` failed the synthetic gate at the fresh line's photo.
+7. **Off the Files line**:
+   - `crates/impact/tests/powder_scene/mod.rs`: P21's `World`, `Pose`, `photo` and `TURF` moved here from
+     `powder_diff.rs`, so the drills draw turf as the pairs do rather than by a second copy. It also gained
+     `PHOTO_SIZE`, `Pose::looking_at`, and `World.ball` as an `Option`, for a photo taken before the next ball is
+     set.
+   - `powder_diff.rs` now imports them. No expected value moved, and its 11 tests pass.
+   - `crates/impact/src/powder/diff.rs`: its module doc only (finding 3).
+8. **`POWDER_READER_VERSION` stays 1.** Its ledger entry already reads "checked by eye on P16's photos at P22 and
+   P23", so `contracts` was not touched. From here a change to what the reader produces bumps it (rule 4).
+9. **For P24**: the golfer's answer is a direction in its own photo's pixels, and the drills pass it only with the
+   photo it was asked for. D21 step 3's "kept for that line" is then the registration's doing: the line's last strip
+   is cut with the target to its right, so every later photo that registers carries the side (`carried`), as "the
+   golfer at the top" shows from a 180° photo to 160° and 195° ones.
+   - Passing the first photo's direction with a later photo would hand it another frame's direction. P19 finding 7
+     and P21 finding 12 suggested exactly that. It is harmless at a few degrees of turn, but if the phone turned a
+     quarter between them, it either says nothing (along the line, `given_side`'s 30°) or the wrong side.
+   - Pass `given` only on the photo the golfer answered, and its re-read. A later photo the turf cannot carry asks
+     again (`no_direction`).
+10. **For P30**: `docs/CONFORMANCE.md` has a section for the strike-tape gate (`strike_tape.rs`), and the powder gate
+    belongs beside it: the photos, the three readings, wrong and moved, `READ_AT_LEAST`, and the command.
+    CLAUDE.md's and ARCHITECTURE's `impact` sentences should name the two gates.
+11. **Cost**:
+    - The real gate takes about 16 s in `--release` once built, its two tests in parallel, each decoding the 12 photos.
+    - The synthetic file takes about 3 s in `--release`, and in a debug build about 40 s, its drills on threads.
+12. **Verify**:
+    - `cargo test -p impact` passes: 86 unit tests and every test binary, among them `powder_synthetic` (2, new, 40 s
+      in debug), `powder_diff` (11, unedited expectations), `powder_divot` (6), `powder_ball` (7) and `powder_line`
+      (10).
+    - `cargo test --release -p golf-lab --test powder_real -- --include-ignored` passes (2, in 16 s), and without
+      `--include-ignored` both are ignored.
+    - Clippy's counts are unchanged: `impact` 6 and `golf-lab` 19. P22's one new warning, a complex tuple type in
+      the synthetic gate, was fixed in its own line.
+    - `cargo fmt --check` is clean, and the doc-truth test passes (91).
+    - The contact sheet the real gate wrote was looked at: 12 tiles in date order. Tiles 1 and 12 are green, with the
+      divot drawn on the dark patch across IMG_2999's line and on the scuff after IMG_3023's. Tiles 10 and 11 are
+      amber, and the rest red.
