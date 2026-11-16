@@ -21,7 +21,7 @@ use feedback::powder_rules::{
     ball_first_line, baseline_progress, baseline_tip, block_result, divot_line, ladder_progress,
     level_line, low_point_line, stage_name, strike_line, window_line, window_text, window_verdict,
     ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END,
-    TAP_START, TARGET_SIDE,
+    TAP_START, TARGET_SIDE, WHICH_DIRECTION,
 };
 
 const INSTALL: &str = "3fa2";
@@ -266,6 +266,15 @@ fn the_pick_asks_for_the_divots_start_then_its_end() {
     assert_eq!(TAP_END, "Now tap where it ends");
 }
 
+/// The question on a `no_direction` card [M44 P24]: D21's words, then the one tap that answers it.
+#[test]
+fn no_direction_asks_which_way_and_for_one_tap_on_the_targets_side() {
+    assert_eq!(
+        WHICH_DIRECTION,
+        "Which direction were you hitting in? Tap the photo on the target's side of the line"
+    );
+}
+
 // --- Where the club is -----------------------------------------------------------------------------
 
 #[test]
@@ -427,6 +436,7 @@ fn every_line() -> Vec<String> {
         NEW_LINE.to_string(),
         TAP_START.to_string(),
         TAP_END.to_string(),
+        WHICH_DIRECTION.to_string(),
         LINE_LABEL.to_string(),
         TARGET_SIDE.to_string(),
         ball_first_line(true).to_string(),

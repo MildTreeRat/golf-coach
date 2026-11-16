@@ -1585,6 +1585,7 @@ fn powder_strip() -> Strip {
             height: 16,
             rgb: vec![118; 40 * 16 * 3],
         },
+        reference: vec![119; 40 * 16 * 3],
         line_x_px: 8.0,
         px_per_in: 8.0,
     }
@@ -1623,6 +1624,7 @@ impl Phone {
             height: 2,
             captured_at: now.to_string(),
             now: now.to_string(),
+            toward: None,
         };
         record_powder_photo_with(input, &mut |_: &Frame, _: Option<&[u8]>, _| reading.clone())
             .unwrap_or_else(|refused| panic!("{refused}"))

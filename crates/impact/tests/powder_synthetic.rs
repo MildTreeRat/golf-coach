@@ -60,7 +60,7 @@ use impact::powder::{
     read_powder, PowderOutcome, PowderRefusal, SideFrom, STRIP_HEIGHT_PX, STRIP_WIDTH_PX,
 };
 use impact::Frame;
-use powder_scene::{keep, photo, Pose, World, PHOTO_SIZE};
+use powder_scene::{keep, photo, turf, Pose, PHOTO_SIZE};
 
 /// How far a read divot's start or end may lie from the drawn one, inches: `powder_divot.rs`'s and
 /// `powder_diff.rs`'s.
@@ -68,10 +68,6 @@ const ENDS_WITHIN_IN: f64 = 0.35;
 
 /// How far a side may lie from the drawn target's direction, degrees: `powder_diff.rs`'s.
 const SIDE_WITHIN_DEG: f64 = 1.0;
-
-/// The powder line every drill sprays, inches: longer than a photo is wide, as a line sprayed for a
-/// session is, so it runs off both ends of every photo.
-const LINE_LENGTH_IN: f64 = 50.0;
 
 /// Where the next ball sits across the line, inches: on it, a little after, as P16's do.
 const BALL_ACROSS_IN: f64 = 0.2;
@@ -82,9 +78,6 @@ const CLIPPED_AT_IN: f64 = 6.0;
 
 /// How far after the line a close-up's near edge lies, inches, so that no line is in it.
 const AWAY_EDGE_IN: f64 = 2.5;
-
-/// The share of a turf's grid cells left without a patch of pale grass ([`turf`]).
-const TURF_SKIP: f64 = 0.4;
 
 /// What the scene calls for, for one photo.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -201,52 +194,6 @@ const fn read(from: SideFrom) -> Expect {
     Read {
         new_line: false,
         from,
-    }
-}
-
-/// A unit draw in `[0, 1)` from a seed and two counters.
-fn unit(seed: u64, n: u64, k: u64) -> f64 {
-    let mut h = seed
-        .wrapping_mul(0x9E37_79B9_7F4A_7C15)
-        .wrapping_add(n.wrapping_mul(0xC2B2_AE3D_27D4_EB4F))
-        .wrapping_add(k.wrapping_mul(0x1656_67B1_9E37_79F9));
-    h ^= h >> 31;
-    h = h.wrapping_mul(0xBF58_476D_1CE4_E5B9);
-    h ^= h >> 29;
-    (h >> 11) as f64 / (1u64 << 53) as f64
-}
-
-/// A patch of turf for a whole line: pale grass on a jittered grid over the line's length and the
-/// strip's reach either side, about one patch to 35 sq in. That is twice `powder_scene::TURF`'s
-/// density: real turf is distinctive (the plan's P21 finding 3), and at `TURF`'s density one pair of
-/// these drills had too little near its line to register on (the plan's P22 findings).
-fn turf(seed: u64) -> World {
-    let mut pale = Vec::new();
-    let mut n = 0;
-    for row in -6..=6 {
-        for column in -3..=3 {
-            n += 1;
-            let draw = |k| unit(seed, n, k);
-            if draw(0) < TURF_SKIP {
-                continue;
-            }
-            pale.push((
-                [
-                    f64::from(column) * 4.5 + (draw(1) - 0.5) * 3.0,
-                    f64::from(row) * 5.0 + (draw(2) - 0.5) * 3.5,
-                ],
-                2.5 + 2.0 * draw(3),
-                1.5 + draw(4),
-                180.0 * draw(5),
-            ));
-        }
-    }
-    World {
-        line_length_in: LINE_LENGTH_IN,
-        pale,
-        divots: Vec::new(),
-        loose: Vec::new(),
-        ball: None,
     }
 }
 
@@ -726,4 +673,41 @@ fn a_wide_photo_reads_after_a_wide_one_and_is_a_pick_after_a_close_one() {
     }
     let wrong: Vec<&String> = runs.iter().flat_map(|run| &run.wrong).collect();
     assert!(wrong.is_empty(), "{wrong:#?}");
+}
+
+#[test]
+fn two_new_divots_three_balls_on_from_the_last_strip_can_register_onto_two_old_ones() {
+    // A limit P24 found, wiring the reader into the facade, pinned so that a change to it is seen
+    // (the plan's P24 findings). `up_the_photo`'s first swings with the swing that took no divot
+    // photographed *before* the two that were not: the no-divot photo leaves the reference on the
+    // second photo's line (C12), so the last photo is aimed 12 in further along the line than the
+    // photo its reference came from, and its two new divots lie 4 in apart, as the reference's two
+    // old ones do. The registration then takes the shift that lays the new pair over the old, 12 in
+    // (240 strip pixels) from the true one: there the soil matches and only the faint pale grass
+    // does not, where at the true shift both new divots are soil over the reference's grass. Its
+    // rival share is 0.80, under `DIFF_MAX_RIVAL`, so it stands, and the photo is `no_new_divot`.
+    // The same turf photographed 2 or 4 in further back registers truly and reads both divots.
+    let steps = vec![
+        Ball(-16.0),
+        Swing([-0.6, 4.4], 2.0),
+        Ball(-12.0),
+        shot(5.0, 30.0, read(Divot)),
+        Swing([0.4, 5.1], 1.8),
+        Ball(-8.0),
+        shot(-20.0, 29.0, read(Carried)),
+        Miss,
+        Ball(-4.0),
+        shot(0.0, 30.0, NotRead(NoNewDivot, Some(Carried))),
+        Swing([-1.0, 3.8], 2.1),
+        Ball(0.0),
+        Swing([0.9, 5.6], 1.7),
+        Ball(4.0),
+        // Two new divots, which the scene calls to be read.
+        shot(15.0, 31.0, NotRead(NoNewDivot, Some(Carried))),
+    ];
+    let run = run_drill("pattern", 1, &steps);
+    for line in &run.lines {
+        println!("{line}");
+    }
+    assert!(run.wrong.is_empty(), "{:#?}", run.wrong);
 }

@@ -30,7 +30,6 @@ use feedback::drill_rules::NO_LEVEL_YET;
 use feedback::powder_rules::{
     ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NOT_OFFERED, TARGET_SIDE,
 };
-use impact::tape::Handedness;
 use impact::Frame;
 use storage::drill_store::PowderStore;
 use tempfile::TempDir;
@@ -100,10 +99,12 @@ impl Phone {
             height: 2,
             captured_at: taken.into(),
             now: NOW.into(),
+            toward: None,
         };
-        record_powder_photo_with(photo, &mut |_: &Frame, _: Option<&[u8]>, _: Handedness| {
-            reading.clone()
-        })
+        record_powder_photo_with(
+            photo,
+            &mut |_: &Frame, _: Option<&[u8]>, _: Option<[f64; 2]>| reading.clone(),
+        )
         .unwrap_or_else(|refused| panic!("{refused}"))
     }
 
@@ -191,6 +192,7 @@ fn strip() -> Strip {
             height: STRIP_H,
             rgb: vec![10; STRIP_W * STRIP_H * 3],
         },
+        reference: vec![11; STRIP_W * STRIP_H * 3],
         line_x_px: LINE_X,
         px_per_in: PX_PER_IN,
     }

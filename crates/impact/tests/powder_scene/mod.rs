@@ -486,3 +486,59 @@ pub fn photo(world: &World, pose: Pose) -> Frame {
     }
     scene.draw()
 }
+
+/// The powder line every drill sprays, inches: longer than a photo is wide, as a line sprayed for a
+/// session is, so it runs off both ends of every photo. [M44 P22; here since P24]
+pub const LINE_LENGTH_IN: f64 = 50.0;
+
+/// The share of a turf's grid cells left without a patch of pale grass ([`turf`]). [M44 P22; here
+/// since P24]
+pub const TURF_SKIP: f64 = 0.4;
+
+/// A unit draw in `[0, 1)` from a seed and two counters.
+pub fn unit(seed: u64, n: u64, k: u64) -> f64 {
+    let mut h = seed
+        .wrapping_mul(0x9E37_79B9_7F4A_7C15)
+        .wrapping_add(n.wrapping_mul(0xC2B2_AE3D_27D4_EB4F))
+        .wrapping_add(k.wrapping_mul(0x1656_67B1_9E37_79F9));
+    h ^= h >> 31;
+    h = h.wrapping_mul(0xBF58_476D_1CE4_E5B9);
+    h ^= h >> 29;
+    (h >> 11) as f64 / (1u64 << 53) as f64
+}
+
+/// A patch of turf for a whole line: pale grass on a jittered grid over the line's length and the
+/// strip's reach either side, about one patch to 35 sq in. That is twice [`TURF`]'s
+/// density: real turf is distinctive (the plan's P21 finding 3), and at `TURF`'s density one pair of
+/// P22's drills had too little near its line to register on (the plan's P22 findings). [M44 P22, in
+/// `powder_synthetic.rs`; moved here at P24, so that the app's drill through the real reader
+/// (`crates/app/tests/powder_record.rs`) draws the turf the gate's drills do]
+pub fn turf(seed: u64) -> World {
+    let mut pale = Vec::new();
+    let mut n = 0;
+    for row in -6..=6 {
+        for column in -3..=3 {
+            n += 1;
+            let draw = |k| unit(seed, n, k);
+            if draw(0) < TURF_SKIP {
+                continue;
+            }
+            pale.push((
+                [
+                    f64::from(column) * 4.5 + (draw(1) - 0.5) * 3.0,
+                    f64::from(row) * 5.0 + (draw(2) - 0.5) * 3.5,
+                ],
+                2.5 + 2.0 * draw(3),
+                1.5 + draw(4),
+                180.0 * draw(5),
+            ));
+        }
+    }
+    World {
+        line_length_in: LINE_LENGTH_IN,
+        pale,
+        divots: Vec::new(),
+        loose: Vec::new(),
+        ball: None,
+    }
+}

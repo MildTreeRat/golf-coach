@@ -72,7 +72,7 @@ precondition.
 | **P22** | 🪟 The reader end to end on P16's photos and synthetic cases, and its gate | ✅ Done *(2026-11-15)* |
 | **P23** | 🧍 The by-eye check: you flag P22's contact sheet, and the gate's floor is set | ✅ Done *(2026-11-16)* — no tile flagged, `READ_AT_LEAST = Some(2)` |
 | **P23b** | 🪟 `impact::powder`: the line's reference is the last photo's whole line, and `POWDER_READER_VERSION` 2 | ✅ Done *(2026-11-16)* — no reading on the sheet moved |
-| **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ⬜ |
+| **P24** | 🪟 The reader wired into the facade: the strip crop and the line's reference | ✅ Done *(2026-11-16)* — a reader limit found and pinned (finding 4), for the user before P29 |
 | **P25** | 🍎 The powder strike loop: shutter, reading card, pick and "No divot" | ⬜ |
 | **P26** | 🍎 The baseline's end, the block sheet and the level header | ⬜ |
 | **P27** | 🍎 The powder progress view: the strip, the window and the history | ⬜ |
@@ -2963,3 +2963,128 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - `ort_reach` and the doc-truth test (91) pass.
     - Clippy's counts are unchanged: `impact` 6, `contracts` 5, `golf-lab` 19, `app` 19.
     - `cargo fmt --check` is clean, and `cargo doc` warns about nothing in `powder/` or `low_point`.
+
+### P24 (2026-11-16)
+
+1. **The reader is wired.** `crate::powder::record` is `record_powder_photo_with(photo, &mut read_photo)`, and
+   `app::powder::read_photo(photo, last_line, tap)` is the phone's reader, `pub` outside `api` as the tape's is:
+   - the reference is rebuilt by `last_line_frame`, `STRIP_WIDTH_PX` wide and as many whole rows as its bytes hold,
+     every byte kept, so a count that is not whole rows is a frame that is not well formed and the reader picks
+     (P23b finding 6);
+   - `impact::powder`'s outcome is mapped into `Reading` once, each reason by an exhaustive `match` (`not_read`),
+     so a reason the reader gains does not build until it is named, and a lib test holds each to its wire name
+     (P10 finding 8 asked for the wire name; the `match` is stronger and the test keeps the name);
+   - the facade's `Strip` gained `reference: Vec<u8>`, the reader's `Strip::reference` bytes, stored as
+     `last/line.rgb` on `Read` and `NeedsPick`. The crop is `strip.frame`, a 440 × 480 JPEG as before. Nothing
+     derives one from the other (P23 finding 5);
+   - `NO_READER` and the test `record_powder_photo_refuses_every_photo_until_the_reader_is_wired` are gone. The
+     module doc's *The reader* and *The reference (C12)* say what is true now.
+2. **`api/` changed**, against P10 finding 3's "P24 changes a body, not `api/`", which predates D21. D21 step 3,
+   P19 finding 7 and P22 finding 9 give P24 the golfer's answer, and P25's files are Dart only:
+   - `PowderIn.toward: Option<PhotoTap>`: the golfer's answer to "Which direction were you hitting in?", one tap
+     on **this** photo, `PhotoTap { x, y }` (new), each 0 to 1 across and down the photo as decoded;
+   - `PowderOutcome.direction_prompt: Option<String>`: `feedback::powder_rules::WHICH_DIRECTION` on a
+     `no_direction` card, and `None` on every other;
+   - docs: `record_powder_photo` (the "until P24" refusal gone), `PowderIn::player_id` (the hand says nothing),
+     `PowderStatus::NotRead`.
+   - The `Reader` seam's third argument is the tap in the photo's pixels, `Option<[f64; 2]>`, where it was
+     `Handedness` (P19 finding 7). `Drill.hand` is gone, and `golfer_hand` is still called as the "golfer on
+     this phone" check.
+3. **Calls this phase made beyond the plan's wording**, each in `powder.rs`'s new module-doc section *Which
+   direction the golfer was hitting in*:
+   - **The answer is the same photo recorded again with the tap**, a second strike, as a retake is. The
+     `no_direction` strike stays stored not read, and nothing waits, since a `no_direction` photo has no strip to
+     hold. Holding it pending to be resolved by the re-read was the alternative, rejected because a re-read can
+     open a line or read two divots, which one pending id and place cannot hold.
+   - **The tap is a point, turned into a direction in `read_photo`**: `impact::powder::find_line` on the photo,
+     then the line from where the tap falls square onto the line to the tap. Only a direction square to the line
+     says a side at any turn, so a tap anywhere off the powder on the target's side gives one answer. A tap
+     within half the line's width of its middle says no side, and the photo is asked about again. On an answered
+     photo the line is found twice.
+   - **Nothing about the answer is stored**: the registration carries the side along the line (P22 finding 9).
+   - **A reading with a given side is still `source: read`**: the reader placed the divot. `PowderStrike` holds
+     no field for where the side came from, so the store cannot tell such a strike from another reading.
+   - **A tap off the photo** (not finite, or outside 0 to 1) is an `Err`, with the photo removed and nothing
+     stored, as a bad club is.
+4. **A reader limit the wiring found. For the user, before P29.** The first draft of the app's drawn drill put
+   the gate's no-divot photo *before* the two-divot one: photo 2 read, a miss photographed (`no_new_divot`, so the
+   reference stays on photo 2's line, C12), two swings, then photo 4. Photo 4 is aimed 12 in further along the line
+   than photo 2, and its two new divots lie 4 in apart, as photo 2's two old ones do. The reader answered
+   `no_new_divot`, carried, for two new divots.
+   - **Measured** (a scratch test, deleted): the registration took a shift of +134 strip pixels where the true one
+     is −106. Aimed 2 and 4 in further back, the same turf registers at −66 and −26 and reads both divots. That
+     is 240 px, 12 in: the shift that lays the new pair over the old. Its match share was 0.65, rival share 0.80
+     (under `DIFF_MAX_RIVAL`'s 0.9), kept share 0.81 and correlation 0.69, so every guard passed.
+   - **Why**: at the true shift both new divots are soil over the reference's grass and add to the cost. At the
+     false one the soil matches, and only the pale grass, which is faint, does not. The rival rule is there for
+     "a line of like divots evenly spaced", but here the true shift is the costlier one.
+   - **Pinned** in `crates/impact/tests/powder_synthetic.rs` as
+     `two_new_divots_three_balls_on_from_the_last_strip_can_register_onto_two_old_ones`, as P22 pinned its limit,
+     so a fix shows as a moved outcome. The app's drawn drill takes the gate's own order.
+   - **What the golfer would see**: a `no_new_divot` card for a swing that took turf. A retake framed the same gives
+     the same answer, and the reference stays, so the next photo lies further on still. It stores no wrong
+     reading unless the golfer declares "No divot" for a swing that took turf. But a range session hits balls at
+     an even spacing, and three balls since the last reading (a miss, then a photo forgotten) is enough.
+   - **The options**:
+     - (a) A fix phase before P29: register with the soil left out of both strips, as the line already is
+       (`without_line`), so divots neither draw nor penalise a shift and the turf alone registers. The tunables
+       would be re-swept on P21's pairs and P22's drills. `POWDER_READER_VERSION` goes to 3, and the real gate
+       runs again, with the user's eye if the sheet moves (P23b's rule).
+     - (b) Leave it, and let P29 measure how often it happens on real turf, which P21 found more distinctive than
+       the synthetic.
+     - The phase recommends (a), because the answer is a refusal the golfer cannot retake away. Inserting the phase
+       is the user's call, as P23b was.
+5. **For P25**:
+   - Run `app/tool/codegen_check.sh` first: `api::powder` gained `PhotoTap`, `PowderIn.toward` and
+     `PowderOutcome.direction_prompt`, and its docs changed. No `PowderStatus` case was added.
+   - On a card with `direction_prompt`, show the `message`, then the prompt over the photo the golfer took, from
+     its kept original. Take one tap as shares of the image's own rect, not of a letterboxed view. Swift's
+     `PhotoDecode` applies the Orientation tag, so the raw frame is upright as the photo shows. Then decode the
+     same original again and call `record_powder_photo` with `toward: PhotoTap(x, y)`. Never pass `toward` with
+     any other photo, a retake included (P22 finding 9). In a library batch it pauses as a pick does.
+   - A tap on the line answers `no_direction` again with the prompt. "Kept for that line" needs nothing from Dart.
+   - `record_powder_photo` now reads: about 0.55 s a 24 MP photo on the desk in `--release` (P19 finding 12), and
+     unmeasured on the phone. Keep it off the UI thread.
+   - **The `divot_clipped` sentence question** (P20 finding 3, P21 finding 13) is not answered here. P24 makes
+     neither case more or less reachable, both stay on a line's first photo only, and the words are P29's to judge.
+6. **For P29**: finding 4's limit, if no fix phase runs first. An answered photo's two strikes, the first not read.
+   `WHICH_DIRECTION`'s words, and whether a golfer taps the target's side. The `divot_clipped` sentence on an old
+   trough or a divot past the strip's reach. The read's cost on the phone.
+7. **For P30**: `docs/ARCHITECTURE.md` and CLAUDE.md's `app` sentence should name `app::powder::read_photo`, which
+   reads through `impact::powder` since P24, and `PowderIn.toward`. CONFORMANCE's powder-gate section (P22
+   finding 10) can name finding 4's pin beside P22's.
+8. **Off the Files line**:
+   - `crates/app/src/api/powder.rs` (finding 2).
+   - `crates/feedback/src/powder_rules.rs`: `WHICH_DIRECTION`, as P11 added `TAP_START` (P9 finding 5 allows a
+     missing string). `tests/powder_rules.rs` pins it and adds it to the sweep of lines.
+   - `crates/impact/tests/powder_scene/mod.rs`: `turf`, `unit`, `LINE_LENGTH_IN` and `TURF_SKIP`, moved from
+     `powder_synthetic.rs` so that the app's test draws the gate's turf rather than a second copy. No expected
+     value moved. `powder_record.rs` includes the module by `#[path]`, as `drill_record.rs` includes `tape_scene`.
+   - `crates/impact/tests/powder_synthetic.rs`: finding 4's pin.
+   - `crates/app/tests/powder_progress.rs` and `export_roundtrip.rs`: `toward: None`, a stood-in `reference`, and
+     the seam's new argument type. No assertion was edited, and none of M46's (rule 11).
+9. **Tests**: `crates/app/tests/powder_record.rs`, 37:
+   - the "until P24" test is replaced by one through `record_powder_photo` storing a photo with no line as not
+     read;
+   - the tap reaching the reader in pixels and only when given, and a tap off the photo refused;
+   - **through the real reader**, on the gate's turf and poses: a drawn drill on one line (four photos and a "No
+     divot"), the first reference byte for byte the reader's own; and the golfer at the top, `no_direction`
+     answered by a tap and the next photo carrying the side.
+   - The stood-in reference is now three strips tall and a shade lighter, so a facade storing the crop's pixels
+     fails. Fourteen assertions moved from `strip(N).frame.rgb` to `strip(N).reference`, and the every-reason test
+     holds `direction_prompt` to `no_direction` alone. The lib gained three unit tests.
+   - **Deliberate breaks, each caught and reverted**: the tap's side flipped failed the golfer-at-the-top test at
+     the carried photo, as `no_direction`, because its own soil opposes the carried side. The crop's pixels stored
+     as the reference failed nine tests.
+10. **Cost**: `powder_record` takes about 19 s in a debug build, its two drawn drills on threads, where it took well
+    under a second before.
+11. **Verify**:
+    - `cargo test -p app` passes: lib 31 (3 new), `powder_record` 37, `powder_progress` 14, and M46's as they were:
+      `drill_record` 19, `drill_actions` 9, `drill_progress` 13 and `export_roundtrip` 40.
+    - `cargo test -p impact` passes: 87 unit tests and every test binary, `powder_synthetic` 4 (1 new, 57 s in
+      debug). `cargo test -p feedback` passes (`powder_rules` 28), and so do rule 11's `storage --test drill_store`
+      (21) and `analysis --test drill` (51).
+    - `ort_reach` (4) and the doc-truth test (91) pass.
+    - Clippy's counts are unchanged: `app` 19, `impact` 6, `feedback` 0. `cargo fmt --check` is clean, and
+      `cargo doc -p app --no-deps` shows the one old warning (`events`).
+    - The real gate was not run: `impact::powder`'s source did not change, and `POWDER_READER_VERSION` stays 2.

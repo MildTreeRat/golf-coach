@@ -1,14 +1,20 @@
 //! `record_powder_photo`, driven as Dart drives it: a raw RGBA file under `.app/tmp/`, strings in and
 //! a card out, against a scratch data root [M44 P10]. Then the golfer's two declarations on a strike
-//! that waits, `pick_divot` and `declare_no_divot` [M44 P11].
+//! that waits, `pick_divot` and `declare_no_divot` [M44 P11]. Then the real reader [M44 P24].
 //!
-//! **Every photo here is stood in**: a tiny raw file, and a reader that answers what the test says,
-//! through `app::powder::record_powder_photo_with`, because `impact::powder` is not built until P18
-//! to P22 and is wired at P24, which adds a test through it. What is pinned is what does not depend
-//! on the pixels: the ids and the line's places, the strip and the reference, a baseline and a
-//! block judged at their tenth, two divots over a block's end, the waiting strikes, the refusals,
-//! and the card's words and geometry. A declaration resolves what a stood-in photo left waiting, so
-//! its taps are worked by hand across the stood-in strip.
+//! **Most photos here are stood in**: a tiny raw file, and a reader that answers what the test says,
+//! through `app::powder::record_powder_photo_with`. What is pinned there is what does not depend on
+//! the pixels: the ids and the line's places, the strip and the reference, a baseline and a block
+//! judged at their tenth, two divots over a block's end, the waiting strikes, the refusals, and the
+//! card's words and geometry. A declaration resolves what a stood-in photo left waiting, so its taps
+//! are worked by hand across the stood-in strip. **The stood-in reference is not the strip's
+//! bytes**, and taller than the strip, as the real one is since P23b, so a facade storing the crop's
+//! pixels as the line's reference fails here.
+//!
+//! **The real reader** (`impact::powder::read_powder`, through `record_powder_photo` itself) reads
+//! synthetic drills drawn by `crates/impact/tests/powder_scene`, the turf and poses its P22 gate
+//! draws, photo by photo as the phone takes them [M44 P24]. A debug build reads an 800 px photo in
+//! two to three seconds, so each drill is short.
 
 use std::cell::RefCell;
 use std::fs;
@@ -16,8 +22,8 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use app::api::powder::{
-    declare_no_divot, pick_divot, record_powder_photo, PowderIn, PowderOutcome, PowderStatus,
-    StripSpan,
+    declare_no_divot, pick_divot, record_powder_photo, PhotoTap, PowderIn, PowderOutcome,
+    PowderStatus, StripSpan,
 };
 use app::api::setup::{create_golfer, init_state, Handedness as Hand};
 use app::powder::{record_powder_photo_with, Reading, SeenDivot, Strip, PENDING_DIR};
@@ -33,12 +39,17 @@ use contracts::powder::{
 use contracts::Timestamp;
 use feedback::powder_rules::{
     baseline_tip, block_result, window_verdict, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE,
-    NOT_OFFERED, NO_DIVOT, TAP_END, TAP_START, TARGET_SIDE,
+    NOT_OFFERED, NO_DIVOT, TAP_END, TAP_START, TARGET_SIDE, WHICH_DIRECTION,
 };
-use impact::tape::Handedness;
+use impact::powder::{read_powder, STRIP_HEIGHT_PX, STRIP_WIDTH_PX};
 use impact::Frame;
 use storage::drill_store::{DrillStore, PowderStore};
 use tempfile::TempDir;
+
+#[path = "../../impact/tests/powder_scene/mod.rs"]
+mod powder_scene;
+
+use powder_scene::{photo, turf, Pose, World};
 
 const INSTALL: &str = "a1b2";
 const TAKEN: &str = "2026-11-14T09:00:00-05:00";
@@ -103,7 +114,29 @@ impl Phone {
             height: 2,
             captured_at: TAKEN.to_string(),
             now: NOW.to_string(),
+            toward: None,
         }
+    }
+
+    /// A drawn photo as Swift writes it, with the golfer's tap when they answered which way they
+    /// were hitting.
+    fn drawn(&self, frame: &Frame, toward: Option<PhotoTap>) -> PowderIn {
+        let mut input = self.input("7i");
+        let rgba: Vec<u8> = frame
+            .rgb
+            .chunks_exact(3)
+            .flat_map(|rgb| [rgb[0], rgb[1], rgb[2], 255])
+            .collect();
+        fs::write(&input.raw_path, rgba).expect("a raw photo");
+        input.width = frame.width as i64;
+        input.height = frame.height as i64;
+        input.toward = toward;
+        input
+    }
+
+    /// A drawn photo through the phone's own call, and so the real reader.
+    fn real(&self, frame: &Frame, toward: Option<PhotoTap>) -> PowderOutcome {
+        record_powder_photo(self.drawn(frame, toward)).unwrap_or_else(|refused| panic!("{refused}"))
     }
 
     /// One stood-in photo: the reader answers `reading`, whatever the pixels.
@@ -115,7 +148,7 @@ impl Phone {
     fn try_stand_in(&self, club: &str, reading: Reading) -> Result<PowderOutcome, String> {
         record_powder_photo_with(
             self.input(club),
-            &mut |_: &Frame, _: Option<&[u8]>, _: Handedness| reading.clone(),
+            &mut |_: &Frame, _: Option<&[u8]>, _: Option<[f64; 2]>| reading.clone(),
         )
     }
 
@@ -124,8 +157,8 @@ impl Phone {
         let seen = RefCell::new(None);
         let outcome = record_powder_photo_with(
             self.input(club),
-            &mut |_: &Frame, previous: Option<&[u8]>, hand: Handedness| {
-                assert_eq!(hand, Handedness::Right, "the golfer's hand");
+            &mut |_: &Frame, previous: Option<&[u8]>, tap: Option<[f64; 2]>| {
+                assert_eq!(tap, None, "no answer was given");
                 *seen.borrow_mut() = Some(previous.map(<[u8]>::to_vec));
                 reading.clone()
             },
@@ -233,7 +266,9 @@ impl Phone {
     }
 }
 
-/// A strip filled with `shade`, so that one strip's bytes are told from another's.
+/// A strip filled with `shade`, so that one strip's bytes are told from another's, and its line's
+/// reference a shade lighter and three strips tall, so that it is told from the strip's own bytes
+/// (the module doc).
 fn strip(shade: u8) -> Strip {
     Strip {
         frame: Frame {
@@ -241,6 +276,7 @@ fn strip(shade: u8) -> Strip {
             height: STRIP_H,
             rgb: vec![shade; STRIP_W * STRIP_H * 3],
         },
+        reference: vec![shade.wrapping_add(1); STRIP_W * 3 * STRIP_H * 3],
         line_x_px: LINE_X,
         px_per_in: PX_PER_IN,
     }
@@ -350,7 +386,7 @@ fn a_first_divot_read_opens_the_line_and_is_stored_with_its_strip() {
     assert_eq!(one.crop, Some(crop_file("a1b2-1")));
     assert_eq!(jpeg_size(&crop), (STRIP_W, STRIP_H));
     assert_eq!(outcome.strip_path, Some(crop.display().to_string()));
-    assert_eq!(phone.last_line(), Some(strip(10).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(10).reference));
 
     let state = phone.state();
     assert_eq!((state.strikes_issued, state.lines_issued), (1, 1));
@@ -394,23 +430,23 @@ fn the_line_takes_each_divot_in_turn_until_a_reading_says_it_is_new() {
     let (outcome, previous) = phone.handed("7i", read(20, false, &[(0.5, 2.0)]));
     assert_eq!(
         previous,
-        Some(strip(10).frame.rgb),
+        Some(strip(10).reference),
         "read against the last strip"
     );
     assert_eq!(outcome.line_note, None);
     let two = phone.strike("a1b2-2");
     assert_eq!((two.line_id.as_str(), two.n_on_line), ("a1b2-P1", 2));
-    assert_eq!(phone.last_line(), Some(strip(20).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(20).reference));
 
     let (outcome, previous) = phone.handed("7i", read(30, true, &[(0.8, 2.4)]));
-    assert_eq!(previous, Some(strip(20).frame.rgb));
+    assert_eq!(previous, Some(strip(20).reference));
     assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
     let three = phone.strike("a1b2-3");
     assert_eq!((three.line_id.as_str(), three.n_on_line), ("a1b2-P2", 1));
     let state = phone.state();
     assert_eq!((state.strikes_issued, state.lines_issued), (3, 2));
     assert_eq!(state.line.map(|line| line.line_id), Some("a1b2-P2".into()));
-    assert_eq!(phone.last_line(), Some(strip(30).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(30).reference));
 }
 
 /// A photo missed: both new divots read, each its own strike on one strip, at consecutive places,
@@ -507,14 +543,14 @@ fn every_club_hits_off_one_line_and_reads_against_its_one_strip() {
     let phone = Phone::new();
     phone.stand_in("7i", read(10, true, &[(1.0, 3.0)]));
     let (_, previous) = phone.handed("pw", read(20, false, &[(0.5, 1.5)]));
-    assert_eq!(previous, Some(strip(10).frame.rgb));
+    assert_eq!(previous, Some(strip(10).reference));
     let wedge = phone.strike("a1b2-2");
     assert_eq!((wedge.line_id.as_str(), wedge.n_on_line), ("a1b2-P1", 2));
     assert_eq!(wedge.category, ClubCategory::Wedge);
     let state = phone.state();
     assert_eq!(state.clubs[&ClubId::SevenIron].block, ["a1b2-1"]);
     assert_eq!(state.clubs[&ClubId::PitchingWedge].block, ["a1b2-2"]);
-    assert_eq!(phone.last_line(), Some(strip(20).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(20).reference));
     let store = phone.store();
     assert!(store.last_line_path().is_file());
     assert_eq!(fs::read_dir(store.dir().join("last")).unwrap().count(), 1);
@@ -703,7 +739,7 @@ fn a_divot_that_needs_a_pick_waits_and_the_next_photo_stores_it_not_picked() {
     assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
     assert_eq!((outcome.message, outcome.retake_helps), (None, false));
     assert!(phone.strikes().is_empty());
-    assert_eq!(phone.last_line(), Some(strip(40).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(40).reference));
     let state = phone.state();
     assert_eq!(
         state.strikes_issued, 1,
@@ -722,7 +758,7 @@ fn a_divot_that_needs_a_pick_waits_and_the_next_photo_stores_it_not_picked() {
     );
 
     let (_, previous) = phone.handed("7i", divot(1.0));
-    assert_eq!(previous, Some(strip(40).frame.rgb));
+    assert_eq!(previous, Some(strip(40).reference));
     let waited = phone.strike("a1b2-1");
     assert_eq!(waited.not_read, Some(PowderNotRead::NotPicked));
     assert_eq!((waited.line_id.as_str(), waited.n_on_line), ("a1b2-P1", 1));
@@ -749,10 +785,10 @@ fn nothing_new_waits_and_leaves_the_reference_for_the_retake() {
     assert_eq!(outcome.guesstimate_note, None);
     assert_eq!(outcome.line_note, None);
     assert!(phone.pending("a1b2-2").iter().all(|path| path.is_file()));
-    assert_eq!(phone.last_line(), Some(strip(10).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(10).reference));
 
     let (retake, previous) = phone.handed("7i", read(20, false, &[(0.6, 2.0)]));
-    assert_eq!(previous, Some(strip(10).frame.rgb), "the reference stayed");
+    assert_eq!(previous, Some(strip(10).reference), "the reference stayed");
     assert_eq!(retake.strikes[0].strike_id, "a1b2-3");
     let waited = phone.strike("a1b2-2");
     assert_eq!(waited.not_read, Some(PowderNotRead::NoNewDivot));
@@ -799,6 +835,12 @@ fn every_reason_the_reader_gives_is_stored_by_its_own_name_and_leaves_the_refere
         assert_eq!(stored.n_on_line, 2, "{name}");
         assert_eq!(outcome.message.as_deref(), Some(reason.sentence()));
         assert_eq!(outcome.retake_helps, reason.retake_helps());
+        // Only `no_direction` asks which way the golfer was hitting (D21 step 3). [M44 P24]
+        assert_eq!(
+            outcome.direction_prompt.as_deref(),
+            (reason == PowderNotRead::NoDirection).then_some(WHICH_DIRECTION),
+            "{name}"
+        );
         let counted: &[&str] = if reason == PowderNotRead::NoNewDivot {
             &["a1b2-1", "a1b2-3"]
         } else {
@@ -806,7 +848,7 @@ fn every_reason_the_reader_gives_is_stored_by_its_own_name_and_leaves_the_refere
         };
         assert_eq!(phone.club(ClubId::SevenIron).block, counted, "{name}");
         if reason != PowderNotRead::NoNewDivot {
-            assert_eq!(phone.last_line(), Some(strip(10).frame.rgb), "{name}");
+            assert_eq!(phone.last_line(), Some(strip(10).reference), "{name}");
         }
     }
 }
@@ -904,7 +946,7 @@ fn a_photo_outside_the_apps_tmp_is_refused_and_left_where_it_is() {
         input.raw_path = path.clone();
         let refused = record_powder_photo_with(
             input.clone(),
-            &mut |_: &Frame, _: Option<&[u8]>, _: Handedness| divot(1.0),
+            &mut |_: &Frame, _: Option<&[u8]>, _: Option<[f64; 2]>| divot(1.0),
         );
         assert!(refused.is_err(), "{path}");
     }
@@ -927,17 +969,294 @@ fn an_unreadable_drill_record_refuses_the_photo_and_is_left_alone() {
     assert!(!store.strikes_path().exists());
 }
 
-/// Until P24 wires the reader, the facade's call takes the photo and refuses it, storing nothing:
-/// no photo is answered with a reading nobody made.
+/// The phone's own call reads with the real reader: a photo with no powder in it is stored as not
+/// read, `no_line`, with nothing made up for it (ADR-010 §2). P10 to P23b refused every photo here,
+/// with nothing stored. [M44 P24]
 #[test]
-fn record_powder_photo_refuses_every_photo_until_the_reader_is_wired() {
+fn record_powder_photo_reads_with_the_real_reader_and_stores_a_photo_with_no_line_as_not_read() {
     let phone = Phone::new();
     let input = phone.input("7i");
     let raw = input.raw_path.clone();
-    let refused = record_powder_photo(input).expect_err("no reader yet");
-    assert!(refused.contains("not on this phone yet"), "{refused}");
+    let outcome = record_powder_photo(input).expect("a photo read");
+    assert_eq!(outcome.status, PowderStatus::NotRead, "{outcome:?}");
+    assert_eq!(
+        outcome.message.as_deref(),
+        Some(PowderNotRead::NoLine.sentence())
+    );
+    assert_eq!(outcome.direction_prompt, None);
     assert!(!Path::new(&raw).exists());
-    assert!(!Path::new(&phone.root).join("drills").exists());
+    let stored = phone.strike("a1b2-1");
+    assert_eq!(stored.not_read, Some(PowderNotRead::NoLine));
+    assert_eq!(stored.reader_version, POWDER_READER_VERSION);
+    assert_eq!(phone.last_line(), None);
+}
+
+/// The golfer's tap reaches the reader in the photo's pixels, and only on the photo it is passed
+/// with. [M44 P24]
+#[test]
+fn the_golfers_tap_reaches_the_reader_in_the_photos_pixels_and_only_when_given() {
+    let phone = Phone::new();
+    let mut handed = Vec::new();
+    for toward in [None, Some(PhotoTap { x: 0.25, y: 1.0 }), None] {
+        let mut input = phone.input("7i");
+        input.toward = toward;
+        record_powder_photo_with(input, &mut |_: &Frame, _: Option<&[u8]>, tap| {
+            handed.push(tap);
+            divot(1.0)
+        })
+        .unwrap();
+    }
+    // The stood-in photo is 4 by 2.
+    assert_eq!(handed, [None, Some([1.0, 2.0]), None]);
+}
+
+/// A tap off the photo is refused before anything is read, the photo removed and nothing stored.
+/// [M44 P24]
+#[test]
+fn a_tap_off_the_photo_is_refused_with_the_photo_removed_and_nothing_stored() {
+    let phone = Phone::new();
+    for (x, y) in [(1.5, 0.5), (0.5, -0.1), (f64::NAN, 0.5)] {
+        let mut input = phone.input("7i");
+        let raw = input.raw_path.clone();
+        input.toward = Some(PhotoTap { x, y });
+        let refused = record_powder_photo_with(input, &mut |_: &Frame, _: Option<&[u8]>, _| {
+            panic!("a photo with a tap off it is never read")
+        })
+        .expect_err("a tap off the photo");
+        assert!(refused.contains("not on it"), "{refused}");
+        assert!(!Path::new(&raw).exists());
+    }
+    assert!(phone.written().is_empty());
+}
+
+// --- The real reader, on drawn drills [M44 P24] ---------------------------------------------------
+
+/// How far a read divot's start or end may lie from the drawn one, inches: the P22 gate's
+/// `ENDS_WITHIN_IN` (`crates/impact/tests/powder_synthetic.rs`).
+const ENDS_WITHIN_IN: f64 = 0.35;
+
+/// Where the next ball sits across the line, inches: the P22 gate's.
+const BALL_ACROSS_IN: f64 = 0.2;
+
+/// A drill on one patch of turf, as the P22 gate draws one: the next ball set, a swing, and a photo
+/// aimed between the newest divot and the next ball.
+struct Turf {
+    world: World,
+    ball_along: f64,
+    newest_along: f64,
+}
+
+impl Turf {
+    fn new(seed: u64) -> Turf {
+        Turf {
+            world: turf(seed),
+            ball_along: 0.0,
+            newest_along: 0.0,
+        }
+    }
+
+    /// The next ball, this far along the line.
+    fn ball(&mut self, along: f64) {
+        self.ball_along = along;
+        self.world.ball = Some([BALL_ACROSS_IN, along]);
+    }
+
+    /// A swing at the ball: a divot from and to inches after the line, this wide. It lifts the ball.
+    fn swing(&mut self, span: [f64; 2], width: f64) {
+        self.world.divots.push((span, width, self.ball_along));
+        self.newest_along = self.ball_along;
+        self.world.ball = None;
+    }
+
+    /// A swing that took no divot (D20).
+    fn miss(&mut self) {
+        self.world.ball = None;
+    }
+
+    /// The pose of a photo aimed between the newest divot and the next ball.
+    fn pose(&self, turn_deg: f64, ppi: f64) -> Pose {
+        Pose::new(turn_deg, ppi).looking_at([2.0, (self.newest_along + self.ball_along) / 2.0])
+    }
+}
+
+/// The divots a card stored, as read, start first, against the drawn ones: each end within
+/// [`ENDS_WITHIN_IN`].
+fn assert_divots(phone: &Phone, ids: &[&str], drawn: &[[f64; 2]]) {
+    let mut read: Vec<(f64, f64)> = ids
+        .iter()
+        .map(|id| {
+            let strike = phone.strike(id);
+            assert_eq!(strike.source, Some(PowderSource::Read), "{id}");
+            strike
+                .divot()
+                .unwrap_or_else(|| panic!("{id} has no divot"))
+        })
+        .collect();
+    read.sort_by(|a, b| a.0.total_cmp(&b.0));
+    let mut drawn = drawn.to_vec();
+    drawn.sort_by(|a, b| a[0].total_cmp(&b[0]));
+    assert_eq!(read.len(), drawn.len(), "{read:?} for {drawn:?}");
+    for (read, drawn) in read.iter().zip(&drawn) {
+        assert!(
+            (read.0 - drawn[0]).abs() <= ENDS_WITHIN_IN
+                && (read.1 - drawn[1]).abs() <= ENDS_WITHIN_IN,
+            "{read:?} for {drawn:?}"
+        );
+    }
+}
+
+/// The line's reference as stored: the reader's whole line, at the strip's width and at least as
+/// tall as the strip, since every photo here shows more of the line than the 24 in crop.
+fn assert_whole_line(phone: &Phone) -> Vec<u8> {
+    let stored = phone.last_line().expect("a reference");
+    let row = STRIP_WIDTH_PX * 3;
+    assert_eq!(stored.len() % row, 0, "whole rows");
+    assert!(
+        stored.len() / row >= STRIP_HEIGHT_PX,
+        "{} rows",
+        stored.len() / row
+    );
+    stored
+}
+
+/// A drill on one line through the phone's call, as the P22 gate's first drill opens (its "up the
+/// photo"): the first divot read off its own soil, one carried a swing after it, a photo missed so
+/// two new divots, then a swing that took no divot (D20), which the golfer declares. Each strike is
+/// stored as the scene calls for, every crop is the 24 in strip, and the reference is the reader's
+/// whole line, never the crop. The steps are the gate's, in its order: the same swings with the
+/// miss photographed before the two divots are a limit of the reader's, pinned in
+/// `crates/impact/tests/powder_synthetic.rs` (the plan's P24 findings).
+#[test]
+fn a_drawn_drill_on_one_line_is_stored_as_its_scene_calls_for_through_the_real_reader() {
+    let phone = Phone::new();
+    let mut turf = Turf::new(1);
+
+    turf.ball(-16.0);
+    turf.swing([-0.6, 4.4], 2.0);
+    turf.ball(-12.0);
+    let first = photo(&turf.world, turf.pose(5.0, 30.0));
+    let outcome = phone.real(&first, None);
+    assert_eq!(outcome.status, PowderStatus::Read, "{outcome:?}");
+    assert_eq!(outcome.line_note.as_deref(), Some(NEW_LINE));
+    assert_divots(&phone, &["a1b2-1"], &[[-0.6, 4.4]]);
+    let crop = phone.store().crop_path("a1b2-1");
+    assert_eq!(jpeg_size(&crop), (STRIP_WIDTH_PX, STRIP_HEIGHT_PX));
+    // What is stored is the reader's own reference, byte for byte.
+    let expected = read_powder(&first, None, None);
+    let reference = &expected.strip().expect("a strip").reference;
+    assert_eq!(assert_whole_line(&phone), reference.rgb);
+
+    turf.swing([0.4, 5.1], 1.8);
+    turf.ball(-8.0);
+    let outcome = phone.real(&photo(&turf.world, turf.pose(-20.0, 29.0)), None);
+    assert_eq!(outcome.status, PowderStatus::Read, "{outcome:?}");
+    assert_eq!(outcome.line_note, None);
+    assert_divots(&phone, &["a1b2-2"], &[[0.4, 5.1]]);
+    let second = assert_whole_line(&phone);
+    assert_ne!(second, reference.rgb, "the reference moved on");
+
+    // The golfer forgot a photo: two new divots on the next.
+    turf.swing([-1.0, 3.8], 2.1);
+    turf.ball(-4.0);
+    turf.swing([0.9, 5.6], 1.7);
+    turf.ball(0.0);
+    let outcome = phone.real(&photo(&turf.world, turf.pose(15.0, 31.0)), None);
+    assert_eq!(outcome.status, PowderStatus::Read, "{outcome:?}");
+    assert_eq!(outcome.strikes.len(), 2);
+    assert_divots(&phone, &["a1b2-3", "a1b2-4"], &[[-1.0, 3.8], [0.9, 5.6]]);
+    let third = assert_whole_line(&phone);
+    assert_ne!(third, second);
+
+    // No divot: the turf is as the last photo showed it, so the strike waits for the golfer, and
+    // the reference stays for a retake.
+    turf.miss();
+    turf.ball(4.0);
+    let outcome = phone.real(&photo(&turf.world, turf.pose(0.0, 30.0)), None);
+    assert_eq!(outcome.status, PowderStatus::NoNewDivot, "{outcome:?}");
+    assert_eq!(outcome.no_divot_label.as_deref(), Some(NO_DIVOT));
+    assert_eq!(outcome.pending_id.as_deref(), Some("a1b2-5"));
+    assert_eq!(phone.last_line(), Some(third));
+    let declared = phone.declare("a1b2-5").expect("no divot declared");
+    assert_eq!(declared.status, PowderStatus::NoDivot);
+    assert_eq!(
+        phone.strike("a1b2-5").source,
+        Some(PowderSource::DeclaredNoDivot)
+    );
+
+    let strikes = phone.strikes();
+    assert!(strikes.iter().all(
+        |strike| strike.line_id == "a1b2-P1" && strike.reader_version == POWDER_READER_VERSION
+    ));
+    let places: Vec<i64> = strikes.iter().map(|strike| strike.n_on_line).collect();
+    assert_eq!(places, [1, 2, 3, 4, 5]);
+    assert_eq!(
+        phone.club(ClubId::SevenIron).block,
+        ["a1b2-1", "a1b2-2", "a1b2-3", "a1b2-4", "a1b2-5"]
+    );
+    assert!(
+        fs::read_dir(phone.tmp()).unwrap().next().is_none(),
+        "every photo removed"
+    );
+}
+
+/// The golfer at the top of the photo, as the P22 gate's third drill: the line's first divot
+/// centred on it, so the photo cannot say which way the target is. The card asks, the golfer taps
+/// the photo on the target's side, and the same photo recorded with the tap is read with their side
+/// (D21 step 3). The next photo carries it by registration, passed no tap, and reads its divot
+/// after the line, which a side taken the wrong way round would read before it.
+#[test]
+fn no_direction_asks_and_the_same_photo_with_the_golfers_tap_sets_the_side_the_line_carries() {
+    let phone = Phone::new();
+    let mut turf = Turf::new(3);
+
+    turf.ball(-12.0);
+    turf.swing([-2.0, 2.0], 2.0);
+    turf.ball(-8.0);
+    let pose = turf.pose(180.0, 30.0);
+    let asked = photo(&turf.world, pose);
+    let outcome = phone.real(&asked, None);
+    assert_eq!(outcome.status, PowderStatus::NotRead, "{outcome:?}");
+    assert_eq!(
+        outcome.message.as_deref(),
+        Some(PowderNotRead::NoDirection.sentence())
+    );
+    assert_eq!(outcome.direction_prompt.as_deref(), Some(WHICH_DIRECTION));
+    assert!(outcome.retake_helps);
+    assert_eq!(outcome.strip_path, None);
+    assert_eq!(
+        phone.strike("a1b2-1").not_read,
+        Some(PowderNotRead::NoDirection)
+    );
+    assert_eq!(phone.last_line(), None, "no strip was cut");
+
+    // The golfer taps 4 in after the line, by the ball: the photo is turned half a turn, so that is
+    // to its left.
+    let [x, y] = pose.place([4.0, -8.0]);
+    let size = asked.width as f64;
+    let tap = PhotoTap {
+        x: x / size,
+        y: y / size,
+    };
+    assert!(tap.x < 0.5, "{tap:?}");
+    let outcome = phone.real(&asked, Some(tap));
+    assert_eq!(outcome.status, PowderStatus::Read, "{outcome:?}");
+    assert_eq!(outcome.direction_prompt, None);
+    assert_divots(&phone, &["a1b2-2"], &[[-2.0, 2.0]]);
+    let answered = phone.strike("a1b2-2");
+    assert_eq!(
+        (answered.line_id.as_str(), answered.n_on_line),
+        ("a1b2-P1", 2)
+    );
+    let reference = assert_whole_line(&phone);
+
+    // The next photo, turned a little, is passed no tap and carries the side.
+    turf.swing([0.5, 5.0], 1.8);
+    turf.ball(-4.0);
+    let outcome = phone.real(&photo(&turf.world, turf.pose(170.0, 29.0)), None);
+    assert_eq!(outcome.status, PowderStatus::Read, "{outcome:?}");
+    assert_divots(&phone, &["a1b2-3"], &[[0.5, 5.0]]);
+    assert_ne!(assert_whole_line(&phone), reference);
+    assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-2", "a1b2-3"]);
 }
 
 /// The powder drill writes only its own directory: the tape's store, beside it, is never made.
@@ -984,7 +1303,7 @@ fn two_taps_on_a_waiting_strip_store_a_picked_divot_in_inches_from_the_line() {
     assert_eq!((state.strikes_issued, state.lines_issued), (1, 1));
     assert_eq!(state.line.map(|line| line.n_on_line), Some(1));
     assert_eq!(state.clubs[&ClubId::SevenIron].block, ["a1b2-1"]);
-    assert_eq!(phone.last_line(), Some(strip(40).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(40).reference));
 
     assert_eq!(outcome.pending_id, None);
     assert_eq!(outcome.strip_path, Some(crop.display().to_string()));
@@ -1109,7 +1428,7 @@ fn no_divot_is_stored_as_a_declaration_counted_and_outside_the_window() {
     assert_eq!(fs::read(phone.store().crop_path("a1b2-2")).unwrap(), held);
     assert!(phone.pending("a1b2-2").iter().all(|path| !path.exists()));
     assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1", "a1b2-2"]);
-    assert_eq!(phone.last_line(), Some(strip(10).frame.rgb));
+    assert_eq!(phone.last_line(), Some(strip(10).reference));
 
     let card = &outcome.strikes[0];
     assert_eq!(card.divot, NO_DIVOT);

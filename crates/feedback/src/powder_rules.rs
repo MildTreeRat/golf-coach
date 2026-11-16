@@ -95,6 +95,13 @@ pub const TAP_START: &str = "Tap where the new divot starts";
 /// See [`TAP_START`].
 pub const TAP_END: &str = "Now tap where it ends";
 
+/// What the golfer is asked over the photo on a `no_direction` card (D21 step 3), whose one tap the
+/// facade turns into the side the target is on [M44 P24]. The question is D21's own words. The tap
+/// may land anywhere off the line on the target's side, since only which side it is on is read
+/// from it, so the prompt names the side and no place.
+pub const WHICH_DIRECTION: &str =
+    "Which direction were you hitting in? Tap the photo on the target's side of the line";
+
 /// Rule 6's guesstimate, said once on every view that shows a divot's inches (the module doc). It
 /// names both of C10's accepted errors: the scale is the ball's, and perspective is not corrected.
 pub const GUESSTIMATE_NOTE: &str = "Inches are a guesstimate: each photo is scaled by the ball in \

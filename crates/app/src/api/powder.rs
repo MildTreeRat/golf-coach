@@ -2,7 +2,9 @@
 //! card's words and geometry out [M44 P10]. Then the golfer's two declarations on a strike that
 //! waits: two taps where its divot starts and ends, and "No divot" [M44 P11]. Then the drill's
 //! actions, the clubs it runs on, a club's drill opened and the golfer's fresh baseline, and the
-//! progress views, a club's and its category's, with the strip diagram they draw [M44 P12].
+//! progress views, a club's and its category's, with the strip diagram they draw [M44 P12]. Then
+//! the photo read by `impact::powder`, and the golfer's answer to "Which direction were you hitting
+//! in?" [M44 P24].
 //!
 //! The shapes Dart sees and one-line calls (the M38 plan's rule 7). `crate::powder` holds what they
 //! do, in what order and why, and every word on the card is `feedback::powder_rules`' or
@@ -35,8 +37,9 @@
 pub struct PowderIn {
     /// The data root, `<Documents>/processed/` on the phone.
     pub root: String,
-    /// The golfer whose drill this is, a golfer on this phone: their hand says which side of the
-    /// line the target is on (D5).
+    /// The golfer whose drill this is, a golfer on this phone. **Their hand says nothing** about
+    /// which side of the line the target is on: since D21 that is the photo's own, or the golfer's
+    /// answer ([`PowderIn::toward`]).
     pub player_id: String,
     /// `ClubId`'s own spelling (`7i`). A club the drill does not offer, the driver or the putter,
     /// is refused (D9).
@@ -52,6 +55,25 @@ pub struct PowderIn {
     pub captured_at: String,
     /// When it was recorded, RFC 3339 with an offset.
     pub now: String,
+    /// The golfer's answer to "Which direction were you hitting in?" (D21 step 3): their one tap on
+    /// **this photo**, on the target's side of the line [M44 P24]. Only which side of the line the
+    /// tap lies on is read from it, and it wins over what the photo shows, as a declaration does.
+    /// A tap on the powder itself says no side, and the photo is read as if there were none.
+    ///
+    /// **Pass it only when recording again the photo a `no_direction` card asked about**, and with
+    /// no other: the line's next photos carry the side from it by registration (the plan's P22
+    /// finding 9), and a tap made on one photo names a side in that photo's pixels alone. A photo
+    /// recorded with it is a new strike, as a retake is, and the one the card stored stays not read.
+    pub toward: Option<PhotoTap>,
+}
+
+/// A tap on the photo itself, as decoded into [`PowderIn::raw_path`]: `x` from 0 at its left edge
+/// to 1 at its right, `y` from 0 at its top to 1 at its bottom, the photo upright as the golfer saw
+/// it. [M44 P24]
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PhotoTap {
+    pub x: f64,
+    pub y: f64,
 }
 
 /// What became of a photo.
@@ -72,7 +94,9 @@ pub enum PowderStatus {
     /// divot" (`declare_no_divot`) or a retake (C7). **No tap is taken** (`crate::powder`'s doc says
     /// why, unlike the tape's `NoNewMark`).
     NoNewDivot,
-    /// Nothing was placed, and `message` says why. The strike is stored, and never counted.
+    /// Nothing was placed, and `message` says why. The strike is stored, and never counted. On
+    /// `no_direction` the card also asks which way the golfer was hitting
+    /// ([`PowderOutcome::direction_prompt`]).
     NotRead,
 }
 
@@ -106,6 +130,10 @@ pub struct PowderOutcome {
     /// The "No divot" button's words on `NoNewDivot`, for `declare_no_divot`, and `None` on every
     /// other status.
     pub no_divot_label: Option<String>,
+    /// What the golfer is asked over the photo on a `no_direction` card, for one tap on the target's
+    /// side of the line, and `None` on every other card [M44 P24]. The answer is the same photo
+    /// recorded again with [`PowderIn::toward`]: Swift decodes the kept original once more.
+    pub direction_prompt: Option<String>,
     /// "New line: this strike is the first on it", when a strike this photo stored or holds opened
     /// a line, so that a line taken for new by mistake is seen (C12).
     pub line_note: Option<String>,
@@ -166,12 +194,13 @@ pub struct StripSpan {
 /// Read one photo of the powder line, store what it shows, and judge the club's baseline or block
 /// when it is full (`crate::powder`'s doc).
 ///
-/// `Err` is a refusal or a failure, never a photo read as nothing, which is `NotRead`: a time with
-/// no offset, a club the drill does not offer, a golfer not on this phone, a drill record that
-/// cannot be read, or a store that cannot be written.
+/// The photo is read by `impact::powder::read_powder` against the line's last strip [M44 P24]. A
+/// photo recorded with the golfer's answer ([`PowderIn::toward`]) has its line found twice, once to
+/// read the tap's side and once by the reader.
 ///
-/// **Until the reader is wired (M44 P24) every photo is refused**, removed and nothing stored,
-/// because no reading is ever made up for one (`crate::powder::record`).
+/// `Err` is a refusal or a failure, never a photo read as nothing, which is `NotRead`: a time with
+/// no offset, a club the drill does not offer, a golfer not on this phone, a tap off the photo, a
+/// drill record that cannot be read, or a store that cannot be written.
 pub fn record_powder_photo(photo: PowderIn) -> Result<PowderOutcome, String> {
     crate::powder::record(photo)
 }

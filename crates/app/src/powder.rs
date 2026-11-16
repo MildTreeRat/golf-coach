@@ -1,10 +1,11 @@
 //! The low-point drill by foot powder, on the phone: one photo of the line to the divots it shows,
 //! stored with the strip each was read on, and the club's baseline or block judged when it fills
 //! [M44 P10]. Then the golfer's two declarations on a strike that waits, two taps and "No divot"
-//! [M44 P11]. Then the drill's actions and its progress views [M44 P12].
+//! [M44 P11]. Then the drill's actions and its progress views [M44 P12]. Then the reader wired, and
+//! the golfer's answer to "Which direction were you hitting in?" [M44 P24].
 //!
-//! This adds no reading, judging, storing or wording of its own. The photo is read by the reader
-//! it is given (`impact::powder::read_powder` from P24), the baseline and a block are judged by
+//! This adds no reading, judging, storing or wording of its own. The photo is read by
+//! `impact::powder::read_powder` ([`read_photo`]), the baseline and a block are judged by
 //! `analysis::powder`, the drill is stored by `storage::drill_store::PowderStore`, and every word is
 //! `feedback::powder_rules`' or `PowderNotRead::sentence`'s. What is the phone's is the order they
 //! run in, the counters the ids come from, the strikes that wait for the golfer, and the answer
@@ -20,16 +21,18 @@
 //!
 //! # The reader (C8), and why it is handed the reference's bytes
 //!
-//! [`Reader`] is `read_powder`'s seam, so a test stands in for it and P24 wires the real one in
-//! `record`. Its answer, [`Reading`], is in this crate's terms (`contracts`' reasons, inches from
-//! the line) so that P24 maps `impact::powder`'s outcome across once, as `crate::drill::read_photo`
-//! maps the tape's.
+//! [`Reader`] is `read_powder`'s seam, so a test stands in for it, and [`read_photo`] is the one the
+//! phone runs (`record`, M44 P24). Its answer, [`Reading`], is in this crate's terms (`contracts`'
+//! reasons, inches from the line), so `impact::powder`'s outcome is mapped across once, in
+//! `read_photo`, as `crate::drill::read_photo` maps the tape's. Each reason maps by an exhaustive
+//! `match`, so a reason the reader gains does not build until it is named, and a test holds each to
+//! the wire name it shares with `PowderNotRead`.
 //!
 //! **The reference crosses as the bytes stored**, not as a `Frame`. `last/line.rgb` is raw RGB with
-//! no size (the plan's P7 finding 4), and the strip's size is the reader's (C10), so only the reader
-//! can rebuild it into a frame. Here it would need the strip's size from a constant this crate does
-//! not own. Bytes of the wrong length are then the reader's to refuse into a pick, never a reading,
-//! as the tape's diff does.
+//! no size (the plan's P7 finding 4), and only the reader knows the frame they were cut as:
+//! `read_photo` rebuilds it [`impact::powder::STRIP_WIDTH_PX`] wide and as many rows tall as the
+//! bytes hold (P23b). A count that is not a whole number of rows makes a frame that is not well
+//! formed, which the reader sends to a pick, never a reading, as the tape's diff does.
 //!
 //! # The line and its places (C4, C12, the plan's P6 finding 3)
 //!
@@ -52,13 +55,46 @@
 //!
 //! # The reference (C12)
 //!
-//! `last/line.rgb` is the strip of the last photo whose new divots are accounted for. It advances on
+//! `last/line.rgb` is **the line as the last photo saw it** whose new divots are accounted for: the
+//! reader's `Strip::reference`, its search strip whole, [`impact::powder::STRIP_WIDTH_PX`] wide and
+//! as tall as the line ran in that photo, so its size is not fixed (the plan's P23b, the user's
+//! option (a) at P23). **It is never the strike's crop**, the 24 in window of it the golfer sees and
+//! picks on ([`Strip::frame`]), and nothing here derives one from the other or assumes either's
+//! size. A 24 in reference left every divot more than about a foot behind the newest unseen, so a
+//! photo framed wider than the crop was the golfer's pick however plainly its divot read (the plan's
+//! P22 finding 3). It advances on
 //! `Read` and on `NeedsPick` (whatever becomes of the pick, since the divot is on the grass either
 //! way). It stays on `no_new_divot`, `divot_clipped` and every refusal before the strip, so that a
 //! retake still shows the divot as new. **`divot_clipped` stays where the tape's `mark_clipped`
 //! advances**: a divot runs out of the photo, which a wider photo fixes (`retake_helps`, the plan's
 //! P6 finding 2), where a mark on the label's edge is clipped in every photo. A new line replaces
 //! the reference whole.
+//!
+//! # Which direction the golfer was hitting in (D21 step 3, M44 P24)
+//!
+//! A `no_direction` photo is a refusal like any other: its strike is stored not read and never
+//! counted, and the reference stays. Its card asks the golfer which way they were hitting
+//! (`PowderOutcome::direction_prompt`), and **the answer is the same photo recorded again** with
+//! one tap on it, on the target's side of the line (`PowderIn::toward`), which Swift decodes from
+//! the kept original as it decoded the first. So the answer is a second strike of the same photo,
+//! as a retake is, and nothing waits for it: a `no_direction` photo shows no strip, so there is
+//! nothing to hold, and a golfer who takes the next photo instead loses only the one not counted.
+//!
+//! - **The tap becomes a direction here**, in the phone's reader ([`read_photo`]): from where the
+//!   tap falls square onto the photo's line, found by `impact::powder::find_line` as the reader
+//!   finds it, to the tap. `read_powder` takes a direction in the photo, and only a direction
+//!   square to the line says a side whatever the photo's turn, so a tap anywhere off the powder on
+//!   the target's side gives one answer. A tap within half the line's width of its middle says no
+//!   side and is passed as none, so the photo is asked about again. The cost is the line found
+//!   twice on an answered photo, once here and once by the reader.
+//! - **"Kept for that line" is the registration's doing, not this module's** (the plan's P22
+//!   finding 9): a photo read with the answer leaves its whole line as the reference with the
+//!   target to its right, and every later photo that registers to it carries the side. So nothing
+//!   about the answer is stored, and a tap is passed with the one photo it was made on. A later
+//!   photo that cannot be registered and shows no side is asked about again.
+//! - **A read with the given side is still `source: read`**: the reader placed the divot, and the
+//!   golfer only said which way was forward. `PowderStrike` holds no field for where a side came
+//!   from, so the store cannot tell such a strike from any other reading.
 //!
 //! # Strikes that wait for the golfer (C15)
 //!
@@ -182,9 +218,9 @@ use feedback::powder_rules::{
     ball_first_line, baseline_progress, baseline_tip, block_result, ladder_progress, level_line,
     low_point_line, stage_name, strike_line, window_line, window_text, window_verdict,
     ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END,
-    TAP_START, TARGET_SIDE,
+    TAP_START, TARGET_SIDE, WHICH_DIRECTION,
 };
-use impact::tape::Handedness;
+use impact::powder::{self as reader, PowderRefusal, STRIP_WIDTH_PX};
 use impact::Frame;
 use serde::{Deserialize, Serialize};
 use storage::bag_store::BagStore;
@@ -192,7 +228,7 @@ use storage::drill_store::PowderStore;
 use storage::StoreError;
 
 use crate::api::powder::{
-    PowderBar, PowderClubRow, PowderClubView, PowderHistoryRow, PowderIn, PowderOutcome,
+    PhotoTap, PowderBar, PowderClubRow, PowderClubView, PowderHistoryRow, PowderIn, PowderOutcome,
     PowderProgressView, PowderStage as StageView, PowderStatus, PowderStrikeCard, PowderView,
     StripSpan, StripView,
 };
@@ -234,10 +270,6 @@ pub const DIAGRAM_AFTER_IN: f64 = 6.0;
 const PENDING_JPEG: &str = "jpg";
 const PENDING_RECORD: &str = "json";
 
-/// The refusal every photo meets until P24 wires the reader (`record`'s doc).
-const NO_READER: &str = "The foot-powder reader is not on this phone yet, so the photo was not \
-                         read and nothing was stored.";
-
 /// A waiting strike that can no longer be resolved, because its club has moved on (the module doc).
 const MOVED_ON: &str = "This club's stage or window has changed since the photo, so its strike \
                         cannot be placed now. The club's next photo stores it as not read.";
@@ -260,9 +292,12 @@ const NO_SCALE_TO_TAP: &str = "This photo's strip has no scale to place a tap by
 /// line runs up it with the target to the right, at a scale taken from the ball.
 #[derive(Debug, Clone, PartialEq)]
 pub struct Strip {
-    /// The strip as RGB. Its bytes become `last/line.rgb` when the reference advances, and its JPEG
-    /// the strike's crop.
+    /// The strip as RGB, the 24 in the golfer sees and picks on: its JPEG is the strike's crop.
     pub frame: Frame,
+    /// The line as this photo saw it, raw RGB: the bytes `last/line.rgb` becomes when the reference
+    /// advances (the module doc's reference). **Not the frame's bytes, and of no fixed size** since
+    /// P23b. [M44 P24]
+    pub reference: Vec<u8>,
     /// Where the line runs, pixels from the strip's left edge.
     pub line_x_px: f64,
     /// Pixels an inch across the strip, along the target axis: the ball's diameter over 1.68 in.
@@ -297,18 +332,114 @@ pub enum Reading {
     },
 }
 
-/// Reads one photo: the line's last strip as stored (the module doc says why bytes), and the
-/// golfer's hand. P24's reader is the phone's, and [`record_powder_photo_with`] takes another so that
-/// a test can stand in for it.
-pub type Reader<'a> = dyn FnMut(&Frame, Option<&[u8]>, Handedness) -> Reading + 'a;
+/// Reads one photo: the line's last strip as stored (the module doc says why bytes), and where the
+/// golfer tapped on it toward the target, in the photo's pixels, when they answered which way they
+/// were hitting (the module doc's direction). [`read_photo`] is the phone's, and
+/// [`record_powder_photo_with`] takes another so that a test can stand in for it. [The hand gave
+/// way to the tap at M44 P24, as it left `read_powder` at P19.]
+pub type Reader<'a> = dyn FnMut(&Frame, Option<&[u8]>, Option<[f64; 2]>) -> Reading + 'a;
 
-/// `record_powder_photo`'s body. **There is no reader on the phone until P24**, which replaces this
-/// body with `record_powder_photo_with(photo, &mut <the reader>)`. Until then the photo is taken,
-/// and so removed, and refused, with nothing stored: a photo is never answered with a reading
-/// nobody made (ADR-010 §2).
+/// The reader the phone runs (C8): `impact::powder::read_powder`, handed the line's last strip
+/// rebuilt from its bytes ([`last_line_frame`]) and the golfer's tap as a direction across the
+/// line, its outcome mapped into this crate's terms (the module doc). [M44 P24]
+pub fn read_photo(photo: &Frame, last_line: Option<&[u8]>, tap: Option<[f64; 2]>) -> Reading {
+    let previous = last_line.map(last_line_frame);
+    let given = tap.and_then(|tap| across_the_line(photo, tap));
+    match reader::read_powder(photo, previous.as_ref(), given) {
+        reader::PowderOutcome::Read(reading) => Reading::Read {
+            strip: strip_of(reading.scene.strip),
+            new_line: reading.new_line,
+            divots: reading
+                .divots
+                .iter()
+                .map(|divot| SeenDivot {
+                    start_in: divot.start_in,
+                    end_in: divot.end_in,
+                })
+                .collect(),
+        },
+        reader::PowderOutcome::NeedsPick(pick) => Reading::NeedsPick {
+            strip: strip_of(pick.scene.strip),
+        },
+        reader::PowderOutcome::NotRead { reason, strip, .. } => Reading::NotRead {
+            reason: not_read(reason),
+            strip: strip.map(strip_of),
+        },
+    }
+}
+
+/// `last/line.rgb`'s bytes as the frame they were cut as: [`STRIP_WIDTH_PX`] wide and as many whole
+/// rows tall as they hold (the module doc). Every byte is kept, so a count that is not a whole
+/// number of rows makes a frame that is not well formed, and none a frame with no rows, and the
+/// reader answers either with a pick.
+pub fn last_line_frame(bytes: &[u8]) -> Frame {
+    Frame {
+        width: STRIP_WIDTH_PX,
+        height: bytes.len() / (STRIP_WIDTH_PX * 3),
+        rgb: bytes.to_vec(),
+    }
+}
+
+/// The golfer's tap as a direction in the photo square to its line, from where the tap falls onto
+/// the line to the tap (the module doc's direction). `None` with no line, when the reader refuses
+/// the photo as `no_line` whatever it is handed, and for a tap within half the line's width of its
+/// middle, which says no side.
+fn across_the_line(photo: &Frame, [x, y]: [f64; 2]) -> Option<[f64; 2]> {
+    let line = reader::find_line(photo)?;
+    let [[ax, ay], [bx, by]] = line.ends;
+    let length = (bx - ax).hypot(by - ay);
+    if length.is_nan() || length <= 0.0 {
+        return None;
+    }
+    let along = [(bx - ax) / length, (by - ay) / length];
+    let (off_x, off_y) = (x - ax, y - ay);
+    let on = off_x * along[0] + off_y * along[1];
+    let across = [off_x - on * along[0], off_y - on * along[1]];
+    (across[0].hypot(across[1]) > line.width_px / 2.0).then_some(across)
+}
+
+/// The reader's strip, as the facade keeps it.
+fn strip_of(strip: reader::Strip) -> Strip {
+    Strip {
+        frame: strip.frame,
+        reference: strip.reference.rgb,
+        line_x_px: strip.line_x_px,
+        px_per_in: strip.px_per_in,
+    }
+}
+
+/// The reader's reason as a stored one. Exhaustive, so a reason the reader gains does not build
+/// until it is named here, and `tests::every_reader_reason_is_stored_by_its_own_wire_name` holds
+/// each to the wire name both spell. Never `not_picked`, which is this module's alone (C8).
+fn not_read(reason: PowderRefusal) -> PowderNotRead {
+    match reason {
+        PowderRefusal::NoLine => PowderNotRead::NoLine,
+        PowderRefusal::NoDirection => PowderNotRead::NoDirection,
+        PowderRefusal::NoScale => PowderNotRead::NoScale,
+        PowderRefusal::NoNewDivot => PowderNotRead::NoNewDivot,
+        PowderRefusal::DivotClipped => PowderNotRead::DivotClipped,
+        PowderRefusal::DecodeFailed => PowderNotRead::DecodeFailed,
+    }
+}
+
+/// `record_powder_photo`'s body: the phone's reader, [`read_photo`]. [M44 P24; until then every
+/// photo was refused, since no reading is made up for one]
 pub(crate) fn record(photo: PowderIn) -> Result<PowderOutcome, String> {
-    let _taken = TakenPhoto::of(Path::new(&photo.root), &photo.raw_path)?;
-    Err(NO_READER.to_string())
+    record_powder_photo_with(photo, &mut read_photo)
+}
+
+/// The golfer's tap on the photo, in its pixels, or a refusal for one off it. A tap on an edge is
+/// on it, as a pick's is.
+fn tap_on(tap: PhotoTap, width: i64, height: i64) -> Result<[f64; 2], String> {
+    for share in [tap.x, tap.y] {
+        if !(share.is_finite() && (0.0..=1.0).contains(&share)) {
+            return Err(format!(
+                "a tap is from 0 to 1 across the photo and down it, and ({}, {}) is not on it",
+                tap.x, tap.y
+            ));
+        }
+    }
+    Ok([tap.x * width as f64, tap.y * height as f64])
 }
 
 /// `record_powder_photo` with the reader given (the module doc, top to bottom). Outside `api`, so
@@ -323,6 +454,10 @@ pub fn record_powder_photo_with(
     let captured_at = parse_now(&photo.captured_at)?;
     let now = parse_now(&photo.now)?;
     let club = club_id(&photo.club)?;
+    let tap = photo
+        .toward
+        .map(|tap| tap_on(tap, photo.width, photo.height))
+        .transpose()?;
     let drill = Drill::open(&root, &photo.player_id, club, now)?;
     discard_pending(&root, &drill.store, club)?;
 
@@ -332,7 +467,7 @@ pub fn record_powder_photo_with(
         .last_line()
         .map_err(|failed| failed.to_string())?;
     let reading = match &frame {
-        Some(frame) => read(frame, reference.as_deref(), drill.hand),
+        Some(frame) => read(frame, reference.as_deref(), tap),
         None => Reading::NotRead {
             reason: PowderNotRead::DecodeFailed,
             strip: None,
@@ -371,7 +506,7 @@ pub fn record_powder_photo_with(
                 )?;
             }
             plan.across = Across::of(&strip);
-            plan.reference = Some(strip.frame.rgb);
+            plan.reference = Some(strip.reference);
             PowderStatus::Read
         }
         Reading::NeedsPick { strip } => {
@@ -390,7 +525,7 @@ pub fn record_powder_photo_with(
                 },
                 crop,
             ));
-            plan.reference = Some(strip.frame.rgb);
+            plan.reference = Some(strip.reference);
             PowderStatus::NeedsPick
         }
         Reading::NotRead { reason, strip } => {
@@ -549,7 +684,6 @@ struct Drill {
     install: String,
     club: ClubId,
     category: ClubCategory,
-    hand: Handedness,
     /// The state as read, with the club's entry made if it had none: a club's first photo starts its
     /// baseline (C6).
     state: PowderState,
@@ -561,7 +695,9 @@ impl Drill {
         let install = state::read(root)
             .install_id
             .ok_or("this phone has no install id yet, so no strike can be named")?;
-        let hand = golfer_hand(root, player_id)?;
+        // The golfer must be on this phone. Their hand reads nothing since D21 (the module doc's
+        // direction), as in the progress views.
+        golfer_hand(root, player_id)?;
         let category = category_of(club);
         if !offers(category) {
             return Err(format!("{NOT_OFFERED} ({club})."));
@@ -591,7 +727,6 @@ impl Drill {
             install,
             club,
             category,
-            hand,
             state,
         })
     }
@@ -836,6 +971,8 @@ impl Drill {
                 _ => Vec::new(),
             },
             no_divot_label: (status == PowderStatus::NoNewDivot).then(|| NO_DIVOT.to_string()),
+            direction_prompt: (plan.reason == Some(PowderNotRead::NoDirection))
+                .then(|| WHICH_DIRECTION.to_string()),
             line_note: shown
                 .iter()
                 .any(|strike| strike.n_on_line == 1)
@@ -1434,4 +1571,58 @@ fn discard_pending(root: &Path, store: &PowderStore, club: ClubId) -> Result<(),
         remove_pending(root, id)?;
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Each of the reader's reasons is stored under the wire name both spell (C8, the module doc's
+    /// reader), and none is the facade's own `not_picked`.
+    #[test]
+    fn every_reader_reason_is_stored_by_its_own_wire_name() {
+        for reason in PowderRefusal::ALL {
+            let stored = not_read(reason);
+            assert_ne!(stored, PowderNotRead::NotPicked);
+            assert_eq!(
+                serde_json::to_value(stored).unwrap(),
+                serde_json::Value::from(reason.as_str()),
+                "{reason:?}"
+            );
+        }
+    }
+
+    /// The reference's bytes come back as the frame they were cut as, any number of rows tall, and a
+    /// count that is not whole rows keeps every byte, so it is not well formed (none is no rows).
+    #[test]
+    fn the_line_comes_back_at_the_strips_width_and_as_tall_as_its_bytes() {
+        let row = STRIP_WIDTH_PX * 3;
+        for rows in [1, 480, 910] {
+            let frame = last_line_frame(&vec![7; rows * row]);
+            assert_eq!((frame.width, frame.height), (STRIP_WIDTH_PX, rows));
+            assert!(frame.is_well_formed());
+        }
+        for bytes in [1, row - 1, 3 * row + 3] {
+            let frame = last_line_frame(&vec![7; bytes]);
+            assert_eq!(frame.rgb.len(), bytes);
+            assert!(!frame.is_well_formed(), "{bytes}");
+        }
+        assert_eq!(last_line_frame(&[]).height, 0);
+    }
+
+    /// A tap is on the photo from edge to edge, and nowhere else.
+    #[test]
+    fn a_tap_is_on_the_photo_from_edge_to_edge() {
+        let tap = |x, y| PhotoTap { x, y };
+        assert_eq!(tap_on(tap(0.0, 1.0), 400, 300), Ok([0.0, 300.0]));
+        assert_eq!(tap_on(tap(0.25, 0.5), 400, 300), Ok([100.0, 150.0]));
+        for (x, y) in [
+            (-0.01, 0.5),
+            (0.5, 1.01),
+            (f64::NAN, 0.5),
+            (0.5, f64::INFINITY),
+        ] {
+            assert!(tap_on(tap(x, y), 400, 300).is_err(), "({x}, {y})");
+        }
+    }
 }
