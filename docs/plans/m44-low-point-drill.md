@@ -78,7 +78,7 @@ precondition.
 | **P27** | 🍎 The powder progress view: the strip, the window and the history | ✅ Done *(2026-11-16)* |
 | **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ✅ Done *(2026-11-16)* — `drill_flow.sh` waived to M47 P11 (finding 8) |
 | **P28b** | 🪟 `impact::powder`: the strip registers on turf with the soil masked out, and `POWDER_READER_VERSION` 3 | ✅ Done *(2026-11-16)* — no reading on the sheet moved; a trade for the user before P29 (finding 6) |
-| **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ⬜ |
+| **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ✅ Done *(2026-11-16)* — on the 2026-11-14 photos, not a range session: exit item 2's range half deferred (D22) |
 | **P30** | 🪟 Docs | ⬜ |
 | **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
 
@@ -105,6 +105,10 @@ All of these hold:
 2. **On the iPhone (P29)**: one club has a baseline and at least two judged blocks, and a club of another
    category has a baseline. Every strike is read, picked, declared "No divot", or named not read, and the
    progress view shows the strip, the window and the history.
+   **Amended (the user, 2026-11-16, D22)**: P29 ran on P16's photos, so this item holds only in part. Every
+   strike is accounted for and the progress view reads right, but PW's baseline has 5 of its 10 strikes, no
+   block is judged, and no second category has a baseline. The rest waits for a range session, outside M44's
+   close (P29 finding 9).
 3. **The export round-trips**: the lab's `import-export` keeps every powder strike, the state and the crops
    under `data/processed/drills/<player>/low_point/foot_powder/`, a second import of the same zip changes
    nothing, and both photo folders ride the zip and are copied nowhere.
@@ -278,6 +282,14 @@ before it, that could be because the user "missed" and didn't even take a divot.
      (no divot, a divot centred on the line, or a margin the phase sets and documents with its bracket), the
      reader answers `no_direction`, and the app asks *"Which direction were you hitting in?"*: one tap, kept for
      that line (P24, P25). On the desk, a line's side can be given to `read-powder` by hand, for P22's gate.
+- **D22 — P29 runs on the early photos, and the range session is deferred** (the user, 2026-11-16, at P29):
+  *"use the existing photos and put them on the phone alongside the app. Don't delete the existing app
+  data please"*, and, when only part of exit item 2 could hold, *"Tick it, defer the rest"*. P16's 12 photos
+  went onto the iPhone and through the powder drill's From library, with no grass and no camera. The app was
+  installed over the existing one, keeping its data, and the data was copied off over the cable, with no
+  AirDrop (*"i dont want to air drop"*). The baseline's end, two judged blocks, a second category, the camera
+  and its overlay, and P28b's bare-turf count wait for a real range session. M46's D17 deferred that
+  drill's range session the same way.
 
 ## Calls this plan makes
 
@@ -894,6 +906,14 @@ originals to `data/raw/powder/<date>/`, and builds a contact sheet of every stri
 the user to flag. It notes the "For P29" questions earlier phases left for the phone.
 **Done when**: exit items 2 and 3 hold, no strike is flagged wrong, or the finding names what failed and the user
 decides.
+**Decided (the user, 2026-11-16, on P28b finding 6)**: option (c). `POWDER_READER_VERSION` 3 stands as P28b
+left it: the strip registers on turf alone. P29 measures how often the range's turf is bare enough that a photo
+fails to register. Count how many misses (D20) read their old divot as a `new_line` divot, and how many of the
+session's photos failed to register only by `DIFF_MAX_SHARE`. Put both counts in a finding. If any wrong
+reading appears, bring options (a) and (b) back to the user, and do not choose one in the phase.
+**Amended (the user, 2026-11-16, D22)**: P29 ran on P16's photos from the iPhone's library, with no range
+session, and copied the app's data off over the cable instead of exporting a zip and sending it by
+AirDrop. It was ticked on a partial exit item 2 (P29 findings 1 and 9).
 
 ### P30 — 🪟 Docs
 
@@ -3547,6 +3567,9 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    - (b) register on the turf first, and only where the turf picks nothing out, on the soil as before P28b:
      the pin and the miss both answer right, but the P24 limit comes back on bare turf;
    - (c) leave it, and let P29 measure how often range turf is this bare.
+
+   **Decided (the user, 2026-11-16): (c).** Nothing changes before P29; P29 measures it (see P29's
+   *Decided* line).
 7. **The re-sweep** (each tunable either side, over the real gate, P21's pairs and P22's drills; each tunable's
    doc in `diff.rs` carries its bracket and what moved):
    - **Held at both ends**: `DIFF_ACROSS_IN` (1.15, 2.5), `DIFF_SEARCH_ACROSS_IN` (2, 4), `DIFF_LINE_BAND_IN`
@@ -3597,3 +3620,96 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     - Clippy's counts are unchanged: `impact` 6, `contracts` 5, `golf-lab` 19. `cargo fmt --check` is clean,
       `cargo doc` warns about nothing in `powder/` or `low_point`, and the doc-truth test passes (91).
     - The sweep's knobs and debug prints were scaffolding, deleted before the commit, as was a scratch test.
+
+### P29 (2026-11-16) — on the early photos (D22), exit item 2's range half deferred
+
+1. **The user redirected the phase (D22)**: P16's 12 photos were used on the iPhone, with no range session, and
+   the app's data was not to be deleted. So no grass, powder or camera was used: the photos went in through
+   the strike loop's From library (D17). The user filed all 12 under PW, `IMG_3023` included, which by D19 is
+   the 6-iron's. So no second category was drilled.
+2. **The install kept the phone's data, and how it was done.** First a pull of `Documents/` to
+   `target/m44/device-backup-20261116-193934/` (83 files, 87 MB: the golfer and bag, the 2026-10-10 session,
+   its shot, and the tape drill's 34 strikes). Then `flutter run --release -d 00008130-000131212E01001C
+   --no-resident`, which installs over the app. `flutter install` and `flutter test` uninstall first and are
+   never used on this phone (the M38 plan's P29 finding 6). After the install the golfer and bag were still
+   there with their 11-08 times. Three things got in the way:
+   - **The 11-15 profile had expired, and the command line could not make a new one.** `xcodebuild` reported
+     "No Accounts". `defaults read com.apple.dt.Xcode DVTDeveloperAccountManagerAppleIDLists` is empty from
+     this shell, sandboxed or not, while Xcode's own window shows the account. Building once in Xcode (⌘B,
+     with the iPhone as the destination) made the profile (`2651cb96-…`, expires **2026-11-24 02:42 UTC**), and
+     the command line signed with it from then on. Xcode's own build then failed in the Rust hook
+     (`rustup` is not on Xcode's `PATH`; `app/tool/env.sh` puts it there for the command line), which does
+     not matter here. **For any later install**: when the profile has expired, a ⌘B in Xcode is the fix, not
+     the Accounts pane.
+   - **The new profile needed trusting** under Settings → General → VPN & Device Management before the app
+     would launch, as at the M38 plan's P29 finding 5.
+   - `app/tool/device_restore.sh` runs `flutter build ios --release` with no destination, so it cannot
+     register or re-sign for the phone (the M38 plan's P29 finding 4). With the expired build left in
+     `build/`, its install was refused (`0xe8008011`), and nothing on the phone changed.
+3. **The photos went on by AirDrop from the Mac**, sent by `NSSharingService(.sendViaAirDrop)` from a scratch
+   Swift script: 12 sent, landing in Photos with their 11-14 times, so From library took them in time order.
+   **The phone keeps them as HEIC.** `.app/powder_originals/` holds `IMG_2999.heic` … `IMG_3023.heic`, which
+   are not the JPEGs P16 holds. The phone reads that decode, so its numbers differ from the desk's by up to
+   0.4 in (finding 5).
+4. **What the phone stored (reader version 3): 12 strikes on two lines, 5 counted.**
+   - Read: #1 `IMG_2999`, −5.8 to 6.75 in, and #12 `IMG_3023`, 1.6 to 5.35 in on a new line (`ba90-P2`).
+   - Picked: #9 `IMG_3017` and #11 `IMG_3021`.
+   - Declared "No divot": #10 `IMG_3019`, which the reader sent to a pick.
+   - Not read: six as `divot_clipped`, and #3 `IMG_3004` as `no_line`. Nothing was left in
+     `.app/powder_pending/`.
+   - PW is at the baseline with 5 of its 10 counted strikes, and nothing is judged. The user found the
+     progress view right.
+5. **The phone and the desk agree, apart from one photo on a tunable's edge.** The desk read the phone's HEICs,
+   converted by `sips`, in sequence with `read-powder`, and P22's gate read P16's JPEGs. Both give the same
+   outcomes as the phone for 10 of the 12. The read inches are within 0.4 in: the desk has `IMG_2999` at
+   −5.9 to 6.85 from the HEIC and 7.15 from the JPEG, and `IMG_3023` at 1.6 to 5.45.
+   - The phone made `IMG_3017` a pick where the desk says `divot_clipped`. The gate's comment puts it on
+     `LOOSE_SOIL_RATIO`'s low edge.
+   - The phone and the desk agree that `IMG_3019` is a pick, and the golfer declared "No divot" on it.
+   - **For P30**: the gate passes unchanged (2 read, floor 2, 18.5 s).
+6. **The import (exit item 3) holds, on a directory and not on a zip.** At the user's word, the data came off
+   over the cable: `xcrun devicectl device copy from --domain-type appDataContainer --domain-identifier
+   dev.golfcoach.lab --source Documents`, into `data/raw/phone-2026-11-16/` (109 files, 171 MB). That is the
+   stored layout the export zips (the M29 plan's D16), and `import-export` takes a directory as it takes a
+   zip.
+   - The first import copied 51 files with no conflict and ignored 58 under `.app/`: all 12 powder strikes,
+     11 crops and the state, plus the tape drill's 34 strikes and 30 crops, the golfer, the bag, the session
+     and its shot, into a `data/processed/` this Mac did not have.
+   - The second copied nothing: 51 identical, and every file's sha256 unchanged.
+   - The lab's `drills/` matches the phone byte for byte apart from the four `last/` references, which are
+     never imported (C16).
+   - The app's own zip was not cut on the device. P28 checked it on the Simulator, and
+     `export_roundtrip` (40) checks it in `cargo test`.
+   - The 12 HEIC originals are also in `data/raw/powder/2026-11-16/`.
+7. **The by-eye check: nothing flagged.** `target/m44/p29-contact/index.html` (gitignored) shows each strike's
+   original, its stored strip with the line, start and end drawn at 20 px per inch from x = 160, and its
+   reading. It was built by a scratch stdlib script, with nothing added to the repo, and the user flagged no
+   strike.
+8. **P28b's two counts, as far as this session can give them.**
+   - Misses read as a new line's divot: **0**. The one `new_line` is `IMG_3023`, which is a fresh line.
+   - Photos that failed to register only by `DIFF_MAX_SHARE`: **not countable**. The phone stores no
+     registration, and `DiffMiss::Unaligned` folds the share in with two other causes (too little overlap,
+     and the best shift on the search's edge). The gate's pairs print 5 registering pairs and many
+     `Unaligned`, which do not separate them.
+   - These are P16's own photos, on the turf P28b was tuned on, so the bare-turf trade is **still
+     unmeasured**. The range session that D22 defers is where it is measured, and the decision on options
+     (a) and (b) waits for that session.
+9. **Deferred to a range session (D22), outside M44's close:**
+   - the baseline's end, two judged blocks, and a second category's baseline (exit item 2);
+   - P28b's bare-turf count, and the registration figures of P28b finding 8 on new turf;
+   - the camera, never used here, and with it every overlay question of P14 finding 7, P15 finding 7 and P16
+     finding 9;
+   - the phone-only questions of P25 finding 9 (the kept original's orientation, the strip's box), P26 finding
+     7 (the restart icon, the header's wrap, sheet after sheet), P27 finding 6 (beyond "looked right": the
+     inch scale, the order, the 6 pt rows, the `insights` icon) and P28 finding 7 (the widest bar's cap);
+   - the wording of P9 finding 6 and P11 finding 7, and C9's estimated low point, which the user saw
+     only on these strikes.
+   **For P31**: exit item 2 holds only in part, at the user's word (D22). The close records it as deferred,
+   not as passed, and names the range session in the WORKLOG and the ROADMAP.
+   **For P30**: ADR-038's addendum records D22, and that the desk reads a phone HEIC only through `sips`
+   while ffmpeg is not installed. `read-powder` answered `decode_failed` for all 12 HEICs, with no time read
+   from their EXIF.
+10. **Verify**: exit item 3 as finding 6 shows it, both imports' digests compared, and the real gate
+    (`cargo test --release -p golf-lab --test powder_real -- --include-ignored`) passes. No source moved in
+    this phase: nothing under `crates/`, `src/`, `tests/`, `scripts/`, `spec/` or `app/` is newer than the
+    marker, so clippy, `cargo fmt` and Flutter's checks had nothing to hold. The doc-truth test passes (below).
