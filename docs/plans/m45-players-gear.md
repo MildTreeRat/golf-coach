@@ -57,7 +57,7 @@ done:
 | **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ✅ Done *(2026-11-18)* |
 | **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ✅ Done *(2026-11-18)* |
 | **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ✅ Done *(2026-11-18)* |
-| **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ⬜ |
+| **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ✅ Done *(2026-11-18)* |
 | **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ⬜ |
 | **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ⬜ |
 | **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ⬜ |
@@ -476,6 +476,9 @@ since the user said that is the club in the bag. Run `gear-bundle`.
 
 ### P7 — 🔎 The `/gear-lookup` skill, and its first five findings
 
+**Decided (user, 2026-11-18)**: a seeded model is skipped, never looked up over (P6's finding 4). None of the
+five is the Titleist T150 (2023) or the T250 (2025), and the skill refuses to write over a seeded finding.
+
 **Read**: `.claude/skills/next-phase/SKILL.md` (the skill format), P2's shapes, C12.
 **Touch**: `.claude/skills/gear-lookup/SKILL.md`, `gear/findings/`, `gear/raw/`, the bundle.
 **Do**: write the skill: inputs, one subagent per item, the sourcing rules (a value only with a URL, a blank
@@ -514,6 +517,9 @@ per lookup from the call log, whether structured output combined with web search
 until the user decides.
 
 ### P11 — 🔎 The sweep list
+
+**Decided (user, 2026-11-18)**: the two seeded models, the Titleist T150 (2023) and the T250 (2025), go in
+`sweep.json` as `seeded`, not `todo` (P6's finding 4).
 
 **Do**: research each maker's model lines for 2022 to 2026 (clubs by line, bags, balls; Takomo irons only;
 C22's putter brands), and write `gear/sweep.json`: one item per model with its maker, kind, year and state
@@ -698,6 +704,8 @@ fan it out, open a club, both drawers, the toggle, a request, an export, the lab
 and the answer appearing. The drill flows still pass. The workspace runs once.
 
 ### P39 to P45 — 🔎 The sweep, one maker group per phase
+
+**Decided (user, 2026-11-18)**: a `seeded` item is passed over, never looked up (P6's finding 4).
 
 **Do**: `/gear-lookup` over the group's `todo` items in `gear/sweep.json`, each one found and checked, or
 marked `not_found` with why. Then `gear-bundle`. A phase that runs out of room commits and stays 🔄 (rule 1).
@@ -1056,6 +1064,9 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    as seeded). Exit 1 says "the catalogue's rows ... are findings", so replacing needs P11 to say the rows
    live on in `raw/`. The T150 seed's six looked-up slots have no loft, lie or length, so a web finding adds
    what the drawn club needs most.
+   **Decided by the user (2026-11-18): skip.** A web lookup never writes over a seeded finding. P7 picks
+   none of the two seeded models among its five, P11 names both in `sweep.json` as `seeded` rather than
+   `todo`, and P39's Titleist sweep passes over them. The seeds stay as written, blanks and all.
 5. **For P7**: the user's irons now are the Takomo 201 MKII (the M43 key's case and notes, which record the
    Titleists retired on 2026-11-10), and it has no finding. It is the obvious first of P7's five. This Mac's
    `data/processed/golfers/aaron.bag.json` is a phone import whose nine entries are all blank (no make or
@@ -1069,3 +1080,81 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    a default (P14 or P20 picks it, by slot), and C21's typical table (P20's) is met first here.
 8. **For P47**: `gear/README.md` exists and the docs map routes to it. ARCHITECTURE §4 (what is stored where)
    does not name `gear/` yet.
+
+### P7 (2026-11-18, cut short for want of web tools, then resumed the same day)
+
+1. **The skill is written and not yet run**: `.claude/skills/gear-lookup/SKILL.md`, untracked, with P7's row
+   left 🔄. A `phase-runner` started P7 and has no WebSearch, WebFetch or Agent tool (its tools are Read,
+   Edit, Write, Bash, Grep, Glob, Monitor and ToolSearch), so it could not make the five findings, and it
+   did not reach the web another way. **For P7's resumer**: read the skill, run it on the Takomo 201 MKII
+   (P6's finding 5), two more sets from the key with live maker pages (PING i230 and the Cobra KING TEC
+   Hybrid (2025), which adds a wood slot and an adjustable lie, are suggested), one bag and one ball, then
+   commit the skill, the findings, their raw folders, the bundle and this plan together. The user's answer
+   to P6's finding 4 (in the tree since before P7 started) goes in the same commit.
+2. **What was checked without the web.** `gear-check` passes a scratch tree in the form the skill's brief
+   teaches (a variant replacing a base slot, `clubs.*` for every slot, a null year, `"bag": {}`), and the
+   skill's bundle-form check passes both seeds. `.claude/` is outside the doc-truth test's count, so the
+   skill moves no number in `docs/README.md`. Drafts go to `target/gear-drafts/<id>/` (git-ignored) and move
+   into `gear/` only after they pass, so `gear/` never holds a refused file.
+3. **For P11**: the skill reads `gear/sweep.json` as items whose state is `todo`, `found`, `not_found` or
+   `seeded`, and writes `found` with the finding id or `not_found` with why. Those keys are P11's to fix; if
+   they differ, P11 updates the skill's §1 and §5.
+4. **For P23**: the skill names `golf-lab gear-requests` for closing a request and gives it no flags. P23
+   writes the call into the skill's §5 when the verb exists.
+5. **Decided by the user (2026-11-18): widen the phase-runner.** `.claude/agents/phase-runner.md` now lists
+   WebSearch, WebFetch and Agent (uncommitted until P7's commit, which should carry it). The 🔎 phases (P7,
+   P11, P39 to P45) run under `/orchestrate` like any other, with no curl through Bash. **For P7's resumer**:
+   check that the three tools are in your tool list before you start. If they are not, the session started
+   before the agent file changed, so report `BLOCKED` again and say Claude Code needs a restart.
+6. **Resumed, and the five are in.** The resumer had the three tools, kept the skill as the first session left
+   it, ran it on the five items finding 1 suggested (four subagents, then the bag), checked each draft
+   against its quoted pages before moving it in, and amended the skill afterwards (finding 7). `gear-check
+   gear/` passes all seven files, `gear-bundle` wrote revision 2 (seven findings), the two `gear_bundle` pins
+   pass, and all seven files are in the bundle's form. Every finding is method `agent`, model
+   `claude-opus-5-5`, and every value carries a url:
+   - `club-set-takomo-201-mkii-2026`: 4i to PW, loft, lie, length, shaft model, grip and head type, from
+     five review pages. takomogolf.com answered 429 on every fetch and no Wayback copy could be read, so no
+     value is the maker's. The year is golfalot's "Launch Date: January 2026", which the item did not ask.
+   - `club-set-ping-i230-2022`: 3i to PW, with Power Spec and Retro Spec variants, from ping.com,
+     eu.ping.com, the launch release (a reprint) and two reviews. The UW is left out (labelled only UW). The
+     4 to 6 iron lengths are blank because PING's US and EU pages disagree. The year is the release's.
+   - `club-set-cobra-king-tec-hybrid-2025`: 2H to 5H, with standard loft, standard lie, loft range, length,
+     shaft model and grip, read from Cobra's page through its Wayback copy of 2025-10-07 (the live page
+     answered 429). `finish` (satin) is a retailer's.
+   - `ball-titleist-pro-v1-2025`: White and High Optic Yellow, a 3-piece ball (from two reviews), the cast
+     urethane cover and 388 dimples, from Titleist's Media Center release (titleist.com answered 403).
+     Compression is blank: Titleist prints none.
+   - `bag-ping-hoofer-14`: six colourways, stand, 14-way top, 17 pockets, 2.68 kg (5.9 lbs, converted), two
+     straps and legs. The year is null: retailers sell 2023, 2025 and 2026 editions under one name with one
+     spec, and PING's page has no date.
+   Each raw folder is 24 to 60 KB (for P10's C5 measurement).
+7. **The skill changed after the run, in three places.** In §2, the id is the finding's: three of the five
+   came back dated where the item had no year, so a yearless item now matches a dated finding too
+   (`club_set Titleist T150` is the seed, and the user's skip rule holds without a wasted lookup). In §4,
+   the scratch folder keeps the id it was given while the files inside carry the finding's, so the move goes
+   by the finding's id. And in the brief's step 1, when WebFetch summarises or says it cannot quote at length
+   (it did once, on eu.ping.com, and that subagent re-asked row by row), fetch again for short quotes, because
+   a value read only from a summary has no source.
+8. **For P8: match the key's cases by make and model, not by id.** Two of the key's sets came back dated
+   where the key gives no year (`ping-i230` is `club-set-ping-i230-2022`, `takomo-201-mkii` is
+   `club-set-takomo-201-mkii-2026`). A rough comparison by hand, not the grader: PING agrees on 37 values and
+   is blank on 3 (the 4 to 6 iron lengths). Cobra agrees on 12 and wrote nothing where the key is null.
+   Takomo agrees on 20, is blank on the 7 offsets (the maker's page was unreadable), and has **one wrong
+   value**: the 5 iron's length is 38.25 in, as golfergeeks prints it, against the maker's 38.375. A review
+   site's table with no named source got one figure wrong, so P8's table counts it, and it is not fixed by
+   hand (rule 6).
+9. **For P11 and P39 to P45: makers' sites refuse WebFetch often.** titleist.com answered 403,
+   takomogolf.com and cobragolf.com 429, and the Wayback copy worked for Cobra and not for Takomo. ping.com
+   read live. When the maker's page is shut, a finding rests on reviews and retailers, and its notes say so.
+   Each lookup took 5 to 12.5 minutes, 28 to 47 tool calls and 96k to 148k subagent tokens, which is the
+   budget a sweep phase plans against at four at a time. A sweep item without a year will usually come back
+   dated (finding 7).
+10. **For P18 (and P42): say what each `BagType` means.** PING calls the Hoofer 14 a "Carry Bag", its name
+    for walking bags, while every retailer says "Stand Bag". The finding took `stand` from the retailers,
+    and its legs from PING's "Leg Guards Help Leg Separation When Carrying". `BagType`'s doc says only "the
+    bag's four shapes". P18 should define each in words (a stand bag has legs, a carry bag has none) in
+    `contracts::gear`, so the next lookup reads a definition rather than making a judgement call.
+11. **For P14 and P20: appearance is thin.** Only two head shapes came back (PING `cavity`, from reviews,
+    because PING says "players-style iron"; Cobra `hybrid`) and two finishes (PING chrome, Cobra satin).
+    Takomo's "hollow body" leaves its shape blank by the brief's rule. No page in the five gave a colour
+    value, so every colour the renderer draws is a default.

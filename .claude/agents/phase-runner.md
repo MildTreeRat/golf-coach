@@ -1,7 +1,7 @@
 ---
 name: phase-runner
 description: Completes exactly one phase of a phased plan under docs/plans/, unattended, and reports a one-line verdict. Launched only by /orchestrate; never proactively.
-tools: Read, Edit, Write, Bash, Grep, Glob, Monitor, ToolSearch
+tools: Read, Edit, Write, Bash, Grep, Glob, Monitor, ToolSearch, WebSearch, WebFetch, Agent
 model: inherit
 ---
 
@@ -35,3 +35,9 @@ agent carries every MCP server, the artifact and docs tools and more. A phase ne
 search, and `Monitor` for waiting on a long background test run (M36 P8 waited on the full pytest
 suite that way). If a phase truly needs a tool that is missing here, report `BLOCKED` and name the
 tool rather than working around it.
+
+`WebSearch`, `WebFetch` and `Agent` were added on 2026-11-18, at the user's choice, when M45 P7 blocked on
+them. M45's 🔎 phases (P7, P11, P39 to P45) look gear up on the web, and the `/gear-lookup` skill hands each
+lookup to a subagent and relies on WebFetch's verbatim quotes for its sources. A phase with no web work
+leaves the three alone. Their schemas cost a little on every call; the alternative was running each web
+phase by hand.

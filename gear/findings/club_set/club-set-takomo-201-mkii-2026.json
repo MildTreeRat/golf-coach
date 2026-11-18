@@ -1,0 +1,184 @@
+{
+  "finding_id": "club-set-takomo-201-mkii-2026",
+  "kind": "club_set",
+  "make": "Takomo",
+  "model": "201 MKII",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "head_type": "hollow body",
+      "set_composition": "4-PW",
+      "loft_deg": 22.0,
+      "lie_deg": 60.5,
+      "shaft_model": "KBS Tour",
+      "length_in": 38.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "5i",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "head_type": "hollow body",
+      "set_composition": "4-PW",
+      "loft_deg": 25.0,
+      "lie_deg": 61.0,
+      "shaft_model": "KBS Tour",
+      "length_in": 38.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "6i",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "head_type": "hollow body",
+      "set_composition": "4-PW",
+      "loft_deg": 28.0,
+      "lie_deg": 61.5,
+      "shaft_model": "KBS Tour",
+      "length_in": 37.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "7i",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "head_type": "hollow body",
+      "set_composition": "4-PW",
+      "loft_deg": 31.0,
+      "lie_deg": 62.0,
+      "shaft_model": "KBS Tour",
+      "length_in": 37.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "8i",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "head_type": "hollow body",
+      "set_composition": "4-PW",
+      "loft_deg": 36.0,
+      "lie_deg": 62.5,
+      "shaft_model": "KBS Tour",
+      "length_in": 36.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "9i",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "head_type": "hollow body",
+      "set_composition": "4-PW",
+      "loft_deg": 41.0,
+      "lie_deg": 63.0,
+      "shaft_model": "KBS Tour",
+      "length_in": 36.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "pw",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "head_type": "hollow body",
+      "set_composition": "4-PW",
+      "loft_deg": 46.0,
+      "lie_deg": 63.5,
+      "shaft_model": "KBS Tour",
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://golfergeeks.com/takomo-201-mkii-irons-review/",
+      "title": "review: golfergeeks.com, Takomo 201 MKII Irons Review – Premium Performance, Half the Price",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://golfalot.com/equipment-review/takomo-201-mkii-irons-review",
+      "title": "review: golfalot.com, Takomo 201 MKII Irons Review",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.set_composition",
+        "clubs.7i.loft_deg",
+        "clubs.*.shaft_model",
+        "clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://www.nationalclubgolfer.com/reviews/irons/takomo-201-mkii-iron-review/",
+      "title": "review: National Club Golfer, Takomo 201 MKII Iron Review: The perfect upgrade from your first set?",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition"
+      ]
+    },
+    {
+      "url": "https://pluggedingolf.com/takomo-201-mkii-irons-review/",
+      "title": "review: Plugged In Golf, Takomo 201 MKII Irons Review",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.head_type"
+      ]
+    },
+    {
+      "url": "https://breakingeighty.com/takomo-201-mkii-irons",
+      "title": "review: Breaking Eighty, The Takomo 201 MKii Irons are a Very Good Value",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "clubs.7i.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-18T22:51:28Z",
+  "raw_dir": "raw/club-set-takomo-201-mkii-2026",
+  "notes": "Takomo's own page (takomogolf.com/products/iron-201-mkii) answered HTTP 429 on every fetch and no archived copy could be read, so every value is a review site's. Lofts, lies and lengths are golfergeeks.com's table (printed under 'Set Tested', no source named); its 7 iron loft agrees with golfalot and Breaking Eighty. Year 2026 is golfalot's 'Launch Date: January 2026' (NCG: 'The 2026 model'); the item gave none. Shaft and grip are golfalot's 'as standard'; it also mentions 'a choice of different shaft profiles', and reviewers' test sets had KBS Tour 120G stiff and KBS Tour Lite stiff, so flex, shaft material and weight are blank. Offset, head weight, swing weight and finish are blank because no readable page printed them as values (golfalot: 'brushed chrome effect', not classed chrome or satin). golfreviewsguide.com's '5-iron (22 degrees) to gap wedge (46 degrees)' disagrees with the rest and is not used."
+}

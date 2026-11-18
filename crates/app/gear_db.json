@@ -1,7 +1,1031 @@
 {
   "schema_version": 1,
-  "revision": 1,
+  "revision": 2,
   "findings": [
+    {
+      "finding_id": "bag-ping-hoofer-14",
+      "kind": "bag",
+      "make": "PING",
+      "model": "Hoofer 14",
+      "model_year": null,
+      "variants": [
+        {
+          "id": "deep-red-pewter",
+          "name": "Deep Red/Pewter"
+        },
+        {
+          "id": "navy-grey",
+          "name": "Navy/Grey"
+        },
+        {
+          "id": "black",
+          "name": "Black"
+        },
+        {
+          "id": "heather-grey-black",
+          "name": "Heather Grey/Black"
+        },
+        {
+          "id": "black-and-blue-mr-ping",
+          "name": "Black and Blue Mr. PING"
+        },
+        {
+          "id": "gradient-mr-ping",
+          "name": "Gradient Mr. PING"
+        }
+      ],
+      "bag": {
+        "bag_type": "stand",
+        "dividers": 14,
+        "pockets": 17,
+        "weight_kg": 2.68,
+        "straps": 2,
+        "stand_legs": true
+      },
+      "sources": [
+        {
+          "url": "https://ping.com/en-us/shop/bags/hoofer-14",
+          "title": "PING: Hoofer 14 Carry Bag | PING (ping.com, en-US shop)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs",
+            "variants.deep-red-pewter",
+            "variants.navy-grey",
+            "variants.black",
+            "variants.heather-grey-black",
+            "variants.black-and-blue-mr-ping"
+          ]
+        },
+        {
+          "url": "https://eu.ping.com/en-gb/bags/carry-bags/hoofer-14",
+          "title": "PING: Hoofer 14 Carry Bag | PING (eu.ping.com, en-GB)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs",
+            "variants.navy-grey",
+            "variants.black"
+          ]
+        },
+        {
+          "url": "https://www.pingeurope.com/hoofer-14-bag-gradient-mr-ping.html",
+          "title": "PING Europe: Hoofer 14 Golf Carry Bag - Gradient Mr. PING (pingeurope.com)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs",
+            "variants.gradient-mr-ping"
+          ]
+        },
+        {
+          "url": "https://www.tgw.com/p/ping-2026-hoofer-14-golf-stand-bag/-/YT0xMDA5OTE5",
+          "title": "retailer: TGW, PING 2026 Hoofer 14 Golf Stand Bag",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.straps"
+          ]
+        },
+        {
+          "url": "https://golfballs.com/Golf-Bags/Stand/PING-Hoofer-14-Double-Strap-Stand-Bag-2023.htm",
+          "title": "retailer: Golfballs.com, PING Hoofer 14 Double Strap Stand Bag (2023 listing)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.pockets",
+            "bag.straps",
+            "bag.stand_legs"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/accessories/stand-bags/ping-hoofer-14-stand-bag/hoofer-14-stand-bag",
+          "title": "retailer: 2nd Swing, Ping Hoofer 14 Stand Bag",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.stand_legs"
+          ]
+        },
+        {
+          "url": "https://www.wwgolf.com/ping-hoofer-14-stand-bag-2026/",
+          "title": "retailer: Worldwide Golf (wwgolf.com), PING Hoofer 14 Stand Bag | 2026",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs"
+          ]
+        },
+        {
+          "url": "https://www.golfbox.com.au/bags/ping-hoofer-14-stand-bag",
+          "title": "retailer: Golfbox (AU), PING Hoofer 14 Stand Bag",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers"
+          ]
+        },
+        {
+          "url": "https://golfhq.co.nz/products/ping-hoofer-14-mr-ping-black-and-blue",
+          "title": "retailer: Golf HQ (NZ), Ping Hoofer 14 Stand Bag - Mr. Ping",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-opus-5-5"
+      },
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "raw_dir": "raw/bag-ping-hoofer-14",
+      "notes": "PING titles the page \"Hoofer 14 Carry Bag\" and files it under Carry Bags, its name for its walking bags; it prints leg guards \"to help leg separation\" (so stand_legs) but never the word stand, so bag_type stand is the retailers' spec tables. Straps (2) are also the retailers' (TGW \"Dual Strap\", Golfballs.com \"Double Strap\"): PING prints \"Padded, Convertible Shoulder Straps\" with no count. Year is null: PING's pages carry none, and retailers sell 2023, 2025 and 2026 editions under this name with the same 14-way top, 17 pockets, 24L and 5.9 lbs. An earlier Hoofer 14 (8 pockets, about 5.5 lbs, 6 full-length dividers) is on Golfballs.com and in 2nd Swing's Specs block, kept in raw only. PING's colour selector prints its labels run together, so \"Black and Blue Mr. PING\" is read as one label (Golf HQ sells it as \"Mr. Ping\", slug mr-ping-black-and-blue); Gradient Mr. PING is PING Europe's limited edition. Colourway names only retailers print (Sand/Deep Red, Platinum Graffiti/Malibu Rose, TGW's Red/Grey and Grey/Pink) are kept in raw. No page gives a colour value, so panel_colours is blank. Pocket volume (24L) and material (300D polyester) have no field and are in raw."
+    },
+    {
+      "finding_id": "ball-titleist-pro-v1-2025",
+      "kind": "ball",
+      "make": "Titleist",
+      "model": "Pro V1",
+      "model_year": 2025,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "high-optic-yellow",
+          "name": "High Optic Yellow"
+        }
+      ],
+      "ball": {
+        "pieces": 3,
+        "cover": "cast Urethane Elastomer",
+        "dimples": 388
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/245600-titleist-introduces-new-pro-v1-and-pro-v1x-golf-balls/",
+          "title": "Titleist Media Center: Titleist Introduces New Pro V1 and Pro V1x Golf Balls (13 January 2025)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "ball.cover",
+            "ball.dimples",
+            "variants.white",
+            "variants.high-optic-yellow"
+          ]
+        },
+        {
+          "url": "https://golfalot.com/equipment-reviews/titleist-pro-v1-golf-ball-review-832.aspx",
+          "title": "review: Golfalot, Titleist Pro V1 2025 Golf Ball Review",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "ball.pieces",
+            "ball.dimples"
+          ]
+        },
+        {
+          "url": "https://golfmonthly.com/reviews/balls/titleist-2025-pro-v1-golf-ball-review",
+          "title": "review: Golf Monthly, Titleist 2025 Pro V1 Golf Ball Review",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "ball.pieces",
+            "ball.cover",
+            "ball.dimples"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-opus-5-5"
+      },
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "raw_dir": "raw/ball-titleist-pro-v1-2025",
+      "notes": "Titleist's product pages (titleist.com, titleist.co.uk, the Team Titleist blog) answered 403 and web.archive.org could not be fetched, so the maker's source is its Media Center launch release of 13 January 2025, which prints the 388 dimples, the soft cast Urethane Elastomer Cover and the two colours, but no piece count and no compression. Pieces (3) are two review sites' (Golfalot's spec table, Golf Monthly's text). Compression is blank: no maker page prints a number, and the one figure found (87, Golfers Authority) is unattributed on a page that also gives the Pro V1 352 dimples, so it is kept in raw only. Retailers call the yellow 'Yellow'; the maker's name 'High Optic Yellow' is used. The ball is also sold with an Enhanced Alignment sidestamp and in high play numbers, print options rather than colours, kept in raw. No page gave a colour value or the ball's print text, so appearance is blank."
+    },
+    {
+      "finding_id": "club-set-cobra-king-tec-hybrid-2025",
+      "kind": "club_set",
+      "make": "Cobra",
+      "model": "KING TEC Hybrid",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "2h",
+          "make": "Cobra",
+          "model": "KING TEC Hybrid",
+          "model_year": 2025,
+          "head_type": "better player hybrid",
+          "loft_deg": 17.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            15.0,
+            19.0
+          ],
+          "shaft_model": "MCA MMT HYBRID 80",
+          "length_in": 41.25,
+          "grip": "Lamkin Crossline (58R) - Black (48g)"
+        },
+        {
+          "club": "3h",
+          "make": "Cobra",
+          "model": "KING TEC Hybrid",
+          "model_year": 2025,
+          "head_type": "better player hybrid",
+          "loft_deg": 19.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            17.0,
+            21.0
+          ],
+          "shaft_model": "MCA MMT HYBRID 80",
+          "length_in": 40.75,
+          "grip": "Lamkin Crossline (58R) - Black (48g)"
+        },
+        {
+          "club": "4h",
+          "make": "Cobra",
+          "model": "KING TEC Hybrid",
+          "model_year": 2025,
+          "head_type": "better player hybrid",
+          "loft_deg": 22.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            20.0,
+            24.0
+          ],
+          "shaft_model": "MCA MMT HYBRID 80",
+          "length_in": 40.25,
+          "grip": "Lamkin Crossline (58R) - Black (48g)"
+        },
+        {
+          "club": "5h",
+          "make": "Cobra",
+          "model": "KING TEC Hybrid",
+          "model_year": 2025,
+          "head_type": "better player hybrid",
+          "loft_deg": 25.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            23.0,
+            27.0
+          ],
+          "shaft_model": "MCA MMT HYBRID 80",
+          "length_in": 39.75,
+          "grip": "Lamkin Crossline (58R) - Black (48g)"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid",
+        "finish": "satin"
+      },
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20251007062949/https://www.cobragolf.com/products/king-tec-hybrid-2025",
+          "title": "KING TEC Hybrid 2025 | COBRA Golf (Wayback copy of 2025-10-07)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.loft_range_deg",
+            "clubs.*.shaft_model",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://2ndswing.com/golf-clubs/hybrids/cobra-2025-king-tec-hybrid/2025-king-tec-hyg",
+          "title": "retailer: 2nd Swing, Cobra 2025 KING Tec Hybrid",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "clubs.*.adjustable_hosel",
+            "appearance.finish"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-opus-5-5"
+      },
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "raw_dir": "raw/club-set-cobra-king-tec-hybrid-2025",
+      "notes": "Read from Cobra's own US product page through its Wayback copy of 2025-10-07, because the live page (and cobragolf.ca, the en-au page and the retailers on the same host) answered 429 to every fetch. Four slots, 2H to 5H, each with the maker's standard loft, standard lie, FutureFit33 loft range and length. Blank on purpose: shaft_flex, shaft_weight_g and swing_weight, because the maker prints four flexes (X, S, R, A) with a weight and swing weight per flex; shaft_material, because the stock MCA MMT HYBRID 80 is not labelled graphite (every custom option is); face_angle_deg, because the maker says only that it stays square; and bounce, offset, head weight, total weight, COR and conformance, which no page printed. finish is the retailer's (2nd Swing: \"Satin Black Carbon\"); the maker states none. Where 2nd Swing disagrees, the maker's figures stand: the maker's weights are a 12g and a 2g, not two 12g; its 5H is RH only, not RH/LH; and its stock shaft is the MCA MMT HYBRID 80 in X, S, R and A, not \"Mitsubishi MMT 80 (A, R, S)\". Not the KING TEC ONE Length or X ONE Length hybrids, which are separate products."
+    },
+    {
+      "finding_id": "club-set-ping-i230-2022",
+      "kind": "club_set",
+      "make": "PING",
+      "model": "i230",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "power-spec",
+          "name": "Power Spec",
+          "clubs": [
+            {
+              "club": "3i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 19.0,
+              "lie_deg": 59.0,
+              "offset_mm": 5.08,
+              "length_in": 39.0,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "4i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 22.0,
+              "lie_deg": 59.8,
+              "offset_mm": 4.32,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "5i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 25.0,
+              "lie_deg": 60.5,
+              "offset_mm": 3.56,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "6i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 28.0,
+              "lie_deg": 61.3,
+              "offset_mm": 3.05,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "7i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 31.5,
+              "lie_deg": 62.0,
+              "offset_mm": 2.29,
+              "length_in": 37.0,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "8i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 35.5,
+              "lie_deg": 62.8,
+              "offset_mm": 1.78,
+              "length_in": 36.5,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "9i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 40.0,
+              "lie_deg": 63.5,
+              "offset_mm": 1.27,
+              "length_in": 36.0,
+              "swing_weight": "D1.5",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "pw",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 44.5,
+              "lie_deg": 64.1,
+              "offset_mm": 0.76,
+              "length_in": 35.5,
+              "swing_weight": "D2",
+              "grip": "Lamkin Crossline Black"
+            }
+          ]
+        },
+        {
+          "id": "retro-spec",
+          "name": "Retro Spec",
+          "clubs": [
+            {
+              "club": "3i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 21.0,
+              "lie_deg": 59.0,
+              "offset_mm": 5.08,
+              "length_in": 39.0,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "4i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 24.5,
+              "lie_deg": 59.8,
+              "offset_mm": 4.32,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "5i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 28.0,
+              "lie_deg": 60.5,
+              "offset_mm": 3.56,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "6i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 31.5,
+              "lie_deg": 61.3,
+              "offset_mm": 3.05,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "7i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 35.0,
+              "lie_deg": 62.0,
+              "offset_mm": 2.29,
+              "length_in": 37.0,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "8i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 39.0,
+              "lie_deg": 62.8,
+              "offset_mm": 1.78,
+              "length_in": 36.5,
+              "swing_weight": "D1",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "9i",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 43.0,
+              "lie_deg": 63.5,
+              "offset_mm": 1.27,
+              "length_in": 36.0,
+              "swing_weight": "D1.5",
+              "grip": "Lamkin Crossline Black"
+            },
+            {
+              "club": "pw",
+              "make": "PING",
+              "model": "i230",
+              "model_year": 2022,
+              "head_type": "players-style iron",
+              "set_composition": "3-9, PW, UW",
+              "loft_deg": 47.0,
+              "lie_deg": 64.1,
+              "offset_mm": 0.76,
+              "length_in": 35.5,
+              "swing_weight": "D2",
+              "grip": "Lamkin Crossline Black"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 19.0,
+          "lie_deg": 59.0,
+          "bounce_deg": 5.0,
+          "offset_mm": 5.08,
+          "length_in": 39.0,
+          "swing_weight": "D1",
+          "grip": "Lamkin Crossline Black"
+        },
+        {
+          "club": "4i",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 22.5,
+          "lie_deg": 59.8,
+          "bounce_deg": 6.0,
+          "offset_mm": 4.32,
+          "swing_weight": "D1",
+          "grip": "Lamkin Crossline Black"
+        },
+        {
+          "club": "5i",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 26.0,
+          "lie_deg": 60.5,
+          "bounce_deg": 7.0,
+          "offset_mm": 3.56,
+          "swing_weight": "D1",
+          "grip": "Lamkin Crossline Black"
+        },
+        {
+          "club": "6i",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 29.5,
+          "lie_deg": 61.3,
+          "bounce_deg": 8.0,
+          "offset_mm": 3.05,
+          "swing_weight": "D1",
+          "grip": "Lamkin Crossline Black"
+        },
+        {
+          "club": "7i",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 33.0,
+          "lie_deg": 62.0,
+          "bounce_deg": 9.0,
+          "offset_mm": 2.29,
+          "length_in": 37.0,
+          "swing_weight": "D1",
+          "grip": "Lamkin Crossline Black"
+        },
+        {
+          "club": "8i",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 37.0,
+          "lie_deg": 62.8,
+          "bounce_deg": 10.5,
+          "offset_mm": 1.78,
+          "length_in": 36.5,
+          "swing_weight": "D1",
+          "grip": "Lamkin Crossline Black"
+        },
+        {
+          "club": "9i",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 41.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 12.0,
+          "offset_mm": 1.27,
+          "length_in": 36.0,
+          "swing_weight": "D1.5",
+          "grip": "Lamkin Crossline Black"
+        },
+        {
+          "club": "pw",
+          "make": "PING",
+          "model": "i230",
+          "model_year": 2022,
+          "head_type": "players-style iron",
+          "set_composition": "3-9, PW, UW",
+          "loft_deg": 45.0,
+          "lie_deg": 64.1,
+          "bounce_deg": 13.0,
+          "offset_mm": 0.76,
+          "length_in": 35.5,
+          "swing_weight": "D2",
+          "grip": "Lamkin Crossline Black"
+        }
+      ],
+      "appearance": {
+        "head_shape": "cavity",
+        "finish": "chrome"
+      },
+      "sources": [
+        {
+          "url": "https://ping.com/Clubs/Irons/i230",
+          "title": "maker: PING i230 iron (ping.com, en-US)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.3i",
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "clubs.*.swing_weight",
+            "variants.power-spec",
+            "variants.retro-spec",
+            "variants.power-spec.clubs.*",
+            "variants.retro-spec.clubs.*",
+            "variants.power-spec.clubs.*.head_type",
+            "variants.power-spec.clubs.*.set_composition",
+            "variants.power-spec.clubs.*.loft_deg",
+            "variants.power-spec.clubs.*.lie_deg",
+            "variants.power-spec.clubs.*.offset_mm",
+            "variants.power-spec.clubs.*.length_in",
+            "variants.power-spec.clubs.*.swing_weight",
+            "variants.retro-spec.clubs.*.head_type",
+            "variants.retro-spec.clubs.*.set_composition",
+            "variants.retro-spec.clubs.*.loft_deg",
+            "variants.retro-spec.clubs.*.lie_deg",
+            "variants.retro-spec.clubs.*.offset_mm",
+            "variants.retro-spec.clubs.*.length_in",
+            "variants.retro-spec.clubs.*.swing_weight"
+          ]
+        },
+        {
+          "url": "https://eu.ping.com/en-gb/clubs/irons/i230",
+          "title": "maker: PING i230 iron (eu.ping.com, en-GB)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.3i",
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "clubs.*.swing_weight",
+            "variants.power-spec",
+            "variants.retro-spec",
+            "variants.power-spec.clubs.*",
+            "variants.retro-spec.clubs.*",
+            "variants.power-spec.clubs.*.head_type",
+            "variants.power-spec.clubs.*.set_composition",
+            "variants.power-spec.clubs.*.loft_deg",
+            "variants.power-spec.clubs.*.lie_deg",
+            "variants.power-spec.clubs.*.offset_mm",
+            "variants.power-spec.clubs.*.length_in",
+            "variants.power-spec.clubs.*.swing_weight",
+            "variants.retro-spec.clubs.*.head_type",
+            "variants.retro-spec.clubs.*.set_composition",
+            "variants.retro-spec.clubs.*.loft_deg",
+            "variants.retro-spec.clubs.*.lie_deg",
+            "variants.retro-spec.clubs.*.offset_mm",
+            "variants.retro-spec.clubs.*.length_in",
+            "variants.retro-spec.clubs.*.swing_weight"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2022-10-25/ping-advances-popular-i-series-with-new-i230-irons-and-icrossover",
+          "title": "press release reprint (firstcallgolf.com): PING Advances Popular i Series With New i230 Irons and iCrossover, Oct 25, 2022",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.3i",
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.set_composition",
+            "clubs.*.grip",
+            "variants.power-spec",
+            "variants.retro-spec",
+            "variants.power-spec.clubs.*.grip",
+            "variants.retro-spec.clubs.*.grip",
+            "appearance.finish"
+          ]
+        },
+        {
+          "url": "https://calgolfnews.com/ping-i230-irons/",
+          "title": "news: Ping i230 Irons (calgolfnews.com, October 28, 2022)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.5i.loft_deg",
+            "clubs.pw.loft_deg",
+            "clubs.*.grip",
+            "appearance.head_shape",
+            "appearance.finish"
+          ]
+        },
+        {
+          "url": "https://golfalot.com/equipment-review/ping-i230-irons-review",
+          "title": "review: Ping i230 Irons Review (golfalot.com, October 25, 2022)",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-opus-5-5"
+      },
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "raw_dir": "raw/club-set-ping-i230-2022",
+      "notes": "Year 2022 is the launch press release's date (Oct 25, 2022); the item gave no year and PING's own pages print none. The UW (labelled only UW) is left out. The 4, 5 and 6 iron lengths are blank because PING's own pages disagree: ping.com and ca.ping.com print 38 7/8\", 38 1/4\", 37 5/8\", eu.ping.com 38 1/2\", 38\", 37 1/2\" (both in raw). Lie is the Black color code's. Stock shaft and flex are blank: two stock shafts (Dynamic Gold 105, PING Alta CB Black), several flexes. The Power Spec and Retro Spec variants carry the spec row's length, lie, offset and swingweight but no bounce, which PING says varies with non-standard lofts. PING: graphite-shafted swingweights run 2 to 3 points lighter than shown. The grip is the press release's stock grip, not on PING's spec page. head_shape is cavity because reviews say cavity back; PING says players-style iron, but no page fetched says players' cavity back. Head weight, shaft weights, USGA conformity and colours were not printed."
+    },
+    {
+      "finding_id": "club-set-takomo-201-mkii-2026",
+      "kind": "club_set",
+      "make": "Takomo",
+      "model": "201 MKII",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Takomo",
+          "model": "201 MKII",
+          "model_year": 2026,
+          "head_type": "hollow body",
+          "set_composition": "4-PW",
+          "loft_deg": 22.0,
+          "lie_deg": 60.5,
+          "shaft_model": "KBS Tour",
+          "length_in": 38.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "5i",
+          "make": "Takomo",
+          "model": "201 MKII",
+          "model_year": 2026,
+          "head_type": "hollow body",
+          "set_composition": "4-PW",
+          "loft_deg": 25.0,
+          "lie_deg": 61.0,
+          "shaft_model": "KBS Tour",
+          "length_in": 38.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "6i",
+          "make": "Takomo",
+          "model": "201 MKII",
+          "model_year": 2026,
+          "head_type": "hollow body",
+          "set_composition": "4-PW",
+          "loft_deg": 28.0,
+          "lie_deg": 61.5,
+          "shaft_model": "KBS Tour",
+          "length_in": 37.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "7i",
+          "make": "Takomo",
+          "model": "201 MKII",
+          "model_year": 2026,
+          "head_type": "hollow body",
+          "set_composition": "4-PW",
+          "loft_deg": 31.0,
+          "lie_deg": 62.0,
+          "shaft_model": "KBS Tour",
+          "length_in": 37.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "8i",
+          "make": "Takomo",
+          "model": "201 MKII",
+          "model_year": 2026,
+          "head_type": "hollow body",
+          "set_composition": "4-PW",
+          "loft_deg": 36.0,
+          "lie_deg": 62.5,
+          "shaft_model": "KBS Tour",
+          "length_in": 36.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "9i",
+          "make": "Takomo",
+          "model": "201 MKII",
+          "model_year": 2026,
+          "head_type": "hollow body",
+          "set_composition": "4-PW",
+          "loft_deg": 41.0,
+          "lie_deg": 63.0,
+          "shaft_model": "KBS Tour",
+          "length_in": 36.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "pw",
+          "make": "Takomo",
+          "model": "201 MKII",
+          "model_year": 2026,
+          "head_type": "hollow body",
+          "set_composition": "4-PW",
+          "loft_deg": 46.0,
+          "lie_deg": 63.5,
+          "shaft_model": "KBS Tour",
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://golfergeeks.com/takomo-201-mkii-irons-review/",
+          "title": "review: golfergeeks.com, Takomo 201 MKII Irons Review – Premium Performance, Half the Price",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://golfalot.com/equipment-review/takomo-201-mkii-irons-review",
+          "title": "review: golfalot.com, Takomo 201 MKII Irons Review",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.set_composition",
+            "clubs.7i.loft_deg",
+            "clubs.*.shaft_model",
+            "clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://www.nationalclubgolfer.com/reviews/irons/takomo-201-mkii-iron-review/",
+          "title": "review: National Club Golfer, Takomo 201 MKII Iron Review: The perfect upgrade from your first set?",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.head_type",
+            "clubs.*.set_composition"
+          ]
+        },
+        {
+          "url": "https://pluggedingolf.com/takomo-201-mkii-irons-review/",
+          "title": "review: Plugged In Golf, Takomo 201 MKII Irons Review",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.head_type"
+          ]
+        },
+        {
+          "url": "https://breakingeighty.com/takomo-201-mkii-irons",
+          "title": "review: Breaking Eighty, The Takomo 201 MKii Irons are a Very Good Value",
+          "retrieved_at": "2026-11-18T22:51:28Z",
+          "fields": [
+            "clubs.7i.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-opus-5-5"
+      },
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "raw_dir": "raw/club-set-takomo-201-mkii-2026",
+      "notes": "Takomo's own page (takomogolf.com/products/iron-201-mkii) answered HTTP 429 on every fetch and no archived copy could be read, so every value is a review site's. Lofts, lies and lengths are golfergeeks.com's table (printed under 'Set Tested', no source named); its 7 iron loft agrees with golfalot and Breaking Eighty. Year 2026 is golfalot's 'Launch Date: January 2026' (NCG: 'The 2026 model'); the item gave none. Shaft and grip are golfalot's 'as standard'; it also mentions 'a choice of different shaft profiles', and reviewers' test sets had KBS Tour 120G stiff and KBS Tour Lite stiff, so flex, shaft material and weight are blank. Offset, head weight, swing weight and finish are blank because no readable page printed them as values (golfalot: 'brushed chrome effect', not classed chrome or satin). golfreviewsguide.com's '5-iron (22 degrees) to gap wedge (46 degrees)' disagrees with the rest and is not used."
+    },
     {
       "finding_id": "club-set-titleist-t150-2023",
       "kind": "club_set",

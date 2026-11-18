@@ -1,0 +1,127 @@
+{
+  "finding_id": "club-set-cobra-king-tec-hybrid-2025",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "KING TEC Hybrid",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "2h",
+      "make": "Cobra",
+      "model": "KING TEC Hybrid",
+      "model_year": 2025,
+      "head_type": "better player hybrid",
+      "loft_deg": 17.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        15.0,
+        19.0
+      ],
+      "shaft_model": "MCA MMT HYBRID 80",
+      "length_in": 41.25,
+      "grip": "Lamkin Crossline (58R) - Black (48g)"
+    },
+    {
+      "club": "3h",
+      "make": "Cobra",
+      "model": "KING TEC Hybrid",
+      "model_year": 2025,
+      "head_type": "better player hybrid",
+      "loft_deg": 19.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        17.0,
+        21.0
+      ],
+      "shaft_model": "MCA MMT HYBRID 80",
+      "length_in": 40.75,
+      "grip": "Lamkin Crossline (58R) - Black (48g)"
+    },
+    {
+      "club": "4h",
+      "make": "Cobra",
+      "model": "KING TEC Hybrid",
+      "model_year": 2025,
+      "head_type": "better player hybrid",
+      "loft_deg": 22.0,
+      "lie_deg": 58.5,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        20.0,
+        24.0
+      ],
+      "shaft_model": "MCA MMT HYBRID 80",
+      "length_in": 40.25,
+      "grip": "Lamkin Crossline (58R) - Black (48g)"
+    },
+    {
+      "club": "5h",
+      "make": "Cobra",
+      "model": "KING TEC Hybrid",
+      "model_year": 2025,
+      "head_type": "better player hybrid",
+      "loft_deg": 25.0,
+      "lie_deg": 59.0,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        23.0,
+        27.0
+      ],
+      "shaft_model": "MCA MMT HYBRID 80",
+      "length_in": 39.75,
+      "grip": "Lamkin Crossline (58R) - Black (48g)"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid",
+    "finish": "satin"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251007062949/https://www.cobragolf.com/products/king-tec-hybrid-2025",
+      "title": "KING TEC Hybrid 2025 | COBRA Golf (Wayback copy of 2025-10-07)",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.loft_range_deg",
+        "clubs.*.shaft_model",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://2ndswing.com/golf-clubs/hybrids/cobra-2025-king-tec-hybrid/2025-king-tec-hyg",
+      "title": "retailer: 2nd Swing, Cobra 2025 KING Tec Hybrid",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "appearance.finish"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-18T22:51:28Z",
+  "raw_dir": "raw/club-set-cobra-king-tec-hybrid-2025",
+  "notes": "Read from Cobra's own US product page through its Wayback copy of 2025-10-07, because the live page (and cobragolf.ca, the en-au page and the retailers on the same host) answered 429 to every fetch. Four slots, 2H to 5H, each with the maker's standard loft, standard lie, FutureFit33 loft range and length. Blank on purpose: shaft_flex, shaft_weight_g and swing_weight, because the maker prints four flexes (X, S, R, A) with a weight and swing weight per flex; shaft_material, because the stock MCA MMT HYBRID 80 is not labelled graphite (every custom option is); face_angle_deg, because the maker says only that it stays square; and bounce, offset, head weight, total weight, COR and conformance, which no page printed. finish is the retailer's (2nd Swing: \"Satin Black Carbon\"); the maker states none. Where 2nd Swing disagrees, the maker's figures stand: the maker's weights are a 12g and a 2g, not two 12g; its 5H is RH only, not RH/LH; and its stock shaft is the MCA MMT HYBRID 80 in X, S, R and A, not \"Mitsubishi MMT 80 (A, R, S)\". Not the KING TEC ONE Length or X ONE Length hybrids, which are separate products."
+}

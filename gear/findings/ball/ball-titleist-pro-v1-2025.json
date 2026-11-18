@@ -1,0 +1,62 @@
+{
+  "finding_id": "ball-titleist-pro-v1-2025",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Pro V1",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "high-optic-yellow",
+      "name": "High Optic Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "cast Urethane Elastomer",
+    "dimples": 388
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/245600-titleist-introduces-new-pro-v1-and-pro-v1x-golf-balls/",
+      "title": "Titleist Media Center: Titleist Introduces New Pro V1 and Pro V1x Golf Balls (13 January 2025)",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.high-optic-yellow"
+      ]
+    },
+    {
+      "url": "https://golfalot.com/equipment-reviews/titleist-pro-v1-golf-ball-review-832.aspx",
+      "title": "review: Golfalot, Titleist Pro V1 2025 Golf Ball Review",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "ball.pieces",
+        "ball.dimples"
+      ]
+    },
+    {
+      "url": "https://golfmonthly.com/reviews/balls/titleist-2025-pro-v1-golf-ball-review",
+      "title": "review: Golf Monthly, Titleist 2025 Pro V1 Golf Ball Review",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-18T22:51:28Z",
+  "raw_dir": "raw/ball-titleist-pro-v1-2025",
+  "notes": "Titleist's product pages (titleist.com, titleist.co.uk, the Team Titleist blog) answered 403 and web.archive.org could not be fetched, so the maker's source is its Media Center launch release of 13 January 2025, which prints the 388 dimples, the soft cast Urethane Elastomer Cover and the two colours, but no piece count and no compression. Pieces (3) are two review sites' (Golfalot's spec table, Golf Monthly's text). Compression is blank: no maker page prints a number, and the one figure found (87, Golfers Authority) is unattributed on a page that also gives the Pro V1 352 dimples, so it is kept in raw only. Retailers call the yellow 'Yellow'; the maker's name 'High Optic Yellow' is used. The ball is also sold with an Enhanced Alignment sidestamp and in high play numbers, print options rather than colours, kept in raw. No page gave a colour value or the ball's print text, so appearance is blank."
+}

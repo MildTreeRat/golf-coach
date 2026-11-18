@@ -1,0 +1,155 @@
+{
+  "finding_id": "bag-ping-hoofer-14",
+  "kind": "bag",
+  "make": "PING",
+  "model": "Hoofer 14",
+  "model_year": null,
+  "variants": [
+    {
+      "id": "deep-red-pewter",
+      "name": "Deep Red/Pewter"
+    },
+    {
+      "id": "navy-grey",
+      "name": "Navy/Grey"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "heather-grey-black",
+      "name": "Heather Grey/Black"
+    },
+    {
+      "id": "black-and-blue-mr-ping",
+      "name": "Black and Blue Mr. PING"
+    },
+    {
+      "id": "gradient-mr-ping",
+      "name": "Gradient Mr. PING"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 14,
+    "pockets": 17,
+    "weight_kg": 2.68,
+    "straps": 2,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://ping.com/en-us/shop/bags/hoofer-14",
+      "title": "PING: Hoofer 14 Carry Bag | PING (ping.com, en-US shop)",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs",
+        "variants.deep-red-pewter",
+        "variants.navy-grey",
+        "variants.black",
+        "variants.heather-grey-black",
+        "variants.black-and-blue-mr-ping"
+      ]
+    },
+    {
+      "url": "https://eu.ping.com/en-gb/bags/carry-bags/hoofer-14",
+      "title": "PING: Hoofer 14 Carry Bag | PING (eu.ping.com, en-GB)",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs",
+        "variants.navy-grey",
+        "variants.black"
+      ]
+    },
+    {
+      "url": "https://www.pingeurope.com/hoofer-14-bag-gradient-mr-ping.html",
+      "title": "PING Europe: Hoofer 14 Golf Carry Bag - Gradient Mr. PING (pingeurope.com)",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs",
+        "variants.gradient-mr-ping"
+      ]
+    },
+    {
+      "url": "https://www.tgw.com/p/ping-2026-hoofer-14-golf-stand-bag/-/YT0xMDA5OTE5",
+      "title": "retailer: TGW, PING 2026 Hoofer 14 Golf Stand Bag",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps"
+      ]
+    },
+    {
+      "url": "https://golfballs.com/Golf-Bags/Stand/PING-Hoofer-14-Double-Strap-Stand-Bag-2023.htm",
+      "title": "retailer: Golfballs.com, PING Hoofer 14 Double Strap Stand Bag (2023 listing)",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.pockets",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/accessories/stand-bags/ping-hoofer-14-stand-bag/hoofer-14-stand-bag",
+      "title": "retailer: 2nd Swing, Ping Hoofer 14 Stand Bag",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.wwgolf.com/ping-hoofer-14-stand-bag-2026/",
+      "title": "retailer: Worldwide Golf (wwgolf.com), PING Hoofer 14 Stand Bag | 2026",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.golfbox.com.au/bags/ping-hoofer-14-stand-bag",
+      "title": "retailer: Golfbox (AU), PING Hoofer 14 Stand Bag",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers"
+      ]
+    },
+    {
+      "url": "https://golfhq.co.nz/products/ping-hoofer-14-mr-ping-black-and-blue",
+      "title": "retailer: Golf HQ (NZ), Ping Hoofer 14 Stand Bag - Mr. Ping",
+      "retrieved_at": "2026-11-18T22:51:28Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-18T22:51:28Z",
+  "raw_dir": "raw/bag-ping-hoofer-14",
+  "notes": "PING titles the page \"Hoofer 14 Carry Bag\" and files it under Carry Bags, its name for its walking bags; it prints leg guards \"to help leg separation\" (so stand_legs) but never the word stand, so bag_type stand is the retailers' spec tables. Straps (2) are also the retailers' (TGW \"Dual Strap\", Golfballs.com \"Double Strap\"): PING prints \"Padded, Convertible Shoulder Straps\" with no count. Year is null: PING's pages carry none, and retailers sell 2023, 2025 and 2026 editions under this name with the same 14-way top, 17 pockets, 24L and 5.9 lbs. An earlier Hoofer 14 (8 pockets, about 5.5 lbs, 6 full-length dividers) is on Golfballs.com and in 2nd Swing's Specs block, kept in raw only. PING's colour selector prints its labels run together, so \"Black and Blue Mr. PING\" is read as one label (Golf HQ sells it as \"Mr. Ping\", slug mr-ping-black-and-blue); Gradient Mr. PING is PING Europe's limited edition. Colourway names only retailers print (Sand/Deep Red, Platinum Graffiti/Malibu Rose, TGW's Red/Grey and Grey/Pink) are kept in raw. No page gives a colour value, so panel_colours is blank. Pocket volume (24L) and material (300D polyester) have no field and are in raw."
+}
