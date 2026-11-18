@@ -53,7 +53,7 @@ done:
 | **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-18)* — approved by the user |
 | **P1** | 🪟 ADR-039: gear by method, the findings database, spec-built renders, stints | ✅ Done *(2026-11-18)* |
 | **P2** | 🪟 `contracts::gear`: a finding (club set, bag, ball), its appearance, sources and method | ✅ Done *(2026-11-18)* |
-| **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ⬜ |
+| **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ✅ Done *(2026-11-18)* |
 | **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ⬜ |
 | **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ⬜ |
 | **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ⬜ |
@@ -842,3 +842,61 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    colour is lowercase `#rrggbb` only. `BagSpec` counts `straps` (0 to 2) where the plan said "strap", and weighs
    in `weight_kg`. `BallSpec.compression` is an integer, and a word such as "mid" stays in the raw answer. A
    finding with no value at all is refused as a note (ADR-026 §6).
+
+### P3 (2026-11-18)
+
+1. **The player's gear and a request are in `contracts::gear`**: `PlayerGear` (the gear file), `BagChoice`,
+   `BallStint`, `SlotLink`, `Scan`, `Fit`, `GearRequest`, `EntryKey` (a bag entry's name, `(club,
+   recorded_at)`, never written as one value), `GearKind::id_prefix` and `UNIT_QUATERNION_TOLERANCE`, with a
+   module-doc section for each half and a line in `lib.rs`'s crate doc. `tests/gear.rs` gains 23 tests (51 in
+   all), each refusal met in code and from JSON. `cargo test -p contracts` passes whole, fmt is clean, and
+   clippy holds at 5 (all `impact`'s). Lookups for the callers: `PlayerGear::new`, `ball_in_play`, `link_for`
+   and `active_scan_for`.
+2. **What the plan's sketch did not say, and what was chosen.** `PlayerGear` gains **`updated_at`**, as
+   `Bag` has. **`Scan.images_dir` is an `Option`**: a USDZ imported through the document picker came with no
+   images. `usdz` and `images_dir` are derived from the id as `raw_dir` is (`Scan::usdz_path`,
+   `Scan::images_path`: `gear/scans/<id>.usdz`, `.app/scans/<id>/images`), so a file cannot point outside
+   its folders. **`active_scans` is a list of scan ids**, each naming a scan the file holds, **fitted**
+   (C15: only a fitted scan replaces the drawn head), and at most one per entry. "Use the drawn head" removes
+   the id and touches no scan. **The ball timeline is also oldest first** (beyond the plan's two rules),
+   half-open as C8's `[recorded_at, retired_at)` is: one ball ending at the instant the next begins does not
+   overlap it. A stint that ends at the instant it began is kept (a choice, crediting nothing), and one that
+   ends before it began is refused. **Every finding id must be of its place's kind** (a slot links a
+   `club-set-` id, the bag a `bag-` one, a stint and a ball request a `ball-` one). **The player's id is held
+   to `check_player_id`**, Golfer's and Bag's rule and message, not to `gear_slug`'s fixed point, which P2's
+   finding 7 offered for the gear file's ids: it is the golfer's id, and every golfer with a bag should be
+   able to have a gear file. Every other id (variant, scan, request, finding) is `gear_slug`'s fixed point.
+   **Every shape refuses an unknown key**, the gear file included, because the store rewrites the whole file
+   and an older build would otherwise drop a newer build's field silently.
+3. **`Fit` is the whole transform**: a uniform `scale` (> 0), `rotation` as a unit quaternion `[x, y, z, w]`
+   (`simd_quatf`'s order, length within 1e-3 of 1), and `translation_mm` in the drawn head's face frame (C10),
+   all finite. The golfer's "three rotations and a slide" are Swift's controls, composed into it and never
+   stored apart, so no Euler order has to be agreed across the wire. **For P12**: the face frame C10 gives
+   with the mesh is also the frame of a fit's translation, in millimetres, whatever unit the `.gmesh` is
+   written in. **For P37**: Swift writes this shape; non-finite numbers reach it only from code (JSON carries
+   none), and the facade's `validate` call is what refuses them.
+4. **A request** is `request_id` (a slug), `player_id`, `kind`, the golfer's `make`, `model`, `model_year`
+   and `notes`, an optional `photo`, `requested_at` and `answered_by`. It must ask for something (a make or
+   model with a letter or digit, words, or a photo). **Its photo is a file name, `<request_id>.<extension>`,
+   beside the request**, so one request reads the same in the phone's `gear/requests/`, the lab's
+   `data/processed/gear/requests/` and the committed `gear/requests/`. `answered_by` must be a finding of
+   the request's kind. No `answered_at` was added: the answering finding's `retrieved_at` dates the answer.
+5. **For P4**: the request store mints `request_id` (a request is an event, so the id is not derived from
+   what it asks for as a finding's is), unique and a slug, and keeps `<request_id>.json` with the photo
+   beside it. `GearStore::link_slot` and `add_scan` must name an entry by the `recorded_at` **the bag holds
+   after `BagStore::set_entry`**, never the store's own `now`: a choice that `same_club_as` reads as the club
+   already there keeps the old `recorded_at`. `start_ball(now)` closes the open stint at `now` and appends,
+   and the contract refuses the result if `now` is before the open stint's `from` (a clock gone back), so the
+   store refuses or clamps that, its call. Whether a link's or a stint's variant exists in its finding is
+   still the reader's (`Finding::variant`), as P2's finding 2 said.
+6. **For P5**: from JSON each nested shape refuses as it is read, so a file's refusal names
+   `BallStint.to`, not `PlayerGear.balls[0] -> BallStint.to` (the route is named only in code, a test pins
+   both). If `gear-check` checks request files under `gear/requests/`, that is what it will print.
+7. **For P23**: `crates/lab/src/import_export.rs`'s `golfers_file` holds a differing file under `golfers/`
+   that is neither `*.golfer.json` nor `*.bag.json` as a **conflict**, so a phone's `<player>.gear.json`
+   that differs from the lab's would refuse the import until it has a rule of its own. `updated_at` is there
+   for it (newer wins, as a drill's `state.json` does), and that rule is P23's to choose.
+8. **For P21**: P1's finding 3 is still open. Nothing here forecloses its option (b): linking two entries as
+   one physical club would be an additive optional field on `SlotLink`. A ball window is the stint whose
+   `[from, to)` holds the shot's time, and `ball_in_play` is the open one.
+

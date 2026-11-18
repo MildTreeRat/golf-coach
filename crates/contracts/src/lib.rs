@@ -83,7 +83,10 @@
 //! [`drill`]'s shared core (ADR-038 clauses 4, 7 and 8). Untracked as the tape's drill is.
 //! **[`gear`] is the ninth** (M45 P2): one model of a club set, a bag or a ball as a lookup method
 //! found it, each value tied to the source that said it, the one contract the prod and dev methods
-//! both write (ADR-039 clause 1). Gear is not a shot (ADR-034), so nothing here reaches the corpus.
+//! both write (ADR-039 clause 1). Since M45 P3 it also holds what one golfer chose of them, the gear
+//! file [`gear::PlayerGear`] beside the bag, and what they asked the lab to find,
+//! [`gear::GearRequest`] (ADR-039 clause 4). Gear is not a shot (ADR-034), so nothing here reaches
+//! the corpus.
 //!
 //! **M29 P20 brought [`audio`]**, `contracts/audio.py`: the strike cache `{role}.audio.json`, which
 //! the lab writes once it stops being Python's (`crates/lab`). No vector family holds it, because no

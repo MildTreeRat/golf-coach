@@ -1,5 +1,6 @@
-//! The player's gear, as found: one model of a club set, a bag or a ball, with every value it holds
-//! tied to the source that said it. [M45 P2]
+//! The player's gear: each model of a club set, a bag or a ball as a lookup found it, with every
+//! value tied to the source that said it [M45 P2], and what one golfer chose of them and asked the
+//! lab to find [M45 P3].
 //!
 //! [ADR-039](../../../docs/decisions/039-the-players-gear.md) clause 1 is the decision: *which club
 //! is this* is one question with many methods (ADR-037 clause 1's pattern), and every method writes
@@ -87,6 +88,50 @@
 //! method that writes `"loft": 34` instead of `"loft_deg"` would otherwise lose the loft silently and
 //! pass every other check. The cost is that an app reading a finding written by a newer contract
 //! refuses it, which is what a newer pushed database falling back to the bundled one is for (C6, P4).
+//!
+//! # The player's gear: what one golfer chose [M45 P3]
+//!
+//! ADR-039 clause 4: `ClubSpec`, `BagEntry` and `Bag` keep their fields (C7), so what the typed spec
+//! has no field for lives in one file per golfer beside the bag, `golfers/<player>.gear.json`, which
+//! is a [`PlayerGear`]: the bag carried and its colourway, the balls played and when, each bag
+//! entry's link to the finding and variant it was chosen from, and the scans of its head with their
+//! fitted transforms. It names findings by id and copies none, so a finding corrected at the lab
+//! reaches every golfer who chose it with the next push.
+//!
+//! **A bag entry is named by its slot and the instant it was declared**, `(club, recorded_at)`, in
+//! [`SlotLink`] and [`Scan`] alike ([`EntryKey`]). That is the one name an entry has without
+//! widening `BagEntry`, and it is how a retired 7 iron keeps its own finding and scan beside the 7
+//! iron that replaced it (ADR-039 clause 5). `BagStore` moves no entry's `recorded_at` on an edit or
+//! a retirement (`BagEntry::same_club_as`), so the name holds for the entry's life. Whether the bag
+//! holds an entry by that name is the store's and the facade's to check (P4, P22), since this
+//! contract cannot see the bag.
+//!
+//! **The balls are a timeline and the bag is one choice.** A ball is credited with shots (D13: a
+//! ball window is clause 5's rule over [`PlayerGear::balls`]), so each ball keeps its `[from, to)`,
+//! oldest first, and no two overlap, since a shot inside both would be credited to two balls. Only
+//! the last may be open, and it is the ball in play. A bag is drawn and credits nothing, so
+//! choosing another replaces it.
+//!
+//! **Every id here is a slug** by [`gear_slug`]'s rule, because each becomes a file or folder name
+//! (a finding's file, a scan's folder, a request's file), and a finding's id must also be of the
+//! kind its place holds ([`GearKind::id_prefix`]): a ball's finding linked to a 7 iron is a mixed-up
+//! file. The player's id is the golfer's, held to `Golfer`'s and `Bag`'s rule
+//! ([`crate::golfer::check_player_id`]) and refused in their words, so every golfer with a bag can
+//! have a gear file.
+//!
+//! **A key this file does not know is refused here too**, for a reason of its own. The store reads,
+//! changes and rewrites the whole file (P4), so a field a newer build wrote would be dropped,
+//! silently, by an older build's next write, as frozen Python's rewrite of a manifest drops M35's
+//! `intent`. Refusing the file keeps the field (the user's theme: never too much data).
+//!
+//! # A request: what a golfer could not find
+//!
+//! [`GearRequest`] is D6: a golfer who cannot find a club set, a bag or a ball in the database asks
+//! the lab from the phone with whatever they know, the request rides the next export, and the lab
+//! answers it with a finding, named in `answered_by`. A request asks for something (a make, a
+//! model, words or a photo), and its photo is named by the request's own id and sits beside it, so
+//! one request file reads the same in each folder it passes through: the phone's `gear/requests/`,
+//! the lab's `data/processed/gear/requests/`, and the committed `gear/requests/` (C5, C17).
 
 use std::collections::BTreeSet;
 use std::fmt;
@@ -98,6 +143,7 @@ use serde_json::Value;
 
 use crate::club::ClubId;
 use crate::club_spec::ClubSpec;
+use crate::golfer::check_player_id;
 use crate::{each, ge, gt, le, nested, ContractError, Timestamp, Validate};
 
 /// What a finding is about: which of [`Finding`]'s `clubs`, `bag` and `ball` it fills.
@@ -120,6 +166,16 @@ impl GearKind {
             GearKind::ClubSet => "club_set",
             GearKind::Bag => "bag",
             GearKind::Ball => "ball",
+        }
+    }
+
+    /// What every finding id of this kind starts with. [`finding_id`] puts the kind first, so the
+    /// gear file can tell a ball's finding from a bag's by its id alone, without the finding.
+    pub const fn id_prefix(self) -> &'static str {
+        match self {
+            GearKind::ClubSet => "club-set-",
+            GearKind::Bag => "bag-",
+            GearKind::Ball => "ball-",
         }
     }
 }
@@ -822,6 +878,472 @@ impl Validate for Finding {
     }
 }
 
+/// A bag entry's name in the gear file: its slot and the instant it was declared (the module doc's
+/// *The player's gear*). Never written as one value: [`SlotLink`] and [`Scan`] each hold the two
+/// fields flat, as `BagEntry` does.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash)]
+pub struct EntryKey {
+    pub club: ClubId,
+    pub recorded_at: Timestamp,
+}
+
+impl fmt::Display for EntryKey {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "the {} declared at {}", self.club, self.recorded_at)
+    }
+}
+
+/// The bag the golfer carries (D1): a bag finding and its colourway.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self", deny_unknown_fields)]
+pub struct BagChoice {
+    pub finding_id: String,
+    /// A [`Variant::id`] of that finding, the colourway, or `None` for the finding's base look.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant: Option<String>,
+    pub chosen_at: Timestamp,
+}
+
+crate::validated!(BagChoice);
+
+impl Validate for BagChoice {
+    fn validate(&self) -> Result<(), ContractError> {
+        finding_of("BagChoice.finding_id", &self.finding_id, GearKind::Bag)?;
+        variant_slug("BagChoice.variant", self.variant.as_deref())
+    }
+}
+
+/// One ball played over `[from, to)` (D13), `to` `None` while it is the ball in play.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self", deny_unknown_fields)]
+pub struct BallStint {
+    pub finding_id: String,
+    /// A [`Variant::id`] of that finding, the ball's colour, or `None` for the base.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant: Option<String>,
+    pub from: Timestamp,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub to: Option<Timestamp>,
+}
+
+crate::validated!(BallStint);
+
+/// A stint ending at the instant it began is kept: it is a choice the golfer made and replaced, and
+/// its window credits no shot. One ending before it began is a clock gone wrong, not history.
+impl Validate for BallStint {
+    fn validate(&self) -> Result<(), ContractError> {
+        finding_of("BallStint.finding_id", &self.finding_id, GearKind::Ball)?;
+        variant_slug("BallStint.variant", self.variant.as_deref())?;
+        match self.to {
+            Some(to) if to < self.from => Err(ContractError {
+                field: "BallStint.to".to_string(),
+                problem: format!("{to} is before the stint began, at {}", self.from),
+            }),
+            _ => Ok(()),
+        }
+    }
+}
+
+/// Which finding, and which of its variants, one bag entry was chosen from (C7: the entry holds the
+/// spec, and this holds where it came from and everything the spec has no field for).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self", deny_unknown_fields)]
+pub struct SlotLink {
+    pub club: ClubId,
+    /// The entry's `BagEntry.recorded_at`, which with `club` names it.
+    pub recorded_at: Timestamp,
+    pub finding_id: String,
+    /// A [`Variant::id`] of that finding, a loft or a loft spec, or `None` for the base set.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub variant: Option<String>,
+}
+
+crate::validated!(SlotLink);
+
+impl SlotLink {
+    pub fn key(&self) -> EntryKey {
+        EntryKey {
+            club: self.club,
+            recorded_at: self.recorded_at,
+        }
+    }
+}
+
+impl Validate for SlotLink {
+    fn validate(&self) -> Result<(), ContractError> {
+        finding_of("SlotLink.finding_id", &self.finding_id, GearKind::ClubSet)?;
+        variant_slug("SlotLink.variant", self.variant.as_deref())
+    }
+}
+
+/// How far a fit's rotation may be from a unit quaternion and still be one. Swift writes an `f32`
+/// `simd_quatf`, whose normalized length is off by about 1e-7, so this admits every rotation Swift
+/// makes and refuses what is not a rotation at all: zeros, or three Euler angles and a stray `1.0`.
+/// Ours (M45 P3), and revised only if a fit Swift saved is refused.
+pub const UNIT_QUATERNION_TOLERANCE: f64 = 1e-3;
+
+/// Where a scanned head sits on the drawn shaft (C15): the transform Swift's automatic fit set and
+/// the golfer's nudges moved, saved whole so the head is drawn the same way every time.
+///
+/// RealityKit's and SceneKit's own parts, a uniform scale, a rotation as a quaternion and a
+/// translation, so Swift applies it as it stands. The golfer's "three rotations and a slide" are
+/// Swift's controls and are composed into it, never stored apart: three Euler angles would need an
+/// order agreed on both sides of the wire, and a quaternion needs none.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self", deny_unknown_fields)]
+pub struct Fit {
+    /// From the scan's units to the drawn head's: first set so the scan's heel-to-toe length is the
+    /// drawn head's (Rust's number, C15).
+    pub scale: f64,
+    /// A unit quaternion, `[x, y, z, w]` as `simd_quatf` holds it.
+    pub rotation: [f64; 4],
+    /// Millimetres, in the drawn head's face frame (C10).
+    pub translation_mm: [f64; 3],
+}
+
+crate::validated!(Fit);
+
+/// Every number finite, the scale positive, and the rotation a rotation. `serde_json` carries no
+/// infinity or NaN, so a non-finite number reaches here only assembled in code, from the facade.
+impl Validate for Fit {
+    fn validate(&self) -> Result<(), ContractError> {
+        let numbers = std::iter::once(("scale", self.scale))
+            .chain(self.rotation.iter().map(|v| ("rotation", *v)))
+            .chain(self.translation_mm.iter().map(|v| ("translation_mm", *v)));
+        for (name, value) in numbers {
+            if !value.is_finite() {
+                return Err(ContractError {
+                    field: format!("Fit.{name}"),
+                    problem: format!("{value} is not a finite number"),
+                });
+            }
+        }
+        gt("Fit.scale", self.scale, 0.0)?;
+        let length = self.rotation.iter().map(|v| v * v).sum::<f64>().sqrt();
+        if (length - 1.0).abs() > UNIT_QUATERNION_TOLERANCE {
+            return Err(ContractError {
+                field: "Fit.rotation".to_string(),
+                problem: format!(
+                    "{:?} has length {length}, and a rotation is a unit quaternion",
+                    self.rotation
+                ),
+            });
+        }
+        Ok(())
+    }
+}
+
+/// One scan of one bag entry's head (D3, C14): its model, the images it was built from, and how it
+/// is fitted onto the drawn shaft.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self", deny_unknown_fields)]
+pub struct Scan {
+    pub scan_id: String,
+    pub club: ClubId,
+    /// The entry's `BagEntry.recorded_at`, which with `club` names it.
+    pub recorded_at: Timestamp,
+    /// The model, relative to the data root: always [`Scan::usdz_path`] of the id (C14).
+    pub usdz: String,
+    /// Every capture image, relative to the data root: always [`Scan::images_path`] of the id for a
+    /// scan captured on the phone, and `None` for a USDZ imported through the document picker,
+    /// which arrived with no images (C14).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub images_dir: Option<String>,
+    /// When it was captured, or imported.
+    pub captured_at: Timestamp,
+    /// `None` until Swift's automatic fit has run (C15).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub fit: Option<Fit>,
+}
+
+crate::validated!(Scan);
+
+impl Scan {
+    /// Where a scan's model is kept under the data root (C14).
+    pub fn usdz_path(scan_id: &str) -> String {
+        format!("gear/scans/{scan_id}.usdz")
+    }
+
+    /// Where a scan's capture images are kept under the data root (C14), beside the drill originals
+    /// in `.app/`, which the export carries the same way (C17).
+    pub fn images_path(scan_id: &str) -> String {
+        format!(".app/scans/{scan_id}/images")
+    }
+
+    pub fn key(&self) -> EntryKey {
+        EntryKey {
+            club: self.club,
+            recorded_at: self.recorded_at,
+        }
+    }
+}
+
+/// The paths are derived from the id, as a finding's `raw_dir` is, so a gear file cannot point a
+/// scan at a file outside its own folders.
+impl Validate for Scan {
+    fn validate(&self) -> Result<(), ContractError> {
+        slug("Scan.scan_id", &self.scan_id)?;
+        let usdz = Scan::usdz_path(&self.scan_id);
+        if self.usdz != usdz {
+            return Err(ContractError {
+                field: "Scan.usdz".to_string(),
+                problem: format!("{:?} is not {usdz:?}", self.usdz),
+            });
+        }
+        if let Some(dir) = &self.images_dir {
+            let images = Scan::images_path(&self.scan_id);
+            if *dir != images {
+                return Err(ContractError {
+                    field: "Scan.images_dir".to_string(),
+                    problem: format!("{dir:?} is not {images:?}"),
+                });
+            }
+        }
+        nested("Scan.fit", self.fit.as_ref())
+    }
+}
+
+/// One golfer's gear file, `golfers/<player>.gear.json` (ADR-039 clause 4). The module doc says
+/// what it holds and why.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self", deny_unknown_fields)]
+pub struct PlayerGear {
+    /// The golfer's `player_id`, which names the file.
+    pub player_id: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub bag: Option<BagChoice>,
+    /// Oldest first, none overlapping, only the last open.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub balls: Vec<BallStint>,
+    /// At most one per entry. An entry with none was declared by hand and not chosen.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub slots: Vec<SlotLink>,
+    /// Every scan ever made or imported, kept when it is not drawn (C15).
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub scans: Vec<Scan>,
+    /// The scans drawn in place of their entry's head, by id: fitted, and at most one per entry.
+    /// Ids rather than a flag on each scan or a map by entry, so "use the drawn head" removes one id
+    /// and touches no scan, and no second copy of an entry's name can disagree with the scan's.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub active_scans: Vec<String>,
+    /// When the store last wrote the file, as `Bag.updated_at` is, and the instant an import
+    /// compares two copies by (P23).
+    pub updated_at: Timestamp,
+}
+
+crate::validated!(PlayerGear);
+
+impl PlayerGear {
+    /// A golfer's gear before anything is chosen.
+    pub fn new(player_id: &str, now: Timestamp) -> PlayerGear {
+        PlayerGear {
+            player_id: player_id.to_string(),
+            bag: None,
+            balls: Vec::new(),
+            slots: Vec::new(),
+            scans: Vec::new(),
+            active_scans: Vec::new(),
+            updated_at: now,
+        }
+    }
+
+    /// The ball in play: the open stint, which can only be the last.
+    pub fn ball_in_play(&self) -> Option<&BallStint> {
+        self.balls.last().filter(|stint| stint.to.is_none())
+    }
+
+    /// Which finding an entry was chosen from, if it was chosen.
+    pub fn link_for(&self, key: EntryKey) -> Option<&SlotLink> {
+        self.slots.iter().find(|link| link.key() == key)
+    }
+
+    /// The scan drawn in place of an entry's head, if one is.
+    pub fn active_scan_for(&self, key: EntryKey) -> Option<&Scan> {
+        self.active_scans
+            .iter()
+            .filter_map(|id| self.scans.iter().find(|scan| scan.scan_id == *id))
+            .find(|scan| scan.key() == key)
+    }
+
+    fn check_balls(&self) -> Result<(), ContractError> {
+        each("PlayerGear.balls", &self.balls)?;
+        for (i, pair) in self.balls.windows(2).enumerate() {
+            let (earlier, later) = (&pair[0], &pair[1]);
+            let (a, b) = (i, i + 1);
+            let problem = if later.from < earlier.from {
+                format!(
+                    "balls[{b}] began at {}, before balls[{a}] did, at {}: the timeline is \
+                     oldest first",
+                    later.from, earlier.from
+                )
+            } else {
+                match earlier.to {
+                    None => format!(
+                        "balls[{a}] is still open and balls[{b}] began after it: only the last \
+                         ball is in play"
+                    ),
+                    Some(to) if later.from < to => format!(
+                        "balls[{a}] and balls[{b}] overlap: balls[{b}] began at {}, before \
+                         balls[{a}] ended at {to}, so a shot between would be both balls'",
+                        later.from
+                    ),
+                    Some(_) => continue,
+                }
+            };
+            return Err(ContractError {
+                field: "PlayerGear.balls".to_string(),
+                problem,
+            });
+        }
+        Ok(())
+    }
+
+    fn check_slots(&self) -> Result<(), ContractError> {
+        each("PlayerGear.slots", &self.slots)?;
+        let mut seen = BTreeSet::new();
+        for link in &self.slots {
+            if !seen.insert(link.key()) {
+                return Err(ContractError {
+                    field: "PlayerGear.slots".to_string(),
+                    problem: format!(
+                        "{} is linked twice, and an entry is chosen once",
+                        link.key()
+                    ),
+                });
+            }
+        }
+        Ok(())
+    }
+
+    fn check_scans(&self) -> Result<(), ContractError> {
+        each("PlayerGear.scans", &self.scans)?;
+        let mut ids = BTreeSet::new();
+        for scan in &self.scans {
+            if !ids.insert(scan.scan_id.as_str()) {
+                return Err(ContractError {
+                    field: "PlayerGear.scans".to_string(),
+                    problem: format!("{:?} appears twice", scan.scan_id),
+                });
+            }
+        }
+        let mut drawn = BTreeSet::new();
+        for id in &self.active_scans {
+            let field = "PlayerGear.active_scans".to_string();
+            let Some(scan) = self.scans.iter().find(|scan| scan.scan_id == *id) else {
+                return Err(ContractError {
+                    field,
+                    problem: format!("{id:?} names no scan this file holds"),
+                });
+            };
+            if scan.fit.is_none() {
+                return Err(ContractError {
+                    field,
+                    problem: format!(
+                        "{id:?} has no fit, and only a fitted scan replaces the drawn head (C15)"
+                    ),
+                });
+            }
+            if !drawn.insert(scan.key()) {
+                return Err(ContractError {
+                    field,
+                    problem: format!(
+                        "{} has two heads drawn: {id:?} and another, and is drawn with one",
+                        scan.key()
+                    ),
+                });
+            }
+        }
+        Ok(())
+    }
+}
+
+/// The player first, then the file in its order: the bag, the balls, the links, the scans.
+impl Validate for PlayerGear {
+    fn validate(&self) -> Result<(), ContractError> {
+        check_player_id("PlayerGear", &self.player_id)?;
+        nested("PlayerGear.bag", self.bag.as_ref())?;
+        self.check_balls()?;
+        self.check_slots()?;
+        self.check_scans()
+    }
+}
+
+/// What a golfer asked the lab to find (D6), and the finding that answered it. The module doc's *A
+/// request* says how it travels.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(remote = "Self", deny_unknown_fields)]
+pub struct GearRequest {
+    /// Minted by the request store (P4), and the file's name.
+    pub request_id: String,
+    pub player_id: String,
+    pub kind: GearKind,
+    /// The golfer's words, as typed: what the lab searches for, not a value it found.
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub make: String,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub model: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model_year: Option<i64>,
+    #[serde(default, skip_serializing_if = "String::is_empty")]
+    pub notes: String,
+    /// A photo of the thing, by file name beside the request: `<request_id>.<extension>`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub photo: Option<String>,
+    pub requested_at: Timestamp,
+    /// The finding the lab answered with, of the request's kind. `None` while it is open.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub answered_by: Option<String>,
+}
+
+crate::validated!(GearRequest);
+
+impl GearRequest {
+    fn check_photo(&self) -> Result<(), ContractError> {
+        let Some(photo) = &self.photo else {
+            return Ok(());
+        };
+        let extension = photo
+            .strip_prefix(self.request_id.as_str())
+            .and_then(|rest| rest.strip_prefix('.'))
+            .unwrap_or("");
+        if extension.is_empty() || !extension.bytes().all(|b| b.is_ascii_alphanumeric()) {
+            return Err(ContractError {
+                field: "GearRequest.photo".to_string(),
+                problem: format!(
+                    "{photo:?} is not the request's own name and an extension, {:?}",
+                    format!("{}.jpg", self.request_id)
+                ),
+            });
+        }
+        Ok(())
+    }
+}
+
+/// The ids first, then that it asks for something, then its photo and its answer.
+impl Validate for GearRequest {
+    fn validate(&self) -> Result<(), ContractError> {
+        slug("GearRequest.request_id", &self.request_id)?;
+        check_player_id("GearRequest", &self.player_id)?;
+        let says_something = [&self.make, &self.model]
+            .iter()
+            .any(|text| !gear_slug(text).is_empty())
+            || !self.notes.trim().is_empty()
+            || self.photo.is_some();
+        if !says_something {
+            return Err(ContractError {
+                field: "GearRequest".to_string(),
+                problem: "names no make, model, words or photo, so it asks the lab for nothing"
+                    .to_string(),
+            });
+        }
+        self.check_photo()?;
+        match &self.answered_by {
+            Some(id) => finding_of("GearRequest.answered_by", id, self.kind),
+            None => Ok(()),
+        }
+    }
+}
+
 /// Lowercase ASCII letters and digits, every run of anything else one hyphen, none at either end.
 /// The module doc says why ASCII and what that costs.
 pub fn gear_slug(text: &str) -> String {
@@ -847,6 +1369,45 @@ pub fn gear_slug(text: &str) -> String {
 pub fn finding_id(kind: GearKind, make: &str, model: &str, model_year: Option<i64>) -> String {
     let year = model_year.map(|year| year.to_string()).unwrap_or_default();
     gear_slug(&format!("{} {make} {model} {year}", kind.as_str()))
+}
+
+/// An id the gear file or a request holds is [`gear_slug`]'s fixed point: nothing it would change,
+/// and not empty.
+fn slug(field: &str, id: &str) -> Result<(), ContractError> {
+    if !id.is_empty() && gear_slug(id) == id {
+        return Ok(());
+    }
+    Err(ContractError {
+        field: field.to_string(),
+        problem: format!(
+            "{id:?} is not a slug (lowercase ASCII letters and digits, single hyphens, expected \
+             {:?})",
+            gear_slug(id)
+        ),
+    })
+}
+
+/// A finding's id, as the gear file or a request names one, and of the kind its place holds.
+fn finding_of(field: &str, id: &str, kind: GearKind) -> Result<(), ContractError> {
+    slug(field, id)?;
+    if id.starts_with(kind.id_prefix()) {
+        return Ok(());
+    }
+    Err(ContractError {
+        field: field.to_string(),
+        problem: format!(
+            "{id:?} is not a {kind} finding's id, which begins {:?}",
+            kind.id_prefix()
+        ),
+    })
+}
+
+/// A variant is named by its [`Variant::id`], which is a slug, or not at all.
+fn variant_slug(field: &str, variant: Option<&str>) -> Result<(), ContractError> {
+    match variant {
+        Some(id) => slug(field, id),
+        None => Ok(()),
+    }
 }
 
 /// Does the listed path `listed` support the value at `value`? Equal, or equal but for a `*` in a

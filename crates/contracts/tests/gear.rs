@@ -6,14 +6,23 @@
 //! slots are distinct, colours parse, a web method cites pages, and **every value names a source**.
 //! Each refusal is checked where it can arrive, assembled in code (`validate`) and read from JSON,
 //! because `gear-check` reads files a model wrote (P5) and the app assembles choices in code (P22).
+//!
+//! **Since P3, the player's gear file and a request** (ADR-039 clause 4, D6), held the same two ways:
+//! every id a slug and every finding id of its place's kind, the ball timeline oldest first with no
+//! two balls in play at once, an entry linked once, a scan's files where its id puts them, a fit a
+//! rotation with finite numbers, an active scan a fitted one of this file, and a request that asks
+//! for something with its photo beside it.
 
 use contracts::club::ClubId;
 use contracts::club_spec::ClubSpec;
 use contracts::gear::{
-    finding_id, gear_slug, Appearance, BagSpec, BagType, BallSpec, Colour, Finding, Finish,
-    GearKind, HeadShape, LookupMethod, MethodKind, Source, Variant,
+    finding_id, gear_slug, Appearance, BagChoice, BagSpec, BagType, BallSpec, BallStint, Colour,
+    EntryKey, Finding, Finish, Fit, GearKind, GearRequest, HeadShape, LookupMethod, MethodKind,
+    PlayerGear, Scan, SlotLink, Source, Variant,
 };
 use contracts::{Timestamp, Validate};
+use serde::de::DeserializeOwned;
+use serde::Serialize;
 use serde_json::{json, Value};
 
 fn at() -> Timestamp {
@@ -932,4 +941,685 @@ fn a_typed_single_club_is_a_set_of_one() {
     let value = json_of(&finding);
     assert_eq!(value["method"], json!({"kind": "typed"}));
     assert!(value["sources"][0].get("url").is_none());
+}
+
+// --- The player's gear and a request [M45 P3] ---------------------------------------------------
+
+fn minute(m: u32) -> Timestamp {
+    Timestamp::parse(&format!("2026-11-18T12:{m:02}:00Z")).unwrap()
+}
+
+const T150: &str = "club-set-titleist-t150-2023";
+const T250: &str = "club-set-titleist-t250-2025";
+const PRO_V1: &str = "ball-titleist-pro-v1-2025";
+const STADRY: &str = "bag-titleist-players-4-stadry-2024";
+
+fn ball_stint(from: u32, to: Option<u32>) -> BallStint {
+    BallStint {
+        finding_id: PRO_V1.into(),
+        variant: Some("white".into()),
+        from: minute(from),
+        to: to.map(minute),
+    }
+}
+
+fn link(club: ClubId, at: u32, finding: &str) -> SlotLink {
+    SlotLink {
+        club,
+        recorded_at: minute(at),
+        finding_id: finding.into(),
+        variant: None,
+    }
+}
+
+fn fitted() -> Fit {
+    Fit {
+        scale: 0.98,
+        rotation: [0.0, 0.0, 0.0, 1.0],
+        translation_mm: [0.0, 1.5, -2.0],
+    }
+}
+
+fn scan(id: &str, club: ClubId, at: u32, fit: Option<Fit>) -> Scan {
+    Scan {
+        scan_id: id.into(),
+        club,
+        recorded_at: minute(at),
+        usdz: Scan::usdz_path(id),
+        images_dir: Some(Scan::images_path(id)),
+        captured_at: minute(at + 30),
+        fit,
+    }
+}
+
+/// A golfer's gear: a stand bag in black and red; a white Pro V1 played, then a yellow one in play
+/// from the instant the white one ended; a T150 7 iron retired (declared at minute 0) and the T250
+/// that replaced it (declared at minute 20), each linked to its own set; and the T250's head
+/// scanned, fitted and drawn.
+fn gear() -> PlayerGear {
+    PlayerGear {
+        player_id: "aaron".into(),
+        bag: Some(BagChoice {
+            finding_id: STADRY.into(),
+            variant: Some("black-red".into()),
+            chosen_at: minute(1),
+        }),
+        balls: vec![
+            ball_stint(0, Some(10)),
+            BallStint {
+                variant: Some("yellow".into()),
+                ..ball_stint(10, None)
+            },
+        ],
+        slots: vec![
+            link(ClubId::SevenIron, 0, T150),
+            link(ClubId::SevenIron, 20, T250),
+        ],
+        scans: vec![scan("aaron-7i-1", ClubId::SevenIron, 20, Some(fitted()))],
+        active_scans: vec!["aaron-7i-1".into()],
+        updated_at: minute(59),
+    }
+}
+
+fn request() -> GearRequest {
+    GearRequest {
+        request_id: "20261118-120000-takomo".into(),
+        player_id: "aaron".into(),
+        kind: GearKind::ClubSet,
+        make: "Takomo".into(),
+        model: "201 MKII".into(),
+        model_year: None,
+        notes: "the irons in my bag".into(),
+        photo: Some("20261118-120000-takomo.heic".into()),
+        requested_at: minute(0),
+        answered_by: None,
+    }
+}
+
+/// Refused assembled in code and read from JSON, both saying `expected`.
+fn refused_both<T: Validate + Serialize + DeserializeOwned>(value: &T, expected: &str) {
+    let in_code = value.validate().unwrap_err().to_string();
+    assert!(in_code.contains(expected), "in code: {in_code}");
+    let written = serde_json::to_value(value).unwrap();
+    let as_json = serde_json::from_value::<T>(written)
+        .err()
+        .map(|err| err.to_string())
+        .unwrap_or_default();
+    assert!(as_json.contains(expected), "as json: {as_json}");
+}
+
+fn round_trips<T: Validate + Serialize + DeserializeOwned + PartialEq + std::fmt::Debug>(
+    value: &T,
+) {
+    assert_eq!(value.validate(), Ok(()));
+    let text = serde_json::to_string_pretty(value).unwrap();
+    let restored: T = serde_json::from_str(&text).unwrap();
+    assert_eq!(&restored, value);
+    assert_eq!(serde_json::to_string_pretty(&restored).unwrap(), text);
+}
+
+#[test]
+fn a_players_gear_round_trips_through_json() {
+    round_trips(&gear());
+    let written = serde_json::to_value(gear()).unwrap();
+    assert_eq!(
+        written["slots"][0],
+        json!({"club": "7i", "recorded_at": "2026-11-18T12:00:00Z", "finding_id": T150})
+    );
+    assert_eq!(
+        written["balls"][1].get("to"),
+        None,
+        "the ball in play has no end"
+    );
+}
+
+/// What the store writes for a golfer who has chosen nothing yet: no empty list or blank choice.
+#[test]
+fn a_new_gear_file_is_a_player_and_a_time() {
+    let fresh = PlayerGear::new("aaron", minute(0));
+    let expected = json!({"player_id": "aaron", "updated_at": "2026-11-18T12:00:00Z"});
+    assert_eq!(serde_json::to_value(&fresh).unwrap(), expected);
+    assert_eq!(
+        serde_json::from_value::<PlayerGear>(expected).unwrap(),
+        fresh
+    );
+    assert_eq!(fresh.ball_in_play(), None);
+}
+
+/// The retired 7 iron and the one that replaced it are one slot and two entries, each with its own.
+#[test]
+fn an_entry_is_named_by_its_slot_and_when_it_was_declared() {
+    let gear = gear();
+    let current = EntryKey {
+        club: ClubId::SevenIron,
+        recorded_at: minute(20),
+    };
+    let retired = EntryKey {
+        club: ClubId::SevenIron,
+        recorded_at: minute(0),
+    };
+    assert_eq!(gear.link_for(current).unwrap().finding_id, T250);
+    assert_eq!(gear.link_for(retired).unwrap().finding_id, T150);
+    let elsewhere = EntryKey {
+        club: ClubId::EightIron,
+        recorded_at: minute(20),
+    };
+    assert_eq!(gear.link_for(elsewhere), None);
+    assert_eq!(gear.active_scan_for(current).unwrap().scan_id, "aaron-7i-1");
+    assert_eq!(gear.active_scan_for(retired), None);
+    assert_eq!(
+        current.to_string(),
+        "the 7i declared at 2026-11-18T12:20:00Z"
+    );
+}
+
+#[test]
+fn the_ball_in_play_is_the_open_stint() {
+    let gear = gear();
+    assert_eq!(
+        gear.ball_in_play().and_then(|b| b.variant.as_deref()),
+        Some("yellow")
+    );
+    let mut put_away = gear.clone();
+    put_away.balls[1].to = Some(minute(40));
+    assert_eq!(put_away.validate(), Ok(()));
+    assert_eq!(put_away.ball_in_play(), None);
+}
+
+#[test]
+fn the_players_id_is_held_to_the_golfers_rule() {
+    let mut named = gear();
+    named.player_id = "Aaron Sierra".into();
+    refused_both(
+        &named,
+        "PlayerGear.player_id: player_id 'Aaron Sierra' is not a slug",
+    );
+}
+
+#[test]
+fn every_id_in_the_gear_file_is_a_slug() {
+    let mut bag = gear();
+    bag.bag.as_mut().unwrap().variant = Some("Black/Red".into());
+    refused_both(
+        &bag,
+        "BagChoice.variant: \"Black/Red\" is not a slug (lowercase ASCII letters \
+         and digits, single hyphens, expected \"black-red\")",
+    );
+
+    let mut ball = gear();
+    ball.balls[0].finding_id = "ball-Titleist-pro-v1".into();
+    refused_both(
+        &ball,
+        "BallStint.finding_id: \"ball-Titleist-pro-v1\" is not a slug",
+    );
+
+    let mut slot = gear();
+    slot.slots[1].variant = Some("10.5".into());
+    refused_both(&slot, "SlotLink.variant: \"10.5\" is not a slug");
+
+    let mut scanned = gear();
+    scanned.scans[0].scan_id = "../aaron".into();
+    refused_both(&scanned, "Scan.scan_id: \"../aaron\" is not a slug");
+
+    let mut empty = gear();
+    empty.slots[0].finding_id = String::new();
+    refused_both(&empty, "SlotLink.finding_id: \"\" is not a slug");
+
+    // From JSON each shape refuses as it is read, so the route to it is named only in code.
+    let routes = [
+        bag.validate(),
+        ball.validate(),
+        slot.validate(),
+        scanned.validate(),
+    ]
+    .map(|refusal| refusal.unwrap_err().field);
+    assert_eq!(
+        routes,
+        [
+            "PlayerGear.bag -> BagChoice.variant",
+            "PlayerGear.balls[0] -> BallStint.finding_id",
+            "PlayerGear.slots[1] -> SlotLink.variant",
+            "PlayerGear.scans[0] -> Scan.scan_id",
+        ]
+    );
+}
+
+#[test]
+fn a_finding_id_is_of_the_kind_its_place_holds() {
+    for kind in GearKind::ALL {
+        assert_eq!(kind.id_prefix(), format!("{}-", gear_slug(kind.as_str())));
+        assert!(finding_id(kind, "Make", "Model", None).starts_with(kind.id_prefix()));
+    }
+
+    let mut bag = gear();
+    bag.bag.as_mut().unwrap().finding_id = PRO_V1.into();
+    refused_both(
+        &bag,
+        "BagChoice.finding_id: \"ball-titleist-pro-v1-2025\" is not a bag finding's id, which \
+         begins \"bag-\"",
+    );
+
+    let mut ball = gear();
+    ball.balls[1].finding_id = T150.into();
+    refused_both(
+        &ball,
+        "BallStint.finding_id: \"club-set-titleist-t150-2023\" is not a ball finding's id",
+    );
+
+    let mut slot = gear();
+    slot.slots[0].finding_id = STADRY.into();
+    refused_both(
+        &slot,
+        "SlotLink.finding_id: \"bag-titleist-players-4-stadry-2024\" is not a club_set \
+         finding's id, which begins \"club-set-\"",
+    );
+}
+
+#[test]
+fn overlapping_ball_stints_are_refused() {
+    let mut overlapping = gear();
+    overlapping.balls = vec![ball_stint(0, Some(10)), ball_stint(5, None)];
+    refused_both(
+        &overlapping,
+        "PlayerGear.balls: balls[0] and balls[1] overlap: balls[1] began at \
+         2026-11-18T12:05:00Z, before balls[0] ended at 2026-11-18T12:10:00Z, so a shot between \
+         would be both balls'",
+    );
+
+    // `[from, to)`: a ball that ends at the instant the next begins shares no instant with it.
+    let mut touching = gear();
+    touching.balls = vec![
+        ball_stint(0, Some(10)),
+        ball_stint(10, Some(20)),
+        ball_stint(20, None),
+    ];
+    assert_eq!(touching.validate(), Ok(()));
+}
+
+#[test]
+fn only_the_last_ball_is_in_play() {
+    let mut two_open = gear();
+    two_open.balls = vec![ball_stint(0, None), ball_stint(10, None)];
+    refused_both(
+        &two_open,
+        "PlayerGear.balls: balls[0] is still open and balls[1] began after it: only the last ball \
+         is in play",
+    );
+
+    let mut open_between = gear();
+    open_between.balls = vec![
+        ball_stint(0, Some(5)),
+        ball_stint(5, None),
+        ball_stint(10, Some(20)),
+    ];
+    refused_both(
+        &open_between,
+        "balls[1] is still open and balls[2] began after it",
+    );
+}
+
+#[test]
+fn the_ball_timeline_is_oldest_first() {
+    let mut backwards = gear();
+    backwards.balls = vec![ball_stint(10, Some(20)), ball_stint(0, Some(5))];
+    refused_both(
+        &backwards,
+        "PlayerGear.balls: balls[1] began at 2026-11-18T12:00:00Z, before balls[0] did, at \
+         2026-11-18T12:10:00Z: the timeline is oldest first",
+    );
+}
+
+/// A ball replaced at the instant it was chosen is kept as a choice and credits nothing; one that
+/// ends before it began is refused.
+#[test]
+fn a_ball_stint_ends_no_earlier_than_it_began() {
+    let mut reversed = gear();
+    reversed.balls = vec![ball_stint(10, Some(5))];
+    refused_both(
+        &reversed,
+        "BallStint.to: 2026-11-18T12:05:00Z is before the stint began, at \
+         2026-11-18T12:10:00Z",
+    );
+
+    let mut replaced_at_once = gear();
+    replaced_at_once.balls = vec![ball_stint(10, Some(10)), ball_stint(10, None)];
+    assert_eq!(replaced_at_once.validate(), Ok(()));
+}
+
+#[test]
+fn an_entry_is_linked_once_and_a_retired_entry_keeps_its_own() {
+    // `gear()` links two 7 irons, one retired, which is two entries and not a repeat.
+    assert_eq!(gear().validate(), Ok(()));
+
+    let mut twice = gear();
+    twice.slots.push(SlotLink {
+        variant: Some("power-spec".into()),
+        ..link(ClubId::SevenIron, 20, T150)
+    });
+    refused_both(
+        &twice,
+        "PlayerGear.slots: the 7i declared at 2026-11-18T12:20:00Z is linked twice, and an entry \
+         is chosen once",
+    );
+}
+
+#[test]
+fn a_scans_files_are_where_its_id_puts_them() {
+    assert_eq!(Scan::usdz_path("aaron-7i-1"), "gear/scans/aaron-7i-1.usdz");
+    assert_eq!(
+        Scan::images_path("aaron-7i-1"),
+        ".app/scans/aaron-7i-1/images"
+    );
+
+    let mut elsewhere = gear();
+    elsewhere.scans[0].usdz = "gear/scans/other.usdz".into();
+    refused_both(
+        &elsewhere,
+        "Scan.usdz: \"gear/scans/other.usdz\" is not \
+         \"gear/scans/aaron-7i-1.usdz\"",
+    );
+
+    let mut outside = gear();
+    outside.scans[0].images_dir = Some("../../Documents".into());
+    refused_both(
+        &outside,
+        "Scan.images_dir: \"../../Documents\" is not \".app/scans/aaron-7i-1/images\"",
+    );
+
+    // A USDZ imported through the document picker came with no images.
+    let mut imported = gear();
+    imported.scans[0].images_dir = None;
+    round_trips(&imported);
+}
+
+#[test]
+fn a_scan_id_appears_once() {
+    let mut twice = gear();
+    twice
+        .scans
+        .push(scan("aaron-7i-1", ClubId::EightIron, 0, None));
+    refused_both(&twice, "PlayerGear.scans: \"aaron-7i-1\" appears twice");
+}
+
+/// `serde_json` carries no infinity or NaN, so those two reach a fit only in code.
+#[test]
+fn a_fits_numbers_are_finite() {
+    let cases = [
+        (
+            Fit {
+                scale: f64::NAN,
+                ..fitted()
+            },
+            "Fit.scale: NaN is not a finite number",
+        ),
+        (
+            Fit {
+                translation_mm: [0.0, f64::INFINITY, 0.0],
+                ..fitted()
+            },
+            "Fit.translation_mm: inf is not a finite number",
+        ),
+        (
+            Fit {
+                rotation: [0.0, f64::NEG_INFINITY, 0.0, 1.0],
+                ..fitted()
+            },
+            "Fit.rotation: -inf is not a finite number",
+        ),
+    ];
+    for (fit, expected) in cases {
+        let refusal = fit.validate().unwrap_err().to_string();
+        assert_eq!(refusal, expected);
+    }
+    let mut in_gear = gear();
+    in_gear.scans[0].fit = Some(Fit {
+        scale: f64::NAN,
+        ..fitted()
+    });
+    let refusal = in_gear.validate().unwrap_err().to_string();
+    assert!(
+        refusal.starts_with("PlayerGear.scans[0] -> Scan.fit -> Fit.scale"),
+        "{refusal}"
+    );
+}
+
+#[test]
+fn a_fits_scale_is_positive_and_its_rotation_a_unit_quaternion() {
+    refused_both(
+        &Fit {
+            scale: 0.0,
+            ..fitted()
+        },
+        "Fit.scale: 0 is not > 0",
+    );
+    refused_both(
+        &Fit {
+            rotation: [0.0; 4],
+            ..fitted()
+        },
+        "Fit.rotation: [0.0, 0.0, 0.0, 0.0] has length 0, and a rotation is a unit quaternion",
+    );
+    // Three Euler angles in degrees and a stray 1.0, the mistake the tolerance is there to catch.
+    refused_both(
+        &Fit {
+            rotation: [10.0, 0.0, 5.0, 1.0],
+            ..fitted()
+        },
+        "a rotation is a unit quaternion",
+    );
+    // What Swift writes: an `f32` `simd_quatf`, 30 degrees about the face's up axis.
+    let half = 15.0f32.to_radians();
+    let swift = [0.0f32, half.sin(), 0.0, half.cos()].map(f64::from);
+    round_trips(&Fit {
+        rotation: swift,
+        ..fitted()
+    });
+}
+
+#[test]
+fn an_active_scan_is_a_fitted_scan_this_file_holds() {
+    let mut unknown = gear();
+    unknown.active_scans = vec!["aaron-7i-2".into()];
+    refused_both(
+        &unknown,
+        "PlayerGear.active_scans: \"aaron-7i-2\" names no scan this file holds",
+    );
+
+    let mut unfitted = gear();
+    unfitted.scans[0].fit = None;
+    refused_both(
+        &unfitted,
+        "PlayerGear.active_scans: \"aaron-7i-1\" has no fit, and only a fitted scan replaces the \
+         drawn head (C15)",
+    );
+
+    let mut two_heads = gear();
+    two_heads
+        .scans
+        .push(scan("aaron-7i-2", ClubId::SevenIron, 20, Some(fitted())));
+    two_heads.active_scans.push("aaron-7i-2".into());
+    refused_both(
+        &two_heads,
+        "PlayerGear.active_scans: the 7i declared at 2026-11-18T12:20:00Z has two heads drawn: \
+         \"aaron-7i-2\" and another, and is drawn with one",
+    );
+
+    // "Use the drawn head": the id leaves the list and every scan stays.
+    let mut drawn_head = two_heads.clone();
+    drawn_head.active_scans.clear();
+    assert_eq!(drawn_head.validate(), Ok(()));
+    assert_eq!(drawn_head.scans.len(), 2);
+}
+
+/// The store rewrites the whole file, so a field it does not know would be dropped on its next
+/// write. Refused instead, at the top and inside.
+#[test]
+fn a_key_the_gear_file_does_not_know_is_refused_rather_than_dropped() {
+    let mut top = serde_json::to_value(gear()).unwrap();
+    top["favourite"] = json!("7i");
+    let refusal = serde_json::from_value::<PlayerGear>(top)
+        .unwrap_err()
+        .to_string();
+    assert!(refusal.contains("unknown field `favourite`"), "{refusal}");
+
+    let mut inside = serde_json::to_value(gear()).unwrap();
+    inside["slots"][0]["same_club_as"] = json!("2026-11-18T12:00:00Z");
+    let refusal = serde_json::from_value::<PlayerGear>(inside)
+        .unwrap_err()
+        .to_string();
+    assert!(
+        refusal.contains("unknown field `same_club_as`"),
+        "{refusal}"
+    );
+
+    let mut asked = serde_json::to_value(request()).unwrap();
+    asked["colour"] = json!("black");
+    let refusal = serde_json::from_value::<GearRequest>(asked)
+        .unwrap_err()
+        .to_string();
+    assert!(refusal.contains("unknown field `colour`"), "{refusal}");
+}
+
+#[test]
+fn a_request_round_trips_open_and_answered() {
+    let open = request();
+    round_trips(&open);
+    let written = serde_json::to_value(&open).unwrap();
+    assert_eq!(written.get("answered_by"), None);
+    assert_eq!(
+        written.get("model_year"),
+        None,
+        "a year not given is not written"
+    );
+
+    let answered = GearRequest {
+        answered_by: Some(finding_id(GearKind::ClubSet, "Takomo", "201 MKII", None)),
+        ..request()
+    };
+    round_trips(&answered);
+    assert_eq!(
+        serde_json::to_value(&answered).unwrap()["answered_by"],
+        "club-set-takomo-201-mkii"
+    );
+}
+
+#[test]
+fn a_request_asks_for_something() {
+    let nothing = GearRequest {
+        make: String::new(),
+        model: "  ".into(),
+        notes: " \n".into(),
+        photo: None,
+        ..request()
+    };
+    refused_both(
+        &nothing,
+        "GearRequest: names no make, model, words or photo, so it asks the lab for nothing",
+    );
+    // A make with no letter or digit names nothing a search could use.
+    refused_both(
+        &GearRequest {
+            make: "♦".into(),
+            ..nothing.clone()
+        },
+        "asks the lab for nothing",
+    );
+    let each_alone = [
+        GearRequest {
+            make: "Takomo".into(),
+            ..nothing.clone()
+        },
+        GearRequest {
+            model: "201 MKII".into(),
+            ..nothing.clone()
+        },
+        GearRequest {
+            notes: "my dad's old bag".into(),
+            ..nothing.clone()
+        },
+        GearRequest {
+            photo: Some("20261118-120000-takomo.jpg".into()),
+            ..nothing.clone()
+        },
+    ];
+    for asked in each_alone {
+        assert_eq!(asked.validate(), Ok(()), "{asked:?}");
+    }
+}
+
+#[test]
+fn a_requests_photo_is_named_by_its_id_and_sits_beside_it() {
+    for photo in [
+        "../20261118-120000-takomo.heic",
+        "other.heic",
+        "20261118-120000-takomo.",
+        "20261118-120000-takomo",
+        "20261118-120000-takomo.heic/../../x",
+        "20261118-120000-takomo.he ic",
+        "20261118-120000-takomo-2.heic",
+    ] {
+        let misplaced = GearRequest {
+            photo: Some(photo.into()),
+            ..request()
+        };
+        refused_both(&misplaced, "GearRequest.photo: ");
+        assert!(
+            misplaced
+                .validate()
+                .unwrap_err()
+                .problem
+                .contains("\"20261118-120000-takomo.jpg\""),
+            "{photo:?}"
+        );
+    }
+    for photo in ["20261118-120000-takomo.jpg", "20261118-120000-takomo.HEIC"] {
+        let beside = GearRequest {
+            photo: Some(photo.into()),
+            ..request()
+        };
+        assert_eq!(beside.validate(), Ok(()), "{photo:?}");
+    }
+}
+
+#[test]
+fn a_request_is_answered_by_a_finding_of_its_kind() {
+    refused_both(
+        &GearRequest {
+            answered_by: Some(PRO_V1.into()),
+            ..request()
+        },
+        "GearRequest.answered_by: \"ball-titleist-pro-v1-2025\" is not a club_set finding's id",
+    );
+    refused_both(
+        &GearRequest {
+            answered_by: Some("Takomo 201".into()),
+            ..request()
+        },
+        "GearRequest.answered_by: \"Takomo 201\" is not a slug",
+    );
+    let ball = GearRequest {
+        kind: GearKind::Ball,
+        answered_by: Some(PRO_V1.into()),
+        ..request()
+    };
+    assert_eq!(ball.validate(), Ok(()));
+}
+
+#[test]
+fn a_requests_ids_are_slugs() {
+    refused_both(
+        &GearRequest {
+            request_id: "2026-11-18T12:00".into(),
+            photo: None,
+            ..request()
+        },
+        "GearRequest.request_id: \"2026-11-18T12:00\" is not a slug",
+    );
+    refused_both(
+        &GearRequest {
+            player_id: "../aaron".into(),
+            ..request()
+        },
+        "GearRequest.player_id: player_id '../aaron' is not a slug",
+    );
 }
