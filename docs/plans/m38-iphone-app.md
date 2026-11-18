@@ -1872,3 +1872,17 @@ and 10 first.**
 9. **For P36**: `app/tool/whole_flow.sh` does not run `events`, since it was outside the Touch line and a
    changed script would need a Simulator run to be verified. It was run by hand on that script's zip (item 5).
    Adding `bay events "$zip"` after `bars` is one line, if the close wants the flow to exercise it.
+
+### For P35, from M44 P30 (2026-11-18)
+
+**The drills reach the docs P35 writes, and one of P4 finding 4's stale sentences is half true again.** M44 P30 wrote
+the two drills into `docs/ARCHITECTURE.md` §1, §2 and §4 and `CLAUDE.md`'s crate sentences, and left
+`crates/app` itself to this phase:
+- `CLAUDE.md` still has no `crates/app` row. When P35 writes it, it should name the two drill facades,
+  `app::drill` (M46, the tape) and `app::powder` (M44, foot powder, with `read_photo` over `impact::powder`),
+  each a facade under `api/` with its logic outside it. The `crates/impact` sentence already names both callers.
+- **`crates/app → impact` is a real edge since M46**: `app::drill` reads the tape and `app::powder` the
+  powder line, though the phone still decodes no replay clip (D4). So §2's M42 paragraph now reads "`golf-lab →
+  impact` was its one edge, and since M46 `crates/app → impact` is the second". Its "once M38's `crates/app`
+  calls it", about the replay, and `CLAUDE.md`'s "M38's `crates/app` is the next" were left for this phase.
+  Correct them for the replay alone, not for the crate.

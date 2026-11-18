@@ -107,20 +107,22 @@ use crate::{each, ge, nested, ContractError, Timestamp, Validate};
 /// are real.
 pub const BLOCK_SIZE: usize = 10;
 
-/// A block with at least this many strikes inside its circle moves the club in a level (D8). **The
-/// user's, provisional, M46 interview**, revised the way [`BLOCK_SIZE`] is, and read with it: 7 of
-/// 10.
+/// A block with at least this many strikes inside its circle moves the club in a level (D8), and
+/// since M44 inside its window for the low-point drill (the M44 plan's D7). **The user's,
+/// provisional, M46 interview**, revised the way [`BLOCK_SIZE`] is, and read with it: 7 of 10.
 pub const MOVE_IN_AT: usize = 7;
 
-/// A block with at most this many strikes inside its circle moves the club out a level (D8). **The
-/// user's, provisional, M46 interview**, revised as [`MOVE_IN_AT`] is. Between the two, the level
-/// stays.
+/// A block with at most this many strikes inside its circle (or, since M44, its window) moves the
+/// club out a level (D8). **The user's, provisional, M46 interview**, revised as [`MOVE_IN_AT`] is.
+/// Between the two, the level stays.
 pub const MOVE_OUT_AT: usize = 3;
 
 /// The start level is the tightest circle holding at least this many of the baseline's strikes
 /// (C11): half of them, so the ladder starts at the tightest circle the baseline already half
 /// fills. **The user's, provisional, M46 interview**, revised as [`BLOCK_SIZE`] is. If even the widest holds fewer, the baseline
-/// suggests differential practice (C13).
+/// suggests differential practice (C13). The low-point drill takes the same rule over its windows,
+/// and starts at the widest when none holds this many, since it has no differential stage (the M44
+/// plan's C6, ADR-038 clause 8).
 pub const BASELINE_HOLDS: usize = 5;
 
 /// The pattern is taken over a club's last this-many positioned strikes in the baseline, ladder and
@@ -722,7 +724,9 @@ pub struct LevelEntry {
     /// The level after.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub to: Option<usize>,
-    /// The judged block's counted strikes, by [`TapeStrike::strike_id`], in the order they landed.
+    /// The judged block's counted strikes, by [`DrillRecord::strike_id`] (a [`TapeStrike`]'s, or since
+    /// M44 a `contracts::powder::PowderStrike`'s, whose state keeps this same history), in the order
+    /// they landed.
     pub block: Vec<String>,
 }
 

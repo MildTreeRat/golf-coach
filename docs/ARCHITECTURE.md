@@ -163,6 +163,26 @@ cargo run --release --bin golf-lab -- read-tape PHOTO... --label T --hand right|
 #   crop.png. exit 0 every photo read · 1 any not · 2 usage. The real-photo gate is
 #   crates/lab/tests/strike_tape.rs (CONFORMANCE §2)
 
+# The foot-powder reader, on photos of a powder line on grass and its divots, nothing stored (M44)
+cargo run --release --bin golf-lab -- read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]...
+                     [--sequence] [--review DIR]
+#   one JSON line a photo: the line, found at any turn (its ends, width and turn_deg, the turn
+#   that stands it up the photo), the scale ball (centre, radius, px_per_in), the target's side
+#   (toward, and from: divot, given or carried) and the strip, then read (new_line, and each new
+#   divot's start_in and end_in from the line, + after it), needs_pick, or not_read with reason,
+#   sentence and retake_helps. There is no --hand: the side is the photo's, off the side the
+#   line's first divot runs further onto (the M44 plan's D21), and --toward gives a photo's side
+#   by hand where it cannot, as the phone's "Which direction were you hitting in?" does. A FOLDER
+#   is read in the order its captured.jsonl says its photos were taken, never by name.
+#   --sequence reads each photo against the line's reference, the whole strip of the last photo
+#   read or picked: a photo that registers to it takes its side (carried) and has only its new
+#   soil read, and one that does not is a new line's. --review DIR writes DIR/<stem>/photo.png,
+#   turned.png (the photo turned so the line runs up it) and strip.png, and DIR/contact.png, the
+#   sheet the user flags a wrong reading on. exit 0 every photo read · 1 any needing a pick or
+#   not read · 2 usage, a path not there, or no photo. A phone's HEIC decodes through ffmpeg
+#   only; without it, convert with `sips -s format jpeg` first. The real-photo gate is
+#   crates/lab/tests/powder_real.rs (CONFORMANCE §2)
+
 # One photo through the same reader, nothing stored: the shot, or null (M29 P7)
 cargo run --release --bin golf-ocr -- read <photo> [--json | --boxes] [--device D] [--session S]
                      [--min-confidence X] [--models DIR]
@@ -172,11 +192,16 @@ cargo run --release --bin golf-ocr -- read <photo> [--json | --boxes] [--device 
 #   cannot be combined with --json. The device still decides the rotation vote's labels
 
 # The phone's export merged into the stores, no script twin (M29 P31): a zip or a directory of
-# sessions/, shots/ and golfers/ exactly as crates/storage writes them (the M29 plan's D16)
+# sessions/, shots/ and golfers/ exactly as crates/storage writes them (the M29 plan's D16), and
+# since M46 drills/
 cargo run --release --bin golf-lab -- import-export EXPORT [--sessions-dir D] [--shots-dir D]
-                     [--golfers-dir D] [--dry-run]
+                     [--golfers-dir D] [--drills-dir D] [--dry-run]
 #   new files copied, identical ones skipped, a shot or photo entry whose photo is stored left
-#   as stored; one file that differs refuses the whole import, naming each (the plan's C11)
+#   as stored; one file that differs refuses the whole import, naming each (the plan's C11).
+#   A drill it knows, the tape's and since M44 foot powder's, is merged rather than copied:
+#   strikes by strike_id, the state the newer by updated_at, a crop kept if absent, and last/,
+#   the phone's reference for its next photo, never imported. Every .app/ entry is ignored and
+#   counted, the drill photos' kept originals among them
 #   exit 0 imported (or importable) · 1 refused on a conflict · 2 not a stored layout this
 #   reads, or a write failed part way
 
@@ -711,14 +736,48 @@ for the reports.
 
 **M42 added a fourteenth crate, with one edge.** `crates/impact` depends on nothing, std only, and
 decodes no video: frames arrive as RGB bytes, from `golf_lab::ffmpeg` on this box and from the
-phone's own decoder once M38's `crates/app` calls it. **`golf-lab → impact` is its one edge**, and no
-other crate depends on it. `crates/ocr/tests/ort_reach.rs` guards it anyway, although it has no
-dependency to guard, because of that later caller. `crates/lab` also took `image` (PNG only, already
+phone's own decoder once M38's `crates/app` calls it. **`golf-lab → impact` was its one edge**, and
+since M46 `crates/app → impact` is the second, for the drill readers (below). `crates/ocr/tests/ort_reach.rs`
+guards it, although it has no dependency to guard, because of that phone-side caller. `crates/lab` also took `image` (PNG only, already
 in the lock through `ocr`) for a clip's grid frame and `read-impact`'s review images. The edge M42
 did not add is as deliberate: **`is_lit` lives in `screen`**, where both hosts' boxes reach it, and
 `crates/ocr` only measures the `TextBox.rgb` it reads. What a device reads from its replay rather
 than its screen is a declaration in `contracts` (`capability::FieldSource`), and `screen::tile_refusals`
 names such a field `misread` without looking for a tile, so `screen` holds no reference to `impact`.
+
+**The drills are modules, not crates, and the edges decided where each piece went** (M46 and M47 for
+the impact drill by STRIKEPRO tape, ADR-037; M44 for the low-point drill by foot powder, ADR-038). M44
+generalized what the tape drill had into a core both drills share, with the tape's behaviour and stored
+bytes unchanged. Each drill is split the way the graded profile is:
+- **the shapes** are in `contracts`. `face_impact` and `low_point` are each question's one shape, with
+  each method declaring what it sees, and each reader's version key, `TAPE_READER_VERSION` and
+  `POWDER_READER_VERSION`. `drill` holds the tape's strike and state and, since M44, the core: the
+  `DrillRecord` and `DrillStateDoc` traits, the ladder's rhythm constants and the ids' spelling. `powder`
+  holds the second drill's strike, its line, its state and the window table;
+- **the store** is `storage::drill_store`, `DrillStore<R, S>` over a drill's record and state, the tape's
+  store its default and `PowderStore` the second;
+- **the judgments** are in `analysis`. `drill` holds the tape's ladder, pattern and suggestions and,
+  since M44, the ladder's rhythm both drills step by. `powder` derives inside a window, ball first and
+  the estimated low point from a strike, and stores none of them;
+- **the words** are `feedback`'s `drill_rules` and `powder_rules`;
+- **the readers** are `crates/impact`'s `tape` and `powder`, std only. `powder` finds the line at any
+  turn and turns the photo so it runs up it, scales by the next ball on it, takes the target's side off
+  the line's first divot, and cuts a strip of a fixed size. On a line's later photo it reads the newest
+  divot by registering the photo to the line's last strip (the whole line since P23b) on the turf with
+  the soil left out (since P28b). That registration carries the side along the line, and a photo that
+  does not register is a new line's.
+
+`crates/app` joins them on the phone, each drill a facade under `api/` (`drill`, `powder`) with its
+logic outside it. `api::powder` is the M44 plan's C15: a photo recorded, the pick's two taps and "No
+divot", the clubs the drill runs on, a club's drill opened or given a fresh baseline, and the club's and
+its category's progress views, each with the strip diagram in normalised coordinates and every word
+Rust's. `app::powder::read_photo` is the phone's powder reader over `impact::powder`, and
+`PowderIn.toward` carries the golfer's tap when asked which direction they were hitting in. `golf-lab`
+joins them at the lab, with `read-tape` and `read-powder` (§1) and `import-export`'s merge, written once
+over the two traits. None of it has a Python twin or a vector family. Every strike carries the version
+its reader was at, and the readers' gates are real photos judged by eye (§5). **A drill is untracked**
+(ADR-034 §3): nothing in either reaches the corpus, the baselines or the graded profile, and no divot
+is written into `ShotData.low_point`.
 
 **`pose/` gained a fourth entry point, and it is a shell rather than a module** (M23, ADR-033).
 `pose/worker.py` is what `crates/pose` spawns — `python -m golf_coach.pose.worker`, a handshake
@@ -1211,7 +1270,7 @@ gitignored and never created. Everything persists as files:
 | ↳ *session cursor* | `session.json` in the **session** directory | ✅ `storage/session_meta.py` — **two** cursors, `player_id` and `club` (M9 P4): who the *next* swing belongs to and what it will be hit with. Both are pointers, never records — what actually happened lives on each manifest, so a buddy taking a few swings mid-session rewrites nobody's history and changing clubs mid-bucket rewrites no swing's tag. The club moves far more often, which is why the upload page keeps its picker open and the per-swing repair collapses behind a control. **M35 added a third, `intent`, in Rust alone** (`crates/storage::session_meta`, written only when set, by `golf-core set-intent --default`): what each swing created after it was practised as. Frozen Python drops it on its next cursor update |
 | Golfer registry | `data/processed/golfers/<player_id>.golfer.json` | ✅ `storage/golfer_store.py` — one file per golfer, name + handedness. Beside `sessions/`, not inside: a golfer outlives any one session, and that outliving is the point |
 | ↳ *their bag* | `data/processed/golfers/<player_id>.bag.json` | ✅ `storage/bag_store.py` (M9 P3, ADR-024) — the declared bag: which physical club fills each slot, carrying the whole `ClubSpec` since M12 P2 — loft, lie, length, head, shaft and grip, not the five free-text fields M9 shipped. Shares the directory with the golfer record and is kept apart by the suffix, since `list_all` globs `*.golfer.json`. Declared rather than derived, because "clubs used" is derivable from shot history and "clubs owned" is not. **Nothing deletes a club**: a replaced or removed one moves to an append-only `retired` shelf, so a loft measured once is never measured twice |
-| Drill history | `data/processed/drills/<player_id>/<topic>/<method>/`: the impact drill's `impact/strike_tape/` with `strikes.jsonl` (one `TapeStrike` a line, every strike kept, read or not), `state.json` (each club's stage, level and history), `crops/<strike_id>.jpg` and `last/<club>.rgb` (the club's reference crop) | ✅ written on the phone by `crates/app::drill` (M46, ADR-037), and at the lab by `golf-lab import-export`, which merges an export by `strike_id`. **Untracked**: no drill strike reaches the corpus, the baselines or the graded profile (ADR-034 §3). Each strike carries `reader_version`, `TAPE_READER_VERSION` when it was read (2 since M47, the reader that finds a label by its print). M44's `low_point/foot_powder/` sits beside it |
+| Drill history | `data/processed/drills/<player_id>/<topic>/<method>/`: the impact drill's `impact/strike_tape/` with `strikes.jsonl` (one `TapeStrike` a line, every strike kept, read or not), `state.json` (each club's stage, level and history), `crops/<strike_id>.jpg` and `last/<club>.rgb` (the club's reference crop) | ✅ written on the phone by `crates/app::drill` (M46, ADR-037), and at the lab by `golf-lab import-export`, which merges an export by `strike_id`. **Untracked**: no drill strike reaches the corpus, the baselines or the graded profile (ADR-034 §3). Each strike carries `reader_version`, `TAPE_READER_VERSION` when it was read (2 since M47, the reader that finds a label by its print). **Beside it since M44, the low-point drill's `low_point/foot_powder/`** (ADR-038 clause 9): `strikes.jsonl` (one `PowderStrike` a line, read, picked, declared "No divot" or not read, each with its divot's start and end in inches from the line and never a verdict, which is derived), `state.json` (the strike and line counters, the current line, and each club's stage, level, block and history), `crops/<strike_id>.jpg` (the 24 in strip the golfer sees and picks on, for every strike whose photo cut one) and `last/line.rgb`, **one per drill and not per club**, since every club is hit off one line: the last photo's whole line as raw RGB, the reference the next photo registers to, stamped by `POWDER_READER_VERSION` (3 since P28b). Both drills are written through one store, `storage::drill_store`. On the phone every drill photo's original is kept under `.app/`, in `tape_originals/`, `powder_originals/` and `powder_collect/` (collect mode's), which ride the export and which the lab counts ignored and copies nowhere; a strike waiting for the golfer, in `powder_pending/` as in the tape's, stays home |
 | Conversations | `data/processed/conversations/<conversation-id>.json` | ✅ `storage/transcript_store.py` (ADR-020) — one follow-up conversation per file, holding the model's own content blocks **verbatim**, thinking blocks included. Not a rendering: they are replayed to the API on the next turn, and thinking blocks are only legal replayed unchanged and only into the model that produced them, which is why `model` is recorded beside them. Beside `sessions/` for `golfers/`'s reason — a conversation seeded from one swing is asking about another by its second turn |
 | LLM call log | `data/processed/llm_calls.jsonl` (from `settings.processed_dir`) | ✅ appended by `llm_log.record` (M43, ADR-036 §2), one JSON line per Claude API request from the club lookup, the coach and the follow-up conversation, at the one place each route makes its request. **Metadata only**: the models requested and served, `usage`, `cost_usd`, `latency_s`, the stop reason, the outcome (`ok` or the route's note kind) and the ids, and never a prompt, a response's text or a key. Priced from measured `usage` by `src/golf_coach/llm_prices.json` (committed, with its source and the date it was checked); a model the table lacks is `cost_usd: null`, never a zero. Each line's `origin` is `app` or `eval:<flow>/<variant>`. Gitignored because it records the user's own use, and read back by `llm_log summary`. The coach eval's judge writes no line: its spend is on the eval's rows |
 | Eval inputs | `evals/club_spec/` (`cases.json`, `cases.md`) and `evals/coach_feedback/` (`cases.json`, `cases.md`, `sessions/`) | ✅ committed whole (M43, ADR-036 §7, §9). The club-spec answer key comes from manufacturer spec pages, each value with its URL and the date it was read, and the user verified every set; `club_catalogue.json` is never its source, because that file is Claude's own past lookups. The coach cases are synthetic swings, laid out as stored swings so `golf-mcp` serves them, and written by `golf_coach.evals.coach_cases` from `cases.json`; `cases.md` is each brief as served, which the user approved and the coach flow refuses to run without |
@@ -1451,6 +1510,15 @@ is trustworthy without hardware.
   ADR-036's results addendum: on the coach, most failing code-check verdicts were the grader's own
   errors, found by reading each one; the judge has passed its must-fail checks but has no human
   calibration; and both case sets are small enough that only large gaps between models resolve.
+- **And where the truth is a person's eye, one wrong reading fails the gate** (M47, M44). The two
+  drill readers have no oracle a vector could hold. No ruler measured the user's ink and divots, so
+  each gate is real photos with a table of what each shows, read by eye: the tape's thirty range
+  photos (`crates/lab/tests/strike_tape.rs`), and the powder's twelve divot photos, whose contact sheet
+  the user flagged nothing on (`crates/lab/tests/powder_real.rs`). A pick or a refusal is never
+  wrong, a floor (`READ_AT_LEAST`) shows a reader that starts withholding, and the powder gate also
+  holds every outcome exactly, so a reader change is seen and bumps its version. Both are ignored by
+  default and fail without their photos, and each has a synthetic gate on drawn scenes that plain
+  `cargo test` runs. [CONFORMANCE.md](CONFORMANCE.md) §2 has both.
 - **Not measured:** end-to-end wall-clock latency. The target is <15s swing-to-feedback
   (charter), but nothing has been benchmarked, and there is no UI to measure to. Any timing
   table you find in [FLOW.md](FLOW.md) is an estimate, not a measurement. The largest known term

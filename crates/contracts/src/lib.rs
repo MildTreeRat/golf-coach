@@ -71,8 +71,10 @@
 //! STRIKEPRO label reader's version key (ADR-037 clause 1).
 //! **[`drill`] is the sixth** (M46 P6): the impact drill's stored strike, each club's place on the
 //! ladder and the ladder's tables, so the drill store, its judgments and the app's facade share one
-//! spelling (ADR-037 clauses 5 to 9). A drill is untracked (ADR-034 §3), so nothing here reaches the
-//! corpus or the graded profile.
+//! spelling (ADR-037 clauses 5 to 9). Since M44 P3 it is also the core every drill shares, the
+//! [`drill::DrillRecord`] and [`drill::DrillStateDoc`] traits, the ladder's rhythm and the ids'
+//! spelling, which the low-point drill's [`powder`] is built on (ADR-038 clause 2). A drill is
+//! untracked (ADR-034 §3), so nothing here reaches the corpus or the graded profile.
 //! **[`low_point`] is the seventh** (M44 P2): *where the club met the ground*, one shape for every
 //! method that can say, each method declaring what it sees, measured, estimated or not at all, and
 //! [`low_point::POWDER_READER_VERSION`], the foot-powder reader's version key (ADR-038 clause 1).

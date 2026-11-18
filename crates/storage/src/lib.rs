@@ -42,10 +42,13 @@
 //!   in either of its two shapes, strict as [`audio_io`] is (M29 P22). The writer is
 //!   `pose::writer`, the sidecar caller's half of ADR-033 clause 8, so there is one spelling of the
 //!   artifact. Its caller is the lab's pose cache.
-//! - [`drill_store`] — the impact drill's history, `drills/<player_id>/impact/strike_tape/`: the
-//!   strikes, append-only, each club's place on the ladder, each strike's crop and each club's last
-//!   crop, beside the corpus and never inside it (M46 P17). **No Python twin**: the drill was
-//!   designed after the pivot (ADR-034), and nothing here reads it into the corpus (ADR-037).
+//! - [`drill_store`] — every drill's history, `drills/<player_id>/<topic>/<method>/`: the strikes,
+//!   append-only, the drill's state, each strike's crop and the diff's references, beside the corpus
+//!   and never inside it (M46 P17). Generic over a drill's record and state since M44 P4: the
+//!   impact drill's `impact/strike_tape/` is the default, and since M44 P7 the low-point drill's
+//!   `low_point/foot_powder/` is the second, with one `last/line.rgb` for the line every club is hit
+//!   off. **No Python twin**: the drills were designed after the pivot (ADR-034), and nothing here
+//!   reads them into the corpus (ADR-037, ADR-038).
 //!
 //! # ADR-008's exception is not carried over
 //!

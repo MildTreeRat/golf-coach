@@ -79,7 +79,7 @@ precondition.
 | **P28** | 🍎 The whole powder drill on the Simulator: desk-complete | ✅ Done *(2026-11-16)* — `drill_flow.sh` waived to M47 P11 (finding 8) |
 | **P28b** | 🪟 `impact::powder`: the strip registers on turf with the soil masked out, and `POWDER_READER_VERSION` 3 | ✅ Done *(2026-11-16)* — no reading on the sheet moved; a trade for the user before P29 (finding 6) |
 | **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ✅ Done *(2026-11-16)* — on the 2026-11-14 photos, not a range session: exit item 2's range half deferred (D22) |
-| **P30** | 🪟 Docs | ⬜ |
+| **P30** | 🪟 Docs | ✅ Done *(2026-11-18)* — resumed; ADR-038's addendum, CONFORMANCE's powder gates, ARCHITECTURE §1, §2, §4, §5 and CLAUDE.md |
 | **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
 
 ---
@@ -3713,3 +3713,74 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
     (`cargo test --release -p golf-lab --test powder_real -- --include-ignored`) passes. No source moved in
     this phase: nothing under `crates/`, `src/`, `tests/`, `scripts/`, `spec/` or `app/` is newer than the
     marker, so clippy, `cargo fmt` and Flutter's checks had nothing to hold. The doc-truth test passes (below).
+
+### P30 (2026-11-18) — resumed
+
+1. **Resumed from nothing.** The first attempt (marker 2026-11-16 21:07) left only its 🔄 marker: nothing under
+   `crates/`, `src/`, `tests/`, `scripts/`, `spec/` or `docs/` was newer than it, apart from this plan's row.
+2. **The docs say what M44 built**, each "For P30" item answered:
+   - **ADR-038 has its M44 addendum.** It covers the side taken from the photo, with no hand and with the
+     golfer's tap (D21). It records that the early photos were the Camera app's and not collect mode's
+     (D17 to D19), the whole-line reference (P23b, option (a)) and its trade, and the turf-only
+     registration (P24 finding 4's option (a), done as P28b) with finding 6's trade and the user's (c). It
+     names the gate, and D22 with the HEIC that the desk reads only through ffmpeg or `sips`. `docs/README.md`'s
+     row now says **built by M44** and carries the addendum, and the total is 127.
+   - **`docs/ARCHITECTURE.md`**: §1 has `read-powder` (`--toward`, no `--hand`, `carried`, `--sequence`,
+     `turned.png`, the sheet and the HEIC note). `import-export` gains `--drills-dir` and the drill merge,
+     both missing since M46. §2 has a paragraph on both drills, module by module, crate by crate: the core,
+     `low_point`, `powder`, `drill_store`, `analysis::powder`, `powder_rules`, `impact::powder`'s stages,
+     `api::powder`'s calls, `app::powder::read_photo` and `PowderIn.toward`. §4's drill row has the powder
+     store, `last/line.rgb` one per drill, and the `.app/` folders. §5 has a bullet on the by-eye gates, the
+     tape's and the powder's.
+   - **`docs/CONFORMANCE.md` §2 has *The foot-powder gates***, beside the strike-tape gate. It covers the
+     photos, the three readings, wrong and moved, `READ_AT_LEAST` and the command. It also names the two
+     24 in strip rows, which guard nothing since P28b, the two `powder_synthetic` pins (the wide-after-close
+     pick, and the three-balls-on read) and `powder_diff`'s even-grass miss.
+   - **`CLAUDE.md`**:
+     - `read-powder` is among the lab's verbs;
+     - `POWDER_READER_VERSION` is the fifth version key;
+     - the crate sentences for `contracts` (`face_impact`, `drill` with its core, `low_point`, `powder`),
+       `analysis` (`drill`, `powder`), `feedback` (`drill_rules`, `powder_rules`), `storage` (`drill_store`,
+       generic), `lab` (`read_tape`, `read_powder`) and `impact` (the powder method, stage by stage, and its
+       two gates) now name both drills. None of them named M46's modules either.
+   - **The code docs findings named**:
+     - `contracts/src/lib.rs`'s `drill` line names the core;
+     - `drill.rs`'s three rhythm constants say window as well as circle, and `BASELINE_HOLDS` gives
+       powder's widest-when-none rule;
+     - `LevelEntry.block` is by `DrillRecord::strike_id`;
+     - `storage/src/lib.rs`'s `drill_store` bullet covers every drill;
+     - `crates/feedback/Cargo.toml`'s description names the drills' words.
+   - **The plan's Files line has no `app` sentence to edit**: `CLAUDE.md` has no `crates/app` row. That row
+     is the M38 plan's P35, which is still ⬜. So `app::powder` is named in the `impact` sentence (as M47 named
+     `app::drill`) and in ARCHITECTURE §2. A note **For P35, from M44 P30** is appended to the M38 plan's
+     findings: the row should name both facades, and `crates/app → impact` is a real edge since M46, so its
+     P4 finding 4 should correct the replay sentences alone.
+3. **P1 finding 6 is moot**: M46's P30 was folded into M47's P10, which ran (2026-11-14) and updated ADR-037's
+   row. **For the user**: ADR-037 clause 5's "the original photo is deleted", which M46 P29 reversed, still
+   has no addendum on ADR-037. M47's addendum does not mention it, and ADR-038 clause 9 is the only record.
+   It is M46's or M47's to write, so it was not written from here.
+4. **Off the Files line**:
+   - `docs/README.md` (the ADR row and the total, which the doc-truth test holds);
+   - `data/README.md` (`raw/powder/` with both dates, `raw/phone-2026-11-16/`, and `drills/`'s two
+     drills);
+   - `crates/app/src/lib.rs` (the "until P24" comment and the `drills` field's doc);
+   - `crates/impact/src/lib.rs` (P22 to P28b in the crate doc) and `crates/impact/src/powder/mod.rs` (a P28b
+     bullet);
+   - the M38 plan (item 2).
+   Every Rust change is a doc comment or a package description.
+5. **Left as found**: `golf_lab.rs`'s `USAGE` still has P17 finding 11's literal break before `read-tape`.
+   `crates/impact/Cargo.toml`'s description still names the replay alone. CLAUDE.md's "Fourteen crates"
+   still stands with fifteen on disk. Both counts are the M38 plan's P35 (its P4 finding 4).
+6. **For P31**: the docs now describe exit item 2 as ticked in part, with the rest deferred to a range
+   session (ADR-038's addendum). The WORKLOG and the ROADMAP should say the same. ADR-038's Status still
+   reads "Nothing here is built", as ADR-037's does after its M47 addendum. The house pattern leaves the
+   Status alone and lets the addendum and the map's row say what was built.
+7. **Verify**:
+   - The doc-truth test passes (91).
+   - `cargo fmt --check` is clean.
+   - The clippy counts are unchanged: `contracts` 5, `storage` 3, `feedback` 0, `app` 19, `impact` 6.
+   - `cargo test -p` passes for `contracts`, `storage`, `feedback`, `app` and `impact`: 62 result lines,
+     none failed.
+   - The real gate (`cargo test --release -p golf-lab --test powder_real -- --include-ignored`) passes, 2
+     tests in 17.6 s.
+   - `cargo doc -p contracts --no-deps` shows only its three old broken links.

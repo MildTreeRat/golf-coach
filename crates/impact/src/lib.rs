@@ -91,7 +91,12 @@
 //! on a line's first photo (`powder::soil_runs`, `powder::on_a_fresh_line`). Since P21 a line's
 //! later photo is registered to the line's last strip, which carries the target's side along the
 //! line and says which soil is new (`powder::diff_strips`, `powder::register`), and a photo that
-//! does not register is a new line.
+//! does not register is a new line. Since P22 it is gated whole, on drawn drills
+//! (`tests/powder_synthetic.rs`) and on the user's twelve divot photos
+//! (`crates/lab/tests/powder_real.rs`). Since P23b the line's reference is the last photo's whole
+//! line (`powder::Strip::reference`), and since P28b the registration lines up the turf with the
+//! soil left out (`contracts::low_point::POWDER_READER_VERSION` 3). Its callers are `golf-lab
+//! read-powder` and `crates/app`'s `powder::read_photo`.
 
 mod ball;
 mod component;

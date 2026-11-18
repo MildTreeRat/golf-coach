@@ -26,7 +26,11 @@
 //!   the real gate's tables, which hold every photo's outcome exactly, move in the same change;
 //! - P23b makes the line's reference the last photo's whole search strip, not its 24 in strip
 //!   ([`Strip::reference`], [`SearchStrip::reference`]), so the diff sees every divot the last
-//!   photo saw. The strip the golfer sees and picks on is unchanged, and the version is 2.
+//!   photo saw. The strip the golfer sees and picks on is unchanged, and the version is 2;
+//! - P28b registers on the turf with the soil left out of both strips (`diff.rs` leaves out every
+//!   pixel at `SOIL_LUM_RATIO` or darker), so two new divots no longer register onto two old ones spaced as they
+//!   are, at the price of a miss on even grass reading its old divot as a new line's
+//!   (`tests/powder_diff.rs` pins it). The version is 3.
 //!
 //! # Coordinates
 //!

@@ -54,8 +54,8 @@ pub mod drill;
 mod export;
 mod history;
 // The low-point drill's facade (M44 P10). `pub` for its one seam, `powder::record_powder_photo_with`,
-// which lets a test stand in for the powder reader until P24 wires `impact::powder`, and outside
-// `api`, so the codegen never meets it.
+// which lets a test stand in for the powder reader, `impact::powder` through `powder::read_photo`
+// since P24, and outside `api`, so the codegen never meets it.
 pub mod powder;
 mod profile;
 mod record;
@@ -122,7 +122,8 @@ pub struct Dirs {
     /// `GolferStore`'s and `BagStore`'s root.
     pub golfers: PathBuf,
     /// Every golfer's drills, `storage::drill_store::DRILLS_DIR`: the impact drill's strikes, state,
-    /// crops and last crops, beside the corpus and never inside it (M46's C7). [M46 P21]
+    /// crops and last crops, and since M44 the low-point drill's, beside the corpus and never inside
+    /// it (M46's C7, M44's C13). [M46 P21]
     pub drills: PathBuf,
     /// The app's own directory: `state.json`, the numbers deleted (`crate::record`'s module doc), and
     /// the read diagnostics.

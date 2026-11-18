@@ -10,9 +10,17 @@ data/
 │   │                  #   directory; since M42 also Live Photo pairs, IMG_n.HEIC and
 │   │                  #   IMG_n.MOV, each with an IMG_n.json sidecar
 │   ├── impact-review/ # per clip, the frames golf-lab read-impact --review wrote (M42)
-│   └── strike_tape/   # photos of a STRIKEPRO label on the club, by session date and club:
-│                      #   2026-11-12/ the flat photo the labels were measured off (M46 P3),
-│                      #   2026-11-14/{pw,6i,driver}/ the range session the tape gate holds (M47)
+│   ├── strike_tape/   # photos of a STRIKEPRO label on the club, by session date and club:
+│   │                  #   2026-11-12/ the flat photo the labels were measured off (M46 P3),
+│   │                  #   2026-11-14/{pw,6i,driver}/ the range session the tape gate holds (M47)
+│   ├── powder/        # photos of a foot-powder line and its divots, by date (M44):
+│   │                  #   2026-11-14/ the twelve Camera-app JPEGs the powder gate holds, with
+│   │                  #   captured.jsonl (each photo's time, the order they are read in) and
+│   │                  #   photos.json (their provenance); 2026-11-16/ the same twelve as the
+│   │                  #   phone kept them, HEIC, from M44 P29's copy
+│   └── phone-2026-11-16/  # the iPhone app's data, copied off over the cable at M44 P29 (xcrun
+│                      #   devicectl): processed/ is the stored layout golf-lab import-export
+│                      #   reads, .app/ included
 ├── processed/   # extracted keypoints, labeled images, intermediate artifacts (gitignored)
 │   ├── sessions/      # one directory per swing bundle + its analysis artifacts, under a
 │   │                  #   session.json holding two cursors, golfer and club (ADR-024), and a
@@ -20,7 +28,8 @@ data/
 │   ├── shots/         # parsed launch-monitor shots, content-addressed
 │   ├── golfers/       # per golfer: the registry record, and the declared bag beside it
 │   ├── drills/        # per golfer, topic and method: the drill history a phone's export
-│   │                  #   carries (M46, ADR-037), merged by golf-lab import-export
+│   │                  #   carries, merged by golf-lab import-export: impact/strike_tape/ (M46,
+│   │                  #   ADR-037) and low_point/foot_powder/ (M44, ADR-038)
 │   └── conversations/ # follow-up conversation transcripts, one per conversation (ADR-020)
 ├── models/      # trained model weights, *.pt/*.onnx                        (gitignored)
 │   └── ocr/           # the lab reader's three ONNX models and the recognizer's dictionary

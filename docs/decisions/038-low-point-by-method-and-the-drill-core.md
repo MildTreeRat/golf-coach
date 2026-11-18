@@ -391,3 +391,62 @@ These stay out of M44 (the plan's *Not in M44*): a hitting mat; the angle of att
 for low point; recentre and differential stages, the pattern and the suggestions; a window table per category;
 feeding strikes into the corpus or `ShotData.low_point`; a ground-plane homography, LiDAR or ARKit; re-reading
 stored strikes when `POWDER_READER_VERSION` moves; a heat map for powder; and Android.
+
+## Addendum — M44: the reader on the user's own photos, and the drill on the phone (2026-11-18)
+
+M44 built every clause above, the drill core and the tape drill unchanged among them (clause 2: M46's tests
+pass with no assertion edited). The reader was built on the user's own photos rather than on a collect-mode
+session, and that moved four clauses. [The plan](../plans/m44-low-point-drill.md)'s findings are the record,
+phase by phase. What moved, as built:
+
+- **The target's side is the photo's, not the hand's** (the plan's D21, which the user asked for once P16
+  found the line running across 8 of the 12 photos and the golfer's feet at the top of one). Clause 5's
+  `no_direction` meant "the line is not near the photo's vertical"; now the reader finds the line at any
+  turn and turns the photo so the line runs up it (`impact::powder::find_line`, `recentre`). The side comes
+  from the line's first photo, where a divot runs further onto the target's side of the line (`find_side`),
+  and each later photo on that line takes it through its registration to the photo before (`carried`).
+  `no_direction` is answered only when neither shows, and then the phone asks *"Which direction were you
+  hitting in?"*. The golfer answers with one tap on the photo (`PowderIn.toward`), which the reader takes
+  as `given`. So the signature is `read_powder(photo, previous, given)`, with no hand, and the desk's
+  `golf-lab read-powder` has `--toward PHOTO=DIRECTION` where clause 11 has `--hand R|L`. The answer is the
+  same photo recorded again with the tap, a second strike, and the first stays stored as not read. Nothing
+  about the answer is stored, so a reading with a given side is `source: read` like any other.
+- **Clause 10's early photos were not collect mode's.** They are the user's twelve divots of 2026-11-14 from
+  the iPhone's Camera app, taken before any overlay existed (D19), so framing, zoom and the phone's turn
+  vary from photo to photo. Collect mode and the strike loop both gained **"From library"** (D17), which
+  takes a batch oldest first by when each photo was taken, never in the order picked (D18).
+- **Clause 9's `last/line.rgb` holds the last photo's whole line**, every row of its search strip that the
+  photo saw (`Strip::reference`), since `POWDER_READER_VERSION` 2. Before that it held the 24 in strip the
+  golfer sees, which stays the stored crop. A wide photo now reads after a wide one. The trade: a much
+  closer photo after a wide one fails to register more often, and is then read as a new line's. The scale's
+  error also grows along a longer reference.
+- **The registration lines the turf up with the soil left out**, since version 3. The user chose this
+  after the facade's wiring found the soil doing the lining up: a photo three balls on, with two new divots
+  spaced as two old ones were, registered the new pair onto the old and answered `no_new_divot`. That is a
+  refusal a retake cannot clear. **The trade is a wrong reading on bare turf**: where the grass is even and
+  nothing but soil could line a photo up, a miss (the plan's D20) fails to register and reads its old divot
+  as a new line's divot. It is pinned by `crates/impact/tests/powder_diff.rs`'s
+  `a_miss_on_even_grass_reads_the_old_divot_as_a_new_lines`. The user chose to leave it and count it on the
+  range (the plan's P28b finding 6, option (c)). If the range shows it, the options are a pick in place of
+  a new line where only the share refused, or the soil as a fallback where the turf picks nothing out.
+- **Clause 11's gate** is `crates/lab/tests/powder_real.rs`, on the twelve photos, with
+  `crates/impact/tests/powder_synthetic.rs` beside it on drawn drills. The real gate holds every photo's
+  outcome exactly, so any change to what the reader answers shows as a moved row, and that change bumps
+  `POWDER_READER_VERSION` and the table together. The user flagged no tile of the contact sheet. Two divots read,
+  IMG_2999's and IMG_3023's, and that is the floor, `READ_AT_LEAST`. The rest are picks or named refusals,
+  and none is wrong. `docs/CONFORMANCE.md` §2 has it.
+- **The real test ran on those photos, not on grass** (D22, the user's call at P29). The twelve went onto
+  the iPhone and through the strike loop's From library, all filed under PW. That gave 12 strikes on two
+  lines, 5 of them counted: 2 read, 2 picked, 1 declared "No divot", and 7 not read by name. PW's baseline
+  stands at 5 of its 10, and nothing has been judged. The app was installed over its own data, and the data
+  was copied off over the cable (`xcrun devicectl … copy from`) rather than exported and sent by AirDrop.
+  `golf-lab import-export` took that directory as it takes a zip, and a second import changed nothing. The
+  phone kept its photos as HEIC, and **the desk reads a phone HEIC only through ffmpeg**, which this Mac
+  lacks. Without it `read-powder` answers `decode_failed` and reads no time from the EXIF, so a HEIC is
+  converted first with `sips -s format jpeg`. The phone and the desk agree on 10 of the 12, with ends within
+  0.4 in. `IMG_3017` is a pick on the phone and `divot_clipped` on the desk, on `LOOSE_SOIL_RATIO`'s edge.
+
+**Still waiting for a range session**: the baseline's end, two judged blocks and a second category's
+baseline (the plan's exit item 2, ticked in part at the user's word), the camera and its overlay, how often
+range turf is bare enough to trip the trade above, and the first real evidence on the window table (clause
+8), the estimated low point (clause 6) and the drill's words.

@@ -1245,6 +1245,44 @@ is seen. Every label must also be found. `cargo test --release -p golf-lab --tes
 --include-ignored` runs it in seconds. The reader's synthetic gate is `crates/impact/tests/tape_synthetic.rs`,
 run by plain `cargo test`.
 
+### The foot-powder gates — no family of their own
+
+M44's, beside the strike-tape gate and ignored by default for its reason: the photos are in gitignored
+`data/raw/powder/2026-11-14/`. `crates/lab/tests/powder_real.rs` reads the user's twelve divot photos of
+that day, the iPhone Camera app's JPEGs (the M44 plan's D19), each held to its digest first. **No vector and
+no Python twin**: the truth is the reader's own answers, each looked at by eye on its review images, and the
+user's look at the contact sheet, which flagged nothing (ADR-038 clause 11 and its M44 addendum). It reads
+the photos three ways:
+
+- **As a line's first**: every photo with no reference, its side off its own divot.
+- **Pair by pair**: each against the reference the photo before it leaves, its whole search strip since
+  `POWDER_READER_VERSION` 2, with how each way round registered. Two pairs are also held against the 24 in
+  strip, the reference before version 2, on which the diff's tunables were first swept. Since version 3
+  neither registers there, so those two rows guard nothing now, and the tunables' guards are the whole-line
+  pairs of one turf, each row's comment naming what it guards.
+- **In sequence**, through `golf-lab read-powder`'s own run with `--sequence --review`, by the phone's rule
+  for the reference. Its `contact.png` is the sheet the user flags.
+
+It fails on any **wrong** reading, C20's: divots read where the table has nothing readable, or not the
+table's in count, an end more than `WRONG_IN` off, the wrong side or `new_line`, or the line or the ball
+misfound. A pick or a refusal is never wrong. **It also fails on any moved outcome**, a refusal's reason
+included, because each tunable is guarded by the photo whose outcome moves first at its bracket. So a change
+to what the reader answers moves a row, and bumps `POWDER_READER_VERSION` with the table after the sheet
+has been looked at again. A floor, `READ_AT_LEAST`, holds the divots the sequence reads, set by the user at
+P23. `cargo test --release -p golf-lab --test powder_real -- --include-ignored` runs it in under half a
+minute.
+
+The synthetic gate is `crates/impact/tests/powder_synthetic.rs`, run by plain `cargo test`: three drills on
+drawn turf with a known truth, each photo read against the line's last strip by the phone's rule, and the
+same drills framed wider. It holds the ends' error and pins the reader's limits, so a fix shows as a moved
+outcome:
+- `a_wide_photo_reads_after_a_wide_one_and_is_a_pick_after_a_close_one`;
+- `two_new_divots_three_balls_on_from_the_last_strip_are_both_read`, the limit the facade's wiring found,
+  fixed at version 3.
+
+The trade that fix made is pinned beside the diff's pairs, in `crates/impact/tests/powder_diff.rs`:
+`a_miss_on_even_grass_reads_the_old_divot_as_a_new_lines`.
+
 ## 3. The rules
 
 Implemented twice, once per side of the freeze, and each is unit-tested against the differences it
