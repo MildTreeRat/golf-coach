@@ -52,7 +52,7 @@ done:
 |---|---|---|
 | **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-18)* — approved by the user |
 | **P1** | 🪟 ADR-039: gear by method, the findings database, spec-built renders, stints | ✅ Done *(2026-11-18)* |
-| **P2** | 🪟 `contracts::gear`: a finding (club set, bag, ball), its appearance, sources and method | ⬜ |
+| **P2** | 🪟 `contracts::gear`: a finding (club set, bag, ball), its appearance, sources and method | ✅ Done *(2026-11-18)* |
 | **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ⬜ |
 | **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ⬜ |
 | **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ⬜ |
@@ -784,3 +784,61 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    P1 edited none of them, keeping the addenda counts where they were. P47 decides whether each gets a pointer
    addendum, and moves the map's counts if it adds one. ADR-039's map row says *nothing built yet*, for P47 or
    P48 to update, as M44 did for ADR-038.
+
+### P2 (2026-11-18)
+
+1. **`contracts::gear` is built**, `crates/contracts/src/gear.rs`, the ninth module with no Python twin (named in
+   `lib.rs`'s crate doc): `GearKind`, `Finding`, `Variant`, `BagSpec` (with `BagType`), `BallSpec`, `Appearance`
+   (with `HeadShape`, `Finish` and `Colour`), `Source`, `LookupMethod` (with `MethodKind`), and `gear_slug` and
+   `finding_id`. `crates/contracts/tests/gear.rs` holds 28 tests, each refusal met both assembled in code and
+   read from JSON, beside 4 in the module. `cargo test -p contracts` passes whole, fmt is clean, and clippy holds
+   at the baseline of 5 lines (all `impact`'s, a dev-dependency). The module doc is the reference for every
+   choice below.
+2. **The plan's sketch held colourways in `BagSpec` and colours in `BallSpec` as well as a `variants` list on the
+   finding. They are one thing, so they live once, as `Finding.variants`** (C22's "a set's lofts, a bag's
+   colourways, a ball's colours"). A `Variant` is `{ id, name, clubs, appearance }`: `id` is `gear_slug(name)`
+   (`"10.5°"` is `10-5`, `"Black/Red"` is `black-red`), its `clubs` **replace the base set's same slots whole**
+   (`Finding::clubs_for`, so a 10.5° head never inherits the 9° head's sourced face angle), and its appearance
+   lays over the base's field by field (`Finding::appearance_for`). A driver sold in three lofts is a club set
+   whose base `clubs` may be empty and whose variants each hold one driver. `clubs` stays `Vec<ClubSpec>` as the
+   plan wrote it. **For P3**: the gear file's `variant` (bag, ball stint, slot link) is a `Variant.id`, with
+   `None` meaning the base. P3 cannot see a finding, so whether the id exists is P4's and P22's to check, through
+   `Finding::variant`.
+3. **Every value names its source through paths**, listed in `Source.fields`: `clubs.<club>` (that the slot
+   exists), `clubs.<club>.<field>`, `bag.<field>`, `ball.<field>`, `appearance.<field>`, `variants.<id>` (that the
+   variant exists) and the same inside a variant (`variants.<id>.clubs.7i.loft_deg`). **`*` stands for a slot
+   and nothing else** (`clubs.*.loft_deg` is a spec table), and `bag.*` is refused. A value no source lists is
+   refused, and so is a listed path naming no value (a blank field or a misspelling). A slot's identity
+   (`club`, `make`, `model`, `model_year`) has no path. `Finding::value_paths` lists what a finding must source,
+   in file order. **For P7 and P9**: the skill and `find_gear`'s prompt must teach this grammar, and
+   `gear-check`'s message names the exact path that lacks a source.
+4. **A web method cites pages**: an `api` or `agent` finding's every source has an `http(s)` url, and its
+   `LookupMethod` names its `tool` and `model`. A `typed` or `catalogue` finding's source may have no url and its
+   method no tool. **For P6**: a catalogue finding's sources carry no url, and the T150 set takes two (the
+   `llm:claude-opus-5` rows' and the typed 7 iron's), each listing its own slots' paths, with each row's
+   provenance verbatim in `raw/`. The typed T250 7 iron is a club set of one (`tests/gear.rs`'s
+   `a_typed_single_club_is_a_set_of_one` is that finding, written out).
+5. **Each spec in a finding carries the finding's make, model and year**, and one that does not is refused, so
+   choosing writes a spec as it stands. **For P22**: `Finding::clubs_for(variant)` gives the specs, and
+   `LookupMethod::provenance_source()` gives C7's `SpecProvenance.source` (`llm:claude-opus-5-5+web`,
+   `agent:claude-code`, `typed`, `catalogue`).
+6. **The wire is compact and closed.** A finding's specs are written without their blanks, in `ClubSpec`'s
+   declaration order (read back through an order-keeping visitor, since no crate turns on `serde_json`'s
+   `preserve_order`), and **every shape refuses a key it does not know**, inside a spec too (`"loft"` for
+   `"loft_deg"` is refused rather than dropped). **For P8**: in a finding's spec an absent key is a blank, as in
+   the catalogue. **For P4**: an app reading a finding from a newer contract refuses it, so `newer()` must fall
+   back to the bundled copy when the pushed one does not parse, not only when its revision is lower.
+7. **The id's fold is ASCII**, because `contracts` carries no Unicode table (`golfer`'s module doc): a non-ASCII
+   letter separates (`Björn` is `bj-rn`, where `storage`'s `slugify` gives `bjorn`), and a model with no ASCII
+   letter or digit (`"♦"`) is refused. A year nobody established is written as `null` and left out of the id
+   (`club-set-takomo-201-mkii`). `raw_dir` is always `raw/<finding_id>`, relative to `gear/`. **For P4**: two
+   models folding to one id meet the reader's duplicate refusal. **For P3**: `gear_slug(id) == id` on a
+   non-empty id is the slug check for the gear file's ids, and `golfer::is_player_id` is not, since it keeps
+   Python's trailing-newline quirk.
+8. **Smaller calls the plan left open.** `Appearance` is one shape whose fields each belong to one kind (a table
+   pinned by a test), and a field on another kind's finding is refused. `head_shape` is per finding (or
+   variant), not per slot, so a combo set with two head shapes is not representable. **For P14 and P20**: if one
+   is met, per-slot appearance is an additive field. `Finish` is P29's four (chrome, satin, black, raw), and a
+   colour is lowercase `#rrggbb` only. `BagSpec` counts `straps` (0 to 2) where the plan said "strap", and weighs
+   in `weight_kg`. `BallSpec.compression` is an integer, and a word such as "mid" stays in the raw answer. A
+   finding with no value at all is refused as a note (ADR-026 §6).

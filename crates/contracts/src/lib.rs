@@ -81,6 +81,9 @@
 //! **[`powder`] is the eighth** (M44 P6): the low-point drill's stored strike, the line it was hit
 //! off, each club's place on the window ladder and the window table, the second drill on
 //! [`drill`]'s shared core (ADR-038 clauses 4, 7 and 8). Untracked as the tape's drill is.
+//! **[`gear`] is the ninth** (M45 P2): one model of a club set, a bag or a ball as a lookup method
+//! found it, each value tied to the source that said it, the one contract the prod and dev methods
+//! both write (ADR-039 clause 1). Gear is not a shot (ADR-034), so nothing here reaches the corpus.
 //!
 //! **M29 P20 brought [`audio`]**, `contracts/audio.py`: the strike cache `{role}.audio.json`, which
 //! the lab writes once it stops being Python's (`crates/lab`). No vector family holds it, because no
@@ -147,6 +150,7 @@ pub mod dispersion;
 pub mod drill;
 pub mod face_impact;
 pub mod feedback;
+pub mod gear;
 pub mod golfer;
 pub mod intent;
 pub mod keypoints;
