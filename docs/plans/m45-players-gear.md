@@ -56,7 +56,7 @@ done:
 | **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ✅ Done *(2026-11-18)* |
 | **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ✅ Done *(2026-11-18)* |
 | **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ✅ Done *(2026-11-18)* |
-| **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ⬜ |
+| **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ✅ Done *(2026-11-18)* |
 | **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ⬜ |
 | **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ⬜ |
 | **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ⬜ |
@@ -1025,3 +1025,47 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    `gear-check` or `gear-bundle` yet. The binary's `USAGE` already had a line break followed by a run of
    spaces before `golf-lab read-tape` (from M46 or M47, not this phase). `--help` shows it, and P5 left it
    alone.
+
+### P6 (2026-11-18)
+
+1. **The tree is seeded**: `gear/findings/club_set/club-set-titleist-t150-2023.json` (method `catalogue`, the
+   seven T150 rows, two sources: the six `llm:claude-opus-5` rows' and the typed 7 iron's, each listing only its
+   own slots' paths) and `club-set-titleist-t250-2025.json` (method `typed`, a set of one, as `tests/gear.rs`'s
+   `a_typed_single_club_is_a_set_of_one` wrote it). Each raw folder holds `catalogue_rows.json`: the rows
+   verbatim, spec and provenance, under `from`, `from_commit` (the catalogue's last commit, `8ae204d`),
+   `catalogue_schema_version` and `why`. `gear/README.md` (REFERENCE) says what each folder holds, who writes
+   it, the four methods, a writer's steps and how the seed was made. `gear-bundle` wrote revision 1.
+   `gear-check gear/` passes both, the two `gear_bundle` pins pass, `gear-bundle --dry-run` says the bundle is
+   already the tree, and docs truth passes (91). No Rust was touched, so clippy and fmt did not run.
+2. **Beyond the Touch line**: `docs/README.md`'s count (104 to 105, `gear/` among the ones outside `docs/`) and
+   a REFERENCE row for `gear/README.md` beside `data/README.md`'s, because the doc-truth test counts tracked
+   markdown.
+3. **Choices the plan left open.** A seeded finding's `retrieved_at` is its newest source's (the T150's is the
+   typed 7 iron's, `2026-09-01T13:51:40.439693Z`), not the import's, so an import does not make old knowledge
+   look new. Each finding's `notes` is the rows' provenance note verbatim (the set lookup's for the T150, M15
+   P1's for the T250), since the bundle leaves `raw/` out and the phone would otherwise lose why the blanks are
+   blank. No appearance was added: the T150 rows' `head_type` says "players' cavity back", and that is a
+   value no source gave as a `head_shape` (rule 6). The files were written by a one-off stdlib-JSON script that
+   is not committed, and each is byte-identical to its entry in the bundle (checked), so the tree's form is
+   the bundle's.
+4. **For P7, P11 and P39: the two Titleist ids are taken.** A web lookup of the T150 (2023) or the T250 (2025)
+   lands on a seed's file, and `path_in_tree`'s rule stops only on another make or model. A merge is
+   impossible: a finding has one method, and an `agent` or `api` finding's every source needs a url (P2's
+   finding 4), which a catalogue row has not. So it is replace (the web finding over the seed, with
+   `catalogue_rows.json` kept in the raw folder beside the new raw files, D11) or skip (named in `sweep.json`
+   as seeded). Exit 1 says "the catalogue's rows ... are findings", so replacing needs P11 to say the rows
+   live on in `raw/`. The T150 seed's six looked-up slots have no loft, lie or length, so a web finding adds
+   what the drawn club needs most.
+5. **For P7**: the user's irons now are the Takomo 201 MKII (the M43 key's case and notes, which record the
+   Titleists retired on 2026-11-10), and it has no finding. It is the obvious first of P7's five. This Mac's
+   `data/processed/golfers/aaron.bag.json` is a phone import whose nine entries are all blank (no make or
+   model) and none retired, so the retired Titleist entries the key's notes describe are the lab desk's bag,
+   not this one. **For P46**: a retired 7 iron linked to the T250 finding has to be made on the Simulator.
+6. **For P8**: the M43 key removed its two Titleist cases as stale (`evals/club_spec/cases.md`), so grading
+   `--findings gear/` meets two findings the key does not ask about, neither from a web method. The grader
+   should grade by the key's cases and name what it passed over, or take the method to grade.
+7. **For P14 and P20**: neither seed has an appearance, so the first sets drawn have no
+   `head_shape`, and the T150's six looked-up slots have no loft, lie or length. A set with no head shape needs
+   a default (P14 or P20 picks it, by slot), and C21's typical table (P20's) is met first here.
+8. **For P47**: `gear/README.md` exists and the docs map routes to it. ARCHITECTURE §4 (what is stored where)
+   does not name `gear/` yet.

@@ -1,8 +1,8 @@
 # Documentation map
 
-104 markdown documents: 86 in `docs/` — 21 here at the top level (including this map), 40 ADRs,
-3 archived, 1 in `proposals/`, 21 in `plans/` — plus 18 outside it (the four at the repo root, and
-one each in `archive/`, `data/` and `spec/`, two in `evals/`, nine in `spikes/`). This page says
+105 markdown documents: 86 in `docs/` — 21 here at the top level (including this map), 40 ADRs,
+3 archived, 1 in `proposals/`, 21 in `plans/` — plus 19 outside it (the four at the repo root, and
+one each in `archive/`, `data/`, `gear/` and `spec/`, two in `evals/`, nine in `spikes/`). This page says
 which one to read, and — just as importantly — which ones are records of the past rather than
 descriptions of the present.
 
@@ -91,6 +91,7 @@ in. Read ADR-027's 2026-09-06b addendum for the rule, not this row. |
 | [BAY_SESSION_RUNBOOK.md](BAY_SESSION_RUNBOOK.md) | AS-BUILT | Taking the two-phone capture to a real sim: preflight at home, phone settings and why 1080p60, measured timings, and what to check when it doesn't work. *(Failure modes are predicted until the first bay session.)* |
 | [M7_TWO_PHONE_SPIKE.md](M7_TWO_PHONE_SPIKE.md) | REFERENCE | Does phase detection survive down-the-line, does OpenCV decode iPhone HEVC, and does `CAP_PROP_FPS` mean anything on slo-mo? Thresholds committed 2026-08-07; **results pending footage**. |
 | [../data/README.md](../data/README.md) | AS-BUILT | The data layout, the two files in a swing directory only Rust writes (M35), the three-tier reference cache, and how to rebuild the GolfDB corpus. |
+| [../gear/README.md](../gear/README.md) | REFERENCE | The gear findings database (M45, ADR-039 clause 3): what `gear/`'s folders hold and who writes each, the four methods that write a finding, the steps a writer keeps (look, raw folder, finding, `gear-check`, `gear-bundle`), and how the catalogue's rows were seeded. |
 
 `pose_bakeoff_v1.json` is the machine-readable companion to M4_POSE_BAKEOFF, written by
 `archive/golfdb/bakeoff.py`, which hard-codes the path — leave it in `docs/`.
