@@ -49,6 +49,18 @@
 //!   `low_point/foot_powder/` is the second, with one `last/line.rgb` for the line every club is hit
 //!   off. **No Python twin**: the drills were designed after the pivot (ADR-034), and nothing here
 //!   reads them into the corpus (ADR-037, ADR-038).
+//! - [`findings`] — the player's gear database (M45 P4, ADR-039 clause 3): the committed tree,
+//!   `gear/findings/<kind>/<finding_id>.json`, the phone's bundle of it, and which of the bundled
+//!   and pushed copies the phone reads;
+//! - [`gear_store`] — one golfer's gear file, `golfers/<player_id>.gear.json` beside the bag
+//!   (ADR-039 clause 4): the bag carried, the balls played, each entry's finding, its scans and
+//!   their fits, every write held to the bag and the findings it names;
+//! - [`request_store`] — what golfers asked the lab to find, `gear/requests/<request_id>.json` with
+//!   the photo beside it (D6), the id minted here because a request is an event.
+//!
+//! **The three gear modules have no Python twin**, and their shapes refuse a key they do not know
+//! where every reader above ignores one: `contracts::gear`'s module doc says why (a rewrite by an
+//! older build would drop a newer build's field).
 //!
 //! # ADR-008's exception is not carried over
 //!
@@ -104,7 +116,8 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
-use contracts::ContractError;
+use contracts::gear::gear_slug;
+use contracts::{ContractError, Timestamp};
 use serde::Serialize;
 
 pub mod audio_io;
@@ -113,10 +126,13 @@ pub mod bundle_store;
 pub mod catalogue;
 pub mod corpus;
 pub mod drill_store;
+pub mod findings;
 pub mod flight_inputs;
+pub mod gear_store;
 pub mod golfer_store;
 pub mod keypoints_io;
 pub mod manifest;
+pub mod request_store;
 pub mod session_meta;
 pub mod shot_store;
 pub mod state;
@@ -215,4 +231,33 @@ pub(crate) fn python_type_name(value: &serde_json::Value) -> &'static str {
 /// `model_dump_json(indent=2)`'s layout: two spaces, non-ASCII written as itself.
 pub(crate) fn to_pretty_json<T: Serialize>(value: &T) -> String {
     serde_json::to_string_pretty(value).expect("a store's shapes serialize")
+}
+
+/// An id for an event the gear stores keep, a request or a scan: `<YYYYMMDD>-<HHMMSS>-<who>`, the
+/// second in UTC, and the first of it, `-2`, `-3`, … that `taken` does not hold. [M45 P4]
+///
+/// **Minted, not derived from what it names**, because two requests for the same club are two
+/// events, where two findings of one model are one finding (P3's finding 5). **Time first**, so a
+/// folder of requests lists oldest first by name, at the lab as on the phone. **UTC**, so the same
+/// instant spelled in two offsets mints one id. **The golfer in it**, so two phones' requests meet
+/// in the lab's folder without colliding (C17), and `who` is folded by `gear_slug` because the id
+/// is a file name and the contract holds it to that fold. `taken` is the caller's: a request is
+/// taken by its file, a scan by the gear file holding it.
+pub(crate) fn minted_id(now: Timestamp, who: &str, taken: impl Fn(&str) -> bool) -> String {
+    let utc = Timestamp::from_utc_micros(now.utc_micros()).isoformat();
+    let (date, time) = utc.split_once('T').unwrap_or((utc.as_str(), ""));
+    let digits = |text: &str| {
+        text.chars()
+            .filter(char::is_ascii_digit)
+            .collect::<String>()
+    };
+    let seconds = digits(time.get(..8).unwrap_or(time));
+    let stem = gear_slug(&format!("{} {seconds} {who}", digits(date)));
+    if !taken(&stem) {
+        return stem;
+    }
+    (2u32..)
+        .map(|n| format!("{stem}-{n}"))
+        .find(|id| !taken(id))
+        .expect("an id is free before u32 runs out")
 }

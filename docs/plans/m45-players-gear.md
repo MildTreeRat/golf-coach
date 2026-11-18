@@ -54,7 +54,7 @@ done:
 | **P1** | 🪟 ADR-039: gear by method, the findings database, spec-built renders, stints | ✅ Done *(2026-11-18)* |
 | **P2** | 🪟 `contracts::gear`: a finding (club set, bag, ball), its appearance, sources and method | ✅ Done *(2026-11-18)* |
 | **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ✅ Done *(2026-11-18)* |
-| **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ⬜ |
+| **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ✅ Done *(2026-11-18)* |
 | **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ⬜ |
 | **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ⬜ |
 | **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ⬜ |
@@ -900,3 +900,74 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    one physical club would be an additive optional field on `SlotLink`. A ball window is the stint whose
    `[from, to)` holds the shot's time, and `ball_in_play` is the open one.
 
+
+### P4 (2026-11-18)
+
+1. **The three stores are built**, each a module of `crates/storage` with no Python twin, named in `lib.rs`'s
+   crate doc: `findings` (`read_tree`, `check_tree`, `read_finding`, `read_bundle`, `newer`, `GearDatabase`,
+   `file_for`, `path_in_tree`), `gear_store` (`GearStore`) and `request_store` (`RequestStore`, `NewRequest`,
+   `REQUESTS_DIR`), with the shared id minter `minted_id` in `lib.rs`. `crates/storage/tests/gear.rs` holds 26
+   tests on scratch directories, including a pushed copy with a lower revision losing (and an equal one, and one
+   this build cannot read). `cargo test -p storage` passes whole, fmt is clean, and clippy holds at its baseline
+   of 3 lines (`shot_store`'s one old warning). Each module doc is the reference for the choices below.
+2. **A finding's file must be exactly `findings/<kind>/<finding_id>.json`** (C5), so a file in another kind's
+   folder, at the top, a folder deeper, or under a draft's name is refused by name, with the file it should be.
+   That makes the plan's "duplicate id" refusal **impossible to reach in a tree** (two files with one id would
+   be one path), so the duplicate refusal is the bundle's (`GearDatabase::new`, `read_bundle`). The tree's real
+   danger is the reverse: two models folding to one id (P2's finding 7) are one file, the second written over
+   the first, and no reader can see it. **For P6, P7 and P9**: a writer looks at `findings::path_in_tree` before
+   it writes, and stops if a file there names another make or model. A tree with no `findings/` folder reads as
+   empty (the tree before P6, since git keeps no empty folder), and dotfiles (`.DS_Store`) and non-JSON files
+   are passed over.
+3. **For P5**: `check_tree(gear/)` gives one outcome per file, for `gear-check`'s one line per file, and a
+   refusal from the contract arrives as `StoreError::Unreadable` whose reason carries the contract's words
+   (`no source supports "clubs.7i.lie_deg"`, pinned). `read_finding(path)` checks one file against its name
+   and its kind's folder, and `read_tree` is the all-or-nothing read for `gear-bundle`. Three things are left
+   to P5: a path given to `gear-check` that does not exist reads as no files, so the verb should refuse it
+   itself; nothing checks that a finding's `raw_dir` exists under the tree (D11), which `gear-check` may want
+   to; and the bundle's text (`GearDatabase` through `serde_json::to_string_pretty`, with or without a final
+   newline) is P5's to fix, once, for its writer and its pin.
+4. **The bundle's shape is `findings::GearDatabase { schema_version, revision, findings }`**, in `storage` and
+   not in `contracts`, since it is this store's file. It refuses a key it does not know, as every gear shape
+   does. `read_bundle` reads `schema_version` before anything else, so a newer schema is refused by its
+   version (*schema_version is 2, and this build reads 1*), not by whichever unknown key serde met first.
+   `GearDatabase::new(revision, findings)` sorts by id and refuses a duplicate, and is what P5's writer builds.
+5. **`newer(bundled_text, pushed_path)`** answers a `Newer { database, origin, passed_over }`. The pushed copy
+   wins only when it reads and its revision is higher. An equal revision loses (the build's own copy is the one
+   known to match it), and so does a copy this build cannot read, whatever its revision (P2's finding 6).
+   `passed_over` says why a pushed copy that exists lost, for the screen that shows which copy is read. The
+   only error is a bundled copy that does not read. **For P22 and P35, the pushed copy's path is not
+   settled**: the phone's data root is `<Documents>/processed/` (`crates/app/src/lib.rs`'s `Dirs`), so C16's
+   `Documents/gear/findings.json` sits **beside** the data root, while C17's `gear/requests/` and C14's
+   `gear/scans/` sit **under** it. `newer` takes the path, so the store does not choose. P22 picks one and
+   names it, and P35's `gear-push` copies to the same place.
+6. **Every gear-file write takes the `Finding`, not its id**, so the store checks what the contract cannot
+   see: that the finding is of its place's kind, that a variant is one it sells (`Finding::variant`), and that
+   a linked slot is one the set sells in that variant (`Finding::clubs_for`). **An `EntryKey` must be one the
+   bag holds, live or retired**, read through `BagStore` at the gear store's own root (`golfers/`). A link
+   made with the caller's clock instead of the bag's `recorded_at` is refused, which pins P3's finding 5.
+   A write that changes nothing writes nothing, and keeps `updated_at` (the instant P23 compares two copies
+   by). The writers read strictly (`GearStore::read`) and never write over a file that does not read (a newer
+   build's, with a key this one does not know) or that holds another golfer. `get` stays tolerant, for the
+   screen. `put` writes a whole file unguarded, as `BagStore::save` does, for P23's import.
+7. **The balls**: `start_ball` ends the ball in play at `now` and opens the next one from `now`. The ball
+   already in play, started again, writes nothing. **A clock gone back is refused, not clamped**, since an
+   instant the store made up would credit shots to a ball on no one's word. Nothing here ends a ball without
+   starting another. **For P22**: if the phone needs "no ball in play", that is an additive `end_ball`.
+8. **Scans**: `mint_scan_id(player, club, now)` makes `<YYYYMMDD>-<HHMMSS>-<player>-<club>`, unique in the
+   gear file. `add_scan(player, key, scan_id, with_images, captured_at, now)` records it unfitted,
+   `set_fit(player, scan_id, fit, now)` sets the whole transform, and `set_active_scan(player, key,
+   Some(id) | None, now)` draws one scan or puts back the drawn head, deleting no scan. **For P36 and P37**:
+   mint the id first, write the images and the USDZ to `Scan::images_path` and `Scan::usdz_path`, then call
+   `add_scan`, so a capture cut off leaves files no record names rather than a record naming no file. An
+   unfitted scan cannot be drawn (the contract's rule, met here as `StoreError::Invalid`).
+9. **Requests**: `RequestStore::new(dir)` takes the folder, so one store reads the phone's `<data
+   root>/gear/requests/` (`REQUESTS_DIR`), the lab's `data/processed/gear/requests/` and the committed
+   `gear/requests/`. `submit(&NewRequest, photo_path, now)` mints `<YYYYMMDD>-<HHMMSS>-<player>` in UTC,
+   with `-2` and onward when that second is taken (two submits in one second, or one second spelled in
+   another offset, pinned). It checks the request whole before writing, copies the photo (never moves it) as
+   `<id>.<extension lowercased>`, refuses a photo with no extension, and writes the request last. `list_all` is
+   oldest first and passes over a file that does not read or holds another request's id. `answer(id,
+   &Finding)` requires the request's kind, writes nothing for the same answer, and **replaces an earlier
+   answer**, so an answer found wrong at the lab can be corrected. **For P23**: `answer` is what `golf-lab
+   gear-requests` calls, and a request's file name is its id in every folder, so the import can merge by name.
