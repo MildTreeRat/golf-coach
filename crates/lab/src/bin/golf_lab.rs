@@ -28,6 +28,8 @@
 //! golf-lab read-impact CLIP... [--json] [--review DIR]
 //! golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]
 //! golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... [--sequence] [--review DIR]
+//! golf-lab gear-check PATH...
+//! golf-lab gear-bundle [TREE] [--out FILE] [--dry-run]
 //! golf-lab --help
 //! ```
 //!
@@ -175,6 +177,25 @@
 //! that is not there is refused before any is read; one that will not decode is its own
 //! `decode_failed` line. Exit codes: 0 every photo read, 1 any needing a pick or not read, 2 usage,
 //! a path not there, or no photo to read.
+//!
+//! # `gear-check` (M45 P5)
+//!
+//! No script: each `PATH`, a finding's file or a gear tree (the folder holding `findings/`, the
+//! committed one being `gear/`), held to `contracts::gear`'s finding, to its place in the tree and
+//! to its raw folder, one line a file and a count after them (`golf_lab::gear`'s module doc).
+//! Nothing is written. A path that is not there, or a folder holding no `findings/`, is refused
+//! before any file is read. Exit codes: 0 every file passed, 1 any refused, 2 usage or a path that
+//! is no file and no tree.
+//!
+//! # `gear-bundle` (M45 P5)
+//!
+//! No script: the phone's copy of the findings made of `TREE` (`gear/` at the repository's root by
+//! default) and written to `--out` (`crates/app/gear_db.json` by default), sorted by id with the
+//! raw folders left out, its revision raised by one only when the findings changed, and nothing
+//! written when the file is already the tree. `--dry-run` says what it would write. One line on
+//! stdout says what was done, and every refusal goes to stderr: a file `gear-check` would refuse, or
+//! a bundle at `--out` that does not read. Exit codes: 0 written or already the tree, 1 refused, 2
+//! usage or a tree that is not there.
 
 use std::io::{self, Write};
 use std::path::PathBuf;
@@ -190,6 +211,7 @@ use golf_lab::build_vectors::{build_vectors, Request as BuildRequest};
 use golf_lab::coach::{coaching_enabled, Entry};
 use golf_lab::ffmpeg::Ffmpeg;
 use golf_lab::flight::{flight, Ended, Mode, Request as FlightRequest};
+use golf_lab::gear::{check as check_gear, gear_bundle, given, BundleRequest, Given};
 use golf_lab::import::{
     import_photos, import_video, shot_screens_dir, spelled, IntoSession, Request,
 };
@@ -239,7 +261,9 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      golf-lab read-impact CLIP... [--json] [--review DIR]
                             golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]\n       \
                      golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... \
-                     [--sequence] [--review DIR]";
+                     [--sequence] [--review DIR]\n       \
+                     golf-lab gear-check PATH...\n       \
+                     golf-lab gear-bundle [TREE] [--out FILE] [--dry-run]";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -360,6 +384,28 @@ fn main() -> ExitCode {
         },
         Some("read-powder") => match parse_read_powder(args) {
             Ok(Some(request)) => run_read_powder(&request),
+            Ok(None) => {
+                println!("{USAGE}");
+                ExitCode::SUCCESS
+            }
+            Err(problem) => {
+                usage(&problem);
+                ExitCode::from(2)
+            }
+        },
+        Some("gear-check") => match parse_gear_check(args) {
+            Ok(Some(paths)) => run_gear_check(&paths),
+            Ok(None) => {
+                println!("{USAGE}");
+                ExitCode::SUCCESS
+            }
+            Err(problem) => {
+                usage(&problem);
+                ExitCode::from(2)
+            }
+        },
+        Some("gear-bundle") => match parse_gear_bundle(args) {
+            Ok(Some(request)) => run_gear_bundle(&request),
             Ok(None) => {
                 println!("{USAGE}");
                 ExitCode::SUCCESS
@@ -1442,6 +1488,112 @@ fn run_read_powder(request: &PowderRequest) -> ExitCode {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
             eprintln!("{VERB}: writing the report or the review: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// `gear-check`'s paths, argparse's way, each found to be a file or a tree before any is read, so a
+/// path that is neither is the usage error and no line is printed. `Ok(None)` is `--help`.
+fn parse_gear_check(args: impl Iterator<Item = String>) -> Result<Option<Vec<PathBuf>>, String> {
+    const VERB: &str = "gear-check";
+    let mut paths = Vec::new();
+    for arg in args {
+        let (flag, inline) = split_flag(&arg);
+        match flag.as_str() {
+            "-h" | "--help" if inline.is_some() => {
+                return Err(format!(
+                    "{VERB}: argument {flag}: ignored explicit argument {:?}",
+                    inline.unwrap_or_default()
+                ))
+            }
+            "-h" | "--help" => return Ok(None),
+            other if other.starts_with('-') && other != "-" => {
+                return Err(format!("{VERB}: unrecognized arguments: {other}"))
+            }
+            _ => paths.push(PathBuf::from(&arg)),
+        }
+    }
+    if paths.is_empty() {
+        return Err(format!(
+            "{VERB}: the following arguments are required: PATH"
+        ));
+    }
+    for path in &paths {
+        given(path).map_err(|why| format!("{VERB}: {why}, so no file was checked"))?;
+    }
+    Ok(Some(paths))
+}
+
+/// Run `gear-check`: one line a file on stdout, then the count.
+fn run_gear_check(paths: &[PathBuf]) -> ExitCode {
+    match check_gear(paths, &mut io::stdout().lock()) {
+        Ok(code) => ExitCode::from(code),
+        Err(error) => {
+            eprintln!("golf-lab gear-check: writing the report: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// `gear-bundle`'s tree and flags, argparse's way, the tree found to be one before anything is
+/// read. `Ok(None)` is `--help`.
+fn parse_gear_bundle(
+    mut args: impl Iterator<Item = String>,
+) -> Result<Option<BundleRequest>, String> {
+    const VERB: &str = "gear-bundle";
+    let (mut tree, mut out, mut dry_run) = (None, None, false);
+    while let Some(arg) = args.next() {
+        let (flag, inline) = split_flag(&arg);
+        match flag.as_str() {
+            "--out" => {
+                out = Some(PathBuf::from(inline.or_else(|| args.next()).ok_or_else(
+                    || format!("{VERB}: argument --out: expected one argument"),
+                )?))
+            }
+            "--dry-run" | "-h" | "--help" if inline.is_some() => {
+                return Err(format!(
+                    "{VERB}: argument {flag}: ignored explicit argument {:?}",
+                    inline.unwrap_or_default()
+                ))
+            }
+            "--dry-run" => dry_run = true,
+            "-h" | "--help" => return Ok(None),
+            other if other.starts_with('-') && other != "-" => {
+                return Err(format!("{VERB}: unrecognized arguments: {other}"))
+            }
+            _ if tree.is_none() => tree = Some(PathBuf::from(&arg)),
+            _ => return Err(format!("{VERB}: unrecognized arguments: {arg}")),
+        }
+    }
+    let tree = tree.unwrap_or_else(golf_lab::gear::default_tree);
+    match given(&tree) {
+        Ok(Given::Tree) => {}
+        Ok(Given::File) => {
+            return Err(format!(
+                "{VERB}: {} is a file, and a bundle is made of a tree: give the folder holding \
+                 findings/",
+                tree.display()
+            ))
+        }
+        Err(why) => return Err(format!("{VERB}: {why}, so no bundle was made")),
+    }
+    Ok(Some(BundleRequest {
+        tree,
+        out: out.unwrap_or_else(golf_lab::gear::default_bundle),
+        dry_run,
+    }))
+}
+
+/// Run `gear-bundle`: what was done on stdout, every refusal on stderr.
+fn run_gear_bundle(request: &BundleRequest) -> ExitCode {
+    match gear_bundle(request, &mut io::stdout().lock(), &mut io::stderr()) {
+        Ok(code) => ExitCode::from(code),
+        Err(error) => {
+            eprintln!(
+                "golf-lab gear-bundle: writing {}: {error}",
+                request.out.display()
+            );
             ExitCode::FAILURE
         }
     }

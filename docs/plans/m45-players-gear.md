@@ -55,7 +55,7 @@ done:
 | **P2** | 🪟 `contracts::gear`: a finding (club set, bag, ball), its appearance, sources and method | ✅ Done *(2026-11-18)* |
 | **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ✅ Done *(2026-11-18)* |
 | **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ✅ Done *(2026-11-18)* |
-| **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ⬜ |
+| **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ✅ Done *(2026-11-18)* |
 | **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ⬜ |
 | **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ⬜ |
 | **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ⬜ |
@@ -971,3 +971,57 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    &Finding)` requires the request's kind, writes nothing for the same answer, and **replaces an earlier
    answer**, so an answer found wrong at the lab can be corrected. **For P23**: `answer` is what `golf-lab
    gear-requests` calls, and a request's file name is its id in every folder, so the import can merge by name.
+
+### P5 (2026-11-18)
+
+1. **Both verbs are built**, in `crates/lab/src/gear.rs` (no Python twin, named in `lib.rs`'s crate doc) and
+   the binary, which is `crates/lab/src/bin/golf_lab.rs`: the plan's Read and Touch lines say
+   `crates/lab/src/main.rs`, which does not exist. `golf-lab gear-check PATH...` and `golf-lab gear-bundle
+   [TREE] [--out FILE] [--dry-run]` are in the binary's usage and module doc. `crates/lab/tests/gear.rs` holds
+   14 tests that run the binary on scratch trees, `crates/app/gear_db.json` is the empty database at
+   revision 0, and `crates/app/tests/gear_bundle.rs` holds the pin
+   `the_committed_bundle_is_what_gear_bundle_makes_of_the_tree` and a second pin,
+   `the_committed_bundle_reads_as_the_phone_reads_it` (`newer`'s one error, which P4 left to this pin).
+   `cargo test -p golf-lab` (266 tests) and `cargo test -p app` pass in full, fmt is clean, and clippy holds
+   at its baseline of 19 lines for each crate. The pin calls `golf_lab::gear::bundle_of_tree` through `app`'s
+   existing dev edge on `golf-lab`, so `edges.rs` still finds one crate holding it. `app/Cargo.toml`'s
+   comment on that edge says so.
+2. **`gear-check` also refuses a finding whose raw folder is missing or holds no file** (D11). P4's
+   finding 3 left this open. A dotfile does not count as a file, and a file in a subfolder does.
+   `gear-bundle` and the pin use the same check, so `cargo test -p app` fails when a committed finding's raw
+   folder is gone. **For P6, P7 and P9**: write `gear/raw/<finding_id>/` with at least one file in it before
+   running `gear-check` on the finding. A typed or catalogue finding needs one too: P6's "provenance verbatim
+   in `raw/`" is that file.
+3. **What `gear-check` takes and prints.** It takes several paths (a superset of the plan's `<file|dir>`, so
+   that a shell glob works), and each must be a finding's file or a tree, meaning the folder that holds
+   `findings/`. A path that is neither (one that is not there, or a folder with no `findings/`, such as
+   `gear/findings` itself) is a usage error, exit 2, before any file is read. That closes P4's finding 3's
+   silent empty read. A file checked alone must sit in `<tree>/findings/<kind>/`, because that folder is what
+   names the tree its raw folder is under. Each file gets one line, `ok       <path>` or `refused  <path>:
+   <reason>`, where the reason is the contract's words with serde's position. A count line closes the
+   report, `N files checked: a ok, b refused`. Exit 0 means every file passed and 1 means any was refused.
+   **For P7**: the skill can read that line, and a refused line names the exact path that lacks a source
+   (P2's finding 3). The store's message for a misplaced file repeats the path, as P4 wrote it.
+4. **`gear-bundle`'s rules.** `TREE` defaults to `gear/` and `--out` to `crates/app/gear_db.json`, both found
+   from the crate's source and so from any directory. When no bundle is there, the run counts it as revision 0
+   with no findings, so an empty tree's first bundle is revision 0 and a tree with findings starts at 1. The
+   revision rises by one only when the findings differ (compared as values). The same tree again writes
+   nothing, and a reformatted copy of the same findings is rewritten at its own revision. A tree that
+   `gear-check` would refuse is never bundled, and every refusal goes to stderr, exit 1. **A bundle at `--out`
+   that does not read is never written over**, exit 1, because the next revision has to be higher than the
+   one it holds and that revision cannot be read. Its text is now settled (P4's finding 3): `serde_json`'s
+   pretty form, two spaces, one final newline. **For P6**: with no arguments, `gear-bundle` refuses until
+   `gear/findings/` exists, because a folder with no `findings/` is a usage error. That guard stops a wrong
+   folder from writing an empty database at a higher revision. So this phase wrote the revision-0 file from
+   a scratch tree with an empty `findings/`. The pin reads a missing `gear/` as empty (the store's rule), so
+   it passes now and moves to the seeded tree when P6 runs `gear-bundle`.
+5. **Left out, and whose it is.** `gear-check` does not read `gear/requests/`, `gear/sweep.json`, or raw folders
+   that no finding names. **For P11**: if `sweep.json` should be checked, P11 adds it to `gear-check`.
+   **For P23**: if `gear-requests` commits answered requests under `gear/requests/`, P23 adds their check
+   to `gear-check`, and a refusal there names `BallStint.to` and not the route (P3's finding 6). **For
+   P22**: P5 put no source in `crates/app`. The facade's `include_str!` should name this same
+   `crates/app/gear_db.json`, as the pin does, and read it through `storage::findings::newer`.
+6. **For P47**: `docs/ARCHITECTURE.md` §1 and CLAUDE.md's list of `golf-lab` verbs do not name
+   `gear-check` or `gear-bundle` yet. The binary's `USAGE` already had a line break followed by a run of
+   spaces before `golf-lab read-tape` (from M46 or M47, not this phase). `--help` shows it, and P5 left it
+   alone.

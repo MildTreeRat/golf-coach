@@ -95,6 +95,11 @@
 //!   photos were taken. Its reader is a stub that finds no line until M44 P18.
 //!   `tests/read_powder.rs` runs the binary on photos it draws, and the verb over a reader that
 //!   answers in the test.
+//! - [`gear`] (M45 P5): `golf-lab gear-check` and `golf-lab gear-bundle`, no Python twin: the
+//!   committed findings tree (`gear/`) held to `contracts::gear`, to its place and to its raw
+//!   folders, one line a file, and the phone's copy (`crates/app/gear_db.json`) made of it, its
+//!   revision raised only when the findings changed. `tests/gear.rs` runs both on scratch trees,
+//!   and `crates/app/tests/gear_bundle.rs` pins that the committed bundle is the committed tree.
 //!
 //! **No render** (the plan's C4): no verb here writes `aligned.mp4`.
 
@@ -107,6 +112,7 @@ pub mod build_vectors;
 pub mod coach;
 pub mod ffmpeg;
 pub mod flight;
+pub mod gear;
 pub mod import;
 pub mod import_export;
 pub mod pipeline;

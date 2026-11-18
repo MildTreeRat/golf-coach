@@ -66,8 +66,10 @@ jpeg-encoder = "=0.7.1"
 [dev-dependencies]
 # A scratch data root per test, as `crates/storage`'s tests use. Test-only, and so off the phone.
 tempfile = "3"
-# The other end of the export, for `tests/export_roundtrip.rs` alone (P13): half of the milestone's exit
+# The other end of the export, first for `tests/export_roundtrip.rs` (P13): half of the milestone's exit
 # is what the real `import-export` makes of what this crate writes. A dev-dependency is never linked
 # into what ships, so `ort_reach` does not count it, and `crates/lab/tests/edges.rs` names this as the
-# one dev edge it allows.
+# one dev edge it allows. Since M45 P5 it also serves `tests/gear_bundle.rs`, whose pin is that the
+# bundled gear database is what `golf-lab gear-bundle`'s own function makes of `gear/`: a second
+# copy of that rule here would be a second thing to drift.
 golf-lab = { path = "../lab" }
