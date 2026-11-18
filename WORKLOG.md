@@ -5,6 +5,64 @@ This is your "pick up where I left off" document.
 
 ---
 
+## 2026-11-18 — M44 P0–P31: the low-point drill, foot powder first
+
+**Duration**: 2026-11-14 to 2026-11-18, on the Mac, one commit per phase. P23 and P29 ran attended.
+**M44 is closed, 35/35 phases, with exit item 2 held only in part**: its range session is deferred by the
+user's D22. Nothing is pushed.
+
+**To pick up where this left off**: the range session. The plan's D22 and P29 finding 9 list what waits for
+it. Read those, not this entry, and not the plan end to end (`grep -n '^### P[0-9]*b\? (' docs/plans/m44-low-point-drill.md`
+maps the findings).
+
+**What was built.** Drills → **Low point** → **Foot powder** → a club. The golfer sprays one powder line across
+the target line on range grass, hits ball after ball off it, and photographs the next ball from address after
+each swing. `impact::powder` (std only, in `crates/impact`) finds the line, scales the photo by the ball, takes
+the target's side from the photo, and finds the newest divot against the line's last photo. It gives the
+divot's start and end in guesstimated inches from the line, and an **estimated** low point at its middle,
+which is derived and never stored. A divot the reader cannot place goes to a two-tap pick or "No divot", or is
+named not read. A 10-strike baseline sets the club's window ("the divot starts between the line and W in after
+it"), and blocks of 10 move it in at 7 or more and out at 3 or fewer. `POWDER_READER_VERSION` is 3. Under it,
+M46's drill framework is now a shared core: `contracts::drill`, a generic `storage::drill_store`, and
+`analysis::drill`'s rhythm. Every M46 test passes with no assertion edited. The export carries the powder
+drill and both photo folders, `golf-lab import-export` merges it, and `golf-lab read-powder` is the desk tool.
+ADR-038 is the decision, and its M44 addendum records what moved.
+
+**How it is known to work.** `powder_real` gates the reader on the user's 12 photos of 2026-11-14 (P16),
+ignored by default and held to their hashes, with `READ_AT_LEAST = Some(2)`. The user's by-eye check of the
+contact sheet flagged nothing (P23). On the iPhone the same photos went through From library: 12 strikes on two
+lines, every one read, picked, declared or named not read. The progress view looked right to the user, and
+nothing was flagged on the contact sheet (P29). The phone's data came off over the cable and imported at the
+lab twice, the second import changing nothing. The close ran the whole workspace (2,763 passed), `flutter
+test` (265), doc-truth, the real gate and `powder_flow.sh`, all clean.
+
+**What moved from the plan.**
+- **D22**: P29 ran P16's photos through the phone instead of a range session. PW's baseline has 5 of its 10
+  strikes, no block is judged, and no second category has a baseline. The user said *"Tick it, defer the
+  rest"*.
+- The reader moved twice after its gate, with no reading on the sheet changing. P23b made the line's
+  reference the last photo's whole line (version 2), and P28b made the strip register on turf with the soil
+  masked out (version 3).
+- `app/tool/drill_flow.sh`, the tape drill's Simulator check, fails at its fixture check. The user waived it
+  at P28 and again at P31. M47's P11 fixes it, and M46's test was not edited.
+
+**Left open.**
+- **The range session (D22)**: the baseline's end, two judged blocks, a second category's baseline, the camera
+  and its overlay, and P28b's bare-turf count. That count decides between P28b finding 6's options (a) and (b).
+  The user chose (c), measure first. Until then, **a miss on bare turf can read its old divot as a new line's**
+  (`new_line`). That is a known wrong reading, pinned by a test and named in the module doc.
+- `drill_flow.sh` waits for M47's P11.
+- ADR-037 has no addendum recording that M46 P29 reversed its clause 5 ("the original photo is deleted").
+  ADR-038 clause 9 is the only record. That addendum is M46's or M47's to write (P30 finding 3).
+- CLAUDE.md still says "Fourteen crates" with fifteen on disk, and has no `crates/app` row. Both are the M38
+  plan's P35, and P30 left that plan a note.
+- The phone's signing profile expires **2026-11-24 02:42 UTC**. A ⌘B in Xcode remakes it (P29 finding 2).
+- The desk reads a phone HEIC only through `sips` while ffmpeg is not on `PATH` (P29).
+- `target/m44/` holds a pull of the phone's `Documents/` from before P29's install (87 MB), plus contact sheets
+  and logs. All of it is git-ignored.
+
+---
+
 ## 2026-11-15 — M48 P0–P6: Peely, the app's icon, its launch screen and its welcome
 
 **Duration**: 2026-11-14 to 2026-11-15, on the Mac. P1 to P5 ran under `/orchestrate`, one commit each, and

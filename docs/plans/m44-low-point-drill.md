@@ -80,7 +80,7 @@ precondition.
 | **P28b** | 🪟 `impact::powder`: the strip registers on turf with the soil masked out, and `POWDER_READER_VERSION` 3 | ✅ Done *(2026-11-16)* — no reading on the sheet moved; a trade for the user before P29 (finding 6) |
 | **P29** | 🧍 The real test: a powder session on the iPhone, exported, imported and checked at the lab | ✅ Done *(2026-11-16)* — on the 2026-11-14 photos, not a range session: exit item 2's range half deferred (D22) |
 | **P30** | 🪟 Docs | ✅ Done *(2026-11-18)* — resumed; ADR-038's addendum, CONFORMANCE's powder gates, ARCHITECTURE §1, §2, §4, §5 and CLAUDE.md |
-| **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
+| **P31** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ✅ Done *(2026-11-18)* — `drill_flow.sh` waived to M47 P11 (finding 4); exit item 2 in part (D22) |
 
 ---
 
@@ -3784,3 +3784,54 @@ M47 P7's commit. P14's codegen run should change nothing; its Swift overlay and 
    - The real gate (`cargo test --release -p golf-lab --test powder_real -- --include-ignored`) passes, 2
      tests in 17.6 s.
    - `cargo doc -p contracts --no-deps` shows only its three old broken links.
+
+### P31 (2026-11-18) — stopped on `drill_flow.sh`, waived by the user (finding 4), resumed and done
+
+1. **Every check but one holds**, on the tree at `783193d` with only this plan's row changed. The logs are
+   `target/m44/p31-workspace.log`, `p31-powder-flow.log` and `p31-drill-flow.log` (gitignored).
+   - `cargo test --workspace --no-fail-fast` passes 2,763 across 164 binaries, with 30 ignored and none
+     failed. That is one more than P28's 2,762.
+   - `cargo fmt --check` is clean, and `ort_reach` passes (4).
+   - Rule 11's command passes with nothing in it edited: `drill_store` 21, `drill` 51, `drill_actions` 9,
+     `drill_progress` 13, `drill_record` 19 and `export_roundtrip` 40 (exit item 4).
+   - The real gate (`powder_real`, `--include-ignored`) passes, 2 tests in 17.1 s (exit item 1).
+   - The clippy counts are unchanged: `contracts` 5, `storage` 3, `analysis` 0, `feedback` 0, `impact` 6,
+     `app` 19, `golf-lab` 19.
+   - `flutter analyze` is clean, `dart format` changes nothing over 82 files, and `flutter test` passes 265.
+   - The doc-truth test passes (91).
+   - `app/tool/powder_flow.sh` holds as at P28. It stored 23 strikes on 4 lines, 18 placed, with a worst read
+     end of 0.200 in, 21 crops and 19 originals. The zip has 46 entries (38,567,828 bytes). The first import
+     copies 25 files and ignores 21, and the second copies nothing (exit item 3).
+2. **`app/tool/drill_flow.sh`, the tape's check, still fails, as at P28 finding 6.** It stops at
+   `drill_flow_test.dart:250`, "photo 0 as rendered is P23's fixture, so the renderer has not moved".
+   - The user gave the fix to M47's P11 (P28 finding 8), and that phase is still ⬜.
+   - Nothing under the test, its fixture, `tape_synthetic.rs` or `crates/impact/src/tape/` has changed since
+     `6227061` (M47 P8).
+   - By P31's amendment the phase stops for the user to waive it. M46's test was not edited.
+3. **For the resumed P31**: if nothing under `crates/`, `app/`, `src/`, `tests/`, `scripts/` or `spec/` is
+   newer than this marker, item 1's checks stand and need not run again. What is left:
+   - the WORKLOG entry;
+   - the ROADMAP's row and section: 35/35 phases, exit item 2 in part with D22's range session named,
+     §M44's "Exit: none yet" pointed at the plan's Exit, and "Last Updated";
+   - the memory's status note, which still says this Mac's clone has no `data/`. Since M47 P1 and M44 P29,
+     `data/` holds `raw/strike_tape/`, `raw/powder/`, `raw/phone-2026-11-16/` and a `processed/` imported
+     from the phone. It still has no bay photos and no OCR models;
+   - this checklist's tick, and the close commit.
+
+   This attempt wrote nothing else, and left this entry and the 🔄 marker uncommitted (rule 2).
+4. **The user's answer (2026-11-18): waive `drill_flow.sh` for M44's close.** The user took (a). M44 closes
+   with the fix left to M47 P11, as P28 was ticked (P28 finding 8). **For the resumed P31**: do not stop on
+   `drill_flow.sh` again. Record the waiver in the WORKLOG entry and the close commit, then do item 3's list.
+5. **Resumed after the waiver, and item 1's checks were not run again.** Since the marker, nothing has moved
+   under `crates/`, `src/`, `tests/`, `scripts/` or `spec/`. Under `app/`, only Flutter's generated files in
+   `app/ios/` have new times, from the first attempt's own Simulator runs, and git shows none of them
+   changed. So item 1 stands as the verify of exit items 1, 3, 4 and 5.
+6. **What closed it**:
+   - the WORKLOG's 2026-11-18 entry, with the waiver, D22 and the range session named as left open;
+   - the ROADMAP's row (✅, 35/35, its range session deferred), §M44's Status, its Exit pointed at this plan's
+     Exit with item 2 in part, and "Last Updated" 2026-11-18.
+   As P30 finding 6 said, ADR-038's Status is left alone.
+7. **Memory**: the status note says what this Mac's `data/` now holds: `raw/strike_tape/`, `raw/powder/` with
+   both dates, `raw/phone-2026-11-16/` and the `processed/` imported from it. It also says what it still lacks:
+   bay photos, clips and the OCR models. Its index line says the same.
+8. **Verify**: the doc-truth test passes after these edits (91).
