@@ -51,7 +51,7 @@ done:
 | Phase | What | State |
 |---|---|---|
 | **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-18)* — approved by the user |
-| **P1** | 🪟 ADR-039: gear by method, the findings database, spec-built renders, stints | ⬜ |
+| **P1** | 🪟 ADR-039: gear by method, the findings database, spec-built renders, stints | ✅ Done *(2026-11-18)* |
 | **P2** | 🪟 `contracts::gear`: a finding (club set, bag, ball), its appearance, sources and method | ⬜ |
 | **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ⬜ |
 | **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ⬜ |
@@ -740,3 +740,47 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    P1 and P47**: each new `.md` (the ADR, `gear/README.md`, the skill's `SKILL.md` if it is counted) moves
    those numbers the moment it is staged.
 4. **ADR-039 is free**: `docs/decisions/` ends at 038 after M44's close. **For P1**: the number stands.
+
+### P1 (2026-11-18)
+
+1. **ADR-039 is written and Accepted**, `docs/decisions/039-the-players-gear.md`: four options sections (where the
+   phone gets a club's facts, where the untyped facts go, how a club is drawn, which club hit which shot) and
+   nine clauses covering D1 to D17 and C1 to C22. It amends no ADR's decision and adds no addendum anywhere, so
+   the map's addenda total stays where it was. The map now says 104 documents, 86 in `docs/`, 40 ADRs and 39
+   decisions, with a row for 039. ADR-037's *For M45* points at it, as M44 P1 did for ADR-038, and §M45's status
+   paragraph names it as the governing decision. The phase count there stays at P0's `1/49`, since no M44
+   phase before the close moved its count either.
+2. **This phase also committed on a branch in a worktree, as P0 did.** The session ran as a background job,
+   and the harness refused a write to the shared checkout. The started marker, put there by `sed` before the
+   refusal, was reverted the same way. The work is on branch `m45-p1`, made from local `main` at `M45 P0`, and
+   the worktree was removed after the commit. Bringing it in is `git merge --ff-only m45-p1` in the main
+   checkout. **For P2**: start from `main` once that has run, and check `git log -1` shows `M45 P1`.
+3. **Stints credit a declaration, not the club in the hand, and the plan leaves one edge of that open** (the
+   ADR's *Consequences* names it as the user's call). M38's phone bag holds a slot and at most a loft
+   (`set_bag_slot`, `crates/app/src/api/setup.rs`, provenance `None`). Choosing a finding for that slot changes
+   the spec, so `BagEntry::same_club_as` reads a different club, `BagStore::set_entry` retires the loft-only
+   entry, and under C8 every shot and drill strike hit before the choice lands on the past-clubs shelf, under a
+   club that never left the bag. The new entry's right drawer starts empty. A club restored from the shelf is
+   the same edge, since `restore_entry` gives it a fresh `recorded_at`, so one physical club shows as two
+   stints. D12 asks for the physical club, and nothing in the plan says how entries that are one physical club
+   are told apart. The options seen: (a) keep C8 as written; (b) when a choice replaces an entry, the phone
+   asks whether it is the club already in the slot, and on yes the gear file links the two entries as one
+   club, so C8 joins linked stints and the shelf leaves the linked entry out (derived, nothing in the bag
+   changes); (c) `BagStore` amends in place when the new spec only fills the old one's blanks, which changes
+   the store's rule and probably the storage vectors, so rule 4 stops it. (b) looks right to this phase, and
+   it is the user's. **For P21**: if no decision or finding settles this by then, report `BLOCKED` with it,
+   because `stint_of`'s pins depend on it. **For P3**: if (b) is taken, the gear file's slot links need room
+   for it. **For P22**: whichever way it goes, choosing a finding over M38's loft-only entry is the case to
+   test.
+4. **For P9: the key may make `clubs/lookup.py` an unwrap site.** `coach.py`'s entry unwraps
+   `settings.anthropic_api_key` (`coach.py`'s `main`), and `tests/test_config.py` pins the set of files that do.
+   If `find_gear`'s entry reads the key the same way, P9 also touches `tests/test_config.py`'s
+   `SANCTIONED_UNWRAP_SITES`, adds an ADR-019 addendum (ADR-036 §5's shape for `evals/runner.py`), and moves the
+   map's addenda total and ADR-019's row. If it lets the SDK read `ANTHROPIC_API_KEY` itself, none of that
+   applies. ADR-039 clause 1 says this.
+5. **For P47: three older ADRs still read as before M45.** ADR-024 says bag-entry versioning stays deferred,
+   in its 2026-08-21 addendum and again in a later one. ADR-026's *Deferred* lists versioning, a pre-populated
+   catalogue and scraping. ADR-036 §2 lists three routes. ADR-039 names each one as taken up or extended, and
+   P1 edited none of them, keeping the addenda counts where they were. P47 decides whether each gets a pointer
+   addendum, and moves the map's counts if it adds one. ADR-039's map row says *nothing built yet*, for P47 or
+   P48 to update, as M44 did for ADR-038.

@@ -2462,8 +2462,9 @@ phases, the exit and the decisions, and where it and this section disagree, the 
 the user's ask of 2026-11-18 part of this milestone: the bag and its clubs drawn in 3D from their
 specifications, a club view with the golfer's own numbers, and a scanned head as the fallback. Every
 question this section names below is answered there (D4 to D5 and C5 to C13 for where the facts go and how a
-club is found, D12 and C8 for which club hit which shot, D13 for the ball). P47 rewrites this section to
-what was built.
+club is found, D12 and C8 for which club hit which shot, D13 for the ball). **Governing decision**:
+[ADR-039](docs/decisions/039-the-players-gear.md), written at P1 from the plan's decisions and calls. P47
+rewrites this section to what was built.
 
 **The ask.** The app has clubs but knows nothing about them. On the phone a bag is club slots and an
 optional loft (M38's D7, `crates/app/src/api/setup.rs`), so every other field of the club's

@@ -351,6 +351,9 @@ clause 1's pattern applied to a different question, with ADR-026's rule beside i
 proposal, and the golfer's confirmation makes it a declaration. M45 inherits the pattern and none of the
 drill framework.
 
+**M45's plan made those calls, and [ADR-039](039-the-players-gear.md) records them** (2026-11-18): two lookup
+methods with one contract, prod on the API with web search and dev on Claude Code, and the photo method deferred.
+
 ### What a later milestone needs before a drill strike may feed the strike-location grade
 
 Each of these is a decision or a measurement that M46 does not make:
