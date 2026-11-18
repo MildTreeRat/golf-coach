@@ -1,0 +1,742 @@
+# Plan: M45 — The player's gear: a findings database, the bag and its clubs in 3D, and each club's own numbers
+
+**Tier: TARGET.** This is a plan, not a record of what was built. Verify every claim in it against code
+before acting on one. Phase findings are appended as phases close, and a finding that contradicts the plan
+wins, except that a decision (D-number) moves only with the user's word.
+
+**Planned**: 2026-11-18, on the Mac, by interview (seven rounds). **Milestone**:
+[ROADMAP §M45](../../ROADMAP.md#m45-the-players-gear--find-each-club-and-keep-everything-about-it), which this
+plan re-scopes (D16): the TODO raised on 2026-11-09 asked to find each club and keep everything about it, and
+the user's ask of 2026-11-18 adds the visuals. This file is the phase list, and where it and the ROADMAP
+disagree, **this file wins**.
+
+**Governing decisions**: [ADR-010](../decisions/010-benchmark-ranges.md) §2 (no score beats a wrong one),
+[ADR-024](../decisions/) and [ADR-026](../decisions/026-club-specification-lookup.md) (the bag, the spec, and
+looking up versus saving as two acts), [ADR-034](../decisions/034-shot-first-phone-first.md) (the phone is the
+host), [ADR-035](../decisions/035-rust-everywhere-python-where-required.md) clauses 1 and 4 and its M43
+addendum (new work is Rust; the LLM files survive), [ADR-036](../decisions/036-llm-evaluation-and-observability.md)
+(the call log, the club-spec answer key, and paid runs approved by the user), [ADR-037](../decisions/037-impact-location-by-method-and-drills.md)
+(one question, many methods), [the M38 plan](m38-iphone-app.md)'s rules 7 to 10, and **ADR-039**, which P1
+writes from this plan (if M44's close takes 039, P1 takes the next free number and every "ADR-039" here
+means that one).
+
+**Level: L3.** A new `contracts` module (`gear`), a new crate (`crates/gear`, the spec-built meshes), a new
+committed data tree (`gear/`), two new stores, a new lookup route in an LLM file, a new project skill, a
+platform view (the app's first), and the app's bag rebuilt around it. **No existing wire shape changes**:
+`ClubSpec`, `BagEntry` and `Bag` keep their fields (C7), and `ANALYSIS_VERSION`, `SCREEN_PARSER_VERSION`,
+`CAREER_VERSION`, `TAPE_READER_VERSION` and `POWDER_READER_VERSION` do not move.
+
+**Precondition for P0**: M44 is closing in this tree. P0 runs only after a commit whose subject starts
+`M44 P31` is in `git log`, and until then nothing under `docs/`, `ROADMAP.md` or `WORKLOG.md` is touched.
+
+**How this runs.** Each phase is tagged with where it runs:
+- 🪟 **any desk**: Rust, data and docs.
+- 🍎 **the Mac**: Flutter, Swift and the Simulator (Xcode's virtual iPhone).
+- 🔎 **research**: a Claude Code session on the user's subscription runs the `/gear-lookup` skill. It costs
+  plan usage, not API money, and a long one may span sessions (rule 1).
+- 🧍 **attended**: you do something only you can do, or approve a paid call. A `phase-runner` reports
+  `BLOCKED` at each of these by design, and you run it with `/next-phase`.
+
+---
+
+## Status checklist
+
+**Stop after every phase. Every time.** A phase is one session, except a 🔎 sweep phase (rule 1). When it is
+done:
+1. tick its row here, in the same change as the phase;
+2. append what it *found* under "Phase findings" at the foot, and address anything a later phase must
+   know to that phase by number ("**For P17**: …");
+3. commit (rule 2), stop, and tell the user to `/clear` and run `/next-phase`.
+
+| Phase | What | State |
+|---|---|---|
+| **P0** | 🪟 This plan, the ROADMAP pointer, and the plan's commit | ✅ Done *(2026-11-18)* — approved by the user |
+| **P1** | 🪟 ADR-039: gear by method, the findings database, spec-built renders, stints | ⬜ |
+| **P2** | 🪟 `contracts::gear`: a finding (club set, bag, ball), its appearance, sources and method | ⬜ |
+| **P3** | 🪟 `contracts::gear`: the player's gear (bag choice, ball timeline, slot links, scans) and a request | ⬜ |
+| **P4** | 🪟 `storage`: the findings reader (tree and bundle, newer wins), the gear store, the request store | ⬜ |
+| **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ⬜ |
+| **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ⬜ |
+| **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ⬜ |
+| **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ⬜ |
+| **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ⬜ |
+| **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ⬜ |
+| **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ⬜ |
+| **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ⬜ |
+| **P13** | 🪟 Shaft, grip and ferrule from length and lie | ⬜ |
+| **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ⬜ |
+| **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ⬜ |
+| **P16** | 🪟 Wedges and putters | ⬜ |
+| **P17** | 🪟 Woods: driver, fairway, hybrid | ⬜ |
+| **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ⬜ |
+| **P19** | 🪟 The ball: dimples and its lettering region | ⬜ |
+| **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ⬜ |
+| **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ⬜ |
+| **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ⬜ |
+| **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ⬜ |
+| **P24** | 🪟 Facade: the bag scene | ⬜ |
+| **P25** | 🪟 Facade: the club view's left drawer | ⬜ |
+| **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ⬜ |
+| **P27** | 🪟 Facade: the face map and the ball view | ⬜ |
+| **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ⬜ |
+| **P29** | 🍎 Materials, lettering and light | ⬜ |
+| **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ⬜ |
+| **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ⬜ |
+| **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ⬜ |
+| **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ⬜ |
+| **P34** | 🍎 The ball view | ⬜ |
+| **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ⬜ |
+| **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ⬜ |
+| **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ⬜ |
+| **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ⬜ |
+| **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ⬜ |
+| **P40** | 🔎 Sweep: TaylorMade | ⬜ |
+| **P41** | 🔎 Sweep: Callaway (with Odyssey putters) | ⬜ |
+| **P42** | 🔎 Sweep: Ping | ⬜ |
+| **P43** | 🔎 Sweep: Cobra and Mizuno | ⬜ |
+| **P44** | 🔎 Sweep: Srixon and Cleveland | ⬜ |
+| **P45** | 🔎 Sweep: Wilson, PXG and Takomo (irons) | ⬜ |
+| **P46** | 🧍 You, on the Simulator: your gear, end to end | ⬜ |
+| **P47** | 🪟 The docs say what M45 built | ⬜ |
+| **P48** | 🪟 Close: the gates, the ROADMAP, the WORKLOG | ⬜ |
+
+---
+
+## The ask, in one paragraph
+
+The golfer's bag becomes something to look at. They pick **their physical bag** (make, model, colourway) and
+**their clubs** (make, model, year, per slot, or a whole set at once) and **their ball** from a database kept
+on the phone. The bag is drawn in **3D with the clubs standing in it**, and they can rotate, zoom and pan it.
+Tapping the bag **fans the clubs out** like a fitting cart; tapping one opens the **club view**: the club alone
+in 3D, with a **left drawer** of its specification (loft, lie, length, materials, shaft, everything known) and a
+**right drawer** of the golfer's own numbers with that club (impact location, low point, launch-monitor numbers,
+grades), where **a section with incomplete data is not drawn at all**. A toggle paints the golfer's strikes
+onto the clubface. When a club does not look right, the club view offers *"Clubs aren't rendering correctly?
+Scan your clubs to attempt to resolve it"*, and a scanned head replaces the drawn one. The database is
+**built at the lab** by two interchangeable lookup methods with one output contract: **prod**, Claude with web
+search on the API key, and **dev**, a Claude Code session on the user's subscription. It is pre-filled with
+the major makers' 2022 to 2026 models, and grows when a golfer who cannot find something **asks the lab** from
+the phone. A club that leaves the bag keeps its own history, on a past-clubs shelf.
+
+## Exit
+
+All of these hold:
+1. **The database** (P6, P39 to P45): the catalogue's rows and every item of `gear/sweep.json` are findings
+   (or are named in the sweep file as not found, with why), each passes `golf-lab gear-check`, and the
+   committed bundle is the tree (P5's pin).
+2. **Two methods, one contract** (P8, P10): findings from the dev and prod methods both pass `gear-check`
+   and are graded on the M43 answer key by the same grader, and C13's gate held, or the user waived it in
+   writing in P10's finding.
+3. **On the Simulator, driven by the user (P46)**: they pick a bag and colourway, a set and a ball from the
+   database; the 3D bag shows them, rotates, zooms and pans; it fans out; a club opens; the left drawer shows
+   every known field and no blank one; the right drawer shows only complete sections; the face toggle works
+   where impact data exists; the past-clubs shelf shows a retired club with only its own numbers; a request
+   made on the phone rides the export, is answered at the lab, is pushed with `gear-push --simulator`, and
+   appears.
+4. **Scanning** (P36, P37): on the Simulator the scan button says it needs a LiDAR iPhone, a fixture USDZ
+   imports through the document picker, fits onto the shaft, replaces the drawn head, and "Use the drawn head"
+   restores it. **A real scan is not part of this exit** (D17): it is the first thing to try on the iPhone.
+5. **Nothing old moved**: no version key, no committed vector, `spec/` unchanged, and every existing test
+   passes with no assertion edited. `cargo test --workspace`, `cargo fmt`, `flutter analyze`, `flutter test`
+   and the doc-truth test are clean, and no phase added a clippy warning (rule 13) (P48).
+
+---
+
+## Rules every phase keeps
+
+1. **Stop after every phase.** One phase, one session, one gate. **The exception is a 🔎 sweep phase**
+   (P11, P39 to P45): `gear/sweep.json` is its checkpoint, so when a session runs low it commits what is done,
+   leaves the row 🔄, and the next `/next-phase` resumes it (the skill's *Resuming*).
+2. **Each phase commits its own work and never pushes.** One commit on `main` at the phase's end, with
+   `git add` of the phase's own paths only, never `-A` or `.`, because other milestones may hold work in the
+   tree. The message names the phase (`M45 P7: …`) and ends with the attribution lines. **No phase runs
+   `git checkout`, `restore`, `clean`, `stash` or `reset`**, and none deletes a file it did not create.
+3. **Python gains only LLM work** (ADR-035 clause 1 and its M43 addendum). The only Python files edited are
+   `src/golf_coach/clubs/lookup.py` (P9) and `src/golf_coach/evals/club_spec.py` with `runner.py` (P8), plus
+   their tests. `look_up_club` and `look_up_set` do not change behaviour, so the eval's existing flow and the
+   frozen server see nothing new. Everything else is Rust, Dart and Swift.
+4. **Version keys and `spec/`.** The five keys stay, no committed vector moves, and `spec/`, `devices.json`
+   and `profiles.json` stay. `crates/gear`'s `MESH_VERSION` is a cache key and not a sixth key (C18). If a
+   phase cannot pass without moving one of the five, it reports `BLOCKED`.
+5. **Paid calls are the user's.** A prod lookup costs API money, so it runs only in P10 and when the user
+   answers a request with `--method api`, each with the user's yes in that session, and its line lands in
+   the M43 call log. `--approve-harness` is the user's flag. Tests use a recording or fake client and spend
+   nothing.
+6. **No score beats a wrong one** (ADR-010 §2), applied to gear. A field nobody published is absent from the
+   left drawer, never 0 and never "unknown". A right-drawer section whose data is incomplete is absent (C9). A
+   drawn club whose loft, lie or length is unknown uses the slot's typical value from a committed table,
+   and the club view says so in one line, while the drawer row stays absent (C21). A finding records only
+   what its sources said, each value with the source it came from.
+7. **Gear is not a shot** (ADR-034). Nothing in M45 writes into `sessions/`, `shots/`, `drills/`, the corpus or
+   the profile. M45 only reads them, and only to filter by stint (C8). A bag change goes through `BagStore`,
+   whose retire-on-change rule stands.
+8. **M38's boundary rules hold for every app phase**: rule 7 (`api/` types, no enum with fields, no `pub`
+   helper in `api`), rule 8 (**Dart holds layout and no golf**: Rust hands every display string, every number
+   and every geometry), rule 9 (Dart passes file paths and text through unparsed), and rule 10 (**no network
+   and no runtime plugin**: the platform view is Flutter's own embedding API, and native work is this repo's
+   Swift; exact versions; never `flutter pub upgrade`).
+9. **Never uninstall the app, and never run `flutter install`, `flutter test` or `flutter drive` against the
+   iPhone** (the user's standing rule). M45 runs on the Simulator only (D17).
+10. **No brand artwork.** Makers' names, model names and colours are data and appear as lettering in a plain
+    font and as material colours. No logo image is fetched, stored or drawn.
+11. **`data/` is written only by the lab's import** (P23, P46), into gitignored `data/processed/gear/`. Tests
+    run on scratch directories.
+12. **What stops a phase.** The decisions are final, so a runner does not re-open them. It reports `BLOCKED`
+    if something in the plan is wrong and a decision or rule 4 stands in the way.
+13. **Clippy on this Mac's toolchain**: `-D warnings` already fails in code M45 does not touch, so a phase
+    runs clippy without it on the crates it touched and holds the count of warnings under `crates/` to what it
+    was before the phase. A phase does not fix old warnings.
+14. **House style.** Comments and docs say why, a test's name says what it pins, and a new doc declares its
+    tier on its first lines. Provisional constants say whose they are and what would revise them. Pipe build
+    and test output through `tail` or `grep`.
+15. **The cheap gate is the default**: `cargo test -p <crate>` for what a phase touched. The whole workspace
+    runs only in P21, P38 and P48, and the Simulator only in phases that name it.
+
+## Verify — the commands, and when each runs
+
+The Python is `.venv/bin/python` on the Mac. On the Mac every command follows `. app/tool/env.sh` in the same
+Bash call, and `cargo` is `~/.cargo/bin/cargo` if it is not on `PATH`.
+
+| Command | When |
+|---|---|
+| `cargo test -p <crate> 2>&1 \| tail -15` | every phase touching that crate |
+| `cargo clippy -p <crate> --all-targets 2>&1 \| grep -c '^warning'` (before and after) | every phase touching Rust (rule 13) |
+| `cargo fmt --check` | every phase touching Rust |
+| `cargo test -p ocr --test ort_reach 2>&1 \| tail -3` and `cargo test -p golf-mcp --test edges 2>&1 \| tail -3` | P12, P22, P48 (new edges) |
+| `cargo run -q --bin golf-lab -- gear-check gear/ 2>&1 \| tail -5` | every phase writing under `gear/` |
+| `cargo test -p app --test gear_bundle 2>&1 \| tail -5` | every phase writing under `gear/` (the bundle is the tree) |
+| `<python> -m pytest tests/clubs tests/evals -q 2>&1 \| tail -3` | P8, P9, P10 |
+| `<python> -m pytest tests/api/test_pipeline_imports.py -q 2>&1 \| tail -3` | P9 (`anthropic` stays off module scope) |
+| `<python> -m pytest tests/test_docs_truth.py 2>&1 \| tail -3` | every phase touching a doc, `gear/`'s file count or the workspace's members |
+| `cargo test --workspace --no-fail-fast 2>&1 \| grep -E '^test result\|FAILED\|failed' \| tail -40` | P21, P38, P48 |
+| `(cd app && flutter analyze 2>&1 \| tail -5 && dart format --output=none --set-exit-if-changed lib test integration_test \| tail -3)` | every phase touching Dart |
+| `(cd app && flutter test 2>&1 \| tail -5)` | every phase touching Dart |
+| `app/tool/sim_test.sh integration_test/<file>.dart 2>&1 \| tail -20` | the phases naming it |
+| `app/tool/codegen_check.sh` | the first 🍎 phase after any change to `crates/app/src/api/`, run before its own work |
+| `app/tool/drill_flow.sh 2>&1 \| tail -20` and `app/tool/powder_flow.sh 2>&1 \| tail -20` | P38, P48 (the drills still work) |
+| `app/tool/gear_flow.sh 2>&1 \| tail -20` | P38 onward, and P48 |
+
+**The codegen runs only on the Mac.** P22 to P27 change `crates/app/src/api/` and are tested by `cargo test -p
+app`. The bindings are regenerated at P28, which runs `codegen_check.sh` first.
+
+---
+
+## Decisions taken in the interview (2026-11-18)
+
+- **D1 — "Bag" is both**: the physical bag the golfer carries (make, model, colourway), drawn in 3D **with the
+  clubs standing in it**, and the clubs in it. A preset fills in the bag's make and model and the clubs' make,
+  model and specification.
+- **D2 — Models are generated from the specification, at the "Detailed" level**: a head shape per type
+  (driver, fairway, hybrid, blade, cavity, players cavity, game improvement, wedge, blade and mallet putter),
+  real loft, lie, length, offset and bounce, grooves, cavity and back-badge geometry, ferrules, a grip pattern,
+  the model name lettered on the head, the bag in four shapes (stand, cart, carry, tour staff) with stitched
+  panels, and colours from the finding where it gave them.
+- **D3 — Scanning is the fallback, offered in the club view**: *"Clubs aren't rendering correctly? Scan your
+  clubs to attempt to resolve it"*. The user's words: *"then we can scan and try to build a new club"*.
+  **The head only**, fitted onto the generated shaft and grip, because Object Capture handles thin shiny
+  shafts poorly and the head is what usually looks wrong.
+- **D4 — The lab finds, the phone stays offline**: *"create a database with all of our findings when someone
+  wants a bag or club added, the lab goes out and searches for it. The app should look in its internal
+  database … The model lookup does happen, just not on the phone. Cache the model lookup for the phone."* The
+  database is **bundled into each build and can also be pushed over the cable**, and the phone reads whichever
+  is newer.
+- **D5 — Lookup is a method interface with one output contract**, the user's own framing: *"a 'prod'
+  environment where we do the lookups using that api key and a 'dev' env where we can get the info in any
+  manner so long as the 'output' is the same. Similar to the data contracts."* **Prod** is Claude with the
+  API's web search tool on the API key. **Dev** is a Claude Code session on the subscription, through a
+  `/gear-lookup` project skill. Both write the same finding, validated by the same Rust check.
+- **D6 — A golfer who cannot find something asks from the phone.** The request is queued, rides the next pull
+  to the lab, is answered there, and comes back with the next push or install.
+- **D7 — Tapping the bag fans the clubs out** in a row, like a fitting cart, and a club is tapped to open it.
+- **D8 — The club view is portrait with slide-in drawers**: the 3D club fills the screen, the specs slide in
+  from the left and the stats from the right.
+- **D9 — The right drawer holds four sections**: impact location, low point, launch-monitor numbers, and
+  grades with strengths and weaknesses. **A section whose data is incomplete is not drawn at all**: *"if we
+  haven't done a low point/ball first contact for the 5 iron yet, then don't render the low point for it."*
+- **D10 — Strikes are painted on the 3D face, behind a toggle**: *"a 'toggle' setting so you can see the actual
+  club if you want and then the club with the impact."*
+- **D11 — Keep every raw fact**: each lookup's whole raw answer and every cited URL are kept beside the typed
+  finding, read or not (the user's theme of 2026-11-09).
+- **D12 — Club history over time**: each shot and drill strike is credited to the physical club that was in
+  its slot when it was hit, so swapping a 7 iron does not pool two clubs' numbers.
+- **D13 — The ball is gear**: it has findings and a specification, is drawn in the bag's ball pocket, and opens
+  a ball view with the golfer's numbers with that ball.
+- **D14 — Retired clubs and balls sit on a past-clubs shelf** below the bag, each opening its own view with
+  only its own numbers.
+- **D15 — The database is pre-filled by a sweep, run on the dev method**: Titleist, TaylorMade, Callaway, Ping,
+  Cobra, Mizuno, Srixon, Cleveland, Wilson and PXG, **plus Takomo irons** (the user's addition), with clubs,
+  bags and balls of model years 2022 to 2026. Prod answers the phone's requests one at a time, and the
+  Batch API ("batch if it works") applies only if prod ever sweeps, which this plan does not.
+- **D16 — This is M45**, re-scoped: the ROADMAP's TODO and the visuals are one milestone.
+- **D17 — The exit is proven on the Simulator only.** Scanning is built and checked with a fixture, and the
+  first real scan on the iPhone is outside M45.
+
+## Calls this plan makes
+
+Not the user's words, but what the plan takes as settled so that no phase re-opens it. Each says why.
+
+- **C1 — The renderer is RealityKit, in a platform view.** A `FlutterPlatformViewFactory` registered in
+  `AppDelegate.swift` as `gear-view`, shown by Dart's `UiKitView`, both part of Flutter's own embedding, so
+  rule 10 holds with no plugin. RealityKit's non-AR `ARView` draws, and it loads a USDZ scan natively. P28
+  measures it on the Simulator: if RealityKit cannot draw inside a platform view there, P28 falls back to
+  SceneKit's `SCNView` (also native, also loads USDZ) and records why. P28 also records whether this SDK marks
+  SceneKit deprecated, which is the reason it is second.
+- **C2 — Geometry is Rust's and Swift only draws** (rule 8 at its edge). `crates/gear` writes each mesh as a
+  `.gmesh` file: a little-endian `u32` header length, a JSON header (`version`, the groups with their
+  material names and index ranges, the counts), then `f32` positions, normals and UVs and `u32` indices. Dart
+  passes the path to the view unparsed. Swift reads it into `MeshDescriptor`s. A file rather than arrays across
+  the bridge keeps one path for every mesh, scans included, and pins the format in a Rust test.
+- **C3 — Gestures are Flutter's, and the camera is sent to Swift.** A `GestureDetector` over the platform view
+  turns drag, pinch, two-finger pan and double tap into a camera state that goes over the view's channel, and
+  a tap goes over as a hit-test whose answer is the tapped node's name. Flutter's integration tests can drive
+  Flutter gestures, and they cannot drive a native gesture recognizer under a platform view.
+- **C4 — Lettering is drawn by Swift from Rust's words.** Rust names the string and the region (a named
+  submesh and its UV rectangle), and Swift renders the text into a texture with CoreText. No font in Rust.
+- **C5 — The findings live in `gear/` at the repo root, committed**: `gear/findings/<kind>/<finding_id>.json`
+  (one file per finding, so a sweep's diffs stay readable and two sessions never edit one file),
+  `gear/raw/<finding_id>/` (the raw answer, the cited pages' excerpts and the URLs, D11), `gear/sweep.json`
+  (the sweep's list and each item's state), `gear/requests/` (requests answered at the lab, with their
+  finding), and `gear/README.md`. The phone's copy is `crates/app/gear_db.json`, written by `golf-lab
+  gear-bundle`, committed, and read by `include_str!`. A test pins that the bundle is exactly what
+  `gear-bundle` makes of the tree, so the two cannot drift. Raw files are plain JSON. P10 measures their size,
+  and if the average is over 200 KB the bundle still leaves them out (it always does) and P10's finding says
+  whether to compress them.
+- **C6 — Newer wins by revision.** The bundle carries `schema_version: 1` and `revision`, an integer
+  `gear-bundle` raises by one on each run that changes the bundle. The phone reads `Documents/gear/findings.json`
+  when its revision is higher than the bundled one, and the bundled copy otherwise.
+- **C7 — `ClubSpec` is not widened.** Choosing a finding for a slot writes its typed `ClubSpec` into the bag
+  through `BagStore` (provenance `source` is the finding's method, for example `agent:claude-code` or
+  `llm:claude-opus-5-5+web`, and `notes` names the finding id), so the flight's loft and every existing
+  reader see it as they see any declared club. Everything the typed spec has no slot for (appearance,
+  colourway, the finding id, scans) lives in the player's gear file, `golfers/<player>.gear.json`, beside the
+  bag. The bag's shape is pinned by `spec/schemas/bag.schema.json` and the storage vectors, and frozen
+  Python reads bag files, so widening it would move `CAREER_VERSION` for nothing analysis reads.
+- **C8 — Stints and ball windows are derived, never stored.** A shot or drill strike belongs to the bag entry
+  of its slot (current or retired) whose `[recorded_at, retired_at)` holds its time. One before the slot's
+  first entry is **unattributed** and shown under no club (ADR-010 §2). A ball window is the same rule over
+  the gear file's ball timeline. The club view filters the corpus and the drill records to the stint and
+  passes them to the builders that exist (`app::profile::profile_view`, `crate::drill`, `crate::powder`), so no
+  existing view's output changes.
+- **C9 — "Incomplete", section by section** (D9). **Impact**: the tape drill has a pattern for the stint
+  (`ProgressView.pattern` is `Some`). **Low point**: the powder drill's baseline is complete for the stint (a
+  window exists). **Launch numbers**: at least one `NumberRow` is not withheld. **Grades**: at least one topic
+  is graded or one strength or weakness is listed. A section failing its rule is absent. A drawer with no
+  section is not offered.
+- **C10 — The face map** places each strike's `FaceImpact` `offset_h_mm` and `offset_v_mm`
+  (`crates/contracts/src/face_impact.rs`) on the head's face frame, which Rust gives with the mesh (origin at
+  the face's centre, axes heel to toe and low to high, millimetres). A strike missing either axis is left off
+  the face. The toggle (D10) is offered only when C9's impact rule holds.
+- **C11 — The prod method** is `find_gear` in `src/golf_coach/clubs/lookup.py`, beside the two lookups that
+  stay as they are. It uses `web_search_20260209` and `web_fetch_20260209` on `claude-opus-5-5` with adaptive
+  thinking, and the server-side refusal fallback on (`fallbacks: "default"`), the claude-api skill's default
+  for this model. A refused or empty lookup is a note and never a finding. It logs one line per request as
+  route `gear_lookup` (ADR-036 §4) and keeps the raw response whole. Whether structured output combines with
+  server tools is P10's first measurement, and if it does not, the answer is a second, tool-less extraction
+  call over the first one's text. `golf-lab gear-lookup --method api` spawns it as `golf-lab analyze` spawns
+  `coach.py`'s entry, and `anthropic` stays off module scope.
+- **C12 — The dev method** is `.claude/skills/gear-lookup/SKILL.md`, invoked by the user (`/gear-lookup`). It
+  takes a request id, a sweep item, or "make model year kind". It hands each item to a fresh subagent that
+  researches with WebSearch and WebFetch and writes the finding and its raw folder, then runs `golf-lab
+  gear-check` on it before ticking `gear/sweep.json` or closing the request. Provenance `method` is `agent`,
+  with the tool and model named. A value the subagent could not source is left blank, never inferred across a
+  set (the M12 lookup's rule).
+- **C13 — "The output is the same" is graded, not assumed.** `golf_coach.evals.club_spec` gains a source,
+  `--findings DIR`, that grades finding files by code with no call, on the same five fields and the same
+  outcomes. P8 grades dev and P10 grades prod. **The gate for the sweep**: dev's `invented` share is no higher
+  than prod's, and dev's `accuracy` is within 5 points of prod's. If it fails, P10 reports `BLOCKED` with the
+  table, and the user decides.
+- **C14 — Scanning** uses `ObjectCaptureSession` with on-device `PhotogrammetrySession` (iOS 17 and a LiDAR
+  camera), behind `#available` and `isSupported`, so the deployment target stays 16.0. Every capture image is
+  kept under `.app/scans/<scan_id>/images/` and rides the export, so the desk can rebuild at higher detail
+  later (D11). The USDZ goes to `gear/scans/<scan_id>.usdz` under the data root. "Import a scan (USDZ)"
+  through the document picker (`UIDocumentPickerViewController`, Swift channel) is the path the Simulator
+  tests.
+- **C15 — Fitting a scanned head** starts automatically: Swift scales the scan's bounding box to the drawn
+  head's heel-to-toe length (Rust's number) and orients it by Object Capture's up axis. The golfer then nudges
+  it with three rotations and a slide, and the transform is saved in the gear file. A fitted scan replaces the
+  drawn head everywhere it is drawn, and "Use the drawn head" switches back without deleting the scan.
+- **C16 — `golf-lab gear-push`** copies the bundle into the app's `Documents/gear/findings.json`:
+  `--simulator` through `xcrun simctl get_app_container booted <bundle id> data`, and `--device <id>` through
+  `xcrun devicectl device copy to … --domain-type appDataContainer`. It never installs, uninstalls or touches
+  another file. The device path is built and named untested (D17).
+- **C17 — The export carries gear.** The player's gear file is under `golfers/`, which the export already
+  walks. `gear/requests/` and `gear/scans/` under the data root join C16's walked list
+  (`crates/app/src/export.rs`), and `.app/scans/` rides as the drill originals do. `golf-lab import-export`
+  merges requests into `data/processed/gear/requests/` and scans into `data/processed/gear/scans/`.
+- **C18 — `MESH_VERSION`** in `crates/gear` names the generator in the cache's path
+  (`<data root>/.app/meshes/<MESH_VERSION>/<hash>.gmesh`). No stored fact carries it, so a change to the
+  geometry raises it to rebuild the cache and moves nothing else.
+- **C19 — Triangle budgets**, pinned in tests: a club at most 40,000 triangles, the bag 60,000, the ball
+  20,000, and a full scene of fourteen clubs, a bag and a ball at most 700,000. P28 measures the frame rate on
+  the Simulator as an indication only.
+- **C20 — Crate edges.** `crates/gear` depends on `contracts`, `serde` and `serde_json` only. `crates/app` gains
+  `gear`. Nothing new reaches `ort` (`ort_reach`) or the MCP server's package (`golf-mcp`'s `edges`, whose
+  substring rule also reads comments: the M38 plan's P4 finding 3).
+- **C21 — The typical-value table.** `crates/gear/typical.json` holds a typical loft, lie and length per slot
+  (with its source), used only to draw a club whose own value is unknown. The club view says *"Drawn with a
+  typical 5-iron loft: this club's loft is not known"*, and the drawer row stays absent (rule 6).
+- **C22 — Sweep scope at the edges.** A maker's own putter brand counts as the maker (Titleist's Scotty
+  Cameron, Callaway's Odyssey), since the putter is in the bag. A model sold in several variants (a set's
+  lofts, a bag's colourways, a ball's colours) is one finding holding every variant. The user can reverse
+  the putter call at P11 without re-opening anything else.
+
+---
+
+## Phases
+
+Each phase lists **Read** (what it needs, beyond the rules above), **Touch** (files likely changed), **Do**,
+**Done** and **Verify** (rows of the Verify table, by name).
+
+### P0 — 🪟 This plan, the ROADMAP pointer, and the plan's commit
+
+**Precondition**: `git log --oneline | grep -m1 '^[0-9a-f]* M44 P31'` prints a line.
+**Do**: copy this plan to `docs/plans/m45-players-gear.md`. Rewrite ROADMAP's M45 status row and §M45's
+status line to point at it (*🔄 Planned (2026-11-18), 0/49 phases*), keeping the section's text, which P47
+rewrites. Run the doc-truth test (`git add` first, since it counts tracked files: the M38 plan's P1
+finding 4) and fix the map's counts if it fails.
+**Done**: the plan and the pointer are committed as `M45 P0: …`, and docs truth passes.
+
+### P1 — 🪟 ADR-039: gear by method, the findings database, spec-built renders, stints
+
+**Read**: ADR-026 (whole), ADR-037 (the method interface), ADR-035 §1 and its M43 addendum, this plan's D
+and C lists.
+**Touch**: `docs/decisions/039-the-players-gear.md`, `docs/README.md` (the map), `ROADMAP.md` (§M45's
+governing line).
+**Do**: write ADR-039, *Accepted*: the lookup as a method interface with one contract (D5, C11 to C13), the
+findings database and newer-wins (D4, C5, C6), the gear file beside the bag and why `ClubSpec` is not widened
+(C7), stints derived by time (D12, C8), spec-built renders with Rust's geometry and Swift's drawing (D2, C1 to
+C4, C21), scanning as the fallback (D3, C14, C15), and what it defers (a real scan, a photo-of-the-club
+method, logos). Name ADR-026's two-acts rule as kept: a finding is a proposal and choosing it on the phone is
+the declaration.
+**Done**: the ADR exists and is linked from the map and §M45, and docs truth passes.
+
+### P2 — 🪟 `contracts::gear`: a finding, its appearance, sources and method
+
+**Read**: `crates/contracts/src/club_spec.rs` (`ClubSpec`, `SpecProvenance`, the enums), `bag.rs`'s module
+doc, `crates/contracts/src/face_impact.rs` (the method pattern), `crates/contracts/src/lib.rs` (`Validate`,
+`validated!`).
+**Touch**: `crates/contracts/src/gear.rs` (new), `crates/contracts/src/lib.rs`, `crates/contracts/tests/gear.rs`.
+**Do**: `GearKind` (`club_set`, `bag`, `ball`); `Finding { finding_id, kind, make, model, model_year,
+variants, clubs: Vec<ClubSpec>, bag: Option<BagSpec>, ball: Option<BallSpec>, appearance, sources:
+Vec<Source>, method: LookupMethod, retrieved_at, raw_dir, notes }`; `BagSpec` (type stand, cart, carry or
+tour staff, dividers, pockets, weight, strap, stand legs, colourways); `BallSpec` (pieces, cover,
+compression, dimples, colours); `Appearance` per kind (head shape class, finish, colours as `#rrggbb`, badge
+text, ferrule, grip and shaft colours; the bag's panel colours; the ball's print); `Source { url, title,
+retrieved_at, fields }` (which fields it supports); `LookupMethod { kind (api, agent, typed, catalogue), tool,
+model }`. Validation: `finding_id` is the slug of kind, make, model and year, a set's slots are distinct,
+`kind` matches which of `clubs`, `bag` and `ball` is filled, every typed value names a source, colours parse,
+and a set's `ClubSpec`s each validate.
+**Done**: round-trip and refusal tests for each rule, including "a value with no source is refused".
+**Verify**: `cargo test -p contracts`, clippy count, fmt.
+
+### P3 — 🪟 `contracts::gear`: the player's gear and a request
+
+**Read**: P2's module, `crates/contracts/src/bag.rs` (`Bag`, `retired`, `recorded_at`), `golfer.rs`
+(`check_player_id`).
+**Touch**: `crates/contracts/src/gear.rs`, `crates/contracts/tests/gear.rs`.
+**Do**: `PlayerGear { player_id, bag: Option<BagChoice { finding_id, variant, chosen_at }>, balls:
+Vec<BallStint { finding_id, variant, from, to }>, slots: Vec<SlotLink { club, recorded_at, finding_id,
+variant }>, scans: Vec<Scan { scan_id, club, recorded_at, usdz, images_dir, captured_at, fit:
+Option<Fit> }>, active_scans }`. `SlotLink` and `Scan` key a bag entry by `(club, recorded_at)`, which is how
+a retired club keeps its own. `GearRequest { request_id, player_id, kind, make, model, model_year, notes,
+photo, requested_at, answered_by: Option<finding_id> }`. Validation: ball stints do not overlap and at most
+one is open, a fit's numbers are finite, and ids are slugs.
+**Done**: tests for each rule, including overlapping ball stints refused.
+
+### P4 — 🪟 `storage`: the findings reader, the gear store, the request store
+
+**Read**: `crates/storage/src/bag_store.rs` (the atomic write and the shared directory), `golfer_store.rs`,
+P2 and P3.
+**Touch**: `crates/storage/src/{findings.rs,gear_store.rs,request_store.rs,lib.rs}` and their tests.
+**Do**: `findings::read_tree(dir)` (every `gear/findings/**.json`, refusing a duplicate id or a file whose id
+is not its name), `findings::read_bundle(text)`, and `findings::newer(bundled, pushed)` (C6). `GearStore` at
+`golfers/<player>.gear.json` (`get`, `put`, `choose_bag`, `link_slot`, `start_ball`, `add_scan`, `set_fit`,
+`set_active_scan`), with every time-stamping call taking `now`. `RequestStore` at `<root>/gear/requests/`.
+**Done**: tests on scratch directories, including a pushed copy with a lower revision losing.
+
+### P5 — 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin
+
+**Read**: `crates/lab/src/main.rs` (how a verb is added), P4.
+**Touch**: `crates/lab/src/gear.rs` (new), `crates/lab/src/main.rs`, `crates/app/gear_db.json` (new, empty
+database at revision 0), `crates/app/tests/gear_bundle.rs` (new).
+**Do**: `gear-check <file|dir>` validates and prints one line per file. `gear-bundle` writes
+`crates/app/gear_db.json` from `gear/findings/` (raw left out, sorted by id, revision raised only when the
+content changed). The pin `the_committed_bundle_is_what_gear_bundle_makes_of_the_tree`.
+**Done**: both verbs work on a scratch tree, and the pin passes on the empty tree.
+
+### P6 — 🪟 `gear/` seeded
+
+**Read**: `src/golf_coach/clubs/club_catalogue.json` (read only: frozen Python's file), P2.
+**Touch**: `gear/README.md` (tier REFERENCE: what each folder holds and who writes it), `gear/findings/`,
+`gear/raw/`, `crates/app/gear_db.json`.
+**Do**: import the catalogue's rows as findings with method `catalogue` and their original provenance kept
+verbatim in `raw/`. The T150 set is one finding. The typed T250 7 iron is its own finding (method `typed`),
+since the user said that is the club in the bag. Run `gear-bundle`.
+**Done**: `gear-check gear/` passes and the bundle pin passes.
+
+### P7 — 🔎 The `/gear-lookup` skill, and its first five findings
+
+**Read**: `.claude/skills/next-phase/SKILL.md` (the skill format), P2's shapes, C12.
+**Touch**: `.claude/skills/gear-lookup/SKILL.md`, `gear/findings/`, `gear/raw/`, the bundle.
+**Do**: write the skill: inputs, one subagent per item, the sourcing rules (a value only with a URL, a blank
+over a guess, a set's slots never interpolated), the raw folder's contents, `gear-check` before saving, and
+resuming from `gear/sweep.json`. Run it on three sets from the M43 key (`evals/club_spec/cases.json`), one bag
+and one ball.
+**Done**: five findings pass `gear-check`, each with sources.
+
+### P8 — 🪟 The eval grades a findings tree
+
+**Read**: `src/golf_coach/evals/club_spec.py` (the grading, whole), `runner.py`'s flags, ADR-036's results
+addendum.
+**Touch**: `src/golf_coach/evals/club_spec.py`, `runner.py`, `tests/evals/test_club_spec.py`.
+**Do**: `--findings DIR` grades finding files against the key with no call, on the same fields and outcomes.
+Run the dev method (`/gear-lookup`) over every key case not already found, then grade the tree.
+**Done**: the dev method's table (invented, accuracy, coverage, abstention) is in this phase's finding.
+
+### P9 — 🪟 The prod method, coded and tested without a paid call
+
+**Read**: `src/golf_coach/clubs/lookup.py` (whole), `src/golf_coach/llm_log.py`'s docstring,
+`crates/lab/src/coach.rs` (how the lab spawns Python), C11.
+**Touch**: `src/golf_coach/clubs/lookup.py`, `tests/clubs/test_lookup.py`, `crates/lab/src/gear.rs`.
+**Do**: `find_gear(...)` per C11, with an entry that prints the finding JSON and the raw path, and `golf-lab
+gear-lookup --method api (--request ID | --item ID | --make … --model … --year … --kind …)`, which validates
+what comes back with `gear-check` before writing anything.
+**Done**: tests on a recording client cover a found set, a refusal and a malformed answer, and
+`test_pipeline_imports` still passes.
+
+### P10 — 🧍 The prod pilot, and the gate
+
+**Needs you**: approve the run, after its projected cost is shown.
+**Do**: run prod on the key's cases, grade with `--findings`, and set its table beside P8's. Record the cost
+per lookup from the call log, whether structured output combined with web search (C11), and the raw size
+(C5). Apply C13's gate.
+**Done**: the two tables and the gate's outcome are in the finding. On a failed gate the phase is `BLOCKED`
+until the user decides.
+
+### P11 — 🔎 The sweep list
+
+**Do**: research each maker's model lines for 2022 to 2026 (clubs by line, bags, balls; Takomo irons only;
+C22's putter brands), and write `gear/sweep.json`: one item per model with its maker, kind, year and state
+(`todo`, `found`, `not_found` with why). Show the user the count per maker before committing.
+**Done**: the list is committed, and its counts are in the finding.
+
+### P12 — 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges
+
+**Read**: `crates/impact/Cargo.toml` and `src/lib.rs` (a std-only crate's shape), the workspace
+`Cargo.toml`, `crates/mcp/tests/edges.rs`, `crates/ocr/tests/ort_reach.rs`.
+**Touch**: `crates/gear/` (new), the workspace `Cargo.toml`.
+**Do**: `Mesh { positions, normals, uvs, indices, groups }`, `write_gmesh` and `read_gmesh` (C2), a content
+hash of the inputs, `MESH_VERSION` (C18), and helpers every shape uses (lathe, sweep along a path, extrude,
+loft between sections, weld, normals). Tests: the format round-trips byte for byte, normals are unit length,
+no NaN, and a lathed cylinder is closed.
+
+### P13 — 🪟 Shaft, grip and ferrule
+
+**Do**: a tapered shaft with the steel or graphite profile from the spec's material, its length from the
+club's length less the grip cap and head, the grip's taper and pattern, and the ferrule. **Pins**: the
+assembled length from the grip cap to the sole's ground line is the spec's `length_in` within 1 mm.
+
+### P14 — 🪟 Iron heads
+
+**Do**: blade, cavity, players cavity and game improvement shapes, parameterised by the head-shape class and
+the spec's loft, lie, offset and bounce. **Pins**, measured off the mesh: the face normal's angle to the shaft
+axis gives the loft within 0.1°, the sole line's angle to the shaft the lie within 0.1°, the leading edge's
+offset from the hosel within 0.2 mm, and the bounce angle within 0.2°. The triangle budget (C19).
+
+### P15 — 🪟 Iron detail
+
+**Do**: grooves (count and spacing on the face), cavity and back-badge geometry, a lettering region on the
+back and toe (C4), the face frame (C10). **Pins**: the budget still holds, and the grooves stay inside the
+face.
+
+### P16 — 🪟 Wedges and putters
+
+**Do**: wedges with bounce and the grind name mapped to a sole shape (an unknown grind gets the standard sole
+and the drawer says nothing about it), and blade and mallet putters with their own loft and lie. **Pins**: as
+P14 for loft, lie and bounce.
+
+### P17 — 🪟 Woods
+
+**Do**: driver, fairway and hybrid: crown, face, sole, an adjustable hosel's sleeve where the spec says so, and
+the face frame. **Pins**: loft and lie as P14, and the head's volume where the spec gives one (from its raw
+fields) within 5%.
+
+### P18 — 🪟 The bag
+
+**Do**: stand, cart, carry and tour staff, with the number of dividers, the stand's legs, the pockets, the
+strap, the stitched panels with their colours, a ball pocket's anchor, and each slot's position at the bag's
+mouth. **Pins**: the divider count matches the spec, and the budget holds.
+
+### P19 — 🪟 The ball
+
+**Do**: a dimpled sphere with the spec's dimple count where given (a typical count otherwise, said as C21
+says), its diameter 42.67 mm, and a lettering region. **Pins**: the dimple count and the diameter.
+
+### P20 — 🪟 The scene
+
+**Read**: P12 to P19's findings.
+**Do**: the scene description: each node's name, `.gmesh` path, material and two transforms (in the bag,
+fanned out in a row ordered driver to putter), the ball in its pocket, and the face frame per club.
+`crates/gear/typical.json` (C21) with its sources. **Pins**: the fanned layout never overlaps, and a full bag
+stays inside C19's budget.
+
+### P21 — 🪟 `analysis::gear`: stints and ball windows
+
+**Read**: `crates/contracts/src/bag.rs`, `crates/contracts/src/career.rs` (a corpus entry's time and club),
+the drill records' time fields (`contracts::drill`, `contracts::powder`).
+**Touch**: `crates/analysis/src/gear.rs` (new), `crates/analysis/src/lib.rs`, its test.
+**Do**: `stint_of(bag, club, at)` and `ball_of(gear, at)` per C8, and the filters that cut a corpus and a
+drill record to one stint. **Pins**: a shot at the instant a club was declared belongs to it, one at the
+instant it retired does not, and one before any entry is unattributed. The workspace runs once here, since
+`analysis` is upstream of most crates.
+
+### P22 — 🪟 Facade: search and choose
+
+**Read**: `crates/app/src/api/setup.rs` (`set_bag_slot`, `bag_slots`), P4, C7.
+**Touch**: `crates/app/src/api/gear.rs` (new), `crates/app/src/api/mod.rs`, `crates/app/src/gear.rs` (new),
+`crates/app/Cargo.toml` (the `gear` edge), `crates/app/tests/gear_choose.rs`.
+**Do**: `gear_search(root, kind, query)`, `gear_finding(root, id)`, `choose_bag`, `choose_set(slots)`,
+`choose_club(slot, finding_id, variant)` (through `BagStore`, so a different club retires the old one), and
+`choose_ball`. Display strings come from Rust.
+**Done**: tests, including choosing a different 7 iron retiring the old entry and keeping its link.
+
+### P23 — 🪟 Facade: requests, the export, the lab's import
+
+**Read**: `crates/app/src/export.rs` (the walked list), `crates/lab/src/import_export.rs`, P4.
+**Touch**: `crates/app/src/api/gear.rs`, `crates/app/src/export.rs`, `crates/lab/src/import_export.rs`,
+`crates/lab/src/gear.rs`, `crates/app/tests/export_roundtrip.rs`.
+**Do**: `request_gear(...)` and `gear_requests(...)`, `gear/requests/` and `gear/scans/` on the walked list
+with `.app/scans/` riding (C17), the import merging both, and `golf-lab gear-requests` listing the open ones.
+**Done**: the export round-trip test holds a request, and a second import changes nothing.
+
+### P24 — 🪟 Facade: the bag scene
+
+**Do**: `bag_scene(root, player_id)`: makes or reuses each mesh in the cache (C18) and answers C2's scene
+with the past-clubs shelf's entries and the ball. **Pins**: a second call writes no file.
+
+### P25 — 🪟 Facade: the club view's left drawer
+
+**Do**: `club_view_specs(root, player_id, club, recorded_at)`: one row per known field of the spec and the
+finding (label, display, unit, source), none for a blank, and the C21 line when the drawing used a typical
+value.
+
+### P26 — 🪟 Facade: the club view's right drawer
+
+**Read**: `crates/app/src/profile.rs` (`profile_view`), `crates/app/src/drill.rs` (`club_progress`),
+`crates/app/src/powder.rs` (`club_progress`), P21.
+**Do**: `club_view_stats(...)`: the four sections of D9 for the stint, each built by the existing builder over
+the filtered records and each `None` when C9 fails. **Pins**: every existing view's output is unchanged
+(their tests pass unedited), and a club with only a tape pattern answers only the impact section.
+
+### P27 — 🪟 Facade: the face map and the ball view
+
+**Do**: `face_map(...)` (C10: dots and a heat map as raw RGBA with its size) and `ball_view(...)` (the
+spec's rows and the launch numbers within the ball's windows).
+
+### P28 — 🍎 The codegen, and `gear-view`
+
+**Read**: `app/ios/Runner/AppDelegate.swift`, `PhoneChannel.swift`, `app/lib/src/core/core_api.dart`.
+**Do**: run `codegen_check.sh` first. Register the view factory, read a `.gmesh` into RealityKit (C1, C2),
+send it a camera over its channel, and show one P14 iron. An integration test takes a screenshot on the
+Simulator. Record the frame rate, and whether this SDK warns on SceneKit.
+**Done**: the screenshot shows the iron, and the test passes.
+
+### P29 — 🍎 Materials, lettering and light
+
+**Do**: PBR finishes (chrome, satin, black, raw), colours from the scene, CoreText lettering (C4), and an
+environment light. Screenshot tests of an iron, a driver, the bag and the ball.
+
+### P30 — 🍎 Gestures
+
+**Do**: C3's drag, pinch, two-finger pan, double-tap reset and tap-to-pick. Integration tests drive each and
+read the camera state back from the view.
+
+### P31 — 🍎 The bag screen
+
+**Read**: `app/lib/src/screens/bag_screen.dart`, `app/lib/src/ui/shell.dart`.
+**Do**: the 3D bag on top, the fan-out on tap (D7), the past-clubs shelf (D14), the ball in its pocket, and
+a list of the clubs under it (a club hidden behind another is still reachable). The loft dialog of M38 D7
+stays for typing a club in by hand.
+
+### P32 — 🍎 Picking, and "Ask the lab"
+
+**Do**: search the database by kind; pick a bag and its colourway, a set and which of its slots are carried,
+a club per slot, and a ball. A search with no match offers *"Can't find it? Ask the lab"* (make, model, year,
+notes, an optional photo from the library through the Swift channel), and the request shows as waiting.
+
+### P33 — 🍎 The club view
+
+**Do**: the club fills the screen. The left drawer (P25) and the right drawer (P26) slide in from their
+edges (D8), a section absent when Rust sends none, and the Actual / Impact toggle (D10) shown only when the
+face map exists. The scan prompt sits at the foot of the left drawer (D3).
+
+### P34 — 🍎 The ball view
+
+**Do**: the ball alone, its spec on the left, the numbers with it on the right, under P33's rules.
+
+### P35 — 🍎 `gear-push`, and the newer database
+
+**Do**: C16's verb, and the app reading the pushed file when its revision is higher (C6). A Simulator test:
+push a bundle with one extra finding, relaunch, and find it.
+
+### P36 — 🍎 Scanning
+
+**Do**: C14: the capture screen behind its checks, the Simulator's message, USDZ import through the document
+picker, every capture image kept, and the scan stored in the gear file. A fixture USDZ under
+`app/integration_test/fixtures/` is made from a P14 head by ModelIO at test time, so the repo holds no
+binary scan.
+
+### P37 — 🍎 Fitting, and switching back
+
+**Do**: C15: the automatic fit, the nudge controls, the saved fit, the scanned head drawn in the bag and the
+club view, and "Use the drawn head".
+
+### P38 — 🍎 The whole gear flow, scripted
+
+**Do**: `app/tool/gear_flow.sh` and its integration test: setup, pick a bag, a set and a ball, open the bag,
+fan it out, open a club, both drawers, the toggle, a request, an export, the lab's import, an answer, a push,
+and the answer appearing. The drill flows still pass. The workspace runs once.
+
+### P39 to P45 — 🔎 The sweep, one maker group per phase
+
+**Do**: `/gear-lookup` over the group's `todo` items in `gear/sweep.json`, each one found and checked, or
+marked `not_found` with why. Then `gear-bundle`. A phase that runs out of room commits and stays 🔄 (rule 1).
+**Done**: the group's items are all `found` or `not_found`, `gear-check gear/` passes, and the bundle pin
+passes. The finding gives the counts and any model a later sweep should retry.
+
+### P46 — 🧍 You, on the Simulator
+
+**Needs you**: at the Mac, driving the Simulator.
+**Do**: name your bag, ball and every club. Find each in the database and choose it. Anything missing is
+requested on the phone and answered at the lab (by `/gear-lookup`, or by `--method api` if you approve), then
+pushed and chosen. Walk Exit item 3 and say what looks wrong. Rendering faults become findings for a later
+milestone unless one breaks an exit item.
+
+### P47 — 🪟 The docs
+
+**Touch**: `CLAUDE.md` (the crate, the verbs, the skill, `gear/`), `docs/ARCHITECTURE.md` §1 and §4,
+`data/README.md`, `docs/README.md`, `ROADMAP.md` §M45 (rewritten to what was built), and ADR-039's addendum.
+
+### P48 — 🪟 Close
+
+**Do**: every gate in the Verify table, Exit items 1 to 5 checked one by one, the ROADMAP's status row, and a
+WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 found.
+
+---
+
+## Phase findings
+
+### P0 (2026-11-18)
+
+1. **The plan went in as approved**, with P0's row ticked, after `8e0feb8 M44 P31: close` landed. ROADMAP's
+   M45 row and §M45's status line now point here, and the rest of §M45 is left for P47 to rewrite.
+2. **P0 committed on a branch, `m45-p0`, in a worktree, and not on `main`.** This session ran as a
+   background job, which edits only in an isolated worktree. The worktree was made from local `main`
+   (`8e0feb8`) by hand, because a default one branches from `origin/main`, which is 22 commits behind (no
+   phase pushes). Bringing it in is one fast-forward in the main checkout: `git merge --ff-only m45-p0`.
+   **For P1**: start from `main` once that has run, and check `git log -1` shows `M45 P0`.
+3. **The doc-truth test went red at staging, as the M38 plan's P1 finding 4 says it would**, and only on the
+   map's count. `docs/README.md` now says 103 documents, 85 in `docs/`, 21 in `plans/`, and 91 pass. **For
+   P1 and P47**: each new `.md` (the ADR, `gear/README.md`, the skill's `SKILL.md` if it is counted) moves
+   those numbers the moment it is staged.
+4. **ADR-039 is free**: `docs/decisions/` ends at 038 after M44's close. **For P1**: the number stands.
