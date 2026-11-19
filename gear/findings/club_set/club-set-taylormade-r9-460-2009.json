@@ -1,0 +1,211 @@
+{
+  "finding_id": "club-set-taylormade-r9-460-2009",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "R9 460",
+  "model_year": 2009,
+  "variants": [
+    {
+      "id": "8-5",
+      "name": "8.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "R9 460",
+          "model_year": 2009,
+          "loft_deg": 8.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "TM 360"
+        }
+      ]
+    },
+    {
+      "id": "9-5",
+      "name": "9.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "R9 460",
+          "model_year": 2009,
+          "loft_deg": 9.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "TM 360"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "R9 460",
+          "model_year": 2009,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "TM 360"
+        }
+      ]
+    },
+    {
+      "id": "11-5",
+      "name": "11.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "R9 460",
+          "model_year": 2009,
+          "loft_deg": 11.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "TM 360"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20111109134604/http://www.taylormadegolf.com/products/drivers/r9-460-driver/product-detail-specifications",
+      "title": "R9 460 Driver - Specifications | TaylorMade Golf (Wayback copy of 2011-11-09)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.8-5",
+        "variants.8-5.clubs.driver",
+        "variants.8-5.clubs.driver.loft_deg",
+        "variants.8-5.clubs.driver.lie_deg",
+        "variants.8-5.clubs.driver.length_in",
+        "variants.8-5.clubs.driver.swing_weight",
+        "variants.8-5.clubs.driver.grip",
+        "variants.9-5",
+        "variants.9-5.clubs.driver",
+        "variants.9-5.clubs.driver.loft_deg",
+        "variants.9-5.clubs.driver.lie_deg",
+        "variants.9-5.clubs.driver.length_in",
+        "variants.9-5.clubs.driver.swing_weight",
+        "variants.9-5.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.11-5",
+        "variants.11-5.clubs.driver",
+        "variants.11-5.clubs.driver.loft_deg",
+        "variants.11-5.clubs.driver.lie_deg",
+        "variants.11-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.swing_weight",
+        "variants.11-5.clubs.driver.grip",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20111011080726/http://www.taylormadegolf.com/products/drivers/r9-460-driver",
+      "title": "R9 460 Driver - Overview | TaylorMade Golf (Wayback copy of 2011-10-11)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.8-5.clubs.driver.adjustable_hosel",
+        "variants.8-5.clubs.driver.length_in",
+        "variants.9-5.clubs.driver.adjustable_hosel",
+        "variants.9-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.adjustable_hosel",
+        "variants.11-5.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20091008032730/http://www.taylormadegolf.com:80/mainlevel/golfshop/drivers/R9-460/technology.html?",
+      "title": "R9 460 and R9 460 TP - Technology | TaylorMade Golf (Wayback copy of 2009-10-08)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.8-5.clubs.driver.adjustable_hosel",
+        "variants.9-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.11-5.clubs.driver.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.golfmonthly.com/news/tour-news/new-taylormade-r9-460-driver-and-r9-460-tp-introduced-17203",
+      "title": "news: Golf Monthly, New TaylorMade R9 460 driver and R9 460 TP introduced (14 May 2009)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.8-5.clubs.driver.shaft_material",
+        "variants.8-5.clubs.driver.adjustable_hosel",
+        "variants.9-5.clubs.driver.shaft_material",
+        "variants.9-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.shaft_material",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.11-5.clubs.driver.shaft_material",
+        "variants.11-5.clubs.driver.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-r9-460-driver",
+      "title": "retailer: 2nd Swing, TaylorMade R9 460 Driver",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.8-5",
+        "variants.8-5.clubs.driver",
+        "variants.8-5.clubs.driver.loft_deg",
+        "variants.8-5.clubs.driver.lie_deg",
+        "variants.8-5.clubs.driver.length_in",
+        "variants.8-5.clubs.driver.swing_weight",
+        "variants.8-5.clubs.driver.adjustable_hosel",
+        "variants.9-5",
+        "variants.9-5.clubs.driver",
+        "variants.9-5.clubs.driver.loft_deg",
+        "variants.9-5.clubs.driver.lie_deg",
+        "variants.9-5.clubs.driver.length_in",
+        "variants.9-5.clubs.driver.swing_weight",
+        "variants.9-5.clubs.driver.adjustable_hosel",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.11-5",
+        "variants.11-5.clubs.driver",
+        "variants.11-5.clubs.driver.loft_deg",
+        "variants.11-5.clubs.driver.lie_deg",
+        "variants.11-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.swing_weight",
+        "variants.11-5.clubs.driver.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-18T23:11:13Z",
+  "raw_dir": "raw/club-set-taylormade-r9-460-2009",
+  "notes": "Asked as \"R9 460 10.5°\": the maker sells the R9 460 driver in 8.5°, 9.5°, 10.5° and 11.5°, so this is model \"R9 460\" with the asked loft as variant 10-5. Year 2009 from Golf Monthly's launch report (\"available from May 21, 2009\"). The maker's spec table lists two stock shafts (Aldila REAX 60 in X/S/R/M/L, Aldila REAX 50 in L), so shaft model, flex, weight and torque are blank (all in raw); graphite is Golf Monthly's word, not the maker's. Flight Control Technology changes loft, lie and face angle, but no page printed a loft range or face angle, so both are blank. The 2009 maker spec table is a Flash movie and was not read; the 2011 archived spec page, a 2010 image-only maker spec sheet (not cited) and 2nd Swing agree on every figure."
+}

@@ -1391,3 +1391,137 @@ def test_a_state_file_that_would_mislead_is_refused_even_with_approval(
     assert run_eval(tmp_path, client) == runner.EXIT_REFUSED
     assert client.requests == []
     assert state_file(tmp_path).read_text(encoding="utf-8") == text
+
+
+# --- a findings tree, with no request [M45 P8] -----------------------------------------------
+
+
+class Findings(Arithmetic):
+    """A flow whose output is a file a lookup already wrote: it grades a tree, not a request.
+
+    `answers` is what the tree holds for each case. A case it leaves out has nothing to grade.
+    """
+
+    def __init__(self, answers: dict[str, str], *, extra: dict[str, Grade] | None = None) -> None:
+        super().__init__()
+        self.answers = answers
+        self.extra = extra or {}
+        self.trees: list[Path] = []
+
+    def grade_findings(self, tree: Path, cases: Any) -> runner.FindingsGrade:
+        self.trees.append(tree)
+        grades = {
+            case.id: Grade(
+                scores={
+                    "correct": float(self.answers[case.id] == case.input["answer"]),
+                    "chars": float(len(self.answers[case.id])),
+                }
+            )
+            for case in cases
+            if case.id in self.answers
+        }
+        ungraded = {case.id: "not looked up" for case in cases if case.id not in self.answers}
+        return runner.FindingsGrade(
+            grades={**grades, **self.extra}, ungraded=ungraded, lines=["the flow's own line"]
+        )
+
+
+def grade_tree(tree: Path, flow: Flow, *args: str) -> int:
+    return runner.main(["--flow", "fake", "--findings", str(tree), *args], flows={"fake": flow})
+
+
+@pytest.fixture
+def no_sdk(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Grading a tree builds no client: reaching for the SDK fails the test."""
+
+    def refuse() -> Any:
+        raise AssertionError("grading a findings tree reached for the SDK")
+
+    monkeypatch.setattr(runner, "_sdk", refuse)
+
+
+@pytest.mark.parametrize(
+    "source", [[], ["--model", MODEL, "--findings", "gear"]], ids=["neither", "both"]
+)
+def test_a_run_takes_a_model_or_a_findings_tree_and_not_both(source: list[str]) -> None:
+    with pytest.raises(SystemExit) as exited:
+        runner.main(["--flow", "fake", *source], flows={"fake": Arithmetic()})
+    assert exited.value.code == runner.EXIT_REFUSED
+
+
+def test_a_flow_whose_output_is_no_finding_refuses_a_tree(
+    tmp_path: Path, no_sdk: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    assert grade_tree(tmp_path, Arithmetic()) == runner.EXIT_REFUSED
+    assert "the fake flow grades no findings" in capsys.readouterr().err
+
+
+def test_a_tree_with_every_case_answered_prints_the_summary_and_writes_nothing(
+    tmp_path: Path, no_sdk: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    flow = Findings({case_id: answer for case_id, (_, answer, _) in QUESTIONS.items()})
+    runs = tmp_path / "runs"
+    assert grade_tree(tmp_path, flow, "--runs-dir", str(runs)) == runner.EXIT_OK
+    out = capsys.readouterr().out.splitlines()
+    assert (
+        out[0]
+        == f"fake on the findings in {tmp_path}: Correct 100.0% (95% CI 61.0% to 100.0%, 6 cases)"
+    )
+    assert out[1].startswith("  also Answer length 1.500 (95% CI ")
+    assert out[2] == "  6 of 6 cases graded, with no request; 0 with nothing to grade"
+    assert out[-1] == "the flow's own line"
+    assert flow.trees == [tmp_path]
+    assert not runs.exists()
+
+
+def test_a_case_the_tree_cannot_answer_is_named_and_fails_the_exit(
+    tmp_path: Path, no_sdk: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    flow = Findings({"add": "5", "subtract": "4"})
+    assert grade_tree(tmp_path, flow) == runner.EXIT_FAILED
+    out = capsys.readouterr().out
+    assert "Correct 50.0%" in out and "2 cases)" in out
+    assert "2 of 6 cases graded, with no request; 4 with nothing to grade" in out
+    assert "  not graded: multiply: not looked up" in out
+
+
+def test_limit_takes_the_first_cases_of_a_tree_too(
+    tmp_path: Path, no_sdk: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    flow = Findings({"add": "5"})
+    assert grade_tree(tmp_path, flow, "--limit", "1") == runner.EXIT_OK
+    assert "1 of 1 cases graded" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize(
+    "extra",
+    [
+        {"ghost": Grade(scores={"correct": 1.0})},
+        {"add": Grade(scores={"correct": 1.0})},
+    ],
+    ids=["a-case-not-asked", "a-case-twice"],
+)
+def test_a_findings_grade_accounts_for_every_case_exactly_once(
+    tmp_path: Path, no_sdk: None, extra: dict[str, Grade]
+) -> None:
+    flow = Findings({}, extra=extra)
+    assert grade_tree(tmp_path, flow) == runner.EXIT_REFUSED
+
+
+def test_a_findings_grade_is_held_to_the_declared_metrics(
+    tmp_path: Path, no_sdk: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    flow = Findings({"add": "5", "subtract": "5"}, extra={"subtract": Grade(scores={"speed": 1.0})})
+    assert grade_tree(tmp_path, flow, "--limit", "2") == runner.EXIT_REFUSED
+    assert "case 'subtract': the grade's metrics ['speed']" in capsys.readouterr().err
+
+
+def test_a_tree_the_flow_cannot_read_is_refused_by_its_reason(
+    tmp_path: Path, no_sdk: None, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class Unreadable(Findings):
+        def grade_findings(self, tree: Path, cases: Any) -> runner.FindingsGrade:
+            raise ValueError(f"{tree} holds no findings/ folder")
+
+    assert grade_tree(tmp_path, Unreadable({})) == runner.EXIT_REFUSED
+    assert "holds no findings/ folder" in capsys.readouterr().err

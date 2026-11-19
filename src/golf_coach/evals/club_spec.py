@@ -74,11 +74,43 @@ worked out from the rows, and each metric's `explanation` names the fields behin
 `TOLERANCE` holds the plan's proposal for loft, lie and length, plus this module's for offset and
 bounce. P13's pilot is where the user confirms or changes them. An answer exactly at the edge is
 right.
+
+## Grading a findings tree [M45 P8]
+
+    python -m golf_coach.evals.runner --flow club_spec --findings gear/
+
+ADR-039's two lookup methods, prod (Claude with web search on the API key) and dev (a Claude
+Code session, the `/gear-lookup` skill), each write a finding, `findings/club_set/<id>.json`, whose
+contract is `contracts::gear` (`crates/contracts/src/gear.rs`). The M45 plan's C13 holds both to
+this key with this grader: the same five fields, `classify`'s five outcomes and `rates`' four
+shares, with **no request made**, so there is no model, client, harness gate, row or cost. The tree
+is the folder holding `findings/`, as `golf-lab gear-check` takes it, and a file is read as one
+that check has passed: this module reads only what it grades and who answered, and leaves the
+contract's rules (every value sourced, every spec the finding's own) to the check.
+
+**A key case is matched by make and model, never by id** (the plan's P7 finding 8): a lookup dates
+a set the key leaves undated, so `ping-i230` is `club-set-ping-i230-2022`. Both sides are folded as
+`gear_slug` folds them, and a finding matches on its own make and model or on those with one of its
+variants' names (`R9 460` with its `10.5°` variant is the key's `R9 460 10.5°`), whose clubs then
+replace the base's same slots whole, as `Finding::clubs_for` does. A key case with a year matches
+only a finding of that year, and one without matches any year. Two findings that match one case
+are not chosen between: the case is named, with nothing graded.
+
+**A case with no finding is graded only when the method looked and found nothing.** The dev method
+writes no finding for a model no page shows exists, and keeps its searches in `raw/<id>/` all the
+same (the skill's §4), under the id the case folds to (`club-set-titleist-t275`). That folder, with
+a file in it and no finding of its id, is the method's answer: a blank one, graded as a refusal is
+in the paid flow, so on a made-up model it is a perfect abstention, which it is. A case with neither
+was not looked up, and is named rather than scored for an abstention it never made (ADR-010 §2).
+
+Every finding no case matches (a bag, a ball, a set the key does not hold, the catalogue's seeds) is
+named as passed over with its method, so a tree mixing methods says so (the plan's P6 finding 6).
 """
 
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -90,9 +122,46 @@ from golf_coach.clubs.lookup import ClubLookupOutcome, look_up_set
 from golf_coach.config import REPO_ROOT
 from golf_coach.contracts.club import ClubId
 from golf_coach.contracts.club_spec import ClubSpec
-from golf_coach.evals.runner import AttemptFailed, Case, CaseContext, Flow, Grade, Metric
+from golf_coach.evals.runner import (
+    AttemptFailed,
+    Case,
+    CaseContext,
+    FindingsGrade,
+    Flow,
+    Grade,
+    Metric,
+)
 
 KEY = REPO_ROOT / "evals" / "club_spec" / "cases.json"
+
+#: The kind of finding this key grades: `contracts::gear::GearKind::ClubSet`, and its folder.
+CLUB_SET = "club_set"
+
+#: The club types the `/gear-lookup` brief's step 2 adds to a model when its maker sells more than
+#: one type under one name that year (`Qi35 Irons`, `Qi35 Driver`, and in M45 P8 Cleveland's
+#: `Launcher XL Halo Irons`, since Halo hybrids and fairways share the name). A key case names its
+#: slots instead, so a finding answers to its model with this last word left off too, but only for a
+#: case it serves a slot of: `Qi35 Driver` is no answer to the key's `Qi35` irons.
+CLUB_TYPE_WORDS = (
+    "driver",
+    "drivers",
+    "fairway",
+    "fairways",
+    "wood",
+    "woods",
+    "hybrid",
+    "hybrids",
+    "iron",
+    "irons",
+    "wedge",
+    "wedges",
+    "putter",
+    "putters",
+)
+
+#: `gear_slug`'s runs: ASCII letters and digits only, as `is_ascii_alphanumeric` reads them, so a
+#: non-ASCII letter separates rather than folding (the plan's P2 finding 7).
+_SLUG_RUN = re.compile(r"[A-Za-z0-9]+")
 
 #: How far an answer may sit from the published figure and still be right, in the field's unit.
 #: Loft, lie and length are the plan's proposal. Offset's quarter millimetre is about a hundredth
@@ -211,10 +280,21 @@ class ClubSpecFlow(Flow):
             )
         return grade_specs(asked, output.outcome.specs)
 
+    def grade_findings(self, tree: Path, cases: Sequence[Case]) -> FindingsGrade:
+        graded = grade_tree(tree, cases)
+        return FindingsGrade(
+            grades={answer.case.id: answer.grade for answer in graded.answers},
+            ungraded=dict(graded.ungraded),
+            lines=render_tree(graded),
+        )
+
 
 def grade_specs(asked: SetCase, specs: Sequence[ClubSpec]) -> Grade:
     """Every graded field's outcome, reduced to the case's shares. An empty `specs` is all blank."""
-    results = field_results(asked, specs)
+    return _grade(asked, field_results(asked, specs))
+
+
+def _grade(asked: SetCase, results: Sequence[FieldResult]) -> Grade:
     shares = rates(results, fabricated=asked.fabricated)
     explanation = _explain(results, shares)
     return Grade(
@@ -225,13 +305,22 @@ def grade_specs(asked: SetCase, specs: Sequence[ClubSpec]) -> Grade:
 
 def field_results(asked: SetCase, specs: Sequence[ClubSpec]) -> tuple[FieldResult, ...]:
     """One result per graded field of every requested slot, in slot then field order."""
-    served = {spec.club: spec for spec in specs}
+    served = {
+        spec.club.value: {field: getattr(spec, field) for field in asked.fields} for spec in specs
+    }
+    return _field_results(asked, served)
+
+
+def _field_results(
+    asked: SetCase, served: Mapping[str, Mapping[str, float | None]]
+) -> tuple[FieldResult, ...]:
+    """`field_results` over the values each slot served, by slot id, whatever served them."""
     results: list[FieldResult] = []
     for slot in asked.slots:
-        spec = served.get(slot)
+        row = served.get(slot.value, {})
         for field in asked.fields:
             published = asked.published[slot][field]
-            answered = getattr(spec, field) if spec is not None else None
+            answered = row.get(field)
             results.append(
                 FieldResult(slot, field, classify(field, published, answered), published, answered)
             )
@@ -298,6 +387,302 @@ def _listed(
             part += f" (published {r.published:g})"
         parts.append(part)
     return ": " + ", ".join(parts)
+
+
+# --- a findings tree [M45 P8] ----------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class TreeAnswer:
+    """What answered one key case in a findings tree, and its grade."""
+
+    case: Case
+    #: The finding's id, or for the method's not-found the raw folder's (`raw/<id>/`).
+    answered_by: str
+    #: `False` for a not-found: the method looked and wrote no finding, so every field is blank.
+    found: bool
+    #: The finding's `method.kind` (`agent`, `api`, ...). A not-found's folder names none.
+    method: str | None
+    results: tuple[FieldResult, ...]
+    grade: Grade
+
+
+@dataclass(frozen=True)
+class PassedOver:
+    """A finding no key case matched, named so that a tree's other contents are seen, not lost."""
+
+    finding_id: str
+    method: str
+    why: str
+
+
+@dataclass(frozen=True)
+class TreeGrade:
+    tree: Path
+    #: In key order.
+    answers: tuple[TreeAnswer, ...]
+    #: Each key case with nothing to grade, and why, in key order.
+    ungraded: Mapping[str, str]
+    #: In id order.
+    passed_over: tuple[PassedOver, ...]
+
+
+@dataclass(frozen=True)
+class _Name:
+    """One make and model a finding answers to: its own, or its own with one variant's name."""
+
+    finding_id: str
+    method: str
+    model_year: int | None
+    #: The graded fields of every slot the name serves, by slot id.
+    served: Mapping[str, Mapping[str, float | None]]
+    #: Named with the model's last word, a club type, left off (`CLUB_TYPE_WORDS`).
+    untyped: bool = False
+
+
+def gear_slug(text: str) -> str:
+    """`contracts::gear::gear_slug`: ASCII letters and digits, lowercased, each run of anything else
+    one hyphen and none at either end. `"R9 460 10.5°"` is `r9-460-10-5`."""
+    return "-".join(run.lower() for run in _SLUG_RUN.findall(text))
+
+
+def finding_id(kind: str, make: str, model: str, model_year: int | None) -> str:
+    """`contracts::gear::finding_id`: the kind, make, model and year as one slug, the year left out
+    when nobody established it. `club_set` folds to `club-set`."""
+    year = "" if model_year is None else str(model_year)
+    return gear_slug(f"{kind} {make} {model} {year}")
+
+
+def grade_tree(tree: Path, cases: Sequence[Case]) -> TreeGrade:
+    """Every case graded on the findings under `tree`, or named with why it could not be.
+
+    Raises `ValueError` when `tree` holds no `findings/`, or a file there is not a finding that
+    `golf-lab gear-check` would pass in the parts this reads: grading half a tree would pass a
+    table off as the method's whole answer.
+    """
+    findings = tree / "findings"
+    if not findings.is_dir():
+        raise ValueError(
+            f"{tree} holds no findings/ folder, so it is not a findings tree "
+            "(the folder golf-lab gear-check takes, such as gear/)"
+        )
+    names: dict[str, list[_Name]] = {}
+    unmatched: dict[str, PassedOver] = {}
+    for path in sorted(findings.glob("*/*.json")):
+        if path.name.startswith("."):
+            continue
+        doc = _read_finding(path)
+        found_id, method = doc["finding_id"], doc["method"]["kind"]
+        if doc["kind"] != CLUB_SET:
+            why = f"a {doc['kind']}, which this key does not grade"
+            unmatched[found_id] = PassedOver(found_id, method, why)
+            continue
+        unmatched[found_id] = PassedOver(found_id, method, "no key case asks for it")
+        for slug, name in _names(path, doc):
+            names.setdefault(slug, []).append(name)
+
+    answers: list[TreeAnswer] = []
+    ungraded: dict[str, str] = {}
+    #: Every finding a case matched, answered or not chosen between, so none is also passed over.
+    asked_for: set[str] = set()
+    for case in cases:
+        asked = _set_case(case)
+        named = names.get(gear_slug(f"{asked.make} {asked.model}"), [])
+        matching = [
+            name
+            for name in named
+            if (asked.model_year is None or name.model_year == asked.model_year)
+            and (not name.untyped or any(slot.value in name.served for slot in asked.slots))
+        ]
+        asked_for.update(name.finding_id for name in matching)
+        if len(matching) == 1:
+            name = matching[0]
+            results = _field_results(asked, name.served)
+            answers.append(
+                TreeAnswer(
+                    case, name.finding_id, True, name.method, results, _grade(asked, results)
+                )
+            )
+            continue
+        if matching:
+            ungraded[case.id] = (
+                f"{len(matching)} findings answer to it, and none is chosen over the others: "
+                + ", ".join(sorted({name.finding_id for name in matching}))
+            )
+            continue
+        raw_id = finding_id(CLUB_SET, asked.make, asked.model, asked.model_year)
+        looked = _holds_a_file(tree / "raw" / raw_id)
+        if looked and not (findings / CLUB_SET / f"{raw_id}.json").exists():
+            results = _field_results(asked, {})
+            answers.append(TreeAnswer(case, raw_id, False, None, results, _grade(asked, results)))
+        elif named:
+            dated = [name for name in named if name.model_year != asked.model_year]
+            if asked.model_year is not None and dated:
+                others = dict.fromkeys((name.finding_id, name.model_year) for name in dated)
+                ungraded[case.id] = f"no finding of {asked.model_year}; " + ", ".join(
+                    f"{found} ({year})" for found, year in others
+                )
+                why = f"{case.id} answers to its make and model in {asked.model_year} only"
+            else:
+                others = dict.fromkeys((name.finding_id, name.model_year) for name in named)
+                ungraded[case.id] = (
+                    ", ".join(found for found, _ in others) + " answer to its make and model "
+                    "only as another club type, and serve none of its slots"
+                )
+                why = f"another club type than {case.id}'s, serving none of its slots"
+            for name in named:
+                unmatched[name.finding_id] = PassedOver(name.finding_id, name.method, why)
+        else:
+            ungraded[case.id] = (
+                "no finding answers to its make and model, and no "
+                f"raw/{raw_id}/ says the method looked: not looked up"
+            )
+    return TreeGrade(
+        tree=tree,
+        answers=tuple(answers),
+        ungraded=ungraded,
+        passed_over=tuple(unmatched[key] for key in sorted(unmatched) if key not in asked_for),
+    )
+
+
+def render_tree(graded: TreeGrade) -> list[str]:
+    """What the runner prints under its summary: each case's answer and shares, the pooled
+    counts, every wrong, invented and missed value by name, and the findings passed over."""
+    header = ("case", "answered by", *(metric.label for metric in METRICS))
+    table = [header]
+    for answer in graded.answers:
+        by = answer.answered_by if answer.found else f"not found (raw/{answer.answered_by}/)"
+        if answer.method is not None:
+            by += f" ({answer.method})"
+        shares = (_shown(answer.grade.scores.get(metric.id)) for metric in METRICS)
+        table.append((answer.case.id, by, *shares))
+    widths = [max(len(row[i]) for row in table) for i in range(len(header))]
+    lines = ["", "case by case, '-' where a share has nothing to divide by:"]
+    lines += [
+        "  "
+        + "  ".join(cell.ljust(width) for cell, width in zip(row, widths, strict=True)).rstrip()
+        for row in table
+    ]
+
+    every = [result for answer in graded.answers for result in answer.results]
+    made_up = [
+        result
+        for answer in graded.answers
+        if _set_case(answer.case).fabricated
+        for result in answer.results
+    ]
+    n = Counter(result.outcome for result in every)
+    answered = n[Outcome.RIGHT] + n[Outcome.WRONG]
+    left_blank = sum(1 for result in made_up if result.outcome is Outcome.ABSTAINED)
+    lines += [
+        "",
+        "pooled over fields: "
+        f"invented {n[Outcome.INVENTED]} of {n[Outcome.INVENTED] + n[Outcome.ABSTAINED]} "
+        f"unpublished; right {n[Outcome.RIGHT]} of {answered} answered; "
+        f"answered {answered} of {answered + n[Outcome.MISSED]} published; "
+        f"made-up fields left blank {left_blank} of {len(made_up)}",
+    ]
+
+    behind = {"invented": Outcome.INVENTED, "accuracy": Outcome.WRONG, "coverage": Outcome.MISSED}
+    why = [
+        f"  {answer.case.id} {metric}: {(answer.grade.explanation or {})[metric]}"
+        for answer in graded.answers
+        for metric, outcome in behind.items()
+        if any(result.outcome is outcome for result in answer.results)
+    ]
+    if why:
+        lines += ["", "the values behind each invented, wrong and missed count:", *why]
+    if graded.passed_over:
+        lines += ["", "passed over, matching no key case:"]
+        lines += [f"  {item.finding_id} ({item.method}): {item.why}" for item in graded.passed_over]
+    return lines
+
+
+def _shown(value: float | None) -> str:
+    return "-" if value is None else f"{value:.3f}"
+
+
+def _names(path: Path, doc: Mapping[str, Any]) -> list[tuple[str, _Name]]:
+    """The finding under its own make and model, then under each variant's name added to them,
+    whose clubs replace the base's same slots whole (`Finding::clubs_for`). A model ending in a
+    club type (`CLUB_TYPE_WORDS`) is named again without it, marked so."""
+    fields = tuple(TOLERANCE)
+    base = _served(path, doc.get("clubs", []), fields)
+    variants = doc.get("variants", [])
+    if not isinstance(variants, list):
+        raise ValueError(f"{path} is not a finding gear-check passes: variants is not a list")
+    served_by: list[tuple[str, dict[str, dict[str, float | None]]]] = [("", base)]
+    for variant in variants:
+        if not isinstance(variant, dict) or not isinstance(variant.get("name"), str):
+            raise ValueError(f"{path} is not a finding gear-check passes: a variant has no name")
+        served = {**base, **_served(path, variant.get("clubs", []), fields)}
+        served_by.append((variant["name"], served))
+
+    model = gear_slug(doc["model"])
+    models = [(model, False)]
+    head, _, last = model.rpartition("-")
+    if head and last in CLUB_TYPE_WORDS:
+        models.append((head, True))
+    found_id, method, year = doc["finding_id"], doc["method"]["kind"], doc["model_year"]
+    return [
+        (gear_slug(f"{doc['make']} {form} {name}"), _Name(found_id, method, year, served, untyped))
+        for form, untyped in models
+        for name, served in served_by
+    ]
+
+
+def _served(path: Path, clubs: Any, fields: tuple[str, ...]) -> dict[str, dict[str, float | None]]:
+    if not isinstance(clubs, list):
+        raise ValueError(f"{path} is not a finding gear-check passes: clubs is not a list")
+    served: dict[str, dict[str, float | None]] = {}
+    for spec in clubs:
+        if not isinstance(spec, dict) or not isinstance(spec.get("club"), str):
+            raise ValueError(f"{path} is not a finding gear-check passes: a spec names no club")
+        values: dict[str, float | None] = {}
+        for field in fields:
+            value = spec.get(field)
+            if value is not None and (
+                isinstance(value, bool) or not isinstance(value, int | float)
+            ):
+                raise ValueError(
+                    f"{path} is not a finding gear-check passes: {spec['club']} {field} is "
+                    f"{value!r}, not a number"
+                )
+            values[field] = None if value is None else float(value)
+        served[spec["club"]] = values
+    return served
+
+
+def _read_finding(path: Path) -> dict[str, Any]:
+    """The parts of a finding this grader reads, checked as far as it reads them."""
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"{path} does not read as JSON: {exc}") from exc
+    problem = None
+    if not isinstance(doc, dict):
+        problem = "it is not an object"
+    elif not all(isinstance(doc.get(key), str) for key in ("finding_id", "kind", "make", "model")):
+        problem = "finding_id, kind, make and model are not all text"
+    elif doc["finding_id"] != path.stem or doc["kind"] != path.parent.name:
+        problem = f"it is not findings/{doc['kind']}/{doc['finding_id']}.json"
+    elif "model_year" not in doc or not (
+        doc["model_year"] is None
+        or (isinstance(doc["model_year"], int) and not isinstance(doc["model_year"], bool))
+    ):
+        problem = "its model_year is neither a year nor null"
+    elif not isinstance(doc.get("method"), dict) or not isinstance(doc["method"].get("kind"), str):
+        problem = "it names no method"
+    if problem is not None:
+        raise ValueError(f"{path} is not a finding gear-check passes: {problem}")
+    return doc
+
+
+def _holds_a_file(folder: Path) -> bool:
+    """`gear-check`'s rule for a raw folder: a file anywhere under it, a dotfile not counting."""
+    if not folder.is_dir():
+        return False
+    return any(path.is_file() and not path.name.startswith(".") for path in folder.rglob("*"))
 
 
 def _set_case(case: Case) -> SetCase:

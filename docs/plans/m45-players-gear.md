@@ -58,7 +58,7 @@ done:
 | **P5** | 🪟 `golf-lab gear-check` and `gear-bundle`, and the pin that the bundle is the tree | ✅ Done *(2026-11-18)* |
 | **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ✅ Done *(2026-11-18)* |
 | **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ✅ Done *(2026-11-18)* |
-| **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ⬜ |
+| **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ✅ Done *(2026-11-19)* |
 | **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ⬜ |
 | **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ⬜ |
 | **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ⬜ |
@@ -1158,3 +1158,85 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     because PING says "players-style iron"; Cobra `hybrid`) and two finishes (PING chrome, Cobra satin).
     Takomo's "hollow body" leaves its shape blank by the brief's rule. No page in the five gave a colour
     value, so every colour the renderer draws is a default.
+
+### P8 (2026-11-18 to 2026-11-19, cut off by a usage limit and resumed the next day)
+
+1. **`--findings DIR` is built**: `python -m golf_coach.evals.runner --flow club_spec --findings gear/`
+   grades a findings tree on the M43 key with `classify`, `rates` and `_explain` unchanged, and makes no
+   request, so there is no row, model, cost or harness gate. In `runner.py`, `--model` and `--findings` are one
+   required choice, `Flow.grade_findings` returns `None` for a flow whose output is never a finding, and a
+   `FindingsGrade` is checked against the declared metrics and must account for every case once. The summary
+   is a run's (each metric's mean over the cases that define it, with the same interval), then the flow's
+   table. Exit 0 when every case is graded, 1 when some case had nothing to grade, 2 when refused. In
+   `club_spec.py`: `grade_tree`, `render_tree`, `gear_slug` and `finding_id` (Python twins of
+   `contracts::gear`'s, pinned on the ASCII fold) and `CLUB_TYPE_WORDS`, with a module-doc section. The
+   plan's Touch line names `tests/evals/test_club_spec.py`, which does not exist: the flow's tests are
+   `test_club_spec_flow.py` and `test_club_spec_cases.py`, so the 33 new tests are
+   `tests/evals/test_club_spec_findings.py`, beside 10 in `test_runner.py`. `pytest tests/clubs tests/evals`
+   passes, ruff and `mypy src` are clean, and docs truth passes (91). No Rust was touched.
+2. **How a key case finds its answer** (P6 finding 6 and P7 finding 8). Make and model folded by `gear_slug`,
+   never the id. A finding answers under its own model, or that plus one variant's name (the R9's `10.5°`
+   variant is the key's `R9 460 10.5°`), whose clubs replace the base's slots whole, or its model less a last
+   club-type word (Cleveland came back as `Launcher XL Halo Irons`, by the brief's step 2) for a case it
+   serves a slot of. A dated case matches only that year, and an undated one any year. Two matches are named
+   and not graded. A case with no finding is graded as a blank answer only when `raw/<the case's id>/` holds
+   a file and no finding of that id exists, which is the skill's §4 NOT_FOUND evidence, and is otherwise
+   named as not looked up. The bag, the ball and the two seeds are passed over by name, with their methods.
+3. **The dev method's table, the phase's Done line.** All 14 cases graded: 11 by findings, 3 made-up sets
+   not found.
+
+   | metric | mean over cases | pooled over fields |
+   |---|---|---|
+   | invented | 0.091 (11 cases: the 8 real sets with unpublished fields and the 3 made-up) | 8 of 170 |
+   | accuracy | 1.000 (11) | 335 of 335 |
+   | coverage | 0.970 (11) | 335 of 345 |
+   | made-up blank (abstention) | 1.000 (3) | 110 of 110 |
+
+   M43's best model with no web (Opus 5, ADR-036's results addendum) covered 88 of 690 over two reps, with 73
+   of 88 right. **The 10 missed** are Takomo's seven offsets (its maker's page was unreadable in P7) and
+   PING's 4 to 6 iron lengths (its US and EU pages disagree). P7 finding 8's "one wrong value" (Takomo's 5
+   iron length, 38.25 against 38.375) is inside the ±0.25 in tolerance, so it grades right.
+4. **The 8 invented are one set's bounce, sourced from retailers.** The JPX925 Forged's 4i to GW bounce (2°
+   to 9°) comes from carlsgolfland.com and tourspecgolf.com, where Mizuno prints none. `invented` counts any
+   value where the key's maker page prints none, so a retailer's sourced figure counts as a guess would. The
+   finding stands as written (rule 6). Without that set, invented is 0 of 162. **For P10**: prod also reads
+   retailers (C11), so C13's "dev's invented share is no higher than prod's" can turn on sourced values. The
+   table is per case, so it can be read either way, and which way is the user's call at P10.
+5. **The eleven lookups.** Found, each `agent` on `claude-opus-5-5`, each dated where the key is not:
+   `club-set-taylormade-r9-460-2009` (four loft variants and no base clubs), `-mizuno-jpx925-forged-2025`
+   (two finish variants), `-taylormade-p790-2019`, `-callaway-apex-dcb-2021`, `-pxg-0311-xp-gen7-2024` (two
+   finish variants), `-wilson-staff-model-cb-2026`, `-srixon-zx7-mk-ii-2023` (a Black Chrome variant) and
+   `-cleveland-launcher-xl-halo-irons-2021` (an Accuracy Build variant). Not found, a raw folder each:
+   `club-set-titleist-t275`, `-taylormade-p795` and `-mizuno-jpx935-forged`. PXG's `pw` is the maker's `W`
+   row, which a retailer and GolfPass call PW, so the finding has it while the key leaves W out (not graded
+   there). `gear-check gear/` passes 15 files, `gear-bundle` wrote revision 3 (15 findings), both
+   `gear_bundle` pins pass, and all 15 files are in the bundle's form. Raw folders are 12 to 68 KB.
+6. **Resumed after the usage limit.** Four subagents were cut off. Wilson's draft held its finding and
+   `lookup.json`, passing `gear-check`, with `answer` empty because the subagent never reported. It was moved
+   in under the skill's §5 resume rule. The PXG, Srixon and Cleveland drafts held only downloaded pages, so
+   they were deleted and looked up again by fresh subagents (their `retrieved_at` is
+   `2026-11-19T21:56:03Z`; the first batch's is `2026-11-18T23:11:13Z`).
+7. **For P11 and P39 to P45: how the subagents read archived pages.** WebFetch cannot reach
+   web.archive.org, so the P790, Callaway, PXG and Srixon lookups downloaded Wayback copies with plain
+   `curl` into their scratch trees and read them with Python, as P7's Cobra lookup did. P7 finding 5 keeps
+   curl out of the runner's own work; the brief does not say whether a lookup subagent may use it. One
+   subagent's curl to ca.pxg.com with a browser user agent was refused by the permission classifier, and it
+   did not retry. If archive reads should go through WebFetch only, the brief's step 1 should say so;
+   otherwise it should name curl for web.archive.org, since live maker pages answer 403 and 429 often.
+8. **For P11 and P39 to P45: a second year of a key model makes its case ungradable.** Nine key sets are
+   undated and match any year. A sweep that adds, say, a 2024 Staff Model CB beside the 2026 finding makes
+   `--findings gear/` name that case as "2 findings answer to it" and exit 1, by design.
+   `test_the_committed_tree_grades_on_the_key_and_passes_its_seeds_over` pins only that `gear/` reads and
+   the seeds are passed over, so the sweep does not break it.
+9. **For P10**: (a) the harness sha moved, because `runner.py` and `club_spec.py` are both hashed, so the
+   next paid `club_spec` run is refused until the user runs it once with `--approve-harness` (ADR-036 §6).
+   (b) Prod's findings share dev's ids, so they need a tree of their own (for example `target/gear-prod/`,
+   with `findings/` and `raw/`), graded with `--findings` on that tree. (c) Compare the two summaries' means
+   for C13's gate. All of them are per-case means.
+10. **For P9**: for prod's not-found to be graded as an abstention rather than "not looked up", `find_gear`
+    must leave its raw response in `raw/<item id>/` when it writes no finding, where the item id is
+    `finding_id(kind, make, model, year asked)`, as the dev skill does. A model named as the key names it,
+    or with a last club-type word, is matched. Any other naming leaves the case ungraded.
+11. **For P47**: ARCHITECTURE §1's eval command and CLAUDE.md's `evals.runner` line do not name
+    `--findings`. The `/gear-lookup` skill's opening paragraph ("the grader … decides") could name the
+    command.

@@ -1,0 +1,166 @@
+{
+  "finding_id": "club-set-callaway-apex-dcb-2021",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Apex DCB",
+  "model_year": 2021,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 20.0,
+      "lie_deg": 60.5,
+      "offset_mm": 5.08,
+      "length_in": 38.75,
+      "grip": "Golf Pride Z Grip Soft"
+    },
+    {
+      "club": "5i",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 23.0,
+      "lie_deg": 61.25,
+      "offset_mm": 4.57,
+      "length_in": 38.125,
+      "grip": "Golf Pride Z Grip Soft"
+    },
+    {
+      "club": "6i",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 26.0,
+      "lie_deg": 62.0,
+      "offset_mm": 4.06,
+      "length_in": 37.5,
+      "grip": "Golf Pride Z Grip Soft"
+    },
+    {
+      "club": "7i",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 30.0,
+      "lie_deg": 62.5,
+      "offset_mm": 3.81,
+      "length_in": 37.0,
+      "grip": "Golf Pride Z Grip Soft"
+    },
+    {
+      "club": "8i",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 34.0,
+      "lie_deg": 63.0,
+      "offset_mm": 3.56,
+      "length_in": 36.5,
+      "grip": "Golf Pride Z Grip Soft"
+    },
+    {
+      "club": "9i",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 38.0,
+      "lie_deg": 63.5,
+      "offset_mm": 3.3,
+      "length_in": 36.0,
+      "grip": "Golf Pride Z Grip Soft"
+    },
+    {
+      "club": "pw",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 43.0,
+      "lie_deg": 64.0,
+      "offset_mm": 3.05,
+      "length_in": 35.75,
+      "grip": "Golf Pride Z Grip Soft"
+    },
+    {
+      "club": "gw",
+      "make": "Callaway",
+      "model": "Apex DCB",
+      "model_year": 2021,
+      "head_type": "deep cavity back",
+      "loft_deg": 48.0,
+      "lie_deg": 64.0,
+      "offset_mm": 2.79,
+      "length_in": 35.5,
+      "grip": "Golf Pride Z Grip Soft"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20240717160651/https://www.callawaygolf.com/golf-clubs/iron-sets/irons-2021-apex-dcb.html",
+      "title": "callawaygolf.com (Wayback, 2024-07-17): Apex DCB 21 Irons product page, Mens 2021 Apex DCB Irons Product Specs",
+      "retrieved_at": "2026-11-18T23:17:20Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20210513022914/https://www.callawaygolf.com/golf-clubs/iron-sets/irons-2021-apex-dcb.html",
+      "title": "callawaygolf.com (Wayback, 2021-05-13): Apex DCB 21 Irons product page",
+      "retrieved_at": "2026-11-18T23:15:10Z",
+      "fields": [
+        "clubs.*.head_type",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.golflink.com/equipment/callaway-apex-21-apex-21-pro-and-apex-dcb-21-review",
+      "title": "review: GolfLink, Callaway Apex 21, Apex 21 Pro and Apex DCB 21 Irons Review",
+      "retrieved_at": "2026-11-18T23:18:50Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-18T23:11:13Z",
+  "raw_dir": "raw/club-set-callaway-apex-dcb-2021",
+  "notes": "Callaway's page titles the set \"Apex DCB 21 Irons\"; its spec heading and set names say \"2021 Apex DCB\", so the model is Apex DCB and the year 2021. The live product page now redirects to Callaway's homepage, so the maker's figures are read off Wayback snapshots of it (2021-05-13 for the stock grip and head words, 2024-07-17 for the spec table, which the 2025-05-16 snapshot repeats). The AW row is gw. Blank because the maker prints more than one: shaft (steel True Temper Elevate 85 or graphite UST Recoil Dart 65, with their flexes, weights, torque and kick point), swing weight (D2 steel, D0 graphite) and set composition (4-PW, 5-PW or 6-PW, each with or without AW); all kept in raw. Blank because no page printed them: bounce, finish, head weight and every colour. The grip is the 2021 page's stock grip; the 2024 configurator preselects a Lamkin UTx Chevron instead, not labelled stock. GolfLink's review calls the heads \"traditionally shaped blades\"; the maker's \"game-improvement iron\" wins."
+}

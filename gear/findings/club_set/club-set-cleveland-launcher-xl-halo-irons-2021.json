@@ -1,0 +1,325 @@
+{
+  "finding_id": "club-set-cleveland-launcher-xl-halo-irons-2021",
+  "kind": "club_set",
+  "make": "Cleveland",
+  "model": "Launcher XL Halo Irons",
+  "model_year": 2021,
+  "variants": [
+    {
+      "id": "accuracy-build",
+      "name": "Accuracy Build",
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 20.0,
+          "lie_deg": 61.5,
+          "offset_mm": 2.25,
+          "length_in": 38.625,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "5i",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 23.0,
+          "lie_deg": 62.0,
+          "offset_mm": 2.18,
+          "length_in": 38.0,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "6i",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 26.5,
+          "lie_deg": 62.5,
+          "offset_mm": 2.11,
+          "length_in": 37.375,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "7i",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 30.0,
+          "lie_deg": 63.0,
+          "offset_mm": 2.04,
+          "length_in": 36.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "8i",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 34.5,
+          "lie_deg": 63.5,
+          "offset_mm": 1.97,
+          "length_in": 36.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "9i",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 39.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.9,
+          "length_in": 35.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "pw",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 44.0,
+          "lie_deg": 64.5,
+          "offset_mm": 1.75,
+          "length_in": 35.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "sw",
+          "make": "Cleveland",
+          "model": "Launcher XL Halo Irons",
+          "model_year": 2021,
+          "head_type": "Hybrid-Iron",
+          "set_composition": "4-PW; 5-DW",
+          "loft_deg": 54.5,
+          "lie_deg": 65.0,
+          "offset_mm": 0.6,
+          "length_in": 35.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 20.0,
+      "lie_deg": 61.5,
+      "offset_mm": 2.25,
+      "length_in": 39.125,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "5i",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 23.0,
+      "lie_deg": 62.0,
+      "offset_mm": 2.18,
+      "length_in": 38.5,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "6i",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 26.5,
+      "lie_deg": 62.5,
+      "offset_mm": 2.11,
+      "length_in": 37.875,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "7i",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 30.0,
+      "lie_deg": 63.0,
+      "offset_mm": 2.04,
+      "length_in": 37.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "8i",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 34.5,
+      "lie_deg": 63.5,
+      "offset_mm": 1.97,
+      "length_in": 36.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "9i",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 39.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.9,
+      "length_in": 36.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "pw",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 44.0,
+      "lie_deg": 64.5,
+      "offset_mm": 1.75,
+      "length_in": 36.0,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "sw",
+      "make": "Cleveland",
+      "model": "Launcher XL Halo Irons",
+      "model_year": 2021,
+      "head_type": "Hybrid-Iron",
+      "set_composition": "4-PW; 5-DW",
+      "loft_deg": 54.5,
+      "lie_deg": 65.0,
+      "offset_mm": 0.6,
+      "length_in": 35.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20211027003555/https://www.clevelandgolf.com/en/irons-/launcher-xl-halo-irons/MLXLHI.html",
+      "title": "LAUNCHER XL HALO IRONS | Cleveland Golf (Wayback copy of 2021-10-27)",
+      "retrieved_at": "2026-11-19T21:56:03Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.sw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "variants.accuracy-build",
+        "variants.accuracy-build.clubs.4i",
+        "variants.accuracy-build.clubs.5i",
+        "variants.accuracy-build.clubs.6i",
+        "variants.accuracy-build.clubs.7i",
+        "variants.accuracy-build.clubs.8i",
+        "variants.accuracy-build.clubs.9i",
+        "variants.accuracy-build.clubs.pw",
+        "variants.accuracy-build.clubs.sw",
+        "variants.accuracy-build.clubs.*.head_type",
+        "variants.accuracy-build.clubs.*.set_composition",
+        "variants.accuracy-build.clubs.*.loft_deg",
+        "variants.accuracy-build.clubs.*.lie_deg",
+        "variants.accuracy-build.clubs.*.offset_mm",
+        "variants.accuracy-build.clubs.*.length_in",
+        "variants.accuracy-build.clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://mygolfspy.com/news-opinion/launcher-xl-halo-irons-clevelands-big-easy/",
+      "title": "review: MyGolfSpy, Launcher XL Halo Irons: Cleveland's Big Easy (2021-08-18)",
+      "retrieved_at": "2026-11-19T21:56:03Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://thegolfnewsnet.com/ryan_ballengee/2021/08/24/cleveland-golf-announces-launcher-xl-halo-irons-123859/",
+      "title": "news: The Golf News Net, Cleveland Golf announces Launcher XL Halo irons (2021-08-24)",
+      "retrieved_at": "2026-11-19T21:56:03Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.golfonline.co.uk/cleveland-launcher-xl-halo-irons-steel-shaft",
+      "title": "retailer: Golfonline, Cleveland Launcher XL Halo Irons (Steel Shaft)",
+      "retrieved_at": "2026-11-19T21:56:03Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.sw",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "variants.accuracy-build",
+        "variants.accuracy-build.clubs.4i",
+        "variants.accuracy-build.clubs.5i",
+        "variants.accuracy-build.clubs.6i",
+        "variants.accuracy-build.clubs.7i",
+        "variants.accuracy-build.clubs.8i",
+        "variants.accuracy-build.clubs.9i",
+        "variants.accuracy-build.clubs.pw",
+        "variants.accuracy-build.clubs.sw",
+        "variants.accuracy-build.clubs.*.loft_deg",
+        "variants.accuracy-build.clubs.*.lie_deg",
+        "variants.accuracy-build.clubs.*.offset_mm",
+        "variants.accuracy-build.clubs.*.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-19T21:56:03Z",
+  "raw_dir": "raw/club-set-cleveland-launcher-xl-halo-irons-2021",
+  "notes": "Model is \"Launcher XL Halo Irons\", not the item's \"Launcher XL Halo\": in 2021 Cleveland sold Launcher XL Halo hybrids, Hy-Woods and fairway woods under the same name (the maker's own pages link them), so the irons are their own finding; the women's Launcher XL Halo irons are a separate product too. Year 2021 is the launch reviews' (MyGolfSpy 2021-08-18, The Golf News Net 2021-08-24); the maker's pages print none. Read from the maker's US product page through its Wayback copy of 2021-10-27 (the 2022-05-22 copy prints the same table), because clevelandgolf.com now redirects to us.dunlopsports.com, which answers 404 for this model. Eight slots, 4 to PW and SW; the DW (Dual Wedge: 49.5, 65.0, 1.25 mm, 35.75 in) is left out because it is labelled only DW (MyGolfSpy calls D Cleveland's gap; the maker does not), and SW is right-handed only. The Accuracy Build variant is the maker's preconfigured option: same head, shaft and grip, 0.5 in shorter, no 8 g grip weight. Blank on purpose: shaft_model, shaft_material, shaft_flex, shaft_weight_g and swing_weight, because the maker prints two stock shafts (True Temper XP 90 steel, R/S, 98 g; Project X Cypher Irons graphite, A/R/S, 59-62 g) with a swing weight per shaft (D1 steel, D0 graphite; D2/D1 on the wedges); finish, which no page states; bounce, face angle, head and total weight, COR and conformance, which no page printed. head_shape is the reviews' (\"Super Game Improvement\"); the maker says \"Hybrid-Iron\". golfonline.co.uk agrees with the maker's table but names the stock steel shaft Dynamic Gold DST 98, not the maker's True Temper XP 90; the maker stands."
+}

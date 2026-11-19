@@ -1,0 +1,349 @@
+{
+  "finding_id": "club-set-mizuno-jpx925-forged-2025",
+  "kind": "club_set",
+  "make": "Mizuno",
+  "model": "JPX925 Forged",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "traditional-satin-chrome",
+      "name": "Traditional Satin Chrome",
+      "appearance": {
+        "finish": "satin"
+      }
+    },
+    {
+      "id": "forged-black",
+      "name": "Forged Black",
+      "appearance": {
+        "finish": "black"
+      }
+    }
+  ],
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 21.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 2.0,
+      "offset_mm": 3.81,
+      "length_in": 38.75
+    },
+    {
+      "club": "5i",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 24.0,
+      "lie_deg": 61.0,
+      "bounce_deg": 3.0,
+      "offset_mm": 3.61,
+      "length_in": 38.25,
+      "grip": "MCC Teams Black/Grey"
+    },
+    {
+      "club": "6i",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 27.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 4.0,
+      "offset_mm": 3.4,
+      "length_in": 37.75,
+      "grip": "MCC Teams Black/Grey"
+    },
+    {
+      "club": "7i",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 30.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 5.0,
+      "offset_mm": 3.2,
+      "length_in": 37.25,
+      "grip": "MCC Teams Black/Grey"
+    },
+    {
+      "club": "8i",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 34.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 6.0,
+      "offset_mm": 3.0,
+      "length_in": 36.75,
+      "grip": "MCC Teams Black/Grey"
+    },
+    {
+      "club": "9i",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 38.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 7.0,
+      "offset_mm": 2.79,
+      "length_in": 36.25,
+      "grip": "MCC Teams Black/Grey"
+    },
+    {
+      "club": "pw",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 43.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 8.0,
+      "offset_mm": 2.59,
+      "length_in": 35.75,
+      "grip": "MCC Teams Black/Grey"
+    },
+    {
+      "club": "gw",
+      "make": "Mizuno",
+      "model": "JPX925 Forged",
+      "model_year": 2025,
+      "head_type": "MIDSIZE CAVITY",
+      "set_composition": "4-GW",
+      "loft_deg": 48.0,
+      "lie_deg": 64.0,
+      "bounce_deg": 9.0,
+      "offset_mm": 2.31,
+      "length_in": 35.5
+    }
+  ],
+  "appearance": {
+    "head_shape": "cavity"
+  },
+  "sources": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx925-series/jpx925-forged/",
+      "title": "maker: JPX925 Forged - Mizuno Golf Official Website (mizunogolf.com, US)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "appearance.head_shape",
+        "variants.forged-black"
+      ]
+    },
+    {
+      "url": "https://emea.mizuno.com/eu/en/jpx-925-forged/38106SN5S.html",
+      "title": "maker: JPX 925 FORGED 5-PW (emea.mizuno.com, en)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.5i.grip",
+        "clubs.6i.grip",
+        "clubs.7i.grip",
+        "clubs.8i.grip",
+        "clubs.9i.grip",
+        "clubs.pw.grip"
+      ]
+    },
+    {
+      "url": "https://usa.mizuno.com/golf-mizuno-jpx925-forged-irons-right-hand-7-piece-set/",
+      "title": "maker: Mizuno JPX925 Forged Irons, Right Hand - 7 Piece Set (usa.mizuno.com, Mizuno USA store)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "variants.traditional-satin-chrome.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://usa.mizuno.com/golf-mizuno-jpx925-forged-black-irons-right-hand-8-piece-set/",
+      "title": "maker: Mizuno JPX925 Forged Black Irons, Right Hand - 8 Piece Set (usa.mizuno.com, Mizuno USA store)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.forged-black",
+        "variants.forged-black.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://golf.com/gear/irons/mizuno-jpx-925-forged-4-things-to-know/",
+      "title": "news (golf.com): Mizuno JPX 925 Forged and Forged Black irons: 4 things to know, January 6, 2025",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.traditional-satin-chrome",
+        "variants.forged-black",
+        "variants.traditional-satin-chrome.appearance.finish",
+        "variants.forged-black.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://golftoday.co.uk/mizuno-releases-the-jpx-925-forged-jpx-925-forged-black-redefining-forged-iron-performance/",
+      "title": "press release reprint (golftoday.co.uk): Mizuno releases the JPX 925 Forged & JPX 925 Forged Black: Redefining Forged Iron Performance, January 6, 2025",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.traditional-satin-chrome",
+        "variants.forged-black",
+        "variants.traditional-satin-chrome.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://www.carlsgolfland.com/mizuno-jpx925-forged-irons",
+      "title": "retailer: Mizuno JPX925 Forged Irons - Carl's Golfland",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.*.loft_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.length_in",
+        "variants.traditional-satin-chrome",
+        "variants.traditional-satin-chrome.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://tourspecgolf.com/mizuno-jpx-925-forged-irons-6-pw-5pcs.html",
+      "title": "retailer: Mizuno JPX 925 Forged Irons 6-PW ( 5pcs ) (tourspecgolf.com, Japanese-market listing)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.5i.loft_deg",
+        "clubs.6i.loft_deg",
+        "clubs.7i.loft_deg",
+        "clubs.8i.loft_deg",
+        "clubs.9i.loft_deg",
+        "clubs.pw.loft_deg",
+        "clubs.gw.loft_deg",
+        "clubs.5i.lie_deg",
+        "clubs.6i.lie_deg",
+        "clubs.7i.lie_deg",
+        "clubs.8i.lie_deg",
+        "clubs.9i.lie_deg",
+        "clubs.pw.lie_deg",
+        "clubs.gw.lie_deg",
+        "clubs.5i.bounce_deg",
+        "clubs.6i.bounce_deg",
+        "clubs.7i.bounce_deg",
+        "clubs.8i.bounce_deg",
+        "clubs.9i.bounce_deg",
+        "clubs.pw.bounce_deg",
+        "clubs.gw.bounce_deg",
+        "clubs.5i.length_in",
+        "clubs.6i.length_in",
+        "clubs.7i.length_in",
+        "clubs.8i.length_in",
+        "clubs.9i.length_in",
+        "clubs.pw.length_in",
+        "clubs.gw.length_in"
+      ]
+    },
+    {
+      "url": "https://www.golfbox.com.au/clubs/mizuno-jpx925-forged-iron-steel-shaft",
+      "title": "retailer: Mizuno JPX925 Forged Iron - Steel Shaft (golfbox.com.au)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://expressgolf.co.uk/product/mizuno-jpx-925-forged-satin-chrome-irons",
+      "title": "retailer: Mizuno JPX 925 Forged Satin Chrome Steel Irons (expressgolf.co.uk)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "variants.traditional-satin-chrome",
+        "variants.forged-black",
+        "variants.traditional-satin-chrome.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://www.pgatoursuperstore.com/jpx925-forged-irons-w%2F-steel-shafts/2000000050588.html",
+      "title": "retailer: JPX925 Forged Irons w/ Steel Shafts (pgatoursuperstore.com)",
+      "retrieved_at": "2026-11-18T23:11:13Z",
+      "fields": [
+        "variants.traditional-satin-chrome",
+        "variants.forged-black",
+        "variants.traditional-satin-chrome.appearance.finish"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-opus-5-5"
+  },
+  "retrieved_at": "2026-11-18T23:11:13Z",
+  "raw_dir": "raw/club-set-mizuno-jpx925-forged-2025",
+  "notes": "Make, model and year as asked; Mizuno spells it JPX925 Forged (mizunogolf.com) and JPX 925 Forged (its EMEA and press pages). Year 2025 is the US and European launch (golf.com: pre-order Jan. 24, retail Feb. 6; Mizuno's UK release: available from 3 February 2025); it was sold in Japan from autumn 2024 (golf.com; tourspecgolf.com: 'Release Date: Mid-late September 2024'). Loft, lie, offset (printed in inches, converted) and length are Mizuno's own table, 4 to GW; the Forged Black's table is identical, so its variant holds no clubs (Mizuno: RH only). Bounce is retailers': tourspecgolf.com prints 5 to GW and Carl's Golfland 4 to GW, agreeing on 5 to GW, so the 4 iron's 2 deg is Carl's alone; Mizuno prints none. Carl's also prints lies 0.5 deg flatter (60 to 63) and larger offsets (0.155 to 0.094 in) than Mizuno, whose figures are kept. Stock shaft, flex and shaft material are blank: Mizuno's regional listings each name a different one (EMEA N.S. Pro Modus Tour 115 S and MMT 85 R; Mizuno USA MMT 85 Stiff, C Taper Lite Reg/Stiff; the Black set Dynamic Gold Mid 115 Tour Issue S400 Black), and mizunogolf.com lists custom options without a stock one. The grip MCC Teams Black/Grey is the EMEA 5-PW set's (both EMEA listings print it); the 4 iron and GW grips are blank (Carl's: 'Golf Pride MCC Black/Grey'). head_shape is cavity from Mizuno's 'Type: MIDSIZE CAVITY'. Swing weight, head weight, total weight and hex colours were not printed by any page read; tourspecgolf.com's balance (D0 to D3) and 7 iron club weights are per Japanese-market shaft and kept in raw only."
+}

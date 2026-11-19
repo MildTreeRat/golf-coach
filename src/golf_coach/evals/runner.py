@@ -3,9 +3,19 @@
     python -m golf_coach.evals.runner --flow club_spec --model claude-opus-5 \\
         [--variant baseline|v<N>] [--reps N] [--limit K] [--concurrency N] [--timeout-s S] \\
         [--runs-dir DIR] [--approve-harness]
+    python -m golf_coach.evals.runner --flow club_spec --findings gear/ [--limit K]
 
 A run is a command the user approves and never a test (ADR-036 §5): every case is a paid request.
 The default `pytest` runs this module on fake flows and fake clients (`tests/evals/`).
+
+**`--findings DIR` makes no request at all** [M45 P8]. It grades a tree of finding files that a
+lookup method has already written (ADR-039 clause 1, the M45 plan's C13) on the flow's own cases,
+grader and metrics, through the flow's `grade_findings`, and prints the summary below with the
+flow's own detail under it. Nothing is written, so there is no row, trace, model, cost or harness
+gate, and the flags that shape a run (`--variant`, `--reps`, `--concurrency`, `--timeout-s`,
+`--runs-dir`, `--approve-harness`) do nothing. It exits 0 when every case was graded, 1 when the
+tree had nothing to grade for some case (each is named), and 2 when the flow grades no findings or
+the tree is not one. Only `club_spec` grades findings, since only a set lookup writes one.
 
 ## What it writes
 
@@ -279,6 +289,20 @@ class Grade:
     explanation: Mapping[str, str] | None = None
 
 
+@dataclass(frozen=True)
+class FindingsGrade:
+    """A flow's grades of a findings tree, made with no request [M45 P8].
+
+    `grades` holds a `Grade` for each case the tree answered, and `ungraded` says why each other
+    case has none, so between them every case is accounted for once. `lines` is the flow's own
+    detail, printed under the summary.
+    """
+
+    grades: Mapping[str, Grade]
+    ungraded: Mapping[str, str]
+    lines: Sequence[str] = ()
+
+
 class AttemptFailed(Exception):
     """An attempt with no scorable output. It becomes an `errors.jsonl` line, never a zero."""
 
@@ -364,6 +388,14 @@ class Flow(ABC):
     def grade(self, case: Case, output: Any, ctx: CaseContext) -> Grade:
         """Score `output` on every declared metric. Raise `AttemptFailed` when it cannot."""
 
+    def grade_findings(self, tree: Path, cases: Sequence[Case]) -> FindingsGrade | None:
+        """Grade the finding files under `tree` on `cases`, with no request [M45 P8].
+
+        `None` says this flow's output is never a finding, which is every flow but a lookup's.
+        Raise `ValueError` for a tree, or a file in it, that cannot be graded.
+        """
+        return None
+
 
 # --- the command ----------------------------------------------------------------------------
 
@@ -371,7 +403,8 @@ class Flow(ABC):
 @dataclass(frozen=True)
 class Options:
     flow: str
-    model: str
+    #: `None` only beside `findings`, which makes no request.
+    model: str | None
     variant: str = "baseline"
     reps: int = 1
     limit: int | None = None
@@ -380,10 +413,19 @@ class Options:
     timeout_s: float = DEFAULT_TIMEOUT_S
     #: The user's flag, never an agent's (ADR-036 §6).
     approve_harness: bool = False
+    #: A findings tree to grade instead of a run [M45 P8].
+    findings: Path | None = None
 
     @property
     def label(self) -> str:
         return f"{self.flow}/{self.variant}"
+
+    @property
+    def run_model(self) -> str:
+        """The model a run calls. The parser makes `--model` or `--findings` the only choice."""
+        if self.model is None:
+            raise _Refused("a run needs --model, or --findings DIR to grade a findings tree")
+        return self.model
 
 
 class _Refused(Exception):
@@ -416,7 +458,10 @@ def run(options: Options, *, flows: Mapping[str, Flow] | None = None, client: An
     """Run `options`' flow and print its summary. Returns the exit code."""
     flow = _flow(options.flow, flows)
     _check_metrics(flow.metrics)
-    for model in (options.model, flow.judge_model):
+    if options.findings is not None:
+        return _grade_findings(flow, options, options.findings)
+    run_model = options.run_model
+    for model in (run_model, flow.judge_model):
         if model is not None and llm_log.cost_usd(model, _NO_USAGE) is None:
             raise _Refused(
                 f"{model!r} has no price in llm_prices.json, so no row could carry a measured cost"
@@ -453,7 +498,7 @@ def run(options: Options, *, flows: Mapping[str, Flow] | None = None, client: An
             llm_log.set_origin(previous)
 
     summary = summarize(paths.variant_dir, flow.metrics)
-    for line in render_summary(options.label, options.model, summary):
+    for line in render_summary(options.label, run_model, summary):
         print(line)
     for metric_id in summary.constant:
         _say(
@@ -471,7 +516,14 @@ def _parse(argv: Sequence[str] | None) -> Options:
         description="Run one eval flow on one model (M43, ADR-036 §5). Every case is a paid call.",
     )
     parser.add_argument("--flow", required=True, type=_matching(_FLOW_NAME, "a flow name"))
-    parser.add_argument("--model", required=True)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--model", help="the model a run calls; every case is a paid request")
+    source.add_argument(
+        "--findings",
+        type=Path,
+        metavar="DIR",
+        help="grade the finding files under DIR (a tree holding findings/) instead: no request",
+    )
     parser.add_argument(
         "--variant", default="baseline", type=_matching(_VARIANT, "'baseline' or 'v<N>'")
     )
@@ -501,6 +553,7 @@ def _parse(argv: Sequence[str] | None) -> Options:
         runs_dir=args.runs_dir,
         timeout_s=args.timeout_s,
         approve_harness=args.approve_harness,
+        findings=args.findings,
     )
 
 
@@ -532,6 +585,53 @@ def _seconds(value: str) -> float:
     if not math.isfinite(number) or not 0 <= number <= threading.TIMEOUT_MAX:
         raise argparse.ArgumentTypeError(f"must be 0 (no ceiling) or more seconds, got {value!r}")
     return number
+
+
+# --- a findings tree, with no request [M45 P8] ----------------------------------------------
+
+
+def _grade_findings(flow: Flow, options: Options, tree: Path) -> int:
+    """Grade `tree` through the flow and print what a run's summary prints, with no request."""
+    cases = _cases(flow)
+    if options.limit is not None:
+        cases = cases[: options.limit]
+    try:
+        graded = flow.grade_findings(tree, cases)
+    except ValueError as exc:
+        raise _Refused(str(exc)) from exc
+    if graded is None:
+        raise _Refused(f"the {options.flow} flow grades no findings: its output is not a finding")
+    ids = [case.id for case in cases]
+    if sorted([*graded.grades, *graded.ungraded]) != sorted(ids):
+        raise _Refused(
+            f"the {options.flow} flow's findings grade does not account for every case once"
+        )
+    for case_id, grade in graded.grades.items():
+        try:
+            _check_grade(grade, flow.metrics)
+        except AttemptFailed as exc:
+            raise _Refused(f"case {case_id!r}: {exc}") from exc
+
+    first = headline(flow.metrics)
+    summaries = [
+        _interval(
+            metric, [g.scores[metric.id] for g in graded.grades.values() if metric.id in g.scores]
+        )
+        for metric in [first, *[metric for metric in flow.metrics if metric is not first]]
+    ]
+    head, *others = summaries
+    lines = [f"{options.flow} on the findings in {tree}: {_scored_metric(head)}"]
+    lines.extend(f"  also {_scored_metric(other)}" for other in others)
+    lines.append(
+        f"  {len(graded.grades)} of {len(cases)} cases graded, with no request; "
+        f"{len(graded.ungraded)} with nothing to grade"
+    )
+    lines.extend(f"  not graded: {case_id}: {why}" for case_id, why in graded.ungraded.items())
+    lines.extend(graded.lines)
+    for line in lines:
+        # A finding's file is a lookup's writing, so its text reaches the terminal unbent.
+        print(_CONTROL.sub("", line))
+    return EXIT_FAILED if graded.ungraded else EXIT_OK
 
 
 # --- before the first request ---------------------------------------------------------------
@@ -1029,7 +1129,7 @@ def _start(
     attempt = _Attempt(
         case=case,
         rep=rep,
-        model=options.model,
+        model=options.run_model,
         judge_model=flow.judge_model,
         variant=options.variant,
         started=started,
