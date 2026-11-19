@@ -30,6 +30,9 @@
 //! golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... [--sequence] [--review DIR]
 //! golf-lab gear-check PATH...
 //! golf-lab gear-bundle [TREE] [--out FILE] [--dry-run]
+//! golf-lab gear-lookup --method api (--request ID | --item ID | --kind K --make M --model X
+//!                      [--year Y] [--notes TEXT]) [--tree DIR] [--requests-dir DIR]
+//!                      [--llm-model M] [--two-pass] [--dry-run]
 //! golf-lab --help
 //! ```
 //!
@@ -196,6 +199,21 @@
 //! stdout says what was done, and every refusal goes to stderr: a file `gear-check` would refuse, or
 //! a bundle at `--out` that does not read. Exit codes: 0 written or already the tree, 1 refused, 2
 //! usage or a tree that is not there.
+//!
+//! # `gear-lookup` (M45 P9)
+//!
+//! No script: one club set, bag or ball looked up by the prod method, `find_gear`'s entry in
+//! `src/golf_coach/clubs/lookup.py` (Claude with the API's web tools, so **every run but a dry run
+//! is a paid call, and the user's**), and its finding written into `--tree` (`gear/` by default)
+//! only after `gear-check` passed its draft (`golf_lab::gear`'s module doc). `--method api` is the
+//! one method this verb runs: the dev method is the `/gear-lookup` skill. The item is given by
+//! `--kind` (`club_set`, `bag` or `ball`), `--make`, `--model` and optionally `--year` and
+//! `--notes`, or read from a golfer's request (`--request`, looked for in `--requests-dir`, else
+//! `TREE/requests/` and then `data/processed/gear/requests/`) or from `TREE/sweep.json`
+//! (`--item`). An item already found in the tree is not looked up. `--llm-model` is the entry's
+//! model (`claude-opus-5-5` by default), `--two-pass` its tool-less restatement (C11's fallback),
+//! and `--dry-run` prints the first request and sends nothing. Exit codes: 0 a finding written or a
+//! dry run printed, 1 no finding (already found, not found, refused or failed), 2 usage.
 
 use std::io::{self, Write};
 use std::path::PathBuf;
@@ -211,7 +229,10 @@ use golf_lab::build_vectors::{build_vectors, Request as BuildRequest};
 use golf_lab::coach::{coaching_enabled, Entry};
 use golf_lab::ffmpeg::Ffmpeg;
 use golf_lab::flight::{flight, Ended, Mode, Request as FlightRequest};
-use golf_lab::gear::{check as check_gear, gear_bundle, given, BundleRequest, Given};
+use golf_lab::gear::{
+    check as check_gear, gear_bundle, gear_lookup, given, lookup_tree, request_item, sweep_item,
+    ApiEntry, ApiOptions, BundleRequest, Given, Item, LookupRequest, DRAFTS_DIR,
+};
 use golf_lab::import::{
     import_photos, import_video, shot_screens_dir, spelled, IntoSession, Request,
 };
@@ -263,7 +284,10 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... \
                      [--sequence] [--review DIR]\n       \
                      golf-lab gear-check PATH...\n       \
-                     golf-lab gear-bundle [TREE] [--out FILE] [--dry-run]";
+                     golf-lab gear-bundle [TREE] [--out FILE] [--dry-run]\n       \
+                     golf-lab gear-lookup --method api (--request ID | --item ID | --kind K \
+                     --make M --model X [--year Y] [--notes TEXT]) [--tree DIR] \
+                     [--requests-dir DIR] [--llm-model M] [--two-pass] [--dry-run]";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -406,6 +430,17 @@ fn main() -> ExitCode {
         },
         Some("gear-bundle") => match parse_gear_bundle(args) {
             Ok(Some(request)) => run_gear_bundle(&request),
+            Ok(None) => {
+                println!("{USAGE}");
+                ExitCode::SUCCESS
+            }
+            Err(problem) => {
+                usage(&problem);
+                ExitCode::from(2)
+            }
+        },
+        Some("gear-lookup") => match parse_gear_lookup(args) {
+            Ok(Some(cli)) => run_gear_lookup(cli),
             Ok(None) => {
                 println!("{USAGE}");
                 ExitCode::SUCCESS
@@ -1594,6 +1629,199 @@ fn run_gear_bundle(request: &BundleRequest) -> ExitCode {
                 "golf-lab gear-bundle: writing {}: {error}",
                 request.out.display()
             );
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// Where `gear-lookup`'s item comes from: given on the command line, a golfer's request, or the
+/// sweep's list.
+#[derive(Debug)]
+enum LookupItem {
+    Given(Item),
+    Request(String),
+    Sweep(String),
+}
+
+/// `gear-lookup`'s flags, before the item is read.
+#[derive(Debug)]
+struct LookupCli {
+    item: LookupItem,
+    tree: PathBuf,
+    requests_dir: Option<PathBuf>,
+    options: ApiOptions,
+}
+
+/// `gear-lookup`'s flags, argparse's way. `--method` is required and `api` is its one value; the
+/// item is exactly one of `--request`, `--item` and the `--kind`/`--make`/`--model` three, and
+/// `--year` and `--notes` go with the three only. `Ok(None)` is `--help`.
+fn parse_gear_lookup(mut args: impl Iterator<Item = String>) -> Result<Option<LookupCli>, String> {
+    const VERB: &str = "gear-lookup";
+    let mut values: Vec<(String, String)> = Vec::new();
+    let (mut two_pass, mut dry_run) = (false, false);
+    while let Some(arg) = args.next() {
+        let (flag, inline) = split_flag(&arg);
+        match flag.as_str() {
+            "--method" | "--request" | "--item" | "--kind" | "--make" | "--model" | "--year"
+            | "--notes" | "--tree" | "--requests-dir" | "--llm-model" => {
+                let value = inline
+                    .or_else(|| args.next())
+                    .ok_or_else(|| format!("{VERB}: argument {flag}: expected one argument"))?;
+                if values.iter().any(|(given, _)| *given == flag) {
+                    return Err(format!("{VERB}: argument {flag}: given twice"));
+                }
+                values.push((flag, value));
+            }
+            "--two-pass" | "--dry-run" | "-h" | "--help" if inline.is_some() => {
+                return Err(format!(
+                    "{VERB}: argument {flag}: ignored explicit argument {:?}",
+                    inline.unwrap_or_default()
+                ))
+            }
+            "--two-pass" => two_pass = true,
+            "--dry-run" => dry_run = true,
+            "-h" | "--help" => return Ok(None),
+            _ => return Err(format!("{VERB}: unrecognized arguments: {arg}")),
+        }
+    }
+    let value = |name: &str| {
+        values
+            .iter()
+            .find(|(flag, _)| flag == name)
+            .map(|(_, value)| value.clone())
+    };
+    match value("--method").as_deref() {
+        Some("api") => {}
+        Some(other) => {
+            return Err(format!(
+                "{VERB}: argument --method: invalid choice: '{other}' (choose from 'api'; the dev \
+                 method is the /gear-lookup skill)"
+            ))
+        }
+        None => {
+            return Err(format!(
+                "{VERB}: the following arguments are required: --method"
+            ))
+        }
+    }
+    let given: Vec<&str> = ["--kind", "--make", "--model"]
+        .into_iter()
+        .filter(|flag| value(flag).is_some())
+        .collect();
+    let item = match (value("--request"), value("--item"), given.len()) {
+        (Some(id), None, 0) => LookupItem::Request(id),
+        (None, Some(id), 0) => LookupItem::Sweep(id),
+        (None, None, 3) => {
+            let kind_text = value("--kind").unwrap_or_default();
+            let kind = serde_json::from_value(serde_json::Value::String(kind_text.clone()))
+                .map_err(|_| {
+                    format!(
+                        "{VERB}: argument --kind: invalid choice: '{kind_text}' (choose from \
+                         'club_set', 'bag', 'ball')"
+                    )
+                })?;
+            let year = match value("--year") {
+                None => None,
+                Some(text) => Some(text.parse::<i64>().map_err(|_| {
+                    format!("{VERB}: argument --year: invalid int value: '{text}'")
+                })?),
+            };
+            let mut item = Item::given(
+                kind,
+                &value("--make").unwrap_or_default(),
+                &value("--model").unwrap_or_default(),
+                year,
+            );
+            item.notes = value("--notes").unwrap_or_default();
+            LookupItem::Given(item)
+        }
+        (None, None, 0) => {
+            return Err(format!(
+                "{VERB}: one of --request, --item or --kind with --make and --model is required"
+            ))
+        }
+        (None, None, _) => {
+            return Err(format!(
+                "{VERB}: --kind, --make and --model go together, and only {} {} given",
+                given.join(" and "),
+                if given.len() == 1 { "was" } else { "were" }
+            ))
+        }
+        _ => {
+            return Err(format!(
+                "{VERB}: --request, --item and --kind with --make and --model are three ways to \
+                 name one item: give one"
+            ))
+        }
+    };
+    if !matches!(item, LookupItem::Given(_)) {
+        if let Some(flag) = ["--year", "--notes"]
+            .into_iter()
+            .find(|flag| value(flag).is_some())
+        {
+            return Err(format!(
+                "{VERB}: argument {flag}: goes with --kind, --make and --model, not a request or \
+                 a sweep item, which carry their own"
+            ));
+        }
+    }
+    let tree = value("--tree")
+        .map(PathBuf::from)
+        .unwrap_or_else(golf_lab::gear::default_tree);
+    lookup_tree(&tree).map_err(|why| format!("{VERB}: {why}, so nothing was looked up"))?;
+    Ok(Some(LookupCli {
+        item,
+        tree,
+        requests_dir: value("--requests-dir").map(PathBuf::from),
+        options: ApiOptions {
+            llm_model: value("--llm-model"),
+            two_pass,
+            dry_run,
+        },
+    }))
+}
+
+/// Run `gear-lookup`: the item read, then looked up by the prod method's entry, with what was done
+/// on stdout. A request or sweep item that cannot be read is the usage error (2).
+fn run_gear_lookup(cli: LookupCli) -> ExitCode {
+    const VERB: &str = "golf-lab gear-lookup";
+    let item = match cli.item {
+        LookupItem::Given(item) => Ok(item),
+        LookupItem::Request(id) => {
+            let dirs = cli.requests_dir.map_or_else(
+                || {
+                    vec![
+                        cli.tree.join("requests"),
+                        repo_root()
+                            .join("data")
+                            .join("processed")
+                            .join(storage::request_store::REQUESTS_DIR),
+                    ]
+                },
+                |dir| vec![dir],
+            );
+            request_item(&dirs, &id)
+        }
+        LookupItem::Sweep(id) => sweep_item(&cli.tree, &id),
+    };
+    let item = match item {
+        Ok(item) => item,
+        Err(why) => {
+            eprintln!("{VERB}: {why}, so nothing was looked up");
+            return ExitCode::from(2);
+        }
+    };
+    let request = LookupRequest {
+        item,
+        tree: cli.tree,
+        drafts: repo_root().join(DRAFTS_DIR),
+        now: Timestamp::now_utc(),
+    };
+    let mut entry = ApiEntry::configured(cli.options);
+    match gear_lookup(&request, &mut entry, &mut io::stdout().lock()) {
+        Ok(code) => ExitCode::from(code),
+        Err(error) => {
+            eprintln!("{VERB}: writing the draft or the tree: {error}");
             ExitCode::FAILURE
         }
     }

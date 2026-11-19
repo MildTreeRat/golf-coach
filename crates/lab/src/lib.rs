@@ -100,6 +100,9 @@
 //!   folders, one line a file, and the phone's copy (`crates/app/gear_db.json`) made of it, its
 //!   revision raised only when the findings changed. `tests/gear.rs` runs both on scratch trees,
 //!   and `crates/app/tests/gear_bundle.rs` pins that the committed bundle is the committed tree.
+//!   Since M45 P9 it also holds `golf-lab gear-lookup`, the prod method: `find_gear`'s Python
+//!   entry spawned as [`coach`]'s is, and its finding moved into the tree only after `gear-check`
+//!   passed its draft. `tests/gear_lookup.rs` drives it with a lookup that answers in the test.
 //!
 //! **No render** (the plan's C4): no verb here writes `aligned.mp4`.
 

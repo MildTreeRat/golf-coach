@@ -31,11 +31,14 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 #: conversation), the constant-time token comparison, and the operator-facing setup link.
 #: `feedback/coach.py` is the paragraph's entry over `golf-mcp` (M29 P17); `api/pipeline.py`'s
 #: site goes at M40 with that file, and this one replaces it (ADR-019's 2026-10-22 addendum).
+#: `clubs/lookup.py` is the prod gear lookup's entry, which `golf-lab gear-lookup` spawns (M45 P9,
+#: ADR-019's 2026-11-19 addendum).
 SANCTIONED_UNWRAP_SITES = {
     "scripts/ask_swing.py",
     "scripts/run_server.py",
     "src/golf_coach/api/app.py",
     "src/golf_coach/api/pipeline.py",
+    "src/golf_coach/clubs/lookup.py",
     "src/golf_coach/evals/runner.py",
     "src/golf_coach/feedback/coach.py",
 }

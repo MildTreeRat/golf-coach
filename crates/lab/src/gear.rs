@@ -1,5 +1,6 @@
 //! `golf-lab gear-check` and `golf-lab gear-bundle`: the findings tree held to its contract, and
-//! the phone's copy made of it. [M45 P5]
+//! the phone's copy made of it [M45 P5]. `golf-lab gear-lookup`: the prod method's finding, held to
+//! the same check before it reaches the tree [M45 P9].
 //!
 //! **No Python twin**: the gear was asked for after the pivot (ADR-034, ADR-039 clause 3). Both
 //! verbs read the committed tree, `gear/findings/<kind>/<finding_id>.json` (the M45 plan's C5),
@@ -37,13 +38,47 @@
 //! final newline, so a sweep's commit diffs the bundle a finding at a time as it does the tree.
 //! [`bundle_text`] is that form, and `crates/app/tests/gear_bundle.rs` pins that the committed
 //! bundle is exactly what this module makes of the committed tree, so the two cannot drift.
+//!
+//! # `gear-lookup`: the prod method, and nothing reaches the tree unchecked [M45 P9]
+//!
+//! ADR-039 clause 1's prod method is `find_gear` in `src/golf_coach/clubs/lookup.py`, Claude with
+//! the API's web tools (the plan's C11), because Python is where the LLM stays (ADR-035 clause 1).
+//! [`gear_lookup`] spawns its entry, `python -m golf_coach.clubs.lookup`, as [`crate::coach`]
+//! spawns the paragraph's, in the checkout's `.venv` and the repository's root, and reads the one
+//! JSON object it prints ([`answer_from`]): a finding, a note with its kind, or a dry run's request.
+//! The key is the entry's to read, so a run is a paid call and the user's (the plan's rule 5).
+//!
+//! **What comes back is a draft until `gear-check` passes it.** The entry writes its raw answer into
+//! a draft folder under `target/gear-drafts/` (git-ignored, as the dev skill's drafts are), and this
+//! module reads the finding through the contract, lays it out there as a tree, and checks that tree
+//! with [`check_tree`], the raw folder included. Only a draft that passes moves into the tree, raw
+//! folder first, so the tree never holds a refused file or a finding without its raw answer, and
+//! the file is written in the bundle's form ([`finding_text`]). A refused draft stays where it is,
+//! with what the contract said.
+//!
+//! **It writes over no finding**, the dev skill's rule: an item whose finding is in the tree (its
+//! id, or for an item with no year any dated one, [`already_found`]) is not looked up, and a finding
+//! whose id turns out to be in the tree after the lookup is refused and left in its draft. **A
+//! not-found or empty answer keeps its raw folder in the tree** under the item's own id, which is
+//! what `evals.club_spec --findings` grades as an abstention (the plan's P8 finding 10); every other
+//! note (a refusal, a truncation, an error) leaves it in the draft, since a lookup that failed is
+//! not an answer.
+//!
+//! An item is given by its make, model and year, or read from a golfer's request
+//! ([`request_item`], through `storage::request_store`) or from the sweep's list ([`sweep_item`]).
+//! A request is answered by the finding and left as it is: recording the answer is `golf-lab
+//! gear-requests`' (P23), as the dev skill leaves it.
 
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
+use std::process::{Command, Stdio};
 
-use contracts::gear::Finding;
+use contracts::gear::{finding_id, Finding, GearKind, GearRequest, MethodKind};
+use contracts::Timestamp;
+use serde_json::Value;
 use storage::findings::{self, GearDatabase, FINDINGS_DIR};
+use storage::request_store::RequestStore;
 use storage::StoreError;
 
 /// The tree's folder at the repository's root (C5).
@@ -390,4 +425,588 @@ fn write_replacing(path: &Path, bytes: &[u8]) -> io::Result<()> {
     let tmp = path.with_extension("tmp");
     fs::write(&tmp, bytes)?;
     fs::rename(&tmp, path)
+}
+
+/// A finding as the tree and the bundle write it: `serde_json`'s pretty form and a final newline,
+/// which is the bundle's form for one finding (`gear/README.md`'s step 3, the dev skill's §5).
+pub fn finding_text(finding: &Finding) -> String {
+    let mut text = serde_json::to_string_pretty(finding).expect("a finding serializes");
+    text.push('\n');
+    text
+}
+
+// ------------------------------------------------------------------------- gear-lookup [M45 P9]
+
+/// The prod method's entry, as `python -m` names it.
+pub const LOOKUP_MODULE: &str = "golf_coach.clubs.lookup";
+
+/// Where each lookup's draft is made, from the repository's root: git-ignored, as the dev skill's
+/// `target/gear-drafts/<id>/` are.
+pub const DRAFTS_DIR: &str = "target/gear-drafts";
+
+/// The sweep's list in a tree (C5): M45 P11 writes it, and [`sweep_item`] reads one item of it.
+pub const SWEEP_FILE: &str = "sweep.json";
+
+/// The kinds of note whose raw answer is an abstention, kept in the tree under the item's id.
+const ABSTENTIONS: [&str; 2] = ["not_found", "empty"];
+
+/// One thing to look up: what the method is asked.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Item {
+    pub kind: GearKind,
+    pub make: String,
+    pub model: String,
+    pub model_year: Option<i64>,
+    /// The golfer's words, from a request. Empty otherwise.
+    pub notes: String,
+    /// The request this item came from, which the finding answers.
+    pub request_id: Option<String>,
+    /// The request's photo. Named and not sent: the prod method sends words (the module doc).
+    pub photo: Option<PathBuf>,
+}
+
+impl Item {
+    /// An item given by its make, model and year.
+    pub fn given(kind: GearKind, make: &str, model: &str, model_year: Option<i64>) -> Item {
+        Item {
+            kind,
+            make: make.to_string(),
+            model: model.to_string(),
+            model_year,
+            notes: String::new(),
+            request_id: None,
+            photo: None,
+        }
+    }
+
+    /// The id as asked: the finding's when the lookup names the model as it was asked, and the raw
+    /// folder a not-found answer is kept under (the plan's P8 finding 10).
+    pub fn id(&self) -> String {
+        finding_id(self.kind, &self.make, &self.model, self.model_year)
+    }
+}
+
+/// The finding already in the tree for `item`, if there is one: the file of its id, or for an item
+/// with no year a dated one (`<id>-<yyyy>.json`), the earliest by name. The dev skill's §2 rule: a
+/// lookup that dates an undated item writes that id, so the dated file is the same model.
+pub fn already_found(tree: &Path, item: &Item) -> Option<PathBuf> {
+    let folder = tree.join(FINDINGS_DIR).join(item.kind.as_str());
+    let id = item.id();
+    let exact = folder.join(format!("{id}.json"));
+    if exact.is_file() {
+        return Some(exact);
+    }
+    if item.model_year.is_some() {
+        return None;
+    }
+    let mut dated: Vec<PathBuf> = fs::read_dir(&folder)
+        .ok()?
+        .filter_map(Result::ok)
+        .map(|entry| entry.path())
+        .filter(|path| {
+            let year = path
+                .extension()
+                .filter(|extension| *extension == "json")
+                .and_then(|_| path.file_stem()?.to_str()?.strip_prefix(id.as_str()))
+                .and_then(|rest| rest.strip_prefix('-'));
+            year.is_some_and(|year| year.len() == 4 && year.bytes().all(|b| b.is_ascii_digit()))
+        })
+        .collect();
+    dated.sort();
+    dated.into_iter().next()
+}
+
+/// Whether `path` can be `gear-lookup`'s tree: a folder holding `findings/`, an empty folder, or
+/// none yet (made on the first write, as P10's `target/gear-prod/` is). A file, or a folder holding
+/// other things and no `findings/` (`gear/findings` itself, say), is refused: the error is the
+/// usage error's sentence.
+pub fn lookup_tree(path: &Path) -> Result<(), String> {
+    if !path.exists() {
+        return Ok(());
+    }
+    if !path.is_dir() {
+        return Err(format!(
+            "{} is a file, and a tree is a folder",
+            path.display()
+        ));
+    }
+    let empty = fs::read_dir(path)
+        .map_err(|error| format!("{}: {error}", path.display()))?
+        .next()
+        .is_none();
+    if empty || path.join(FINDINGS_DIR).is_dir() {
+        Ok(())
+    } else {
+        Err(format!(
+            "{} holds no {FINDINGS_DIR}/ folder and is not empty, so it is not a gear tree: give \
+             the tree's root (gear/) or a folder to start one in",
+            path.display()
+        ))
+    }
+}
+
+/// A golfer's request as an item, read from the first of `dirs` that holds it, through the request
+/// store. A request that names no make or no model is refused: its id, and so whether it is already
+/// found, cannot be known, and the dev method can read its words and photo instead.
+pub fn request_item(dirs: &[PathBuf], request_id: &str) -> Result<Item, String> {
+    for dir in dirs {
+        let store = RequestStore::new(dir);
+        let request = match store.read(request_id) {
+            Ok(Some(request)) => request,
+            Ok(None) => continue,
+            Err(error) => return Err(error.to_string()),
+        };
+        return item_of_request(&store, &request);
+    }
+    let looked: Vec<String> = dirs.iter().map(|dir| dir.display().to_string()).collect();
+    Err(format!(
+        "no request {request_id:?} in {}",
+        looked.join(" or ")
+    ))
+}
+
+fn item_of_request(store: &RequestStore, request: &GearRequest) -> Result<Item, String> {
+    for (name, value) in [("make", &request.make), ("model", &request.model)] {
+        if contracts::gear::gear_slug(value).is_empty() {
+            return Err(format!(
+                "request {} names no {name}, so the api method cannot look it up: the dev method \
+                 (/gear-lookup request {}) reads its words and photo",
+                request.request_id, request.request_id
+            ));
+        }
+    }
+    Ok(Item {
+        notes: request.notes.clone(),
+        request_id: Some(request.request_id.clone()),
+        photo: store.photo_path(request),
+        ..Item::given(
+            request.kind,
+            &request.make,
+            &request.model,
+            request.model_year,
+        )
+    })
+}
+
+/// One item of the sweep's list, `<tree>/sweep.json`, by its id.
+///
+/// P11 writes that file, so this reads the least it can: `{"items": [{"id", "kind", "make",
+/// "model", "model_year", "state"}]}`, the four states the dev skill reads (`todo`, `found`,
+/// `not_found`, `seeded`), and only a `todo` item is looked up. An item without a `state` is `todo`.
+pub fn sweep_item(tree: &Path, item_id: &str) -> Result<Item, String> {
+    let path = tree.join(SWEEP_FILE);
+    let text = fs::read_to_string(&path).map_err(|error| format!("{}: {error}", path.display()))?;
+    let sweep: Value = serde_json::from_str(&text)
+        .map_err(|error| format!("{} does not read: {error}", path.display()))?;
+    let item = sweep
+        .get("items")
+        .and_then(Value::as_array)
+        .ok_or_else(|| format!("{} holds no \"items\" list", path.display()))?
+        .iter()
+        .find(|item| item.get("id").and_then(Value::as_str) == Some(item_id))
+        .ok_or_else(|| format!("{} has no item {item_id:?}", path.display()))?;
+    let state = item.get("state").and_then(Value::as_str).unwrap_or("todo");
+    if state != "todo" {
+        return Err(format!(
+            "sweep item {item_id:?} is {state}, and only a todo item is looked up"
+        ));
+    }
+    let text_of = |key: &str| {
+        item.get(key)
+            .and_then(Value::as_str)
+            .filter(|text| !text.trim().is_empty())
+            .ok_or_else(|| format!("sweep item {item_id:?} names no {key}"))
+    };
+    let kind: GearKind = serde_json::from_value(Value::String(text_of("kind")?.to_string()))
+        .map_err(|_| format!("sweep item {item_id:?} is of no kind a finding has"))?;
+    let model_year = match item.get("model_year") {
+        None | Some(Value::Null) => None,
+        Some(year) => Some(
+            year.as_i64()
+                .ok_or_else(|| format!("sweep item {item_id:?}'s model_year is not a year"))?,
+        ),
+    };
+    Ok(Item::given(
+        kind,
+        text_of("make")?,
+        text_of("model")?,
+        model_year,
+    ))
+}
+
+/// What `find_gear`'s entry answered.
+#[derive(Debug, Clone, PartialEq)]
+pub enum LookupAnswer {
+    /// A finding, as the entry printed it, before the contract has read it.
+    Found(Value),
+    /// No finding: the note, and its kind (`not_found`, `refusal`, ..., or `failed` when the entry
+    /// answered nothing readable).
+    Note { note: String, outcome: String },
+    /// `--dry-run`'s first request, sent nowhere.
+    DryRun(Value),
+}
+
+/// Whatever looks an item up. [`ApiEntry`] in a run; a test answers for it, so no case spawns
+/// Python or spends a call.
+pub trait GearLookup {
+    /// Look `item` up, with its raw answer written under `raw_dir`.
+    fn look_up(&mut self, item: &Item, raw_dir: &Path) -> LookupAnswer;
+}
+
+/// The entry's choices that are the caller's: the model, C11's two-pass fallback, and a dry run.
+#[derive(Debug, Clone, Default, PartialEq, Eq)]
+pub struct ApiOptions {
+    /// `None` is the entry's own, `GEAR_MODEL`.
+    pub llm_model: Option<String>,
+    pub two_pass: bool,
+    pub dry_run: bool,
+}
+
+/// `find_gear`'s entry, run in the checkout's `.venv` ([`crate::coach`]'s module doc says why that
+/// interpreter and only that one).
+#[derive(Debug, Clone)]
+pub struct ApiEntry {
+    python: PathBuf,
+    root: PathBuf,
+    options: ApiOptions,
+    calls: u64,
+}
+
+impl ApiEntry {
+    /// The entry under the repository this crate was built from.
+    pub fn configured(options: ApiOptions) -> Self {
+        let root = crate::repo_root();
+        Self::new(crate::coach::venv_python(&root), root, options)
+    }
+
+    pub fn new(python: impl Into<PathBuf>, root: impl Into<PathBuf>, options: ApiOptions) -> Self {
+        ApiEntry {
+            python: python.into(),
+            root: root.into(),
+            options,
+            calls: 0,
+        }
+    }
+
+    /// How many times the entry was started.
+    pub fn calls(&self) -> u64 {
+        self.calls
+    }
+
+    /// The command for one item: the entry's flags, and none it defaults itself.
+    pub fn command(&self, item: &Item, raw_dir: &Path) -> Command {
+        let mut command = Command::new(&self.python);
+        command
+            .arg("-m")
+            .arg(LOOKUP_MODULE)
+            .arg("--kind")
+            .arg(item.kind.as_str())
+            .arg("--make")
+            .arg(&item.make)
+            .arg("--model")
+            .arg(&item.model);
+        if let Some(year) = item.model_year {
+            command.arg("--year").arg(year.to_string());
+        }
+        if !item.notes.trim().is_empty() {
+            command.arg("--notes").arg(&item.notes);
+        }
+        command.arg("--raw-dir").arg(raw_dir);
+        if let Some(model) = &self.options.llm_model {
+            command.arg("--llm-model").arg(model);
+        }
+        if self.options.two_pass {
+            command.arg("--two-pass");
+        }
+        if self.options.dry_run {
+            command.arg("--dry-run");
+        }
+        command.current_dir(&self.root).stdin(Stdio::null());
+        command
+    }
+}
+
+impl GearLookup for ApiEntry {
+    fn look_up(&mut self, item: &Item, raw_dir: &Path) -> LookupAnswer {
+        if !self.python.is_file() {
+            return LookupAnswer::Note {
+                note: format!(
+                    "no gear looked up: there is no Python interpreter at {}, where the lookup's \
+                     entry runs (the checkout's .venv)",
+                    self.python.display()
+                ),
+                outcome: "failed".to_string(),
+            };
+        }
+        self.calls += 1;
+        match self.command(item, raw_dir).output() {
+            Ok(output) => answer_from(output.status.code(), &output.stdout, &output.stderr),
+            Err(error) => failed(&format!(
+                "{} would not start: {error}",
+                self.python.display()
+            )),
+        }
+    }
+}
+
+/// One run of the entry, its exit code, stdout and stderr, as an answer: `{"finding"}` or
+/// `{"dry_run"}` with exit 0, `{"note", "outcome"}` with exit 2, and anything else a failure, as
+/// [`crate::coach::answer_from`] reads the paragraph's entry.
+pub fn answer_from(code: Option<i32>, stdout: &[u8], stderr: &[u8]) -> LookupAnswer {
+    let parsed: Option<Value> = std::str::from_utf8(stdout)
+        .ok()
+        .and_then(|text| serde_json::from_str(text.trim()).ok());
+    if let Some(Value::Object(answer)) = &parsed {
+        match (code, answer.get("finding"), answer.get("dry_run")) {
+            (Some(0), Some(finding @ Value::Object(_)), None) => {
+                return LookupAnswer::Found(finding.clone())
+            }
+            (Some(0), None, Some(request @ Value::Object(_))) => {
+                return LookupAnswer::DryRun(request.clone())
+            }
+            _ => {}
+        }
+        if let (Some(2), Some(Value::String(note)), Some(Value::String(outcome))) =
+            (code, answer.get("note"), answer.get("outcome"))
+        {
+            return LookupAnswer::Note {
+                note: note.clone(),
+                outcome: outcome.clone(),
+            };
+        }
+    }
+    let code = code.map_or_else(|| "no exit code".to_string(), |code| format!("exit {code}"));
+    let why = String::from_utf8_lossy(stderr)
+        .lines()
+        .map(str::trim)
+        .rfind(|line| !line.is_empty())
+        .map(str::to_string);
+    failed(&match (parsed.is_some(), why) {
+        (true, Some(why)) => format!("{code}, an answer that is not its JSON; {why}"),
+        (true, None) => format!("{code}, an answer that is not its JSON"),
+        (false, Some(why)) => format!("{code}: {why}"),
+        (false, None) => format!("{code}, with nothing on stdout or stderr"),
+    })
+}
+
+fn failed(why: &str) -> LookupAnswer {
+    LookupAnswer::Note {
+        note: format!("no gear looked up: the lookup's entry could not be used ({why})"),
+        outcome: "failed".to_string(),
+    }
+}
+
+/// `gear-lookup`'s request: the item, the tree a finding goes into, where drafts are made, and the
+/// time that names this one's draft.
+#[derive(Debug, Clone)]
+pub struct LookupRequest {
+    pub item: Item,
+    pub tree: PathBuf,
+    pub drafts: PathBuf,
+    pub now: Timestamp,
+}
+
+/// `gear-lookup`: `item` looked up by `lookup`, and its finding written into the tree only after
+/// `gear-check` passed its draft (the module doc), with what was done on `out`. Exit 0 a finding
+/// written or a dry run printed, and 1 no finding: already in the tree, a note, or refused.
+pub fn gear_lookup(
+    request: &LookupRequest,
+    lookup: &mut impl GearLookup,
+    out: &mut impl Write,
+) -> io::Result<u8> {
+    let item = &request.item;
+    let id = item.id();
+    if let Some(path) = already_found(&request.tree, item) {
+        let was = match findings::read_finding(&path) {
+            Ok(finding) if !finding.method.kind.reads_the_web() => "seeded",
+            _ => "already found",
+        };
+        writeln!(
+            out,
+            "{id}: {was}, as {}, so it was not looked up (gear-lookup writes over no finding)",
+            path.display()
+        )?;
+        return Ok(1);
+    }
+    if let Some(photo) = &item.photo {
+        writeln!(
+            out,
+            "note: the request's photo {} is not sent, since the api method sends words; the dev \
+             method reads it",
+            photo.display()
+        )?;
+    }
+    let draft = draft_dir(&request.drafts, &id, request.now);
+    let answer_dir = draft.join("answer");
+    match lookup.look_up(item, &answer_dir) {
+        LookupAnswer::DryRun(sent) => {
+            let text = serde_json::to_string_pretty(&sent).expect("a request serializes");
+            writeln!(out, "{text}")?;
+            Ok(0)
+        }
+        LookupAnswer::Note { note, outcome } => {
+            noted(request, &id, &draft, &answer_dir, &note, &outcome, out)
+        }
+        LookupAnswer::Found(value) => found(request, &draft, &answer_dir, value, out),
+    }
+}
+
+/// `<drafts>/api-<id>-<UTC stamp>`, with `-2` and on when that one is taken.
+fn draft_dir(drafts: &Path, id: &str, now: Timestamp) -> PathBuf {
+    let stamp: String = now
+        .to_string()
+        .chars()
+        .filter(char::is_ascii_alphanumeric)
+        .collect();
+    let base = drafts.join(format!("api-{id}-{stamp}"));
+    if !base.exists() {
+        return base;
+    }
+    (2..)
+        .map(|n| drafts.join(format!("api-{id}-{stamp}-{n}")))
+        .find(|candidate| !candidate.exists())
+        .expect("some suffix is free")
+}
+
+/// No finding: the note, and where its raw answer is kept (the module doc).
+fn noted(
+    request: &LookupRequest,
+    id: &str,
+    draft: &Path,
+    answer_dir: &Path,
+    note: &str,
+    outcome: &str,
+    out: &mut impl Write,
+) -> io::Result<u8> {
+    let has_raw = answer_dir.is_dir() && holds_a_file(answer_dir).unwrap_or(false);
+    if has_raw && ABSTENTIONS.contains(&outcome) {
+        let kept = request.tree.join("raw").join(id);
+        if kept.exists() {
+            writeln!(out, "not found {id}: {note}")?;
+            writeln!(
+                out,
+                "  its raw answer is kept at {}, since {} is already in the tree",
+                answer_dir.display(),
+                kept.display()
+            )?;
+            return Ok(1);
+        }
+        fs::create_dir_all(request.tree.join("raw"))?;
+        fs::rename(answer_dir, &kept)?;
+        let _ = fs::remove_dir(draft);
+        writeln!(out, "not found {id}: {note}")?;
+        writeln!(
+            out,
+            "  its raw answer is {}, which `evals.club_spec --findings` grades as an abstention",
+            kept.display()
+        )?;
+        return Ok(1);
+    }
+    writeln!(out, "no finding for {id} ({outcome}): {note}")?;
+    if has_raw {
+        writeln!(out, "  its raw answer is kept at {}", answer_dir.display())?;
+    }
+    Ok(1)
+}
+
+/// A finding: read by the contract, laid out as a draft tree, checked as `gear-check` checks a
+/// tree, and only then moved in, raw folder first (the module doc).
+fn found(
+    request: &LookupRequest,
+    draft: &Path,
+    answer_dir: &Path,
+    value: Value,
+    out: &mut impl Write,
+) -> io::Result<u8> {
+    let refuse = |why: String, out: &mut dyn Write| -> io::Result<u8> {
+        fs::create_dir_all(draft)?;
+        let text = serde_json::to_string_pretty(&value).expect("a value serializes");
+        fs::write(draft.join("refused.json"), format!("{text}\n"))?;
+        writeln!(out, "refused {}: {why}", request.item.id())?;
+        writeln!(out, "  the draft is kept at {}", draft.display())?;
+        Ok(1)
+    };
+    let finding: Finding = match serde_json::from_value(value.clone()) {
+        Ok(finding) => finding,
+        Err(error) => return refuse(format!("the answer is not a finding: {error}"), out),
+    };
+    if finding.method.kind != MethodKind::Api {
+        return refuse(
+            format!(
+                "the api method answered with a finding made by {}",
+                finding.method.provenance_source()
+            ),
+            out,
+        );
+    }
+    let id = finding.finding_id.clone();
+    let in_tree = findings::path_in_tree(&request.tree, &finding);
+    if in_tree.exists() || request.tree.join(&finding.raw_dir).exists() {
+        return refuse(
+            format!(
+                "{id} is already in the tree ({} or its raw folder), and gear-lookup writes over no \
+                 finding",
+                in_tree.display()
+            ),
+            out,
+        );
+    }
+
+    let draft_raw = draft.join(&finding.raw_dir);
+    let draft_file = findings::path_in_tree(draft, &finding);
+    fs::create_dir_all(draft_raw.parent().expect("raw/<id> has a parent"))?;
+    if answer_dir.is_dir() {
+        fs::rename(answer_dir, &draft_raw)?;
+    }
+    fs::create_dir_all(draft_file.parent().expect("a finding's file has a folder"))?;
+    fs::write(&draft_file, finding_text(&finding))?;
+    match check_tree(draft) {
+        Ok(checked) if checked.len() == 1 && checked[0].outcome.is_ok() => {}
+        Ok(checked) => {
+            let why: Vec<String> = checked
+                .iter()
+                .filter_map(|file| file.outcome.as_ref().err().cloned())
+                .collect();
+            writeln!(out, "refused {id}: {}", why.join("; "))?;
+            writeln!(out, "  the draft is kept at {}", draft.display())?;
+            return Ok(1);
+        }
+        Err(error) => {
+            writeln!(out, "refused {id}: the draft could not be listed: {error}")?;
+            writeln!(out, "  the draft is kept at {}", draft.display())?;
+            return Ok(1);
+        }
+    }
+
+    let raw = request.tree.join(&finding.raw_dir);
+    fs::create_dir_all(raw.parent().expect("raw/<id> has a parent"))?;
+    fs::rename(&draft_raw, &raw)?;
+    fs::create_dir_all(in_tree.parent().expect("a finding's file has a folder"))?;
+    fs::rename(&draft_file, &in_tree)?;
+    for folder in [
+        draft_file.parent().map(Path::to_path_buf),
+        Some(draft.join(FINDINGS_DIR)),
+        draft_raw.parent().map(Path::to_path_buf),
+        Some(draft.to_path_buf()),
+    ]
+    .into_iter()
+    .flatten()
+    {
+        let _ = fs::remove_dir(folder);
+    }
+    writeln!(
+        out,
+        "found {id}: {} ({}, {}), checked as gear-check checks it",
+        in_tree.display(),
+        plural(finding.value_paths().len(), "value"),
+        plural(finding.sources.len(), "page")
+    )?;
+    if let Some(request_id) = &request.item.request_id {
+        writeln!(
+            out,
+            "  it answers request {request_id}, which is left as it was: golf-lab gear-requests \
+             records the answer (M45 P23)"
+        )?;
+    }
+    Ok(0)
 }

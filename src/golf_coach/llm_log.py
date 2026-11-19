@@ -1,9 +1,10 @@
 """The call log: one JSON line per Claude API request, with what it cost (ADR-036 §2–§4). [M43 P2]
 
 Every route that calls Claude (`clubs/lookup.py::_look_up`, `feedback/coach.py::_write`,
-`feedback/conversation.py::_mirror`) calls `record` once per request, at the one place the request
-is made. Each call appends one line to `llm_calls.jsonl` under `settings.processed_dir`, which is
-git-ignored because it records the user's own use.
+`feedback/conversation.py::_mirror`, and since M45 P9 `clubs/lookup.py::find_gear` as route
+`gear_lookup`) calls `record` once per request, at the one place the request is made. Each call
+appends one line to `llm_calls.jsonl` under `settings.processed_dir`, which is git-ignored because
+it records the user's own use.
 
 **Metadata only.** A line holds the models, the token counts, the cost, the latency, the stop
 reason, the outcome and the ids, and never a prompt, a response's text or a key. `record` reads the
@@ -63,7 +64,7 @@ from typing import Any, Literal
 
 from golf_coach.config import settings
 
-Route = Literal["club_lookup", "coach", "conversation"]
+Route = Literal["club_lookup", "coach", "conversation", "gear_lookup"]
 
 LOG_FILE = "llm_calls.jsonl"
 DEFAULT_ORIGIN = "app"

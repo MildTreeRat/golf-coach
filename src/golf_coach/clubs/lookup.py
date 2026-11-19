@@ -57,15 +57,52 @@ every note a request can end in, a refusal, a truncation, an unreadable answer a
 The line's `outcome` is `ok` or the note's kind, named in `_read` and `_kind_for`. The notes that
 come before a request (no extra, no key, no slots) write nothing, because nothing was sent. The
 log is observation only: `record` never raises, so no lookup comes back different for it.
+
+## The prod method: `find_gear` [M45 P9]
+
+[ADR-039](../../../docs/decisions/039-the-players-gear.md) clause 1: *which club is this* is one
+question with two methods and one contract, `contracts::gear`'s `Finding` (Rust's, no Python twin).
+`look_up_club` and `look_up_set` above recall a slot from memory and are unchanged. `find_gear` is
+the **prod** method: `claude-opus-5-5` with the API's web search and web fetch tools (the plan's
+C11), looking up a whole model (a club set, a bag or a ball) and answering with the pages it read.
+The **dev** method is the `/gear-lookup` skill, whose brief teaches the rules `GEAR_SYSTEM_PROMPT`
+teaches, so the grader (`evals.club_spec --findings`, C13) compares two methods and not two briefs.
+
+**The model never writes a finding.** It writes *facts*, each one value with the path it fills,
+the words the page printed and the page's url, and `_assemble` builds the finding from them: the
+coercion to each field's type, the `sources` grouped by page with their `fields`, and the ids.
+That keeps the wire schema to one union (`model_year`), where a finding's own shape, with
+`ClubSpec`'s fifteen inside it, would be far past the sixteen the API compiles (`_KINDS` below),
+and it makes "every value names its source" true by construction: a fact is a value and its page.
+
+**A url the tools never returned is not a source.** Every fact's page must be one that the
+response's tool results name (`_seen_urls`), so a value cited to a page the model remembers rather
+than read is dropped with a note. The dev method's subagent re-reads its quotes for the same
+reason, and this is the check one API answer allows.
+
+**Rust validates, and Python never writes the tree.** The entry (`main`) prints the finding as JSON
+and writes the raw answer into the folder it is given. `golf-lab gear-lookup --method api` spawns it
+as `golf-lab analyze` spawns `coach.py`'s entry, and holds the finding to `gear-check` before
+anything reaches `gear/`. A refused, empty or not-found lookup is a note and never a finding
+(ADR-026 §6).
+
+**Whether structured output combines with the server tools is P10's first measurement** (C11).
+`two_pass=False` sends the schema with the tools. `two_pass=True` asks for the answer in the
+prompt's words and makes a second, tool-less call that restates it in the schema, the fallback C11
+names. Every request is logged as route `gear_lookup` (ADR-036 §4), and a turn the server paused
+mid-search (`pause_turn`) is continued, each continuation its own request and its own line.
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import math
-from collections.abc import Callable, Iterable
-from dataclasses import dataclass
+import re
+from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from pathlib import Path
 from time import perf_counter
 from typing import Any
 
@@ -763,3 +800,1104 @@ def _api_detail(exc: Exception) -> str:
     if isinstance(message, str) and message.strip():
         return message.strip()[:_MAX_DETAIL]
     return ""
+
+
+# ------------------------------------------------------------------------ the prod method [M45 P9]
+
+#: C11's model. A constant rather than `settings.coaching_model`: the coach's model is the user's
+#: call on ADR-036's results, and this one is the plan's, graded against the dev method at P10.
+GEAR_MODEL = "claude-opus-5-5"
+
+#: C11's tools, exactly. The `_20260209` versions filter search results in code on the server
+#: (the claude-api skill's "dynamic filtering"), which is why no `code_execution` tool is declared.
+GEAR_TOOLS: tuple[Mapping[str, str], ...] = (
+    {"type": "web_search_20260209", "name": "web_search"},
+    {"type": "web_fetch_20260209", "name": "web_fetch"},
+)
+
+#: What a finding's `method.tool` names: the tool versions that read the pages, so a finding made
+#: with a later version is told apart (`contracts::gear::LookupMethod`).
+GEAR_TOOL = "+".join(tool["type"] for tool in GEAR_TOOLS)
+
+#: The server-side refusal fallback (C11), whose `"default"` form needs this beta: a request the
+#: safety classifiers decline is re-run server-side on the model Anthropic recommends for the
+#: category, and the response's `model` then names the model that answered.
+FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+#: The research and the answer together, under the SDK's ten-minute ceiling for a request that is
+#: not streamed (it refuses one whose `max_tokens` predicts longer, at about 21,000). A whole set's
+#: facts are about 140 lines of 60 tokens; the rest is thinking. A truncation is a note naming it.
+GEAR_MAX_TOKENS = 20000
+
+#: `high`, for `EFFORT`'s reason: deciding which values a page actually printed is the judgement
+#: worth spending on. The restatement in a two-pass lookup copies, so it runs at the default.
+GEAR_EFFORT = "high"
+EXTRACT_EFFORT = "medium"
+
+#: How many times a paused search is continued before the lookup gives up. The server pauses at
+#: its own iteration limit (ten tool calls), and P7's dev lookups took 28 to 47 calls.
+MAX_RESUMES = 8
+
+#: `contracts::gear::GearKind`, as the wire spells it.
+GEAR_KINDS = ("club_set", "bag", "ball")
+
+
+@dataclass(frozen=True)
+class GearLookupOutcome:
+    """What one gear lookup produced: a finding, or a note saying why there is none.
+
+    `outcome` is `ok` with a finding, and otherwise the note's kind, which the call log records
+    and `golf-lab gear-lookup` reads: `not_found` and `empty` leave their raw answer in the tree
+    as the grader's evidence of an abstention (the plan's P8 finding 10), every other kind leaves
+    it in the draft. `raw` is the raw folder's contents by file name, kept whole (D11), and empty
+    when no request was made.
+    """
+
+    finding: dict[str, Any] | None = None
+    note: str | None = None
+    outcome: str = "ok"
+    raw: dict[str, Any] = field(default_factory=dict)
+
+
+# --- the fields a fact may fill ------------------------------------------------------------------
+
+
+def _as_int(value: object) -> int | None:
+    """A whole number, or `None`: `_as_float`'s guards, and a fraction refused rather than cut."""
+    number = _as_float(value)
+    if number is None or not number.is_integer():
+        return None
+    return int(number)
+
+
+def _as_int_within(low: int, high: int | None = None) -> Callable[[object], int | None]:
+    """A whole number inside the contract's bounds (`BagSpec`'s and `BallSpec`'s `Validate`), so a
+    value the finding's check would refuse costs that value and not the whole finding."""
+
+    def coerce(value: object) -> int | None:
+        number = _as_int(value)
+        if number is None or number < low or (high is not None and number > high):
+            return None
+        return number
+
+    return coerce
+
+
+def _as_positive(value: object) -> float | None:
+    """A number above zero, as `BagSpec.weight_kg` must be."""
+    number = _as_float(value)
+    return number if number is not None and number > 0 else None
+
+
+def _as_text(value: object) -> str | None:
+    """Words, stripped, or `None` for anything else and for nothing at all."""
+    return value.strip() or None if isinstance(value, str) else None
+
+
+_COLOUR = re.compile(r"#[0-9a-fA-F]{6}")
+
+
+def _as_colour(value: object) -> str | None:
+    """`#rrggbb`, lowercased, which is a spelling and not a guess. A named colour is `None`."""
+    if isinstance(value, str) and _COLOUR.fullmatch(value.strip()):
+        return value.strip().lower()
+    return None
+
+
+def _as_colours(value: object) -> list[str] | None:
+    """A list of colours, every one of them a colour, or one colour as a list of one."""
+    items = value if isinstance(value, list) else [value]
+    colours = [_as_colour(item) for item in items]
+    if not colours or any(colour is None for colour in colours):
+        return None
+    return [colour for colour in colours if colour is not None]
+
+
+def _as_choice(*options: str) -> Callable[[object], str | None]:
+    """One word of a closed set, case and spacing aside (`"Tour Staff"` is `tour_staff`)."""
+
+    def coerce(value: object) -> str | None:
+        if not isinstance(value, str):
+            return None
+        word = "_".join(re.findall(r"[a-z0-9]+", value.lower()))
+        return word if word in options else None
+
+    return coerce
+
+
+#: `contracts::gear`'s `BagSpec`, `BallSpec` and `Appearance`, field by field, with the kind each
+#: appearance field belongs to (its `APPEARANCE_FIELDS`). There is no Python twin of those shapes
+#: to walk, so `tests/clubs/test_lookup_find_gear.py` holds these tables to the Rust source.
+_BAG_FIELDS: dict[str, Callable[[object], Any]] = {
+    "bag_type": _as_choice("stand", "cart", "carry", "tour_staff"),
+    "dividers": _as_int_within(1),
+    "pockets": _as_int_within(0),
+    "weight_kg": _as_positive,
+    "straps": _as_int_within(0, 2),
+    "stand_legs": _as_bool,
+}
+_BALL_FIELDS: dict[str, Callable[[object], Any]] = {
+    "pieces": _as_int_within(1),
+    "cover": _as_text,
+    "compression": _as_int_within(0),
+    "dimples": _as_int_within(1),
+}
+_HEAD_SHAPES = (
+    "driver",
+    "fairway",
+    "hybrid",
+    "blade",
+    "cavity",
+    "players_cavity",
+    "game_improvement",
+    "wedge",
+    "blade_putter",
+    "mallet_putter",
+)
+_APPEARANCE_FIELDS: dict[str, tuple[str, Callable[[object], Any]]] = {
+    "head_shape": ("club_set", _as_choice(*_HEAD_SHAPES)),
+    "finish": ("club_set", _as_choice("chrome", "satin", "black", "raw")),
+    "head_colours": ("club_set", _as_colours),
+    "badge_text": ("club_set", _as_text),
+    "ferrule_colour": ("club_set", _as_colour),
+    "shaft_colour": ("club_set", _as_colour),
+    "grip_colours": ("club_set", _as_colours),
+    "panel_colours": ("bag", _as_colours),
+    "cover_colour": ("ball", _as_colour),
+    "print_text": ("ball", _as_text),
+    "print_colours": ("ball", _as_colours),
+}
+
+#: Which section of a finding each kind fills.
+_SECTION_OF = {"club_set": "clubs", "bag": "bag", "ball": "ball"}
+
+
+def _spec_value(name: str, value: object) -> Any:
+    """One `ClubSpec` field through its `_KINDS` coercion, in the form the finding's JSON holds."""
+    coerced = _SPEC_FIELDS[name].coerce(value)
+    if coerced == "":
+        return None
+    if isinstance(coerced, tuple):
+        return list(coerced)
+    return getattr(coerced, "value", coerced)
+
+
+# --- the prompt and the wire ---------------------------------------------------------------------
+
+_SLOTS = ", ".join(club.value for club in ClubId)
+
+GEAR_SYSTEM_PROMPT = f"""\
+You are looking up one golf product on the web with the web_search and web_fetch tools, and
+reporting what the pages you read printed about it. Nothing you report is guessed: a value goes in
+only when a page you read printed it, and a blank is always better than a guess. A blank is visible
+and can be filled in later; a wrong number looks exactly like a right one and is used as fact.
+
+You are given a kind (club_set, bag or ball), a make, a model, a model year or "not given", and
+sometimes the golfer's own words about it.
+
+1. FIND. Search for the maker's own page for this model first, then an archived copy of it
+   (web.archive.org) if the live page is gone or refuses you. A retailer's or review site's
+   specification table may source a value the maker's pages do not print. Where two pages
+   disagree, the maker's wins and your notes say so. Read the tables and passages you use with
+   web_fetch, rather than from a search result's snippet. If no page shows the model exists (a
+   name that fits a maker's numbering but no product), answer found: false, with the searches
+   that showed it in notes.
+
+2. THE MODEL, AS THE MAKER NAMES IT. make and model are the maker's spelling. Put the club type in
+   the model ("Qi35 Driver", "Qi35 Irons") only when the maker sells more than one club type under
+   one name that year. model_year is the year asked if a page confirms it, else one a page states
+   (a launch date, a specification heading), else null. If your make, model or year differ from
+   what was asked, say so in notes.
+
+3. WHAT YOU REPORT.
+   - facts: one per value a page printed, each {{path, value, printed, url}}. path names the value
+     (below). value is the value as JSON: a number (30.5), true or false, a string ("steel") or an
+     array ([9, 12], ["#1a1a1a"]). printed is the figure or words as the page printed them
+     ("38 7/8 in"). url is the page that printed it, as you fetched it or the search returned it.
+   - pages: every page a fact cites, each {{url, title}}.
+   - variants: each variant the model is sold in, {{id, name}} (below).
+   - notes: what a reader should know: which blanks the maker left and which pages you could not
+     read, and any disagreement between pages. Short.
+
+   Paths:
+     clubs.<slot>                          that the set has this slot (value "")
+     clubs.<slot>.<field>                  one field of one slot: clubs.7i.loft_deg
+     bag.<field>, ball.<field>, appearance.<field>
+     variants.<id>                         that the model is sold in this variant (value "")
+     variants.<id>.clubs.<slot>.<field>    and variants.<id>.appearance.<field>
+   One fact per value: a table giving every slot's loft is one fact per slot, each citing the
+   table's page.
+
+   club_set. A slot is one of: {_SLOTS}. AW or GW is gw; a wedge labelled only by its slot's
+   initial (G, S, L) is gw, sw or lw; one labelled only W, UW, W2 or DW is left out, because naming
+   its slot would be a guess. The fields: {", ".join(_SPEC_FIELDS)}. Units are in the names: _deg
+   degrees, _mm millimetres, _g grams, _in inches, _g_cm2 grams per square centimetre.
+   shaft_material is one of {", ".join(ShaftMaterial)}; shaft_flex one of {", ".join(ShaftFlex)}.
+   head_type and set_composition are the maker's words. A stock shaft, flex or grip only when the
+   page names exactly one for that slot. Loft and lie are the standard figures; an adjustable
+   head's loft_deg is its standard setting and loft_range_deg its range, [min, max]. Ping's lie is
+   the standard (Black) code's.
+   bag. bag_type (stand, cart, carry or tour_staff), dividers (a "14-way top" is 14), pockets,
+   weight_kg, straps (0 to 2), stand_legs (false only if a page says it has none).
+   ball. pieces, cover (the maker's words), compression (a number only), dimples.
+   appearance, only what a page states in words or as a colour value. club_set: head_shape,
+   finish, head_colours, badge_text, ferrule_colour, shaft_colour, grip_colours. bag:
+   panel_colours. ball: cover_colour, print_text, print_colours. head_shape is one of driver,
+   fairway, hybrid, wedge (the product's own category), blade (the maker says blade or muscle
+   back), cavity (cavity back), players_cavity (a players' cavity back), game_improvement (game
+   improvement or super game improvement), blade_putter, mallet_putter; any other words (hollow
+   body, players distance, forged) leave it blank. finish is chrome, satin, black (PVD, QPQ, black
+   chrome) or raw. A colour is "#rrggbb", only when the page itself carries that value; a colour
+   name ("Black/Red") is a variant's name and never becomes a colour value. badge_text and
+   print_text only when a page's words say what the head or ball is printed with.
+   Variants. A model sold in several lofts, specifications or colours is one answer holding a
+   variant each. Its id is its name in lowercase ASCII letters and digits, every run of anything
+   else one hyphen ("10.5°" is "10-5", "Black/Red" is "black-red"). A driver sold in 9° and 10.5°
+   has no base slots and a variant each holding one complete driver. A variant's clubs replace the
+   base slots whole, so give each of its slots every field its page printed. A bag's colourways and
+   a ball's colours are variants by name.
+
+4. THE RULES THAT MAKE THIS A LOOKUP AND NOT A GUESS.
+   - A value only with a page that printed it: never from memory, never from a neighbouring model
+     or generation, and never "typical".
+   - A set's slots are never interpolated: a page that prints the 7 iron's lie does not give the 6
+     iron's.
+   - A unit conversion is not an inference: inches to millimetres x 25.4, pounds to kilograms x
+     0.45359237, each rounded to two decimals, a fraction written out (38 7/8 is 38.875). printed
+     keeps the page's figure.
+
+Your final message is the answer: one JSON object with found, make, model, model_year, variants,
+facts, pages and notes, and nothing else."""
+
+EXTRACT_PROMPT = """\
+You are given the final message of a web lookup of one golf product. Restate it in the answer
+schema, exactly: every fact with its path, value, printed text and url as the message wrote them,
+and its pages, variants, notes, found, make, model and model_year. Add nothing, and never fill a
+value the message does not hold. A fact the message gives without a url is left out. If the
+message says the product was not found, set found to false."""
+
+_STRINGS = {"type": "string"}
+
+
+def _strings_object(*names: str) -> dict[str, Any]:
+    return {
+        "type": "object",
+        "additionalProperties": False,
+        "required": list(names),
+        "properties": {name: dict(_STRINGS) for name in names},
+    }
+
+
+#: The answer the model writes, and never the finding (the module doc). Every key is `required`
+#: and the one union is the year, for `_KINDS`' reasons.
+GEAR_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "additionalProperties": False,
+    "required": ["found", "make", "model", "model_year", "variants", "facts", "pages", "notes"],
+    "properties": {
+        "found": {"type": "boolean"},
+        "make": dict(_STRINGS),
+        "model": dict(_STRINGS),
+        "model_year": {"type": ["integer", "null"]},
+        "variants": {"type": "array", "items": _strings_object("id", "name")},
+        "facts": {"type": "array", "items": _strings_object("path", "value", "printed", "url")},
+        "pages": {"type": "array", "items": _strings_object("url", "title")},
+        "notes": dict(_STRINGS),
+    },
+}
+
+
+def _gear_brief(kind: str, make: str, model: str, model_year: int | None, notes: str) -> str:
+    """What was asked, as `_brief` asks it: the year said to be unknown rather than left out."""
+    year = str(model_year) if model_year is not None else "not given"
+    words = notes.strip() or "none"
+    return (
+        f"kind: {kind}\nmake: {make}\nmodel: {model}\nmodel year: {year}\ngolfer's words: {words}"
+    )
+
+
+def gear_request(
+    kind: str,
+    make: str,
+    model: str,
+    model_year: int | None,
+    *,
+    notes: str = "",
+    llm_model: str = GEAR_MODEL,
+    two_pass: bool = False,
+) -> dict[str, Any]:
+    """The first request's parameters, the conversation aside. What a dry run prints.
+
+    `client.beta.messages`, because `fallbacks` is a beta parameter. With `two_pass` the schema is
+    left off, and the second call (`_extraction_request`) carries it.
+    """
+    output_config: dict[str, Any] = {"effort": GEAR_EFFORT}
+    if not two_pass:
+        output_config["format"] = {"type": "json_schema", "schema": GEAR_SCHEMA}
+    return {
+        "model": llm_model,
+        "max_tokens": GEAR_MAX_TOKENS,
+        # Adaptive thinking, as `_look_up` asks for it; on this model it cannot be turned off.
+        "thinking": {"type": "adaptive"},
+        "output_config": output_config,
+        "system": GEAR_SYSTEM_PROMPT,
+        "tools": [dict(tool) for tool in GEAR_TOOLS],
+        "betas": [FALLBACK_BETA],
+        "fallbacks": "default",
+        "messages": [
+            {"role": "user", "content": _gear_brief(kind, make, model, model_year, notes)}
+        ],
+    }
+
+
+def _extraction_request(llm_model: str, text: str) -> dict[str, Any]:
+    """The two-pass lookup's second call: no tools, the schema, and the first call's answer."""
+    return {
+        "model": llm_model,
+        "max_tokens": GEAR_MAX_TOKENS,
+        "thinking": {"type": "adaptive"},
+        "output_config": {
+            "effort": EXTRACT_EFFORT,
+            "format": {"type": "json_schema", "schema": GEAR_SCHEMA},
+        },
+        "system": EXTRACT_PROMPT,
+        "betas": [FALLBACK_BETA],
+        "fallbacks": "default",
+        "messages": [{"role": "user", "content": text}],
+    }
+
+
+# --- the lookup ----------------------------------------------------------------------------------
+
+
+def find_gear(
+    kind: str,
+    make: str,
+    model: str,
+    model_year: int | None,
+    *,
+    notes: str = "",
+    llm_model: str = GEAR_MODEL,
+    api_key: str | None = None,
+    client: Any | None = None,
+    two_pass: bool = False,
+    now: datetime | None = None,
+) -> GearLookupOutcome:
+    """One model of a club set, a bag or a ball, looked up on the web. Never raises for an
+    expected failure: a note says why there is no finding, as `look_up_club`'s do.
+
+    `kind` is `GEAR_KINDS`' and anything else is a wiring bug, which raises (R8). `now` stamps the
+    finding and its sources, and is the clock's when not given.
+    """
+    if kind not in GEAR_KINDS:
+        raise ValueError(f"kind must be one of {GEAR_KINDS}, not {kind!r}")
+    sdk = _sdk()
+    if client is None:
+        if sdk is None:
+            return GearLookupOutcome(
+                note=(
+                    "no gear looked up: the `llm` extra is not installed (pip install -e '.[llm]')."
+                ),
+                outcome="no_extra",
+            )
+        if not api_key:
+            return GearLookupOutcome(
+                note=(
+                    "no gear looked up: no Anthropic API key is configured, so the lookup was "
+                    "skipped (set GOLF_ANTHROPIC_API_KEY)."
+                ),
+                outcome="no_key",
+            )
+        client = sdk.Anthropic(api_key=api_key)
+
+    asked = {"kind": kind, "make": make, "model": model, "model_year": model_year, "notes": notes}
+    params = gear_request(
+        kind, make, model, model_year, notes=notes, llm_model=llm_model, two_pass=two_pass
+    )
+    lookup: dict[str, Any] = {
+        "asked": asked,
+        "two_pass": two_pass,
+        "request": {key: value for key, value in params.items() if key != "messages"},
+        "brief": params["messages"][0]["content"],
+    }
+    responses: list[Any] = []
+
+    def finish(outcome: GearLookupOutcome, **more: Any) -> GearLookupOutcome:
+        lookup.update(outcome=outcome.outcome, note=outcome.note, requests=len(responses), **more)
+        raw = {"lookup.json": lookup}
+        for number, response in enumerate(responses, start=1):
+            raw[f"response-{number}.json"] = response
+        return GearLookupOutcome(
+            finding=outcome.finding, note=outcome.note, outcome=outcome.outcome, raw=raw
+        )
+
+    # The search, continued while the server pauses it. Each request is one line in the call log,
+    # logged when its outcome is known: `ok` for one that was continued or handed on, as the
+    # conversation's tool-use requests are, and the lookup's own kind for the last.
+    messages: list[dict[str, Any]] = list(params.pop("messages"))
+    pending: tuple[float, Any] | None = None
+    for _ in range(1 + MAX_RESUMES):
+        if pending is not None:
+            _log_gear(llm_model, *pending, outcome="ok")
+        sent = perf_counter()
+        try:
+            response = client.beta.messages.create(**params, messages=messages)
+        except Exception as exc:  # narrowed in `_note_for`; the SDK may be absent entirely
+            llm_log.record(
+                route="gear_lookup",
+                requested_model=llm_model,
+                latency_s=perf_counter() - sent,
+                outcome=_kind_for(exc, sdk),
+                error=exc,
+            )
+            return finish(
+                GearLookupOutcome(
+                    note=_note_for(exc, sdk, prefix="no gear looked up: "),
+                    outcome=_kind_for(exc, sdk),
+                )
+            )
+        pending = (perf_counter() - sent, response)
+        responses.append(_jsonable(response))
+        if getattr(response, "stop_reason", None) != "pause_turn":
+            break
+        # Sent back whole and with nothing added: the server sees the trailing tool call and
+        # resumes the turn (the claude-api skill's manual loop).
+        messages.append({"role": "assistant", "content": getattr(response, "content", None)})
+    assert pending is not None
+    research = pending[1]
+    served = getattr(research, "model", None) or llm_model
+    seen = _seen_urls(responses)
+
+    stopped = _stopped(research)
+    if stopped is not None:
+        _log_gear(llm_model, *pending, outcome=stopped.outcome)
+        return finish(stopped)
+    text = _final_text(research)
+    lookup["answer_text"] = text
+
+    if two_pass and not text:
+        # Nothing to restate, and an empty message is a 400: the research wrote no answer.
+        _log_gear(llm_model, *pending, outcome="unreadable")
+        return finish(
+            GearLookupOutcome(
+                note="no gear looked up: the search ended without an answer.",
+                outcome="unreadable",
+            )
+        )
+    if two_pass:
+        _log_gear(llm_model, *pending, outcome="ok")
+        lookup["extraction"] = f"response-{len(responses) + 1}.json"
+        sent = perf_counter()
+        try:
+            response = client.beta.messages.create(**_extraction_request(llm_model, text))
+        except Exception as exc:
+            llm_log.record(
+                route="gear_lookup",
+                requested_model=llm_model,
+                latency_s=perf_counter() - sent,
+                outcome=_kind_for(exc, sdk),
+                error=exc,
+            )
+            return finish(
+                GearLookupOutcome(
+                    note=_note_for(exc, sdk, prefix="no gear looked up: "),
+                    outcome=_kind_for(exc, sdk),
+                )
+            )
+        pending = (perf_counter() - sent, response)
+        responses.append(_jsonable(response))
+        stopped = _stopped(response)
+        if stopped is not None:
+            _log_gear(llm_model, *pending, outcome=stopped.outcome)
+            return finish(stopped)
+        text = _text_from(response)
+        lookup["extracted_text"] = text
+
+    outcome, assembly_notes = _assemble(
+        text, kind, asked, seen, _titles(responses), served, now or datetime.now(UTC)
+    )
+    _log_gear(llm_model, *pending, outcome=outcome.outcome)
+    return finish(outcome, seen_urls=sorted(seen), assembly_notes=assembly_notes)
+
+
+def _log_gear(llm_model: str, latency_s: float, response: Any, *, outcome: str) -> None:
+    llm_log.record(
+        route="gear_lookup",
+        requested_model=llm_model,
+        latency_s=latency_s,
+        response=response,
+        outcome=outcome,
+    )
+
+
+def _stopped(response: object) -> GearLookupOutcome | None:
+    """The note for a response that stopped short of an answer, or `None` for one that did not.
+
+    A turn still paused after `MAX_RESUMES` continuations is `unfinished`, and a truncated one is
+    lost whole, as `_read`'s is: half a JSON object is no answer.
+    """
+    stop_reason = getattr(response, "stop_reason", None)
+    if stop_reason == "refusal":
+        return GearLookupOutcome(
+            note="no gear looked up: the model declined, and so did the fallback model.",
+            outcome="refusal",
+        )
+    if stop_reason == "max_tokens":
+        return GearLookupOutcome(
+            note="no gear looked up: the answer was cut off before it finished.",
+            outcome="truncated",
+        )
+    if stop_reason == "pause_turn":
+        return GearLookupOutcome(
+            note=(
+                f"no gear looked up: the search was still going after {1 + MAX_RESUMES} "
+                "requests, and was stopped there."
+            ),
+            outcome="unfinished",
+        )
+    return None
+
+
+#: Blocks that are the model writing, as against a tool, its result or a switch to a fallback.
+_WRITING = frozenset({"text", "thinking", "redacted_thinking"})
+
+
+def _final_text(response: object) -> str:
+    """The text after the last block that was not writing: the answer, without the sentences the
+    model wrote between its searches, which would make the JSON unreadable if joined to it."""
+    parts: list[str] = []
+    for block in getattr(response, "content", None) or []:
+        block_type = getattr(block, "type", None)
+        if block_type not in _WRITING:
+            parts = []
+        elif block_type == "text" and getattr(block, "text", ""):
+            parts.append(block.text)
+    return "\n".join(parts).strip()
+
+
+def _jsonable(value: Any) -> Any:
+    """A response, or anything in one, as plain JSON: the SDK's models through their own dump,
+    and a test's fakes through their attributes. The raw folder keeps it whole (D11)."""
+    dump = getattr(value, "model_dump", None)
+    if callable(dump):
+        try:
+            return _jsonable(dump(mode="json"))
+        except TypeError:
+            return _jsonable(dump())
+    if isinstance(value, Mapping):
+        return {str(key): _jsonable(item) for key, item in value.items()}
+    if isinstance(value, list | tuple):
+        return [_jsonable(item) for item in value]
+    if value is None or isinstance(value, str | int | float | bool):
+        return value
+    if hasattr(value, "__dict__"):
+        attributes = vars(value).items()
+        return {key: _jsonable(item) for key, item in attributes if not key.startswith("_")}
+    return str(value)
+
+
+_URL = re.compile(r"https?://[^\s\"'<>\\]+")
+
+
+def _seen_urls(responses: Sequence[Any]) -> set[str]:
+    """Every page a tool result in `responses` names, as `_url_key` folds it.
+
+    Two places count. A `url` field anywhere in a block whose type ends `_tool_result` is a page
+    the search returned or the fetch read. And a url printed anywhere in a code execution result
+    counts too, because the `_20260209` tools filter their results in code on the server, so a page
+    can reach the model as that code's output. A link in a fetched page's text does not count, since
+    the page was read and the link was not, and nor does a url in the model's own text or tool
+    calls, which are claims.
+    """
+    seen: set[str] = set()
+
+    def walk(value: Any, printed: bool) -> None:
+        if isinstance(value, str):
+            if printed:
+                seen.update(_url_key(url) for url in _URL.findall(value))
+        elif isinstance(value, Mapping):
+            for key, item in value.items():
+                if key == "url" and isinstance(item, str):
+                    seen.add(_url_key(item))
+                else:
+                    walk(item, printed)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item, printed)
+
+    for response in responses:
+        content = response.get("content") if isinstance(response, Mapping) else None
+        for block in content or []:
+            kind = str(block.get("type", "")) if isinstance(block, Mapping) else ""
+            if kind.endswith("_tool_result"):
+                walk(block, printed="code_execution" in kind)
+    return seen
+
+
+def _url_key(url: str) -> str:
+    """A url as two pages are compared: no fragment, no trailing slash, no case, no punctuation
+    a sentence left on it."""
+    return url.strip().split("#", 1)[0].rstrip(".,;:)]").rstrip("/").lower()
+
+
+def _titles(responses: Sequence[Any]) -> dict[str, str]:
+    """Each page's title as a tool result gave it, by `_url_key`, for a page the answer left
+    untitled."""
+    titles: dict[str, str] = {}
+
+    def walk(value: Any) -> None:
+        if isinstance(value, Mapping):
+            url, title = value.get("url"), value.get("title")
+            if isinstance(url, str) and isinstance(title, str) and title.strip():
+                titles.setdefault(_url_key(url), title.strip())
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+
+    walk(list(responses))
+    return titles
+
+
+# --- the finding, built from the facts -----------------------------------------------------------
+
+_SLUG_RUN = re.compile(r"[A-Za-z0-9]+")
+
+
+def _gear_slug(text: str) -> str:
+    """`contracts::gear::gear_slug`, the ASCII fold: letters and digits lowercased, each run of
+    anything else one hyphen, none at either end.
+
+    A copy, as `_sdk` is one: `evals/club_spec.py` holds the other Python twin, and `clubs/` may
+    not import the eval that imports it (ADR-008). A test holds the two to each other, and
+    `gear-check` refuses a finding whose ids are not Rust's, so a drift costs a lookup and never
+    writes a wrong id."""
+    return "-".join(run.lower() for run in _SLUG_RUN.findall(text))
+
+
+def _finding_id(kind: str, make: str, model: str, model_year: int | None) -> str:
+    """`contracts::gear::finding_id`: the kind, make, model and year as one slug."""
+    year = "" if model_year is None else str(model_year)
+    return _gear_slug(f"{kind} {make} {model} {year}")
+
+
+@dataclass(frozen=True)
+class _Path:
+    """One value's place in a finding: `variants.<id>.clubs.7i.loft_deg`, read apart.
+
+    `section` is `clubs`, `bag`, `ball`, `appearance`, or `variant` for the path that says a
+    variant exists. `name` is the field, and `None` on a path that says a slot or a variant exists.
+    """
+
+    variant: str | None
+    section: str
+    club: ClubId | None = None
+    name: str | None = None
+
+    def text(self) -> str:
+        parts = [f"variants.{self.variant}"] if self.variant else []
+        if self.section != "variant":
+            parts.append(self.section)
+        if self.club is not None:
+            parts.append(self.club.value)
+        if self.name is not None:
+            parts.append(self.name)
+        return ".".join(parts)
+
+
+_TABLES: dict[str, Mapping[str, Any]] = {
+    "bag": _BAG_FIELDS,
+    "ball": _BALL_FIELDS,
+    "appearance": _APPEARANCE_FIELDS,
+}
+
+
+def _parse_path(text: str, variant_ids: Mapping[str, str]) -> _Path | str:
+    """A fact's path, read by `contracts::gear`'s grammar, or why it is not one.
+
+    A slot goes through `parse_club`, so `clubs.7-iron` is `clubs.7i` and `clubs.W` is no slot. A
+    variant is named by the id the answer gave it or by its slug, and lands on the slug.
+    """
+    parts = [part.strip() for part in text.strip().split(".")]
+    variant: str | None = None
+    if parts[0] == "variants":
+        if len(parts) < 2 or not parts[1]:
+            return "it names no variant"
+        variant = variant_ids.get(parts[1]) or variant_ids.get(_gear_slug(parts[1]))
+        if variant is None:
+            return f"it names a variant ({parts[1]!r}) the answer does not list"
+        parts = parts[2:]
+        if not parts:
+            return _Path(variant, "variant")
+        if parts[0] not in ("clubs", "appearance"):
+            return "a variant holds clubs and appearance, and nothing else"
+    section, rest = parts[0], parts[1:]
+    if section == "clubs":
+        if len(rest) not in (1, 2):
+            return "a club's path is clubs.<slot> or clubs.<slot>.<field>"
+        if rest[0] == "*":
+            return "a fact is one value, so its slot is named and never *"
+        club = parse_club(rest[0])
+        if club is None:
+            return f"{rest[0]!r} is no slot"
+        if len(rest) == 1:
+            return _Path(variant, "clubs", club)
+        if rest[1] not in _SPEC_FIELDS:
+            return f"{rest[1]!r} is no club field"
+        return _Path(variant, "clubs", club, rest[1])
+    table = _TABLES.get(section)
+    if table is None:
+        return f"{section!r} is no part of a finding"
+    if len(rest) != 1 or rest[0] not in table:
+        return f"{'.'.join(rest)!r} is no {section} field"
+    return _Path(variant, section, None, rest[0])
+
+
+def _misplaced(path: _Path, kind: str) -> str | None:
+    """Why `path` cannot be in a finding of `kind`, or `None`. The finding's check refuses a ball
+    with panel colours whole, so the fact is left out here instead."""
+    if path.section == "clubs" and kind != "club_set":
+        return f"a {kind} has no clubs"
+    if path.section in ("bag", "ball") and _SECTION_OF[kind] != path.section:
+        return f"a {kind} has no {path.section} fields"
+    if path.section == "appearance" and path.name is not None:
+        owner = _APPEARANCE_FIELDS[path.name][0]
+        if owner != kind:
+            return f"{path.name} is a {owner}'s, not a {kind}'s"
+    return None
+
+
+def _coerce(path: _Path, written: object) -> Any:
+    """A fact's value as its field holds it, or `None`. The value is read as JSON first (`30.5`,
+    `true`, `[9, 12]`), and then as the words it is, so a grip named `"360"` stays a grip."""
+    assert path.name is not None
+    coerce: Callable[[object], Any]
+    if path.section == "clubs":
+
+        def coerce(value: object) -> Any:
+            return _spec_value(path.name or "", value)
+
+    elif path.section == "appearance":
+        coerce = _APPEARANCE_FIELDS[path.name][1]
+    else:
+        coerce = _TABLES[path.section][path.name]
+    parsed: object = written
+    if isinstance(written, str):
+        try:
+            parsed = json.loads(written)
+        except ValueError:
+            parsed = written.strip()
+    value = coerce(parsed)
+    if value is None and isinstance(written, str) and parsed is not written:
+        value = coerce(written.strip())
+    return value
+
+
+def _year(value: object, notes: list[str]) -> int | None:
+    """The answer's model year, if it is one. A year no club was made in is said and left out."""
+    if value is None:
+        return None
+    year = _as_int(value)
+    if year is None or not 1900 <= year <= 2100:
+        notes.append(f"the model year {value!r} is not a year, so it was left out")
+        return None
+    return year
+
+
+def _assemble(
+    text: str,
+    kind: str,
+    asked: Mapping[str, Any],
+    seen: set[str],
+    titles: Mapping[str, str],
+    served: str,
+    now: datetime,
+) -> tuple[GearLookupOutcome, list[str]]:
+    """The model's answer to a finding, or to the note saying why there is none, and every fact
+    that was left out with why.
+
+    The finding is the skill's form (keys in the contract's order, a blank left out, a bag or a
+    ball finding's `{}` kept), so a reader comparing the two methods' files compares values.
+    `golf-lab gear-lookup` re-writes it in the bundle's form after the contract has read it.
+    """
+    notes: list[str] = []
+    try:
+        answer = json.loads(text)
+    except ValueError:
+        answer = None
+    if not isinstance(answer, dict) or not isinstance(answer.get("found"), bool):
+        return GearLookupOutcome(
+            note="no gear looked up: the model's answer was not readable.", outcome="unreadable"
+        ), notes
+    their_notes = _as_text(answer.get("notes")) or ""
+    if not answer["found"]:
+        return GearLookupOutcome(
+            note=f"not found: {their_notes or 'no page showed that the model exists.'}",
+            outcome="not_found",
+        ), notes
+
+    make = _as_text(answer.get("make")) or str(asked["make"])
+    model = _as_text(answer.get("model")) or str(asked["model"])
+    year = _year(answer.get("model_year"), notes)
+    identity = {"make": make, "model": model, "model_year": year}
+
+    # The variants, each by the slug of its name, and the id the answer gave it as a second name.
+    variant_ids: dict[str, str] = {}
+    variant_names: dict[str, str] = {}
+    for item in answer.get("variants") or []:
+        name = _as_text(item.get("name")) if isinstance(item, dict) else None
+        slug = _gear_slug(name or "")
+        if not slug:
+            notes.append("a variant with no name was left out")
+            continue
+        if slug in variant_names:
+            notes.append(f"variants.{slug} was listed twice, and the first was kept")
+        else:
+            variant_names[slug] = name or ""
+        given = _as_text(item.get("id"))
+        for key in (slug, given):
+            if key:
+                variant_ids.setdefault(key, slug)
+
+    # Every fact read, and kept only with a page the tools returned and a value of its field.
+    kept: dict[str, tuple[_Path, Any, list[str]]] = {}
+    for fact in answer.get("facts") or []:
+        if not isinstance(fact, dict):
+            continue
+        written_path = _as_text(fact.get("path")) or ""
+        url = _as_text(fact.get("url")) or ""
+        if not written_path:
+            notes.append("a fact with no path was left out")
+            continue
+        parsed = _parse_path(written_path, variant_ids)
+        if isinstance(parsed, str):
+            notes.append(f"{written_path}: {parsed}, so it was left out")
+            continue
+        misplaced = _misplaced(parsed, kind)
+        if misplaced is not None:
+            notes.append(f"{written_path}: {misplaced}, so it was left out")
+            continue
+        if not url.startswith(("http://", "https://")):
+            notes.append(f"{written_path}: it names no page, so it was left out")
+            continue
+        if _url_key(url) not in seen:
+            notes.append(
+                f"{written_path}: its page {url} is not one the tools returned, so it was left out"
+            )
+            continue
+        value: Any = None
+        if parsed.name is not None:
+            value = _coerce(parsed, fact.get("value"))
+            if value is None:
+                printed = _as_text(fact.get("printed")) or fact.get("value")
+                notes.append(
+                    f"{written_path}: {printed!r} is no value of that field, so it was left out"
+                )
+                continue
+        path = parsed.text()
+        if path in kept:
+            _, first, urls = kept[path]
+            if first != value:
+                notes.append(f"{path}: two pages disagree ({first!r}, {value!r}); the first stands")
+            elif url not in urls:
+                urls.append(url)
+            continue
+        kept[path] = (parsed, value, [url])
+
+    # The slots and variants a value implies: a page that printed the 7 iron's loft showed the set
+    # has a 7 iron, and one that printed a variant's value showed the variant.
+    for parsed, _, urls in list(kept.values()):
+        implied: list[_Path] = []
+        if parsed.club is not None and parsed.name is not None:
+            implied.append(_Path(parsed.variant, "clubs", parsed.club))
+        if parsed.variant is not None and parsed.section != "variant":
+            implied.append(_Path(parsed.variant, "variant"))
+        for implication in implied:
+            kept.setdefault(implication.text(), (implication, None, [urls[0]]))
+
+    # The specs, each held to `ClubSpec`: a value it refuses alone is left out, and a slot whose
+    # values do not hold together keeps its place and loses its values, as `_spec_from`'s does.
+    slots: dict[tuple[str | None, ClubId], dict[str, Any]] = {}
+    for parsed, value, _ in kept.values():
+        if parsed.section == "clubs" and parsed.club is not None:
+            fields = slots.setdefault((parsed.variant, parsed.club), {})
+            if parsed.name is not None:
+                fields[parsed.name] = value
+    specs: dict[tuple[str | None, ClubId], dict[str, Any]] = {}
+    for (variant, club), fields in slots.items():
+        label = f"variants.{variant}.clubs.{club.value}" if variant else f"clubs.{club.value}"
+        for name in list(fields):
+            try:
+                ClubSpec(club=club, **identity, **{name: fields[name]})
+            except ValidationError:
+                refused = fields[name]
+                notes.append(f"{label}.{name}: ClubSpec refuses {refused!r}, so it was left out")
+                del fields[name]
+                del kept[f"{label}.{name}"]
+        try:
+            spec = ClubSpec(club=club, **identity, **fields)
+        except ValidationError:
+            notes.append(f"{label}: its values do not hold together, so none was kept")
+            for name in fields:
+                del kept[f"{label}.{name}"]
+            spec = ClubSpec(club=club, **identity)
+        specs[(variant, club)] = spec.model_dump(mode="json", exclude_defaults=True)
+
+    if not kept:
+        return GearLookupOutcome(
+            note=(
+                f"not found: the lookup found {make} {model} but no value a page printed survived. "
+                f"{their_notes}"
+            ).strip(),
+            outcome="empty",
+        ), notes
+
+    def spec_list(variant: str | None) -> list[dict[str, Any]]:
+        order = list(ClubId)
+        chosen = [(club, spec) for (owner, club), spec in specs.items() if owner == variant]
+        return [spec for _, spec in sorted(chosen, key=lambda pair: order.index(pair[0]))]
+
+    def fields_of(section: str, variant: str | None) -> dict[str, Any]:
+        found = {
+            parsed.name: value
+            for parsed, value, _ in kept.values()
+            if parsed.section == section and parsed.variant == variant and parsed.name
+        }
+        return {name: found[name] for name in _TABLES[section] if name in found}
+
+    finding_id = _finding_id(kind, make, model, year)
+    finding: dict[str, Any] = {
+        "finding_id": finding_id,
+        "kind": kind,
+        "make": make,
+        "model": model,
+        "model_year": year,
+    }
+    variants = []
+    for slug, name in variant_names.items():
+        if f"variants.{slug}" not in kept:
+            notes.append(f"variants.{slug}: no page named it, so it was left out")
+            continue
+        entry: dict[str, Any] = {"id": slug, "name": name}
+        if clubs := spec_list(slug):
+            entry["clubs"] = clubs
+        if look := fields_of("appearance", slug):
+            entry["appearance"] = look
+        variants.append(entry)
+    if variants:
+        finding["variants"] = variants
+    if clubs := spec_list(None):
+        finding["clubs"] = clubs
+    if kind in ("bag", "ball"):
+        finding[kind] = fields_of(kind, None)
+    if look := fields_of("appearance", None):
+        finding["appearance"] = look
+
+    stamp = now.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+    page_titles = {
+        _url_key(str(page.get("url", ""))): _as_text(page.get("title")) or ""
+        for page in answer.get("pages") or []
+        if isinstance(page, dict)
+    }
+    sources: dict[str, dict[str, Any]] = {}
+    for path, (_, _, urls) in kept.items():
+        for url in urls:
+            source = sources.get(url)
+            if source is None:
+                source = {"url": url}
+                title = page_titles.get(_url_key(url)) or titles.get(_url_key(url))
+                if title:
+                    source["title"] = title
+                source.update(retrieved_at=stamp, fields=[])
+                sources[url] = source
+            source["fields"].append(path)
+    finding["sources"] = list(sources.values())
+    finding["method"] = {"kind": "api", "tool": GEAR_TOOL, "model": served}
+    finding["retrieved_at"] = stamp
+    finding["raw_dir"] = f"raw/{finding_id}"
+    said = [their_notes] if their_notes else []
+    if notes:
+        said.append(f"Left out by the lookup: {'; '.join(notes)}.")
+    if said:
+        finding["notes"] = " ".join(said)
+    return GearLookupOutcome(finding=finding), notes
+
+
+# --- the entry -----------------------------------------------------------------------------------
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    """`python -m golf_coach.clubs.lookup --kind K --make M --model X --raw-dir D`: one ASCII JSON
+    object on stdout, as `coach.py`'s entry prints one.
+
+    - exit 0, `{"finding": {...}, "raw": D}`: a finding, its raw answer written under `D`;
+    - exit 2, `{"note": "...", "outcome": kind, "raw": D or null}`: no finding, and why. `raw` is
+      null when no request was made, so nothing was written;
+    - exit 0, `{"dry_run": {...}}` with `--dry-run`: the first request, sent nowhere, no key read;
+    - argparse's errors are exit 2 with no JSON, so `golf-lab gear-lookup` reads anything but those
+      shapes as a failure.
+
+    The raw folder holds `lookup.json` (what was asked and sent, the answer's text, the pages the
+    tools returned and every fact left out) and each response whole, `response-<n>.json` (D11).
+    """
+    from golf_coach.config import settings
+
+    parser = argparse.ArgumentParser(
+        prog="python -m golf_coach.clubs.lookup",
+        description="Look a club set, bag or ball up on the web (M45's prod method, a paid call).",
+    )
+    parser.add_argument("--kind", required=True, choices=GEAR_KINDS)
+    parser.add_argument("--make", required=True)
+    parser.add_argument("--model", required=True)
+    parser.add_argument("--year", type=int, default=None)
+    parser.add_argument("--notes", default="", help="the golfer's own words, from a request")
+    parser.add_argument("--raw-dir", type=Path, required=True, help="where the raw answer goes")
+    parser.add_argument("--llm-model", default=GEAR_MODEL)
+    parser.add_argument("--two-pass", action="store_true", help="C11's fallback (module doc)")
+    parser.add_argument("--dry-run", action="store_true", help="print the request, send nothing")
+    args = parser.parse_args(argv)
+
+    if args.dry_run:
+        request = gear_request(
+            args.kind,
+            args.make,
+            args.model,
+            args.year,
+            notes=args.notes,
+            llm_model=args.llm_model,
+            two_pass=args.two_pass,
+        )
+        print(json.dumps({"dry_run": request}))
+        return 0
+
+    # One of the sanctioned `get_secret_value` sites (tests/test_config.py pins the set, and
+    # ADR-019's M45 addendum says why): the SDK needs a plain `str`, and this entry is that
+    # boundary for the prod gear lookup, as `coach.py`'s `main` is for the paragraph.
+    key = settings.anthropic_api_key
+    outcome = find_gear(
+        args.kind,
+        args.make,
+        args.model,
+        args.year,
+        notes=args.notes,
+        llm_model=args.llm_model,
+        api_key=key.get_secret_value() if key else None,
+        two_pass=args.two_pass,
+    )
+    raw: str | None = None
+    if outcome.raw:
+        args.raw_dir.mkdir(parents=True, exist_ok=True)
+        for name, content in outcome.raw.items():
+            text = json.dumps(content, indent=2, ensure_ascii=False) + "\n"
+            (args.raw_dir / name).write_text(text, encoding="utf-8")
+        raw = str(args.raw_dir)
+    if outcome.finding is not None:
+        print(json.dumps({"finding": outcome.finding, "raw": raw}))
+        return 0
+    print(json.dumps({"note": outcome.note, "outcome": outcome.outcome, "raw": raw}))
+    return 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -198,3 +198,34 @@ only when the SDK resolved nothing of its own.
 **How it surfaced**: planned rather than caught. ADR-036 §5 named the site before the code existed,
 and the full suite still failed on the pin when the runner landed, naming the added file. The line
 and this addendum went in with the runner.
+
+## Addendum (2026-11-19): `clubs/lookup.py`, the prod gear lookup's entry
+
+`SANCTIONED_UNWRAP_SITES` gained **`src/golf_coach/clubs/lookup.py`** (M45 P9,
+[the plan](../plans/m45-players-gear.md)), as [ADR-039](039-the-players-gear.md) clause 1 said it
+would if the entry read the app's key. Its entry, `python -m golf_coach.clubs.lookup --kind K --make
+M --model X --raw-dir D`, is the prod method of looking a club set, a bag or a ball up on the web:
+`find_gear`, which `golf-lab gear-lookup --method api` spawns and whose finding Rust checks before
+anything is kept. `main` unwraps `settings.anthropic_api_key` (`GOLF_ANTHROPIC_API_KEY`) at the
+entry and hands `find_gear` a plain `str`, exactly as `feedback/coach.py`'s `main` does for the
+paragraph.
+
+**Why it is the right shape.** The same boundary as the entries above: the SDK takes a plain `str`,
+and an entry point unwraps at the call. `find_gear` takes `api_key: str | None` and refuses with a
+note when it is `None`, as `look_up_club` does in the same file, so the module's two key gates read
+alike. `--dry-run` prints the request and reads no key.
+
+**It widens the surface, and is kept narrow as the eval runner's is.** A run is a paid call the
+user approves (the M45 plan's rule 5), never a test. The tests hand `find_gear` a recording client,
+and the entry's tests replace `find_gear`, so `pytest` never unwraps the key here.
+
+**One alternative was rejected.** *Resolving the SDK's own credential first*, as `evals/runner.py`
+does, would need no unwrap when `ANTHROPIC_API_KEY` is set. But `look_up_club` and `look_up_set`
+in this file already take the app's key and nothing else, and one module with two credential rules
+is the kind of difference that is found when a lookup bills the wrong account. The runner resolves
+first because a run is the user's own command at a terminal; this entry is spawned by the lab, as
+the paragraph's is.
+
+**How it surfaced**: planned rather than caught. ADR-039 clause 1 named the site before the code
+existed, and `tests/test_config.py` failed naming the added file when the entry landed. The line and
+this addendum went in with the entry.

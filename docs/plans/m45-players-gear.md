@@ -59,7 +59,7 @@ done:
 | **P6** | 🪟 `gear/` seeded: the catalogue's rows as findings, and `gear/README.md` | ✅ Done *(2026-11-18)* |
 | **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ✅ Done *(2026-11-18)* |
 | **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ✅ Done *(2026-11-19)* |
-| **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ⬜ |
+| **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ✅ Done *(2026-11-19)* |
 | **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ⬜ |
 | **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ⬜ |
 | **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ⬜ |
@@ -1240,3 +1240,81 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 11. **For P47**: ARCHITECTURE §1's eval command and CLAUDE.md's `evals.runner` line do not name
     `--findings`. The `/gear-lookup` skill's opening paragraph ("the grader … decides") could name the
     command.
+
+### P9 (2026-11-19)
+
+1. **Both halves are built, and no call was made.** `find_gear` in `src/golf_coach/clubs/lookup.py`
+   (with `gear_request`, `GEAR_SYSTEM_PROMPT`, `EXTRACT_PROMPT`, `GEAR_SCHEMA`, `GearLookupOutcome` and
+   the entry `main`, a module-doc section) and `golf-lab gear-lookup` in `crates/lab/src/gear.rs` and
+   the binary. `look_up_club` and `look_up_set` are untouched and `tests/clubs/test_lookup.py` passes as
+   it was. The tests are `tests/clubs/test_lookup_find_gear.py` (54, a file of their own beside
+   `test_lookup.py`, P8's precedent) and `crates/lab/tests/gear_lookup.rs` (19), which share
+   `crates/lab/tests/gear_lookup/found.json`: what `find_gear` makes of one recorded answer, regenerated
+   by the Python pin and held to `gear-check` by the Rust one. `pytest tests/clubs tests/evals` (450),
+   `test_pipeline_imports`, `test_config`, `test_llm_log` and docs truth pass, ruff and `mypy src` are
+   clean, `cargo test -p golf-lab` passes whole, fmt is clean, and clippy holds at 19 lines. Outside the
+   Touch line, each for a reason: `llm_log.py`'s `Route` gains `gear_lookup` (C11's route; rule 3's
+   list did not name it, and mypy refuses the route without it), and P1 finding 4's three (below).
+2. **The model writes facts, never a finding.** The wire is `{found, make, model, model_year, variants,
+   facts: [{path, value, printed, url}], pages, notes}`, every key required and one union (the year), so
+   it compiles where a finding's own shape, with `ClubSpec`'s fifteen unions inside it, could not
+   (`_KINDS`' limits). `_assemble` builds the finding: each value through its field's coercion (a
+   `ClubSpec` field through `_KINDS`, the bag's, ball's and appearance's through tables held to
+   `crates/contracts/src/gear.rs` by a test), sources grouped by page with their `fields`, slots and
+   variants a value implies sourced by its page, ids by a third `gear_slug` twin held to `evals`'. Each
+   fact left out (a path that is no path, a value not of its field, a field of another kind, a value
+   `ClubSpec` refuses, two pages disagreeing) is named in `lookup.json`'s `assembly_notes` and in the
+   finding's notes. The prompt teaches the path grammar, pinned (P2 finding 3).
+3. **A page the tools never returned is not a source.** A fact whose url no tool result names is left
+   out (`_seen_urls`): a `url` field in any `*_tool_result` block, or a url printed in a code execution
+   result, since the `_20260209` tools filter results in code on the server. A link in a fetched page's
+   text does not count. **For P10**: those block shapes are the SDK's documented ones and no real
+   response has been read. Look at the first real `response-1.json`: if facts are left out as "not one
+   the tools returned" for pages the model plainly read, widen `_seen_urls` and say so; and count the
+   facts it left out per lookup.
+4. **P1 finding 4's path was taken: the entry unwraps the app's key**, as `coach.py`'s `main` does, so
+   `tests/test_config.py`'s `SANCTIONED_UNWRAP_SITES` gains `src/golf_coach/clubs/lookup.py`, ADR-019
+   has a fourth addendum (2026-11-19) saying why and rejecting the runner's "SDK first" rule for this
+   file, and `docs/README.md` moves ADR-019's row to **4** and the total to 128. `--dry-run` reads no key.
+5. **For P10: how a prod run goes.** `golf-lab gear-lookup --method api --kind club_set --make M --model
+   X [--year Y] --tree target/gear-prod` per key case (P8 finding 9b's separate tree, made on the first
+   write), with `--dry-run` first to show the request. Then `evals.runner --flow club_spec --findings
+   target/gear-prod`. Before it: this Mac's `.venv` has **no `anthropic`** (the `llm` extra is not
+   installed), and the SDK must take `client.beta.messages.create(betas=[...], fallbacks="default")`; an
+   older one fails as a `request_failed` note naming the `TypeError`. A `model_not_found` note's text
+   points at `coaching_model` (the shared `_note_for`), but the gear model is `--llm-model`.
+6. **For P10: C11's first measurement.** The claude-api skill lists structured outputs as "incompatible
+   with citations (returns 400)", and web search results carry citations, so the combined call
+   (`two_pass=False`, the default) may 400 on its first request. That is unbilled, and `--two-pass` is
+   C11's fallback, built and tested: the search with no schema, then one tool-less call restating its
+   final text in the schema. If combined fails, make two-pass the default in `find_gear` and say so.
+7. **For P10: what a lookup costs is several lines.** A turn the server pauses (`pause_turn`, at its own
+   ten-iteration limit) is continued up to `MAX_RESUMES` (8) times, each a request and a call-log line,
+   `ok` until the last, which carries the lookup's outcome. P7's dev lookups took 28 to 47 tool calls,
+   so expect several requests per lookup: cost per lookup is the lines' sum over the lookups. The lines
+   carry `origin: app`, since the entry sets none, so read them with `llm_log summary --since <date>
+   --origin all`; tagging them `eval:` would need an `--origin` flag on the entry and the verb.
+   `max_tokens` is 20,000, under the SDK's ceiling for a request that is not streamed; a `truncated`
+   note means streaming is the fix.
+8. **What `gear-lookup` writes, and where.** Nothing reaches `--tree` (default `gear/`) until the
+   finding has been read by the contract, laid out in a draft (`target/gear-drafts/api-<id>-<stamp>/`)
+   and passed by `gear-check`'s tree check, raw folder included; then the raw folder moves in, then the
+   file, in the bundle's form (`finding_text`). A refused draft stays, with `refused.json`. An item
+   already in the tree is not looked up (the skill's §2 rule, seeds named as `seeded`), and a finding
+   whose id is in the tree after the lookup is refused. `not_found` and `empty` move their raw folder to
+   `raw/<item id>/` (P8 finding 10); every other note leaves it in the draft. The verb does not run
+   `gear-bundle`: the session that writes into `gear/` runs it, in the same commit (rule 2).
+9. **For P11**: `--item ID` reads `<tree>/sweep.json` as `{"items": [{"id", "kind", "make", "model",
+   "model_year", "state"}]}`, looks up only a `todo` item (no `state` is `todo`), and writes no state
+   back. If P11 picks other keys, it changes `golf_lab::gear::sweep_item` and its test with them.
+10. **For P23**: `--request ID` reads through `RequestStore` from `--requests-dir`, else
+    `<tree>/requests/`, then `data/processed/gear/requests/`. A request that names no make or no model
+    is refused (its id cannot be known before the lookup), with a pointer to `/gear-lookup request ID`.
+    Its photo is named and not sent, since the api method sends words. The request file is left as it
+    is, and the verb prints the finding id it answers with for `gear-requests` to record.
+11. **For P48: this Mac's full pytest is not clean, and was not before P9.** 13 files fail to collect
+    (no `fastapi` or `anyio`: the `api` extra is not installed), and six of `tests/test_conformance.py`
+    fail: the format table was recorded on Python 3.13.3 and the `.venv` is 3.14.3, and five need the
+    bay corpus this `data/` does not hold. None imports anything P9 touched.
+12. **For P47**: ARCHITECTURE §1 and CLAUDE.md's list of `golf-lab` verbs name none of `gear-check`,
+    `gear-bundle` and `gear-lookup`, and ADR-036 §2 lists three routes where `llm_log.Route` now has four.
