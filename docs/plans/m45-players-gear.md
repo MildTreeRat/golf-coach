@@ -60,7 +60,7 @@ done:
 | **P7** | 🔎 The `/gear-lookup` skill (the dev method), and its first five findings | ✅ Done *(2026-11-18)* |
 | **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ✅ Done *(2026-11-19)* |
 | **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ✅ Done *(2026-11-19)* |
-| **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ⬜ |
+| **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ✅ Done *(2026-11-20)* — gate waived by the user, no paid call |
 | **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ⬜ |
 | **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ⬜ |
 | **P13** | 🪟 Shaft, grip and ferrule from length and lie | ⬜ |
@@ -509,6 +509,8 @@ what comes back with `gear-check` before writing anything.
 
 ### P10 — 🧍 The prod pilot, and the gate
 
+**Decided (user, 2026-11-20)**: a value whose only source is a retailer, where the maker prints none, counts as **invented** in the gate. So the dev method's table stands at 8 of 170 invented, all the Mizuno JPX925 Forged's bounce (P8's finding), and prod's retailer-only values are counted the same way.
+
 **Needs you**: approve the run, after its projected cost is shown.
 **Do**: run prod on the key's cases, grade with `--findings`, and set its table beside P8's. Record the cost
 per lookup from the call log, whether structured output combined with web search (C11), and the raw size
@@ -517,6 +519,8 @@ per lookup from the call log, whether structured output combined with web search
 until the user decides.
 
 ### P11 — 🔎 The sweep list
+
+**Decided (user, 2026-11-20)**: plain `curl` to web.archive.org is **allowed** as a fallback when a maker's page refuses the fetcher (WebFetch cannot reach the archive; P7 and P8 both met 403 and 429 from makers' sites). P11 writes this rule into `.claude/skills/gear-lookup/SKILL.md` before its research, so the sweeps (P39 to P45) inherit it.
 
 **Decided (user, 2026-11-18)**: the two seeded models, the Titleist T150 (2023) and the T250 (2025), go in
 `sweep.json` as `seeded`, not `todo` (P6's finding 4).
@@ -704,6 +708,8 @@ fan it out, open a club, both drawers, the toggle, a request, an export, the lab
 and the answer appearing. The drill flows still pass. The workspace runs once.
 
 ### P39 to P45 — 🔎 The sweep, one maker group per phase
+
+**Decided (user, 2026-11-20)**: plain `curl` to web.archive.org is allowed when a maker's page refuses the fetcher (P11 writes it into the skill).
 
 **Decided (user, 2026-11-18)**: a `seeded` item is passed over, never looked up (P6's finding 4).
 
@@ -1318,3 +1324,36 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     bay corpus this `data/` does not hold. None imports anything P9 touched.
 12. **For P47**: ARCHITECTURE §1 and CLAUDE.md's list of `golf-lab` verbs name none of `gear-check`,
     `gear-bundle` and `gear-lookup`, and ADR-036 §2 lists three routes where `llm_log.Route` now has four.
+
+### P10 (2026-11-20)
+
+1. **The user waived the gate in writing, and no paid call was made.** Shown the cost of a prod run on the
+   key (about $1 to $10 a lookup, from the live pricing page read that day: Opus 5.5 at $4 and $20 per
+   million input and output tokens, web search at $10 per 1,000, web fetch and code execution free beyond
+   tokens), the user asked twice whether the subscription could do it instead, since that is what
+   `/gear-lookup` was built for, and then answered **"Waive"**. This is Exit 2's written waiver: C13's
+   comparison is not made, and the sweep runs on the dev method's own table. Prod (`find_gear`) is tested on
+   recorded responses only.
+2. **The dev method's table is the gate's only table.** Regraded on `gear/` with `--findings` (no call), it
+   is unchanged from P8 finding 3: invented 8 of 170, right 335 of 335, answered 335 of 345, and made-up
+   fields left blank 110 of 110. The 8 invented values are the Mizuno JPX925 Forged's bounce, which only a
+   retailer printed, counted as invented by the user's decision at the head of P10. `pytest tests/clubs
+   tests/evals` passes. No code was touched.
+3. **The raw size (C5) was measured on dev's folders, since prod wrote none.** `gear/raw/` holds 18 folders:
+   556 KB in all, 31 KB on average, 4 to 68 KB each. That is far under C5's 200 KB, so raw files stay plain
+   uncompressed JSON, and the bundle leaves them out as it always does.
+4. **Three things are still unmeasured, and the first real `--method api` run measures all of them**: what
+   a prod lookup costs, whether structured output works alongside web search (C11, P9 finding 6), and
+   whether `_seen_urls` reads real tool-result blocks (P9 finding 3). **For P23**: `gear-requests` should
+   name `/gear-lookup request ID` (the subscription) as the usual way to answer a request, and
+   `--method api` as the untried one. If the combined call returns 400, rerun with `--two-pass`. Read the
+   first real `response-1.json` against P9 finding 3 before trusting its finding.
+5. **Before anyone's first prod run, this Mac needs two things.** The `.venv` has no `anthropic`
+   (`pip install -e '.[llm]'`), and there is no repo-root `.env`. The key goes there as
+   `GOLF_ANTHROPIC_API_KEY`, because `config.Settings` uses the `GOLF_` prefix. The gear request also sets
+   no `cache_control`, so each `pause_turn` continuation re-sends every page read so far at the full input
+   rate. That is why the estimate's top is ten times its bottom, and if the first real lookups cost near
+   the top, it is the first thing to look at.
+6. **For P48**: Exit 2 holds by this waiver. Dev's findings pass `gear-check` (P8), and prod has none to
+   check. The decisions the user added on 2026-11-20 at the heads of P10, P11 and P39 to P45 were committed
+   with this phase.
