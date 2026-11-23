@@ -18,6 +18,10 @@
 //! its raw folder is under. Each file is one line, `ok` or `refused` with the reason, the
 //! contract's own words (`no source supports "clubs.7i.lie_deg"`), and a count closes the report.
 //!
+//! **A tree's `sweep.json`, when it has one, is one more line** after its findings ([`check_sweep`],
+//! M45 P11): the sweep's list held to the rules its hand-editing writers keep, its `ok` line saying
+//! how many items are in each state, so a sweep phase's closing check also catches a slipped edit.
+//!
 //! **A path that is not there is refused before any file is read, and so is a folder with no
 //! `findings/` in it.** The store reads a missing `findings/` as an empty database, rightly for the
 //! tree before P6 seeds it, but a checker handed the wrong folder (`gear/findings` itself, say)
@@ -179,19 +183,28 @@ pub fn check_file(path: &Path) -> Checked {
 pub fn check(paths: &[PathBuf], out: &mut impl Write) -> io::Result<u8> {
     let (mut passed, mut refused) = (0usize, 0usize);
     for path in paths {
-        let checked = match given(path) {
-            Ok(Given::File) => vec![check_file(path)],
+        let (checked, sweep) = match given(path) {
+            Ok(Given::File) => (vec![check_file(path)], None),
             Ok(Given::Tree) => match check_tree(path) {
-                Ok(checked) => checked,
-                Err(error) => vec![Checked {
-                    path: path.clone(),
-                    outcome: Err(format!("could not be listed: {error}")),
-                }],
+                Ok(checked) => {
+                    let sweep = check_sweep(path, &checked);
+                    (checked, sweep)
+                }
+                Err(error) => (
+                    vec![Checked {
+                        path: path.clone(),
+                        outcome: Err(format!("could not be listed: {error}")),
+                    }],
+                    None,
+                ),
             },
-            Err(why) => vec![Checked {
-                path: path.clone(),
-                outcome: Err(why),
-            }],
+            Err(why) => (
+                vec![Checked {
+                    path: path.clone(),
+                    outcome: Err(why),
+                }],
+                None,
+            ),
         };
         for file in checked {
             match &file.outcome {
@@ -203,6 +216,19 @@ pub fn check(paths: &[PathBuf], out: &mut impl Write) -> io::Result<u8> {
                     refused += 1;
                     writeln!(out, "refused  {}: {why}", file.path.display())?;
                 }
+            }
+        }
+        // The sweep's list is one more file, after the findings it names (M45 P11).
+        let sweep_path = path.join(SWEEP_FILE);
+        match sweep {
+            None => {}
+            Some(Ok(summary)) => {
+                passed += 1;
+                writeln!(out, "ok       {}: {summary}", sweep_path.display())?;
+            }
+            Some(Err(why)) => {
+                refused += 1;
+                writeln!(out, "refused  {}: {why}", sweep_path.display())?;
             }
         }
     }
@@ -631,6 +657,176 @@ pub fn sweep_item(tree: &Path, item_id: &str) -> Result<Item, String> {
         text_of("make")?,
         text_of("model")?,
         model_year,
+    ))
+}
+
+/// The states a sweep item is in, as the dev skill reads and writes them (its §1 and §5). An item
+/// with no `state` is `todo`, as [`sweep_item`] reads it.
+pub const SWEEP_STATES: [&str; 4] = ["todo", "found", "not_found", "seeded"];
+
+/// How many of a refused sweep's broken rules its one line names before counting the rest.
+const SWEEP_REFUSALS_SHOWN: usize = 10;
+
+/// `<root>/sweep.json` held to the rules its writers keep, given the findings the same run checked:
+/// `None` when the tree has no sweep (every scratch tree, and `gear/` before M45 P11), else its
+/// summary (how many items in each state) or every rule it breaks, in one line.
+///
+/// **Why a check at all** (P5's finding 5 left it to P11): seven sweep phases (P39 to P45) set
+/// hundreds of states by hand, between batches, and the skill runs `gear-check gear/` at each
+/// close, so a slip in a hand edit is caught in the session that made it. The rules:
+///
+/// - every item names a `maker` (the sweep group the skill's `sweep <maker>` selects by), a `kind`
+///   a finding has, a `make` and a `model`, and a `model_year` that is a year or null;
+/// - its `id` is [`finding_id`] of those, the id as asked, so `gear-lookup --item` and the skill's
+///   already-found rule ([`already_found`]) reach the same file, and no id is listed twice (two
+///   models folding to one id would be one finding, P4's finding 2);
+/// - its `state` is one of [`SWEEP_STATES`]: `found` and `seeded` name a `finding_id` this run
+///   passed, of the item's kind, found by a web method and seeded by none (P6's finding 4);
+///   `not_found` gives its `why` and names no finding; `todo` names no finding.
+///
+/// A `found` item's `finding_id` may differ from its `id`: a lookup that dates an undated item or
+/// spells the model as the maker does writes the finding's own (the skill's §2). Other keys
+/// (`type`, `source`, `note`) are the list's reading aids and are not held to anything here.
+pub fn check_sweep(root: &Path, checked: &[Checked]) -> Option<Result<String, String>> {
+    let path = root.join(SWEEP_FILE);
+    if !path.exists() {
+        return None;
+    }
+    Some(sweep_summary(&path, checked))
+}
+
+fn sweep_summary(path: &Path, checked: &[Checked]) -> Result<String, String> {
+    let text = fs::read_to_string(path).map_err(|error| format!("could not be read: {error}"))?;
+    let sweep: Value =
+        serde_json::from_str(&text).map_err(|error| format!("does not read: {error}"))?;
+    let items = sweep
+        .get("items")
+        .and_then(Value::as_array)
+        .ok_or("holds no \"items\" list")?;
+    let passed: Vec<&Finding> = checked
+        .iter()
+        .filter_map(|file| file.outcome.as_ref().ok())
+        .collect();
+    let mut broken: Vec<String> = Vec::new();
+    let mut seen: Vec<&str> = Vec::new();
+    let mut counts = [0usize; SWEEP_STATES.len()];
+    for (index, item) in items.iter().enumerate() {
+        let id = item.get("id").and_then(Value::as_str).unwrap_or("");
+        let name = if id.is_empty() {
+            format!("item {}", index + 1)
+        } else {
+            format!("item {id:?}")
+        };
+        if id.is_empty() {
+            broken.push(format!("{name} names no id"));
+        } else if seen.contains(&id) {
+            broken.push(format!("{name} is listed twice"));
+        } else {
+            seen.push(id);
+        }
+        let text_of = |key: &str| {
+            item.get(key)
+                .and_then(Value::as_str)
+                .filter(|text| !text.trim().is_empty())
+        };
+        for key in ["maker", "make", "model"] {
+            if text_of(key).is_none() {
+                broken.push(format!("{name} names no {key}"));
+            }
+        }
+        let kind: Option<GearKind> = text_of("kind")
+            .and_then(|kind| serde_json::from_value(Value::String(kind.to_string())).ok());
+        if kind.is_none() {
+            broken.push(format!("{name} is of no kind a finding has"));
+        }
+        let model_year = match item.get("model_year") {
+            None | Some(Value::Null) => Some(None),
+            Some(year) => year.as_i64().map(Some),
+        };
+        if model_year.is_none() {
+            broken.push(format!("{name}'s model_year is not a year"));
+        }
+        if let (Some(kind), Some(make), Some(model), Some(model_year)) =
+            (kind, text_of("make"), text_of("model"), model_year)
+        {
+            let asked = finding_id(kind, make, model, model_year);
+            if !id.is_empty() && id != asked {
+                broken.push(format!(
+                    "{name} is not the id of its kind, make, model and year, which is {asked:?}"
+                ));
+            }
+        }
+        let state = match item.get("state") {
+            None => "todo",
+            Some(state) => state.as_str().unwrap_or(""),
+        };
+        let Some(at) = SWEEP_STATES.iter().position(|known| *known == state) else {
+            broken.push(format!(
+                "{name}'s state {state:?} is none of {}",
+                SWEEP_STATES.join(", ")
+            ));
+            continue;
+        };
+        counts[at] += 1;
+        let named = item.get("finding_id").and_then(Value::as_str);
+        match state {
+            "found" | "seeded" => match named {
+                None => broken.push(format!("{name} is {state} and names no finding_id")),
+                Some(finding) => {
+                    let held = passed.iter().find(|held| held.finding_id == finding);
+                    match held {
+                        None => broken.push(format!(
+                            "{name} is {state} as {finding:?}, which is no finding this check \
+                             passed"
+                        )),
+                        Some(held) if Some(held.kind) != kind => broken.push(format!(
+                            "{name} is {state} as {finding:?}, which is a {} finding",
+                            held.kind.as_str()
+                        )),
+                        Some(held) if held.method.kind.reads_the_web() != (state == "found") => {
+                            broken.push(format!(
+                                "{name} is {state} as {finding:?}, whose method is {}: found is \
+                                 a web method's finding and seeded is a seed's",
+                                serde_json::to_string(&held.method.kind)
+                                    .expect("a method kind serializes")
+                            ))
+                        }
+                        Some(_) => {}
+                    }
+                }
+            },
+            _ => {
+                if named.is_some() {
+                    broken.push(format!("{name} is {state} and names a finding_id"));
+                }
+                let why = item
+                    .get("why")
+                    .and_then(Value::as_str)
+                    .filter(|why| !why.trim().is_empty());
+                if state == "not_found" && why.is_none() {
+                    broken.push(format!("{name} is not_found and gives no why"));
+                }
+            }
+        }
+    }
+    if !broken.is_empty() {
+        let more = broken.len().saturating_sub(SWEEP_REFUSALS_SHOWN);
+        broken.truncate(SWEEP_REFUSALS_SHOWN);
+        let mut line = broken.join("; ");
+        if more > 0 {
+            line.push_str(&format!("; and {more} more"));
+        }
+        return Err(line);
+    }
+    let states: Vec<String> = SWEEP_STATES
+        .iter()
+        .zip(counts)
+        .map(|(state, count)| format!("{count} {state}"))
+        .collect();
+    Ok(format!(
+        "{} ({})",
+        plural(items.len(), "item"),
+        states.join(", ")
     ))
 }
 

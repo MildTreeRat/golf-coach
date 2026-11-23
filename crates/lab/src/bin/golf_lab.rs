@@ -185,7 +185,8 @@
 //!
 //! No script: each `PATH`, a finding's file or a gear tree (the folder holding `findings/`, the
 //! committed one being `gear/`), held to `contracts::gear`'s finding, to its place in the tree and
-//! to its raw folder, one line a file and a count after them (`golf_lab::gear`'s module doc).
+//! to its raw folder, one line a file and a count after them (`golf_lab::gear`'s module doc). A
+//! tree's `sweep.json`, if it has one, is one more line, held to the sweep's rules (M45 P11).
 //! Nothing is written. A path that is not there, or a folder holding no `findings/`, is refused
 //! before any file is read. Exit codes: 0 every file passed, 1 any refused, 2 usage or a path that
 //! is no file and no tree.

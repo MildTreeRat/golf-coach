@@ -16,7 +16,7 @@ to, is `contracts::gear`'s module doc (`crates/contracts/src/gear.rs`); this pag
 |---|---|---|
 | `findings/<kind>/<finding_id>.json` | One finding per file (`club_set`, `bag`, `ball`), its name its id. | A lookup method (below), never by hand. |
 | `raw/<finding_id>/` | Everything the lookup was given or answered, kept whole and read or not (D11): the raw answer, the cited pages' excerpts, the URLs, or for an import the rows it came from. Plain JSON. | The same writer, before the finding. |
-| `sweep.json` | The sweep's list of models and each item's state, including the ones not found and why. | The sweep phases (M45 P11, P39 to P45). Not here yet. |
+| `sweep.json` | The sweep's list of models and each item's state, including the ones not found and why (below). | M45 P11 wrote the list; the sweep phases (P39 to P45) set the states, through the `/gear-lookup` skill. |
 | `requests/` | Requests a golfer made from the phone and the lab answered, each naming its finding. | `golf-lab gear-requests` (M45 P23). Not here yet. |
 | `README.md` | This page. | By hand. |
 
@@ -25,6 +25,33 @@ with no raw folder, written by `golf-lab gear-bundle` and never by hand. Its `re
 the findings change, which is how a copy pushed to the phone wins over the bundled one (C6). The pin
 `the_committed_bundle_is_what_gear_bundle_makes_of_the_tree` (`crates/app/tests/gear_bundle.rs`) fails when
 the two differ, so **a change under `findings/` is committed with the bundle it makes**.
+
+## The sweep's list, `sweep.json` (M45 P11)
+
+The models the sweep looks up (the plan's D15): the eleven makers' club sets, bags and balls of model
+years 2022 to 2026, **one item per model**, a model's lofts, heads, colourways or colours being one
+finding's variants (C22). It is `{"scope": ..., "items": [...], "left_out": [...]}`, items in sweep order
+(maker group, then kind, then type, year and model), and the skill's `sweep <maker>` takes a group's `todo`
+items in that order. An item's keys:
+
+| Key | What it is |
+|---|---|
+| `id` | The id as asked, `finding_id(kind, make, model, model_year)`: what `golf-lab gear-lookup --item` reads and the skill's already-found rule looks for. |
+| `maker` | The sweep group, one of the eleven. A maker's own putter brand is the maker's (C22): Scotty Cameron's items are `Titleist`'s, Odyssey's and Toulon Design's are `Callaway`'s. |
+| `kind`, `make`, `model`, `model_year` | The item as the lookup is asked it. `make` is the brand it is sold under, `model` the maker's spelling, `model_year` the year it first went on sale (null where no page dated it). |
+| `type` | For a club set, which club it is (`driver`, `fairway`, `hybrid`, `utility`, `irons`, `wedge`, `putter`, `complete_set`). A reading aid. |
+| `source` | One page that showed the model and its year, where the lookup can start. Never a value's source. |
+| `note` | Anything a looker-up should know (a putter line's heads, a year in doubt). |
+| `state` | `todo`, `found` (with `finding_id`, the finding's own id, which may be dated where the item is not), `not_found` (with `why`), or `seeded` (with `finding_id`, a seed's: never looked up, the user's decision of 2026-11-18). |
+
+`gear-check gear/` reads it as one more file after the findings, and refuses it when an id is not its
+item's, an id is listed twice, a state is unknown, a `found` or `seeded` item names no finding of its kind
+that passed (or a seed as found, or a web finding as seeded), or a `not_found` item gives no why. Its `ok`
+line counts the items in each state. Models left out of the list on purpose (limited editions, tour-only
+and Japan-only models, junior sets, chippers, models first sold before 2022) are named by class in
+`scope`, and each one a listing session saw is in the file's own `left_out`, with why (D11: kept, though
+nothing reads it). A kind a maker sells none of in those years (Takomo's bags, say) is a line in
+`scope.absent` saying why, so no kind is missing silently. `gear-check` reads neither.
 
 ## The methods that write a finding
 

@@ -24,9 +24,16 @@ One or more items, separated by `;`:
   `data/processed/gear/requests/<id>.json` once the lab has imported it. Its `kind`, `make`, `model`,
   `model_year`, `notes` and photo (`<id>.<ext>` beside it, which the subagent reads as an image) are the
   item.
-- **`sweep <maker>`** or **`sweep <item id>`**: the `todo` items of `gear/sweep.json` (M45 P11) for that
-  maker, in file order, or the one item. An item that is `found`, `not_found` or `seeded` is passed over:
-  **a `seeded` item is never looked up** (the user's decision of 2026-11-18, the plan's P6 finding 4).
+- **`sweep <maker>`** or **`sweep <item id>`**: the `todo` items of `gear/sweep.json` (M45 P11) whose
+  `maker` is that maker (folded as `gear_slug` folds, so Ping is PING), in file order, or the one item.
+  `maker` is one of the sweep's eleven (Titleist, TaylorMade, Callaway, PING, Cobra, Mizuno, Srixon,
+  Cleveland, Wilson, PXG, Takomo), and `make` is the brand the finding is written under, so `sweep
+  Titleist` takes its Scotty Cameron putters too (make `Scotty Cameron`) and `sweep Callaway` its
+  Odyssey and Toulon Design ones (the plan's C22). An item is given to its subagent by its `kind`,
+  `make`, `model` and `model_year`, and its `note` and `source` (a page that showed the model and its
+  year) go on the brief's notes line as a place to start, never as a value's source. An item that is
+  `found`, `not_found` or `seeded` is passed over: **a `seeded` item is never looked up** (the user's
+  decision of 2026-11-18, the plan's P6 finding 4). `gear/README.md` gives the file's keys.
 
 No items, or ones you cannot place: stop and ask.
 
@@ -58,10 +65,15 @@ any `<id>-<yyyy>.json` beside it: `club_set Titleist T150` is the seeded `club-s
 
 ## 3. One subagent per item
 
-Launch each item as its own `general-purpose` subagent (it has WebSearch and WebFetch), **up to four at a
-time** in one message, with the brief below filled in. Four, so a session cut off mid-sweep loses one
-batch at most: `gear/sweep.json` is written between batches (§5). Fresh subagents, because a page read for
-one model is the thing most likely to leak into the next one's answer.
+Launch each item as its own `general-purpose` subagent (it has WebSearch and WebFetch), **one at a
+time, on Sonnet** (the Agent tool's `model: "sonnet"`), with the brief below filled in. **Never two
+subagents at once**: wait for one to answer, move its finding in (§4) and set its state in
+`gear/sweep.json` (§5) before the next is launched (the user's decision of 2026-11-22). M45 P11's first
+attempt launched eleven at once on Opus, and all eleven reached the 5-hour usage limit together,
+mid-research, with nothing on disk. One at a time, a session cut off mid-sweep loses one item at most.
+You, the session running this skill, stay on your own model; only the subagents are Sonnet. Fresh
+subagents, because a page read for one model is the thing most likely to leak into the next one's
+answer.
 
 Each subagent writes only into its own scratch tree, `target/gear-drafts/<id>/` (git-ignored), never into
 `gear/`. You move a finding in after it passes (§4), so `gear/` never holds a refused file and the bundle
@@ -80,7 +92,14 @@ SCRATCH TREE: <repo>/target/gear-drafts/<id>/   (write only here)
 NOW (UTC): <timestamp from §2>   MODEL: your own model id, as your environment names it.
 
 1. FIND. Search for the maker's own page for this model first (live), then an archived copy of it
-   (web.archive.org) if the live one is gone or behind a bot check, which you do not try to pass. A
+   (web.archive.org) if the live one is gone or behind a bot check, which you do not try to pass.
+   WebFetch cannot reach web.archive.org, so read an archived copy with plain curl into the scratch
+   tree and read the file with `python3 -I` (the user's rule of 2026-11-20):
+     curl -sL 'https://web.archive.org/cdx/search/cdx?url=<page>&output=json&limit=-5'  (snapshots)
+     curl -sL 'https://web.archive.org/web/<yyyymmdd>/<page>' -o <scratch tree>/pages/<name>.html
+   curl reaches web.archive.org and nothing else: a live page that refused WebFetch is not fetched
+   again with curl, a browser's user agent or any other way past its check. An archived page's
+   `quoted` is the text you read out of the file, verbatim, and its url is the web.archive.org one. A
    retailer's or review site's spec table may source a value the maker's pages do not print; its
    source title says what it is ("retailer: ..."). Where two pages disagree, the maker's wins and the
    notes say so. Fetch each page asking WebFetch to QUOTE the specification table and every passage
@@ -185,7 +204,7 @@ NOW (UTC): <timestamp from §2>   MODEL: your own model id, as your environment 
 
 ## 4. When the subagents answer
 
-For each `FOUND`, in one Bash call per batch:
+For each `FOUND`, in one Bash call, before the next subagent is launched:
 
 1. **Look again** (§2's two rules): nothing appeared at `gear/findings/<kind>/<id>.json` meanwhile, and the
    id is the one you expected. A subagent that spelled the model differently, or dated an undated item, has
@@ -227,8 +246,11 @@ EOF
 A file named there holds the same values in another form (the bundle reads values), so rewrite only the
 files this run wrote, from their bundle entries, and rerun the check.
 
-- **A sweep**: set each item's state in `gear/sweep.json` (`found` with its finding id, `not_found` with
-  its why), between batches and by you alone, never by a subagent, so two writers never edit one file.
+- **A sweep**: set each item's state in `gear/sweep.json` (`"state": "found"` with `"finding_id"`, the
+  finding's own id, or `"state": "not_found"` with `"why"`, a sentence), after each item and by you
+  alone, never by a subagent, so two writers never edit one file. Change no other key: an item's `id`
+  is the id as asked, `finding_id(kind, make, model, model_year)`, and `gear-check gear/` refuses a
+  `sweep.json` whose items break the rules `gear/README.md` gives, so it says when a hand edit slipped.
   A session cut off mid-sweep resumes from that file: its `todo` items are what is left, and a draft in
   `target/gear-drafts/` that passes `gear-check` can be moved in (§4) rather than looked up again.
 - **A request**: the finding answers it. `golf-lab gear-requests` (M45 P23) records the answer through

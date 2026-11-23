@@ -61,7 +61,7 @@ done:
 | **P8** | 🪟 The club-spec eval grades a findings tree; the dev method graded on the key | ✅ Done *(2026-11-19)* |
 | **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ✅ Done *(2026-11-19)* |
 | **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ✅ Done *(2026-11-20)* — gate waived by the user, no paid call |
-| **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ⬜ |
+| **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ✅ Done *(2026-11-22)* — 683 items, resumed after the usage limit |
 | **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ⬜ |
 | **P13** | 🪟 Shaft, grip and ferrule from length and lie | ⬜ |
 | **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ⬜ |
@@ -520,6 +520,38 @@ until the user decides.
 
 ### P11 — 🔎 The sweep list
 
+**Decided (user, 2026-11-22), after the first attempt hit the usage limit**: the attempt of 2026-11-20
+launched eleven research subagents at once, on Opus, one per maker or kind. All eleven reached the plan's
+5-hour usage limit together, mid-research, and none had written its list to disk, so nothing from them
+survives. Only the runner's own edits do (the skill, `crates/lab/src/gear.rs` and its tests, `gear/README.md`,
+all uncommitted). So P11 stays **one phase, done in parts**, strictly one after another:
+
+- **One part per maker group**, the groups P39 to P45 use. A part's research is finished, its rows written
+  into `gear/sweep.json`, checked and recorded in the parts table below **before the next part starts**.
+  Never two parts at once, and **never two research subagents at once**, within a part or across parts.
+- **Research subagents run on Sonnet** (the Agent tool's `model: "sonnet"`). The phase runner stays on its
+  own model. P11 writes this rule and the one-at-a-time rule into `.claude/skills/gear-lookup/SKILL.md`
+  beside the `curl` rule below, so the sweeps (P39 to P45) inherit both.
+- **A part's check**: `gear/sweep.json` parses, every row of the group has maker, kind, year and state, and
+  each maker in the group has its clubs by line, bags and balls listed, or a line saying why a kind is
+  absent (Takomo is irons only). Then the part's row below is ticked with its per-maker counts and the
+  date, and that is written to the file before the next part's research begins.
+- **No stop for the user's count check**: each part's counts go in the parts table and the phase's
+  finding, and the user reads them before the sweeps begin. This replaces "show the user the count per
+  maker before committing" below.
+- A session cut off mid-part resumes at the first part not ✅. That part's research starts again, but any
+  of its rows already in `sweep.json` are kept.
+
+| Part | Maker group | State |
+|---|---|---|
+| **a** | Titleist (with Scotty Cameron putters) | ✅ *(2026-11-22)* 68: driver 12, fairway 8, hybrid 6, utility 2, irons 8, wedge 3, Scotty Cameron putter 7, bag 8, ball 14 (2 seeded, 1 found); no box set |
+| **b** | TaylorMade | ✅ *(2026-11-22)* 113: driver 21, fairway 18, Rescue 16, utility 4, irons 15, wedge 5, putter 9, box set 2, bag 13, ball 10 |
+| **c** | Callaway (with Odyssey putters) | ✅ *(2026-11-22)* 163: driver 28, fairway 26, hybrid 19, utility 2, irons 30, wedge 4, Odyssey and Toulon putter 17, bag 20, ball 17; no box set, no Callaway-named putter |
+| **d** | Ping | ✅ *(2026-11-22)* 44: driver 9, fairway 7, hybrid 3, utility 2, irons 12, wedge 3, putter 5, bag 3 (1 found); no ball, no box set |
+| **e** | Cobra and Mizuno | ✅ *(2026-11-22)* Cobra 51: driver 8, fairway 7, hybrid 9, utility 1, irons 14, wedge 1, putter 5, box set 1, bag 5 (1 found); no ball. Mizuno 47: driver 5, fairway 4, hybrid 3, utility 4, irons 18, wedge 3, putter 2, bag 2, ball 6 (1 found); no box set |
+| **f** | Srixon and Cleveland | ✅ *(2026-11-22)* Srixon 55: driver 9, fairway 3, hybrid 3, utility 3, irons 11, bag 6, ball 20 (1 found); no wedge, putter or box set (Cleveland's). Cleveland 23: driver 2, fairway 2, hybrid 2, irons 2, wedge 8, putter 2, box set 2, bag 3; no ball, no utility |
+| **g** | Wilson, PXG and Takomo (irons) | ✅ *(2026-11-22)* Wilson 55: driver 7, fairway 4, hybrid 3, utility 1, irons 12, wedge 2, putter 2, box set 5, bag 10, ball 9 (1 found). PXG 56: driver 9, fairway 7, hybrid 7, utility 2, irons 16, wedge 2, putter 3, box set 1, bag 6, ball 3 (1 found). Takomo 8: utility 1, irons 7 (1 found); every other kind out of scope |
+
 **Decided (user, 2026-11-20)**: plain `curl` to web.archive.org is **allowed** as a fallback when a maker's page refuses the fetcher (WebFetch cannot reach the archive; P7 and P8 both met 403 and 429 from makers' sites). P11 writes this rule into `.claude/skills/gear-lookup/SKILL.md` before its research, so the sweeps (P39 to P45) inherit it.
 
 **Decided (user, 2026-11-18)**: the two seeded models, the Titleist T150 (2023) and the T250 (2025), go in
@@ -527,8 +559,8 @@ until the user decides.
 
 **Do**: research each maker's model lines for 2022 to 2026 (clubs by line, bags, balls; Takomo irons only;
 C22's putter brands), and write `gear/sweep.json`: one item per model with its maker, kind, year and state
-(`todo`, `found`, `not_found` with why). Show the user the count per maker before committing.
-**Done**: the list is committed, and its counts are in the finding.
+(`todo`, `found`, `not_found` with why), one part at a time as the parts table above says.
+**Done**: all seven parts are ✅, the list is committed, and its counts per maker are in the finding.
 
 ### P12 — 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges
 
@@ -708,6 +740,10 @@ fan it out, open a club, both drawers, the toggle, a request, an export, the lab
 and the answer appearing. The drill flows still pass. The workspace runs once.
 
 ### P39 to P45 — 🔎 The sweep, one maker group per phase
+
+**Decided (user, 2026-11-22)**: each lookup's subagent runs on **Sonnet**, and lookups run **one at a time**,
+never two subagents at once (P11 writes both into the skill). Parallel lookups on Opus spent the 5-hour
+usage limit within minutes in P11's first attempt.
 
 **Decided (user, 2026-11-20)**: plain `curl` to web.archive.org is allowed when a maker's page refuses the fetcher (P11 writes it into the skill).
 
@@ -1357,3 +1393,93 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 6. **For P48**: Exit 2 holds by this waiver. Dev's findings pass `gear-check` (P8), and prod has none to
    check. The decisions the user added on 2026-11-20 at the heads of P10, P11 and P39 to P45 were committed
    with this phase.
+
+### P11 (2026-11-20, cut off by the usage limit, then resumed and done on 2026-11-22)
+
+1. **The list is in**: `gear/sweep.json`, 683 items over the eleven makers, 673 `todo`, 8 `found` and 2
+   `seeded`. The 10 that are not `todo` are the findings already in `gear/` that fall in 2022 to 2026: the
+   T150 (2023) and T250 (2025) seeds, and P7's and P8's Pro V1 (2025), i230, KING TEC Hybrid, JPX925 Forged,
+   ZX7 Mk II, Staff Model CB, 0311 XP GEN7 and 201 MKII, each matched by its exact id. Beside them are
+   153 models left out by name with why, in the file's own `left_out`, and 13 `scope.absent` lines for
+   the kinds a maker does not sell. `gear-check gear/` passes 16 files (the 15 findings, and the sweep
+   with its state counts). The bundle pin passes (no finding changed, so `gear-bundle` did not run).
+   Docs truth passes (91). The per-maker counts are the parts table's, and in sum:
+
+   | Maker | Items | Clubs | Bags | Balls | Null year | Left out |
+   |---|---|---|---|---|---|---|
+   | Titleist (with Scotty Cameron) | 68 | 46 | 8 | 14 | 0 | 30 |
+   | TaylorMade | 113 | 90 | 13 | 10 | 1 | 29 |
+   | Callaway (with Odyssey, Toulon) | 163 | 126 | 20 | 17 | 1 | 30 |
+   | PING | 44 | 41 | 3 | none sold | 0 | 18 |
+   | Cobra | 51 | 46 | 5 | none sold | 1 | 7 |
+   | Mizuno | 47 | 39 | 2 | 6 | 0 | 10 |
+   | Srixon | 55 | 29 | 6 | 20 | 0 | 5 |
+   | Cleveland | 23 | 20 | 3 | none sold | 2 | 10 |
+   | Wilson | 55 | 36 | 10 | 9 | 3 | 8 |
+   | PXG | 56 | 47 | 6 | 3 | 0 | 5 |
+   | Takomo (irons only) | 8 | 8 | out of scope | out of scope | 1 | 1 |
+
+2. **Resumed: the first attempt's code was kept as it stood.** It had added `check_sweep` to
+   `crates/lab/src/gear.rs` (P5 finding 5), which gives `gear-check` its sweep line. That attempt also
+   left three tests in `crates/lab/tests/gear.rs`, the binary's doc line, `gear/README.md`'s sweep
+   section (keys and rules) and the skill's §1 and §5 (the item keys, and `sweep <maker>` taking a
+   maker's putter brands). All of it was checked against what P7 finding 3 and P9 finding 9 left to P11,
+   and it matches: the keys `sweep_item` reads are unchanged, so it and its test did not move. `cargo
+   test -p golf-lab` passes whole, fmt is clean, and clippy holds at 19 (P9's count). This session added the
+   rules the user's decision of 2026-11-22 asks for to the skill's §3: one subagent at a time, on Sonnet,
+   each item moved in and its state set before the next. That replaces "up to four at a time". It also
+   amended the README for `left_out` and `scope.absent`.
+3. **The decision's premise was wrong in one place, and the research was redone anyway.** Six of the
+   first attempt's lists had in fact reached disk, whole, in `target/gear-sweep/`: Titleist clubs,
+   Scotty Cameron, TaylorMade clubs, Odyssey, PING clubs and Takomo. The decision says the part's
+   research starts again, so it did. The first subagent was given one of those lists as a hint to check
+   at the end, and **it copied it whole in 37 seconds** (items, sources and `left_out` identical), with
+   "taken from the earlier draft" in its doubts. That copy was set aside (`target/gear-sweep/
+   titleist-clubs.p11-copied.json`), the brief now forbids opening those files, and the list was made
+   again. **For P39 to P45**: a Sonnet subagent given an earlier answer as a "hint" returns it. Give a
+   lookup subagent no earlier draft, which the skill's §4 already avoids by moving a passing draft in
+   rather than re-briefing it.
+4. **How it ran.** 21 Sonnet subagent runs, strictly one after another: one or two lists for each smaller
+   maker, three for Titleist, Callaway and TaylorMade (woods apart from the rest), plus the discarded copy
+   and a second PXG run. Each took 0.5 to 5 minutes and 67k to 131k subagent tokens, and none reached a
+   limit. Their brief, `assemble.py` (which folds ids as `gear_slug` does, keeps every state already set
+   in `sweep.json`, and matches the committed findings) and their lists are in `target/gear-sweep/p11/`.
+   They are git-ignored and not committed, because no later phase reads them. **Three subagents said "the
+   web search budget ran out"** partway (PXG, then its second run, then Takomo). PXG's bags and balls
+   needed a second, fresh subagent, which finished them. **For P39 to P45**: when a lookup reports a spent
+   search budget, its next item gets a fresh subagent, which is the skill's rule anyway.
+5. **What the runner changed in the subagents' lists**, so that ids fold apart and follow the skill's
+   naming rule (step 2). (a) It stripped a year label from a model (Titleist's "T150 (2023)" and five
+   like it, which would have made `club-set-titleist-t150-2023-2023` and missed the seed). (b) It folded
+   the TSR2+ Fairway into the TSR2 Fairway's note, because "TSR2+" folds to "TSR2". (c) It dropped the
+   type word from three drivers sold as drivers only (TSR4, GT4, GTS4). (d) It added the type word where
+   a name is sold as woods too: TaylorMade's Stealth and Stealth HD irons, Callaway's Rogue ST Pro irons,
+   PING's G430 and G440 irons, Cobra's KING TEC irons, Mizuno's ST-G, ST-Z 230, ST-MAX 230 and JPX One
+   woods, and Wilson's Infinite wedge. Srixon's ZX5 and ZX7 Mk II irons keep no type word, because P8's
+   ZX7 Mk II finding is named that way. The brief now says all four, so the sweep phases inherit none of
+   these slips. A lookup that names a model otherwise still lands, as `found` with the finding's own id.
+6. **For P43: Cobra's list holds a model's heads together where the others list them apart.** One "KING
+   LTDx Driver" item covers the LTDx, LS and Max heads, and Darkspeed, DS-Adapt and OPTM are listed the
+   same way. TaylorMade's Qi10, Qi10 Max and Qi10 LS are three items, as are Callaway's and PING's heads.
+   Both are C22 findings, the Cobra heads becoming variants. P43 keeps the items as listed, so the two
+   shapes stay as they are rather than being split by hand.
+7. **For P40, P41 and P42: bags are the softest part of the list.** A bag line first sold before 2022 is
+   left out even where yearly editions followed (PING's Hoofer lines, Titleist's Hybrid 14 and Players 4
+   Plus). A bag the maker or a retailer dates by year is an item a year (TaylorMade's Tour Staff 2023 to
+   2026, Callaway's Fairway 14 and Fairway+ 2022 to 2026). Most bag years are a retailer's model-year
+   label, with no launch release. When a later edition turns out to be the earlier one's specification,
+   mark it `found` with the earlier edition's finding id. `check_sweep` allows a `finding_id` that is not
+   the item's own, so no lookup is spent on it. **For P42**: P7's `bag-ping-hoofer-14` is in the
+   database and not in the list.
+8. **For P39 to P45: nine items have no year** (TaylorMade's Noodle Long & Soft, Callaway's Par 3 HD,
+   Cobra's Ultralight Pro Plus Stand Bag, Cleveland's Lightweight Stand and Cart, Wilson's Deep Red Tour,
+   PlayerFit and Tour Velocity sets, and Takomo's 101T). If a lookup finds one first sold before 2022,
+   it marks it `not_found` with that reason, rather than writing a finding the sweep's scope leaves out.
+   Each item's `note` carries its listing session's doubt, where it had one. The doubts are mostly dates
+   taken from a search summary, and on a refused maker page. **For P39**: Titleist's GTS hybrids (tour
+   debut November 2026) and the 2027 Pro V1 and Pro V1x are left out as having no retail date in scope.
+9. **Out of scope by year, and still in the database**: P8's R9 460 (2009), P790 (2019), Apex DCB (2021)
+   and Launcher XL Halo (2021) are not in the list. Cleveland left metalwoods and irons by February 2026
+   (MyGolfSpy, in its `absent` line), so its list stops there.
+10. **For P47**: `gear/README.md` gives `sweep.json`'s keys and `gear-check`'s sweep line. ARCHITECTURE
+    §1 names neither `gear-check` nor the sweep line (P5 finding 6).

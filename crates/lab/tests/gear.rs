@@ -7,7 +7,8 @@
 //! - **`gear-check`**: one line a file and a count, `ok` or `refused` with the contract's words; a
 //!   file in the wrong place refused by name; a finding whose raw folder is missing or empty
 //!   refused (D11); a file checked alone, in its tree and out of one; and a path that is not there,
-//!   or a folder holding no `findings/`, refused before any file is read;
+//!   or a folder holding no `findings/`, refused before any file is read; and a tree's
+//!   `sweep.json` as one more line, its states counted or every broken rule named [M45 P11];
 //! - **`gear-bundle`**: an empty tree's first bundle at revision 0 and a tree with findings at 1,
 //!   sorted by id with the raw folders left out; the same tree again writing nothing; a change of
 //!   findings raising the revision by one, and only that; a tree `gear-check` refuses, or a bundle
@@ -19,9 +20,11 @@ use std::process::{Command, Output};
 
 use contracts::club::ClubId;
 use contracts::club_spec::ClubSpec;
-use contracts::gear::{Appearance, Finding, GearKind, LookupMethod, MethodKind, Source};
+use contracts::gear::{
+    finding_id, Appearance, Finding, GearKind, LookupMethod, MethodKind, Source,
+};
 use contracts::Timestamp;
-use serde_json::Value;
+use serde_json::{json, Value};
 use storage::findings::{path_in_tree, read_bundle};
 
 fn golf_lab(args: &[&str]) -> Output {
@@ -306,6 +309,213 @@ fn gear_check_passes_an_empty_tree_with_a_count_of_none() {
     let out = golf_lab(&["gear-check", arg(root.path())]);
     assert_eq!(out.status.code(), Some(0));
     assert_eq!(text(&out.stdout), "0 files checked: 0 ok, 0 refused\n");
+}
+
+// --- gear-check: the sweep's list [M45 P11] -------------------------------------------------
+
+/// A sweep item as P11 writes one, its id the id as asked.
+fn item(kind: GearKind, model: &str, year: Option<i64>, state: &str) -> Value {
+    json!({
+        "id": finding_id(kind, "Titleist", model, year),
+        "maker": "Titleist",
+        "kind": kind.as_str(),
+        "make": "Titleist",
+        "model": model,
+        "model_year": year,
+        "state": state,
+    })
+}
+
+/// `item`, in a state that names its finding.
+fn item_as(kind: GearKind, model: &str, year: Option<i64>, state: &str, finding: &str) -> Value {
+    let mut value = item(kind, model, year, state);
+    value["finding_id"] = finding.into();
+    value
+}
+
+fn put_sweep(root: &Path, items: Vec<Value>) -> PathBuf {
+    let path = root.join("sweep.json");
+    let text = serde_json::to_string_pretty(&json!({"items": items})).unwrap();
+    fs::write(&path, text).unwrap();
+    path
+}
+
+/// `finding` as a seed: the golfer typed it, so its source is their word and has no page.
+fn typed(mut finding: Finding) -> Finding {
+    finding.method = LookupMethod {
+        kind: MethodKind::Typed,
+        tool: "golf-coach".into(),
+        model: String::new(),
+    };
+    for source in &mut finding.sources {
+        source.url = None;
+    }
+    finding
+}
+
+#[test]
+fn gear_check_counts_a_trees_sweep_as_one_more_file_after_its_findings() {
+    let root = tree();
+    let found = put(root.path(), &t150());
+    let seed = put(root.path(), &typed(t250()));
+    let mut not_found = item(GearKind::ClubSet, "T275", None, "not_found");
+    not_found["why"] = "no page shows a Titleist T275 exists".into();
+    let mut stateless = item(GearKind::Ball, "AVX", Some(2024), "todo");
+    stateless.as_object_mut().unwrap().remove("state");
+    let sweep = put_sweep(
+        root.path(),
+        vec![
+            // Asked with no year, and dated by its lookup: the finding's id is its own.
+            item_as(
+                GearKind::ClubSet,
+                "T150",
+                None,
+                "found",
+                "club-set-titleist-t150-2023",
+            ),
+            item_as(
+                GearKind::ClubSet,
+                "T250",
+                Some(2025),
+                "seeded",
+                "club-set-titleist-t250-2025",
+            ),
+            not_found,
+            item(GearKind::Ball, "Pro V1", Some(2025), "todo"),
+            stateless,
+        ],
+    );
+    let out = golf_lab(&["gear-check", arg(root.path())]);
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out.stdout));
+    assert_eq!(
+        text(&out.stdout),
+        format!(
+            "ok       {}\nok       {}\nok       {}: 5 items (2 todo, 1 found, 1 not_found, 1 \
+             seeded)\n3 files checked: 3 ok, 0 refused\n",
+            found.display(),
+            seed.display(),
+            sweep.display()
+        )
+    );
+}
+
+#[test]
+fn gear_check_refuses_a_sweep_whose_items_break_its_rules_and_names_each() {
+    let root = tree();
+    put(root.path(), &t150());
+    let mut wrong_id = item(GearKind::ClubSet, "T100", Some(2025), "todo");
+    wrong_id["id"] = "club-set-titleist-t100".into();
+    let twice = item(GearKind::Ball, "Pro V1", Some(2025), "todo");
+    let mut no_maker = item(GearKind::Bag, "Players 4", None, "todo");
+    no_maker.as_object_mut().unwrap().remove("maker");
+    let mut no_year = item(GearKind::Bag, "Players 5", None, "todo");
+    no_year["model_year"] = "2024".into();
+    let sweep = put_sweep(
+        root.path(),
+        vec![
+            wrong_id,
+            twice.clone(),
+            twice,
+            no_maker,
+            no_year,
+            item(GearKind::ClubSet, "T275", None, "not_found"),
+            item_as(
+                GearKind::ClubSet,
+                "T150",
+                Some(2023),
+                "seeded",
+                "club-set-titleist-t150-2023",
+            ),
+            item_as(
+                GearKind::ClubSet,
+                "T350",
+                Some(2025),
+                "found",
+                "club-set-titleist-t350-2025",
+            ),
+            item_as(
+                GearKind::Ball,
+                "AVX",
+                Some(2024),
+                "found",
+                "club-set-titleist-t150-2023",
+            ),
+            item_as(GearKind::ClubSet, "T200", Some(2023), "todo", "x"),
+            item(GearKind::ClubSet, "U505", Some(2025), "done"),
+        ],
+    );
+
+    let out = golf_lab(&["gear-check", arg(root.path())]);
+    assert_eq!(out.status.code(), Some(1));
+    let stdout = text(&out.stdout);
+    let lines: Vec<&str> = stdout.lines().collect();
+    assert_eq!(lines.len(), 3, "{stdout}");
+    assert!(lines[0].starts_with("ok       "), "{stdout}");
+    let refused = lines[1]
+        .strip_prefix(&format!("refused  {}: ", sweep.display()))
+        .unwrap_or_else(|| panic!("{stdout}"));
+    let each: Vec<&str> = refused.split("; ").collect();
+    assert_eq!(
+        each,
+        [
+            "item \"club-set-titleist-t100\" is not the id of its kind, make, model and year, \
+             which is \"club-set-titleist-t100-2025\"",
+            "item \"ball-titleist-pro-v1-2025\" is listed twice",
+            "item \"bag-titleist-players-4\" names no maker",
+            "item \"bag-titleist-players-5\"'s model_year is not a year",
+            "item \"club-set-titleist-t275\" is not_found and gives no why",
+            "item \"club-set-titleist-t150-2023\" is seeded as \"club-set-titleist-t150-2023\", \
+             whose method is \"agent\": found is a web method's finding and seeded is a seed's",
+            "item \"club-set-titleist-t350-2025\" is found as \"club-set-titleist-t350-2025\", \
+             which is no finding this check passed",
+            "item \"ball-titleist-avx-2024\" is found as \"club-set-titleist-t150-2023\", which \
+             is a club_set finding",
+            "item \"club-set-titleist-t200-2023\" is todo and names a finding_id",
+            "item \"club-set-titleist-u505-2025\"'s state \"done\" is none of todo, found, \
+             not_found, seeded",
+        ],
+        "{stdout}"
+    );
+    assert_eq!(lines[2], "2 files checked: 1 ok, 1 refused");
+}
+
+#[test]
+fn gear_check_refuses_a_sweep_it_cannot_read_and_counts_what_it_does_not_show() {
+    let root = tree();
+    let sweep = root.path().join("sweep.json");
+    for (text_of_sweep, why) in [
+        ("{\"items\": [", "does not read: "),
+        ("{\"models\": []}", "holds no \"items\" list"),
+    ] {
+        fs::write(&sweep, text_of_sweep).unwrap();
+        let out = golf_lab(&["gear-check", arg(root.path())]);
+        assert_eq!(out.status.code(), Some(1));
+        assert!(
+            text(&out.stdout).starts_with(&format!("refused  {}: {why}", sweep.display())),
+            "{}",
+            text(&out.stdout)
+        );
+    }
+    // Twelve items with no id: ten named, and the other two counted.
+    put_sweep(
+        root.path(),
+        vec![
+            json!({"maker": "Titleist", "kind": "ball", "make": "Titleist",
+        "model": "Pro V1", "model_year": 2025});
+            12
+        ],
+    );
+    let out = golf_lab(&["gear-check", arg(root.path())]);
+    assert_eq!(out.status.code(), Some(1));
+    let stdout = text(&out.stdout);
+    assert!(
+        stdout.contains("item 1 names no id; item 2 names no id"),
+        "{stdout}"
+    );
+    assert!(
+        stdout.contains("item 10 names no id; and 2 more\n"),
+        "{stdout}"
+    );
 }
 
 // --- gear-bundle ------------------------------------------------------------------------------
