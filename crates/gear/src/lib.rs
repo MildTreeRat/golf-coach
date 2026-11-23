@@ -21,8 +21,13 @@
 //! fit and the strikes compose with no conversion anywhere. Right-handed with `+y` up because that
 //! is RealityKit's and USD's convention, so Swift needs no axis swap, only a scale of 0.001 at the
 //! root to reach RealityKit's metres. The file says its unit in its header ([`GMESH_UNIT`]), so that
-//! scale is read and never assumed. What `+x` and `+z` mean on a club (heel to toe, face to back)
-//! is each shape's to say, from P13.
+//! scale is read and never assumed.
+//!
+//! **A club is built at address** (P13, `shaft.rs`'s doc): the ground is `y = 0`, the shaft's axis
+//! rises at the lie from the ground point at the origin, leaning toward `+x`, and the face looks
+//! along `+z`. For a right-handed club, `+x` runs toe to heel toward the golfer and `+z` is the
+//! target. A club's length runs from the origin up the axis to the grip cap's top, and every head
+//! is built in this frame so that it fits the shaft with no transform between them.
 //!
 //! **Triangles wind counter-clockwise seen from outside, and every normal points out.** That is
 //! SceneKit's default front face, and the plan takes it to be RealityKit's; P28 is where it is first
@@ -65,10 +70,17 @@
 //! - [`Mesh::weld`], which keeps each exactly repeated vertex once, and the two checks the shapes'
 //!   pins read off a mesh: [`Mesh::is_closed`] and [`Mesh::volume`].
 //!
+//! # The shapes
+//!
+//! - [`ShaftAssembly`] (P13): the shaft, stepped for steel and a smooth taper otherwise, the
+//!   ferrule and the crosshatched grip, from a length, a lie, a material and the head's [`Hosel`],
+//!   inside [`SHAFT_ASSEMBLY_TRIANGLES`].
+//!
 //! # Not here yet
 //!
-//! The shapes themselves (P13 to P19), the scene of nodes and transforms (P20), the typical-value
-//! table `typical.json` (C21, P20) and the triangle budgets (C19, pinned with each shape from P14).
+//! The heads, the bag and the ball (P14 to P19), the scene of nodes and transforms (P20), the
+//! typical-value table `typical.json` (C21, P20) and C19's triangle budgets for a club, a bag, a
+//! ball and a scene (pinned with each shape from P14).
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
 
@@ -76,12 +88,16 @@ mod cache;
 mod geom;
 mod gmesh;
 mod mesh;
+mod shaft;
 mod surface;
 
 pub use cache::{cache_path, content_hash, ContentHash};
 pub use geom::{Transform, P2, V3};
 pub use gmesh::{read_gmesh, write_gmesh, GmeshError, GMESH_FORMAT, GMESH_UNIT};
 pub use mesh::{Group, Mesh, MeshError, NORMAL_TOLERANCE};
+pub use shaft::{
+    address_frame, Hosel, ShaftAssembly, GRIP_CAP_MM, GRIP_LENGTH_MM, SHAFT_ASSEMBLY_TRIANGLES,
+};
 pub use surface::{extrude, lathe, loft, sweep, triangulate, Outline, Surface};
 
 /// The mesh generator's version: the directory a cached mesh sits in (C18). Raise it in the same

@@ -12,9 +12,9 @@ description = "The golfer's gear drawn from its specification: meshes for clubs,
 # `crates/ocr/tests/ort_reach.rs` guards this crate on. The content hash is hand-rolled for the same
 # reason (`cache.rs` says why that one is safe to hand-roll and `storage`'s SHA-256 was not).
 [dependencies]
-# The shapes a mesh is built from: a club's `ClubSpec` and a finding's appearance (P13 onward). P12
-# reads none of them yet; the edge is declared with the crate so that C20's list is the manifest from
-# the first commit.
+# The shapes a mesh is built from: a club's `ClubSpec` and a finding's appearance. P13's shaft is
+# the first to read one (`ShaftMaterial`); the edge was declared with the crate in P12 so that C20's
+# list is the manifest from the first commit.
 contracts = { path = "../contracts" }
 serde.workspace = true
 serde_json.workspace = true

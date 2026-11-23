@@ -63,7 +63,7 @@ done:
 | **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ✅ Done *(2026-11-20)* — gate waived by the user, no paid call |
 | **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ✅ Done *(2026-11-22)* — 683 items, resumed after the usage limit |
 | **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ✅ Done *(2026-11-22)* |
-| **P13** | 🪟 Shaft, grip and ferrule from length and lie | ⬜ |
+| **P13** | 🪟 Shaft, grip and ferrule from length and lie | ✅ Done *(2026-11-22)* |
 | **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ⬜ |
 | **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ⬜ |
 | **P16** | 🪟 Wedges and putters | ⬜ |
@@ -1554,3 +1554,80 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 12. **For P47**: CLAUDE.md says "Fourteen crates", which was one behind before this phase (`app` made
     fifteen), and `gear` makes sixteen. Its crate table and `docs/ARCHITECTURE.md` should name `gear`. Docs
     truth pins no crate count, so nothing failed.
+
+### P13 (2026-11-22)
+
+1. **`crates/gear/src/shaft.rs` is built.** It holds `ShaftAssembly { length_in, lie_deg, material, hosel }`,
+   `Hosel` (with provisional `IRON` and `WOOD`), `address_frame(lie_deg)`, `GRIP_CAP_MM` (1/8 in),
+   `GRIP_LENGTH_MM` (10.5 in) and `SHAFT_ASSEMBLY_TRIANGLES` (8,000). The assembly is one part, `"shaft"`,
+   and one mesh with three groups: `shaft`, `ferrule` (left out when `ferrule_mm` is 0) and `grip`. Each
+   group is its own closed solid, and the parts overlap where a real club's do. Measured off the mesh, the
+   grip cap's top is the spec's length up the fitted axis to within 0.01 mm, against the plan's 1 mm, and
+   the lie is within 1e-6°. A steel 7 iron is 5,460 triangles and a graphite driver 5,316 (the grip alone
+   is 4,260). `tests/shaft.rs` holds 14 pins, and `shaft.rs` has 3 unit tests. `cargo test -p gear`
+   passes, fmt is clean, clippy holds at 0 on `gear`, `ort_reach` and `golf-mcp`'s `edges` pass, and docs
+   truth passes (91). **`MESH_VERSION` stays 1**: a new part moves no existing vertex, and no mesh has
+   been cached on a phone yet.
+2. **The address frame (for P14, P16 and P17).** The ground is `y = 0`. The origin is the **ground
+   point**, where the shaft's axis meets the ground. The axis lies in `z = 0` and leans toward `+x` at the
+   lie, and the face looks along `+z`. For a right-handed club, `+x` runs toe to heel toward the golfer,
+   the toe is at `-x` and `+z` is the target, which RealityKit's default camera (looking down `-z`) faces.
+   `shaft.rs`'s module doc says this, and so does the crate doc's *Coordinates*. **A head must** put its
+   sole on `y = 0` and its hosel's axis on `address_frame(lie).direction(V3::Y)`, with the hosel's top at
+   `Hosel::top_mm` up that axis and the top's diameter at `outer_diameter_mm`, which the ferrule's foot
+   matches. Build the hosel in the shaft's own frame (axis up `+y` from the origin) and place it by
+   `address_frame(lie)`. The shaft also turns half a turn about its own axis first, so its lathe seams
+   face `-z`; a head need not. The length runs from the origin up the axis to the cap. The USGA's 60°
+   plane set at the heel can differ from it by a few millimetres when a heel sits off the axis, and that
+   difference is not drawn.
+3. **For P15 and P17: C10's face frame is left-handed for a right-handed club, in any right-handed
+   space.** Heel to toe, low to high and out of the face cannot all be positive axes of one right-handed
+   frame, and `Transform::frame` refuses a left-handed one. P12 finding 9's suggested frame would be
+   refused. Here heel to toe is `-x` (roughly, before loft). So give the face frame as a right-handed
+   `Transform` whose local `x` runs **toe to heel**, with `y` low to high and `z` out of the face. Then a
+   strike's `offset_h_mm` (+ toward the toe, `crates/contracts/src/face_impact.rs`) lands at local
+   `-offset_h_mm`. Write that flip down where the face map is built (**for P27** too). **For P20**: no M45
+   decision names handedness, and neither `ClubSpec` nor `PlayerGear` carries it. A left-handed club would
+   be this mesh mirrored `z` to `-z` with every triangle's winding reversed, and `Transform` has no
+   reflection.
+4. **For P14 and P17: `Hosel::IRON` and `Hosel::WOOD` are provisional, this phase's estimates.** `IRON`
+   is a top 2.5 in up the axis, a 1.375 in bore, a 0.355 in tip, a 0.540 in diameter at the top and a
+   0.75 in ferrule. `WOOD` is a top 60 mm up, a 1.5 in bore, a 0.335 in tip, a 0.500 in top and a 0.5 in
+   ferrule. Each head shape replaces or keeps them with the hosel it draws. A head's hosel belongs to the
+   head's own part (`"iron-head"`), so the shaft's tip, inside the bore, is hidden by it. **C19's
+   constants are still P14's**: `SHAFT_ASSEMBLY_TRIANGLES` is this assembly's share (a fifth of 40,000),
+   not C19's figure, and a club's budget pin sums a head and its assembly.
+5. **For P20: every value `ShaftAssembly` takes is known.** Length and lie are `f64`, not `Option`. P20
+   fills an unknown one from C21's typical table, and the club view says so. **`material: None` is the
+   one gap drawn without the table**: a plain smooth taper in the neutral material `shaft`, because steps
+   would claim steel. That is not a C21 case, so there is no club-view line and no drawer row (rule 6).
+   The cache key is `ShaftAssembly::content_hash()`, which is `content_hash("shaft", self)`. Colours are
+   not inputs, because they are materials.
+6. **For P29: the materials the assembly names.** The shaft group's material is `steel`, `graphite` or
+   `multi_material` (the spec's wire name, with only steel stepped), or `shaft` when unknown. The other two
+   are `ferrule` and `grip`. Their colours come from the appearance's `shaft_colour`, `ferrule_colour` and
+   `grip_colours` (the main one first). The grip is one group, so a second grip colour has no submesh yet.
+   If two-tone grips are wanted, split the grip's rows into two groups in `ShaftAssembly::grip`, which
+   costs no triangles.
+7. **The grip's pattern is geometry, not a texture** (rule 8). It is a crosshatch of shallow helical
+   grooves: five each way, 0.35 mm deep, about 24 mm pitch, sampled six times per groove round and along
+   so the lattice lands on vertices. It fades out over 8 mm before the cap and well above the mouth. The
+   grip is a `loft` of rings closed by rings shrunk to the axis, because a lathe cannot vary the radius
+   round the axis. Its UVs run `u` round (the seam at `-z`) and `v` from the mouth's centre to the cap's,
+   should lettering (C4) ever go on a grip. The rejected alternatives were circumferential ribs (cheaper,
+   but they read as a cord wrap) and a texture (Swift drawing a shape).
+8. **For P16: putters.** The grip here is round. A putter's grip has a flat front, which this does not
+   draw; the natural change is a D-shaped section in `shaft.rs`'s `ring`. Putter shafts are often bent,
+   and this one is straight. A putter with no ferrule is `Hosel { ferrule_mm: 0.0, .. }`. The putter in
+   `tests/shaft.rs` uses `Hosel::IRON` as a stand-in.
+9. **For P14 to P19: `crates/gear/tests/common/mod.rs` holds the helpers the shape tests share.** They
+   are `assert_sound`, `group_points` (distinct by bits), `group_alone` (one group as its own mesh for
+   `is_closed` and `volume`), `Axis::principal` (a solid of revolution's axis fitted to its points), and
+   `rings`. Pins measure the mesh rather than ask the builder. `tests/shapes.rs` keeps its own
+   `assert_sound`, untouched.
+10. **What is not drawn.** A graphite iron shaft's tip is 0.370 in and a steel one's 0.355 in. Here the tip
+    is the hosel's bore for every material, so the 0.38 mm difference is not drawn. Every shaft has a
+    0.600 in butt, and every grip is a standard men's round grip. The spec's `grip` string (a midsize, say)
+    is not read.
+11. **For P47**: the docs that name `crates/gear` should state the address frame (finding 2) as the
+    convention every shape keeps.
