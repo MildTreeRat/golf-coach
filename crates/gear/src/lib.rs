@@ -103,17 +103,26 @@
 //!   its shape's hosel ([`WoodShape::hosel`], a driver's is [`Hosel::WOOD`]), with a sleeve under
 //!   the ferrule where the hosel is adjustable, and a badge and the club's mark on its sole. A
 //!   high-lofted face is drawn in at the heel to stop at the hosel.
+//! - [`GolfBag`] (P18, `bag.rs`): a stand, cart, carry or tour staff bag (`contracts::gear::BagType`,
+//!   whose doc defines each), in its own frame with its axis up `+y` and its front along `+z`: a
+//!   shell of four bands, a cuff round the mouth, the walls that cut the mouth into the spec's
+//!   openings (each the same area), cushioned pockets, an open cup the ball is drawn in, one strap
+//!   or two, a stand bag's legs, and stitches either side of each band's seam. [`DrawnBag`] gives
+//!   it with how it rests (upright, or leant back onto its legs), the ball's place and a lettering
+//!   region for the maker's name ([`LetteringRole::Maker`]), and [`GolfBag::mouth_slots`] where
+//!   each club stands, head up, at the mouth.
 //!
 //! C19's triangle budgets are `budget.rs`'s ([`CLUB_TRIANGLES`] and the rest), each pinned by the
 //! tests of the shape it bounds.
 //!
 //! # Not here yet
 //!
-//! The bag and the ball (P18, P19), the scene of nodes and transforms (P20), and the
-//! typical-value table `typical.json` (C21, P20).
+//! The ball (P19), the scene of nodes and transforms (P20), and the typical-value table
+//! `typical.json` (C21, P20).
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
 
+mod bag;
 mod budget;
 mod cache;
 mod geom;
@@ -127,6 +136,10 @@ mod surface;
 mod wedge;
 mod wood;
 
+pub use bag::{
+    DrawnBag, GolfBag, DIVIDER_RANGE, MOST_CLUBS, MOST_POCKETS_DRAWN, STAND_LEAN_DEG,
+    TYPICAL_BAG_TYPE, WELL_MM,
+};
 pub use budget::{BAG_TRIANGLES, BALL_TRIANGLES, CLUB_TRIANGLES, HEAD_TRIANGLES, SCENE_TRIANGLES};
 pub use cache::{cache_path, content_hash, ContentHash};
 pub use geom::{Transform, P2, V3};

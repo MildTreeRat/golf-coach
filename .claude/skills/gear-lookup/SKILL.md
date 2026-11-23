@@ -136,6 +136,8 @@ NOW (UTC): <timestamp from §2>   MODEL: your own model id, as your environment 
      a ball's colours are variants by name.
    - bag: `bag` = {bag_type (stand|cart|carry|tour_staff), dividers (a "14-way top" is 14), pockets,
      weight_kg, straps (0-2), stand_legs}. stand_legs is false only if a page says it has none.
+     bag_type is what the bag has, never the maker's word: a bag with legs is `stand` (PING's
+     "Carry Bag" Hoofer has legs), and `BagType`'s doc in crates/contracts/src/gear.rs defines all four.
    - ball: `ball` = {pieces, cover (the maker's words), compression (a number only; "mid" stays in
      raw), dimples}.
    - appearance (only what a page states in words or as a colour value):

@@ -135,6 +135,9 @@ pub enum LetteringRole {
     Badge,
     /// The club's own mark in its set: its number, or a wedge's letter.
     Slot,
+    /// The finding's `make`, as words: the maker's name across a bag's collar (P18). A name, never
+    /// a logo (rule 10).
+    Maker,
 }
 
 /// C4's lettering region: a named group of the mesh and the rectangle of its UVs that Swift draws
@@ -148,7 +151,8 @@ pub enum LetteringRole {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct Lettering {
     pub role: LetteringRole,
-    /// The group's name in the mesh: one flat face of its own.
+    /// The group's name in the mesh: one face of its own, flat on a head, and curved round a bag's
+    /// collar (P18), where its UVs run by arc length, so the words lie on it unstretched.
     pub group: &'static str,
     pub uv_min: [f64; 2],
     pub uv_max: [f64; 2],

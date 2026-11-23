@@ -473,13 +473,28 @@ impl Validate for Appearance {
     }
 }
 
-/// The bag's four shapes (D2), each a different mesh (P18).
+/// The bag's four shapes (D2), each a different mesh (`crates/gear`'s `bag.rs`, the M45 plan's
+/// P18).
+///
+/// **A bag's type is what it has, not what its maker calls it.** PING calls the Hoofer 14 a "Carry
+/// Bag", its word for any bag walked with, while the bag has legs and every retailer says "Stand
+/// Bag" (the M45 plan's P7 finding 10). A lookup takes the definition below that fits the bag its
+/// pages describe and keeps the maker's word in the raw answer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum BagType {
+    /// **Has legs**: two that swing out from its back and stand it on the ground leaning back,
+    /// usually with a double strap to carry it. A bag with legs is a stand bag whatever else it is
+    /// sold as (a "cart-stand hybrid" is one).
     Stand,
+    /// Rides on a trolley or a buggy: **no legs**, a flat base that sits on the cart's, and a handle
+    /// or one strap at most. The fullest top and the most pockets, often 14 ways.
     Cart,
+    /// Carried and laid down, never stood: **no legs**, light and narrow, with one strap or two and
+    /// few dividers (a "Sunday" or "pencil" bag).
     Carry,
+    /// The tour professional's bag, carried by a caddie: **no legs**, the largest and heaviest, a
+    /// round, stiff body with a wide top and one padded strap.
     TourStaff,
 }
 

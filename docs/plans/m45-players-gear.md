@@ -68,7 +68,7 @@ done:
 | **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ✅ Done *(2026-11-23)* |
 | **P16** | 🪟 Wedges and putters | ✅ Done *(2026-11-23)* |
 | **P17** | 🪟 Woods: driver, fairway, hybrid | ✅ Done *(2026-11-23)* — resumed after the usage limit |
-| **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ⬜ |
+| **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ✅ Done *(2026-11-23)* |
 | **P19** | 🪟 The ball: dimples and its lettering region | ⬜ |
 | **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ⬜ |
 | **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ⬜ |
@@ -2029,3 +2029,104 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 11. **For P47**: the docs that name `crates/gear` should list `wood.rs` (`WoodHead`, `WoodShape`,
     `WoodShape::hosel`), `Hosel::WOOD`'s new top, and that a wood's volume comes from a finding's raw
     folder or the shape's typical figure. `lib.rs`'s crate doc names the new head.
+
+### P18 (2026-11-23)
+
+1. **The bag is built**, in a new module, `crates/gear/src/bag.rs`: `GolfBag { bag_type, dividers,
+   pockets, straps, stand_legs }` (the `BagSpec` fields that draw, with `GolfBag::from_spec` and
+   `GolfBag::typical`), `DrawnBag { mesh, rest, ball, lettering }`, `GolfBag::mouth_slots(clubs)`,
+   `mouth_y_mm` and `butt_rest_y_mm`, and `DIVIDER_RANGE` (1 to 15), `MOST_CLUBS` (14),
+   `MOST_POCKETS_DRAWN` (6), `STAND_LEAN_DEG` (20), `TYPICAL_BAG_TYPE` (stand) and `WELL_MM` (40). It
+   takes `contracts::gear::BagType` itself rather than a shape enum of its own, since a bag's four
+   types are all four shapes (a head's enums pick a few of `HeadShape`'s). One part, `"bag"`, with the
+   groups `base` (material `trim`), `body` (`panel`), `collar` (`accent`), `lining` (`lining`), `cuff`
+   and `dividers` (`trim`), `ball-pocket` and `pockets` (`accent`), `straps` (`trim`), `stitching`
+   (`stitch`), `maker-plate` and `maker-lettering` (`accent`), `legs` (`leg`) and `feet` (`foot`), in
+   that order. `tests/bag.rs` holds 13 pins. At most about 23,000 triangles (a tour bag with
+   everything), a typical bag 15,600 to 20,500, against C19's 60,000. Checks run: `cargo test -p gear`
+   passes (128), `cargo test -p contracts` passes, fmt is clean, clippy holds at 0 on `gear` and 5 on
+   `contracts`, rustdoc's one warning is still P13's, and docs truth passes (91). **No existing test
+   file or assertion was edited**, and `tests/common/mod.rs` is unchanged.
+2. **The divider count is measured by looking down the mouth.** The pin builds a z-buffer of every
+   upward face at 1 mm and counts, as four-way connected runs, the points where the floor (the
+   `lining`'s) is what shows past the cuff and the walls. It holds for every shape at every count
+   from 1 to 15, each opening over 300 mm², and for the committed PING Hoofer 14 finding, read
+   from `gear/findings/bag/` (14 openings, legs, two straps, six pockets drawn of 17). The rows come
+   from a table (4 is 1, 2, 1 and 14 is 3, 4, 4, 3, back to front), and every opening has the same
+   area over the mouth as seen past the cuff. **The walls end a quarter of a row wall's thickness
+   into it, each from its own side**: ending at its middle, a 5-way top's two rows of two (both cut
+   at `x = 0`) put two walls' ends on one plane, and the closed-solid pin failed.
+3. **For P20: compose everything in the bag through `DrawnBag::rest`.** The bag is built in its
+   own frame (the base's centre at the origin, `+y` up, the front and its pockets along `+z`).
+   `rest` is the identity for a bag on its base, and with legs a 20° lean back, lifted so the back
+   of the base touches the ground. The legs are built where they stand, each foot's lowest point at
+   `y = 0`, and carried into the bag's frame. The pin finds the base and both feet on the ground,
+   the feet behind the base, and the volume's centroid inside the three contacts. A club in the bag
+   and the ball are placed in the bag's frame, then through `rest`, so they lean with it.
+4. **For P20: a club stands head up.** `mouth_slots(n)` gives where each shaft passes the rim's
+   plane (`mouth_y_mm`), in the order the clubs fill the openings: back to front, left to right in
+   a row, so the driver is first and at the back. The club's axis is vertical in the bag's frame
+   through the slot, with its grip cap at `butt_rest_y_mm` (30 mm, provisional) and its sole at the
+   top, 30 mm plus its length up. **A short club's head barely clears a tall bag.** A 45.5 in
+   driver's sole stands about 270 mm above a tour bag's rim (920 mm). A 34 in putter's (894 mm) is
+   only 18 mm above a stand bag's cuff top (876 mm) and lies below a tour bag's rim, so its head
+   is hidden there. Real putters do sit low in a bag, and D7 picks a club from the fanned row, not
+   from the bag. If P20 or P31 wants every head to show, the remedy is lower heights in `bag.rs`'s
+   proportions or a butt rest for each shape, never a change to the slots. The clubs
+   take one opening each while there are openings enough, and otherwise share them as evenly as the
+   count allows, the back ones taking one more, set out in rows of equal area. The pins: each slot
+   at least 6 mm clear of the walls and the cuff, slots more than 12 mm apart (two shafts never
+   touch at the mouth), and one club to an opening when there are as many. A short last row (7 as 5
+   and 2) left two clubs in a strip 13 mm deep along a wall, so the rows are made even (4 and 3).
+   The heads above the mouth crowd each other, as a real bag's do, and nothing pins that.
+5. **For P19 and P20: the ball.** `DrawnBag::ball` is the ball's centre in the bag's frame (a
+   translation, with the bag's axes), sitting on the floor of an open cup on the front at 0.2 of
+   the bag's height, the cup's rim a millimetre above the ball's middle so its top half shows (D13).
+   It is `None` for `pockets: Some(0)`, where P20 sets the ball down beside the bag. **P19 should
+   build the ball centred on its origin** so it drops onto this anchor. The cup is sized for the
+   Rules' 42.67 mm ball by a private `BALL_RADIUS_MM` in `bag.rs`, and P19 should make it read
+   P19's diameter so there is one figure. The cup's back is sunk 2.5 mm, less than its 3 mm wall.
+   Sunk 8 mm, the body stood through the ball's back and the ball pin failed. At 3.5 mm the pin still
+   passes, so the pin guards the ball and not the cup's inside.
+6. **For P29: materials, colours and lettering.** `panel` takes `Appearance.panel_colours[0]`,
+   `accent` the second and `trim` the third, repeating from the first when there are fewer (the
+   module doc says so, as P29's rule to keep). With none, P29's defaults draw all three. `lining`,
+   `stitch`, `leg` and `foot` have no finding colour. **`LetteringRole` gained `Maker`**, the
+   finding's `make` as words (rule 10), and its region is `maker-lettering`: a patch 0.6 mm proud
+   across the collar's front, up to 150 mm along the arc and 40 mm tall. **It is curved, not flat**
+   (`Lettering`'s group doc now says so): its UVs run by arc length, `u` from `-x` to `+x` (left to
+   right seen from the front) and `v` up, so CoreText's texture should lie on it unstretched. P29 is
+   where that is first seen.
+7. **`wood.rs`'s two matches on the role became a table.** The role's groups, its material and
+   whether its plate shortens now ride beside it in the loop, because a sole never carries the
+   maker's name and an exhaustive match would have needed an arm for it. The wood's output is
+   unchanged (`tests/wood.rs` passes unedited), so **`MESH_VERSION` stays 1**. **For P19**: the
+   ball's print will be one more role. `iron.rs` and `putter.rs` match on no role, so only a new
+   exhaustive match would need it.
+8. **`BagType` is defined in words** (P7's finding 10). Each variant's doc in `contracts::gear` says
+   what the bag has: a stand bag has legs, whatever its maker calls it, and a cart, carry or tour
+   staff bag has none. The `/gear-lookup` skill's bag line now points there and carries the one
+   rule that bit (PING's "Carry Bag" Hoofer has legs, so it is `stand`). This is a doc change only,
+   and no wire shape moved. **For P42**: PING's bags are typed by that rule.
+9. **For P25: the drawer reads the finding, never the drawing.** `drawn_dividers`, `drawn_pockets`,
+   `drawn_straps` and `has_legs` are what is drawn: a typical figure where the spec is silent, and
+   at most six pockets. The left drawer's rows are `BagSpec`'s as published, absent when unknown
+   (rule 6), so the Hoofer's drawer says 17 pockets where the bag draws six.
+10. **What is not drawn**: pockets past six (makers count every one), zips, a carry handle, a hip
+    pad, a rain hood, an umbrella sleeve, buckles and a stand's base actuator, and stitches except
+    either side of the band seams. The legs are straight rods. Every proportion, the lean, the
+    pocket places, the strap and leg geometry and the typical counts are P18's estimates from
+    recalled sizes (a 9 in top on a stand bag, 10 in on a cart bag, 6.5 in on a carry bag and 10.5
+    in on a tour bag). No web work ran, and each constant says so.
+11. **The bags were looked at through a scratch rasterizer** (not committed): the Hoofer's
+    proportions with 14 dividers, 17 pockets and legs from the front, behind and the side, the
+    typical cart and tour bags, and the 14-, 5- and 4-way tops from above with 14 clubs' slots. Each
+    reads as its bag, and the slots sit in the middle of their openings. **For P28 and P29**: the
+    cuff is one ring smoothed all round (loose triangles whose seams repeat positions exactly). The
+    shell's bands meet on shared rings and are smoothed within a band only, so the colour change
+    and the stitches are what show each seam.
+12. **For P24**: a bag's cache key is `GolfBag`'s five fields. Its colours and the maker's words are
+    materials and lettering, so a colourway change rebuilds nothing.
+13. **For P47**: the docs that name `crates/gear` should list `bag.rs` (`GolfBag`, `DrawnBag`,
+    `GolfBag::mouth_slots`), that a bag rests through `DrawnBag::rest`, and that `BagType`'s doc
+    defines the four shapes. `lib.rs`'s crate doc names the bag.

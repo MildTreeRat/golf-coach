@@ -1013,15 +1013,34 @@ impl Head {
         );
         let mut plates = Vec::new();
         let mut from = toe_end;
-        for (size, role) in [
-            (SLOT_MM, LetteringRole::Slot),
-            (BADGE_MM, LetteringRole::Badge),
+        // Each plate's groups and material ride beside its role, and the badge's plate shortens
+        // to the room the flat leaves while the club's mark keeps its size or is left out. Said
+        // here rather than by a match on the role, since a role a sole never carries (a bag's
+        // `Maker`, P18) has no answer on a wood.
+        for (size, role, shortens, (rim_group, group, material)) in [
+            (
+                SLOT_MM,
+                LetteringRole::Slot,
+                false,
+                (
+                    WoodHead::SLOT_PLATE,
+                    WoodHead::SLOT_LETTERING,
+                    IronHead::HEAD_MATERIAL,
+                ),
+            ),
+            (
+                BADGE_MM,
+                LetteringRole::Badge,
+                true,
+                (
+                    WoodHead::BADGE,
+                    WoodHead::BADGE_LETTERING,
+                    IronHead::BADGE_MATERIAL,
+                ),
+            ),
         ] {
             let room = heel_end - from;
-            let length = match role {
-                LetteringRole::Slot => size.0,
-                LetteringRole::Badge => size.0.min(room),
-            };
+            let length = if shortens { size.0.min(room) } else { size.0 };
             if length > room || length < size.1 || size.1 < PLATE_LEAST_HEIGHT_MM {
                 continue;
             }
@@ -1036,18 +1055,6 @@ impl Head {
             )
             .ok_or_else(|| input("a sole plate's frame is not square"))?;
             let (rim, face) = plate_solid(length, size.1, sink + PLATE_RELIEF_MM, &frame)?;
-            let (rim_group, group, material) = match role {
-                LetteringRole::Slot => (
-                    WoodHead::SLOT_PLATE,
-                    WoodHead::SLOT_LETTERING,
-                    IronHead::HEAD_MATERIAL,
-                ),
-                LetteringRole::Badge => (
-                    WoodHead::BADGE,
-                    WoodHead::BADGE_LETTERING,
-                    IronHead::BADGE_MATERIAL,
-                ),
-            };
             plates.push(Plate {
                 rim_group,
                 material,
