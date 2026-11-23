@@ -1,0 +1,20 @@
+[package]
+name = "gear"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+description = "The golfer's gear drawn from its specification: meshes for clubs, bag and ball, built in Rust and written as .gmesh files the phone's renderer only reads."
+
+# The M45 plan's C20, the whole list: `contracts`, `serde` and `serde_json`, and nothing else. The
+# meshes are arithmetic over a specification, so a geometry or linear-algebra crate would buy a few
+# lines of vector code at the price of an edge on the phone's path, which
+# `crates/ocr/tests/ort_reach.rs` guards this crate on. The content hash is hand-rolled for the same
+# reason (`cache.rs` says why that one is safe to hand-roll and `storage`'s SHA-256 was not).
+[dependencies]
+# The shapes a mesh is built from: a club's `ClubSpec` and a finding's appearance (P13 onward). P12
+# reads none of them yet; the edge is declared with the crate so that C20's list is the manifest from
+# the first commit.
+contracts = { path = "../contracts" }
+serde.workspace = true
+serde_json.workspace = true

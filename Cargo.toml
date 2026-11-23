@@ -16,6 +16,7 @@ members = [
     "crates/contracts",
     "crates/core",
     "crates/feedback",
+    "crates/gear",
     "crates/impact",
     "crates/lab",
     "crates/mcp",

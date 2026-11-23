@@ -1,0 +1,91 @@
+//! The golfer's gear drawn from its specification: the meshes of the clubs, the bag and the ball,
+//! built here and written as `.gmesh` files that the phone's renderer only reads. [M45 P12]
+//!
+//! **Geometry is Rust's and Swift only draws** (the M45 plan's C2, the M38 plan's rule 8 at its
+//! edge). A club's loft, lie, length and head shape are golf, so they become triangles here, where
+//! the tests can measure them off the mesh (P13 to P19 pin each), and Swift reads a file into
+//! RealityKit's `MeshDescriptor`s with nothing to decide. A file rather than arrays across the
+//! bridge keeps one path for every mesh and pins its layout in a Rust test.
+//!
+//! **It has no Python twin and no vector family.** Nothing in Python ever drew a club (ADR-035
+//! clause 1), so there is nothing to port and nothing recorded; the tests build shapes and measure
+//! them. [`MESH_VERSION`] names the generator in the cache's path and is **not a sixth version key**
+//! (C18): no stored fact carries it, so raising it rebuilds the cache and moves nothing else.
+//!
+//! # Coordinates and units
+//!
+//! **Millimetres, right-handed, `+y` up.** Millimetres because every number a shape is built from
+//! (a spec's lengths, a fit's `translation_mm`, a strike's `offset_h_mm`) is in them, and because the
+//! face frame C10 gives with a head is the frame of a scan's fit translation in millimetres
+//! (`contracts::gear::Fit`, the plan's P3 finding 3): with the mesh in the same unit, the frame, the
+//! fit and the strikes compose with no conversion anywhere. Right-handed with `+y` up because that
+//! is RealityKit's and USD's convention, so Swift needs no axis swap, only a scale of 0.001 at the
+//! root to reach RealityKit's metres. The file says its unit in its header ([`GMESH_UNIT`]), so that
+//! scale is read and never assumed. What `+x` and `+z` mean on a club (heel to toe, face to back)
+//! is each shape's to say, from P13.
+//!
+//! **Triangles wind counter-clockwise seen from outside, and every normal points out.** That is
+//! SceneKit's default front face, and the plan takes it to be RealityKit's; P28 is where it is first
+//! seen on screen. The pins here hold every helper to it by [`Mesh::volume`], which is positive for
+//! outward winding, and by each vertex normal agreeing with its triangles.
+//!
+//! # The `.gmesh` file
+//!
+//! All little-endian, in this order ([`write_gmesh`], [`read_gmesh`]):
+//!
+//! 1. a `u32`: the header's length in bytes;
+//! 2. the header, UTF-8 JSON, `{"version", "unit", "vertex_count", "index_count", "groups"}` in that
+//!    order, each group `{"name", "material", "first_index", "index_count"}`, then spaces to a 4-byte
+//!    boundary so the arrays after it are aligned;
+//! 3. `vertex_count × 3` `f32` positions, then as many normals, then `vertex_count × 2` `f32` UVs;
+//! 4. `index_count` `u32` indices, three per triangle.
+//!
+//! The groups tile the indices in order, so every triangle has one material, and a group's `name` is
+//! the submesh that lettering (C4) and picking address. Nothing follows the indices: a file with
+//! bytes left over is refused, as is one short of its counts.
+//!
+//! # The cache key
+//!
+//! A built mesh is cached at `<data root>/.app/meshes/<MESH_VERSION>/<hash>.gmesh` (C18): the hash
+//! ([`content_hash`]) is of what the mesh was built from, so the cache needs no index and no
+//! invalidation, and [`cache_path`] is the one place the layout is spelled. `cache.rs` says why the
+//! hash is FNV-1a, hand-rolled, where `crates/storage` took a crate for SHA-256.
+//!
+//! # The helpers every shape uses
+//!
+//! - [`Outline`]: a row of points in a plane, open or closed, naming the points where it turns
+//!   sharply, so smooth and sharp are said before a mesh is built, never guessed after;
+//! - [`lathe`] (about `y`: a shaft, a grip, a ferrule, a ball), [`sweep`] along a path with a taper
+//!   (a hosel, a strap), [`extrude`] (a badge, a lettering plate) and [`loft`] between sections (a
+//!   head heel to toe, a bag's body), each one grid in `surface.rs`;
+//! - [`triangulate`], the ear clipping that caps them, for any simple polygon;
+//! - [`Surface`], the `f64` triangles a helper returns, with its normals (angle-weighted, smoothed
+//!   within a run and never across a crease), [`Surface::join`], [`Surface::transformed`] and
+//!   [`Surface::reversed`]; [`Mesh::push`] narrows one to `f32` as a group;
+//! - [`Mesh::weld`], which keeps each exactly repeated vertex once, and the two checks the shapes'
+//!   pins read off a mesh: [`Mesh::is_closed`] and [`Mesh::volume`].
+//!
+//! # Not here yet
+//!
+//! The shapes themselves (P13 to P19), the scene of nodes and transforms (P20), the typical-value
+//! table `typical.json` (C21, P20) and the triangle budgets (C19, pinned with each shape from P14).
+//! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
+//! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
+
+mod cache;
+mod geom;
+mod gmesh;
+mod mesh;
+mod surface;
+
+pub use cache::{cache_path, content_hash, ContentHash};
+pub use geom::{Transform, P2, V3};
+pub use gmesh::{read_gmesh, write_gmesh, GmeshError, GMESH_FORMAT, GMESH_UNIT};
+pub use mesh::{Group, Mesh, MeshError, NORMAL_TOLERANCE};
+pub use surface::{extrude, lathe, loft, sweep, triangulate, Outline, Surface};
+
+/// The mesh generator's version: the directory a cached mesh sits in (C18). Raise it in the same
+/// change as any edit that moves a vertex, a normal, a UV or a group of any shape, or the format
+/// (`gmesh.rs`'s [`GMESH_FORMAT`]); the phone then rebuilds each mesh on first sight and the old
+/// directory is never read again. Nothing else moves with it.
+pub const MESH_VERSION: u32 = 1;

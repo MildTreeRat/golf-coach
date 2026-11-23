@@ -8,7 +8,9 @@
 //! edges, so that each is held to the rule as it lands, and the edge it could most easily take by
 //! mistake, `golf-lab` for its session code, has a control of its own at the bottom. `impact` (M42
 //! P11), the impact-replay reader, is guarded too although the M38 plan's D4 leaves it off the phone
-//! for now: it depends on nothing today, and its later caller is the phone.
+//! for now: it depends on nothing today, and its later caller is the phone. `gear` (M45 P12), the
+//! spec-built meshes, is guarded from the phase that made it, before `app` takes its edge to it (the
+//! M45 plan's C20).
 //!
 //! The walk reads every `crates/*/Cargo.toml` by hand rather than asking `cargo metadata`: the
 //! manifests here are simple, a TOML crate would be a dependency for one test, and spawning cargo
@@ -22,7 +24,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 /// The crates on the phone's path, by directory under `crates/`.
-const GUARDED: [&str; 9] = [
+const GUARDED: [&str; 10] = [
     "app",
     "contracts",
     "pyfmt",
@@ -32,6 +34,7 @@ const GUARDED: [&str; 9] = [
     "storage",
     "core",
     "impact",
+    "gear",
 ];
 
 /// What may not be reached. `ort-sys` too, in case anything ever takes the raw bindings.

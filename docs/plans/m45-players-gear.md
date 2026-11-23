@@ -62,7 +62,7 @@ done:
 | **P9** | 🪟 The prod method: `find_gear` with web search in `clubs/lookup.py`, and `golf-lab gear-lookup` | ✅ Done *(2026-11-19)* |
 | **P10** | 🧍 The prod pilot on the key (paid, approved), and the gate between the two methods | ✅ Done *(2026-11-20)* — gate waived by the user, no paid call |
 | **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ✅ Done *(2026-11-22)* — 683 items, resumed after the usage limit |
-| **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ⬜ |
+| **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ✅ Done *(2026-11-22)* |
 | **P13** | 🪟 Shaft, grip and ferrule from length and lie | ⬜ |
 | **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ⬜ |
 | **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ⬜ |
@@ -1483,3 +1483,74 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    (MyGolfSpy, in its `absent` line), so its list stops there.
 10. **For P47**: `gear/README.md` gives `sweep.json`'s keys and `gear-check`'s sweep line. ARCHITECTURE
     §1 names neither `gear-check` nor the sweep line (P5 finding 6).
+
+### P12 (2026-11-22)
+
+1. **`crates/gear` is built**, the sixteenth directory under `crates/`, with no Python twin and no vector
+   family: `geom` (`V3`, `P2`, `Transform`, all `f64`), `surface` (`Outline`, `Surface`, `lathe`, `loft`,
+   `sweep`, `extrude`, `triangulate`), `mesh` (`Mesh`, `Group`, `MeshError`, `validate`, `push`, `weld`,
+   `is_closed`, `volume`), `gmesh` (`write_gmesh`, `read_gmesh`, `GmeshError`, `GMESH_FORMAT`,
+   `GMESH_UNIT`) and `cache` (`content_hash`, `ContentHash`, `cache_path`), with `MESH_VERSION = 1` in
+   `lib.rs`, whose crate doc gives the coordinates, the file's layout and the helpers. 26 tests in
+   `tests/gmesh.rs`, `tests/shapes.rs`, `tests/cache.rs` and `cache.rs`'s own module. `cargo test -p gear`
+   passes, fmt is clean, clippy is 0 on `gear` and holds at 9 on `ocr`, `ort_reach` (with `gear` added to
+   `GUARDED`), `golf-mcp`'s and `golf-lab`'s `edges` pass, and docs truth passes (91). Its manifest declares
+   C20's three edges and no other. `contracts` is declared and not yet read, so the list is the manifest from
+   the first commit.
+2. **The unit is the millimetre, which answers P3's finding 3.** Positions are in millimetres, right-handed
+   with `+y` up (RealityKit's and USD's axes), so the face frame C10 gives, a `Fit`'s `translation_mm` and a
+   strike's `offset_h_mm` compose with no conversion. **C2's header gains one key beyond its list**, `unit`
+   (`"mm"`), so Swift reads the 0.001 scale to RealityKit's metres rather than assuming it. Its keys are
+   `version`, `unit`, `vertex_count`, `index_count` and `groups` in that order, and each group is `name`,
+   `material`, `first_index` and `index_count`. It is padded with spaces to a 4-byte boundary so the arrays
+   after it are aligned. Every unknown key is refused, in the header and in a group, as P3's shapes are, and
+   so are bytes left over. `the_header_is_this_json_padded_to_a_four_byte_boundary` pins the text.
+3. **The header's `version` is `GMESH_FORMAT`, not `MESH_VERSION`.** The first moves with the layout Swift
+   parses and the second with any vertex. A layout change raises both, since the new reader refuses every
+   cached file. The content hash leaves the version out, because the cache path's directory carries it.
+4. **The hash is FNV-1a at 128 bits, hand-rolled** (C20 allows no `sha2`). `storage`'s SHA-256 must match
+   `hashlib` bit for bit, and this hash is read by nothing but the cache. Its offset basis is derived from
+   the prime in a test, and one hash is pinned as worked in Python. The hashed bytes are a domain tag, the
+   part name's length as a `u64`, the part name, and the inputs as `serde_json` writes them. **For P13 to
+   P20**: hash a struct or a `BTreeMap`, never a `HashMap`, whose order changes each run. Name the part
+   (`"shaft"`, `"iron-head"`), since one spec drawn as two parts is two meshes.
+5. **Vertex normals are angle-weighted, smoothed by the grid's topology and never across a crease.** Area
+   weighting was written first and failed the seam test: a grid quad's diagonal makes a vertex a corner of
+   two triangles on one side and one on the other, so its normal leant 3.8° on a 16-sided ring. Smoothing
+   follows the grid, not positions. A wrapped seam's two copies and a pole's copies share one normal, while
+   a ring creased once keeps two at its coincident ends. `Surface::from_triangles`, the loose-triangle
+   constructor, smooths by exact position instead. **A pole is one vertex per segment** (each its own UV,
+   all one normal), so a 32-segment capped cylinder is 196 vertices and 128 triangles.
+6. **Winding: counter-clockwise seen from outside, normals out.** Every helper is held to it by a positive
+   `Mesh::volume` and by each vertex normal agreeing with each of its triangles. `lathe` faces out when its
+   profile runs counter-clockwise round the solid's half-section (`x` the radius, `y` up), and `loft`,
+   `sweep` and `extrude` face out for a counter-clockwise outline advancing along its own `+z`. **For P28**:
+   SceneKit's default front face is counter-clockwise, and RealityKit's is assumed, not yet seen. If the
+   Simulator draws a club inside out, reverse the winding in Swift's reader and record it. Rust's winding is
+   what the volume pins hold. **For P28 too**: the arrays are aligned, so `Data` can be read in place.
+7. **For P13**: `lathe` turns about `+y`, and its seam is at `+z`. A profile point meant to be on the axis
+   must have `x` exactly 0, so write a profile's ends as 0 rather than `r sin π`. A run lying wholly on the
+   axis is skipped. `Outline::sharp` creases every interior point and `Outline::creased_over(points, closed,
+   degrees)` finds the corners of a dense curve. `Transform::rotation`, `frame` and `then` place a part, and
+   `Surface::join` merges parts that keep their own creases. The shaft-to-ground length pin can read
+   positions straight off `Mesh::positions`.
+8. **For P14, P16 and P17**: a head is most naturally a `loft` of sections heel to toe, or an `extrude` of a
+   silhouette. `triangulate` caps any simple counter-clockwise polygon, refuses a clockwise one, and usually
+   refuses one that crosses itself. `Mesh::is_closed(tolerance_mm)` is the watertight check (1e-3 mm in the
+   tests), and **for P17** `Mesh::volume` is the head-volume pin's measure, in cubic millimetres (1 cc =
+   1,000 mm³). **For P14**: C19's triangle budgets are not constants yet. Define them where the shapes are,
+   with the budget pin.
+9. **For P15 and P17**: the face frame (C10) is not in P12. A `Transform::frame` with `x` heel to toe, `y`
+   low to high, `z` out of the face and its origin at the face centre would be the frame C10 describes, in
+   these millimetres. Lettering (C4) addresses a group by its `name`, which `Mesh::push` keeps unique.
+10. **For P22**: `crates/app` does not yet depend on `gear`. Adding it is C20's second half, and
+    `ort_reach` already guards `gear`. Keep `golf-mcp`, `golf-lab`, `"../mcp"` and `"../lab"` out of
+    `crates/gear/Cargo.toml`, comments included (the M38 plan's P4 finding 3).
+11. **For P24**: `cache_path(data_root, hash)` is `<root>/.app/meshes/1/<32 hex>.gmesh`. The export walks
+    only the `.app/` folders it names (`crates/app/src/export.rs`), so the cache stays home. No export list
+    should name it, since a mesh is rebuilt from facts the export carries. Writing a cache file atomically
+    (a temporary file, then a rename) is the caller's job: `write_gmesh` returns bytes and never touches a
+    path.
+12. **For P47**: CLAUDE.md says "Fourteen crates", which was one behind before this phase (`app` made
+    fifteen), and `gear` makes sixteen. Its crate table and `docs/ARCHITECTURE.md` should name `gear`. Docs
+    truth pins no crate count, so nothing failed.
