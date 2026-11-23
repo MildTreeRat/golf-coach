@@ -64,7 +64,7 @@ done:
 | **P11** | 🔎 The sweep list: every model from the eleven makers, 2022 to 2026 | ✅ Done *(2026-11-22)* — 683 items, resumed after the usage limit |
 | **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ✅ Done *(2026-11-22)* |
 | **P13** | 🪟 Shaft, grip and ferrule from length and lie | ✅ Done *(2026-11-22)* |
-| **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ⬜ |
+| **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ✅ Done *(2026-11-23)* — resumed after the usage limit |
 | **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ⬜ |
 | **P16** | 🪟 Wedges and putters | ⬜ |
 | **P17** | 🪟 Woods: driver, fairway, hybrid | ⬜ |
@@ -1631,3 +1631,91 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     is not read.
 11. **For P47**: the docs that name `crates/gear` should state the address frame (finding 2) as the
     convention every shape keeps.
+
+### P14 (2026-11-22, cut off by the usage limit, then resumed and done on 2026-11-23)
+
+1. **`crates/gear/src/iron.rs` is built**, resumed once: the first session wrote the module and was cut
+   off before its pins, and the second kept it as written and added them. It holds `IronShape` (blade,
+   players cavity, cavity, game improvement, with `from_head_shape`, `head_shape` and the typical offset
+   and bounce), `IronHead { shape, loft_deg, lie_deg, offset_mm, bounce_deg }`, the four ranges and
+   `HOSEL_BASE_DIAMETER_MM`. A head is one part, `"iron-head"`, with three groups: `face` (material
+   `face`), `body` and `hosel` (both `head`). `budget.rs` holds C19's four figures and `HEAD_TRIANGLES`
+   (32,000), checked against each other when the crate compiles. `geom.rs`'s `P2` gained `+`, `-`, `*`
+   and `dot`. `tests/iron.rs` holds 16 pins over 32 heads (each shape across a set and the edges of every
+   range), and `iron.rs` has 2 unit tests. Measured off the mesh, loft, lie and offset land within 1e-3
+   and bounce within 1e-2, against the plan's 0.1°, 0.1°, 0.2 mm and 0.2°. Moving the built loft by 0.2°, the
+   offset by 0.3 mm, the bounce by 0.3° or the hosel's lean by 0.2° fails exactly one pin each, so none
+   passes by agreeing with itself. A head is 1,426 triangles in every shape, and 6,886 with a steel 7 iron's shaft.
+   `cargo test -p gear` passes, fmt is clean, clippy holds at 0 on `gear`, and docs truth passes (91).
+   **`MESH_VERSION` stays 1**, since a new part moves no existing vertex.
+2. **What each number means, as the pins read it.** These are the definitions P16 and P17 should keep.
+   - **Loft** is the face's angle to the shaft, in the plane square to the leading edge, with the sole at
+     its lie. That is a loft and lie machine's reading, so the face normal is `(0, sin L, cos L)`. The
+     rejected reading tilted the face in the shaft's own frame, which sits the head toe down.
+   - **Lie** is the shaft's angle to the sole line, the line the sole rests on.
+   - **Offset** is measured from the hosel's most forward point, its widest ring
+     (`HOSEL_BASE_DIAMETER_MM`, 0.600 in). So the leading edge is drawn `0.300 in - offset` ahead of the
+     shaft's axis, which is the face progression.
+   - **Bounce** is the line from the leading edge down to the sole's lowest line. The sole is two flats
+     square to the leading edge: the front at the bounce, with its lowest line `CONTACT_SHARE` (0.55) of
+     the sole's width back, and the rear rising at `TRAIL_RELIEF_DEG` (10°).
+3. **How a head is built (for P15 to P17).** The blade is a loft of sections in planes of constant `x`,
+   placed by `Transform::frame(Z, Y, -X, (x, 0, 0))` and advancing heel to toe. A section's `(s, h)` are
+   the world's `z` and `y`. Its points by index are the consts `LE`, `TF`, `TB`, then `BACK_POINTS` (14)
+   down the back, then `TE` and the contact line. Every section's face is the same line, so the face is
+   one plane. It is three lofts:
+   - the `face` strip, each section's `[LE, TF]`;
+   - the body's open loft, from `TF` round the back to `LE`;
+   - the neck's closed loft. The neck blends the heel's section toward a pole on the shaft's axis,
+     `NECK_POLE_MM` (24) up it, over `NECK_MM` (12) heel to toe, eased so the sole leaves the ground with
+     no corner. So the face's heel edge is at `x = 24 cos(lie) - 12`, about -0.9 mm at 62.5°.
+
+   The toe shrinks every section toward a tip on the face (`TOE_TIP_SHARE`, 0.42 of the toe's height),
+   which keeps the face on its plane, lifts the sole into a round, and closes at a point. No cap is drawn
+   anywhere. The hosel is a lathe: a cone buried in the neck from 10.4 mm up the axis, out to its widest
+   at 18 mm, then a taper to `Hosel::IRON`'s top. **P14 kept `Hosel::IRON`**, and its doc says so.
+4. **For P15**:
+   - **The face is one group and one plane.** Its outline is the strip's two edge rows (the leading
+     edge, and the top edge rising toeward), the heel edge is a straight segment at `x_f`, and the toe
+     closes at its tip. Grooves "inside the face" means inside that outline.
+   - **The face frame is still to place.** C10's frame has to be right-handed with `x` toe to heel (P13
+     finding 3), and its normal is the face group's.
+   - **No cavity is cut yet.** The cavity shapes have a solid back of the cavity's outer shape
+     (`Back::Flange`, a ledge below a plate the top line's thickness), and the blade has a muscle
+     (`Back::Muscle`). One way to cut the cavity is to give the back run a C-shaped recess whose depth
+     falls to nothing at heel and toe. A loft needs every section to have the same points and creases,
+     and collinear points satisfy that where the recess is shut. A recess changes the body's volume, and
+     no P14 pin reads volume beyond its sign.
+   - **Lettering** addresses a group by name, so a back or toe region wants a group of its own.
+5. **For P16**: wedges can reuse this section. `IronShape::from_head_shape(HeadShape::Wedge)` is `None`
+   today, so a wedge row (or a sibling type) is P16's choice. A grind reshapes the sole run (`TE`, the
+   contact line, `LE`). `BOUNCE_RANGE_DEG` goes to 20° and `LOFT_RANGE_DEG` to 65°. Past 65° a blade's
+   trailing edge stops reaching behind its top line, and `Blade::new` refuses such a section by name, so
+   a wider loft range needs that check to hold. Putters need their own hosel (P13 finding 8).
+6. **For P17**: a head's budget is `HEAD_TRIANGLES` (32,000), and the club pin sums a head with its
+   assembly against `CLUB_TRIANGLES`, as `tests/iron.rs` does. `tests/common/mod.rs` gained
+   `groups_alone` (a solid drawn as several groups, closed together) and `group_triangles`.
+7. **For P20**:
+   - **An unknown offset or bounce is not a C21 case.** It is drawn at the shape's typical figure
+     (`IronShape::typical_offset_mm`, `typical_bounce_deg`, a 7 iron's), as P13 draws an unknown shaft
+     material: no club-view line, and the drawer row absent. The cache key differs from the same head
+     given those figures, though the meshes are equal.
+   - **The typical figures are per shape, not per slot.** Real sets carry more offset in the long irons,
+     and only a published value draws that.
+   - **A set with no `head_shape` still needs a default by slot** (P3 finding 7). For an iron slot,
+     `cavity` is the commonest shape and the natural pick.
+   - **Handedness is still right-handed only** (P13 finding 3).
+8. **For P28 and P29**: the heads were looked at through a scratch software rasterizer (not committed)
+   from the front, the top, the toe, the back and three-quarters, at the edges of every range. They read
+   as irons: a flat face, a rounded toe, the blade's muscle and the cavity's flange from behind, and the
+   hosel standing the offset ahead of the leading edge.
+   - **Edges are sharp creases**, with no fillets, so chrome will show crisp lines at the top line, the
+     leading edge and the toe.
+   - **The face's heel edge is a crease** where the neck turns forward to the hosel.
+   - **The materials** are `face` and `head`.
+9. **What is not drawn.** The straight part of the sole has no heel-to-toe camber: it rests on one line,
+   which is what the lie pin reads. Every slot of a set takes its shape's 7-iron proportions, so toe
+   height does not grow through the set. The hosel is a plain taper with no flare beyond the neck's.
+10. **For P47**: rustdoc warns that `ShaftAssembly::mesh`'s public doc links the private
+    `LEAST_VISIBLE_SHAFT_MM`. That warning is P13's and was left as found. `lib.rs`'s crate doc names
+    `IronHead`, `IronShape` and `budget.rs`.

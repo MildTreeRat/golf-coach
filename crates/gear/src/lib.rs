@@ -75,25 +75,38 @@
 //! - [`ShaftAssembly`] (P13): the shaft, stepped for steel and a smooth taper otherwise, the
 //!   ferrule and the crosshatched grip, from a length, a lie, a material and the head's [`Hosel`],
 //!   inside [`SHAFT_ASSEMBLY_TRIANGLES`].
+//! - [`IronHead`] (P14): blade, players cavity, cavity and game improvement ([`IronShape`]), its
+//!   face one plane at the loft, its sole resting on one line at the lie, its leading edge the
+//!   offset behind the hosel and its sole's front flat at the bounce, inside [`HEAD_TRIANGLES`].
+//!
+//! C19's triangle budgets are `budget.rs`'s ([`CLUB_TRIANGLES`] and the rest), each pinned by the
+//! tests of the shape it bounds.
 //!
 //! # Not here yet
 //!
-//! The heads, the bag and the ball (P14 to P19), the scene of nodes and transforms (P20), the
-//! typical-value table `typical.json` (C21, P20) and C19's triangle budgets for a club, a bag, a
-//! ball and a scene (pinned with each shape from P14).
+//! An iron's grooves, cavity, badge, lettering regions and face frame (P15), wedges and putters
+//! (P16), woods (P17), the bag and the ball (P18, P19), the scene of nodes and transforms (P20),
+//! and the typical-value table `typical.json` (C21, P20).
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
 
+mod budget;
 mod cache;
 mod geom;
 mod gmesh;
+mod iron;
 mod mesh;
 mod shaft;
 mod surface;
 
+pub use budget::{BAG_TRIANGLES, BALL_TRIANGLES, CLUB_TRIANGLES, HEAD_TRIANGLES, SCENE_TRIANGLES};
 pub use cache::{cache_path, content_hash, ContentHash};
 pub use geom::{Transform, P2, V3};
 pub use gmesh::{read_gmesh, write_gmesh, GmeshError, GMESH_FORMAT, GMESH_UNIT};
+pub use iron::{
+    IronHead, IronShape, BOUNCE_RANGE_DEG, HOSEL_BASE_DIAMETER_MM, LIE_RANGE_DEG, LOFT_RANGE_DEG,
+    OFFSET_RANGE_MM, TRAIL_RELIEF_DEG,
+};
 pub use mesh::{Group, Mesh, MeshError, NORMAL_TOLERANCE};
 pub use shaft::{
     address_frame, Hosel, ShaftAssembly, GRIP_CAP_MM, GRIP_LENGTH_MM, SHAFT_ASSEMBLY_TRIANGLES,

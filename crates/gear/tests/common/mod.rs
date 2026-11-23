@@ -85,6 +85,43 @@ pub fn group_alone(mesh: &Mesh, name: &str) -> Mesh {
     }
 }
 
+/// The named groups as one mesh of their own, every vertex kept: a solid drawn as several groups
+/// (an iron's face and body, P14) read whole by [`Mesh::is_closed`] and [`Mesh::volume`].
+pub fn groups_alone(mesh: &Mesh, names: &[&str]) -> Mesh {
+    let mut indices = Vec::new();
+    let mut groups = Vec::new();
+    for name in names {
+        let group = mesh
+            .group(name)
+            .unwrap_or_else(|| panic!("no group {name:?}"));
+        let from = group.first_index as usize;
+        groups.push(Group {
+            first_index: indices.len() as u32,
+            ..group.clone()
+        });
+        indices.extend_from_slice(&mesh.indices[from..from + group.index_count as usize]);
+    }
+    Mesh {
+        positions: mesh.positions.clone(),
+        normals: mesh.normals.clone(),
+        uvs: mesh.uvs.clone(),
+        indices,
+        groups,
+    }
+}
+
+/// The named group's triangles, as points.
+pub fn group_triangles(mesh: &Mesh, name: &str) -> Vec<[V3; 3]> {
+    let group = mesh
+        .group(name)
+        .unwrap_or_else(|| panic!("no group {name:?}"));
+    let from = group.first_index as usize;
+    mesh.indices[from..from + group.index_count as usize]
+        .chunks_exact(3)
+        .map(|t| [0, 1, 2].map(|k| point(mesh, t[k])))
+        .collect()
+}
+
 /// A straight axis: a point on it and its direction, pointing up (`+y`).
 #[derive(Clone, Copy, Debug)]
 pub struct Axis {

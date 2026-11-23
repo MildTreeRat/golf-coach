@@ -102,6 +102,34 @@ impl P2 {
     pub fn is_finite(self) -> bool {
         self.x.is_finite() && self.y.is_finite()
     }
+
+    pub fn dot(self, other: P2) -> f64 {
+        self.x * other.x + self.y * other.y
+    }
+}
+
+/// Points in a section's plane are added and scaled as [`V3`]s are, because an iron's sections
+/// (P14) are worked out in their own plane, from the face's directions in it, before a
+/// [`Transform`] places them.
+impl Add for P2 {
+    type Output = P2;
+    fn add(self, other: P2) -> P2 {
+        P2::new(self.x + other.x, self.y + other.y)
+    }
+}
+
+impl Sub for P2 {
+    type Output = P2;
+    fn sub(self, other: P2) -> P2 {
+        P2::new(self.x - other.x, self.y - other.y)
+    }
+}
+
+impl Mul<f64> for P2 {
+    type Output = P2;
+    fn mul(self, by: f64) -> P2 {
+        P2::new(self.x * by, self.y * by)
+    }
 }
 
 /// A rigid placement: a rotation, then a translation.

@@ -57,8 +57,9 @@ pub const GRIP_CAP_MM: f64 = 0.125 * MM_PER_IN;
 pub const GRIP_LENGTH_MM: f64 = 10.5 * MM_PER_IN;
 
 /// The most triangles the shaft, the ferrule and the grip may use together: a fifth of C19's
-/// 40,000 for a club, which leaves a head 32,000. The pin holds every club to it. P14 pins the
-/// whole club, head and assembly, against C19's figure. The assembly drawn here is about 5,500.
+/// 40,000 for a club, which leaves a head 32,000. The pin holds every club to it. C19's figure is
+/// `budget.rs`'s [`CLUB_TRIANGLES`](crate::CLUB_TRIANGLES), and `tests/iron.rs` pins a head and
+/// its assembly together against it (P14). The assembly drawn here is about 5,500.
 pub const SHAFT_ASSEMBLY_TRIANGLES: usize = 8_000;
 
 /// The shaft's butt diameter, 0.600 in, which standard grips are made to fit. It is the same for
@@ -166,10 +167,11 @@ pub struct Hosel {
 }
 
 impl Hosel {
-    /// An iron's hosel. **Provisional, this phase's**: the diameters are the clubmaker's standard
-    /// parts (a 0.355 in parallel tip, a 0.540 in ferrule foot, 0.75 in long), and the top
-    /// (2.5 in up the axis) and the bore (1.375 in) are estimates of a typical iron. P14 replaces
-    /// or keeps them when the iron heads draw a hosel of their own.
+    /// An iron's hosel. **Provisional, P13's**: the diameters are the clubmaker's standard parts
+    /// (a 0.355 in parallel tip, a 0.540 in ferrule foot, 0.75 in long), and the top (2.5 in up
+    /// the axis) and the bore (1.375 in) are estimates of a typical iron. P14's iron heads kept
+    /// them and draw this hosel ([`IronHead::hosel`](crate::IronHead::hosel)): its top and its
+    /// diameter there are drawn, and the bore is hidden inside it.
     pub const IRON: Hosel = Hosel {
         top_mm: 2.5 * MM_PER_IN,
         bore_mm: 1.375 * MM_PER_IN,
