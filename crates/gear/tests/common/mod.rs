@@ -221,3 +221,46 @@ pub fn rings(points: &[V3], axis: &Axis, gap_mm: f64) -> Vec<Ring> {
     }
     out
 }
+
+/// The named groups' triangles together, as points: a solid drawn as several groups.
+pub fn groups_triangles(mesh: &Mesh, names: &[&str]) -> Vec<[V3; 3]> {
+    names
+        .iter()
+        .flat_map(|name| group_triangles(mesh, name))
+        .collect()
+}
+
+/// The distances along `direction` (unit) from `from` at which the ray crosses `triangles`, by
+/// Möller and Trumbore's test, nearest first. A ray along an edge can meet it twice, so a caller
+/// aims off the grid's lines. [M45 P15]
+pub fn ray_hits(triangles: &[[V3; 3]], from: V3, direction: V3) -> Vec<f64> {
+    let mut hits = Vec::new();
+    for &[a, b, c] in triangles {
+        let (e1, e2) = (b - a, c - a);
+        let p = direction.cross(e2);
+        let det = e1.dot(p);
+        if det.abs() < 1e-12 {
+            continue;
+        }
+        let s = from - a;
+        let u = s.dot(p) / det;
+        let q = s.cross(e1);
+        let v = direction.dot(q) / det;
+        if u < 0.0 || v < 0.0 || u + v > 1.0 {
+            continue;
+        }
+        let t = e2.dot(q) / det;
+        if t > 1e-9 {
+            hits.push(t);
+        }
+    }
+    hits.sort_by(f64::total_cmp);
+    hits
+}
+
+/// Whether `point` is inside the closed solid `triangles` bound: an odd count of crossings along a
+/// skewed direction, which no lofted grid's lines run along. [M45 P15]
+pub fn inside(triangles: &[[V3; 3]], point: V3) -> bool {
+    let skew = V3::new(0.2311, -0.4127, 0.8809).normalized().unwrap();
+    ray_hits(triangles, point, skew).len() % 2 == 1
+}

@@ -382,16 +382,29 @@ fn every_head_is_a_closed_sound_solid() {
     for (name, head) in every_head() {
         let mesh = head.mesh().unwrap();
         assert_sound(&mesh);
-        // The face and the body close each other; the hosel is its own solid.
-        let blade = groups_alone(&mesh, &[IronHead::FACE, IronHead::BODY]);
+        // The face, its grooves (P15) and the body close each other; the hosel is its own solid,
+        // and so is each plate set into the back (P15).
+        let blade = groups_alone(&mesh, &[IronHead::FACE, IronHead::BODY, IronHead::GROOVES]);
         assert!(blade.is_closed(WELD_MM), "{name}: the blade is open");
         assert!(blade.volume() > 0.0, "{name}: {}", blade.volume());
         let hosel = group_alone(&mesh, IronHead::HOSEL);
         assert!(hosel.is_closed(WELD_MM), "{name}: the hosel is open");
         assert!(hosel.volume() > 0.0, "{name}");
-        // Neither alone is closed: the face is a skin over the body's opening.
-        assert!(!group_alone(&mesh, IronHead::FACE).is_closed(WELD_MM));
-        assert!(!group_alone(&mesh, IronHead::BODY).is_closed(WELD_MM));
+        for plate in [
+            [IronHead::BADGE, IronHead::BADGE_LETTERING],
+            [IronHead::TOE_PLATE, IronHead::TOE_LETTERING],
+        ] {
+            if mesh.group(plate[0]).is_some() {
+                let solid = groups_alone(&mesh, &plate);
+                assert!(solid.is_closed(WELD_MM), "{name}: {plate:?} is open");
+                assert!(solid.volume() > 0.0, "{name}: {plate:?}");
+            }
+        }
+        // None alone is closed: the face is a skin over the body's opening, with the grooves cut
+        // through it.
+        for group in [IronHead::FACE, IronHead::BODY, IronHead::GROOVES] {
+            assert!(!group_alone(&mesh, group).is_closed(WELD_MM), "{group}");
+        }
     }
 }
 
@@ -448,9 +461,19 @@ fn the_groups_are_named_and_the_face_has_a_material_of_its_own() {
         .iter()
         .map(|g| (g.name.as_str(), g.material.as_str()))
         .collect();
+    // P14's three, then P15's detail: the grooves, and each plate's rim and lettered face.
     assert_eq!(
         named,
-        [("face", "face"), ("body", "head"), ("hosel", "head")]
+        [
+            ("face", "face"),
+            ("body", "head"),
+            ("hosel", "head"),
+            ("grooves", "groove"),
+            ("badge", "badge"),
+            ("badge-lettering", "badge"),
+            ("toe-plate", "head"),
+            ("toe-lettering", "head"),
+        ]
     );
 }
 

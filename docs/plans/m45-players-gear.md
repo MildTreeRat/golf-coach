@@ -65,7 +65,7 @@ done:
 | **P12** | 🪟 `crates/gear`: the mesh, the `.gmesh` file, the cache key, the edges | ✅ Done *(2026-11-22)* |
 | **P13** | 🪟 Shaft, grip and ferrule from length and lie | ✅ Done *(2026-11-22)* |
 | **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ✅ Done *(2026-11-23)* — resumed after the usage limit |
-| **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ⬜ |
+| **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ✅ Done *(2026-11-23)* |
 | **P16** | 🪟 Wedges and putters | ⬜ |
 | **P17** | 🪟 Woods: driver, fairway, hybrid | ⬜ |
 | **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ⬜ |
@@ -1719,3 +1719,98 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 10. **For P47**: rustdoc warns that `ShaftAssembly::mesh`'s public doc links the private
     `LEAST_VISIBLE_SHAFT_MM`. That warning is P13's and was left as found. `lib.rs`'s crate doc names
     `IronHead`, `IronShape` and `budget.rs`.
+
+### P15 (2026-11-23)
+
+1. **The detail is built, in `crates/gear/src/iron.rs` and a new `head.rs`.** `head.rs` holds what
+   every head gives with its mesh: `DrawnHead { mesh, face, lettering }`, `FaceFrame` (C10) and
+   `Lettering` with `LetteringRole` (C4). `IronHead::drawn()` builds all three at once, and
+   `IronHead::mesh()` is the same build with the frame and regions dropped. The head gains five
+   groups after P14's three: `grooves` (material `groove`), `badge` and `badge-lettering` (both
+   `badge`), and `toe-plate` and `toe-lettering` (both `head`). `tests/iron_detail.rs` holds 6 pins
+   over 36 heads (P14's spread plus the 5° loft). `tests/common/mod.rs` gained `groups_triangles`,
+   `ray_hits` (Möller and Trumbore) and `inside` (ray parity). `iron.rs` gained one unit test, plus
+   four compile-time checks that hold the groove figures inside the Rules' limits. **Two P14
+   assertions were edited, and only these two:** `every_head_is_a_closed_sound_solid` now closes
+   face, body *and grooves* (the face has slots now), and also closes each plate; and
+   `the_groups_are_named…` lists the eight groups. Each break of a built value tried against the pins
+   failed exactly one of them: the first groove too low, a 0.5 mm lip, the face centre 0.01 mm high
+   or heelward, the plates lifted off the back, the lettering's `u` reversed, the strike's sign
+   unflipped, and a 3.0 mm pitch (which the compile-time checks now refuse first). A 7 iron's head is now 3,636 triangles (blade), 4,016 (players
+   cavity, cavity) and 4,204 (game improvement), under 9,700 with its shaft against C19's 40,000.
+   Checks run: `cargo test -p gear` passes, fmt is clean, clippy holds at 0 on `gear`, `ort_reach`
+   passes, and docs truth passes (91). **`MESH_VERSION` stays 1.** This phase moved existing vertices,
+   which the version's doc says raises it, but nothing has written the cache yet (no caller until P22
+   and P24), so a raise would mark no cached file stale. **For P24**: the first phase that writes a
+   cached mesh is where the rule starts to apply.
+2. **Grooves.** They are square channels `GROOVE_WIDTH_MM` (0.8) wide and `GROOVE_DEPTH_MM` (0.4)
+   deep, `GROOVE_PITCH_MM` (3.5) apart, parallel to the leading edge. The lowest starts 3 mm up the
+   face, and they run from `GROOVE_HEEL_MM` (6) in from the face's heel edge to where the toe starts to
+   round. **The count is derived**: as many as fit with 3 mm to spare below the face's top edge where
+   the grooves start, which is the lowest point the grooves reach. So the count is the shape's alone:
+   10 for blade, players cavity and cavity, and 11 for game improvement. No finding carries a groove
+   figure (`ClubSpec` has none), so nothing about grooves is ever shown in the drawer. The Rules'
+   limits in the constants' doc (0.035 in wide, 0.020 in deep, edges three widths and 0.075 in apart)
+   are **recalled, not checked against the rule's text**: no web work ran in this phase.
+   **How the slots are cut**: every section's face line carries each groove's two edges as points (so
+   the neck's front run has them too), and the face is built by `Surface::from_triangles` as a grid
+   that leaves out each slot's quads where the groove runs, since `loft` has no holes. Its UVs are
+   the face frame's millimetres, scaled. Each groove is a loft of a creased U, with a flat wall at
+   each end. **Section indices moved**: only `LE` is still a const. `tf`, `tb` and `te` are `Blade`
+   fields, because the groove count moves them.
+3. **The cavity.** Players cavity, cavity and game improvement have a pocket (`Proportions.pocket`)
+   and the blade has none (`IronShape::has_cavity`). The pocket runs below a lip (2, 2.5 and 3 mm)
+   and down past the plate to a ledge on the flange, at 0.6, 0.65 and 0.7 of the back. That ledge
+   was first set at about 0.5, which a scratch render showed sat the pocket high with the flange
+   covering half the back. The floor leaves a face plate of 3.5, 3.0 and 2.8 mm. The pocket runs
+   heel to toe from a 4 mm heel pad to a `TOE_PAD_MM` (12) toe pad. Each wall drops to the floor over
+   1 mm, a steep draft. The back's run is cut at the four wall stations into five lofts, so the
+   pocket's corners are creases and the pads stay smooth. A pocket back is sampled with a point
+   exactly where the plate ends, so a pad's flat ends there and the toe's plate sits on a flat.
+4. **For P16 and P17: return a `DrawnHead`.** Every head's face frame is C10's as `FaceFrame` gives
+   it: right-handed, `x` toe to heel, `y` up the face, `z` out, origin at the face centre.
+   `FaceFrame::new` is `pub(crate)` and refuses a frame that is not square. An iron's centre is midway
+   between the grooves' ends, heel to toe, and halfway up the face there, which is where a strike
+   label's printed centre would go. **A wedge can reuse `Blade` and get grooves for free.** Real
+   wedges carry more grooves, closer to the toe, so P16 should decide whether to widen
+   `GROOVE_HEEL_MM` and the grooves' toe end per shape. **For P17**: a driver's face carries no
+   grooves (score lines on a fairway or hybrid are optional), so a wood need not reuse this code. Its
+   frame is defined the same way, centred on the face's middle.
+5. **For P27, P33 and P37: place a strike through `FaceFrame`, never by hand.** `strike(offset_h_mm,
+   offset_v_mm)` is the one place the toe flip is written (P13's finding 3). `strike_uv` gives the
+   same point in the face group's UVs, since those are linear in the frame (`uv_origin_mm`,
+   `uv_size_mm`). So painting strikes into a texture over the face (D10) needs no geometry in Dart or
+   Swift. C15's fitted scan translates in this same frame.
+6. **For P20: the lettering regions name no words.** `LetteringRole::Badge` (group
+   `badge-lettering`) is for the finding's `Appearance.badge_text`. `LetteringRole::Slot` (group
+   `toe-lettering`) is for the slot's own mark (its number, or a wedge's letter). The scene supplies
+   the words, since the head's cache key holds geometry only. The plates are drawn whether or not
+   there are words, so a blank `badge_text` leaves a plain badge. Each region's UV rectangle is
+   `[0, 0]` to `[1, 1]`, with `width_mm` and `height_mm` its size on the head (fitted to the flat it
+   sits on: a badge is 28 to 30 mm long and 9 mm high up to a 50° loft, down to 7.2 mm high at 65°,
+   and the toe's is 8 by 6 mm).
+   **`Transform` exposes no matrix yet**: to serialize the face frame into the scene, P20 needs an
+   accessor such as a 4×4 or rows plus a translation. A plate with no room is left out of
+   `lettering` and of the mesh, which no head in today's ranges hits.
+7. **For P29: three things to see on screen.** (a) The `v` direction. A lettering region's `u` runs
+   the way the words read (heel to toe, which is left to right on a right-handed club seen from
+   behind) and its `v` runs up them, as USD's `st` does. If RealityKit samples with `v` down, flip
+   `v` in Swift and record it. (b) The two new materials. `groove` should draw darker than `face`,
+   since that is how a groove reads at a distance with no ambient occlusion. `badge` may be a second
+   `head_colours` entry where a finding gives one, or else the head's finish. (c) The badge's height.
+   The badge stands 0.3 mm proud on a blade (a stamped panel) and 0.8 to 1.2 mm on the cavities (a
+   medallion). The toe's plate stands 0.3 mm proud.
+8. **The heads were looked at again through a scratch rasterizer** (not committed): from the front,
+   from behind and at three-quarters from behind, for a blade, a cavity, a game improvement 7 iron
+   and a 46° players cavity. From the front, ten dark slots run across the face's middle and stop
+   where the toe rounds. From behind, the blade shows its muscle with a low panel and the toe's mark,
+   and each cavity shows a lip under the top line, a pocket with the badge on its floor, a deep ledge
+   above the sole bar, and a solid toe carrying the mark.
+9. **What is not drawn.** The grooves stop where the toe starts to round, 21 to 24 mm short of the
+   tip, where many real irons run closer. A groove is a square channel with no edge radius and no V,
+   and they are the same on every slot. A cavity has no undercut behind its ledge and no fillets, and
+   its toe rounding is solid. The slot's mark is on the back of the toe rather than on the sole. A
+   blade's lettering sits on a raised panel rather than being engraved.
+10. **For P47**: the docs that name `crates/gear` should list `head.rs` (`DrawnHead`, `FaceFrame`,
+    `Lettering`) and the face frame's convention beside the address frame (P13's finding 11).
+    `lib.rs`'s crate doc names both. Rustdoc's one warning is still P13's.
