@@ -59,6 +59,12 @@
 //! raw dimensions would revise them. Every slot of a set is drawn at the same proportions and its
 //! own loft, lie, offset and bounce.
 //!
+//! **A wedge is drawn here too** (P16, `wedge.rs`): its own [`Proportions`], checked against its
+//! own ranges, through [`draw_blade`], with a sole ([`Sole`]) its grind widens, narrows and
+//! relieves toward the heel and the toe. An iron's sole is its shape's width with no relief, so
+//! every iron section's trailing edge is one point, as P14 drew it, and P16 moved no iron's
+//! vertex.
+//!
 //! # The detail (P15)
 //!
 //! - **Grooves** run parallel to the leading edge, from [`GROOVE_HEEL_MM`] in from the face's heel
@@ -100,10 +106,10 @@ use serde::Serialize;
 
 use crate::cache::{content_hash, ContentHash};
 use crate::geom::{Transform, P2, V3};
-use crate::head::{DrawnHead, FaceFrame, Lettering, LetteringRole};
+use crate::head::{plate_solid, DrawnHead, FaceFrame, Lettering, LetteringRole, PLATE_SINK_MM};
 use crate::mesh::{input, Mesh, MeshError};
 use crate::shaft::{address_frame, Hosel};
-use crate::surface::{extrude, lathe, loft, triangulate, Outline, Surface};
+use crate::surface::{lathe, loft, Outline, Surface};
 
 const MM_PER_IN: f64 = 25.4;
 
@@ -167,15 +173,11 @@ const HEEL_PAD_MM: f64 = 4.0;
 /// stands at a steep draft rather than square, as a cast cavity's does. Provisional, P15's.
 const POCKET_WALL_MM: f64 = 1.0;
 
-/// A plate is sunk this far into the back it sits on, so it meets the back with nothing to blend,
-/// as the hosel meets the neck; kept this far inside the flat it sits on; and not drawn with less
-/// than this height. Its corners are rounded to this radius, or a third of its height. Provisional,
-/// P15's.
-const PLATE_SINK_MM: f64 = 0.2;
-const PLATE_MARGIN_MM: f64 = 1.0;
-const PLATE_LEAST_HEIGHT_MM: f64 = 2.0;
-const PLATE_CORNER_MM: f64 = 1.5;
-const PLATE_CORNER_POINTS: usize = 6;
+/// A plate is kept this far inside the flat it sits on, and not drawn with less than this height.
+/// How far it is sunk and how its corners round are `head.rs`'s ([`PLATE_SINK_MM`], shared with
+/// the putters' plates). Provisional, P15's.
+pub(crate) const PLATE_MARGIN_MM: f64 = 1.0;
+pub(crate) const PLATE_LEAST_HEIGHT_MM: f64 = 2.0;
 
 /// The largest each plate is drawn, length then height, and how far the toe's stands proud: a
 /// badge across most of a cavity, and a mark big enough for a number. Provisional, P15's.
@@ -253,7 +255,7 @@ pub enum IronShape {
 
 /// How a shape's back runs from the top line down to the sole.
 #[derive(Clone, Copy, Debug)]
-enum Back {
+pub(crate) enum Back {
     /// A blade's muscle: the plate thickens low on the back in an S, easing in and out.
     Muscle,
     /// A cavity's flange: the back steps out sharply below the plate and eases into the sole.
@@ -276,38 +278,95 @@ impl Back {
 /// `lip_mm` down the back from the top line, to a ledge `bottom_share` of the way down the back
 /// (past the plate, onto the flange). Lengths in millimetres.
 #[derive(Clone, Copy, Debug)]
-struct Pocket {
+pub(crate) struct Pocket {
     floor_mm: f64,
     lip_mm: f64,
     bottom_share: f64,
 }
 
-/// A shape's proportions, for a 7 iron (the module doc's *The shapes*). Lengths in millimetres.
+/// A shape's proportions, for a 7 iron (the module doc's *The shapes*), or for a wedge
+/// (`wedge.rs`, which draws its blade through this module). Lengths in millimetres.
 #[derive(Clone, Copy, Debug)]
-struct Proportions {
+pub(crate) struct Proportions {
     /// The face's length heel to toe, from its heel edge to the toe's tip.
-    face_length_mm: f64,
+    pub(crate) face_length_mm: f64,
     /// How much of that the toe's rounding takes.
-    toe_round_mm: f64,
+    pub(crate) toe_round_mm: f64,
     /// The face's height up its own slope, at its heel edge and where the toe starts to round.
     /// The top line rises between the two.
-    heel_slant_mm: f64,
-    toe_slant_mm: f64,
+    pub(crate) heel_slant_mm: f64,
+    pub(crate) toe_slant_mm: f64,
     /// The top line's thickness, square to the face.
-    top_line_mm: f64,
-    /// The sole's width along the ground, leading edge to trailing edge.
-    sole_mm: f64,
+    pub(crate) top_line_mm: f64,
+    /// The sole's width along the ground, leading edge to trailing edge, before a wedge's grind
+    /// widens or narrows it ([`Sole::width_mm`]).
+    pub(crate) sole_mm: f64,
     /// The share of the back, from the top line down, that is a plate as thick as the top line.
-    plate_share: f64,
-    back: Back,
+    pub(crate) plate_share: f64,
+    pub(crate) back: Back,
     /// What an unknown offset and bounce are drawn at.
-    offset_mm: f64,
-    bounce_deg: f64,
+    pub(crate) offset_mm: f64,
+    pub(crate) bounce_deg: f64,
     /// The pocket cut into the back, which a blade has none of.
-    pocket: Option<Pocket>,
+    pub(crate) pocket: Option<Pocket>,
     /// How far the badge stands proud of the back: a blade's is a stamped panel, a cavity's a
     /// medallion.
-    badge_relief_mm: f64,
+    pub(crate) badge_relief_mm: f64,
+}
+
+/// The sole behind the line it rests on: its width, and how its trailing flat rises. An iron's
+/// is its shape's width at [`TRAIL_RELIEF_DEG`], the same from heel to toe ([`Sole::iron`]). A
+/// wedge's grind (`wedge.rs`'s `WedgeSole`) widens or narrows it, steepens the trailing flat, and
+/// lifts it further toward the heel, the toe or both: the relief a grind takes off a real sole.
+///
+/// **A grind never moves the line the sole rests on, nor the front flat**: the leading edge, the
+/// bounce and the lie are read off those (the module doc's *The four numbers*), and a maker
+/// publishes a grind's bounce with the grind, so the spec's bounce is already the grind's.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(crate) struct Sole {
+    /// Leading edge to trailing edge, along the ground.
+    pub(crate) width_mm: f64,
+    /// The trailing flat's rise above the ground, where nothing lifts it further.
+    pub(crate) trail_relief_deg: f64,
+    /// How much steeper the trailing flat rises at the heel's end of the straight run, and at
+    /// the toe's, each eased in over [`RELIEF_MM`].
+    pub(crate) heel_relief_deg: f64,
+    pub(crate) toe_relief_deg: f64,
+}
+
+impl Sole {
+    /// An iron's sole: its shape's width, a trailing flat at [`TRAIL_RELIEF_DEG`], and no relief.
+    fn iron(shape: &Proportions) -> Sole {
+        Sole {
+            width_mm: shape.sole_mm,
+            trail_relief_deg: TRAIL_RELIEF_DEG,
+            heel_relief_deg: 0.0,
+            toe_relief_deg: 0.0,
+        }
+    }
+
+    fn is_relieved(&self) -> bool {
+        self.heel_relief_deg != 0.0 || self.toe_relief_deg != 0.0
+    }
+}
+
+/// How far into the straight run, from the face's heel edge and from where the toe starts to
+/// round, a sole's heel and toe relief ([`Sole`]) eases in over. A grind's relief is under the
+/// heel and the toe, and this leaves the middle of a wedge's straight run (about 14 mm) resting on
+/// its full sole. Provisional, P16's.
+pub(crate) const RELIEF_MM: f64 = 18.0;
+
+/// What a blade is drawn from: a shape's proportions, the four numbers as drawn (an unknown offset
+/// or bounce already given its typical figure), and the sole. An iron ([`IronHead::drawn`]) and a
+/// wedge (`wedge.rs`) are each checked against their own ranges and drawn through
+/// [`draw_blade`].
+pub(crate) struct BladeSpec {
+    pub(crate) shape: &'static Proportions,
+    pub(crate) loft_deg: f64,
+    pub(crate) lie_deg: f64,
+    pub(crate) offset_mm: f64,
+    pub(crate) bounce_deg: f64,
+    pub(crate) sole: Sole,
 }
 
 const BLADE: Proportions = Proportions {
@@ -533,27 +592,14 @@ impl IronHead {
     /// [`LIE_RANGE_DEG`], [`OFFSET_RANGE_MM`], [`BOUNCE_RANGE_DEG`]).
     pub fn drawn(&self) -> Result<DrawnHead, MeshError> {
         self.check()?;
-        let blade = Blade::new(self)?;
-        let planar = blade.planar()?;
-        let mut mesh = Mesh::new();
-        mesh.push(Self::FACE, Self::FACE_MATERIAL, &blade.face(&planar)?)?;
-        mesh.push(Self::BODY, Self::HEAD_MATERIAL, &blade.body(&planar)?)?;
-        mesh.push(Self::HOSEL, Self::HEAD_MATERIAL, &self.hosel_tube()?)?;
-        mesh.push(
-            Self::GROOVES,
-            Self::GROOVE_MATERIAL,
-            &blade.grooves(&planar)?,
-        )?;
-        let mut lettering = Vec::new();
-        for plate in [blade.badge()?, blade.toe_plate()?].into_iter().flatten() {
-            mesh.push(plate.rim_group, plate.material, &plate.rim)?;
-            mesh.push(plate.lettering.group, plate.material, &plate.face)?;
-            lettering.push(plate.lettering);
-        }
-        Ok(DrawnHead {
-            mesh,
-            face: blade.face_frame()?,
-            lettering,
+        let shape = self.shape.proportions();
+        draw_blade(&BladeSpec {
+            shape,
+            loft_deg: self.loft_deg,
+            lie_deg: self.lie_deg,
+            offset_mm: self.drawn_offset_mm(),
+            bounce_deg: self.drawn_bounce_deg(),
+            sole: Sole::iron(shape),
         })
     }
 
@@ -578,29 +624,67 @@ impl IronHead {
         }
         Ok(())
     }
+}
 
-    /// The hosel: a cone buried in the neck, out to its widest ring, then a taper up the axis to
-    /// [`Hosel::IRON`]'s top, closed flat under the ferrule's foot. Built up `+y` and placed by
-    /// [`address_frame`], as the shaft is, with its lathe seam turned to the back.
-    fn hosel_tube(&self) -> Result<Surface, MeshError> {
-        let hosel = self.hosel();
-        let base = HOSEL_BASE_DIAMETER_MM / 2.0;
-        let profile = vec![
-            P2::new(0.0, HOSEL_BASE_MM - base),
-            P2::new(base, HOSEL_BASE_MM),
-            P2::new(hosel.outer_diameter_mm / 2.0, hosel.top_mm),
-            P2::new(0.0, hosel.top_mm),
-        ];
-        let tube = lathe(
-            &Outline::with_creases(profile, false, vec![1, 2])?,
-            HOSEL_SEGMENTS,
-        )?;
-        let seam_to_back = Transform::rotation(V3::Y, PI)
-            .ok_or_else(|| input("a half turn about the hosel's axis"))?;
-        let lean = address_frame(self.lie_deg)
-            .ok_or_else(|| input(format!("a lie of {}°", self.lie_deg)))?;
-        Ok(tube.transformed(&seam_to_back.then(lean)))
+/// A blade drawn: the groups the module doc lists, its face frame and its lettering regions, from
+/// one build. The spec's numbers have been checked against the caller's ranges.
+pub(crate) fn draw_blade(spec: &BladeSpec) -> Result<DrawnHead, MeshError> {
+    let blade = Blade::new(spec)?;
+    let planar = blade.planar()?;
+    let mut mesh = Mesh::new();
+    mesh.push(
+        IronHead::FACE,
+        IronHead::FACE_MATERIAL,
+        &blade.face(&planar)?,
+    )?;
+    mesh.push(
+        IronHead::BODY,
+        IronHead::HEAD_MATERIAL,
+        &blade.body(&planar)?,
+    )?;
+    mesh.push(
+        IronHead::HOSEL,
+        IronHead::HEAD_MATERIAL,
+        &hosel_tube(spec.lie_deg)?,
+    )?;
+    mesh.push(
+        IronHead::GROOVES,
+        IronHead::GROOVE_MATERIAL,
+        &blade.grooves(&planar)?,
+    )?;
+    let mut lettering = Vec::new();
+    for plate in [blade.badge()?, blade.toe_plate()?].into_iter().flatten() {
+        mesh.push(plate.rim_group, plate.material, &plate.rim)?;
+        mesh.push(plate.lettering.group, plate.material, &plate.face)?;
+        lettering.push(plate.lettering);
     }
+    Ok(DrawnHead {
+        mesh,
+        face: blade.face_frame()?,
+        lettering,
+    })
+}
+
+/// The hosel: a cone buried in the neck, out to its widest ring, then a taper up the axis to
+/// [`Hosel::IRON`]'s top, closed flat under the ferrule's foot. Built up `+y` and placed by
+/// [`address_frame`], as the shaft is, with its lathe seam turned to the back.
+fn hosel_tube(lie_deg: f64) -> Result<Surface, MeshError> {
+    let hosel = Hosel::IRON;
+    let base = HOSEL_BASE_DIAMETER_MM / 2.0;
+    let profile = vec![
+        P2::new(0.0, HOSEL_BASE_MM - base),
+        P2::new(base, HOSEL_BASE_MM),
+        P2::new(hosel.outer_diameter_mm / 2.0, hosel.top_mm),
+        P2::new(0.0, hosel.top_mm),
+    ];
+    let tube = lathe(
+        &Outline::with_creases(profile, false, vec![1, 2])?,
+        HOSEL_SEGMENTS,
+    )?;
+    let seam_to_back = Transform::rotation(V3::Y, PI)
+        .ok_or_else(|| input("a half turn about the hosel's axis"))?;
+    let lean = address_frame(lie_deg).ok_or_else(|| input(format!("a lie of {lie_deg}°")))?;
+    Ok(tube.transformed(&seam_to_back.then(lean)))
 }
 
 /// The leading edge's index in a section. The rest are [`Blade`]'s, since the grooves' count moves
@@ -627,9 +711,13 @@ struct Blade {
     leading: P2,
     up: P2,
     out: P2,
-    /// The sole's trailing edge, and the line it rests on.
+    /// The sole's trailing edge where nothing lifts it further ([`Blade::trailing_at`] gives it at
+    /// each section), and the line the sole rests on.
     trailing: P2,
     contact: P2,
+    /// The sole, and the length of its trailing flat behind the contact line.
+    sole: Sole,
+    aft: f64,
     /// Where the face's heel edge is, where the toe starts to round, and where the neck closes.
     heel_x: f64,
     toe_x: f64,
@@ -652,16 +740,17 @@ struct Blade {
 }
 
 impl Blade {
-    fn new(head: &IronHead) -> Result<Blade, MeshError> {
-        let shape = head.shape.proportions();
-        let (sin_l, cos_l) = head.loft_deg.to_radians().sin_cos();
-        let (sin_lie, cos_lie) = head.lie_deg.to_radians().sin_cos();
+    fn new(spec: &BladeSpec) -> Result<Blade, MeshError> {
+        let shape = spec.shape;
+        let sole = spec.sole;
+        let (sin_l, cos_l) = spec.loft_deg.to_radians().sin_cos();
+        let (sin_lie, cos_lie) = spec.lie_deg.to_radians().sin_cos();
         let up = P2::new(-sin_l, cos_l);
         let out = P2::new(cos_l, sin_l);
-        let front = HOSEL_BASE_DIAMETER_MM / 2.0 - head.drawn_offset_mm();
-        let fore = CONTACT_SHARE * shape.sole_mm;
-        let aft = shape.sole_mm - fore;
-        let leading = P2::new(front, fore * head.drawn_bounce_deg().to_radians().tan());
+        let front = HOSEL_BASE_DIAMETER_MM / 2.0 - spec.offset_mm;
+        let fore = CONTACT_SHARE * sole.width_mm;
+        let aft = sole.width_mm - fore;
+        let leading = P2::new(front, fore * spec.bounce_deg.to_radians().tan());
         let neck_x = NECK_POLE_MM * cos_lie;
         let heel_x = neck_x - NECK_MM;
         let toe_x = heel_x - (shape.face_length_mm - shape.toe_round_mm);
@@ -692,10 +781,12 @@ impl Blade {
             up,
             out,
             trailing: P2::new(
-                front - shape.sole_mm,
-                aft * TRAIL_RELIEF_DEG.to_radians().tan(),
+                front - sole.width_mm,
+                aft * sole.trail_relief_deg.to_radians().tan(),
             ),
             contact: P2::new(front - fore, 0.0),
+            sole,
+            aft,
             heel_x,
             toe_x,
             neck_x,
@@ -715,14 +806,26 @@ impl Blade {
         };
         // The back runs down from the top line to the trailing edge, so the trailing edge must sit
         // below the face's lowest top edge and further behind the face than the top line. The
-        // ranges keep both; this says so where it matters, should a range be widened.
-        let (q, d) = blade.face_coords(blade.trailing);
-        if !(q < shape.heel_slant_mm && d > shape.top_line_mm) {
-            return Err(input(format!(
-                "a sole whose trailing edge sits {q:.1} mm up the face and {d:.1} mm behind it, \
-                 which the back cannot reach from a {} mm top line",
-                shape.top_line_mm
-            )));
+        // ranges keep both; this says so where it matters, should a range be widened. A relieved
+        // sole's trailing edge is highest at the straight run's two ends, so those are checked.
+        for trailing in [
+            blade.trailing,
+            blade.trailing_at(blade.heel_x),
+            blade.trailing_at(blade.toe_x),
+        ] {
+            let (q, d) = blade.face_coords(trailing);
+            if !(q < shape.heel_slant_mm && d > shape.top_line_mm) {
+                return Err(input(format!(
+                    "a sole whose trailing edge sits {q:.1} mm up the face and {d:.1} mm behind \
+                     it, which the back cannot reach from a {} mm top line",
+                    shape.top_line_mm
+                )));
+            }
+        }
+        // A pocket's walls are placed down a back that ends at one trailing edge, so a relieved
+        // sole under a pocket is not drawn. No shape has both: only a wedge's grind relieves.
+        if shape.pocket.is_some() && sole.is_relieved() {
+            return Err(input("a pocket cut into a back above a relieved sole"));
         }
         // The grooves sit between the leading edge and the face's lowest top edge, and the placed
         // stations run heel to toe with room between them. The figures keep both for every shape.
@@ -757,6 +860,36 @@ impl Blade {
             }
         }
         Ok(blade)
+    }
+
+    /// The sole's trailing edge in the section at `x`: [`Blade::trailing`], lifted toward the
+    /// heel and the toe by the sole's relief ([`Sole`]), each eased in over [`RELIEF_MM`] from the
+    /// end of the straight run and full beyond it (in the neck and round the toe). A sole with no
+    /// relief returns `trailing` itself, so an iron's every section holds the same point.
+    fn trailing_at(&self, x: f64) -> P2 {
+        let sole = self.sole;
+        if !sole.is_relieved() {
+            return self.trailing;
+        }
+        let ease = |t: f64| {
+            let t = t.clamp(0.0, 1.0);
+            t * t * (3.0 - 2.0 * t)
+        };
+        let heel = ease((x - (self.heel_x - RELIEF_MM)) / RELIEF_MM);
+        let toe = ease((self.toe_x + RELIEF_MM - x) / RELIEF_MM);
+        let rise = sole.trail_relief_deg + sole.heel_relief_deg * heel + sole.toe_relief_deg * toe;
+        P2::new(self.trailing.x, self.aft * rise.to_radians().tan())
+    }
+
+    /// The highest any section's trailing edge sits up the face: at the straight run's heel or
+    /// toe end, where a relieved sole lifts it most, or [`Blade::trailing`]'s for a sole with
+    /// none. A plate on a flat back is fitted above where the flat ends at this height, so it
+    /// stays on the flat over every section it spans.
+    fn trailing_q_most(&self) -> f64 {
+        [self.heel_x, self.toe_x]
+            .iter()
+            .map(|&x| self.face_coords(self.trailing_at(x)).0)
+            .fold(self.face_coords(self.trailing).0, f64::max)
     }
 
     /// The point `q` up the face from the leading edge and `d` behind the face.
@@ -807,11 +940,12 @@ impl Blade {
     }
 
     /// The back's points between the top line's back edge and the trailing edge, as shares of the
-    /// way down and depths behind the face, for a section whose face is `slant` high, cut to the
-    /// pocket's floor by the share `cut` (1 inside the pocket, 0 outside it).
-    fn back(&self, slant: f64, cut: f64) -> Vec<(f64, f64)> {
+    /// way down and depths behind the face, for a section whose face is `slant` high and whose
+    /// trailing edge is `trailing`, cut to the pocket's floor by the share `cut` (1 inside the
+    /// pocket, 0 outside it).
+    fn back(&self, slant: f64, cut: f64, trailing: P2) -> Vec<(f64, f64)> {
         let shape = self.shape;
-        let (_, d_trailing) = self.face_coords(self.trailing);
+        let (_, d_trailing) = self.face_coords(trailing);
         let top = shape.top_line_mm;
         let base = |phi: f64| top + (d_trailing - top) * shape.back.depth(phi, shape.plate_share);
         let Some(pocket) = shape.pocket else {
@@ -843,10 +977,12 @@ impl Blade {
         points
     }
 
-    /// One section where the sole runs straight, with the face `slant` mm high up its slope, cut to
-    /// the pocket's floor by `cut` (the [`LE`] doc lists its points).
-    fn section(&self, slant: f64, cut: f64) -> Vec<P2> {
-        let (q_trailing, _) = self.face_coords(self.trailing);
+    /// One section where the sole runs straight, at `x` with the face `slant` mm high up its slope,
+    /// cut to the pocket's floor by `cut` (the [`LE`] doc lists its points). Its trailing edge is
+    /// [`Blade::trailing_at`] `x`.
+    fn section(&self, x: f64, slant: f64, cut: f64) -> Vec<P2> {
+        let trailing = self.trailing_at(x);
+        let (q_trailing, _) = self.face_coords(trailing);
         let top = self.shape.top_line_mm;
         let mut points = vec![self.leading];
         for &(low, high) in &self.grooves {
@@ -855,10 +991,10 @@ impl Blade {
         }
         points.push(self.at(slant, 0.0));
         points.push(self.at(slant, top));
-        for (phi, depth) in self.back(slant, cut) {
+        for (phi, depth) in self.back(slant, cut, trailing) {
             points.push(self.at(slant - phi * (slant - q_trailing), depth));
         }
-        points.push(self.trailing);
+        points.push(trailing);
         points.push(self.contact);
         points
     }
@@ -894,10 +1030,10 @@ impl Blade {
             .iter()
             .map(|&x| {
                 let cut = if inside(x) { 1.0 } else { 0.0 };
-                (x, self.section(self.slant(x), cut))
+                (x, self.section(x, self.slant(x), cut))
             })
             .collect();
-        let toe = self.section(shape.toe_slant_mm, 0.0);
+        let toe = self.section(self.toe_x, shape.toe_slant_mm, 0.0);
         for i in 1..TOE_SECTIONS {
             let (s, k) = (FRAC_PI_2 * i as f64 / TOE_SECTIONS as f64).sin_cos();
             sections.push((
@@ -923,7 +1059,7 @@ impl Blade {
     /// leaves the ground with no corner and sweeps up into the hosel. Its last section is the
     /// straight run's first, so the two meet edge to edge.
     fn neck(&self) -> Vec<(f64, Vec<P2>)> {
-        let heel = self.section(self.shape.heel_slant_mm, 0.0);
+        let heel = self.section(self.heel_x, self.shape.heel_slant_mm, 0.0);
         let mut sections = vec![(self.neck_x, vec![self.neck_pole; heel.len()])];
         for i in 1..NECK_SECTIONS {
             let tau = 1.0 - i as f64 / NECK_SECTIONS as f64;
@@ -1140,9 +1276,11 @@ impl Blade {
         }
     }
 
-    /// Where the back's flat plate ends, at its share of the back.
+    /// Where the back's flat plate ends, at its share of the back, in the section whose trailing
+    /// edge sits highest ([`Blade::trailing_q_most`]): where a relieved sole lifts the trailing
+    /// edge, the flat ends higher, and this is the line it ends at in every section.
     fn plate_end(&self) -> Line {
-        let (q_trailing, _) = self.face_coords(self.trailing);
+        let q_trailing = self.trailing_q_most();
         let share = self.shape.plate_share;
         Line {
             of_slant: 1.0 - share,
@@ -1212,20 +1350,6 @@ impl Blade {
         role: LetteringRole,
     ) -> Result<Plate, MeshError> {
         let (length, height) = (rect.length, rect.height);
-        let radius = PLATE_CORNER_MM.min(height / 3.0);
-        let mut points = Vec::new();
-        for (sx, sy, start) in [
-            (1.0, -1.0, -FRAC_PI_2),
-            (1.0, 1.0, 0.0),
-            (-1.0, 1.0, FRAC_PI_2),
-            (-1.0, -1.0, PI),
-        ] {
-            let corner = P2::new(sx * (length / 2.0 - radius), sy * (height / 2.0 - radius));
-            for i in 0..=PLATE_CORNER_POINTS {
-                let (s, c) = (start + FRAC_PI_2 * i as f64 / PLATE_CORNER_POINTS as f64).sin_cos();
-                points.push(corner + P2::new(c, s) * radius);
-            }
-        }
         let thickness = PLATE_SINK_MM + relief;
         let in_plane = |p: P2| V3::X * p.x + lifted(self.up) * p.y;
         let origin = section_frame(rect.centre.x)?
@@ -1237,38 +1361,12 @@ impl Blade {
             origin,
         )
         .ok_or_else(|| input("a plate's frame is not square"))?;
-        let triangles = triangulate(&points)?;
-        let cap = |z: f64, outward: bool| {
-            Surface::from_triangles(
-                points.iter().map(|p| V3::new(p.x, p.y, z)).collect(),
-                points
-                    .iter()
-                    .map(|p| {
-                        [
-                            ((p.x + length / 2.0) / length).clamp(0.0, 1.0),
-                            ((p.y + height / 2.0) / height).clamp(0.0, 1.0),
-                        ]
-                    })
-                    .collect(),
-                triangles
-                    .iter()
-                    .map(|&[a, b, c]| {
-                        let t = [a as u32, b as u32, c as u32];
-                        if outward {
-                            t
-                        } else {
-                            [t[0], t[2], t[1]]
-                        }
-                    })
-                    .collect(),
-            )
-        };
-        let sides = extrude(&Outline::smooth(points.clone(), true), thickness, false)?;
+        let (rim, face) = plate_solid(length, height, thickness, &frame)?;
         Ok(Plate {
             rim_group,
             material,
-            rim: Surface::join([sides, cap(0.0, false)?]).transformed(&frame),
-            face: cap(thickness, true)?.transformed(&frame),
+            rim,
+            face,
             lettering: Lettering {
                 role,
                 group: face_group,
@@ -1308,20 +1406,20 @@ struct Plate {
 }
 
 /// A section's direction in the world: its `s` is the world's `z` and its `h` the world's `y`.
-fn lifted(p: P2) -> V3 {
+pub(crate) fn lifted(p: P2) -> V3 {
     V3::new(0.0, p.y, p.x)
 }
 
 /// Where a section at `x` sits: its `(s, h)` plane on the world's `z` and `y`, advancing along
 /// `-x`, heel to toe, which is [`loft`]'s rule for facing out with a counter-clockwise outline.
 /// Every point of a section is placed through it, so a point two surfaces share is the same bits.
-fn section_frame(x: f64) -> Result<Transform, MeshError> {
+pub(crate) fn section_frame(x: f64) -> Result<Transform, MeshError> {
     Transform::frame(V3::Z, V3::Y, -V3::X, V3::new(x, 0.0, 0.0))
         .ok_or_else(|| input("a blade section's frame"))
 }
 
 /// Each section as an outline placed at its `x` ([`section_frame`]).
-fn placed(
+pub(crate) fn placed(
     sections: &[(f64, Vec<P2>)],
     outline: impl Fn(Vec<P2>) -> Result<Outline, MeshError>,
 ) -> Result<Vec<(Outline, Transform)>, MeshError> {

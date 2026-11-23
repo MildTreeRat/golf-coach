@@ -86,14 +86,24 @@
 //!   `offset_h_mm` lands at local `-offset_h_mm` ([`FaceFrame::strike`] writes that flip once), and
 //!   the face's UVs are that frame scaled. A lettering region is C4's: a group, its UV rectangle
 //!   and its size, for the words the scene names.
+//! - [`WedgeHead`] (P16, `wedge.rs`): an iron's blade at a wedge's proportions, drawn through the
+//!   same code, so its groups, grooves, plates and face frame are an iron's. Its sole is the one
+//!   its grind names ([`WedgeSole::for_grind`], from a maker's grind name), wider or narrower and
+//!   relieved at the heel, the toe or both; an unknown grind draws the standard sole and nothing
+//!   says so.
+//! - [`PutterHead`] (P16, `putter.rs`): a blade putter (a face plate, a flange and two bumpers
+//!   with a cavity between) or a mallet (a crown falling to a deep back), at its own loft, lie
+//!   and offset, its sole resting on one line. Its neck rises from behind the face and jogs onto
+//!   the shaft's axis above the head, which is how a straight shaft carries a putter's offset,
+//!   and it takes [`Hosel::PUTTER`]. It has a badge on its back and a sight line on its top.
 //!
 //! C19's triangle budgets are `budget.rs`'s ([`CLUB_TRIANGLES`] and the rest), each pinned by the
 //! tests of the shape it bounds.
 //!
 //! # Not here yet
 //!
-//! Wedges and putters (P16), woods (P17), the bag and the ball (P18, P19), the scene of nodes and transforms (P20),
-//! and the typical-value table `typical.json` (C21, P20).
+//! Woods (P17), the bag and the ball (P18, P19), the scene of nodes and transforms (P20), and the
+//! typical-value table `typical.json` (C21, P20).
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
 
@@ -104,8 +114,10 @@ mod gmesh;
 mod head;
 mod iron;
 mod mesh;
+mod putter;
 mod shaft;
 mod surface;
+mod wedge;
 
 pub use budget::{BAG_TRIANGLES, BALL_TRIANGLES, CLUB_TRIANGLES, HEAD_TRIANGLES, SCENE_TRIANGLES};
 pub use cache::{cache_path, content_hash, ContentHash};
@@ -118,10 +130,14 @@ pub use iron::{
     TOE_PAD_MM, TRAIL_RELIEF_DEG,
 };
 pub use mesh::{Group, Mesh, MeshError, NORMAL_TOLERANCE};
+pub use putter::{
+    PutterHead, PutterShape, PUTTER_LIE_RANGE_DEG, PUTTER_LOFT_RANGE_DEG, PUTTER_OFFSET_RANGE_MM,
+};
 pub use shaft::{
     address_frame, Hosel, ShaftAssembly, GRIP_CAP_MM, GRIP_LENGTH_MM, SHAFT_ASSEMBLY_TRIANGLES,
 };
 pub use surface::{extrude, lathe, loft, sweep, triangulate, Outline, Surface};
+pub use wedge::{WedgeHead, WedgeSole, WEDGE_LOFT_RANGE_DEG};
 
 /// The mesh generator's version: the directory a cached mesh sits in (C18). Raise it in the same
 /// change as any edit that moves a vertex, a normal, a UV or a group of any shape, or the format

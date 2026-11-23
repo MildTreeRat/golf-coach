@@ -1,14 +1,26 @@
 //! What a head gives with its mesh: the face frame a strike is placed in (C10) and the regions its
 //! lettering is drawn into (C4). Every head shape returns them, so P16's wedges and putters and
-//! P17's woods give the same three things the irons do. [M45 P15]
+//! P17's woods give the same three things the irons do. And the plate every head's lettering
+//! and markings are set on ([`plate_solid`], P16). [M45 P15, P16]
 //!
 //! **They are built with the mesh, never after it.** [`DrawnHead`] holds the mesh, its frame and its
 //! regions from one build, so a frame cannot sit on a face the mesh no longer has and a region
 //! cannot name a group the mesh lost. A head's `mesh()` is the same build with the other two
 //! dropped.
 
-use crate::geom::{Transform, V3};
-use crate::mesh::Mesh;
+use std::f64::consts::{FRAC_PI_2, PI};
+
+use crate::geom::{Transform, P2, V3};
+use crate::mesh::{Mesh, MeshError};
+use crate::surface::{extrude, triangulate, Outline, Surface};
+
+/// A plate is sunk this far into the surface it sits on, so it meets that surface with nothing to
+/// blend, as an iron's hosel meets its neck. Its corners are rounded to [`PLATE_CORNER_MM`], or a
+/// third of its height, in [`PLATE_CORNER_POINTS`] steps each. Provisional, P15's, and shared with
+/// the putters' badge and sight line since P16.
+pub(crate) const PLATE_SINK_MM: f64 = 0.2;
+const PLATE_CORNER_MM: f64 = 1.5;
+const PLATE_CORNER_POINTS: usize = 6;
 
 /// A head drawn: its mesh in the address frame, where on its face a strike lands, and where its
 /// words go.
@@ -143,4 +155,64 @@ pub struct Lettering {
     /// The rectangle's size on the head, along `u` and along `v`, so the words keep their shape.
     pub width_mm: f64,
     pub height_mm: f64,
+}
+
+/// A plate: a rounded rectangle `length` along `frame`'s `x` and `height` along its `y`, centred on
+/// its origin, extruded along its `z` from 0 to `thickness`. It is two surfaces, the rim (its
+/// sides and the underside at `z = 0`) and the face at `thickness`, whose UVs run along and up the
+/// rectangle from `[0, 0]` to `[1, 1]` ([`Lettering`]'s rule), and the two close each other. A
+/// caller sets the origin [`PLATE_SINK_MM`] inside the surface the plate sits on, with `z` out of
+/// it. Every plate a head carries is built here: an iron's badge and toe plate (P15), a putter's
+/// badge and sight line (P16).
+pub(crate) fn plate_solid(
+    length: f64,
+    height: f64,
+    thickness: f64,
+    frame: &Transform,
+) -> Result<(Surface, Surface), MeshError> {
+    let radius = PLATE_CORNER_MM.min(height / 3.0);
+    let mut points = Vec::new();
+    for (sx, sy, start) in [
+        (1.0, -1.0, -FRAC_PI_2),
+        (1.0, 1.0, 0.0),
+        (-1.0, 1.0, FRAC_PI_2),
+        (-1.0, -1.0, PI),
+    ] {
+        let corner = P2::new(sx * (length / 2.0 - radius), sy * (height / 2.0 - radius));
+        for i in 0..=PLATE_CORNER_POINTS {
+            let (s, c) = (start + FRAC_PI_2 * i as f64 / PLATE_CORNER_POINTS as f64).sin_cos();
+            points.push(corner + P2::new(c, s) * radius);
+        }
+    }
+    let triangles = triangulate(&points)?;
+    let cap = |z: f64, outward: bool| {
+        Surface::from_triangles(
+            points.iter().map(|p| V3::new(p.x, p.y, z)).collect(),
+            points
+                .iter()
+                .map(|p| {
+                    [
+                        ((p.x + length / 2.0) / length).clamp(0.0, 1.0),
+                        ((p.y + height / 2.0) / height).clamp(0.0, 1.0),
+                    ]
+                })
+                .collect(),
+            triangles
+                .iter()
+                .map(|&[a, b, c]| {
+                    let t = [a as u32, b as u32, c as u32];
+                    if outward {
+                        t
+                    } else {
+                        [t[0], t[2], t[1]]
+                    }
+                })
+                .collect(),
+        )
+    };
+    let sides = extrude(&Outline::smooth(points.clone(), true), thickness, false)?;
+    Ok((
+        Surface::join([sides, cap(0.0, false)?]).transformed(frame),
+        cap(thickness, true)?.transformed(frame),
+    ))
 }

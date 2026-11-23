@@ -66,7 +66,7 @@ done:
 | **P13** | 🪟 Shaft, grip and ferrule from length and lie | ✅ Done *(2026-11-22)* |
 | **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ✅ Done *(2026-11-23)* — resumed after the usage limit |
 | **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ✅ Done *(2026-11-23)* |
-| **P16** | 🪟 Wedges and putters | ⬜ |
+| **P16** | 🪟 Wedges and putters | ✅ Done *(2026-11-23)* |
 | **P17** | 🪟 Woods: driver, fairway, hybrid | ⬜ |
 | **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ⬜ |
 | **P19** | 🪟 The ball: dimples and its lettering region | ⬜ |
@@ -1814,3 +1814,109 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 10. **For P47**: the docs that name `crates/gear` should list `head.rs` (`DrawnHead`, `FaceFrame`,
     `Lettering`) and the face frame's convention beside the address frame (P13's finding 11).
     `lib.rs`'s crate doc names both. Rustdoc's one warning is still P13's.
+
+### P16 (2026-11-23)
+
+1. **Wedges and putters are built**, in two new modules, `crates/gear/src/wedge.rs` (`WedgeHead`,
+   `WedgeSole`, `WEDGE_LOFT_RANGE_DEG`) and `crates/gear/src/putter.rs` (`PutterHead`, `PutterShape`
+   and its three ranges), with `Hosel::PUTTER` in `shaft.rs`. `tests/wedge.rs` holds 11 pins over 48
+   wedges (every sole across a line of eight, each range's edges among them) and `tests/putter.rs` 12
+   over 16 putters; `wedge.rs` has 4 unit tests, `putter.rs` 1 and seven compile-time checks.
+   Measured off the mesh, loft, lie and offset land within 1e-3 and a wedge's bounce within 1e-2,
+   against the plan's 0.1°, 0.1°, 0.2 mm and 0.2°. A 56° wedge is 3,824 triangles under every sole, a
+   blade putter 1,574 (6,842 with its shaft) and a mallet 1,518. Checks run: `cargo test -p gear`
+   passes, fmt is clean, clippy holds at 0 on `gear`, and rustdoc's one warning is still P13's.
+   **No existing test file or assertion was edited**; `tests/common/mod.rs` only gained code (below).
+   **`MESH_VERSION` stays 1, and no iron moved**: a scratch test (not committed) wrote all 36 of P15's
+   heads' `.gmesh` bytes, face frames and lettering before the refactor and after it, and they were
+   identical.
+2. **How the wedge reuses the iron (the decision P14's finding 5 left open).** A wedge is a sibling
+   type, not a fifth `IronShape`: `IronShape` is D2's four iron heads, P14's pin holds
+   `from_head_shape(HeadShape::Wedge)` at `None`, and the wedge has its own loft range. `iron.rs` now
+   draws any blade from a `BladeSpec` (proportions, the four numbers as drawn, and a `Sole`) through
+   `draw_blade`, which `IronHead::drawn` and `WedgeHead::drawn` both call, each after checking its own
+   ranges. `Proportions`, `Back`, `Pocket`, `Sole`, `RELIEF_MM`, `section_frame`, `placed`, `lifted`
+   and the plate margins are `pub(crate)`. The plate solid moved to `head.rs` as `plate_solid` (with
+   `PLATE_SINK_MM`), and `surface.rs`'s `cap` is `pub(crate)`. A wedge's groups and materials are
+   the iron's eight.
+3. **A grind is a sole shape** (`WedgeSole`): `Standard`, `Full`, `Wide`, `HeelRelief`,
+   `HeelAndToeRelief` and `Narrow`, each a width (a share of the wedge's 24 mm), a trailing flat's
+   rise, and extra rise toward the heel and the toe, eased in over `RELIEF_MM` (18) from each end of
+   the straight run. A grind never moves the contact line or the front flat, so the published bounce
+   (which a maker gives per grind) is the bounce drawn and the lie pin reads the same line.
+   `trailing_at(x)` lifts each section's trailing edge; with no relief it returns P14's one point,
+   which is why the irons are unchanged. A plate on a flat back is fitted below the highest trailing
+   edge's plate line, so it stays on the flat. Measured at 56°, nine tenths of the way back, the heel
+   relief lifts the sole about 1.7 mm above the middle and the toe relief about 1.6 mm, and the pins
+   hold each sole's width within 1e-3 mm. Breaking the toe relief or the wide sole's width failed
+   exactly one pin each.
+4. **`WedgeSole::for_grind(make, grind)` maps a maker's name, and an unknown one is `Standard`,
+   reported nowhere.** The table (`GRINDS`, 25 rows) is keyed by maker, because one letter means
+   different soles at different makers. It covers Titleist's Vokey (F, S, M, D, K, L, T), Cleveland
+   (Full, Mid, Low, XLow), Callaway (S, W, C, T), PING (S, W, T), TaylorMade (SB, HB), Cobra (Classic,
+   Versatile, Wide Low) and Mizuno (S, C). Names are matched with case, spacing and the words "grind"
+   and "sole" ignored. **The rows are recalled, not checked against the makers' pages** (no web work
+   ran here). Left out on purpose as unread: Callaway's X and Z, PING's H, E and B, TaylorMade's LB and
+   TW, and Mizuno's D and X.
+5. **Wedge figures, all P16's estimates**: a 76 mm face with a 26 mm toe round, 42 mm up the slope at
+   the heel and 62 at the toe, a 5 mm top line, a muscle back with no pocket, and a typical offset of
+   2 mm and bounce of 10°. `WEDGE_LOFT_RANGE_DEG` is 40° to 66°: past it the narrow sole's trailing
+   edge comes too near the top line's back, which `Blade::new` refuses by name. Lie, offset and bounce
+   take the irons' ranges. **The grooves are the irons' (P15's finding 4 asked).** `GROOVE_HEEL_MM` and
+   the toe end did not widen, and the taller face fits 11 grooves against the irons' 10.
+6. **How a putter is drawn.** It is a loft of seven-point sections heel to toe with a flat end cap at
+   each end. A blade has a face plate, a 9 mm flange and 20 mm full-height bumpers with the cavity
+   between; a mallet has a crown falling from the top line to 14 mm at an 85 mm-deep back. The back's
+   corners are rounded in plan (8 mm and 35 mm). The sole rests on one line 8 mm behind the leading
+   edge and rises 4° to it and 2° behind. Ranges: loft 0° to 10° (the Rules' most for a putter), lie
+   55° to 80° (the Rules hold a putter at least 10° from upright), offset -6 to 16 mm. A putter has
+   no bounce drawn.
+7. **The neck carries the offset, because the shaft is straight (P13).** It is a swept tube from a
+   foot sunk 6 mm into the heel's top and 2 mm behind the face's top edge, running parallel to the
+   axis, jogging onto it on a half cosine above the head, then straight up the axis. The jog is checked
+   never to bend tighter than the neck's radius. **With onset the foot stays on the axis**: the first
+   build jogged it forward, which put the neck's front ahead of the axis and read -3.5 mm for a -6 mm
+   onset. A ring at the shaft's tip makes the top a true tube, because a sweep tilts each ring to the
+   mean of its two steps. `Hosel::PUTTER` is provisional and P16's: a 3 in top, a 0.75 in bore, a
+   0.370 in tip, a 0.500 in neck and no ferrule. The top is that high so the jog ends below the
+   shaft's tip at every lie and offset in range.
+8. **For P17**:
+   - `tests/common/mod.rs` gained `Stance` (P14's `Measured` for any head, by group names: loft, lie,
+     offset, bounce, and the resting points), `mean` and `group_normal`. `tests/iron.rs` keeps its own
+     copy, untouched.
+   - `plate_solid` sets a badge on any flat. `cap` closes a loft's end flat, as the putter's ends are
+     closed.
+   - A head with its face as one group, closed by its body, is the pattern both new heads keep.
+9. **For P20**:
+   - **A wedge** is `WedgeHead { sole: WedgeSole::for_grind(&spec.make, &spec.grind), .. }`, with an
+     unknown offset or bounce drawn at `WedgeHead::TYPICAL_*` (no club-view line, as P14's finding 7
+     says for irons). The grind fallback has no line either.
+   - **A putter** is `PutterShape::from_head_shape`.
+   - **Which slots get which head is P20's.** A set's pitching wedge is drawn as the set's iron shape,
+     and a `HeadShape::Wedge` model as a `WedgeHead`. A wedge below 40° is refused, so it needs the
+     iron. A putter finding with no `head_shape` needs a default, and blade is the plain pick.
+   - **C21's table needs putter rows** (loft about 3°, lie about 70°, length about 34 in), since
+     `PutterHead`'s loft and lie are not `Option`.
+   - A wedge's `LetteringRole::Slot` region (the toe's plate) is where its loft or letter goes. A
+     putter has a badge region only.
+10. **For P29**: one new material, `sight_line` (group `sight-line`, a thin plate 0.1 mm proud on a
+    blade's flange or a mallet's crown, at the face's centre), to be drawn in a contrasting colour. A
+    putter's other groups and materials are the iron's names (`face`, `body`, `hosel`, `badge`,
+    `badge-lettering`). The heads were looked at through a scratch rasterizer (not committed), and
+    each read as intended: an Anser-like blade putter with its bumpers, cavity, flange, sight line and
+    an S-bent neck rising over the heel; a rounded mallet with a crown sight line and a badge on its
+    back wall; and a muscle-backed wedge with its badge and toe plate.
+11. **What is not drawn.**
+    - Wedges: a cavity-backed wedge is drawn as a blade. Leading-edge relief, heel-to-toe camber and a
+      high-toe face are not drawn, and the grooves stop where the toe rounds.
+    - Putters: the neck is one smooth S rather than a plumber's neck's two bends, and every putter is
+      heel-shafted. A mallet is one rounded shape (no fang, wings or cut-outs) and a blade is
+      Anser-like, whatever the model. No face insert or milling is drawn.
+    - The putter grip is still P13's round one, and its finding 8's flat front was left for later. A
+      D-shaped grip would add a field to `ShaftAssembly` and touch every existing shaft test, which
+      this phase did not need.
+12. **For P39 to P45**: write a wedge's grind as the maker spells it (`"M"`, `"Full"`, `"C"`), since
+    that is what `for_grind` reads. A grind the table lacks draws the standard sole until a 🪟 phase
+    adds its row from the maker's own description. **For P47**: the docs that name `crates/gear`
+    should list `wedge.rs` and `putter.rs`, `Hosel::PUTTER`, and that `GRINDS` is recalled rather than
+    sourced. `lib.rs`'s crate doc names both new heads.

@@ -149,7 +149,7 @@ const GRIP_PATTERN_RAMP_MM: f64 = 8.0;
 const LEAST_VISIBLE_SHAFT_MM: f64 = 100.0;
 
 /// Where a head takes the shaft: the head's part of the club's length, and what the ferrule sits
-/// on. Each head shape gives its own (P14 to P17), and the two here are provisional.
+/// on. Each head shape gives its own (P14 to P17), and the three here are provisional.
 ///
 /// Every value is up or across the shaft's axis, in millimetres.
 #[derive(Clone, Copy, Debug, PartialEq, Serialize)]
@@ -189,6 +189,19 @@ impl Hosel {
         bore_diameter_mm: 0.335 * MM_PER_IN,
         outer_diameter_mm: 0.500 * MM_PER_IN,
         ferrule_mm: 0.5 * MM_PER_IN,
+    };
+
+    /// A putter's neck. **Provisional, P16's**: a 0.370 in tip (a putter shaft's), a 0.500 in
+    /// neck with no ferrule, as a plumber's neck has none, the top 3 in up the axis and a 0.75 in
+    /// bore. The top is that high because the neck jogs from behind the face onto the shaft's axis
+    /// above the head (`putter.rs`'s doc) and the shaft's tip must sit above the jog, in the
+    /// neck's straight top. [`PutterHead::hosel`](crate::PutterHead::hosel) draws it.
+    pub const PUTTER: Hosel = Hosel {
+        top_mm: 3.0 * MM_PER_IN,
+        bore_mm: 0.75 * MM_PER_IN,
+        bore_diameter_mm: 0.370 * MM_PER_IN,
+        outer_diameter_mm: 0.500 * MM_PER_IN,
+        ferrule_mm: 0.0,
     };
 }
 

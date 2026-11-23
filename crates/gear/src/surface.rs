@@ -527,7 +527,7 @@ fn signed_area(points: &[P2]) -> f64 {
 
 /// A flat cap over a closed outline placed by `at`: facing the outline's `+z` at the far end of a
 /// loft, `-z` at the near one. Its UVs are the outline's bounding box.
-fn cap(outline: &Outline, at: &Transform, far: bool) -> Result<Surface, MeshError> {
+pub(crate) fn cap(outline: &Outline, at: &Transform, far: bool) -> Result<Surface, MeshError> {
     let triangles = triangulate(&outline.points)?;
     let (mut lo, mut hi) = (outline.points[0], outline.points[0]);
     for p in &outline.points {

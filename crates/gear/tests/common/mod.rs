@@ -264,3 +264,118 @@ pub fn inside(triangles: &[[V3; 3]], point: V3) -> bool {
     let skew = V3::new(0.2311, -0.4127, 0.8809).normalized().unwrap();
     ray_hits(triangles, point, skew).len() % 2 == 1
 }
+
+/// What P14's pins read off a head and the shaft that fits it, for any head drawn in the address
+/// frame with its face, sole and hosel as named groups: `tests/iron.rs`'s `Measured`, written
+/// once for every head after the irons (P16's wedges and putters, P17's woods). The iron's test
+/// keeps its own copy, which came first. [M45 P16]
+pub struct Stance {
+    /// The face's normal: the sum of its triangles' areas times their normals, made unit.
+    pub normal: V3,
+    /// The shaft's axis, fitted to the assembled shaft's own points.
+    pub shaft: Axis,
+    /// The points the head rests on the ground with, and the sole line: their direction.
+    pub ground: Vec<V3>,
+    pub sole: V3,
+    /// Along the ground, square to the sole line, toward the face: the target line.
+    pub target: V3,
+}
+
+impl Stance {
+    /// `head`'s `face` group gives the normal, the points of its `resting` groups at the ground
+    /// (within 1e-3 mm of `y = 0`) the sole line, and `shaft`'s `shaft_group` the axis.
+    pub fn of(
+        head: &Mesh,
+        face: &str,
+        resting: &[&str],
+        shaft: &Mesh,
+        shaft_group: &str,
+    ) -> Stance {
+        let normal = group_triangles(head, face)
+            .iter()
+            .fold(V3::ZERO, |sum, [a, b, c]| sum + (*b - *a).cross(*c - *a))
+            .normalized()
+            .unwrap();
+        let shaft = Axis::principal(&group_points(shaft, shaft_group));
+        let ground: Vec<V3> = resting
+            .iter()
+            .flat_map(|group| group_points(head, group))
+            .filter(|p| p.y <= 1e-3)
+            .collect();
+        assert!(
+            ground.len() > 4,
+            "{} points rest on the ground",
+            ground.len()
+        );
+        let sole = Axis::principal(&ground).direction;
+        let flat = V3::new(normal.x, 0.0, normal.z);
+        let target = (flat - sole * flat.dot(sole)).normalized().unwrap();
+        Stance {
+            normal,
+            shaft,
+            ground,
+            sole,
+            target,
+        }
+    }
+
+    /// The face's angle to the shaft in the plane square to the leading edge: 90° less the angle
+    /// between the face's normal and the shaft's axis seen along the sole line.
+    pub fn loft_deg(&self) -> f64 {
+        let d = self.shaft.direction;
+        let seen = (d - self.sole * d.dot(self.sole)).normalized().unwrap();
+        90.0 - self.normal.dot(seen).acos().to_degrees()
+    }
+
+    /// The angle between the sole line and the shaft's axis.
+    pub fn lie_deg(&self) -> f64 {
+        self.sole
+            .dot(self.shaft.direction)
+            .abs()
+            .acos()
+            .to_degrees()
+    }
+
+    /// How far, along the target line, `hosel`'s most forward point is ahead of `face`'s.
+    pub fn offset_mm(&self, head: &Mesh, hosel: &str, face: &str) -> f64 {
+        let ahead = |name: &str| {
+            group_points(head, name)
+                .iter()
+                .map(|p| p.dot(self.target))
+                .fold(f64::MIN, f64::max)
+        };
+        ahead(hosel) - ahead(face)
+    }
+
+    /// The angle above the ground of the line from the resting points to the leading edge (the
+    /// face's most forward points), seen along the sole line.
+    pub fn bounce_deg(&self, head: &Mesh, face: &str) -> f64 {
+        let points = group_points(head, face);
+        let front = points
+            .iter()
+            .map(|p| p.dot(self.target))
+            .fold(f64::MIN, f64::max);
+        let leading: Vec<V3> = points
+            .into_iter()
+            .filter(|p| p.dot(self.target) > front - 1e-3)
+            .collect();
+        let (edge, rest) = (mean(&leading), mean(&self.ground));
+        (edge.y - rest.y)
+            .atan2((edge - rest).dot(self.target))
+            .to_degrees()
+    }
+}
+
+/// The mean of `points`.
+pub fn mean(points: &[V3]) -> V3 {
+    points.iter().fold(V3::ZERO, |sum, &p| sum + p) * (1.0 / points.len() as f64)
+}
+
+/// The area-weighted normal of the named group's triangles, made unit: a flat group's normal.
+pub fn group_normal(mesh: &Mesh, name: &str) -> V3 {
+    group_triangles(mesh, name)
+        .iter()
+        .fold(V3::ZERO, |sum, [a, b, c]| sum + (*b - *a).cross(*c - *a))
+        .normalized()
+        .unwrap()
+}
