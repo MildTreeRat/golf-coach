@@ -67,7 +67,7 @@ done:
 | **P14** | 🪟 Iron heads: blade, cavity, players cavity, game improvement, with loft, lie, offset and bounce | ✅ Done *(2026-11-23)* — resumed after the usage limit |
 | **P15** | 🪟 Iron detail: grooves, cavity and back-badge geometry, lettering regions | ✅ Done *(2026-11-23)* |
 | **P16** | 🪟 Wedges and putters | ✅ Done *(2026-11-23)* |
-| **P17** | 🪟 Woods: driver, fairway, hybrid | ⬜ |
+| **P17** | 🪟 Woods: driver, fairway, hybrid | ✅ Done *(2026-11-23)* — resumed after the usage limit |
 | **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ⬜ |
 | **P19** | 🪟 The ball: dimples and its lettering region | ⬜ |
 | **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ⬜ |
@@ -1920,3 +1920,112 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     adds its row from the maker's own description. **For P47**: the docs that name `crates/gear`
     should list `wedge.rs` and `putter.rs`, `Hosel::PUTTER`, and that `GRINDS` is recalled rather than
     sourced. `lib.rs`'s crate doc names both new heads.
+
+### P17 (2026-11-23, cut off by the usage limit mid-check, then resumed and done the same day)
+
+1. **Woods are built**, in a new module, `crates/gear/src/wood.rs`: `WoodHead { shape, loft_deg,
+   lie_deg, volume_cc, adjustable_hosel }`, `WoodShape` (driver, fairway, hybrid, with
+   `from_head_shape`, `head_shape`, `hosel`, `typical_volume_cc`, `volume_range_cc` and
+   `loft_range_deg`) and `WOOD_LIE_RANGE_DEG` (50° to 66°). A head is one part, `"wood-head"`, with
+   the groups `face`, `crown` (material `crown`), `sole` (`head`), `hosel` (`head`), `sleeve` (material
+   `sleeve`, only when adjustable), `slot-plate` and `slot-lettering` (`head`), and `badge` and
+   `badge-lettering` (`badge`). `tests/wood.rs` holds 18 pins over 18 heads (each shape as sold,
+   adjustable, and at the corners of its loft, lie and volume ranges) plus the findings' 8 heads,
+   and `wood.rs` has 1 unit test (every section's loop is convex and only the contact section's flat
+   touches the ground, by more than the pins' 1e-3 mm everywhere else). Measured off the mesh, loft
+   and lie land within 1e-3° and the volume within 0.1%, against the plan's 0.1°, 0.1° and 5%. A
+   driver with its sleeve is about 8,100 triangles, about 13,500 with its shaft. Checks run:
+   `cargo test -p gear` passes (115), fmt is clean, clippy holds at 0 on `gear`, `ort_reach` and
+   `golf-mcp`'s `edges` pass, and rustdoc's one warning is still P13's. **No existing test file or
+   assertion was edited**, and `tests/common/mod.rs` is unchanged. The resume found the module and
+   its pins written and passing; it finished the checks that the pins bite, the docs and this entry.
+   **`MESH_VERSION` stays 1**, though `Hosel::WOOD`'s top moved (finding 4), which moves a wood's
+   shaft assembly: no mesh has been cached yet (P15's finding 1).
+2. **How a wood is built, unlike the irons**: a loft of closed sections *from the face back*, so the
+   face is the loft's near cap, one plane of any outline (straight along the leading edge, arched
+   over the top and higher toward the toe). Each section is a superellipse loop with a flat across
+   its bottom, the crown's run and the sole's run split at `EQUATOR_SHARE` (0.4) of its height, and
+   the loops close to a pole at the back. The crown's, the sole's and the plan's profiles are each a
+   sine ease into a superellipse quadrant. The section planes turn from the face's plane to upright
+   about a line across the face's middle (smoothstep), which keeps a hybrid's back from leaning as
+   far as its face. Two such planes cannot meet within the head for any loft in range (the module
+   doc gives the bound). The sole rests on the flat of the section at `CONTACT_SHARE` (0.22 of the
+   depth), and `stations` puts that section in exactly. **The sole's rise behind the contact had to
+   be an ellipse (exponent 2)**: at 2.6 the next section sat 6e-5 mm off the ground, which the
+   pins' resting test (1e-3 mm) took as a second line, and the lie read 0.03° off.
+3. **The volume, and where it comes from.** `ClubSpec` has no head-volume field. The only volumes
+   in the tree are two findings' raw folders, kept under `read` as `"(not used) head volume":
+   "460cc"` (the R9 460) and `"(unused) volume": "114 cc / 114.6 cc / 115.3 cc / 115.9 cc (no ClubSpec
+   field)"` (the KING TEC hybrids). The pin `the_volumes_a_findings_raw_folder_prints_are_drawn_within_five_percent`
+   reads both findings and their raw files, so "from its raw fields" is measured and not copied.
+   The head is scaled about the ground point to the volume, which keeps loft, lie, the sole on the
+   ground and the shaft's axis. The scale is found in three passes, because the face's heel (finding
+   5) clears a hosel that does not scale. An unknown volume draws `typical_volume_cc` (460, 180, 115),
+   with no club-view line and no drawer row, as an iron's offset is. Ranges: driver 250 to 470 cc,
+   fairway 110 to 320, hybrid 70 to 170. **For P20**: `volume_cc` has no typed source. Passing `None`
+   draws the typical head, and that is rule 6's honest default. Reading the raw folders' free text
+   in the app would be a second, fragile parser. A typed per-slot volume on the finding would be a
+   change to `contracts::gear` (not `ClubSpec`, which C7 keeps), so it is the user's decision and
+   not P20's to improvise. **For P39 to P45**: keep a printed head volume in the raw folder with its
+   unit (`cc`), as the two lookups above did, so that whichever way is chosen can read it back.
+4. **The hosel.** Each shape has its own top up the shaft's axis: driver 80 mm, fairway 70, hybrid
+   66 (`WoodShape::hosel`). Each keeps P13's tip, bore, 0.500 in top and 0.5 in ferrule. **`Hosel::WOOD`
+   is now the driver's, with its top raised from P13's 60 mm to 80 mm**: the first build showed a
+   460 cc driver's crown about 47 mm up the axis at its heel, a 180 cc fairway's about 31 mm and a
+   115 cc hybrid's about 25 mm, so each shape shows a hosel of about 35 to 40 mm. `tests/shaft.rs`
+   uses `Hosel::WOOD` by value and still passes unedited. **For P20: build a wood's `ShaftAssembly`
+   with `head.hosel()`, never `Hosel::WOOD`**, or a fairway's shaft will stop 10 mm short of its
+   ferrule. The hosel is a lathe tapering from 7.5 mm at its foot (buried in the heel, scaled
+   with the head) to the top. An adjustable hosel (`ClubSpec.adjustable_hosel == Some(true)`;
+   unknown draws a fixed one) ends 22 mm lower, and a sleeve 0.35 mm proud, with a ring cut round
+   it, carries on to the ferrule.
+5. **The face stops at the hosel.** A high-lofted hybrid's face leans back behind its hosel. The
+   first build cut the face's outline along the hosel's tube, and the notch it left folded the sole
+   between the face and the next section (`assert_sound` caught a hybrid at 36° and 50°). The
+   heel half of the face is now drawn in toward its middle until every outline point clears the
+   tube by 1 mm (`Head::face_squeeze`), and it eases back out over `CLEAR_FADE_SHARE` (0.15) of the
+   depth, which keeps every loop convex. A driver's face is never drawn in, and a 36° hybrid's at
+   the flattest lie is drawn in to about half. Below 0.3, the head is refused, and no head in
+   range comes near that. **For P27 and P33**: a hybrid's face frame is centred on this narrower
+   face's box, so its centre sits toeward of the head's middle, as a real hybrid's does.
+6. **Lettering: two plates on the sole's flat**, behind the contact line (0.66 of the depth, where
+   the sole has risen about 2 mm or more). The club's mark (`LetteringRole::Slot`, `slot-lettering`,
+   8 by 6 mm) is toeward and the badge (`LetteringRole::Badge`, `badge-lettering`, up to 30 by 9 mm,
+   as long as the flat allows: about 16 mm on a small hybrid) is heelward. Each is sunk 0.2 mm plus
+   the sole's curve away from it (measured at most 0.14 mm). **For P20**: the slot region is where a
+   wood's number goes (`3`, `4H`, or a driver's loft). **For P29**: on both plates `u` runs toe to heel
+   and `v` toward the face, so with the club turned over and its face away the words read left to
+   right. The new materials are `crown` (a crown is often carbon or painted apart from the sole, and
+   may take a second `head_colours` entry) and `sleeve`.
+7. **The pins bite.** Each break was tried alone and then reverted. Loft built 0.2° high failed the
+   loft pin and the findings' pin, which reads loft too. A volume 6% high failed the volume pin and
+   the findings' pin. A face not drawn in failed the hosel pin, whose face-clearance check is the
+   only one that sees it. A contact flat lifted 0.01 mm failed every pin that stands the head on the
+   ground. **One safeguard is unpinned**: dropping the plates' allowance for the sole's curve fails
+   nothing, because the curve is at most 0.14 mm under the 0.2 mm sink. It is kept for proportions
+   that curve faster. The Rules' head limits in `a_driver_at_the_rules_largest_head_keeps_the_rules_dimensions`
+   (heel to toe at most 5 in and more than face to back, sole to crown at most 2.8 in, 460 cc plus 10)
+   are **recalled, not checked against the Rules' text**: no web work ran here.
+8. **The heads were looked at through a scratch rasterizer** (not committed): a 460 cc adjustable
+   driver at 10.5°, a 3 wood, a hybrid at 22°, and a 170 cc hybrid at 36° and 50°, each from the
+   front, above, toe, heel, three quarters, the sole and behind. Each reads as its club. The driver
+   is a dome with a tall back skirt and a pear-shaped plan, its red sleeve and ferrule rising from
+   the heel of the crown. The fairway is shallower with a longer bare hosel. The hybrids' faces end
+   at a hosel standing at the heel. **For P28 and P29**: the crown and the face meet at a crease
+   (two groups), while the crown and the sole meet at a seam that is smooth in shape but not
+   shaded across, so a different colour each side of it is what shows it.
+9. **For P20**: a `HeadShape::Driver`, `Fairway` or `Hybrid` finding is `WoodShape::from_head_shape`.
+   A wood slot with no head shape needs a default by slot (driver to `Driver`, a numbered wood to
+   `Fairway`, a numbered hybrid to `Hybrid`). A utility iron is not a wood. Every head of a shape
+   has the same proportions at its volume, so a 5 wood is a smaller 3 wood only when the finding's
+   raw folder gives it a smaller volume. Otherwise every fairway in a set is drawn at 180 cc.
+   **C21's table needs wood rows** (loft, lie and length for a driver, the fairways and the hybrids),
+   since `WoodHead`'s loft and lie are not `Option`.
+10. **What is not drawn.** The face is flat, with no bulge or roll (about a millimetre over its
+    height), and square, so `face_angle_deg` and a hybrid's offset are not drawn: its leading edge
+    stands its shape's progression ahead of the shaft. The sole is flat heel to toe across its
+    middle. There are no movable weights, sole rails or crown alignment marks. The hosel is a plain
+    taper where a real one blends into the crown, and its foot shows at a high-lofted hybrid's heel.
+11. **For P47**: the docs that name `crates/gear` should list `wood.rs` (`WoodHead`, `WoodShape`,
+    `WoodShape::hosel`), `Hosel::WOOD`'s new top, and that a wood's volume comes from a finding's raw
+    folder or the shape's typical figure. `lib.rs`'s crate doc names the new head.

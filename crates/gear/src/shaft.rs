@@ -180,11 +180,14 @@ impl Hosel {
         ferrule_mm: 0.75 * MM_PER_IN,
     };
 
-    /// A wood's hosel, with its adapter sleeve. **Provisional, this phase's**: a 0.335 in tip, a
-    /// 0.500 in ferrule 0.5 in long, the top 60 mm up the axis and a 1.5 in bore, all estimates.
-    /// P17 replaces or keeps them.
+    /// A wood's hosel. **Provisional**: P13's 0.335 in tip, 0.500 in ferrule 0.5 in long and
+    /// 1.5 in bore, all estimates, with the top 80 mm up the axis, which P17 raised from P13's
+    /// 60 mm when the first woods showed a driver's crown standing about 47 mm up the axis at its
+    /// heel. This is a driver's; a fairway's and a hybrid's have a lower top
+    /// ([`WoodShape::hosel`](crate::WoodShape::hosel)), and an adjustable hosel's sleeve runs up
+    /// to the same top ([`WoodHead`](crate::WoodHead)).
     pub const WOOD: Hosel = Hosel {
-        top_mm: 60.0,
+        top_mm: 80.0,
         bore_mm: 1.5 * MM_PER_IN,
         bore_diameter_mm: 0.335 * MM_PER_IN,
         outer_diameter_mm: 0.500 * MM_PER_IN,

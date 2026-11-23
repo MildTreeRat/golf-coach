@@ -96,13 +96,20 @@
 //!   and offset, its sole resting on one line. Its neck rises from behind the face and jogs onto
 //!   the shaft's axis above the head, which is how a straight shaft carries a putter's offset,
 //!   and it takes [`Hosel::PUTTER`]. It has a badge on its back and a sight line on its top.
+//! - [`WoodHead`] (P17, `wood.rs`): a driver, a fairway wood or a hybrid ([`WoodShape`]), lofted
+//!   from its flat face back to a rounded point, its crown and sole two groups split at the skirt,
+//!   at its loft and lie and scaled to the head's volume (which `ClubSpec` has no field for, so the
+//!   caller reads it from the finding's raw folder, or the shape's typical one is drawn). It takes
+//!   its shape's hosel ([`WoodShape::hosel`], a driver's is [`Hosel::WOOD`]), with a sleeve under
+//!   the ferrule where the hosel is adjustable, and a badge and the club's mark on its sole. A
+//!   high-lofted face is drawn in at the heel to stop at the hosel.
 //!
 //! C19's triangle budgets are `budget.rs`'s ([`CLUB_TRIANGLES`] and the rest), each pinned by the
 //! tests of the shape it bounds.
 //!
 //! # Not here yet
 //!
-//! Woods (P17), the bag and the ball (P18, P19), the scene of nodes and transforms (P20), and the
+//! The bag and the ball (P18, P19), the scene of nodes and transforms (P20), and the
 //! typical-value table `typical.json` (C21, P20).
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
@@ -118,6 +125,7 @@ mod putter;
 mod shaft;
 mod surface;
 mod wedge;
+mod wood;
 
 pub use budget::{BAG_TRIANGLES, BALL_TRIANGLES, CLUB_TRIANGLES, HEAD_TRIANGLES, SCENE_TRIANGLES};
 pub use cache::{cache_path, content_hash, ContentHash};
@@ -138,6 +146,7 @@ pub use shaft::{
 };
 pub use surface::{extrude, lathe, loft, sweep, triangulate, Outline, Surface};
 pub use wedge::{WedgeHead, WedgeSole, WEDGE_LOFT_RANGE_DEG};
+pub use wood::{WoodHead, WoodShape, WOOD_LIE_RANGE_DEG};
 
 /// The mesh generator's version: the directory a cached mesh sits in (C18). Raise it in the same
 /// change as any edit that moves a vertex, a normal, a UV or a group of any shape, or the format
