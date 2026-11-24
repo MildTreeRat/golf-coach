@@ -281,6 +281,52 @@ impl Surface {
         }
     }
 
+    /// The triangles `pick` takes, and the rest, as two surfaces that keep every normal and UV
+    /// they had. A group cut out of a smooth surface (the ball's print, P19) then shades across
+    /// the cut as if it were not there, where two surfaces built apart would each smooth to its
+    /// own edge and show the seam. A vertex both sides use is in both. [M45 P19]
+    pub(crate) fn split(&self, mut pick: impl FnMut([V3; 3]) -> bool) -> (Surface, Surface) {
+        let (taken, left): (Vec<[u32; 3]>, Vec<[u32; 3]>) = self
+            .triangles
+            .iter()
+            .partition(|t| pick(t.map(|i| self.positions[i as usize])));
+        (self.keeping(&taken), self.keeping(&left))
+    }
+
+    /// The surface with each vertex's UV replaced by `uv` of its position, every normal kept.
+    /// [M45 P19]
+    pub(crate) fn with_uvs(&self, uv: impl Fn(V3) -> [f64; 2]) -> Surface {
+        Surface {
+            uvs: self.positions.iter().map(|&p| uv(p)).collect(),
+            ..self.clone()
+        }
+    }
+
+    /// Only `triangles` of this surface's, with the vertices they use in first-used order.
+    fn keeping(&self, triangles: &[[u32; 3]]) -> Surface {
+        let mut remap = vec![u32::MAX; self.positions.len()];
+        let mut kept = Surface {
+            positions: Vec::new(),
+            normals: Vec::new(),
+            uvs: Vec::new(),
+            triangles: Vec::with_capacity(triangles.len()),
+        };
+        for t in triangles {
+            let t = t.map(|i| {
+                let i = i as usize;
+                if remap[i] == u32::MAX {
+                    remap[i] = kept.positions.len() as u32;
+                    kept.positions.push(self.positions[i]);
+                    kept.normals.push(self.normals[i]);
+                    kept.uvs.push(self.uvs[i]);
+                }
+                remap[i]
+            });
+            kept.triangles.push(t);
+        }
+        kept
+    }
+
     pub fn positions(&self) -> &[V3] {
         &self.positions
     }

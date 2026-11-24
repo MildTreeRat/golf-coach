@@ -138,6 +138,9 @@ pub enum LetteringRole {
     /// The finding's `make`, as words: the maker's name across a bag's collar (P18). A name, never
     /// a logo (rule 10).
     Maker,
+    /// The finding's `Appearance.print_text`, as the ball prints it (`"Pro V1"`): across a ball's
+    /// front, on the cover itself, dimples and all (P19).
+    Print,
 }
 
 /// C4's lettering region: a named group of the mesh and the rectangle of its UVs that Swift draws

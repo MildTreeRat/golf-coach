@@ -111,18 +111,25 @@
 //!   it with how it rests (upright, or leant back onto its legs), the ball's place and a lettering
 //!   region for the maker's name ([`LetteringRole::Maker`]), and [`GolfBag::mouth_slots`] where
 //!   each club stands, head up, at the mouth.
+//! - [`GolfBall`] (P19, `ball.rs`): a sphere of [`BALL_DIAMETER_MM`] centred on its origin, so it
+//!   drops onto [`DrawnBag`]'s place for it, its cover cut by exactly the spec's count of round,
+//!   shallow dimples on the golden-angle spiral, with land between every two, or by
+//!   [`TYPICAL_DIMPLES`], which the ball view says ([`GolfBall::dimples_are_typical`]). The print
+//!   ([`LetteringRole::Print`]) is a group of the cover's own triangles across its front, whose
+//!   UVs are millimetres of arc ([`DrawnBall`]).
 //!
 //! C19's triangle budgets are `budget.rs`'s ([`CLUB_TRIANGLES`] and the rest), each pinned by the
 //! tests of the shape it bounds.
 //!
 //! # Not here yet
 //!
-//! The ball (P19), the scene of nodes and transforms (P20), and the typical-value table
-//! `typical.json` (C21, P20).
+//! The scene of nodes and transforms (P20), and the typical-value table `typical.json` (C21,
+//! P20).
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
 
 mod bag;
+mod ball;
 mod budget;
 mod cache;
 mod geom;
@@ -139,6 +146,10 @@ mod wood;
 pub use bag::{
     DrawnBag, GolfBag, DIVIDER_RANGE, MOST_CLUBS, MOST_POCKETS_DRAWN, STAND_LEAN_DEG,
     TYPICAL_BAG_TYPE, WELL_MM,
+};
+pub use ball::{
+    DrawnBall, GolfBall, BALL_DIAMETER_MM, DEPTH_SHARE, DIMPLE_RANGE, DIMPLE_SHARE, RIM_STEP_DEG,
+    TYPICAL_DIMPLES,
 };
 pub use budget::{BAG_TRIANGLES, BALL_TRIANGLES, CLUB_TRIANGLES, HEAD_TRIANGLES, SCENE_TRIANGLES};
 pub use cache::{cache_path, content_hash, ContentHash};

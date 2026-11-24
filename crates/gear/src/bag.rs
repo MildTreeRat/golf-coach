@@ -73,6 +73,7 @@ use std::f64::consts::{FRAC_PI_2, PI, TAU};
 use contracts::gear::{BagSpec, BagType};
 use serde::Serialize;
 
+use crate::ball::BALL_DIAMETER_MM;
 use crate::cache::{content_hash, ContentHash};
 use crate::geom::{Transform, P2, V3};
 use crate::head::{plate_solid, Lettering, LetteringRole};
@@ -104,8 +105,9 @@ pub const STAND_LEAN_DEG: f64 = 20.0;
 /// How far below the rim the floor of the mouth is: the depth the openings are seen to have.
 pub const WELL_MM: f64 = 40.0;
 
-/// A ball's radius, for the pocket it is drawn in: the Rules' least diameter, 1.68 in.
-const BALL_RADIUS_MM: f64 = 42.67 / 2.0;
+/// A ball's radius, for the pocket it is drawn in: half the diameter the ball is drawn at
+/// (`ball.rs`, P19), the Rules' least.
+const BALL_RADIUS_MM: f64 = BALL_DIAMETER_MM / 2.0;
 
 /// A bag's proportions, in millimetres. P18's estimates from makers' published sizes (a 9 in top
 /// on a stand bag, 10 in on a cart bag, 6.5 in on a carry bag, 10.5 in round on a tour bag) and

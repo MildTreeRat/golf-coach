@@ -69,7 +69,7 @@ done:
 | **P16** | 🪟 Wedges and putters | ✅ Done *(2026-11-23)* |
 | **P17** | 🪟 Woods: driver, fairway, hybrid | ✅ Done *(2026-11-23)* — resumed after the usage limit |
 | **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ✅ Done *(2026-11-23)* |
-| **P19** | 🪟 The ball: dimples and its lettering region | ⬜ |
+| **P19** | 🪟 The ball: dimples and its lettering region | ✅ Done *(2026-11-24)* |
 | **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ⬜ |
 | **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ⬜ |
 | **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ⬜ |
@@ -621,6 +621,10 @@ says), its diameter 42.67 mm, and a lettering region. **Pins**: the dimple count
 fanned out in a row ordered driver to putter), the ball in its pocket, and the face frame per club.
 `crates/gear/typical.json` (C21) with its sources. **Pins**: the fanned layout never overlaps, and a full bag
 stays inside C19's budget.
+
+**Decided by the user (2026-11-23), answering P17's finding 3 on head volume**: pass **no volume**. Every
+wood is drawn at its shape's typical size, `contracts::gear` gains no head-volume field, and the free-text
+volumes in the two findings' raw folders stay unused. P20 hands the wood builder no volume.
 
 ### P21 — 🪟 `analysis::gear`: stints and ball windows
 
@@ -2130,3 +2134,97 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 13. **For P47**: the docs that name `crates/gear` should list `bag.rs` (`GolfBag`, `DrawnBag`,
     `GolfBag::mouth_slots`), that a bag rests through `DrawnBag::rest`, and that `BagType`'s doc
     defines the four shapes. `lib.rs`'s crate doc names the bag.
+
+### P19 (2026-11-24)
+
+1. **The ball is built**, in a new module, `crates/gear/src/ball.rs`: `GolfBall { dimples }` (with
+   `from_spec`, `typical`, `drawn_dimples`, `dimples_are_typical`, `content_hash`, `mesh` and
+   `drawn`), `DrawnBall { mesh, lettering }`, and `BALL_DIAMETER_MM` (42.67), `DIMPLE_RANGE` (200 to
+   600), `TYPICAL_DIMPLES` (336), `DIMPLE_SHARE` (0.94), `DEPTH_SHARE` (0.13) and `RIM_STEP_DEG` (30).
+   One part, `"ball"`, centred on its origin, with two groups that close one solid: `cover` and
+   `print`, both in material `cover`. `LetteringRole` gained `Print`. `surface.rs` gained two
+   crate-private helpers, `Surface::split` and `Surface::with_uvs`, which cut a group out of a
+   smooth surface and keep its normals. **`bag.rs`'s `BALL_RADIUS_MM` now reads `BALL_DIAMETER_MM`**
+   (P18's finding 5). The value is the same, so no bag vertex moved and **`MESH_VERSION` stays 1**.
+   `tests/ball.rs` holds 10 pins, and `ball.rs` has 1 unit test. Triangles: 6,212 at 200 dimples,
+   10,752 at 336, 12,144 at 388 and 18,380 at 600, against C19's 20,000 (21,340 at 700, which is
+   why the range stops at 600). Checks run: `cargo test -p gear` passes (139), fmt is clean, clippy
+   holds at 0 on `gear`, rustdoc's one warning is still P13's, and docs truth passes (91). **No
+   existing test file or assertion was edited**, and `tests/common/mod.rs` is unchanged. Every count
+   from 200 to 600 was built once in release and was sound and closed. The tests build one count in
+   ten.
+2. **How the pins measure it.** The cover is seen from the ball's centre along a grid every half
+   degree (about 0.19 mm apart at the equator). A hollow is a connected run of directions that meet
+   a triangle off the land. **The count of hollows is the spec's count** at eight counts across the
+   range, at the typical count and for the committed Pro V1 finding (388). Each hollow is seen along
+   at least 100 directions and is 0.1 to 0.6 mm deep. No direction misses the surface, none crosses
+   it twice, and the hollows cover 55% to 75% of the ball (63% to 65% measured). **The diameter**:
+   twice the farthest vertex's distance from the origin is 42.67 mm within 1e-3 mm, the bounding box
+   is centred on the origin within 0.1 mm, the land sags at most 0.1 mm (0.075 mm measured at 200),
+   and the volume is within 2.5% under the sphere's. Each of these breaks was tried and reverted, and
+   each failed a pin: one dimple short, a 42.0 mm diameter, a region 3% wider than its rectangle,
+   the print's UVs stretched 3%, the print 1 mm off the equator, and dimples three times as deep. A
+   share of 1.08, which makes dimples overlap, is refused by the builder itself, because the land's
+   polygons cross themselves.
+3. **The layout.** Dimples sit on the golden-angle spiral, and the spiral's convex hull (its Delaunay
+   triangulation on the sphere, hand-written in `hull`) names each one's neighbours. Each dimple's
+   radius is 0.94 of the least of half the way to a neighbour and the way to the far side of each
+   triangle round it, so a strip of land always separates two dimples. **They cover about 63% of the
+   ball**, where a real ball's 75% or more is recalled. On the spiral a dimple's nearest neighbour is
+   nearer than the mean spacing, and that neighbour decides its size. Three ways to cover more were
+   tried. Growing each dimple into the room its neighbours left gained half a point and was dropped.
+   Relaxing the spiral with springs along its triangulation's edges gained 4 to 5 points but needs
+   a second hull, and was not taken. A share of 0.94 rather than 0.9 gained 5 points and was kept.
+   **The spiral is least even at its poles (`±y`)**, where a little more land shows. A dimple is a
+   cone with smoothed normals, which shades as a round hollow. A ring inside each dimple would have
+   doubled the triangles.
+4. **The land needed fair triangles.** Each Delaunay triangle with its corners cut away by the rims
+   is ear-clipped in its gnomonic projection, where great circles are straight. Ear clipping alone
+   left slivers, three points nearly in line whose plane runs nearly through the ball's centre. They
+   tilted the smoothed normals, and `assert_sound` failed at 10 of the 41 counts tried. Lawson's flips
+   to the polygon's constrained Delaunay triangles (`fair_triangles`) fixed it without adding a
+   triangle. A fan from each triangle's middle would have fixed it too, at 2,400 more triangles at
+   600.
+5. **For P20: the ball in the scene.** Draw `GolfBall::from_spec(finding.ball)`, or
+   `GolfBall::typical()` when there is no ball finding or no `ball` spec. It is centred on its
+   origin, so place it through `DrawnBag::ball`, then the bag's `rest`. **Its print faces its own `+z`,
+   which is the bag's front, centred on the equator** (±4.5 mm, about ±12°). The cup's rim stands 1 mm
+   above the ball's middle, so turn the ball about its own `x` until the print's middle is about 25°
+   above the equator, or its lower half is hidden in the cup. A count outside `DIMPLE_RANGE` is
+   refused (`MeshError::Input`), as a bag's dividers are. No finding has one, and what the scene
+   does with a refused ball is P20's call: report `BLOCKED` rather than invent it if no rule fits.
+   The ball's cache key is `GolfBall::content_hash()`. `None` and `Some(336)` are two keys for one
+   mesh, as a bag's unknown and spelled-out typical figures are. The ball costs at most 18,380
+   triangles of the scene's 700,000. **`TYPICAL_DIMPLES` stays in `ball.rs`**: C21's table is per
+   slot (loft, lie and length), and a ball is no slot. If P20 wants one table, the constant should
+   read it, with its source.
+6. **For P27 and P34: the typical count is said**, as the plan's P19 asked ("said as C21 says"). The
+   ball view reads `GolfBall::dimples_are_typical()` and says, for example, *"Drawn with a typical
+   dimple count: this ball's dimple count is not known"*. Its dimples row stays absent (rule 6). The
+   words are the facade's to write (rule 8). This is unlike a bag's typical counts, which nothing
+   says (P18).
+7. **For P29: the print and the cover.** The `print` group is the cover's own triangles that reach
+   into the print's rectangle (26 by 9 mm of arc, centred on `+z` at the equator), so its outline is
+   jagged. Its UVs run over `[0, 1]` across the group's box, `u` along the equator toward `+x` (left to
+   right seen from the front) and `v` up, in millimetres of arc scaled. The words go only in
+   `Lettering.uv_min..uv_max` inside that box. **Swift must draw the rest of the group's texture in
+   the cover's colour, or leave it transparent over the cover, or the jagged outline shows.** At the
+   rectangle's top and foot a millimetre of `u` is 2% shorter on the ball, which the words keep. The
+   `cover` group's UVs are longitude and latitude, with a seam at the back (`-z`), and nothing reads
+   them while the cover is one colour. Both groups are in material `cover` (`Appearance.cover_colour`,
+   white when absent), and the words take `print_colours`. The committed Pro V1's appearance is
+   blank, so P29's defaults draw it. The rim is a crease (two vertex copies), and the land is smooth.
+8. **What is not drawn**: the mould's parting line, dimples of more than one shape, the side stamp,
+   the play number and the alignment line. The range's ends, the typical 336, the dimples' size and
+   depth and the print's size are recalled or estimated, not looked up, because no web work ran.
+   Each constant says so. 42.67 mm is the Rules' and the plan's.
+9. **For P39 to P45**: keep a ball's `dimples` as the maker prints it. A count outside 200 to 600
+   would be refused when drawn. The budget holds to about 650, so a finding past 600 raises
+   `DIMPLE_RANGE` only that far, with `tests/ball.rs`'s budget pin, and anything past that is the
+   user's decision. The balls the sweep finds would also give a measured median to replace the
+   recalled `TYPICAL_DIMPLES`.
+10. **For P47**: the docs that name `crates/gear` should list `ball.rs` (`GolfBall`, `DrawnBall`,
+    `BALL_DIAMETER_MM`, `DIMPLE_RANGE`, `TYPICAL_DIMPLES`) and `LetteringRole::Print`, say that the
+    print is a group of the cover's own triangles, and say that the ball's typical dimple count is
+    said while a bag's typical counts are not. `lib.rs`'s crate doc names the ball, and its *Not here
+    yet* now names P20 alone.
