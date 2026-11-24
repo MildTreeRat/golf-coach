@@ -237,4 +237,22 @@ impl Transform {
         let row = |r: [f64; 3]| r[0] * d.x + r[1] * d.y + r[2] * d.z;
         V3::new(row(self.rows[0]), row(self.rows[1]), row(self.rows[2]))
     }
+
+    /// The placement as a 4×4 matrix, **row by row**: the rotation's rows with the translation as
+    /// the fourth column, and `[0, 0, 0, 1]` under them, so `matrix · (x, y, z, 1)` is
+    /// [`Transform::point`]. In the crate's millimetres. [M45 P20, for the scene's nodes and the
+    /// face frames to cross the bridge]
+    ///
+    /// Swift's `simd_float4x4` is built from **columns**, so it takes this matrix's transpose, and
+    /// its translation then lands in the fourth column as RealityKit reads it.
+    pub fn matrix(&self) -> [[f64; 4]; 4] {
+        let [r0, r1, r2] = self.rows;
+        let t = self.translation;
+        [
+            [r0[0], r0[1], r0[2], t.x],
+            [r1[0], r1[1], r1[2], t.y],
+            [r2[0], r2[1], r2[2], t.z],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+    }
 }

@@ -1,0 +1,643 @@
+{
+  "_comment": [
+    "C21's typical-value table (the M45 plan, P20): a typical loft, lie and length for every slot, used",
+    "only to draw a club whose own value is unknown. Read by crates/gear/src/typical.rs through",
+    "include_str!, so this is the one copy. A drawn club that used a row says so in the club view",
+    "(\"Drawn with a typical 5-iron loft: this club's loft is not known\"), and the drawer's row for",
+    "that field stays absent (the plan's rule 6): nothing here is ever shown as a club's fact.",
+    "Every value says where it came from, in 'source':",
+    "'findings' is the median of the value as published in the base set (not a variant) of every",
+    "committed finding under gear/findings/club_set/ that gave it for that slot when P20 wrote this",
+    "(2026-11-24), named in 'findings', and taken only where three or more gave it.",
+    "crates/gear/tests/typical.rs recomputes each from the named files, so the figure is measured",
+    "and not copied; a finding added later moves nothing here until a phase re-derives the row.",
+    "'recalled' is P20's figure for a current model in that slot, recalled from makers' spec tables",
+    "and not looked up (no web work ran in P20), where fewer than three findings gave the value.",
+    "The sweep (P39 to P45) brings the findings that would replace each with a median.",
+    "Rows are in ClubId's order (bag order), one per slot, and the test holds that too."
+  ],
+  "added": "2026-11-24, M45 P20",
+  "rows": [
+    {
+      "club": "driver",
+      "loft_deg": {
+        "value": 10.5,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 58.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 45.75,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "3w",
+      "loft_deg": {
+        "value": 15.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 57.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 43.0,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "5w",
+      "loft_deg": {
+        "value": 18.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 57.5,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 42.5,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "7w",
+      "loft_deg": {
+        "value": 21.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 58.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 42.0,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "2h",
+      "loft_deg": {
+        "value": 17.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 57.5,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 41.0,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "3h",
+      "loft_deg": {
+        "value": 19.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 58.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 40.5,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "4h",
+      "loft_deg": {
+        "value": 22.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 58.5,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 40.0,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "5h",
+      "loft_deg": {
+        "value": 25.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 59.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 39.5,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "1i",
+      "loft_deg": {
+        "value": 16.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 59.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 40.0,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "2i",
+      "loft_deg": {
+        "value": 18.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 59.5,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 39.5,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "3i",
+      "loft_deg": {
+        "value": 19.5,
+        "source": "findings",
+        "findings": [
+          "club-set-ping-i230-2022",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 59.75,
+        "source": "findings",
+        "findings": [
+          "club-set-ping-i230-2022",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 39.0,
+        "source": "findings",
+        "findings": [
+          "club-set-ping-i230-2022",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "4i",
+      "loft_deg": {
+        "value": 21.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 60.5,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 38.75,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "5i",
+      "loft_deg": {
+        "value": 24.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 61.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 38.25,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "6i",
+      "loft_deg": {
+        "value": 27.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 61.5,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 37.75,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "7i",
+      "loft_deg": {
+        "value": 30.5,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-titleist-t150-2023",
+          "club-set-titleist-t250-2025",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 62.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-titleist-t150-2023",
+          "club-set-titleist-t250-2025",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 37.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-titleist-t150-2023",
+          "club-set-titleist-t250-2025",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "8i",
+      "loft_deg": {
+        "value": 35.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 62.8,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 36.75,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "9i",
+      "loft_deg": {
+        "value": 40.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 63.5,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 36.25,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "pw",
+      "loft_deg": {
+        "value": 45.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 64.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 35.75,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-ping-i230-2022",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-takomo-201-mkii-2026",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "gw",
+      "loft_deg": {
+        "value": 49.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "lie_deg": {
+        "value": 64.0,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      },
+      "length_in": {
+        "value": 35.5,
+        "source": "findings",
+        "findings": [
+          "club-set-callaway-apex-dcb-2021",
+          "club-set-mizuno-jpx925-forged-2025",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023",
+          "club-set-taylormade-p790-2019",
+          "club-set-wilson-staff-model-cb-2026"
+        ]
+      }
+    },
+    {
+      "club": "sw",
+      "loft_deg": {
+        "value": 54.5,
+        "source": "findings",
+        "findings": [
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023"
+        ]
+      },
+      "lie_deg": {
+        "value": 63.5,
+        "source": "findings",
+        "findings": [
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023"
+        ]
+      },
+      "length_in": {
+        "value": 35.75,
+        "source": "findings",
+        "findings": [
+          "club-set-cleveland-launcher-xl-halo-irons-2021",
+          "club-set-pxg-0311-xp-gen7-2024",
+          "club-set-srixon-zx7-mk-ii-2023"
+        ]
+      }
+    },
+    {
+      "club": "lw",
+      "loft_deg": {
+        "value": 60.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 64.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 35.0,
+        "source": "recalled"
+      }
+    },
+    {
+      "club": "putter",
+      "loft_deg": {
+        "value": 3.0,
+        "source": "recalled"
+      },
+      "lie_deg": {
+        "value": 70.0,
+        "source": "recalled"
+      },
+      "length_in": {
+        "value": 34.0,
+        "source": "recalled"
+      }
+    }
+  ]
+}

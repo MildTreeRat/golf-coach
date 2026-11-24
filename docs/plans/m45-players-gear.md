@@ -70,7 +70,7 @@ done:
 | **P17** | 🪟 Woods: driver, fairway, hybrid | ✅ Done *(2026-11-23)* — resumed after the usage limit |
 | **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ✅ Done *(2026-11-23)* |
 | **P19** | 🪟 The ball: dimples and its lettering region | ✅ Done *(2026-11-24)* |
-| **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ⬜ |
+| **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ✅ Done *(2026-11-24)* |
 | **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ⬜ |
 | **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ⬜ |
 | **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ⬜ |
@@ -2228,3 +2228,116 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     print is a group of the cover's own triangles, and say that the ball's typical dimple count is
     said while a bag's typical counts are not. `lib.rs`'s crate doc names the ball, and its *Not here
     yet* now names P20 alone.
+
+### P20 (2026-11-24)
+
+1. **The scene is built**, in three new modules and a data file, with no existing vertex moved:
+   `crates/gear/src/typical.rs` (`typical_table`, `typical_for`, `TypicalClub`, `TypicalValue`,
+   `TypicalSource`, `TypicalField`) reading `crates/gear/typical.json` by `include_str!`;
+   `crates/gear/src/club.rs` (`ClubDrawing`, `ClubHead`, `DrawnClub`, `typical_head_shape`), the one
+   place a spec meets the shapes; and `crates/gear/src/scene.rs` (`Scene`, `SceneInput`, `ClubInput`,
+   `BagInput`, `BallInput`, `SceneNode`, `SceneClub`, `Paint`, `Words`, `Undrawn`, `UndrawnPart` and
+   five constants). `geom.rs`'s `Transform` gained `matrix()` (P15's finding 6 asked for one). Tests:
+   `tests/typical.rs` holds 5 pins and `tests/scene.rs` 17. Checks run: `cargo test -p gear` passes
+   (161), fmt is clean, clippy holds at 0 on `gear`, rustdoc's one warning is still P13's, and docs
+   truth passes (91). **No existing test file or assertion was edited**, `tests/common/mod.rs` is
+   unchanged, the crate's edges are unchanged, and **`MESH_VERSION` stays 1**. Each of ten breaks was
+   tried alone and reverted, and each failed a pin: the row's gap 30 mm short, the row 1 mm off centre,
+   a slot's `z` flipped, the ball's tilt reversed, the pocketless ball set down without its clearance,
+   the clubs turned face to the viewer, the badge's fallback colour dropped, the row set behind the
+   bag, the grip's rest 5 mm high, and one median in `typical.json` moved half a degree.
+2. **C21's table, and where each value came from.** One row per slot in `ClubId`'s order, each of
+   loft, lie and length with its own `source`. **`findings`** is the median of the value as published
+   in the base sets (never a variant) of the committed `club_set` findings that gave it for that slot,
+   every one named in the row, taken only where three or more did: the 3 iron to the sand wedge, 30
+   values from 3 to 11 findings each. `every_median_is_the_median_of_the_findings_it_names_as_they_publish_it`
+   recomputes each from the named files, so a later finding moves nothing until a phase re-derives a
+   row. **`recalled`** is P20's figure for a current model, recalled and not looked up (no web work
+   ran), for the slots with fewer than three: the driver, the woods, the hybrids, the 1 and 2 irons,
+   the lob wedge and the putter (P16's finding 9's putter row, 3°, 70° and 34 in). Every row draws at
+   its slot's typical head. **For P39 to P45, and whichever 🪟 phase follows the sweep**: re-derive
+   the table with the sweep's findings, which turns most recalled values into medians; the test only
+   holds a median to the findings it names.
+3. **How a club is drawn (`ClubDrawing::new(spec, appearance)`).** The head is the finding's shape,
+   or the slot's (`typical_head_shape`): a driver, a fairway in a numbered wood's slot, a hybrid in a
+   hybrid's, a cavity back from the 1 iron to the pitching wedge (P14's finding 7), a wedge in the
+   gap, sand and lob wedges', and a blade putter (P16's finding 9). The slot's choice is said nowhere,
+   as an unknown bag type is not (P18). A `Wedge` finding's club lofted under 40° is drawn as a blade
+   iron rather than refused (P16's finding 9). Loft, lie and length are the spec's or the table's,
+   and `typical()` names each the table gave; offset, bounce, grind and a wood's volume pass through
+   and each head draws its own typical figure, unsaid. **A wood gets no volume** (the user's decision
+   of 2026-11-23), and the shaft takes the head's own hosel (P17's finding 4).
+4. **The scene's two states.** A node is one mesh with its cache key, its `.gmesh` path
+   (`cache_path`), the mesh itself, its paints, its words, `in_bag: Option<Transform>` and `fanned`.
+   A club is two nodes, `club.<slot>.head` and `club.<slot>.shaft`, sharing placements. **In the
+   bag** a club stands head up through its `mouth_slots` slot, its cap at `butt_rest_y_mm`, placed
+   through the bag's `rest`, and **its back faces the bag's front**, so a badge and an iron's number
+   show from in front (the lettering then reads upside down, as on a real club in a bag). The ball
+   sits in its pocket turned 25° about its own `x` (`BALL_PRINT_TILT_DEG`), or on the ground to the
+   bag's right when the bag has no pocket. **Fanned**, every club stands head up on its grip's cap
+   (`FAN_BUTT_Y_MM`, the ground), back to the viewer, in one row in front of the bag, driver at the
+   left (`-x`) to putter. The row is laid out from each club's reach measured off its own meshes as
+   it stands, `FAN_GAP_MM` (20) between neighbours, centred on `x = 0`, and `FAN_CLEARANCE_MM` (150)
+   in front of the bag, its legs and the ball. Measured: a typical fourteen is a row about 1.55 m wide
+   with the clubs about 110 mm apart and the heads' tops about 1.2 m up. The pin builds the largest
+   fourteen, every slot at its typical numbers, and a half set, and holds the clubs' boxes apart by at
+   least the gap, in bag order, and in front of the bag and the ball.
+5. **What a refused part does: the call P19's finding 5 left to P20.** The rule taken is ADR-010 §2,
+   which the plan's rule 6 applies to gear: **a part the shapes refuse is not drawn and is named** in
+   `Scene::undrawn` with the shape's own sentence (a 700-dimple ball, an 80° 7 iron, a 20-way top),
+   never drawn clamped or as another part, and the rest is drawn without it. A bag that is not drawn
+   holds no club, so every club then has `in_bag: None` and stands only in the row. No committed
+   finding is refused. **A bag of more than fourteen clubs** (nothing in `BagStore` or the facade
+   limits a bag to fourteen, and `mouth_slots` refuses a fifteenth, P18's pin) puts the first
+   fourteen in bag order into the bag, and the rest have `in_bag: None`; the fan holds every club.
+   **No bag chosen** draws `GolfBag::typical(TYPICAL_BAG_TYPE)` with no maker's words, as a bag
+   whose every field is unknown; **no ball chosen** draws `GolfBall::typical()` (P19's finding 5).
+   Only two clubs in one slot refuse the whole scene.
+6. **For P24**:
+   - `Scene::build(&SceneInput, data_root)` builds every mesh and writes nothing: the bag's `rest`
+     and each head's face frame exist only from a build, so the layout needs the meshes. Measured on
+     this Mac, a typical fourteen with a bag and a ball builds in about 27 to 52 ms in release and
+     0.3 s in debug, about 174,000 triangles. `bag_scene` writes each node's `mesh` to its `gmesh`
+     when the file is missing (a temporary file, then a rename, P12's finding 11). If the phone is
+     too slow, caching the scene description beside the meshes is the remedy; the hashes key it.
+   - `SceneInput`'s clubs are the bag's current entries, each `ClubInput { spec: entry.spec,
+     appearance }` with the appearance from the entry's `SlotLink` (`Finding::appearance_for`), or
+     `Appearance::default()` for a club typed by hand. `BagInput::from_finding` and
+     `BallInput::from_finding` take the gear file's bag choice and the ball in play.
+   - **The past-clubs shelf is not in the scene.** Draw a retired entry with `ClubDrawing` as the
+     scene does. A shelf node needs a name other than `club.<slot>.*`, which the current entry of the
+     slot holds (the entry's `recorded_at` in it would make it unique), and a placement of its own.
+     `scene.rs`'s `head_up(lie)` is the turn that stands a club head up with its back toward `+z`;
+     make it public if the shelf stands clubs that way.
+   - The facade's words for `Scene::undrawn` (a club missing from the bag, and why) are P24's or
+     P31's, and so is whether the screen says that no bag or ball was chosen.
+7. **For P25**: `ClubDrawing::new(&spec, &appearance).typical()` gives the C21 fields without
+   building anything, and `typical_for(club)` gives the drawn value and its source. The line's words
+   ("Drawn with a typical 5-iron loft: this club's loft is not known") are the facade's (rule 8).
+   The drawer's rows read the spec and the finding, never the drawing (P18's finding 9).
+8. **For P27 and P33**: `SceneClub::face` is C10's frame in the club's own address frame, where the
+   club view draws the club alone. In the scene it is `face.transform()` then the node's placement.
+9. **For P28**: a placement crosses the bridge as `Transform::matrix()`, a 4×4 **row by row** with
+   the translation in the fourth column, in millimetres. Swift's `simd_float4x4` is built from
+   columns, so it takes the transpose, and the whole scene takes the 0.001 scale at its root, as each
+   `.gmesh`'s `unit` says. A node whose `in_bag` is `None` is hidden with the clubs in the bag.
+10. **For P29: the paints and the words.** Each node has one `Paint` per material its mesh names
+    (`colour: None` and `finish: None` are P29's defaults). A head's `face` and `head` take
+    `head_colours[0]` and the finish, a wood's `crown` the second colour (else the first), the `badge`
+    the second colour, or else the head's colour and finish; `groove`, `sleeve` and `sight_line` are
+    P29's. A shaft's material takes `shaft_colour`, `ferrule` and `grip` their own. A bag's `panel`,
+    `accent` and `trim` take `panel_colours` 0, 1 and 2, repeating from the first. A ball's `cover`
+    takes `cover_colour`. `Words` are the badge's `badge_text`, the slot's mark, the bag's `make` and
+    the ball's `print_text` (in `print_colours[0]`); a region with no words has no entry. **The marks
+    are P20's**: `3`, `5`, `7` for the woods, `2H` to `5H`, `1` to `9`, `P`, `G`, `S`, `L` for an
+    iron-headed wedge, a wedge head's published loft (`56`, else its letter), and a driver's
+    published loft (`10.5°`), with none on a driver whose loft is not known, since a typical one
+    stamped on it would be a claim (C21). A putter has no slot plate.
+11. **What is not drawn.** Every club is right-handed (P13's finding 3). The heads above the mouth
+    crowd each other, and a short putter's head can sit below a tour bag's rim (P18's finding 4), as
+    before. Nothing animates between the two states: each node has the two placements, and moving
+    between them is P31's.
+12. **For P47**: the docs that name `crates/gear` should list `club.rs` (`ClubDrawing`, the slot's
+    head shapes), `typical.rs` with `typical.json` (C21, each value's source), `scene.rs` (`Scene`,
+    the two placements, the refused part named in `undrawn`) and `Transform::matrix`. `lib.rs`'s crate
+    doc names all three and no longer has a *Not here yet*.

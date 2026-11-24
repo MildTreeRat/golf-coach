@@ -121,10 +121,23 @@
 //! C19's triangle budgets are `budget.rs`'s ([`CLUB_TRIANGLES`] and the rest), each pinned by the
 //! tests of the shape it bounds.
 //!
-//! # Not here yet
+//! # The scene (P20)
 //!
-//! The scene of nodes and transforms (P20), and the typical-value table `typical.json` (C21,
-//! P20).
+//! - [`ClubDrawing`] (`club.rs`): one club from its spec and its look, the one place a spec meets
+//!   the shapes. Its head is the finding's shape or the slot's ([`typical_head_shape`]), its loft,
+//!   lie and length are the spec's or the slot's row of C21's table, and its shaft takes the
+//!   head's own hosel. [`ClubDrawing::typical`] names each number the table gave, which the club
+//!   view says.
+//! - [`typical_table`] (`typical.rs`): C21's table, `typical.json` beside the manifest, a loft, a
+//!   lie and a length for every slot, each the median of the committed findings that published it
+//!   (named in the row) or a recalled figure, said which.
+//! - [`Scene`] (`scene.rs`): the bag, the ball in its pocket and each club's head and shaft as
+//!   nodes, each with its cache key and `.gmesh` path, its materials' colours ([`Paint`]), its
+//!   lettering's words ([`Words`]), and where it stands in the bag and fanned out in a row in
+//!   front of it (driver to putter, laid out from the clubs' own meshes so none overlaps), with
+//!   each club's face frame. A part the shapes refuse is named in [`Scene::undrawn`], never drawn
+//!   as something else. [`Transform::matrix`] is how a placement crosses the bridge.
+//!
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
 
@@ -132,14 +145,17 @@ mod bag;
 mod ball;
 mod budget;
 mod cache;
+mod club;
 mod geom;
 mod gmesh;
 mod head;
 mod iron;
 mod mesh;
 mod putter;
+mod scene;
 mod shaft;
 mod surface;
+mod typical;
 mod wedge;
 mod wood;
 
@@ -153,6 +169,7 @@ pub use ball::{
 };
 pub use budget::{BAG_TRIANGLES, BALL_TRIANGLES, CLUB_TRIANGLES, HEAD_TRIANGLES, SCENE_TRIANGLES};
 pub use cache::{cache_path, content_hash, ContentHash};
+pub use club::{typical_head_shape, ClubDrawing, ClubHead, DrawnClub};
 pub use geom::{Transform, P2, V3};
 pub use gmesh::{read_gmesh, write_gmesh, GmeshError, GMESH_FORMAT, GMESH_UNIT};
 pub use head::{DrawnHead, FaceFrame, Lettering, LetteringRole};
@@ -165,10 +182,18 @@ pub use mesh::{Group, Mesh, MeshError, NORMAL_TOLERANCE};
 pub use putter::{
     PutterHead, PutterShape, PUTTER_LIE_RANGE_DEG, PUTTER_LOFT_RANGE_DEG, PUTTER_OFFSET_RANGE_MM,
 };
+pub use scene::{
+    BagInput, BallInput, ClubInput, Paint, Scene, SceneClub, SceneInput, SceneNode, Undrawn,
+    UndrawnPart, Words, BALL_CLEARANCE_MM, BALL_PRINT_TILT_DEG, FAN_BUTT_Y_MM, FAN_CLEARANCE_MM,
+    FAN_GAP_MM,
+};
 pub use shaft::{
     address_frame, Hosel, ShaftAssembly, GRIP_CAP_MM, GRIP_LENGTH_MM, SHAFT_ASSEMBLY_TRIANGLES,
 };
 pub use surface::{extrude, lathe, loft, sweep, triangulate, Outline, Surface};
+pub use typical::{
+    typical_for, typical_table, TypicalClub, TypicalField, TypicalSource, TypicalValue,
+};
 pub use wedge::{WedgeHead, WedgeSole, WEDGE_LOFT_RANGE_DEG};
 pub use wood::{WoodHead, WoodShape, WOOD_LIE_RANGE_DEG};
 
