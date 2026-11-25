@@ -45,6 +45,9 @@ use contracts::Timestamp;
 use storage::corpus::EngineVersions;
 
 pub mod api;
+// The bag screen's scene (M45 P24): the bag, the clubs, the ball and the shelf drawn by `gear`, and
+// each mesh kept in the cache. Private, as `gear` is.
+mod bag_scene;
 /// `golf-bay-report`'s arithmetic, `pub` for the bin and outside [`api`], so the codegen never meets it.
 pub mod bay;
 mod card;

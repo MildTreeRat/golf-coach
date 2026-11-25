@@ -35,6 +35,7 @@ dependencies = [
  "analysis",
  "contracts",
  "feedback",
+ "gear",
  "golf-core",
  "golf-lab",
  "impact",

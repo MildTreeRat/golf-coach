@@ -111,7 +111,7 @@ impl From<Kind> for GearKind {
 }
 
 /// The copy the phone reads under `root`, newer wins (C6).
-fn database(root: &str) -> Result<Newer, String> {
+pub(crate) fn database(root: &str) -> Result<Newer, String> {
     newer(BUNDLED, &Path::new(root).join(PUSHED_FILE)).map_err(|refused| refused.to_string())
 }
 
@@ -190,7 +190,7 @@ fn says_every(finding: &Finding, words: &[String]) -> bool {
     words.iter().all(|word| said.contains(word.as_str()))
 }
 
-fn title(finding: &Finding) -> String {
+pub(crate) fn title(finding: &Finding) -> String {
     match finding.model_year {
         Some(year) => format!("{} {} ({year})", finding.make, finding.model),
         None => format!("{} {}", finding.make, finding.model),
@@ -253,7 +253,7 @@ fn clubs_sold(finding: &Finding) -> Vec<ClubId> {
 }
 
 /// `BagType`'s own definitions, in a reader's words.
-fn bag_type_words(bag_type: BagType) -> &'static str {
+pub(crate) fn bag_type_words(bag_type: BagType) -> &'static str {
     match bag_type {
         BagType::Stand => "stand bag",
         BagType::Cart => "cart bag",
@@ -307,7 +307,7 @@ fn held<'a>(database: &'a GearDatabase, finding_id: &str) -> Result<&'a Finding,
         .ok_or_else(|| format!("the gear database holds no finding {finding_id:?}"))
 }
 
-fn stores(root: &str) -> (BagStore, GearStore) {
+pub(crate) fn stores(root: &str) -> (BagStore, GearStore) {
     let golfers = Dirs::of(root).golfers;
     (BagStore::new(&golfers), GearStore::new(&golfers))
 }
@@ -530,7 +530,11 @@ pub(crate) fn confirm_same_club(
     Ok(choices(root, player_id, &database, Vec::new()))
 }
 
-fn chosen_view(database: &GearDatabase, finding_id: &str, variant: Option<&str>) -> ChosenView {
+pub(crate) fn chosen_view(
+    database: &GearDatabase,
+    finding_id: &str,
+    variant: Option<&str>,
+) -> ChosenView {
     let finding = database.get(finding_id);
     ChosenView {
         finding_id: finding_id.to_string(),

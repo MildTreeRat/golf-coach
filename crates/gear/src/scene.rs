@@ -364,15 +364,7 @@ impl Scene {
             };
             held = held.union(Bounds::of(&drawn.mesh, &place));
             let look = given.ball.as_ref().map(|b| &b.appearance);
-            let words = drawn
-                .lettering
-                .iter()
-                .filter(|region| region.role == LetteringRole::Print)
-                .filter_map(|region| {
-                    let look = look?;
-                    words(region, &look.print_text, look.print_colours.first())
-                })
-                .collect();
+            let words = ball_words(&drawn.lettering, look);
             let hash = hashed(golf_ball.content_hash(), "the ball")?;
             nodes.push(SceneNode {
                 name: Self::BALL.to_string(),
@@ -439,18 +431,7 @@ impl Scene {
                 Self::shaft_node(drawing.club),
             );
             let look = &club.appearance;
-            let head_words = drawn
-                .head
-                .lettering
-                .iter()
-                .filter_map(|region| match region.role {
-                    LetteringRole::Badge => words(region, &look.badge_text, None),
-                    LetteringRole::Slot => {
-                        words(region, &slot_mark(&club.spec, &drawing.head)?, None)
-                    }
-                    LetteringRole::Maker | LetteringRole::Print => None,
-                })
-                .collect();
+            let head_words = head_words(&drawn.head.lettering, club, &drawing.head);
             let hash = hashed(drawing.head.content_hash(), "a head")?;
             nodes.push(SceneNode {
                 name: head_node.clone(),
@@ -493,19 +474,45 @@ impl Scene {
 /// its shaft's lean taken out (about `+z`, the face's direction), then half a turn about `+x`,
 /// which points the axis down from the head and the face toward `-z`. The ground point, where the
 /// head is, stays at the origin and the grip's cap comes to `-length` straight below it.
-fn head_up(lie_deg: f64) -> Result<Transform, MeshError> {
+pub(crate) fn head_up(lie_deg: f64) -> Result<Transform, MeshError> {
     Ok(turn(V3::Z, (90.0 - lie_deg).to_radians())?.then(turn(V3::X, PI)?))
 }
 
-fn turn(axis: V3, radians: f64) -> Result<Transform, MeshError> {
+pub(crate) fn turn(axis: V3, radians: f64) -> Result<Transform, MeshError> {
     Transform::rotation(axis, radians).ok_or_else(|| input(format!("a turn of {radians} rad")))
 }
 
-fn hashed(
+pub(crate) fn hashed(
     hash: Result<ContentHash, serde_json::Error>,
     what: &str,
 ) -> Result<ContentHash, MeshError> {
     hash.map_err(|error| input(format!("{what} cannot be hashed: {error}")))
+}
+
+/// A head's words: the badge's text and the slot's mark, each where the head has a region for it
+/// and there are words to put there. The shelf's heads take the same (`shelf.rs`).
+pub(crate) fn head_words(lettering: &[Lettering], club: &ClubInput, head: &ClubHead) -> Vec<Words> {
+    let look = &club.appearance;
+    lettering
+        .iter()
+        .filter_map(|region| match region.role {
+            LetteringRole::Badge => words(region, &look.badge_text, None),
+            LetteringRole::Slot => words(region, &slot_mark(&club.spec, head)?, None),
+            LetteringRole::Maker | LetteringRole::Print => None,
+        })
+        .collect()
+}
+
+/// A ball's words: its print, in its first print colour, where its look gives any.
+pub(crate) fn ball_words(lettering: &[Lettering], look: Option<&Appearance>) -> Vec<Words> {
+    lettering
+        .iter()
+        .filter(|region| region.role == LetteringRole::Print)
+        .filter_map(|region| {
+            let look = look?;
+            words(region, &look.print_text, look.print_colours.first())
+        })
+        .collect()
 }
 
 fn words(region: &Lettering, text: &str, colour: Option<&Colour>) -> Option<Words> {
@@ -590,7 +597,7 @@ fn paints<'c>(
 /// crown in the second colour where there is one (P17's finding 6); the badge in the second colour
 /// where there is one, and else as the head (P15's finding 7). The grooves, a sleeve and a sight
 /// line are P29's, since no finding gives their colours.
-fn head_paints(mesh: &Mesh, look: &Appearance) -> Vec<Paint> {
+pub(crate) fn head_paints(mesh: &Mesh, look: &Appearance) -> Vec<Paint> {
     let (first, second) = (look.head_colours.first(), look.head_colours.get(1));
     paints(mesh, |material| match material {
         IronHead::FACE_MATERIAL | IronHead::HEAD_MATERIAL => (first, look.finish),
@@ -605,7 +612,7 @@ fn head_paints(mesh: &Mesh, look: &Appearance) -> Vec<Paint> {
 
 /// A shaft assembly's: the shaft in `shaft_colour` whatever its material, the ferrule in
 /// `ferrule_colour` and the grip in its main colour (P13's finding 6).
-fn shaft_paints(mesh: &Mesh, look: &Appearance) -> Vec<Paint> {
+pub(crate) fn shaft_paints(mesh: &Mesh, look: &Appearance) -> Vec<Paint> {
     paints(mesh, |material| match material {
         ShaftAssembly::FERRULE => (look.ferrule_colour.as_ref(), None),
         ShaftAssembly::GRIP => (look.grip_colours.first(), None),
@@ -628,7 +635,7 @@ fn bag_paints(mesh: &Mesh, look: Option<&Appearance>) -> Vec<Paint> {
 }
 
 /// A ball's: the cover in `cover_colour`, or P29's white (P19's finding 7).
-fn ball_paints(mesh: &Mesh, look: Option<&Appearance>) -> Vec<Paint> {
+pub(crate) fn ball_paints(mesh: &Mesh, look: Option<&Appearance>) -> Vec<Paint> {
     paints(mesh, |material| match material {
         GolfBall::COVER_MATERIAL => (look.and_then(|look| look.cover_colour.as_ref()), None),
         _ => (None, None),
@@ -637,18 +644,18 @@ fn ball_paints(mesh: &Mesh, look: Option<&Appearance>) -> Vec<Paint> {
 
 /// An axis-aligned box round a mesh as placed.
 #[derive(Clone, Copy, Debug)]
-struct Bounds {
-    min: V3,
-    max: V3,
+pub(crate) struct Bounds {
+    pub(crate) min: V3,
+    pub(crate) max: V3,
 }
 
 impl Bounds {
-    const EMPTY: Bounds = Bounds {
+    pub(crate) const EMPTY: Bounds = Bounds {
         min: V3::new(f64::INFINITY, f64::INFINITY, f64::INFINITY),
         max: V3::new(f64::NEG_INFINITY, f64::NEG_INFINITY, f64::NEG_INFINITY),
     };
 
-    fn of(mesh: &Mesh, place: &Transform) -> Bounds {
+    pub(crate) fn of(mesh: &Mesh, place: &Transform) -> Bounds {
         mesh.positions.iter().fold(Bounds::EMPTY, |b, p| {
             let p = place.point(V3::new(f64::from(p[0]), f64::from(p[1]), f64::from(p[2])));
             Bounds {
@@ -658,7 +665,7 @@ impl Bounds {
         })
     }
 
-    fn union(self, other: Bounds) -> Bounds {
+    pub(crate) fn union(self, other: Bounds) -> Bounds {
         Bounds {
             min: V3::new(
                 self.min.x.min(other.min.x),

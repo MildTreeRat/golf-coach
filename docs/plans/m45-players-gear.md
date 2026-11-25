@@ -74,7 +74,7 @@ done:
 | **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ✅ Done *(2026-11-24)* — resumed after the user settled P1 finding 3 with option (b) |
 | **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ✅ Done *(2026-11-24)* |
 | **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ✅ Done *(2026-11-24)* |
-| **P24** | 🪟 Facade: the bag scene | ⬜ |
+| **P24** | 🪟 Facade: the bag scene | ✅ Done *(2026-11-25)* — resumed after the usage limit |
 | **P25** | 🪟 Facade: the club view's left drawer | ⬜ |
 | **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ⬜ |
 | **P27** | 🪟 Facade: the face map and the ball view | ⬜ |
@@ -2596,3 +2596,92 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     `gear-requests` and `import-export --gear-dir` with `GOLF_GEAR_DIR`, the data layout (ARCHITECTURE §4,
     `data/README.md`) `data/processed/gear/requests/` and `gear/scans/`, and the docs listing `crates/app`'s
     calls `request_gear` and `gear_requests`.
+
+### P24 (2026-11-24 to 2026-11-25, cut off by the usage limit before any code, then resumed)
+
+1. **The bag scene's facade is built.** New in `crates/gear`: `src/shelf.rs` (`Shelf`, `ShelfInput`,
+   `ShelfClubInput`, `ShelfBallInput`, `ShelfNode`, `ShelfClub`, `ShelfBall`, `ShelfPart`, `ShelfUndrawn`),
+   exported from `lib.rs`, whose crate doc gains *The shelf (P24)*. `scene.rs`'s `head_up`, `turn`,
+   `hashed`, `head_paints`, `shaft_paints`, `ball_paints` and `Bounds` became `pub(crate)`, and its head's and
+   ball's words were lifted out of `Scene::build` into `head_words` and `ball_words` for the shelf to share.
+   That is a pure move: `tests/scene.rs` passes unedited. New in `crates/app`: `src/bag_scene.rs`
+   (private, the body), and `api::gear` gains `bag_scene(root, player_id)` with seven views (`GearFinish`,
+   `GearPaintView`, `GearWordsView`, `GearNodeView`, `SceneClubView`, `SceneGearView`, `BagSceneView`).
+   `crate::gear`'s `database`, `stores`, `chosen_view`, `title` and `bag_type_words` became `pub(crate)`.
+   `crates/app/Cargo.toml` gains the `gear` edge with its comment (P22's finding 3), and `Cargo.lock` gains
+   that one line. Tests: `crates/gear/tests/shelf.rs` holds 6, `crates/app/tests/gear_scene.rs` holds 8,
+   and `bag_scene.rs` has 2 unit pins. **The pin is `a_second_call_writes_no_file`**: every file under the
+   data root keeps its size and modified time across the second call, and the two answers are equal. Its
+   other half is `a_mesh_gone_from_the_cache_is_made_again_and_only_it`. I tried five breaks one at a time
+   and reverted each, and each failed a pin: every file rewritten, a ball replaced as it began left on the
+   shelf, an unlinked club given another finding's look, the shelf's gap 5 mm short, and a shelf club
+   turned a degree off the fan. Checks: `cargo test -p gear` passes (167), and so does `cargo test -p app`
+   (505 tests across 23 binaries). fmt is clean, and clippy holds at 0 on `gear` and 19 on `app`. A first
+   draft's `large_enum_variant` warning in `shelf.rs` was removed by restructuring, not allowed. `ort_reach`,
+   `golf-mcp`'s `edges` and `golf-lab`'s `edges` pass with the new edge, and docs truth passes (91).
+   **No existing test file or assertion was edited**, `spec/` and every version key are unchanged, and
+   **`MESH_VERSION` stays 1**, since no vertex moved.
+2. **The shelf is drawn, in a frame of its own** (`shelf.rs`'s module doc). P20's finding 6 left it out of
+   the scene and asked for a name and a place. A shelf club stands exactly as it does fanned out (the
+   fan's `head_up` turn and height, pinned to the scene's own `fanned` matrix), and a ball sits on the
+   ground after the last club. Each item is laid out by the fan's row rule, `FAN_GAP_MM` apart and centred
+   on `x = 0`, with every shaft on `z = 0`, **on the shelf's own ground and not in the bag's world**. Under
+   the ground there is nothing to stand on, and in front of the bag is where the fan stands. So a node's
+   placements are three: `in_bag` and `fanned` in the bag's frame, and `shelved` in the shelf's. **Names
+   are the instant that names the item**: `shelf.<slot>.<recorded_at>.head` and `.shaft`, and
+   `shelf.ball.<from>`, so a name means the same club on every call, two retired 7 irons never share one,
+   and none is ever a scene's. **The shelf has no triangle budget**: C19 bounds the bag scene, and a shelf
+   grows by one club each time one leaves. **For P31**: draw the shelf in a second `gear-view` under the
+   bag's, or offset beside it in one view. Either needs nothing more from Rust. A shelf of many clubs may
+   want a limit or a scroll, and that is the screen's call.
+3. **What goes in** (`bag_scene.rs`'s module doc). The clubs in the bag are the bag's live entries, each
+   named by its in-bag stint's `key()` (P21's finding 7) and dated from the stint's first entry, so after
+   a yes a club keeps the date it first went in (pinned). Its look is its `SlotLink`'s finding's
+   `appearance_for(variant)`, and **plain for a club with no link, or whose finding or variant the database
+   read does not hold**: a colour from anywhere else would be a claim (rule 6). A bag or ball whose finding
+   is not held is drawn plain too, and its `note` says so. The shelf is `past_clubs`, each club drawn from
+   the retired entry its key names, then the balls no longer in play, oldest first. **A ball whose window
+   ended as it began is left off the shelf**, since it was played for no instant and its view would hold
+   nothing. That is this phase's call, pinned by
+   `a_ball_no_longer_in_play_is_on_the_shelf_and_one_replaced_as_it_began_is_not`. **For P31 and P34**:
+   every other closed ball stint is its own shelf item, so a golfer who switches between two balls piles
+   up one item per switch. Merging a ball's stints by finding and variant would change what the ball view
+   cuts by (P21's finding 8: one `BallStint`), so that is P34's to decide if the pile shows.
+4. **The words, for P31 (rule 8).** `SceneClubView.title` is the chosen finding's title with the variant's
+   name after a comma. For an entry with no link, it is what the spec says: its make and model (and year)
+   where it names them, so a club declared at the lab from the catalogue is not called typed in, else
+   `Typed in at 34°` or `Typed in, with no loft`. `dates` reads `In the bag since 2026-11-04` or
+   `In the bag 2026-01-04 to 2026-11-04`. For a ball it is `In play since …` or `Played … to …`. Each
+   `note` is the one line to show under its item: `A plain stand bag is drawn until you choose yours`,
+   `… drawn in its place` (chosen, not held), `Not drawn: <the shape's sentence>` (and for the bag,
+   `Not drawn, so the clubs stand only in the row: …`), and `A bag holds 14 clubs, so this one stands only
+   in the row`. P20's finding 6 left the undrawn words to P24 or P31, and these are P24's. **Clubs are
+   still named by `ClubId`'s spelling** (P22's finding 7).
+5. **The cache.** Every call builds the whole scene and the shelf (P20's finding 6, since the layout needs
+   the meshes). It then writes each node's `.gmesh` only where no file is, through a `.tmp` and a rename
+   (`crate::drill::write_file`), each path once per call, under a static lock: the bridge may run two calls
+   at once, and two writers of one `.tmp` would rename each other's file away. Two nodes of one mesh share
+   one file (a shelf ball of the colour in play is the bag's ball's file, pinned). **For P28 and P31**: I
+   measured no timing on the phone path. P20's 27 to 52 ms release build stands, and the eight facade
+   tests run in about 1.2 s in debug. If the phone is slow, caching the answer keyed by the hashes is
+   P20's remedy. **For P14's finding 1**: this is the first phase that writes cached meshes, so from now
+   on an edit that moves a vertex raises `MESH_VERSION`.
+6. **For P28 (the bridge).** A `GearNodeView` placement is 16 numbers row by row, translation in the
+   fourth column, in millimetres (P20's finding 9). A state a node has no placement in is one it is hidden
+   in. A colour is `rgb: Option<Vec<i64>>`, three sRGB channels from 0 to 255, with `None` meaning P29's
+   default. `GearFinish` is a plain enum. `GearWordsView` carries the group, the text, the UV rectangle
+   and its size in mm (C4). **The bridge's own lock, `app/rust/Cargo.lock`, does not list `gear` yet**:
+   `codegen_check.sh` runs `cargo check` there without `--locked`, so the first bridge build adds it.
+   `gear` brings no external crate, so `tests/lock_agreement.rs` holds as it is.
+7. **For P25, P26 and P27.** A club's own view is opened with `SceneClubView.club` and `recorded_at` (the
+   stint's key), and the ball view with `SceneGearView.from`, each handed back unparsed. `bag_scene.rs`'s
+   `entry_of`, `look_of` and `club_input` are where a stint's spec and look come from. Make them
+   `pub(crate)` rather than write a second copy, so the club view draws the club the bag shows.
+   `ShelfClub` and `SceneClub` both carry `drawing` (for P25's C21 line, `ClubDrawing::typical()`) and
+   `face` (for P27's face map).
+8. **For P37**: the scene names no scan. A club with an active scan (`gear.active_scan_for(stint.key())`)
+   is drawn with its generated head, so P37 adds the scan's model path and fit beside `head_node`.
+9. **For P47**: the docs naming `crates/gear`'s modules should list `shelf.rs` (`Shelf`, its own frame,
+   names by instant). Those naming `crates/app`'s modules and calls should list `bag_scene` and
+   `api::gear::bag_scene`, and the cache at `<data root>/.app/meshes/<MESH_VERSION>/` written by it.
+   CLAUDE.md's `crates/app` edges gain `gear`.

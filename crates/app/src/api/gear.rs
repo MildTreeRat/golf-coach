@@ -23,10 +23,16 @@
 //! carries both (C17), and `golf-lab import-export` merges them into the lab's. [`gear_requests`]
 //! lists what the golfer asked and what the database the phone reads now holds for each.
 //!
+//! **The bag is drawn** (D1, D7, D14, since M45 P24): [`bag_scene`] answers every mesh of the bag
+//! with its clubs standing in it, the ball in its pocket, the same clubs fanned out in a row, and
+//! the past-clubs shelf, each mesh a `.gmesh` file already in the cache when the answer arrives, so
+//! Swift reads files and decides nothing. `crate::bag_scene`'s module doc says what is drawn from
+//! what and why the shelf has a frame of its own.
+//!
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
-use crate::gear;
+use crate::{bag_scene as scene, gear};
 
 /// Which kind of gear a finding is, as `contracts::gear::GearKind` spells it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -290,4 +296,127 @@ pub fn request_gear(ask: GearAsk) -> Result<GearRequestView, String> {
 /// Every request this golfer made, the newest first, each with what the database now holds for it.
 pub fn gear_requests(root: String, player_id: String) -> Result<Vec<GearRequestView>, String> {
     gear::requests_of(&root, &player_id)
+}
+
+/// How a drawn surface is finished, as `contracts::gear::Finish` spells it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum GearFinish {
+    Chrome,
+    Satin,
+    Black,
+    Raw,
+}
+
+/// One material of a node's mesh and what it is drawn in.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GearPaintView {
+    /// The material's name, as the `.gmesh` file's groups name it.
+    pub material: String,
+    /// sRGB red, green and blue, each 0 to 255, where the finding gives a colour. `None` is Swift's
+    /// default for the material (P29), never black.
+    pub rgb: Option<Vec<i64>>,
+    /// `None` is Swift's default for the material.
+    pub finish: Option<GearFinish>,
+}
+
+/// The words for one lettering region of a node's mesh (C4), which Swift draws with CoreText. A
+/// region with no words has none, and its plate is drawn plain.
+#[derive(Debug, Clone, PartialEq)]
+pub struct GearWordsView {
+    /// The mesh group the words are drawn on.
+    pub group: String,
+    pub text: String,
+    /// As [`GearPaintView::rgb`].
+    pub rgb: Option<Vec<i64>>,
+    /// The region in that group's UVs, `[u, v]`: the words run along `u` and stand up along `v`.
+    pub uv_min: Vec<f64>,
+    pub uv_max: Vec<f64>,
+    /// The region's size on the part, along `u` and along `v`, so the words keep their shape.
+    pub width_mm: f64,
+    pub height_mm: f64,
+}
+
+/// One drawn thing: a mesh file, what it is drawn in, and where it stands in each state.
+///
+/// A placement is a 4×4 matrix of 16 numbers **row by row**, the translation in the fourth column,
+/// in millimetres, from the node's frame to the state's (Swift's `simd_float4x4` is built from
+/// columns, so it takes the transpose, and the root takes the 0.001 scale each file's unit says). A
+/// state a node has no placement in is one it is hidden in. `in_bag` and `fanned` share the bag's
+/// frame; `shelved` is the shelf's own (`crate::bag_scene`'s module doc).
+#[derive(Debug, Clone, PartialEq)]
+pub struct GearNodeView {
+    /// What a tap's hit-test answers (C3), unique in the answer.
+    pub name: String,
+    /// The `.gmesh` file, written before the answer: a path Swift reads, passed unparsed.
+    pub gmesh: String,
+    pub paints: Vec<GearPaintView>,
+    pub words: Vec<GearWordsView>,
+    /// With the clubs in the bag. `None` for a shelf node, and for a club the bag does not hold.
+    pub in_bag: Option<Vec<f64>>,
+    /// With the clubs fanned out in a row in front of the bag (D7). `None` for a shelf node.
+    pub fanned: Option<Vec<f64>>,
+    /// On the past-clubs shelf (D14). `None` but for a shelf node.
+    pub shelved: Option<Vec<f64>>,
+}
+
+/// One club the bag screen shows, in the bag or on the shelf.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SceneClubView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// When the bag entry that stands for this club was declared, RFC 3339: what the club's own
+    /// view is opened with, handed back unparsed.
+    pub recorded_at: String,
+    /// What it was chosen as, `Titleist T150 (2023)`, or what it was typed in as.
+    pub title: String,
+    /// `In the bag since 2026-11-04`, or for a club on the shelf `In the bag 2026-01-04 to
+    /// 2026-11-04`.
+    pub dates: String,
+    /// Its two nodes, `None` when it is not drawn.
+    pub head_node: Option<String>,
+    pub shaft_node: Option<String>,
+    /// One line when it is not drawn and why, or when it stands only in the row.
+    pub note: Option<String>,
+}
+
+/// The bag carried, or a ball, as the bag screen names it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SceneGearView {
+    /// `PING Hoofer 14, Navy/Grey`, or `No bag chosen`.
+    pub title: String,
+    /// For a ball, when it went into play, RFC 3339: what the ball's own view is opened with,
+    /// handed back unparsed. `None` for the bag, and for a ball not chosen.
+    pub from: Option<String>,
+    /// For a ball, `In play since 2026-11-04` or `Played 2026-01-04 to 2026-11-04`. `None` for the
+    /// bag, and for a ball not chosen.
+    pub dates: Option<String>,
+    /// Its node, `None` when it is not drawn.
+    pub node: Option<String>,
+    /// One line when something plain is drawn in its place, or when it is not drawn and why.
+    pub note: Option<String>,
+}
+
+/// The bag screen's scene (D1, D7, D14): every mesh, and what each one is.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BagSceneView {
+    pub player_id: String,
+    /// The bag, the ball, each club's head and shaft in bag order, then the shelf's clubs and balls.
+    pub nodes: Vec<GearNodeView>,
+    pub bag: SceneGearView,
+    /// The ball in play.
+    pub ball: SceneGearView,
+    /// Every club in the bag, in bag order, drawn or not.
+    pub clubs: Vec<SceneClubView>,
+    /// The past-clubs shelf: every club that has left the bag, in bag order and the oldest first
+    /// within a slot. A club the golfer said is the one now in the bag is not on it.
+    pub shelf_clubs: Vec<SceneClubView>,
+    /// Then every ball no longer in play, the oldest first.
+    pub shelf_balls: Vec<SceneGearView>,
+}
+
+/// The golfer's bag drawn: each mesh made, or found already made, in the cache under the data root
+/// (C18), so a second call writes no file. Reads the bag, the gear file and the database, and
+/// writes nothing else.
+pub fn bag_scene(root: String, player_id: String) -> Result<BagSceneView, String> {
+    scene::view(&root, &player_id)
 }

@@ -138,6 +138,13 @@
 //!   each club's face frame. A part the shapes refuse is named in [`Scene::undrawn`], never drawn
 //!   as something else. [`Transform::matrix`] is how a placement crosses the bridge.
 //!
+//! # The shelf (P24)
+//!
+//! - [`Shelf`] (`shelf.rs`): the past-clubs shelf (D14), every club that has left the bag and
+//!   every ball no longer in play, drawn as the scene draws them and stood in a row of their own
+//!   on the shelf's own ground, laid out by the fan's rule, each named by the instant that names
+//!   it ([`Shelf::head_node`]) so that no name is ever a scene's.
+//!
 //! The crate's edges are the plan's C20 and its manifest says why: `contracts`, `serde` and
 //! `serde_json`, and `crates/ocr/tests/ort_reach.rs` guards it on the phone's path.
 
@@ -154,6 +161,7 @@ mod mesh;
 mod putter;
 mod scene;
 mod shaft;
+mod shelf;
 mod surface;
 mod typical;
 mod wedge;
@@ -189,6 +197,10 @@ pub use scene::{
 };
 pub use shaft::{
     address_frame, Hosel, ShaftAssembly, GRIP_CAP_MM, GRIP_LENGTH_MM, SHAFT_ASSEMBLY_TRIANGLES,
+};
+pub use shelf::{
+    Shelf, ShelfBall, ShelfBallInput, ShelfClub, ShelfClubInput, ShelfInput, ShelfNode, ShelfPart,
+    ShelfUndrawn,
 };
 pub use surface::{extrude, lathe, loft, sweep, triangulate, Outline, Surface};
 pub use typical::{
