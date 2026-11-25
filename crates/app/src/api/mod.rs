@@ -8,6 +8,7 @@ pub mod about;
 pub mod bay;
 pub mod drill;
 pub mod export;
+pub mod gear;
 pub mod history;
 pub mod powder;
 pub mod profile;

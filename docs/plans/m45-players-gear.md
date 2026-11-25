@@ -72,7 +72,7 @@ done:
 | **P19** | 🪟 The ball: dimples and its lettering region | ✅ Done *(2026-11-24)* |
 | **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ✅ Done *(2026-11-24)* |
 | **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ✅ Done *(2026-11-24)* — resumed after the user settled P1 finding 3 with option (b) |
-| **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ⬜ |
+| **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ✅ Done *(2026-11-24)* |
 | **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ⬜ |
 | **P24** | 🪟 Facade: the bag scene | ⬜ |
 | **P25** | 🪟 Facade: the club view's left drawer | ⬜ |
@@ -2433,3 +2433,78 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 10. **The workspace ran once, as the plan asks**: `cargo test --workspace --no-fail-fast` passed every
     one of its 185 test binaries, with 3,057 tests passed, 0 failed and 30 ignored. `spec/` and every
     version key are unchanged.
+
+### P22 (2026-11-24)
+
+1. **The picker's facade is built**: `crates/app/src/api/gear.rs` (the views and nine one-line calls:
+   `gear_database`, `gear_search`, `gear_finding`, `gear_choices`, `choose_bag`, `choose_set`,
+   `choose_club`, `choose_ball` and `confirm_same_club`, with a plain `GearKind`), and
+   `crates/app/src/gear.rs`, private as `profile` is, which fills them and holds every word. Two files
+   beyond the Touch line, each needed: `storage::findings::PUSHED_FILE` (item 2) and
+   `GearStore::set_continues` (item 4), with two new tests in `crates/storage/tests/gear.rs`.
+   `crates/app/tests/gear_choose.rs` holds 13 tests, the Done line's being
+   `choosing_a_different_7_iron_retires_the_old_entry_and_keeps_its_link`, and P1's finding 3's case
+   `a_finding_chosen_over_a_loft_typed_by_hand_asks_and_a_yes_makes_them_one_club`. Each of five breaks was
+   tried alone and reverted, and each failed a pin: no link written, no question asked, the year
+   ascending, a variant's name left out of the search, and the clubs checked only as written. Checks:
+   `cargo test -p storage` and `cargo test -p app` pass, fmt is clean, clippy holds at 19 on `app` and 3
+   on `storage`, `ort_reach` and `golf-mcp`'s `edges` pass, docs truth passes. `spec/`, every version key
+   and every existing assertion are unchanged.
+2. **The pushed copy's path, which P4's finding 5 left to P22: `<data root>/gear/findings.json`**
+   (`storage::findings::PUSHED_FILE`), beside `REQUESTS_DIR` and C14's `gear/scans/`, so one folder under
+   the data root holds every gear file the phone keeps, and the facade, handed that root and nothing
+   above it, never reaches outside it. C16's `Documents/gear/findings.json` would have been the one gear
+   path beside the root. **For P35**: `gear-push --simulator` copies to `<app data container>/Documents/
+   processed/gear/findings.json`, and `--device` to the same path in the app's data container, built
+   from `PUSHED_FILE` rather than retyped. **For P23**: the export walks the names it lists, so
+   `gear/findings.json` rides no export as long as `gear/requests/` and `gear/scans/` are listed by name
+   and `gear/` is not walked whole. That is right: the lab made it.
+3. **The `gear` edge was not added**, though the Touch line names it: nothing in search and choose uses
+   `crates/gear`, and `crates/app/Cargo.toml` says each edge arrives with the first module that crosses
+   it. **For P24**: the bag scene is that module, so P24 adds `gear = { path = "../gear" }` there with
+   its comment, and runs `ort_reach` and `edges` again. `crate::gear` (this facade) now holds the name
+   at the crate root, so in `lib.rs` a path to the crate is `::gear::…`, and in a module that has `use
+   crate::gear;` the same.
+4. **The decision's write half (P21's finding 6a) is `GearStore::set_continues(player, key, earlier:
+   Option<Timestamp>, now)`**: it holds both entries to the bag, live or retired, and the earlier to the
+   key's slot, leaves "earlier than the entry" to the contract when the file is saved, and refuses a
+   hand-typed entry, saying it has no link. `None` clears the join and keeps the finding. The facade's
+   `confirm_same_club(root, player, club, earlier, now)` is the yes, naming the slot's live entry.
+   **A no is no call**, since two stints is what the files already say. Nothing exposes `None` yet:
+   **for P32 or P33**, if the phone is to undo a yes, that is one more call over the same method.
+5. **The question lives only in a choice's answer** (`GearChoices::ask`, one `SameClubQuestion` per club
+   the call retired, bag order). It is asked when the slot's shelf grew and the retired entry was
+   declared before the new one, so neither the same club again nor a choice at the very instant of the
+   earlier one asks. It names the earlier entry by its finding's title where it was chosen, else by its
+   loft, and it carries `earlier` as RFC 3339 for Dart to hand back unparsed, with `explanation`, `yes`
+   and `no` beside it. Nothing stores a pending question. **For P32**: ask at once, before the next
+   choice. A question left unanswered is a no, and `gear_choices` never asks again.
+6. **How a choice writes.** `choose_club` is `choose_set` of one. Every club is checked against the set
+   and variant first, and so are the finding's kind and the gear file reading, so a refused choice
+   writes neither file. Then, in bag order, `BagStore::set_entry` and `GearStore::link_slot` with the
+   `recorded_at` the bag answered, the pair under `crate::record::one_writer()`, so an export never
+   carries an entry the gear file has not linked. An empty `choose_set` is refused. The entry's
+   provenance is the finding's `provenance_source()`, its `retrieved_at`, and the notes `gear finding
+   <id>` or `gear finding <id>, variant <v>` (C7). `choose_bag` and `choose_ball` are the store's
+   one-file writes. One hole is left: a gear file holding another golfer's id passes the read check,
+   so the bag is written and the link refused. Only a hand-copied file can do that.
+7. **Search.** The query and the finding's make, model, year and variant names are folded by
+   `gear_slug`, and every word of the query must be part of one of those words, so `T150`, `t-150 2023`
+   and a colourway's `navy` all find theirs. An empty query lists the kind, by make, model, then the
+   newest year, then id. No cap on the results. `GearHit::detail` is the clubs sold in any variant
+   (`7 clubs: 4i, 5i, …`), a bag's type and a ball's pieces and cover, and the variants counted as
+   variants, colourways or colours. **Clubs are named by `ClubId`'s spelling** (`7i`, `pw`), as setup
+   and the profile name them, since no label table exists. **For P25 and P31**: a spoken label would be a
+   new table. A finding the gear file names that the database read does not hold is titled by its id,
+   saying so.
+8. **Nothing is cached, and P35 should revisit that**: with today's bundle (134 KB, 15 findings) a
+   search costs about 6 ms in release and 31 ms in debug on this Mac, nearly all of it parsing the
+   bundle on every call, so the sweep's several hundred findings would make each call several hundred
+   milliseconds. **For P35**: keep the parsed copy beside the pushed file's length and modified time (the
+   module doc of `crates/app/src/gear.rs` says so).
+9. **Not built here: putting a club back from the shelf** (P21's finding 6b). There is no facade call
+   for it yet. **For P31**: a restore through `BagStore::restore_entry` gets a fresh `recorded_at`. The
+   facade copies the shelf entry's link to the new key with `link_slot`, then asks the same question,
+   and `confirm_same_club` answers it. A hand-typed club put back cannot be joined (P21's finding 6c).
+10. **For P47**: the docs listing `crates/app`'s modules should name `gear` and `api::gear`, and those
+    naming `storage`'s gear modules should name `PUSHED_FILE` and `GearStore::set_continues`.

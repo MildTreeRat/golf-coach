@@ -51,6 +51,14 @@ use crate::StoreError;
 /// The folder under the tree's root (`gear/`) that holds the findings, one folder per kind.
 pub const FINDINGS_DIR: &str = "findings";
 
+/// Where the pushed copy sits under the phone's data root (`<Documents>/processed/`), relative to
+/// it: `gear/findings.json`, beside `request_store::REQUESTS_DIR` and C14's `gear/scans/`, so one
+/// folder under one root holds every gear file the phone keeps, and the facade, which is handed
+/// that root and nothing above it, finds the copy without reaching outside it. C16 wrote
+/// `Documents/gear/findings.json`, beside the data root, and P4's finding 5 left the choice to P22,
+/// which made it. `golf-lab gear-push` (P35) copies here. [M45 P22]
+pub const PUSHED_FILE: &str = "gear/findings.json";
+
 /// The bundle's `schema_version` (C6): the shape of [`GearDatabase`] itself. A finding's own shape
 /// has no version; a newer one is refused by its unknown keys (the module doc).
 pub const SCHEMA_VERSION: u32 = 1;

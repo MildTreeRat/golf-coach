@@ -52,6 +52,9 @@ mod card;
 // lets a test stand in for the tape reader, and outside `api`, so the codegen never meets it.
 pub mod drill;
 mod export;
+// The gear picker's facade (M45 P22): the database searched, and a choice written through `BagStore`
+// and `GearStore`. Private, as `profile` is, since nothing outside the crate needs its helpers.
+mod gear;
 mod history;
 // The low-point drill's facade (M44 P10). `pub` for its one seam, `powder::record_powder_photo_with`,
 // which lets a test stand in for the powder reader, `impact::powder` through `powder::read_photo`

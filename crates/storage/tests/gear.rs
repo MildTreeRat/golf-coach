@@ -12,9 +12,10 @@
 //! - **the gear file**: written on the first change and stamped `now`, the same change again
 //!   writing nothing, every write held to the bag and the findings it names (a variant sold, a slot
 //!   sold, a finding of the place's kind, an entry the bag holds by the instant the bag recorded,
-//!   P3's finding 5), a re-link keeping the earlier entry it continues (P21), balls ending at the
-//!   instant the next begins and a clock gone back refused, scans added, fitted, drawn and put back,
-//!   and a file it cannot read never written over;
+//!   P3's finding 5), a re-link keeping the earlier entry it continues (P21), `set_continues`
+//!   joining two entries of a slot or refusing to (P22), balls ending at the instant the next
+//!   begins and a clock gone back refused, scans added, fitted, drawn and put back, and a file it
+//!   cannot read never written over;
 //! - **the request store**: an id minted by time and golfer, the photo copied beside the request,
 //!   a request that asks for nothing writing nothing, a listing oldest first, and an answer of the
 //!   request's kind.
@@ -671,6 +672,85 @@ fn a_relink_keeps_the_earlier_entry_it_continues() {
     let link = relinked.link_for(chosen).unwrap();
     assert_eq!(link.finding_id, "club-set-titleist-t250-2025");
     assert_eq!(link.continues, Some(minute(0)));
+}
+
+/// M45 P22: the write half of P21's decision. The golfer says the T150 chosen over a loft typed by
+/// hand is the 7 iron that was already in the slot, so the link names the earlier entry. Saying it
+/// again writes nothing, and `None` makes the T150 a club of its own again, its finding kept.
+#[test]
+fn set_continues_joins_a_chosen_entry_to_an_earlier_entry_of_its_slot() {
+    let (_dir, bags, gear) = stores();
+    bags.set_entry("aaron", &typed_seven(minute(0)), minute(0))
+        .unwrap();
+    let chosen = declare(&bags, &t150(), ClubId::SevenIron, minute(10));
+    gear.link_slot("aaron", chosen, &t150(), None, minute(10))
+        .unwrap();
+
+    let joined = gear
+        .set_continues("aaron", chosen, Some(minute(0)), minute(11))
+        .unwrap();
+    assert_eq!(joined.link_for(chosen).unwrap().continues, Some(minute(0)));
+    assert_eq!(joined.updated_at, minute(11));
+    let again = gear
+        .set_continues("aaron", chosen, Some(minute(0)), minute(12))
+        .unwrap();
+    assert_eq!(again.updated_at, minute(11), "the same answer, unwritten");
+
+    let apart = gear
+        .set_continues("aaron", chosen, None, minute(13))
+        .unwrap();
+    let link = apart.link_for(chosen).unwrap();
+    assert_eq!(link.continues, None);
+    assert_eq!(link.finding_id, "club-set-titleist-t150-2023");
+}
+
+/// An entry typed by hand has no link to hold `continues` (P21's finding 6), an instant the bag never
+/// recorded is no entry, and an entry cannot continue itself. Each is refused, and nothing is written.
+#[test]
+fn set_continues_refuses_a_hand_typed_entry_an_unheld_instant_and_the_entry_itself() {
+    let (_dir, bags, gear) = stores();
+    bags.set_entry("aaron", &typed_seven(minute(0)), minute(0))
+        .unwrap();
+    let chosen = declare(&bags, &t150(), ClubId::SevenIron, minute(10));
+    gear.link_slot("aaron", chosen, &t150(), None, minute(10))
+        .unwrap();
+    let typed = EntryKey {
+        club: ClubId::SevenIron,
+        recorded_at: minute(0),
+    };
+    assert_eq!(
+        refusal(gear.set_continues("aaron", typed, None, minute(11))),
+        format!(
+            "{typed} was declared by hand and chosen from no finding, so nothing can say it is \
+             the same club as an earlier one"
+        )
+    );
+    let unheld = EntryKey {
+        club: ClubId::SevenIron,
+        recorded_at: minute(5),
+    };
+    assert_eq!(
+        refusal(gear.set_continues("aaron", chosen, Some(minute(5)), minute(11))),
+        format!("{unheld} is not in \"aaron\"'s bag, live or retired")
+    );
+    let itself = invalid(gear.set_continues("aaron", chosen, Some(minute(10)), minute(11)));
+    assert!(
+        itself.contains("is not before this entry was declared"),
+        "{itself}"
+    );
+    assert_eq!(gear.get("aaron").unwrap().updated_at, minute(10));
+}
+
+fn typed_seven(now: Timestamp) -> BagEntry {
+    BagEntry {
+        spec: ClubSpec {
+            loft_deg: Some(33.0),
+            ..ClubSpec::blank(ClubId::SevenIron)
+        },
+        recorded_at: now,
+        retired_at: None,
+        provenance: None,
+    }
 }
 
 #[test]

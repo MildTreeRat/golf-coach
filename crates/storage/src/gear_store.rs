@@ -194,6 +194,45 @@ impl GearStore {
         })
     }
 
+    /// Say that one entry is the same physical club as an earlier entry of its slot, or with `None`
+    /// that it is a club of its own: the write half of the user's decision of 2026-11-24, which
+    /// `analysis::gear` joins stints by (`contracts::gear`'s *one physical club can be two
+    /// entries*). [M45 P22]
+    ///
+    /// **Only a chosen entry can continue one.** `continues` is a field of the entry's
+    /// [`SlotLink`], and an entry declared by hand has none, so it is refused, saying so, rather
+    /// than given a link to no finding: making `SlotLink.finding_id` optional would change the
+    /// contract, and that is the user's call (the M45 plan's P21 finding 6). Both entries must be
+    /// in the bag, live or retired, by the instants the bag recorded, and the earlier one must be
+    /// earlier, which the contract holds when the file is saved. The same answer again writes
+    /// nothing.
+    pub fn set_continues(
+        &self,
+        player_id: &str,
+        key: EntryKey,
+        earlier: Option<Timestamp>,
+        now: Timestamp,
+    ) -> Result<PlayerGear, StoreError> {
+        self.in_bag(player_id, key)?;
+        if let Some(earlier) = earlier {
+            let earlier = EntryKey {
+                club: key.club,
+                recorded_at: earlier,
+            };
+            self.in_bag(player_id, earlier)?;
+        }
+        self.update(player_id, now, |gear| {
+            let Some(link) = gear.slots.iter_mut().find(|held| held.key() == key) else {
+                return Err(StoreError::Refused(format!(
+                    "{key} was declared by hand and chosen from no finding, so nothing can say \
+                     it is the same club as an earlier one"
+                )));
+            };
+            link.continues = earlier;
+            Ok(())
+        })
+    }
+
     /// Put a ball in play from `now` (D13): the ball in play, if another, ends at `now`, so one
     /// ball's window ends at the instant the next begins and no shot is credited to two. The ball
     /// already in play, started again, is answered and not written.
