@@ -5,17 +5,27 @@
 // app gains no plugin (rule 10). SceneKit was the fallback, kept for a RealityKit that could not draw
 // inside a platform view on the Simulator; it can, so SceneKit is not used. Geometry is Rust's (C2):
 // this file reads a `.gmesh` and draws it, and decides no shape, no size and no placement. A
-// placement crosses as Rust wrote it, 16 numbers row by row in millimetres (P20's finding 9).
+// placement crosses as Rust wrote it, 16 numbers row by row in millimetres (P20's finding 9). What
+// each group is drawn in, its words and the studio light are `GearLook.swift`'s (P29).
 //
 // What crosses at creation, in the standard codec:
-//   {"nodes": [{"name": String, "gmesh": String, "matrix": [16 Double] or null}],
+//   {"nodes": [{"name": String, "gmesh": String, "matrix": [16 Double] or null,
+//               "paints": [{paint}], "words": [{words}]}],
 //    "camera": {camera}, "background": Int (0xAARRGGBB)}
-// and then on the view's own channel, `golf/gear-view/<view id>`:
+// where a node's "paints" and "words" may be missing, which is none of either (P29), and
+//   {paint} is {"material": String, "rgb": [3 Int] or null, "finish": String or null},
+//   {words} is {"group": String, "text": String, "rgb": [3 Int] or null, "uvMin": [2 Double],
+//               "uvMax": [2 Double], "widthMm": Double, "heightMm": Double},
+// as Rust's `GearPaintView` and `GearWordsView` hold them; and then on the view's own channel,
+// `golf/gear-view/<view id>`:
 //   "camera" {camera} -> null, the camera moved there;
-//   "report" -> {"drawn": Bool,
-//                "nodes": [{"name", "vertexCount", "indexCount", "groups", "materials", "error"}],
+//   "report" -> {"drawn": Bool, "environment": Bool, "environmentNote": String or null,
+//                "nodes": [{"name", "vertexCount", "indexCount", "groups", "materials",
+//                           "surfaces", "error"}],
 //                "fps": Double, "frames": Int, "camera": {camera}, "box": [6 Double]}
-// where {camera} is {"yawDeg", "pitchDeg", "zoom", "panX", "panY"}, each a Double. The camera is a
+// where each of "surfaces" is one group as drawn: {"group", "material", "from", "finish", "rgb",
+// "metallic", "roughness", "words", "ink", "texture", "error"} (`GearLook.swift` says what each is).
+// and {camera} is {"yawDeg", "pitchDeg", "zoom", "panX", "panY"}, each a Double. The camera is a
 // view's state, not a geometry (C3): yaw and pitch turn the eye about the drawn things' centre from
 // straight in front (looking down `-z`, so at a club's face), zoom divides the distance that frames
 // them all seen from there, and pan moves what is drawn right and up by that fraction of the view's
@@ -56,12 +66,17 @@ enum GearView {
         }
     }
 
-    /// One node as Dart passed it: what it is called, its file, and where it stands.
+    /// One node as Dart passed it: what it is called, its file, where it stands, and what it is
+    /// drawn in.
     struct Node {
         let name: String
         let gmesh: String
         /// The node's frame to the view's, in millimetres. `nil` is where the mesh was made.
         let matrix: simd_float4x4?
+        /// By material name, the first Rust sent for each. A material with none is drawn from
+        /// `GearLook`'s table.
+        let paints: [String: GearLook.Paint]
+        let words: [GearLook.Words]
     }
 
     /// The camera as Dart holds it (C3), clamped where a value would leave no picture.
@@ -129,6 +144,15 @@ enum GearView {
         /// Room round the framed box at zoom 1, as a share of the distance.
         private static let margin: Float = 1.15
 
+        /// The studio's brightness, as a power of two, and the key light's beside it. Set by eye on
+        /// the Simulator at P29, so that chrome reads bright and a black crown still shows its shape.
+        private static let studioExponent: Float = 0.5
+        private static let keyLux: Float = 1200
+
+        /// The studio light this view reflects, `nil` before iOS 18. Its component is on
+        /// [content], so the models are its receivers.
+        private var environment: EnvironmentResource?
+
         init(frame: CGRect, viewId: Int64, arguments: Any?, messenger: FlutterBinaryMessenger) {
             let arguments = arguments as? [String: Any] ?? [:]
             arView = Surface(frame: frame, cameraMode: .nonAR, automaticallyConfigureSession: false)
@@ -146,10 +170,23 @@ enum GearView {
             let world = AnchorEntity(world: .zero)
             world.addChild(content)
             eye.camera.fieldOfViewInDegrees = Self.fieldOfViewDeg
-            // A light that travels with the eye, up and to its left, so a face turned to the
-            // viewer is lit. P29 replaces it with the environment light.
+            // The studio (P29) lights everything from all round, and is what chrome reflects: with
+            // no environment, a mirror has nothing to show and draws nearly black. It is set as
+            // RealityKit 4's light component on the content, with each model a receiver, and not
+            // as `arView.environment.lighting.resource`: set that way on the Simulator, a chrome
+            // ball drew black but for the key light's spot, and the report still said a studio
+            // was there (P29's finding).
+            environment = GearLook.studio()
+            if #available(iOS 18.0, *), let environment {
+                content.components.set(
+                    ImageBasedLightComponent(
+                        source: .single(environment), intensityExponent: Self.studioExponent))
+            }
+            // And a key light that travels with the eye, up and to its left, so a face turned to
+            // the viewer has its highlight wherever the camera goes. With no studio it is all the
+            // light there is, so it is P28's 3,000 lux then.
             let light = DirectionalLight()
-            light.light.intensity = 3000
+            light.light.intensity = environment == nil ? 3000 : Self.keyLux
             light.look(at: [0, 0, -1], from: [-0.5, 0.8, 0.3], relativeTo: nil)
             eye.addChild(light)
             world.addChild(eye)
@@ -205,16 +242,21 @@ enum GearView {
                 do {
                     let mesh = try outcome.get()
                     let placed = mesh.box(placedBy: node.matrix)
-                    let model = try mesh.model(named: node.name)
+                    let dressed = GearLook.dress(mesh.groups, paints: node.paints, words: node.words)
+                    let model = try mesh.model(named: node.name, materials: dressed.materials)
                     if let matrix = node.matrix {
                         model.transform = Transform(matrix: matrix)
+                    }
+                    // A model is lit by the studio only as its receiver.
+                    if #available(iOS 18.0, *), environment != nil {
+                        model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: content))
                     }
                     content.addChild(model)
                     box = box.map { (simd_min($0.low, placed.low), simd_max($0.high, placed.high)) } ?? placed
                     reports.append([
                         "name": node.name, "vertexCount": mesh.positions.count,
                         "indexCount": mesh.indices.count, "groups": mesh.groups.map(\.name),
-                        "materials": mesh.groups.map(\.material),
+                        "materials": mesh.groups.map(\.material), "surfaces": dressed.surfaces,
                     ])
                 } catch {
                     // One file that will not draw leaves the rest drawn, and says why.
@@ -281,7 +323,10 @@ enum GearView {
 
         private var report: [String: Any] {
             [
-                "drawn": drawn, "nodes": reports, "fps": Double(frameTimes.count), "frames": frames,
+                "drawn": drawn, "environment": environment != nil,
+                "environmentNote": (environment == nil ? GearLook.studioNote : nil) ?? NSNull(),
+                "nodes": reports,
+                "fps": Double(frameTimes.count), "frames": frames,
                 "camera": camera.map,
                 "box": box,
             ]
@@ -296,20 +341,53 @@ enum GearView {
             guard let name = node["name"] as? String, let gmesh = node["gmesh"] as? String else {
                 return nil
             }
-            return Node(name: name, gmesh: gmesh, matrix: matrix(node["matrix"]))
+            var paints: [String: GearLook.Paint] = [:]
+            for paint in (node["paints"] as? [[String: Any]] ?? []).compactMap(GearView.paint) {
+                paints[paint.material] = paints[paint.material] ?? paint
+            }
+            let words = (node["words"] as? [[String: Any]] ?? []).compactMap(GearView.words)
+            return Node(
+                name: name, gmesh: gmesh, matrix: matrix(node["matrix"]), paints: paints, words: words)
         }
     }
 
-    static func matrix(_ value: Any?) -> simd_float4x4? {
-        let numbers: [Double]
-        if let typed = value as? FlutterStandardTypedData, typed.type == .float64 {
-            numbers = typed.data.withUnsafeBytes { Array($0.bindMemory(to: Double.self)) }
-        } else if let list = value as? [NSNumber] {
-            numbers = list.map(\.doubleValue)
-        } else {
+    /// A paint with no material names nothing to paint, and is passed over. A colour that is not
+    /// three channels is no colour, so the material's own is drawn.
+    static func paint(_ map: [String: Any]) -> GearLook.Paint? {
+        guard let material = map["material"] as? String else { return nil }
+        return GearLook.Paint(
+            material: material, rgb: GearLook.RGB(map["rgb"]), finish: map["finish"] as? String)
+    }
+
+    /// Words missing a field are not lettered: a region placed by a guess would be a claim.
+    static func words(_ map: [String: Any]) -> GearLook.Words? {
+        guard let group = map["group"] as? String, let text = map["text"] as? String,
+            let uvMin = numbers(map["uvMin"]), uvMin.count == 2,
+            let uvMax = numbers(map["uvMax"]), uvMax.count == 2,
+            let width = (map["widthMm"] as? NSNumber)?.doubleValue,
+            let height = (map["heightMm"] as? NSNumber)?.doubleValue
+        else {
             return nil
         }
-        guard numbers.count == 16 else { return nil }
+        return GearLook.Words(
+            group: group, text: text, rgb: GearLook.RGB(map["rgb"]),
+            uvMin: SIMD2(uvMin[0], uvMin[1]), uvMax: SIMD2(uvMax[0], uvMax[1]), widthMm: width,
+            heightMm: height)
+    }
+
+    /// Numbers as either the codec's float64 data (what a Dart `Float64List` becomes) or a list.
+    static func numbers(_ value: Any?) -> [Double]? {
+        if let typed = value as? FlutterStandardTypedData, typed.type == .float64 {
+            return typed.data.withUnsafeBytes { Array($0.bindMemory(to: Double.self)) }
+        }
+        if let list = value as? [NSNumber] {
+            return list.map(\.doubleValue)
+        }
+        return nil
+    }
+
+    static func matrix(_ value: Any?) -> simd_float4x4? {
+        guard let numbers = numbers(value), numbers.count == 16 else { return nil }
         func column(_ c: Int) -> SIMD4<Float> {
             SIMD4<Float>((0..<4).map { row in Float(numbers[row * 4 + c]) })
         }
@@ -458,11 +536,10 @@ struct Gmesh {
         return (low, high)
     }
 
-    /// The mesh as one RealityKit model: one descriptor, its triangles tagged by group, and one
-    /// material per group in the file's order, so P29 can paint a group by its material's name.
-    ///
-    /// Every group takes one plain grey for now. P29 brings the finishes and colours.
-    func model(named name: String) throws -> ModelEntity {
+    /// The mesh as one RealityKit model: one descriptor, its triangles tagged by group, and
+    /// `materials` one per group in the file's order (`GearLook.dress`), so a group is painted by
+    /// its material's name and lettered by its own.
+    func model(named name: String, materials: [any RealityKit.Material]) throws -> ModelEntity {
         var descriptor = MeshDescriptor(name: name)
         descriptor.positions = MeshBuffers.Positions(positions)
         descriptor.normals = MeshBuffers.Normals(normals)
@@ -475,8 +552,7 @@ struct Gmesh {
         }
         descriptor.materials = .perFace(faces)
         let resource = try MeshResource.generate(from: [descriptor])
-        let plain = SimpleMaterial(color: UIColor(white: 0.78, alpha: 1), roughness: 0.4, isMetallic: false)
-        let model = ModelEntity(mesh: resource, materials: groups.map { _ in plain })
+        let model = ModelEntity(mesh: resource, materials: materials)
         model.name = name
         return model
     }

@@ -118,6 +118,10 @@ export '../rust/third_party/app/api/powder.dart'
         PowderView,
         StripSpan,
         StripView;
+// The 3D view's, as `widgets/gear_view.dart` passes them to Swift: each node's paints and words
+// (M45 P29). The bag screen's calls join them at P31.
+export '../rust/third_party/app/api/gear.dart'
+    show GearFinish, GearNodeView, GearPaintView, GearWordsView;
 export '../rust/third_party/app/api/profile.dart'
     show
         BlendView,

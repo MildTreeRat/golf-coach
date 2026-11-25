@@ -1,6 +1,7 @@
 // Tests print their measurements by design: the frame rate is an indication to record, not a pin.
 // ignore_for_file: avoid_print
 
+import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -22,6 +23,12 @@ import 'test_host.dart';
 // byte for byte, that RealityKit draws inside a platform view here at all, and how fast. Each run
 // starts from an empty scratch root, which `bag_scene` writes its meshes into, and deletes it. The
 // screenshots are left under `target/m45/` for a person to look at.
+//
+// P29's four, an iron, a driver, the bag and the ball, add what each is drawn in: that a colour,
+// a finish and words Rust sent reach the material they name, that a material Rust sent nothing for
+// is drawn from Swift's table, and that the studio lights it all. Whether the words stand upright
+// is the screenshots' to show a person (the plan's P15 finding 7a), and P29's finding records it.
+// A fifth, a ball drawn in chrome, is the probe that the studio reaches the models at all.
 
 /// Behind the meshes. Not the app's colour, which P31's screen chooses: one a pixel count can tell
 /// from any grey a lit head is drawn in.
@@ -49,6 +56,85 @@ Future<(String, String)> golferWith(List<String> clubs) async {
   }
   return (scratch.path, golfer.playerId);
 }
+
+/// The looks [pushLooks] gives, which no committed finding has yet. **They are this test's, not a
+/// source's**: invented to carry a colour, a finish and words through Rust's paints to Swift's
+/// materials, and written only under a scratch root.
+const ironLook = {
+  'finish': 'satin',
+  'head_colours': ['#b4bac2', '#1e3f7a'],
+  'badge_text': 'T150',
+};
+const bagLook = {
+  'panel_colours': ['#1f2a44', '#8c939c', '#f4f4f4'],
+};
+const ballLook = {
+  'cover_colour': '#fbfbf8',
+  'print_text': 'Pro V1',
+  'print_colours': ['#121212'],
+};
+
+/// sRGB channels from a `#rrggbb`, as Swift reports a colour.
+List<int> channels(String hex) => [
+  for (var i = 1; i < 7; i += 2) int.parse(hex.substring(i, i + 2), radix: 16),
+];
+
+/// The bundled database pushed under [root] one revision newer (C6), with [ironLook] on the T150,
+/// [bagLook] on the Hoofer's navy and grey, and [ballLook] on the white Pro V1. The path is
+/// `storage::findings::PUSHED_FILE`, which the test checks the app read.
+Future<void> pushLooks(String root) async {
+  final database = jsonDecode(
+    await File('$repo/crates/app/gear_db.json').readAsString(),
+  ) as Map<String, Object?>;
+  final findings = (database['findings']! as List<Object?>)
+      .cast<Map<String, Object?>>();
+  Map<String, Object?> finding(String id) =>
+      findings.singleWhere((finding) => finding['finding_id'] == id);
+  Map<String, Object?> variant(String id, String variant) =>
+      (finding(id)['variants']! as List<Object?>)
+          .cast<Map<String, Object?>>()
+          .singleWhere((each) => each['id'] == variant);
+  // A finding's reader refuses a value no source names (`Finding::value_paths`), so each look
+  // comes with a source of its own that says whose it is.
+  void look(
+    String id,
+    String at,
+    Map<String, Object> look,
+    Map<String, Object?> holder,
+  ) {
+    holder['appearance'] = look;
+    final sources = finding(id)['sources']! as List<Object?>;
+    sources.add({
+      // An agent finding cites a page, so it names one, the documentation domain's.
+      'url': 'https://example.com/gear_view_test',
+      'title': 'gear_view_test.dart\'s own look, invented to test the drawing',
+      'retrieved_at': (sources.first! as Map<String, Object?>)['retrieved_at'],
+      'fields': [for (final key in look.keys) '$at.$key'],
+    });
+  }
+
+  const iron = 'club-set-titleist-t150-2023';
+  const bag = 'bag-ping-hoofer-14';
+  const ball = 'ball-titleist-pro-v1-2025';
+  look(iron, 'appearance', ironLook, finding(iron));
+  look(
+    bag,
+    'variants.navy-grey.appearance',
+    bagLook,
+    variant(bag, 'navy-grey'),
+  );
+  look(ball, 'variants.white.appearance', ballLook, variant(ball, 'white'));
+  database['revision'] = (database['revision']! as int) + 1;
+  final pushed = File('$root/gear/findings.json');
+  await pushed.parent.create(recursive: true);
+  await pushed.writeAsString(jsonEncode(database));
+  final read = await gearDatabase(root: root);
+  expect(read.pushed, isTrue, reason: read.passedOver);
+}
+
+/// Every group of [node] whose material is [material].
+Iterable<GearSurfaceReport> made(GearNodeReport node, String material) =>
+    node.surfaces.where((surface) => surface.material == material);
 
 /// The view, full screen, once Flutter has made it and Swift has drawn or refused every node.
 Future<(GearViewController, GearViewReport)> show(
@@ -109,7 +195,11 @@ Future<Uint8List> screenshot(
 }
 
 /// The share of a screenshot's pixels that are not [background]: something was drawn over it.
-Future<double> drawnShare(Uint8List png) async {
+Future<double> drawnShare(Uint8List png) async => (await offBackground(png)).$1;
+
+/// The share of a screenshot's pixels that are not [background], and their mean lightness from 0
+/// to 255, the channels' plain mean. [M45 P29]
+Future<(double, double)> offBackground(Uint8List png) async {
   final codec = await ui.instantiateImageCodec(png);
   final image = (await codec.getNextFrame()).image;
   final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
@@ -117,18 +207,20 @@ Future<double> drawnShare(Uint8List png) async {
   final g = (background.g * 255).round();
   final b = (background.b * 255).round();
   var drawn = 0;
+  var light = 0;
   final pixels = image.width * image.height;
   for (var i = 0; i < pixels; i++) {
     final at = i * 4;
-    final off =
-        (rgba.getUint8(at) - r).abs() +
-        (rgba.getUint8(at + 1) - g).abs() +
-        (rgba.getUint8(at + 2) - b).abs();
+    final red = rgba.getUint8(at);
+    final green = rgba.getUint8(at + 1);
+    final blue = rgba.getUint8(at + 2);
+    final off = (red - r).abs() + (green - g).abs() + (blue - b).abs();
     if (off > 24) {
       drawn++;
+      light += red + green + blue;
     }
   }
-  return drawn / pixels;
+  return (drawn / pixels, drawn == 0 ? 0.0 : light / (3 * drawn));
 }
 
 /// Every byte of a `.gmesh` file, by the layout C2 gives: the header's length, the header, 32 bytes a
@@ -317,6 +409,264 @@ void main() {
         await screenshot(binding, 'gear_view_bag'),
       );
       expect(share, greaterThan(0.02));
+    },
+  );
+  testWidgets(
+    'an iron chosen from a finding is drawn in its colours and finish, lettered with its badge and number',
+    (tester) async {
+      final (root, player) = await golferWith([]);
+      await pushLooks(root);
+      await chooseClub(
+        root: root,
+        playerId: player,
+        club: '7i',
+        findingId: 'club-set-titleist-t150-2023',
+        now: now(),
+      );
+      final scene = await bagScene(root: root, playerId: player);
+      final iron = scene.clubs.singleWhere((club) => club.club == '7i');
+      final head = scene.nodes.singleWhere(
+        (node) => node.name == iron.headNode,
+      );
+
+      // From behind and toward the toe, where the badge and the toe's number are.
+      final (view, report) = await show(tester, [
+        GearViewNode.of(head),
+      ], camera: const GearCamera(yawDeg: 215, pitchDeg: 10));
+      expect(report.environment, isTrue, reason: report.environmentNote);
+      final drawn = report.nodes.single;
+      expect(drawn.error, isNull);
+      expect(drawn.surfaces.map((surface) => surface.group), drawn.groups);
+      expect(drawn.surfaces.where((surface) => surface.error != null), isEmpty);
+
+      // P20's rule: the face and the body in the first colour and the finish, the badge in the
+      // second, and the grooves in Swift's own.
+      for (final surface in [...made(drawn, 'face'), ...made(drawn, 'head')]) {
+        expect(surface.from, 'sent', reason: surface.group);
+        expect(surface.rgb, channels('#b4bac2'), reason: surface.group);
+        expect(surface.finish, 'satin', reason: surface.group);
+        expect(surface.metallic, 1, reason: surface.group);
+      }
+      final badge = made(drawn, 'badge').toList();
+      expect(badge, isNotEmpty);
+      for (final surface in badge) {
+        expect(surface.rgb, channels('#1e3f7a'), reason: surface.group);
+      }
+      final grooves = made(drawn, 'groove').toList();
+      expect(grooves, isNotEmpty);
+      for (final surface in grooves) {
+        expect(surface.from, 'default', reason: surface.group);
+        expect(surface.finish, isNull, reason: surface.group);
+      }
+      // Darker than the face it is cut in (P15's finding 7b).
+      expect(
+        grooves.first.rgb.reduce((a, b) => a + b),
+        lessThan(channels('#b4bac2').reduce((a, b) => a + b)),
+      );
+
+      final badgeWords = drawn.surface('badge-lettering');
+      expect(badgeWords.words, 'T150');
+      expect(badgeWords.texture, isNotNull);
+      // No colour was sent for the words, so they stand out from the plate: light on the navy.
+      expect(badgeWords.ink!.reduce((a, b) => a + b), greaterThan(600));
+      expect(drawn.surface('toe-lettering').words, '7');
+      for (final surface in drawn.surfaces) {
+        if (!surface.group.endsWith('-lettering')) {
+          expect(surface.words, isNull, reason: surface.group);
+        }
+      }
+
+      await wait(tester, const Duration(seconds: 1));
+      expect(
+        await drawnShare(await screenshot(binding, 'gear_look_iron_back')),
+        inInclusiveRange(0.02, 0.9),
+      );
+      await view.setCamera(const GearCamera(yawDeg: -35, pitchDeg: 15));
+      await wait(tester, const Duration(milliseconds: 500));
+      await screenshot(binding, 'gear_look_iron_front');
+    },
+  );
+
+  testWidgets(
+    'a ball drawn in chrome mirrors the studio all over, where with no studio it drew black but for the key light',
+    (tester) async {
+      final (root, player) = await golferWith([]);
+      final scene = await bagScene(root: root, playerId: player);
+      final ball = scene.nodes.singleWhere(
+        (node) => node.name == scene.ball.node,
+      );
+
+      // A mirror shows the light it is lit by and nothing of its own, so it is the probe for the
+      // studio's reaching the models: `report.environment` says only that one was made.
+      final (_, report) = await show(tester, [
+        GearViewNode(
+          name: 'mirror',
+          gmesh: ball.gmesh,
+          paints: const [
+            GearPaintView(material: 'cover', finish: GearFinish.chrome),
+          ],
+        ),
+      ]);
+      expect(report.environment, isTrue, reason: report.environmentNote);
+      for (final surface in report.nodes.single.surfaces) {
+        expect(surface.from, 'finish', reason: surface.group);
+        expect(surface.roughness, lessThan(0.1), reason: surface.group);
+      }
+
+      await wait(tester, const Duration(seconds: 1));
+      final (share, lightness) = await offBackground(
+        await screenshot(binding, 'gear_look_mirror'),
+      );
+      print('gear_look: the mirror covers $share, mean lightness $lightness');
+      expect(share, greaterThan(0.02));
+      // Measured at P29: 164 lit by the studio, and 0.9 when the studio was set as the view's
+      // environment property, which reached no model.
+      expect(lightness, greaterThan(64));
+    },
+  );
+
+  testWidgets(
+    'a driver typed in is drawn from Swift\'s table, its crown painted and its loft lettered on the sole',
+    (tester) async {
+      final (root, player) = await golferWith([]);
+      await const RustCore().setBagSlot(
+        root: root,
+        playerId: player,
+        club: 'driver',
+        loftDeg: 10.5,
+        now: now(),
+      );
+      final scene = await bagScene(root: root, playerId: player);
+      final driver = scene.clubs.singleWhere((club) => club.club == 'driver');
+      final head = scene.nodes.singleWhere(
+        (node) => node.name == driver.headNode,
+      );
+
+      final (view, report) = await show(tester, [
+        GearViewNode.of(head),
+      ], camera: const GearCamera(yawDeg: -30, pitchDeg: 35));
+      print(
+        'gear_look: studio ${report.environment} (${report.environmentNote})',
+      );
+      expect(report.environment, isTrue, reason: report.environmentNote);
+      final drawn = report.nodes.single;
+      expect(drawn.error, isNull);
+      // No finding, so nothing was sent and every material is the table's.
+      expect(drawn.surfaces.map((surface) => surface.from).toSet(), {
+        'default',
+      });
+      final crown = made(drawn, 'crown').toList();
+      expect(crown, isNotEmpty);
+      for (final surface in crown) {
+        expect(surface.metallic, 0, reason: 'a crown is painted');
+      }
+      // P20's mark for a driver whose loft was published, and the only words it has.
+      expect(drawn.surface('slot-lettering').words, '10.5°');
+      expect(
+        drawn.surfaces.where((surface) => surface.words != null),
+        hasLength(1),
+      );
+
+      await wait(tester, const Duration(seconds: 1));
+      expect(
+        await drawnShare(await screenshot(binding, 'gear_look_driver')),
+        inInclusiveRange(0.02, 0.9),
+      );
+      // From under it and in front, the club turned over with its face away, which is how P17's
+      // finding 6 says the sole's words read left to right.
+      await view.setCamera(const GearCamera(pitchDeg: -70));
+      await wait(tester, const Duration(milliseconds: 500));
+      await screenshot(binding, 'gear_look_driver_sole');
+    },
+  );
+
+  testWidgets(
+    'the bag chosen in a colourway takes its three colours, and the maker\'s name across its collar',
+    (tester) async {
+      final (root, player) = await golferWith([]);
+      await pushLooks(root);
+      await chooseBag(
+        root: root,
+        playerId: player,
+        findingId: 'bag-ping-hoofer-14',
+        variant: 'navy-grey',
+        now: now(),
+      );
+      final scene = await bagScene(root: root, playerId: player);
+      final bag = scene.nodes.singleWhere(
+        (node) => node.name == scene.bag.node,
+      );
+
+      final (_, report) = await show(tester, [
+        GearViewNode.of(bag, matrix: bag.inBag),
+      ], camera: const GearCamera(yawDeg: -20, pitchDeg: 10));
+      final drawn = report.nodes.single;
+      expect(drawn.error, isNull);
+      for (final (material, hex) in [
+        ('panel', '#1f2a44'),
+        ('accent', '#8c939c'),
+        ('trim', '#f4f4f4'),
+      ]) {
+        final surfaces = made(drawn, material).toList();
+        expect(surfaces, isNotEmpty, reason: material);
+        for (final surface in surfaces) {
+          expect(surface.from, 'sent', reason: surface.group);
+          expect(surface.rgb, channels(hex), reason: surface.group);
+        }
+      }
+      for (final material in ['lining', 'stitch']) {
+        for (final surface in made(drawn, material)) {
+          expect(surface.from, 'default', reason: surface.group);
+        }
+      }
+      final maker = drawn.surface('maker-lettering');
+      expect(maker.words, 'PING');
+      expect(maker.texture, isNotNull);
+
+      await wait(tester, const Duration(seconds: 1));
+      expect(
+        await drawnShare(await screenshot(binding, 'gear_look_bag')),
+        inInclusiveRange(0.02, 0.9),
+      );
+    },
+  );
+
+  testWidgets(
+    'the ball chosen is drawn in its cover\'s colour and printed in its own ink, the print\'s ground the cover',
+    (tester) async {
+      final (root, player) = await golferWith([]);
+      await pushLooks(root);
+      await chooseBall(
+        root: root,
+        playerId: player,
+        findingId: 'ball-titleist-pro-v1-2025',
+        variant: 'white',
+        now: now(),
+      );
+      final scene = await bagScene(root: root, playerId: player);
+      final ball = scene.nodes.singleWhere(
+        (node) => node.name == scene.ball.node,
+      );
+
+      // Home looks down `-z`, at the print on the ball's `+z` (P19's finding 7).
+      final (_, report) = await show(tester, [GearViewNode.of(ball)]);
+      final drawn = report.nodes.single;
+      expect(drawn.error, isNull);
+      expect(drawn.surfaces, isNotEmpty);
+      for (final surface in drawn.surfaces) {
+        expect(surface.material, 'cover');
+        expect(surface.from, 'sent', reason: surface.group);
+        expect(surface.rgb, channels('#fbfbf8'), reason: surface.group);
+      }
+      final printed = drawn.surface('print');
+      expect(printed.words, 'Pro V1');
+      expect(printed.ink, channels('#121212'));
+
+      await wait(tester, const Duration(seconds: 1));
+      expect(
+        await drawnShare(await screenshot(binding, 'gear_look_ball')),
+        inInclusiveRange(0.02, 0.9),
+      );
     },
   );
 }

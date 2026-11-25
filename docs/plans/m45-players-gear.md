@@ -79,7 +79,7 @@ done:
 | **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ✅ Done *(2026-11-25)* |
 | **P27** | 🪟 Facade: the face map and the ball view | ✅ Done *(2026-11-25)* |
 | **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ✅ Done *(2026-11-25)* |
-| **P29** | 🍎 Materials, lettering and light | ⬜ |
+| **P29** | 🍎 Materials, lettering and light | ✅ Done *(2026-11-25)* — resumed; the studio now reaches the models |
 | **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ⬜ |
 | **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ⬜ |
 | **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ⬜ |
@@ -3015,3 +3015,67 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 10. **For P47**: the docs naming the app's native code should list `GearView.swift` and the `gear-view`
     view type with its channel `golf/gear-view/<id>`, and those naming the app's widgets should list
     `widgets/gear_view.dart`.
+
+### P29 (2026-11-25, cut off once and resumed the same day)
+
+1. **What landed.** The first attempt wrote nearly all of it and was cut off before the tick, and the
+   resume kept it, found the light was not reaching the models (finding 2), and fixed that. New:
+   `app/ios/Runner/GearLook.swift` (added to `project.pbxproj`): `finishes`, the four `Finish`es as
+   physically based surfaces; `defaults`, one surface per material name the meshes use; `fallback`, P28's
+   grey for a material with no row; `dress`, each group's material and an account of it for the report;
+   `letter`, CoreText words drawn into three images (colour, metallic and roughness) over the group's
+   whole UV square; and `studio`, an equirectangular studio made once and shared by every view. Changed:
+   `GearView.swift` decodes each node's `paints` and `words` (both optional) and dresses each mesh, the
+   key light drops to 1,200 lux beside the studio (3,000 with none), and the report gains `environment`,
+   `environmentNote` and each node's `surfaces`. On the Dart side, `GearViewNode` carries `paints` and
+   `words` (with `GearViewNode.of(GearNodeView, matrix:)`), `GearSurfaceReport` reads one group's account,
+   and `core_api.dart` exports `GearFinish`, `GearNodeView`, `GearPaintView` and `GearWordsView`. Tests:
+   `app/test/gear_view_test.dart` gains 2 (what crosses, and the report read back), and `flutter test`
+   passes 269. `app/integration_test/gear_view_test.dart` gains 5 (an iron, a mirror, a driver, the bag,
+   the ball), and `sim_test.sh` passes all 8. `flutter analyze` and `dart format` are clean, and
+   `swiftc -typecheck` of the two Swift files against the Flutter framework reports no warning (one,
+   from a ternary in the report, was fixed). No crate changed, so no cargo gate or clippy count moved,
+   and `spec/`, `gear/` and every version key are unchanged.
+2. **The studio has to be a light component, not the view's environment.** Set as
+   `arView.environment.lighting.resource`, an `EnvironmentResource(equirectangular:)` reached no model on
+   the Simulator, while the report said a studio was there: a chrome ball drew black but for the key
+   light's spot (mean lightness 0.9 of 255), and so did the driver's face and sole and every iron head in
+   the bag. The first attempt took that for a dark floor and lightened the floor, which did not help. Set
+   as `ImageBasedLightComponent` on the view's content entity, with `ImageBasedLightReceiverComponent` on
+   each model, the same ball mirrors the studio all over (164). **The pin**: the new test draws the ball in
+   chrome and holds its mean lightness above 64. Put back to the property for one run, it failed at 0.9 and
+   the other seven passed, which is how the fault went unseen; then it was reverted. Both APIs need
+   iOS 18. Below that the view has only the key light at P28's 3,000 lux, and this is untested, since the
+   Simulator is iOS 26.2. **For P31, P33, P34 and P37: every model added to a view needs the receiver
+   component**, as `draw` gives it, or it is lit by the key light alone and chrome draws black. A scanned
+   head (P37) is one of these.
+3. **The `v` direction (P15's finding 7a), seen: RealityKit samples with `v` running up the image**, as
+   USD's `st` does and as Rust's regions assume, so Swift flips nothing (`GearLook.vRunsUp` is true). The
+   words stand upright and read left to right on the iron's badge (`T150`) and toe plate (`7`) from
+   behind, on the bag's curved collar (`PING`, unstretched), on the ball's print (`Pro V1`), and on the
+   driver's sole (`10.5°`) seen as P17's finding 6 says, turned over with the face away (camera yaw 0,
+   pitch -70). From behind and below (yaw 180) the same words are upside down, which is the camera and
+   not the texture.
+4. **How a group's surface is chosen.** It starts from the material's row in `defaults`, a finish Rust
+   sent replaces it with that finish's surface, and a colour Rust sent replaces the colour alone. The
+   report's `from` says which (`default`, `finish`, `sent` or `fallback`). Words take the colour Rust sent,
+   else dark ink on a plate of lightness 0.45 or more and light ink below, as paint (not metallic,
+   roughness 0.5). Outside the words, a lettered group's three images are the plate's own surface, so
+   the ball's print, whose outline is jagged (P19's finding 7), shows no edge. Lettering is drawn at
+   20 pixels a millimetre, at most 2,048 a side, in the system's bold face (rule 10). A region that cannot
+   be lettered leaves its group drawn plain, and its account names why. **Every number in the two tables
+   is recalled, not measured**, and `GearLook.swift` says so. P46 is where one that looks wrong beside the
+   real club gets revised.
+5. **No committed finding has an appearance yet**, so the iron, bag and ball tests push the bundled
+   database one revision newer (C6) under a scratch root, with looks the test invents. Each look carries
+   a source of its own naming the test (`Finding::value_paths` refuses a value no source names), and
+   nothing under `gear/` changed. The driver test chooses no finding, so every material is the table's.
+6. **The frame rate is unchanged** with the physically based materials and the studio: 60 to 61 fps for
+   one iron and for P28's whole bag of 176,138 triangles, still or turning. Indication only (C19).
+7. **What is drawn now** (`target/m45/gear_look_*.png` and `gear_view_bag.png`, gitignored): chrome
+   iron heads with satin faces and dark grooves, the driver's gloss black crown over a chrome sole, steel
+   shafts in chrome, black rubber grips, the Hoofer in navy, grey and white with off-white stitches, and
+   the white ball. A gloss black crown seen from straight above shows little but the overhead box's
+   reflection, which is how a black crown looks. A two-tone grip (P13's finding 6) still has one group.
+8. **For P47**: the docs naming the app's native code should list `GearLook.swift` beside
+   `GearView.swift`.
