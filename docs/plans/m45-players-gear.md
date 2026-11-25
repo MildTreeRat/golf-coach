@@ -75,7 +75,7 @@ done:
 | **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ✅ Done *(2026-11-24)* |
 | **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ✅ Done *(2026-11-24)* |
 | **P24** | 🪟 Facade: the bag scene | ✅ Done *(2026-11-25)* — resumed after the usage limit |
-| **P25** | 🪟 Facade: the club view's left drawer | ⬜ |
+| **P25** | 🪟 Facade: the club view's left drawer | ✅ Done *(2026-11-25)* |
 | **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ⬜ |
 | **P27** | 🪟 Facade: the face map and the ball view | ⬜ |
 | **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ⬜ |
@@ -2685,3 +2685,80 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    names by instant). Those naming `crates/app`'s modules and calls should list `bag_scene` and
    `api::gear::bag_scene`, and the cache at `<data root>/.app/meshes/<MESH_VERSION>/` written by it.
    CLAUDE.md's `crates/app` edges gain `gear`.
+
+### P25 (2026-11-25)
+
+1. **The left drawer's facade is built.** New in `crates/app`: `src/club_specs.rs` (private, the body,
+   with `mod club_specs` in `lib.rs`), and `api::gear` gains `club_view_specs(root, player_id, club,
+   recorded_at)` with three views (`SpecRowView`, `SpecSectionView`, `ClubSpecsView`). New in
+   `contracts::gear`: `Finding::sources_for(path)`, the sources whose listed paths cover a value by the
+   check's own `covers` rule (`*` in a slot's place), pinned by `a_values_sources_are_those_whose_paths_cover_it`
+   in `crates/contracts/tests/gear.rs`. It is a method, so no wire shape moved. `bag_scene.rs` gains
+   `stint_named` and `entry_named`, and `look_of`, `club_title` and `not_drawn` became `pub(crate)`, so the
+   drawer reads the club the bag draws with no second copy (P24's finding 7). Tests:
+   `crates/app/tests/gear_specs.rs` holds 11 and `club_specs.rs` has 8 unit pins. I tried four breaks one at a
+   time and reverted each, and each failed a pin: citing a value to the finding when the finding no longer
+   says it, opening the key asked for rather than its stint's, citing a colourway's look under the base, and
+   citing a variant's own driver under the base set. Checks: `cargo test -p app` passes (524 tests, P24's 505
+   plus these 19), and so does `cargo test -p contracts`. fmt is clean, clippy holds at 19 on `app` and 5 on
+   `contracts` with none in a touched file, and docs truth passes (91). **No existing test file or assertion
+   was edited**, and `spec/`, every version key and `MESH_VERSION` are unchanged.
+2. **What a row is.** Each row has `field` (the contract's name, unique in the drawer), `label`, `display` (the
+   whole string, unit included: `32°`, `37 in`, `Stiff`, `Yes`), `unit` (`°`, `mm`, `in`, `g`, `g·cm²`, or
+   `None` for a word, a count or a ratio), `swatches` (sRGB triples for a colour field) and `source`. The
+   sections are `ClubSpec`'s own grouping, then the finding's look: `Model` (head type, set), `Head`, `Shaft`,
+   `Assembly`, `Performance` and `Look`, and a section with no row is not given. A blank is `None`, or text
+   that trims to nothing. **The identity and the variant go in the drawer's title, not in rows**: a lookup is
+   asked for `make`, `model` and `model_year` and does not find them, so a finding has no source path for
+   them (`contracts::gear`'s module doc), and the title (`club_title`, the bag screen's) already says them.
+   Two unit pins hold the tables to every field `ClubSpec` writes but its identity, and to every look field a
+   club set's `Appearance` may hold. A field added to either fails until it has a row.
+3. **The spec rows read the bag, and the look rows read the finding.** The bag entry is what the club is drawn
+   from and what the flight reads (C7), so the drawer and the drawing state one specification. **A spec value
+   is cited to the finding's pages only while the database's finding gives that same value** for the slot and
+   variant chosen, and two values count as the same when they display the same. Otherwise the citation is the
+   bag entry's provenance in words:
+   - `Typed in on <day>` when the entry has no provenance (the phone's setup writes none) or `typed`;
+   - `The lab's club catalogue, <day>` for `catalogue`;
+   - `Looked up on the web with <model>, <day>` for `llm:…+web`;
+   - `Looked up with <model>, without the web, <day>` for `llm:…`;
+   - `Looked up on the web with <tool>, <day>` for `agent:…`;
+   - any other source verbatim, with its day.
+
+   That covers a club typed in, a finding the database read does not hold, and a finding corrected after the
+   club was chosen (pinned: the bag's 32° is not cited to a page that now says 33°). A source line is the first
+   supporting source's title (its url when it has no title), then `, and N more source(s)`. A variant's own
+   club is cited under `variants.<v>.clubs.…`, and a look field is cited under the variant where the variant
+   gives it, else under the base.
+4. **The C21 line, and a refused drawing.** `drawing_note` is C21's line naming what the table gave: `Drawn with
+   a typical 5-iron loft, lie and length: this club's loft, lie and length are not known`, with `loft and lie`
+   for two and `is` for one. When `ClubDrawing::drawn()` refuses the club, it is the bag screen's `Not drawn:
+   <why>` instead, because a line about a typical value would describe a drawing that does not exist. So each
+   call builds the club's meshes in memory once, and writes no file (pinned by `the_drawer_writes_nothing`).
+   The eleven facade tests run in about 0.5 s in debug, and I measured no phone timing.
+5. **The spoken club names are a table now** (P22's finding 7 left it here): `club_specs::spoken`, giving
+   `5-iron`, `3-wood`, `4-hybrid`, `pitching wedge`, `driver` and `putter`. A unit pin holds each name to read
+   back through `contracts::club::parse_club` as its own club. Only the C21 line uses it, and every other place
+   still names a club by `ClubId`'s spelling. **For P31**: a sentence that names a club can use it.
+6. **Which club a key opens.** `stint_named` finds the stint holding the entry the key names, and the drawer is
+   that stint's key's entry. So an earlier entry the golfer joined to the club in the bag opens the club in the
+   bag, and `recorded_at` comes back as the stint's key (pinned). A key with no entry is refused, naming the
+   club and the instant. **For P26 and P27**: resolve the key with `bag_scene::stint_named` and `entry_named`,
+   so that the right drawer and the face map are cut to the stint the left drawer shows.
+7. **For P27**: the ball view's spec rows follow this module's pattern over `BallSpec` and the ball's look
+   (`cover_colour`, `print_text`, `print_colours`). `Field<T>`, `Section`, `cited` and the word helpers are in
+   `club_specs.rs`, so put the ball's table beside the club's or make them `pub(crate)`. A ball has no copy in
+   any bag, so all its rows read the finding and are cited to it.
+8. **Not built: a drawer for the bag.** P18's finding 9 addressed the bag's counts to P25 ("the Hoofer's drawer
+   says 17 pockets"), but no phase opens a view of the bag: a tap on it fans the clubs out (D7). The club's
+   drawer keeps the rule that finding stated: it reads the spec, never the drawing. **For P31**: if the bag
+   screen shows the bag's spec, build its rows from `BagSpec` by this module's pattern.
+9. **For P33**: a slot typed with no loft states nothing, so its `sections` is empty. Whether the left drawer is
+   offered then is the screen's call. C9's rule that a drawer with no section is not offered is written for the
+   right drawer, and fits this one too. The drawer, its title and the drawing's one line all come from this one
+   call.
+10. **For P28**: `crates/app/src/api/` changed (three structs and one function), so `codegen_check.sh` runs
+    first. The swatches are `Vec<Vec<i64>>`, a nesting the bridge already carries (`api::drill`'s
+    `Vec<Vec<f64>>`).
+11. **For P47**: the docs listing `crates/app`'s modules and calls should name `club_specs` and
+    `api::gear::club_view_specs`, and those naming `contracts::gear` should name `Finding::sources_for`.

@@ -711,6 +711,19 @@ impl Finding {
         paths
     }
 
+    /// The sources that support the value at `path` (the module doc's table), in the finding's
+    /// order, each listing it exactly or through a slot's `*`. Empty for a path no source lists,
+    /// which in a finding that passes its check is a path that names no value. [M45 P25]
+    ///
+    /// What the club view's left drawer cites beside each value, so a value is shown with the
+    /// pages that said it by the one rule the check holds them to.
+    pub fn sources_for(&self, path: &str) -> Vec<&Source> {
+        self.sources
+            .iter()
+            .filter(|source| source.fields.iter().any(|listed| covers(listed, path)))
+            .collect()
+    }
+
     fn check_identity(&self) -> Result<(), ContractError> {
         for (name, value) in [("make", &self.make), ("model", &self.model)] {
             if gear_slug(value).is_empty() {

@@ -893,6 +893,35 @@ fn the_value_paths_are_the_module_docs_table() {
     );
 }
 
+/// A value's sources are the ones whose listed paths cover it by the check's own rule: exactly, or
+/// with `*` in the slot's place, and never a path one level up or down. [M45 P25]
+#[test]
+fn a_values_sources_are_those_whose_paths_cover_it() {
+    let mut finding = iron_set();
+    let mut lie_page = page(&["clubs.7i.lie_deg"]);
+    lie_page.title = "T150 7 iron review".into();
+    finding.clubs[0].lie_deg = Some(62.0);
+    finding.sources.push(lie_page);
+    assert_eq!(finding.validate(), Ok(()));
+
+    let titles = |path: &str| -> Vec<String> {
+        finding
+            .sources_for(path)
+            .into_iter()
+            .map(|source| source.title.clone())
+            .collect()
+    };
+    // `clubs.*.loft_deg` covers each slot's loft, and the slot itself through `clubs.*`.
+    assert_eq!(titles("clubs.7i.loft_deg"), ["T150 Irons | Specifications"]);
+    assert_eq!(titles("clubs.8i"), ["T150 Irons | Specifications"]);
+    assert_eq!(titles("clubs.7i.lie_deg"), ["T150 7 iron review"]);
+    assert_eq!(titles("appearance.finish"), ["T150 Irons | Specifications"]);
+    // A field no source lists, a path cut short, and one too long are supported by nothing.
+    assert!(titles("clubs.8i.lie_deg").is_empty());
+    assert!(titles("clubs").is_empty());
+    assert!(titles("clubs.7i.loft_deg.extra").is_empty());
+}
+
 /// The typed T250 7 iron P6 seeds: one slot, the golfer's word, and no page.
 #[test]
 fn a_typed_single_club_is_a_set_of_one() {

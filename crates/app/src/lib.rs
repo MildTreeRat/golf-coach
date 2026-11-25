@@ -51,6 +51,9 @@ mod bag_scene;
 /// `golf-bay-report`'s arithmetic, `pub` for the bin and outside [`api`], so the codegen never meets it.
 pub mod bay;
 mod card;
+// The club view's left drawer (M45 P25): the spec's and the finding's rows, each with its source.
+// Private, as `bag_scene` is.
+mod club_specs;
 // The impact drill's facade (M46 P18). `pub` for its one seam, `drill::record_tape_photo_with`, which
 // lets a test stand in for the tape reader, and outside `api`, so the codegen never meets it.
 pub mod drill;

@@ -29,10 +29,16 @@
 //! Swift reads files and decides nothing. `crate::bag_scene`'s module doc says what is drawn from
 //! what and why the shelf has a frame of its own.
 //!
+//! **A club opens its own view** (D8, since M45 P25): [`club_view_specs`] is its left drawer, every
+//! value the club's specification and its finding state, each with where it came from, and none for
+//! a blank (the plan's rule 6). It takes the key the bag screen handed out, so the drawer is the
+//! club the bag draws, and says in one line when the drawing used a typical loft, lie or length
+//! (C21). `crate::club_specs`' module doc says which values are rows and what each is cited to.
+//!
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
-use crate::{bag_scene as scene, gear};
+use crate::{bag_scene as scene, club_specs, gear};
 
 /// Which kind of gear a finding is, as `contracts::gear::GearKind` spells it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -419,4 +425,65 @@ pub struct BagSceneView {
 /// writes nothing else.
 pub fn bag_scene(root: String, player_id: String) -> Result<BagSceneView, String> {
     scene::view(&root, &player_id)
+}
+
+/// One value a club's specification or look states, as the left drawer shows it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SpecRowView {
+    /// The contract's name for the field, `loft_deg` or `head_colours`, unique in the drawer.
+    pub field: String,
+    /// `Loft`, `Flex`, as the drawer labels it.
+    pub label: String,
+    /// The whole of what is shown, unit and all: `32°`, `37 in`, `Stiff`, `Yes`.
+    pub display: String,
+    /// The unit `display` states the value in, `°`, `mm`, `in` or `g`, for a screen that sets units
+    /// apart. `None` for a word, a count or a ratio.
+    pub unit: Option<String>,
+    /// For a colour field, each colour's sRGB red, green and blue, 0 to 255, the main one first, for
+    /// swatches beside `display`'s `#rrggbb`. Empty for every other field.
+    pub swatches: Vec<Vec<i64>>,
+    /// Where the value came from, in one line: the page that said it, and how many more did, or for
+    /// a value no finding now says, how the bag's entry was made, `Typed in on 2026-11-04`.
+    pub source: String,
+}
+
+/// One heading of the left drawer and its rows. A heading with no row is not given.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SpecSectionView {
+    /// `Head`, `Shaft`, `Look`.
+    pub title: String,
+    pub rows: Vec<SpecRowView>,
+}
+
+/// The club view's left drawer (D8): the club's specification, and its look where it was chosen
+/// from a finding.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ClubSpecsView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// The entry that stands for the club, RFC 3339, as [`SceneClubView::recorded_at`] says: the one
+    /// asked for, or the club's in-bag entry when an earlier one the golfer joined to it was asked.
+    pub recorded_at: String,
+    /// What it was chosen as, `Titleist T150 (2023)`, or typed in as, as the bag screen titles it:
+    /// the club's make, model, year and variant, which are not rows.
+    pub title: String,
+    /// `Model`, `Head`, `Shaft`, `Assembly`, `Performance` and `Look`, in that order, each only where
+    /// it has a row. Empty for a club whose spec and finding state nothing.
+    pub sections: Vec<SpecSectionView>,
+    /// The one line under the club about its drawing: that it was drawn with a typical loft, lie or
+    /// length its spec does not give, and which (C21), or that it is not drawn and why. `None` when it
+    /// is drawn from its own numbers.
+    pub drawing_note: Option<String>,
+}
+
+/// One club's left drawer, opened with the [`SceneClubView`]'s `club` and `recorded_at` the bag
+/// screen handed out, in the bag or on the shelf. Refused when the golfer's bag holds no such
+/// entry. Reads the bag, the gear file and the database, and writes nothing.
+pub fn club_view_specs(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+) -> Result<ClubSpecsView, String> {
+    club_specs::view(&root, &player_id, &club, &recorded_at)
 }

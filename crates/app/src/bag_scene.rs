@@ -274,8 +274,29 @@ fn entry_of(bag: &Bag, key: EntryKey) -> Option<&BagEntry> {
         .find(|entry| entry.recorded_at == key.recorded_at)
 }
 
+/// The club a key handed back from this screen names: the stint holding that entry, in the bag or
+/// on the shelf. An earlier entry the golfer joined to the club in the bag opens that club, since
+/// the two are one club with one history (P21's finding 7). [M45 P25]
+pub(crate) fn stint_named(bag: &Bag, gear: Option<&PlayerGear>, key: EntryKey) -> Option<Stint> {
+    stints(bag, gear, key.club)
+        .into_iter()
+        .find(|stint| stint.keys().contains(&key))
+}
+
+/// The entry a key names, the bag's live one or a retired one. [M45 P25]
+pub(crate) fn entry_named(bag: &Bag, key: EntryKey) -> Option<&BagEntry> {
+    bag.entries
+        .get(&key.club)
+        .filter(|entry| entry.recorded_at == key.recorded_at)
+        .or_else(|| entry_of(bag, key))
+}
+
 /// The look an entry was chosen in, or a plain one (the module doc's first list).
-fn look_of(database: &GearDatabase, gear: Option<&PlayerGear>, key: EntryKey) -> Appearance {
+pub(crate) fn look_of(
+    database: &GearDatabase,
+    gear: Option<&PlayerGear>,
+    key: EntryKey,
+) -> Appearance {
     gear.and_then(|gear| gear.link_for(key))
         .and_then(|link| {
             database
@@ -359,7 +380,7 @@ fn words(words: &[Words]) -> Vec<GearWordsView> {
         .collect()
 }
 
-fn not_drawn(why: &str) -> String {
+pub(crate) fn not_drawn(why: &str) -> String {
     format!("Not drawn: {why}")
 }
 
@@ -375,7 +396,7 @@ fn chosen_title(database: &GearDatabase, finding_id: &str, variant: Option<&str>
 /// What a club was chosen as, or for one with no link (typed in on the phone, or declared at the
 /// lab from the catalogue), what its own spec says it is: its maker and model where it names them,
 /// else its loft.
-fn club_title(
+pub(crate) fn club_title(
     database: &GearDatabase,
     gear: Option<&PlayerGear>,
     key: EntryKey,
