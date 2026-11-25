@@ -21,6 +21,12 @@ import '../core/core_api.dart';
 /// drawn, two pinch and pan it, a double tap goes back to where the eye started, and a tap asks
 /// Swift what it landed on. The platform view itself takes no pointer (`transparent`), so no tap is
 /// lost to it in Flutter's arena.
+///
+/// Since P31 a view's nodes can move after it is made: [GearViewController.place] sends each node
+/// a new placement of Rust's (the bag scene's `in_bag` or `fanned`), and Swift moves them there and
+/// draws the eye back to frame them, so the clubs fan out of the bag in one view rather than a new
+/// one reading every file again (P28's finding 7). A node can start [GearViewNode.hidden], made but
+/// not shown until a placement names it.
 
 /// One mesh to draw: what a tap's hit-test will answer, the file Rust wrote, where it stands, and
 /// what it is drawn in.
@@ -32,18 +38,24 @@ class GearViewNode {
     this.matrix,
     this.paints = const [],
     this.words = const [],
+    this.hidden = false,
   });
 
   /// Rust's node as it stands in one of its states, [matrix] being that state's placement (or
-  /// `null`, a club's own address frame), with its paints and words. [M45 P29]
-  factory GearViewNode.of(GearNodeView node, {List<double>? matrix}) =>
-      GearViewNode(
-        name: node.name,
-        gmesh: node.gmesh,
-        matrix: matrix,
-        paints: node.paints,
-        words: node.words,
-      );
+  /// `null`, a club's own address frame), with its paints and words. [M45 P29] [hidden] for a node
+  /// the state has no placement for, such as a club the bag has no opening for. [M45 P31]
+  factory GearViewNode.of(
+    GearNodeView node, {
+    List<double>? matrix,
+    bool hidden = false,
+  }) => GearViewNode(
+    name: node.name,
+    gmesh: node.gmesh,
+    matrix: matrix,
+    paints: node.paints,
+    words: node.words,
+    hidden: hidden,
+  );
 
   /// A node's name, unique in the view.
   final String name;
@@ -62,13 +74,17 @@ class GearViewNode {
   /// Rust's words per lettering region (C4), which Swift letters with CoreText.
   final List<GearWordsView> words;
 
+  /// Read and made, but neither drawn, framed nor tapped until [GearViewController.place] names it:
+  /// a node the view's first state does not show and a later one does. [M45 P31]
+  final bool hidden;
+
   /// The bridge's `Int64List` holds `BigInt`s, which the codec cannot send, so a colour crosses as
   /// plain integers.
   static List<int>? _channels(Int64List? rgb) =>
       rgb == null ? null : [for (final channel in rgb) channel.toInt()];
 
   /// As Swift reads it. A node with no paints or no words leaves the key out, which Swift reads as
-  /// none. Rust's typed lists cross as plain lists, which the codec reads at any offset (P28's
+  /// none, and so does a node shown, which Swift reads as not hidden. Rust's typed lists cross as plain lists, which the codec reads at any offset (P28's
   /// finding 9), and a finish as its name.
   Map<String, Object?> toMap() => {
     'name': name,
@@ -96,6 +112,7 @@ class GearViewNode {
             'heightMm': these.heightMm,
           },
       ],
+    if (hidden) 'hidden': true,
   };
 }
 
@@ -337,6 +354,7 @@ class GearNodeReport {
     this.groups = const [],
     this.materials = const [],
     this.surfaces = const [],
+    this.shown,
     this.error,
   });
 
@@ -357,6 +375,10 @@ class GearNodeReport {
   GearSurfaceReport surface(String group) =>
       surfaces.singleWhere((surface) => surface.group == group);
 
+  /// Whether it is shown now: false for a node made [GearViewNode.hidden], or hidden by the last
+  /// [GearViewController.place]. `null` for a node Swift would not draw. [M45 P31]
+  final bool? shown;
+
   /// Swift's sentence for a file it would not draw. The view's other nodes are drawn regardless.
   final String? error;
 
@@ -370,6 +392,7 @@ class GearNodeReport {
       for (final surface in map['surfaces'] as List<Object?>? ?? const [])
         GearSurfaceReport.fromMap(surface! as Map<Object?, Object?>),
     ],
+    shown: map['shown'] as bool?,
     error: map['error'] as String?,
   );
 }
@@ -386,6 +409,7 @@ class GearViewReport {
     required this.frames,
     required this.camera,
     required this.box,
+    this.moving = false,
   });
 
   /// True once every node's file has been read and drawn or refused.
@@ -410,8 +434,13 @@ class GearViewReport {
   final GearCamera camera;
 
   /// The box round every vertex drawn, placed, in the view's millimetres: low `x`, `y`, `z`, then
-  /// high. What zoom 1 frames, and where a test sees that a placement landed.
+  /// high. What zoom 1 frames, and where a test sees that a placement landed. While [moving], the
+  /// box on its way.
   final List<double> box;
+
+  /// True from a [GearViewController.place] until the framing has reached the box round what it
+  /// shows, which is when the models have reached their placements too. [M45 P31]
+  final bool moving;
 
   factory GearViewReport.fromMap(Map<Object?, Object?> map) => GearViewReport(
     drawn: map['drawn']! as bool,
@@ -428,6 +457,7 @@ class GearViewReport {
       for (final value in map['box']! as List<Object?>)
         (value! as num).toDouble(),
     ],
+    moving: map['moving'] as bool? ?? false,
   );
 }
 
@@ -461,6 +491,22 @@ class GearViewController {
     return GearPick.fromMap(answer!);
   }
 
+  /// Moves each node named in [placements] to its 16 numbers (Rust's, row by row, as a node's
+  /// `matrix`) over [duration] and shows it, and hides every node not named; the framing follows to
+  /// the box round what is then shown. **The camera stays as it was**: zoom 1 then frames the new
+  /// box, and a screen that wants its own starting eye for the new state sends it. Sent before the
+  /// view has drawn, it is applied once it has, at once. [M45 P31]
+  Future<void> place(
+    Map<String, List<double>> placements, {
+    Duration duration = Duration.zero,
+  }) => channel.invokeMethod<void>('place', {
+    'placements': [
+      for (final MapEntry(:key, :value) in placements.entries)
+        {'name': key, 'matrix': value},
+    ],
+    'seconds': duration.inMicroseconds / Duration.microsecondsPerSecond,
+  });
+
   Future<GearViewReport> report() async {
     final answer = await channel.invokeMapMethod<Object?, Object?>('report');
     return GearViewReport.fromMap(answer!);
@@ -468,7 +514,8 @@ class GearViewController {
 }
 
 /// The view itself. Its [nodes] are drawn for the view's life: Flutter hands a platform view its
-/// creation parameters once, so a different set of meshes is a new view (a new key).
+/// creation parameters once, so a different set of meshes is a new view (a new key). The same
+/// meshes placed differently are [GearViewController.place] (P31).
 class GearView extends StatefulWidget {
   const GearView({
     super.key,

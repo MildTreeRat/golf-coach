@@ -81,7 +81,7 @@ done:
 | **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ✅ Done *(2026-11-25)* |
 | **P29** | 🍎 Materials, lettering and light | ✅ Done *(2026-11-25)* — resumed; the studio now reaches the models |
 | **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ✅ Done *(2026-11-25)* |
-| **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ⬜ |
+| **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ✅ Done *(2026-11-25)* |
 | **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ⬜ |
 | **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ⬜ |
 | **P34** | 🍎 The ball view | ⬜ |
@@ -3143,3 +3143,94 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    through it, as it needs P29's light receiver. A scanned head is one of these.
 9. **For P47**: the docs naming the app's native code should give `GearView.swift`'s `hit` channel
    method, and those naming the widgets `GearPick` and the gestures in `widgets/gear_view.dart`.
+
+### P31 (2026-11-25)
+
+1. **What landed.** `app/lib/src/screens/bag_screen.dart`: `BagScreen` is stateful. It reads `bag_scene`
+   on open and again whenever the model's bag changes, and draws the bag in a `GearView` above the list,
+   with a bar under it (`_FanBar`: what a tap does now, and a `Fan out` / `Back in the bag` button). New:
+   `app/lib/src/screens/club_screen.dart` (`ClubScreen`, the club alone, see 6). `GolfCore` gains
+   `bagScene` (`core_api.dart`, with `RustCore`'s line), and the scene's three types are exported.
+   `widgets/gear_view.dart` gains `GearViewNode.hidden`, `GearViewController.place`,
+   `GearNodeReport.shown` and `GearViewReport.moving`. `GearView.swift` gains the channel method `place`, a
+   node's `hidden`, and the framing that follows a move (2). `test/fakes.dart`'s `FakeCore` gains
+   `scenes`, `scenesRead` and `plainScene`. Tests: `test/bag_screen_test.dart` (10), 2 more in
+   `test/gear_view_test.dart`, and `integration_test/bag_screen_test.dart` (2, on the Simulator).
+   `flutter test` passes 287, and `flutter analyze`, `dart format` and `swiftc -typecheck` (no
+   warning) are clean. `sim_test.sh` passes the new file twice running, and P28 to P30's
+   `gear_view_test.dart` (11) and the two existing flows through the bag screen, `setup_test.dart` and
+   `whole_flow_test.dart`. **No existing test was edited, and no crate changed**, so no cargo gate
+   or clippy count moved. `spec/`, `gear/`, every version key and `MESH_VERSION` are unchanged, and
+   `crates/app/src/api/` is untouched, so no codegen is due.
+2. **The fan-out is one view moving, not a new view** (P28's finding 7). The channel method is `place`:
+   `{"placements": [{"name", "matrix"}], "seconds"}`. Each node named moves there over that many seconds
+   by RealityKit's `move(to:)` and is shown. Each node not named is hidden. A node shown from hidden
+   appears where it goes. The framed box follows the move: the vertices are placed off the main thread,
+   then the box eases from the old to the new over what is left of the move. A `place` sent before
+   the files are drawn is applied once they are. A node can be made `hidden` (the creation key, left
+   out when false, so P28's host pin on the nodes' maps holds), and a hidden node is neither framed
+   nor tapped. **Measured on the Simulator**: a tap on the bag to the row settled about 960 to
+   990 ms later (the double tap's 300 ms window, then the 600 ms move), with 15 clubs. Back in the
+   bag, every node and the box return to the first ones within 0.01 mm. The eye is sent to the new
+   state's start on each change: the bag at `BagScreen.bagCamera` (P28's yaw -20°, pitch 10°) and the row
+   at `fanCamera` (home, where P30 reached every club).
+3. **The screen's layout, and why.** The view takes 40% of the body and stays above the list, out of
+   its scroll, since inside it the list's vertical drag would win before the view's turn. The list
+   runs: the golfer, **a row per club in the bag** (`_SceneClubRow`: `ClubId`'s spelling, Rust's
+   title, dates and note, and a tap that opens it), M38's ticks unchanged, then the bag's and the
+   ball's rows, then *Past clubs* (the shelf's view and its rows). **Rust's words are not under the
+   ticks**, the first draft's way: a tick's row has the loft button beside it, and at a phone's width
+   the words wrapped to five lines a club. So an empty bag (setup's first) still shows the ticks just
+   under the golfer, and M38's tests, which tap a tick without scrolling and count every `ListTile`
+   keyed by a `String`, pass unedited. The new rows are keyed by records (`('in-bag', club)`,
+   `('shelf', club, recorded_at)`, `('gear', 'bag')`) for that reason. **For P32**: keep a new row's key
+   off `ValueKey<String>`, and keep exactly one `Scrollable` on the screen, since `scrollUntilVisible`
+   with no `scrollable` needs one.
+4. **What a tap does** (D7). In the bag, a tap on anything drawn fans the clubs out, the ball included.
+   Fanned out, a club opens and the bag takes them back. The ball opens nothing yet. **A bag Rust did not
+   draw** starts in the row and offers no way back. The club past the mouth (a 15th club, P20's
+   finding 5) is hidden in the bag and shown in the row, and its row says why (pinned on the
+   Simulator). Each read of the scene is a new view (keyed by the read and the background colour).
+   The background is the theme's `surfaceContainer`.
+5. **Two views on one screen, measured** (P24's finding 2, P28's finding 7): with the fanned bag of 32
+   nodes and the shelf's 3, each view held 60 to 61 fps, still. Indication only (C19).
+6. **A club's view over the bag screen was slow to show, or never showed, so the bag screen lets its
+   views go while covered.** `ClubScreen` is the frame only: Rust's title, dates and note, and the
+   club's head and shaft from the scene drawn where they were made (`matrix` `null`), at yaw -35°,
+   pitch 15°. On the Simulator, with the bag's and the shelf's views live behind it, the club's
+   view rendered frames from the start (36 fps, then 54) and reported both nodes drawn and shown.
+   Yet screenshots a second apart showed the club after about 1 s, 2.3 s or 3 s, and once not within
+   15 s, with the same camera and box throughout. With the bag's view alone behind it, the club
+   showed at the first look both times. So `_open` listens to the route's animation. Once the
+   club's view has slid in, the bag screen drops both its views. They are made again as it starts to
+   slide away, in the state the clubs were left in, with the eye at that state's start. The golfer's
+   own turn of the bag is lost on the way back. After that, the club showed at the first look in
+   four of four opens across two runs. **For P33, P34 and P37**: a screen pushed over one with a view
+   should do the same. **For P46**: on the phone, check whether the lag exists there at all, and
+   whether keeping the golfer's camera across a club's view is worth a field.
+7. **For P33**: `ClubScreen(club:, nodes:)` is opened from four places, all through
+   `_BagScreenState._open`: a club picked in the row, a club's row, a club picked on the shelf, and a
+   shelf club's row. The drawers and the
+   toggle go in it, opened with `club.club` and `club.recordedAt`. It has no `AppModel` yet, so the
+   facade calls need one passed in. Its `GearView` is the one P27's face map would paint on. The
+   integration test's `firstPicture` is the dependable way to screenshot it (6).
+8. **For P34**: the ball's two hooks are `_pickedInBag` (a tap on `scene.ball.node`, fanned out, does
+   nothing now; in the bag it fans out like any other tap) and `_GearRow` (the ball's row and each shelf
+   ball's, not tappable now). A shelf ball in the shelf's view is ignored by `_pickedOnShelf`.
+9. **For P32: the scene is read again only when `AppModel.bag` changes identity** (`_changed`). The
+   M38 ticks go through `setSlot` and `removeSlot`, which replace it. `chooseBag` and `chooseBall` do not
+   touch the bag, and `chooseSet` and `chooseClub` change it behind the model's back. So a choice must
+   refresh the model's bag (or the screen must read again) before the 3D bag shows it.
+10. **Not built here.** No way to put a club back from the shelf (P22's finding 9 named one if P31
+    built it), since no facade call exists and the section did not ask. The shell is unchanged: the
+    bag screen stays where M38 put it (setup's step, Settings' bag row), pushed over the tabs, so the
+    golf-ball nav does not cover it. Clubs are named by `ClubId`'s spelling, as the ticks name them
+    (P25's `club_specs::spoken` stays for sentences).
+11. **For P38**: `integration_test/bag_screen_test.dart` has the helpers a scripted flow needs:
+    `controllerOf` (a view's channel, found from its `RenderUiKitView` once made, since `UiKitView` lays
+    out a placeholder box first), `settled`, `pointOn` (the first point Swift's hit lands on what is
+    wanted) and `firstPicture`. Two `sim_test.sh` runs must never overlap: a second started while the
+    first ran could not install the app, and the first's exit shut the Simulator down under it.
+12. **For P47**: the docs naming the app's screens should list `screens/club_screen.dart` and the bag
+    screen's 3D half. Those naming `GearView.swift` should give the `place` method and a node's
+    `hidden`, and those naming the widgets `GearViewController.place` and `GearViewNode.hidden`.

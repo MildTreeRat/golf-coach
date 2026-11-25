@@ -180,6 +180,82 @@ void main() {
     expect(broken.materials, isEmpty);
     expect(broken.error, startsWith('/x is not a .gmesh file'));
   });
+
+  test('place sends each node\'s 16 numbers by name with the seconds, and the report says what is shown and whether it moves', () async {
+    final controller = GearViewController(8);
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(controller.channel, (call) async {
+      calls.add(call);
+      return switch (call.method) {
+        'place' => null,
+        'report' => {
+          'drawn': true,
+          'nodes': [
+            {'name': 'bag', 'vertexCount': 3, 'indexCount': 3, 'shown': true},
+            {'name': 'club.driver.head', 'shown': false},
+            {'name': 'broken', 'error': 'no file'},
+          ],
+          'fps': 60.0,
+          'frames': 10,
+          'box': [0, 0, 0, 1, 1, 1],
+          'camera': GearCamera.home.toMap(),
+          'moving': true,
+        },
+        _ => throw MissingPluginException(call.method),
+      };
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(controller.channel, null),
+    );
+
+    await controller.place({
+      'bag': placement,
+    }, duration: const Duration(milliseconds: 600));
+    final report = await controller.report();
+
+    expect(calls.first.method, 'place');
+    expect(calls.first.arguments, {
+      'placements': [
+        {'name': 'bag', 'matrix': placement},
+      ],
+      'seconds': 0.6,
+    });
+    expect(report.moving, isTrue);
+    expect([for (final node in report.nodes) node.shown], [true, false, null]);
+  });
+
+  testWidgets(
+    'a hidden node crosses as hidden, and a shown one leaves the key out',
+    (tester) async {
+      final made = mockCreate();
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: GearView(
+            nodes: [
+              GearViewNode(
+                name: 'bag',
+                gmesh: '/root/bag.gmesh',
+                matrix: placement,
+              ),
+              const GearViewNode(
+                name: 'club.driver.head',
+                gmesh: '/root/head.gmesh',
+                hidden: true,
+              ),
+            ],
+            background: const Color(0xFF1B3A2A),
+          ),
+        ),
+      );
+
+      final [bag, head] = (made.single['nodes']! as List<Object?>)
+          .cast<Map<Object?, Object?>>();
+      expect(bag.containsKey('hidden'), isFalse);
+      expect(head['hidden'], isTrue);
+      expect(head['matrix'], isNull);
+    },
+  );
   testWidgets(
     'a node\'s paints and words cross as Rust gave them, typed lists as plain ones and a finish by name',
     (tester) async {

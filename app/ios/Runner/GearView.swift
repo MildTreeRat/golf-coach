@@ -10,21 +10,27 @@
 //
 // What crosses at creation, in the standard codec:
 //   {"nodes": [{"name": String, "gmesh": String, "matrix": [16 Double] or null,
-//               "paints": [{paint}], "words": [{words}]}],
+//               "paints": [{paint}], "words": [{words}], "hidden": Bool}],
 //    "camera": {camera}, "background": Int (0xAARRGGBB)}
-// where a node's "paints" and "words" may be missing, which is none of either (P29), and
+// where a node's "paints" and "words" may be missing, which is none of either (P29), "hidden" may
+// be missing, which is false, and a hidden node is read and made but not shown until a "place"
+// names it (P31), and
 //   {paint} is {"material": String, "rgb": [3 Int] or null, "finish": String or null},
 //   {words} is {"group": String, "text": String, "rgb": [3 Int] or null, "uvMin": [2 Double],
 //               "uvMax": [2 Double], "widthMm": Double, "heightMm": Double},
 // as Rust's `GearPaintView` and `GearWordsView` hold them; and then on the view's own channel,
 // `golf/gear-view/<view id>`:
 //   "camera" {camera} -> null, the camera moved there;
+//   "place" {"placements": [{"name": String, "matrix": [16 Double]}], "seconds": Double} -> null,
+//         each node named moved to its matrix over that many seconds and shown, every node not
+//         named hidden, and the framing moved with them to the box round what is then shown (P31);
 //   "hit" {"x": Double, "y": Double} -> {"node": String or null, "group": String or null}, what a
 //         tap at that point of the view (its points, from the top left) lands on (P30);
 //   "report" -> {"drawn": Bool, "environment": Bool, "environmentNote": String or null,
 //                "nodes": [{"name", "vertexCount", "indexCount", "groups", "materials",
-//                           "surfaces", "error"}],
-//                "fps": Double, "frames": Int, "camera": {camera}, "box": [6 Double]}
+//                           "surfaces", "shown", "error"}],
+//                "fps": Double, "frames": Int, "camera": {camera}, "box": [6 Double],
+//                "moving": Bool}
 // where each of "surfaces" is one group as drawn: {"group", "material", "from", "finish", "rgb",
 // "metallic", "roughness", "words", "ink", "texture", "error"} (`GearLook.swift` says what each is).
 // and {camera} is {"yawDeg", "pitchDeg", "zoom", "panX", "panY"}, each a Double. The camera is a
@@ -80,6 +86,40 @@ enum GearView {
         /// `GearLook`'s table.
         let paints: [String: GearLook.Paint]
         let words: [GearLook.Words]
+        /// Made but not shown, until a `place` names it: a club the bag holds no opening for
+        /// stands only in the fanned row (P31).
+        let hidden: Bool
+    }
+
+    /// One node as drawn, kept so a `place` can move it, show it or hide it, and cast a tap
+    /// against it where it then stands. [M45 P31]
+    struct Held {
+        let model: ModelEntity
+        let mesh: Gmesh
+        var matrix: simd_float4x4?
+        var hidden: Bool
+    }
+
+    /// The framed box moving from where it was to the box round what a `place` shows, over the
+    /// models' own move, so the eye draws back as a row fans out rather than jumping. [M45 P31]
+    struct Reframing {
+        let fromLow: SIMD3<Float>
+        let fromHigh: SIMD3<Float>
+        let toLow: SIMD3<Float>
+        let toHigh: SIMD3<Float>
+        let start: CFTimeInterval
+        let seconds: Double
+
+        /// The box at `now`, eased in and out as RealityKit's own `.easeInOut` move is (a
+        /// smoothstep, near enough to its curve that the eye and the models keep together), and
+        /// whether the move is over.
+        func at(_ now: CFTimeInterval) -> (low: SIMD3<Float>, high: SIMD3<Float>, done: Bool) {
+            let t = seconds > 0 ? min(max((now - start) / seconds, 0), 1) : 1
+            let eased = Float(t * t * (3 - 2 * t))
+            return (
+                fromLow + (toLow - fromLow) * eased, fromHigh + (toHigh - fromHigh) * eased, t >= 1
+            )
+        }
     }
 
     /// The camera as Dart holds it (C3), clamped where a value would leave no picture.
@@ -291,8 +331,19 @@ enum GearView {
         private var frameTimes: [CFTimeInterval] = []
         private var frames = 0
         private var updates: Cancellable?
-        /// Every node drawn, as a tap can land on it (P30).
+        /// Every node shown, as a tap can land on it (P30).
         private var targets: [Target] = []
+        /// Every node drawn, by name, and the names in Dart's order (P31).
+        private var held: [String: Held] = [:]
+        private var order: [String] = []
+        /// The framing on its way to a `place`'s box, `nil` when still.
+        private var reframing: Reframing?
+        /// Raised by each `place`, so a box worked out for an earlier one is dropped.
+        private var placing = 0
+        /// True from a `place` until the box it frames is reached.
+        private var moving = false
+        /// A `place` that came before the files were drawn, applied once they are.
+        private var pending: [String: simd_float4x4]?
         /// The eye as `aim` last placed it, `nil` before the first.
         private var aimed: Eye?
 
@@ -367,6 +418,9 @@ enum GearView {
                     result(nil)
                 case "hit":
                     self.hit(call.arguments, result)
+                case "place":
+                    self.place(call.arguments)
+                    result(nil)
                 case "report":
                     result(self.report)
                 default:
@@ -413,13 +467,22 @@ enum GearView {
                         model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: content))
                     }
                     content.addChild(model)
-                    targets.append(
-                        Target(
-                            name: node.name, xyz: placed.xyz, indices: mesh.indices,
-                            groups: mesh.groups, low: placed.low, high: placed.high))
-                    box =
-                        box.map { (simd_min($0.low, placed.low), simd_max($0.high, placed.high)) }
-                        ?? (placed.low, placed.high)
+                    held[node.name] = Held(
+                        model: model, mesh: mesh, matrix: node.matrix, hidden: node.hidden)
+                    order.append(node.name)
+                    // A hidden node is neither framed nor tapped until a `place` shows it.
+                    model.isEnabled = !node.hidden
+                    if !node.hidden {
+                        targets.append(
+                            Target(
+                                name: node.name, xyz: placed.xyz, indices: mesh.indices,
+                                groups: mesh.groups, low: placed.low, high: placed.high))
+                        box =
+                            box.map {
+                                (simd_min($0.low, placed.low), simd_max($0.high, placed.high))
+                            }
+                            ?? (placed.low, placed.high)
+                    }
                     reports.append([
                         "name": node.name, "vertexCount": mesh.positions.count,
                         "indexCount": mesh.indices.count, "groups": mesh.groups.map(\.name),
@@ -440,6 +503,105 @@ enum GearView {
             }
             drawn = true
             aim()
+            if let pending {
+                self.pending = nil
+                apply(pending, seconds: 0)
+            }
+        }
+
+        /// The channel's `place`: each node named moved to its matrix, every other hidden (P31).
+        /// A matrix that is not 16 numbers names no placement, so its node is hidden too.
+        private func place(_ arguments: Any?) {
+            let map = arguments as? [String: Any] ?? [:]
+            var placements: [String: simd_float4x4] = [:]
+            for entry in map["placements"] as? [[String: Any]] ?? [] {
+                if let name = entry["name"] as? String, let matrix = GearView.matrix(entry["matrix"]) {
+                    placements[name] = matrix
+                }
+            }
+            let seconds = (map["seconds"] as? NSNumber)?.doubleValue ?? 0
+            guard drawn else {
+                pending = placements
+                return
+            }
+            apply(placements, seconds: seconds.isFinite ? max(seconds, 0) : 0)
+        }
+
+        /// Moves the models at once, as RealityKit animates them, and then works out where their
+        /// vertices stand off the main thread (a whole bag's are many, and the debug build every
+        /// Simulator test runs is slow at it), and frames that box over what is left of the move.
+        /// A node shown from hidden appears where it goes rather than flying in from where it was
+        /// last placed, which for a club with no opening in the bag is nowhere it was ever seen.
+        private func apply(_ placements: [String: simd_float4x4], seconds: Double) {
+            moving = true
+            placing += 1
+            let generation = placing
+            var shown: [(String, Gmesh, simd_float4x4?)] = []
+            for name in order {
+                guard var node = held[name] else { continue }
+                if let matrix = placements[name] {
+                    let to = Transform(matrix: matrix)
+                    if node.hidden || seconds == 0 {
+                        node.model.transform = to
+                    } else {
+                        node.model.move(
+                            to: to, relativeTo: node.model.parent, duration: seconds,
+                            timingFunction: .easeInOut)
+                    }
+                    node.model.isEnabled = true
+                    node.matrix = matrix
+                    node.hidden = false
+                    shown.append((name, node.mesh, matrix))
+                } else {
+                    node.model.isEnabled = false
+                    node.hidden = true
+                }
+                held[name] = node
+            }
+            let asked = CACurrentMediaTime()
+            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                var targets: [Target] = []
+                var box: (low: SIMD3<Float>, high: SIMD3<Float>)?
+                for (name, mesh, matrix) in shown {
+                    let placed = mesh.placed(by: matrix)
+                    targets.append(
+                        Target(
+                            name: name, xyz: placed.xyz, indices: mesh.indices, groups: mesh.groups,
+                            low: placed.low, high: placed.high))
+                    box =
+                        box.map { (simd_min($0.low, placed.low), simd_max($0.high, placed.high)) }
+                        ?? (placed.low, placed.high)
+                }
+                DispatchQueue.main.async {
+                    guard let self, self.placing == generation else { return }
+                    self.targets = targets
+                    // Nothing shown keeps the framing where it was, since a box round nothing
+                    // would aim the eye at no place.
+                    guard let box else {
+                        self.reframing = nil
+                        self.moving = false
+                        return
+                    }
+                    let left = max(seconds - (CACurrentMediaTime() - asked), 0)
+                    self.reframing = Reframing(
+                        fromLow: self.low, fromHigh: self.high, toLow: box.low, toHigh: box.high,
+                        start: CACurrentMediaTime(), seconds: left)
+                    self.reframe(at: CACurrentMediaTime())
+                }
+            }
+        }
+
+        /// The framing at `now`, while a `place` is moving it, and the eye aimed by it.
+        private func reframe(at now: CFTimeInterval) {
+            guard let reframing else { return }
+            let step = reframing.at(now)
+            low = step.low
+            high = step.high
+            aim()
+            if step.done {
+                self.reframing = nil
+                moving = false
+            }
         }
 
         /// The eye placed by `camera` about what is drawn.
@@ -527,6 +689,7 @@ enum GearView {
             frames += 1
             frameTimes.append(now)
             frameTimes.removeAll { now - $0 > 1 }
+            reframe(at: now)
         }
 
         /// The framed box's two corners in millimetres, low then high.
@@ -538,15 +701,22 @@ enum GearView {
             [
                 "drawn": drawn, "environment": environment != nil,
                 "environmentNote": (environment == nil ? GearLook.studioNote : nil) ?? NSNull(),
-                "nodes": reports,
+                "nodes": reports.map { report in
+                    // Whether it is shown now, which a `place` changes after it was drawn.
+                    guard let name = report["name"] as? String, let node = held[name] else {
+                        return report
+                    }
+                    return report.merging(["shown": !node.hidden]) { _, now in now }
+                },
                 "fps": Double(frameTimes.count), "frames": frames,
                 "camera": camera.map,
                 "box": box,
+                "moving": moving,
             ]
         }
     }
 
-    /// `[{name, gmesh, matrix}]` as Dart sends them. A matrix is 16 numbers row by row, as Rust's
+    /// `[{name, gmesh, matrix, paints, words, hidden}]` as Dart sends them. A matrix is 16 numbers row by row, as Rust's
     /// `Transform::matrix` writes it, and `simd_float4x4` is built from columns, so the rows are
     /// read as columns' entries (the transpose). One that is not 16 numbers is no placement.
     static func nodes(_ arguments: Any?) -> [Node] {
@@ -560,7 +730,8 @@ enum GearView {
             }
             let words = (node["words"] as? [[String: Any]] ?? []).compactMap(GearView.words)
             return Node(
-                name: name, gmesh: gmesh, matrix: matrix(node["matrix"]), paints: paints, words: words)
+                name: name, gmesh: gmesh, matrix: matrix(node["matrix"]), paints: paints, words: words,
+                hidden: node["hidden"] as? Bool ?? false)
         }
     }
 

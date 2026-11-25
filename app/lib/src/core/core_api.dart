@@ -16,6 +16,8 @@ import '../rust/third_party/app/api/drill.dart'
 import '../rust/third_party/app/api/export.dart' as rust_export;
 import '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
+import '../rust/third_party/app/api/gear.dart' as rust_gear;
+import '../rust/third_party/app/api/gear.dart' show BagSceneView;
 import '../rust/third_party/app/api/history.dart' as rust_history;
 import '../rust/third_party/app/api/powder.dart' as rust_powder;
 import '../rust/third_party/app/api/powder.dart'
@@ -119,9 +121,16 @@ export '../rust/third_party/app/api/powder.dart'
         StripSpan,
         StripView;
 // The 3D view's, as `widgets/gear_view.dart` passes them to Swift: each node's paints and words
-// (M45 P29). The bag screen's calls join them at P31.
+// (M45 P29), and since P31 the bag screen's scene and what it says of each thing drawn.
 export '../rust/third_party/app/api/gear.dart'
-    show GearFinish, GearNodeView, GearPaintView, GearWordsView;
+    show
+        BagSceneView,
+        GearFinish,
+        GearNodeView,
+        GearPaintView,
+        GearWordsView,
+        SceneClubView,
+        SceneGearView;
 export '../rust/third_party/app/api/profile.dart'
     show
         BlendView,
@@ -143,7 +152,8 @@ export '../rust/third_party/app/api/profile.dart'
 /// screens need them: P21 the two a read needs, P25 the last two of a shot's actions, P26 the graded
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
 /// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
-/// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views.
+/// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views. M45 P31
+/// added the bag screen's scene.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -453,6 +463,16 @@ abstract class GolfCore {
     required String root,
     required String playerId,
     required String category,
+  });
+
+  /// The golfer's bag drawn (D1, D7, D14): every mesh made, or found already made, in the cache under
+  /// [root], each node's placements in the bag, fanned out and on the shelf, and Rust's words for the
+  /// bag, the ball, each club in the bag and each thing on the past-clubs shelf. A second call writes
+  /// no file. A [Refusal] is a bag the scene cannot be drawn from (two clubs in one slot), a bundled
+  /// database that will not read, or a mesh that cannot be written to the cache. [M45 P31]
+  Future<BagSceneView> bagScene({
+    required String root,
+    required String playerId,
   });
 }
 
@@ -893,6 +913,12 @@ class RustCore implements GolfCore {
       category: category,
     ),
   );
+
+  @override
+  Future<BagSceneView> bagScene({
+    required String root,
+    required String playerId,
+  }) => _refusing(() => rust_gear.bagScene(root: root, playerId: playerId));
 }
 
 Future<T> _refusing<T>(Future<T> Function() call) async {

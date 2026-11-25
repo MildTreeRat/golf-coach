@@ -188,6 +188,16 @@ class FakeCore implements GolfCore {
   /// [M44 P27]
   final Map<String, Object> powderCategoryProgresses = {};
 
+  /// Each golfer's bag scene by player id, as `bag_scene` answers it: a [BagSceneView], or a `String`
+  /// it refuses with. A golfer with nothing here is answered [plainScene] of the fake's bag, **with no
+  /// node**, so a screen over the fake makes no platform view unless a test gives it one and mocks
+  /// Swift's half. [M45 P31]
+  final Map<String, Object> scenes = {};
+
+  /// Every player id `bag_scene` was asked for, in order. **Not in [calls]**, whose order the tests
+  /// before P31 pin, since the bag screen reads its scene after each change those tests make.
+  final List<String> scenesRead = [];
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -856,6 +866,20 @@ class FakeCore implements GolfCore {
     return answer as PowderOutcome;
   }
 
+  @override
+  Future<BagSceneView> bagScene({
+    required String root,
+    required String playerId,
+  }) async {
+    scenesRead.add(playerId);
+    final answer = scenes[playerId];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as BagSceneView? ??
+        plainScene(playerId, bags[playerId] ?? const []);
+  }
+
   DrillView _drillAction(String call, String club) {
     if (drillActionAnswers.isEmpty) {
       throw StateError('$call with no answer queued');
@@ -878,6 +902,35 @@ class FakeCore implements GolfCore {
     return answer as TapeOutcome;
   }
 }
+
+/// A scene of [bag] with nothing drawn and nothing chosen, in words shaped as Rust's: what the fake
+/// answers a golfer it was given no scene for. A test that reads a word from it is reading the
+/// fake's, so a test of Rust's words gives its own [BagSceneView]. [M45 P31]
+BagSceneView plainScene(String playerId, List<BagSlot> bag) => BagSceneView(
+  playerId: playerId,
+  nodes: const [],
+  bag: const SceneGearView(
+    title: 'No bag chosen',
+    note: 'A plain stand bag is drawn until you choose yours',
+  ),
+  ball: const SceneGearView(
+    title: 'No ball chosen',
+    note: 'A plain ball is drawn until you choose yours',
+  ),
+  clubs: [
+    for (final slot in bag)
+      SceneClubView(
+        club: slot.club,
+        recordedAt: '2026-11-25T09:00:00Z',
+        title: slot.loftDisplay == null
+            ? 'Typed in, with no loft'
+            : 'Typed in at ${slot.loftDisplay}',
+        dates: 'In the bag since 2026-11-25',
+      ),
+  ],
+  shelfClubs: const [],
+  shelfBalls: const [],
+);
 
 /// [row] with another intent, everything else as it was. [M38 P22]
 ShotRow withIntent(ShotRow row, PracticeMode mode, TargetShape? shape) =>

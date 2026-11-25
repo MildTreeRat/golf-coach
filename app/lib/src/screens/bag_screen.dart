@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import '../core/core_api.dart';
 import '../state/app_model.dart';
+import '../widgets/gear_view.dart';
+import 'club_screen.dart';
 import 'setup_screen.dart';
 
 /// Which clubs are in the bag, and a loft on each if known (D7). [M38 P19]
@@ -11,7 +13,25 @@ import 'setup_screen.dart';
 /// as Rust spelled it** (`loft_display`, rule 8) and typed in a dialog, so this screen never writes a
 /// number out itself, and it asks a loft for no range: `set_bag_slot` asks only that it is finite, by
 /// the user's call on P5, and its refusal is shown under the field.
-class BagScreen extends StatelessWidget {
+///
+/// **Since M45 P31 the bag is drawn above the list** (the M45 plan's D1, D7, D13 and D14): Rust's
+/// `bag_scene`, the bag with the clubs standing in it and the ball in its pocket, in `GearView`'s
+/// RealityKit view. A tap on it fans the clubs out in a row in front of the bag, a tap on a club in
+/// the row opens it, and a tap on the bag puts them back. The bag's clubs, its ball and the
+/// past-clubs shelf are listed under it in Rust's words, so **a club hidden behind another, or not
+/// drawn at all, is still reached from its row**, and the shelf is drawn in a second view of its own
+/// (the M45 plan's P24 finding 2). The ticks and the loft dialog stay as M38 made them, for typing a
+/// club in by hand.
+///
+/// The view stays above the list and out of its scroll, since inside it a drag would be the list's
+/// before it was the view's turn. Under the golfer come the clubs in the bag, a row each that opens
+/// it, then M38's ticks as they were, then the bag, the ball and the shelf. **The clubs have rows of
+/// their own, not Rust's words under their ticks**: at a phone's width a tick's row has the loft's
+/// button beside it, and the words there wrapped to five lines a club. So an empty bag, setup's
+/// first, shows the ticks straight under the golfer, where M38 put them. The scene is read again whenever the model's bag changes, since every club ticked, typed
+/// or taken out changes what is drawn, and each read is a new view: a view's meshes are fixed for its
+/// life (P28's finding 7), and moving between in the bag and fanned out is `GearViewController.place`.
+class BagScreen extends StatefulWidget {
   const BagScreen({super.key, required this.model, this.onDone});
 
   final AppModel model;
@@ -20,48 +40,494 @@ class BagScreen extends StatelessWidget {
   /// this screen.
   final VoidCallback? onDone;
 
+  /// Where the eye starts on the bag: a little round to the golfer's left and a little above, so the
+  /// bag reads as a body with the clubs standing in it. P28's view of the bag, chosen by eye.
+  static const bagCamera = GearCamera(yawDeg: -20, pitchDeg: 10);
+
+  /// And on the fanned row: straight in front, where the fourteen clubs stand side by side across
+  /// the screen and a tap reached every one (P30's finding 6).
+  static const fanCamera = GearCamera.home;
+
+  /// How long the clubs take to fan out or go back, and the eye with them. P31's, by eye.
+  static const fanTime = Duration(milliseconds: 600);
+
+  /// The share of the screen's height the bag is drawn in, and the shelf's height. P31's: enough that
+  /// a portrait phone shows the bag whole above setup's first ticks, which then stand where M38 put
+  /// them on the screen's lower half.
+  static const viewShare = 0.4;
+  static const shelfHeight = 220.0;
+
+  @override
+  State<BagScreen> createState() => _BagScreenState();
+}
+
+class _BagScreenState extends State<BagScreen> {
+  /// The last scene read, which stands until the next is read, so the list never empties while
+  /// Rust draws a change.
+  BagSceneView? _scene;
+
+  /// Why the last read was refused, in Rust's words, shown where the bag would be.
+  String? _problem;
+
+  /// The bag the last read asked for: a read answering for an older one is dropped.
+  List<BagSlot>? _askedFor;
+
+  /// One per scene read, keying each read's views, so a new scene is a new view.
+  int _reads = 0;
+
+  /// The clubs fanned out in front of the bag (D7), and not standing in it.
+  bool _fanned = false;
+
+  /// The bag view's channel, once Flutter has made it.
+  GearViewController? _view;
+
+  /// Whether the bag view was made with the clubs fanned out: a fan asked for before Flutter had
+  /// made it is sent once it has.
+  bool _madeFanned = false;
+
+  /// True while a club's own view covers this screen, which then draws no view of its own (see
+  /// [_open]).
+  bool _covered = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.model.addListener(_changed);
+    _read();
+  }
+
+  @override
+  void didUpdateWidget(BagScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.model != widget.model) {
+      oldWidget.model.removeListener(_changed);
+      widget.model.addListener(_changed);
+      _read();
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.model.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (!identical(widget.model.bag, _askedFor)) {
+      _read();
+    }
+  }
+
+  Future<void> _read() async {
+    final model = widget.model;
+    final golfer = model.golfer;
+    final bag = model.bag;
+    _askedFor = bag;
+    if (golfer == null) {
+      return;
+    }
+    try {
+      final scene = await model.core.bagScene(
+        root: model.root,
+        playerId: golfer.playerId,
+      );
+      if (!mounted || !identical(bag, _askedFor)) {
+        return;
+      }
+      setState(() {
+        _scene = scene;
+        _problem = null;
+        _reads++;
+        _view = null;
+        // A bag that is not drawn holds no club, so the clubs stand only in the row (P20's
+        // finding 5), and there is no bag to put them back into.
+        if (scene.bag.node == null) {
+          _fanned = true;
+        }
+        _madeFanned = _fanned;
+      });
+    } on Refusal catch (refusal) {
+      model.logProblem('bag', refusal.message);
+      if (!mounted || !identical(bag, _askedFor)) {
+        return;
+      }
+      setState(() {
+        _scene = null;
+        _problem = refusal.message;
+        _view = null;
+      });
+    }
+  }
+
+  /// Where [node] stands with the clubs [fanned] out or in the bag: Rust's placement, `null` for a
+  /// state it is hidden in.
+  static List<double>? _placement(GearNodeView node, bool fanned) =>
+      fanned ? node.fanned : node.inBag;
+
+  /// The bag view's nodes, each where the screen's state puts it: every node of the bag and its
+  /// clubs, and none of the shelf's, which stand in a frame of their own.
+  List<GearViewNode> _bagNodes(BagSceneView scene) => [
+    for (final node in scene.nodes)
+      if (node.inBag != null || node.fanned != null)
+        GearViewNode.of(
+          node,
+          matrix: _placement(node, _fanned),
+          hidden: _placement(node, _fanned) == null,
+        ),
+  ];
+
+  List<GearViewNode> _shelfNodes(BagSceneView scene) => [
+    for (final node in scene.nodes)
+      if (node.shelved != null) GearViewNode.of(node, matrix: node.shelved),
+  ];
+
+  /// The clubs out of the bag into the row, or back, and the eye to where that state starts.
+  void _fan(bool fanned) {
+    final scene = _scene;
+    if (scene == null || fanned == _fanned) {
+      return;
+    }
+    setState(() => _fanned = fanned);
+    if (_view case final view?) {
+      _send(view, scene, fanned);
+    }
+  }
+
+  /// Each node to where [fanned] puts it, and the eye to where that state starts.
+  static void _send(GearViewController view, BagSceneView scene, bool fanned) {
+    view.place({
+      for (final node in scene.nodes) node.name: ?_placement(node, fanned),
+    }, duration: BagScreen.fanTime);
+    view.setCamera(fanned ? BagScreen.fanCamera : BagScreen.bagCamera);
+  }
+
+  void _created(GearViewController view) {
+    _view = view;
+    if (_scene case final scene? when _fanned != _madeFanned) {
+      _send(view, scene, _fanned);
+    }
+  }
+
+  /// A tap on the bag view (D7). In the bag, anything drawn is the bag, the clubs and the ball in it
+  /// included, so any of it fans the clubs out. Fanned out, a club opens and the bag takes them
+  /// back. The ball opens nothing yet: its own view is P34's.
+  void _pickedInBag(GearPick pick) {
+    final scene = _scene;
+    final node = pick.node;
+    if (scene == null || node == null) {
+      return;
+    }
+    if (!_fanned) {
+      _fan(true);
+    } else if (node == scene.bag.node) {
+      _fan(false);
+    } else if (_drawnAs(scene.clubs, node) case final club?) {
+      _open(club);
+    }
+  }
+
+  /// A tap on the shelf: a club there opens its own view, with only its own numbers (D14).
+  void _pickedOnShelf(GearPick pick) {
+    final scene = _scene;
+    final node = pick.node;
+    if (scene == null || node == null) {
+      return;
+    }
+    if (_drawnAs(scene.shelfClubs, node) case final club?) {
+      _open(club);
+    }
+  }
+
+  /// The club one of whose two nodes is [node], by Rust's names for them.
+  static SceneClubView? _drawnAs(List<SceneClubView> clubs, String node) =>
+      clubs
+          .where((club) => club.headNode == node || club.shaftNode == node)
+          .firstOrNull;
+
+  /// The club's own view, with its head and shaft, as Rust drew them for the bag or the shelf.
+  ///
+  /// **While it covers this screen, this screen's views are let go**, from when the club's view has
+  /// slid in until it starts to slide away, and made again then, in the state the clubs were left
+  /// in (the eye back at that state's start). On the Simulator, with the bag's and the shelf's
+  /// views still live behind it, a club's view showed its club one to three seconds after Swift
+  /// had drawn it, and once in four runs not within fifteen, while it rendered frames all along;
+  /// with the bag's alone behind, at the first look a second on (P31's finding). So only the
+  /// screen on top draws.
+  Future<void> _open(SceneClubView club) async {
+    final scene = _scene;
+    if (scene == null) {
+      return;
+    }
+    final route = MaterialPageRoute<void>(
+      builder: (_) => ClubScreen(
+        club: club,
+        nodes: [
+          for (final node in scene.nodes)
+            if (node.name == club.headNode || node.name == club.shaftNode) node,
+        ],
+      ),
+    );
+    final closed = Navigator.of(context).push(route);
+    route.animation?.addStatusListener((status) {
+      final covered = status == AnimationStatus.completed;
+      if (!mounted || covered == _covered) {
+        return;
+      }
+      setState(() {
+        _covered = covered;
+        // A view let go is made again with the clubs where they were left.
+        _view = null;
+        _madeFanned = _fanned;
+      });
+    });
+    await closed;
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: model,
+      listenable: widget.model,
       builder: (context, _) {
+        final model = widget.model;
         final golfer = model.golfer!;
         final slots = {for (final slot in model.bag) slot.club: slot};
+        final scene = _scene;
+        final described = {
+          for (final club in scene?.clubs ?? const <SceneClubView>[])
+            club.club: club,
+        };
+        final background = Theme.of(context).colorScheme.surfaceContainer;
+        final drawn = scene == null ? const <GearViewNode>[] : _bagNodes(scene);
         return Scaffold(
           appBar: AppBar(title: const Text('Your bag')),
           body: SafeArea(
-            child: ListView(
-              children: [
-                ListTile(
-                  title: Text(golfer.displayName),
-                  subtitle: Text(
-                    model.keptHandedness
-                        ? 'Already known as ${handednessWord(golfer.handedness)}, and that stands.'
-                        : handednessWord(golfer.handedness),
+            child: LayoutBuilder(
+              builder: (context, constraints) => Column(
+                children: [
+                  if (drawn.isNotEmpty) ...[
+                    SizedBox(
+                      height: constraints.maxHeight * BagScreen.viewShare,
+                      child: _covered
+                          ? null
+                          : GearView(
+                              key: ValueKey((
+                                'bag',
+                                _reads,
+                                background.toARGB32(),
+                              )),
+                              nodes: drawn,
+                              background: background,
+                              camera: _fanned
+                                  ? BagScreen.fanCamera
+                                  : BagScreen.bagCamera,
+                              onCreated: _created,
+                              onPick: _pickedInBag,
+                            ),
+                    ),
+                    _FanBar(
+                      fanned: _fanned,
+                      canGoBack: scene!.bag.node != null,
+                      onFan: _fan,
+                    ),
+                  ],
+                  if (_problem case final problem?)
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                      child: Text(problem),
+                    ),
+                  Expanded(
+                    child: ListView(
+                      children: [
+                        ListTile(
+                          title: Text(golfer.displayName),
+                          subtitle: Text(
+                            model.keptHandedness
+                                ? 'Already known as ${handednessWord(golfer.handedness)}, and that stands.'
+                                : handednessWord(golfer.handedness),
+                          ),
+                        ),
+                        // Only the clubs the bag holds: a scene a step behind the ticks says
+                        // nothing of one just taken out.
+                        for (final club in model.clubs)
+                          if (slots.containsKey(club))
+                            if (described[club] case final described?)
+                              _SceneClubRow(
+                                key: ValueKey(('in-bag', club)),
+                                club: described,
+                                onOpen: _open,
+                              ),
+                        const Padding(
+                          padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
+                          child: Text(
+                            'Tick the clubs you carry. A loft is optional.',
+                          ),
+                        ),
+                        for (final club in model.clubs)
+                          _ClubRow(model: model, club: club, slot: slots[club]),
+                        if (scene != null) ...[
+                          _GearRow(
+                            key: const ValueKey(('gear', 'bag')),
+                            heading: 'Bag',
+                            gear: scene.bag,
+                          ),
+                          _GearRow(
+                            key: const ValueKey(('gear', 'ball')),
+                            heading: 'Ball',
+                            gear: scene.ball,
+                          ),
+                          if (scene.shelfClubs.isNotEmpty ||
+                              scene.shelfBalls.isNotEmpty)
+                            ..._shelf(context, scene, background),
+                        ],
+                      ],
+                    ),
                   ),
-                ),
-                const Padding(
-                  padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
-                  child: Text('Tick the clubs you carry. A loft is optional.'),
-                ),
-                for (final club in model.clubs)
-                  _ClubRow(model: model, club: club, slot: slots[club]),
-              ],
+                ],
+              ),
             ),
           ),
-          bottomNavigationBar: onDone == null
+          bottomNavigationBar: widget.onDone == null
               ? null
               : SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: FilledButton(
-                      onPressed: model.bag.isEmpty ? null : onDone,
+                      onPressed: model.bag.isEmpty ? null : widget.onDone,
                       child: const Text('Done'),
                     ),
                   ),
                 ),
         );
       },
+    );
+  }
+
+  /// The past-clubs shelf (D14): its heading, the shelf drawn, then a row for each club and ball on
+  /// it, oldest first in Rust's order. A club opens from its row whether or not it is drawn.
+  List<Widget> _shelf(
+    BuildContext context,
+    BagSceneView scene,
+    Color background,
+  ) {
+    final shelved = _shelfNodes(scene);
+    return [
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+        child: Text(
+          'Past clubs',
+          style: Theme.of(context).textTheme.titleSmall,
+        ),
+      ),
+      if (shelved.isNotEmpty)
+        SizedBox(
+          height: BagScreen.shelfHeight,
+          child: _covered
+              ? null
+              : GearView(
+                  key: ValueKey(('shelf', _reads, background.toARGB32())),
+                  nodes: shelved,
+                  background: background,
+                  onPick: _pickedOnShelf,
+                ),
+        ),
+      for (final club in scene.shelfClubs)
+        _SceneClubRow(
+          key: ValueKey(('shelf', club.club, club.recordedAt)),
+          club: club,
+          onOpen: _open,
+        ),
+      for (final ball in scene.shelfBalls)
+        _GearRow(
+          key: ValueKey(('shelf', 'ball', ball.from)),
+          heading: 'Ball',
+          gear: ball,
+        ),
+    ];
+  }
+}
+
+/// Rust's lines, one under another, leaving out the ones it did not give.
+String _lines(List<String?> lines) =>
+    [for (final line in lines) ?line].join('\n');
+
+/// Under the bag: what a tap does now, and a button that does the same, since a tap on a thin
+/// shaft is easy to miss and the row of clubs is wider than any one of them.
+class _FanBar extends StatelessWidget {
+  const _FanBar({
+    required this.fanned,
+    required this.canGoBack,
+    required this.onFan,
+  });
+
+  final bool fanned;
+
+  /// False when the bag is not drawn, so the clubs have nowhere to go back into.
+  final bool canGoBack;
+  final ValueChanged<bool> onFan;
+
+  @override
+  Widget build(BuildContext context) {
+    final hint = !fanned
+        ? 'Tap the bag to fan the clubs out. Drag to turn it, pinch to zoom.'
+        : canGoBack
+        ? 'Tap a club to open it, or the bag to put them back.'
+        : 'Tap a club to open it.';
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Row(
+        children: [
+          Expanded(
+            child: Text(hint, style: Theme.of(context).textTheme.bodySmall),
+          ),
+          if (!fanned || canGoBack)
+            TextButton(
+              key: const ValueKey('bag-fan'),
+              onPressed: () => onFan(!fanned),
+              child: Text(fanned ? 'Back in the bag' : 'Fan out'),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// The bag carried or a ball, as Rust names it: what was chosen, when it was in play, and the one
+/// line Rust gave about what is drawn for it.
+class _GearRow extends StatelessWidget {
+  const _GearRow({super.key, required this.heading, required this.gear});
+
+  final String heading;
+  final SceneGearView gear;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: SizedBox(width: 48, child: Center(child: Text(heading))),
+      title: Text(gear.title),
+      subtitle: gear.dates == null && gear.note == null
+          ? null
+          : Text(_lines([gear.dates, gear.note])),
+    );
+  }
+}
+
+/// One club as the bag scene names it, in the bag or on the shelf: `ClubId`'s spelling, what it was
+/// chosen or typed in as, its dates, and Rust's one line about how it is drawn. A tap opens it,
+/// drawn or not.
+class _SceneClubRow extends StatelessWidget {
+  const _SceneClubRow({super.key, required this.club, required this.onOpen});
+
+  final SceneClubView club;
+  final ValueChanged<SceneClubView> onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    return ListTile(
+      leading: SizedBox(width: 48, child: Center(child: Text(club.club))),
+      title: Text(club.title),
+      subtitle: Text(_lines([club.dates, club.note])),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => onOpen(club),
     );
   }
 }
