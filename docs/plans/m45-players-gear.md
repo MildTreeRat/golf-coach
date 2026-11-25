@@ -82,7 +82,7 @@ done:
 | **P29** | 🍎 Materials, lettering and light | ✅ Done *(2026-11-25)* — resumed; the studio now reaches the models |
 | **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ✅ Done *(2026-11-25)* |
 | **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ✅ Done *(2026-11-25)* |
-| **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ⬜ |
+| **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ✅ Done *(2026-11-25)* |
 | **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ⬜ |
 | **P34** | 🍎 The ball view | ⬜ |
 | **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ⬜ |
@@ -3234,3 +3234,102 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 12. **For P47**: the docs naming the app's screens should list `screens/club_screen.dart` and the bag
     screen's 3D half. Those naming `GearView.swift` should give the `place` method and a node's
     `hidden`, and those naming the widgets `GearViewController.place` and `GearViewNode.hidden`.
+
+### P32 (2026-11-25)
+
+1. **What landed.** New: `app/lib/src/screens/gear_pick_screen.dart`, three screens. `GearPickScreen` is
+   the database searched by kind (a `SegmentedButton` of Clubs, Bags and Balls, and a search field whose
+   search is sent once typing rests for `searchRest`, 250 ms, an older answer dropped), each hit in Rust's
+   title and detail with a tick on what the golfer has already, *Can't find it? Ask the lab* at the foot
+   of every answer (a tonal button on no match, under *Nothing in the gear database matches.*), the
+   golfer's requests of that kind under *Asked of the lab* with Rust's status, each finding the database
+   now holds for one opening as a hit does, and `gear_database`'s summary at the foot. `GearFindingScreen`
+   chooses from one finding, and `AskLabScreen` is the request. `GolfCore` gains eleven calls
+   (`gearDatabase`, `gearSearch`, `gearFinding`, `gearChoices`, `chooseBag`, `chooseSet`, `chooseClub`,
+   `chooseBall`, `confirmSameClub`, `requestGear`, `gearRequests`; `RustCore`'s line each) and exports their
+   eleven types. `AppModel` gains the five writes (`chooseBag`, `chooseSet`, `chooseClub`, `chooseBall`,
+   `confirmSameClub`). `Phone` gains `pickPhoto()`, and Swift's `pickPhotos` takes `{limit}`
+   (`PhotoSource.pickPhotos(limit:)`, `PHPickerConfiguration.selectionLimit`), refused as `bad_arguments`
+   when it is not a count, and called with no arguments as before by Record and both drills. The bag
+   screen gains a search button in its app bar (`ValueKey(('gear', 'find'))`) that opens the picker.
+   `test/fakes.dart`'s `FakeCore` gains the eleven (`gearSearches`, `gearFindings`, `gearChoiceViews`,
+   `choiceAnswers`, `requestAnswers` with `asked`, `gearRequestLists`, `gearDatabaseView`), and `FakePhone`
+   `pickPhoto`. Tests: `test/gear_pick_test.dart` (8), 1 more in `test/phone_test.dart`, and
+   `integration_test/gear_pick_test.dart` (1, on the Simulator, through real Rust and the bundled
+   database). `flutter test` passes 296, `flutter analyze` and `dart format` are clean, and `swiftc
+   -typecheck` of the Runner's Swift against the Simulator's Flutter framework (with the bridging header)
+   reports nothing. `sim_test.sh` passes the new file and P31's `bag_screen_test.dart` again. Four breaks
+   were each tried alone and put back, and each failed a pin: the bag not read again after a choice, one
+   club ticked sent as `choose_set`, the questions not asked, and the photo left off the request. **No
+   existing test was edited and no crate changed**, so no cargo gate or clippy count moved, and
+   `crates/app/src/api/` is untouched, so no codegen is due. `spec/`, `gear/`, every version key and
+   `MESH_VERSION` are unchanged.
+2. **The way in is the app bar's search, and the bag's and the ball's rows were left as P31 made them.**
+   The first draft put a row *Find your clubs in the gear database* under the ticks, and then a *Choose*
+   button on the bag's and the ball's rows. Each moved the rows below it down: the row by its height, the
+   buttons by narrowing the titles until they wrapped. Either way P31's `bag_screen_test.dart` lost the
+   shelf's last row past the built part of the list (*every row says what Rust says…* and *a club on the
+   shelf opens…*). Exit 5 forbids editing those, so the entry moved to the bar, and the picker's tabs reach
+   bags and balls. **For P34**: the ball's row is still not tappable, and its tap is yours for the ball's
+   view. **For P46**: whether a search icon alone is found by the golfer is the user's to say. A labelled
+   bar button would fit as well.
+3. **A choice, as built.** A hit opens `GearFindingScreen`, which reads `gear_finding` and `gear_choices`.
+   Variants are a `RadioGroup` (Flutter 3.47 deprecates `RadioListTile`'s own `groupValue`). The base
+   is offered beside them for a set that sells clubs with no variant, and always for a bag and a ball,
+   whose base is the finding's own look. A set sold only in variants (the R9's lofts) chooses nothing
+   until one is picked. The screen opens on what was chosen from this finding before, else on the base
+   where there is one. For a bag or a ball with variants it opens on nothing, so the golfer says which
+   colourway. A set's clubs are ticked where the bag holds that club already, since the usual golfer has
+   typed their clubs in, and the ticks are set again on each change of variant. **One club ticked is
+   `choose_club` and several are `choose_set`**, in Rust's bag order. That is how *a club per slot* is
+   made: a mixed bag is one set chosen, then another for its other clubs. The radio values are a record
+   `({String? id})`, so the base (`(id: null)`) and nothing chosen (`null`) are two things. A record key
+   compares by its static type, so the variant rows are keyed `ValueKey<(String, String?)>` on both
+   sides. **For P38**: find them with that type.
+4. **The questions are asked at once** (P22's finding 5): each `SameClubQuestion` of the answer is an
+   `AlertDialog` in Rust's words, in bag order, before the screen closes. A yes is
+   `AppModel.confirmSameClub`, and a refused yes is a snack bar and the next question still asked. A no,
+   or a dialog closed without an answer, is nothing. Then the finding screen closes with `true`, and the
+   picker closes with it, so the golfer lands back on the bag. On the Simulator, choosing the T150 over a
+   typed 7 iron and wedge asked *"Is this Titleist T150 (2023) the 7i that was already in your bag, the
+   one at 34°?"* and then the wedge's question. After a yes to the first and a no to the second, the
+   scene's shelf held the wedge alone.
+5. **P31's finding 9 is met in the model.** Each of the five gear writes reads the bag again after it
+   (`AppModel._gearWrite`), the ones that leave it as it was included. The new list is what makes the bag
+   screen read its scene again, and a bag, a ball or a yes changes what is drawn. Pinned by the widget test
+   (`model.bag` is a new list and the scene was read again), and on the Simulator by the 7 iron's row
+   showing Rust's T150 title once the golfer is back. The bag screen's `_open` became `_cover(route)`, and
+   the picker is pushed through it as the club's view is, so the bag's views are let go while it covers
+   them (P31's finding 6).
+6. **The request.** `AskLabScreen` takes the make, the model, the year, notes and a photo, for the
+   picker's kind. The words go to `request_gear` as typed (rule 9; the widget test pins a make with spaces
+   round it passing as it is), and the year is only `int.tryParse`d, as the loft dialog parses a loft. Rust
+   judges the rest, and its refusal, a request that asks for nothing, is shown under the form with nothing
+   sent onward. The photo is `Phone.pickPhoto`'s copy under `tmp/`. It is discarded once the request is
+   kept (Rust copied it beside the request), or when it is replaced, removed or left unsent. A thumbnail is
+   drawn through `ResizeImage(FileImage)` with a plain mark if it cannot be decoded. On the Simulator the
+   request was kept under `<root>/gear/requests/` with its photo, the library's copy was gone, and the
+   picker listed it as *"Asked 2026-11-25 14:44, waiting for the lab"*. **Not proven: Swift's picker
+   with a limit of 1**, since a native picker cannot be driven. The test phone hands a photo over as
+   Swift would. **For P46**: on the Simulator, *Add a photo from your library* should close the picker
+   on the first tap.
+7. **Not built here, each named before and still open.** Undoing a yes (P22's finding 4: one more facade
+   call over `GearStore::set_continues` with `None`). Putting a club back from the shelf (P22's finding 9,
+   P31's finding 10). How a request answered at the lab under other words reaches the phone (P23's
+   finding 5, which needs the user's word on C16 or a bundle shape change). **For P35**: that last one is
+   still yours, and nothing here chose between the two. No `EventKind` exists for a gear choice, so none is
+   logged to `.app/events.jsonl` (refusals are, as `gear: …` errors).
+8. **The base option's words are Dart's**: *Standard* for a set, *Not sure which colourway* and *Not sure
+   which colour* for a bag and a ball, with the headings *Which one is yours*, *Colourway* and *Colour*.
+   These are the picker's control words, like the tabs and buttons, so rule 8 was read as letting them
+   stand. If the user wants Rust to name a finding's base (a set's standard lofts by their own name), that
+   is one field on `GearFindingView` and a codegen run.
+9. **For P38**: `integration_test/gear_pick_test.dart` has what a scripted flow needs for this half: a
+   `TestPhone` whose `pickPhoto` hands over a PNG it made, `pumpUntil`, `opened` (the route on top and its
+   slide over) and `pumpGone`. The picker has two `Scrollable`s, its list and the search field's, so a
+   `scrollUntilVisible` there names `find.descendant(of: ValueKey(('gear-list',)), matching:
+   find.byType(Scrollable))`. The bag screen still has one. The run took 12 s after an 11 s Xcode build.
+10. **For P47**: the docs naming the app's screens should list `screens/gear_pick_screen.dart`
+    (`GearPickScreen`, `GearFindingScreen`, `AskLabScreen`). Those naming the phone channel should give
+    `pickPhotos`' `limit` and `Phone.pickPhoto`, and those naming `GolfCore` its eleven gear calls and
+    `AppModel`'s five gear writes.

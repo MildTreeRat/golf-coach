@@ -4,6 +4,7 @@ import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../widgets/gear_view.dart';
 import 'club_screen.dart';
+import 'gear_pick_screen.dart';
 import 'setup_screen.dart';
 
 /// Which clubs are in the bag, and a loft on each if known (D7). [M38 P19]
@@ -22,6 +23,13 @@ import 'setup_screen.dart';
 /// drawn at all, is still reached from its row**, and the shelf is drawn in a second view of its own
 /// (the M45 plan's P24 finding 2). The ticks and the loft dialog stay as M38 made them, for typing a
 /// club in by hand.
+///
+/// **Since M45 P32 the bag, its clubs and its ball are chosen from the gear database** (D4, D6): the
+/// search in the app bar opens [GearPickScreen], whose tabs are clubs, bags and balls. It is in the
+/// bar and in no row because a row, or a button on the bag's and the ball's rows, moved the rows
+/// below it down a phone's screen, past where P31's tests find the shelf. A choice writes through
+/// the model, which reads the bag again, so the scene is read again and the bag is drawn with what
+/// was chosen.
 ///
 /// The view stays above the list and out of its scroll, since inside it a drag would be the list's
 /// before it was the view's turn. Under the golfer come the clubs in the bag, a row each that opens
@@ -245,28 +253,44 @@ class _BagScreenState extends State<BagScreen> {
           .firstOrNull;
 
   /// The club's own view, with its head and shaft, as Rust drew them for the bag or the shelf.
-  ///
-  /// **While it covers this screen, this screen's views are let go**, from when the club's view has
-  /// slid in until it starts to slide away, and made again then, in the state the clubs were left
-  /// in (the eye back at that state's start). On the Simulator, with the bag's and the shelf's
-  /// views still live behind it, a club's view showed its club one to three seconds after Swift
-  /// had drawn it, and once in four runs not within fifteen, while it rendered frames all along;
-  /// with the bag's alone behind, at the first look a second on (P31's finding). So only the
-  /// screen on top draws.
   Future<void> _open(SceneClubView club) async {
     final scene = _scene;
     if (scene == null) {
       return;
     }
-    final route = MaterialPageRoute<void>(
-      builder: (_) => ClubScreen(
-        club: club,
-        nodes: [
-          for (final node in scene.nodes)
-            if (node.name == club.headNode || node.name == club.shaftNode) node,
-        ],
+    await _cover(
+      MaterialPageRoute<void>(
+        builder: (_) => ClubScreen(
+          club: club,
+          nodes: [
+            for (final node in scene.nodes)
+              if (node.name == club.headNode || node.name == club.shaftNode)
+                node,
+          ],
+        ),
       ),
     );
+  }
+
+  /// The gear picker (P32). What it chooses reaches this screen through the model, whose bag is read
+  /// again after each choice.
+  Future<void> _pick() => _cover(
+    MaterialPageRoute<bool>(
+      builder: (_) => GearPickScreen(model: widget.model),
+    ),
+  );
+
+  /// [route] pushed over this screen.
+  ///
+  /// **While it covers this screen, this screen's views are let go**, from when [route] has slid in
+  /// until it starts to slide away, and made again then, in the state the clubs were left in (the
+  /// eye back at that state's start). On the Simulator, with the bag's and the shelf's views still
+  /// live behind it, a club's view showed its club one to three seconds after Swift had drawn it,
+  /// and once in four runs not within fifteen, while it rendered frames all along; with the bag's
+  /// alone behind, at the first look a second on (P31's finding). So only the screen on top draws,
+  /// and since P32 that holds for every screen this one opens, the picker included, which draws
+  /// nothing but would otherwise leave two views drawing unseen behind it.
+  Future<T?> _cover<T>(MaterialPageRoute<T> route) async {
     final closed = Navigator.of(context).push(route);
     route.animation?.addStatusListener((status) {
       final covered = status == AnimationStatus.completed;
@@ -280,7 +304,7 @@ class _BagScreenState extends State<BagScreen> {
         _madeFanned = _fanned;
       });
     });
-    await closed;
+    return closed;
   }
 
   @override
@@ -299,7 +323,17 @@ class _BagScreenState extends State<BagScreen> {
         final background = Theme.of(context).colorScheme.surfaceContainer;
         final drawn = scene == null ? const <GearViewNode>[] : _bagNodes(scene);
         return Scaffold(
-          appBar: AppBar(title: const Text('Your bag')),
+          appBar: AppBar(
+            title: const Text('Your bag'),
+            actions: [
+              IconButton(
+                key: const ValueKey(('gear', 'find')),
+                tooltip: 'Find your clubs in the gear database',
+                icon: const Icon(Icons.search),
+                onPressed: _pick,
+              ),
+            ],
+          ),
           body: SafeArea(
             child: LayoutBuilder(
               builder: (context, constraints) => Column(

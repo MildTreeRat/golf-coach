@@ -11,7 +11,8 @@ export '../rust/third_party/app/api/record.dart' show ReadSource;
 ///
 /// P18 landed the two calls a read needs, and P20 the camera, the library and the share sheet, on
 /// the same channel. M46 P22 landed the drill's two: the camera with the tape's words, and
-/// [decodePhoto], the photo's pixels written where Rust takes them. **The camera, the library and the share sheet cannot be driven by a test**, on
+/// [decodePhoto], the photo's pixels written where Rust takes them. M45 P32 landed [pickPhoto], the
+/// library for one photo. **The camera, the library and the share sheet cannot be driven by a test**, on
 /// the Simulator or anywhere, since each waits for a finger: even the camera's permission prompt,
 /// which the iOS 26.2 Simulator raises, since it reports a camera. So what each does once presented is
 /// unproven until P30, on the iPhone.
@@ -61,6 +62,13 @@ abstract class Phone {
   ///
   /// Throws a [PlatformException] coded `busy` or `no_window`, as [takePhoto] does.
   Future<PhotoPick> pickPhotos();
+
+  /// The library picker for one image, which closes on the first tap: a gear request's photo (the
+  /// M45 plan's P32). An empty pick if the golfer cancelled, and otherwise as [pickPhotos] answers,
+  /// so a photo iOS would not hand over is the one sentence in [PhotoPick.skipped]. [M45 P32]
+  ///
+  /// Throws a [PlatformException] coded `busy` or `no_window`, as [pickPhotos] does.
+  Future<PhotoPick> pickPhoto();
 
   /// The share sheet over the file at [path]. `true` if the golfer finished an action with it, and
   /// `false` if the sheet was closed with nothing chosen, so the file was not sent.
@@ -272,8 +280,18 @@ class ChannelPhone implements Phone {
   }
 
   @override
-  Future<PhotoPick> pickPhotos() async {
-    final answer = await channel.invokeMapMethod<String, Object?>('pickPhotos');
+  Future<PhotoPick> pickPhotos() => _pick(const {});
+
+  @override
+  Future<PhotoPick> pickPhoto() => _pick(const {'limit': 1});
+
+  /// `pickPhotos` with [arguments]: none for any number, as Record and the drills have always called
+  /// it, or `{limit}`.
+  Future<PhotoPick> _pick(Map<String, Object?> arguments) async {
+    final answer = await channel.invokeMapMethod<String, Object?>(
+      'pickPhotos',
+      arguments.isEmpty ? null : arguments,
+    );
     if (answer == null) {
       return PhotoPick.none;
     }

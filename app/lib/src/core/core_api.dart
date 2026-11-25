@@ -17,7 +17,16 @@ import '../rust/third_party/app/api/export.dart' as rust_export;
 import '../rust/third_party/app/api/export.dart'
     show ExportStatus, ExportSummary;
 import '../rust/third_party/app/api/gear.dart' as rust_gear;
-import '../rust/third_party/app/api/gear.dart' show BagSceneView;
+import '../rust/third_party/app/api/gear.dart'
+    show
+        BagSceneView,
+        GearAsk,
+        GearChoices,
+        GearDatabaseView,
+        GearFindingView,
+        GearHit,
+        GearKind,
+        GearRequestView;
 import '../rust/third_party/app/api/history.dart' as rust_history;
 import '../rust/third_party/app/api/powder.dart' as rust_powder;
 import '../rust/third_party/app/api/powder.dart'
@@ -121,14 +130,26 @@ export '../rust/third_party/app/api/powder.dart'
         StripSpan,
         StripView;
 // The 3D view's, as `widgets/gear_view.dart` passes them to Swift: each node's paints and words
-// (M45 P29), and since P31 the bag screen's scene and what it says of each thing drawn.
+// (M45 P29), since P31 the bag screen's scene and what it says of each thing drawn, and since P32
+// the picker's: a search, a finding, what is chosen, and a request to the lab.
 export '../rust/third_party/app/api/gear.dart'
     show
         BagSceneView,
+        ChosenClub,
+        ChosenView,
+        GearAsk,
+        GearChoices,
+        GearDatabaseView,
+        GearFindingView,
         GearFinish,
+        GearHit,
+        GearKind,
         GearNodeView,
         GearPaintView,
+        GearRequestView,
+        GearVariantView,
         GearWordsView,
+        SameClubQuestion,
         SceneClubView,
         SceneGearView;
 export '../rust/third_party/app/api/profile.dart'
@@ -153,7 +174,7 @@ export '../rust/third_party/app/api/profile.dart'
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
 /// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
 /// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views. M45 P31
-/// added the bag screen's scene.
+/// added the bag screen's scene, and P32 the gear picker's eleven.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -471,6 +492,97 @@ abstract class GolfCore {
   /// no file. A [Refusal] is a bag the scene cannot be drawn from (two clubs in one slot), a bundled
   /// database that will not read, or a mesh that cannot be written to the cache. [M45 P31]
   Future<BagSceneView> bagScene({
+    required String root,
+    required String playerId,
+  });
+
+  /// Which copy of the gear database the phone reads, the one pushed from the lab if it is newer and
+  /// reads, else the one built in, with one line saying which (C6). A [Refusal] is a built-in copy
+  /// that will not read. [M45 P32]
+  Future<GearDatabaseView> gearDatabase({required String root});
+
+  /// The findings of [kind] whose make, model, year or variant names hold every word of [query], in
+  /// any case, by make, model and newest year. An empty query lists the kind, and no match is an empty
+  /// list. A [Refusal] is a database that will not read. [M45 P32]
+  Future<List<GearHit>> gearSearch({
+    required String root,
+    required GearKind kind,
+    required String query,
+  });
+
+  /// One finding, its clubs and its variants, as the picker chooses from it. A [Refusal] is an id the
+  /// database does not hold. [M45 P32]
+  Future<GearFindingView> gearFinding({
+    required String root,
+    required String findingId,
+  });
+
+  /// What the golfer has chosen: the bag carried, the ball in play and each club in the bag, with no
+  /// question. [M45 P32]
+  Future<GearChoices> gearChoices({
+    required String root,
+    required String playerId,
+  });
+
+  /// The bag carried and its colourway, `null` for the base look. Another replaces it. [M45 P32]
+  Future<GearChoices> chooseBag({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  });
+
+  /// Several clubs of one set at once. **It writes the bag**, each club's finding's spec as its entry,
+  /// and a different club in a slot retires the one there, so the answer's `ask` holds one question per
+  /// club retired. A club the set does not sell writes nothing, and is a [Refusal]. [M45 P32]
+  Future<GearChoices> chooseSet({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required List<String> clubs,
+    required String now,
+  });
+
+  /// One club of a set for its slot, as [chooseSet] of one. [M45 P32]
+  Future<GearChoices> chooseClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String findingId,
+    String? variant,
+    required String now,
+  });
+
+  /// A ball in play from [now], the one in play before it ending then. [M45 P32]
+  Future<GearChoices> chooseBall({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  });
+
+  /// The golfer's yes to a `SameClubQuestion`: the club now in [club]'s slot is the one declared at
+  /// [earlier], handed back as the question carried it. A [Refusal] is a club typed in by hand, which
+  /// has no link to say it with. [M45 P32]
+  Future<GearChoices> confirmSameClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String earlier,
+    required String now,
+  });
+
+  /// Ask the lab for what the database does not hold (D6), kept with a copy of its photo for the next
+  /// export. A [Refusal] is a request that asks for nothing, a photo with no extension to keep it by,
+  /// or a time with no offset, and keeps nothing. [M45 P32]
+  Future<GearRequestView> requestGear({required GearAsk ask});
+
+  /// Every request this golfer made, the newest first, each with what the database now holds for it.
+  /// [M45 P32]
+  Future<List<GearRequestView>> gearRequests({
     required String root,
     required String playerId,
   });
@@ -919,6 +1031,131 @@ class RustCore implements GolfCore {
     required String root,
     required String playerId,
   }) => _refusing(() => rust_gear.bagScene(root: root, playerId: playerId));
+
+  @override
+  Future<GearDatabaseView> gearDatabase({required String root}) =>
+      _refusing(() => rust_gear.gearDatabase(root: root));
+
+  @override
+  Future<List<GearHit>> gearSearch({
+    required String root,
+    required GearKind kind,
+    required String query,
+  }) => _refusing(
+    () => rust_gear.gearSearch(root: root, kind: kind, query: query),
+  );
+
+  @override
+  Future<GearFindingView> gearFinding({
+    required String root,
+    required String findingId,
+  }) =>
+      _refusing(() => rust_gear.gearFinding(root: root, findingId: findingId));
+
+  @override
+  Future<GearChoices> gearChoices({
+    required String root,
+    required String playerId,
+  }) => _refusing(() => rust_gear.gearChoices(root: root, playerId: playerId));
+
+  @override
+  Future<GearChoices> chooseBag({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.chooseBag(
+      root: root,
+      playerId: playerId,
+      findingId: findingId,
+      variant: variant,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<GearChoices> chooseSet({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required List<String> clubs,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.chooseSet(
+      root: root,
+      playerId: playerId,
+      findingId: findingId,
+      variant: variant,
+      clubs: clubs,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<GearChoices> chooseClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.chooseClub(
+      root: root,
+      playerId: playerId,
+      club: club,
+      findingId: findingId,
+      variant: variant,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<GearChoices> chooseBall({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.chooseBall(
+      root: root,
+      playerId: playerId,
+      findingId: findingId,
+      variant: variant,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<GearChoices> confirmSameClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String earlier,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.confirmSameClub(
+      root: root,
+      playerId: playerId,
+      club: club,
+      earlier: earlier,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<GearRequestView> requestGear({required GearAsk ask}) =>
+      _refusing(() => rust_gear.requestGear(ask: ask));
+
+  @override
+  Future<List<GearRequestView>> gearRequests({
+    required String root,
+    required String playerId,
+  }) => _refusing(() => rust_gear.gearRequests(root: root, playerId: playerId));
 }
 
 Future<T> _refusing<T>(Future<T> Function() call) async {

@@ -6,7 +6,7 @@
 // a file a person can read whole. P18 landed `documentsDir` and `readScreen`, and P20 the four that
 // `PhotoSource` answers: `cameraAvailable`, `takePhoto`, `pickPhotos` and `share`. M46 P22 landed
 // `decodePhoto`, which `PhotoDecode` answers, and `takePhoto`'s `overlay`, which M44 P14 gave the
-// powder line's words.
+// powder line's words. M45 P32 gave `pickPhotos` a `limit`, for a gear request's one photo.
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
 // Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
@@ -56,7 +56,16 @@ enum PhoneChannel {
                     })
                 }
             case "pickPhotos":
-                PhotoSource.pickPhotos { picked in
+                // Refused before the picker is shown, as `takePhoto`'s overlay is.
+                guard let limit = limit(call.arguments) else {
+                    result(
+                        FlutterError(
+                            code: "bad_arguments",
+                            message: "pickPhotos takes {limit: an Int of 0 or more}, or nothing",
+                            details: nil))
+                    return
+                }
+                PhotoSource.pickPhotos(limit: limit) { picked in
                     answer(
                         result,
                         picked.map { pick in
@@ -84,6 +93,15 @@ enum PhoneChannel {
         guard let arguments = arguments as? [String: Any] else { return nil }
         guard let name = arguments["overlay"] else { return .screen }
         return (name as? String).flatMap(PhotoSource.Overlay.init(rawValue:))
+    }
+
+    /// `pickPhotos`' limit: 0, any number, when Dart names none, which is how Record and the drills
+    /// call it, and `nil` for one that is not a count. [M45 P32]
+    private static func limit(_ arguments: Any?) -> Int? {
+        guard let arguments else { return 0 }
+        guard let arguments = arguments as? [String: Any] else { return nil }
+        guard let limit = arguments["limit"] else { return 0 }
+        return (limit as? Int).flatMap { $0 >= 0 ? $0 : nil }
     }
 
     /// `{"path": String, "capturedAt": String}`: the file under `tmp/`, and its time as RFC 3339 with an

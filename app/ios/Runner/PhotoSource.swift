@@ -167,11 +167,14 @@ enum PhotoSource {
 
     // MARK: - Library
 
-    /// The library picker, any number of images. Answers an empty pick if the golfer cancels.
-    static func pickPhotos(_ done: @escaping (Result<Pick, Failure>) -> Void) {
+    /// The library picker, any number of images, or at most `limit` when it is above 0: a gear
+    /// request's photo is one (the M45 plan's P32), and with a limit of 1 the picker closes on the
+    /// first tap. Answers an empty pick if the golfer cancels.
+    static func pickPhotos(limit: Int = 0, _ done: @escaping (Result<Pick, Failure>) -> Void) {
         guard active == nil else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
-        let session = LibrarySession(reply: { done(.success($0)) }, closed: { active = nil })
+        let session = LibrarySession(
+            limit: limit, reply: { done(.success($0)) }, closed: { active = nil })
         active = session
         session.present(from: top)
     }
@@ -490,10 +493,13 @@ private final class PaddedLabel: UILabel {
 
 /// One library presentation: the picker, and the copies of what was picked.
 private final class LibrarySession: NSObject, PHPickerViewControllerDelegate {
+    /// `PHPickerConfiguration.selectionLimit`'s: 0 is any number.
+    private let limit: Int
     private let reply: (PhotoSource.Pick) -> Void
     private let closed: () -> Void
 
-    init(reply: @escaping (PhotoSource.Pick) -> Void, closed: @escaping () -> Void) {
+    init(limit: Int, reply: @escaping (PhotoSource.Pick) -> Void, closed: @escaping () -> Void) {
+        self.limit = limit
         self.reply = reply
         self.closed = closed
     }
@@ -501,7 +507,7 @@ private final class LibrarySession: NSObject, PHPickerViewControllerDelegate {
     func present(from presenter: UIViewController) {
         var configuration = PHPickerConfiguration()
         configuration.filter = .images
-        configuration.selectionLimit = 0
+        configuration.selectionLimit = limit
         // The asset as it is, so an original HEIC stays a HEIC rather than becoming a JPEG on the way.
         configuration.preferredAssetRepresentationMode = .current
         let picker = PHPickerViewController(configuration: configuration)

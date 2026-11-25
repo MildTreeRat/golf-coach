@@ -201,6 +201,31 @@ void main() {
     expect(pick.skipped, isEmpty);
   });
 
+  test('one photo asks the library for a limit of one, and a batch asks with no arguments as it always '
+      'has', () async {
+    final calls = mock({
+      'pickPhotos': (_) => {
+        'photos': [
+          {
+            'path': '/tmp/library/b2-1/IMG_3001.heic',
+            'capturedAt': '2026-11-25T14:30:00-06:00',
+          },
+        ],
+        'skipped': <Object?>[],
+      },
+    });
+
+    final one = await phone.pickPhoto();
+    await phone.pickPhotos();
+
+    expect(one.photos.single.path, '/tmp/library/b2-1/IMG_3001.heic');
+    expect(one.photos.single.source, ReadSource.library_);
+    expect(calls.map((call) => call.arguments), [
+      {'limit': 1},
+      null,
+    ]);
+  });
+
   test(
     'share sends the path and answers whether an action was finished',
     () async {

@@ -180,6 +180,92 @@ class AppModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Carry the bag [findingId] in its colourway [variant] (`null` for the base look). Throws
+  /// [Refusal] with Rust's sentence, having changed nothing. [M45 P32]
+  ///
+  /// **Each of the five gear writes reads the bag again after it, as [setSlot] answers it**, the ones
+  /// that leave the bag as it was included. A set or a club chosen writes the bag behind the model,
+  /// and a bag, a ball or a yes changes what the bag screen draws, which reads its scene again only
+  /// when [bag] is a new list (the M45 plan's P31 finding 9). Each answers Rust's [GearChoices], whose
+  /// `ask` the picker puts to the golfer at once.
+  Future<GearChoices> chooseBag(String findingId, String? variant) =>
+      _gearWrite(
+        () => core.chooseBag(
+          root: root,
+          playerId: _golfer!.playerId,
+          findingId: findingId,
+          variant: variant,
+          now: _now(),
+        ),
+      );
+
+  /// Put [clubs] of the set [findingId] in the bag, in its [variant] if it is sold in several, as
+  /// [chooseBag] writes. Throws [Refusal] with Rust's sentence, having changed nothing. [M45 P32]
+  Future<GearChoices> chooseSet(
+    String findingId,
+    String? variant,
+    List<String> clubs,
+  ) => _gearWrite(
+    () => core.chooseSet(
+      root: root,
+      playerId: _golfer!.playerId,
+      findingId: findingId,
+      variant: variant,
+      clubs: clubs,
+      now: _now(),
+    ),
+  );
+
+  /// Put [club] of the set [findingId] in its slot, as [chooseSet] of one. [M45 P32]
+  Future<GearChoices> chooseClub(
+    String club,
+    String findingId,
+    String? variant,
+  ) => _gearWrite(
+    () => core.chooseClub(
+      root: root,
+      playerId: _golfer!.playerId,
+      club: club,
+      findingId: findingId,
+      variant: variant,
+      now: _now(),
+    ),
+  );
+
+  /// Put the ball [findingId] in play from now, in its colour [variant], as [chooseBag] writes.
+  /// [M45 P32]
+  Future<GearChoices> chooseBall(String findingId, String? variant) =>
+      _gearWrite(
+        () => core.chooseBall(
+          root: root,
+          playerId: _golfer!.playerId,
+          findingId: findingId,
+          variant: variant,
+          now: _now(),
+        ),
+      );
+
+  /// The golfer's yes to a question a choice asked: the club in [club]'s slot is the one declared at
+  /// [earlier], handed back as the question carried it. Throws [Refusal] with Rust's sentence.
+  /// [M45 P32]
+  Future<GearChoices> confirmSameClub(String club, String earlier) =>
+      _gearWrite(
+        () => core.confirmSameClub(
+          root: root,
+          playerId: _golfer!.playerId,
+          club: club,
+          earlier: earlier,
+          now: _now(),
+        ),
+      );
+
+  Future<GearChoices> _gearWrite(Future<GearChoices> Function() write) async {
+    final answer = await write();
+    _bag = await core.bagSlots(root: root, playerId: _golfer!.playerId);
+    notifyListeners();
+    return answer;
+  }
+
   /// Setup's last step. Only with a club in the bag, since [Stage.bag] is what an empty one opens on.
   void finishSetup() {
     if (_stage != Stage.bag || _bag.isEmpty) {

@@ -198,6 +198,47 @@ class FakeCore implements GolfCore {
   /// before P31 pin, since the bag screen reads its scene after each change those tests make.
   final List<String> scenesRead = [];
 
+  /// What `gear_search` answers, by `'<kind> <query>'` (`'clubSet t150'`, or `'bag '` for the empty
+  /// query): a list of [GearHit], or a `String` it refuses with. A search with nothing here answers no
+  /// match, which is an answer Rust gives and holds no sentence. [M45 P32]
+  final Map<String, Object> gearSearches = {};
+
+  /// Each finding by id, as `gear_finding` answers it: a [GearFindingView], or a `String` it refuses
+  /// with. An id with nothing here fails the test. [M45 P32]
+  final Map<String, Object> gearFindings = {};
+
+  /// What `gear_choices` answers, by player id: a [GearChoices], or a `String` it refuses with. A
+  /// golfer with nothing here has chosen nothing, each club in the fake's bag typed in. [M45 P32]
+  final Map<String, Object> gearChoiceViews = {};
+
+  /// What each `choose_bag`, `choose_set`, `choose_club`, `choose_ball` and `confirm_same_club`
+  /// answers, in the order called: a [GearChoices], or a `String` it refuses with, or a function
+  /// answering one, called when its turn comes, for a test whose choice changes the fake's [bags]. A
+  /// call with nothing queued fails the test, since a choice's answer carries Rust's questions.
+  /// [M45 P32]
+  final List<Object> choiceAnswers = [];
+
+  /// What each `request_gear` answers, in order: a [GearRequestView], or a `String` it refuses with. A
+  /// call with nothing queued fails the test. **An answered request is put first in the golfer's
+  /// [gearRequestLists]**, since `gear_requests` lists what `request_gear` kept, newest first.
+  /// [M45 P32]
+  final List<Object> requestAnswers = [];
+
+  /// Every request `request_gear` was given, in order. [M45 P32]
+  final List<GearAsk> asked = [];
+
+  /// What `gear_requests` answers, by player id: a list of [GearRequestView], or a `String` it refuses
+  /// with. A golfer with nothing here has asked for nothing. [M45 P32]
+  final Map<String, Object> gearRequestLists = {};
+
+  /// What `gear_database` answers.
+  GearDatabaseView gearDatabaseView = GearDatabaseView(
+    revision: 3,
+    pushed: false,
+    findings: 15,
+    summary: 'Gear database revision 3, built into the app, 15 findings',
+  );
+
   /// What `about` answers.
   AboutView aboutView = const AboutView(
     analysisVersion: 17,
@@ -880,6 +921,176 @@ class FakeCore implements GolfCore {
         plainScene(playerId, bags[playerId] ?? const []);
   }
 
+  @override
+  Future<GearDatabaseView> gearDatabase({required String root}) async {
+    calls.add('gearDatabase');
+    return gearDatabaseView;
+  }
+
+  @override
+  Future<List<GearHit>> gearSearch({
+    required String root,
+    required GearKind kind,
+    required String query,
+  }) async {
+    calls.add('gearSearch ${kind.name} $query');
+    final answer = gearSearches['${kind.name} $query'];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as List<GearHit>? ?? const [];
+  }
+
+  @override
+  Future<GearFindingView> gearFinding({
+    required String root,
+    required String findingId,
+  }) async {
+    calls.add('gearFinding $findingId');
+    final answer = gearFindings[findingId];
+    if (answer == null) {
+      throw StateError('gearFinding $findingId with no finding given');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as GearFindingView;
+  }
+
+  @override
+  Future<GearChoices> gearChoices({
+    required String root,
+    required String playerId,
+  }) async {
+    calls.add('gearChoices $playerId');
+    final answer = gearChoiceViews[playerId];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as GearChoices? ??
+        GearChoices(
+          playerId: playerId,
+          clubs: [
+            for (final slot in bags[playerId] ?? const <BagSlot>[])
+              ChosenClub(club: slot.club),
+          ],
+          ask: const [],
+        );
+  }
+
+  @override
+  Future<GearChoices> chooseBag({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) async {
+    calls.add('chooseBag $findingId $variant');
+    nows.add(now);
+    return _choiceAnswer('chooseBag');
+  }
+
+  @override
+  Future<GearChoices> chooseSet({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required List<String> clubs,
+    required String now,
+  }) async {
+    calls.add('chooseSet $findingId $variant ${clubs.join(',')}');
+    nows.add(now);
+    return _choiceAnswer('chooseSet');
+  }
+
+  @override
+  Future<GearChoices> chooseClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) async {
+    calls.add('chooseClub $club $findingId $variant');
+    nows.add(now);
+    return _choiceAnswer('chooseClub');
+  }
+
+  @override
+  Future<GearChoices> chooseBall({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) async {
+    calls.add('chooseBall $findingId $variant');
+    nows.add(now);
+    return _choiceAnswer('chooseBall');
+  }
+
+  @override
+  Future<GearChoices> confirmSameClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String earlier,
+    required String now,
+  }) async {
+    calls.add('confirmSameClub $club $earlier');
+    nows.add(now);
+    return _choiceAnswer('confirmSameClub');
+  }
+
+  @override
+  Future<GearRequestView> requestGear({required GearAsk ask}) async {
+    calls.add('requestGear ${ask.kind.name}');
+    asked.add(ask);
+    nows.add(ask.now);
+    if (requestAnswers.isEmpty) {
+      throw StateError('requestGear with no answer queued');
+    }
+    final answer = requestAnswers.removeAt(0);
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    final kept = answer as GearRequestView;
+    final listed = gearRequestLists[ask.playerId];
+    gearRequestLists[ask.playerId] = [
+      kept,
+      if (listed is List<GearRequestView>) ...listed,
+    ];
+    return kept;
+  }
+
+  @override
+  Future<List<GearRequestView>> gearRequests({
+    required String root,
+    required String playerId,
+  }) async {
+    calls.add('gearRequests $playerId');
+    final answer = gearRequestLists[playerId];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return List.of(answer as List<GearRequestView>? ?? const []);
+  }
+
+  GearChoices _choiceAnswer(String call) {
+    if (choiceAnswers.isEmpty) {
+      throw StateError('$call with no answer queued');
+    }
+    final queued = choiceAnswers.removeAt(0);
+    final answer = queued is Object Function() ? queued() : queued;
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as GearChoices;
+  }
+
   DrillView _drillAction(String call, String club) {
     if (drillActionAnswers.isEmpty) {
       throw StateError('$call with no answer queued');
@@ -984,7 +1195,7 @@ String? rustDisplay(double? loft) {
 /// The phone with no Swift behind it.
 ///
 /// The camera, the library and the reader answer what a test queues, in order: each [takePhoto] the
-/// next of [taken] (`null` is a cancel), each [pickPhotos] the next of [picks], each [readScreen]
+/// next of [taken] (`null` is a cancel), each [pickPhotos] and [pickPhoto] the next of [picks], each [readScreen]
 /// the next of [reads], and each [decodePhoto] the next of [decodes]. A call with nothing queued
 /// fails the test, since the test did not say what the golfer did. [calls] logs every call in order.
 class FakePhone implements Phone {
@@ -1076,6 +1287,16 @@ class FakePhone implements Phone {
     calls.add('pickPhotos');
     if (picks.isEmpty) {
       throw StateError('pickPhotos with no pick queued');
+    }
+    return picks.removeAt(0);
+  }
+
+  /// The next of [picks], as [pickPhotos] answers, logged as `pickPhoto`. [M45 P32]
+  @override
+  Future<PhotoPick> pickPhoto() async {
+    calls.add('pickPhoto');
+    if (picks.isEmpty) {
+      throw StateError('pickPhoto with no pick queued');
     }
     return picks.removeAt(0);
   }
