@@ -1,3 +1,4 @@
+import 'package:flutter/rendering.dart' show PlatformViewHitTestBehavior;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
@@ -14,6 +15,12 @@ import '../core/core_api.dart';
 /// the camera as gestures leave it (C3), which is a view's state measured in turns and fractions of
 /// the view, never in millimetres. Since P29 it passes each node's paints and words the same way,
 /// and `GearLook.swift` draws a material Rust sent nothing for from its own table.
+///
+/// Since P30 the view answers Flutter's own gestures (C3), since Flutter's integration tests can
+/// drive those and cannot drive a native recognizer under a platform view: one finger turns what is
+/// drawn, two pinch and pan it, a double tap goes back to where the eye started, and a tap asks
+/// Swift what it landed on. The platform view itself takes no pointer (`transparent`), so no tap is
+/// lost to it in Flutter's arena.
 
 /// One mesh to draw: what a tap's hit-test will answer, the file Rust wrote, where it stands, and
 /// what it is drawn in.
@@ -155,6 +162,108 @@ class GearCamera {
   @override
   String toString() =>
       'GearCamera(yaw $yawDeg°, pitch $pitchDeg°, zoom $zoom, pan $panX, $panY)';
+
+  /// How far a one-finger drag turns the eye: across the view's width is half a turn, and the same
+  /// rate up and down, so a turn follows the finger alike both ways. P30's, by feel: about half a
+  /// degree a point on a phone held upright, as product viewers turn. P46 is where it is revised.
+  static const degreesPerWidth = 180.0;
+
+  /// Swift's own stop on the pitch (`GearView.Camera`), kept here too so that a drag past the pole
+  /// builds up no turn Swift would not show, which the finger would have to undo before the
+  /// picture moved again.
+  static const maxPitchDeg = 89.0;
+
+  /// The zooms a pinch stays between: from half the size that frames everything to close enough
+  /// that, with a whole club framed, its head is several times a phone's width and a strike on its
+  /// face can be told from its neighbour (P33's face map). P30's, estimated from a club's length
+  /// against its head's and not measured on a face map, so P33 or P46 revises it.
+  static const minZoom = 0.5;
+  static const maxZoom = 25.0;
+
+  GearCamera _with({
+    double? yawDeg,
+    double? pitchDeg,
+    double? zoom,
+    double? panX,
+    double? panY,
+  }) => GearCamera(
+    yawDeg: yawDeg ?? this.yawDeg,
+    pitchDeg: pitchDeg ?? this.pitchDeg,
+    zoom: zoom ?? this.zoom,
+    panX: panX ?? this.panX,
+    panY: panY ?? this.panY,
+  );
+
+  /// A point of a view of [size], in logical pixels from its top left, as a pan reads it: right and
+  /// up of the view's centre, in the view's heights.
+  static Offset _inHeights(Offset at, Size size) => Offset(
+    (at.dx - size.width / 2) / size.height,
+    (size.height / 2 - at.dy) / size.height,
+  );
+
+  /// One finger moved [delta] logical pixels over a view of [size]: what is drawn turns with it, as
+  /// a club held at its centre would. A finger moving right turns its face to the right, so the eye
+  /// goes the other way (yaw toward `-x`), and a finger moving down tips its top toward the viewer,
+  /// so the eye rises.
+  GearCamera turnedBy(Offset delta, Size size) {
+    final rate = degreesPerWidth / size.width;
+    return _with(
+      yawDeg: yawDeg - delta.dx * rate,
+      pitchDeg: (pitchDeg + delta.dy * rate).clamp(-maxPitchDeg, maxPitchDeg),
+    );
+  }
+
+  /// Two fingers whose midpoint moved from [from] to [to] (logical pixels from the view's top left)
+  /// while they spread by [factor]: what was under the fingers stays under them. So the zoom is
+  /// about the fingers and not the view's centre, and fingers that move together and do not spread
+  /// pan by P28's rule, a view's height of finger one unit of pan.
+  ///
+  /// A pan is where the centre of what is drawn stands, in the view's heights, and any point of it
+  /// at that depth stands its own offset times the zoom from there. So the point under [from] is
+  /// under [to] after the zoom grows by `s` when the pan becomes `to - s * (from - pan)`. Exact at
+  /// that depth, and near enough nearer and further for a finger not to feel it.
+  GearCamera pinchedBy({
+    required Offset from,
+    required Offset to,
+    required double factor,
+    required Size size,
+  }) {
+    final zoomed = (zoom * factor).clamp(minZoom, maxZoom);
+    final s = zoomed / zoom;
+    final before = _inHeights(from, size);
+    final after = _inHeights(to, size);
+    return _with(
+      zoom: zoomed,
+      panX: after.dx - s * (before.dx - panX),
+      panY: after.dy - s * (before.dy - panY),
+    );
+  }
+}
+
+/// What a tap landed on (C3): the node drawn nearest the eye under the finger and the group of it,
+/// as Swift found them. Neither where the tap met only the background.
+@immutable
+class GearPick {
+  const GearPick({this.node, this.group});
+
+  /// The node's name, as Rust named it (`GearNodeView.name`).
+  final String? node;
+
+  /// The group of the node's mesh the tap met: `face`, `body`, `grip` and the like.
+  final String? group;
+
+  factory GearPick.fromMap(Map<Object?, Object?> map) =>
+      GearPick(node: map['node'] as String?, group: map['group'] as String?);
+
+  @override
+  bool operator ==(Object other) =>
+      other is GearPick && other.node == node && other.group == group;
+
+  @override
+  int get hashCode => Object.hash(node, group);
+
+  @override
+  String toString() => 'GearPick($node, $group)';
 }
 
 /// One group of a node as Swift drew it (P29): its surface, where that came from, and its words.
@@ -324,14 +433,33 @@ class GearViewReport {
 
 /// One view's channel, `golf/gear-view/<view id>`, opened when Flutter has made the view.
 class GearViewController {
-  GearViewController(int viewId)
+  GearViewController(int viewId, {this._camera = GearCamera.home})
     : channel = MethodChannel('golf/gear-view/$viewId');
 
   final MethodChannel channel;
 
+  GearCamera _camera;
+
+  /// The camera last sent, or the one the view started with: where the next gesture starts from,
+  /// so that a gesture after a [setCamera] carries on from it. As sent, which Swift may have
+  /// clamped; [report] says what it took. [M45 P30]
+  GearCamera get camera => _camera;
+
   /// Moves the eye. Swift clamps what would leave no picture, and [report] says what it took.
-  Future<void> setCamera(GearCamera camera) =>
-      channel.invokeMethod<void>('camera', camera.toMap());
+  Future<void> setCamera(GearCamera camera) {
+    _camera = camera;
+    return channel.invokeMethod<void>('camera', camera.toMap());
+  }
+
+  /// What is drawn at [at], in logical pixels from the view's top left: Swift casts the eye's ray
+  /// through it. [M45 P30]
+  Future<GearPick> hit(Offset at) async {
+    final answer = await channel.invokeMapMethod<Object?, Object?>('hit', {
+      'x': at.dx,
+      'y': at.dy,
+    });
+    return GearPick.fromMap(answer!);
+  }
 
   Future<GearViewReport> report() async {
     final answer = await channel.invokeMapMethod<Object?, Object?>('report');
@@ -341,13 +469,14 @@ class GearViewController {
 
 /// The view itself. Its [nodes] are drawn for the view's life: Flutter hands a platform view its
 /// creation parameters once, so a different set of meshes is a new view (a new key).
-class GearView extends StatelessWidget {
+class GearView extends StatefulWidget {
   const GearView({
     super.key,
     required this.nodes,
     required this.background,
     this.camera = GearCamera.home,
     this.onCreated,
+    this.onPick,
   });
 
   static const viewType = 'gear-view';
@@ -357,10 +486,16 @@ class GearView extends StatelessWidget {
   /// What is behind the meshes, the screen's own colour.
   final Color background;
 
-  /// Where the eye starts. Later moves go through [GearViewController.setCamera].
+  /// Where the eye starts, and where a double tap takes it back to. Later moves go through
+  /// [GearViewController.setCamera], which gestures call too.
   final GearCamera camera;
 
   final ValueChanged<GearViewController>? onCreated;
+
+  /// What a tap landed on, once Swift has answered. With none, a tap does nothing. With one, a tap
+  /// is asked about once a double tap's window has passed, so a double tap is never taken for two.
+  /// [M45 P30]
+  final ValueChanged<GearPick>? onPick;
 
   /// The creation parameters as `GearView.swift` reads them.
   @visibleForTesting
@@ -371,10 +506,78 @@ class GearView extends StatelessWidget {
   };
 
   @override
-  Widget build(BuildContext context) => UiKitView(
-    viewType: viewType,
-    creationParams: creationParams,
-    creationParamsCodec: const StandardMessageCodec(),
-    onPlatformViewCreated: (id) => onCreated?.call(GearViewController(id)),
+  State<GearView> createState() => _GearViewState();
+}
+
+/// The gestures (C3), each a new camera sent over the view's channel, and the tap's question.
+/// [M45 P30]
+class _GearViewState extends State<GearView> {
+  GearViewController? _controller;
+
+  /// The pinch's spread at its last update: Flutter's `scale` runs from the gesture's start, and a
+  /// finger lifted or added starts it again, so each update applies its own step.
+  double _lastScale = 1;
+
+  void _created(int id) {
+    final controller = GearViewController(id, camera: widget.camera);
+    _controller = controller;
+    widget.onCreated?.call(controller);
+  }
+
+  void _started(ScaleStartDetails details) => _lastScale = 1;
+
+  void _moved(ScaleUpdateDetails details) {
+    final controller = _controller;
+    final size = context.size;
+    if (controller == null || size == null || size.isEmpty) {
+      return;
+    }
+    final camera = controller.camera;
+    if (details.pointerCount < 2) {
+      controller.setCamera(camera.turnedBy(details.focalPointDelta, size));
+      return;
+    }
+    final factor = details.scale / _lastScale;
+    _lastScale = details.scale;
+    controller.setCamera(
+      camera.pinchedBy(
+        from: details.localFocalPoint - details.focalPointDelta,
+        to: details.localFocalPoint,
+        factor: factor,
+        size: size,
+      ),
+    );
+  }
+
+  void _home() => _controller?.setCamera(widget.camera);
+
+  Future<void> _tapped(TapUpDetails details) async {
+    final controller = _controller;
+    final onPick = widget.onPick;
+    if (controller == null || onPick == null) {
+      return;
+    }
+    final hit = await controller.hit(details.localPosition);
+    if (mounted) {
+      onPick(hit);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    behavior: HitTestBehavior.opaque,
+    onScaleStart: _started,
+    onScaleUpdate: _moved,
+    onDoubleTap: _home,
+    onTapUp: widget.onPick == null ? null : _tapped,
+    child: UiKitView(
+      viewType: GearView.viewType,
+      creationParams: widget.creationParams,
+      creationParamsCodec: const StandardMessageCodec(),
+      // Flutter's gestures above are the view's only ones. Hit, the platform view would join each
+      // pointer's arena ahead of them, and win every tap the arena's sweep decides.
+      hitTestBehavior: PlatformViewHitTestBehavior.transparent,
+      onPlatformViewCreated: _created,
+    ),
   );
 }

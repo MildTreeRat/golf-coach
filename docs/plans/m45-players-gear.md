@@ -80,7 +80,7 @@ done:
 | **P27** | 🪟 Facade: the face map and the ball view | ✅ Done *(2026-11-25)* |
 | **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ✅ Done *(2026-11-25)* |
 | **P29** | 🍎 Materials, lettering and light | ✅ Done *(2026-11-25)* — resumed; the studio now reaches the models |
-| **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ⬜ |
+| **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ✅ Done *(2026-11-25)* |
 | **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ⬜ |
 | **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ⬜ |
 | **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ⬜ |
@@ -3079,3 +3079,67 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    reflection, which is how a black crown looks. A two-tone grip (P13's finding 6) still has one group.
 8. **For P47**: the docs naming the app's native code should list `GearLook.swift` beside
    `GearView.swift`.
+
+### P30 (2026-11-25)
+
+1. **What landed.** `app/lib/src/widgets/gear_view.dart`: `GearView` is now stateful, a
+   `GestureDetector` over the `UiKitView` (C3). One finger turns (`GearCamera.turnedBy`), two pinch
+   and pan in one step (`GearCamera.pinchedBy`), a double tap sends the view's starting `camera`
+   again, and a tap asks Swift and hands `onPick` a `GearPick` (`node` and `group`, both `null` on
+   the background). The bridge already has a `GearHit` (a search result), hence the name.
+   `GearViewController` gains `camera` (the last sent, which every gesture starts from, so a
+   gesture after a `setCamera` carries on from it) and `hit(Offset)`. `app/ios/Runner/GearView.swift`
+   gains the channel method `hit` (`{x, y}` in the view's points, answering `{node, group}`), `Eye`
+   (the eye as `aim` placed it, in millimetres) and `Target` (each node's placed triangles and box,
+   kept from `draw`). `aim` now works in millimetres and hands RealityKit metres, and
+   `Gmesh.box(placedBy:)` became `placed(by:)`, which also keeps the vertices. Tests:
+   `app/test/gear_view_test.dart` gains 6 (each gesture's camera on the test's 800 by 600 view, the
+   pinch's algebra, the tap's question), and `flutter test` passes 275.
+   `app/integration_test/gear_view_test.dart` gains 3, and `sim_test.sh` passes all 11, P28's and
+   P29's eight with them. `flutter analyze`, `dart format` and `swiftc -typecheck` (no warning) are
+   clean, and docs truth passes. No crate changed, so no cargo gate or clippy count moved, and
+   `spec/`, `gear/` and every version key are unchanged.
+2. **The platform view must not be hit** (`hitTestBehavior: transparent`). Hit, its own recognizer
+   joins each pointer's arena ahead of the `GestureDetector` round it and wins every tap the
+   arena's sweep decides. Tried once with the default `opaque`: the host test's two taps reached no
+   `hit` at all, and the pinch started at a different span. Then reverted.
+3. **Where a gesture starts is Flutter's, and differs.** `GestureDetector`'s default
+   `DragStartBehavior.start` (kept, as `InteractiveViewer` keeps it) drops the moves before the one
+   that crosses the slop, so a turn has no jump. That move itself is applied for one finger (a
+   40-point start turned the Simulator's view 17.9°) and not for a pinch accepted on its spread,
+   whose span is then measured from acceptance. So every test counts from the camera after the
+   first move, and pins every move after it exactly.
+4. **The tap is Swift's own ray test, held to the pixels.** Not RealityKit's `hitTest`, which needs
+   a collision shape per model: an exact one is iOS 18's alone, and the convex one older systems
+   have would wrap the bag round the clubs in it. The ray is cast from `Eye`, through the very
+   vertices drawn, nearest first, only between the near and far planes the picture is clipped to.
+   **The pin**: on a head turned, zoomed 1.6 and panned, 246 points the screenshot shows drawn and 897
+   it shows bare (each with a 9-pixel square of one kind round it) agree with `hit` with no miss, and
+   the face, body, grooves and hosel are each hit. That also confirms RealityKit's field of view is
+   the vertical one P28's framing assumed. **Speed, in the debug build**: 0.11 ms a round trip on
+   one head, and 0.44 ms on the fanned scene of 30 nodes, so a tap is answered at once. The loop is
+   flat scalars, since the debug build does not specialise `SIMD3`.
+5. **The gestures' numbers, all P30's and none measured** (`GearCamera`): a drag across the view's
+   width turns 180°, at the same rate up and down; the pitch stops at 89°, Swift's stop mirrored so
+   a drag past the pole leaves nothing to undo; a pinch stays between zoom 0.5 and 25; a pinch zooms
+   about the fingers, the pan becoming `to - s * (from - pan)`. The double tap jumps home with no
+   animation. With `onPick` set, a single tap is asked about only after a double tap's window
+   (about 300 ms). **For P46**: these are where feel is revised. The Simulator tests drive Flutter's
+   gestures with synthetic events, so the engine's forwarding of a real touch onto a transparent
+   platform view has not been exercised; P46 is the first real finger.
+6. **For P31: picking in the bag scene.** A pick names a node; map it to a club by
+   `SceneClubView.headNode` and `shaftNode`, as the third new test does. Fanned out at home on a
+   portrait iPhone 17 (`target/m45/gear_hit_fanned.png`, gitignored), the fourteen clubs span the
+   screen with each shaft about 2 points wide and each head about 15. Taps on drawn points reached
+   all 14 clubs, but a finger is wider than a shaft, and a tap between two clubs lands on the bag
+   or on nothing. So the list under the bag that P31's section already asks for is the dependable
+   way to reach a club, and a pick that lands on the bag while the clubs are fanned is P31's to
+   decide. The camera lives in `GearViewController.camera`, so P31's channel method for new
+   matrices (P28's finding 7) leaves it where the golfer put it.
+7. **For P33**: a tap on the head answers its group, so `face` is there if the face map wants a
+   tap. A double tap returns to `GearView.camera`, so the club view's starting camera is its
+   home.
+8. **For P37**: a model drawn outside `draw` needs a `Target` in the view's `targets`, or taps go
+   through it, as it needs P29's light receiver. A scanned head is one of these.
+9. **For P47**: the docs naming the app's native code should give `GearView.swift`'s `hit` channel
+   method, and those naming the widgets `GearPick` and the gestures in `widgets/gear_view.dart`.

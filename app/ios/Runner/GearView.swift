@@ -19,6 +19,8 @@
 // as Rust's `GearPaintView` and `GearWordsView` hold them; and then on the view's own channel,
 // `golf/gear-view/<view id>`:
 //   "camera" {camera} -> null, the camera moved there;
+//   "hit" {"x": Double, "y": Double} -> {"node": String or null, "group": String or null}, what a
+//         tap at that point of the view (its points, from the top left) lands on (P30);
 //   "report" -> {"drawn": Bool, "environment": Bool, "environmentNote": String or null,
 //                "nodes": [{"name", "vertexCount", "indexCount", "groups", "materials",
 //                           "surfaces", "error"}],
@@ -30,7 +32,8 @@
 // straight in front (looking down `-z`, so at a club's face), zoom divides the distance that frames
 // them all seen from there, and pan moves what is drawn right and up by that fraction of the view's
 // height. So Dart holds gestures and never a size, and a finger dragged the view's height is one
-// unit of pan.
+// unit of pan. A tap is Dart's gesture too, and what it lands on is this file's answer, cast from the
+// eye `aim` placed through the very vertices drawn (P30).
 
 import Combine
 import Flutter
@@ -109,6 +112,158 @@ enum GearView {
         }
     }
 
+    /// Where `aim` last stood the eye and how it sees, in the view's millimetres: what a tap's ray
+    /// is cast from, so that a tap finds what is drawn where it is drawn. [M45 P30]
+    struct Eye {
+        let position: SIMD3<Float>
+        /// Unit vectors: from what is looked at toward the eye, and the view's right and up.
+        let back: SIMD3<Float>
+        let right: SIMD3<Float>
+        let up: SIMD3<Float>
+        /// The vertical field of view's half angle's tangent. RealityKit's field of view is the
+        /// vertical one, which P28's framing already relied on and P30's pin on the pixels holds.
+        let tanHalfVertical: Float
+        /// The view's size in points when it was aimed.
+        let size: CGSize
+        /// The planes the picture is clipped to, as distances along the eye's line of sight.
+        let near: Float
+        let far: Float
+
+        /// The ray through a point of the view, in its points from the top left: from the eye, a
+        /// unit direction. `nil` for a view with no size yet.
+        func ray(x: Double, y: Double) -> SIMD3<Float>? {
+            guard size.width > 0, size.height > 0 else { return nil }
+            let aspect = Float(size.width / size.height)
+            let across = Float(2 * x / size.width - 1) * tanHalfVertical * aspect
+            let upward = Float(1 - 2 * y / size.height) * tanHalfVertical
+            return simd_normalize(-back + right * across + up * upward)
+        }
+    }
+
+    /// What a tap can land on: one drawn node's triangles, placed in the view's millimetres, with
+    /// the box round them, so that a ray missing the box tests none of them. [M45 P30]
+    ///
+    /// The tap is answered from these and not from RealityKit's `hitTest`, which needs a collision
+    /// shape per model: an exact one is iOS 18's alone (`generateStaticMesh`), and the convex one
+    /// older systems have would wrap the bag round the clubs standing in it. The ray is cast from
+    /// `Eye`, the camera `aim` placed, and P30's pin is that it agrees with the pixels drawn.
+    struct Target {
+        let name: String
+        /// Each vertex's `x`, `y`, `z`, flat. Scalars and not `SIMD3`, because the app's debug build
+        /// (every Simulator test's) does not specialise `SIMD3`'s arithmetic, and the tap loop is
+        /// the one place a whole bag's triangles are walked in one go.
+        let xyz: [Float]
+        let indices: [UInt32]
+        let groups: [Gmesh.Group]
+        let low: SIMD3<Float>
+        let high: SIMD3<Float>
+
+        /// Where along the ray it enters the box, `nil` where it misses the box or the box is
+        /// wholly behind the eye.
+        func entry(from origin: SIMD3<Float>, along direction: SIMD3<Float>) -> Float? {
+            var enter: Float = 0
+            var leave = Float.infinity
+            for axis in 0..<3 {
+                let o = origin[axis]
+                let d = direction[axis]
+                if d == 0 {
+                    if o < low[axis] || o > high[axis] { return nil }
+                    continue
+                }
+                let a = (low[axis] - o) / d
+                let b = (high[axis] - o) / d
+                enter = max(enter, min(a, b))
+                leave = min(leave, max(a, b))
+                if enter > leave { return nil }
+            }
+            return enter
+        }
+
+        /// The nearest of the node's triangles the ray meets beyond `from` and short of `before`,
+        /// as its distance along the ray and its index, by Möller and Trumbore's test. A triangle is
+        /// met from either side: Rust's meshes are closed, so the side facing the eye is met first
+        /// regardless, and a placement that mirrors (and so turns its winding round) needs no case.
+        func nearest(from origin: SIMD3<Float>, along direction: SIMD3<Float>, beyond: Float,
+                     before: Float) -> (distance: Float, triangle: Int)?
+        {
+            let (ox, oy, oz) = (origin.x, origin.y, origin.z)
+            let (dx, dy, dz) = (direction.x, direction.y, direction.z)
+            var best = before
+            var found = -1
+            xyz.withUnsafeBufferPointer { p in
+                indices.withUnsafeBufferPointer { ix in
+                    var i = 0
+                    while i + 2 < ix.count {
+                        let a = Int(ix[i]) * 3
+                        let b = Int(ix[i + 1]) * 3
+                        let c = Int(ix[i + 2]) * 3
+                        let (ax, ay, az) = (p[a], p[a + 1], p[a + 2])
+                        let (e1x, e1y, e1z) = (p[b] - ax, p[b + 1] - ay, p[b + 2] - az)
+                        let (e2x, e2y, e2z) = (p[c] - ax, p[c + 1] - ay, p[c + 2] - az)
+                        let px = dy * e2z - dz * e2y
+                        let py = dz * e2x - dx * e2z
+                        let pz = dx * e2y - dy * e2x
+                        let det = e1x * px + e1y * py + e1z * pz
+                        if abs(det) > 1e-12 {
+                            let inverse = 1 / det
+                            let (sx, sy, sz) = (ox - ax, oy - ay, oz - az)
+                            let u = (sx * px + sy * py + sz * pz) * inverse
+                            if u >= 0 && u <= 1 {
+                                let qx = sy * e1z - sz * e1y
+                                let qy = sz * e1x - sx * e1z
+                                let qz = sx * e1y - sy * e1x
+                                let v = (dx * qx + dy * qy + dz * qz) * inverse
+                                if v >= 0 && u + v <= 1 {
+                                    let t = (e2x * qx + e2y * qy + e2z * qz) * inverse
+                                    if t > beyond && t < best {
+                                        best = t
+                                        found = i / 3
+                                    }
+                                }
+                            }
+                        }
+                        i += 3
+                    }
+                }
+            }
+            return found < 0 ? nil : (best, found)
+        }
+
+        /// The group a triangle is drawn in.
+        func group(of triangle: Int) -> String? {
+            let index = triangle * 3
+            return groups.first { index >= $0.firstIndex && index < $0.firstIndex + $0.indexCount }?
+                .name
+        }
+
+        /// The node and group nearest the eye along `direction`, among `targets`, whose depth along
+        /// the eye's line of sight is inside the planes the picture is clipped to: what is drawn
+        /// there, and nothing the near plane cut away. Boxes are walked nearest first, and the walk
+        /// stops at a box that starts beyond the nearest triangle found.
+        static func pick(_ targets: [Target], eye: Eye, along direction: SIMD3<Float>)
+            -> (node: String, group: String?)?
+        {
+            let depth = simd_dot(direction, -eye.back)
+            guard depth > 0 else { return nil }
+            let beyond = eye.near / depth
+            var best = eye.far / depth
+            var answer: (node: String, group: String?)?
+            let entered = targets.compactMap { target in
+                target.entry(from: eye.position, along: direction).map { (target, $0) }
+            }
+            for (target, entry) in entered.sorted(by: { $0.1 < $1.1 }) {
+                if entry >= best { break }
+                if let hit = target.nearest(
+                    from: eye.position, along: direction, beyond: beyond, before: best)
+                {
+                    best = hit.distance
+                    answer = (target.name, target.group(of: hit.triangle))
+                }
+            }
+            return answer
+        }
+    }
+
     /// An `ARView` that says when its size changes, since the framing depends on its shape and
     /// Flutter sizes a platform view after creating it.
     final class Surface: ARView {
@@ -136,6 +291,10 @@ enum GearView {
         private var frameTimes: [CFTimeInterval] = []
         private var frames = 0
         private var updates: Cancellable?
+        /// Every node drawn, as a tap can land on it (P30).
+        private var targets: [Target] = []
+        /// The eye as `aim` last placed it, `nil` before the first.
+        private var aimed: Eye?
 
         /// The vertical field of view. Narrow, as a product shot is, so a head is not stretched
         /// toward the edges.
@@ -206,6 +365,8 @@ enum GearView {
                     self.camera = Camera(call.arguments)
                     self.aim()
                     result(nil)
+                case "hit":
+                    self.hit(call.arguments, result)
                 case "report":
                     result(self.report)
                 default:
@@ -241,7 +402,7 @@ enum GearView {
             for (node, outcome) in read {
                 do {
                     let mesh = try outcome.get()
-                    let placed = mesh.box(placedBy: node.matrix)
+                    let placed = mesh.placed(by: node.matrix)
                     let dressed = GearLook.dress(mesh.groups, paints: node.paints, words: node.words)
                     let model = try mesh.model(named: node.name, materials: dressed.materials)
                     if let matrix = node.matrix {
@@ -252,7 +413,13 @@ enum GearView {
                         model.components.set(ImageBasedLightReceiverComponent(imageBasedLight: content))
                     }
                     content.addChild(model)
-                    box = box.map { (simd_min($0.low, placed.low), simd_max($0.high, placed.high)) } ?? placed
+                    targets.append(
+                        Target(
+                            name: node.name, xyz: placed.xyz, indices: mesh.indices,
+                            groups: mesh.groups, low: placed.low, high: placed.high))
+                    box =
+                        box.map { (simd_min($0.low, placed.low), simd_max($0.high, placed.high)) }
+                        ?? (placed.low, placed.high)
                     reports.append([
                         "name": node.name, "vertexCount": mesh.positions.count,
                         "indexCount": mesh.indices.count, "groups": mesh.groups.map(\.name),
@@ -282,9 +449,12 @@ enum GearView {
         /// seen from the front, and not as the eye now sees it, so turning does not zoom. A bounding
         /// sphere was tried first and left a standing bag 28% of a portrait screen's height, since a
         /// phone held upright is narrow and the sphere is as wide as the bag is tall.
+        ///
+        /// Worked in the view's millimetres and handed to RealityKit in its metres, so that `Eye`,
+        /// which a tap's ray is cast from, is the eye drawn from (P30).
         private func aim() {
-            let centre = (low + high) / 2 * 0.001
-            let extents = simd_max(high - low, SIMD3<Float>(repeating: 1)) * 0.001
+            let centre = (low + high) / 2
+            let extents = simd_max(high - low, SIMD3<Float>(repeating: 1))
             let size = arView.bounds.size
             let aspect = size.height > 0 ? Float(size.width / size.height) : 1
             let vertical = Self.fieldOfViewDeg * .pi / 180
@@ -303,9 +473,52 @@ enum GearView {
             let height = 2 * distance * tan(vertical / 2)
             let target = centre - right * Float(camera.panX) * height - up * Float(camera.panY) * height
 
-            eye.look(at: target, from: target + back * distance, relativeTo: nil)
-            eye.camera.near = max(distance - 2 * radius, distance / 1000)
-            eye.camera.far = distance + 2 * radius
+            let position = target + back * distance
+            let near = max(distance - 2 * radius, distance / 1000)
+            let far = distance + 2 * radius
+
+            eye.look(at: target * 0.001, from: position * 0.001, relativeTo: nil)
+            eye.camera.near = near * 0.001
+            eye.camera.far = far * 0.001
+            aimed = Eye(
+                position: position, back: back, right: right, up: up,
+                tanHalfVertical: tan(vertical / 2), size: size, near: near, far: far)
+        }
+
+        /// What a tap at a point of the view lands on (C3): the nearest triangle drawn along the
+        /// eye's ray through it, answered as its node's name and its group's. Cast off the main
+        /// thread, since a whole bag's triangles may lie along one ray, with a copy of what is
+        /// drawn, which nothing changes once drawn. Before anything is drawn, and outside the
+        /// view, a tap lands on nothing.
+        private func hit(_ arguments: Any?, _ result: @escaping FlutterResult) {
+            let map = arguments as? [String: Any] ?? [:]
+            guard let x = (map["x"] as? NSNumber)?.doubleValue,
+                let y = (map["y"] as? NSNumber)?.doubleValue, x.isFinite, y.isFinite
+            else {
+                result(
+                    FlutterError(
+                        code: "bad-point", message: "a hit needs x and y, the view's points",
+                        details: nil))
+                return
+            }
+            let nothing: [String: Any] = ["node": NSNull(), "group": NSNull()]
+            guard drawn, let eye = aimed, x >= 0, y >= 0, x <= eye.size.width,
+                y <= eye.size.height, let direction = eye.ray(x: x, y: y)
+            else {
+                result(nothing)
+                return
+            }
+            let targets = self.targets
+            DispatchQueue.global(qos: .userInitiated).async {
+                let picked = Target.pick(targets, eye: eye, along: direction)
+                DispatchQueue.main.async {
+                    guard let picked else {
+                        result(nothing)
+                        return
+                    }
+                    result(["node": picked.node, "group": picked.group.map { $0 as Any } ?? NSNull()])
+                }
+            }
         }
 
         /// A frame drawn, and the times of the last second's frames kept for the rate.
@@ -520,8 +733,13 @@ struct Gmesh {
         }
     }
 
-    /// The box round the mesh's vertices once `matrix` has placed them, in its millimetres.
-    func box(placedBy matrix: simd_float4x4?) -> (low: SIMD3<Float>, high: SIMD3<Float>) {
+    /// The mesh's vertices once `matrix` has placed them, in its millimetres, flat (three numbers a
+    /// vertex, what a tap is cast against), and the box round them (what the camera frames).
+    func placed(by matrix: simd_float4x4?) -> (
+        xyz: [Float], low: SIMD3<Float>, high: SIMD3<Float>
+    ) {
+        var xyz: [Float] = []
+        xyz.reserveCapacity(3 * positions.count)
         var low = SIMD3<Float>(repeating: .infinity)
         var high = SIMD3<Float>(repeating: -.infinity)
         for position in positions {
@@ -530,10 +748,13 @@ struct Gmesh {
                 let moved = matrix * SIMD4<Float>(position, 1)
                 placed = SIMD3<Float>(moved.x, moved.y, moved.z)
             }
+            xyz.append(placed.x)
+            xyz.append(placed.y)
+            xyz.append(placed.z)
             low = simd_min(low, placed)
             high = simd_max(high, placed)
         }
-        return (low, high)
+        return (xyz, low, high)
     }
 
     /// The mesh as one RealityKit model: one descriptor, its triangles tagged by group, and

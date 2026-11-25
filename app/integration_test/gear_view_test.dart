@@ -29,6 +29,12 @@ import 'test_host.dart';
 // is drawn from Swift's table, and that the studio lights it all. Whether the words stand upright
 // is the screenshots' to show a person (the plan's P15 finding 7a), and P29's finding records it.
 // A fifth, a ball drawn in chrome, is the probe that the studio reaches the models at all.
+//
+// P30's three add the gestures (C3). Flutter's gestures are driven here as a finger would make
+// them, and the camera each leaves is read back from Swift's report. A tap's answer is held to
+// the picture: wherever a screenshot shows a mesh, Swift's hit test finds one, and wherever it
+// shows the background, none. What this cannot drive is a real finger on the Simulator's glass,
+// which reaches Flutter through the engine's own touch forwarding: P46 is where that is felt.
 
 /// Behind the meshes. Not the app's colour, which P31's screen chooses: one a pixel count can tell
 /// from any grey a lit head is drawn in.
@@ -141,6 +147,7 @@ Future<(GearViewController, GearViewReport)> show(
   WidgetTester tester,
   List<GearViewNode> nodes, {
   GearCamera camera = GearCamera.home,
+  ValueChanged<GearPick>? onPick,
 }) async {
   GearViewController? controller;
   await tester.pumpWidget(
@@ -153,6 +160,7 @@ Future<(GearViewController, GearViewReport)> show(
           background: background,
           camera: camera,
           onCreated: (made) => controller = made,
+          onPick: onPick,
         ),
       ),
     ),
@@ -221,6 +229,84 @@ Future<(double, double)> offBackground(Uint8List png) async {
     }
   }
   return (drawn / pixels, drawn == 0 ? 0.0 : light / (3 * drawn));
+}
+
+/// A decoded screenshot, its pixels read as off [background] or not. [M45 P30]
+class Picture {
+  Picture(this.rgba, this.width, this.height);
+
+  static Future<Picture> of(Uint8List png) async {
+    final codec = await ui.instantiateImageCodec(png);
+    final image = (await codec.getNextFrame()).image;
+    final rgba = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+    return Picture(rgba, image.width, image.height);
+  }
+
+  final ByteData rgba;
+  final int width;
+  final int height;
+
+  /// Off the background by [offBackground]'s measure.
+  bool drawnAt(int x, int y) {
+    final at = (y * width + x) * 4;
+    final off =
+        (rgba.getUint8(at) - (background.r * 255).round()).abs() +
+        (rgba.getUint8(at + 1) - (background.g * 255).round()).abs() +
+        (rgba.getUint8(at + 2) - (background.b * 255).round()).abs();
+    return off > 24;
+  }
+
+  /// Whether every pixel within [radius] of a point is drawn (`true`) or every one is the
+  /// background (`false`): `null` at an edge, where a sample would test the rasteriser's
+  /// rounding rather than the hit test.
+  bool? uniformAt(int x, int y, int radius) {
+    bool? seen;
+    for (var dy = -radius; dy <= radius; dy++) {
+      for (var dx = -radius; dx <= radius; dx++) {
+        final px = x + dx;
+        final py = y + dy;
+        if (px < 0 || py < 0 || px >= width || py >= height) {
+          return null;
+        }
+        final drawn = drawnAt(px, py);
+        if (seen != null && seen != drawn) {
+          return null;
+        }
+        seen = drawn;
+      }
+    }
+    return seen;
+  }
+
+  /// Pixels the image has per logical pixel of a view [logicalWidth] wide.
+  double scaleFor(double logicalWidth) => width / logicalWidth;
+}
+
+/// Fingers put down at [at], one each, and the first moved by [start], past the slop that tells a
+/// gesture from a tap: the camera then, which each expectation counts from, since whether that
+/// first move turns anything is Flutter's to say (the host test, `test/gear_view_test.dart`, says
+/// more). [M45 P30]
+Future<(List<TestGesture>, GearCamera)> begin(
+  WidgetTester tester,
+  GearViewController controller,
+  List<Offset> at,
+  Offset start,
+) async {
+  final fingers = [
+    for (final (i, point) in at.indexed)
+      await tester.startGesture(point, pointer: 10 + i),
+  ];
+  await fingers.first.moveBy(start);
+  return (fingers, controller.camera);
+}
+
+/// Every finger lifted, and real time let pass for a double tap's timers, which any finger put down
+/// starts, and for the cameras sent to reach Swift.
+Future<void> lift(WidgetTester tester, List<TestGesture> fingers) async {
+  for (final finger in fingers) {
+    await finger.up();
+  }
+  await wait(tester, const Duration(milliseconds: 500));
 }
 
 /// Every byte of a `.gmesh` file, by the layout C2 gives: the header's length, the header, 32 bytes a
@@ -667,6 +753,284 @@ void main() {
         await drawnShare(await screenshot(binding, 'gear_look_ball')),
         inInclusiveRange(0.02, 0.9),
       );
+    },
+  );
+
+  testWidgets(
+    'a drag turns, a pinch zooms, two fingers pan and a double tap goes home, each a camera Swift takes and draws from',
+    (tester) async {
+      final (root, player) = await golferWith(['7i']);
+      final scene = await bagScene(root: root, playerId: player);
+      final iron = scene.clubs.singleWhere((club) => club.club == '7i');
+      final head = scene.nodes.singleWhere(
+        (node) => node.name == iron.headNode,
+      );
+      const start = GearCamera(yawDeg: -35, pitchDeg: 15);
+      final (view, _) = await show(tester, [
+        GearViewNode.of(head),
+      ], camera: start);
+      final size = tester.getSize(find.byType(GearView));
+      final centre = size.center(Offset.zero);
+      final rate = GearCamera.degreesPerWidth / size.width;
+      await wait(tester, const Duration(milliseconds: 500));
+      final before = await Picture.of(
+        await screenshot(binding, 'gear_gesture_start'),
+      );
+
+      // One finger, 120 points right after the start: the face turns right, the eye toward `-x`.
+      var (fingers, started) = await begin(tester, view, [
+        centre,
+      ], const Offset(40, 0));
+      await fingers.single.moveBy(const Offset(60, 0));
+      await fingers.single.moveBy(const Offset(60, 0));
+      await lift(tester, fingers);
+      var report = await view.report();
+      expect(report.camera, view.camera, reason: 'Swift took the drag');
+      expect(view.camera.yawDeg, closeTo(started.yawDeg - 120 * rate, 1e-9));
+      expect(view.camera.pitchDeg, started.pitchDeg);
+      final turned = await Picture.of(
+        await screenshot(binding, 'gear_gesture_turned'),
+      );
+      var changed = 0;
+      for (var y = 0; y < turned.height; y += 4) {
+        for (var x = 0; x < turned.width; x += 4) {
+          if (turned.drawnAt(x, y) != before.drawnAt(x, y)) {
+            changed++;
+          }
+        }
+      }
+      expect(
+        changed / ((turned.width ~/ 4) * (turned.height ~/ 4)),
+        greaterThan(0.005),
+        reason: 'the picture turned with the camera',
+      );
+
+      // Far down: the eye stops at 89° in Dart and in Swift alike.
+      (fingers, started) = await begin(tester, view, [
+        centre.translate(0, -300),
+      ], const Offset(0, 40));
+      for (var i = 0; i < 6; i++) {
+        await fingers.single.moveBy(const Offset(0, 100));
+      }
+      await lift(tester, fingers);
+      report = await view.report();
+      expect(report.camera.pitchDeg, 89);
+      expect(report.camera, view.camera);
+
+      // A pinch: the fingers from 90 points either side of their midpoint, 10 left of the centre
+      // once started, to 200 either side of the centre.
+      (fingers, started) = await begin(tester, view, [
+        centre.translate(-80, 0),
+        centre.translate(80, 0),
+      ], const Offset(-20, 0));
+      await fingers.last.moveBy(const Offset(20, 0));
+      for (var i = 0; i < 5; i++) {
+        await fingers.first.moveBy(const Offset(-20, 0));
+        await fingers.last.moveBy(const Offset(20, 0));
+      }
+      await lift(tester, fingers);
+      report = await view.report();
+      expect(report.camera, view.camera, reason: 'Swift took the pinch');
+      const spread = 200 / 90;
+      expect(view.camera.zoom, closeTo(started.zoom * spread, 1e-9));
+      expect(
+        view.camera.panX,
+        closeTo(-spread * (-10 / size.height - started.panX), 1e-9),
+      );
+
+      // Two fingers up together by 80 points, ending at the span they started at.
+      (fingers, started) = await begin(tester, view, [
+        centre.translate(-80, 100),
+        centre.translate(80, 100),
+      ], const Offset(0, -80));
+      await fingers.last.moveBy(const Offset(0, -80));
+      await fingers.first.moveBy(const Offset(0, -80));
+      await lift(tester, fingers);
+      report = await view.report();
+      expect(report.camera, view.camera, reason: 'Swift took the pan');
+      expect(view.camera.zoom, closeTo(started.zoom, 1e-9));
+      expect(view.camera.panY, closeTo(started.panY + 80 / size.height, 1e-9));
+      print('gear_gesture: after the gestures, ${report.camera}');
+
+      // Two taps a tenth of a second apart: home, which is where this view started.
+      await tester.tapAt(centre);
+      await wait(tester, const Duration(milliseconds: 100));
+      await tester.tapAt(centre);
+      await wait(tester, const Duration(milliseconds: 500));
+      report = await view.report();
+      expect(report.camera, start);
+      expect(view.camera, start);
+    },
+  );
+
+  testWidgets(
+    'a tap answers what is drawn under it: on a turned, zoomed and panned head, a mesh wherever the picture shows one and nothing where it shows the background',
+    (tester) async {
+      final (root, player) = await golferWith(['7i']);
+      final scene = await bagScene(root: root, playerId: player);
+      final iron = scene.clubs.singleWhere((club) => club.club == '7i');
+      final head = scene.nodes.singleWhere(
+        (node) => node.name == iron.headNode,
+      );
+      final picks = <GearPick>[];
+      // Every part of the camera away from home, so a ray cast from any other eye would miss.
+      const camera = GearCamera(
+        yawDeg: -35,
+        pitchDeg: 15,
+        zoom: 1.6,
+        panX: 0.08,
+        panY: -0.04,
+      );
+      final (view, _) = await show(
+        tester,
+        [GearViewNode.of(head)],
+        camera: camera,
+        onPick: picks.add,
+      );
+      await wait(tester, const Duration(seconds: 1));
+      final picture = await Picture.of(
+        await screenshot(binding, 'gear_hit_head'),
+      );
+      final size = tester.getSize(find.byType(GearView));
+      final scale = picture.scaleFor(size.width);
+
+      var drawn = 0;
+      var bare = 0;
+      final misses = <String>[];
+      final groups = <String, Offset>{};
+      Offset? nothing;
+      final timer = Stopwatch()..start();
+      const columns = 24;
+      const rows = 48;
+      for (var row = 0; row < rows; row++) {
+        for (var column = 0; column < columns; column++) {
+          final at = Offset(
+            (column + 0.5) * size.width / columns,
+            (row + 0.5) * size.height / rows,
+          );
+          final seen = picture.uniformAt(
+            (at.dx * scale).round(),
+            (at.dy * scale).round(),
+            4,
+          );
+          if (seen == null) {
+            continue;
+          }
+          final hit = await view.hit(at);
+          if (seen) {
+            drawn++;
+            if (hit.node != head.name) {
+              misses.add('$at shows the head and hit ${hit.node}');
+            } else {
+              groups.putIfAbsent(hit.group!, () => at);
+            }
+          } else {
+            bare++;
+            nothing ??= at;
+            if (hit.node != null) {
+              misses.add('$at shows the background and hit ${hit.node}');
+            }
+          }
+        }
+      }
+      timer.stop();
+      print(
+        'gear_hit: $drawn drawn and $bare bare points asked, '
+        '${(timer.elapsedMicroseconds / (drawn + bare) / 1000).toStringAsFixed(2)} ms each, '
+        'groups hit ${groups.keys.toList()}',
+      );
+      expect(misses, isEmpty);
+      expect(drawn, greaterThan(40));
+      expect(bare, greaterThan(200));
+      expect(groups.keys, contains('face'));
+
+      // And a finger's tap is that question, asked once a double tap's window has passed.
+      await tester.tapAt(groups['face']!);
+      await wait(tester, const Duration(milliseconds: 700));
+      await tester.tapAt(nothing!);
+      await wait(tester, const Duration(milliseconds: 700));
+      expect(picks, [
+        GearPick(node: head.name, group: 'face'),
+        const GearPick(),
+      ]);
+      expect(
+        (await view.report()).camera,
+        camera,
+        reason: 'a tap moves no camera',
+      );
+    },
+  );
+
+  testWidgets(
+    'with fourteen clubs fanned out in front of the bag, a tap reaches every club, and a whole scene answers a tap in time',
+    (tester) async {
+      final (root, player) = await golferWith([
+        'driver', '3w', '5w', '4h', '5i', '6i', '7i', '8i', '9i', 'pw', //
+        'gw', 'sw', 'lw', 'putter',
+      ]);
+      await chooseBag(
+        root: root,
+        playerId: player,
+        findingId: 'bag-ping-hoofer-14',
+        variant: (await gearFinding(
+          root: root,
+          findingId: 'bag-ping-hoofer-14',
+        )).variants.first.id,
+        now: now(),
+      );
+      final scene = await bagScene(root: root, playerId: player);
+      final fanned = [
+        for (final node in scene.nodes)
+          if (node.fanned != null) GearViewNode.of(node, matrix: node.fanned),
+      ];
+      final (view, report) = await show(tester, fanned);
+      expect(report.nodes.where((node) => node.error != null), isEmpty);
+      await wait(tester, const Duration(seconds: 1));
+      final picture = await Picture.of(
+        await screenshot(binding, 'gear_hit_fanned'),
+      );
+      final size = tester.getSize(find.byType(GearView));
+      final scale = picture.scaleFor(size.width);
+
+      // Each club by either of its two nodes.
+      final clubOf = <String, String>{
+        for (final club in scene.clubs) ...{
+          if (club.headNode != null) club.headNode!: club.club,
+          if (club.shaftNode != null) club.shaftNode!: club.club,
+        },
+      };
+      final reached = <String>{};
+      final misses = <String>[];
+      var asked = 0;
+      final timer = Stopwatch()..start();
+      // Every fourth point across and every eighth down, where the picture shows a mesh.
+      for (var y = 4.0; y < size.height; y += 8) {
+        for (var x = 2.0; x < size.width; x += 4) {
+          final seen = picture.uniformAt(
+            (x * scale).round(),
+            (y * scale).round(),
+            1,
+          );
+          if (seen != true) {
+            continue;
+          }
+          asked++;
+          final hit = await view.hit(Offset(x, y));
+          if (hit.node == null) {
+            misses.add('($x, $y) shows a mesh and hit nothing');
+          } else if (clubOf[hit.node] case final club?) {
+            reached.add(club);
+          }
+        }
+      }
+      timer.stop();
+      print(
+        'gear_hit: the fanned scene, ${fanned.length} nodes, $asked points asked, '
+        '${(timer.elapsedMicroseconds / asked / 1000).toStringAsFixed(2)} ms each; '
+        'clubs reached ${reached.length} of ${scene.clubs.length}',
+      );
+      expect(misses, isEmpty);
+      expect(reached, {for (final club in scene.clubs) club.club});
     },
   );
 }
