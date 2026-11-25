@@ -50,12 +50,21 @@
 //!
 //! A look value is the finding's, so it is cited to the sources of the variant's path where the
 //! variant gives that field, else of the base's.
+//!
+//! # A ball's rows (M45 P27)
+//!
+//! The ball view's rows are built here by the same rules, [`ball_sections`]: `BallSpec` field by
+//! field under `Ball`, then the ball's look under `Look`. **A ball has no copy in any bag**, so
+//! every row reads the finding the database holds and is cited to it (`ball.<field>`, which a
+//! variant never holds, and the look by the variant's path or the base's). A dimple count the
+//! drawing took from `gear::TYPICAL_DIMPLES` is no row, as a typical loft is none (P19's finding 6),
+//! and the ball view says so in one line.
 
 use ::gear::{ClubDrawing, TypicalField};
 use contracts::bag::BagEntry;
 use contracts::club::ClubId;
 use contracts::club_spec::{ClubSpec, ShaftFlex, ShaftMaterial};
-use contracts::gear::{Appearance, Colour, EntryKey, Finding, Finish, HeadShape, Source};
+use contracts::gear::{Appearance, BallSpec, Colour, EntryKey, Finding, Finish, HeadShape, Source};
 
 use crate::api::gear::{ClubSpecsView, SpecRowView, SpecSectionView};
 use crate::bag_scene::{club_title, entry_named, look_of, not_drawn, stint_named};
@@ -63,7 +72,8 @@ use crate::gear::{database, stores};
 use crate::{club_id, parse_now};
 
 /// The drawer's sections, in the order shown: `ClubSpec`'s own grouping (identity, head, shaft,
-/// assembly and head performance), then the finding's look.
+/// assembly and head performance), then the finding's look. And the ball view's `Ball`, which no
+/// club row is in (M45 P27).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum Section {
     Model,
@@ -72,9 +82,11 @@ enum Section {
     Assembly,
     Performance,
     Look,
+    Ball,
 }
 
 impl Section {
+    /// A club's, in the order the drawer shows them.
     const ALL: [Section; 6] = [
         Section::Model,
         Section::Head,
@@ -84,6 +96,9 @@ impl Section {
         Section::Look,
     ];
 
+    /// A ball's, in the order its view shows them.
+    const BALL: [Section; 2] = [Section::Ball, Section::Look];
+
     fn title(self) -> &'static str {
         match self {
             Section::Model => "Model",
@@ -92,6 +107,7 @@ impl Section {
             Section::Assembly => "Assembly",
             Section::Performance => "Performance",
             Section::Look => "Look",
+            Section::Ball => "Ball",
         }
     }
 }
@@ -319,6 +335,58 @@ const LOOK_FIELDS: [Field<Appearance>; 7] = [
     },
 ];
 
+/// Every `BallSpec` field, in its declaration order. A unit test holds this to the fields `BallSpec`
+/// writes, as `SPEC_FIELDS` is held to `ClubSpec`'s. [M45 P27]
+const BALL_FIELDS: [Field<BallSpec>; 4] = [
+    Field {
+        name: "pieces",
+        section: Section::Ball,
+        label: "Pieces",
+        read: |ball| count(ball.pieces),
+    },
+    Field {
+        name: "cover",
+        section: Section::Ball,
+        label: "Cover",
+        read: |ball| words(&ball.cover),
+    },
+    Field {
+        name: "compression",
+        section: Section::Ball,
+        label: "Compression",
+        read: |ball| count(ball.compression),
+    },
+    Field {
+        name: "dimples",
+        section: Section::Ball,
+        label: "Dimples",
+        read: |ball| count(ball.dimples),
+    },
+];
+
+/// Every `Appearance` field a ball's finding may hold, in declaration order. A unit test holds this
+/// to them. [M45 P27]
+const BALL_LOOK_FIELDS: [Field<Appearance>; 3] = [
+    Field {
+        name: "cover_colour",
+        section: Section::Look,
+        label: "Cover colour",
+        read: |look| colours(look.cover_colour.as_slice()),
+    },
+    Field {
+        name: "print_text",
+        section: Section::Look,
+        label: "Print",
+        read: |look| words(&look.print_text),
+    },
+    Field {
+        name: "print_colours",
+        section: Section::Look,
+        label: "Print colours",
+        read: |look| colours(&look.print_colours),
+    },
+];
+
 /// `club_view_specs`' body.
 pub(crate) fn view(
     root: &str,
@@ -362,11 +430,44 @@ pub(crate) fn view(
         })
         .collect();
     if let Some((finding, variant)) = chosen {
-        rows.extend(look_rows(finding, variant));
+        rows.extend(look_rows(finding, variant, &LOOK_FIELDS));
     }
-    let sections = Section::ALL
-        .into_iter()
-        .filter_map(|section| {
+    let sections = sectioned(&Section::ALL, rows);
+
+    let drawing = ClubDrawing::new(&entry.spec, &look_of(&database, gear, key));
+    Ok(ClubSpecsView {
+        club: key.club.as_str().to_string(),
+        recorded_at: key.recorded_at.to_string(),
+        title: club_title(&database, gear, key, entry),
+        sections,
+        drawing_note: drawing_note(&drawing),
+    })
+}
+
+/// The ball view's rows (the module doc's *A ball's rows*): its spec, then its look for the variant
+/// in play, each cited to the finding. Empty for a finding that states nothing. [M45 P27]
+pub(crate) fn ball_sections(finding: &Finding, variant: Option<&str>) -> Vec<SpecSectionView> {
+    let mut rows: Vec<(Section, SpecRowView)> = finding
+        .ball
+        .iter()
+        .flat_map(|ball| {
+            BALL_FIELDS.iter().filter_map(move |field| {
+                let shown = (field.read)(ball)?;
+                let source = cited(&finding.sources_for(&format!("ball.{}", field.name)))
+                    .unwrap_or_else(|| unsourced(finding));
+                Some((field.section, row(field, shown, source)))
+            })
+        })
+        .collect();
+    rows.extend(look_rows(finding, variant, &BALL_LOOK_FIELDS));
+    sectioned(&Section::BALL, rows)
+}
+
+/// The rows grouped under their sections in `order`, a section with no row left out.
+fn sectioned(order: &[Section], rows: Vec<(Section, SpecRowView)>) -> Vec<SpecSectionView> {
+    order
+        .iter()
+        .filter_map(|&section| {
             let rows: Vec<SpecRowView> = rows
                 .iter()
                 .filter(|(of, _)| *of == section)
@@ -377,16 +478,7 @@ pub(crate) fn view(
                 rows,
             })
         })
-        .collect();
-
-    let drawing = ClubDrawing::new(&entry.spec, &look_of(&database, gear, key));
-    Ok(ClubSpecsView {
-        club: key.club.as_str().to_string(),
-        recorded_at: key.recorded_at.to_string(),
-        title: club_title(&database, gear, key, entry),
-        sections,
-        drawing_note: drawing_note(&drawing),
-    })
+        .collect()
 }
 
 fn row<T>(field: &Field<T>, shown: Shown, source: String) -> SpecRowView {
@@ -433,14 +525,19 @@ fn spec_source(
     cited(&finding.sources_for(&path))
 }
 
-/// The look's rows, each cited under the variant where the variant gives the field, since a
-/// variant's look lays over the base's field by field (`Finding::appearance_for`).
-fn look_rows(finding: &Finding, variant: Option<&str>) -> Vec<(Section, SpecRowView)> {
+/// The look's rows over `fields` (a club set's or a ball's), each cited under the variant where the
+/// variant gives the field, since a variant's look lays over the base's field by field
+/// (`Finding::appearance_for`).
+fn look_rows(
+    finding: &Finding,
+    variant: Option<&str>,
+    fields: &[Field<Appearance>],
+) -> Vec<(Section, SpecRowView)> {
     let Some(look) = finding.appearance_for(variant) else {
         return Vec::new();
     };
     let own = variant.and_then(|id| finding.variant(id));
-    LOOK_FIELDS
+    fields
         .iter()
         .filter_map(|field| {
             let shown = (field.read)(&look)?;
@@ -448,13 +545,16 @@ fn look_rows(finding: &Finding, variant: Option<&str>) -> Vec<(Section, SpecRowV
                 Some(own) => format!("variants.{}.appearance.{}", own.id, field.name),
                 None => format!("appearance.{}", field.name),
             };
-            // A finding the database read holds has passed its check, which refuses a value no
-            // source lists, so the fallback names the finding rather than leave the source blank.
-            let source = cited(&finding.sources_for(&path))
-                .unwrap_or_else(|| format!("Gear finding {}", finding.finding_id));
+            let source = cited(&finding.sources_for(&path)).unwrap_or_else(|| unsourced(finding));
             Some((field.section, row(field, shown, source)))
         })
         .collect()
+}
+
+/// A finding's value no source lists. A finding the database read holds has passed its check, which
+/// refuses such a value, so this names the finding rather than leave the source blank.
+fn unsourced(finding: &Finding) -> String {
+    format!("Gear finding {}", finding.finding_id)
 }
 
 /// One line naming the first source and counting the rest. A page's title, else its address.
@@ -595,6 +695,11 @@ fn measure(value: Option<f64>, unit: &'static str) -> Option<Shown> {
     })
 }
 
+/// A whole number as written, `388`, with no unit: a count or a rating. [M45 P27]
+fn count(value: Option<i64>) -> Option<Shown> {
+    value.map(|value| word(&value.to_string()))
+}
+
 /// `None` is unknown and no row, which is why it is not "No" (`ClubSpec.adjustable_hosel`'s doc).
 fn yes_no(value: Option<bool>) -> Option<Shown> {
     value.map(|value| word(if value { "Yes" } else { "No" }))
@@ -706,6 +811,118 @@ mod tests {
         assert!(LOOK_FIELDS
             .iter()
             .all(|field| (field.read)(&full).is_some()));
+    }
+
+    /// Every field `BallSpec` writes has exactly one row, each shown when given and none when
+    /// blank, as `ClubSpec`'s fields are held. [M45 P27]
+    #[test]
+    fn every_ball_spec_field_has_a_row() {
+        let full = BallSpec {
+            pieces: Some(3),
+            cover: "cast urethane".into(),
+            compression: Some(90),
+            dimples: Some(388),
+        };
+        let mut written = keys_written(&full);
+        written.sort();
+        let mut rows: Vec<String> = BALL_FIELDS.iter().map(|f| f.name.to_string()).collect();
+        rows.sort();
+        assert_eq!(rows, written);
+        let shown: Vec<String> = BALL_FIELDS
+            .iter()
+            .map(|field| (field.read)(&full).unwrap().display)
+            .collect();
+        assert_eq!(shown, ["3", "cast urethane", "90", "388"]);
+        assert!(BALL_FIELDS
+            .iter()
+            .all(|field| (field.read)(&BallSpec::default()).is_none()));
+    }
+
+    /// The ball's look rows are every appearance field a ball's finding may hold. [M45 P27]
+    #[test]
+    fn every_ball_look_field_has_a_row() {
+        let full = Appearance {
+            cover_colour: Some(Colour::parse("#f4f4f0").unwrap()),
+            print_text: "Pro V1".into(),
+            print_colours: vec![Colour::parse("#000000").unwrap()],
+            ..Appearance::default()
+        };
+        let mut written = keys_written(&full);
+        written.sort();
+        let mut rows: Vec<String> = BALL_LOOK_FIELDS
+            .iter()
+            .map(|f| f.name.to_string())
+            .collect();
+        rows.sort();
+        assert_eq!(rows, written);
+        assert!(BALL_LOOK_FIELDS
+            .iter()
+            .all(|field| (field.read)(&full).is_some()));
+    }
+
+    /// A ball's rows read the finding and cite it: its spec under `ball.`, and a colour the variant
+    /// gives under the variant, with the base's own look cited to the base's page. [M45 P27]
+    #[test]
+    fn a_balls_rows_are_cited_to_its_finding_and_a_colour_to_its_variant() {
+        let finding: Finding = serde_json::from_value(serde_json::json!({
+            "finding_id": "ball-titleist-pro-v1-2025",
+            "kind": "ball",
+            "make": "Titleist",
+            "model": "Pro V1",
+            "model_year": 2025,
+            "variants": [
+                {"id": "white", "name": "White"},
+                {"id": "yellow", "name": "Yellow",
+                 "appearance": {"cover_colour": "#f2e600"}}
+            ],
+            "ball": {"pieces": 3, "dimples": 388},
+            "appearance": {"cover_colour": "#f4f4f0", "print_text": "Pro V1"},
+            "sources": [
+                {"url": "https://example.com/maker", "title": "The maker's page",
+                 "retrieved_at": "2026-11-18T22:51:28Z",
+                 "fields": ["ball.pieces", "ball.dimples", "appearance.cover_colour",
+                            "appearance.print_text", "variants.white", "variants.yellow"]},
+                {"url": "https://example.com/review", "title": "A review",
+                 "retrieved_at": "2026-11-18T22:51:28Z",
+                 "fields": ["ball.dimples", "variants.yellow.appearance.cover_colour"]}
+            ],
+            "method": {"kind": "agent", "tool": "claude-code", "model": "claude-opus-5-5"},
+            "retrieved_at": "2026-11-18T22:51:28Z",
+            "raw_dir": "raw/ball-titleist-pro-v1-2025"
+        }))
+        .expect("a ball finding");
+        let rows = |variant: Option<&str>| -> Vec<(String, String, String, String)> {
+            ball_sections(&finding, variant)
+                .into_iter()
+                .flat_map(|section| {
+                    section
+                        .rows
+                        .into_iter()
+                        .map(move |row| (section.title.clone(), row.field, row.display, row.source))
+                })
+                .collect()
+        };
+        let row = |section: &str, field: &str, display: &str, source: &str| {
+            (section.into(), field.into(), display.into(), source.into())
+        };
+        assert_eq!(
+            rows(Some("yellow")),
+            [
+                row("Ball", "pieces", "3", "The maker's page"),
+                row(
+                    "Ball",
+                    "dimples",
+                    "388",
+                    "The maker's page, and 1 more source"
+                ),
+                row("Look", "cover_colour", "#f2e600", "A review"),
+                row("Look", "print_text", "Pro V1", "The maker's page"),
+            ]
+        );
+        assert_eq!(
+            rows(Some("white"))[2],
+            row("Look", "cover_colour", "#f4f4f0", "The maker's page")
+        );
     }
 
     /// A blank is no row, whatever its type: `None`, an empty string and one of only spaces.

@@ -77,7 +77,7 @@ done:
 | **P24** | 🪟 Facade: the bag scene | ✅ Done *(2026-11-25)* — resumed after the usage limit |
 | **P25** | 🪟 Facade: the club view's left drawer | ✅ Done *(2026-11-25)* |
 | **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ✅ Done *(2026-11-25)* |
-| **P27** | 🪟 Facade: the face map and the ball view | ⬜ |
+| **P27** | 🪟 Facade: the face map and the ball view | ✅ Done *(2026-11-25)* |
 | **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ⬜ |
 | **P29** | 🍎 Materials, lettering and light | ⬜ |
 | **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ⬜ |
@@ -2850,3 +2850,89 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 10. **For P47**: the docs listing `crates/app`'s modules and calls should name `club_stats`,
     `api::gear::club_view_stats` and the drills' `stint_progress`, and those listing `crates/analysis`'s
     `gear` should name `blocks_of`.
+
+### P27 (2026-11-25)
+
+1. **The face map's and the ball view's facades are built.** New in `crates/app`: `src/face_map.rs` and
+   `src/ball_view.rs` (private, the bodies, each with its `mod` line in `lib.rs`), and `api::gear` gains
+   `face_map(root, player_id, club, recorded_at) -> Option<FaceMapView>` with `FaceDotView` and
+   `FaceImageView`, and `ball_view(root, player_id, from)` with `BallView` and `BallClubView`. What they
+   reuse, made `pub(crate)` rather than copied: `club_stats::impact_of` (the impact section's C9 rule, now
+   one function both call), `club_shots` and `numbers_of`; `drill::stint_placed` (new, beside
+   `stint_progress`, the two sharing a new `credited` cut, so the face's dots and the section's are one set
+   under one numbering); `bag_scene`'s `chosen_title`, `ball_input`, `matrix`, and `ball_dates` and
+   `PLAIN_BALL` lifted out of its `ball_view`; and `club_specs::ball_sections`, the ball's two tables
+   (`BALL_FIELDS`, `BALL_LOOK_FIELDS`) beside the club's, with `look_rows` taking its table and the
+   grouping lifted into `sectioned`. Each move is pure: every existing test passes unedited. Tests:
+   `crates/app/tests/gear_face.rs` holds 7, `gear_ball.rs` holds 6, and the unit pins are 7 in `face_map.rs`,
+   2 in `ball_view.rs` and 3 more in `club_specs.rs`. I tried ten breaks one at a time and reverted each,
+   and each failed a pin: no impact rule, the toe's flip spelled by hand the wrong way, the strikes cut by
+   slot rather than stint, two 7 irons under one ball folded to one, the ball's cut skipped, a shared
+   `from` opening the ball replaced as it began, the heat scaled by the face's peak, row 0 at the face's
+   bottom, the heat painted whatever the section says, and the typical dimple count left unsaid. Checks:
+   `cargo test -p app` passes (560 tests across 27 binaries, P26's 535 plus these 25), fmt is clean, clippy holds at 19 on `app` with none in
+   code this phase wrote, and docs truth passes (91). **No existing test file or assertion was edited**, and
+   `spec/`, every version key and `MESH_VERSION` are unchanged (no vertex moved).
+2. **What the face map is** (`face_map.rs`' module doc). It is offered exactly when
+   `club_view_stats(…).impact` is (P26's finding 8), and also not for a club no label fits or a club the
+   shapes refuse (no face to paint; the left drawer already says why). Each strike with a position lands at
+   `FaceFrame::strike` and `strike_uv` of its two offsets on the drawn head built from the spec and look the
+   bag screen draws (`entry_named`, `look_of`), so no sign is spelled here (P15's finding 5). The answer
+   carries the dots (number, UV, `at_mm` in the head's own frame, `on_face`), the face frame as 16 numbers
+   row by row, the group (`face`, alike on every head), the UV box in mm, and **two images of one size**,
+   dots and heat, each RGBA8 with straight alpha, transparent where nothing is painted, **row 0 the face's
+   top** (`v = 1`) and each row toe to heel. The plan's "dots and a heat map as raw RGBA" was read as two
+   layers, so the screen can show either, as the drill tab's toggle does. The 7 iron typed at 34° has a face
+   box of 75 by 54 mm, so 300 by 216 pixels a layer at 4 px/mm (259 KB each); one call took about 90 ms in
+   debug and 13 ms in release on this Mac, building the club and reading the drill.
+3. **This phase's calls on the face map.** (a) **The colours are the drill tab's**, copied from
+   `label_painter.dart` (`dotColour`, `dotEdgeColour`) and `heat_painter.dart` (`ramp`), and a unit pin reads
+   both Dart files, so a change to one fails until the other follows. (b) **The heat is scaled by the
+   pattern's own peak** (the densest of every pixel and every strike's centre), not the face's, so a
+   pattern off the face shows as its faint tail rather than the face's edge at full colour. (c) **A strike
+   off the face's UV box keeps its dot and number, is painted nowhere, and is counted in `off_face`**. The
+   box is the face's bounding box, so a dot in a corner of it beside the toe's rounding is painted where no
+   triangle shows it; nothing finds that yet. (d) **A shot's `impact_offset_h` and `_v` are not painted**:
+   Full Swing gives the first alone, C10 leaves a one-axis strike off, no device the phone reads prints
+   both, and the map is offered on the drill's pattern. (e) `FACE_MAP_PX_PER_MM` (4),
+   `FACE_DOT_RADIUS_MM` (2.5) and `FACE_DOT_EDGE_MM` (0.5) are provisional, this phase's. (f) In every
+   state the drill reaches today the heat map is painted whenever the map is offered, since the pattern and
+   the heat map wait for one count (C21); `heat_image` is an `Option` with the section's sentence beside it
+   so the two rules can part without a wrong image.
+4. **What the ball view is** (`ball_view.rs`' module doc). It is opened with `SceneGearView.from`, so **one
+   spell of play**, one `BallStint` (P21's finding 8): a `from` a ball replaced as it began shares with the
+   ball that replaced it opens the one played (pinned). The title and dates are the bag screen's. The rows
+   are the finding's `BallSpec` under `Ball` and its look under `Look`, each cited to the finding by the
+   left drawer's rules (`ball.<field>`, and the look by the variant's path where the variant gives it). A
+   dimple count the finding does not give is no row, and `drawing_note` says *"Drawn with a typical dimple
+   count: this ball's dimple count is not known"* (P19's finding 6). A refused ball says `Not drawn: …`,
+   and a finding or variant the database does not hold has no rows and is `A plain ball is drawn in its
+   place`, the bag screen's words. **The numbers are per physical club, not per slot**: the corpus is cut
+   to the ball's window, then to each stint, so two 7 irons that hit the ball are two rows (D12, pinned),
+   a shot no club is credited with is under none, and each row is that club's right-drawer numbers over
+   those shots (`club_shots`, `numbers_of`, C9's numbers rule), keyed and titled to open the club's own
+   view. P26's finding 8 offered the per-slot reading; it was not taken because it pools two clubs' numbers,
+   which D12 exists to prevent. **Launch numbers only**, as the plan's line says: a ball's grades would
+   pool clubs' topics into a blend about no club.
+5. **For P28**: `crates/app/src/api/` changed (five structs and two functions), so `codegen_check.sh`
+   runs first. `FaceImageView.rgba` is the first `Vec<u8>` in `api` (the bridge's `Uint8List`), and
+   `face_map` answers `Option` of a struct, which the bridge already carries. A derived `Debug` of a
+   `FaceMapView` prints every byte (hundreds of KB), so the tests compare maps with `assert!(… == …)` and
+   never `assert_eq!` on a whole map.
+6. **For P33: painting the face.** Offer the toggle when `face_map` answers `Some`, and lay `dots_image` or
+   `heat_image` over the head node's `face` group (the scene's `SceneClubView.head_node`), compositing straight
+   alpha over the face's own material. **Check the row order on screen first**: row 0 is `v = 1`, which is an
+   image's usual place over RealityKit's UVs, and P33 is the first to see it; a flip is one line in
+   `Canvas::centre_mm`. `off_face` and `heat_map_needs` are lines to show beside the toggle. The constants are
+   P33's to revise at its first look. A left-handed golfer's strikes land on the drawn right-handed head's
+   toe and heel (P13's finding 3).
+7. **For P37**: the images are the drawn head's `face` group's UVs, which a scan has none of. With a fitted
+   scan drawn, the dots' `at_mm` are in the drawn head's frame, which C15's fit is expressed in, so they are
+   what places a strike on a scan.
+8. **For P34**: every closed spell of a ball is its own shelf item and its own view (P24's finding 3).
+   Pooling a finding and variant's spells would mean a new `Credits` over several windows in
+   `analysis::gear`, and every one of them opening the same numbers. A ball no club shows a spread with has
+   an empty `clubs`, and the screen says nothing more unless P34 asks Rust for a line.
+9. **For P47**: the docs listing `crates/app`'s modules and calls should name `face_map`, `ball_view`,
+   `api::gear::face_map` and `api::gear::ball_view`, `drill::stint_placed`, `club_stats::impact_of` and
+   `club_specs::ball_sections`.

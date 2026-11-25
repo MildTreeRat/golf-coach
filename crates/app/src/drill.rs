@@ -1799,11 +1799,7 @@ fn club_view(
 pub(crate) fn stint_progress(record: &Record, stint: &Stint) -> Option<ProgressView> {
     let club = stint.club();
     let label = tape_label(category_of(club))?;
-    let strikes: Vec<&TapeStrike> = record
-        .strikes
-        .iter()
-        .filter(|strike| stint.credits(*strike))
-        .collect();
+    let strikes = credited(record, stint);
     let judged = record
         .state
         .as_ref()
@@ -1812,6 +1808,50 @@ pub(crate) fn stint_progress(record: &Record, stint: &Stint) -> Option<ProgressV
         .unwrap_or_default();
     let level = judged.last().and_then(|entry| entry.to);
     Some(club_view(record, club, label, &strikes, level, &judged))
+}
+
+/// The strikes one stint is credited with, in the order they were stored: what [`stint_progress`]
+/// draws and [`stint_placed`] places, cut in one place so the two cannot disagree. [M45 P27]
+fn credited<'a>(record: &'a Record, stint: &Stint) -> Vec<&'a TapeStrike> {
+    record
+        .strikes
+        .iter()
+        .filter(|strike| stint.credits(*strike))
+        .collect()
+}
+
+/// One strike as the club view's face map places it (M45 P27).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub(crate) struct Placed {
+    /// Its dot's number in [`stint_progress`]'s view, by when its photo was taken.
+    pub(crate) number: i64,
+    /// Where it landed on its label, `TapeStrike`'s own offsets: + toward the toe and + toward the
+    /// top line, millimetres from the label's printed centre.
+    pub(crate) offset_h_mm: f64,
+    pub(crate) offset_v_mm: f64,
+    /// Aimed at centre, so the heat map draws it (`in_pattern`, C12), as [`progress`]'s does.
+    pub(crate) in_heat_map: bool,
+}
+
+/// The strikes [`stint_progress`] draws as dots, in the order it draws them, each with its dot's
+/// number: every strike the stint is credited with that has a position. So the face map's dots and
+/// the impact section's are one set under one numbering, and the two heat maps draw the same
+/// strikes. [M45 P27]
+pub(crate) fn stint_placed(record: &Record, stint: &Stint) -> Vec<Placed> {
+    let strikes = credited(record, stint);
+    let numbers = numbered(&strikes);
+    strikes
+        .iter()
+        .filter_map(|strike| {
+            let (offset_h_mm, offset_v_mm) = strike.position()?;
+            Some(Placed {
+                number: numbers(&strike.strike_id),
+                offset_h_mm,
+                offset_v_mm,
+                in_heat_map: in_pattern(strike.stage),
+            })
+        })
+        .collect()
 }
 
 /// Does the drill fit a label to this club, so that its strikes can be drawn at all? [M45 P26]

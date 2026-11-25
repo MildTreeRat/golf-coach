@@ -40,13 +40,24 @@
 //! sections, each the view the drill tabs or the Profile tab already build, and each `None` when
 //! its data is incomplete (C9). `crate::club_stats`' module doc says what each section is cut to.
 //!
+//! **Its face shows the strikes** (C10, D10, since M45 P27): [`face_map`] places that club's tape
+//! strikes on its drawn face and paints them, as dots and as a heat map, into two images over the
+//! face's UVs, offered exactly when the right drawer's impact section is. `crate::face_map`'s module
+//! doc says where a strike lands and how each image is laid out.
+//!
+//! **And a ball opens its own view** (D13, since M45 P27): [`ball_view`] is the ball's
+//! specification and look, each value with its source, and the launch numbers of every physical
+//! club that hit it while it was in play. `crate::ball_view`'s module doc says what is cut to what.
+//!
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
 use crate::api::drill::ProgressView;
 use crate::api::powder::PowderProgressView;
 use crate::api::profile::{BlendView, FindingView, NumberRow, TopicView};
-use crate::{bag_scene as scene, club_specs, club_stats, gear};
+use crate::{
+    bag_scene as scene, ball_view as ball, club_specs, club_stats, face_map as face, gear,
+};
 
 /// Which kind of gear a finding is, as `contracts::gear::GearKind` spells it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -559,4 +570,118 @@ pub fn club_view_stats(
     recorded_at: String,
 ) -> Result<ClubStatsView, String> {
     club_stats::view(&root, &player_id, &club, &recorded_at)
+}
+
+/// One strike on the face map, where it lands on the drawn face.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FaceDotView {
+    /// Its number, as its dot and its row in the impact section carry it: by when its photo was
+    /// taken, from 1.
+    pub number: i64,
+    /// Where it lands in the face group's UVs, `[u, v]`, `u` toe to heel and `v` up the face. Outside
+    /// 0 to 1 when it landed off the face's box.
+    pub uv: Vec<f64>,
+    /// Where it lands on the face's plane, `[x, y, z]` in millimetres, in the head's own frame (its
+    /// `.gmesh`'s, the club's address frame), for a marker drawn in 3D.
+    pub at_mm: Vec<f64>,
+    /// False when it landed off the face's box, so neither image paints it.
+    pub on_face: bool,
+}
+
+/// One image painted over the face group's UVs.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct FaceImageView {
+    pub width: i64,
+    pub height: i64,
+    /// `width × height × 4` bytes, red, green, blue and alpha, straight (not premultiplied) alpha,
+    /// transparent where nothing is painted. **Row 0 is the face's top edge** (`v = 1`), and each row
+    /// runs toe (`u = 0`) to heel, so the image looks as the face does from in front.
+    pub rgba: Vec<u8>,
+}
+
+/// The club view's face map (C10, D10): the club's tape strikes on its drawn face. Offered exactly
+/// when [`ClubStatsView::impact`] is, so the toggle and the drawer agree.
+#[derive(Debug, Clone, PartialEq)]
+pub struct FaceMapView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// The entry that stands for the club, RFC 3339, as [`ClubSpecsView::recorded_at`] says.
+    pub recorded_at: String,
+    /// The head mesh's group the images are painted over, `face`, named alike on every head.
+    pub group: String,
+    /// The face's UV box on the head, millimetres along `u` and along `v`, which both images span.
+    pub width_mm: f64,
+    pub height_mm: f64,
+    /// C10's face frame in the head's own frame: 16 numbers row by row, the translation in the
+    /// fourth column, in millimetres, as [`GearNodeView`]'s placements are. Its `x` runs toe to
+    /// heel, `y` up the face and `z` out of it.
+    pub frame: Vec<f64>,
+    /// Every strike with a position, the earliest first.
+    pub dots: Vec<FaceDotView>,
+    /// The dots painted, the latest on top, in the drill tab's dot colours.
+    pub dots_image: FaceImageView,
+    /// The heat map painted in the drill tab's ramp, `None` while the impact section's heat map is
+    /// withheld.
+    pub heat_image: Option<FaceImageView>,
+    /// What the heat map still needs, the impact section's own sentence. `None` once it is painted.
+    pub heat_map_needs: Option<String>,
+    /// One line when strikes landed off the drawn face, saying how many are not painted. `None`
+    /// when every one is on it.
+    pub off_face: Option<String>,
+}
+
+/// One club's face map, opened with the [`SceneClubView`]'s `club` and `recorded_at` the bag screen
+/// handed out: that physical club's tape strikes on its drawn face. `None` when the toggle is not
+/// offered: no impact section (C9's impact rule), no label fits the club, or the club is not drawn,
+/// which its left drawer says. Refused as [`club_view_stats`] refuses. Reads the bag, the gear file,
+/// the database and the impact drill, and writes nothing.
+pub fn face_map(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+) -> Result<Option<FaceMapView>, String> {
+    face::view(&root, &player_id, &club, &recorded_at)
+}
+
+/// One physical club's launch numbers with one ball.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BallClubView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// The entry that stands for the club, RFC 3339: the key its own view is opened with, as
+    /// [`SceneClubView::recorded_at`].
+    pub recorded_at: String,
+    /// What it was chosen or typed in as, as the bag screen titles it.
+    pub title: String,
+    /// The Profile tab's rows over the shots this club hit with this ball, at least one with its
+    /// spread shown.
+    pub numbers: ClubNumbersView,
+}
+
+/// The ball view (D13): a ball's specification and look, and the golfer's launch numbers with it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct BallView {
+    /// When this spell of play began, RFC 3339, as [`SceneGearView::from`] handed it out.
+    pub from: String,
+    /// `Titleist Pro V1 (2025), White`, as the bag screen titles the ball.
+    pub title: String,
+    /// `In play since 2026-11-04`, or `Played 2026-01-04 to 2026-11-04`.
+    pub dates: String,
+    /// `Ball` and `Look`, each only where it has a row, as the left drawer's sections. Empty for a
+    /// finding the database read does not hold.
+    pub sections: Vec<SpecSectionView>,
+    /// The one line about its drawing: drawn with a typical dimple count, not drawn and why, or a
+    /// plain ball drawn in its place. `None` when it is drawn from its own spec.
+    pub drawing_note: Option<String>,
+    /// Each physical club with a spread shown over the shots it hit with this ball, in bag order and
+    /// each slot's oldest first. Empty when none has.
+    pub clubs: Vec<BallClubView>,
+}
+
+/// One ball's view, opened with the `from` the bag screen handed out for it, in play or on the
+/// shelf: only the shots hit in that spell of play. Refused when the golfer put no ball in play
+/// then. Reads the gear file, the bag, the database and the shots, and writes nothing.
+pub fn ball_view(root: String, player_id: String, from: String) -> Result<BallView, String> {
+    ball::view(&root, &player_id, &from)
 }

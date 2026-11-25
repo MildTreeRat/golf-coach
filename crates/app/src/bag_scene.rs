@@ -58,6 +58,10 @@ use crate::api::gear::{
 use crate::drill::write_file;
 use crate::gear::{bag_type_words, chosen_view, database, stores};
 
+/// The line under a ball chosen from a finding the database read does not hold, or a variant it
+/// does not sell: the scene draws a plain one. The ball view says it too (M45 P27).
+pub(crate) const PLAIN_BALL: &str = "A plain ball is drawn in its place";
+
 /// One cache write at a time in this process (the module doc's *The cache*).
 static CACHING: Mutex<()> = Mutex::new(());
 
@@ -318,7 +322,9 @@ fn club_input(
     }
 }
 
-fn ball_input(database: &GearDatabase, ball: &BallStint) -> Option<BallInput> {
+/// The ball a ball stint names, as the scene draws it, or `None` when the database read does not hold
+/// its finding or its variant, which draws a plain ball. `pub(crate)` for the ball view (M45 P27).
+pub(crate) fn ball_input(database: &GearDatabase, ball: &BallStint) -> Option<BallInput> {
     BallInput::from_finding(database.get(&ball.finding_id)?, ball.variant.as_deref())
 }
 
@@ -341,7 +347,7 @@ fn keep<'a>(nodes: impl Iterator<Item = (&'a PathBuf, &'a Mesh)>) -> Result<(), 
 }
 
 /// [`Transform::matrix`] row by row, as [`GearNodeView`]'s doc says Swift reads it.
-fn matrix(place: &Transform) -> Vec<f64> {
+pub(crate) fn matrix(place: &Transform) -> Vec<f64> {
     place.matrix().into_iter().flatten().collect()
 }
 
@@ -385,7 +391,11 @@ pub(crate) fn not_drawn(why: &str) -> String {
 }
 
 /// A chosen thing's title with its variant's name after it, `PING Hoofer 14, Navy/Grey`.
-fn chosen_title(database: &GearDatabase, finding_id: &str, variant: Option<&str>) -> String {
+pub(crate) fn chosen_title(
+    database: &GearDatabase,
+    finding_id: &str,
+    variant: Option<&str>,
+) -> String {
     let chosen = chosen_view(database, finding_id, variant);
     match chosen.variant_name {
         Some(name) => format!("{}, {name}", chosen.title),
@@ -470,21 +480,26 @@ fn ball_view(
     undrawn: Option<&str>,
 ) -> SceneGearView {
     let held = ball_input(database, ball).is_some();
-    let dates = match ball.to {
-        None => format!("In play since {}", ball.from.date_ymd()),
-        Some(to) => format!("Played {} to {}", ball.from.date_ymd(), to.date_ymd()),
-    };
     let note = match (undrawn, held) {
         (Some(why), _) => Some(not_drawn(why)),
-        (None, false) => Some("A plain ball is drawn in its place".to_string()),
+        (None, false) => Some(PLAIN_BALL.to_string()),
         (None, true) => None,
     };
     SceneGearView {
         title: chosen_title(database, &ball.finding_id, ball.variant.as_deref()),
         from: Some(ball.from.to_string()),
-        dates: Some(dates),
+        dates: Some(ball_dates(ball)),
         node,
         note,
+    }
+}
+
+/// When a ball was in play: `In play since 2026-11-04`, or `Played 2026-01-04 to 2026-11-04`.
+/// `pub(crate)` for the ball view (M45 P27), which is titled as the bag screen names the ball.
+pub(crate) fn ball_dates(ball: &BallStint) -> String {
+    match ball.to {
+        None => format!("In play since {}", ball.from.date_ymd()),
+        Some(to) => format!("Played {} to {}", ball.from.date_ymd(), to.date_ymd()),
     }
 }
 

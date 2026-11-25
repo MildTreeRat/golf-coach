@@ -48,6 +48,9 @@ pub mod api;
 // The bag screen's scene (M45 P24): the bag, the clubs, the ball and the shelf drawn by `gear`, and
 // each mesh kept in the cache. Private, as `gear` is.
 mod bag_scene;
+// The ball view (M45 P27): a ball's rows and every club's launch numbers with it. Private, as
+// `bag_scene` is.
+mod ball_view;
 /// `golf-bay-report`'s arithmetic, `pub` for the bin and outside [`api`], so the codegen never meets it.
 pub mod bay;
 mod card;
@@ -61,6 +64,9 @@ mod club_stats;
 // lets a test stand in for the tape reader, and outside `api`, so the codegen never meets it.
 pub mod drill;
 mod export;
+// The club view's face map (M45 P27): its strikes placed on its drawn face and painted. Private, as
+// `club_stats` is.
+mod face_map;
 // The gear picker's facade (M45 P22): the database searched, and a choice written through `BagStore`
 // and `GearStore`. Private, as `profile` is, since nothing outside the crate needs its helpers.
 mod gear;

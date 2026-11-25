@@ -61,6 +61,7 @@ use contracts::powder::offers;
 use golf_core::reports::profile::preamble;
 use storage::corpus::read_corpus;
 
+use crate::api::drill::ProgressView;
 use crate::api::gear::{ClubGradesView, ClubNumbersView, ClubStatsView};
 use crate::api::profile::ClubView;
 use crate::bag_scene::stint_named;
@@ -98,8 +99,7 @@ pub(crate) fn view(
     let impact = read
         .tape
         .as_ref()
-        .and_then(|record| drill::stint_progress(record, &read.stint))
-        .filter(|view| view.pattern.is_some());
+        .and_then(|record| impact_of(record, &read.stint));
     let low_point = read
         .powder
         .as_ref()
@@ -153,17 +153,30 @@ impl Read {
     }
 }
 
+/// D9's first section, present when its pattern is (C9). `pub(crate)` for the face map (M45 P27),
+/// whose toggle is offered exactly when this is `Some`, so the face and the drawer never disagree on
+/// whether the club has impact data.
+pub(crate) fn impact_of(record: &drill::Record, stint: &Stint) -> Option<ProgressView> {
+    drill::stint_progress(record, stint).filter(|view| view.pattern.is_some())
+}
+
 /// The Profile tab's view of this club over its own shots, or `None` with none: `profile_view` over
 /// the corpus cut to the stint, which grades this slot's shots alone and so answers one club at
-/// most. `Err` is `profile_view`'s, a profile that fails its own check.
-fn club_shots(corpus: &CareerCorpus, bag: &Bag, stint: &Stint) -> Result<Option<ClubView>, String> {
+/// most. `Err` is `profile_view`'s, a profile that fails its own check. `pub(crate)` for the ball
+/// view (M45 P27), which hands it the corpus already cut to one ball.
+pub(crate) fn club_shots(
+    corpus: &CareerCorpus,
+    bag: &Bag,
+    stint: &Stint,
+) -> Result<Option<ClubView>, String> {
     let profile = profile_view(&corpus_of(corpus, stint), Some(bag))?;
     let club = stint.club().as_str();
     Ok(profile.clubs.into_iter().find(|view| view.club == club))
 }
 
-/// D9's third section, present when one number's spread is shown (C9).
-fn numbers_of(club: &ClubView) -> Option<ClubNumbersView> {
+/// D9's third section, present when one number's spread is shown (C9). The ball view's rule for
+/// each club too (M45 P27).
+pub(crate) fn numbers_of(club: &ClubView) -> Option<ClubNumbersView> {
     club.numbers
         .iter()
         .any(|row| !row.withheld)
