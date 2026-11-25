@@ -34,6 +34,26 @@
 //! and nor does one declared at the very instant the earlier was, which `analysis::gear` already
 //! counts as one club. The question names the earlier entry by its finding where it had one, and
 //! by its loft where it was typed, so the golfer can tell which club is meant.
+//!
+//! # A request, and what answers it [M45 P23]
+//!
+//! A request is `storage::request_store`'s, kept under the data root's `REQUESTS_DIR` with a copy of
+//! its photo, under `one_writer()` so an export never walks a photo half-copied. **The phone learns
+//! that a request was answered only from the database it reads**, since a push carries the bundle and
+//! nothing else (C16). So [`requests_of`] says what that database holds for each request: the finding
+//! a request names as its answer, where a request read here names one (none does yet: the lab
+//! answers its own copy), else the finding of the id as asked, `contracts::gear::finding_id` of the
+//! golfer's kind, maker, model and year, and for a request with no year every dated finding of that
+//! id. That is the lab's `golf_lab::gear::already_found` rule over the database rather than a tree,
+//! save that the lab takes the earliest dated file and the phone names them all, since which year
+//! the golfer owns is theirs to say. **Each is a finding of the model the golfer named, not a guess
+//! at what they meant**, so a request that names no maker or model, a photo and words alone, waits
+//! until something can say what answered it, and so does one whose words fold to another id
+//! (`T-150` is not `T150`), which the search would find.
+//!
+//! The scans' two folders are named here, for the export now and P36's capture later:
+//! [`SCANS_DIR`] below the data root, and [`SCAN_IMAGES_DIR`] below the app's own directory, each
+//! held to the contract's paths by this module's tests.
 
 use std::collections::BTreeSet;
 use std::path::Path;
@@ -41,18 +61,31 @@ use std::path::Path;
 use contracts::bag::{Bag, BagEntry};
 use contracts::club::ClubId;
 use contracts::club_spec::SpecProvenance;
-use contracts::gear::{gear_slug, BagType, EntryKey, Finding, GearKind as Kind, PlayerGear};
+use contracts::gear::{
+    finding_id, gear_slug, BagType, EntryKey, Finding, GearKind as Kind, GearRequest, PlayerGear,
+};
 use contracts::Timestamp;
 use storage::bag_store::BagStore;
 use storage::findings::{newer, GearDatabase, Newer, Origin, PUSHED_FILE};
 use storage::gear_store::GearStore;
+use storage::request_store::{NewRequest, RequestStore, REQUESTS_DIR};
 
 use crate::api::gear::{
-    ChosenClub, ChosenView, GearChoices, GearDatabaseView, GearFindingView, GearHit, GearKind,
-    GearVariantView, SameClubQuestion,
+    ChosenClub, ChosenView, GearAsk, GearChoices, GearDatabaseView, GearFindingView, GearHit,
+    GearKind, GearRequestView, GearVariantView, SameClubQuestion,
 };
+use crate::history::clock_of;
 use crate::record::one_writer;
 use crate::{club_id, parse_now, Dirs};
+
+/// Where the scanned heads' models are kept below the data root, the folder of
+/// `contracts::gear::Scan::usdz_path`, which the export walks by name (C17).
+pub(crate) const SCANS_DIR: &str = "gear/scans";
+
+/// Where each scan's capture images are kept below the app's own directory, the folder of
+/// `contracts::gear::Scan::images_path`, which the export carries as it carries the drill
+/// originals (C14, C17).
+pub(crate) const SCAN_IMAGES_DIR: &str = "scans";
 
 /// The database built into the app (the module doc's *Which database*).
 const BUNDLED: &str = include_str!("../gear_db.json");
@@ -552,5 +585,188 @@ fn choices(
             .map(|ball| chosen_view(database, &ball.finding_id, ball.variant.as_deref())),
         clubs,
         ask,
+    }
+}
+
+// ------------------------------------------------------------------------ requests [M45 P23]
+
+fn request_store(root: &str) -> RequestStore {
+    RequestStore::new(Path::new(root).join(REQUESTS_DIR))
+}
+
+/// `request_gear`'s body (the module doc's *A request*).
+pub(crate) fn request(ask: &GearAsk) -> Result<GearRequestView, String> {
+    let now = parse_now(&ask.now)?;
+    let database = database(&ask.root)?.database;
+    let store = request_store(&ask.root);
+    let asked = NewRequest {
+        player_id: ask.player_id.clone(),
+        kind: ask.kind.into(),
+        make: ask.make.clone(),
+        model: ask.model.clone(),
+        model_year: ask.model_year,
+        notes: ask.notes.clone(),
+    };
+    let request = {
+        let _one_at_a_time = one_writer();
+        store
+            .submit(&asked, ask.photo.as_deref().map(Path::new), now)
+            .map_err(|refused| refused.to_string())?
+    };
+    Ok(request_view(&store, &database, &request))
+}
+
+/// `gear_requests`' body: the store's list, oldest first, turned round.
+pub(crate) fn requests_of(root: &str, player_id: &str) -> Result<Vec<GearRequestView>, String> {
+    let database = database(root)?.database;
+    let store = request_store(root);
+    Ok(store
+        .list_all()
+        .iter()
+        .rev()
+        .filter(|request| request.player_id == player_id)
+        .map(|request| request_view(&store, &database, request))
+        .collect())
+}
+
+fn request_view(
+    store: &RequestStore,
+    database: &GearDatabase,
+    request: &GearRequest,
+) -> GearRequestView {
+    let found = found_for(database, request);
+    let titles = || {
+        found
+            .iter()
+            .map(|finding| title(finding))
+            .collect::<Vec<_>>()
+            .join(", ")
+    };
+    let status = match (&request.answered_by, found.len()) {
+        (Some(_), 1) => format!("Answered by the lab: {}", titles()),
+        (Some(id), _) => format!(
+            "Answered by the lab with {id}, which this gear database does not hold yet: it comes \
+             with the app's next update from the lab"
+        ),
+        (None, 0) => format!(
+            "Asked {} {}, waiting for the lab",
+            request.requested_at.date_ymd(),
+            clock_of(request.requested_at)
+        ),
+        (None, 1) => format!("In the gear database now: {}", titles()),
+        (None, n) => format!(
+            "In the gear database now, {n} models by that name: {}",
+            titles()
+        ),
+    };
+    GearRequestView {
+        request_id: request.request_id.clone(),
+        kind: request.kind.into(),
+        title: asked_title(request),
+        notes: request.notes.clone(),
+        photo: store
+            .photo_path(request)
+            .map(|path| path.display().to_string()),
+        requested_at: request.requested_at.to_string(),
+        status,
+        found: found
+            .into_iter()
+            .map(|finding| GearHit {
+                finding_id: finding.finding_id.clone(),
+                kind: finding.kind.into(),
+                title: title(finding),
+                detail: detail(finding),
+            })
+            .collect(),
+    }
+}
+
+/// What the database holds for a request (the module doc's *A request*), by id.
+fn found_for<'a>(database: &'a GearDatabase, request: &GearRequest) -> Vec<&'a Finding> {
+    if let Some(id) = &request.answered_by {
+        return database.get(id).into_iter().collect();
+    }
+    if gear_slug(&request.make).is_empty() || gear_slug(&request.model).is_empty() {
+        return Vec::new();
+    }
+    let id = finding_id(
+        request.kind,
+        &request.make,
+        &request.model,
+        request.model_year,
+    );
+    if let Some(finding) = database.get(&id) {
+        return vec![finding];
+    }
+    if request.model_year.is_some() {
+        return Vec::new();
+    }
+    let dated = |finding: &&Finding| {
+        finding
+            .finding_id
+            .strip_prefix(id.as_str())
+            .and_then(|rest| rest.strip_prefix('-'))
+            .is_some_and(|year| year.len() == 4 && year.bytes().all(|b| b.is_ascii_digit()))
+    };
+    let mut found: Vec<&Finding> = database
+        .findings
+        .iter()
+        .filter(|finding| finding.kind == request.kind)
+        .filter(dated)
+        .collect();
+    found.sort_by(|a, b| a.finding_id.cmp(&b.finding_id));
+    found
+}
+
+/// The request in the golfer's own words, or what it was asked from when they named nothing.
+fn asked_title(request: &GearRequest) -> String {
+    let words: Vec<&str> = [request.make.trim(), request.model.trim()]
+        .into_iter()
+        .filter(|word| !word.is_empty())
+        .collect();
+    let named = if words.is_empty() {
+        let what = match request.kind {
+            Kind::ClubSet => "A club set",
+            Kind::Bag => "A bag",
+            Kind::Ball => "A ball",
+        };
+        let from = if request.photo.is_some() {
+            "your photo"
+        } else {
+            "your notes"
+        };
+        format!("{what}, from {from}")
+    } else {
+        words.join(" ")
+    };
+    match request.model_year {
+        Some(year) => format!("{named} ({year})"),
+        None => named,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use contracts::gear::Scan;
+
+    /// The export walks the gear tree's folders by name and the lab's import places them below its
+    /// own gear folder, so every path the stores and the contract keep below the data root must
+    /// start in [`Dirs::gear`], and a scan's two in the folders this module names.
+    #[test]
+    fn every_gear_path_below_the_root_starts_in_the_gear_tree() {
+        let root = Path::new("/phone/processed");
+        let dirs = Dirs::of(root);
+        for path in [REQUESTS_DIR, PUSHED_FILE, SCANS_DIR] {
+            assert!(root.join(path).starts_with(&dirs.gear), "{path}");
+        }
+        assert_eq!(
+            root.join(Scan::usdz_path("20261124-183200-aaron-7i"))
+                .parent(),
+            Some(root.join(SCANS_DIR).as_path())
+        );
+        assert!(root
+            .join(Scan::images_path("20261124-183200-aaron-7i"))
+            .starts_with(dirs.app.join(SCAN_IMAGES_DIR)));
     }
 }

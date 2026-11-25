@@ -18,6 +18,11 @@
 //! shots stay one club's. A no is nothing at all: the earlier entry goes to the past-clubs shelf
 //! with its own shots, as before the decision.
 //!
+//! **A golfer who cannot find something asks the lab** (D6, since M45 P23): [`request_gear`] keeps
+//! the request and a copy of its photo under the data root's `gear/requests/`, the next export
+//! carries both (C17), and `golf-lab import-export` merges them into the lab's. [`gear_requests`]
+//! lists what the golfer asked and what the database the phone reads now holds for each.
+//!
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
@@ -231,4 +236,58 @@ pub fn confirm_same_club(
     now: String,
 ) -> Result<GearChoices, String> {
     gear::confirm_same_club(&root, &player_id, &club, &earlier, &now)
+}
+
+/// What a golfer asks the lab to find (D6), as they typed it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GearAsk {
+    /// The data root, `<Documents>/processed/` on the phone.
+    pub root: String,
+    pub player_id: String,
+    pub kind: GearKind,
+    /// The maker, as typed. Empty when the golfer does not know it.
+    pub make: String,
+    /// The model, as typed. Empty when the golfer does not know it.
+    pub model: String,
+    /// `None` when the golfer did not say.
+    pub model_year: Option<i64>,
+    /// Anything else they said: what is printed on it, where it came from.
+    pub notes: String,
+    /// A photo of it, a path passed unparsed. It is copied beside the request, never moved.
+    pub photo: Option<String>,
+    /// RFC 3339 with an offset.
+    pub now: String,
+}
+
+/// One request a golfer made, as the phone shows it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct GearRequestView {
+    /// The id the request is kept and answered by, at the lab too.
+    pub request_id: String,
+    pub kind: GearKind,
+    /// What was asked, in the golfer's words, `Titleist T150 (2023)`, or what it was asked from when
+    /// they named no maker or model, `A club set, from your photo`.
+    pub title: String,
+    pub notes: String,
+    /// The photo kept with the request, a path for showing it. `None` when it came with none.
+    pub photo: Option<String>,
+    /// When it was asked, RFC 3339, as kept.
+    pub requested_at: String,
+    /// One line for under the title: that it waits for the lab, or what the database now holds.
+    pub status: String,
+    /// The findings the database the phone reads holds for it, to open from the request. Empty
+    /// while it waits.
+    pub found: Vec<GearHit>,
+}
+
+/// Ask the lab to find a club set, a bag or a ball the database does not hold. Refused, and nothing
+/// kept, when it asks for nothing (no maker, model or words, and no photo), or when the photo's
+/// name has no extension to keep it by.
+pub fn request_gear(ask: GearAsk) -> Result<GearRequestView, String> {
+    gear::request(&ask)
+}
+
+/// Every request this golfer made, the newest first, each with what the database now holds for it.
+pub fn gear_requests(root: String, player_id: String) -> Result<Vec<GearRequestView>, String> {
+    gear::requests_of(&root, &player_id)
 }

@@ -20,10 +20,11 @@ One or more items, separated by `;`:
 
 - **`<kind> <make> <model> [<year>]`**: `club_set Takomo 201 MKII`, `ball Titleist Pro V1 2025`. `kind`
   is `club_set`, `bag` or `ball`.
-- **`request <request_id>`**: a golfer's request from the phone, read from `gear/requests/<id>.json`, or
-  `data/processed/gear/requests/<id>.json` once the lab has imported it. Its `kind`, `make`, `model`,
-  `model_year`, `notes` and photo (`<id>.<ext>` beside it, which the subagent reads as an image) are the
-  item.
+- **`request <request_id>`**: a golfer's request from the phone, read from
+  `data/processed/gear/requests/<id>.json`, where `golf-lab import-export` merges the phone's, or from
+  `gear/requests/<id>.json` once it has been answered (to correct an answer). `golf-lab gear-requests`
+  lists the open ones. Its `kind`, `make`, `model`, `model_year`, `notes` and photo (`<id>.<ext>` beside it,
+  which the subagent reads as an image) are the item.
 - **`sweep <maker>`** or **`sweep <item id>`**: the `todo` items of `gear/sweep.json` (M45 P11) whose
   `maker` is that maker (folded as `gear_slug` folds, so Ping is PING), in file order, or the one item.
   `maker` is one of the sweep's eleven (Titleist, TaylorMade, Callaway, PING, Cobra, Mizuno, Srixon,
@@ -255,9 +256,11 @@ files this run wrote, from their bundle entries, and rerun the check.
   `sweep.json` whose items break the rules `gear/README.md` gives, so it says when a hand edit slipped.
   A session cut off mid-sweep resumes from that file: its `todo` items are what is left, and a draft in
   `target/gear-drafts/` that passes `gear-check` can be moved in (§4) rather than looked up again.
-- **A request**: the finding answers it. `golf-lab gear-requests` (M45 P23) records the answer through
-  `RequestStore::answer`. Until that verb exists, report the finding id against the request and leave
-  the request file as it is.
+- **A request**: the finding answers it, once `gear-check` has passed it in `gear/`. Record the answer
+  with `target/debug/golf-lab gear-requests --answer <request_id> <finding_id>` (M45 P23), which answers
+  the lab's copy through `RequestStore::answer` and keeps the answered request, with its photo, in
+  `gear/requests/`, to be committed with the finding. A request the lookup found nothing for stays open:
+  report it, and answer nothing.
 
 This skill does not commit: the phase that ran it, or the user, does, with the bundle in the same commit
 as the findings it was made from.

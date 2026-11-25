@@ -24,7 +24,7 @@
 //!                 [--verbose] [--shots-dir D] [--sessions-dir D] [--golfers-dir D]
 //! golf-lab build-vectors [--sessions-dir D] [--golfers-dir D] [--out DIR] [--dry-run]
 //! golf-lab import-export EXPORT [--sessions-dir D] [--shots-dir D] [--golfers-dir D]
-//!                       [--drills-dir D] [--dry-run]
+//!                       [--drills-dir D] [--dry-run] [--gear-dir D]
 //! golf-lab read-impact CLIP... [--json] [--review DIR]
 //! golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]
 //! golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... [--sequence] [--review DIR]
@@ -32,6 +32,8 @@
 //! golf-lab gear-bundle [TREE] [--out FILE] [--dry-run]
 //! golf-lab gear-lookup --method api (--request ID | --item ID | --kind K --make M --model X
 //!                      [--year Y] [--notes TEXT]) [--tree DIR] [--requests-dir DIR]
+//! golf-lab gear-requests [--all] [--requests-dir DIR] [--tree DIR]
+//! golf-lab gear-requests --answer REQUEST_ID FINDING_ID [--requests-dir DIR] [--tree DIR]
 //!                      [--llm-model M] [--two-pass] [--dry-run]
 //! golf-lab --help
 //! ```
@@ -120,14 +122,16 @@
 //! # `import-export` (P31)
 //!
 //! No script: the phone's export, `EXPORT` a zip archive or a directory of the stored layout itself
-//! (`sessions/`, `shots/`, `golfers/`, and since M46 P21 `drills/`; the M29 plan's D16), merged into
-//! the stores (`golf_lab::import_export`'s module doc). `--sessions-dir`, `--shots-dir` and
-//! `--golfers-dir` are resolved as the other verbs resolve them, and so is `--drills-dir`, whose
-//! variable is `GOLF_DRILLS_DIR`, a name only Rust reads. New files are copied, identical ones
-//! skipped, a shot and a photo entry whose photo is stored already are left as stored, as are a bag
-//! and a golfer of the same id and handedness (M38's D6), a drill's strikes merge by id and its state
-//! by when it was written (M46's C17), and any other file that differs from what is stored refuses
-//! the whole import, naming each (C11). `--dry-run` judges every file
+//! (`sessions/`, `shots/`, `golfers/`, since M46 P21 `drills/` and since M45 P23 `gear/`; the M29
+//! plan's D16), merged into the stores (`golf_lab::import_export`'s module doc). `--sessions-dir`,
+//! `--shots-dir` and `--golfers-dir` are resolved as the other verbs resolve them, and so are
+//! `--drills-dir` and `--gear-dir`, whose variables are `GOLF_DRILLS_DIR` and `GOLF_GEAR_DIR`, names
+//! only Rust reads. New files are copied, identical ones skipped, a shot and a photo entry whose
+//! photo is stored already are left as stored, as are a bag and a golfer of the same id and
+//! handedness (M38's D6), a drill's strikes merge by id and its state by when it was written (M46's
+//! C17), a golfer's gear file goes by when it was written and a request the lab holds is kept as the
+//! lab's (M45's C17), and any other file that differs from what is stored refuses the whole import,
+//! naming each (C11). `--dry-run` judges every file
 //! and writes nothing. Exit codes: 0 imported (or importable), 1 refused on a conflict, 2 the export
 //! is not a stored layout this reads, or a write failed part way.
 //!
@@ -210,11 +214,25 @@
 //! one method this verb runs: the dev method is the `/gear-lookup` skill. The item is given by
 //! `--kind` (`club_set`, `bag` or `ball`), `--make`, `--model` and optionally `--year` and
 //! `--notes`, or read from a golfer's request (`--request`, looked for in `--requests-dir`, else
-//! `TREE/requests/` and then `data/processed/gear/requests/`) or from `TREE/sweep.json`
+//! `TREE/requests/` and then the lab's, `GOLF_GEAR_DIR/requests/` with `data/processed/gear/` for an
+//! unset variable, as `import-export` merges them) or from `TREE/sweep.json`
 //! (`--item`). An item already found in the tree is not looked up. `--llm-model` is the entry's
 //! model (`claude-opus-5-5` by default), `--two-pass` its tool-less restatement (C11's fallback),
 //! and `--dry-run` prints the first request and sends nothing. Exit codes: 0 a finding written or a
 //! dry run printed, 1 no finding (already found, not found, refused or failed), 2 usage.
+//!
+//! # `gear-requests` (M45 P23)
+//!
+//! No script: what golfers asked the lab to find, read from `--requests-dir` (the lab's, where
+//! `import-export` merges them: `GOLF_GEAR_DIR/requests/`, with `data/processed/gear/` for an unset
+//! variable). With no `--answer` it lists the open requests, and with `--all` the answered too, each
+//! with what it asked, its photo, and the call that answers it where `--tree` (`gear/` by default)
+//! holds its finding already, then the two ways to find one (`golf_lab::gear`'s module doc).
+//! `--answer REQUEST_ID FINDING_ID` records the answer: the finding must be in the tree's folder for
+//! the request's kind and pass `gear-check`, the lab's copy is answered, and the answered request and
+//! its photo are kept in `TREE/requests/` to be committed with the finding. Exit codes: 0 listed or
+//! answered, 1 an answer refused (no such request, no such finding, or one `gear-check` refuses), 2
+//! usage.
 
 use std::io::{self, Write};
 use std::path::PathBuf;
@@ -231,13 +249,14 @@ use golf_lab::coach::{coaching_enabled, Entry};
 use golf_lab::ffmpeg::Ffmpeg;
 use golf_lab::flight::{flight, Ended, Mode, Request as FlightRequest};
 use golf_lab::gear::{
-    check as check_gear, gear_bundle, gear_lookup, given, lookup_tree, request_item, sweep_item,
-    ApiEntry, ApiOptions, BundleRequest, Given, Item, LookupRequest, DRAFTS_DIR,
+    check as check_gear, gear_bundle, gear_lookup, gear_requests, given, lookup_tree, request_item,
+    sweep_item, ApiEntry, ApiOptions, BundleRequest, Given, Item, LookupRequest, RequestsAction,
+    RequestsRequest, DRAFTS_DIR, REQUESTS_FOLDER,
 };
 use golf_lab::import::{
     import_photos, import_video, shot_screens_dir, spelled, IntoSession, Request,
 };
-use golf_lab::import_export::{import_export, Request as ExportRequest};
+use golf_lab::import_export::{import_export, Request as ExportRequest, GEAR_DIR};
 use golf_lab::pipeline::{PipelineOptions, Tools, VIEWS};
 use golf_lab::pose::{keypoints_for, Sidecar};
 use golf_lab::read_impact::{is_clip, read_impact_clips, Request as ImpactRequest};
@@ -279,7 +298,7 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      golf-lab build-vectors [--sessions-dir D] [--golfers-dir D] [--out DIR] \
                      [--dry-run]\n       \
                      golf-lab import-export EXPORT [--sessions-dir D] [--shots-dir D] \
-                     [--golfers-dir D] [--drills-dir D] [--dry-run]\n       \
+                     [--golfers-dir D] [--drills-dir D] [--dry-run] [--gear-dir D]\n       \
                      golf-lab read-impact CLIP... [--json] [--review DIR]
                             golf-lab read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]\n       \
                      golf-lab read-powder PHOTO|FOLDER... [--toward PHOTO=up|down|left|right]... \
@@ -288,7 +307,10 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      golf-lab gear-bundle [TREE] [--out FILE] [--dry-run]\n       \
                      golf-lab gear-lookup --method api (--request ID | --item ID | --kind K \
                      --make M --model X [--year Y] [--notes TEXT]) [--tree DIR] \
-                     [--requests-dir DIR] [--llm-model M] [--two-pass] [--dry-run]";
+                     [--requests-dir DIR] [--llm-model M] [--two-pass] [--dry-run]\n       \
+                     golf-lab gear-requests [--all] [--requests-dir DIR] [--tree DIR]\n       \
+                     golf-lab gear-requests --answer REQUEST_ID FINDING_ID [--requests-dir DIR] \
+                     [--tree DIR]";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -442,6 +464,17 @@ fn main() -> ExitCode {
         },
         Some("gear-lookup") => match parse_gear_lookup(args) {
             Ok(Some(cli)) => run_gear_lookup(cli),
+            Ok(None) => {
+                println!("{USAGE}");
+                ExitCode::SUCCESS
+            }
+            Err(problem) => {
+                usage(&problem);
+                ExitCode::from(2)
+            }
+        },
+        Some("gear-requests") => match parse_gear_requests(args) {
+            Ok(Some(request)) => run_gear_requests(&request),
             Ok(None) => {
                 println!("{USAGE}");
                 ExitCode::SUCCESS
@@ -1201,14 +1234,14 @@ fn run_build_vectors(request: &BuildRequest) -> ExitCode {
     }
 }
 
-/// `import-export`'s flags, argparse's way, then the four trees resolved against the process
+/// `import-export`'s flags, argparse's way, then the five trees resolved against the process
 /// environment. `Ok(None)` is `--help`.
 fn parse_import_export(
     mut args: impl Iterator<Item = String>,
 ) -> Result<Option<ExportRequest>, String> {
     const VERB: &str = "import-export";
-    let (mut export, mut sessions, mut shots, mut golfers, mut drills) =
-        (None, None, None, None, None);
+    let (mut export, mut sessions, mut shots, mut golfers, mut drills, mut gear) =
+        (None, None, None, None, None, None);
     let mut dry_run = false;
     while let Some(arg) = args.next() {
         let (flag, inline) = split_flag(&arg);
@@ -1223,6 +1256,7 @@ fn parse_import_export(
             "--shots-dir" => shots = Some(PathBuf::from(value("--shots-dir")?)),
             "--golfers-dir" => golfers = Some(PathBuf::from(value("--golfers-dir")?)),
             "--drills-dir" => drills = Some(PathBuf::from(value("--drills-dir")?)),
+            "--gear-dir" => gear = Some(PathBuf::from(value("--gear-dir")?)),
             "--dry-run" | "-h" | "--help" if inline.is_some() => {
                 return Err(format!(
                     "{VERB}: argument {flag}: ignored explicit argument {:?}",
@@ -1250,6 +1284,7 @@ fn parse_import_export(
         shots_dir: data_dir(shots, "GOLF_SHOTS_DIR", "shots", &env),
         golfers_dir: data_dir(golfers, "GOLF_GOLFERS_DIR", "golfers", &env),
         drills_dir: data_dir(drills, "GOLF_DRILLS_DIR", DRILLS_DIR, &env),
+        gear_dir: data_dir(gear, "GOLF_GEAR_DIR", GEAR_DIR, &env),
         dry_run,
     }))
 }
@@ -1790,15 +1825,7 @@ fn run_gear_lookup(cli: LookupCli) -> ExitCode {
         LookupItem::Given(item) => Ok(item),
         LookupItem::Request(id) => {
             let dirs = cli.requests_dir.map_or_else(
-                || {
-                    vec![
-                        cli.tree.join("requests"),
-                        repo_root()
-                            .join("data")
-                            .join("processed")
-                            .join(storage::request_store::REQUESTS_DIR),
-                    ]
-                },
+                || vec![cli.tree.join(REQUESTS_FOLDER), lab_requests_dir()],
                 |dir| vec![dir],
             );
             request_item(&dirs, &id)
@@ -1823,6 +1850,91 @@ fn run_gear_lookup(cli: LookupCli) -> ExitCode {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
             eprintln!("{VERB}: writing the draft or the tree: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// The lab's requests, where `import-export` merges them: `requests/` below its `--gear-dir`, by
+/// the same variable and default.
+fn lab_requests_dir() -> PathBuf {
+    let env = |var: &str| std::env::var(var).ok();
+    data_dir(None, "GOLF_GEAR_DIR", GEAR_DIR, &env).join(REQUESTS_FOLDER)
+}
+
+/// `gear-requests`' flags, argparse's way: `--answer` takes the request's id and the finding's, and
+/// `--all` goes with the list only. `Ok(None)` is `--help`.
+fn parse_gear_requests(
+    mut args: impl Iterator<Item = String>,
+) -> Result<Option<RequestsRequest>, String> {
+    const VERB: &str = "gear-requests";
+    let (mut requests_dir, mut tree, mut answer) = (None, None, None);
+    let mut all = false;
+    while let Some(arg) = args.next() {
+        let (flag, inline) = split_flag(&arg);
+        match flag.as_str() {
+            "--requests-dir" | "--tree" => {
+                let value = inline
+                    .or_else(|| args.next())
+                    .ok_or_else(|| format!("{VERB}: argument {flag}: expected one argument"))?;
+                let slot = if flag == "--tree" {
+                    &mut tree
+                } else {
+                    &mut requests_dir
+                };
+                if slot.replace(PathBuf::from(value)).is_some() {
+                    return Err(format!("{VERB}: argument {flag}: given twice"));
+                }
+            }
+            "--answer" => {
+                let request_id = inline.or_else(|| args.next());
+                let finding_id = args.next();
+                let (Some(request_id), Some(finding_id)) = (request_id, finding_id) else {
+                    return Err(format!(
+                        "{VERB}: argument --answer: expected 2 arguments, REQUEST_ID FINDING_ID"
+                    ));
+                };
+                if answer.replace((request_id, finding_id)).is_some() {
+                    return Err(format!("{VERB}: argument --answer: given twice"));
+                }
+            }
+            "--all" | "-h" | "--help" if inline.is_some() => {
+                return Err(format!(
+                    "{VERB}: argument {flag}: ignored explicit argument {:?}",
+                    inline.unwrap_or_default()
+                ))
+            }
+            "--all" => all = true,
+            "-h" | "--help" => return Ok(None),
+            _ => return Err(format!("{VERB}: unrecognized arguments: {arg}")),
+        }
+    }
+    let action = match answer {
+        Some(_) if all => {
+            return Err(format!(
+                "{VERB}: argument --all: goes with the list, not with --answer"
+            ))
+        }
+        Some((request_id, finding_id)) => RequestsAction::Answer {
+            request_id,
+            finding_id,
+        },
+        None => RequestsAction::List { all },
+    };
+    Ok(Some(RequestsRequest {
+        requests_dir: requests_dir.unwrap_or_else(lab_requests_dir),
+        tree: tree.unwrap_or_else(golf_lab::gear::default_tree),
+        action,
+    }))
+}
+
+/// Run `gear-requests`: the report on stdout, every refusal on stderr.
+fn run_gear_requests(request: &RequestsRequest) -> ExitCode {
+    let (mut out, mut err) = (io::stdout().lock(), io::stderr());
+    match gear_requests(request, &mut out, &mut err) {
+        Ok(code) => ExitCode::from(code),
+        Err(error) => {
+            eprintln!("golf-lab gear-requests: {error}");
             ExitCode::FAILURE
         }
     }

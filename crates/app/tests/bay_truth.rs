@@ -997,6 +997,7 @@ impl Lab {
                 shots_dir: dirs.shots.clone(),
                 golfers_dir: dirs.golfers.clone(),
                 drills_dir: dirs.drills.clone(),
+                gear_dir: dirs.gear.clone(),
                 dry_run: false,
             },
             &mut out,

@@ -4,12 +4,13 @@
 //! # What an export is
 //!
 //! The M29 plan's D16: **the stored layout itself**, a zip or a directory holding the phone's
-//! `data/processed` subtree as `crates/storage` writes it, `sessions/`, `shots/` and `golfers/`, and
-//! since M46 P21 `drills/`, so there is no export contract to drift from the stores' own. M38 P1's `export_sessions` writes it,
+//! `data/processed` subtree as `crates/storage` writes it, `sessions/`, `shots/` and `golfers/`,
+//! since M46 P21 `drills/`, and since M45 P23 `gear/`, so there is no export contract to drift from
+//! the stores' own. M38 P1's `export_sessions` writes it,
 //! and M38 P4's exit compares the phone's corpus with Rust's `read_corpus` over what this wrote;
 //! frozen Python's corpus is not the reference, since it leaves photo entries out by design (the
 //! program plan's §M38). An archive or directory whose files all sit in one folder that is none of
-//! the four (a zipped `processed/`) is read below that folder.
+//! the five (a zipped `processed/`) is read below that folder.
 //!
 //! # The merge, file by file (the plan's C11)
 //!
@@ -65,6 +66,34 @@
 //! Either is printed, so a correction made on the phone that the stored copy lacks is seen rather
 //! than lost quietly.
 //!
+//! **A golfer's gear file** (`*.gear.json`, M45 P23, the plan's P3 finding 7) goes **by
+//! `updated_at`**, as a drill's `state.json` does below, and through the lab's own
+//! [`GearStore::put`]: the export's replaces the lab's only when it was written later, and the lab's
+//! stays otherwise. It is the golfer's choices (the bag carried, the balls played, which finding each
+//! club was chosen from, the scans), every one made on the phone, so the copy written last holds
+//! every choice the earlier one did. The export's is read whatever the lab holds, so one that does
+//! not read, or holds another golfer's gear, is exit 2. One stored that does not read is a conflict,
+//! since the store's writers refuse to write over it and so does this verb.
+//!
+//! # The gear tree (M45 P23, the plan's C17)
+//!
+//! `gear/` holds what the phone keeps of the gear apart from the golfer's file: `gear/requests/`,
+//! each request a golfer made for what the database lacked (D6), with its photo beside it, and
+//! `gear/scans/`, each scanned head's model (C14). It is merged into `--gear-dir`
+//! (`data/processed/gear` by default), where `golf-lab gear-requests` reads the requests.
+//!
+//! - **A request** (`requests/<request_id>.json`) is read through the contract whatever the lab
+//!   holds, and must be one the request store reads under its own name, naming a photo the export
+//!   holds. **One the lab holds already is kept as the lab's** when it asks for the same thing,
+//!   whatever either says answered it: the lab answers its own copy (`RequestStore::answer`), so
+//!   the phone's, sent again in every export after it, is the same request unanswered, and the line
+//!   says which finding the lab's names. One that asks for something else under the same id is a
+//!   conflict.
+//! - **Every other file of the tree goes by bytes**: a request's photo (a store copies it once and
+//!   never rewrites it), a scan's model, and anything a later build adds, as an unknown drill does.
+//!   Each request is written after the tree's other files, so a request never names a photo not yet
+//!   stored, as the phone's store writes them.
+//!
 //! # A drill (M46 P21, the M46 plan's C17; the M44 plan's C16)
 //!
 //! Each golfer's drill of a kind this verb knows is **merged** rather than copied, through the lab's
@@ -102,10 +131,11 @@
 //!
 //! Exit 2 and nothing written, every reason listed: a path that is not a plain relative one (`..`,
 //! an absolute name, a `\` or `:` in a name), a symbolic link, an encrypted entry or one compressed
-//! other than stored or deflated, a name the archive holds twice, a file outside the four trees, a
+//! other than stored or deflated, a name the archive holds twice, a file outside the five trees, a
 //! shot that does not read as a shot, a manifest that does not read as one or names a file its
-//! directory lacks, a drill under a name that is not a golfer's id or whose state does not read, and
-//! an archive entry whose checksum fails. Those are the files whose reading
+//! directory lacks, a drill under a name that is not a golfer's id or whose state does not read, a
+//! gear file or a request that does not read or is not its own file's, a request naming a photo the
+//! export lacks, and an archive entry whose checksum fails. Those are the files whose reading
 //! the rules above need, and a torn export is caught before it is half-copied; the other files go
 //! by bytes, and the stores' tolerant readers judge them as they judge any file. **Ignored** and
 //! counted, never copied: a name starting with `.` anywhere in its path (`.DS_Store`, the bundle
@@ -115,8 +145,10 @@
 //! # The write
 //!
 //! Golfers, then shots, then sessions, a swing's `manifest.json` last in its directory, since a swing
-//! directory with no manifest is one no reader lists, then each drill's strikes and state (above): an import stopped part way leaves nothing a
-//! reader half-sees, and a re-run copies the rest, because what was copied is identical by then.
+//! directory with no manifest is one no reader lists, then each drill's files, then the gear tree, a
+//! request after the files it names, and last what goes through a store, a gear file replaced and
+//! each drill's strikes and state (above): an import stopped part way leaves nothing a reader
+//! half-sees, and a re-run copies the rest, because what was copied is identical by then.
 //! Each file is written beside its place as `.part` and renamed, refusing a file that appeared there
 //! since it was compared. No time is stamped and no shot is re-read: an imported file is the
 //! phone's bytes, which is what makes the phone's corpus and the lab's comparable.
@@ -135,6 +167,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use contracts::drill::{
     crop_file, DrillRecord, DrillStateDoc, DrillTopic, PowderMethod, TapeMethod,
 };
+use contracts::gear::{GearRequest, PlayerGear};
 use contracts::golfer::Golfer;
 use contracts::shot::ShotData;
 use golf_core::session::session_holding;
@@ -143,18 +176,24 @@ use storage::bundle_store::SwingBundleStore;
 use storage::drill_store::{
     DrillStore, PowderStore, DRILLS_DIR, LAST_DIR, STATE_NAME, STRIKES_NAME,
 };
+use storage::gear_store::{self, GearStore};
 use storage::golfer_store::{self, GolferStore};
 use storage::manifest::{Role, SwingManifest, MANIFEST_NAME};
+use storage::request_store::RequestStore;
 use storage::shot_store::{self, ShotStore};
 use storage::StoreError;
 use zip::extra_fields::ExtraField;
 use zip::{CompressionMethod, ZipArchive};
 
+use crate::gear::REQUESTS_FOLDER;
 use crate::import::spelled;
 
-/// The four trees an export holds, the stores' directory names under `data/processed`: the drills'
-/// since M46 P21.
-pub const TREES: [&str; 4] = ["sessions", "shots", "golfers", DRILLS_DIR];
+/// The gear tree's name under `data/processed`, as the phone's `app::Dirs::gear` names it (M45 P23).
+pub const GEAR_DIR: &str = "gear";
+
+/// The five trees an export holds, the stores' directory names under `data/processed`: the drills'
+/// since M46 P21, and the gear's since M45 P23.
+pub const TREES: [&str; 5] = ["sessions", "shots", "golfers", DRILLS_DIR, GEAR_DIR];
 
 /// The bytes compared at a time, so a clip is never read whole to learn it is stored already.
 const CHUNK: usize = 64 * 1024;
@@ -173,6 +212,8 @@ pub struct Request {
     pub golfers_dir: PathBuf,
     /// The `drills/` directory, which each golfer's drill is opened under (`DrillStore::in_drills`).
     pub drills_dir: PathBuf,
+    /// The `gear/` directory, which the requests and the scans are merged into (M45 P23).
+    pub gear_dir: PathBuf,
     /// Judge every file and print the report, and write nothing.
     pub dry_run: bool,
 }
@@ -198,6 +239,7 @@ pub fn import_export(
         &request.shots_dir,
         &request.golfers_dir,
         &request.drills_dir,
+        &request.gear_dir,
     ]) {
         writeln!(out, "  {tree} into {}", spelled(dir).display())?;
     }
@@ -232,7 +274,7 @@ pub fn import_export(
         "{} identical, {} left as stored, {} ignored",
         plan.identical, plan.left, plan.ignored
     );
-    let total = plan.writes.len() + plan.drill_writes.len();
+    let total = plan.writes.len() + plan.store_writes.len();
     if request.dry_run {
         writeln!(
             out,
@@ -254,7 +296,7 @@ pub fn import_export(
             return Ok(2);
         }
     }
-    for (done, write) in plan.drill_writes.iter().enumerate() {
+    for (done, write) in plan.store_writes.iter().enumerate() {
         if let Err(why) = write.run() {
             failed(err, &write.dest, &why, plan.writes.len() + done)?;
             return Ok(2);
@@ -557,13 +599,14 @@ struct Plan {
     lines: Vec<String>,
     /// What to copy, an item and its place, in the order the module doc gives.
     writes: Vec<(usize, PathBuf)>,
-    /// What each drill's merge writes through the lab's store, after every copy (the module doc).
-    drill_writes: Vec<DrillWrite>,
+    /// What a merge writes through one of the lab's stores, after every copy, in the order judged: a
+    /// gear file replaced, then each drill's strikes and state (the module doc).
+    store_writes: Vec<StoreWrite>,
     conflicts: Vec<String>,
     problems: Vec<String>,
     identical: usize,
-    /// Files a rule left as stored: a kept shot, golfer or bag, a duplicate entry's files, a drill's
-    /// strikes or state kept, and a crop held with other bytes.
+    /// Files a rule left as stored: a kept shot, golfer, bag or gear file, a duplicate entry's files,
+    /// a drill's strikes or state kept, a crop held with other bytes, and a request the lab holds.
     left: usize,
     ignored: usize,
 }
@@ -574,8 +617,8 @@ impl Plan {
             problems: std::mem::take(&mut export.problems),
             ..Plan::default()
         };
-        let (mut golfers, mut shots, mut sessions, mut drills) =
-            (Vec::new(), Vec::new(), Vec::new(), Vec::new());
+        let (mut golfers, mut shots, mut sessions, mut drills, mut gear) =
+            (Vec::new(), Vec::new(), Vec::new(), Vec::new(), Vec::new());
         for (index, item) in export.items.iter().enumerate() {
             if ignored(&item.parts) {
                 plan.ignored += 1;
@@ -586,19 +629,21 @@ impl Plan {
                 "shots" if item.parts.len() > 1 => shots.push(index),
                 "sessions" if item.parts.len() > 1 => sessions.push(index),
                 DRILLS_DIR if item.parts.len() > 1 => drills.push(index),
+                GEAR_DIR if item.parts.len() > 1 => gear.push(index),
                 _ => plan.problems.push(format!(
-                    "{}: outside sessions/, shots/, golfers/ and drills/, which are all an export \
-                     holds",
+                    "{}: outside sessions/, shots/, golfers/, drills/ and gear/, which are all an \
+                     export holds",
                     item.rel()
                 )),
             }
         }
-        let empty = [&golfers, &shots, &sessions, &drills]
+        let empty = [&golfers, &shots, &sessions, &drills, &gear]
             .iter()
             .all(|tree| tree.is_empty());
         if empty && plan.problems.is_empty() {
-            plan.problems
-                .push("it holds no file under sessions/, shots/, golfers/ or drills/".to_string());
+            plan.problems.push(
+                "it holds no file under sessions/, shots/, golfers/, drills/ or gear/".to_string(),
+            );
         }
         if !plan.problems.is_empty() {
             return plan;
@@ -615,6 +660,7 @@ impl Plan {
         }
         plan.sessions(export, sessions, &request.sessions_dir);
         plan.drills(export, drills, &request.drills_dir);
+        plan.gear(export, gear, &request.gear_dir);
         plan
     }
 
@@ -652,6 +698,13 @@ impl Plan {
     /// A file of `golfers/`: a difference goes by the module doc's value rule (M38's D6) when the
     /// file is one the stores list, and by bytes otherwise.
     fn golfers_file(&mut self, export: &mut Export, index: usize, registry: &GolferStore) {
+        let gear_of = match export.items[index].parts.as_slice() {
+            [_, name] => name.strip_suffix(gear_store::SUFFIX).map(str::to_string),
+            _ => None,
+        };
+        if let Some(player_id) = gear_of {
+            return self.gear_file(export, index, registry.root(), &player_id);
+        }
         let dest = below(registry.root(), &export.items[index].parts[1..]);
         if !self.differs(export, index, &dest) {
             return;
@@ -692,6 +745,80 @@ impl Plan {
                 self.left += 1;
             }
             None => self.conflicts.push(conflict(&rel, &dest)),
+        }
+    }
+
+    /// A golfer's gear file, by `updated_at` through the lab's [`GearStore`] (the module doc).
+    fn gear_file(&mut self, export: &mut Export, index: usize, golfers: &Path, player_id: &str) {
+        let rel = export.items[index].rel();
+        let store = GearStore::new(spelled(golfers));
+        let dest = store.path_for(player_id);
+        let theirs: PlayerGear = match export
+            .bytes(index)
+            .map_err(|error| error.to_string())
+            .and_then(|bytes| serde_json::from_slice(&bytes).map_err(|error| error.to_string()))
+        {
+            Ok(theirs) => theirs,
+            Err(why) => {
+                return self.problems.push(format!(
+                    "{rel}: not a gear file the gear store reads ({why})"
+                ))
+            }
+        };
+        if theirs.player_id != player_id {
+            return self.problems.push(format!(
+                "{rel}: holds {:?}'s gear, whose file is {:?}",
+                theirs.player_id,
+                format!("{}{}", theirs.player_id, gear_store::SUFFIX)
+            ));
+        }
+        let ours = match stored(export, index, &dest) {
+            Ok(Stored::Absent) => {
+                self.lines.push(format!("new       {rel}"));
+                return self.writes.push((index, dest));
+            }
+            Ok(Stored::Same) => {
+                self.lines.push(format!("identical {rel}"));
+                self.identical += 1;
+                return;
+            }
+            Ok(Stored::Different) => match store.read(player_id) {
+                Ok(Some(ours)) if ours.player_id == player_id => ours,
+                Ok(Some(ours)) => {
+                    return self.conflicts.push(format!(
+                        "{}: the lab's holds {:?}'s gear, and nothing here writes over it",
+                        conflict(&rel, &dest),
+                        ours.player_id
+                    ))
+                }
+                Ok(None) => return self.conflicts.push(conflict(&rel, &dest)),
+                Err(StoreError::Unreadable { reason, .. }) => {
+                    return self.conflicts.push(format!(
+                        "{}: the lab's does not read ({reason}), and nothing here writes over it",
+                        conflict(&rel, &dest)
+                    ))
+                }
+                Err(why) => {
+                    return self
+                        .problems
+                        .push(format!("{rel}: the lab's gear file cannot be read ({why})"))
+                }
+            },
+            Err(why) => return self.problems.push(format!("{rel}: {why}")),
+        };
+        if theirs.updated_at > ours.updated_at {
+            self.lines.push(format!(
+                "replaced  {rel}: the export's was written later ({}, the lab's {})",
+                theirs.updated_at, ours.updated_at
+            ));
+            self.store_writes.push(StoreWrite::gear(store, theirs));
+        } else {
+            self.lines.push(format!(
+                "kept      {rel}: the lab's was written at or after the export's ({}, the \
+                 export's {}), and it stays",
+                ours.updated_at, theirs.updated_at
+            ));
+            self.left += 1;
         }
     }
 
@@ -1108,8 +1235,8 @@ impl Plan {
         }
         self.lines.push(format!("{status:<9} {rel} ({counts})"));
         if !new.is_empty() {
-            self.drill_writes
-                .push(DrillWrite::strikes(store.clone(), new));
+            self.store_writes
+                .push(StoreWrite::strikes(store.clone(), new));
         } else if other == 0 {
             self.identical += 1;
         } else {
@@ -1185,8 +1312,144 @@ impl Plan {
                 return;
             }
         }
-        self.drill_writes.push(DrillWrite::state(store, theirs));
+        self.store_writes.push(StoreWrite::state(store, theirs));
     }
+}
+
+/// The gear tree's merge (the module doc's "The gear tree").
+impl Plan {
+    /// `gear/`: each request's file by the request rule, after every other file of the tree, which
+    /// goes by bytes, so a request's photo is written before the request that names it.
+    fn gear(&mut self, export: &mut Export, indices: Vec<usize>, root: &Path) {
+        let store = RequestStore::new(below(root, &[REQUESTS_FOLDER.to_string()]));
+        let in_requests = |parts: &[String]| parts.len() == 3 && parts[1] == REQUESTS_FOLDER;
+        let held: BTreeSet<String> = indices
+            .iter()
+            .map(|&index| export.items[index].parts.as_slice())
+            .filter(|parts| in_requests(parts))
+            .map(|parts| parts[2].clone())
+            .collect();
+        let mut requests = Vec::new();
+        for index in indices {
+            let parts = &export.items[index].parts;
+            if in_requests(parts) && parts[2].ends_with(".json") {
+                requests.push(index);
+            } else {
+                let dest = below(root, &parts[1..]);
+                self.file(export, index, dest);
+            }
+        }
+        for index in requests {
+            self.request(export, index, &store, &held);
+        }
+    }
+
+    /// One request: new, identical, or the lab's kept when the two ask for the same thing.
+    fn request(
+        &mut self,
+        export: &mut Export,
+        index: usize,
+        store: &RequestStore,
+        held: &BTreeSet<String>,
+    ) {
+        let rel = export.items[index].rel();
+        let name = &export.items[index].parts[2];
+        let request_id = name.strip_suffix(".json").unwrap_or(name).to_string();
+        let theirs: GearRequest = match export
+            .bytes(index)
+            .map_err(|error| error.to_string())
+            .and_then(|bytes| serde_json::from_slice(&bytes).map_err(|error| error.to_string()))
+        {
+            Ok(theirs) => theirs,
+            Err(why) => {
+                return self.problems.push(format!(
+                    "{rel}: not a request the request store reads ({why})"
+                ))
+            }
+        };
+        if theirs.request_id != request_id {
+            return self.problems.push(format!(
+                "{rel}: holds request {:?}, whose file is {:?}",
+                theirs.request_id,
+                format!("{}.json", theirs.request_id)
+            ));
+        }
+        if let Some(photo) = theirs.photo.as_ref().filter(|photo| !held.contains(*photo)) {
+            return self.problems.push(format!(
+                "{rel}: names its photo {photo}, which the export does not hold"
+            ));
+        }
+        let dest = store.path_for(&request_id);
+        match stored(export, index, &dest) {
+            Ok(Stored::Absent) => {
+                self.lines.push(format!("new       {rel}"));
+                self.writes.push((index, dest));
+            }
+            Ok(Stored::Same) => {
+                self.lines.push(format!("identical {rel}"));
+                self.identical += 1;
+            }
+            Ok(Stored::Different) => match store.read(&request_id) {
+                Ok(Some(ours)) if same_asking(&ours, &theirs) => {
+                    let answer = match (&ours.answered_by, &theirs.answered_by) {
+                        (Some(finding), _) => format!(", answered by {finding}"),
+                        (None, Some(finding)) => {
+                            format!(", unanswered, though the export's names {finding}")
+                        }
+                        (None, None) => String::new(),
+                    };
+                    self.lines.push(format!(
+                        "kept      {rel}: the lab holds this request already{answer}, and it stays"
+                    ));
+                    self.left += 1;
+                }
+                Ok(Some(_)) => self.conflicts.push(format!(
+                    "{}: the lab's asks for something else under the same id",
+                    conflict(&rel, &dest)
+                )),
+                Ok(None) => self.conflicts.push(conflict(&rel, &dest)),
+                Err(StoreError::Unreadable { reason, .. }) => self.conflicts.push(format!(
+                    "{}: the lab's does not read ({reason}), and nothing here writes over it",
+                    conflict(&rel, &dest)
+                )),
+                Err(StoreError::Refused(why)) => self
+                    .conflicts
+                    .push(format!("{}: {why}", conflict(&rel, &dest))),
+                Err(why) => self
+                    .problems
+                    .push(format!("{rel}: the lab's request cannot be read ({why})")),
+            },
+            Err(why) => self.problems.push(format!("{rel}: {why}")),
+        }
+    }
+}
+
+/// Whether two copies of one request ask for the same thing: every field but the answer.
+///
+/// Destructured whole, with no `..`, as [`golfer_difference`] is, so a field [`GearRequest`] gains
+/// stops this compiling until someone says whether it is part of what was asked.
+fn same_asking(ours: &GearRequest, theirs: &GearRequest) -> bool {
+    let GearRequest {
+        request_id,
+        player_id,
+        kind,
+        make,
+        model,
+        model_year,
+        notes,
+        photo,
+        requested_at,
+        answered_by: _,
+    } = ours;
+    *request_id == theirs.request_id
+        && *player_id == theirs.player_id
+        && *kind == theirs.kind
+        && *make == theirs.make
+        && *model == theirs.model
+        && *model_year == theirs.model_year
+        && *notes == theirs.notes
+        && *photo == theirs.photo
+        && *requested_at == theirs.requested_at
 }
 
 /// The drills [`Plan::drills`] merges, each by its directory below a golfer's, in the order those
@@ -1236,26 +1499,28 @@ fn is_crop(rest: &[String]) -> bool {
         .is_some_and(|id| crop_file(id) == rest.join("/"))
 }
 
-/// A write a drill's merge makes through the lab's [`DrillStore`], after every copy (the module doc).
+/// A write a merge makes through one of the lab's stores, after every copy (the module doc): a
+/// drill's through its [`DrillStore`], and since M45 P23 a gear file's through [`GearStore`].
 ///
 /// **The store rides inside the write**, because each drill's store is typed by its own record and
 /// state, and one import's list holds every drill's writes in the order they run. An enum with a
 /// strikes and a state variant per drill was the other way (M46's had the tape's two): it grows two
-/// variants and two match arms with every drill, each the same call on another type.
-struct DrillWrite {
+/// variants and two match arms with every drill, each the same call on another type. It was
+/// `DrillWrite` until the gear file became the first write through a store that is not a drill's.
+struct StoreWrite {
     /// The file the write lands in, which a failure names.
     dest: PathBuf,
     write: Box<dyn Fn() -> Result<(), StoreError>>,
 }
 
-impl DrillWrite {
+impl StoreWrite {
     /// The export's strikes the store does not hold, appended in the export's order.
-    fn strikes<R, S>(store: DrillStore<R, S>, strikes: Vec<R>) -> DrillWrite
+    fn strikes<R, S>(store: DrillStore<R, S>, strikes: Vec<R>) -> StoreWrite
     where
         R: DrillRecord + 'static,
         S: DrillStateDoc + 'static,
     {
-        DrillWrite {
+        StoreWrite {
             dest: store.strikes_path(),
             write: Box::new(move || {
                 strikes
@@ -1266,14 +1531,22 @@ impl DrillWrite {
     }
 
     /// The export's state, where the store holds none or one written earlier.
-    fn state<R, S>(store: DrillStore<R, S>, state: S) -> DrillWrite
+    fn state<R, S>(store: DrillStore<R, S>, state: S) -> StoreWrite
     where
         R: DrillRecord + 'static,
         S: DrillStateDoc + 'static,
     {
-        DrillWrite {
+        StoreWrite {
             dest: store.state_path(),
             write: Box::new(move || store.put_state(&state)),
+        }
+    }
+
+    /// The export's gear file, where the lab holds one written earlier.
+    fn gear(store: GearStore, gear: PlayerGear) -> StoreWrite {
+        StoreWrite {
+            dest: store.path_for(&gear.player_id),
+            write: Box::new(move || store.put(&gear)),
         }
     }
 
@@ -1452,6 +1725,16 @@ mod tests {
             let after: Vec<String> = items.iter().map(Item::rel).collect();
             assert_eq!(after, layout, "{layout:?}");
         }
+    }
+
+    /// The phone keeps its requests at `REQUESTS_DIR` below its data root and the lab merges them
+    /// into `requests/` below its gear folder, so the two names must be one.
+    #[test]
+    fn the_requests_folder_is_the_request_stores_below_the_gear_tree() {
+        assert_eq!(
+            format!("{GEAR_DIR}/{REQUESTS_FOLDER}"),
+            storage::request_store::REQUESTS_DIR
+        );
     }
 
     #[test]

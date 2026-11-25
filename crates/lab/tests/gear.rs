@@ -12,7 +12,12 @@
 //! - **`gear-bundle`**: an empty tree's first bundle at revision 0 and a tree with findings at 1,
 //!   sorted by id with the raw folders left out; the same tree again writing nothing; a change of
 //!   findings raising the revision by one, and only that; a tree `gear-check` refuses, or a bundle
-//!   that does not read, refused with nothing written; and `--dry-run` writing nothing.
+//!   that does not read, refused with nothing written; and `--dry-run` writing nothing;
+//! - **`gear-requests`** [M45 P23]: the open requests listed with what each asked and the call that
+//!   answers one the tree holds already; `--answer` recording the answer in the lab's folder and
+//!   keeping the request and its photo in the tree, a second run writing nothing; every answer it
+//!   cannot make refused with nothing written; and `gear-check` holding a tree's `requests/` to
+//!   answered requests whose finding it passed and whose photo is beside them.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -26,6 +31,7 @@ use contracts::gear::{
 use contracts::Timestamp;
 use serde_json::{json, Value};
 use storage::findings::{path_in_tree, read_bundle};
+use storage::request_store::{NewRequest, RequestStore};
 
 fn golf_lab(args: &[&str]) -> Output {
     Command::new(env!("CARGO_BIN_EXE_golf-lab"))
@@ -746,4 +752,341 @@ fn gear_bundle_refuses_what_is_not_a_tree() {
         let stderr = text(&out.stderr);
         assert!(stderr.starts_with(&problem), "{args:?}: {stderr}");
     }
+}
+
+// --- gear-requests [M45 P23] --------------------------------------------------------------------
+
+const ASKED_AT: &str = "2026-11-24T18:00:00Z";
+const ASKED_LATER: &str = "2026-11-24T18:05:00Z";
+
+fn asking(make: &str, model: &str, model_year: Option<i64>, notes: &str) -> NewRequest {
+    NewRequest {
+        player_id: "aaron".into(),
+        kind: GearKind::ClubSet,
+        make: make.into(),
+        model: model.into(),
+        model_year,
+        notes: notes.into(),
+    }
+}
+
+/// A lab's requests folder holding the two a phone sent: the T150 by name, and a photo alone.
+fn lab_requests(lab: &Path) -> (PathBuf, String, String) {
+    let dir = lab.join("requests");
+    let store = RequestStore::new(&dir);
+    let named = store
+        .submit(
+            &asking("Titleist", "T150", Some(2023), "the one in my bag"),
+            None,
+            Timestamp::parse(ASKED_AT).unwrap(),
+        )
+        .unwrap();
+    let photo = lab.join("picked.JPG");
+    fs::write(&photo, b"a photo of the badge").unwrap();
+    let pictured = store
+        .submit(
+            &asking("", "", None, "blue badge"),
+            Some(&photo),
+            Timestamp::parse(ASKED_LATER).unwrap(),
+        )
+        .unwrap();
+    (dir, named.request_id, pictured.request_id)
+}
+
+fn requests_verb(dir: &Path, tree: &Path, extra: &[&str]) -> Output {
+    let mut args = vec![
+        "gear-requests",
+        "--requests-dir",
+        arg(dir),
+        "--tree",
+        arg(tree),
+    ];
+    args.extend_from_slice(extra);
+    golf_lab(&args)
+}
+
+#[test]
+fn gear_requests_lists_the_open_ones_and_the_call_answering_one_the_tree_holds() {
+    let lab = tempfile::tempdir().unwrap();
+    let (dir, named, pictured) = lab_requests(lab.path());
+    assert_eq!(
+        (named.as_str(), pictured.as_str()),
+        ("20261124-180000-aaron", "20261124-180500-aaron"),
+        "minted in UTC, oldest first by name"
+    );
+    let root = tree();
+    put(root.path(), &t150());
+
+    let out = requests_verb(&dir, root.path(), &[]);
+
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out.stderr));
+    let shown = text(&out.stdout);
+    assert_eq!(
+        shown,
+        format!(
+            "Requests in {dir}\n  \
+             open      {named}: club_set, Titleist T150 (2023), \"the one in my bag\"\n            \
+             the tree holds club-set-titleist-t150-2023 already: golf-lab gear-requests --answer \
+             {named} club-set-titleist-t150-2023\n  \
+             open      {pictured}: club_set, no maker or model named, \"blue badge\"\n            \
+             photo {photo}\n\
+             2 open, 0 answered\n\
+             To answer one, find it with /gear-lookup request ID (the dev method, on the \
+             subscription, and the usual way) or golf-lab gear-lookup --method api --request ID \
+             (the prod method, a paid call never yet run on a real lookup: add --two-pass if it \
+             answers 400), then record it with golf-lab gear-requests --answer ID FINDING_ID.\n",
+            dir = dir.display(),
+            photo = dir.join(format!("{pictured}.jpg")).display(),
+        )
+    );
+    assert!(out.stderr.is_empty());
+}
+
+#[test]
+fn gear_requests_answer_records_it_keeps_it_in_the_tree_and_a_second_run_writes_nothing() {
+    let lab = tempfile::tempdir().unwrap();
+    let (dir, named, pictured) = lab_requests(lab.path());
+    let root = tree();
+    put(root.path(), &t150());
+    put(root.path(), &t250());
+    let kept = root.path().join("requests");
+
+    let out = requests_verb(
+        &dir,
+        root.path(),
+        &["--answer", &named, "club-set-titleist-t150-2023"],
+    );
+
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out.stderr));
+    assert_eq!(
+        text(&out.stdout),
+        format!(
+            "answered  {named} by club-set-titleist-t150-2023 (Titleist T150 (2023))\n\
+             kept      {request}\nCommit {kept} with the finding it names.\n",
+            request = kept.join(format!("{named}.json")).display(),
+            kept = kept.display(),
+        )
+    );
+    let store = RequestStore::new(&dir);
+    assert_eq!(
+        store.get(&named).unwrap().answered_by.as_deref(),
+        Some("club-set-titleist-t150-2023")
+    );
+    assert_eq!(
+        fs::read(kept.join(format!("{named}.json"))).unwrap(),
+        fs::read(store.path_for(&named)).unwrap(),
+        "the tree's copy is the lab's, answered"
+    );
+
+    let again = requests_verb(
+        &dir,
+        root.path(),
+        &["--answer", &named, "club-set-titleist-t150-2023"],
+    );
+    assert_eq!(again.status.code(), Some(0), "{}", text(&again.stderr));
+    assert_eq!(
+        text(&again.stdout),
+        format!(
+            "answered  {named} by club-set-titleist-t150-2023 (Titleist T150 (2023)) already\n\
+             kept      {} already, with nothing to write\n",
+            kept.join(format!("{named}.json")).display()
+        )
+    );
+
+    // The photo goes with its request, first, and the tree checks clean with both answered.
+    let photo = requests_verb(
+        &dir,
+        root.path(),
+        &["--answer", &pictured, "club-set-titleist-t250-2025"],
+    );
+    assert_eq!(photo.status.code(), Some(0), "{}", text(&photo.stderr));
+    assert!(text(&photo.stdout).contains(&format!(
+        "\nkept      {}\nkept      {}\n",
+        kept.join(format!("{pictured}.jpg")).display(),
+        kept.join(format!("{pictured}.json")).display()
+    )));
+    assert_eq!(
+        fs::read(kept.join(format!("{pictured}.jpg"))).unwrap(),
+        b"a photo of the badge"
+    );
+    let checked = golf_lab(&["gear-check", arg(root.path())]);
+    assert_eq!(checked.status.code(), Some(0), "{}", text(&checked.stdout));
+    let checked = text(&checked.stdout);
+    for (id, finding) in [
+        (&named, "club-set-titleist-t150-2023"),
+        (&pictured, "club-set-titleist-t250-2025"),
+    ] {
+        assert!(
+            checked.contains(&format!(
+                "ok       {}: answered by {finding}\n",
+                kept.join(format!("{id}.json")).display()
+            )),
+            "{checked}"
+        );
+    }
+    assert!(
+        checked.ends_with("4 files checked: 4 ok, 0 refused\n"),
+        "{checked}"
+    );
+
+    // Answered, a request leaves the list, and `--all` shows it with its answer.
+    let listed = text(&requests_verb(&dir, root.path(), &[]).stdout);
+    assert!(listed.ends_with("\n0 open, 2 answered\n"), "{listed}");
+    let all = text(&requests_verb(&dir, root.path(), &["--all"]).stdout);
+    assert!(
+        all.contains(&format!(
+            "\n  answered  {named}: club_set, Titleist T150 (2023), \"the one in my bag\", by \
+             club-set-titleist-t150-2023\n"
+        )),
+        "{all}"
+    );
+
+    // Answering again with another finding corrects the answer, in both folders.
+    let corrected = requests_verb(
+        &dir,
+        root.path(),
+        &["--answer", &named, "club-set-titleist-t250-2025"],
+    );
+    assert_eq!(corrected.status.code(), Some(0));
+    assert!(text(&corrected.stdout).starts_with(&format!(
+        "answered  {named} by club-set-titleist-t250-2025 (Titleist T250 (2025)), which replaces \
+         club-set-titleist-t150-2023\n"
+    )));
+    assert_eq!(
+        fs::read(kept.join(format!("{named}.json"))).unwrap(),
+        fs::read(store.path_for(&named)).unwrap()
+    );
+}
+
+#[test]
+fn gear_requests_answer_refuses_what_cannot_answer_and_writes_nothing() {
+    let lab = tempfile::tempdir().unwrap();
+    let (dir, named, pictured) = lab_requests(lab.path());
+    let root = tree();
+    put_bare(root.path(), &t150());
+    let before = fs::read(RequestStore::new(&dir).path_for(&named)).unwrap();
+    fs::remove_file(dir.join(format!("{pictured}.jpg"))).unwrap();
+
+    for (request, finding, says) in [
+        (
+            "20991231-000000-aaron",
+            "club-set-titleist-t150-2023",
+            "there is no request \"20991231-000000-aaron\" in ".to_string(),
+        ),
+        (
+            named.as_str(),
+            "club-set-titleist-t250-2025",
+            "the tree holds no club_set finding club-set-titleist-t250-2025 (".to_string(),
+        ),
+        (
+            named.as_str(),
+            "club-set-titleist-t150-2023",
+            "refused  ".to_string(),
+        ),
+        (
+            pictured.as_str(),
+            "club-set-titleist-t150-2023",
+            format!("request {pictured} names its photo "),
+        ),
+    ] {
+        let out = requests_verb(&dir, root.path(), &["--answer", request, finding]);
+        assert_eq!(out.status.code(), Some(1), "{request} {finding}");
+        let err = text(&out.stderr);
+        assert!(
+            err.starts_with(&format!("golf-lab gear-requests: {says}")),
+            "{err}"
+        );
+        assert!(err.ends_with(", so nothing was answered\n"), "{err}");
+        assert!(out.stdout.is_empty());
+    }
+    assert!(
+        !root.path().join("requests").exists(),
+        "nothing kept in the tree"
+    );
+    assert_eq!(
+        fs::read(RequestStore::new(&dir).path_for(&named)).unwrap(),
+        before,
+        "the lab's request is unanswered"
+    );
+
+    for (args, says) in [
+        (
+            vec!["--answer", "only-one"],
+            "argument --answer: expected 2 arguments",
+        ),
+        (
+            vec!["--all", "--answer", "a", "b"],
+            "argument --all: goes with the list, not with --answer",
+        ),
+    ] {
+        let out = requests_verb(&dir, root.path(), &args);
+        assert_eq!(out.status.code(), Some(2), "{args:?}");
+        assert!(text(&out.stderr).contains(says), "{}", text(&out.stderr));
+    }
+}
+
+#[test]
+fn gear_check_refuses_a_trees_request_unanswered_answered_by_no_finding_or_without_its_photo() {
+    let root = tree();
+    put(root.path(), &t150());
+    let store = RequestStore::new(root.path().join("requests"));
+    let at = |text: &str| Timestamp::parse(text).unwrap();
+    let open = store
+        .submit(&asking("Titleist", "T100", None, ""), None, at(ASKED_AT))
+        .unwrap();
+    let elsewhere = store
+        .submit(&asking("Titleist", "T250", None, ""), None, at(ASKED_LATER))
+        .unwrap();
+    store.answer(&elsewhere.request_id, &t250()).unwrap();
+    let photo = root.path().join("picked.jpg");
+    fs::write(&photo, b"a photo").unwrap();
+    let unpictured = store
+        .submit(
+            &asking("Titleist", "T150", Some(2023), ""),
+            Some(&photo),
+            at("2026-11-24T18:10:00Z"),
+        )
+        .unwrap();
+    store.answer(&unpictured.request_id, &t150()).unwrap();
+    fs::remove_file(store.photo_path(&unpictured).unwrap()).unwrap();
+    fs::write(store.dir().join("torn.json"), "{\"request_id\": ").unwrap();
+
+    let out = golf_lab(&["gear-check", arg(root.path())]);
+
+    assert_eq!(out.status.code(), Some(1));
+    let shown = text(&out.stdout);
+    let line =
+        |id: &str, why: &str| format!("\nrefused  {}: {why}\n", store.path_for(id).display());
+    for expected in [
+        line(
+            &open.request_id,
+            "it is not answered, and a tree keeps only the requests the lab answered (golf-lab \
+             gear-requests --answer)",
+        ),
+        line(
+            &elsewhere.request_id,
+            "it is answered by club-set-titleist-t250-2025, which is no club_set finding this \
+             check passed in the tree",
+        ),
+        line(
+            &unpictured.request_id,
+            &format!(
+                "it names its photo {}.jpg, which is not beside it",
+                unpictured.request_id
+            ),
+        ),
+    ] {
+        assert!(shown.contains(&expected), "no {expected:?} in:\n{shown}");
+    }
+    assert!(
+        shown.contains(&format!(
+            "\nrefused  {}: ",
+            store.path_for("torn").display()
+        )),
+        "{shown}"
+    );
+    assert!(
+        shown.ends_with("5 files checked: 1 ok, 4 refused\n"),
+        "{shown}"
+    );
 }

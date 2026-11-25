@@ -1,6 +1,7 @@
 //! `golf-lab gear-check` and `golf-lab gear-bundle`: the findings tree held to its contract, and
 //! the phone's copy made of it [M45 P5]. `golf-lab gear-lookup`: the prod method's finding, held to
-//! the same check before it reaches the tree [M45 P9].
+//! the same check before it reaches the tree [M45 P9]. `golf-lab gear-requests`: what golfers asked
+//! the lab for, and the answer recorded [M45 P23].
 //!
 //! **No Python twin**: the gear was asked for after the pivot (ADR-034, ADR-039 clause 3). Both
 //! verbs read the committed tree, `gear/findings/<kind>/<finding_id>.json` (the M45 plan's C5),
@@ -21,6 +22,12 @@
 //! **A tree's `sweep.json`, when it has one, is one more line** after its findings ([`check_sweep`],
 //! M45 P11): the sweep's list held to the rules its hand-editing writers keep, its `ok` line saying
 //! how many items are in each state, so a sweep phase's closing check also catches a slipped edit.
+//!
+//! **So is each of a tree's answered requests**, `requests/<request_id>.json` ([`check_requests`],
+//! M45 P23), after the sweep: read as the request store reads it, answered, by a finding of the kind
+//! it asked for that this same check passed, and with its photo beside it if it names one. The
+//! committed tree keeps only what the lab answered (C5), so one with no answer is refused, and a
+//! refusal is the contract's own words, which name the shape and not the route (P3's finding 6).
 //!
 //! **A path that is not there is refused before any file is read, and so is a folder with no
 //! `findings/` in it.** The store reads a missing `findings/` as an empty database, rightly for the
@@ -72,13 +79,33 @@
 //! ([`request_item`], through `storage::request_store`) or from the sweep's list ([`sweep_item`]).
 //! A request is answered by the finding and left as it is: recording the answer is `golf-lab
 //! gear-requests`' (P23), as the dev skill leaves it.
+//!
+//! # `gear-requests`: what golfers asked for, and the answer kept [M45 P23]
+//!
+//! D6: a golfer who cannot find something asks from the phone, `golf-lab import-export` merges the
+//! request into the lab's folder (`data/processed/gear/requests/`), and the lab answers it there.
+//! [`gear_requests`] **lists the open ones** (and with `--all` the answered too), each with what it
+//! asked and, where the tree holds the id as asked already ([`already_found`]), the call that answers
+//! it now. The foot names the two ways to find one: `/gear-lookup request ID`, the dev method on the
+//! subscription and the usual way, or `golf-lab gear-lookup --method api --request ID`, the prod
+//! method, a paid call never yet run on a real lookup (the plan's P10 finding 4).
+//!
+//! **`--answer REQUEST_ID FINDING_ID` records the answer**: the finding is read from the tree's
+//! folder for the request's kind and held to `gear-check` ([`check_file`], its raw folder
+//! included), the lab's copy is answered through `RequestStore::answer` (the same answer again writes
+//! nothing, and another replaces it, so a wrong answer is corrected by answering again), and the
+//! answered request is **kept in the tree**, `requests/` beside `findings/` (C5), photo first and the
+//! request last as the store writes them, so the answer is committed with the finding it names. The
+//! photo is committed with it, since a request reads the same in every folder (P3's finding 4) and the
+//! dev method reads it there. The phone's own copy is not touched: it learns of the answer from the
+//! database it reads (`crate::gear` in `crates/app`).
 
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
-use contracts::gear::{finding_id, Finding, GearKind, GearRequest, MethodKind};
+use contracts::gear::{finding_id, gear_slug, Finding, GearKind, GearRequest, MethodKind};
 use contracts::Timestamp;
 use serde_json::Value;
 use storage::findings::{self, GearDatabase, FINDINGS_DIR};
@@ -183,12 +210,13 @@ pub fn check_file(path: &Path) -> Checked {
 pub fn check(paths: &[PathBuf], out: &mut impl Write) -> io::Result<u8> {
     let (mut passed, mut refused) = (0usize, 0usize);
     for path in paths {
-        let (checked, sweep) = match given(path) {
-            Ok(Given::File) => (vec![check_file(path)], None),
+        let (checked, sweep, requests) = match given(path) {
+            Ok(Given::File) => (vec![check_file(path)], None, Vec::new()),
             Ok(Given::Tree) => match check_tree(path) {
                 Ok(checked) => {
                     let sweep = check_sweep(path, &checked);
-                    (checked, sweep)
+                    let requests = check_requests(path, &checked);
+                    (checked, sweep, requests)
                 }
                 Err(error) => (
                     vec![Checked {
@@ -196,6 +224,7 @@ pub fn check(paths: &[PathBuf], out: &mut impl Write) -> io::Result<u8> {
                         outcome: Err(format!("could not be listed: {error}")),
                     }],
                     None,
+                    Vec::new(),
                 ),
             },
             Err(why) => (
@@ -204,6 +233,7 @@ pub fn check(paths: &[PathBuf], out: &mut impl Write) -> io::Result<u8> {
                     outcome: Err(why),
                 }],
                 None,
+                Vec::new(),
             ),
         };
         for file in checked {
@@ -229,6 +259,19 @@ pub fn check(paths: &[PathBuf], out: &mut impl Write) -> io::Result<u8> {
             Some(Err(why)) => {
                 refused += 1;
                 writeln!(out, "refused  {}: {why}", sweep_path.display())?;
+            }
+        }
+        // Each answered request is one more file, after the findings it names (M45 P23).
+        for (request, outcome) in requests {
+            match outcome {
+                Ok(summary) => {
+                    passed += 1;
+                    writeln!(out, "ok       {}: {summary}", request.display())?;
+                }
+                Err(why) => {
+                    refused += 1;
+                    writeln!(out, "refused  {}: {why}", request.display())?;
+                }
             }
         }
     }
@@ -1205,4 +1248,314 @@ fn found(
         )?;
     }
     Ok(0)
+}
+
+// ---------------------------------------------------------------------- gear-requests [M45 P23]
+
+/// The requests' folder below a gear tree: the committed tree's answered requests (C5), and below
+/// the lab's `data/processed/gear/` every request `import-export` merged.
+pub const REQUESTS_FOLDER: &str = "requests";
+
+/// Every answered request a tree keeps, `<root>/requests/*.json` in name order, each with its `ok`
+/// summary or why it is refused (the module doc's `gear-check`). A tree with no `requests/` keeps
+/// none. `checked` is the tree's findings as this same check judged them, so an answer must name a
+/// finding that passed, which is the kind the request asked for.
+pub fn check_requests(root: &Path, checked: &[Checked]) -> Vec<(PathBuf, Result<String, String>)> {
+    let dir = root.join(REQUESTS_FOLDER);
+    let Ok(entries) = fs::read_dir(&dir) else {
+        return Vec::new();
+    };
+    let mut ids: Vec<String> = entries
+        .filter_map(|entry| entry.ok()?.file_name().into_string().ok())
+        .filter(|name| !name.starts_with('.'))
+        .filter_map(|name| name.strip_suffix(".json").map(str::to_string))
+        .collect();
+    ids.sort();
+    let store = RequestStore::new(&dir);
+    let passed: Vec<&Finding> = checked
+        .iter()
+        .filter_map(|file| file.outcome.as_ref().ok())
+        .collect();
+    ids.into_iter()
+        .map(|id| {
+            let outcome = store
+                .read(&id)
+                .map_err(|error| reason(&error))
+                .and_then(|request| request.ok_or_else(|| "it is no longer there".to_string()))
+                .and_then(|request| answered_in_tree(&store, &request, &passed));
+            (store.path_for(&id), outcome)
+        })
+        .collect()
+}
+
+fn answered_in_tree(
+    store: &RequestStore,
+    request: &GearRequest,
+    passed: &[&Finding],
+) -> Result<String, String> {
+    let Some(answer) = &request.answered_by else {
+        return Err(
+            "it is not answered, and a tree keeps only the requests the lab answered (golf-lab \
+             gear-requests --answer)"
+                .to_string(),
+        );
+    };
+    if !passed
+        .iter()
+        .any(|finding| finding.finding_id == *answer && finding.kind == request.kind)
+    {
+        return Err(format!(
+            "it is answered by {answer}, which is no {} finding this check passed in the tree",
+            request.kind
+        ));
+    }
+    if let (Some(photo), Some(path)) = (&request.photo, store.photo_path(request)) {
+        if !path.is_file() {
+            return Err(format!(
+                "it names its photo {photo}, which is not beside it"
+            ));
+        }
+    }
+    Ok(format!("answered by {answer}"))
+}
+
+/// What `gear-requests` does.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum RequestsAction {
+    /// The open requests, and with `all` the answered ones too.
+    List { all: bool },
+    /// Record that the finding answers the request.
+    Answer {
+        request_id: String,
+        finding_id: String,
+    },
+}
+
+/// One `gear-requests` run, its directories resolved by the binary.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RequestsRequest {
+    /// The lab's requests, where `import-export` merges them.
+    pub requests_dir: PathBuf,
+    /// The findings tree an answer is read from and its answered request kept in.
+    pub tree: PathBuf,
+    pub action: RequestsAction,
+}
+
+/// Run `gear-requests` (the module doc), the report to `out` and every refusal to `err`, and answer
+/// its exit code: 0 listed or answered, 1 an answer refused. An `Err` is a report or a copy into
+/// the tree that could not be written.
+pub fn gear_requests(
+    request: &RequestsRequest,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) -> io::Result<u8> {
+    match &request.action {
+        RequestsAction::List { all } => list_requests(request, *all, out),
+        RequestsAction::Answer {
+            request_id,
+            finding_id,
+        } => answer_request(request, request_id, finding_id, out, err),
+    }
+}
+
+fn list_requests(request: &RequestsRequest, all: bool, out: &mut impl Write) -> io::Result<u8> {
+    let store = RequestStore::new(&request.requests_dir);
+    let requests = store.list_all();
+    writeln!(out, "Requests in {}", request.requests_dir.display())?;
+    let (mut open, mut answered) = (0usize, 0usize);
+    for asked in &requests {
+        let what = asked_words(asked);
+        match &asked.answered_by {
+            Some(finding_id) => {
+                answered += 1;
+                if all {
+                    writeln!(
+                        out,
+                        "  answered  {}: {what}, by {finding_id}",
+                        asked.request_id
+                    )?;
+                }
+            }
+            None => {
+                open += 1;
+                writeln!(out, "  open      {}: {what}", asked.request_id)?;
+                if let Some(photo) = store.photo_path(asked) {
+                    writeln!(out, "            photo {}", photo.display())?;
+                }
+                let found = (!gear_slug(&asked.make).is_empty()
+                    && !gear_slug(&asked.model).is_empty())
+                .then(|| {
+                    let item = Item::given(asked.kind, &asked.make, &asked.model, asked.model_year);
+                    already_found(&request.tree, &item)
+                })
+                .flatten();
+                if let Some(file) = found.as_deref().and_then(Path::file_stem) {
+                    let finding_id = file.to_string_lossy();
+                    writeln!(
+                        out,
+                        "            the tree holds {finding_id} already: golf-lab gear-requests \
+                         --answer {} {finding_id}",
+                        asked.request_id
+                    )?;
+                }
+            }
+        }
+    }
+    writeln!(out, "{open} open, {answered} answered")?;
+    if open > 0 {
+        writeln!(
+            out,
+            "To answer one, find it with /gear-lookup request ID (the dev method, on the \
+             subscription, and the usual way) or golf-lab gear-lookup --method api --request ID (the \
+             prod method, a paid call never yet run on a real lookup: add --two-pass if it answers \
+             400), then record it with golf-lab gear-requests --answer ID FINDING_ID."
+        )?;
+    }
+    Ok(0)
+}
+
+/// What a request asked for, in a line: its kind, and the golfer's words.
+fn asked_words(request: &GearRequest) -> String {
+    let named: Vec<&str> = [request.make.trim(), request.model.trim()]
+        .into_iter()
+        .filter(|word| !word.is_empty())
+        .collect();
+    let mut what = if named.is_empty() {
+        format!("{}, no maker or model named", request.kind)
+    } else {
+        format!("{}, {}", request.kind, named.join(" "))
+    };
+    if let Some(year) = request.model_year {
+        what.push_str(&format!(" ({year})"));
+    }
+    if !request.notes.trim().is_empty() {
+        what.push_str(&format!(", {:?}", request.notes.trim()));
+    }
+    what
+}
+
+fn answer_request(
+    request: &RequestsRequest,
+    request_id: &str,
+    finding_id: &str,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) -> io::Result<u8> {
+    const VERB: &str = "golf-lab gear-requests";
+    let lab = RequestStore::new(&request.requests_dir);
+    let asked = match lab.read(request_id) {
+        Ok(Some(asked)) => asked,
+        Ok(None) => {
+            writeln!(
+                err,
+                "{VERB}: there is no request {request_id:?} in {}, so nothing was answered",
+                request.requests_dir.display()
+            )?;
+            return Ok(1);
+        }
+        Err(error) => {
+            writeln!(err, "{VERB}: {error}, so nothing was answered")?;
+            return Ok(1);
+        }
+    };
+    let photo = lab.photo_path(&asked);
+    if let Some(photo) = photo.as_ref().filter(|photo| !photo.is_file()) {
+        writeln!(
+            err,
+            "{VERB}: request {request_id} names its photo {}, which is not there, so nothing was \
+             answered",
+            photo.display()
+        )?;
+        return Ok(1);
+    }
+    let path = request
+        .tree
+        .join(FINDINGS_DIR)
+        .join(asked.kind.as_str())
+        .join(format!("{finding_id}.json"));
+    if !path.is_file() {
+        writeln!(
+            err,
+            "{VERB}: the tree holds no {} finding {finding_id} ({} is not there), and request \
+             {request_id} asks for a {}, so nothing was answered",
+            asked.kind,
+            path.display(),
+            asked.kind
+        )?;
+        return Ok(1);
+    }
+    let finding = match check_file(&path).outcome {
+        Ok(finding) => finding,
+        Err(why) => {
+            writeln!(
+                err,
+                "{VERB}: refused  {}: {why}, so nothing was answered",
+                path.display()
+            )?;
+            return Ok(1);
+        }
+    };
+    let answered = match lab.answer(request_id, &finding) {
+        Ok(answered) => answered,
+        Err(error) => {
+            writeln!(err, "{VERB}: {error}, so nothing was answered")?;
+            return Ok(1);
+        }
+    };
+    let title = match finding.model_year {
+        Some(year) => format!("{} {} ({year})", finding.make, finding.model),
+        None => format!("{} {}", finding.make, finding.model),
+    };
+    match asked.answered_by.as_deref() {
+        Some(earlier) if earlier == finding_id => writeln!(
+            out,
+            "answered  {request_id} by {finding_id} ({title}) already"
+        )?,
+        Some(earlier) => writeln!(
+            out,
+            "answered  {request_id} by {finding_id} ({title}), which replaces {earlier}"
+        )?,
+        None => writeln!(out, "answered  {request_id} by {finding_id} ({title})")?,
+    }
+
+    // Into the tree, the photo before the request, as the store writes them.
+    let kept = RequestStore::new(request.tree.join(REQUESTS_FOLDER));
+    fs::create_dir_all(kept.dir())?;
+    let mut copied = Vec::new();
+    if let (Some(from), Some(to)) = (photo, kept.photo_path(&answered)) {
+        if copy_unless_same(&from, &to)? {
+            copied.push(to);
+        }
+    }
+    let to = kept.path_for(request_id);
+    if copy_unless_same(&lab.path_for(request_id), &to)? {
+        copied.push(to);
+    }
+    if copied.is_empty() {
+        writeln!(
+            out,
+            "kept      {} already, with nothing to write",
+            kept.path_for(request_id).display()
+        )?;
+    } else {
+        for path in &copied {
+            writeln!(out, "kept      {}", path.display())?;
+        }
+        writeln!(
+            out,
+            "Commit {} with the finding it names.",
+            kept.dir().display()
+        )?;
+    }
+    Ok(0)
+}
+
+/// Copy `from` over `to` unless `to` holds its bytes already, and say whether it wrote.
+fn copy_unless_same(from: &Path, to: &Path) -> io::Result<bool> {
+    let bytes = fs::read(from)?;
+    if fs::read(to).is_ok_and(|held| held == bytes) {
+        return Ok(false);
+    }
+    write_replacing(to, &bytes)?;
+    Ok(true)
 }

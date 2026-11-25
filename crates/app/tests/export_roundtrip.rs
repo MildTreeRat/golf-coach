@@ -18,6 +18,12 @@
 //! `.app/powder_originals/` and `.app/powder_collect/`, written as Dart's `Photo.keep` writes them.
 //! The M44 plan's exit 3 is the pair of powder tests at the foot.
 //!
+//! **Since M45 P23 the gear goes too** (the M45 plan's C17): a request made through `request_gear`
+//! with its photo, the golfer's gear file through `choose_ball` and `choose_bag`, and a scan's model
+//! and images written where P36's capture will write them. The lab merges the requests into its gear
+//! folder, keeping its own answer, and the gear file by when it was written. **P23's Done line is
+//! `a_request_rides_the_export_and_a_second_import_changes_nothing`** at the foot.
+//!
 //! **Everything read off the six captures here is provisional: pasted copies** (rule 12). They are
 //! chat-pasted JPEGs and not the originals, by M33's decision of 2026-11-04. Those files are read and
 //! never written (rule 5), and each is copied into the scratch root first.
@@ -31,6 +37,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use app::api::drill::{TapeIn, TapeOutcome};
 use app::api::export::{export_sessions, export_status, ExportStatus, ExportSummary};
+use app::api::gear::{choose_bag, choose_ball, request_gear, GearAsk, GearKind, GearRequestView};
 use app::api::history::{
     delete_shot, set_shot_club, set_shot_intent, set_shot_mishit, MishitVerdict,
 };
@@ -50,6 +57,7 @@ use app::powder::{
 };
 use app::{engine_versions, Dirs, DEVICE};
 use contracts::career::CareerCorpus;
+use contracts::gear::{PlayerGear, Scan};
 use contracts::golfer::Handedness as StoredHandedness;
 use contracts::shot::ShotData;
 use contracts::Timestamp;
@@ -65,8 +73,11 @@ use serde_json::Value;
 use storage::bundle_store::SwingBundleStore;
 use storage::corpus::read_corpus;
 use storage::drill_store::{DrillStore, PowderStore};
+use storage::findings::read_bundle;
+use storage::gear_store::GearStore;
 use storage::golfer_store::GolferStore;
 use storage::manifest::{Role, SwingManifest};
+use storage::request_store::RequestStore;
 use storage::shot_store::{hash_image, ShotStore};
 use tempfile::TempDir;
 use zip::extra_fields::ExtraField;
@@ -349,6 +360,7 @@ impl Lab {
                 shots_dir: self.dirs.shots.clone(),
                 golfers_dir: self.dirs.golfers.clone(),
                 drills_dir: self.dirs.drills.clone(),
+                gear_dir: self.dirs.gear.clone(),
                 dry_run: false,
             },
             &mut out,
@@ -1869,4 +1881,278 @@ fn a_later_powder_export_appends_its_new_strikes_and_its_newer_state_replaces_th
          {RECORDED})"
     ));
     assert_eq!(files_below(&lab.dirs.drills), phone.powder_files());
+}
+
+// ------------------------------------------------------------------------------- the gear (M45)
+
+const PRO_V1: &str = "ball-titleist-pro-v1-2025";
+const HOOFER: &str = "bag-ping-hoofer-14";
+const T150: &str = "club-set-titleist-t150-2023";
+const SCAN: &str = "20261105-150000-aaron-7i";
+
+impl Phone {
+    /// A request as P32's screen will make one, with a photo picked from the camera roll.
+    fn ask(&self, model: &str, now: &str) -> GearRequestView {
+        let picked = self.dir.path().join("picked").join("IMG_0042.JPG");
+        fs::create_dir_all(picked.parent().unwrap()).expect("the roll");
+        fs::write(&picked, b"a stand-in for a photo of the club").expect("a photo");
+        request_gear(GearAsk {
+            root: self.root.clone(),
+            player_id: "aaron".to_string(),
+            kind: GearKind::ClubSet,
+            make: "Titleist".to_string(),
+            model: model.to_string(),
+            model_year: None,
+            notes: "the one with the blue badge".to_string(),
+            photo: Some(picked.display().to_string()),
+            now: now.to_string(),
+        })
+        .expect("a request")
+    }
+
+    fn ball(&self, now: &str) {
+        let root = self.root.clone();
+        choose_ball(root, "aaron".into(), PRO_V1.into(), None, now.into()).expect("a ball");
+    }
+
+    fn bag(&self, now: &str) {
+        let root = self.root.clone();
+        choose_bag(root, "aaron".into(), HOOFER.into(), None, now.into()).expect("a bag");
+    }
+
+    /// A scan as P36's capture will leave one: its model under the data root and its images under
+    /// the app's own directory, by the contract's paths.
+    fn scanned(&self) {
+        let root = Path::new(&self.root);
+        let usdz = root.join(Scan::usdz_path(SCAN));
+        fs::create_dir_all(usdz.parent().unwrap()).expect("the scans");
+        fs::write(&usdz, b"a stand-in for a USDZ").expect("a model");
+        let images = root.join(Scan::images_path(SCAN));
+        fs::create_dir_all(&images).expect("the images");
+        fs::write(images.join("IMG_0001.HEIC"), b"a capture image").expect("an image");
+    }
+
+    fn gear(&self) -> PlayerGear {
+        GearStore::new(&self.dirs().golfers)
+            .get("aaron")
+            .expect("a gear file")
+    }
+}
+
+impl Lab {
+    fn requests(&self) -> RequestStore {
+        RequestStore::new(self.dirs.gear.join("requests"))
+    }
+}
+
+/// P23's Done line: a request and its photo, the gear file and a scan go in the export, land at the
+/// lab where `golf-lab gear-requests` reads them, and the same export again changes nothing.
+#[test]
+fn a_request_rides_the_export_and_a_second_import_changes_nothing() {
+    let phone = Phone::new();
+    phone.ball(RECORDED);
+    let asked = phone.ask("T200", RECORDED);
+    phone.scanned();
+
+    let names = entry_names(&phone.export());
+
+    let id = &asked.request_id;
+    for name in [
+        format!("gear/requests/{id}.json"),
+        format!("gear/requests/{id}.jpg"),
+        format!("gear/scans/{SCAN}.usdz"),
+        format!(".app/scans/{SCAN}/images/IMG_0001.HEIC"),
+        "golfers/aaron.gear.json".to_string(),
+    ] {
+        assert!(names.contains(&name), "no {name} in {names:?}");
+    }
+    let ignored = names
+        .iter()
+        .filter(|name| name.starts_with(".app/"))
+        .count();
+    assert_eq!(ignored, 1, "a scan's images ride as the drill originals do");
+
+    let lab = Lab::new();
+    let imported = lab.import(&phone.zip_path());
+    imported.clean();
+    imported.says(&format!("new       gear/requests/{id}.json"));
+    imported.says(&format!("new       gear/requests/{id}.jpg"));
+    imported.says(&format!("new       gear/scans/{SCAN}.usdz"));
+    imported.says("new       golfers/aaron.gear.json");
+    imported.tally(names.len() - ignored, 0, 0, ignored);
+    assert_eq!(
+        lab.files(),
+        phone.stored(),
+        "the phone's bytes, at their places"
+    );
+    let held = lab.requests().list_all();
+    assert_eq!(held.len(), 1);
+    assert_eq!(held[0].request_id, *id);
+    assert_eq!(held[0].answered_by, None);
+    assert_eq!(
+        fs::read(lab.requests().photo_path(&held[0]).unwrap()).unwrap(),
+        b"a stand-in for a photo of the club"
+    );
+    let before = lab.files();
+
+    let again = lab.import(&phone.zip_path());
+
+    again.clean();
+    again.tally(0, names.len() - ignored, 0, ignored);
+    assert_eq!(lab.files(), before, "a second import changes nothing");
+}
+
+/// The lab answers its own copy, and the phone's, unanswered, comes in every export after it: kept
+/// as the lab's, saying what answers it, and never a conflict.
+#[test]
+fn a_request_the_lab_answered_stays_answered_when_the_phone_sends_it_again() {
+    let phone = Phone::new();
+    let asked = phone.ask("T150", RECORDED);
+    let lab = Lab::new();
+    lab.import(&phone.export()).clean();
+    let t150 = read_bundle(include_str!("../gear_db.json"))
+        .unwrap()
+        .get(T150)
+        .cloned()
+        .expect("the bundled T150");
+    lab.requests().answer(&asked.request_id, &t150).unwrap();
+    let names = entry_names(&phone.zip_path());
+
+    let again = lab.import(&phone.zip_path());
+
+    again.clean();
+    again.says(&format!(
+        "kept      gear/requests/{}.json: the lab holds this request already, answered by {T150}, \
+         and it stays",
+        asked.request_id
+    ));
+    let ignored = names
+        .iter()
+        .filter(|name| name.starts_with(".app/"))
+        .count();
+    again.tally(0, names.len() - ignored - 1, 1, ignored);
+    assert_eq!(
+        lab.requests()
+            .get(&asked.request_id)
+            .unwrap()
+            .answered_by
+            .as_deref(),
+        Some(T150)
+    );
+}
+
+/// The gear file by `updated_at` (P3's finding 7): a choice made on the phone after the last import
+/// replaces the lab's copy through its store, and a lab copy written later stays.
+#[test]
+fn a_gear_file_written_later_replaces_the_labs_and_one_written_earlier_does_not() {
+    let phone = Phone::new();
+    phone.ball(RECORDED);
+    let lab = Lab::new();
+    lab.import(&phone.export()).clean();
+
+    phone.bag(LATER);
+    let replaced = lab.import(&phone.export());
+    replaced.clean();
+    replaced.says(&format!(
+        "replaced  golfers/aaron.gear.json: the export's was written later ({LATER}, the lab's \
+         {RECORDED})"
+    ));
+    let at_lab = GearStore::new(&lab.dirs.golfers).get("aaron").unwrap();
+    assert_eq!(at_lab, phone.gear());
+    assert_eq!(
+        lab.files(),
+        phone.stored(),
+        "the store writes the phone's bytes"
+    );
+
+    let lab_later = PlayerGear {
+        updated_at: at("2026-11-05T13:00:00-05:00"),
+        ..phone.gear()
+    };
+    GearStore::new(&lab.dirs.golfers).put(&lab_later).unwrap();
+    let kept = lab.import(&phone.zip_path());
+    kept.clean();
+    kept.says(&format!(
+        "kept      golfers/aaron.gear.json: the lab's was written at or after the export's \
+         (2026-11-05T13:00:00-05:00, the export's {LATER}), and it stays"
+    ));
+    assert_eq!(
+        GearStore::new(&lab.dirs.golfers).get("aaron").unwrap(),
+        lab_later
+    );
+}
+
+/// What the module doc refuses of the gear before anything is compared, all named in one refusal:
+/// a request naming a photo the export lacks, one kept under another's name, a gear file holding
+/// another golfer's gear, and one that does not read.
+#[test]
+fn a_torn_or_misplaced_request_or_gear_file_is_refused_and_nothing_is_written() {
+    let phone = Phone::new();
+    phone.ball(RECORDED);
+    let asked = phone.ask("T200", RECORDED);
+    let requests = phone.dirs().gear.join("requests");
+    let id = &asked.request_id;
+    fs::remove_file(requests.join(format!("{id}.jpg"))).unwrap();
+    fs::copy(
+        requests.join(format!("{id}.json")),
+        requests.join("20261105-160000-aaron.json"),
+    )
+    .unwrap();
+    let golfers = &phone.dirs().golfers;
+    fs::copy(
+        golfers.join("aaron.gear.json"),
+        golfers.join("sam.gear.json"),
+    )
+    .unwrap();
+    fs::write(golfers.join("lee.gear.json"), "{\"player_id\": ").unwrap();
+    let lab = Lab::new();
+
+    let refused = lab.import(Path::new(&phone.root));
+
+    assert_eq!(refused.code, 2, "{}{}", refused.out, refused.err);
+    for line in [
+        format!(
+            "gear/requests/{id}.json: names its photo {id}.jpg, which the export does not hold"
+        ),
+        format!(
+            "gear/requests/20261105-160000-aaron.json: holds request \"{id}\", whose file is \
+             \"{id}.json\""
+        ),
+        "golfers/sam.gear.json: holds \"aaron\"'s gear, whose file is \"aaron.gear.json\""
+            .to_string(),
+        "golfers/lee.gear.json: not a gear file the gear store reads (".to_string(),
+    ] {
+        assert!(
+            refused.err.contains(&format!("\n  {line}")),
+            "no {line:?} in:\n{}",
+            refused.err
+        );
+    }
+    assert!(lab.files().is_empty(), "nothing written");
+}
+
+/// Two requests under one id that ask for different things are not one request, so neither copy
+/// is chosen: the whole import refuses, as any other difference does.
+#[test]
+fn a_lab_request_asking_for_something_else_under_the_same_id_is_a_conflict() {
+    let phone = Phone::new();
+    let asked = phone.ask("T200", RECORDED);
+    let lab = Lab::new();
+    lab.import(&phone.export()).clean();
+    let path = lab.requests().path_for(&asked.request_id);
+    let other = fs::read_to_string(&path).unwrap().replace("T200", "T350");
+    fs::write(&path, other).unwrap();
+
+    let refused = lab.import(&phone.zip_path());
+
+    assert_eq!(refused.code, 1, "{}{}", refused.out, refused.err);
+    assert!(
+        refused.err.contains(&format!(
+            "\n  gear/requests/{}.json -> {}: the lab's asks for something else under the same id\n",
+            asked.request_id,
+            path.display()
+        )),
+        "{}",
+        refused.err
+    );
 }

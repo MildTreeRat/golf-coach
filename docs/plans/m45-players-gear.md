@@ -73,7 +73,7 @@ done:
 | **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ✅ Done *(2026-11-24)* |
 | **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ✅ Done *(2026-11-24)* — resumed after the user settled P1 finding 3 with option (b) |
 | **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ✅ Done *(2026-11-24)* |
-| **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ⬜ |
+| **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ✅ Done *(2026-11-24)* |
 | **P24** | 🪟 Facade: the bag scene | ⬜ |
 | **P25** | 🪟 Facade: the club view's left drawer | ⬜ |
 | **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ⬜ |
@@ -2508,3 +2508,91 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    and `confirm_same_club` answers it. A hand-typed club put back cannot be joined (P21's finding 6c).
 10. **For P47**: the docs listing `crates/app`'s modules should name `gear` and `api::gear`, and those
     naming `storage`'s gear modules should name `PUSHED_FILE` and `GearStore::set_continues`.
+
+### P23 (2026-11-24)
+
+1. **The requests' round trip is built, phone to lab and back to the tree.** The facade's
+   `request_gear(GearAsk)` and `gear_requests(root, player_id)` (`crates/app/src/api/gear.rs`, bodies in
+   `crates/app/src/gear.rs`'s *A request* section) keep a request and a copy of its photo under
+   `REQUESTS_DIR` through `RequestStore::submit`, under `one_writer()`, and list a golfer's requests newest
+   first. `app::Dirs` gains `gear` (`GEAR_DIR`), and `crate::gear` names the scans' two folders,
+   `SCANS_DIR` (`gear/scans`) and `SCAN_IMAGES_DIR` (`.app/scans`), each pinned to the contract's
+   `Scan::usdz_path` and `Scan::images_path`. The export walks `gear/requests/`, `gear/scans/` and
+   `.app/scans/` by name, never `gear/` whole, so the pushed `gear/findings.json` stays home (P22's
+   finding 2). At the lab, `import_export` gains `gear/` as a fifth tree (`TREES`, `GEAR_DIR`,
+   `Request::gear_dir`, `--gear-dir` and `GOLF_GEAR_DIR`, defaulting to `data/processed/gear`). The new verb
+   is `golf-lab gear-requests [--all]`, which lists, and `golf-lab gear-requests --answer REQUEST_ID
+   FINDING_ID`, which answers. `gear-check` now reads a tree's `requests/` too (`check_requests`). Tests:
+   `crates/app/tests/export_roundtrip.rs` gains 5, and **the Done line is
+   `a_request_rides_the_export_and_a_second_import_changes_nothing`** (a request and its photo, the gear
+   file and a scan land at their places as the phone's bytes, and a second import copies nothing). Also
+   `a_request_the_lab_answered_stays_answered_when_the_phone_sends_it_again`, the gear file by
+   `updated_at` both ways, the refusals, and a conflict. `crates/app/tests/gear_request.rs` (new) holds
+   5, `crates/lab/tests/gear.rs` 4 more, and each of `import_export` and `crate::gear` gains a unit pin.
+   `cargo test -p app` and `-p golf-lab` pass, fmt is clean, and clippy holds at 19 on `app` and 19 on
+   `golf-lab`. Docs truth (91), `gear-check gear/` and `gear_bundle` all pass. `spec/`, every version key
+   and the bundle are unchanged.
+2. **Two pre-M45 assertions were edited, and only these two, for P48 to know.** C17 makes `gear/` a fifth
+   tree an export holds, and `crates/lab/tests/import_export.rs` pinned the two refusals that list the
+   trees: *"outside sessions/, shots/, golfers/ and drills/, which are all an export holds"* and *"it
+   holds no file under sessions/, shots/, golfers/ or drills/"*. Each now names `gear/`, since leaving
+   either as it was would have the verb say something false. Exit 5's "no assertion edited" met C17
+   here, and rule 12 stops a phase only for a decision or rule 4, so this phase made the call and records
+   it here. **For P48**: these two lines are the whole of it. The pinned usage line kept its text: `[--gear-dir D]` goes after
+   `[--dry-run]`. Three struct literals gained `gear_dir` (`crates/app/tests/bay_truth.rs`,
+   `export_roundtrip.rs` and the lab's `import_export.rs`), which is no assertion.
+3. **The gear file goes by `updated_at`** (P3's finding 7's rule, which was this phase's to choose), as a
+   drill's `state.json` does. The phone's copy replaces the lab's only when it was written later, through
+   `GearStore::put`, which writes the phone's bytes back (pinned). The export's copy is read whatever the
+   lab holds, so one that does not read, or that holds another golfer's gear, is exit 2. A lab copy that
+   does not read is a conflict. The private `DrillWrite` became `StoreWrite`, since the gear file is the
+   first write through a store that is not a drill's. **One edge is left, as M38's D6 leaves the bag**: a bag
+   that differs is kept as the lab's while a newer gear file replaces the lab's, so the lab's gear file can
+   link entries its bag does not hold. Every reader of a link is tolerant (`link_for` finds nothing), and
+   nothing at the lab reads gear files yet.
+4. **A request the lab holds is kept as the lab's** when the two copies ask for the same thing (every field
+   but `answered_by`, destructured whole in `same_asking`), and the line names the lab's answer. Two
+   copies that ask for different things are a conflict. A request must be its file's own and must name a
+   photo the export holds (exit 2 otherwise). Its photo, a scan's model, and anything else under `gear/`
+   go by bytes, and the requests are written after the tree's other files.
+5. **The phone learns that a request was answered only from the database it reads**, since a push carries
+   the bundle alone (C16). So `gear_requests` names a finding only where the request's own `answered_by`
+   names one (none does on the phone yet), or where the database holds the id as asked (`finding_id` of the
+   golfer's words), or, for a request with no year, holds every dated finding of that id. That is the lab's
+   `already_found` rule over the database, naming all the dated findings where the lab takes the earliest.
+   **A request with only a photo and words, or one whose words fold to another id (`T-150` is not
+   `T150`), shows "waiting for the lab" even after the lab answers it.** **For P32 and P35**: if the phone
+   is to show what answered such a request, the answer has to reach the phone. Either `gear-push` also
+   copies the lab's answered requests into the phone's `gear/requests/` (C16 says it touches no other
+   file, so that needs the user's word), or the bundle carries the answers (a change to `GearDatabase`'s
+   shape and its `schema_version`). Either way the phone's half is ready: `request_view` reads a request's
+   own `answered_by` first, and the import keeps the lab's answer whatever the phone's copy says.
+6. **`--answer` keeps the answered request in the committed tree with its photo** (C5's "requests
+   answered at the lab, with their finding", and P3's finding 4: one request reads the same in every
+   folder). It first holds the finding to `gear-check` in the folder for the request's kind, raw folder
+   included. It answers the lab's copy (the same answer writes nothing, another replaces it and says so),
+   then copies the photo and then the request into `gear/requests/`. `gear-check` refuses a request there
+   that is unanswered, that is answered by a finding it did not pass, or whose photo is missing (P5's
+   finding 5). **For P46**: the first real request answered will commit the golfer's photo to git, a few
+   MB for a phone's HEIC. If the user would rather keep photos out of the repo, `--answer` copies only the
+   JSON, and `answered_in_tree` drops its photo rule.
+7. **`gear-requests` lists** each open request with what it asked, its photo's path, and, where the tree
+   holds the id as asked already, the `--answer` call that closes it. Its foot names the two ways to answer
+   one (P10's finding 4): `/gear-lookup request ID`, the usual way, or `gear-lookup --method api`, which is
+   paid, untried, and takes `--two-pass` if it answers 400. `gear-lookup`'s default lab folder is now
+   resolved as `gear-requests` resolves it (`GOLF_GEAR_DIR`, else `data/processed/gear`, then
+   `requests/`), and its doc says so. The skill's §1 and §5 name the verb (P7's finding 4), and
+   `gear/README.md`'s `requests/` row says who writes it and what `gear-check` holds it to.
+8. **For P32**: `GearAsk` is the screen's whole input. A refusal is the store's or the contract's
+   sentence: a request that asks for nothing, a photo whose name has no extension, or a time with no
+   offset. A request asked in a second already taken gets `-2` (P4's finding 9). `GearRequestView::title`
+   is in the golfer's own words, or `A club set, from your photo` when they named nothing, and its
+   `status` is the one line to show under it.
+9. **For P36**: write a scan's model to `crate::gear::SCANS_DIR` and its images below
+   `SCAN_IMAGES_DIR`, by `Scan::usdz_path` and `Scan::images_path`. The export already walks both. The lab
+   copies the model by bytes into `data/processed/gear/scans/` and counts the images ignored, as it counts
+   the drill originals, so they come out of the zip by hand.
+10. **For P47**: the docs listing `golf-lab`'s verbs (ARCHITECTURE §1, CLAUDE.md's list) should name
+    `gear-requests` and `import-export --gear-dir` with `GOLF_GEAR_DIR`, the data layout (ARCHITECTURE §4,
+    `data/README.md`) `data/processed/gear/requests/` and `gear/scans/`, and the docs listing `crates/app`'s
+    calls `request_gear` and `gear_requests`.

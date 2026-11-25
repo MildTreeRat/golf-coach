@@ -33,6 +33,14 @@
 //! and D16). Both are under `.app/`, so the lab counts them ignored, as the tape's originals are. A
 //! strike waiting for the golfer under `.app/powder_pending/` stays home, as the tape's does.
 //!
+//! **Since M45 P23 the gear tree rides it too** (the M45 plan's C17), by its two folders' names and
+//! never `gear/` whole: `gear/requests/`, each request a golfer made with its photo beside it, and
+//! `gear/scans/`, each scanned head's model. The database pushed from the lab, `gear/findings.json`,
+//! stays home, since the lab made it (P22's finding 2). The gear file is the golfer's, under
+//! `golfers/`, which goes whole already. Each scan's capture images, `.app/scans/` (C14), are named
+//! here as the drill originals are, and the lab counts them ignored as it counts those, so they are
+//! taken out of the zip by hand for the desk to rebuild a head from.
+//!
 //! **What a crash or the store's own working left behind does not go** ([`left_behind`]): a dotted
 //! name, which covers `sessions/.incoming/`, and a `.tmp` or `.part`. The lab would ignore each as
 //! well, by the same list, and counting them there is only noise for someone reading its tally. A
@@ -71,11 +79,13 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use contracts::Timestamp;
 use storage::bundle_store::SwingBundleStore;
 use storage::manifest::{Role, SwingManifest};
+use storage::request_store::REQUESTS_DIR;
 use zip::write::{FullFileOptions, ZipWriter};
 use zip::CompressionMethod;
 
 use crate::api::export::{ExportStatus, ExportSummary};
 use crate::drill::TAPE_ORIGINALS_DIR;
+use crate::gear::{SCANS_DIR, SCAN_IMAGES_DIR};
 use crate::history::clock_of;
 use crate::powder::{POWDER_COLLECT_DIR, POWDER_ORIGINALS_DIR};
 use crate::record::{one_writer, EVENTS_NAME, READS_NAME};
@@ -87,7 +97,7 @@ const EXTENDED_TIMESTAMP: u16 = 0x5455;
 /// The field's one flag: the modification time follows.
 const HAS_MODIFIED: u8 = 1;
 
-/// A zip holding none of the four trees is one `import-export` refuses (exit 2, "it holds no file
+/// A zip holding none of the five trees is one `import-export` refuses (exit 2, "it holds no file
 /// under"), so a phone saying so itself is better than a file handed to the share sheet that fails at
 /// the far end. Only a phone with no golfer is here, and first-run setup makes one before anything
 /// else, since a drill is a golfer's too. A golfer with no shots does export, since a session of nothing but failed reads is the one
@@ -179,6 +189,9 @@ fn listed(root: &Path, dirs: &Dirs) -> io::Result<BTreeMap<String, PathBuf>> {
         &dirs.app.join(TAPE_ORIGINALS_DIR),
         &dirs.app.join(POWDER_ORIGINALS_DIR),
         &dirs.app.join(POWDER_COLLECT_DIR),
+        &root.join(REQUESTS_DIR),
+        &root.join(SCANS_DIR),
+        &dirs.app.join(SCAN_IMAGES_DIR),
     ] {
         walk(root, tree, &mut files)?;
     }

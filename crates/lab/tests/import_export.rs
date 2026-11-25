@@ -177,6 +177,7 @@ fn request(export: &Path, lab: &Path) -> Request {
         shots_dir: lab.join("shots"),
         golfers_dir: lab.join("golfers"),
         drills_dir: lab.join("drills"),
+        gear_dir: lab.join("gear"),
         dry_run: false,
     }
 }
@@ -1858,8 +1859,8 @@ fn what_is_not_a_stored_layout_is_refused_by_name() {
     assert_eq!(
         err,
         "error: nothing was imported, because the export cannot be read as a stored layout:\n  \
-         notes.txt: outside sessions/, shots/, golfers/ and drills/, which are all an export \
-         holds\n"
+         notes.txt: outside sessions/, shots/, golfers/, drills/ and gear/, which are all an \
+         export holds\n"
     );
     fs::remove_file(phone.path().join("notes.txt")).unwrap();
     fs::write(
@@ -1918,7 +1919,7 @@ fn what_is_not_a_stored_layout_is_refused_by_name() {
     fs::create_dir_all(empty.join("sessions").join(".incoming")).unwrap();
     fs::write(empty.join("sessions").join(".incoming").join("x.part"), "").unwrap();
     assert!(refused(&empty, lab.path())
-        .contains("\n  it holds no file under sessions/, shots/, golfers/ or drills/\n"));
+        .contains("\n  it holds no file under sessions/, shots/, golfers/, drills/ or gear/\n"));
 }
 
 // ----------------------------------------------------------------------------------- the binary

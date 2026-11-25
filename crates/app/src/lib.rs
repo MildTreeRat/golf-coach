@@ -115,6 +115,10 @@ pub fn engine_versions() -> EngineVersions {
     }
 }
 
+/// The gear tree's name under the data root ([`Dirs::gear`]). Every gear path the stores and the
+/// contract name below the root starts with it, which `crate::gear`'s tests hold.
+pub const GEAR_DIR: &str = "gear";
+
 /// Where everything lives under the data root, `<Documents>/processed/` on the phone (C7).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Dirs {
@@ -128,6 +132,12 @@ pub struct Dirs {
     /// crops and last crops, and since M44 the low-point drill's, beside the corpus and never inside
     /// it (M46's C7, M44's C13). [M46 P21]
     pub drills: PathBuf,
+    /// The gear tree: the golfer's requests to the lab (`storage::request_store::REQUESTS_DIR`), the
+    /// scanned heads (`contracts::gear::Scan::usdz_path`) and the database pushed from the lab
+    /// (`storage::findings::PUSHED_FILE`), each a path below the data root that starts here. The
+    /// export walks the first two by name and never the folder whole, since the third is the lab's
+    /// own (the M45 plan's C17, P22's finding 2). [M45 P23]
+    pub gear: PathBuf,
     /// The app's own directory: `state.json`, the numbers deleted (`crate::record`'s module doc), and
     /// the read diagnostics.
     ///
@@ -139,7 +149,7 @@ pub struct Dirs {
 impl Dirs {
     /// The directories under `root`. Nothing is created, because each store makes its own.
     ///
-    /// The four tree names are the lab's `import_export::TREES`, which this crate cannot reach
+    /// The five tree names are the lab's `import_export::TREES`, which this crate cannot reach
     /// (`golf-lab` holds `ort`), so P13's round trip through `import-export` is what holds them equal.
     pub fn of(root: impl AsRef<Path>) -> Self {
         let root = root.as_ref();
@@ -148,6 +158,7 @@ impl Dirs {
             shots: root.join("shots"),
             golfers: root.join("golfers"),
             drills: root.join(storage::drill_store::DRILLS_DIR),
+            gear: root.join(GEAR_DIR),
             app: root.join(".app"),
         }
     }

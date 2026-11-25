@@ -17,7 +17,7 @@ to, is `contracts::gear`'s module doc (`crates/contracts/src/gear.rs`); this pag
 | `findings/<kind>/<finding_id>.json` | One finding per file (`club_set`, `bag`, `ball`), its name its id. | A lookup method (below), never by hand. |
 | `raw/<finding_id>/` | Everything the lookup was given or answered, kept whole and read or not (D11): the raw answer, the cited pages' excerpts, the URLs, or for an import the rows it came from. Plain JSON. | The same writer, before the finding. |
 | `sweep.json` | The sweep's list of models and each item's state, including the ones not found and why (below). | M45 P11 wrote the list; the sweep phases (P39 to P45) set the states, through the `/gear-lookup` skill. |
-| `requests/` | Requests a golfer made from the phone and the lab answered, each naming its finding. | `golf-lab gear-requests` (M45 P23). Not here yet. |
+| `requests/<request_id>.json` | Requests a golfer made from the phone and the lab answered, each naming its finding in `answered_by`, with its photo beside it as `<request_id>.<ext>` when it came with one. A request not yet answered is not here: it waits in the lab's `data/processed/gear/requests/`, where `golf-lab import-export` merges the phone's. `gear-check` refuses one here that is unanswered, answered by a finding it did not pass, or missing its photo. | `golf-lab gear-requests --answer REQUEST_ID FINDING_ID` (M45 P23), once the finding is in `findings/`; committed with it. |
 | `README.md` | This page. | By hand. |
 
 **The phone's copy is `crates/app/gear_db.json`**, not a file in this folder: every finding, sorted by id,
