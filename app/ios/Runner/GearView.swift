@@ -26,13 +26,23 @@
 //         named hidden, and the framing moved with them to the box round what is then shown (P31);
 //   "hit" {"x": Double, "y": Double} -> {"node": String or null, "group": String or null}, what a
 //         tap at that point of the view (its points, from the top left) lands on (P30);
+//   "paint" {"node": String, "group": String, "image": {image} or null} -> null, the image laid
+//         over that group of that node, composited over the group's own surface, or with no image
+//         the group drawn as it was made (P33). A bad image, or after drawing a node or group not
+//         drawn, is a `bad-paint` error; before drawing it waits, and its failure is reported;
+//   "frame" {"nodes": [String] or null, "seconds": Double} -> null, the framing moved over that
+//         many seconds to the box round only those nodes, or with none round everything shown, as
+//         it then stays through every `place` until the next `frame` (P33);
 //   "report" -> {"drawn": Bool, "environment": Bool, "environmentNote": String or null,
 //                "nodes": [{"name", "vertexCount", "indexCount", "groups", "materials",
-//                           "surfaces", "shown", "error"}],
+//                           "surfaces", "shown", "painted", "error"}],
 //                "fps": Double, "frames": Int, "camera": {camera}, "box": [6 Double],
-//                "moving": Bool}
+//                "moving": Bool, "framed": [String] or null, "paintErrors": [String]}
 // where each of "surfaces" is one group as drawn: {"group", "material", "from", "finish", "rgb",
-// "metallic", "roughness", "words", "ink", "texture", "error"} (`GearLook.swift` says what each is).
+// "metallic", "roughness", "words", "ink", "texture", "error"} (`GearLook.swift` says what each is),
+// a node's "painted" is the groups an image is laid over now, sorted, and
+//   {image} is {"width": Int, "height": Int, "rgba": the codec's uint8 data}, width × height × 4
+//           bytes, straight alpha, row 0 the image's top, as Rust's `FaceImageView` holds it.
 // and {camera} is {"yawDeg", "pitchDeg", "zoom", "panX", "panY"}, each a Double. The camera is a
 // view's state, not a geometry (C3): yaw and pitch turn the eye about the drawn things' centre from
 // straight in front (looking down `-z`, so at a club's face), zoom divides the distance that frames
@@ -92,12 +102,17 @@ enum GearView {
     }
 
     /// One node as drawn, kept so a `place` can move it, show it or hide it, and cast a tap
-    /// against it where it then stands. [M45 P31]
+    /// against it where it then stands. [M45 P31] And so a `paint` can lay an image over one of its
+    /// groups and take it off again: the paints Rust sent, each group's material as it was made, and
+    /// the groups painted now, with each image's size. [M45 P33]
     struct Held {
         let model: ModelEntity
         let mesh: Gmesh
         var matrix: simd_float4x4?
         var hidden: Bool
+        let paints: [String: GearLook.Paint]
+        let materials: [any RealityKit.Material]
+        var painted: [String: [Int]] = [:]
     }
 
     /// The framed box moving from where it was to the box round what a `place` shows, over the
@@ -346,6 +361,12 @@ enum GearView {
         private var pending: [String: simd_float4x4]?
         /// The eye as `aim` last placed it, `nil` before the first.
         private var aimed: Eye?
+        /// The nodes the framing is held to, `nil` for everything shown (P33).
+        private var framed: Set<String>?
+        /// Each `paint` that came before the files were drawn, in order, laid once they are.
+        private var pendingPaints: [(node: String, group: String, overlay: GearLook.Overlay?)] = []
+        /// Why a waiting `paint` could not be laid once the files were drawn.
+        private var paintErrors: [String] = []
 
         /// The vertical field of view. Narrow, as a product shot is, so a head is not stretched
         /// toward the edges.
@@ -421,6 +442,11 @@ enum GearView {
                 case "place":
                     self.place(call.arguments)
                     result(nil)
+                case "paint":
+                    result(self.paint(call.arguments))
+                case "frame":
+                    self.frame(call.arguments)
+                    result(nil)
                 case "report":
                     result(self.report)
                 default:
@@ -468,7 +494,8 @@ enum GearView {
                     }
                     content.addChild(model)
                     held[node.name] = Held(
-                        model: model, mesh: mesh, matrix: node.matrix, hidden: node.hidden)
+                        model: model, mesh: mesh, matrix: node.matrix, hidden: node.hidden,
+                        paints: node.paints, materials: dressed.materials)
                     order.append(node.name)
                     // A hidden node is neither framed nor tapped until a `place` shows it.
                     model.isEnabled = !node.hidden
@@ -477,6 +504,9 @@ enum GearView {
                             Target(
                                 name: node.name, xyz: placed.xyz, indices: mesh.indices,
                                 groups: mesh.groups, low: placed.low, high: placed.high))
+                    }
+                    // A `frame` sent before the files were drawn holds the first box to its nodes.
+                    if !node.hidden, framed?.contains(node.name) ?? true {
                         box =
                             box.map {
                                 (simd_min($0.low, placed.low), simd_max($0.high, placed.high))
@@ -507,6 +537,12 @@ enum GearView {
                 self.pending = nil
                 apply(pending, seconds: 0)
             }
+            for paint in pendingPaints {
+                if let error = laid(paint.overlay, on: paint.group, of: paint.node) {
+                    paintErrors.append(error.message ?? error.code)
+                }
+            }
+            pendingPaints = []
         }
 
         /// The channel's `place`: each node named moved to its matrix, every other hidden (P31).
@@ -533,10 +569,6 @@ enum GearView {
         /// A node shown from hidden appears where it goes rather than flying in from where it was
         /// last placed, which for a club with no opening in the bag is nowhere it was ever seen.
         private func apply(_ placements: [String: simd_float4x4], seconds: Double) {
-            moving = true
-            placing += 1
-            let generation = placing
-            var shown: [(String, Gmesh, simd_float4x4?)] = []
             for name in order {
                 guard var node = held[name] else { continue }
                 if let matrix = placements[name] {
@@ -551,13 +583,27 @@ enum GearView {
                     node.model.isEnabled = true
                     node.matrix = matrix
                     node.hidden = false
-                    shown.append((name, node.mesh, matrix))
                 } else {
                     node.model.isEnabled = false
                     node.hidden = true
                 }
                 held[name] = node
             }
+            follow(seconds: seconds)
+        }
+
+        /// Where every node shown stands, worked out off the main thread, for the taps, and the
+        /// framing moved over what is left of `seconds` to the box round the ones [framed] holds it
+        /// to: `place`'s tail since P31, and all of `frame` (P33).
+        private func follow(seconds: Double) {
+            moving = true
+            placing += 1
+            let generation = placing
+            let shown: [(String, Gmesh, simd_float4x4?)] = order.compactMap { name in
+                guard let node = held[name], !node.hidden else { return nil }
+                return (name, node.mesh, node.matrix)
+            }
+            let framed = self.framed
             let asked = CACurrentMediaTime()
             DispatchQueue.global(qos: .userInitiated).async { [weak self] in
                 var targets: [Target] = []
@@ -568,6 +614,7 @@ enum GearView {
                         Target(
                             name: name, xyz: placed.xyz, indices: mesh.indices, groups: mesh.groups,
                             low: placed.low, high: placed.high))
+                    guard framed?.contains(name) ?? true else { continue }
                     box =
                         box.map { (simd_min($0.low, placed.low), simd_max($0.high, placed.high)) }
                         ?? (placed.low, placed.high)
@@ -589,6 +636,77 @@ enum GearView {
                     self.reframe(at: CACurrentMediaTime())
                 }
             }
+        }
+
+        /// The channel's `frame` (P33): the framing held to the nodes named, or with none to
+        /// everything shown, and moved there over the seconds given. The club view frames the head
+        /// alone while its face is painted, so zoom 1 looks the face in the eye rather than at a
+        /// metre of club with a head at its foot.
+        private func frame(_ arguments: Any?) {
+            let map = arguments as? [String: Any] ?? [:]
+            framed = (map["nodes"] as? [String]).map(Set.init)
+            let seconds = (map["seconds"] as? NSNumber)?.doubleValue ?? 0
+            // Before the files are drawn, `draw` frames by [framed] from the first.
+            guard drawn else { return }
+            follow(seconds: seconds.isFinite ? max(seconds, 0) : 0)
+        }
+
+        /// The channel's `paint` (P33): what is answered, `nil` or a `bad-paint` error. Before the
+        /// files are drawn it waits, and is laid in order once they are.
+        private func paint(_ arguments: Any?) -> Any? {
+            let map = arguments as? [String: Any] ?? [:]
+            guard let name = map["node"] as? String, let group = map["group"] as? String else {
+                return FlutterError(
+                    code: "bad-paint", message: "a paint names a node and a group", details: nil)
+            }
+            var overlay: GearLook.Overlay?
+            if let image = map["image"], !(image is NSNull) {
+                guard let read = GearView.overlay(image) else {
+                    return FlutterError(
+                        code: "bad-paint",
+                        message: "an image is a width, a height and width × height × 4 bytes",
+                        details: nil)
+                }
+                overlay = read
+            }
+            guard drawn else {
+                pendingPaints.append((name, group, overlay))
+                return nil
+            }
+            return laid(overlay, on: group, of: name)
+        }
+
+        /// [overlay] laid over [group] of node [name], composited over the surface the group was
+        /// drawn in (`GearLook.overlaid`), or with none the material the group was made with put
+        /// back. A group with words loses them while painted: no face has any.
+        private func laid(_ overlay: GearLook.Overlay?, on group: String, of name: String)
+            -> FlutterError?
+        {
+            guard var node = held[name],
+                let index = node.mesh.groups.firstIndex(where: { $0.name == group }),
+                node.model.model != nil
+            else {
+                return FlutterError(
+                    code: "bad-paint", message: "no group \(group) of a node \(name) is drawn",
+                    details: nil)
+            }
+            let material: any RealityKit.Material
+            if let overlay {
+                let made = node.mesh.groups[index].material
+                let (surface, _) = GearLook.surface(material: made, paint: node.paints[made])
+                do {
+                    material = try GearLook.overlaid(overlay, on: surface)
+                } catch {
+                    return FlutterError(code: "bad-paint", message: "\(error)", details: nil)
+                }
+                node.painted[group] = [overlay.width, overlay.height]
+            } else {
+                material = node.materials[index]
+                node.painted[group] = nil
+            }
+            node.model.model?.materials[index] = material
+            held[name] = node
+            return nil
         }
 
         /// The framing at `now`, while a `place` is moving it, and the eye aimed by it.
@@ -706,12 +824,16 @@ enum GearView {
                     guard let name = report["name"] as? String, let node = held[name] else {
                         return report
                     }
-                    return report.merging(["shown": !node.hidden]) { _, now in now }
+                    return report.merging([
+                        "shown": !node.hidden, "painted": node.painted.keys.sorted(),
+                    ]) { _, now in now }
                 },
                 "fps": Double(frameTimes.count), "frames": frames,
                 "camera": camera.map,
                 "box": box,
                 "moving": moving,
+                "framed": framed.map { Array($0).sorted() as Any } ?? NSNull(),
+                "paintErrors": paintErrors,
             ]
         }
     }
@@ -757,6 +879,20 @@ enum GearView {
             group: group, text: text, rgb: GearLook.RGB(map["rgb"]),
             uvMin: SIMD2(uvMin[0], uvMin[1]), uvMax: SIMD2(uvMax[0], uvMax[1]), widthMm: width,
             heightMm: height)
+    }
+
+    /// An image as `paint` sends it: a size, and the codec's uint8 data (what a Dart `Uint8List`
+    /// becomes) holding four bytes a pixel. Anything else is no image. [M45 P33]
+    static func overlay(_ value: Any?) -> GearLook.Overlay? {
+        guard let map = value as? [String: Any],
+            let width = (map["width"] as? NSNumber)?.intValue,
+            let height = (map["height"] as? NSNumber)?.intValue, width > 0, height > 0,
+            let bytes = map["rgba"] as? FlutterStandardTypedData, bytes.type == .uInt8,
+            bytes.data.count == width * height * 4
+        else {
+            return nil
+        }
+        return GearLook.Overlay(width: width, height: height, rgba: bytes.data)
     }
 
     /// Numbers as either the codec's float64 data (what a Dart `Float64List` becomes) or a list.

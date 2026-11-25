@@ -231,6 +231,25 @@ class FakeCore implements GolfCore {
   /// with. A golfer with nothing here has asked for nothing. [M45 P32]
   final Map<String, Object> gearRequestLists = {};
 
+  /// Each club's left drawer as `club_view_specs` answers it, by `'<club> <recorded_at>'`: a
+  /// [ClubSpecsView], or a `String` it refuses with. A club with nothing here is answered
+  /// [plainSpecs], so a screen the P31 tests open with no answer given still opens. [M45 P33]
+  final Map<String, Object> clubSpecs = {};
+
+  /// Each club's right drawer as `club_view_stats` answers it, by `'<club> <recorded_at>'`: a
+  /// [ClubStatsView], or a `String` it refuses with. A club with nothing here has no section, which is
+  /// what Rust answers a club that has hit nothing. [M45 P33]
+  final Map<String, Object> clubStats = {};
+
+  /// Each club's face map as `face_map` answers it, by `'<club> <recorded_at>'`: a [FaceMapView], or
+  /// a `String` it refuses with. A club with nothing here has none, so the toggle is not offered.
+  /// [M45 P33]
+  final Map<String, Object> faceMaps = {};
+
+  /// Every `'<call> <club> <recorded_at>'` the club view asked for, in order. **Not in [calls]**,
+  /// whose order the tests before P33 pin, since the bag screen's tests open a club's view.
+  final List<String> clubViewsRead = [];
+
   /// What `gear_database` answers.
   GearDatabaseView gearDatabaseView = GearDatabaseView(
     revision: 3,
@@ -1079,6 +1098,52 @@ class FakeCore implements GolfCore {
     return List.of(answer as List<GearRequestView>? ?? const []);
   }
 
+  @override
+  Future<ClubSpecsView> clubViewSpecs({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) async {
+    clubViewsRead.add('clubViewSpecs $club $recordedAt');
+    final answer = clubSpecs['$club $recordedAt'];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as ClubSpecsView? ?? plainSpecs(club, recordedAt);
+  }
+
+  @override
+  Future<ClubStatsView> clubViewStats({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) async {
+    clubViewsRead.add('clubViewStats $club $recordedAt');
+    final answer = clubStats['$club $recordedAt'];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as ClubStatsView? ??
+        ClubStatsView(club: club, recordedAt: recordedAt);
+  }
+
+  @override
+  Future<FaceMapView?> faceMap({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) async {
+    clubViewsRead.add('faceMap $club $recordedAt');
+    final answer = faceMaps['$club $recordedAt'];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as FaceMapView?;
+  }
+
   GearChoices _choiceAnswer(String call) {
     if (choiceAnswers.isEmpty) {
       throw StateError('$call with no answer queued');
@@ -1141,6 +1206,19 @@ BagSceneView plainScene(String playerId, List<BagSlot> bag) => BagSceneView(
   ],
   shelfClubs: const [],
   shelfBalls: const [],
+);
+
+/// A left drawer stating nothing, in words shaped as Rust's: what the fake answers a club it was given
+/// no drawer for. A typed club with no loft states nothing, and is drawn from the typical table, so
+/// its line says so. [M45 P33]
+ClubSpecsView plainSpecs(String club, String recordedAt) => ClubSpecsView(
+  club: club,
+  recordedAt: recordedAt,
+  title: 'Typed in, with no loft',
+  sections: const [],
+  drawingNote:
+      'Drawn with a typical loft, lie and length: this club\'s loft, lie and '
+      'length are not known',
 );
 
 /// [row] with another intent, everything else as it was. [M38 P22]

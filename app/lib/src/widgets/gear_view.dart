@@ -27,6 +27,12 @@ import '../core/core_api.dart';
 /// draws the eye back to frame them, so the clubs fan out of the bag in one view rather than a new
 /// one reading every file again (P28's finding 7). A node can start [GearViewNode.hidden], made but
 /// not shown until a placement names it.
+///
+/// Since P33 an image can be laid over one group of a node ([GearViewController.paint]): the club
+/// view's face map, Rust's dots or heat as raw RGBA, passed to Swift as Rust made it, which Swift
+/// composites over the group's own surface. And the framing can be held to some of the nodes
+/// ([GearViewController.frame]), so the eye can look a club's face in the eye rather than at the
+/// whole club.
 
 /// One mesh to draw: what a tap's hit-test will answer, the file Rust wrote, where it stands, and
 /// what it is drawn in.
@@ -355,6 +361,7 @@ class GearNodeReport {
     this.materials = const [],
     this.surfaces = const [],
     this.shown,
+    this.painted = const [],
     this.error,
   });
 
@@ -379,6 +386,9 @@ class GearNodeReport {
   /// [GearViewController.place]. `null` for a node Swift would not draw. [M45 P31]
   final bool? shown;
 
+  /// The groups an image is laid over now ([GearViewController.paint]), sorted. [M45 P33]
+  final List<String> painted;
+
   /// Swift's sentence for a file it would not draw. The view's other nodes are drawn regardless.
   final String? error;
 
@@ -393,6 +403,7 @@ class GearNodeReport {
         GearSurfaceReport.fromMap(surface! as Map<Object?, Object?>),
     ],
     shown: map['shown'] as bool?,
+    painted: (map['painted'] as List<Object?>? ?? const []).cast<String>(),
     error: map['error'] as String?,
   );
 }
@@ -410,6 +421,8 @@ class GearViewReport {
     required this.camera,
     required this.box,
     this.moving = false,
+    this.framed,
+    this.paintErrors = const [],
   });
 
   /// True once every node's file has been read and drawn or refused.
@@ -439,8 +452,17 @@ class GearViewReport {
   final List<double> box;
 
   /// True from a [GearViewController.place] until the framing has reached the box round what it
-  /// shows, which is when the models have reached their placements too. [M45 P31]
+  /// shows, which is when the models have reached their placements too. [M45 P31] And from a
+  /// [GearViewController.frame] until it has reached its box. [M45 P33]
   final bool moving;
+
+  /// The nodes the framing is held to by the last [GearViewController.frame], sorted, or `null`
+  /// for everything shown. [M45 P33]
+  final List<String>? framed;
+
+  /// Why a [GearViewController.paint] sent before the view had drawn could not be laid once it
+  /// had: one sent after is refused at once instead. [M45 P33]
+  final List<String> paintErrors;
 
   factory GearViewReport.fromMap(Map<Object?, Object?> map) => GearViewReport(
     drawn: map['drawn']! as bool,
@@ -458,6 +480,9 @@ class GearViewReport {
         (value! as num).toDouble(),
     ],
     moving: map['moving'] as bool? ?? false,
+    framed: (map['framed'] as List<Object?>?)?.cast<String>(),
+    paintErrors: (map['paintErrors'] as List<Object?>? ?? const [])
+        .cast<String>(),
   );
 }
 
@@ -504,6 +529,37 @@ class GearViewController {
       for (final MapEntry(:key, :value) in placements.entries)
         {'name': key, 'matrix': value},
     ],
+    'seconds': duration.inMicroseconds / Duration.microsecondsPerSecond,
+  });
+
+  /// Lays [image] over [group] of the node named [node], composited over the group's own surface,
+  /// or with `null` draws the group as it was made again. The image is Rust's, passed as it stands
+  /// (rule 9): RGBA8 with straight alpha over the group's whole UV square, row 0 its top (`v = 1`),
+  /// which is how `face_map` paints a face. Refused (a `PlatformException`) for an image whose bytes
+  /// are not its size, or a node or group the view did not draw; sent before the view has drawn, it
+  /// is laid once it has, and a failure then is in [GearViewReport.paintErrors]. [M45 P33]
+  Future<void> paint(String node, String group, FaceImageView? image) =>
+      channel.invokeMethod<void>('paint', {
+        'node': node,
+        'group': group,
+        'image': image == null
+            ? null
+            : {
+                'width': image.width.toInt(),
+                'height': image.height.toInt(),
+                'rgba': image.rgba,
+              },
+      });
+
+  /// Holds the framing to the nodes named, moving it there over [duration], or with `null` to
+  /// everything shown again. It holds through every later [place] until the next call, and zoom 1
+  /// then frames those nodes alone, seen from the front. **The camera stays as it was**, as after
+  /// a [place]. Sent before the view has drawn, the first box is the held one. [M45 P33]
+  Future<void> frame(
+    List<String>? nodes, {
+    Duration duration = Duration.zero,
+  }) => channel.invokeMethod<void>('frame', {
+    'nodes': nodes,
     'seconds': duration.inMicroseconds / Duration.microsecondsPerSecond,
   });
 

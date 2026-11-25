@@ -20,6 +20,9 @@ import '../rust/third_party/app/api/gear.dart' as rust_gear;
 import '../rust/third_party/app/api/gear.dart'
     show
         BagSceneView,
+        ClubSpecsView,
+        ClubStatsView,
+        FaceMapView,
         GearAsk,
         GearChoices,
         GearDatabaseView,
@@ -130,13 +133,21 @@ export '../rust/third_party/app/api/powder.dart'
         StripSpan,
         StripView;
 // The 3D view's, as `widgets/gear_view.dart` passes them to Swift: each node's paints and words
-// (M45 P29), since P31 the bag screen's scene and what it says of each thing drawn, and since P32
-// the picker's: a search, a finding, what is chosen, and a request to the lab.
+// (M45 P29), since P31 the bag screen's scene and what it says of each thing drawn, since P32
+// the picker's: a search, a finding, what is chosen, and a request to the lab, and since P33 the
+// club view's: its two drawers and its face map.
 export '../rust/third_party/app/api/gear.dart'
     show
         BagSceneView,
         ChosenClub,
         ChosenView,
+        ClubGradesView,
+        ClubNumbersView,
+        ClubSpecsView,
+        ClubStatsView,
+        FaceDotView,
+        FaceImageView,
+        FaceMapView,
         GearAsk,
         GearChoices,
         GearDatabaseView,
@@ -151,7 +162,9 @@ export '../rust/third_party/app/api/gear.dart'
         GearWordsView,
         SameClubQuestion,
         SceneClubView,
-        SceneGearView;
+        SceneGearView,
+        SpecRowView,
+        SpecSectionView;
 export '../rust/third_party/app/api/profile.dart'
     show
         BlendView,
@@ -174,7 +187,7 @@ export '../rust/third_party/app/api/profile.dart'
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
 /// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
 /// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views. M45 P31
-/// added the bag screen's scene, and P32 the gear picker's eleven.
+/// added the bag screen's scene, P32 the gear picker's eleven, and P33 the club view's three.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -585,6 +598,37 @@ abstract class GolfCore {
   Future<List<GearRequestView>> gearRequests({
     required String root,
     required String playerId,
+  });
+
+  /// One club's left drawer (D8): a row per value its spec and its finding state, none for a blank,
+  /// under Rust's headings, and the one line about its drawing. [club] and [recordedAt] are the
+  /// `SceneClubView`'s, handed back unparsed. **Writes nothing.** A [Refusal] is a bag holding no such
+  /// entry. [M45 P33]
+  Future<ClubSpecsView> clubViewSpecs({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  });
+
+  /// One club's right drawer (D9): only what that physical club hit, each of the four sections
+  /// absent while its data is incomplete (C9). **Writes nothing.** A [Refusal] is a bag holding no
+  /// such entry, or a drill's record that cannot be read, which is never shown as no data. [M45 P33]
+  Future<ClubStatsView> clubViewStats({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  });
+
+  /// One club's tape strikes painted over its drawn face (C10, D10): `null` when the toggle is not
+  /// offered, which is exactly when [clubViewStats]' impact section is absent, or when the club is
+  /// not drawn. **Writes nothing.** Refused as [clubViewStats] is. [M45 P33]
+  Future<FaceMapView?> faceMap({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
   });
 }
 
@@ -1156,6 +1200,51 @@ class RustCore implements GolfCore {
     required String root,
     required String playerId,
   }) => _refusing(() => rust_gear.gearRequests(root: root, playerId: playerId));
+
+  @override
+  Future<ClubSpecsView> clubViewSpecs({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) => _refusing(
+    () => rust_gear.clubViewSpecs(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+    ),
+  );
+
+  @override
+  Future<ClubStatsView> clubViewStats({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) => _refusing(
+    () => rust_gear.clubViewStats(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+    ),
+  );
+
+  @override
+  Future<FaceMapView?> faceMap({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) => _refusing(
+    () => rust_gear.faceMap(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+    ),
+  );
 }
 
 Future<T> _refusing<T>(Future<T> Function() call) async {

@@ -83,7 +83,7 @@ done:
 | **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ✅ Done *(2026-11-25)* |
 | **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ✅ Done *(2026-11-25)* |
 | **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ✅ Done *(2026-11-25)* |
-| **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ⬜ |
+| **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ✅ Done *(2026-11-25)* |
 | **P34** | 🍎 The ball view | ⬜ |
 | **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ⬜ |
 | **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ⬜ |
@@ -3333,3 +3333,110 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     (`GearPickScreen`, `GearFindingScreen`, `AskLabScreen`). Those naming the phone channel should give
     `pickPhotos`' `limit` and `Phone.pickPhoto`, and those naming `GolfCore` its eleven gear calls and
     `AppModel`'s five gear writes.
+
+### P33 (2026-11-25)
+
+1. **What landed.** `app/lib/src/screens/club_screen.dart`: `ClubScreen` is stateful and takes `model`,
+   `playerId` (the scene's) and an optional `onScan` beside P31's `club` and `nodes`. It reads
+   `club_view_specs`, `club_view_stats` and `face_map` on opening, each on its own, and shows the club
+   filling the body between Rust's words and a foot bar. New: `widgets/club_drawers.dart`
+   (`ClubSpecsDrawer`, `ClubStatsDrawer`, `ClubDrawerWords`) and `widgets/number_tile.dart` (`NumberTile`,
+   the Profile tab's `_Number` moved unchanged, as `progress_parts.dart` was, so `profile_test.dart` passes
+   unedited). `GolfCore` gains `clubViewSpecs`, `clubViewStats` and `faceMap` (`RustCore`'s line each) and
+   `core_api.dart` exports their nine types. `widgets/gear_view.dart` gains `GearViewController.paint` and
+   `frame`, `GearNodeReport.painted`, and `GearViewReport.framed` and `paintErrors`. `GearView.swift`
+   gains the channel methods `paint` and `frame` (2), and `GearLook.swift` gains `Overlay` and
+   `overlaid`. The bag screen's `_open` passes the model and the scene's player. `test/fakes.dart`'s
+   `FakeCore` gains `clubSpecs`, `clubStats`, `faceMaps` and `clubViewsRead` (kept out of `calls`, as
+   P31's `scenesRead` is), with `plainSpecs` as the default answer, so P31's tests open the screen with
+   nothing queued. Tests: `test/club_screen_test.dart` (12), 2 more in `test/gear_view_test.dart`, and
+   `integration_test/club_screen_test.dart` (2, on the Simulator). `flutter test` passes 310 (P32's 296
+   plus these 14), `flutter analyze` and `dart format` are clean, and `swiftc -typecheck` reports
+   nothing. `sim_test.sh` passes the new file twice, and P28 to P30's `gear_view_test.dart` (11) and
+   P31's `bag_screen_test.dart` (2) again, since `place`'s tail moved (2). Seven breaks were each tried
+   alone and put back, and each failed a pin: the right drawer always offered, the heat button sending
+   the dots, the framing kept on Actual, the grades left out, the low point drawn above impact, a row's
+   source not shown, and (on the Simulator) Swift reading the image's rows bottom up. **No existing test
+   assertion was edited and no crate changed**, so no cargo gate or clippy count moved, and
+   `crates/app/src/api/` is untouched, so no codegen is due. `spec/`, `gear/`, every version key and
+   `MESH_VERSION` are unchanged, and docs truth passes (91).
+2. **Swift's two new methods.** `paint {node, group, image}` lays Rust's RGBA over one group,
+   **composited over the group's own surface** (the material, paint and finish it was drawn in): each
+   pixel's colour mixed by its straight alpha, and where it is opaque the metal and roughness are
+   P29's ink (not metallic, 0.5), so a dot on a chrome face reads as a mark and not as tinted metal.
+   Three images over the group's whole UV square, as P29's lettering is. `image: null` puts the material
+   the group was made with back. A bad image, or a node or group not drawn, is a `bad-paint` error once
+   the view has drawn; before that the paint waits and a failure lands in the report's `paintErrors`.
+   `frame {nodes, seconds}` holds the framing to those nodes (or all shown, with none) until the next
+   `frame`, through every `place`. **`place`'s tail is now `follow(seconds:)`, which `frame` shares**: it
+   works out every shown node's placed vertices off the main thread for the taps, as before, and boxes only
+   the framed ones. With nothing framed that is P31's code path unchanged. **Measured**: a 300 by 216 image
+   (P27's 7 iron map) laid in 15 to 17 ms a round trip in the debug build.
+3. **P27's finding 6, settled: the face map's row order is right as it stands, and so is its toe.**
+   Framed on the head and seen from straight in front, an image whose top-left quarter is red drew red
+   on the face's top half at the toe (`target/m45/club_screen_face_corner.png`, gitignored), with the
+   rest of the face its own satin and the grooves over it. So row 0 lands on `v = 1`, the face's top
+   edge, and column 0 on `u = 0`, the toe, and neither `Canvas::centre_mm` nor Swift flips anything.
+   **The pin**: the red quarter's mean pixel lies left of and above the centre of the face's box (the
+   face painted whole in green first), and its area is between an eighth and a half of the face's.
+   Swift made to read the rows bottom up put the red mean 88 px below the centre, and failed. **Not seen:
+   a real face map** (it needs a club with ten tape strikes), so P27's dot size and pixels a millimetre
+   are not yet judged on screen.
+4. **The screen, as built** (`club_screen.dart`'s doc). The drawers are the `Scaffold`'s own `drawer` and
+   `endDrawer`, 88% of the width (280 to 420 points), opened by the foot bar's `Specs` and `Your numbers`
+   buttons or a drag in from each edge (D8). The app bar keeps its back arrow (`leading: BackButton()` and
+   `automaticallyImplyActions: false`, since a drawer puts its own buttons there), so P31's `pageBack`
+   tests pass. A closed drawer is not built, so its title is not on screen twice. **Which is offered**:
+   the right drawer when `club_view_stats` has a section, or refused (shown in its place, never as no
+   data, P26's finding 5); the toggle when `face_map` answers and the club has a head; and **the left
+   drawer for every club**. That goes past C9's rule as P25's finding 9 left it to: a club whose spec
+   states nothing still has its title, Rust's line that it was drawn from typical values, and the scan
+   prompt, and that club is the one most likely to be drawn wrong. **The toggle** is a segmented
+   `Actual` / `Impact`. Impact paints `dots_image`, and when Rust sent `heat_image` a second segmented
+   `Dots` / `Heat map` appears under it. Under Impact, `heat_map_needs` and `off_face` show as Rust's
+   lines. Impact also frames the head alone and sends the eye to `ClubScreen.faceCamera` (home, square to
+   the face from the target, toe on the left for a right-handed club); Actual frames the whole club and
+   returns to P31's camera. A double tap goes to the start of whichever is shown. **The right drawer's
+   sections** are each tab's own parts, in D9's order: impact (level, the label with aimed strikes as
+   dots and practice ones as rings, the pattern's three lines or what it needs, the history; the heat
+   map is the face's and the per-strike list stays on the drill tab), low point (level, window, the
+   strip, Rust's two notes, the history), numbers (`NumberTile`s) and grades (preamble, blend, topics or
+   Rust's sentence for none, the strengths and weaknesses).
+5. **Dart's words, under rule 8 as P32 read it**: the drawers' headings, the buttons, the toggle's
+   labels, D3's prompt in the user's words, and one line under the right drawer's heading, *Only what
+   this club hit, so another club in its slot keeps its own.* That line stands in for the sentence P26's
+   finding 2 offered from Rust about the two screens answering different questions. If the user wants
+   it to be Rust's, it is one field and a codegen run.
+6. **For P36: the scan prompt is shown and cannot be tapped** (`onScan` is `null`, so its `ListTile` is
+   disabled). Give `ClubScreen.onScan` from the bag screen's `_open`. **For P36, P34 and P37: `ClubScreen`
+   does not yet let its view go while a screen covers it** (P31's finding 6). The capture screen, or the
+   fit's, pushed over it should be pushed the way `_BagScreenState._cover` pushes, from a `ClubScreen`
+   that drops its `GearView` while covered.
+7. **For P37**: `paint` composites over the drawn head's `face` group, which a scanned head has none
+   of, so it answers `bad-paint` there; a scan's strikes are markers at `FaceDotView.at_mm` (P27's finding
+   7). `frame` takes node names, so a scanned head's node frames the same way. A model drawn outside
+   `draw` needs a `Held` entry, as it needs a `Target` (P30's finding 8) and the light receiver (P29's
+   finding 2), or neither `paint` nor `frame` finds it.
+8. **For P34**: the ball's view can reuse `ProgressSection`, `NumberTile` and the drawers' layout, and
+   `GearViewController.frame` to frame the ball alone. Open it as `ClubScreen` is opened, with the model
+   and the scene's player, from the bag screen's two hooks (P31's finding 8).
+9. **For P38**: drive Impact on the drilled 7 iron in the whole flow, which has a real face map, and
+   screenshot it; the dots should sit toe and heel as the drill tab's label shows them for a
+   right-handed club. The keys: `('club', 'open-specs')`, `('club', 'open-stats')`, `('club',
+   'face-toggle')`, `('club', 'face-shows')`, `('club', 'specs-drawer')`, `('club', 'stats-drawer')`,
+   `('spec', <field>)`, `('club-stats', <section>)` and `('club-specs', 'scan')`.
+   `integration_test/club_screen_test.dart` has `openClub` (the bag screen, then a club's row) and
+   `colourIn` (where a colour stands in a view's pixels).
+10. **For P46: every number here is P33's, by eye, none measured on a real map.** `faceCamera` looks
+    square at the face from the target, so a lofted face is seen foreshortened by its loft (a 56° wedge's
+    at about half its height); turning for it would put the loft in Dart. `faceTime` (400 ms) and the
+    drawer's 88% are the others. Whether `Specs` and `Your numbers` at the foot are found, and whether the
+    edge drags fight the club's turn, are the user's to say.
+11. **Still not built, each named before**: undoing a yes (P22's finding 4), putting a club back from the
+    shelf (P22's finding 9), and the line counting strikes before a club was in the bag (P26's finding 6).
+12. **For P47**: the docs naming the app's screens should give `screens/club_screen.dart`'s drawers and
+    toggle, and those naming the widgets `widgets/club_drawers.dart`, `widgets/number_tile.dart` (moved
+    from `profile_screen.dart`) and `GearViewController.paint` and `frame`. Those naming the native code
+    should give `GearView.swift`'s `paint` and `frame` methods with the report's `painted`, `framed` and
+    `paintErrors`, and `GearLook.swift`'s `Overlay` and `overlaid`. Those naming `GolfCore` should give
+    its three club-view calls.

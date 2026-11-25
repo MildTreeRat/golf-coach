@@ -252,7 +252,8 @@ class _BagScreenState extends State<BagScreen> {
           .where((club) => club.headNode == node || club.shaftNode == node)
           .firstOrNull;
 
-  /// The club's own view, with its head and shaft, as Rust drew them for the bag or the shelf.
+  /// The club's own view, with its head and shaft, as Rust drew them for the bag or the shelf, and
+  /// since P33 its two drawers and its face map, read for the golfer the scene was read for.
   Future<void> _open(SceneClubView club) async {
     final scene = _scene;
     if (scene == null) {
@@ -261,6 +262,8 @@ class _BagScreenState extends State<BagScreen> {
     await _cover(
       MaterialPageRoute<void>(
         builder: (_) => ClubScreen(
+          model: widget.model,
+          playerId: scene.playerId,
           club: club,
           nodes: [
             for (final node in scene.nodes)

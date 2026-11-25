@@ -4,6 +4,7 @@ import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../widgets/blend_card.dart';
 import '../widgets/finding_list.dart';
+import '../widgets/number_tile.dart';
 import '../widgets/topic_tile.dart';
 import 'review_screen.dart' show Pick;
 
@@ -281,7 +282,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (club.numbers.isNotEmpty)
       _Section(
         title: ProfileScreen.numbersTitle,
-        children: [for (final row in club.numbers) _Number(row)],
+        children: [for (final row in club.numbers) NumberTile(row)],
       ),
     _grades(club.topics, club.noTopics),
     _list(club.strengths, club.weaknesses, club.nothingListed),
@@ -357,43 +358,6 @@ class _Heading extends StatelessWidget {
               key: const ValueKey('profile-basis'),
               style: theme.textTheme.bodySmall,
             ),
-        ],
-      ),
-    );
-  }
-}
-
-/// One raw number: the contract's name, its mean set large once it clears its floor, and its spread or
-/// why that is withheld. A mean not yet through shows nothing in its place, and never a 0. Keyed
-/// `number-<name>`, and inside it `center` and `spread`.
-class _Number extends StatelessWidget {
-  _Number(this.row) : super(key: ValueKey('number-${row.name}'));
-
-  final NumberRow row;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final center = row.center;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text(row.name, style: theme.textTheme.titleSmall),
-          if (center != null)
-            Text(
-              center,
-              key: const ValueKey('center'),
-              style: theme.textTheme.titleLarge,
-            ),
-          Text(
-            row.spread,
-            key: const ValueKey('spread'),
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: row.withheld ? theme.colorScheme.onSurfaceVariant : null,
-            ),
-          ),
         ],
       ),
     );

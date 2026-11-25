@@ -684,4 +684,105 @@ void main() {
       expect(controller.camera, sent.last);
     },
   );
+
+  test('paint sends Rust\'s image as it stands, or none to take it off, and frame the nodes it holds the framing to with the seconds', () async {
+    final controller = GearViewController(9);
+    final calls = <MethodCall>[];
+    messenger.setMockMethodCallHandler(controller.channel, (call) async {
+      calls.add(call);
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(controller.channel, null),
+    );
+    // The bytes say which image they are, and no Dart code reads them.
+    final rgba = Uint8List.fromList([for (var i = 0; i < 24; i++) i * 10]);
+
+    await controller.paint(
+      'club.7i.head',
+      'face',
+      FaceImageView(width: 3, height: 2, rgba: rgba),
+    );
+    await controller.paint('club.7i.head', 'face', null);
+    await controller.frame([
+      'club.7i.head',
+    ], duration: const Duration(milliseconds: 400));
+    await controller.frame(null);
+
+    expect(
+      [for (final call in calls) call.method],
+      ['paint', 'paint', 'frame', 'frame'],
+    );
+    expect(calls[0].arguments, {
+      'node': 'club.7i.head',
+      'group': 'face',
+      'image': {'width': 3, 'height': 2, 'rgba': rgba},
+    });
+    expect(calls[1].arguments, {
+      'node': 'club.7i.head',
+      'group': 'face',
+      'image': null,
+    });
+    expect(calls[2].arguments, {
+      'nodes': ['club.7i.head'],
+      'seconds': 0.4,
+    });
+    expect(calls[3].arguments, {'nodes': null, 'seconds': 0.0});
+  });
+
+  test('the report says which groups are painted, which nodes the framing is held to, and why a waiting paint was not laid', () async {
+    final controller = GearViewController(10);
+    messenger.setMockMethodCallHandler(controller.channel, (call) async {
+      return {
+        'drawn': true,
+        'nodes': [
+          {
+            'name': 'club.7i.head',
+            'vertexCount': 3,
+            'indexCount': 3,
+            'shown': true,
+            'painted': ['face'],
+          },
+          {'name': 'club.7i.shaft', 'shown': true, 'painted': <String>[]},
+        ],
+        'fps': 60.0,
+        'frames': 10,
+        'box': [0, 0, 0, 1, 1, 1],
+        'camera': const GearCamera().toMap(),
+        'moving': true,
+        'framed': ['club.7i.head'],
+        'paintErrors': ['no group sole of a node club.7i.head is drawn'],
+      };
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(controller.channel, null),
+    );
+
+    final report = await controller.report();
+    expect(report.nodes.first.painted, ['face']);
+    expect(report.nodes.last.painted, isEmpty);
+    expect(report.framed, ['club.7i.head']);
+    expect(report.moving, isTrue);
+    expect(report.paintErrors, [
+      'no group sole of a node club.7i.head is drawn',
+    ]);
+
+    // P28's report, which says none of it, reads as nothing painted and nothing held.
+    messenger.setMockMethodCallHandler(controller.channel, (call) async {
+      return {
+        'drawn': true,
+        'nodes': [
+          {'name': 'club.7i.head', 'shown': true},
+        ],
+        'fps': 60.0,
+        'frames': 10,
+        'box': [0, 0, 0, 1, 1, 1],
+        'camera': const GearCamera().toMap(),
+      };
+    });
+    final plain = await controller.report();
+    expect(plain.nodes.single.painted, isEmpty);
+    expect(plain.framed, isNull);
+    expect(plain.paintErrors, isEmpty);
+  });
 }

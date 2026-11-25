@@ -375,6 +375,93 @@ enum GearLook {
         return material
     }
 
+    /// An image laid over one group (P33): the club view's face map, its dots or its heat, as Rust's
+    /// `FaceImageView` holds it. Four bytes a pixel, red, green, blue and **straight** alpha, row 0
+    /// the image's top, which with `v` running up the image ([vRunsUp]) is `v = 1`, as Rust paints it.
+    struct Overlay {
+        let width: Int
+        let height: Int
+        let rgba: Data
+    }
+
+    /// [surface] with [overlay] composited over it, as three images over the group's whole UV
+    /// square, as [letter]'s are: the colour, and the metallic and roughness maps. Where the image
+    /// is clear the group is its own surface, and where it is opaque it is the image's colour as
+    /// paint ([inkMetallic], [inkRoughness]), so a dot on a chrome face reads as a mark on it and not
+    /// as tinted metal. Between, each of the three is mixed by the alpha, in sRGB as it stands: the
+    /// edge of a dot is a pixel or two, and no colour there is read.
+    static func overlaid(_ overlay: Overlay, on surface: Surface) throws -> PhysicallyBasedMaterial {
+        let pixels = overlay.width * overlay.height
+        guard overlay.rgba.count == 4 * pixels, pixels > 0 else {
+            throw Failure(description: "an image of \(overlay.rgba.count) bytes is not \(overlay.width) by \(overlay.height)")
+        }
+        var colour = [UInt8](repeating: 255, count: 4 * pixels)
+        var metallic = [UInt8](repeating: 255, count: 4 * pixels)
+        var roughness = [UInt8](repeating: 255, count: 4 * pixels)
+        let base = (Float(surface.rgb.r), Float(surface.rgb.g), Float(surface.rgb.b))
+        let metal = (surface.metallic * 255, inkMetallic * 255)
+        let rough = (surface.roughness * 255, inkRoughness * 255)
+        // Flat buffers and scalars, as the tap loop is: the debug build every Simulator test runs
+        // does not specialise the arithmetic of anything richer.
+        overlay.rgba.withUnsafeBytes { (image: UnsafeRawBufferPointer) in
+            colour.withUnsafeMutableBufferPointer { c in
+                metallic.withUnsafeMutableBufferPointer { m in
+                    roughness.withUnsafeMutableBufferPointer { r in
+                        for i in 0..<pixels {
+                            let at = 4 * i
+                            let a = Float(image[at + 3]) / 255
+                            let b = 1 - a
+                            c[at] = UInt8((Float(image[at]) * a + base.0 * b).rounded())
+                            c[at + 1] = UInt8((Float(image[at + 1]) * a + base.1 * b).rounded())
+                            c[at + 2] = UInt8((Float(image[at + 2]) * a + base.2 * b).rounded())
+                            let mv = UInt8((metal.1 * a + metal.0 * b).rounded())
+                            let rv = UInt8((rough.1 * a + rough.0 * b).rounded())
+                            m[at] = mv
+                            m[at + 1] = mv
+                            m[at + 2] = mv
+                            r[at] = rv
+                            r[at + 1] = rv
+                            r[at + 2] = rv
+                        }
+                    }
+                }
+            }
+        }
+        guard let colourImage = image(colour, width: overlay.width, height: overlay.height),
+            let metallicImage = image(metallic, width: overlay.width, height: overlay.height),
+            let roughnessImage = image(roughness, width: overlay.width, height: overlay.height)
+        else {
+            throw Failure(description: "no \(overlay.width) by \(overlay.height) image to paint")
+        }
+        var material = PhysicallyBasedMaterial()
+        material.clearcoat = .init(floatLiteral: surface.clearcoat)
+        material.clearcoatRoughness = .init(floatLiteral: 0.05)
+        material.baseColor = .init(
+            tint: .white,
+            texture: .init(try TextureResource.generate(from: colourImage, options: .init(semantic: .color))))
+        material.metallic = .init(
+            scale: 1,
+            texture: .init(try TextureResource.generate(from: metallicImage, options: .init(semantic: .raw))))
+        material.roughness = .init(
+            scale: 1,
+            texture: .init(try TextureResource.generate(from: roughnessImage, options: .init(semantic: .raw))))
+        return material
+    }
+
+    /// Opaque sRGB pixels as an image, its first row its top, as a bitmap context's image is.
+    private static func image(_ bytes: [UInt8], width: Int, height: Int) -> CGImage? {
+        guard let space = CGColorSpace(name: CGColorSpace.sRGB),
+            let provider = CGDataProvider(data: Data(bytes) as CFData)
+        else {
+            return nil
+        }
+        return CGImage(
+            width: width, height: height, bitsPerComponent: 8, bitsPerPixel: 32,
+            bytesPerRow: 4 * width, space: space,
+            bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue),
+            provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    }
+
     /// The light metal reflects: a studio drawn as an equirectangular image, with a bright sky, a
     /// darker floor and three soft boxes, so chrome shows lines of light and paint is lit from all
     /// round. Made once and shared by every view, since every view is lit alike and there is no
