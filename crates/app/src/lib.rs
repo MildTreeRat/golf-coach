@@ -54,6 +54,9 @@ mod card;
 // The club view's left drawer (M45 P25): the spec's and the finding's rows, each with its source.
 // Private, as `bag_scene` is.
 mod club_specs;
+// The club view's right drawer (M45 P26): the drill tabs' and the Profile tab's views, each cut to
+// one physical club. Private, as `club_specs` is.
+mod club_stats;
 // The impact drill's facade (M46 P18). `pub` for its one seam, `drill::record_tape_photo_with`, which
 // lets a test stand in for the tape reader, and outside `api`, so the codegen never meets it.
 pub mod drill;

@@ -133,9 +133,9 @@
 //!
 //! [`gear`] (M45 P21) says which club and which ball hit each shot and drill strike, by time over
 //! the bag's entries and the gear file's ball timeline, joining the entries the golfer said were one
-//! club, and cuts a corpus or a drill's strikes to one of them. It judges nothing and reads no band:
-//! gear chooses which numbers the club view shows, and every number in it comes from the builders
-//! that already made it (ADR-039's *Deferred*).
+//! club, and cuts a corpus, a drill's strikes or (since P26) its judged blocks to one of them. It
+//! judges nothing and reads no band: gear chooses which numbers the club view shows, and every
+//! number in it comes from the builders that already made it (ADR-039's *Deferred*).
 //!
 //! # What this crate may not reach for
 //!

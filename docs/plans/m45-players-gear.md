@@ -76,7 +76,7 @@ done:
 | **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ✅ Done *(2026-11-24)* |
 | **P24** | 🪟 Facade: the bag scene | ✅ Done *(2026-11-25)* — resumed after the usage limit |
 | **P25** | 🪟 Facade: the club view's left drawer | ✅ Done *(2026-11-25)* |
-| **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ⬜ |
+| **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ✅ Done *(2026-11-25)* |
 | **P27** | 🪟 Facade: the face map and the ball view | ⬜ |
 | **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ⬜ |
 | **P29** | 🍎 Materials, lettering and light | ⬜ |
@@ -2762,3 +2762,91 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     `Vec<Vec<f64>>`).
 11. **For P47**: the docs listing `crates/app`'s modules and calls should name `club_specs` and
     `api::gear::club_view_specs`, and those naming `contracts::gear` should name `Finding::sources_for`.
+
+### P26 (2026-11-25)
+
+1. **The right drawer's facade is built.** New in `crates/app`: `src/club_stats.rs` (private, the body, with
+   `mod club_stats` in `lib.rs`), and `api::gear` gains `club_view_stats(root, player_id, club, recorded_at)`
+   with three views (`ClubNumbersView`, `ClubGradesView`, `ClubStatsView`), whose sections reuse
+   `api::drill::ProgressView`, `api::powder::PowderProgressView` and `api::profile`'s `NumberRow`,
+   `TopicView`, `BlendView` and `FindingView` (precedent: `api::history` uses `api::record::ShotCard`). New in
+   `analysis::gear`: `blocks_of(history, strikes, stint)`, the cut of a drill's judged blocks to one stint
+   (item 3), named in the crate doc. `drill.rs` and `powder.rs` each had `club_progress` split into the strict
+   read and a builder, `club_view(record, club, …, level, judged)`, that `club_progress` and the new
+   `stint_progress(record, stint)` both call. Their `Record` became `pub(crate)` with `pub(crate) fn read`,
+   the tape's `Record` keeps its `DrillStore` (opening one reads nothing), `history` takes the entries rather
+   than the club's state, and `drill::fits(club)` says whether a label fits. That is a pure move:
+   `drill_progress.rs` and `powder_progress.rs` pass unedited. Tests: `crates/app/tests/gear_stats.rs` holds
+   9, `club_stats.rs` has 2 unit pins, and `crates/analysis/tests/gear.rs` gains 2 (its `use` lines name the
+   new items, and no assertion was edited). **The plan's pin is
+   `a_club_with_only_a_tape_pattern_answers_only_the_impact_section`**, which also holds the section to
+   `drill_progress`'s view field for field, since that club never changed. Its sibling for the powder drill is
+   `a_low_point_is_drawn_once_the_clubs_baseline_is_judged_and_is_the_drill_tabs`. I tried six breaks one at a
+   time and reverted each, and each failed a pin: the slot's level in place of the stint's, the strikes cut by
+   slot rather than by stint, the whole corpus graded, no impact rule, no low-point rule, and a block none of
+   whose strikes is held credited. Checks: `cargo test -p app` passes (535 tests across 25 binaries, P25's 524
+   plus these 11), and so does `cargo test -p analysis` (610 across 12). fmt is clean, clippy holds at 19 on
+   `app` and 0 on `analysis`, none of them in code this phase wrote, and docs truth passes (91).
+   `gear_stats.rs` runs in about 5 s in debug, nearly all of it recording the captures, and I measured no
+   phone timing. **No existing test file or assertion was edited**, and `spec/`, every version key and
+   `MESH_VERSION` are unchanged.
+2. **P21's finding 7, settled: all four sections of a past club are drawn from what it hit.** Impact,
+   launch numbers and grades need only its strikes and shots (`stint.credits`, `corpus_of`). Each drill's
+   level and history are cut by the blocks they judged, so nothing of `state.json` is needed but its
+   history. The stage, the block in progress, the suggestion and the label belong to the drill's next
+   photo, and neither progress view shows them. **The stint's level is the `to` of the last block it is
+   credited with, not the state's.** The state keeps one level per slot and steps whichever club is in it,
+   so after a swap its level is the earlier club's until the new one finishes a block. So the drawer says
+   `No level yet` for a 7 iron just swapped in, and has no low-point section, while the drill tabs still show
+   the slot's level and window (pinned by
+   `a_new_7_iron_has_no_window_until_a_block_of_its_own_though_the_tab_has_one`). A level only moves with
+   a history entry pushed, so a slot that never changed club answers the tab's view exactly. The one
+   exception is a state holding a level with no history, which only the test fixtures seed (`seed_ladder`):
+   the drawer shows no level there. **For P33**: the two screens answer different questions (the slot's
+   drill, this club's own record), and neither is wrong. If the club view should say so, that is one
+   sentence more from Rust.
+3. **A block judged across a swap is neither club's** (`blocks_of`'s doc): a block is a stint's when every
+   one of its strikes the record holds is the stint's, with at least one held. So a block whose strikes span
+   two clubs leaves both histories, as an instant two clubs hold is credited to neither. A block none of
+   whose strikes the record holds (all its lines unreadable) is no club's. A yes to "is this the same club?"
+   makes such a block the one club's (pinned in `analysis`).
+4. **How C9 was read, where it could be read two ways.** (a) **Low point**: "the baseline is complete for
+   the stint (a window exists)" is read as a window set by a block judged on the club's own strikes,
+   baseline or ladder, and not as a baseline of its own. The drill never asks a club swapped in for a fresh
+   baseline, so the stricter reading would hide a new club's low point until the golfer restarted one by
+   hand. (b) **Grades**: a shape topic counts by its grade, the on-line share its blend takes, and not by
+   its hit-shape share. (c) **Numbers**: once one row's spread is shown, the section is the tab's rows
+   whole, a row whose spread still waits included, since C9 decides whether a section is drawn, not which
+   of its rows are. Each is in `club_stats.rs`' module doc.
+5. **Refusals and reads.** A key with no entry is refused in the left drawer's words, `"aaron"'s bag holds
+   no 7i declared at …`, and so is a golfer with no bag. **A drill record that cannot be read refuses the
+   whole drawer** in the drill tab's words (`UNREADABLE_PROGRESS`), never a section quietly left out (the
+   M46 plan's P17 finding 4). A club no label fits, or that the powder drill does not offer, reads neither
+   record, so the putter's drawer answers over a broken one (pinned). Everything is read under
+   `one_writer()` in one moment (bag, gear file, corpus, both drills), and built after it is let go.
+   **For P33**: a refusal is the right drawer's alone, and the left drawer is a call of its own.
+6. **What the drawer leaves out and does not name.** A strike or shot before the slot's first entry, or in
+   a contested instant, is no club's: the drill tab draws it and the drawer does not
+   (`a_strike_before_the_slot_was_filled_is_no_clubs`), and nothing counts what was left out. **For P33**: if
+   the golfer should see "3 strikes before this club was in the bag are not shown", that is a new field,
+   and the codegen would run again.
+7. **The shots fixture.** Six captures of one club grade nothing and show no spread, so neither shot
+   section is drawn. Twelve are the six twice, the copy with zero bytes after the JPEG's end, so each is a
+   photo of its own to the store (`record_photo` refuses a repeated digest as `Duplicate`). They show four
+   spreads and grade one topic with eight weaknesses listed, which is an artefact of twelve photos that are
+   six. The test holds each section to the Profile tab's 7 iron and pins no grade's value. Six under each
+   of two 7 irons are pooled by the tab (12 shots, spreads shown) and by neither club. Provisional: pasted
+   copies.
+8. **For P27**: cut the face map's strikes as `drill::stint_progress` does: `drill::Record::read` under
+   `one_writer()`, then `stint.credits`, with the stint from `bag_scene::stint_named`. C10's toggle is
+   offered exactly when `club_view_stats(…).impact` is `Some`, so the face map and the drawer cannot
+   disagree on whether impact data exists. For the ball view's launch numbers, `corpus_of(&corpus, ball)`
+   spans every club, so `profile_view` answers one `ClubView` per club. `club_stats`' `numbers_of` and
+   `grades_of` take one `ClubView`, so they can be reused club by club, or `pub(crate)` beside a ball's own
+   rule.
+9. **For P28**: `crates/app/src/api/` changed (three structs and one function), so `codegen_check.sh` runs
+   first. `ClubStatsView` nests whole views from three other `api` modules, `Option` of a struct each, a
+   shape the bridge already carries.
+10. **For P47**: the docs listing `crates/app`'s modules and calls should name `club_stats`,
+    `api::gear::club_view_stats` and the drills' `stint_progress`, and those listing `crates/analysis`'s
+    `gear` should name `blocks_of`.

@@ -6,8 +6,9 @@
 //! retired, whose `[recorded_at, retired_at)` holds its time, and one before the slot's first entry
 //! is **unattributed**, shown under no club (ADR-010 §2). A ball window is the same rule over the
 //! gear file's ball timeline. Nothing here writes: the club view cuts the corpus and the drill
-//! records to a stint with [`corpus_of`] and [`hits_of`] and hands them to the builders that already
-//! exist, so no existing view's output changes.
+//! records to a stint with [`corpus_of`] and [`hits_of`], and a drill's judged blocks with
+//! [`blocks_of`] (since M45 P26), and hands them to the builders that already exist, so no
+//! existing view's output changes.
 //!
 //! **No Python twin**, as with [`crate::strike`]: gear was asked for after the pivot (ADR-034), and
 //! frozen Python never gains it (ADR-035 clause 4). Like the career half, this reads shapes it is
@@ -46,7 +47,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use contracts::bag::Bag;
 use contracts::career::{CareerCorpus, CorpusSwing};
 use contracts::club::ClubId;
-use contracts::drill::TapeStrike;
+use contracts::drill::{DrillRecord, LevelEntry, TapeStrike};
 use contracts::gear::{BallStint, EntryKey, PlayerGear};
 use contracts::powder::PowderStrike;
 use contracts::Timestamp;
@@ -325,4 +326,38 @@ pub fn hits_of<R: Hit + Clone>(hits: &[R], to: &impl Credits) -> Vec<R> {
 /// ([`CareerCorpus::retained`]), for the profile builder that takes a corpus.
 pub fn corpus_of(corpus: &CareerCorpus, to: &impl Credits) -> CareerCorpus {
     corpus.retained(|swing| to.credits(swing))
+}
+
+/// The judged blocks of a drill's history that one stint is credited with, in their order: each
+/// entry whose strikes, of those `strikes` holds, are all the stint's, with at least one held. A
+/// stint's level is the one the last of these left it at. [M45 P26]
+///
+/// A drill's `state.json` keeps each slot's level and history, not each club's, since the drill
+/// steps whichever club is in the slot (M45 P21's finding 7). So a block is a club's by the strikes
+/// it judged, which carry their times. **A block judged across a change of club is neither
+/// club's**, its strikes some one's and some the other's, as an instant two clubs hold is
+/// neither's (the module doc's second section). Nor is one none of whose strikes the record holds,
+/// since nothing then says which club hit it. A level only ever moves with an entry pushed, so a
+/// slot that never changed club answers its whole history, and its level is the state's.
+pub fn blocks_of<R: Hit + DrillRecord>(
+    history: &[LevelEntry],
+    strikes: &[R],
+    stint: &Stint,
+) -> Vec<LevelEntry> {
+    let held: BTreeMap<&str, &R> = strikes
+        .iter()
+        .map(|strike| (strike.strike_id(), strike))
+        .collect();
+    history
+        .iter()
+        .filter(|entry| {
+            let mut found = entry
+                .block
+                .iter()
+                .filter_map(|id| held.get(id.as_str()))
+                .peekable();
+            found.peek().is_some() && found.all(|strike| stint.credits(*strike))
+        })
+        .cloned()
+        .collect()
 }

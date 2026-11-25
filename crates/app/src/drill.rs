@@ -157,6 +157,9 @@
 //!   which for one club is photo order, and is the order the drill judged by.
 //! - **Lines the record could not read** are left out and named (`record_note`), never dropped
 //!   silently (the plan's P17 finding 3).
+//! - **A club's view is also one physical club's** (since M45 P26): the club view's right drawer
+//!   cuts the strikes and the judged blocks to the club's stint ([`stint_progress`]) and draws them
+//!   through the builder `drill_progress` uses, so the two never draw one strike differently.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -167,6 +170,7 @@ use analysis::drill::{
     call_made, in_pattern, inside, judge_block, judge_differential, judge_recentre,
     level_or_widest, off_centre, pattern, start_level, suggestion,
 };
+use analysis::gear::{blocks_of, Credits, Stint};
 use analysis::stats;
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{
@@ -1450,17 +1454,22 @@ pub(crate) const UNREADABLE_PROGRESS: &str =
     "The drill's record on this phone cannot be read, so its progress cannot be shown.";
 
 /// What a progress view reads, read strictly and once: the golfer's hand, the drill's state, and
-/// every stored strike in the order it was stored.
-struct Record {
+/// every stored strike in the order it was stored. `pub(crate)` since M45 P26, for the club view's
+/// right drawer, which reads it under the one lock it reads everything else under.
+pub(crate) struct Record {
     hand: Handedness,
     state: Option<DrillState>,
     strikes: Vec<TapeStrike>,
     /// `StrikeLog::skipped`: lines that could not be read, counted over the whole file.
     skipped: usize,
+    /// Where the strikes' crops are, which a strike row names. Opening it reads nothing.
+    store: DrillStore,
 }
 
 impl Record {
-    fn read(root: &Path, player_id: &str) -> Result<Record, String> {
+    /// Read strictly: refused for a golfer not on this phone, or a state that cannot be read. Its
+    /// caller holds `one_writer()`.
+    pub(crate) fn read(root: &Path, player_id: &str) -> Result<Record, String> {
         let hand = golfer_hand(root, player_id)?;
         let store = DrillStore::open(root, player_id).map_err(|refused| refused.to_string())?;
         let state = store
@@ -1472,6 +1481,7 @@ impl Record {
             state,
             strikes: log.strikes,
             skipped: log.skipped,
+            store,
         })
     }
 }
@@ -1689,7 +1699,7 @@ fn heat_map(grid: &CropGrid, label: &LabelType, strikes: &[[f64; 2]]) -> Option<
 /// A club's judged blocks as rows, each level as its circle (the plan's P16 finding 5). A level is
 /// read through today's table, as every level line is.
 fn history(
-    held: &ClubDrillState,
+    judged: &[LevelEntry],
     strikes: &[&TapeStrike],
     category: ClubCategory,
 ) -> Vec<HistoryRow> {
@@ -1698,7 +1708,7 @@ fn history(
         Some(&radius) => radius_text(radius),
         None => NO_LEVEL.to_string(),
     };
-    held.history
+    judged
         .iter()
         .map(|entry| HistoryRow {
             date: entry.at.date_ymd(),
@@ -1724,8 +1734,8 @@ pub(crate) fn club_progress(
 ) -> Result<ProgressView, String> {
     let _one_at_a_time = one_writer();
     let club = club_id(club)?;
-    let category = category_of(club);
-    let label = tape_label(category).ok_or_else(|| format!("{NO_LABEL_FITS} ({club})."))?;
+    let label =
+        tape_label(category_of(club)).ok_or_else(|| format!("{NO_LABEL_FITS} ({club})."))?;
     let record = Record::read(Path::new(root), player_id)?;
     // In the order they were stored, which for one club is the order its photos were taken: a
     // waiting strike is stored before the club's next photo is read. So this is the pattern the
@@ -1735,30 +1745,78 @@ pub(crate) fn club_progress(
         .iter()
         .filter(|strike| strike.club == club)
         .collect();
-    let mut view = progress(
-        club.as_str().to_string(),
-        label,
-        record.hand,
-        &strikes,
-        record.skipped,
-    );
     let held = record
         .state
         .as_ref()
         .and_then(|state| state.clubs.get(&club));
-    let level = held.and_then(|held| held.level);
+    Ok(club_view(
+        &record,
+        club,
+        label,
+        &strikes,
+        held.and_then(|held| held.level),
+        held.map(|held| held.history.as_slice()).unwrap_or_default(),
+    ))
+}
+
+/// One club's progress over `strikes`, the club's own in store order, at `level`, with `judged`'s
+/// blocks as its history: `drill_progress`'s view, and since M45 P26 one stint's of it.
+fn club_view(
+    record: &Record,
+    club: ClubId,
+    label: &LabelType,
+    strikes: &[&TapeStrike],
+    level: Option<usize>,
+    judged: &[LevelEntry],
+) -> ProgressView {
+    let category = category_of(club);
+    let mut view = progress(
+        club.as_str().to_string(),
+        label,
+        record.hand,
+        strikes,
+        record.skipped,
+    );
     let grid = CropGrid::new(label, CROP_PX_PER_MM);
     view.circle = level
         .and_then(|level| ladder_radii(category).get(level))
         .map(|&radius| circle_about(&grid, [0.0, 0.0], radius));
     view.level_line = Some(level_text(level, category));
-    view.history = held
-        .map(|held| history(held, &strikes, category))
+    view.history = history(judged, strikes, category);
+    view.strikes = strike_rows(strikes, record.hand, label, &record.store);
+    view
+}
+
+/// One physical club's progress, for the club view's right drawer (M45 P26): `drill_progress`'s
+/// view of its slot, over the strikes the stint is credited with (`analysis::gear`'s cut, so a
+/// strike before the slot's first entry is no club's) and the judged blocks it is credited with
+/// (`blocks_of`), at the level the last of those left it. `None` for a club no label fits.
+///
+/// **The level is the stint's own, not the slot's.** The drill keeps one level per slot and steps
+/// whichever club is in it, so after a swap the state's level is the earlier club's until the new
+/// one finishes a block. A club's view shows what its own blocks did, so a club that never changed
+/// answers `drill_progress`'s view exactly, and a new one says it has no level yet.
+pub(crate) fn stint_progress(record: &Record, stint: &Stint) -> Option<ProgressView> {
+    let club = stint.club();
+    let label = tape_label(category_of(club))?;
+    let strikes: Vec<&TapeStrike> = record
+        .strikes
+        .iter()
+        .filter(|strike| stint.credits(*strike))
+        .collect();
+    let judged = record
+        .state
+        .as_ref()
+        .and_then(|state| state.clubs.get(&club))
+        .map(|held| blocks_of(&held.history, &record.strikes, stint))
         .unwrap_or_default();
-    let store =
-        DrillStore::open(Path::new(root), player_id).map_err(|refused| refused.to_string())?;
-    view.strikes = strike_rows(&strikes, record.hand, label, &store);
-    Ok(view)
+    let level = judged.last().and_then(|entry| entry.to);
+    Some(club_view(record, club, label, &strikes, level, &judged))
+}
+
+/// Does the drill fit a label to this club, so that its strikes can be drawn at all? [M45 P26]
+pub(crate) fn fits(club: ClubId) -> bool {
+    tape_label(category_of(club)).is_some()
 }
 
 /// `photo_order`'s body. [M47 P6]

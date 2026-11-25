@@ -10,13 +10,14 @@
 //! stint is, and the filters cut a corpus (counts recomputed) and both drills' strikes alike.
 
 use analysis::gear::{
-    ball_of, ball_window, corpus_of, hits_of, past_clubs, stint_of, stints, Credits, Window,
+    ball_of, ball_window, blocks_of, corpus_of, hits_of, past_clubs, stint_of, stints, Credits,
+    Window,
 };
 use contracts::bag::{Bag, BagEntry};
 use contracts::career::CareerCorpus;
 use contracts::club::ClubId;
 use contracts::club_spec::ClubSpec;
-use contracts::drill::{crop_file, strike_id, DrillStage, StrikeSource, TapeStrike};
+use contracts::drill::{crop_file, strike_id, DrillStage, LevelEntry, StrikeSource, TapeStrike};
 use contracts::face_impact::TAPE_READER_VERSION;
 use contracts::gear::{BallStint, EntryKey, PlayerGear, SlotLink};
 use contracts::intent::ClubCategory;
@@ -479,4 +480,74 @@ fn both_drills_strikes_are_cut_to_a_club_and_a_ball_alike() {
         .map(|strike| strike.n_on_label)
         .collect();
     assert_eq!(kept, vec![2, 4], "a ball credits every club's strike");
+}
+
+/// A judged block of the strikes numbered `block` (by [`tape`]'s and [`powder`]'s ids), leaving the
+/// club at `to`. [M45 P26]
+fn judged(at: i32, block: &[i64], to: usize) -> LevelEntry {
+    LevelEntry {
+        at: minute(at),
+        from: None,
+        to: Some(to),
+        block: block.iter().map(|&n| strike_id("3fa2", n)).collect(),
+    }
+}
+
+fn levels(blocks: &[LevelEntry]) -> Vec<Option<usize>> {
+    blocks.iter().map(|entry| entry.to).collect()
+}
+
+/// The drawer's cut of a drill's history (M45 P26): a block is the club's that hit every strike it
+/// judged, and a block judged across the swap is neither club's until the golfer says the two are
+/// one. A block none of whose strikes the record holds is no club's, and one with a strike missing
+/// is the club's that hit the rest.
+#[test]
+fn a_judged_block_is_the_clubs_that_hit_every_strike_of_it_and_one_across_a_swap_is_neithers() {
+    let bag = swapped();
+    let tapes: Vec<TapeStrike> = (1..=3)
+        .map(|n| tape(n, SEVEN, 5))
+        .chain((4..=6).map(|n| tape(n, SEVEN, 25)))
+        .collect();
+    let history = vec![
+        judged(6, &[1, 2, 3], 1),
+        judged(26, &[2, 3, 4], 2),
+        judged(27, &[4, 5, 6], 3),
+        judged(28, &[90, 91], 4),
+        judged(29, &[5, 92], 5),
+    ];
+    let old = stint_of(&bag, None, SEVEN, minute(0)).unwrap();
+    let new = stint_of(&bag, None, SEVEN, minute(20)).unwrap();
+    assert_eq!(levels(&blocks_of(&history, &tapes, &old)), [Some(1)]);
+    assert_eq!(
+        levels(&blocks_of(&history, &tapes, &new)),
+        [Some(3), Some(5)]
+    );
+
+    let gear = linked(&[(SEVEN, 20, Some(0))]);
+    let one = stint_of(&bag, Some(&gear), SEVEN, minute(0)).unwrap();
+    assert_eq!(
+        levels(&blocks_of(&history, &tapes, &one)),
+        [Some(1), Some(2), Some(3), Some(5)],
+        "joined, the block across the swap is the one club's"
+    );
+
+    // The powder drill's history is cut by the same rule.
+    let powders = vec![powder(1, SEVEN, 5), powder(2, SEVEN, 25)];
+    let history = vec![judged(6, &[1], 1), judged(26, &[1, 2], 2)];
+    assert_eq!(levels(&blocks_of(&history, &powders, &old)), [Some(1)]);
+    assert_eq!(
+        levels(&blocks_of(&history, &powders, &new)),
+        Vec::<Option<usize>>::new()
+    );
+}
+
+/// A slot that never changed club keeps its whole history, so its last block's level is the
+/// drill's own. [M45 P26]
+#[test]
+fn a_slot_that_never_changed_club_keeps_its_whole_history() {
+    let bag = bag(vec![entry(SEVEN, 34.0, 0, None)]);
+    let tapes: Vec<TapeStrike> = (1..=4).map(|n| tape(n, SEVEN, n as i32)).collect();
+    let history = vec![judged(2, &[1, 2], 2), judged(4, &[3, 4], 3)];
+    let stint = stint_of(&bag, None, SEVEN, minute(0)).unwrap();
+    assert_eq!(blocks_of(&history, &tapes, &stint), history);
 }

@@ -35,10 +35,18 @@
 //! club the bag draws, and says in one line when the drawing used a typical loft, lie or length
 //! (C21). `crate::club_specs`' module doc says which values are rows and what each is cited to.
 //!
+//! **And its right drawer** (D9, since M45 P26): [`club_view_stats`] is the golfer's own numbers
+//! with that one physical club, cut to its stint so a club swapped out keeps its own, in four
+//! sections, each the view the drill tabs or the Profile tab already build, and each `None` when
+//! its data is incomplete (C9). `crate::club_stats`' module doc says what each section is cut to.
+//!
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
-use crate::{bag_scene as scene, club_specs, gear};
+use crate::api::drill::ProgressView;
+use crate::api::powder::PowderProgressView;
+use crate::api::profile::{BlendView, FindingView, NumberRow, TopicView};
+use crate::{bag_scene as scene, club_specs, club_stats, gear};
 
 /// Which kind of gear a finding is, as `contracts::gear::GearKind` spells it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -486,4 +494,69 @@ pub fn club_view_specs(
     recorded_at: String,
 ) -> Result<ClubSpecsView, String> {
     club_specs::view(&root, &player_id, &club, &recorded_at)
+}
+
+/// The launch-monitor numbers of one club's shots, D9's third section: the Profile tab's rows for a
+/// club, over this club's shots alone.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ClubNumbersView {
+    /// Tracked shot photos of this club, as [`crate::api::profile::ClubView::n_shots`].
+    pub n_shots: i64,
+    /// `n_shots` in words.
+    pub shots: String,
+    /// Every number its shots print, the Profile tab's rows: at least one has its spread shown,
+    /// and a row whose spread waits says so in its own words, as it does on that tab.
+    pub numbers: Vec<NumberRow>,
+}
+
+/// One club's grades and list, D9's fourth section: the Profile tab's for a club, over this club's
+/// shots alone. At least one topic carries a percentage, or the list names something.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ClubGradesView {
+    /// What a grade is and what it leaves out, the Profile tab's head.
+    pub preamble: String,
+    pub n_shots: i64,
+    pub shots: String,
+    /// As [`crate::api::profile::ClubView`]'s fields of the same names.
+    pub topics: Vec<TopicView>,
+    pub no_topics: Option<String>,
+    pub blend: Option<BlendView>,
+    pub strengths: Vec<FindingView>,
+    pub weaknesses: Vec<FindingView>,
+    pub nothing_listed: Option<String>,
+}
+
+/// The club view's right drawer (D8, D9): the golfer's own numbers with one physical club, each
+/// section `None` when its data is incomplete (C9), so a section is never drawn half empty. All four
+/// `None` is a drawer not offered.
+#[derive(Debug, Clone, PartialEq)]
+pub struct ClubStatsView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// The entry that stands for the club, RFC 3339, as [`ClubSpecsView::recorded_at`] says.
+    pub recorded_at: String,
+    /// Where on the face, the impact drill's view of this club's strikes. Present once its pattern
+    /// is, from its tenth strike placed on the label and aimed at centre.
+    pub impact: Option<ProgressView>,
+    /// Where the club met the ground, the low-point drill's view of this club's strikes. Present
+    /// once a baseline or block of this club's own is judged, which sets its window.
+    pub low_point: Option<PowderProgressView>,
+    /// Present once one number's spread is shown.
+    pub numbers: Option<ClubNumbersView>,
+    /// Present once one topic is graded or the list names something.
+    pub grades: Option<ClubGradesView>,
+}
+
+/// One club's right drawer, opened with the [`SceneClubView`]'s `club` and `recorded_at` the bag
+/// screen handed out, in the bag or on the shelf: only what that physical club hit, so a 7 iron
+/// swapped out keeps its numbers and the new one starts with none (D12). Refused when the golfer's
+/// bag holds no such entry, or when a drill's record on this phone cannot be read, which is never
+/// shown as no data. Reads the bag, the gear file, the shots and both drills, and writes nothing.
+pub fn club_view_stats(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+) -> Result<ClubStatsView, String> {
+    club_stats::view(&root, &player_id, &club, &recorded_at)
 }

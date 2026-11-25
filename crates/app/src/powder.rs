@@ -196,6 +196,9 @@
 //!   when it draws any bar, and neither when it draws none.
 //! - **Lines the record could not read** are left out and named (`record_note`), never dropped
 //!   silently.
+//! - **A club's view is also one physical club's** (since M45 P26): the club view's right drawer
+//!   cuts the strikes and the judged blocks to the club's stint ([`stint_progress`]) and draws them
+//!   through the builder `powder_progress` uses.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -203,6 +206,7 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 use analysis::drill::level_or_widest;
+use analysis::gear::{blocks_of, Credits, Stint};
 use analysis::powder::{ball_first, inside, judge_block, low_point_estimate, start_level};
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{crop_file, strike_id, LevelEntry, BLOCK_SIZE};
@@ -1275,7 +1279,7 @@ fn strip_view(across: Across, window_in: Option<f64>) -> StripView {
 
 /// What a progress view reads, read strictly and once: the drill's state, and every stored strike in
 /// the order it was stored.
-struct Record {
+pub(crate) struct Record {
     state: Option<PowderState>,
     strikes: Vec<PowderStrike>,
     /// `StrikeLog::skipped`: lines that could not be read, counted over the whole file.
@@ -1283,7 +1287,10 @@ struct Record {
 }
 
 impl Record {
-    fn read(root: &Path, player_id: &str) -> Result<Record, String> {
+    /// Read strictly: refused for a golfer not on this phone, or a state that cannot be read. Its
+    /// caller holds `one_writer()`. `pub(crate)` since M45 P26, for the club view's right drawer,
+    /// which reads it under the one lock it reads everything else under.
+    pub(crate) fn read(root: &Path, player_id: &str) -> Result<Record, String> {
         // The hand draws nothing here, since every strip is turned target-right whichever hand took
         // it (C10). It is read for its refusal, a golfer not on this phone.
         golfer_hand(root, player_id)?;
@@ -1354,12 +1361,12 @@ fn progress(
 
 /// A club's judged baselines and blocks as rows, each level as its window. A level is read through
 /// today's table, as every level line is.
-fn history(held: &PowderClubState, strikes: &[&PowderStrike]) -> Vec<PowderHistoryRow> {
+fn history(judged: &[LevelEntry], strikes: &[&PowderStrike]) -> Vec<PowderHistoryRow> {
     let window = |level: Option<usize>| match level.and_then(window_in) {
         Some(window) => window_text(window),
         None => NO_LEVEL.to_string(),
     };
-    held.history
+    judged
         .iter()
         .map(|entry| PowderHistoryRow {
             date: entry.at.date_ymd(),
@@ -1397,16 +1404,61 @@ pub(crate) fn club_progress(
         .state
         .as_ref()
         .and_then(|state| state.clubs.get(&club));
-    let level = held.and_then(|held| held.level);
+    Ok(club_view(
+        &record,
+        club,
+        &strikes,
+        held.and_then(|held| held.level),
+        held.map(|held| held.history.as_slice()).unwrap_or_default(),
+    ))
+}
+
+/// One club's progress over `strikes`, the club's own in store order, at `level`, with `judged`'s
+/// blocks as its history: `powder_progress`'s view, and since M45 P26 one stint's of it.
+fn club_view(
+    record: &Record,
+    club: ClubId,
+    strikes: &[&PowderStrike],
+    level: Option<usize>,
+    judged: &[LevelEntry],
+) -> PowderProgressView {
     let mut view = progress(
         club.as_str().to_string(),
-        &strikes,
+        strikes,
         level.and_then(window_in),
         record.skipped,
     );
     view.level_line = Some(level_text(level));
-    view.history = held.map(|held| history(held, &strikes)).unwrap_or_default();
-    Ok(view)
+    view.history = history(judged, strikes);
+    view
+}
+
+/// One physical club's progress, for the club view's right drawer (M45 P26): `powder_progress`'s
+/// view of its slot, over the strikes the stint is credited with and the judged baselines and
+/// blocks it is credited with (`analysis::gear::blocks_of`), at the level the last of those left
+/// it, so its window is one its own blocks set. `None` for a club the drill does not offer.
+///
+/// The level is the stint's own, not the slot's, for `crate::drill::stint_progress`'s reason: a
+/// club that never changed answers `powder_progress`'s view exactly, and one just swapped in has
+/// no window until a block of its own is judged.
+pub(crate) fn stint_progress(record: &Record, stint: &Stint) -> Option<PowderProgressView> {
+    let club = stint.club();
+    if !offers(category_of(club)) {
+        return None;
+    }
+    let strikes: Vec<&PowderStrike> = record
+        .strikes
+        .iter()
+        .filter(|strike| stint.credits(*strike))
+        .collect();
+    let judged = record
+        .state
+        .as_ref()
+        .and_then(|state| state.clubs.get(&club))
+        .map(|held| blocks_of(&held.history, &record.strikes, stint))
+        .unwrap_or_default();
+    let level = judged.last().and_then(|entry| entry.to);
+    Some(club_view(record, club, &strikes, level, &judged))
 }
 
 /// `powder_category_progress`'s body. Its clubs are those of the category with a drill state, in
