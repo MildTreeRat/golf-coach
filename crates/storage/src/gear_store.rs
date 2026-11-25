@@ -153,7 +153,9 @@ impl GearStore {
 
     /// Link one bag entry, live or retired, to the club set it was chosen from (C7). `key` is the
     /// entry as the bag holds it **after** `BagStore::set_entry` (the module doc). A second link for
-    /// the same entry replaces the first, since an entry is chosen once.
+    /// the same entry replaces the first, since an entry is chosen once, **and keeps its
+    /// `continues`**: which finding an entry was chosen from and which earlier entry it is the same
+    /// club as are two facts, and choosing again answers only the first. [M45 P21]
     pub fn link_slot(
         &self,
         player_id: &str,
@@ -176,13 +178,15 @@ impl GearStore {
         }
         self.in_bag(player_id, key)?;
         self.update(player_id, now, |gear| {
+            let held = gear.slots.iter_mut().find(|held| held.key() == key);
             let link = SlotLink {
                 club: key.club,
                 recorded_at: key.recorded_at,
                 finding_id: finding.finding_id.clone(),
                 variant: variant.map(str::to_string),
+                continues: held.as_ref().and_then(|held| held.continues),
             };
-            match gear.slots.iter_mut().find(|held| held.key() == key) {
+            match held {
                 Some(held) => *held = link,
                 None => gear.slots.push(link),
             }

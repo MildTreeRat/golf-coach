@@ -106,6 +106,17 @@
 //! holds an entry by that name is the store's and the facade's to check (P4, P22), since this
 //! contract cannot see the bag.
 //!
+//! **One physical club can be two entries, and the gear file is what says so** [M45 P21]. `BagStore`
+//! retires an entry whenever its spec changes, so choosing a finding for the club already in a slot
+//! (M38's phone bag holds at most a loft, and the finding fills in the rest) retires a club the golfer
+//! never took out, and a club put back from the shelf returns under a fresh `recorded_at`. When the
+//! golfer says the new entry is the club already in the slot, its [`SlotLink::continues`] names the
+//! earlier entry, and `analysis::gear` joins the two into one stint and keeps the earlier off the
+//! past-clubs shelf (ADR-039's Consequences, the user's decision of 2026-11-24). The link is the gear
+//! file's and the bag is untouched, so no shape the storage vectors pin moves. It names an entry of
+//! its own slot, since the question is asked of a slot, by its `recorded_at`, which must be earlier,
+//! so links cannot cycle. An entry declared by hand has no link and so continues nothing.
+//!
 //! **The balls are a timeline and the bag is one choice.** A ball is credited with shots (D13: a
 //! ball window is clause 5's rule over [`PlayerGear::balls`]), so each ball keeps its `[from, to)`,
 //! oldest first, and no two overlap, since a shot inside both would be credited to two balls. Only
@@ -971,6 +982,11 @@ pub struct SlotLink {
     /// A [`Variant::id`] of that finding, a loft or a loft spec, or `None` for the base set.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub variant: Option<String>,
+    /// The `recorded_at` of this slot's earlier entry that this one is the same physical club as,
+    /// when the golfer said so (the module doc's *one physical club can be two entries*), or `None`
+    /// for a club of its own. [M45 P21]
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub continues: Option<Timestamp>,
 }
 
 crate::validated!(SlotLink);
@@ -984,10 +1000,23 @@ impl SlotLink {
     }
 }
 
+/// An entry continues one declared before it: a link to itself or to a later entry is a mixed-up
+/// file, and refusing it is what keeps a chain of links from closing into a loop.
 impl Validate for SlotLink {
     fn validate(&self) -> Result<(), ContractError> {
         finding_of("SlotLink.finding_id", &self.finding_id, GearKind::ClubSet)?;
-        variant_slug("SlotLink.variant", self.variant.as_deref())
+        variant_slug("SlotLink.variant", self.variant.as_deref())?;
+        match self.continues {
+            Some(earlier) if earlier >= self.recorded_at => Err(ContractError {
+                field: "SlotLink.continues".to_string(),
+                problem: format!(
+                    "{earlier} is not before this entry was declared, at {}: an entry continues \
+                     one declared before it",
+                    self.recorded_at
+                ),
+            }),
+            _ => Ok(()),
+        }
     }
 }
 

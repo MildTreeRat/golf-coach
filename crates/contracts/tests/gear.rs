@@ -969,6 +969,7 @@ fn link(club: ClubId, at: u32, finding: &str) -> SlotLink {
         recorded_at: minute(at),
         finding_id: finding.into(),
         variant: None,
+        continues: None,
     }
 }
 
@@ -1301,6 +1302,42 @@ fn an_entry_is_linked_once_and_a_retired_entry_keeps_its_own() {
         "PlayerGear.slots: the 7i declared at 2026-11-18T12:20:00Z is linked twice, and an entry \
          is chosen once",
     );
+}
+
+/// P21's decision: the golfer says the T150 chosen at minute 20 is the 7 iron already in the slot,
+/// declared by hand at minute 0, and the link names that entry by when it was declared.
+#[test]
+fn a_link_names_the_earlier_entry_it_is_the_same_club_as() {
+    let mut same_club = gear();
+    same_club.slots = vec![SlotLink {
+        continues: Some(minute(0)),
+        ..link(ClubId::SevenIron, 20, T150)
+    }];
+    round_trips(&same_club);
+    assert_eq!(
+        serde_json::to_value(&same_club).unwrap()["slots"][0],
+        json!({
+            "club": "7i",
+            "recorded_at": "2026-11-18T12:20:00Z",
+            "finding_id": T150,
+            "continues": "2026-11-18T12:00:00Z"
+        })
+    );
+}
+
+#[test]
+fn an_entry_continues_only_one_declared_before_it() {
+    for at in [20, 30] {
+        let mut looped = gear();
+        looped.slots[1].continues = Some(minute(at));
+        refused_both(
+            &looped,
+            &format!(
+                "SlotLink.continues: 2026-11-18T12:{at}:00Z is not before this entry was declared, \
+                 at 2026-11-18T12:20:00Z: an entry continues one declared before it"
+            ),
+        );
+    }
 }
 
 #[test]

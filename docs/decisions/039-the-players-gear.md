@@ -377,15 +377,22 @@ attempt to resolve it."*
   type is M45's largest new code, and `gear-view` is the app's first platform view and its first Swift that
   draws. A club's right drawer starts empty on the day it is chosen, since every earlier shot is another stint's
   or no club's.
-- **Stints credit a declaration, not the club in the hand, and one edge of that is open.** By clause 5 a slot's
-  history splits wherever `BagStore` retired an entry. That is right when the club was swapped, and not when
-  the golfer named the club already in the slot. M38's phone bag holds a slot and at most a loft, so choosing
-  that same club's finding changes the specification, `same_club_as` reads a different club, the loft-only entry
-  retires, and every shot and drill strike hit with the club until then lands on the past-clubs shelf, under a
-  club that never left the bag. A club restored from the shelf is the same kind of edge: it re-enters with a
-  fresh `recorded_at` (ADR-024's 2026-08-21 addendum), so one physical club shows as two stints, one of them on
-  the shelf. D12 asks for the physical club. The plan does not say how entries that are one physical club are
-  told apart, and that is the user's call before P21 builds the join (the plan's P1 finding).
+- **Stints credit a declaration, not the club in the hand, and the golfer joins two that are one club.**
+  By clause 5 a slot's history splits wherever `BagStore` retired an entry. That is right when the club was
+  swapped, and not when the golfer named the club already in the slot. M38's phone bag holds a slot and at
+  most a loft, so choosing that same club's finding changes the specification, `same_club_as` reads a
+  different club, the loft-only entry retires, and every shot and drill strike hit with the club until then
+  would land on the past-clubs shelf, under a club that never left the bag. A club restored from the shelf is
+  the same kind of edge: it re-enters with a fresh `recorded_at` (ADR-024's 2026-08-21 addendum), so one
+  physical club would show as two stints, one of them on the shelf. **The user settled this on 2026-11-24**
+  (the plan's P1 finding 3, option (b)): when a choice retires the entry in a slot, or a club comes back from
+  the shelf, the phone asks whether it is the club already in the slot, and on yes the gear file's
+  `SlotLink.continues` names the earlier entry. `analysis::gear` joins linked entries into one stint, so
+  clause 5's rule reads per physical club, a shot under the earlier entry stays with the club after the link,
+  and the shelf leaves the earlier entry out. Nothing in the bag changes, so no version key moves. Not
+  taken: every entry its own stint, as clause 5 first read, and `BagStore` amending an entry in place, which
+  would change the store's rule and the storage vectors with it. An entry typed by hand has no link, so a
+  hand-typed club put back from the shelf cannot be joined this way.
 - **The shelf gains a reader**, so the stale test in ADR-024's 2026-08-21 addendum fires on the day P21 lands.
   This ADR is the decision that test asks for.
 

@@ -12,8 +12,9 @@
 //! - **the gear file**: written on the first change and stamped `now`, the same change again
 //!   writing nothing, every write held to the bag and the findings it names (a variant sold, a slot
 //!   sold, a finding of the place's kind, an entry the bag holds by the instant the bag recorded,
-//!   P3's finding 5), balls ending at the instant the next begins and a clock gone back refused,
-//!   scans added, fitted, drawn and put back, and a file it cannot read never written over;
+//!   P3's finding 5), a re-link keeping the earlier entry it continues (P21), balls ending at the
+//!   instant the next begins and a clock gone back refused, scans added, fitted, drawn and put back,
+//!   and a file it cannot read never written over;
 //! - **the request store**: an id minted by time and golfer, the photo copied beside the request,
 //!   a request that asks for nothing writing nothing, a listing oldest first, and an answer of the
 //!   request's kind.
@@ -638,6 +639,38 @@ fn a_slot_links_the_entry_the_bag_recorded_and_a_retired_entry_keeps_its_own() {
         relinked.link_for(first).unwrap().finding_id,
         "club-set-titleist-t250-2025"
     );
+}
+
+/// M45 P21's decision: a loft typed by hand and the T150 chosen over it are one 7 iron, which the
+/// link says by naming the earlier entry. Linking the T150's entry to another set answers which
+/// finding it came from, and leaves which club it is as it was.
+#[test]
+fn a_relink_keeps_the_earlier_entry_it_continues() {
+    let (_dir, bags, gear) = stores();
+    let by_hand = BagEntry {
+        spec: ClubSpec {
+            loft_deg: Some(33.0),
+            ..ClubSpec::blank(ClubId::SevenIron)
+        },
+        recorded_at: minute(0),
+        retired_at: None,
+        provenance: None,
+    };
+    bags.set_entry("aaron", &by_hand, minute(0)).unwrap();
+    let chosen = declare(&bags, &t150(), ClubId::SevenIron, minute(10));
+    let mut same_club = gear
+        .link_slot("aaron", chosen, &t150(), None, minute(11))
+        .unwrap();
+    assert_eq!(same_club.slots[0].continues, None);
+    same_club.slots[0].continues = Some(minute(0));
+    gear.put(&same_club).unwrap();
+
+    let relinked = gear
+        .link_slot("aaron", chosen, &t250(), None, minute(12))
+        .unwrap();
+    let link = relinked.link_for(chosen).unwrap();
+    assert_eq!(link.finding_id, "club-set-titleist-t250-2025");
+    assert_eq!(link.continues, Some(minute(0)));
 }
 
 #[test]

@@ -615,19 +615,27 @@ impl CareerCorpus {
     /// On the contract rather than on the reader because `analysis`'s per-club builder needs it and
     /// may depend on `contracts` alone (ADR-008); [`CorpusSwing::artifact_key`] is the precedent.
     pub fn narrowed_to(&self, narrowing: &Narrowing) -> CareerCorpus {
+        self.retained(|swing| {
+            narrowing
+                .since
+                .is_none_or(|since| swing.captured_at >= since)
+                && narrowing
+                    .sessions
+                    .as_ref()
+                    .is_none_or(|sessions| sessions.contains(&swing.session_id))
+                && narrowing.club.is_none_or(|club| swing.club == Some(club))
+        })
+    }
+
+    /// This corpus cut to the swings `keep` holds, **counts recomputed** as [`Self::narrowed_to`]'s
+    /// doc says and for its reasons, for a cut no [`Narrowing`] names: one club's stint, or one
+    /// ball's window, which `analysis::gear` derives from the gear file (M45 P21). One home for the
+    /// recount, so that a second way to cut a corpus cannot forget a count the first recomputes.
+    pub fn retained(&self, mut keep: impl FnMut(&CorpusSwing) -> bool) -> CareerCorpus {
         let kept: Vec<CorpusSwing> = self
             .swings
             .iter()
-            .filter(|swing| {
-                narrowing
-                    .since
-                    .is_none_or(|since| swing.captured_at >= since)
-                    && narrowing
-                        .sessions
-                        .as_ref()
-                        .is_none_or(|sessions| sessions.contains(&swing.session_id))
-                    && narrowing.club.is_none_or(|club| swing.club == Some(club))
-            })
+            .filter(|swing| keep(swing))
             .cloned()
             .collect();
         let (metric_counts, unknown_sources) = count_metrics(&kept);

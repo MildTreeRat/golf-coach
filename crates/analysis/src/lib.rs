@@ -129,6 +129,14 @@
 //! §3), so neither reads a corpus, and nothing in either reaches [`strike`]'s grades or the career
 //! half.
 //!
+//! # M45 credits gear, and judges none of it
+//!
+//! [`gear`] (M45 P21) says which club and which ball hit each shot and drill strike, by time over
+//! the bag's entries and the gear file's ball timeline, joining the entries the golfer said were one
+//! club, and cuts a corpus or a drill's strikes to one of them. It judges nothing and reads no band:
+//! gear chooses which numbers the club view shows, and every number in it comes from the builders
+//! that already made it (ADR-039's *Deferred*).
+//!
 //! # What this crate may not reach for
 //!
 //! ADR-030 §1's stdlib-only invariant is inherited here as *no numeric library in the scoring
@@ -149,6 +157,7 @@ pub mod flight;
 pub mod flight_caveats;
 pub mod flight_infer;
 pub mod flight_measure;
+pub mod gear;
 pub mod measure;
 pub mod phases;
 pub mod pivot;

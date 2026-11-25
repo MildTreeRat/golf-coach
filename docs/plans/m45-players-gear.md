@@ -71,7 +71,7 @@ done:
 | **P18** | 🪟 The bag: four shapes, dividers, stand, pockets, strap, panels and stitching | ✅ Done *(2026-11-23)* |
 | **P19** | 🪟 The ball: dimples and its lettering region | ✅ Done *(2026-11-24)* |
 | **P20** | 🪟 The scene: clubs in the bag and fanned out, the ball pocket, face frames, the typical-value table | ✅ Done *(2026-11-24)* |
-| **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ⬜ |
+| **P21** | 🪟 `analysis::gear`: stints and ball windows, derived by time | ✅ Done *(2026-11-24)* — resumed after the user settled P1 finding 3 with option (b) |
 | **P22** | 🪟 Facade: search the database, choose a bag, a set, a club and a ball | ⬜ |
 | **P23** | 🪟 Facade: requests, the export carrying them, the lab's import, `golf-lab gear-requests` | ⬜ |
 | **P24** | 🪟 Facade: the bag scene | ⬜ |
@@ -635,6 +635,16 @@ the drill records' time fields (`contracts::drill`, `contracts::powder`).
 drill record to one stint. **Pins**: a shot at the instant a club was declared belongs to it, one at the
 instant it retired does not, and one before any entry is unattributed. The workspace runs once here, since
 `analysis` is upstream of most crates.
+
+**Decided (the user, 2026-11-24), settling P1 finding 3 and P3 finding 8: option (b).** When choosing a
+finding retires the bag entry already in a slot, or a club comes back from the shelf, the phone asks "is
+this the club already in the slot?" If the golfer says yes, the gear file links the two entries: a new
+optional field on `SlotLink` in `crates/contracts/src/gear.rs`. `stint_of` joins linked stints into one, and
+the past-clubs shelf leaves the linked entry out. Nothing in the bag changes, so rule 4 holds. So P21 also
+**touches** `crates/contracts/src/gear.rs` (the `SlotLink` field and its test), and **pins** that a
+linked pair is one stint: a shot under the earlier entry stays with the club after the link. The options
+not taken were (a), C8 as written with every entry its own stint, and (c), `BagStore` updating in place,
+which rule 4 rules out. ADR-039's Consequences still call this open, so P21 records the decision there too.
 
 ### P22 — 🪟 Facade: search and choose
 
@@ -2341,3 +2351,85 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     head shapes), `typical.rs` with `typical.json` (C21, each value's source), `scene.rs` (`Scene`,
     the two placements, the refused part named in `undrawn`) and `Transform::matrix`. `lib.rs`'s crate
     doc names all three and no longer has a *Not here yet*.
+
+### P21 (2026-11-24, resumed after reporting `BLOCKED` on P1's finding 3, once the user chose (b))
+
+1. **Stints and ball windows are built**, in `crates/analysis/src/gear.rs`, a new module with no Python
+   twin, named in `lib.rs`'s crate doc (*M45 credits gear, and judges none of it*): `Window` (a
+   half-open `[from, to)`), `Stint` (one physical club: its slot, its entries' windows, the instants it
+   shares with another club of the slot, `key()`, `keys()`, `in_bag()`), the traits `Hit` (for
+   `CorpusSwing`, `TapeStrike` and `PowderStrike`) and `Credits` (for `Stint` and `BallStint`), and
+   `stints`, `stint_of`, `past_clubs`, `ball_of`, `ball_window`, `hits_of` and `corpus_of`.
+   `crates/analysis/tests/gear.rs` holds 11 pins, the plan's three among them. The attempt that was cut
+   off had left only the plan's marker and the decision's text, so nothing in the tree needed keeping or
+   finishing. Checks: `cargo test --workspace --no-fail-fast` (see item 10), fmt clean, clippy held at
+   5 on `contracts`, 0 on `analysis` and 3 on `storage`, docs truth passes (91).
+2. **The decision, as built.** `SlotLink` gains **`continues: Option<Timestamp>`**, the `recorded_at`
+   of the slot's earlier entry that this one is the same physical club as. It is written only when set, so
+   every gear file written before reads as it did. The contract refuses a `continues` at or after the
+   entry's own `recorded_at`, so links cannot loop (pinned in code and from JSON, 2 new tests in
+   `crates/contracts/tests/gear.rs`). It names an entry of the link's own slot, because the question is
+   asked of a slot. **Two entries may continue one**, and all three join: a slot's entries never overlap,
+   so a restore linked to the shelf entry it was copied from is still one club when an earlier restore
+   already continued that entry, and refusing it would make the facade walk the chain for nothing.
+   `contracts::gear`'s module doc has a paragraph on it, and ADR-039's Consequences bullet now records the
+   decision in place of the open edge (rewritten, not an addendum, so the map's addenda total stays).
+3. **What `stint_of` answers.** The plan wrote `stint_of(bag, club, at)`. It is
+   **`stint_of(bag, gear: Option<&PlayerGear>, club, at) -> Option<Stint>`**, since the links are the gear
+   file's, and a golfer with no gear file has none. It returns the joined club, not a bag entry.
+   `Stint::key()` names the club by its entry in the bag, or for a club that left, its last declared
+   entry. That entry always carries a link when two are joined, since only the later of a linked pair
+   holds one. Three rules beyond the plan's, each pinned: **an instant two unlinked clubs of a slot hold
+   is credited to neither** (`Stint::contested`, ADR-010 §2 applied to attribution). `BagStore` never
+   writes overlapping windows, so only a clock gone back between a removal and the next declaration
+   reaches this rule. **A link naming an entry the bag does not hold, or another slot's, joins nothing.**
+   **Two entries with one slot and one `recorded_at` are one stint**, since the gear file cannot tell
+   them apart.
+4. **Three files beyond the Touch line, each needed by the work.** (a) `crates/contracts/src/career.rs`:
+   `CareerCorpus::retained(keep)` is `narrowed_to`'s body, and `narrowed_to` now calls it, so a stint's
+   or a ball's cut recounts `metric_counts` and the rest in the one place that already did. What
+   `narrowed_to` returns is unchanged, and the storage and career vectors pass. (b)
+   `crates/storage/src/gear_store.rs`: `link_slot` builds a `SlotLink`, so it had to name the field. It
+   **keeps a held link's `continues` on a re-link**, because which finding an entry came from and which
+   club it is are two facts. New test: `a_relink_keeps_the_earlier_entry_it_continues` in
+   `crates/storage/tests/gear.rs`. (c) The `link()` helper in `crates/contracts/tests/gear.rs` gained
+   `continues: None`. That is a struct literal, and no assertion was edited. `Hit` is a trait of
+   `analysis`'s, not a method on `DrillRecord`, because a new required method there would have edited
+   the two test `ToyStrike` impls.
+5. **The filters, and who they feed.** `hits_of(&[R], &impl Credits) -> Vec<R>` returns owned strikes,
+   because `crates/app/src/drill.rs`'s and `powder.rs`'s `view(state, strikes)` take a slice of them.
+   `corpus_of(&CareerCorpus, &impl Credits) -> CareerCorpus` feeds `profile_view(corpus, bag)`. A stint
+   credits only hits tagged with its slot, so an untagged swing is no club's. A ball credits by time alone,
+   so it takes every club's shot in its window and an untagged one too.
+6. **For P22, the decision's write half is still to build.** (a) **No store method sets `continues`.**
+   The order is `BagStore::set_entry`, then `GearStore::link_slot` for the new entry, then, if the golfer
+   says yes, the link to the entry `set_entry` just retired (`bag.retired_for(club).last()`, its
+   `recorded_at`). That needs a setter, either `link_slot` taking the earlier entry or a method of its own.
+   Either way it should hold the earlier entry to `in_bag` (live or retired), to the same slot, and to an
+   earlier `recorded_at`. Ask the question only when `set_entry` actually retired an entry: a choice that
+   `same_club_as` reads as the club already there keeps its `recorded_at`, and there is nothing to join.
+   (b) **A club put back from the shelf** gets a fresh `recorded_at`. If the facade restores one, it copies
+   the shelf entry's link (finding and variant) to the new entry's key, then asks. (c) **A hand-typed
+   entry has no `SlotLink`, so a hand-typed club put back from the shelf cannot be joined.** ADR-039's
+   Consequences say so. If the facade restores hand-typed clubs, there are two ways: not asking, which
+   leaves two stints as before the decision, or making `SlotLink.finding_id` optional, which changes the
+   contract and is the user's call. Choosing a finding over M38's loft-only entry is not affected: there,
+   the new entry is the chosen one, and it holds the link.
+7. **For P24, P26 and P31**: the club in the bag is the `in_bag()` stint of `stints(bag, gear, club)`.
+   The shelf is `past_clubs(bag, gear)`, in bag order and oldest first within a slot, so a linked earlier
+   entry is never on it. Each club is named by `Stint::key()`, whose link and scan are the club's
+   (`gear.link_for(stint.key())`, `active_scan_for`). The right drawer cuts with `corpus_of(&corpus,
+   &stint)` and `hits_of(&strikes, &stint)`. **For P26**: each drill's `state.json` holds a club's level
+   and history by slot, not by stint (`ClubDrillState`, `PowderClubState`). Cutting only the strikes
+   hands a view a state that may describe another stint's blocks. Which sections of a past club can be
+   drawn from its strikes alone is P26's to settle against C9.
+8. **For P27 and P34**: the ball view's cut is `corpus_of(&corpus, ball)` and `hits_of(&strikes, ball)`,
+   with a `BallStint` from `gear.balls`. `ball_of(gear, at)` gives one shot's ball. A ball replaced at
+   the instant it began is never the answer.
+9. **For P47**: the docs that list `crates/analysis`'s modules should name `gear`, and those naming
+   `contracts` should name `CareerCorpus::retained` and `SlotLink.continues`. ADR-039's map row still
+   says *nothing built yet*. ADR-024's 2026-08-21 addendum's stale test has now fired, since a shot is
+   joined to a member of `Bag.retired`. P1's finding 5 already leaves the pointer addendum to P47.
+10. **The workspace ran once, as the plan asks**: `cargo test --workspace --no-fail-fast` passed every
+    one of its 185 test binaries, with 3,057 tests passed, 0 failed and 30 ignored. `spec/` and every
+    version key are unchanged.
