@@ -16,5 +16,8 @@ import UIKit
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
     PhoneChannel.register(with: engineBridge.applicationRegistrar.messenger())
+    // The 3D view of the golfer's gear (M45 P28): a platform view, which is Flutter's own embedding
+    // and not a plugin, so the registrant above still lists only `integration_test`.
+    GearView.register(with: engineBridge.applicationRegistrar)
   }
 }

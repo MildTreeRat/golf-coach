@@ -17,6 +17,7 @@ import 'third_party/app/api/about.dart';
 import 'third_party/app/api/bay.dart';
 import 'third_party/app/api/drill.dart';
 import 'third_party/app/api/export.dart';
+import 'third_party/app/api/gear.dart';
 import 'third_party/app/api/history.dart';
 import 'third_party/app/api/powder.dart';
 import 'third_party/app/api/profile.dart';
@@ -48,7 +49,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Appearance dco_decode_appearance(dynamic raw);
 
   @protected
+  BagSceneView dco_decode_bag_scene_view(dynamic raw);
+
+  @protected
   BagSlot dco_decode_bag_slot(dynamic raw);
+
+  @protected
+  BallClubView dco_decode_ball_club_view(dynamic raw);
+
+  @protected
+  BallView dco_decode_ball_view(dynamic raw);
 
   @protected
   BlendView dco_decode_blend_view(dynamic raw);
@@ -66,6 +76,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BlendView dco_decode_box_autoadd_blend_view(dynamic raw);
 
   @protected
+  ChosenView dco_decode_box_autoadd_chosen_view(dynamic raw);
+
+  @protected
+  ClubGradesView dco_decode_box_autoadd_club_grades_view(dynamic raw);
+
+  @protected
+  ClubNumbersView dco_decode_box_autoadd_club_numbers_view(dynamic raw);
+
+  @protected
   DrillCall dco_decode_box_autoadd_drill_call(dynamic raw);
 
   @protected
@@ -73,6 +92,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double dco_decode_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  FaceImageView dco_decode_box_autoadd_face_image_view(dynamic raw);
+
+  @protected
+  FaceMapView dco_decode_box_autoadd_face_map_view(dynamic raw);
+
+  @protected
+  GearAsk dco_decode_box_autoadd_gear_ask(dynamic raw);
+
+  @protected
+  GearFinish dco_decode_box_autoadd_gear_finish(dynamic raw);
 
   @protected
   HeatMapView dco_decode_box_autoadd_heat_map_view(dynamic raw);
@@ -105,7 +136,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PowderIn dco_decode_box_autoadd_powder_in(dynamic raw);
 
   @protected
+  PowderProgressView dco_decode_box_autoadd_powder_progress_view(dynamic raw);
+
+  @protected
   PowderStage dco_decode_box_autoadd_powder_stage(dynamic raw);
+
+  @protected
+  ProgressView dco_decode_box_autoadd_progress_view(dynamic raw);
 
   @protected
   ReadLog dco_decode_box_autoadd_read_log(dynamic raw);
@@ -135,7 +172,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CardRow dco_decode_card_row(dynamic raw);
 
   @protected
+  ChosenClub dco_decode_chosen_club(dynamic raw);
+
+  @protected
+  ChosenView dco_decode_chosen_view(dynamic raw);
+
+  @protected
+  ClubGradesView dco_decode_club_grades_view(dynamic raw);
+
+  @protected
   ClubLevelRow dco_decode_club_level_row(dynamic raw);
+
+  @protected
+  ClubNumbersView dco_decode_club_numbers_view(dynamic raw);
+
+  @protected
+  ClubSpecsView dco_decode_club_specs_view(dynamic raw);
+
+  @protected
+  ClubStatsView dco_decode_club_stats_view(dynamic raw);
 
   @protected
   ClubView dco_decode_club_view(dynamic raw);
@@ -165,10 +220,55 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double dco_decode_f_64(dynamic raw);
 
   @protected
+  FaceDotView dco_decode_face_dot_view(dynamic raw);
+
+  @protected
+  FaceImageView dco_decode_face_image_view(dynamic raw);
+
+  @protected
+  FaceMapView dco_decode_face_map_view(dynamic raw);
+
+  @protected
   FieldEdit dco_decode_field_edit(dynamic raw);
 
   @protected
   FindingView dco_decode_finding_view(dynamic raw);
+
+  @protected
+  GearAsk dco_decode_gear_ask(dynamic raw);
+
+  @protected
+  GearChoices dco_decode_gear_choices(dynamic raw);
+
+  @protected
+  GearDatabaseView dco_decode_gear_database_view(dynamic raw);
+
+  @protected
+  GearFindingView dco_decode_gear_finding_view(dynamic raw);
+
+  @protected
+  GearFinish dco_decode_gear_finish(dynamic raw);
+
+  @protected
+  GearHit dco_decode_gear_hit(dynamic raw);
+
+  @protected
+  GearKind dco_decode_gear_kind(dynamic raw);
+
+  @protected
+  GearNodeView dco_decode_gear_node_view(dynamic raw);
+
+  @protected
+  GearPaintView dco_decode_gear_paint_view(dynamic raw);
+
+  @protected
+  GearRequestView dco_decode_gear_request_view(dynamic raw);
+
+  @protected
+  GearVariantView dco_decode_gear_variant_view(dynamic raw);
+
+  @protected
+  GearWordsView dco_decode_gear_words_view(dynamic raw);
 
   @protected
   GolferView dco_decode_golfer_view(dynamic raw);
@@ -204,7 +304,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<BagSlot> dco_decode_list_bag_slot(dynamic raw);
 
   @protected
+  List<BallClubView> dco_decode_list_ball_club_view(dynamic raw);
+
+  @protected
   List<CardRow> dco_decode_list_card_row(dynamic raw);
+
+  @protected
+  List<ChosenClub> dco_decode_list_chosen_club(dynamic raw);
 
   @protected
   List<ClubLevelRow> dco_decode_list_club_level_row(dynamic raw);
@@ -216,10 +322,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<DrillClubView> dco_decode_list_drill_club_view(dynamic raw);
 
   @protected
+  List<FaceDotView> dco_decode_list_face_dot_view(dynamic raw);
+
+  @protected
   List<FieldEdit> dco_decode_list_field_edit(dynamic raw);
 
   @protected
   List<FindingView> dco_decode_list_finding_view(dynamic raw);
+
+  @protected
+  List<GearHit> dco_decode_list_gear_hit(dynamic raw);
+
+  @protected
+  List<GearNodeView> dco_decode_list_gear_node_view(dynamic raw);
+
+  @protected
+  List<GearPaintView> dco_decode_list_gear_paint_view(dynamic raw);
+
+  @protected
+  List<GearRequestView> dco_decode_list_gear_request_view(dynamic raw);
+
+  @protected
+  List<GearVariantView> dco_decode_list_gear_variant_view(dynamic raw);
+
+  @protected
+  List<GearWordsView> dco_decode_list_gear_words_view(dynamic raw);
 
   @protected
   List<GolferView> dco_decode_list_golfer_view(dynamic raw);
@@ -232,6 +359,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<Float64List> dco_decode_list_list_prim_f_64_strict(dynamic raw);
+
+  @protected
+  List<Int64List> dco_decode_list_list_prim_i_64_strict(dynamic raw);
 
   @protected
   List<MeasurementRow> dco_decode_list_measurement_row(dynamic raw);
@@ -264,10 +394,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Uint8List dco_decode_list_prim_u_8_strict(dynamic raw);
 
   @protected
+  List<SameClubQuestion> dco_decode_list_same_club_question(dynamic raw);
+
+  @protected
+  List<SceneClubView> dco_decode_list_scene_club_view(dynamic raw);
+
+  @protected
+  List<SceneGearView> dco_decode_list_scene_gear_view(dynamic raw);
+
+  @protected
   List<SessionView> dco_decode_list_session_view(dynamic raw);
 
   @protected
   List<ShotRow> dco_decode_list_shot_row(dynamic raw);
+
+  @protected
+  List<SpecRowView> dco_decode_list_spec_row_view(dynamic raw);
+
+  @protected
+  List<SpecSectionView> dco_decode_list_spec_section_view(dynamic raw);
 
   @protected
   List<StrikeDot> dco_decode_list_strike_dot(dynamic raw);
@@ -312,6 +457,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BlendView? dco_decode_opt_box_autoadd_blend_view(dynamic raw);
 
   @protected
+  ChosenView? dco_decode_opt_box_autoadd_chosen_view(dynamic raw);
+
+  @protected
+  ClubGradesView? dco_decode_opt_box_autoadd_club_grades_view(dynamic raw);
+
+  @protected
+  ClubNumbersView? dco_decode_opt_box_autoadd_club_numbers_view(dynamic raw);
+
+  @protected
   DrillCall? dco_decode_opt_box_autoadd_drill_call(dynamic raw);
 
   @protected
@@ -319,6 +473,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw);
+
+  @protected
+  FaceImageView? dco_decode_opt_box_autoadd_face_image_view(dynamic raw);
+
+  @protected
+  FaceMapView? dco_decode_opt_box_autoadd_face_map_view(dynamic raw);
+
+  @protected
+  GearFinish? dco_decode_opt_box_autoadd_gear_finish(dynamic raw);
 
   @protected
   HeatMapView? dco_decode_opt_box_autoadd_heat_map_view(dynamic raw);
@@ -345,7 +508,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PlayerView? dco_decode_opt_box_autoadd_player_view(dynamic raw);
 
   @protected
+  PowderProgressView? dco_decode_opt_box_autoadd_powder_progress_view(
+    dynamic raw,
+  );
+
+  @protected
   PowderStage? dco_decode_opt_box_autoadd_powder_stage(dynamic raw);
+
+  @protected
+  ProgressView? dco_decode_opt_box_autoadd_progress_view(dynamic raw);
 
   @protected
   (String, String)? dco_decode_opt_box_autoadd_record_string_string(
@@ -366,6 +537,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TargetShape? dco_decode_opt_box_autoadd_target_shape(dynamic raw);
+
+  @protected
+  Float64List? dco_decode_opt_list_prim_f_64_strict(dynamic raw);
+
+  @protected
+  Int64List? dco_decode_opt_list_prim_i_64_strict(dynamic raw);
 
   @protected
   PatternView dco_decode_pattern_view(dynamic raw);
@@ -440,6 +617,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RowState dco_decode_row_state(dynamic raw);
 
   @protected
+  SameClubQuestion dco_decode_same_club_question(dynamic raw);
+
+  @protected
+  SceneClubView dco_decode_scene_club_view(dynamic raw);
+
+  @protected
+  SceneGearView dco_decode_scene_gear_view(dynamic raw);
+
+  @protected
   SessionView dco_decode_session_view(dynamic raw);
 
   @protected
@@ -456,6 +642,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotRow dco_decode_shot_row(dynamic raw);
+
+  @protected
+  SpecRowView dco_decode_spec_row_view(dynamic raw);
+
+  @protected
+  SpecSectionView dco_decode_spec_section_view(dynamic raw);
 
   @protected
   StrikeDot dco_decode_strike_dot(dynamic raw);
@@ -530,7 +722,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Appearance sse_decode_appearance(SseDeserializer deserializer);
 
   @protected
+  BagSceneView sse_decode_bag_scene_view(SseDeserializer deserializer);
+
+  @protected
   BagSlot sse_decode_bag_slot(SseDeserializer deserializer);
+
+  @protected
+  BallClubView sse_decode_ball_club_view(SseDeserializer deserializer);
+
+  @protected
+  BallView sse_decode_ball_view(SseDeserializer deserializer);
 
   @protected
   BlendView sse_decode_blend_view(SseDeserializer deserializer);
@@ -548,6 +749,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BlendView sse_decode_box_autoadd_blend_view(SseDeserializer deserializer);
 
   @protected
+  ChosenView sse_decode_box_autoadd_chosen_view(SseDeserializer deserializer);
+
+  @protected
+  ClubGradesView sse_decode_box_autoadd_club_grades_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ClubNumbersView sse_decode_box_autoadd_club_numbers_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   DrillCall sse_decode_box_autoadd_drill_call(SseDeserializer deserializer);
 
   @protected
@@ -555,6 +769,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  FaceImageView sse_decode_box_autoadd_face_image_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  FaceMapView sse_decode_box_autoadd_face_map_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GearAsk sse_decode_box_autoadd_gear_ask(SseDeserializer deserializer);
+
+  @protected
+  GearFinish sse_decode_box_autoadd_gear_finish(SseDeserializer deserializer);
 
   @protected
   HeatMapView sse_decode_box_autoadd_heat_map_view(
@@ -591,7 +821,17 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PowderIn sse_decode_box_autoadd_powder_in(SseDeserializer deserializer);
 
   @protected
+  PowderProgressView sse_decode_box_autoadd_powder_progress_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   PowderStage sse_decode_box_autoadd_powder_stage(SseDeserializer deserializer);
+
+  @protected
+  ProgressView sse_decode_box_autoadd_progress_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ReadLog sse_decode_box_autoadd_read_log(SseDeserializer deserializer);
@@ -623,7 +863,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   CardRow sse_decode_card_row(SseDeserializer deserializer);
 
   @protected
+  ChosenClub sse_decode_chosen_club(SseDeserializer deserializer);
+
+  @protected
+  ChosenView sse_decode_chosen_view(SseDeserializer deserializer);
+
+  @protected
+  ClubGradesView sse_decode_club_grades_view(SseDeserializer deserializer);
+
+  @protected
   ClubLevelRow sse_decode_club_level_row(SseDeserializer deserializer);
+
+  @protected
+  ClubNumbersView sse_decode_club_numbers_view(SseDeserializer deserializer);
+
+  @protected
+  ClubSpecsView sse_decode_club_specs_view(SseDeserializer deserializer);
+
+  @protected
+  ClubStatsView sse_decode_club_stats_view(SseDeserializer deserializer);
 
   @protected
   ClubView sse_decode_club_view(SseDeserializer deserializer);
@@ -653,10 +911,55 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   double sse_decode_f_64(SseDeserializer deserializer);
 
   @protected
+  FaceDotView sse_decode_face_dot_view(SseDeserializer deserializer);
+
+  @protected
+  FaceImageView sse_decode_face_image_view(SseDeserializer deserializer);
+
+  @protected
+  FaceMapView sse_decode_face_map_view(SseDeserializer deserializer);
+
+  @protected
   FieldEdit sse_decode_field_edit(SseDeserializer deserializer);
 
   @protected
   FindingView sse_decode_finding_view(SseDeserializer deserializer);
+
+  @protected
+  GearAsk sse_decode_gear_ask(SseDeserializer deserializer);
+
+  @protected
+  GearChoices sse_decode_gear_choices(SseDeserializer deserializer);
+
+  @protected
+  GearDatabaseView sse_decode_gear_database_view(SseDeserializer deserializer);
+
+  @protected
+  GearFindingView sse_decode_gear_finding_view(SseDeserializer deserializer);
+
+  @protected
+  GearFinish sse_decode_gear_finish(SseDeserializer deserializer);
+
+  @protected
+  GearHit sse_decode_gear_hit(SseDeserializer deserializer);
+
+  @protected
+  GearKind sse_decode_gear_kind(SseDeserializer deserializer);
+
+  @protected
+  GearNodeView sse_decode_gear_node_view(SseDeserializer deserializer);
+
+  @protected
+  GearPaintView sse_decode_gear_paint_view(SseDeserializer deserializer);
+
+  @protected
+  GearRequestView sse_decode_gear_request_view(SseDeserializer deserializer);
+
+  @protected
+  GearVariantView sse_decode_gear_variant_view(SseDeserializer deserializer);
+
+  @protected
+  GearWordsView sse_decode_gear_words_view(SseDeserializer deserializer);
 
   @protected
   GolferView sse_decode_golfer_view(SseDeserializer deserializer);
@@ -692,7 +995,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<BagSlot> sse_decode_list_bag_slot(SseDeserializer deserializer);
 
   @protected
+  List<BallClubView> sse_decode_list_ball_club_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<CardRow> sse_decode_list_card_row(SseDeserializer deserializer);
+
+  @protected
+  List<ChosenClub> sse_decode_list_chosen_club(SseDeserializer deserializer);
 
   @protected
   List<ClubLevelRow> sse_decode_list_club_level_row(
@@ -708,10 +1019,41 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<FaceDotView> sse_decode_list_face_dot_view(SseDeserializer deserializer);
+
+  @protected
   List<FieldEdit> sse_decode_list_field_edit(SseDeserializer deserializer);
 
   @protected
   List<FindingView> sse_decode_list_finding_view(SseDeserializer deserializer);
+
+  @protected
+  List<GearHit> sse_decode_list_gear_hit(SseDeserializer deserializer);
+
+  @protected
+  List<GearNodeView> sse_decode_list_gear_node_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GearPaintView> sse_decode_list_gear_paint_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GearRequestView> sse_decode_list_gear_request_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GearVariantView> sse_decode_list_gear_variant_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<GearWordsView> sse_decode_list_gear_words_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<GolferView> sse_decode_list_golfer_view(SseDeserializer deserializer);
@@ -724,6 +1066,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<Float64List> sse_decode_list_list_prim_f_64_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<Int64List> sse_decode_list_list_prim_i_64_strict(
     SseDeserializer deserializer,
   );
 
@@ -768,10 +1115,33 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Uint8List sse_decode_list_prim_u_8_strict(SseDeserializer deserializer);
 
   @protected
+  List<SameClubQuestion> sse_decode_list_same_club_question(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<SceneClubView> sse_decode_list_scene_club_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<SceneGearView> sse_decode_list_scene_gear_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<SessionView> sse_decode_list_session_view(SseDeserializer deserializer);
 
   @protected
   List<ShotRow> sse_decode_list_shot_row(SseDeserializer deserializer);
+
+  @protected
+  List<SpecRowView> sse_decode_list_spec_row_view(SseDeserializer deserializer);
+
+  @protected
+  List<SpecSectionView> sse_decode_list_spec_section_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   List<StrikeDot> sse_decode_list_strike_dot(SseDeserializer deserializer);
@@ -820,6 +1190,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  ChosenView? sse_decode_opt_box_autoadd_chosen_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ClubGradesView? sse_decode_opt_box_autoadd_club_grades_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ClubNumbersView? sse_decode_opt_box_autoadd_club_numbers_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   DrillCall? sse_decode_opt_box_autoadd_drill_call(
     SseDeserializer deserializer,
   );
@@ -831,6 +1216,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   double? sse_decode_opt_box_autoadd_f_64(SseDeserializer deserializer);
+
+  @protected
+  FaceImageView? sse_decode_opt_box_autoadd_face_image_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  FaceMapView? sse_decode_opt_box_autoadd_face_map_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GearFinish? sse_decode_opt_box_autoadd_gear_finish(
+    SseDeserializer deserializer,
+  );
 
   @protected
   HeatMapView? sse_decode_opt_box_autoadd_heat_map_view(
@@ -869,7 +1269,17 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PowderProgressView? sse_decode_opt_box_autoadd_powder_progress_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   PowderStage? sse_decode_opt_box_autoadd_powder_stage(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ProgressView? sse_decode_opt_box_autoadd_progress_view(
     SseDeserializer deserializer,
   );
 
@@ -900,6 +1310,14 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TargetShape? sse_decode_opt_box_autoadd_target_shape(
     SseDeserializer deserializer,
   );
+
+  @protected
+  Float64List? sse_decode_opt_list_prim_f_64_strict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  Int64List? sse_decode_opt_list_prim_i_64_strict(SseDeserializer deserializer);
 
   @protected
   PatternView sse_decode_pattern_view(SseDeserializer deserializer);
@@ -978,6 +1396,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RowState sse_decode_row_state(SseDeserializer deserializer);
 
   @protected
+  SameClubQuestion sse_decode_same_club_question(SseDeserializer deserializer);
+
+  @protected
+  SceneClubView sse_decode_scene_club_view(SseDeserializer deserializer);
+
+  @protected
+  SceneGearView sse_decode_scene_gear_view(SseDeserializer deserializer);
+
+  @protected
   SessionView sse_decode_session_view(SseDeserializer deserializer);
 
   @protected
@@ -994,6 +1421,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ShotRow sse_decode_shot_row(SseDeserializer deserializer);
+
+  @protected
+  SpecRowView sse_decode_spec_row_view(SseDeserializer deserializer);
+
+  @protected
+  SpecSectionView sse_decode_spec_section_view(SseDeserializer deserializer);
 
   @protected
   StrikeDot sse_decode_strike_dot(SseDeserializer deserializer);
@@ -1068,7 +1501,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_appearance(Appearance self, SseSerializer serializer);
 
   @protected
+  void sse_encode_bag_scene_view(BagSceneView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_bag_slot(BagSlot self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_ball_club_view(BallClubView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_ball_view(BallView self, SseSerializer serializer);
 
   @protected
   void sse_encode_blend_view(BlendView self, SseSerializer serializer);
@@ -1095,6 +1537,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_chosen_view(
+    ChosenView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_club_grades_view(
+    ClubGradesView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_club_numbers_view(
+    ClubNumbersView self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_drill_call(
     DrillCall self,
     SseSerializer serializer,
@@ -1108,6 +1568,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_face_image_view(
+    FaceImageView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_face_map_view(
+    FaceMapView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_gear_ask(GearAsk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_gear_finish(
+    GearFinish self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_heat_map_view(
@@ -1167,8 +1648,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_powder_progress_view(
+    PowderProgressView self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_powder_stage(
     PowderStage self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_progress_view(
+    ProgressView self,
     SseSerializer serializer,
   );
 
@@ -1218,7 +1711,31 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_card_row(CardRow self, SseSerializer serializer);
 
   @protected
+  void sse_encode_chosen_club(ChosenClub self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_chosen_view(ChosenView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_club_grades_view(
+    ClubGradesView self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_club_level_row(ClubLevelRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_club_numbers_view(
+    ClubNumbersView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_club_specs_view(ClubSpecsView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_club_stats_view(ClubStatsView self, SseSerializer serializer);
 
   @protected
   void sse_encode_club_view(ClubView self, SseSerializer serializer);
@@ -1248,10 +1765,67 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_f_64(double self, SseSerializer serializer);
 
   @protected
+  void sse_encode_face_dot_view(FaceDotView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_face_image_view(FaceImageView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_face_map_view(FaceMapView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_field_edit(FieldEdit self, SseSerializer serializer);
 
   @protected
   void sse_encode_finding_view(FindingView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_ask(GearAsk self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_choices(GearChoices self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_database_view(
+    GearDatabaseView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_gear_finding_view(
+    GearFindingView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_gear_finish(GearFinish self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_hit(GearHit self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_kind(GearKind self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_node_view(GearNodeView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_paint_view(GearPaintView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_gear_request_view(
+    GearRequestView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_gear_variant_view(
+    GearVariantView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_gear_words_view(GearWordsView self, SseSerializer serializer);
 
   @protected
   void sse_encode_golfer_view(GolferView self, SseSerializer serializer);
@@ -1287,7 +1861,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_bag_slot(List<BagSlot> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_ball_club_view(
+    List<BallClubView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_card_row(List<CardRow> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_chosen_club(
+    List<ChosenClub> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_club_level_row(
@@ -1305,6 +1891,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_face_dot_view(
+    List<FaceDotView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_field_edit(
     List<FieldEdit> self,
     SseSerializer serializer,
@@ -1313,6 +1905,39 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_finding_view(
     List<FindingView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_gear_hit(List<GearHit> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_gear_node_view(
+    List<GearNodeView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_gear_paint_view(
+    List<GearPaintView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_gear_request_view(
+    List<GearRequestView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_gear_variant_view(
+    List<GearVariantView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_gear_words_view(
+    List<GearWordsView> self,
     SseSerializer serializer,
   );
 
@@ -1337,6 +1962,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_list_prim_f_64_strict(
     List<Float64List> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_list_prim_i_64_strict(
+    List<Int64List> self,
     SseSerializer serializer,
   );
 
@@ -1401,6 +2032,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_same_club_question(
+    List<SameClubQuestion> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_scene_club_view(
+    List<SceneClubView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_scene_gear_view(
+    List<SceneGearView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_session_view(
     List<SessionView> self,
     SseSerializer serializer,
@@ -1408,6 +2057,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_list_shot_row(List<ShotRow> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_spec_row_view(
+    List<SpecRowView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_spec_section_view(
+    List<SpecSectionView> self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_list_strike_dot(
@@ -1485,6 +2146,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_chosen_view(
+    ChosenView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_club_grades_view(
+    ClubGradesView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_club_numbers_view(
+    ClubNumbersView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_drill_call(
     DrillCall? self,
     SseSerializer serializer,
@@ -1498,6 +2177,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_opt_box_autoadd_f_64(double? self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_opt_box_autoadd_face_image_view(
+    FaceImageView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_face_map_view(
+    FaceMapView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_gear_finish(
+    GearFinish? self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_opt_box_autoadd_heat_map_view(
@@ -1548,8 +2245,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_powder_progress_view(
+    PowderProgressView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_powder_stage(
     PowderStage? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_view(
+    ProgressView? self,
     SseSerializer serializer,
   );
 
@@ -1586,6 +2295,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_target_shape(
     TargetShape? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_prim_f_64_strict(
+    Float64List? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_list_prim_i_64_strict(
+    Int64List? self,
     SseSerializer serializer,
   );
 
@@ -1677,6 +2398,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_row_state(RowState self, SseSerializer serializer);
 
   @protected
+  void sse_encode_same_club_question(
+    SameClubQuestion self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_scene_club_view(SceneClubView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scene_gear_view(SceneGearView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_session_view(SessionView self, SseSerializer serializer);
 
   @protected
@@ -1693,6 +2426,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_shot_row(ShotRow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_spec_row_view(SpecRowView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_spec_section_view(
+    SpecSectionView self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_strike_dot(StrikeDot self, SseSerializer serializer);

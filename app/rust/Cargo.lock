@@ -83,6 +83,7 @@ dependencies = [
  "analysis",
  "contracts",
  "feedback",
+ "gear",
  "golf-core",
  "impact",
  "jpeg-encoder",
@@ -429,6 +430,15 @@ dependencies = [
  "pin-project-lite",
  "pin-utils",
  "slab",
+]
+
+[[package]]
+name = "gear"
+version = "0.1.0"
+dependencies = [
+ "contracts",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

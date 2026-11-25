@@ -78,7 +78,7 @@ done:
 | **P25** | 🪟 Facade: the club view's left drawer | ✅ Done *(2026-11-25)* |
 | **P26** | 🪟 Facade: the club view's right drawer, per stint, each section absent when incomplete | ✅ Done *(2026-11-25)* |
 | **P27** | 🪟 Facade: the face map and the ball view | ✅ Done *(2026-11-25)* |
-| **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ⬜ |
+| **P28** | 🍎 The codegen, and `gear-view`: RealityKit in a platform view drawing one `.gmesh` | ✅ Done *(2026-11-25)* |
 | **P29** | 🍎 Materials, lettering and light | ⬜ |
 | **P30** | 🍎 Gestures: rotate, zoom, pan, reset, and the tap that picks | ⬜ |
 | **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ⬜ |
@@ -2936,3 +2936,82 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 9. **For P47**: the docs listing `crates/app`'s modules and calls should name `face_map`, `ball_view`,
    `api::gear::face_map` and `api::gear::ball_view`, `drill::stint_placed`, `club_stats::impact_of` and
    `club_specs::ball_sections`.
+
+### P28 (2026-11-25)
+
+1. **The bridge is regenerated and `gear-view` draws.** `codegen_check.sh` ran first and passed: settled,
+   compiling, 59 functions bound, all from the two `api` modules. It wrote
+   `app/lib/src/rust/third_party/app/api/gear.dart` (P22 to P27's 16 functions) and the three
+   `frb_generated` files, and the bridge's own `app/rust/Cargo.lock` gained `gear`, as P24's finding 6
+   said it would (`lock_agreement` passes). New: `app/ios/Runner/GearView.swift` (`GearView.register`,
+   its `Factory`, `Surface`, the view `Drawn`, and `Gmesh`, the `.gmesh` reader), registered in
+   `AppDelegate.didInitializeImplicitFlutterEngine` on the application registrar and added to
+   `project.pbxproj`, and `app/lib/src/widgets/gear_view.dart` (`GearView`, `GearViewNode`, `GearCamera`,
+   `GearViewController`, `GearViewReport`, `GearNodeReport`). Tests: `app/test/gear_view_test.dart` (2,
+   against mocked channels: the creation parameters as Swift decodes them, and the report) and
+   `app/integration_test/gear_view_test.dart` (3, on the Simulator). Checks: `flutter analyze` and
+   `dart format` are clean, `flutter test` passes (267), and `sim_test.sh` passes all 3. No crate under
+   `crates/` changed, so no cargo gate or clippy count moved, and `spec/` and every version key are
+   unchanged. **`GolfCore` is unchanged**: the integration test calls the generated `bagScene` directly,
+   as `smoke_test.dart` calls `about`. **For P31**: add the calls the bag screen needs to `GolfCore`,
+   `RustCore` and `test/fakes.dart`'s `FakeCore` together.
+2. **C1, measured: RealityKit draws inside a platform view on the Simulator** (iPhone 17, iOS 26.2,
+   Xcode 26.2), so SceneKit is not used. **The 26.2 SDK does not warn on SceneKit**: `SCNView` and
+   `SCNScene` typecheck with no warning at deployment target 16.0 or 26.0, and `SCNView.h` carries no
+   deprecation on the class. `ARView(frame:cameraMode: .nonAR, automaticallyConfigureSession: false)`
+   draws no warning either.
+3. **The screenshot shows the iron** (`target/m45/gear_view_iron.png`, gitignored): a typed 7 iron at
+   34°, which `bag_scene` draws plain as a cavity head, seen from the target a little toward the toe and
+   above. The face and its grooves, the rounded toe at the left and the hosel at the heel are all there.
+   The integration-test binding's `takeScreenshot` captures RealityKit's layer on iOS, so no
+   `ARView.snapshot` is needed. The test also counts the pixels off the background (10% of the screen),
+   checks that Swift's counts account for every byte of the file, and that the head's lowest vertex is
+   at exactly `y = 0`. **Winding, which P12's finding 6 left open: RealityKit draws Rust's
+   counter-clockwise winding outside out**, so Swift reverses nothing. RealityKit's `.showStatistics`
+   overlay was tried for the screenshot and does not appear in it, so it was taken out.
+4. **The frame rate, as an indication only (C19).** One iron head (4,016 triangles): 60 to 61 fps. A whole
+   bag in the bag state (14 clubs typed with no finding, the PING Hoofer and the Pro V1 chosen, so 30
+   nodes and 176,138 triangles, a quarter of C19's 700,000): 60 fps still and 60 to 61 fps with a new
+   camera sent every frame for two seconds. The Simulator holds 60 Hz, so this is a floor, not a
+   measure of headroom. `bag_scene` took 48 to 57 ms in that build, with every mesh made fresh.
+   The second screenshot, `target/m45/gear_view_bag.png`, shows the bag standing with the clubs in it and
+   the ball in its pocket.
+5. **For P30: the camera (C3).** `GearCamera` is `yawDeg`, `pitchDeg`, `zoom`, `panX`, `panY`. Home
+   (all 0, zoom 1) looks down `-z` at a club's face from the target. Yaw turns the eye toward `+x` (a
+   right-handed club's heel), and pitch raises it. Zoom 1 is the distance at which the box round every
+   drawn vertex, **seen from the front**, fills the view's height or width (whichever first) with a
+   1.15 margin, at a 30° vertical field of view. Turning does not change the distance, so a gesture never
+   zooms by accident. Pan moves what is drawn right and up by that fraction of the view's height, so a
+   finger moving `dx`, `dy` logical pixels (Flutter's `y` runs down) is `panX += dx / height` and `panY
+   -= dy / height`. Swift stops pitch at ±89° and keeps zoom at 0.01 or more, and `report()` gives back
+   the camera it took, which is how P30's tests read the state. The double tap's reset is
+   `setCamera(GearCamera.home)` or the screen's own starting camera. The tap's hit-test is not built.
+6. **The framing box is Swift's own, from the vertices.** RealityKit's `visualBounds` boxes each mesh's
+   own box after turning it, so the clubs leaning in the bag made a box 1.1 m wide reaching 160 mm under
+   the ground, and the bag filled 40% of the screen's height. A bounding sphere, tried first, gave 28%.
+   The box from the placed vertices gives 80%. It is in the report as `box`, six numbers in the view's
+   millimetres. **The pin on P20's finding 9's transpose** is that the bag scene's lowest vertex is
+   within 0.01 mm of the ground. Reading the rows as columns instead puts it at -1,114 mm, and the test
+   fails (tried once, then reverted).
+7. **For P31: a view's nodes are fixed for its life.** Flutter hands a platform view its creation
+   parameters once, so moving between `in_bag` and `fanned` needs a channel method that sends new
+   matrices (and animates, if P31 wants it). Making a new view would read every file again. Showing the
+   shelf in a second `gear-view` (P24's finding 2) costs a second `ARView`. One of them on the Simulator
+   held 60 fps, and two have not been tried.
+8. **For P29: what is drawn now.** Each `.gmesh` is one `ModelEntity` with one `MeshDescriptor`, its
+   triangles tagged by group (`.perFace`), and one material per group in the file's order. Every
+   material is the same plain `SimpleMaterial` (grey 0.78, roughness 0.4, not metallic). The report
+   lists each group's `material` beside its name (an iron head's groups are `face`, `body`, `hosel`,
+   `grooves`, `badge`, `badge-lettering`, `toe-plate` and `toe-lettering`, on the materials `face` and
+   `head` and others), so painting by `GearPaintView.material` is a lookup over that list. The only
+   light is a `DirectionalLight` that moves with the eye (3,000 lux, from up and to its left). The
+   background is a creation parameter (ARGB). The `v` direction (P15's finding 7a) is still unseen,
+   since nothing is textured yet.
+9. **Two things the host test found.** `UiKitView` sends its creation parameters through
+   `SystemChannels.platform_views`, which a widget test can mock to decode them. A `Float64List` among
+   them decodes only from a buffer of its own, because the codec reads it in place at an 8-byte-aligned
+   offset. Swift takes a matrix as either a `FlutterStandardTypedData` of float64 (what Rust's
+   `Float64List` becomes) or a list of numbers.
+10. **For P47**: the docs naming the app's native code should list `GearView.swift` and the `gear-view`
+    view type with its channel `golf/gear-view/<id>`, and those naming the app's widgets should list
+    `widgets/gear_view.dart`.

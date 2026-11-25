@@ -16,6 +16,7 @@ import 'third_party/app/api/about.dart';
 import 'third_party/app/api/bay.dart';
 import 'third_party/app/api/drill.dart';
 import 'third_party/app/api/export.dart';
+import 'third_party/app/api/gear.dart';
 import 'third_party/app/api/history.dart';
 import 'third_party/app/api/powder.dart';
 import 'third_party/app/api/profile.dart';
@@ -78,7 +79,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -65622774;
+  int get rustContentHash => 737711004;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -102,15 +103,82 @@ abstract class RustLibApi extends BaseApi {
     required String now,
   });
 
+  Future<BagSceneView> appApiGearBagScene({
+    required String root,
+    required String playerId,
+  });
+
   Future<List<BagSlot>> appApiSetupBagSlots({
     required String root,
     required String playerId,
+  });
+
+  Future<BallView> appApiGearBallView({
+    required String root,
+    required String playerId,
+    required String from,
   });
 
   Future<ProgressView> appApiDrillCategoryProgress({
     required String root,
     required String playerId,
     required String category,
+  });
+
+  Future<GearChoices> appApiGearChooseBag({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  });
+
+  Future<GearChoices> appApiGearChooseBall({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  });
+
+  Future<GearChoices> appApiGearChooseClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String findingId,
+    String? variant,
+    required String now,
+  });
+
+  Future<GearChoices> appApiGearChooseSet({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required List<String> clubs,
+    required String now,
+  });
+
+  Future<ClubSpecsView> appApiGearClubViewSpecs({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  });
+
+  Future<ClubStatsView> appApiGearClubViewStats({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  });
+
+  Future<GearChoices> appApiGearConfirmSameClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String earlier,
+    required String now,
   });
 
   Future<ShotCard> appApiReviewCorrectShot({
@@ -165,11 +233,41 @@ abstract class RustLibApi extends BaseApi {
 
   Future<ExportStatus> appApiExportExportStatus({required String root});
 
+  Future<FaceMapView?> appApiGearFaceMap({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  });
+
   Future<PowderView> appApiPowderFreshPowderBaseline({
     required String root,
     required String playerId,
     required String club,
     required String now,
+  });
+
+  Future<GearChoices> appApiGearGearChoices({
+    required String root,
+    required String playerId,
+  });
+
+  Future<GearDatabaseView> appApiGearGearDatabase({required String root});
+
+  Future<GearFindingView> appApiGearGearFinding({
+    required String root,
+    required String findingId,
+  });
+
+  Future<List<GearRequestView>> appApiGearGearRequests({
+    required String root,
+    required String playerId,
+  });
+
+  Future<List<GearHit>> appApiGearGearSearch({
+    required String root,
+    required GearKind kind,
+    required String query,
   });
 
   Future<AppState> appApiSetupGetState({required String root});
@@ -252,6 +350,8 @@ abstract class RustLibApi extends BaseApi {
     required String club,
     required String now,
   });
+
+  Future<GearRequestView> appApiGearRequestGear({required GearAsk ask});
 
   Future<List<BagSlot>> appApiSetupSetBagSlot({
     required String root,
@@ -430,7 +530,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
-  Future<List<BagSlot>> appApiSetupBagSlots({
+  Future<BagSceneView> appApiGearBagScene({
     required String root,
     required String playerId,
   }) {
@@ -444,6 +544,40 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
             generalizedFrbRustBinding,
             serializer,
             funcId: 4,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_bag_scene_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearBagSceneConstMeta,
+        argValues: [root, playerId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearBagSceneConstMeta => const TaskConstMeta(
+    debugName: "bag_scene",
+    argNames: ["root", "playerId"],
+  );
+
+  @override
+  Future<List<BagSlot>> appApiSetupBagSlots({
+    required String root,
+    required String playerId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 5,
             port: port_,
           );
         },
@@ -464,6 +598,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<BallView> appApiGearBallView({
+    required String root,
+    required String playerId,
+    required String from,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(from, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 6,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_ball_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearBallViewConstMeta,
+        argValues: [root, playerId, from],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearBallViewConstMeta => const TaskConstMeta(
+    debugName: "ball_view",
+    argNames: ["root", "playerId", "from"],
+  );
+
+  @override
   Future<ProgressView> appApiDrillCategoryProgress({
     required String root,
     required String playerId,
@@ -479,7 +649,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 5,
+            funcId: 7,
             port: port_,
           );
         },
@@ -501,6 +671,286 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<GearChoices> appApiGearChooseBag({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(findingId, serializer);
+          sse_encode_opt_String(variant, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_choices,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearChooseBagConstMeta,
+        argValues: [root, playerId, findingId, variant, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearChooseBagConstMeta => const TaskConstMeta(
+    debugName: "choose_bag",
+    argNames: ["root", "playerId", "findingId", "variant", "now"],
+  );
+
+  @override
+  Future<GearChoices> appApiGearChooseBall({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(findingId, serializer);
+          sse_encode_opt_String(variant, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 9,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_choices,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearChooseBallConstMeta,
+        argValues: [root, playerId, findingId, variant, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearChooseBallConstMeta => const TaskConstMeta(
+    debugName: "choose_ball",
+    argNames: ["root", "playerId", "findingId", "variant", "now"],
+  );
+
+  @override
+  Future<GearChoices> appApiGearChooseClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String findingId,
+    String? variant,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(findingId, serializer);
+          sse_encode_opt_String(variant, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_choices,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearChooseClubConstMeta,
+        argValues: [root, playerId, club, findingId, variant, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearChooseClubConstMeta => const TaskConstMeta(
+    debugName: "choose_club",
+    argNames: ["root", "playerId", "club", "findingId", "variant", "now"],
+  );
+
+  @override
+  Future<GearChoices> appApiGearChooseSet({
+    required String root,
+    required String playerId,
+    required String findingId,
+    String? variant,
+    required List<String> clubs,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(findingId, serializer);
+          sse_encode_opt_String(variant, serializer);
+          sse_encode_list_String(clubs, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 11,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_choices,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearChooseSetConstMeta,
+        argValues: [root, playerId, findingId, variant, clubs, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearChooseSetConstMeta => const TaskConstMeta(
+    debugName: "choose_set",
+    argNames: ["root", "playerId", "findingId", "variant", "clubs", "now"],
+  );
+
+  @override
+  Future<ClubSpecsView> appApiGearClubViewSpecs({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(recordedAt, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 12,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_club_specs_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearClubViewSpecsConstMeta,
+        argValues: [root, playerId, club, recordedAt],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearClubViewSpecsConstMeta => const TaskConstMeta(
+    debugName: "club_view_specs",
+    argNames: ["root", "playerId", "club", "recordedAt"],
+  );
+
+  @override
+  Future<ClubStatsView> appApiGearClubViewStats({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(recordedAt, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 13,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_club_stats_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearClubViewStatsConstMeta,
+        argValues: [root, playerId, club, recordedAt],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearClubViewStatsConstMeta => const TaskConstMeta(
+    debugName: "club_view_stats",
+    argNames: ["root", "playerId", "club", "recordedAt"],
+  );
+
+  @override
+  Future<GearChoices> appApiGearConfirmSameClub({
+    required String root,
+    required String playerId,
+    required String club,
+    required String earlier,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(earlier, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 14,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_choices,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearConfirmSameClubConstMeta,
+        argValues: [root, playerId, club, earlier, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearConfirmSameClubConstMeta => const TaskConstMeta(
+    debugName: "confirm_same_club",
+    argNames: ["root", "playerId", "club", "earlier", "now"],
+  );
+
+  @override
   Future<ShotCard> appApiReviewCorrectShot({
     required String root,
     required String sessionId,
@@ -520,7 +970,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 6,
+            funcId: 15,
             port: port_,
           );
         },
@@ -558,7 +1008,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 7,
+            funcId: 16,
             port: port_,
           );
         },
@@ -594,7 +1044,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 8,
+            funcId: 17,
             port: port_,
           );
         },
@@ -630,7 +1080,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 18,
             port: port_,
           );
         },
@@ -666,7 +1116,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 19,
             port: port_,
           );
         },
@@ -700,7 +1150,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 20,
             port: port_,
           );
         },
@@ -736,7 +1186,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 21,
             port: port_,
           );
         },
@@ -772,7 +1222,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 22,
             port: port_,
           );
         },
@@ -802,7 +1252,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 23,
             port: port_,
           );
         },
@@ -819,6 +1269,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
   TaskConstMeta get kAppApiExportExportStatusConstMeta =>
       const TaskConstMeta(debugName: "export_status", argNames: ["root"]);
+
+  @override
+  Future<FaceMapView?> appApiGearFaceMap({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_String(recordedAt, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 24,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_opt_box_autoadd_face_map_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearFaceMapConstMeta,
+        argValues: [root, playerId, club, recordedAt],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearFaceMapConstMeta => const TaskConstMeta(
+    debugName: "face_map",
+    argNames: ["root", "playerId", "club", "recordedAt"],
+  );
 
   @override
   Future<PowderView> appApiPowderFreshPowderBaseline({
@@ -838,7 +1326,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 25,
             port: port_,
           );
         },
@@ -860,6 +1348,172 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<GearChoices> appApiGearGearChoices({
+    required String root,
+    required String playerId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 26,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_choices,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearGearChoicesConstMeta,
+        argValues: [root, playerId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearGearChoicesConstMeta => const TaskConstMeta(
+    debugName: "gear_choices",
+    argNames: ["root", "playerId"],
+  );
+
+  @override
+  Future<GearDatabaseView> appApiGearGearDatabase({required String root}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 27,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_database_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearGearDatabaseConstMeta,
+        argValues: [root],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearGearDatabaseConstMeta =>
+      const TaskConstMeta(debugName: "gear_database", argNames: ["root"]);
+
+  @override
+  Future<GearFindingView> appApiGearGearFinding({
+    required String root,
+    required String findingId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(findingId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 28,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_finding_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearGearFindingConstMeta,
+        argValues: [root, findingId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearGearFindingConstMeta => const TaskConstMeta(
+    debugName: "gear_finding",
+    argNames: ["root", "findingId"],
+  );
+
+  @override
+  Future<List<GearRequestView>> appApiGearGearRequests({
+    required String root,
+    required String playerId,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 29,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_gear_request_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearGearRequestsConstMeta,
+        argValues: [root, playerId],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearGearRequestsConstMeta => const TaskConstMeta(
+    debugName: "gear_requests",
+    argNames: ["root", "playerId"],
+  );
+
+  @override
+  Future<List<GearHit>> appApiGearGearSearch({
+    required String root,
+    required GearKind kind,
+    required String query,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_gear_kind(kind, serializer);
+          sse_encode_String(query, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 30,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_gear_hit,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearGearSearchConstMeta,
+        argValues: [root, kind, query],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearGearSearchConstMeta => const TaskConstMeta(
+    debugName: "gear_search",
+    argNames: ["root", "kind", "query"],
+  );
+
+  @override
   Future<AppState> appApiSetupGetState({required String root}) {
     return handler.executeNormal(
       NormalTask(
@@ -869,7 +1523,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 31,
             port: port_,
           );
         },
@@ -901,7 +1555,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 32,
             port: port_,
           );
         },
@@ -930,7 +1584,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 33,
             port: port_,
           );
         },
@@ -962,7 +1616,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 34,
             port: port_,
           );
         },
@@ -992,7 +1646,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 35,
             port: port_,
           );
         },
@@ -1024,7 +1678,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 36,
             port: port_,
           );
         },
@@ -1058,7 +1712,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 37,
             port: port_,
           );
         },
@@ -1090,7 +1744,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 38,
             port: port_,
           );
         },
@@ -1118,7 +1772,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 39,
             port: port_,
           );
         },
@@ -1156,7 +1810,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 40,
             port: port_,
           );
         },
@@ -1196,7 +1850,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 41,
             port: port_,
           );
         },
@@ -1232,7 +1886,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 42,
             port: port_,
           );
         },
@@ -1267,7 +1921,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 28,
+            funcId: 43,
             port: port_,
           );
         },
@@ -1303,7 +1957,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 29,
+            funcId: 44,
             port: port_,
           );
         },
@@ -1333,7 +1987,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 30,
+            funcId: 45,
             port: port_,
           );
         },
@@ -1363,7 +2017,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 31,
+            funcId: 46,
             port: port_,
           );
         },
@@ -1394,7 +2048,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 32,
+            funcId: 47,
             port: port_,
           );
         },
@@ -1430,7 +2084,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 33,
+            funcId: 48,
             port: port_,
           );
         },
@@ -1449,6 +2103,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     debugName: "remove_bag_slot",
     argNames: ["root", "playerId", "club", "now"],
   );
+
+  @override
+  Future<GearRequestView> appApiGearRequestGear({required GearAsk ask}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_box_autoadd_gear_ask(ask, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 49,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_gear_request_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearRequestGearConstMeta,
+        argValues: [ask],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearRequestGearConstMeta =>
+      const TaskConstMeta(debugName: "request_gear", argNames: ["ask"]);
 
   @override
   Future<List<BagSlot>> appApiSetupSetBagSlot({
@@ -1470,7 +2152,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 34,
+            funcId: 50,
             port: port_,
           );
         },
@@ -1510,7 +2192,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 35,
+            funcId: 51,
             port: port_,
           );
         },
@@ -1552,7 +2234,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 36,
+            funcId: 52,
             port: port_,
           );
         },
@@ -1592,7 +2274,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 37,
+            funcId: 53,
             port: port_,
           );
         },
@@ -1632,7 +2314,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 38,
+            funcId: 54,
             port: port_,
           );
         },
@@ -1666,7 +2348,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 39,
+            funcId: 55,
             port: port_,
           );
         },
@@ -1700,7 +2382,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 40,
+            funcId: 56,
             port: port_,
           );
         },
@@ -1738,7 +2420,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 41,
+            funcId: 57,
             port: port_,
           );
         },
@@ -1776,7 +2458,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 42,
+            funcId: 58,
             port: port_,
           );
         },
@@ -1812,7 +2494,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 43,
+            funcId: 59,
             port: port_,
           );
         },
@@ -1893,6 +2575,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  BagSceneView dco_decode_bag_scene_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return BagSceneView(
+      playerId: dco_decode_String(arr[0]),
+      nodes: dco_decode_list_gear_node_view(arr[1]),
+      bag: dco_decode_scene_gear_view(arr[2]),
+      ball: dco_decode_scene_gear_view(arr[3]),
+      clubs: dco_decode_list_scene_club_view(arr[4]),
+      shelfClubs: dco_decode_list_scene_club_view(arr[5]),
+      shelfBalls: dco_decode_list_scene_gear_view(arr[6]),
+    );
+  }
+
+  @protected
   BagSlot dco_decode_bag_slot(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -1902,6 +2601,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       club: dco_decode_String(arr[0]),
       loftDeg: dco_decode_opt_box_autoadd_f_64(arr[1]),
       loftDisplay: dco_decode_opt_String(arr[2]),
+    );
+  }
+
+  @protected
+  BallClubView dco_decode_ball_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return BallClubView(
+      club: dco_decode_String(arr[0]),
+      recordedAt: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      numbers: dco_decode_club_numbers_view(arr[3]),
+    );
+  }
+
+  @protected
+  BallView dco_decode_ball_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return BallView(
+      from: dco_decode_String(arr[0]),
+      title: dco_decode_String(arr[1]),
+      dates: dco_decode_String(arr[2]),
+      sections: dco_decode_list_spec_section_view(arr[3]),
+      drawingNote: dco_decode_opt_String(arr[4]),
+      clubs: dco_decode_list_ball_club_view(arr[5]),
     );
   }
 
@@ -1944,6 +2673,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ChosenView dco_decode_box_autoadd_chosen_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_chosen_view(raw);
+  }
+
+  @protected
+  ClubGradesView dco_decode_box_autoadd_club_grades_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_club_grades_view(raw);
+  }
+
+  @protected
+  ClubNumbersView dco_decode_box_autoadd_club_numbers_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_club_numbers_view(raw);
+  }
+
+  @protected
   DrillCall dco_decode_box_autoadd_drill_call(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_drill_call(raw);
@@ -1959,6 +2706,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   double dco_decode_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as double;
+  }
+
+  @protected
+  FaceImageView dco_decode_box_autoadd_face_image_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_face_image_view(raw);
+  }
+
+  @protected
+  FaceMapView dco_decode_box_autoadd_face_map_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_face_map_view(raw);
+  }
+
+  @protected
+  GearAsk dco_decode_box_autoadd_gear_ask(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_gear_ask(raw);
+  }
+
+  @protected
+  GearFinish dco_decode_box_autoadd_gear_finish(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_gear_finish(raw);
   }
 
   @protected
@@ -2022,9 +2793,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderProgressView dco_decode_box_autoadd_powder_progress_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_powder_progress_view(raw);
+  }
+
+  @protected
   PowderStage dco_decode_box_autoadd_powder_stage(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_powder_stage(raw);
+  }
+
+  @protected
+  ProgressView dco_decode_box_autoadd_progress_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_progress_view(raw);
   }
 
   @protected
@@ -2094,6 +2877,51 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ChosenClub dco_decode_chosen_club(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return ChosenClub(
+      club: dco_decode_String(arr[0]),
+      chosen: dco_decode_opt_box_autoadd_chosen_view(arr[1]),
+    );
+  }
+
+  @protected
+  ChosenView dco_decode_chosen_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return ChosenView(
+      findingId: dco_decode_String(arr[0]),
+      variant: dco_decode_opt_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      variantName: dco_decode_opt_String(arr[3]),
+    );
+  }
+
+  @protected
+  ClubGradesView dco_decode_club_grades_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return ClubGradesView(
+      preamble: dco_decode_String(arr[0]),
+      nShots: dco_decode_i_64(arr[1]),
+      shots: dco_decode_String(arr[2]),
+      topics: dco_decode_list_topic_view(arr[3]),
+      noTopics: dco_decode_opt_String(arr[4]),
+      blend: dco_decode_opt_box_autoadd_blend_view(arr[5]),
+      strengths: dco_decode_list_finding_view(arr[6]),
+      weaknesses: dco_decode_list_finding_view(arr[7]),
+      nothingListed: dco_decode_opt_String(arr[8]),
+    );
+  }
+
+  @protected
   ClubLevelRow dco_decode_club_level_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -2103,6 +2931,50 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       club: dco_decode_String(arr[0]),
       stageName: dco_decode_String(arr[1]),
       levelLine: dco_decode_String(arr[2]),
+    );
+  }
+
+  @protected
+  ClubNumbersView dco_decode_club_numbers_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return ClubNumbersView(
+      nShots: dco_decode_i_64(arr[0]),
+      shots: dco_decode_String(arr[1]),
+      numbers: dco_decode_list_number_row(arr[2]),
+    );
+  }
+
+  @protected
+  ClubSpecsView dco_decode_club_specs_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return ClubSpecsView(
+      club: dco_decode_String(arr[0]),
+      recordedAt: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      sections: dco_decode_list_spec_section_view(arr[3]),
+      drawingNote: dco_decode_opt_String(arr[4]),
+    );
+  }
+
+  @protected
+  ClubStatsView dco_decode_club_stats_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return ClubStatsView(
+      club: dco_decode_String(arr[0]),
+      recordedAt: dco_decode_String(arr[1]),
+      impact: dco_decode_opt_box_autoadd_progress_view(arr[2]),
+      lowPoint: dco_decode_opt_box_autoadd_powder_progress_view(arr[3]),
+      numbers: dco_decode_opt_box_autoadd_club_numbers_view(arr[4]),
+      grades: dco_decode_opt_box_autoadd_club_grades_view(arr[5]),
     );
   }
 
@@ -2216,6 +3088,54 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  FaceDotView dco_decode_face_dot_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return FaceDotView(
+      number: dco_decode_i_64(arr[0]),
+      uv: dco_decode_list_prim_f_64_strict(arr[1]),
+      atMm: dco_decode_list_prim_f_64_strict(arr[2]),
+      onFace: dco_decode_bool(arr[3]),
+    );
+  }
+
+  @protected
+  FaceImageView dco_decode_face_image_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return FaceImageView(
+      width: dco_decode_i_64(arr[0]),
+      height: dco_decode_i_64(arr[1]),
+      rgba: dco_decode_list_prim_u_8_strict(arr[2]),
+    );
+  }
+
+  @protected
+  FaceMapView dco_decode_face_map_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 11)
+      throw Exception('unexpected arr length: expect 11 but see ${arr.length}');
+    return FaceMapView(
+      club: dco_decode_String(arr[0]),
+      recordedAt: dco_decode_String(arr[1]),
+      group: dco_decode_String(arr[2]),
+      widthMm: dco_decode_f_64(arr[3]),
+      heightMm: dco_decode_f_64(arr[4]),
+      frame: dco_decode_list_prim_f_64_strict(arr[5]),
+      dots: dco_decode_list_face_dot_view(arr[6]),
+      dotsImage: dco_decode_face_image_view(arr[7]),
+      heatImage: dco_decode_opt_box_autoadd_face_image_view(arr[8]),
+      heatMapNeeds: dco_decode_opt_String(arr[9]),
+      offFace: dco_decode_opt_String(arr[10]),
+    );
+  }
+
+  @protected
   FieldEdit dco_decode_field_edit(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -2237,6 +3157,177 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return FindingView(
       metric: dco_decode_String(arr[0]),
       text: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  GearAsk dco_decode_gear_ask(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return GearAsk(
+      root: dco_decode_String(arr[0]),
+      playerId: dco_decode_String(arr[1]),
+      kind: dco_decode_gear_kind(arr[2]),
+      make: dco_decode_String(arr[3]),
+      model: dco_decode_String(arr[4]),
+      modelYear: dco_decode_opt_box_autoadd_i_64(arr[5]),
+      notes: dco_decode_String(arr[6]),
+      photo: dco_decode_opt_String(arr[7]),
+      now: dco_decode_String(arr[8]),
+    );
+  }
+
+  @protected
+  GearChoices dco_decode_gear_choices(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return GearChoices(
+      playerId: dco_decode_String(arr[0]),
+      bag: dco_decode_opt_box_autoadd_chosen_view(arr[1]),
+      ball: dco_decode_opt_box_autoadd_chosen_view(arr[2]),
+      clubs: dco_decode_list_chosen_club(arr[3]),
+      ask: dco_decode_list_same_club_question(arr[4]),
+    );
+  }
+
+  @protected
+  GearDatabaseView dco_decode_gear_database_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return GearDatabaseView(
+      revision: dco_decode_i_64(arr[0]),
+      pushed: dco_decode_bool(arr[1]),
+      findings: dco_decode_i_64(arr[2]),
+      summary: dco_decode_String(arr[3]),
+      passedOver: dco_decode_opt_String(arr[4]),
+    );
+  }
+
+  @protected
+  GearFindingView dco_decode_gear_finding_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return GearFindingView(
+      findingId: dco_decode_String(arr[0]),
+      kind: dco_decode_gear_kind(arr[1]),
+      title: dco_decode_String(arr[2]),
+      make: dco_decode_String(arr[3]),
+      model: dco_decode_String(arr[4]),
+      modelYear: dco_decode_opt_box_autoadd_i_64(arr[5]),
+      clubs: dco_decode_list_String(arr[6]),
+      variants: dco_decode_list_gear_variant_view(arr[7]),
+    );
+  }
+
+  @protected
+  GearFinish dco_decode_gear_finish(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return GearFinish.values[raw as int];
+  }
+
+  @protected
+  GearHit dco_decode_gear_hit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return GearHit(
+      findingId: dco_decode_String(arr[0]),
+      kind: dco_decode_gear_kind(arr[1]),
+      title: dco_decode_String(arr[2]),
+      detail: dco_decode_opt_String(arr[3]),
+    );
+  }
+
+  @protected
+  GearKind dco_decode_gear_kind(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return GearKind.values[raw as int];
+  }
+
+  @protected
+  GearNodeView dco_decode_gear_node_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return GearNodeView(
+      name: dco_decode_String(arr[0]),
+      gmesh: dco_decode_String(arr[1]),
+      paints: dco_decode_list_gear_paint_view(arr[2]),
+      words: dco_decode_list_gear_words_view(arr[3]),
+      inBag: dco_decode_opt_list_prim_f_64_strict(arr[4]),
+      fanned: dco_decode_opt_list_prim_f_64_strict(arr[5]),
+      shelved: dco_decode_opt_list_prim_f_64_strict(arr[6]),
+    );
+  }
+
+  @protected
+  GearPaintView dco_decode_gear_paint_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return GearPaintView(
+      material: dco_decode_String(arr[0]),
+      rgb: dco_decode_opt_list_prim_i_64_strict(arr[1]),
+      finish: dco_decode_opt_box_autoadd_gear_finish(arr[2]),
+    );
+  }
+
+  @protected
+  GearRequestView dco_decode_gear_request_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return GearRequestView(
+      requestId: dco_decode_String(arr[0]),
+      kind: dco_decode_gear_kind(arr[1]),
+      title: dco_decode_String(arr[2]),
+      notes: dco_decode_String(arr[3]),
+      photo: dco_decode_opt_String(arr[4]),
+      requestedAt: dco_decode_String(arr[5]),
+      status: dco_decode_String(arr[6]),
+      found: dco_decode_list_gear_hit(arr[7]),
+    );
+  }
+
+  @protected
+  GearVariantView dco_decode_gear_variant_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 3)
+      throw Exception('unexpected arr length: expect 3 but see ${arr.length}');
+    return GearVariantView(
+      id: dco_decode_String(arr[0]),
+      name: dco_decode_String(arr[1]),
+      clubs: dco_decode_list_String(arr[2]),
+    );
+  }
+
+  @protected
+  GearWordsView dco_decode_gear_words_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return GearWordsView(
+      group: dco_decode_String(arr[0]),
+      text: dco_decode_String(arr[1]),
+      rgb: dco_decode_opt_list_prim_i_64_strict(arr[2]),
+      uvMin: dco_decode_list_prim_f_64_strict(arr[3]),
+      uvMax: dco_decode_list_prim_f_64_strict(arr[4]),
+      widthMm: dco_decode_f_64(arr[5]),
+      heightMm: dco_decode_f_64(arr[6]),
     );
   }
 
@@ -2348,9 +3439,21 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<BallClubView> dco_decode_list_ball_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_ball_club_view).toList();
+  }
+
+  @protected
   List<CardRow> dco_decode_list_card_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_card_row).toList();
+  }
+
+  @protected
+  List<ChosenClub> dco_decode_list_chosen_club(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_chosen_club).toList();
   }
 
   @protected
@@ -2372,6 +3475,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<FaceDotView> dco_decode_list_face_dot_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_face_dot_view).toList();
+  }
+
+  @protected
   List<FieldEdit> dco_decode_list_field_edit(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_field_edit).toList();
@@ -2381,6 +3490,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<FindingView> dco_decode_list_finding_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_finding_view).toList();
+  }
+
+  @protected
+  List<GearHit> dco_decode_list_gear_hit(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_gear_hit).toList();
+  }
+
+  @protected
+  List<GearNodeView> dco_decode_list_gear_node_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_gear_node_view).toList();
+  }
+
+  @protected
+  List<GearPaintView> dco_decode_list_gear_paint_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_gear_paint_view).toList();
+  }
+
+  @protected
+  List<GearRequestView> dco_decode_list_gear_request_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_gear_request_view).toList();
+  }
+
+  @protected
+  List<GearVariantView> dco_decode_list_gear_variant_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_gear_variant_view).toList();
+  }
+
+  @protected
+  List<GearWordsView> dco_decode_list_gear_words_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_gear_words_view).toList();
   }
 
   @protected
@@ -2406,6 +3551,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>)
         .map(dco_decode_list_prim_f_64_strict)
+        .toList();
+  }
+
+  @protected
+  List<Int64List> dco_decode_list_list_prim_i_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_list_prim_i_64_strict)
         .toList();
   }
 
@@ -2470,6 +3623,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<SameClubQuestion> dco_decode_list_same_club_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_same_club_question).toList();
+  }
+
+  @protected
+  List<SceneClubView> dco_decode_list_scene_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_scene_club_view).toList();
+  }
+
+  @protected
+  List<SceneGearView> dco_decode_list_scene_gear_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_scene_gear_view).toList();
+  }
+
+  @protected
   List<SessionView> dco_decode_list_session_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_session_view).toList();
@@ -2479,6 +3650,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<ShotRow> dco_decode_list_shot_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_shot_row).toList();
+  }
+
+  @protected
+  List<SpecRowView> dco_decode_list_spec_row_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_spec_row_view).toList();
+  }
+
+  @protected
+  List<SpecSectionView> dco_decode_list_spec_section_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_spec_section_view).toList();
   }
 
   @protected
@@ -2583,6 +3766,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ChosenView? dco_decode_opt_box_autoadd_chosen_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_chosen_view(raw);
+  }
+
+  @protected
+  ClubGradesView? dco_decode_opt_box_autoadd_club_grades_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_club_grades_view(raw);
+  }
+
+  @protected
+  ClubNumbersView? dco_decode_opt_box_autoadd_club_numbers_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_club_numbers_view(raw);
+  }
+
+  @protected
   DrillCall? dco_decode_opt_box_autoadd_drill_call(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_drill_call(raw);
@@ -2598,6 +3799,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   double? dco_decode_opt_box_autoadd_f_64(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_f_64(raw);
+  }
+
+  @protected
+  FaceImageView? dco_decode_opt_box_autoadd_face_image_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_face_image_view(raw);
+  }
+
+  @protected
+  FaceMapView? dco_decode_opt_box_autoadd_face_map_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_face_map_view(raw);
+  }
+
+  @protected
+  GearFinish? dco_decode_opt_box_autoadd_gear_finish(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_gear_finish(raw);
   }
 
   @protected
@@ -2649,9 +3868,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderProgressView? dco_decode_opt_box_autoadd_powder_progress_view(
+    dynamic raw,
+  ) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_powder_progress_view(raw);
+  }
+
+  @protected
   PowderStage? dco_decode_opt_box_autoadd_powder_stage(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_powder_stage(raw);
+  }
+
+  @protected
+  ProgressView? dco_decode_opt_box_autoadd_progress_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_progress_view(raw);
   }
 
   @protected
@@ -2692,6 +3927,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TargetShape? dco_decode_opt_box_autoadd_target_shape(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_target_shape(raw);
+  }
+
+  @protected
+  Float64List? dco_decode_opt_list_prim_f_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_prim_f_64_strict(raw);
+  }
+
+  @protected
+  Int64List? dco_decode_opt_list_prim_i_64_strict(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_list_prim_i_64_strict(raw);
   }
 
   @protected
@@ -3028,6 +4275,54 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  SameClubQuestion dco_decode_same_club_question(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return SameClubQuestion(
+      club: dco_decode_String(arr[0]),
+      earlier: dco_decode_String(arr[1]),
+      question: dco_decode_String(arr[2]),
+      explanation: dco_decode_String(arr[3]),
+      yes: dco_decode_String(arr[4]),
+      no: dco_decode_String(arr[5]),
+    );
+  }
+
+  @protected
+  SceneClubView dco_decode_scene_club_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 7)
+      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    return SceneClubView(
+      club: dco_decode_String(arr[0]),
+      recordedAt: dco_decode_String(arr[1]),
+      title: dco_decode_String(arr[2]),
+      dates: dco_decode_String(arr[3]),
+      headNode: dco_decode_opt_String(arr[4]),
+      shaftNode: dco_decode_opt_String(arr[5]),
+      note: dco_decode_opt_String(arr[6]),
+    );
+  }
+
+  @protected
+  SceneGearView dco_decode_scene_gear_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return SceneGearView(
+      title: dco_decode_String(arr[0]),
+      from: dco_decode_opt_String(arr[1]),
+      dates: dco_decode_opt_String(arr[2]),
+      node: dco_decode_opt_String(arr[3]),
+      note: dco_decode_opt_String(arr[4]),
+    );
+  }
+
+  @protected
   SessionView dco_decode_session_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -3124,6 +4419,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       untracked: dco_decode_bool(arr[15]),
       photoPath: dco_decode_opt_String(arr[16]),
       leftOut: dco_decode_list_String(arr[17]),
+    );
+  }
+
+  @protected
+  SpecRowView dco_decode_spec_row_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return SpecRowView(
+      field: dco_decode_String(arr[0]),
+      label: dco_decode_String(arr[1]),
+      display: dco_decode_String(arr[2]),
+      unit: dco_decode_opt_String(arr[3]),
+      swatches: dco_decode_list_list_prim_i_64_strict(arr[4]),
+      source: dco_decode_String(arr[5]),
+    );
+  }
+
+  @protected
+  SpecSectionView dco_decode_spec_section_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return SpecSectionView(
+      title: dco_decode_String(arr[0]),
+      rows: dco_decode_list_spec_row_view(arr[1]),
     );
   }
 
@@ -3441,6 +4764,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  BagSceneView sse_decode_bag_scene_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_playerId = sse_decode_String(deserializer);
+    var var_nodes = sse_decode_list_gear_node_view(deserializer);
+    var var_bag = sse_decode_scene_gear_view(deserializer);
+    var var_ball = sse_decode_scene_gear_view(deserializer);
+    var var_clubs = sse_decode_list_scene_club_view(deserializer);
+    var var_shelfClubs = sse_decode_list_scene_club_view(deserializer);
+    var var_shelfBalls = sse_decode_list_scene_gear_view(deserializer);
+    return BagSceneView(
+      playerId: var_playerId,
+      nodes: var_nodes,
+      bag: var_bag,
+      ball: var_ball,
+      clubs: var_clubs,
+      shelfClubs: var_shelfClubs,
+      shelfBalls: var_shelfBalls,
+    );
+  }
+
+  @protected
   BagSlot sse_decode_bag_slot(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_club = sse_decode_String(deserializer);
@@ -3450,6 +4794,40 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       club: var_club,
       loftDeg: var_loftDeg,
       loftDisplay: var_loftDisplay,
+    );
+  }
+
+  @protected
+  BallClubView sse_decode_ball_club_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_recordedAt = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_numbers = sse_decode_club_numbers_view(deserializer);
+    return BallClubView(
+      club: var_club,
+      recordedAt: var_recordedAt,
+      title: var_title,
+      numbers: var_numbers,
+    );
+  }
+
+  @protected
+  BallView sse_decode_ball_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_from = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_dates = sse_decode_String(deserializer);
+    var var_sections = sse_decode_list_spec_section_view(deserializer);
+    var var_drawingNote = sse_decode_opt_String(deserializer);
+    var var_clubs = sse_decode_list_ball_club_view(deserializer);
+    return BallView(
+      from: var_from,
+      title: var_title,
+      dates: var_dates,
+      sections: var_sections,
+      drawingNote: var_drawingNote,
+      clubs: var_clubs,
     );
   }
 
@@ -3493,6 +4871,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ChosenView sse_decode_box_autoadd_chosen_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_chosen_view(deserializer));
+  }
+
+  @protected
+  ClubGradesView sse_decode_box_autoadd_club_grades_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_club_grades_view(deserializer));
+  }
+
+  @protected
+  ClubNumbersView sse_decode_box_autoadd_club_numbers_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_club_numbers_view(deserializer));
+  }
+
+  @protected
   DrillCall sse_decode_box_autoadd_drill_call(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_drill_call(deserializer));
@@ -3508,6 +4908,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   double sse_decode_box_autoadd_f_64(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_f_64(deserializer));
+  }
+
+  @protected
+  FaceImageView sse_decode_box_autoadd_face_image_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_face_image_view(deserializer));
+  }
+
+  @protected
+  FaceMapView sse_decode_box_autoadd_face_map_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_face_map_view(deserializer));
+  }
+
+  @protected
+  GearAsk sse_decode_box_autoadd_gear_ask(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_gear_ask(deserializer));
+  }
+
+  @protected
+  GearFinish sse_decode_box_autoadd_gear_finish(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_gear_finish(deserializer));
   }
 
   @protected
@@ -3579,11 +5007,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderProgressView sse_decode_box_autoadd_powder_progress_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_powder_progress_view(deserializer));
+  }
+
+  @protected
   PowderStage sse_decode_box_autoadd_powder_stage(
     SseDeserializer deserializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_powder_stage(deserializer));
+  }
+
+  @protected
+  ProgressView sse_decode_box_autoadd_progress_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_progress_view(deserializer));
   }
 
   @protected
@@ -3664,6 +5108,54 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ChosenClub sse_decode_chosen_club(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_chosen = sse_decode_opt_box_autoadd_chosen_view(deserializer);
+    return ChosenClub(club: var_club, chosen: var_chosen);
+  }
+
+  @protected
+  ChosenView sse_decode_chosen_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_findingId = sse_decode_String(deserializer);
+    var var_variant = sse_decode_opt_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_variantName = sse_decode_opt_String(deserializer);
+    return ChosenView(
+      findingId: var_findingId,
+      variant: var_variant,
+      title: var_title,
+      variantName: var_variantName,
+    );
+  }
+
+  @protected
+  ClubGradesView sse_decode_club_grades_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_preamble = sse_decode_String(deserializer);
+    var var_nShots = sse_decode_i_64(deserializer);
+    var var_shots = sse_decode_String(deserializer);
+    var var_topics = sse_decode_list_topic_view(deserializer);
+    var var_noTopics = sse_decode_opt_String(deserializer);
+    var var_blend = sse_decode_opt_box_autoadd_blend_view(deserializer);
+    var var_strengths = sse_decode_list_finding_view(deserializer);
+    var var_weaknesses = sse_decode_list_finding_view(deserializer);
+    var var_nothingListed = sse_decode_opt_String(deserializer);
+    return ClubGradesView(
+      preamble: var_preamble,
+      nShots: var_nShots,
+      shots: var_shots,
+      topics: var_topics,
+      noTopics: var_noTopics,
+      blend: var_blend,
+      strengths: var_strengths,
+      weaknesses: var_weaknesses,
+      nothingListed: var_nothingListed,
+    );
+  }
+
+  @protected
   ClubLevelRow sse_decode_club_level_row(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_club = sse_decode_String(deserializer);
@@ -3673,6 +5165,59 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       club: var_club,
       stageName: var_stageName,
       levelLine: var_levelLine,
+    );
+  }
+
+  @protected
+  ClubNumbersView sse_decode_club_numbers_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_nShots = sse_decode_i_64(deserializer);
+    var var_shots = sse_decode_String(deserializer);
+    var var_numbers = sse_decode_list_number_row(deserializer);
+    return ClubNumbersView(
+      nShots: var_nShots,
+      shots: var_shots,
+      numbers: var_numbers,
+    );
+  }
+
+  @protected
+  ClubSpecsView sse_decode_club_specs_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_recordedAt = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_sections = sse_decode_list_spec_section_view(deserializer);
+    var var_drawingNote = sse_decode_opt_String(deserializer);
+    return ClubSpecsView(
+      club: var_club,
+      recordedAt: var_recordedAt,
+      title: var_title,
+      sections: var_sections,
+      drawingNote: var_drawingNote,
+    );
+  }
+
+  @protected
+  ClubStatsView sse_decode_club_stats_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_recordedAt = sse_decode_String(deserializer);
+    var var_impact = sse_decode_opt_box_autoadd_progress_view(deserializer);
+    var var_lowPoint = sse_decode_opt_box_autoadd_powder_progress_view(
+      deserializer,
+    );
+    var var_numbers = sse_decode_opt_box_autoadd_club_numbers_view(
+      deserializer,
+    );
+    var var_grades = sse_decode_opt_box_autoadd_club_grades_view(deserializer);
+    return ClubStatsView(
+      club: var_club,
+      recordedAt: var_recordedAt,
+      impact: var_impact,
+      lowPoint: var_lowPoint,
+      numbers: var_numbers,
+      grades: var_grades,
     );
   }
 
@@ -3809,6 +5354,61 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  FaceDotView sse_decode_face_dot_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_number = sse_decode_i_64(deserializer);
+    var var_uv = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_atMm = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_onFace = sse_decode_bool(deserializer);
+    return FaceDotView(
+      number: var_number,
+      uv: var_uv,
+      atMm: var_atMm,
+      onFace: var_onFace,
+    );
+  }
+
+  @protected
+  FaceImageView sse_decode_face_image_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_width = sse_decode_i_64(deserializer);
+    var var_height = sse_decode_i_64(deserializer);
+    var var_rgba = sse_decode_list_prim_u_8_strict(deserializer);
+    return FaceImageView(width: var_width, height: var_height, rgba: var_rgba);
+  }
+
+  @protected
+  FaceMapView sse_decode_face_map_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_recordedAt = sse_decode_String(deserializer);
+    var var_group = sse_decode_String(deserializer);
+    var var_widthMm = sse_decode_f_64(deserializer);
+    var var_heightMm = sse_decode_f_64(deserializer);
+    var var_frame = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_dots = sse_decode_list_face_dot_view(deserializer);
+    var var_dotsImage = sse_decode_face_image_view(deserializer);
+    var var_heatImage = sse_decode_opt_box_autoadd_face_image_view(
+      deserializer,
+    );
+    var var_heatMapNeeds = sse_decode_opt_String(deserializer);
+    var var_offFace = sse_decode_opt_String(deserializer);
+    return FaceMapView(
+      club: var_club,
+      recordedAt: var_recordedAt,
+      group: var_group,
+      widthMm: var_widthMm,
+      heightMm: var_heightMm,
+      frame: var_frame,
+      dots: var_dots,
+      dotsImage: var_dotsImage,
+      heatImage: var_heatImage,
+      heatMapNeeds: var_heatMapNeeds,
+      offFace: var_offFace,
+    );
+  }
+
+  @protected
   FieldEdit sse_decode_field_edit(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_field = sse_decode_String(deserializer);
@@ -3827,6 +5427,204 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_metric = sse_decode_String(deserializer);
     var var_text = sse_decode_String(deserializer);
     return FindingView(metric: var_metric, text: var_text);
+  }
+
+  @protected
+  GearAsk sse_decode_gear_ask(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_root = sse_decode_String(deserializer);
+    var var_playerId = sse_decode_String(deserializer);
+    var var_kind = sse_decode_gear_kind(deserializer);
+    var var_make = sse_decode_String(deserializer);
+    var var_model = sse_decode_String(deserializer);
+    var var_modelYear = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_notes = sse_decode_String(deserializer);
+    var var_photo = sse_decode_opt_String(deserializer);
+    var var_now = sse_decode_String(deserializer);
+    return GearAsk(
+      root: var_root,
+      playerId: var_playerId,
+      kind: var_kind,
+      make: var_make,
+      model: var_model,
+      modelYear: var_modelYear,
+      notes: var_notes,
+      photo: var_photo,
+      now: var_now,
+    );
+  }
+
+  @protected
+  GearChoices sse_decode_gear_choices(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_playerId = sse_decode_String(deserializer);
+    var var_bag = sse_decode_opt_box_autoadd_chosen_view(deserializer);
+    var var_ball = sse_decode_opt_box_autoadd_chosen_view(deserializer);
+    var var_clubs = sse_decode_list_chosen_club(deserializer);
+    var var_ask = sse_decode_list_same_club_question(deserializer);
+    return GearChoices(
+      playerId: var_playerId,
+      bag: var_bag,
+      ball: var_ball,
+      clubs: var_clubs,
+      ask: var_ask,
+    );
+  }
+
+  @protected
+  GearDatabaseView sse_decode_gear_database_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_revision = sse_decode_i_64(deserializer);
+    var var_pushed = sse_decode_bool(deserializer);
+    var var_findings = sse_decode_i_64(deserializer);
+    var var_summary = sse_decode_String(deserializer);
+    var var_passedOver = sse_decode_opt_String(deserializer);
+    return GearDatabaseView(
+      revision: var_revision,
+      pushed: var_pushed,
+      findings: var_findings,
+      summary: var_summary,
+      passedOver: var_passedOver,
+    );
+  }
+
+  @protected
+  GearFindingView sse_decode_gear_finding_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_findingId = sse_decode_String(deserializer);
+    var var_kind = sse_decode_gear_kind(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_make = sse_decode_String(deserializer);
+    var var_model = sse_decode_String(deserializer);
+    var var_modelYear = sse_decode_opt_box_autoadd_i_64(deserializer);
+    var var_clubs = sse_decode_list_String(deserializer);
+    var var_variants = sse_decode_list_gear_variant_view(deserializer);
+    return GearFindingView(
+      findingId: var_findingId,
+      kind: var_kind,
+      title: var_title,
+      make: var_make,
+      model: var_model,
+      modelYear: var_modelYear,
+      clubs: var_clubs,
+      variants: var_variants,
+    );
+  }
+
+  @protected
+  GearFinish sse_decode_gear_finish(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return GearFinish.values[inner];
+  }
+
+  @protected
+  GearHit sse_decode_gear_hit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_findingId = sse_decode_String(deserializer);
+    var var_kind = sse_decode_gear_kind(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_detail = sse_decode_opt_String(deserializer);
+    return GearHit(
+      findingId: var_findingId,
+      kind: var_kind,
+      title: var_title,
+      detail: var_detail,
+    );
+  }
+
+  @protected
+  GearKind sse_decode_gear_kind(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return GearKind.values[inner];
+  }
+
+  @protected
+  GearNodeView sse_decode_gear_node_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_gmesh = sse_decode_String(deserializer);
+    var var_paints = sse_decode_list_gear_paint_view(deserializer);
+    var var_words = sse_decode_list_gear_words_view(deserializer);
+    var var_inBag = sse_decode_opt_list_prim_f_64_strict(deserializer);
+    var var_fanned = sse_decode_opt_list_prim_f_64_strict(deserializer);
+    var var_shelved = sse_decode_opt_list_prim_f_64_strict(deserializer);
+    return GearNodeView(
+      name: var_name,
+      gmesh: var_gmesh,
+      paints: var_paints,
+      words: var_words,
+      inBag: var_inBag,
+      fanned: var_fanned,
+      shelved: var_shelved,
+    );
+  }
+
+  @protected
+  GearPaintView sse_decode_gear_paint_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_material = sse_decode_String(deserializer);
+    var var_rgb = sse_decode_opt_list_prim_i_64_strict(deserializer);
+    var var_finish = sse_decode_opt_box_autoadd_gear_finish(deserializer);
+    return GearPaintView(
+      material: var_material,
+      rgb: var_rgb,
+      finish: var_finish,
+    );
+  }
+
+  @protected
+  GearRequestView sse_decode_gear_request_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_requestId = sse_decode_String(deserializer);
+    var var_kind = sse_decode_gear_kind(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_notes = sse_decode_String(deserializer);
+    var var_photo = sse_decode_opt_String(deserializer);
+    var var_requestedAt = sse_decode_String(deserializer);
+    var var_status = sse_decode_String(deserializer);
+    var var_found = sse_decode_list_gear_hit(deserializer);
+    return GearRequestView(
+      requestId: var_requestId,
+      kind: var_kind,
+      title: var_title,
+      notes: var_notes,
+      photo: var_photo,
+      requestedAt: var_requestedAt,
+      status: var_status,
+      found: var_found,
+    );
+  }
+
+  @protected
+  GearVariantView sse_decode_gear_variant_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_id = sse_decode_String(deserializer);
+    var var_name = sse_decode_String(deserializer);
+    var var_clubs = sse_decode_list_String(deserializer);
+    return GearVariantView(id: var_id, name: var_name, clubs: var_clubs);
+  }
+
+  @protected
+  GearWordsView sse_decode_gear_words_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_group = sse_decode_String(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    var var_rgb = sse_decode_opt_list_prim_i_64_strict(deserializer);
+    var var_uvMin = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_uvMax = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_widthMm = sse_decode_f_64(deserializer);
+    var var_heightMm = sse_decode_f_64(deserializer);
+    return GearWordsView(
+      group: var_group,
+      text: var_text,
+      rgb: var_rgb,
+      uvMin: var_uvMin,
+      uvMax: var_uvMax,
+      widthMm: var_widthMm,
+      heightMm: var_heightMm,
+    );
   }
 
   @protected
@@ -3947,6 +5745,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<BallClubView> sse_decode_list_ball_club_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <BallClubView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_ball_club_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<CardRow> sse_decode_list_card_row(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -3954,6 +5766,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <CardRow>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_card_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<ChosenClub> sse_decode_list_chosen_club(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <ChosenClub>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_chosen_club(deserializer));
     }
     return ans_;
   }
@@ -3999,6 +5823,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<FaceDotView> sse_decode_list_face_dot_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <FaceDotView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_face_dot_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<FieldEdit> sse_decode_list_field_edit(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -4018,6 +5856,88 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <FindingView>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_finding_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<GearHit> sse_decode_list_gear_hit(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <GearHit>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_gear_hit(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<GearNodeView> sse_decode_list_gear_node_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <GearNodeView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_gear_node_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<GearPaintView> sse_decode_list_gear_paint_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <GearPaintView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_gear_paint_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<GearRequestView> sse_decode_list_gear_request_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <GearRequestView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_gear_request_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<GearVariantView> sse_decode_list_gear_variant_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <GearVariantView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_gear_variant_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<GearWordsView> sse_decode_list_gear_words_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <GearWordsView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_gear_words_view(deserializer));
     }
     return ans_;
   }
@@ -4068,6 +5988,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <Float64List>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_list_prim_f_64_strict(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<Int64List> sse_decode_list_list_prim_i_64_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <Int64List>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_list_prim_i_64_strict(deserializer));
     }
     return ans_;
   }
@@ -4188,6 +6122,48 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<SameClubQuestion> sse_decode_list_same_club_question(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SameClubQuestion>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_same_club_question(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<SceneClubView> sse_decode_list_scene_club_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SceneClubView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_scene_club_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<SceneGearView> sse_decode_list_scene_gear_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SceneGearView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_scene_gear_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<SessionView> sse_decode_list_session_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -4207,6 +6183,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var ans_ = <ShotRow>[];
     for (var idx_ = 0; idx_ < len_; ++idx_) {
       ans_.add(sse_decode_shot_row(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<SpecRowView> sse_decode_list_spec_row_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SpecRowView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_spec_row_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
+  List<SpecSectionView> sse_decode_list_spec_section_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <SpecSectionView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_spec_section_view(deserializer));
     }
     return ans_;
   }
@@ -4385,6 +6389,45 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  ChosenView? sse_decode_opt_box_autoadd_chosen_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_chosen_view(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ClubGradesView? sse_decode_opt_box_autoadd_club_grades_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_club_grades_view(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ClubNumbersView? sse_decode_opt_box_autoadd_club_numbers_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_club_numbers_view(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   DrillCall? sse_decode_opt_box_autoadd_drill_call(
     SseDeserializer deserializer,
   ) {
@@ -4416,6 +6459,45 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_f_64(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  FaceImageView? sse_decode_opt_box_autoadd_face_image_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_face_image_view(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  FaceMapView? sse_decode_opt_box_autoadd_face_map_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_face_map_view(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  GearFinish? sse_decode_opt_box_autoadd_gear_finish(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_gear_finish(deserializer));
     } else {
       return null;
     }
@@ -4522,6 +6604,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderProgressView? sse_decode_opt_box_autoadd_powder_progress_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_powder_progress_view(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   PowderStage? sse_decode_opt_box_autoadd_powder_stage(
     SseDeserializer deserializer,
   ) {
@@ -4529,6 +6624,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_powder_stage(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  ProgressView? sse_decode_opt_box_autoadd_progress_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_progress_view(deserializer));
     } else {
       return null;
     }
@@ -4605,6 +6713,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_target_shape(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  Float64List? sse_decode_opt_list_prim_f_64_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_prim_f_64_strict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  Int64List? sse_decode_opt_list_prim_i_64_strict(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_list_prim_i_64_strict(deserializer));
     } else {
       return null;
     }
@@ -5023,6 +7157,63 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  SameClubQuestion sse_decode_same_club_question(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_earlier = sse_decode_String(deserializer);
+    var var_question = sse_decode_String(deserializer);
+    var var_explanation = sse_decode_String(deserializer);
+    var var_yes = sse_decode_String(deserializer);
+    var var_no = sse_decode_String(deserializer);
+    return SameClubQuestion(
+      club: var_club,
+      earlier: var_earlier,
+      question: var_question,
+      explanation: var_explanation,
+      yes: var_yes,
+      no: var_no,
+    );
+  }
+
+  @protected
+  SceneClubView sse_decode_scene_club_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_club = sse_decode_String(deserializer);
+    var var_recordedAt = sse_decode_String(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    var var_dates = sse_decode_String(deserializer);
+    var var_headNode = sse_decode_opt_String(deserializer);
+    var var_shaftNode = sse_decode_opt_String(deserializer);
+    var var_note = sse_decode_opt_String(deserializer);
+    return SceneClubView(
+      club: var_club,
+      recordedAt: var_recordedAt,
+      title: var_title,
+      dates: var_dates,
+      headNode: var_headNode,
+      shaftNode: var_shaftNode,
+      note: var_note,
+    );
+  }
+
+  @protected
+  SceneGearView sse_decode_scene_gear_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_title = sse_decode_String(deserializer);
+    var var_from = sse_decode_opt_String(deserializer);
+    var var_dates = sse_decode_opt_String(deserializer);
+    var var_node = sse_decode_opt_String(deserializer);
+    var var_note = sse_decode_opt_String(deserializer);
+    return SceneGearView(
+      title: var_title,
+      from: var_from,
+      dates: var_dates,
+      node: var_node,
+      note: var_note,
+    );
+  }
+
+  @protected
   SessionView sse_decode_session_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_sessionId = sse_decode_String(deserializer);
@@ -5141,6 +7332,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       photoPath: var_photoPath,
       leftOut: var_leftOut,
     );
+  }
+
+  @protected
+  SpecRowView sse_decode_spec_row_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_field = sse_decode_String(deserializer);
+    var var_label = sse_decode_String(deserializer);
+    var var_display = sse_decode_String(deserializer);
+    var var_unit = sse_decode_opt_String(deserializer);
+    var var_swatches = sse_decode_list_list_prim_i_64_strict(deserializer);
+    var var_source = sse_decode_String(deserializer);
+    return SpecRowView(
+      field: var_field,
+      label: var_label,
+      display: var_display,
+      unit: var_unit,
+      swatches: var_swatches,
+      source: var_source,
+    );
+  }
+
+  @protected
+  SpecSectionView sse_decode_spec_section_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_title = sse_decode_String(deserializer);
+    var var_rows = sse_decode_list_spec_row_view(deserializer);
+    return SpecSectionView(title: var_title, rows: var_rows);
   }
 
   @protected
@@ -5464,11 +7682,43 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_bag_scene_view(BagSceneView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.playerId, serializer);
+    sse_encode_list_gear_node_view(self.nodes, serializer);
+    sse_encode_scene_gear_view(self.bag, serializer);
+    sse_encode_scene_gear_view(self.ball, serializer);
+    sse_encode_list_scene_club_view(self.clubs, serializer);
+    sse_encode_list_scene_club_view(self.shelfClubs, serializer);
+    sse_encode_list_scene_gear_view(self.shelfBalls, serializer);
+  }
+
+  @protected
   void sse_encode_bag_slot(BagSlot self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.club, serializer);
     sse_encode_opt_box_autoadd_f_64(self.loftDeg, serializer);
     sse_encode_opt_String(self.loftDisplay, serializer);
+  }
+
+  @protected
+  void sse_encode_ball_club_view(BallClubView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.recordedAt, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_club_numbers_view(self.numbers, serializer);
+  }
+
+  @protected
+  void sse_encode_ball_view(BallView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.from, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.dates, serializer);
+    sse_encode_list_spec_section_view(self.sections, serializer);
+    sse_encode_opt_String(self.drawingNote, serializer);
+    sse_encode_list_ball_club_view(self.clubs, serializer);
   }
 
   @protected
@@ -5514,6 +7764,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_chosen_view(
+    ChosenView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_chosen_view(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_club_grades_view(
+    ClubGradesView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_club_grades_view(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_club_numbers_view(
+    ClubNumbersView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_club_numbers_view(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_drill_call(
     DrillCall self,
     SseSerializer serializer,
@@ -5535,6 +7812,39 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_box_autoadd_f_64(double self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_f_64(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_face_image_view(
+    FaceImageView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_face_image_view(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_face_map_view(
+    FaceMapView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_face_map_view(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_gear_ask(GearAsk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_gear_ask(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_gear_finish(
+    GearFinish self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_gear_finish(self, serializer);
   }
 
   @protected
@@ -5625,12 +7935,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_powder_progress_view(
+    PowderProgressView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_powder_progress_view(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_powder_stage(
     PowderStage self,
     SseSerializer serializer,
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_powder_stage(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_progress_view(
+    ProgressView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_progress_view(self, serializer);
   }
 
   @protected
@@ -5716,11 +8044,82 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_chosen_club(ChosenClub self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_opt_box_autoadd_chosen_view(self.chosen, serializer);
+  }
+
+  @protected
+  void sse_encode_chosen_view(ChosenView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.findingId, serializer);
+    sse_encode_opt_String(self.variant, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_opt_String(self.variantName, serializer);
+  }
+
+  @protected
+  void sse_encode_club_grades_view(
+    ClubGradesView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.preamble, serializer);
+    sse_encode_i_64(self.nShots, serializer);
+    sse_encode_String(self.shots, serializer);
+    sse_encode_list_topic_view(self.topics, serializer);
+    sse_encode_opt_String(self.noTopics, serializer);
+    sse_encode_opt_box_autoadd_blend_view(self.blend, serializer);
+    sse_encode_list_finding_view(self.strengths, serializer);
+    sse_encode_list_finding_view(self.weaknesses, serializer);
+    sse_encode_opt_String(self.nothingListed, serializer);
+  }
+
+  @protected
   void sse_encode_club_level_row(ClubLevelRow self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.club, serializer);
     sse_encode_String(self.stageName, serializer);
     sse_encode_String(self.levelLine, serializer);
+  }
+
+  @protected
+  void sse_encode_club_numbers_view(
+    ClubNumbersView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.nShots, serializer);
+    sse_encode_String(self.shots, serializer);
+    sse_encode_list_number_row(self.numbers, serializer);
+  }
+
+  @protected
+  void sse_encode_club_specs_view(
+    ClubSpecsView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.recordedAt, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_list_spec_section_view(self.sections, serializer);
+    sse_encode_opt_String(self.drawingNote, serializer);
+  }
+
+  @protected
+  void sse_encode_club_stats_view(
+    ClubStatsView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.recordedAt, serializer);
+    sse_encode_opt_box_autoadd_progress_view(self.impact, serializer);
+    sse_encode_opt_box_autoadd_powder_progress_view(self.lowPoint, serializer);
+    sse_encode_opt_box_autoadd_club_numbers_view(self.numbers, serializer);
+    sse_encode_opt_box_autoadd_club_grades_view(self.grades, serializer);
   }
 
   @protected
@@ -5811,6 +8210,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_face_dot_view(FaceDotView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.number, serializer);
+    sse_encode_list_prim_f_64_strict(self.uv, serializer);
+    sse_encode_list_prim_f_64_strict(self.atMm, serializer);
+    sse_encode_bool(self.onFace, serializer);
+  }
+
+  @protected
+  void sse_encode_face_image_view(
+    FaceImageView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.width, serializer);
+    sse_encode_i_64(self.height, serializer);
+    sse_encode_list_prim_u_8_strict(self.rgba, serializer);
+  }
+
+  @protected
+  void sse_encode_face_map_view(FaceMapView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.recordedAt, serializer);
+    sse_encode_String(self.group, serializer);
+    sse_encode_f_64(self.widthMm, serializer);
+    sse_encode_f_64(self.heightMm, serializer);
+    sse_encode_list_prim_f_64_strict(self.frame, serializer);
+    sse_encode_list_face_dot_view(self.dots, serializer);
+    sse_encode_face_image_view(self.dotsImage, serializer);
+    sse_encode_opt_box_autoadd_face_image_view(self.heatImage, serializer);
+    sse_encode_opt_String(self.heatMapNeeds, serializer);
+    sse_encode_opt_String(self.offFace, serializer);
+  }
+
+  @protected
   void sse_encode_field_edit(FieldEdit self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.field, serializer);
@@ -5823,6 +8258,145 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.metric, serializer);
     sse_encode_String(self.text, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_ask(GearAsk self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.root, serializer);
+    sse_encode_String(self.playerId, serializer);
+    sse_encode_gear_kind(self.kind, serializer);
+    sse_encode_String(self.make, serializer);
+    sse_encode_String(self.model, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.modelYear, serializer);
+    sse_encode_String(self.notes, serializer);
+    sse_encode_opt_String(self.photo, serializer);
+    sse_encode_String(self.now, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_choices(GearChoices self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.playerId, serializer);
+    sse_encode_opt_box_autoadd_chosen_view(self.bag, serializer);
+    sse_encode_opt_box_autoadd_chosen_view(self.ball, serializer);
+    sse_encode_list_chosen_club(self.clubs, serializer);
+    sse_encode_list_same_club_question(self.ask, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_database_view(
+    GearDatabaseView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.revision, serializer);
+    sse_encode_bool(self.pushed, serializer);
+    sse_encode_i_64(self.findings, serializer);
+    sse_encode_String(self.summary, serializer);
+    sse_encode_opt_String(self.passedOver, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_finding_view(
+    GearFindingView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.findingId, serializer);
+    sse_encode_gear_kind(self.kind, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.make, serializer);
+    sse_encode_String(self.model, serializer);
+    sse_encode_opt_box_autoadd_i_64(self.modelYear, serializer);
+    sse_encode_list_String(self.clubs, serializer);
+    sse_encode_list_gear_variant_view(self.variants, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_finish(GearFinish self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_hit(GearHit self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.findingId, serializer);
+    sse_encode_gear_kind(self.kind, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_opt_String(self.detail, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_kind(GearKind self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_node_view(GearNodeView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_String(self.gmesh, serializer);
+    sse_encode_list_gear_paint_view(self.paints, serializer);
+    sse_encode_list_gear_words_view(self.words, serializer);
+    sse_encode_opt_list_prim_f_64_strict(self.inBag, serializer);
+    sse_encode_opt_list_prim_f_64_strict(self.fanned, serializer);
+    sse_encode_opt_list_prim_f_64_strict(self.shelved, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_paint_view(
+    GearPaintView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.material, serializer);
+    sse_encode_opt_list_prim_i_64_strict(self.rgb, serializer);
+    sse_encode_opt_box_autoadd_gear_finish(self.finish, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_request_view(
+    GearRequestView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.requestId, serializer);
+    sse_encode_gear_kind(self.kind, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.notes, serializer);
+    sse_encode_opt_String(self.photo, serializer);
+    sse_encode_String(self.requestedAt, serializer);
+    sse_encode_String(self.status, serializer);
+    sse_encode_list_gear_hit(self.found, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_variant_view(
+    GearVariantView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.id, serializer);
+    sse_encode_String(self.name, serializer);
+    sse_encode_list_String(self.clubs, serializer);
+  }
+
+  @protected
+  void sse_encode_gear_words_view(
+    GearWordsView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.group, serializer);
+    sse_encode_String(self.text, serializer);
+    sse_encode_opt_list_prim_i_64_strict(self.rgb, serializer);
+    sse_encode_list_prim_f_64_strict(self.uvMin, serializer);
+    sse_encode_list_prim_f_64_strict(self.uvMax, serializer);
+    sse_encode_f_64(self.widthMm, serializer);
+    sse_encode_f_64(self.heightMm, serializer);
   }
 
   @protected
@@ -5912,11 +8486,35 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_ball_club_view(
+    List<BallClubView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_ball_club_view(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_card_row(List<CardRow> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_card_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_chosen_club(
+    List<ChosenClub> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_chosen_club(item, serializer);
     }
   }
 
@@ -5957,6 +8555,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_face_dot_view(
+    List<FaceDotView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_face_dot_view(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_field_edit(
     List<FieldEdit> self,
     SseSerializer serializer,
@@ -5977,6 +8587,75 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_finding_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_gear_hit(List<GearHit> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_gear_hit(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_gear_node_view(
+    List<GearNodeView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_gear_node_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_gear_paint_view(
+    List<GearPaintView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_gear_paint_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_gear_request_view(
+    List<GearRequestView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_gear_request_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_gear_variant_view(
+    List<GearVariantView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_gear_variant_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_gear_words_view(
+    List<GearWordsView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_gear_words_view(item, serializer);
     }
   }
 
@@ -6025,6 +8704,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_list_prim_f_64_strict(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_list_prim_i_64_strict(
+    List<Int64List> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_list_prim_i_64_strict(item, serializer);
     }
   }
 
@@ -6143,6 +8834,42 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_same_club_question(
+    List<SameClubQuestion> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_same_club_question(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_scene_club_view(
+    List<SceneClubView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_scene_club_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_scene_gear_view(
+    List<SceneGearView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_scene_gear_view(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_session_view(
     List<SessionView> self,
     SseSerializer serializer,
@@ -6160,6 +8887,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_i_32(self.length, serializer);
     for (final item in self) {
       sse_encode_shot_row(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_spec_row_view(
+    List<SpecRowView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_spec_row_view(item, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_list_spec_section_view(
+    List<SpecSectionView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_spec_section_view(item, serializer);
     }
   }
 
@@ -6323,6 +9074,45 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_chosen_view(
+    ChosenView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_chosen_view(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_club_grades_view(
+    ClubGradesView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_club_grades_view(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_club_numbers_view(
+    ClubNumbersView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_club_numbers_view(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_drill_call(
     DrillCall? self,
     SseSerializer serializer,
@@ -6355,6 +9145,45 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_f_64(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_face_image_view(
+    FaceImageView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_face_image_view(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_face_map_view(
+    FaceMapView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_face_map_view(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_gear_finish(
+    GearFinish? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_gear_finish(self, serializer);
     }
   }
 
@@ -6463,6 +9292,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_powder_progress_view(
+    PowderProgressView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_powder_progress_view(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_powder_stage(
     PowderStage? self,
     SseSerializer serializer,
@@ -6472,6 +9314,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_powder_stage(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_progress_view(
+    ProgressView? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_progress_view(self, serializer);
     }
   }
 
@@ -6550,6 +9405,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_target_shape(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_prim_f_64_strict(
+    Float64List? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_prim_f_64_strict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_list_prim_i_64_strict(
+    Int64List? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_list_prim_i_64_strict(self, serializer);
     }
   }
 
@@ -6820,6 +9701,48 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_same_club_question(
+    SameClubQuestion self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.earlier, serializer);
+    sse_encode_String(self.question, serializer);
+    sse_encode_String(self.explanation, serializer);
+    sse_encode_String(self.yes, serializer);
+    sse_encode_String(self.no, serializer);
+  }
+
+  @protected
+  void sse_encode_scene_club_view(
+    SceneClubView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.club, serializer);
+    sse_encode_String(self.recordedAt, serializer);
+    sse_encode_String(self.title, serializer);
+    sse_encode_String(self.dates, serializer);
+    sse_encode_opt_String(self.headNode, serializer);
+    sse_encode_opt_String(self.shaftNode, serializer);
+    sse_encode_opt_String(self.note, serializer);
+  }
+
+  @protected
+  void sse_encode_scene_gear_view(
+    SceneGearView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.title, serializer);
+    sse_encode_opt_String(self.from, serializer);
+    sse_encode_opt_String(self.dates, serializer);
+    sse_encode_opt_String(self.node, serializer);
+    sse_encode_opt_String(self.note, serializer);
+  }
+
+  @protected
   void sse_encode_session_view(SessionView self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.sessionId, serializer);
@@ -6887,6 +9810,27 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self.untracked, serializer);
     sse_encode_opt_String(self.photoPath, serializer);
     sse_encode_list_String(self.leftOut, serializer);
+  }
+
+  @protected
+  void sse_encode_spec_row_view(SpecRowView self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.field, serializer);
+    sse_encode_String(self.label, serializer);
+    sse_encode_String(self.display, serializer);
+    sse_encode_opt_String(self.unit, serializer);
+    sse_encode_list_list_prim_i_64_strict(self.swatches, serializer);
+    sse_encode_String(self.source, serializer);
+  }
+
+  @protected
+  void sse_encode_spec_section_view(
+    SpecSectionView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.title, serializer);
+    sse_encode_list_spec_row_view(self.rows, serializer);
   }
 
   @protected
