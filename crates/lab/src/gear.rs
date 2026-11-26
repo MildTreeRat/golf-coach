@@ -99,7 +99,34 @@
 //! photo is committed with it, since a request reads the same in every folder (P3's finding 4) and the
 //! dev method reads it there. The phone's own copy is not touched: it learns of the answer from the
 //! database it reads (`crate::gear` in `crates/app`).
+//!
+//! # `gear-push`: the bundle onto the phone, and nothing else [M45 P35]
+//!
+//! D4: the database is bundled into each build **and can be pushed over the cable**, and the phone
+//! reads whichever is newer (C6). [`gear_push`] copies a bundle (`crates/app/gear_db.json` unless
+//! another is named) to the pushed copy's place, `storage::findings::PUSHED_FILE` below the phone's
+//! data root (P22's finding 2): below a data root on this Mac (`--root`), the Simulator's app
+//! container (`--simulator`, through `xcrun simctl get_app_container`), or a phone's
+//! (`--device`, through `xcrun devicectl device copy to`). The container's data root is
+//! [`CONTAINER_DATA_ROOT`], the folder Dart hands every facade call, and the app is found by
+//! [`APP_BUNDLE_ID`], which `tests/gear.rs` holds to the Xcode project. **It never installs,
+//! uninstalls or touches another file** (C16): one file is written, beside its own temporary name.
+//!
+//! **A bundle the phone would pass over is not pushed**: one that does not read as this build reads
+//! it, since `storage::findings::newer` would keep the bundled copy over it. Nor is one older than
+//! the copy already pushed, which would take the phone back to a database it had moved past; the
+//! revision only rises at the lab (`gear-bundle`), so an older one is a push from the wrong checkout.
+//! The same bytes again write nothing. Whether the phone then reads the push is its own rule: only a
+//! copy newer than the one built into it, which the verb cannot see from here, so its line says
+//! what it pushed and what it replaced, and the database's summary on the phone says which is read.
+//!
+//! **The device path is built and has never run** (D17): `devicectl`'s copy is the one
+//! `app/tool/device_restore.sh` uses, which has, but not for one file into a folder the app may not
+//! have made yet, and the copy already there is not read first, so the two refusals above are the
+//! Simulator's and a root's only. `app/tool/gear_push.sh` is the Simulator's check: a bundle with
+//! one more finding pushed between two launches of the app, and found by the second.
 
+use std::ffi::OsString;
 use std::fs;
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -1558,4 +1585,253 @@ fn copy_unless_same(from: &Path, to: &Path) -> io::Result<bool> {
     }
     write_replacing(to, &bytes)?;
     Ok(true)
+}
+
+// --------------------------------------------------------------------------- gear-push [M45 P35]
+
+/// The app's bundle identifier, the Runner's `PRODUCT_BUNDLE_IDENTIFIER` in
+/// `app/ios/Runner.xcodeproj/project.pbxproj`, by which `simctl` and `devicectl` find its data
+/// container. `tests/gear.rs` holds it to the project file, so a renamed app fails a test here
+/// rather than a push that finds nothing.
+pub const APP_BUNDLE_ID: &str = "dev.golfcoach.lab";
+
+/// The phone's data root inside the app's data container: `<Documents>/processed`, the root
+/// `AppModel` (`app/lib/src/state/app_model.dart`) hands every facade call (the M38 plan's C7).
+/// The pushed copy is `storage::findings::PUSHED_FILE` below it.
+pub const CONTAINER_DATA_ROOT: &str = "Documents/processed";
+
+/// Where `gear-push` copies the bundle.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum PushTarget {
+    /// A data root on this Mac, the folder a facade call is handed: the scratch roots the tests
+    /// push into.
+    Root(PathBuf),
+    /// The app on a Simulator, the booted one when no device is named.
+    Simulator(Option<String>),
+    /// The app on a phone over the cable, by its identifier, name or UDID as `devicectl` takes it.
+    /// Built and never yet run (the module doc).
+    Device(String),
+}
+
+/// `gear-push`'s request: the bundle, where it goes, and whether to write it.
+#[derive(Debug, Clone)]
+pub struct PushRequest {
+    pub bundle: PathBuf,
+    pub target: PushTarget,
+    pub dry_run: bool,
+}
+
+/// `xcrun`'s arguments asking for the app's data container on a Simulator, `booted` when `device`
+/// is `None`.
+pub fn simctl_container_args(device: Option<&str>) -> Vec<String> {
+    [
+        "simctl",
+        "get_app_container",
+        device.unwrap_or("booted"),
+        APP_BUNDLE_ID,
+        "data",
+    ]
+    .map(String::from)
+    .to_vec()
+}
+
+/// The pushed copy's place inside the app's data container, as `devicectl` names a destination.
+pub fn container_destination() -> String {
+    format!("{CONTAINER_DATA_ROOT}/{}", findings::PUSHED_FILE)
+}
+
+/// `xcrun`'s arguments copying `bundle` over the pushed copy in the app's container on `device`.
+/// The flags are `app/tool/device_restore.sh`'s, which copies a whole `Documents/` this way.
+pub fn devicectl_copy_args(device: &str, bundle: &Path) -> Vec<OsString> {
+    let mut args: Vec<OsString> = ["devicectl", "device", "copy", "to", "--device", device]
+        .map(OsString::from)
+        .to_vec();
+    args.push("--source".into());
+    args.push(bundle.as_os_str().to_owned());
+    for arg in [
+        "--destination",
+        &container_destination(),
+        "--domain-type",
+        "appDataContainer",
+        "--domain-identifier",
+        APP_BUNDLE_ID,
+        "--quiet",
+    ] {
+        args.push(arg.into());
+    }
+    args
+}
+
+/// `gear-push`: the bundle checked and copied to the pushed copy's place (the module doc), with one
+/// line on `out` saying what was done. Exit 0 pushed, held already, or a dry run said, and 1
+/// refused, with every refusal on `err`.
+pub fn gear_push(
+    request: &PushRequest,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) -> io::Result<u8> {
+    let shown = request.bundle.display();
+    let text = match fs::read_to_string(&request.bundle) {
+        Ok(text) => text,
+        Err(error) => {
+            writeln!(err, "{shown}: {error}, so nothing was pushed")?;
+            return Ok(1);
+        }
+    };
+    let database = match findings::read_bundle(&text) {
+        Ok(database) => database,
+        Err(error) => {
+            writeln!(
+                err,
+                "{shown} does not read as the phone reads a pushed copy, which would pass it \
+                 over, so nothing was pushed: {error}"
+            )?;
+            return Ok(1);
+        }
+    };
+    let what = format!(
+        "revision {}, {}",
+        database.revision,
+        plural(database.findings.len(), "finding")
+    );
+    let root = match &request.target {
+        PushTarget::Root(root) => root.clone(),
+        PushTarget::Simulator(device) => match simulator_root(device.as_deref()) {
+            Ok(root) => root,
+            Err(why) => {
+                writeln!(err, "{why}")?;
+                return Ok(1);
+            }
+        },
+        PushTarget::Device(device) => {
+            return push_to_device(device, &request.bundle, &what, request.dry_run, out, err)
+        }
+    };
+    let to = root.join(findings::PUSHED_FILE);
+    let shown_to = to.display();
+    let held = match fs::read(&to) {
+        Ok(bytes) => Some(bytes),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => None,
+        Err(error) => {
+            writeln!(err, "{shown_to}: {error}, so nothing was pushed")?;
+            return Ok(1);
+        }
+    };
+    let was = match held {
+        None => "where there was none".to_string(),
+        Some(bytes) if bytes == text.as_bytes() => {
+            writeln!(
+                out,
+                "{shown_to} holds this bundle already: {what}, and nothing was written"
+            )?;
+            return Ok(0);
+        }
+        Some(bytes) => match String::from_utf8(bytes)
+            .ok()
+            .and_then(|held| findings::read_bundle(&held).ok())
+        {
+            Some(held) if held.revision > database.revision => {
+                writeln!(
+                    err,
+                    "{shown_to} is revision {}, newer than {shown}'s revision {}, and pushing it \
+                     would take the phone back to an older database, so nothing was pushed",
+                    held.revision, database.revision
+                )?;
+                return Ok(1);
+            }
+            Some(held) => format!(
+                "replacing revision {}, {}",
+                held.revision,
+                plural(held.findings.len(), "finding")
+            ),
+            None => "replacing a copy this build does not read".to_string(),
+        },
+    };
+    if request.dry_run {
+        writeln!(out, "would push {what} to {shown_to} ({was})")?;
+        return Ok(0);
+    }
+    if let Some(folder) = to.parent() {
+        fs::create_dir_all(folder)?;
+    }
+    write_replacing(&to, text.as_bytes())?;
+    writeln!(out, "pushed {what} to {shown_to} ({was})")?;
+    Ok(0)
+}
+
+/// The data root in the app's data container on a Simulator, from `simctl`, or why there is none.
+fn simulator_root(device: Option<&str>) -> Result<PathBuf, String> {
+    let which = device.map_or_else(
+        || "the booted Simulator".to_string(),
+        |device| format!("the Simulator {device}"),
+    );
+    let output = Command::new("xcrun")
+        .args(simctl_container_args(device))
+        .stdin(Stdio::null())
+        .output()
+        .map_err(|error| format!("xcrun could not be run ({error}), so nothing was pushed"))?;
+    if !output.status.success() {
+        return Err(format!(
+            "{which} has no data container for {APP_BUNDLE_ID} ({}): install the app there and \
+             open it once, then push again. Nothing was pushed",
+            String::from_utf8_lossy(&output.stderr).trim()
+        ));
+    }
+    let container = String::from_utf8_lossy(&output.stdout).trim().to_string();
+    if container.is_empty() {
+        return Err(format!(
+            "simctl named no data container for {APP_BUNDLE_ID} on {which}, so nothing was pushed"
+        ));
+    }
+    Ok(PathBuf::from(container).join(CONTAINER_DATA_ROOT))
+}
+
+/// The bundle onto a phone through `devicectl` (the module doc's *never run*).
+fn push_to_device(
+    device: &str,
+    bundle: &Path,
+    what: &str,
+    dry_run: bool,
+    out: &mut impl Write,
+    err: &mut impl Write,
+) -> io::Result<u8> {
+    let args = devicectl_copy_args(device, bundle);
+    let place = format!("{APP_BUNDLE_ID}'s {} on {device}", container_destination());
+    if dry_run {
+        let spelled: Vec<String> = args
+            .iter()
+            .map(|arg| arg.to_string_lossy().into_owned())
+            .collect();
+        writeln!(
+            out,
+            "would push {what} to {place}, by xcrun {}",
+            spelled.join(" ")
+        )?;
+        return Ok(0);
+    }
+    let output = match Command::new("xcrun")
+        .args(&args)
+        .stdin(Stdio::null())
+        .output()
+    {
+        Ok(output) => output,
+        Err(error) => {
+            writeln!(
+                err,
+                "xcrun could not be run ({error}), so nothing was pushed"
+            )?;
+            return Ok(1);
+        }
+    };
+    if !output.status.success() {
+        writeln!(
+            err,
+            "devicectl did not copy {} to {place}, so the phone holds what it held: {}",
+            bundle.display(),
+            String::from_utf8_lossy(&output.stderr).trim()
+        )?;
+        return Ok(1);
+    }
+    writeln!(out, "pushed {what} to {place}")?;
+    Ok(0)
 }

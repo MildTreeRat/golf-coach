@@ -67,7 +67,7 @@ static CACHING: Mutex<()> = Mutex::new(());
 
 /// `bag_scene`'s body.
 pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> {
-    let database = database(root)?.database;
+    let database = database(root)?;
     let (bags, gears) = stores(root);
     let bag = bags.get(player_id);
     let gear = gears.get(player_id);

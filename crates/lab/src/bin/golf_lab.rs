@@ -35,6 +35,7 @@
 //! golf-lab gear-requests [--all] [--requests-dir DIR] [--tree DIR]
 //! golf-lab gear-requests --answer REQUEST_ID FINDING_ID [--requests-dir DIR] [--tree DIR]
 //!                      [--llm-model M] [--two-pass] [--dry-run]
+//! golf-lab gear-push (--simulator [UDID] | --device ID | --root DIR) [--bundle FILE] [--dry-run]
 //! golf-lab --help
 //! ```
 //!
@@ -233,6 +234,18 @@
 //! its photo are kept in `TREE/requests/` to be committed with the finding. Exit codes: 0 listed or
 //! answered, 1 an answer refused (no such request, no such finding, or one `gear-check` refuses), 2
 //! usage.
+//!
+//! # `gear-push` (M45 P35)
+//!
+//! No script: `--bundle` (`crates/app/gear_db.json` by default) copied to where the phone reads a
+//! pushed copy of the gear database, `storage::findings::PUSHED_FILE` below its data root, which is
+//! `--root DIR` on this Mac, the app's container on a Simulator with `--simulator` (the booted one,
+//! or the `UDID` given after it), or on a phone with `--device ID`, which is built and has never
+//! run (`golf_lab::gear`'s module doc). Exactly one of the three. A bundle that does not read is not
+//! pushed, nor one older than the copy already there; the same bytes again write nothing, and
+//! `--dry-run` says what it would write. Nothing is installed or uninstalled. Exit codes: 0 pushed,
+//! held already or a dry run said, 1 refused (the bundle, the copy there, or `simctl` or
+//! `devicectl` finding no app), 2 usage or a `--root` that is not a folder.
 
 use std::io::{self, Write};
 use std::path::PathBuf;
@@ -250,8 +263,8 @@ use golf_lab::ffmpeg::Ffmpeg;
 use golf_lab::flight::{flight, Ended, Mode, Request as FlightRequest};
 use golf_lab::gear::{
     check as check_gear, gear_bundle, gear_lookup, gear_requests, given, lookup_tree, request_item,
-    sweep_item, ApiEntry, ApiOptions, BundleRequest, Given, Item, LookupRequest, RequestsAction,
-    RequestsRequest, DRAFTS_DIR, REQUESTS_FOLDER,
+    sweep_item, ApiEntry, ApiOptions, BundleRequest, Given, Item, LookupRequest, PushRequest,
+    PushTarget, RequestsAction, RequestsRequest, DRAFTS_DIR, REQUESTS_FOLDER,
 };
 use golf_lab::import::{
     import_photos, import_video, shot_screens_dir, spelled, IntoSession, Request,
@@ -310,7 +323,9 @@ const USAGE: &str = "usage: golf-lab import-photos [PATHS...] [--session S] [--o
                      [--requests-dir DIR] [--llm-model M] [--two-pass] [--dry-run]\n       \
                      golf-lab gear-requests [--all] [--requests-dir DIR] [--tree DIR]\n       \
                      golf-lab gear-requests --answer REQUEST_ID FINDING_ID [--requests-dir DIR] \
-                     [--tree DIR]";
+                     [--tree DIR]\n       \
+                     golf-lab gear-push (--simulator [UDID] | --device ID | --root DIR) \
+                     [--bundle FILE] [--dry-run]";
 
 fn main() -> ExitCode {
     let mut args = std::env::args().skip(1);
@@ -475,6 +490,17 @@ fn main() -> ExitCode {
         },
         Some("gear-requests") => match parse_gear_requests(args) {
             Ok(Some(request)) => run_gear_requests(&request),
+            Ok(None) => {
+                println!("{USAGE}");
+                ExitCode::SUCCESS
+            }
+            Err(problem) => {
+                usage(&problem);
+                ExitCode::from(2)
+            }
+        },
+        Some("gear-push") => match parse_gear_push(args) {
+            Ok(Some(request)) => run_gear_push(&request),
             Ok(None) => {
                 println!("{USAGE}");
                 ExitCode::SUCCESS
@@ -1935,6 +1961,88 @@ fn run_gear_requests(request: &RequestsRequest) -> ExitCode {
         Ok(code) => ExitCode::from(code),
         Err(error) => {
             eprintln!("golf-lab gear-requests: {error}");
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// `gear-push`'s flags, argparse's way: exactly one of `--simulator`, `--device` and `--root`, with
+/// `--simulator` taking the next argument as its device when that is not a flag (`nargs='?'`), and
+/// a `--root` that is a folder. `Ok(None)` is `--help`.
+fn parse_gear_push(args: impl Iterator<Item = String>) -> Result<Option<PushRequest>, String> {
+    const VERB: &str = "gear-push";
+    let mut args = args.peekable();
+    let (mut bundle, mut target, mut dry_run) = (None, None::<(String, PushTarget)>, false);
+    while let Some(arg) = args.next() {
+        let (flag, inline) = split_flag(&arg);
+        let value = |args: &mut std::iter::Peekable<_>| {
+            inline
+                .clone()
+                .or_else(|| args.next())
+                .ok_or_else(|| format!("{VERB}: argument {flag}: expected one argument"))
+        };
+        let chosen = match flag.as_str() {
+            "--bundle" => {
+                bundle = Some(PathBuf::from(value(&mut args)?));
+                continue;
+            }
+            "--simulator" => PushTarget::Simulator(
+                inline
+                    .clone()
+                    .or_else(|| args.next_if(|next| !next.starts_with('-'))),
+            ),
+            "--device" => PushTarget::Device(value(&mut args)?),
+            "--root" => PushTarget::Root(PathBuf::from(value(&mut args)?)),
+            "--dry-run" | "-h" | "--help" if inline.is_some() => {
+                return Err(format!(
+                    "{VERB}: argument {flag}: ignored explicit argument {:?}",
+                    inline.unwrap_or_default()
+                ))
+            }
+            "--dry-run" => {
+                dry_run = true;
+                continue;
+            }
+            "-h" | "--help" => return Ok(None),
+            other if other.starts_with('-') && other != "-" => {
+                return Err(format!("{VERB}: unrecognized arguments: {other}"))
+            }
+            _ => return Err(format!("{VERB}: unrecognized arguments: {arg}")),
+        };
+        if let Some((before, _)) = &target {
+            return Err(format!(
+                "{VERB}: argument {flag}: not allowed with argument {before}"
+            ));
+        }
+        target = Some((flag, chosen));
+    }
+    let Some((_, target)) = target else {
+        return Err(format!(
+            "{VERB}: one of the arguments --simulator --device --root is required"
+        ));
+    };
+    if let PushTarget::Root(root) = &target {
+        if !root.is_dir() {
+            return Err(format!(
+                "{VERB}: {} is not a folder, and --root names a data root that is there, so \
+                 nothing was pushed",
+                root.display()
+            ));
+        }
+    }
+    Ok(Some(PushRequest {
+        bundle: bundle.unwrap_or_else(golf_lab::gear::default_bundle),
+        target,
+        dry_run,
+    }))
+}
+
+/// Run `gear-push`: what was done on stdout, every refusal on stderr.
+fn run_gear_push(request: &PushRequest) -> ExitCode {
+    match golf_lab::gear::gear_push(request, &mut io::stdout().lock(), &mut io::stderr()) {
+        Ok(code) => ExitCode::from(code),
+        Err(error) => {
+            eprintln!("golf-lab gear-push: writing the pushed copy: {error}");
             ExitCode::FAILURE
         }
     }

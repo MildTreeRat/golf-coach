@@ -17,7 +17,13 @@
 //!   answers one the tree holds already; `--answer` recording the answer in the lab's folder and
 //!   keeping the request and its photo in the tree, a second run writing nothing; every answer it
 //!   cannot make refused with nothing written; and `gear-check` holding a tree's `requests/` to
-//!   answered requests whose finding it passed and whose photo is beside them.
+//!   answered requests whose finding it passed and whose photo is beside them;
+//! - **`gear-push`** [M45 P35]: a bundle laid where the phone reads a pushed copy, below a data root,
+//!   and read there as the phone reads one; the same bytes again writing nothing; an older copy
+//!   replaced and a newer one kept, with nothing written; a bundle the phone would pass over
+//!   refused; `--dry-run` writing nothing; the flags it refuses; the Simulator's and the phone's
+//!   commands, spelled; and the app's bundle identifier held to the Xcode project. The Simulator's
+//!   own push is `app/tool/gear_push.sh`'s, since no test here can boot one.
 
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -30,7 +36,7 @@ use contracts::gear::{
 };
 use contracts::Timestamp;
 use serde_json::{json, Value};
-use storage::findings::{path_in_tree, read_bundle};
+use storage::findings::{newer, path_in_tree, read_bundle, GearDatabase, PUSHED_FILE};
 use storage::request_store::{NewRequest, RequestStore};
 
 fn golf_lab(args: &[&str]) -> Output {
@@ -1089,4 +1095,281 @@ fn gear_check_refuses_a_trees_request_unanswered_answered_by_no_finding_or_witho
         shown.ends_with("5 files checked: 1 ok, 4 refused\n"),
         "{shown}"
     );
+}
+
+// --- gear-push [M45 P35] ------------------------------------------------------------------------
+
+/// A bundle of `findings` at `revision`, in the bundle's own text, written to a scratch file.
+fn bundle_file(dir: &Path, name: &str, revision: u64, findings: Vec<Finding>) -> PathBuf {
+    let path = dir.join(name);
+    let database = GearDatabase::new(revision, findings).unwrap();
+    fs::write(&path, golf_lab::gear::bundle_text(&database)).unwrap();
+    path
+}
+
+fn push(bundle: &Path, root: &Path, extra: &[&str]) -> Output {
+    let mut args = vec!["gear-push", "--bundle", arg(bundle), "--root", arg(root)];
+    args.extend_from_slice(extra);
+    golf_lab(&args)
+}
+
+/// C16 onto a data root: the bundle's bytes at `PUSHED_FILE`, the folders made, read there as the
+/// phone reads a pushed copy (newer than the bundled one, so read), and the same push again
+/// writing nothing.
+#[test]
+fn gear_push_lays_the_bundle_where_the_phone_reads_it_and_a_second_push_writes_nothing() {
+    let scratch = tempfile::tempdir().unwrap();
+    let root = scratch.path().join("processed");
+    fs::create_dir(&root).unwrap();
+    let bundle = bundle_file(scratch.path(), "gear_db.json", 4, vec![t150(), t250()]);
+    let to = root.join(PUSHED_FILE);
+
+    let out = push(&bundle, &root, &[]);
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out.stderr));
+    assert_eq!(
+        text(&out.stdout),
+        format!(
+            "pushed revision 4, 2 findings to {} (where there was none)\n",
+            to.display()
+        )
+    );
+    assert_eq!(fs::read(&to).unwrap(), fs::read(&bundle).unwrap());
+    let built_in = golf_lab::gear::bundle_text(&GearDatabase::new(3, vec![t150()]).unwrap());
+    let read = newer(&built_in, &to).unwrap();
+    assert_eq!(read.origin, storage::findings::Origin::Pushed);
+    assert_eq!(read.database.findings, vec![t150(), t250()]);
+    let in_gear: Vec<_> = fs::read_dir(to.parent().unwrap())
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name())
+        .collect();
+    assert_eq!(
+        in_gear,
+        ["findings.json"],
+        "one file, and no temporary left"
+    );
+
+    let out = push(&bundle, &root, &[]);
+    assert_eq!(out.status.code(), Some(0));
+    assert_eq!(
+        text(&out.stdout),
+        format!(
+            "{} holds this bundle already: revision 4, 2 findings, and nothing was written\n",
+            to.display()
+        )
+    );
+}
+
+/// The revision only rises at the lab, so a push replaces an older copy, and refuses to take the
+/// phone back to an older database than the one pushed to it, writing nothing.
+#[test]
+fn gear_push_replaces_an_older_copy_and_keeps_a_newer_one() {
+    let scratch = tempfile::tempdir().unwrap();
+    let root = scratch.path().join("processed");
+    fs::create_dir(&root).unwrap();
+    let older = bundle_file(scratch.path(), "older.json", 4, vec![t150()]);
+    let later = bundle_file(scratch.path(), "later.json", 5, vec![t150(), t250()]);
+    let to = root.join(PUSHED_FILE);
+
+    assert_eq!(push(&older, &root, &[]).status.code(), Some(0));
+    let out = push(&later, &root, &[]);
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out.stderr));
+    assert_eq!(
+        text(&out.stdout),
+        format!(
+            "pushed revision 5, 2 findings to {} (replacing revision 4, 1 finding)\n",
+            to.display()
+        )
+    );
+
+    let out = push(&older, &root, &[]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(out.stdout.is_empty());
+    assert_eq!(
+        text(&out.stderr),
+        format!(
+            "{} is revision 5, newer than {}'s revision 4, and pushing it would take the phone \
+             back to an older database, so nothing was pushed\n",
+            to.display(),
+            older.display()
+        )
+    );
+    assert_eq!(fs::read(&to).unwrap(), fs::read(&later).unwrap());
+
+    // A copy there that this build cannot read is replaced, as the phone would pass it over.
+    fs::write(&to, "not json").unwrap();
+    let out = push(&older, &root, &[]);
+    assert_eq!(out.status.code(), Some(0));
+    assert!(text(&out.stdout).ends_with("(replacing a copy this build does not read)\n"));
+}
+
+/// A bundle the phone would pass over is not pushed: one that is not JSON, one of a schema this
+/// build does not read, and one that is not there. Nothing is written for any of them.
+#[test]
+fn gear_push_refuses_a_bundle_the_phone_would_pass_over_and_writes_nothing() {
+    let scratch = tempfile::tempdir().unwrap();
+    let root = scratch.path().join("processed");
+    fs::create_dir(&root).unwrap();
+    let not_json = scratch.path().join("not_json.json");
+    fs::write(&not_json, "not json").unwrap();
+    let newer_schema = scratch.path().join("newer_schema.json");
+    fs::write(
+        &newer_schema,
+        "{\"schema_version\": 2, \"revision\": 9, \"findings\": []}",
+    )
+    .unwrap();
+    let gone = scratch.path().join("gone.json");
+    for (bundle, problem) in [
+        (&not_json, "the gear database is not JSON"),
+        (
+            &newer_schema,
+            "the gear database's schema_version is 2, and this build reads 1",
+        ),
+    ] {
+        let out = push(bundle, &root, &[]);
+        assert_eq!(out.status.code(), Some(1), "{}", bundle.display());
+        let stderr = text(&out.stderr);
+        assert!(
+            stderr.starts_with(&format!(
+                "{} does not read as the phone reads a pushed copy, which would pass it over, so \
+                 nothing was pushed: {problem}",
+                bundle.display()
+            )),
+            "{stderr}"
+        );
+    }
+    let out = push(&gone, &root, &[]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(text(&out.stderr).ends_with(", so nothing was pushed\n"));
+    assert!(!root.join("gear").exists(), "nothing was written");
+}
+
+/// `--dry-run` says what it would push and writes nothing, and with no `--bundle` the bundle is the
+/// committed one, which the phone's build carries.
+#[test]
+fn gear_push_dry_run_writes_nothing_and_the_bundle_is_the_committed_one_by_default() {
+    let scratch = tempfile::tempdir().unwrap();
+    let root = scratch.path().join("processed");
+    fs::create_dir(&root).unwrap();
+    let committed = read_bundle(
+        &fs::read_to_string(Path::new(env!("CARGO_MANIFEST_DIR")).join("../app/gear_db.json"))
+            .unwrap(),
+    )
+    .unwrap();
+    let out = golf_lab(&["gear-push", "--root", arg(&root), "--dry-run"]);
+    assert_eq!(out.status.code(), Some(0), "{}", text(&out.stderr));
+    let findings = committed.findings.len();
+    assert_eq!(
+        text(&out.stdout),
+        format!(
+            "would push revision {}, {findings} finding{} to {} (where there was none)\n",
+            committed.revision,
+            if findings == 1 { "" } else { "s" },
+            root.join(PUSHED_FILE).display()
+        )
+    );
+    assert!(!root.join("gear").exists());
+}
+
+#[test]
+fn gear_push_refuses_what_it_cannot_push_to() {
+    let scratch = tempfile::tempdir().unwrap();
+    let gone = scratch.path().join("gone");
+    let root = arg(scratch.path());
+    for (args, problem) in [
+        (
+            vec!["gear-push"],
+            "golf-lab: gear-push: one of the arguments --simulator --device --root is required"
+                .to_string(),
+        ),
+        (
+            vec!["gear-push", "--root", root, "--simulator"],
+            "golf-lab: gear-push: argument --simulator: not allowed with argument --root".into(),
+        ),
+        (
+            vec!["gear-push", "--simulator", "--device", "phone"],
+            "golf-lab: gear-push: argument --device: not allowed with argument --simulator".into(),
+        ),
+        (
+            vec!["gear-push", "--device"],
+            "golf-lab: gear-push: argument --device: expected one argument".into(),
+        ),
+        (
+            vec!["gear-push", "--root", arg(&gone)],
+            format!(
+                "golf-lab: gear-push: {} is not a folder, and --root names a data root that is \
+                 there, so nothing was pushed",
+                gone.display()
+            ),
+        ),
+        (
+            vec!["gear-push", "--root", root, "extra"],
+            "golf-lab: gear-push: unrecognized arguments: extra".into(),
+        ),
+        (
+            vec!["gear-push", "--root", root, "--dry-run=yes"],
+            "golf-lab: gear-push: argument --dry-run: ignored explicit argument \"yes\"".into(),
+        ),
+    ] {
+        let out = golf_lab(&args);
+        assert_eq!(out.status.code(), Some(2), "{args:?}");
+        assert!(out.stdout.is_empty(), "{args:?}");
+        let stderr = text(&out.stderr);
+        assert!(stderr.starts_with(&problem), "{args:?}: {stderr}");
+    }
+}
+
+/// What `--simulator` and `--device` hand `xcrun`: the app's data container by its bundle
+/// identifier on the booted Simulator or the one named, and the pushed copy's place inside the
+/// container on a phone, which is the data root Dart hands the facade with `PUSHED_FILE` below it.
+#[test]
+fn gear_push_asks_simctl_and_devicectl_for_the_apps_own_container() {
+    use golf_lab::gear::{
+        container_destination, devicectl_copy_args, simctl_container_args, APP_BUNDLE_ID,
+    };
+    assert_eq!(
+        simctl_container_args(None),
+        [
+            "simctl",
+            "get_app_container",
+            "booted",
+            APP_BUNDLE_ID,
+            "data"
+        ]
+    );
+    assert_eq!(simctl_container_args(Some("UDID-1"))[2], "UDID-1");
+    assert_eq!(
+        container_destination(),
+        "Documents/processed/gear/findings.json"
+    );
+    let args: Vec<String> = devicectl_copy_args("iPhone", Path::new("/lab/gear_db.json"))
+        .iter()
+        .map(|arg| arg.to_string_lossy().into_owned())
+        .collect();
+    assert_eq!(
+        args.join(" "),
+        format!(
+            "devicectl device copy to --device iPhone --source /lab/gear_db.json --destination \
+             Documents/processed/gear/findings.json --domain-type appDataContainer \
+             --domain-identifier {APP_BUNDLE_ID} --quiet"
+        )
+    );
+}
+
+/// The app `gear-push` looks for is the one the Xcode project builds: every
+/// `PRODUCT_BUNDLE_IDENTIFIER` of the Runner (its tests' targets aside) is `APP_BUNDLE_ID`.
+#[test]
+fn the_bundle_identifier_gear_push_finds_the_app_by_is_the_runners() {
+    let project = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../app/ios/Runner.xcodeproj/project.pbxproj");
+    let project = fs::read_to_string(&project).unwrap();
+    let runner: Vec<&str> = project
+        .lines()
+        .filter_map(|line| line.trim().strip_prefix("PRODUCT_BUNDLE_IDENTIFIER = "))
+        .map(|id| id.trim_end_matches(';'))
+        .filter(|id| !id.ends_with(".RunnerTests"))
+        .collect();
+    assert!(!runner.is_empty(), "the project names the Runner's id");
+    for id in runner {
+        assert_eq!(id, golf_lab::gear::APP_BUNDLE_ID);
+    }
 }

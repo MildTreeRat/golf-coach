@@ -22,7 +22,9 @@ to, is `contracts::gear`'s module doc (`crates/contracts/src/gear.rs`); this pag
 
 **The phone's copy is `crates/app/gear_db.json`**, not a file in this folder: every finding, sorted by id,
 with no raw folder, written by `golf-lab gear-bundle` and never by hand. Its `revision` rises by one each time
-the findings change, which is how a copy pushed to the phone wins over the bundled one (C6). The pin
+the findings change, which is how a copy pushed to the phone wins over the bundled one (C6): `golf-lab
+gear-push --simulator` (or `--device ID`) copies it into the app's container, where the phone reads it in
+place of the one its build carries while its revision is higher (M45 P35). The pin
 `the_committed_bundle_is_what_gear_bundle_makes_of_the_tree` (`crates/app/tests/gear_bundle.rs`) fails when
 the two differ, so **a change under `findings/` is committed with the bundle it makes**.
 

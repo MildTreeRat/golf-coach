@@ -398,7 +398,7 @@ pub(crate) fn view(
         club: club_id(club)?,
         recorded_at: parse_now(recorded_at)?,
     };
-    let database = database(root)?.database;
+    let database = database(root)?;
     let (bags, gears) = stores(root);
     let gear = gears.get(player_id);
     let gear = gear.as_ref();

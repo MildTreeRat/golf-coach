@@ -85,7 +85,7 @@ done:
 | **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ✅ Done *(2026-11-25)* |
 | **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ✅ Done *(2026-11-25)* |
 | **P34** | 🍎 The ball view | ✅ Done *(2026-11-25)* — resumed after the usage limit, nothing partial in the tree |
-| **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ⬜ |
+| **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ✅ Done *(2026-11-25)* |
 | **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ⬜ |
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ⬜ |
 | **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ⬜ |
@@ -3527,3 +3527,83 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 10. **For P47**: the docs naming the app's screens should list `screens/ball_screen.dart` and the bag
     screen's ball hooks. Those naming the widgets should give `club_drawers.dart`'s `BallSpecsDrawer`,
     `BallStatsDrawer`, `GearDrawerBar` and `gearDrawerWidth`, and those naming `GolfCore` its `ballView`.
+
+### P35 (2026-11-25)
+
+1. **What landed.** `golf-lab gear-push (--simulator [UDID] | --device ID | --root DIR) [--bundle FILE]
+   [--dry-run]`, in `crates/lab/src/gear.rs`'s new *gear-push* section (`gear_push`, `PushRequest`,
+   `PushTarget`, `APP_BUNDLE_ID`, `CONTAINER_DATA_ROOT`, `simctl_container_args`,
+   `container_destination`, `devicectl_copy_args`) and the binary's `parse_gear_push` and usage line.
+   The bundle (`crates/app/gear_db.json` unless `--bundle` names another) is read as the phone reads a
+   pushed copy and laid at `<data root>/storage::findings::PUSHED_FILE`, the root being `--root DIR`, or
+   `<container>/Documents/processed` with the container from `xcrun simctl get_app_container <UDID or
+   booted> dev.golfcoach.lab data`, or, on a phone, `xcrun devicectl device copy to` with
+   `device_restore.sh`'s flags. In `crates/app/src/gear.rs` the database read is kept (2). Tests: 7 in
+   `crates/lab/tests/gear.rs` (the push and its second run, an older copy replaced and a newer kept, a
+   bundle the phone would pass over refused, the dry run and the default bundle, the flags refused,
+   the `xcrun` arguments spelled, and `APP_BUNDLE_ID` held to every Runner
+   `PRODUCT_BUNDLE_IDENTIFIER` in `app/ios/Runner.xcodeproj/project.pbxproj`), 1 unit test in
+   `crate::gear`, and **the Simulator test, `app/tool/gear_push.sh` over
+   `integration_test/gear_push_test.dart`**, which held: the first launch read revision 3 built in and no
+   `ball-titleist-pro-v1-p35-2025`; the push landed the bundle's bytes in the container, a second push
+   wrote nothing, and the committed bundle (older) was refused over it; the relaunch read *"Gear database
+   revision 4, 16 findings, pushed from the lab"*, and the picker found *Titleist Pro V1 P35 (2025)* and
+   opened it. Four breaks were each tried alone and put back, and each failed a pin: no cache, a cache
+   keyed on length, the older-copy refusal gone, and an unreadable bundle pushed. The Simulator script's
+   first two runs failed on its own mistakes (an install id that was not four hex digits, and the guard
+   in 4), and the two launches are each other's contrast, so no break was run there.
+   `cargo test -p app` (561) and `-p golf-lab` (300) pass, fmt is clean, clippy holds at 19 on `app` and
+   19 on `golf-lab`, `flutter test` passes 321, `flutter analyze` and `dart format` are clean, docs truth
+   passes (91), and `gear-check gear/` and `gear_bundle` pass. `crates/app/src/api/` is untouched (no
+   codegen due), and `spec/`, `gear/`'s findings, the bundle, every version key and `MESH_VERSION` are
+   unchanged. `gear/README.md` names the verb beside the bundle.
+2. **The cache (P22's finding 8) is kept beside the pushed file's bytes, not its length and modified
+   time.** Measured in release on this Mac, a search over the 15 bundled findings was 6.3 ms and over
+   690 (the bundle's findings renamed, a 6 MB pushed copy) 17 ms, and in debug 31 ms and 125 ms. P22's
+   "several hundred milliseconds" was the debug figure's order, not release's. With the cache: 0.23 ms
+   and 1.15 ms for the 15. Of the 6 ms, the JSON alone is 0.2 ms, and about 5.5 ms is a cost each
+   `read_bundle` pays whatever its size (690 findings add only about 11 ms). Its source was not looked
+   for. A modified time is as coarse as the file system's clock on Linux and Windows, and
+   `tests/gear_choose.rs`'s C6 pin writes two copies of one length in a row, so length and time would
+   keep a stale copy there. `crate::gear::database` answers a `Read` (an `Arc<Newer>` that derefs to the
+   `GearDatabase`), so each caller's line lost only its `.database`. One slot, one root: the phone has
+   one, and the tests' scratch roots each read afresh.
+3. **Beyond C16, each needed.** `--root DIR` is a third target, a data root on this Mac, which is what
+   the cargo tests push into. `--simulator` takes an optional UDID, argparse's `nargs='?'`, because
+   `booted` is ambiguous when two are up and the script names its own. **A push older than the copy
+   already there is refused**, exit 1, since the revision only rises at the lab and the phone would go
+   back to a database it had moved past, and the same bytes again write nothing. A bundle that does not
+   read, which `newer` would pass over, is refused too. The device path cannot read what is there, so
+   it has neither refusal, and it **has never run** (D17). `devicectl` may not make the `gear/` folder,
+   which the app makes only for a request. The usage line's old misplaced break before `read-tape` (P5's
+   finding 6) was left as it was.
+4. **The Simulator test reads the app's own data root**, `<Documents>/processed`, the one place
+   `test_host.dart` keeps every other test away from, because the push lands nowhere else. So the
+   script refuses a Simulator where the app's container holds `Documents/processed/` already. It runs
+   two launches, the first with `flutter test --no-uninstall` so the push has a container, and the
+   relaunch is `flutter test` installing over it, which keeps the container and uninstalls after. On the
+   way out the script uninstalls the app itself before shutting the Simulator down. **This Mac's
+   "iPhone 17" lists `dev.golfcoach.lab` as installed while its bundle and container are gone**, before
+   this phase and after it, and `get_app_container` names a new, absent folder each boot. The likely
+   cause is `sim_test.sh`'s shutdown meeting the uninstall `flutter test` has just begun. So the
+   guard asks for a data root on disk rather than a listing. The run took about two minutes.
+5. **Still the user's, from P23's finding 5**: a request answered at the lab under other words, or with
+   only a photo, shows *waiting for the lab* on the phone after a push, since the push carries the bundle
+   alone. The options are unchanged: `gear-push` also copying the lab's answered requests into the
+   phone's `gear/requests/` (C16 says it touches no other file), or the bundle carrying the answers (a
+   `GearDatabase` shape change and its `schema_version`). Nothing here chose. **For P38**: script a
+   request whose make, model and year fold to the answering finding's id, which shows as answered after
+   the push. **For P46**: the user's call, if a photo-only request should show its answer.
+6. **For P38**: `gear_push.sh` holds the pattern the whole flow needs for its push: the bundle made of a
+   copy of `gear/` with a finding added and `gear-bundle --out` over a copy of the committed bundle (so
+   one revision up), two launches with `--no-uninstall` on the first, `gear-push --simulator "$udid"`
+   between, and the guard and uninstall on the way out. A request answered in the flow has to reach the
+   scratch tree's findings before the bundle is made. The two stages read the database through
+   `ChannelPhone().documentsDir()`, so the whole flow's push stage cannot use `TestPhone`'s scratch root.
+7. **For P46**: the user's own Simulator data is wiped by any `flutter test` run on that Simulator,
+   since it uninstalls the app (every `sim_test.sh` run, not only this one), and `gear_push.sh` refuses
+   to run over it. The user pushes with `cargo run --bin golf-lab -- gear-push --simulator` with the
+   app installed by `flutter run` and opened once, then reopens the app or the picker.
+8. **For P47**: the docs listing `golf-lab`'s verbs (ARCHITECTURE §1, CLAUDE.md's list) should name
+   `gear-push` and its three targets, those naming `app/tool/` its `gear_push.sh`, and those naming
+   `crates/app`'s gear module the kept database read.

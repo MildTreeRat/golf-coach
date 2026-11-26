@@ -119,7 +119,7 @@ pub(crate) fn view(
             asked.club, asked.recorded_at
         )
     };
-    let database = database(root)?.database;
+    let database = database(root)?;
     let (stint, spec, gear, tape) = {
         let _one_moment = one_writer();
         let (bags, gears) = stores(root);

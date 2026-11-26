@@ -8,13 +8,23 @@
 //!
 //! The copy built into the app is `crates/app/gear_db.json`, the file `tests/gear_bundle.rs` pins to
 //! be what `golf-lab gear-bundle` makes of `gear/`, read by `include_str!` so the two are one file.
-//! The copy pushed from the lab is `storage::findings::PUSHED_FILE` under the data root, and
-//! `storage::findings::newer` chooses between them on every call, so a push is read on the next
-//! call with nothing to restart. **Nothing is cached, and that is P35's to revisit**: measured on this
-//! Mac at P22, with the bundle at 134 KB and 15 findings, a search costs about 6 ms in release and
-//! 31 ms in debug, nearly all of it parsing the bundle, which grows with the findings, so the sweep's
-//! several hundred would make every call several hundred milliseconds. Keeping the parsed copy
-//! beside the pushed file's length and modified time is the remedy that fits.
+//! The copy pushed from the lab (`golf-lab gear-push`, the plan's C16) is
+//! `storage::findings::PUSHED_FILE` under the data root, and `storage::findings::newer` chooses
+//! between them, so a push is read on the next call with nothing to restart.
+//!
+//! **The copy chosen is kept, beside the pushed file's bytes** [M45 P35]. P22 parsed both copies on
+//! every call and measured a search at 6 ms in release and 31 ms in debug with the bundle at 134 KB
+//! and 15 findings, nearly all of it reading the findings through the contract (the JSON alone is
+//! 0.2 ms of the 6). P35 measured the sweep's size, 690 findings in a 6 MB pushed copy, at 17 ms in
+//! release and 125 ms in debug, and every gear screen's call reads the database. So [`database`]
+//! reads the pushed file's bytes, which costs next to nothing beside that, and answers the copy it
+//! chose last time when they are the bytes it chose from: 0.2 ms and 1.2 ms a search with the 15.
+//! **Not its length and modified time**, which P22 proposed: a modified time is as coarse as the
+//! file system's clock (a few milliseconds on Linux, more on Windows), and two pushes of one length
+//! inside one tick would keep the first. `tests/gear_choose.rs`'s C6 pin writes two copies of one
+//! length in a row, which is that case. The bundled copy is part of the build, so only the pushed
+//! file can change under it. One root is kept, the phone's one data root; another root is read
+//! afresh and kept in its place, which is what the tests' many scratch roots do.
 //!
 //! # A club chosen is two writes, in one order
 //!
@@ -56,7 +66,11 @@
 //! held to the contract's paths by this module's tests.
 
 use std::collections::BTreeSet;
-use std::path::Path;
+use std::fs;
+use std::io;
+use std::ops::Deref;
+use std::path::{Path, PathBuf};
+use std::sync::{Arc, Mutex, PoisonError};
 
 use contracts::bag::{Bag, BagEntry};
 use contracts::club::ClubId;
@@ -110,18 +124,74 @@ impl From<Kind> for GearKind {
     }
 }
 
-/// The copy the phone reads under `root`, newer wins (C6).
-pub(crate) fn database(root: &str) -> Result<Newer, String> {
-    newer(BUNDLED, &Path::new(root).join(PUSHED_FILE)).map_err(|refused| refused.to_string())
+/// The copy [`database`] chose last, and what it chose from (the module doc's *Which database*).
+struct Chosen {
+    pushed: PathBuf,
+    /// The pushed file's bytes when it was read, `None` when there was no file.
+    bytes: Option<Vec<u8>>,
+    newer: Arc<Newer>,
+}
+
+static CHOSEN: Mutex<Option<Chosen>> = Mutex::new(None);
+
+/// The copy the phone reads under `root`, newer wins (C6), kept while the pushed file is unchanged.
+pub(crate) fn database(root: &str) -> Result<Read, String> {
+    database_kept_in(&CHOSEN, root)
+}
+
+/// [`database`] over the slot `kept`, so that a test can hold a slot no other test reads through.
+///
+/// The bytes are read before `newer` reads the file again, so a push landing between the two is
+/// kept under the older bytes and read afresh on the next call, never kept as current when it is
+/// not. A pushed file that cannot be read for any reason but its absence is not kept at all, and
+/// `newer` says why it lost on every call, as it did before anything was kept.
+fn database_kept_in(kept: &Mutex<Option<Chosen>>, root: &str) -> Result<Read, String> {
+    let pushed = Path::new(root).join(PUSHED_FILE);
+    let chose = || {
+        newer(BUNDLED, &pushed)
+            .map(Arc::new)
+            .map_err(|refused| refused.to_string())
+    };
+    let bytes = match fs::read(&pushed) {
+        Ok(bytes) => Some(bytes),
+        Err(error) if error.kind() == io::ErrorKind::NotFound => None,
+        Err(_) => return chose().map(Read),
+    };
+    let mut kept = kept.lock().unwrap_or_else(PoisonError::into_inner);
+    if let Some(chosen) = kept.as_ref() {
+        if chosen.pushed == pushed && chosen.bytes == bytes {
+            return Ok(Read(Arc::clone(&chosen.newer)));
+        }
+    }
+    let newer = chose()?;
+    *kept = Some(Chosen {
+        pushed,
+        bytes,
+        newer: Arc::clone(&newer),
+    });
+    Ok(Read(newer))
+}
+
+/// What [`database`] answers: the copy chosen, shared with the one kept, and read as the
+/// [`GearDatabase`] itself by every caller but [`database_view`], which also says which copy it is.
+pub(crate) struct Read(Arc<Newer>);
+
+impl Deref for Read {
+    type Target = GearDatabase;
+
+    fn deref(&self) -> &GearDatabase {
+        &self.0.database
+    }
 }
 
 pub(crate) fn database_view(root: &str) -> Result<GearDatabaseView, String> {
+    let read = database(root)?;
     let Newer {
         database,
         origin,
         passed_over,
-    } = database(root)?;
-    let pushed = origin == Origin::Pushed;
+    } = &*read.0;
+    let pushed = *origin == Origin::Pushed;
     let whose = if pushed {
         "pushed from the lab"
     } else {
@@ -137,12 +207,12 @@ pub(crate) fn database_view(root: &str) -> Result<GearDatabaseView, String> {
             database.revision,
             counted(count, "finding", "findings")
         ),
-        passed_over,
+        passed_over: passed_over.clone(),
     })
 }
 
 pub(crate) fn search(root: &str, kind: GearKind, query: &str) -> Result<Vec<GearHit>, String> {
-    let database = database(root)?.database;
+    let database = database(root)?;
     let words = words_of(query);
     let kind = Kind::from(kind);
     let mut hits: Vec<&Finding> = database
@@ -279,7 +349,7 @@ fn slot_names(clubs: Option<Vec<&contracts::club_spec::ClubSpec>>) -> Vec<String
 }
 
 pub(crate) fn finding_view(root: &str, finding_id: &str) -> Result<GearFindingView, String> {
-    let database = database(root)?.database;
+    let database = database(root)?;
     let finding = held(&database, finding_id)?;
     Ok(GearFindingView {
         finding_id: finding.finding_id.clone(),
@@ -313,7 +383,7 @@ pub(crate) fn stores(root: &str) -> (BagStore, GearStore) {
 }
 
 pub(crate) fn choices_now(root: &str, player_id: &str) -> Result<GearChoices, String> {
-    let database = database(root)?.database;
+    let database = database(root)?;
     Ok(choices(root, player_id, &database, Vec::new()))
 }
 
@@ -325,7 +395,7 @@ pub(crate) fn choose_bag(
     now: &str,
 ) -> Result<GearChoices, String> {
     let now = parse_now(now)?;
-    let database = database(root)?.database;
+    let database = database(root)?;
     let finding = held(&database, finding_id)?;
     stores(root)
         .1
@@ -342,7 +412,7 @@ pub(crate) fn choose_ball(
     now: &str,
 ) -> Result<GearChoices, String> {
     let now = parse_now(now)?;
-    let database = database(root)?.database;
+    let database = database(root)?;
     let finding = held(&database, finding_id)?;
     stores(root)
         .1
@@ -369,7 +439,7 @@ pub(crate) fn choose_clubs(
     if wanted.is_empty() {
         return Err("choose at least one club of the set".to_string());
     }
-    let database = database(root)?.database;
+    let database = database(root)?;
     let finding = held(&database, finding_id)?;
     let entries = wanted
         .into_iter()
@@ -515,7 +585,7 @@ pub(crate) fn confirm_same_club(
     let club = club_id(club)?;
     let earlier = parse_now(earlier)?;
     let now = parse_now(now)?;
-    let database = database(root)?.database;
+    let database = database(root)?;
     let (bags, gear) = stores(root);
     let live = bags
         .get(player_id)
@@ -601,7 +671,7 @@ fn request_store(root: &str) -> RequestStore {
 /// `request_gear`'s body (the module doc's *A request*).
 pub(crate) fn request(ask: &GearAsk) -> Result<GearRequestView, String> {
     let now = parse_now(&ask.now)?;
-    let database = database(&ask.root)?.database;
+    let database = database(&ask.root)?;
     let store = request_store(&ask.root);
     let asked = NewRequest {
         player_id: ask.player_id.clone(),
@@ -622,7 +692,7 @@ pub(crate) fn request(ask: &GearAsk) -> Result<GearRequestView, String> {
 
 /// `gear_requests`' body: the store's list, oldest first, turned round.
 pub(crate) fn requests_of(root: &str, player_id: &str) -> Result<Vec<GearRequestView>, String> {
-    let database = database(root)?.database;
+    let database = database(root)?;
     let store = request_store(root);
     Ok(store
         .list_all()
@@ -772,5 +842,83 @@ mod tests {
         assert!(root
             .join(Scan::images_path("20261124-183200-aaron-7i"))
             .starts_with(dirs.app.join(SCAN_IMAGES_DIR)));
+    }
+
+    /// The bundled database pushed at the next revision, with `model` as the 2025 Pro V1's model, as
+    /// `golf-lab gear-push` lays it under the data root.
+    fn push_renamed(root: &Path, model: &str) -> PathBuf {
+        let bundled = storage::findings::read_bundle(BUNDLED).expect("the bundled database");
+        let findings = bundled
+            .findings
+            .iter()
+            .cloned()
+            .map(|mut finding| {
+                if finding.finding_id == "ball-titleist-pro-v1-2025" {
+                    finding.model = model.to_string();
+                    finding.finding_id =
+                        finding_id(finding.kind, &finding.make, model, finding.model_year);
+                    finding.raw_dir = format!("raw/{}", finding.finding_id);
+                }
+                finding
+            })
+            .collect();
+        let database = GearDatabase::new(bundled.revision + 1, findings).unwrap();
+        let path = root.join(PUSHED_FILE);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(&path, serde_json::to_string_pretty(&database).unwrap()).unwrap();
+        path
+    }
+
+    fn holds(read: &Read, model: &str) -> bool {
+        read.findings.iter().any(|finding| finding.model == model)
+    }
+
+    /// The module doc's *kept beside the pushed file's bytes* [M45 P35]: the same copy is answered
+    /// while the bytes stand, and a push is read on the next call, **even one of the same length
+    /// given the same modified time**, which a cache keyed on those two would keep. A push taken
+    /// away is the bundled copy again. A slot of its own, since the facade's is shared by every
+    /// test in this binary that reads the database.
+    #[test]
+    fn the_copy_chosen_is_kept_while_the_pushed_bytes_stand_and_a_push_is_read_next() {
+        let kept = Mutex::new(None);
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().join("processed");
+        let at = root.to_str().unwrap();
+
+        let first = database_kept_in(&kept, at).unwrap();
+        assert_eq!(first.0.origin, Origin::Bundled);
+        assert!(Arc::ptr_eq(
+            &first.0,
+            &database_kept_in(&kept, at).unwrap().0
+        ));
+
+        let path = push_renamed(&root, "Pro V8");
+        let pushed = database_kept_in(&kept, at).unwrap();
+        assert_eq!(pushed.0.origin, Origin::Pushed);
+        assert!(holds(&pushed, "Pro V8"));
+        assert!(Arc::ptr_eq(
+            &pushed.0,
+            &database_kept_in(&kept, at).unwrap().0
+        ));
+
+        let modified = fs::metadata(&path).unwrap().modified().unwrap();
+        let length = fs::metadata(&path).unwrap().len();
+        push_renamed(&root, "Pro V9");
+        fs::File::options()
+            .write(true)
+            .open(&path)
+            .unwrap()
+            .set_modified(modified)
+            .unwrap();
+        assert_eq!(fs::metadata(&path).unwrap().len(), length);
+        assert_eq!(fs::metadata(&path).unwrap().modified().unwrap(), modified);
+        let again = database_kept_in(&kept, at).unwrap();
+        assert!(!Arc::ptr_eq(&pushed.0, &again.0));
+        assert!(holds(&again, "Pro V9") && !holds(&again, "Pro V8"));
+
+        fs::remove_file(&path).unwrap();
+        let bundled = database_kept_in(&kept, at).unwrap();
+        assert_eq!(bundled.0.origin, Origin::Bundled);
+        assert!(!holds(&bundled, "Pro V8") && !holds(&bundled, "Pro V9"));
     }
 }

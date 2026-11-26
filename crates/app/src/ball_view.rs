@@ -77,7 +77,7 @@ const TYPICAL_DIMPLES_LINE: &str =
 pub(crate) fn view(root: &str, player_id: &str, from: &str) -> Result<BallView, String> {
     let from = parse_now(from)?;
     let played_nowhere = || format!("{player_id:?} put no ball in play at {from}");
-    let database = database(root)?.database;
+    let database = database(root)?;
     let (ball, gear, bag, corpus) = {
         let _one_moment = one_writer();
         let (bags, gears) = stores(root);
