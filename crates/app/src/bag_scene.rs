@@ -36,8 +36,17 @@
 //! time in this process, because the bridge may run two calls at once and two writers of one
 //! `.tmp` would rename each other's file away. The cache is never exported (`gear::cache_path`'s
 //! doc): a mesh is rebuilt from facts the export carries.
+//!
+//! # A scanned head [M45 P37]
+//!
+//! A club, in the bag or on the shelf, whose fitted scan the golfer chose to draw has that scan on
+//! its head node ([`GearNodeView::scan`]), placed inside the node by its fit on the face frame the
+//! scene drew the head with, so it stands on the shaft wherever the node is placed, and a line in
+//! its [`SceneClubView::scan`]. The head's mesh is still made and named, so Swift has a head to draw
+//! when the scan will not load, and taps, the framing and the face map find the node by the same
+//! name. `crate::scan`'s module doc says which scan is a club's.
 
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::path::{Path, PathBuf};
 use std::sync::{Mutex, PoisonError};
 
@@ -52,11 +61,12 @@ use contracts::gear::{Appearance, BallStint, Colour, EntryKey, Finish, PlayerGea
 use storage::findings::GearDatabase;
 
 use crate::api::gear::{
-    BagSceneView, GearFinish, GearNodeView, GearPaintView, GearWordsView, SceneClubView,
-    SceneGearView,
+    BagSceneView, GearFinish, GearNodeView, GearPaintView, GearScanView, GearWordsView,
+    SceneClubView, SceneGearView,
 };
 use crate::drill::write_file;
 use crate::gear::{bag_type_words, chosen_view, database, stores};
+use crate::scan;
 
 /// The line under a ball chosen from a finding the database read does not hold, or a variant it
 /// does not sell: the scene draws a plain one. The ball view says it too (M45 P27).
@@ -143,6 +153,33 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
             .chain(shelf.nodes.iter().map(|node| (&node.gmesh, &node.mesh))),
     )?;
 
+    // Each head drawn from the golfer's scan, by its node's name (the module doc's *A scanned
+    // head*).
+    let mut scanned: BTreeMap<&str, (GearScanView, String)> = BTreeMap::new();
+    for (stint, _) in &in_bag {
+        let drawn = scene.clubs.iter().find(|drawn| drawn.club == stint.club());
+        if let (Some(drawn), Some(chosen)) = (drawn, scan::active_for(gear, stint)) {
+            let view = scan::drawn_as(root, chosen, &drawn.face);
+            scanned.insert(&drawn.head_node, (view, scan::drawn_line(chosen)));
+        }
+    }
+    for (stint, _) in &shelved {
+        let key = stint.key();
+        let drawn = shelf
+            .clubs
+            .iter()
+            .find(|drawn| (drawn.club, drawn.recorded_at) == (key.club, key.recorded_at));
+        if let (Some(drawn), Some(chosen)) = (drawn, scan::active_for(gear, stint)) {
+            let view = scan::drawn_as(root, chosen, &drawn.face);
+            scanned.insert(&drawn.head_node, (view, scan::drawn_line(chosen)));
+        }
+    }
+    let scan_of = |node: &str| scanned.get(node).map(|(view, _)| view.clone());
+    let scan_line = |node: Option<&String>| {
+        node.and_then(|node| scanned.get(node.as_str()))
+            .map(|(_, line)| line.clone())
+    };
+
     let mut nodes: Vec<GearNodeView> = scene
         .nodes
         .iter()
@@ -154,6 +191,7 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
             in_bag: node.in_bag.as_ref().map(matrix),
             fanned: Some(matrix(&node.fanned)),
             shelved: None,
+            scan: scan_of(&node.name),
         })
         .collect();
     nodes.extend(shelf.nodes.iter().map(|node| GearNodeView {
@@ -164,6 +202,7 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
         in_bag: None,
         fanned: None,
         shelved: Some(matrix(&node.shelved)),
+        scan: scan_of(&node.name),
     }));
 
     let undrawn = |part: UndrawnPart| {
@@ -222,6 +261,7 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
                 head_node: drawn.map(|drawn| drawn.head_node.clone()),
                 shaft_node: drawn.map(|drawn| drawn.shaft_node.clone()),
                 note,
+                scan: scan_line(drawn.map(|drawn| &drawn.head_node)),
             }
         })
         .collect();
@@ -245,6 +285,7 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
                 head_node: drawn.map(|drawn| drawn.head_node.clone()),
                 shaft_node: drawn.map(|drawn| drawn.shaft_node.clone()),
                 note: drawn.is_none().then(|| not_drawn(why.unwrap_or_default())),
+                scan: scan_line(drawn.map(|drawn| &drawn.head_node)),
             }
         })
         .collect();

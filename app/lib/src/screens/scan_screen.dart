@@ -4,6 +4,7 @@ import 'package:flutter/services.dart' show PlatformException;
 import '../core/core_api.dart';
 import '../phone/phone.dart';
 import '../state/app_model.dart';
+import 'scan_fit_screen.dart';
 
 /// One club's head scanned, or a scan of it imported (the M45 plan's D3 and C14), and the scans the
 /// club already holds. Opened from the scan prompt at the foot of the club view's left drawer.
@@ -22,14 +23,18 @@ import '../state/app_model.dart';
 /// the golfer chose it. What a kept scan is, and what is kept of it, is Rust's words; the buttons'
 /// labels and the list's heading are Dart's, under rule 8 as P33 read it.
 ///
-/// **A scan is not drawn yet**: Rust keeps it unfitted, and fitting it onto the drawn shaft is the
-/// plan's P37 (C15), so the club's view is as it was when this screen is closed.
+/// **A scan is kept unfitted, and a kept scan opens its fit screen** (C15, since P37): tapped, it is
+/// fitted onto the drawn shaft there and can be drawn in place of the drawn head. Where the club is
+/// not drawn there is no head to fit it on, and a scan's row opens nothing. Once a scan is drawn,
+/// **Use the drawn head** puts the drawn head back, deleting no scan. The list is read again on the
+/// way back from a fit, and the club's view behind this screen is drawn again once it has gone.
 class ScanScreen extends StatefulWidget {
   const ScanScreen({
     super.key,
     required this.model,
     required this.playerId,
     required this.club,
+    this.nodes = const [],
   });
 
   final AppModel model;
@@ -40,10 +45,15 @@ class ScanScreen extends StatefulWidget {
   /// The club as the bag scene named it, whose `club` and `recordedAt` every call is made with.
   final SceneClubView club;
 
-  /// Dart's words for the controls (C14's for the import).
+  /// Its head and shaft as the bag scene made them, which a scan's fit screen draws it on (P37).
+  /// None when it is not drawn.
+  final List<GearNodeView> nodes;
+
+  /// Dart's words for the controls (C14's for the import, C15's for the drawn head).
   static const captureLabel = 'Scan the head';
   static const importLabel = 'Import a scan (USDZ)';
   static const keptHeading = 'Kept scans';
+  static const drawnHeadLabel = 'Use the drawn head';
 
   @override
   State<ScanScreen> createState() => _ScanScreenState();
@@ -163,6 +173,36 @@ class _ScanScreenState extends State<ScanScreen> {
     );
   });
 
+  /// The drawn head back in place of whichever scan is drawn (C15), no scan deleted. [M45 P37]
+  Future<void> _useDrawnHead() => _run(
+    () => _model.core.drawScan(
+      root: _model.root,
+      playerId: widget.playerId,
+      club: widget.club.club,
+      recordedAt: widget.club.recordedAt,
+      now: _model.now(),
+    ),
+  );
+
+  /// A scan's fit screen, and the list read again once it has gone, since a fit or a scan drawn
+  /// there changes what each row says. [M45 P37]
+  Future<void> _fit(ScanView scan) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => ScanFitScreen(
+          model: _model,
+          playerId: widget.playerId,
+          club: widget.club,
+          scanId: scan.scanId,
+          nodes: widget.nodes,
+        ),
+      ),
+    );
+    if (mounted) {
+      await _read();
+    }
+  }
+
   Future<void> _import() => _run(() async {
     final picked = await _model.phone.pickScan();
     if (picked == null) {
@@ -269,6 +309,8 @@ class _ScanScreenState extends State<ScanScreen> {
     if (scans == null) {
       return const [];
     }
+    // A scan is fitted on the club's drawn head, so with no head there is nothing to open.
+    final fittable = widget.club.headNode != null && widget.nodes.isNotEmpty;
     return [
       if (scans.none case final none?)
         ListTile(key: const ValueKey(('scan', 'none')), title: Text(none)),
@@ -282,6 +324,18 @@ class _ScanScreenState extends State<ScanScreen> {
           ),
           title: Text(scan.title),
           subtitle: Text(scan.status),
+          trailing: fittable ? const Icon(Icons.chevron_right) : null,
+          enabled: !_busy,
+          onTap: fittable ? () => _fit(scan) : null,
+        ),
+      if (scans.scans.any((scan) => scan.drawn))
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+          child: OutlinedButton(
+            key: const ValueKey(('scan', 'use-drawn')),
+            onPressed: _busy ? null : _useDrawnHead,
+            child: const Text(ScanScreen.drawnHeadLabel),
+          ),
         ),
     ];
   }

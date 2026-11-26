@@ -1237,6 +1237,85 @@ class FakeCore implements GolfCore {
     return _queued(scansKept, 'importScan') as ClubScansView;
   }
 
+  /// Each fit screen's answer by `<club> <recorded_at> <scan id>`: a [ScanFitView], or a
+  /// `String` refused.
+  final Map<String, Object> scanFits = {};
+
+  /// What [fitScan] and [nudgeScan] answer, in order: a [ScanFitView], or a `String` refused.
+  final List<Object> scansFitted = [];
+
+  /// What [drawScan] answers, in order: a [ClubScansView], or a `String` refused.
+  final List<Object> scansDrawn = [];
+
+  /// Logged as `scanFit <club> <recorded_at> <scan id>`.
+  @override
+  Future<ScanFitView> scanFit({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+  }) async {
+    calls.add('scanFit $club $recordedAt $scanId');
+    final answer = scanFits['$club $recordedAt $scanId'];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    if (answer == null) {
+      throw StateError('scanFit with no answer for $club $recordedAt $scanId');
+    }
+    return answer as ScanFitView;
+  }
+
+  /// Logged as `fitScan <club> <recorded_at> <scan id> <bounds>`.
+  @override
+  Future<ScanFitView> fitScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required List<double> bounds,
+    required String now,
+  }) async {
+    calls.add('fitScan $club $recordedAt $scanId $bounds');
+    nows.add(now);
+    return _queued(scansFitted, 'fitScan') as ScanFitView;
+  }
+
+  /// Logged as `nudgeScan <club> <recorded_at> <scan id> <nudge> <by>`.
+  @override
+  Future<ScanFitView> nudgeScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required ScanStepView step,
+    required String now,
+  }) async {
+    calls.add(
+      'nudgeScan $club $recordedAt $scanId ${step.nudge.name} ${step.by}',
+    );
+    nows.add(now);
+    return _queued(scansFitted, 'nudgeScan') as ScanFitView;
+  }
+
+  /// Logged as `drawScan <club> <recorded_at> <scan id or none>`.
+  @override
+  Future<ClubScansView> drawScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    String? scanId,
+    required String now,
+  }) async {
+    calls.add('drawScan $club $recordedAt ${scanId ?? 'none'}');
+    nows.add(now);
+    return _queued(scansDrawn, 'drawScan') as ClubScansView;
+  }
+
   /// The next of [queue], thrown as a [Refusal] when it is a `String`.
   static Object _queued(List<Object> queue, String call) {
     if (queue.isEmpty) {

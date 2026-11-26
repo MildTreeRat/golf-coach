@@ -9,6 +9,9 @@ import '../widgets/gear_view.dart';
 /// dots or as the heat map.
 enum FaceShows { actual, dots, heat }
 
+/// A club as the bag scene draws it: Rust's words for it, and its head and shaft nodes. [M45 P37]
+typedef DrawnClub = ({SceneClubView club, List<GearNodeView> nodes});
+
 /// One club alone, as the bag screen opens it from the fanned row, its row in the list, or the
 /// past-clubs shelf (the M45 plan's D7 and D14). [M45 P31]
 ///
@@ -41,6 +44,12 @@ enum FaceShows { actual, dots, heat }
 /// view does (P34's finding 4), so only the screen on top draws (P31's finding). The scan screen is
 /// the first pushed over it. The view made again starts as [_send] leaves it: the face painted and
 /// framed as [_shows] says, the eye at that state's start.
+///
+/// **And since P37 it is drawn again from a fresh scene once uncovered** ([readAgain]), since the
+/// screen that covered it may have fitted a scan, or drawn one in the head's place, or put the drawn
+/// head back. A head drawn from the golfer's scan has Rust's line for it under the title, and **no
+/// Actual / Impact toggle**: the strikes are painted on the drawn head's `face` group, which a scan
+/// has none of (P33's finding 7), so the toggle comes back with the drawn head.
 class ClubScreen extends StatefulWidget {
   const ClubScreen({
     super.key,
@@ -49,6 +58,7 @@ class ClubScreen extends StatefulWidget {
     required this.club,
     required this.nodes,
     this.onScan,
+    this.readAgain,
   });
 
   final AppModel model;
@@ -66,6 +76,11 @@ class ClubScreen extends StatefulWidget {
   /// screen over this one (P36), once the drawer has closed. With none the prompt is shown and
   /// cannot be tapped.
   final VoidCallback? onScan;
+
+  /// The club drawn again, from a scene read afresh, each time a screen that covered this one has
+  /// gone (P37): the bag screen's, which reads the scene and finds the club by its key. `null`, or
+  /// an answer of `null`, keeps the club as it was.
+  final Future<DrawnClub?> Function()? readAgain;
 
   /// Where the eye starts: round toward the toe and a little above, so the head reads as a shape
   /// and the face is still in view. The view of a head P29's and P30's tests drew, chosen by eye.
@@ -111,6 +126,17 @@ class _ClubScreenState extends State<ClubScreen> {
   /// True while another screen covers this one, which then draws no view of its own.
   bool _covered = false;
 
+  /// The club and its nodes as last drawn: the widget's, until [ClubScreen.readAgain] answers.
+  late SceneClubView _club = widget.club;
+  late List<GearNodeView> _nodes = widget.nodes;
+
+  /// One per drawing, keying the view, so a club drawn again is a new view.
+  int _drawings = 0;
+
+  /// True from being uncovered until [ClubScreen.readAgain] has answered: no view is made until the
+  /// club is drawn as it now is.
+  bool _readingAgain = false;
+
   @override
   void initState() {
     super.initState();
@@ -138,12 +164,36 @@ class _ClubScreenState extends State<ClubScreen> {
   void _coverChanged(AnimationStatus status) {
     final covered = status == AnimationStatus.completed;
     if (mounted && covered != _covered) {
+      final readAgain = widget.readAgain;
       setState(() {
         _covered = covered;
         // A view let go is made again, and answers through [_created].
         _view = null;
+        _readingAgain = !covered && readAgain != null;
       });
+      if (!covered && readAgain != null) {
+        _drawAgain(readAgain);
+      }
     }
+  }
+
+  Future<void> _drawAgain(Future<DrawnClub?> Function() readAgain) async {
+    final drawn = await readAgain();
+    if (!mounted) {
+      return;
+    }
+    setState(() {
+      _readingAgain = false;
+      if (drawn != null) {
+        _club = drawn.club;
+        _nodes = drawn.nodes;
+        _drawings++;
+        _view = null;
+        if (_faceShown == null) {
+          _shows = FaceShows.actual;
+        }
+      }
+    });
   }
 
   /// The scan prompt's tap: the drawer closed, then [ClubScreen.onScan].
@@ -229,8 +279,9 @@ class _ClubScreenState extends State<ClubScreen> {
                 stats.grades != null));
   }
 
-  /// The face map, where there is a head to paint it on.
-  FaceMapView? get _faceShown => widget.club.headNode == null ? null : _face;
+  /// The face map, where there is a drawn head to paint it on: none for a head drawn from a scan.
+  FaceMapView? get _faceShown =>
+      _club.headNode == null || _club.scan != null ? null : _face;
 
   void _show(FaceShows shows) {
     final was = _shows;
@@ -247,7 +298,7 @@ class _ClubScreenState extends State<ClubScreen> {
   /// framing and the eye with it.
   void _send(GearViewController view, FaceShows was) {
     final face = _faceShown;
-    final head = widget.club.headNode;
+    final head = _club.headNode;
     if (face == null || head == null) {
       return;
     }
@@ -272,7 +323,7 @@ class _ClubScreenState extends State<ClubScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final club = widget.club;
+    final club = _club;
     final background = Theme.of(context).colorScheme.surfaceContainer;
     final statsOffered = _statsOffered;
     final face = _faceShown;
@@ -310,15 +361,14 @@ class _ClubScreenState extends State<ClubScreen> {
           children: [
             ListTile(
               title: Text(club.title),
-              subtitle: Text([club.dates, ?club.note].join('\n')),
+              subtitle: Text([club.dates, ?club.note, ?club.scan].join('\n')),
             ),
             Expanded(
-              child: widget.nodes.isEmpty || _covered
+              child: _nodes.isEmpty || _covered || _readingAgain
                   ? const SizedBox.shrink()
                   : GearView(
-                      nodes: [
-                        for (final node in widget.nodes) GearViewNode.of(node),
-                      ],
+                      key: ValueKey(('club-view', _drawings)),
+                      nodes: [for (final node in _nodes) GearViewNode.of(node)],
                       background: background,
                       camera: _shows == FaceShows.actual
                           ? ClubScreen.camera

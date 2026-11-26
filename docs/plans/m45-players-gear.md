@@ -87,7 +87,7 @@ done:
 | **P34** | 🍎 The ball view | ✅ Done *(2026-11-25)* — resumed after the usage limit, nothing partial in the tree |
 | **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ✅ Done *(2026-11-25)* |
 | **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ✅ Done *(2026-11-25)* |
-| **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ⬜ |
+| **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ✅ Done *(2026-11-26)* — resumed; the first session was cut off before its commit |
 | **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ⬜ |
 | **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ⬜ |
 | **P40** | 🔎 Sweep: TaylorMade | ⬜ |
@@ -3710,3 +3710,99 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     `scanSupport`, `captureScan` and `pickScan`; those naming `GolfCore` and the facade its four scan
     calls and `crate::scan`; those naming `app/tool/` `scan_fixture.sh` with `scan_fixture.swift`; and
     `crates/gear`'s doc may name its first example, `scan_fixture_obj`.
+
+### P37 (2026-11-25, cut off before its commit, then resumed and done on 2026-11-26)
+
+1. **What landed.** Rust: `crates/gear/src/fit.rs` (new): `automatic_fit`, `nudged`, `fit_matrix`, `Nudge`
+   and `ScanBox`, with 6 unit tests, and no change to any mesh, so `MESH_VERSION` stays. In `crates/app`,
+   `crate::scan` gains the fit's bodies and words, four facade calls in `api/gear.rs` (`scan_fit`,
+   `fit_scan`, `nudge_scan`, `draw_scan`) with `GearScanView`, `ScanFitView`, `ScanControlView`,
+   `ScanStepView` and `ScanNudge`, and two additive `Option` fields: `GearNodeView.scan` (the model and its
+   fit inside the node) and `SceneClubView.scan` (the line). `bag_scene` lays a drawn scan on its head
+   node in the bag, the row and the shelf. The codegen ran (`codegen_check.sh`: settled, compiling, 67
+   functions bound where there were 63). Swift: `GearView.swift` draws a node's `scan` with RealityKit's
+   USDZ loader in place of its mesh, inside a holder its fit is set on, a receiver of the studio (P29's
+   finding 2) and a `Target` from its own triangles (P30's finding 8) held in `Held` (P33's finding 7),
+   and answers two new channel methods, `measure` and `fit`. A scan that will not load leaves the node's
+   mesh drawn, and its report says why. Dart: `screens/scan_fit_screen.dart` (new). `ScanScreen` gains
+   `nodes`, a row that opens a scan's fit, and *Use the drawn head*. `ClubScreen` gains `readAgain` and
+   drops the toggle for a scanned head. `BagScreen` gives both and re-reads its scene for them. Also
+   `GearViewNode.scan`, `GearViewController.measure` and `fit`, `GearScanReport`, `GolfCore`'s four calls,
+   and `FakeCore`'s. Tests: `crates/app/tests/gear_fit.rs` (5), `test/scan_fit_screen_test.dart` (9),
+   `integration_test/scan_fit_test.dart` (1, on the Simulator). `cargo test -p gear` passes 173 and
+   `-p app` passes 578. fmt is clean, and clippy holds at 0 on `gear` and 19 on `app`, once three
+   warnings this phase's code raised were fixed. `flutter test` passes 337 (P36's 328 plus these 9).
+   `flutter analyze` and `dart format` are clean, and `swiftc -typecheck` of the Runner's Swift at iOS
+   16.0 reports nothing. Docs truth passes (91). `scan_fixture.sh` and then `sim_test.sh` pass the new
+   file, and P36's `scan_test`, P33's `club_screen_test`, P28 to P30's `gear_view_test` and P31's
+   `bag_screen_test` pass again, since `GearView.swift` and `ClubScreen` changed.
+   **No existing test assertion was edited.** `spec/`, `gear/`, the bundle, every version key and
+   `MESH_VERSION` are unchanged, and no shape in `contracts` or `storage` moved (P3's `Fit` and P4's
+   `set_fit` carry the fit). **The phase was resumed** (2026-11-26). The first session had written all
+   of the code, the tests and this finding, and was cut off before it filled in two counts and
+   committed. The resumed session changed no code. It ran every gate above again, and all of them
+   passed as written. **Two sessions resumed P37 at once**, in this one tree, and between 09:05 and
+   09:07 their Simulator runs overlapped. In that window `bag_screen_test` twice failed to load
+   (*Connection closed before test suite loaded*), with no test run and no crash report. The other
+   session stopped at 09:07 and changed only this file and the gitignored fixture. With the Simulator
+   to itself, the resumed session ran `bag_screen_test` twice and both runs passed. It then ran the
+   four tests from the overlap again, and all four passed. **For P38 and on**: a test that fails to
+   load is first a sign that something else holds the Simulator. Check for another `flutter test` or
+   `sim_test.sh` before you suspect the code.
+2. **RealityKit reads the fixture at a hundredth of its size, and the box-only fit does not care.**
+   On the Simulator the fixture's box measured 0.00111 by 0.00059 by 0.00037 in RealityKit's metres.
+   ModelIO wrote no `metersPerUnit`, so USD's default of centimetres was applied to an OBJ in metres (the
+   plan's P36 finding 2). Rust's fit therefore has a scale of 100,000.003, and the fitted scan's box is the
+   drawn head's own box to 0.00001 mm at every corner. The test's golfer types the 7 iron at 30.5°, the
+   slot's typical loft, so the drawn head is the head the fixture was made from. The fit took 557 to 696
+   ms from the tap, the fixture's read and Rust's two calls included. **For a real scan**, Object Capture
+   writes metres, so its scale should come out near 1,000, and nothing here depends on which.
+3. **Swift measures and Rust fits** (rule 8, against C15's letter, "Swift scales"). Only Swift can open a
+   USDZ, so it measures the box round the scan's vertices, in the units it read the file in, and hands
+   over six numbers. Rust works the scale, the turn and the place against the drawn head's own mesh
+   (`gear::fit`'s module doc) and hands back sixteen numbers. Worked in Swift, the fit would have been the
+   one piece of the app's geometry no Rust test could hold. The automatic fit puts the scan's `+y` up and
+   its longer side across (`x` or `z`) heel to toe. It makes that side as long as the drawn head's box
+   along `x`, hosel and all, and centres the two boxes. **Each nudge is composed in Rust and kept as it
+   is made** (`nudge_scan` hands back the button Rust gave, as it came), so the fit screen has nothing to
+   save. The nudges are: face angle about the vertical, positive opening the face; loft about heel to
+   toe, positive adding loft; lie about the face's normal, positive toe up; and the slide along the
+   shaft's axis. Each turn is about the drawn face's centre. **The steps are provisional, P37's:** face
+   angle 2° and 90°, loft and lie 1° and 5°, and the slide 1 mm and 5 mm. The quarter turn exists because
+   a box cannot say which way a toe points, nor which side of a driver, nearly as deep as it is long, is
+   heel to toe. The first real scan is what should revise them.
+4. **Which entry a scan is drawn for** (P36's finding 6, its first option). `draw_scan` puts the drawn
+   head back for every other entry of the club, then draws the scan under its own key. The scene looks for
+   the drawn scan over `stint.keys()` (`scan::active_for`). So a scan kept before the golfer joined two
+   entries is drawn on the club in the bag, and a club has one head. Pinned in `gear_fit.rs`. A fit is
+   worked against **the head drawn for `stint.key()`'s entry**, so it stands on the head the bag shows. A
+   later change to that entry's spec moves the face frame, and the fit moves with it, since it is held in
+   that frame.
+5. **A scanned head shows no strikes.** `ClubScreen` drops the Actual / Impact toggle while the head is a
+   scan, and Rust's line under the title says *Strikes are painted on the drawn head only*. The markers
+   at `FaceDotView.at_mm` that P27's finding 7 and P33's finding 7 offered were not built: neither P37's
+   Do nor Exit 4 asks for them. **For P46**: if the user wants strikes on a scanned head, that is the
+   change to ask for, and it is a marker per dot placed in the face frame, with no change to Rust.
+6. **Two things for the screens' order.** First, `ClubScreen` is drawn again once a screen over it has
+   gone (`readAgain`, the bag screen's `_drawnAgain`). The bag screen re-reads its scene, finds the club
+   by its key, and hands back its words and nodes, so the club's view and the bag behind it both show a
+   scan drawn or put back with no hand from the golfer. Second, the fit screen's three buttons sit below
+   its list of controls and do not scroll with it. On the Simulator, a button at the list's foot lay in
+   the list's cache extent, which a finder takes for offstage, and `ensureVisible` left it below the
+   screen. The golfer would have had to scroll past four controls to draw the scan.
+7. **For P38**: run `app/tool/scan_fixture.sh` before the whole flow, as P36's finding 8 says, and use
+   `integration_test/scan_fit_test.dart`'s golfer (a 7 iron typed at 30.5°) if the flow checks the fit's
+   box. The keys: `('scan', <scan id>)` opens the fit screen, `('fit', 'draw' | 'use-drawn' | 'again' |
+   'problem' | 'how' | 'busy' | 'controls' | 'scan')`, `('fit', <nudge name>, <by>)` for a nudge such as
+   `('fit', 'faceAngle', 2)`, and `('scan', 'use-drawn')`. The nudge buttons sit in a list, so find them
+   with `skipOffstage: false` and `ensureVisible` them before a tap. The view's report has a node's
+   `scan` (`GearScanReport`: `box`, `placed`, `vertexCount`, `error`).
+8. **For P46**: the fit can be tried by hand on the Simulator with the fixture or any USDZ, dragged onto
+   it and imported, as P36's finding 10 says. Opened, a scan fits itself at once. Look for whether the
+   steps are the right size, and whether a toe pointing the wrong way is plain enough for *Open 90°* to be
+   the obvious fix. On the iPhone, after M45, a real scan is read on the main thread (`Entity.load`).
+   The fixture takes a few milliseconds there, and a real scan's time has not been measured.
+9. **For P47**: the docs naming `crates/gear`'s modules should list `fit.rs` (`automatic_fit`, `nudged`,
+   `fit_matrix`, `Nudge`, `ScanBox`); those naming the facade its four fit calls and `crate::scan`'s fit;
+   those naming the app's screens `screens/scan_fit_screen.dart`, opened from a kept scan's row; and those
+   naming the native code `GearView.swift`'s `measure` and `fit` and a node's `scan`.

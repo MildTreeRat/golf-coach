@@ -33,6 +33,12 @@
 //   "frame" {"nodes": [String] or null, "seconds": Double} -> null, the framing moved over that
 //         many seconds to the box round only those nodes, or with none round everything shown, as
 //         it then stays through every `place` until the next `frame` (P33);
+//   "measure" {"node": String} -> [6 Double], the box round the scan drawn over that node, in the
+//         scan's own units, low corner then high, which Rust fits it by. A node with no scan, or
+//         one whose scan did not load, is a `no-scan` error; before drawing it waits (P37);
+//   "fit" {"node": String, "matrix": [16 Double]} -> null, the scan drawn over that node set to
+//         Rust's fit inside the node and shown, the framing left as it was, so a nudge is seen as
+//         the head moving on the shaft. A node with no scan is a `no-scan` error (P37);
 //   "report" -> {"drawn": Bool, "environment": Bool, "environmentNote": String or null,
 //                "nodes": [{"name", "vertexCount", "indexCount", "groups", "materials",
 //                           "surfaces", "shown", "painted", "error"}],
@@ -40,7 +46,8 @@
 //                "moving": Bool, "framed": [String] or null, "paintErrors": [String]}
 // where each of "surfaces" is one group as drawn: {"group", "material", "from", "finish", "rgb",
 // "metallic", "roughness", "words", "ink", "texture", "error"} (`GearLook.swift` says what each is),
-// a node's "painted" is the groups an image is laid over now, sorted, and
+// a node's "painted" is the groups an image is laid over now, sorted, a node sent with a scan has
+// "scan": {"usdz", "box": [6 Double] or missing, "placed": Bool, "vertexCount", "error"}, and
 //   {image} is {"width": Int, "height": Int, "rgba": the codec's uint8 data}, width × height × 4
 //           bytes, straight alpha, row 0 the image's top, as Rust's `FaceImageView` holds it.
 // and {camera} is {"yawDeg", "pitchDeg", "zoom", "panX", "panY"}, each a Double. The camera is a
@@ -50,6 +57,13 @@
 // height. So Dart holds gestures and never a size, and a finger dragged the view's height is one
 // unit of pan. A tap is Dart's gesture too, and what it lands on is this file's answer, cast from the
 // eye `aim` placed through the very vertices drawn (P30).
+//
+// A node may carry `"scan": {"usdz": String, "fit": [16 Double] or null}` (P37, C15): the golfer's
+// scanned head, read with RealityKit's own USDZ loader and drawn in place of the node's mesh, inside
+// the node by Rust's fit, so it moves with every `place`. Its vertices stand in for the mesh's in
+// every tap, framing and report, under one group, `scan`, which no `paint` lays an image over, since
+// a scan has no face group. A scan with no fit is read and measured and not shown, and a scan that
+// will not load leaves the node's own mesh drawn, its report saying why.
 
 import Combine
 import Flutter
@@ -99,6 +113,52 @@ enum GearView {
         /// Made but not shown, until a `place` names it: a club the bag holds no opening for
         /// stands only in the fanned row (P31).
         let hidden: Bool
+        /// The golfer's scan, drawn in place of the mesh (P37).
+        let scan: NodeScan?
+    }
+
+    /// A scan as Rust sent it over a node: its model, and its fit inside the node, `nil` until
+    /// fitted. [M45 P37]
+    struct NodeScan {
+        let usdz: String
+        let fit: simd_float4x4?
+    }
+
+    /// A scan drawn over a node: the entity its fit is set on, the scan's vertices and triangles in
+    /// its own units, which the fit places, and the box round them, which Rust fits it by.
+    /// [M45 P37]
+    struct Scanned {
+        let usdz: String
+        let holder: Entity
+        let positions: [SIMD3<Float>]
+        let indices: [UInt32]
+        let low: SIMD3<Float>
+        let high: SIMD3<Float>
+        var placed: Bool
+
+        /// The scan as a mesh in the node's millimetres, for taps and framing: no vertex at all
+        /// until it is fitted, since it is not shown until then.
+        func mesh(fit: simd_float4x4?) -> Gmesh {
+            guard let fit else {
+                return Gmesh(groups: [], positions: [], normals: [], uvs: [], indices: [])
+            }
+            let moved = positions.map { position -> SIMD3<Float> in
+                let at = fit * SIMD4<Float>(position, 1)
+                return SIMD3<Float>(at.x, at.y, at.z)
+            }
+            return Gmesh(
+                groups: [
+                    Gmesh.Group(
+                        name: "scan", material: "scan", firstIndex: 0, indexCount: indices.count)
+                ], positions: moved, normals: [], uvs: [], indices: indices)
+        }
+
+        var map: [String: Any] {
+            [
+                "usdz": usdz, "box": [low.x, low.y, low.z, high.x, high.y, high.z].map(Double.init),
+                "placed": placed, "vertexCount": positions.count,
+            ]
+        }
     }
 
     /// One node as drawn, kept so a `place` can move it, show it or hide it, and cast a tap
@@ -107,12 +167,15 @@ enum GearView {
     /// the groups painted now, with each image's size. [M45 P33]
     struct Held {
         let model: ModelEntity
-        let mesh: Gmesh
+        var mesh: Gmesh
         var matrix: simd_float4x4?
         var hidden: Bool
         let paints: [String: GearLook.Paint]
         let materials: [any RealityKit.Material]
         var painted: [String: [Int]] = [:]
+        /// The golfer's scan, drawn in place of the mesh, whose vertices `mesh` then holds placed
+        /// by its fit (P37).
+        var scanned: Scanned?
     }
 
     /// The framed box moving from where it was to the box round what a `place` shows, over the
@@ -367,6 +430,8 @@ enum GearView {
         private var pendingPaints: [(node: String, group: String, overlay: GearLook.Overlay?)] = []
         /// Why a waiting `paint` could not be laid once the files were drawn.
         private var paintErrors: [String] = []
+        /// Each `measure` that came before the files were drawn, answered once they are (P37).
+        private var pendingMeasures: [(node: String, result: FlutterResult)] = []
 
         /// The vertical field of view. Narrow, as a product shot is, so a head is not stretched
         /// toward the edges.
@@ -447,6 +512,10 @@ enum GearView {
                 case "frame":
                     self.frame(call.arguments)
                     result(nil)
+                case "measure":
+                    self.measure(call.arguments, result)
+                case "fit":
+                    result(self.fit(call.arguments))
                 case "report":
                     result(self.report)
                 default:
@@ -480,6 +549,45 @@ enum GearView {
         private func draw(_ read: [(Node, Result<Gmesh, Error>)]) {
             var box: (low: SIMD3<Float>, high: SIMD3<Float>)?
             for (node, outcome) in read {
+                var scanFailed: String?
+                if let scan = node.scan {
+                    do {
+                        let (model, scanned) = try readScan(scan, named: node.name)
+                        if let matrix = node.matrix {
+                            model.transform = Transform(matrix: matrix)
+                        }
+                        let mesh = scanned.mesh(fit: scan.fit)
+                        let placed = mesh.placed(by: node.matrix)
+                        content.addChild(model)
+                        held[node.name] = Held(
+                            model: model, mesh: mesh, matrix: node.matrix, hidden: node.hidden,
+                            paints: node.paints, materials: [], scanned: scanned)
+                        order.append(node.name)
+                        model.isEnabled = !node.hidden
+                        if !node.hidden, !mesh.positions.isEmpty {
+                            targets.append(
+                                Target(
+                                    name: node.name, xyz: placed.xyz, indices: mesh.indices,
+                                    groups: mesh.groups, low: placed.low, high: placed.high))
+                            if framed?.contains(node.name) ?? true {
+                                box =
+                                    box.map {
+                                        (simd_min($0.low, placed.low), simd_max($0.high, placed.high))
+                                    }
+                                    ?? (placed.low, placed.high)
+                            }
+                        }
+                        reports.append([
+                            "name": node.name, "vertexCount": mesh.positions.count,
+                            "indexCount": mesh.indices.count, "groups": mesh.groups.map(\.name),
+                            "materials": mesh.groups.map(\.material), "surfaces": [[String: Any]](),
+                        ])
+                        continue
+                    } catch {
+                        // The node's own mesh is drawn instead, and the report says why.
+                        scanFailed = "\(error)"
+                    }
+                }
                 do {
                     let mesh = try outcome.get()
                     let placed = mesh.placed(by: node.matrix)
@@ -513,11 +621,15 @@ enum GearView {
                             }
                             ?? (placed.low, placed.high)
                     }
-                    reports.append([
+                    var report: [String: Any] = [
                         "name": node.name, "vertexCount": mesh.positions.count,
                         "indexCount": mesh.indices.count, "groups": mesh.groups.map(\.name),
                         "materials": mesh.groups.map(\.material), "surfaces": dressed.surfaces,
-                    ])
+                    ]
+                    if let scan = node.scan, let scanFailed {
+                        report["scan"] = ["usdz": scan.usdz, "placed": false, "error": scanFailed]
+                    }
+                    reports.append(report)
                 } catch {
                     // One file that will not draw leaves the rest drawn, and says why.
                     reports.append(["name": node.name, "error": "\(error)"])
@@ -543,6 +655,95 @@ enum GearView {
                 }
             }
             pendingPaints = []
+            for asked in pendingMeasures {
+                asked.result(measured(asked.node))
+            }
+            pendingMeasures = []
+        }
+
+        /// The scan read and laid inside a model named for its node (P37): the model is placed as
+        /// any node is, a holder inside it takes the fit, and the scan's own entity is under that,
+        /// as RealityKit read it, so whatever scale the file's unit gave it is inside what is
+        /// measured and the fit takes it in. Read on the main thread, where RealityKit makes
+        /// entities: the Simulator's fixture is a few milliseconds, and a real scan's time is
+        /// first seen on the iPhone.
+        private func readScan(_ scan: NodeScan, named name: String) throws -> (ModelEntity, Scanned) {
+            let read = try Entity.load(contentsOf: URL(fileURLWithPath: scan.usdz))
+            let holder = Entity()
+            holder.addChild(read)
+            let (positions, indices) = GearView.triangles(under: read, in: holder)
+            guard !indices.isEmpty else {
+                throw Gmesh.Failure(description: "\(scan.usdz) holds no triangle to draw")
+            }
+            var low = SIMD3<Float>(repeating: .infinity)
+            var high = SIMD3<Float>(repeating: -.infinity)
+            for position in positions {
+                low = simd_min(low, position)
+                high = simd_max(high, position)
+            }
+            // Lit by the studio as every drawn model is (P29's finding 2), each part its receiver.
+            if #available(iOS 18.0, *), environment != nil {
+                GearView.visit(read) { entity in
+                    if entity.components.has(ModelComponent.self) {
+                        entity.components.set(ImageBasedLightReceiverComponent(imageBasedLight: content))
+                    }
+                }
+            }
+            holder.transform = Transform(matrix: scan.fit ?? matrix_identity_float4x4)
+            holder.isEnabled = scan.fit != nil
+            let model = ModelEntity()
+            model.name = name
+            model.addChild(holder)
+            return (
+                model,
+                Scanned(
+                    usdz: scan.usdz, holder: holder, positions: positions, indices: indices, low: low,
+                    high: high, placed: scan.fit != nil)
+            )
+        }
+
+        /// The channel's `measure` (P37): before the files are drawn it waits.
+        private func measure(_ arguments: Any?, _ result: @escaping FlutterResult) {
+            let map = arguments as? [String: Any] ?? [:]
+            guard let name = map["node"] as? String else {
+                result(FlutterError(code: "no-scan", message: "a measure names a node", details: nil))
+                return
+            }
+            guard drawn else {
+                pendingMeasures.append((name, result))
+                return
+            }
+            result(measured(name))
+        }
+
+        private func measured(_ name: String) -> Any {
+            guard let scanned = held[name]?.scanned else {
+                return FlutterError(
+                    code: "no-scan", message: "no scan of a node \(name) is drawn", details: nil)
+            }
+            return [scanned.low.x, scanned.low.y, scanned.low.z, scanned.high.x, scanned.high.y,
+                    scanned.high.z].map(Double.init)
+        }
+
+        /// The channel's `fit` (P37): the scan over a node set to Rust's fit and shown, and the taps
+        /// moved with it, the framing left where it was.
+        private func fit(_ arguments: Any?) -> Any? {
+            let map = arguments as? [String: Any] ?? [:]
+            guard let name = map["node"] as? String, var node = held[name],
+                var scanned = node.scanned, let matrix = GearView.matrix(map["matrix"])
+            else {
+                return FlutterError(
+                    code: "no-scan", message: "a fit names a node drawn with a scan, and 16 numbers",
+                    details: nil)
+            }
+            scanned.holder.transform = Transform(matrix: matrix)
+            scanned.holder.isEnabled = true
+            scanned.placed = true
+            node.mesh = scanned.mesh(fit: matrix)
+            node.scanned = scanned
+            held[name] = node
+            follow(seconds: 0, reframes: false)
+            return nil
         }
 
         /// The channel's `place`: each node named moved to its matrix, every other hidden (P31).
@@ -595,8 +796,8 @@ enum GearView {
         /// Where every node shown stands, worked out off the main thread, for the taps, and the
         /// framing moved over what is left of `seconds` to the box round the ones [framed] holds it
         /// to: `place`'s tail since P31, and all of `frame` (P33).
-        private func follow(seconds: Double) {
-            moving = true
+        private func follow(seconds: Double, reframes: Bool = true) {
+            moving = reframes || moving
             placing += 1
             let generation = placing
             let shown: [(String, Gmesh, simd_float4x4?)] = order.compactMap { name in
@@ -608,7 +809,7 @@ enum GearView {
             DispatchQueue.global(qos: .userInitiated).async { [weak self] in
                 var targets: [Target] = []
                 var box: (low: SIMD3<Float>, high: SIMD3<Float>)?
-                for (name, mesh, matrix) in shown {
+                for (name, mesh, matrix) in shown where !mesh.positions.isEmpty {
                     let placed = mesh.placed(by: matrix)
                     targets.append(
                         Target(
@@ -622,6 +823,8 @@ enum GearView {
                 DispatchQueue.main.async {
                     guard let self, self.placing == generation else { return }
                     self.targets = targets
+                    // A fit moves the taps and leaves the eye where the golfer is judging it from.
+                    guard reframes else { return }
                     // Nothing shown keeps the framing where it was, since a box round nothing
                     // would aim the eye at no place.
                     guard let box else {
@@ -824,9 +1027,17 @@ enum GearView {
                     guard let name = report["name"] as? String, let node = held[name] else {
                         return report
                     }
-                    return report.merging([
+                    var now: [String: Any] = [
                         "shown": !node.hidden, "painted": node.painted.keys.sorted(),
-                    ]) { _, now in now }
+                    ]
+                    // A scan's vertices are those its fit placed, which a `fit` changes after it
+                    // was drawn.
+                    if let scanned = node.scanned {
+                        now["scan"] = scanned.map
+                        now["vertexCount"] = node.mesh.positions.count
+                        now["indexCount"] = node.mesh.indices.count
+                    }
+                    return report.merging(now) { _, now in now }
                 },
                 "fps": Double(frameTimes.count), "frames": frames,
                 "camera": camera.map,
@@ -851,9 +1062,48 @@ enum GearView {
                 paints[paint.material] = paints[paint.material] ?? paint
             }
             let words = (node["words"] as? [[String: Any]] ?? []).compactMap(GearView.words)
+            var scan: NodeScan?
+            if let sent = node["scan"] as? [String: Any], let usdz = sent["usdz"] as? String {
+                scan = NodeScan(usdz: usdz, fit: matrix(sent["fit"]))
+            }
             return Node(
                 name: name, gmesh: gmesh, matrix: matrix(node["matrix"]), paints: paints, words: words,
-                hidden: node["hidden"] as? Bool ?? false)
+                hidden: node["hidden"] as? Bool ?? false, scan: scan)
+        }
+    }
+
+    /// Every vertex and triangle of every model under `root`, each instance of each part placed by
+    /// its own transform and its entity's, in `frame`'s space: a scan's mesh as it is drawn under
+    /// the holder its fit is set on. [M45 P37]
+    static func triangles(under root: Entity, in frame: Entity) -> ([SIMD3<Float>], [UInt32]) {
+        var positions: [SIMD3<Float>] = []
+        var indices: [UInt32] = []
+        visit(root) { entity in
+            guard let model = entity.components[ModelComponent.self] else { return }
+            let placed = entity.transformMatrix(relativeTo: frame)
+            let contents = model.mesh.contents
+            for instance in contents.instances {
+                guard let made = contents.models[instance.model] else { continue }
+                let matrix = placed * instance.transform
+                for part in made.parts {
+                    guard let triangles = part.triangleIndices?.elements else { continue }
+                    let base = UInt32(positions.count)
+                    for position in part.positions.elements {
+                        let at = matrix * SIMD4<Float>(position, 1)
+                        positions.append(SIMD3<Float>(at.x, at.y, at.z))
+                    }
+                    indices.append(contentsOf: triangles.map { $0 + base })
+                }
+            }
+        }
+        return (positions, indices)
+    }
+
+    /// `entity` and everything under it, parents first.
+    static func visit(_ entity: Entity, _ each: (Entity) -> Void) {
+        each(entity)
+        for child in entity.children {
+            visit(child, each)
         }
     }
 

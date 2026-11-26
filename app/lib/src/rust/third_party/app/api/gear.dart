@@ -11,7 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'powder.dart';
 import 'profile.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// The database the phone reads: the copy pushed from the lab if it is newer and reads, else the
 /// one built into the app.
@@ -283,6 +283,86 @@ Future<ClubScansView> importScan({
   club: club,
   recordedAt: recordedAt,
   usdz: usdz,
+  now: now,
+);
+
+/// One scan's fit screen, opened with the [`SceneClubView`]'s `club` and `recorded_at` and a
+/// [`ScanView::scan_id`] of that club's. Refused when the bag holds no such entry, or the club no
+/// such scan. Reads the bag, the gear file and the database, and writes nothing.
+Future<ScanFitView> scanFit({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+  required String scanId,
+}) => RustLib.instance.api.appApiGearScanFit(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+  scanId: scanId,
+);
+
+/// The automatic fit (C15), worked from `bounds`, the box Swift measured round the scan's
+/// vertices in the units it read the file in, low corner then high, six numbers: as long heel to
+/// toe as the drawn head, top up, and centred where the drawn head is. Kept in the gear file, in
+/// place of any fit the scan had, so "fit it again" is this call too. Refused, and nothing kept,
+/// for a box with no size.
+Future<ScanFitView> fitScan({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+  required String scanId,
+  required List<double> bounds,
+  required String now,
+}) => RustLib.instance.api.appApiGearFitScan(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+  scanId: scanId,
+  bounds: bounds,
+  now: now,
+);
+
+/// One of the golfer's nudges composed into a fitted scan's fit and kept: `step` is one of
+/// [`ScanFitView::controls`]' buttons, handed back as it came. Refused for a scan not fitted yet.
+Future<ScanFitView> nudgeScan({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+  required String scanId,
+  required ScanStepView step,
+  required String now,
+}) => RustLib.instance.api.appApiGearNudgeScan(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+  scanId: scanId,
+  step: step,
+  now: now,
+);
+
+/// Draw a fitted scan of this club in place of its drawn head, in the bag, the row, the shelf and
+/// the club's own view; or with `None` draw the head Rust generates again ("Use the drawn head",
+/// C15). No scan is deleted either way. Refused for a scan not fitted, or not this club's. Answers
+/// the club's scans.
+Future<ClubScansView> drawScan({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+  String? scanId,
+  required String now,
+}) => RustLib.instance.api.appApiGearDrawScan(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+  scanId: scanId,
   now: now,
 );
 
@@ -1156,6 +1236,11 @@ class GearNodeView {
   /// On the past-clubs shelf (D14). `None` but for a shelf node.
   final Float64List? shelved;
 
+  /// The golfer's scan, drawn in place of this head (C15). `None` for every node but the head of
+  /// a club whose fitted scan the golfer chose to draw. Swift draws [`GearNodeView::gmesh`] when
+  /// the scan will not load. [M45 P37]
+  final GearScanView? scan;
+
   const GearNodeView({
     required this.name,
     required this.gmesh,
@@ -1164,6 +1249,7 @@ class GearNodeView {
     this.inBag,
     this.fanned,
     this.shelved,
+    this.scan,
   });
 
   @override
@@ -1174,7 +1260,8 @@ class GearNodeView {
       words.hashCode ^
       inBag.hashCode ^
       fanned.hashCode ^
-      shelved.hashCode;
+      shelved.hashCode ^
+      scan.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -1187,7 +1274,8 @@ class GearNodeView {
           words == other.words &&
           inBag == other.inBag &&
           fanned == other.fanned &&
-          shelved == other.shelved;
+          shelved == other.shelved &&
+          scan == other.scan;
 }
 
 /// One material of a node's mesh and what it is drawn in.
@@ -1276,6 +1364,31 @@ class GearRequestView {
           requestedAt == other.requestedAt &&
           status == other.status &&
           found == other.found;
+}
+
+/// A scanned head, as Swift draws it over a head node (C15). [M45 P37]
+class GearScanView {
+  /// The model, a path Swift reads, passed unparsed.
+  final String usdz;
+
+  /// From the scan's own units, as RealityKit reads the file, to the head node's frame: 16
+  /// numbers row by row, millimetres, as a placement is, with the scale in the first three
+  /// columns. Set inside the node, so it stands on the head wherever the node's placement puts
+  /// it. `None` for a scan not fitted yet, which Swift reads and measures and does not show.
+  final Float64List? fit;
+
+  const GearScanView({required this.usdz, this.fit});
+
+  @override
+  int get hashCode => usdz.hashCode ^ fit.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is GearScanView &&
+          runtimeType == other.runtimeType &&
+          usdz == other.usdz &&
+          fit == other.fit;
 }
 
 /// One variant a finding is sold in: a loft, a set's loft spec, a colourway or a colour (C22).
@@ -1406,6 +1519,95 @@ class SameClubQuestion {
           no == other.no;
 }
 
+/// One of the four controls, in the order the fit screen lays them out.
+class ScanControlView {
+  /// `Face angle`, `Loft`, `Lie`, `Along the shaft`.
+  final String name;
+
+  /// Its buttons, left to right: the other way first, the big step outside the small.
+  final List<ScanStepView> steps;
+
+  const ScanControlView({required this.name, required this.steps});
+
+  @override
+  int get hashCode => name.hashCode ^ steps.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScanControlView &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          steps == other.steps;
+}
+
+/// One scan on its fit screen (C15). [M45 P37]
+class ScanFitView {
+  /// `ClubId`'s spelling.
+  final String club;
+
+  /// The entry that stands for the club, as [`ClubScansView::recorded_at`].
+  final String recordedAt;
+
+  /// The scan, as the scan screen lists it, its status saying whether it is fitted and drawn.
+  final ScanView scan;
+
+  /// The scan as the club's head node draws it, the fit set: laid over the head node of the
+  /// club's own view.
+  final GearScanView model;
+
+  /// What the automatic fit did and what the controls are for, for under the club.
+  final String how;
+
+  /// The nudges, offered once the scan is fitted. Empty before.
+  final List<ScanControlView> controls;
+
+  const ScanFitView({
+    required this.club,
+    required this.recordedAt,
+    required this.scan,
+    required this.model,
+    required this.how,
+    required this.controls,
+  });
+
+  @override
+  int get hashCode =>
+      club.hashCode ^
+      recordedAt.hashCode ^
+      scan.hashCode ^
+      model.hashCode ^
+      how.hashCode ^
+      controls.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScanFitView &&
+          runtimeType == other.runtimeType &&
+          club == other.club &&
+          recordedAt == other.recordedAt &&
+          scan == other.scan &&
+          model == other.model &&
+          how == other.how &&
+          controls == other.controls;
+}
+
+/// Which of the golfer's moves a nudge is (C15's three rotations and a slide). [M45 P37]
+enum ScanNudge {
+  /// A turn about the vertical through the face's centre, positive opening the face.
+  faceAngle,
+
+  /// A turn about the line heel to toe, positive adding loft.
+  loft,
+
+  /// A turn about the line out of the face, positive lifting the toe (more upright).
+  lie,
+
+  /// Along the shaft's axis, positive up it.
+  slide,
+}
+
 /// Where one capture writes, answered before it starts (C14).
 class ScanSlotView {
   /// What [`keep_scan`] is handed back.
@@ -1444,6 +1646,36 @@ class ScanSlotView {
           imagesDir == other.imagesDir &&
           usdz == other.usdz &&
           capturedAt == other.capturedAt;
+}
+
+/// One button of a nudge control: what [`nudge_scan`] is handed back, unparsed, when it is tapped.
+class ScanStepView {
+  final ScanNudge nudge;
+
+  /// Whole degrees for a turn, whole millimetres for the slide, in [`ScanNudge`]'s positive
+  /// sense.
+  final PlatformInt64 by;
+
+  /// `Open 2°`, `More 1°`, `Up 5 mm`.
+  final String label;
+
+  const ScanStepView({
+    required this.nudge,
+    required this.by,
+    required this.label,
+  });
+
+  @override
+  int get hashCode => nudge.hashCode ^ by.hashCode ^ label.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScanStepView &&
+          runtimeType == other.runtimeType &&
+          nudge == other.nudge &&
+          by == other.by &&
+          label == other.label;
 }
 
 /// One scan of a club's head, as the scan screen lists it.
@@ -1533,6 +1765,10 @@ class SceneClubView {
   /// One line when it is not drawn and why, or when it stands only in the row.
   final String? note;
 
+  /// One line when its head is drawn from the golfer's scan (C15): which scan, and that the
+  /// strikes are painted on the drawn head only. [M45 P37]
+  final String? scan;
+
   const SceneClubView({
     required this.club,
     required this.recordedAt,
@@ -1541,6 +1777,7 @@ class SceneClubView {
     this.headNode,
     this.shaftNode,
     this.note,
+    this.scan,
   });
 
   @override
@@ -1551,7 +1788,8 @@ class SceneClubView {
       dates.hashCode ^
       headNode.hashCode ^
       shaftNode.hashCode ^
-      note.hashCode;
+      note.hashCode ^
+      scan.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -1564,7 +1802,8 @@ class SceneClubView {
           dates == other.dates &&
           headNode == other.headNode &&
           shaftNode == other.shaftNode &&
-          note == other.note;
+          note == other.note &&
+          scan == other.scan;
 }
 
 /// The bag carried, or a ball, as the bag screen names it.

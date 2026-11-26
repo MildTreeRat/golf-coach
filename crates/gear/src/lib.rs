@@ -153,6 +153,7 @@ mod ball;
 mod budget;
 mod cache;
 mod club;
+mod fit;
 mod geom;
 mod gmesh;
 mod head;
@@ -178,6 +179,7 @@ pub use ball::{
 pub use budget::{BAG_TRIANGLES, BALL_TRIANGLES, CLUB_TRIANGLES, HEAD_TRIANGLES, SCENE_TRIANGLES};
 pub use cache::{cache_path, content_hash, ContentHash};
 pub use club::{typical_head_shape, ClubDrawing, ClubHead, DrawnClub};
+pub use fit::{automatic_fit, fit_matrix, nudged, Nudge, ScanBox};
 pub use geom::{Transform, P2, V3};
 pub use gmesh::{read_gmesh, write_gmesh, GmeshError, GMESH_FORMAT, GMESH_UNIT};
 pub use head::{DrawnHead, FaceFrame, Lettering, LetteringRole};

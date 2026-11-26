@@ -33,6 +33,11 @@ import '../core/core_api.dart';
 /// composites over the group's own surface. And the framing can be held to some of the nodes
 /// ([GearViewController.frame]), so the eye can look a club's face in the eye rather than at the
 /// whole club.
+///
+/// Since P37 a head node can carry the golfer's scan ([GearViewNode.scan], C15), which Swift draws
+/// in the head's place, inside the node by Rust's fit, or the head's own mesh when the scan will not
+/// load. A scan not fitted yet is read and not shown: [GearViewController.measure] answers the box
+/// round it, which Rust fits it by, and [GearViewController.fit] sets each fit Rust answers.
 
 /// One mesh to draw: what a tap's hit-test will answer, the file Rust wrote, where it stands, and
 /// what it is drawn in.
@@ -45,15 +50,19 @@ class GearViewNode {
     this.paints = const [],
     this.words = const [],
     this.hidden = false,
+    this.scan,
   });
 
   /// Rust's node as it stands in one of its states, [matrix] being that state's placement (or
   /// `null`, a club's own address frame), with its paints and words. [M45 P29] [hidden] for a node
   /// the state has no placement for, such as a club the bag has no opening for. [M45 P31]
+  /// [scan] in place of the node's own, for the fit screen's scan on a club whose head draws
+  /// another or none. [M45 P37]
   factory GearViewNode.of(
     GearNodeView node, {
     List<double>? matrix,
     bool hidden = false,
+    GearScanView? scan,
   }) => GearViewNode(
     name: node.name,
     gmesh: node.gmesh,
@@ -61,6 +70,7 @@ class GearViewNode {
     paints: node.paints,
     words: node.words,
     hidden: hidden,
+    scan: scan ?? node.scan,
   );
 
   /// A node's name, unique in the view.
@@ -83,6 +93,9 @@ class GearViewNode {
   /// Read and made, but neither drawn, framed nor tapped until [GearViewController.place] names it:
   /// a node the view's first state does not show and a later one does. [M45 P31]
   final bool hidden;
+
+  /// The golfer's scan, drawn in this head's place, or none (`GearNodeView.scan`). [M45 P37]
+  final GearScanView? scan;
 
   /// The bridge's `Int64List` holds `BigInt`s, which the codec cannot send, so a colour crosses as
   /// plain integers.
@@ -119,6 +132,14 @@ class GearViewNode {
           },
       ],
     if (hidden) 'hidden': true,
+    if (scan case final scan?)
+      'scan': {
+        'usdz': scan.usdz,
+        'fit': switch (scan.fit) {
+          final fit? => [...fit],
+          null => null,
+        },
+      },
   };
 }
 
@@ -363,6 +384,7 @@ class GearNodeReport {
     this.shown,
     this.painted = const [],
     this.error,
+    this.scan,
   });
 
   final String name;
@@ -392,6 +414,9 @@ class GearNodeReport {
   /// Swift's sentence for a file it would not draw. The view's other nodes are drawn regardless.
   final String? error;
 
+  /// For a node sent with a scan, what became of it. [M45 P37]
+  final GearScanReport? scan;
+
   factory GearNodeReport.fromMap(Map<Object?, Object?> map) => GearNodeReport(
     name: map['name']! as String,
     vertexCount: map['vertexCount'] as int?,
@@ -404,6 +429,47 @@ class GearNodeReport {
     ],
     shown: map['shown'] as bool?,
     painted: (map['painted'] as List<Object?>? ?? const []).cast<String>(),
+    error: map['error'] as String?,
+    scan: switch (map['scan']) {
+      final Map<Object?, Object?> scan => GearScanReport.fromMap(scan),
+      _ => null,
+    },
+  );
+}
+
+/// A scan as Swift drew it over a head node, or why it drew the head's own mesh. [M45 P37]
+@immutable
+class GearScanReport {
+  const GearScanReport({
+    required this.usdz,
+    this.box,
+    this.placed = false,
+    this.vertexCount,
+    this.error,
+  });
+
+  final String usdz;
+
+  /// The box round its vertices in its own units, low corner then high: what
+  /// [GearViewController.measure] answers. `null` when it did not load.
+  final List<double>? box;
+
+  /// Shown, by a fit: false for a scan not fitted yet, which is read and not shown.
+  final bool placed;
+
+  final int? vertexCount;
+
+  /// Why it did not load, in which case the head's own mesh is drawn.
+  final String? error;
+
+  factory GearScanReport.fromMap(Map<Object?, Object?> map) => GearScanReport(
+    usdz: map['usdz']! as String,
+    box: switch (map['box']) {
+      final List<Object?> box => [for (final v in box) (v! as num).toDouble()],
+      _ => null,
+    },
+    placed: map['placed'] as bool? ?? false,
+    vertexCount: map['vertexCount'] as int?,
     error: map['error'] as String?,
   );
 }
@@ -562,6 +628,26 @@ class GearViewController {
     'nodes': nodes,
     'seconds': duration.inMicroseconds / Duration.microsecondsPerSecond,
   });
+
+  /// The box round the scan drawn over [node], in the scan's own units, low corner then high: six
+  /// numbers to hand Rust's `fit_scan` unparsed. Asked before the view has drawn, it answers once it
+  /// has. Refused (a `PlatformException`) for a node with no scan, or one whose scan did not load.
+  /// [M45 P37]
+  Future<List<double>> measure(String node) async {
+    final answer = await channel.invokeListMethod<Object?>('measure', {
+      'node': node,
+    });
+    return [for (final v in answer!) (v! as num).toDouble()];
+  }
+
+  /// Sets the scan drawn over [node] to Rust's [matrix] (a `GearScanView.fit`, 16 numbers row by row
+  /// inside the node) and shows it. **The framing stays as it was**, so a nudge is seen as the head
+  /// moving on the shaft; [frame] moves it. Refused for a node with no scan. [M45 P37]
+  Future<void> fit(String node, List<double> matrix) =>
+      channel.invokeMethod<void>('fit', {
+        'node': node,
+        'matrix': [...matrix],
+      });
 
   Future<GearViewReport> report() async {
     final answer = await channel.invokeMapMethod<Object?, Object?>('report');

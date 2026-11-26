@@ -32,7 +32,9 @@ import '../rust/third_party/app/api/gear.dart'
         GearHit,
         GearKind,
         GearRequestView,
-        ScanSlotView;
+        ScanFitView,
+        ScanSlotView,
+        ScanStepView;
 import '../rust/third_party/app/api/history.dart' as rust_history;
 import '../rust/third_party/app/api/powder.dart' as rust_powder;
 import '../rust/third_party/app/api/powder.dart'
@@ -164,10 +166,15 @@ export '../rust/third_party/app/api/gear.dart'
         GearNodeView,
         GearPaintView,
         GearRequestView,
+        GearScanView,
         GearVariantView,
         GearWordsView,
         SameClubQuestion,
+        ScanControlView,
+        ScanFitView,
+        ScanNudge,
         ScanSlotView,
+        ScanStepView,
         ScanView,
         SceneClubView,
         SceneGearView,
@@ -692,6 +699,54 @@ abstract class GolfCore {
     required String club,
     required String recordedAt,
     required String usdz,
+    required String now,
+  });
+
+  /// One scan's fit screen (C15): the scan, the model as the head node draws it with its fit, and
+  /// the nudges once it is fitted. [scanId] is a `ScanView`'s. **Writes nothing.** A [Refusal] is
+  /// a bag holding no such entry, or the club no such scan. [M45 P37]
+  Future<ScanFitView> scanFit({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+  });
+
+  /// The automatic fit, worked by Rust from [bounds], the six numbers the view's
+  /// `GearViewController.measure` answered, passed unparsed, and kept. A [Refusal] is a box with no
+  /// size, and keeps nothing. [M45 P37]
+  Future<ScanFitView> fitScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required List<double> bounds,
+    required String now,
+  });
+
+  /// One nudge, [step] being one of the answer's buttons handed back as it came, composed into the
+  /// fit and kept. A [Refusal] is a scan not fitted yet. [M45 P37]
+  Future<ScanFitView> nudgeScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required ScanStepView step,
+    required String now,
+  });
+
+  /// Draw a fitted scan in place of the club's drawn head, or with no [scanId] draw the drawn head
+  /// again ("Use the drawn head"). No scan is deleted. A [Refusal] is a scan not fitted, or not this
+  /// club's. [M45 P37]
+  Future<ClubScansView> drawScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    String? scanId,
     required String now,
   });
 }
@@ -1387,6 +1442,84 @@ class RustCore implements GolfCore {
       club: club,
       recordedAt: recordedAt,
       usdz: usdz,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<ScanFitView> scanFit({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+  }) => _refusing(
+    () => rust_gear.scanFit(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+      scanId: scanId,
+    ),
+  );
+
+  @override
+  Future<ScanFitView> fitScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required List<double> bounds,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.fitScan(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+      scanId: scanId,
+      bounds: bounds,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<ScanFitView> nudgeScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required ScanStepView step,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.nudgeScan(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+      scanId: scanId,
+      step: step,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<ClubScansView> drawScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    String? scanId,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.drawScan(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+      scanId: scanId,
       now: now,
     ),
   );

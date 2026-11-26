@@ -104,6 +104,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   GearFinish dco_decode_box_autoadd_gear_finish(dynamic raw);
 
   @protected
+  GearScanView dco_decode_box_autoadd_gear_scan_view(dynamic raw);
+
+  @protected
   HeatMapView dco_decode_box_autoadd_heat_map_view(dynamic raw);
 
   @protected
@@ -147,6 +150,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   (String, String) dco_decode_box_autoadd_record_string_string(dynamic raw);
+
+  @protected
+  ScanStepView dco_decode_box_autoadd_scan_step_view(dynamic raw);
 
   @protected
   ShapeView dco_decode_box_autoadd_shape_view(dynamic raw);
@@ -264,6 +270,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   GearRequestView dco_decode_gear_request_view(dynamic raw);
+
+  @protected
+  GearScanView dco_decode_gear_scan_view(dynamic raw);
 
   @protected
   GearVariantView dco_decode_gear_variant_view(dynamic raw);
@@ -386,6 +395,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<PowderStrikeCard> dco_decode_list_powder_strike_card(dynamic raw);
 
   @protected
+  List<double> dco_decode_list_prim_f_64_loose(dynamic raw);
+
+  @protected
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
 
   @protected
@@ -396,6 +408,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<SameClubQuestion> dco_decode_list_same_club_question(dynamic raw);
+
+  @protected
+  List<ScanControlView> dco_decode_list_scan_control_view(dynamic raw);
+
+  @protected
+  List<ScanStepView> dco_decode_list_scan_step_view(dynamic raw);
 
   @protected
   List<ScanView> dco_decode_list_scan_view(dynamic raw);
@@ -486,6 +504,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   GearFinish? dco_decode_opt_box_autoadd_gear_finish(dynamic raw);
+
+  @protected
+  GearScanView? dco_decode_opt_box_autoadd_gear_scan_view(dynamic raw);
 
   @protected
   HeatMapView? dco_decode_opt_box_autoadd_heat_map_view(dynamic raw);
@@ -624,7 +645,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SameClubQuestion dco_decode_same_club_question(dynamic raw);
 
   @protected
+  ScanControlView dco_decode_scan_control_view(dynamic raw);
+
+  @protected
+  ScanFitView dco_decode_scan_fit_view(dynamic raw);
+
+  @protected
+  ScanNudge dco_decode_scan_nudge(dynamic raw);
+
+  @protected
   ScanSlotView dco_decode_scan_slot_view(dynamic raw);
+
+  @protected
+  ScanStepView dco_decode_scan_step_view(dynamic raw);
 
   @protected
   ScanView dco_decode_scan_view(dynamic raw);
@@ -797,6 +830,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   GearFinish sse_decode_box_autoadd_gear_finish(SseDeserializer deserializer);
 
   @protected
+  GearScanView sse_decode_box_autoadd_gear_scan_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   HeatMapView sse_decode_box_autoadd_heat_map_view(
     SseDeserializer deserializer,
   );
@@ -848,6 +886,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   (String, String) sse_decode_box_autoadd_record_string_string(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  ScanStepView sse_decode_box_autoadd_scan_step_view(
     SseDeserializer deserializer,
   );
 
@@ -967,6 +1010,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   GearRequestView sse_decode_gear_request_view(SseDeserializer deserializer);
+
+  @protected
+  GearScanView sse_decode_gear_scan_view(SseDeserializer deserializer);
 
   @protected
   GearVariantView sse_decode_gear_variant_view(SseDeserializer deserializer);
@@ -1119,6 +1165,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer);
+
+  @protected
   Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
 
   @protected
@@ -1129,6 +1178,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<SameClubQuestion> sse_decode_list_same_club_question(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ScanControlView> sse_decode_list_scan_control_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  List<ScanStepView> sse_decode_list_scan_step_view(
     SseDeserializer deserializer,
   );
 
@@ -1245,6 +1304,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   GearFinish? sse_decode_opt_box_autoadd_gear_finish(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  GearScanView? sse_decode_opt_box_autoadd_gear_scan_view(
     SseDeserializer deserializer,
   );
 
@@ -1415,7 +1479,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SameClubQuestion sse_decode_same_club_question(SseDeserializer deserializer);
 
   @protected
+  ScanControlView sse_decode_scan_control_view(SseDeserializer deserializer);
+
+  @protected
+  ScanFitView sse_decode_scan_fit_view(SseDeserializer deserializer);
+
+  @protected
+  ScanNudge sse_decode_scan_nudge(SseDeserializer deserializer);
+
+  @protected
   ScanSlotView sse_decode_scan_slot_view(SseDeserializer deserializer);
+
+  @protected
+  ScanStepView sse_decode_scan_step_view(SseDeserializer deserializer);
 
   @protected
   ScanView sse_decode_scan_view(SseDeserializer deserializer);
@@ -1613,6 +1689,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_gear_scan_view(
+    GearScanView self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_heat_map_view(
     HeatMapView self,
     SseSerializer serializer,
@@ -1693,6 +1775,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_record_string_string(
     (String, String) self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_scan_step_view(
+    ScanStepView self,
     SseSerializer serializer,
   );
 
@@ -1842,6 +1930,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     GearRequestView self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_gear_scan_view(GearScanView self, SseSerializer serializer);
 
   @protected
   void sse_encode_gear_variant_view(
@@ -2039,6 +2130,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_prim_f_64_loose(
+    List<double> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_prim_f_64_strict(
     Float64List self,
     SseSerializer serializer,
@@ -2059,6 +2156,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_same_club_question(
     List<SameClubQuestion> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_scan_control_view(
+    List<ScanControlView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_scan_step_view(
+    List<ScanStepView> self,
     SseSerializer serializer,
   );
 
@@ -2221,6 +2330,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_gear_finish(
     GearFinish? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_gear_scan_view(
+    GearScanView? self,
     SseSerializer serializer,
   );
 
@@ -2432,7 +2547,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_scan_control_view(
+    ScanControlView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_scan_fit_view(ScanFitView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scan_nudge(ScanNudge self, SseSerializer serializer);
+
+  @protected
   void sse_encode_scan_slot_view(ScanSlotView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scan_step_view(ScanStepView self, SseSerializer serializer);
 
   @protected
   void sse_encode_scan_view(ScanView self, SseSerializer serializer);

@@ -47,17 +47,36 @@
 //! stint's key (P24's finding 8). **The list holds every scan of the club's entries**, since a scan
 //! kept under an entry before the golfer joined it to the club in the bag is a scan of that same
 //! physical club.
+//!
+//! # Fitted, and drawn [M45 P37]
+//!
+//! A scan is fitted against **the head drawn for the entry that stands for the club**
+//! (`stint.key()`'s spec and look, as the bag draws it), whichever entry it was kept under, so its
+//! fit stands on the head the golfer sees. `gear::fit` works every number: the automatic fit from the
+//! box Swift measured, and each nudge composed into it, which is kept as it is made, so the fit
+//! screen has nothing to save and a golfer who leaves it leaves the fit as it stands.
+//!
+//! **One scan is drawn for a club, whichever of its entries it is kept under** (the plan's P36
+//! finding 6): the store holds at most one drawn scan per entry and refuses to draw a scan for any
+//! entry but its own, so drawing one ([`draw`]) puts back the drawn head for every other entry of
+//! the club first, and the scene looks for the drawn scan over all of them
+//! ([`active_for`]). Putting the drawn head back is the same, for every entry. No scan is deleted.
 
 use std::fs::{self, File};
 use std::io::{self, Read};
 use std::path::Path;
 
-use contracts::gear::{gear_slug, EntryKey, PlayerGear, Scan};
+use ::gear::{automatic_fit, fit_matrix, nudged, ClubDrawing, FaceFrame, Nudge, ScanBox};
+use analysis::gear::Stint;
+use contracts::gear::{gear_slug, EntryKey, Fit, PlayerGear, Scan};
 use contracts::Timestamp;
 
-use crate::api::gear::{ClubScansView, ScanSlotView, ScanView};
-use crate::bag_scene::stint_named;
-use crate::gear::stores;
+use crate::api::gear::{
+    ClubScansView, GearScanView, ScanControlView, ScanFitView, ScanNudge, ScanSlotView,
+    ScanStepView, ScanView,
+};
+use crate::bag_scene::{entry_named, look_of, stint_named};
+use crate::gear::{database, stores};
 use crate::record::one_writer;
 use crate::{club_id, parse_now};
 
@@ -163,6 +182,334 @@ fn scan_view(root: &str, gear: &PlayerGear, scan: &Scan) -> ScanView {
         title,
         status: status.to_string(),
     }
+}
+
+/// What the fit screen says under the club, before the automatic fit and after it.
+const HOW_UNFITTED: &str =
+    "Not fitted yet. It is fitted from its size as soon as it is drawn here.";
+const HOW: &str = "Fitted from its size alone: as long heel to toe as the drawn head, its top up, \
+     and set where the drawn head was. Turn and slide it until its hosel meets the shaft and its \
+     face looks at you square. Each move is kept as it is made.";
+
+/// The four controls and their buttons (C15's three rotations and a slide), in whole degrees and
+/// millimetres. Provisional, P37's, chosen for the Simulator's fixture: a fine step to square a
+/// face by eye and a coarse one, and for the face angle a quarter turn, since a box cannot say
+/// which way a toe points (`gear::fit`'s module doc). The first real scan on the iPhone is what
+/// would revise them.
+/// A control's name, its nudge, and its four buttons, each a step and its label.
+type Control = (&'static str, ScanNudge, [(i64, &'static str); 4]);
+
+const CONTROLS: [Control; 4] = [
+    (
+        "Face angle",
+        ScanNudge::FaceAngle,
+        [
+            (-90, "Shut 90°"),
+            (-2, "Shut 2°"),
+            (2, "Open 2°"),
+            (90, "Open 90°"),
+        ],
+    ),
+    (
+        "Loft",
+        ScanNudge::Loft,
+        [
+            (-5, "Less 5°"),
+            (-1, "Less 1°"),
+            (1, "More 1°"),
+            (5, "More 5°"),
+        ],
+    ),
+    (
+        "Lie",
+        ScanNudge::Lie,
+        [
+            (-5, "Flatter 5°"),
+            (-1, "Flatter 1°"),
+            (1, "Upright 1°"),
+            (5, "Upright 5°"),
+        ],
+    ),
+    (
+        "Along the shaft",
+        ScanNudge::Slide,
+        [
+            (-5, "Down 5 mm"),
+            (-1, "Down 1 mm"),
+            (1, "Up 1 mm"),
+            (5, "Up 5 mm"),
+        ],
+    ),
+];
+
+fn controls() -> Vec<ScanControlView> {
+    CONTROLS
+        .iter()
+        .map(|(name, nudge, steps)| ScanControlView {
+            name: (*name).to_string(),
+            steps: steps
+                .iter()
+                .map(|(by, label)| ScanStepView {
+                    nudge: *nudge,
+                    by: *by,
+                    label: (*label).to_string(),
+                })
+                .collect(),
+        })
+        .collect()
+}
+
+/// The scan drawn for a club, kept under any of its entries (the module doc's *Fitted, and
+/// drawn*). `pub(crate)` for the scene.
+pub(crate) fn active_for<'a>(gear: Option<&'a PlayerGear>, stint: &Stint) -> Option<&'a Scan> {
+    let gear = gear?;
+    stint
+        .keys()
+        .into_iter()
+        .find_map(|key| gear.active_scan_for(key))
+}
+
+/// A scan as a head node draws it, on the head whose face frame is `face`, with no fit for a scan
+/// not fitted yet. `pub(crate)` for the scene.
+pub(crate) fn drawn_as(root: &str, scan: &Scan, face: &FaceFrame) -> GearScanView {
+    GearScanView {
+        usdz: Path::new(root).join(&scan.usdz).display().to_string(),
+        fit: scan.fit.as_ref().map(|fit| matrix(face, fit)),
+    }
+}
+
+fn matrix(face: &FaceFrame, fit: &Fit) -> Vec<f64> {
+    fit_matrix(face, fit).into_iter().flatten().collect()
+}
+
+/// The scene's line for a club drawn with its scan. `pub(crate)` for the scene.
+pub(crate) fn drawn_line(scan: &Scan) -> String {
+    let how = if scan.images_dir.is_some() {
+        "scanned"
+    } else {
+        "imported"
+    };
+    format!(
+        "Its head is your scan, {how} on {}, fitted on the drawn shaft. Strikes are painted on \
+         the drawn head only.",
+        at_words(scan.captured_at)
+    )
+}
+
+/// One scan of one club, and the head it is fitted on.
+struct Fitting {
+    key: EntryKey,
+    gear: PlayerGear,
+    scan: Scan,
+    face: FaceFrame,
+    head: ::gear::DrawnHead,
+    lie_deg: f64,
+}
+
+/// The club a key names, the scan `scan_id` of it, and the head drawn for the entry that stands
+/// for it (the module doc's *Fitted, and drawn*), or why not.
+fn fitting(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    recorded_at: &str,
+    scan_id: &str,
+) -> Result<Fitting, String> {
+    checked_id(scan_id)?;
+    let (key, keys) = scanned_key(root, player_id, club, recorded_at)?;
+    let (bags, gears) = stores(root);
+    let not_held = || format!("{key} holds no scan {scan_id:?}");
+    let gear = gears.get(player_id).ok_or_else(not_held)?;
+    let scan = gear
+        .scans
+        .iter()
+        .find(|scan| scan.scan_id == scan_id && keys.contains(&scan.key()))
+        .cloned()
+        .ok_or_else(not_held)?;
+    let bag = bags
+        .get(player_id)
+        .ok_or_else(|| format!("{player_id:?} has no bag"))?;
+    let entry = entry_named(&bag, key).ok_or_else(|| format!("the bag holds no {key}"))?;
+    let database = database(root)?;
+    let drawing = ClubDrawing::new(&entry.spec, &look_of(&database, Some(&gear), key));
+    let drawn = drawing.drawn().map_err(|refused| {
+        format!("{key} is not drawn, so its scan cannot be fitted: {refused}")
+    })?;
+    Ok(Fitting {
+        key,
+        face: drawn.head.face,
+        head: drawn.head,
+        lie_deg: drawing.shaft.lie_deg,
+        gear,
+        scan,
+    })
+}
+
+fn fit_view(root: &str, fitting: &Fitting) -> ScanFitView {
+    let fitted = fitting.scan.fit.is_some();
+    ScanFitView {
+        club: fitting.key.club.as_str().to_string(),
+        recorded_at: fitting.key.recorded_at.to_string(),
+        scan: scan_view(root, &fitting.gear, &fitting.scan),
+        model: drawn_as(root, &fitting.scan, &fitting.face),
+        how: if fitted { HOW } else { HOW_UNFITTED }.to_string(),
+        controls: if fitted { controls() } else { Vec::new() },
+    }
+}
+
+/// `scan_fit`'s body.
+pub(crate) fn fit_view_of(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    recorded_at: &str,
+    scan_id: &str,
+) -> Result<ScanFitView, String> {
+    let fitting = fitting(root, player_id, club, recorded_at, scan_id)?;
+    Ok(fit_view(root, &fitting))
+}
+
+/// `fit` kept as `fitting`'s scan's, and the fit screen's answer after it.
+fn kept(
+    root: &str,
+    player_id: &str,
+    mut fitting: Fitting,
+    fit: Fit,
+    now: Timestamp,
+) -> Result<ScanFitView, String> {
+    let (_, gears) = stores(root);
+    let gear = {
+        let _one_at_a_time = one_writer();
+        gears
+            .set_fit(player_id, &fitting.scan.scan_id, fit.clone(), now)
+            .map_err(|refused| refused.to_string())?
+    };
+    fitting.scan.fit = Some(fit);
+    fitting.gear = gear;
+    Ok(fit_view(root, &fitting))
+}
+
+/// `fit_scan`'s body: the automatic fit, kept.
+pub(crate) fn fit_automatically(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    recorded_at: &str,
+    scan_id: &str,
+    bounds: &[f64],
+    now: &str,
+) -> Result<ScanFitView, String> {
+    let now = parse_now(now)?;
+    let fitting = fitting(root, player_id, club, recorded_at, scan_id)?;
+    let [x0, y0, z0, x1, y1, z1] = bounds else {
+        return Err(format!(
+            "a scan's box is six numbers, its low corner and its high one, not {}",
+            bounds.len()
+        ));
+    };
+    let measured = ScanBox {
+        low: [*x0, *y0, *z0],
+        high: [*x1, *y1, *z1],
+    };
+    let fit = automatic_fit(&fitting.head, &measured).ok_or_else(|| {
+        format!(
+            "the scan measured {bounds:?} has no size along one of its sides, so it cannot be fitted \
+             by it"
+        )
+    })?;
+    kept(root, player_id, fitting, fit, now)
+}
+
+/// `nudge_scan`'s body: one step composed into the fit, kept.
+pub(crate) fn nudge(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    recorded_at: &str,
+    scan_id: &str,
+    step: &ScanStepView,
+    now: &str,
+) -> Result<ScanFitView, String> {
+    let now = parse_now(now)?;
+    let fitting = fitting(root, player_id, club, recorded_at, scan_id)?;
+    let Some(fit) = &fitting.scan.fit else {
+        return Err(format!(
+            "{scan_id:?} is not fitted yet, so there is no fit to move: it is fitted from its size first"
+        ));
+    };
+    let how = match step.nudge {
+        ScanNudge::FaceAngle => Nudge::FaceAngle,
+        ScanNudge::Loft => Nudge::Loft,
+        ScanNudge::Lie => Nudge::Lie,
+        ScanNudge::Slide => Nudge::Slide,
+    };
+    // Whole degrees and millimetres, which `f64` holds exactly far past any step offered.
+    #[allow(clippy::cast_precision_loss)]
+    let by = step.by as f64;
+    let moved = nudged(fit, &fitting.face, fitting.lie_deg, how, by)
+        .ok_or_else(|| format!("{} by {} leaves no fit", step.label, step.by))?;
+    kept(root, player_id, fitting, moved, now)
+}
+
+/// `draw_scan`'s body (the module doc's *Fitted, and drawn*).
+pub(crate) fn draw(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    recorded_at: &str,
+    scan_id: Option<&str>,
+    now: &str,
+) -> Result<ClubScansView, String> {
+    let now = parse_now(now)?;
+    let club = scanned_key(root, player_id, club, recorded_at)?;
+    let (key, keys) = &club;
+    let (_, gears) = stores(root);
+    let _one_at_a_time = one_writer();
+    let held = gears.get(player_id);
+    let chosen = match scan_id {
+        None => None,
+        Some(id) => {
+            checked_id(id)?;
+            let scan = held
+                .as_ref()
+                .and_then(|gear| {
+                    gear.scans
+                        .iter()
+                        .find(|scan| scan.scan_id == id && keys.contains(&scan.key()))
+                })
+                .ok_or_else(|| format!("{key} holds no scan {id:?}"))?;
+            if scan.fit.is_none() {
+                return Err(format!(
+                    "{id:?} is not fitted yet, and only a scan fitted on the shaft is drawn"
+                ));
+            }
+            Some((scan.key(), id))
+        }
+    };
+    let mut gear = held;
+    let refused = |refused: storage::StoreError| refused.to_string();
+    for entry in keys {
+        let drawn_here = gear
+            .as_ref()
+            .and_then(|gear| gear.active_scan_for(*entry))
+            .is_some();
+        let keeps_it = chosen.is_some_and(|(of, _)| of == *entry);
+        if drawn_here && !keeps_it {
+            gear = Some(
+                gears
+                    .set_active_scan(player_id, *entry, None, now)
+                    .map_err(refused)?,
+            );
+        }
+    }
+    if let Some((of, id)) = chosen {
+        gear = Some(
+            gears
+                .set_active_scan(player_id, of, Some(id), now)
+                .map_err(refused)?,
+        );
+    }
+    Ok(scans_view(root, gear.as_ref(), &club))
 }
 
 /// `2026-11-25 at 19:40`, in the time's own offset, as the golfer's clock said it.

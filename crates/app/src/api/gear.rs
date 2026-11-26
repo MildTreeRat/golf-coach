@@ -56,6 +56,13 @@
 //! [`club_scans`] lists what one club holds. `crate::scan`'s module doc says why the files come
 //! before the record, and what is checked of a model.
 //!
+//! **And a scan is fitted onto the drawn shaft** (C15, since M45 P37): [`fit_scan`] is the automatic
+//! fit, worked from the box Swift measured round the scan, [`nudge_scan`] the golfer's three turns
+//! and a slide, each kept as it is made, and [`draw_scan`] draws a fitted scan in place of the
+//! drawn head, or with none puts the drawn head back, deleting no scan. [`scan_fit`] is the fit
+//! screen's answer. `gear::fit`'s module doc says how a fit is worked, and `crate::scan`'s which
+//! entry a scan is drawn for.
+//!
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
@@ -389,6 +396,22 @@ pub struct GearNodeView {
     pub fanned: Option<Vec<f64>>,
     /// On the past-clubs shelf (D14). `None` but for a shelf node.
     pub shelved: Option<Vec<f64>>,
+    /// The golfer's scan, drawn in place of this head (C15). `None` for every node but the head of
+    /// a club whose fitted scan the golfer chose to draw. Swift draws [`GearNodeView::gmesh`] when
+    /// the scan will not load. [M45 P37]
+    pub scan: Option<GearScanView>,
+}
+
+/// A scanned head, as Swift draws it over a head node (C15). [M45 P37]
+#[derive(Debug, Clone, PartialEq)]
+pub struct GearScanView {
+    /// The model, a path Swift reads, passed unparsed.
+    pub usdz: String,
+    /// From the scan's own units, as RealityKit reads the file, to the head node's frame: 16
+    /// numbers row by row, millimetres, as a placement is, with the scale in the first three
+    /// columns. Set inside the node, so it stands on the head wherever the node's placement puts
+    /// it. `None` for a scan not fitted yet, which Swift reads and measures and does not show.
+    pub fit: Option<Vec<f64>>,
 }
 
 /// One club the bag screen shows, in the bag or on the shelf.
@@ -409,6 +432,9 @@ pub struct SceneClubView {
     pub shaft_node: Option<String>,
     /// One line when it is not drawn and why, or when it stands only in the row.
     pub note: Option<String>,
+    /// One line when its head is drawn from the golfer's scan (C15): which scan, and that the
+    /// strikes are painted on the drawn head only. [M45 P37]
+    pub scan: Option<String>,
 }
 
 /// The bag carried, or a ball, as the bag screen names it.
@@ -806,4 +832,137 @@ pub fn import_scan(
     now: String,
 ) -> Result<ClubScansView, String> {
     scan::import(&root, &player_id, &club, &recorded_at, &usdz, &now)
+}
+
+/// Which of the golfer's moves a nudge is (C15's three rotations and a slide). [M45 P37]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum ScanNudge {
+    /// A turn about the vertical through the face's centre, positive opening the face.
+    FaceAngle,
+    /// A turn about the line heel to toe, positive adding loft.
+    Loft,
+    /// A turn about the line out of the face, positive lifting the toe (more upright).
+    Lie,
+    /// Along the shaft's axis, positive up it.
+    Slide,
+}
+
+/// One button of a nudge control: what [`nudge_scan`] is handed back, unparsed, when it is tapped.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScanStepView {
+    pub nudge: ScanNudge,
+    /// Whole degrees for a turn, whole millimetres for the slide, in [`ScanNudge`]'s positive
+    /// sense.
+    pub by: i64,
+    /// `Open 2°`, `More 1°`, `Up 5 mm`.
+    pub label: String,
+}
+
+/// One of the four controls, in the order the fit screen lays them out.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScanControlView {
+    /// `Face angle`, `Loft`, `Lie`, `Along the shaft`.
+    pub name: String,
+    /// Its buttons, left to right: the other way first, the big step outside the small.
+    pub steps: Vec<ScanStepView>,
+}
+
+/// One scan on its fit screen (C15). [M45 P37]
+#[derive(Debug, Clone, PartialEq)]
+pub struct ScanFitView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// The entry that stands for the club, as [`ClubScansView::recorded_at`].
+    pub recorded_at: String,
+    /// The scan, as the scan screen lists it, its status saying whether it is fitted and drawn.
+    pub scan: ScanView,
+    /// The scan as the club's head node draws it, the fit set: laid over the head node of the
+    /// club's own view.
+    pub model: GearScanView,
+    /// What the automatic fit did and what the controls are for, for under the club.
+    pub how: String,
+    /// The nudges, offered once the scan is fitted. Empty before.
+    pub controls: Vec<ScanControlView>,
+}
+
+/// One scan's fit screen, opened with the [`SceneClubView`]'s `club` and `recorded_at` and a
+/// [`ScanView::scan_id`] of that club's. Refused when the bag holds no such entry, or the club no
+/// such scan. Reads the bag, the gear file and the database, and writes nothing.
+pub fn scan_fit(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+    scan_id: String,
+) -> Result<ScanFitView, String> {
+    scan::fit_view_of(&root, &player_id, &club, &recorded_at, &scan_id)
+}
+
+/// The automatic fit (C15), worked from `bounds`, the box Swift measured round the scan's
+/// vertices in the units it read the file in, low corner then high, six numbers: as long heel to
+/// toe as the drawn head, top up, and centred where the drawn head is. Kept in the gear file, in
+/// place of any fit the scan had, so "fit it again" is this call too. Refused, and nothing kept,
+/// for a box with no size.
+pub fn fit_scan(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+    scan_id: String,
+    bounds: Vec<f64>,
+    now: String,
+) -> Result<ScanFitView, String> {
+    scan::fit_automatically(
+        &root,
+        &player_id,
+        &club,
+        &recorded_at,
+        &scan_id,
+        &bounds,
+        &now,
+    )
+}
+
+/// One of the golfer's nudges composed into a fitted scan's fit and kept: `step` is one of
+/// [`ScanFitView::controls`]' buttons, handed back as it came. Refused for a scan not fitted yet.
+pub fn nudge_scan(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+    scan_id: String,
+    step: ScanStepView,
+    now: String,
+) -> Result<ScanFitView, String> {
+    scan::nudge(
+        &root,
+        &player_id,
+        &club,
+        &recorded_at,
+        &scan_id,
+        &step,
+        &now,
+    )
+}
+
+/// Draw a fitted scan of this club in place of its drawn head, in the bag, the row, the shelf and
+/// the club's own view; or with `None` draw the head Rust generates again ("Use the drawn head",
+/// C15). No scan is deleted either way. Refused for a scan not fitted, or not this club's. Answers
+/// the club's scans.
+pub fn draw_scan(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+    scan_id: Option<String>,
+    now: String,
+) -> Result<ClubScansView, String> {
+    scan::draw(
+        &root,
+        &player_id,
+        &club,
+        &recorded_at,
+        scan_id.as_deref(),
+        &now,
+    )
 }

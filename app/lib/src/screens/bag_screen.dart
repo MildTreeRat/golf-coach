@@ -132,13 +132,15 @@ class _BagScreenState extends State<BagScreen> {
     }
   }
 
-  Future<void> _read() async {
+  /// The scene read for the model's bag and shown, or `null` when it was refused or a newer read
+  /// overtook it.
+  Future<BagSceneView?> _read() async {
     final model = widget.model;
     final golfer = model.golfer;
     final bag = model.bag;
     _askedFor = bag;
     if (golfer == null) {
-      return;
+      return null;
     }
     try {
       final scene = await model.core.bagScene(
@@ -146,7 +148,7 @@ class _BagScreenState extends State<BagScreen> {
         playerId: golfer.playerId,
       );
       if (!mounted || !identical(bag, _askedFor)) {
-        return;
+        return null;
       }
       setState(() {
         _scene = scene;
@@ -160,16 +162,18 @@ class _BagScreenState extends State<BagScreen> {
         }
         _madeFanned = _fanned;
       });
+      return scene;
     } on Refusal catch (refusal) {
       model.logProblem('bag', refusal.message);
       if (!mounted || !identical(bag, _askedFor)) {
-        return;
+        return null;
       }
       setState(() {
         _scene = null;
         _problem = refusal.message;
         _view = null;
       });
+      return null;
     }
   }
 
@@ -279,15 +283,35 @@ class _BagScreenState extends State<BagScreen> {
     model: widget.model,
     playerId: scene.playerId,
     club: club,
-    nodes: [
-      for (final node in scene.nodes)
-        if (node.name == club.headNode || node.name == club.shaftNode) node,
-    ],
+    nodes: _nodesOf(scene, club),
     onScan: () => _scan(scene, club),
+    readAgain: () => _drawnAgain(club),
   );
 
+  /// [club]'s head and shaft, as Rust drew them in [scene].
+  static List<GearNodeView> _nodesOf(BagSceneView scene, SceneClubView club) =>
+      [
+        for (final node in scene.nodes)
+          if (node.name == club.headNode || node.name == club.shaftNode) node,
+      ];
+
+  /// [club] as a scene read afresh draws it, found by the key Rust gave it, in the bag or on the
+  /// shelf (P37): what the club's view is drawn again from once the scan screen over it has gone,
+  /// since a scan fitted or drawn there changes its head, here as there.
+  Future<DrawnClub?> _drawnAgain(SceneClubView club) async {
+    final scene = await _read();
+    if (scene == null) {
+      return null;
+    }
+    final again = [...scene.clubs, ...scene.shelfClubs]
+        .where((c) => c.club == club.club && c.recordedAt == club.recordedAt)
+        .firstOrNull;
+    return again == null ? null : (club: again, nodes: _nodesOf(scene, again));
+  }
+
   /// The scan screen for [club] (P36), pushed over the club's own view, which lets its view go while
-  /// covered, as the ball's does. This screen is let go already, by the club's route.
+  /// covered, as the ball's does. This screen is let go already, by the club's route. It is handed
+  /// the club's nodes, which its fit screen draws the scan on (P37).
   Future<void> _scan(BagSceneView scene, SceneClubView club) =>
       Navigator.of(context).push(
         MaterialPageRoute<void>(
@@ -295,6 +319,7 @@ class _BagScreenState extends State<BagScreen> {
             model: widget.model,
             playerId: scene.playerId,
             club: club,
+            nodes: _nodesOf(scene, club),
           ),
         ),
       );
