@@ -49,6 +49,13 @@
 //! specification and look, each value with its source, and the launch numbers of every physical
 //! club that hit it while it was in play. `crate::ball_view`'s module doc says what is cut to what.
 //!
+//! **And a club's head can be scanned** (D3, C14, since M45 P36): [`begin_scan`] mints a scan's id
+//! and makes the empty folder its capture images go to, Swift's capture writes the images and the
+//! model where the answer says, and [`keep_scan`] records the scan in the gear file only once both
+//! are there. [`import_scan`] keeps a USDZ the golfer picked in Files, which came with no images, and
+//! [`club_scans`] lists what one club holds. `crate::scan`'s module doc says why the files come
+//! before the record, and what is checked of a model.
+//!
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
@@ -56,7 +63,7 @@ use crate::api::drill::ProgressView;
 use crate::api::powder::PowderProgressView;
 use crate::api::profile::{BlendView, FindingView, NumberRow, TopicView};
 use crate::{
-    bag_scene as scene, ball_view as ball, club_specs, club_stats, face_map as face, gear,
+    bag_scene as scene, ball_view as ball, club_specs, club_stats, face_map as face, gear, scan,
 };
 
 /// Which kind of gear a finding is, as `contracts::gear::GearKind` spells it.
@@ -684,4 +691,119 @@ pub struct BallView {
 /// then. Reads the gear file, the bag, the database and the shots, and writes nothing.
 pub fn ball_view(root: String, player_id: String, from: String) -> Result<BallView, String> {
     ball::view(&root, &player_id, &from)
+}
+
+/// One scan of a club's head, as the scan screen lists it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScanView {
+    /// The id it is kept and fitted by.
+    pub scan_id: String,
+    /// The model, a path Swift reads, passed unparsed.
+    pub usdz: String,
+    /// When it was captured, or imported, RFC 3339, as kept.
+    pub captured_at: String,
+    /// How many capture images are kept with it on this phone. 0 for a model imported from Files,
+    /// which came with none.
+    pub images: i64,
+    /// Placed on the drawn shaft (C15), which a scan must be before it can be drawn.
+    pub fitted: bool,
+    /// Drawn in place of the head Rust generates.
+    pub drawn: bool,
+    /// `Scanned on 2026-11-25 at 19:40, 212 photos kept`, or `Imported on 2026-11-25 at 19:40`.
+    pub title: String,
+    /// One line for under the title: whether it is fitted, and which head is drawn.
+    pub status: String,
+}
+
+/// One club's scans, the scan screen's list (D3).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ClubScansView {
+    /// `ClubId`'s spelling.
+    pub club: String,
+    /// The entry that stands for the club, RFC 3339, as [`ClubSpecsView::recorded_at`] says: the key
+    /// each scan is kept under.
+    pub recorded_at: String,
+    /// What a scan is and what is kept of it, for the top of the screen.
+    pub about: String,
+    /// Every scan of this club, the newest first.
+    pub scans: Vec<ScanView>,
+    /// The one line shown in the list's place when there is none.
+    pub none: Option<String>,
+}
+
+/// Where one capture writes, answered before it starts (C14).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct ScanSlotView {
+    /// What [`keep_scan`] is handed back.
+    pub scan_id: String,
+    /// The folder every capture image goes to, made and empty, a path passed unparsed.
+    pub images_dir: String,
+    /// Where the model is written, its folder made, a path passed unparsed.
+    pub usdz: String,
+    /// When the capture began, RFC 3339, the `now` it was begun with: what [`keep_scan`] is handed
+    /// back as the scan's time.
+    pub captured_at: String,
+}
+
+/// One club's scans, opened with the [`SceneClubView`]'s `club` and `recorded_at` the bag screen
+/// handed out, in the bag or on the shelf. Refused when the golfer's bag holds no such entry. Reads
+/// the bag and the gear file, and writes nothing.
+pub fn club_scans(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+) -> Result<ClubScansView, String> {
+    scan::club_scans(&root, &player_id, &club, &recorded_at)
+}
+
+/// Begin a capture of one club's head: its scan's id, and the folders its images and its model are
+/// written to, the images' made empty. Records nothing, so a capture cancelled or cut off leaves
+/// files no scan names, never a scan naming no file. Refused as [`club_scans`] is.
+pub fn begin_scan(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+    now: String,
+) -> Result<ScanSlotView, String> {
+    scan::begin(&root, &player_id, &club, &recorded_at, &now)
+}
+
+/// Keep a capture [`begin_scan`] began, once Swift has written its images and its model: the scan
+/// recorded in the gear file, not fitted, so the drawn head is still drawn (C15). Refused, and
+/// nothing recorded, when the model is missing or is not a USDZ, or no image is in its folder.
+/// Answers the club's scans, this one first.
+pub fn keep_scan(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+    scan_id: String,
+    captured_at: String,
+    now: String,
+) -> Result<ClubScansView, String> {
+    scan::keep(
+        &root,
+        &player_id,
+        &club,
+        &recorded_at,
+        &scan_id,
+        &captured_at,
+        &now,
+    )
+}
+
+/// Keep a USDZ the golfer picked (C14's "Import a scan (USDZ)"), a path passed unparsed: copied
+/// under the data root, never moved, and recorded as a scan with no images, not fitted. Refused, and
+/// nothing kept, when the file is not a USDZ. Answers the club's scans, this one first.
+pub fn import_scan(
+    root: String,
+    player_id: String,
+    club: String,
+    recorded_at: String,
+    usdz: String,
+    now: String,
+) -> Result<ClubScansView, String> {
+    scan::import(&root, &player_id, &club, &recorded_at, &usdz, &now)
 }

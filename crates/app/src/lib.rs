@@ -77,6 +77,9 @@ mod history;
 pub mod powder;
 mod profile;
 mod record;
+// A club head's scans (M45 P36): a capture's folders, and a model captured or imported kept in the
+// gear file. Private, as `gear` is.
+mod scan;
 mod state;
 
 pub use profile::profile_view;

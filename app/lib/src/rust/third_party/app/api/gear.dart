@@ -11,7 +11,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'powder.dart';
 import 'profile.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// The database the phone reads: the copy pushed from the lab if it is newer and reads, else the
 /// one built into the app.
@@ -211,6 +211,79 @@ Future<BallView> ballView({
   root: root,
   playerId: playerId,
   from: from,
+);
+
+/// One club's scans, opened with the [`SceneClubView`]'s `club` and `recorded_at` the bag screen
+/// handed out, in the bag or on the shelf. Refused when the golfer's bag holds no such entry. Reads
+/// the bag and the gear file, and writes nothing.
+Future<ClubScansView> clubScans({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+}) => RustLib.instance.api.appApiGearClubScans(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+);
+
+/// Begin a capture of one club's head: its scan's id, and the folders its images and its model are
+/// written to, the images' made empty. Records nothing, so a capture cancelled or cut off leaves
+/// files no scan names, never a scan naming no file. Refused as [`club_scans`] is.
+Future<ScanSlotView> beginScan({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+  required String now,
+}) => RustLib.instance.api.appApiGearBeginScan(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+  now: now,
+);
+
+/// Keep a capture [`begin_scan`] began, once Swift has written its images and its model: the scan
+/// recorded in the gear file, not fitted, so the drawn head is still drawn (C15). Refused, and
+/// nothing recorded, when the model is missing or is not a USDZ, or no image is in its folder.
+/// Answers the club's scans, this one first.
+Future<ClubScansView> keepScan({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+  required String scanId,
+  required String capturedAt,
+  required String now,
+}) => RustLib.instance.api.appApiGearKeepScan(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+  scanId: scanId,
+  capturedAt: capturedAt,
+  now: now,
+);
+
+/// Keep a USDZ the golfer picked (C14's "Import a scan (USDZ)"), a path passed unparsed: copied
+/// under the data root, never moved, and recorded as a scan with no images, not fitted. Refused, and
+/// nothing kept, when the file is not a USDZ. Answers the club's scans, this one first.
+Future<ClubScansView> importScan({
+  required String root,
+  required String playerId,
+  required String club,
+  required String recordedAt,
+  required String usdz,
+  required String now,
+}) => RustLib.instance.api.appApiGearImportScan(
+  root: root,
+  playerId: playerId,
+  club: club,
+  recordedAt: recordedAt,
+  usdz: usdz,
+  now: now,
 );
 
 /// The bag screen's scene (D1, D7, D14): every mesh, and what each one is.
@@ -504,6 +577,52 @@ class ClubNumbersView {
           nShots == other.nShots &&
           shots == other.shots &&
           numbers == other.numbers;
+}
+
+/// One club's scans, the scan screen's list (D3).
+class ClubScansView {
+  /// `ClubId`'s spelling.
+  final String club;
+
+  /// The entry that stands for the club, RFC 3339, as [`ClubSpecsView::recorded_at`] says: the key
+  /// each scan is kept under.
+  final String recordedAt;
+
+  /// What a scan is and what is kept of it, for the top of the screen.
+  final String about;
+
+  /// Every scan of this club, the newest first.
+  final List<ScanView> scans;
+
+  /// The one line shown in the list's place when there is none.
+  final String? none;
+
+  const ClubScansView({
+    required this.club,
+    required this.recordedAt,
+    required this.about,
+    required this.scans,
+    this.none,
+  });
+
+  @override
+  int get hashCode =>
+      club.hashCode ^
+      recordedAt.hashCode ^
+      about.hashCode ^
+      scans.hashCode ^
+      none.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ClubScansView &&
+          runtimeType == other.runtimeType &&
+          club == other.club &&
+          recordedAt == other.recordedAt &&
+          about == other.about &&
+          scans == other.scans &&
+          none == other.none;
 }
 
 /// The club view's left drawer (D8): the club's specification, and its look where it was chosen
@@ -1285,6 +1404,110 @@ class SameClubQuestion {
           explanation == other.explanation &&
           yes == other.yes &&
           no == other.no;
+}
+
+/// Where one capture writes, answered before it starts (C14).
+class ScanSlotView {
+  /// What [`keep_scan`] is handed back.
+  final String scanId;
+
+  /// The folder every capture image goes to, made and empty, a path passed unparsed.
+  final String imagesDir;
+
+  /// Where the model is written, its folder made, a path passed unparsed.
+  final String usdz;
+
+  /// When the capture began, RFC 3339, the `now` it was begun with: what [`keep_scan`] is handed
+  /// back as the scan's time.
+  final String capturedAt;
+
+  const ScanSlotView({
+    required this.scanId,
+    required this.imagesDir,
+    required this.usdz,
+    required this.capturedAt,
+  });
+
+  @override
+  int get hashCode =>
+      scanId.hashCode ^
+      imagesDir.hashCode ^
+      usdz.hashCode ^
+      capturedAt.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScanSlotView &&
+          runtimeType == other.runtimeType &&
+          scanId == other.scanId &&
+          imagesDir == other.imagesDir &&
+          usdz == other.usdz &&
+          capturedAt == other.capturedAt;
+}
+
+/// One scan of a club's head, as the scan screen lists it.
+class ScanView {
+  /// The id it is kept and fitted by.
+  final String scanId;
+
+  /// The model, a path Swift reads, passed unparsed.
+  final String usdz;
+
+  /// When it was captured, or imported, RFC 3339, as kept.
+  final String capturedAt;
+
+  /// How many capture images are kept with it on this phone. 0 for a model imported from Files,
+  /// which came with none.
+  final PlatformInt64 images;
+
+  /// Placed on the drawn shaft (C15), which a scan must be before it can be drawn.
+  final bool fitted;
+
+  /// Drawn in place of the head Rust generates.
+  final bool drawn;
+
+  /// `Scanned on 2026-11-25 at 19:40, 212 photos kept`, or `Imported on 2026-11-25 at 19:40`.
+  final String title;
+
+  /// One line for under the title: whether it is fitted, and which head is drawn.
+  final String status;
+
+  const ScanView({
+    required this.scanId,
+    required this.usdz,
+    required this.capturedAt,
+    required this.images,
+    required this.fitted,
+    required this.drawn,
+    required this.title,
+    required this.status,
+  });
+
+  @override
+  int get hashCode =>
+      scanId.hashCode ^
+      usdz.hashCode ^
+      capturedAt.hashCode ^
+      images.hashCode ^
+      fitted.hashCode ^
+      drawn.hashCode ^
+      title.hashCode ^
+      status.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ScanView &&
+          runtimeType == other.runtimeType &&
+          scanId == other.scanId &&
+          usdz == other.usdz &&
+          capturedAt == other.capturedAt &&
+          images == other.images &&
+          fitted == other.fitted &&
+          drawn == other.drawn &&
+          title == other.title &&
+          status == other.status;
 }
 
 /// One club the bag screen shows, in the bag or on the shelf.

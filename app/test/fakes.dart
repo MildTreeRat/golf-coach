@@ -258,6 +258,18 @@ class FakeCore implements GolfCore {
   /// Every `from` the ball view was asked for, in order. **Not in [calls]**, as [clubViewsRead] is not.
   final List<String> ballViewsRead = [];
 
+  /// Each club's scans as `club_scans` answers them, by `'<club> <recorded_at>'`: a [ClubScansView],
+  /// or a `String` it refuses with. A club with nothing here has none, [noScans]. [M45 P36]
+  final Map<String, Object> scanLists = {};
+
+  /// What each `begin_scan` answers, in order: a [ScanSlotView], or a `String` it refuses with.
+  /// [M45 P36]
+  final List<Object> scanSlots = [];
+
+  /// What each `keep_scan` and `import_scan` answers, in order: a [ClubScansView], or a `String` it
+  /// refuses with. [M45 P36]
+  final List<Object> scansKept = [];
+
   /// What `gear_database` answers.
   GearDatabaseView gearDatabaseView = GearDatabaseView(
     revision: 3,
@@ -1166,6 +1178,77 @@ class FakeCore implements GolfCore {
     return answer as BallView? ?? plainBall(from);
   }
 
+  @override
+  Future<ClubScansView> clubScans({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) async {
+    calls.add('clubScans $club $recordedAt');
+    final answer = scanLists['$club $recordedAt'];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as ClubScansView? ?? noScans(club, recordedAt);
+  }
+
+  @override
+  Future<ScanSlotView> beginScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String now,
+  }) async {
+    calls.add('beginScan $club $recordedAt');
+    nows.add(now);
+    return _queued(scanSlots, 'beginScan') as ScanSlotView;
+  }
+
+  /// Logged as `keepScan <club> <recorded_at> <scan id> <captured at>`.
+  @override
+  Future<ClubScansView> keepScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required String capturedAt,
+    required String now,
+  }) async {
+    calls.add('keepScan $club $recordedAt $scanId $capturedAt');
+    nows.add(now);
+    return _queued(scansKept, 'keepScan') as ClubScansView;
+  }
+
+  /// Logged as `importScan <club> <recorded_at> <path>`.
+  @override
+  Future<ClubScansView> importScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String usdz,
+    required String now,
+  }) async {
+    calls.add('importScan $club $recordedAt $usdz');
+    nows.add(now);
+    return _queued(scansKept, 'importScan') as ClubScansView;
+  }
+
+  /// The next of [queue], thrown as a [Refusal] when it is a `String`.
+  static Object _queued(List<Object> queue, String call) {
+    if (queue.isEmpty) {
+      throw StateError('$call with no answer queued');
+    }
+    final answer = queue.removeAt(0);
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer;
+  }
+
   GearChoices _choiceAnswer(String call) {
     if (choiceAnswers.isEmpty) {
       throw StateError('$call with no answer queued');
@@ -1241,6 +1324,16 @@ ClubSpecsView plainSpecs(String club, String recordedAt) => ClubSpecsView(
   drawingNote:
       'Drawn with a typical loft, lie and length: this club\'s loft, lie and '
       'length are not known',
+);
+
+/// A club with no scan, in words shaped as Rust's: what the fake answers a club it was given no list
+/// for. [M45 P36]
+ClubScansView noScans(String club, String recordedAt) => ClubScansView(
+  club: club,
+  recordedAt: recordedAt,
+  about: 'Only the head is scanned, and it is fitted onto the drawn shaft and grip.',
+  scans: const [],
+  none: 'No scan of this club yet.',
 );
 
 /// A ball's view stating nothing and listing no club, in words shaped as Rust's: what the fake answers
@@ -1420,6 +1513,61 @@ class FakePhone implements Phone {
       throw fails;
     }
     return shareCompletes;
+  }
+
+  /// What [scanSupport] answers: a phone that cannot scan, as the Simulator says, unless a test
+  /// gives another. [M45 P36]
+  ScanSupport support = const ScanSupport(
+    supported: false,
+    reason:
+        'Scanning needs an iPhone with a LiDAR camera (a Pro model) on iOS 17 or later, and the '
+        'Simulator has none. Import a scan (USDZ) instead.',
+  );
+
+  /// What each [captureScan] answers, in order: a [CapturedScan], `null` for a cancel, a
+  /// [PlatformException] it throws, or a `Future` of one of those, for a capture still running.
+  /// [M45 P36]
+  final List<Object?> captures = [];
+
+  /// What each [pickScan] answers, in order: a path, `null` for a cancel, or a [PlatformException]
+  /// it throws. [M45 P36]
+  final List<Object?> scanPicks = [];
+
+  @override
+  Future<ScanSupport> scanSupport() async {
+    calls.add('scanSupport');
+    return support;
+  }
+
+  /// Logged as `captureScan <images dir> <usdz>`.
+  @override
+  Future<CapturedScan?> captureScan({
+    required String imagesDir,
+    required String usdz,
+  }) async {
+    calls.add('captureScan $imagesDir $usdz');
+    if (captures.isEmpty) {
+      throw StateError('captureScan with no capture queued');
+    }
+    final queued = captures.removeAt(0);
+    final answer = queued is Future<Object?> ? await queued : queued;
+    if (answer is PlatformException) {
+      throw answer;
+    }
+    return answer as CapturedScan?;
+  }
+
+  @override
+  Future<String?> pickScan() async {
+    calls.add('pickScan');
+    if (scanPicks.isEmpty) {
+      throw StateError('pickScan with no pick queued');
+    }
+    final answer = scanPicks.removeAt(0);
+    if (answer is PlatformException) {
+      throw answer;
+    }
+    return answer as String?;
   }
 }
 

@@ -187,6 +187,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ClubNumbersView dco_decode_club_numbers_view(dynamic raw);
 
   @protected
+  ClubScansView dco_decode_club_scans_view(dynamic raw);
+
+  @protected
   ClubSpecsView dco_decode_club_specs_view(dynamic raw);
 
   @protected
@@ -395,6 +398,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<SameClubQuestion> dco_decode_list_same_club_question(dynamic raw);
+
+  @protected
+  List<ScanView> dco_decode_list_scan_view(dynamic raw);
 
   @protected
   List<SceneClubView> dco_decode_list_scene_club_view(dynamic raw);
@@ -618,6 +624,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SameClubQuestion dco_decode_same_club_question(dynamic raw);
+
+  @protected
+  ScanSlotView dco_decode_scan_slot_view(dynamic raw);
+
+  @protected
+  ScanView dco_decode_scan_view(dynamic raw);
 
   @protected
   SceneClubView dco_decode_scene_club_view(dynamic raw);
@@ -878,6 +890,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   ClubNumbersView sse_decode_club_numbers_view(SseDeserializer deserializer);
 
   @protected
+  ClubScansView sse_decode_club_scans_view(SseDeserializer deserializer);
+
+  @protected
   ClubSpecsView sse_decode_club_specs_view(SseDeserializer deserializer);
 
   @protected
@@ -1118,6 +1133,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<SameClubQuestion> sse_decode_list_same_club_question(
     SseDeserializer deserializer,
   );
+
+  @protected
+  List<ScanView> sse_decode_list_scan_view(SseDeserializer deserializer);
 
   @protected
   List<SceneClubView> sse_decode_list_scene_club_view(
@@ -1397,6 +1415,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   SameClubQuestion sse_decode_same_club_question(SseDeserializer deserializer);
+
+  @protected
+  ScanSlotView sse_decode_scan_slot_view(SseDeserializer deserializer);
+
+  @protected
+  ScanView sse_decode_scan_view(SseDeserializer deserializer);
 
   @protected
   SceneClubView sse_decode_scene_club_view(SseDeserializer deserializer);
@@ -1732,6 +1756,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_club_scans_view(ClubScansView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_club_specs_view(ClubSpecsView self, SseSerializer serializer);
 
   @protected
@@ -2036,6 +2063,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     List<SameClubQuestion> self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_list_scan_view(List<ScanView> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_scene_club_view(
@@ -2402,6 +2432,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     SameClubQuestion self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_scan_slot_view(ScanSlotView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_scan_view(ScanView self, SseSerializer serializer);
 
   @protected
   void sse_encode_scene_club_view(SceneClubView self, SseSerializer serializer);

@@ -86,7 +86,7 @@ done:
 | **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ✅ Done *(2026-11-25)* |
 | **P34** | 🍎 The ball view | ✅ Done *(2026-11-25)* — resumed after the usage limit, nothing partial in the tree |
 | **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ✅ Done *(2026-11-25)* |
-| **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ⬜ |
+| **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ✅ Done *(2026-11-25)* |
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ⬜ |
 | **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ⬜ |
 | **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ⬜ |
@@ -3607,3 +3607,106 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 8. **For P47**: the docs listing `golf-lab`'s verbs (ARCHITECTURE §1, CLAUDE.md's list) should name
    `gear-push` and its three targets, those naming `app/tool/` its `gear_push.sh`, and those naming
    `crates/app`'s gear module the kept database read.
+
+### P36 (2026-11-25)
+
+1. **What landed.** Rust: `crates/app/src/scan.rs` (new, private), the bodies of four facade calls in
+   `crates/app/src/api/gear.rs`, `club_scans`, `begin_scan`, `keep_scan` and `import_scan`, with three
+   shapes, `ScanView`, `ClubScansView` and `ScanSlotView`. The codegen ran (`codegen_check.sh`: settled,
+   compiling, 63 functions bound where there were 59). Swift: `app/ios/Runner/ScanSource.swift` (new,
+   added to the Runner target in `project.pbxproj`): `unsupported()`, the capture (an
+   `ObjectCaptureSession` shown through RealityKit's `ObjectCaptureView` in a full-screen hosting
+   controller, then a `PhotogrammetrySession` writing `.modelFile` where Rust said) and `pickScan`
+   (`UIDocumentPickerViewController` over `.usdz`, `asCopy`, moved into `tmp/scan-picks/`, which the next
+   pick empties). `PhoneChannel.swift` answers `scanSupport`, `captureScan` and `pickScan` through a
+   `Task { @MainActor }` hop, since `ScanSource` is the main actor's as RealityKit's capture is. Dart:
+   `Phone` gains the three with `ScanSupport` and `CapturedScan`, `GolfCore` the four, and
+   `screens/scan_screen.dart` (new) is the capture screen behind its check. `ClubScreen` now lets its
+   view go while covered, by its route's `secondaryAnimation` (P33's finding 6, the way P34's finding 4
+   gave), and closes its drawer before `onScan`, which the bag screen's `_clubScreen` now gives: it
+   pushes the scan screen. The fixture: `crates/gear/examples/scan_fixture_obj.rs`,
+   `app/tool/scan_fixture.swift` and `app/tool/scan_fixture.sh`, with `app/.gitignore` keeping
+   `app/integration_test/fixtures/` out of git (2). Tests: `crates/app/tests/gear_scan.rs` (9) and 3 unit
+   tests in `crate::scan`; `test/scan_screen_test.dart` (6) and 1 more in `test/bag_screen_test.dart`
+   (the prompt opens the scan screen over the club's view, which is let go and drawn again once
+   closed); `integration_test/scan_test.dart` (1, on the Simulator). `cargo test -p app` and `-p gear`
+   pass (573 and 167), fmt is clean, clippy holds (9), `flutter test` passes 328 (P35's 321 plus these 7),
+   `flutter analyze` and `dart format` are clean, `swiftc -typecheck` of the Runner's Swift at iOS 16.0
+   reports nothing against the Simulator's SDK or the phone's, and docs truth passes (91).
+   `app/tool/scan_fixture.sh && app/tool/sim_test.sh integration_test/scan_test.dart` passes, and so
+   does P33's `club_screen_test.dart` again, since `ClubScreen` changed. Six
+   breaks were each tried alone and put back, and each failed a pin: a capture kept with no photo, the
+   list cut to the stint's own key, a second capture in one second handed the first one's folder, the
+   club's view kept while covered, the kept scan dated by Dart's clock rather than the slot's, and
+   scanning offered whatever the phone said. **No existing test assertion was edited.** `spec/`,
+   `gear/`, the bundle, every version key and `MESH_VERSION` are unchanged. The phase was not resumed.
+2. **ModelIO cannot write a USDZ, so the fixture is three tools.** Measured: `MDLAsset
+   .canExportFileExtension("usdz")` is false on this Mac and on the iOS 26.2 Simulator (a probe run with
+   `simctl spawn`), where `usdc` is true. So `scan_fixture.sh` has `crates/gear`'s example write a typed
+   7 iron's P14 head as an OBJ in metres, `+y` up, ModelIO turn it into a `.usdc` on the Mac, and
+   Apple's `/usr/bin/usdzip` pack that, stored and 64-byte aligned: 102,912 bytes, 3,084 vertices, into
+   `app/integration_test/fixtures/scan-7i.usdz`, made afresh each run in a few seconds. **The OBJ needs a
+   `.mtl`**: without one ModelIO binds each group to a material that is not there and USD prints a
+   `Coding Error` per group, though it writes the file. **ModelIO authors `upAxis = "Y"` and no
+   `metersPerUnit`**, whose USD default is centimetres, where Object Capture's models are metres. **For
+   P37**: fit from the bounding box as C15 says, and never from a scan's stated unit; see what RealityKit
+   makes of the fixture's size before trusting either.
+3. **What the Simulator reached, and what has never run.** Real Swift answered `scanSupport` with
+   *"Scanning needs an iPhone with a LiDAR camera (a Pro model) on iOS 17 or later, and the Simulator
+   has none. Import a scan (USDZ) instead."* (`ObjectCaptureSession.isSupported` is false there, and the
+   sentence names the Simulator by `targetEnvironment`), and refused `captureScan` before presenting
+   anything, coded `unsupported` with the same sentence, leaving Rust's slot empty and recorded nowhere.
+   The import through real Rust copied the fixture's bytes to `gear/scans/<id>.usdz` in 467 ms and kept
+   `{scan_id, club, recorded_at, usdz, captured_at}`, with no `images_dir`, no `fit` and no
+   `active_scans`. **The document picker cannot be driven from a test**, as the photo library cannot
+   (C22), so the test's phone answers `pickScan` with the fixture's path, as `gear_pick_test` answers the
+   library. **The capture, the model's build and the picker's own code have never run** (D17); they are
+   first tried on the iPhone, after M45. What to watch there: the camera's prompt (the session asks for
+   the camera itself, under the existing `NSCameraUsageDescription`), whether the hint bar sits over
+   RealityKit's own guidance, the build's time and memory, and that **iOS builds only `.reduced` detail**
+   (the iOS 26.2 SDK's `PhotogrammetrySession.Request.Detail` has no other case), which is why every
+   image is kept for the desk (C14).
+4. **The order, and the checks before a record** (`crate::scan`'s module doc). `begin_scan` mints the id
+   and makes `gear/scans/` and the images folder, **the folder with `create_dir`**, since
+   `ObjectCaptureSession.start` refuses a folder that holds anything (`directoryNotEmpty`) and the mint
+   reads only the gear file, which holds no capture not yet kept: a second capture of one club begun in
+   the same second is refused, not handed the first one's folder. `keep_scan` records the scan only when
+   the model is a USDZ and a non-dotted file is in the images folder. A USDZ is judged by its first bytes
+   alone: a zip whose first entry is a stored `.usdc`, `.usda` or `.usd`, so a photo or an ordinary zip
+   picked by mistake is refused with why. A cancel, a failed capture or a refused keep leaves the images
+   on the phone, recorded nowhere, riding the next export. `import_scan` copies (never moves) under
+   `one_writer()` from the mint to the record, so two imports in one second are `<id>` and `<id>-2`, and
+   removes its copy if the record is refused. An import's `captured_at` is the import's `now`.
+5. **Whose words.** The support sentence and the capture's controls and hints are Swift's, as
+   `PhotoSource`'s overlay words are, since only Swift sees the device and the session. `about`, `none`,
+   each scan's `title` (*Scanned on 2026-11-25 at 19:40, 212 photos kept* or *Imported on …*) and its
+   `status` are Rust's. The two buttons (*Scan the head*, and C14's *Import a scan (USDZ)*) and the
+   heading *Kept scans* are Dart's. A cancel shows nothing, since the golfer chose it.
+6. **For P37: which club a scan is of.** Each scan is kept under the key of the entry that stands for
+   the club (`stint.key()`), so the scene finds it by `active_scan_for(stint.key())`. But the list holds
+   every scan of the stint's entries (`stint.keys()`): a scan kept under an earlier entry before the
+   golfer joined it to the club in the bag is of that same club. Made active, such a scan is not found
+   by `active_scan_for(stint.key())`, and `GearStore::set_active_scan` refuses any key but the scan's
+   own. So either activate with `scan.key()` and look for the active scan over `stint.keys()` in the
+   scene, or offer the fit only for scans of `stint.key()`. Pinned by
+   `a_scan_is_one_clubs_and_a_joined_entry_scans_the_club_in_the_bag`.
+7. **For P37: the hooks.** `ScanView.usdz` is the model's absolute path, `fitted`, `drawn` and `status`
+   already say P37's three states, and a keep's or an import's answer lists the new scan first. The scan
+   screen reads its list on opening and on its own actions only, and `ClubScreen` reads nothing again on
+   a return, so a fit has to make the club's view (and the bag scene behind it) read again. A scanned
+   model drawn outside `draw` needs P29's receiver, P30's `Target` and P33's `Held` entry. The fixture is
+   `scan_fixture.sh`'s, and `scan_test.dart`'s `ScanPhone` is the phone to reuse.
+8. **For P38**: run `app/tool/scan_fixture.sh` before the whole flow's `flutter test`, and give its
+   phone `ScanPhone`'s `pickScan`. The keys: `('club-specs', 'scan')`, `('scan', 'club' | 'capture' |
+   'support' | 'import' | 'busy' | 'problem' | 'none' | 'list-problem')` and `('scan', <scan id>)`.
+9. **Clippy holds at 19 on `app` (P35's) and 0 on `gear`** (measured before the example was added). The
+   one warning this phase's code raised, `manual_contains` in `scan_view`, was fixed in the phase.
+10. **For P46**: the Simulator's *Scan the head* is shown and cannot be tapped, under the sentence in 3.
+    The real document picker can be tried there for the first time: drag a `.usdz` (the fixture, or any
+    model) onto the Simulator, which saves it to Files, then *Import a scan (USDZ)* and pick it. The
+    first capture is the iPhone's, outside M45.
+11. **For P47**: the docs naming the app's screens should give `screens/scan_screen.dart` and the club
+    view's prompt opening it; those naming the native code `ScanSource.swift` and `PhoneChannel`'s
+    `scanSupport`, `captureScan` and `pickScan`; those naming `GolfCore` and the facade its four scan
+    calls and `crate::scan`; those naming `app/tool/` `scan_fixture.sh` with `scan_fixture.swift`; and
+    `crates/gear`'s doc may name its first example, `scan_fixture_obj`.

@@ -6,7 +6,8 @@
 // a file a person can read whole. P18 landed `documentsDir` and `readScreen`, and P20 the four that
 // `PhotoSource` answers: `cameraAvailable`, `takePhoto`, `pickPhotos` and `share`. M46 P22 landed
 // `decodePhoto`, which `PhotoDecode` answers, and `takePhoto`'s `overlay`, which M44 P14 gave the
-// powder line's words. M45 P32 gave `pickPhotos` a `limit`, for a gear request's one photo.
+// powder line's words. M45 P32 gave `pickPhotos` a `limit`, for a gear request's one photo. M45 P36
+// landed the three `ScanSource` answers: `scanSupport`, `captureScan` and `pickScan`.
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
 // Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
@@ -80,8 +81,45 @@ enum PhoneChannel {
                     return
                 }
                 PhotoSource.share(path: path) { answer(result, $0) }
+            case "scanSupport", "captureScan", "pickScan":
+                // `ScanSource` is the main actor's, as RealityKit's capture is, and this handler is
+                // not marked so, though Flutter calls it on the main thread: the hop is one turn of
+                // the run loop.
+                Task { @MainActor in scan(call, result) }
             default:
                 result(FlutterMethodNotImplemented)
+            }
+        }
+    }
+
+    /// The scan's three calls (M45 P36). `scanSupport` answers `{"supported": Bool, "reason": String or
+    /// null}`, `captureScan {imagesDir, usdz}` answers `{"images": Int}` or `null` for a cancel, and
+    /// `pickScan` the picked file's path or `null` for a cancel.
+    @MainActor
+    private static func scan(_ call: FlutterMethodCall, _ result: @escaping FlutterResult) {
+        switch call.method {
+        case "scanSupport":
+            let reason = ScanSource.unsupported()
+            result(["supported": reason == nil, "reason": reason ?? NSNull()] as [String: Any])
+        case "captureScan":
+            guard let arguments = call.arguments as? [String: Any],
+                let images = arguments["imagesDir"] as? String, let usdz = arguments["usdz"] as? String
+            else {
+                result(
+                    FlutterError(
+                        code: "bad_arguments", message: "captureScan takes {imagesDir: String, usdz: String}",
+                        details: nil))
+                return
+            }
+            ScanSource.capture(images: images, model: usdz) { captured in
+                answer(result, captured.map { captured -> Any in
+                    guard let captured else { return NSNull() }
+                    return ["images": captured.images] as [String: Any]
+                })
+            }
+        default:
+            ScanSource.pickScan { picked in
+                answer(result, picked.map { picked -> Any in picked ?? NSNull() })
             }
         }
     }

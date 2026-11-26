@@ -8,6 +8,7 @@ import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/ball_screen.dart';
 import 'package:golf_app/src/screens/club_screen.dart';
+import 'package:golf_app/src/screens/scan_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/gear_view.dart';
 
@@ -376,6 +377,58 @@ void main() {
       await tester.pageBack();
       await tester.pumpAndSettle();
       expect(find.byType(GearView), findsNWidgets(2));
+    },
+  );
+
+  testWidgets(
+    'the scan prompt opens the scan screen for that club over its view, which lets its view go while covered and draws it again once closed',
+    (tester) async {
+      mockViews();
+      final core = coreWith(scene());
+      await pumpBag(tester, core);
+      await tester.tap(find.byKey(const ValueKey(('in-bag', '7i'))));
+      await tester.pumpAndSettle();
+      Finder clubView() => find.descendant(
+        of: find.byType(ClubScreen),
+        matching: find.byType(GearView),
+      );
+      expect(clubView(), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey(('club', 'open-specs'))));
+      await tester.pumpAndSettle();
+      final prompt = find.byKey(const ValueKey(('club-specs', 'scan')));
+      final drawer = find.byKey(const ValueKey(('club', 'specs-drawer')));
+      await tester.scrollUntilVisible(
+        prompt,
+        200,
+        scrollable: find
+            .descendant(of: drawer, matching: find.byType(Scrollable))
+            .first,
+      );
+      await tester.tap(prompt);
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ScanScreen), findsOneWidget);
+      final shown = tester.widget<ScanScreen>(find.byType(ScanScreen));
+      expect(shown.club.club, '7i');
+      expect(shown.club.recordedAt, '2026-11-04T09:00:00Z');
+      expect(shown.playerId, 'aaron');
+      expect(core.calls, contains('clubScans 7i 2026-11-04T09:00:00Z'));
+      expect(
+        find.byType(GearView, skipOffstage: false),
+        findsNothing,
+        reason: 'neither the club\'s view nor the bag\'s draws under the scan screen',
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byType(ScanScreen), findsNothing);
+      expect(clubView(), findsOneWidget);
+      expect(
+        drawer,
+        findsNothing,
+        reason: 'the drawer closed as the prompt was tapped',
+      );
     },
   );
 

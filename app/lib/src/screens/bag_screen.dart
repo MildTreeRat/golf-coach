@@ -6,6 +6,7 @@ import '../widgets/gear_view.dart';
 import 'ball_screen.dart';
 import 'club_screen.dart';
 import 'gear_pick_screen.dart';
+import 'scan_screen.dart';
 import 'setup_screen.dart';
 
 /// Which clubs are in the bag, and a loft on each if known (D7). [M38 P19]
@@ -282,7 +283,21 @@ class _BagScreenState extends State<BagScreen> {
       for (final node in scene.nodes)
         if (node.name == club.headNode || node.name == club.shaftNode) node,
     ],
+    onScan: () => _scan(scene, club),
   );
+
+  /// The scan screen for [club] (P36), pushed over the club's own view, which lets its view go while
+  /// covered, as the ball's does. This screen is let go already, by the club's route.
+  Future<void> _scan(BagSceneView scene, SceneClubView club) =>
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => ScanScreen(
+            model: widget.model,
+            playerId: scene.playerId,
+            club: club,
+          ),
+        ),
+      );
 
   /// The ball's own view (P34), with its node as Rust drew it for the bag or the shelf, read for the
   /// golfer the scene was read for. A ball not chosen has none. A club its right drawer lists opens

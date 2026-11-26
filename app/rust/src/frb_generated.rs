@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 737711004;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1204640823;
 
 // Section: executor
 
@@ -258,6 +258,49 @@ fn wire__app__api__gear__ball_view_impl(
         },
     )
 }
+fn wire__app__api__gear__begin_scan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "begin_scan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_recorded_at = <String>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::gear::begin_scan(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_recorded_at,
+                        api_now,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__drill__category_progress_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -463,6 +506,47 @@ fn wire__app__api__gear__choose_set_impl(
                         api_variant,
                         api_clubs,
                         api_now,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__gear__club_scans_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "club_scans",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_recorded_at = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::gear::club_scans(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_recorded_at,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1245,6 +1329,51 @@ fn wire__app__api__profile__graded_profile_impl(
         },
     )
 }
+fn wire__app__api__gear__import_scan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "import_scan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_recorded_at = <String>::sse_decode(&mut deserializer);
+            let api_usdz = <String>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::gear::import_scan(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_recorded_at,
+                        api_usdz,
+                        api_now,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__crate__api__init_app_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1307,6 +1436,53 @@ fn wire__app__api__setup__init_state_impl(
             move |context| {
                 transform_result_sse::<_, String>((move || {
                     let output_ok = app::api::setup::init_state(api_root, api_install_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__gear__keep_scan_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "keep_scan",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_recorded_at = <String>::sse_decode(&mut deserializer);
+            let api_scan_id = <String>::sse_decode(&mut deserializer);
+            let api_captured_at = <String>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::gear::keep_scan(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_recorded_at,
+                        api_scan_id,
+                        api_captured_at,
+                        api_now,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2367,6 +2543,14 @@ const _: fn() = || {
         let _: Vec<app::api::profile::NumberRow> = ClubNumbersView.numbers;
     }
     {
+        let ClubScansView = None::<app::api::gear::ClubScansView>.unwrap();
+        let _: String = ClubScansView.club;
+        let _: String = ClubScansView.recorded_at;
+        let _: String = ClubScansView.about;
+        let _: Vec<app::api::gear::ScanView> = ClubScansView.scans;
+        let _: Option<String> = ClubScansView.none;
+    }
+    {
         let ClubSpecsView = None::<app::api::gear::ClubSpecsView>.unwrap();
         let _: String = ClubSpecsView.club;
         let _: String = ClubSpecsView.recorded_at;
@@ -2792,6 +2976,24 @@ const _: fn() = || {
         let _: String = SameClubQuestion.explanation;
         let _: String = SameClubQuestion.yes;
         let _: String = SameClubQuestion.no;
+    }
+    {
+        let ScanSlotView = None::<app::api::gear::ScanSlotView>.unwrap();
+        let _: String = ScanSlotView.scan_id;
+        let _: String = ScanSlotView.images_dir;
+        let _: String = ScanSlotView.usdz;
+        let _: String = ScanSlotView.captured_at;
+    }
+    {
+        let ScanView = None::<app::api::gear::ScanView>.unwrap();
+        let _: String = ScanView.scan_id;
+        let _: String = ScanView.usdz;
+        let _: String = ScanView.captured_at;
+        let _: i64 = ScanView.images;
+        let _: bool = ScanView.fitted;
+        let _: bool = ScanView.drawn;
+        let _: String = ScanView.title;
+        let _: String = ScanView.status;
     }
     {
         let SceneClubView = None::<app::api::gear::SceneClubView>.unwrap();
@@ -3284,6 +3486,24 @@ impl SseDecode for app::api::gear::ClubNumbersView {
             n_shots: var_nShots,
             shots: var_shots,
             numbers: var_numbers,
+        };
+    }
+}
+
+impl SseDecode for app::api::gear::ClubScansView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_club = <String>::sse_decode(deserializer);
+        let mut var_recordedAt = <String>::sse_decode(deserializer);
+        let mut var_about = <String>::sse_decode(deserializer);
+        let mut var_scans = <Vec<app::api::gear::ScanView>>::sse_decode(deserializer);
+        let mut var_none = <Option<String>>::sse_decode(deserializer);
+        return app::api::gear::ClubScansView {
+            club: var_club,
+            recorded_at: var_recordedAt,
+            about: var_about,
+            scans: var_scans,
+            none: var_none,
         };
     }
 }
@@ -4314,6 +4534,18 @@ impl SseDecode for Vec<app::api::gear::SameClubQuestion> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<app::api::gear::SameClubQuestion>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<app::api::gear::ScanView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::gear::ScanView>::sse_decode(deserializer));
         }
         return ans_;
     }
@@ -5362,6 +5594,46 @@ impl SseDecode for app::api::gear::SameClubQuestion {
     }
 }
 
+impl SseDecode for app::api::gear::ScanSlotView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_scanId = <String>::sse_decode(deserializer);
+        let mut var_imagesDir = <String>::sse_decode(deserializer);
+        let mut var_usdz = <String>::sse_decode(deserializer);
+        let mut var_capturedAt = <String>::sse_decode(deserializer);
+        return app::api::gear::ScanSlotView {
+            scan_id: var_scanId,
+            images_dir: var_imagesDir,
+            usdz: var_usdz,
+            captured_at: var_capturedAt,
+        };
+    }
+}
+
+impl SseDecode for app::api::gear::ScanView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_scanId = <String>::sse_decode(deserializer);
+        let mut var_usdz = <String>::sse_decode(deserializer);
+        let mut var_capturedAt = <String>::sse_decode(deserializer);
+        let mut var_images = <i64>::sse_decode(deserializer);
+        let mut var_fitted = <bool>::sse_decode(deserializer);
+        let mut var_drawn = <bool>::sse_decode(deserializer);
+        let mut var_title = <String>::sse_decode(deserializer);
+        let mut var_status = <String>::sse_decode(deserializer);
+        return app::api::gear::ScanView {
+            scan_id: var_scanId,
+            usdz: var_usdz,
+            captured_at: var_capturedAt,
+            images: var_images,
+            fitted: var_fitted,
+            drawn: var_drawn,
+            title: var_title,
+            status: var_status,
+        };
+    }
+}
+
 impl SseDecode for app::api::gear::SceneClubView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5913,61 +6185,65 @@ fn pde_ffi_dispatcher_primary_impl(
         4 => wire__app__api__gear__bag_scene_impl(port, ptr, rust_vec_len, data_len),
         5 => wire__app__api__setup__bag_slots_impl(port, ptr, rust_vec_len, data_len),
         6 => wire__app__api__gear__ball_view_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__app__api__drill__category_progress_impl(port, ptr, rust_vec_len, data_len),
-        8 => wire__app__api__gear__choose_bag_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__app__api__gear__choose_ball_impl(port, ptr, rust_vec_len, data_len),
-        10 => wire__app__api__gear__choose_club_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__app__api__gear__choose_set_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__app__api__gear__club_view_specs_impl(port, ptr, rust_vec_len, data_len),
-        13 => wire__app__api__gear__club_view_stats_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__app__api__gear__confirm_same_club_impl(port, ptr, rust_vec_len, data_len),
-        15 => wire__app__api__review__correct_shot_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__app__api__setup__create_golfer_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__app__api__powder__declare_no_divot_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
-        24 => wire__app__api__gear__face_map_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__app__api__powder__fresh_powder_baseline_impl(port, ptr, rust_vec_len, data_len),
-        26 => wire__app__api__gear__gear_choices_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__app__api__gear__gear_database_impl(port, ptr, rust_vec_len, data_len),
-        28 => wire__app__api__gear__gear_finding_impl(port, ptr, rust_vec_len, data_len),
-        29 => wire__app__api__gear__gear_requests_impl(port, ptr, rust_vec_len, data_len),
-        30 => wire__app__api__gear__gear_search_impl(port, ptr, rust_vec_len, data_len),
-        31 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
-        34 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        37 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
-        38 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
-        39 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
-        40 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
-        41 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
-        42 => {
+        7 => wire__app__api__gear__begin_scan_impl(port, ptr, rust_vec_len, data_len),
+        8 => wire__app__api__drill__category_progress_impl(port, ptr, rust_vec_len, data_len),
+        9 => wire__app__api__gear__choose_bag_impl(port, ptr, rust_vec_len, data_len),
+        10 => wire__app__api__gear__choose_ball_impl(port, ptr, rust_vec_len, data_len),
+        11 => wire__app__api__gear__choose_club_impl(port, ptr, rust_vec_len, data_len),
+        12 => wire__app__api__gear__choose_set_impl(port, ptr, rust_vec_len, data_len),
+        13 => wire__app__api__gear__club_scans_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__app__api__gear__club_view_specs_impl(port, ptr, rust_vec_len, data_len),
+        15 => wire__app__api__gear__club_view_stats_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__app__api__gear__confirm_same_club_impl(port, ptr, rust_vec_len, data_len),
+        17 => wire__app__api__review__correct_shot_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__app__api__setup__create_golfer_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__app__api__powder__declare_no_divot_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
+        25 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__app__api__gear__face_map_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__app__api__powder__fresh_powder_baseline_impl(port, ptr, rust_vec_len, data_len),
+        28 => wire__app__api__gear__gear_choices_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__app__api__gear__gear_database_impl(port, ptr, rust_vec_len, data_len),
+        30 => wire__app__api__gear__gear_finding_impl(port, ptr, rust_vec_len, data_len),
+        31 => wire__app__api__gear__gear_requests_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__app__api__gear__gear_search_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
+        34 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__app__api__gear__import_scan_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__app__api__gear__keep_scan_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
+        40 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
+        42 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
+        44 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
+        45 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
+        46 => {
             wire__app__api__powder__powder_category_progress_impl(port, ptr, rust_vec_len, data_len)
         }
-        43 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
-        44 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
-        45 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
-        46 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        49 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
-        50 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        51 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
-        52 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
-        53 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
+        49 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
+        50 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
+        51 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        53 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
+        54 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        55 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -6342,6 +6618,30 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::gear::ClubNumbersVie
     for app::api::gear::ClubNumbersView
 {
     fn into_into_dart(self) -> FrbWrapper<app::api::gear::ClubNumbersView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::gear::ClubScansView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.club.into_into_dart().into_dart(),
+            self.0.recorded_at.into_into_dart().into_dart(),
+            self.0.about.into_into_dart().into_dart(),
+            self.0.scans.into_into_dart().into_dart(),
+            self.0.none.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::gear::ClubScansView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::gear::ClubScansView>>
+    for app::api::gear::ClubScansView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::gear::ClubScansView> {
         self.into()
     }
 }
@@ -7842,6 +8142,56 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::gear::SameClubQuesti
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::gear::ScanSlotView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.scan_id.into_into_dart().into_dart(),
+            self.0.images_dir.into_into_dart().into_dart(),
+            self.0.usdz.into_into_dart().into_dart(),
+            self.0.captured_at.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::gear::ScanSlotView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::gear::ScanSlotView>>
+    for app::api::gear::ScanSlotView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::gear::ScanSlotView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::gear::ScanView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.scan_id.into_into_dart().into_dart(),
+            self.0.usdz.into_into_dart().into_dart(),
+            self.0.captured_at.into_into_dart().into_dart(),
+            self.0.images.into_into_dart().into_dart(),
+            self.0.fitted.into_into_dart().into_dart(),
+            self.0.drawn.into_into_dart().into_dart(),
+            self.0.title.into_into_dart().into_dart(),
+            self.0.status.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::gear::ScanView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::gear::ScanView>>
+    for app::api::gear::ScanView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::gear::ScanView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::gear::SceneClubView> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -8699,6 +9049,17 @@ impl SseEncode for app::api::gear::ClubNumbersView {
     }
 }
 
+impl SseEncode for app::api::gear::ClubScansView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.club, serializer);
+        <String>::sse_encode(self.recorded_at, serializer);
+        <String>::sse_encode(self.about, serializer);
+        <Vec<app::api::gear::ScanView>>::sse_encode(self.scans, serializer);
+        <Option<String>>::sse_encode(self.none, serializer);
+    }
+}
+
 impl SseEncode for app::api::gear::ClubSpecsView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -9476,6 +9837,16 @@ impl SseEncode for Vec<app::api::gear::SameClubQuestion> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <app::api::gear::SameClubQuestion>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<app::api::gear::ScanView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::gear::ScanView>::sse_encode(item, serializer);
         }
     }
 }
@@ -10312,6 +10683,30 @@ impl SseEncode for app::api::gear::SameClubQuestion {
         <String>::sse_encode(self.explanation, serializer);
         <String>::sse_encode(self.yes, serializer);
         <String>::sse_encode(self.no, serializer);
+    }
+}
+
+impl SseEncode for app::api::gear::ScanSlotView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.scan_id, serializer);
+        <String>::sse_encode(self.images_dir, serializer);
+        <String>::sse_encode(self.usdz, serializer);
+        <String>::sse_encode(self.captured_at, serializer);
+    }
+}
+
+impl SseEncode for app::api::gear::ScanView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.scan_id, serializer);
+        <String>::sse_encode(self.usdz, serializer);
+        <String>::sse_encode(self.captured_at, serializer);
+        <i64>::sse_encode(self.images, serializer);
+        <bool>::sse_encode(self.fitted, serializer);
+        <bool>::sse_encode(self.drawn, serializer);
+        <String>::sse_encode(self.title, serializer);
+        <String>::sse_encode(self.status, serializer);
     }
 }
 

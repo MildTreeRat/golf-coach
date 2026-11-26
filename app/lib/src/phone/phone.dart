@@ -12,7 +12,9 @@ export '../rust/third_party/app/api/record.dart' show ReadSource;
 /// P18 landed the two calls a read needs, and P20 the camera, the library and the share sheet, on
 /// the same channel. M46 P22 landed the drill's two: the camera with the tape's words, and
 /// [decodePhoto], the photo's pixels written where Rust takes them. M45 P32 landed [pickPhoto], the
-/// library for one photo. **The camera, the library and the share sheet cannot be driven by a test**, on
+/// library for one photo, and M45 P36 the three a club head's scan needs, [scanSupport],
+/// [captureScan] and [pickScan], which Swift's `ScanSource` answers. **The camera, the library, the
+/// share sheet, the scan's capture and its picker cannot be driven by a test**, on
 /// the Simulator or anywhere, since each waits for a finger: even the camera's permission prompt,
 /// which the iOS 26.2 Simulator raises, since it reports a camera. So what each does once presented is
 /// unproven until P30, on the iPhone.
@@ -75,6 +77,48 @@ abstract class Phone {
   ///
   /// Throws a [PlatformException] coded `no_file`, `busy`, `no_window` or `share_failed`.
   Future<bool> share(String path);
+
+  /// Whether this phone can scan a club's head: iOS 17 or later and a LiDAR camera, as Object
+  /// Capture asks (the M45 plan's C14). **The Simulator cannot**, having no LiDAR camera, and says
+  /// so. [M45 P36]
+  Future<ScanSupport> scanSupport();
+
+  /// Object Capture over one club's head, every image written into [imagesDir] and the model to
+  /// [usdz], both from Rust's `begin_scan` and passed unparsed. `null` if the golfer cancelled, which
+  /// leaves every image taken where it is. [M45 P36]
+  ///
+  /// Throws a [PlatformException] with Swift's sentence: `unsupported` (as [scanSupport] says),
+  /// `busy`, `no_window`, `capture_failed` or `model_failed`, the last two keeping the images.
+  Future<CapturedScan?> captureScan({
+    required String imagesDir,
+    required String usdz,
+  });
+
+  /// The document picker over USDZ files, for a scan made elsewhere (C14's "Import a scan
+  /// (USDZ)"): the path of the app's own copy under `tmp/`, which Rust's `import_scan` copies again,
+  /// or `null` if the golfer cancelled. [M45 P36]
+  ///
+  /// Throws a [PlatformException] coded `busy`, `no_window` or `unreadable`.
+  Future<String?> pickScan();
+}
+
+/// Whether the phone can scan, and why not when it cannot, in Swift's sentence. [M45 P36]
+class ScanSupport {
+  const ScanSupport({required this.supported, this.reason});
+
+  final bool supported;
+
+  /// Why it cannot, naming what can, and the import beside it. `null` when it can.
+  final String? reason;
+}
+
+/// What a capture answered. [M45 P36]
+class CapturedScan {
+  const CapturedScan({required this.images});
+
+  /// How many images the capture's folder holds, as Swift counted them. Rust counts them again
+  /// when it keeps the scan, and its count is the one shown.
+  final int images;
 }
 
 /// What the camera is pointed at, as the channel names it, which decides the words over the
@@ -312,6 +356,34 @@ class ChannelPhone implements Phone {
     final completed = await channel.invokeMethod<bool>('share', {'path': path});
     return completed!;
   }
+
+  @override
+  Future<ScanSupport> scanSupport() async {
+    final answer = await channel.invokeMapMethod<String, Object?>(
+      'scanSupport',
+    );
+    return ScanSupport(
+      supported: answer!['supported']! as bool,
+      reason: answer['reason'] as String?,
+    );
+  }
+
+  @override
+  Future<CapturedScan?> captureScan({
+    required String imagesDir,
+    required String usdz,
+  }) async {
+    final answer = await channel.invokeMapMethod<String, Object?>(
+      'captureScan',
+      {'imagesDir': imagesDir, 'usdz': usdz},
+    );
+    return answer == null
+        ? null
+        : CapturedScan(images: answer['images']! as int);
+  }
+
+  @override
+  Future<String?> pickScan() => channel.invokeMethod<String>('pickScan');
 
   /// `{path, capturedAt}` as Swift's `PhoneChannel.photo` writes it.
   static Photo photoFrom(Map<String, Object?> answer, ReadSource source) =>

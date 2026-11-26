@@ -35,6 +35,12 @@ enum FaceShows { actual, dots, heat }
 ///
 /// A club Rust did not draw has no node, and the screen shows its words alone: its row's line says
 /// why it is not drawn, and its left drawer the same line.
+///
+/// **While another screen covers this one, its view is let go** [M45 P36], from when that screen has
+/// slid in until it starts to slide away, by this route's own `secondaryAnimation`, as the ball's
+/// view does (P34's finding 4), so only the screen on top draws (P31's finding). The scan screen is
+/// the first pushed over it. The view made again starts as [_send] leaves it: the face painted and
+/// framed as [_shows] says, the eye at that state's start.
 class ClubScreen extends StatefulWidget {
   const ClubScreen({
     super.key,
@@ -56,8 +62,9 @@ class ClubScreen extends StatefulWidget {
   /// Its head and shaft as the bag scene made them, none when it is not drawn.
   final List<GearNodeView> nodes;
 
-  /// What the scan prompt at the foot of the left drawer does (D3): P36's capture. With none the
-  /// prompt is shown and cannot be tapped.
+  /// What the scan prompt at the foot of the left drawer does (D3): the bag screen opens the scan
+  /// screen over this one (P36), once the drawer has closed. With none the prompt is shown and
+  /// cannot be tapped.
   final VoidCallback? onScan;
 
   /// Where the eye starts: round toward the toe and a little above, so the head reads as a shape
@@ -98,12 +105,57 @@ class _ClubScreenState extends State<ClubScreen> {
   /// The club's view's channel, once Flutter has made it.
   GearViewController? _view;
 
+  /// This route's secondary animation, which runs while another screen slides over it.
+  Animation<double>? _secondary;
+
+  /// True while another screen covers this one, which then draws no view of its own.
+  bool _covered = false;
+
   @override
   void initState() {
     super.initState();
     _readSpecs();
     _readStats();
     _readFace();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final secondary = ModalRoute.of(context)?.secondaryAnimation;
+    if (!identical(secondary, _secondary)) {
+      _secondary?.removeStatusListener(_coverChanged);
+      _secondary = secondary?..addStatusListener(_coverChanged);
+    }
+  }
+
+  @override
+  void dispose() {
+    _secondary?.removeStatusListener(_coverChanged);
+    super.dispose();
+  }
+
+  void _coverChanged(AnimationStatus status) {
+    final covered = status == AnimationStatus.completed;
+    if (mounted && covered != _covered) {
+      setState(() {
+        _covered = covered;
+        // A view let go is made again, and answers through [_created].
+        _view = null;
+      });
+    }
+  }
+
+  /// The scan prompt's tap: the drawer closed, then [ClubScreen.onScan].
+  VoidCallback? get _onScan {
+    final onScan = widget.onScan;
+    if (onScan == null) {
+      return null;
+    }
+    return () {
+      _scaffold.currentState?.closeDrawer();
+      onScan();
+    };
   }
 
   /// Each drawer and the face map read on their own, since each can refuse alone and each shows as
@@ -240,7 +292,7 @@ class _ClubScreenState extends State<ClubScreen> {
           child: ClubSpecsDrawer(
             specs: _specs,
             problem: _specsProblem,
-            onScan: widget.onScan,
+            onScan: _onScan,
           ),
         ),
       ),
@@ -261,7 +313,7 @@ class _ClubScreenState extends State<ClubScreen> {
               subtitle: Text([club.dates, ?club.note].join('\n')),
             ),
             Expanded(
-              child: widget.nodes.isEmpty
+              child: widget.nodes.isEmpty || _covered
                   ? const SizedBox.shrink()
                   : GearView(
                       nodes: [

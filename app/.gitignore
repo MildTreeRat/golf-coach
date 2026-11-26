@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# The Simulator's fixture scan, made at test time by app/tool/scan_fixture.sh (M45 P36).
+/integration_test/fixtures/

@@ -21,6 +21,7 @@ import '../rust/third_party/app/api/gear.dart'
     show
         BagSceneView,
         BallView,
+        ClubScansView,
         ClubSpecsView,
         ClubStatsView,
         FaceMapView,
@@ -30,7 +31,8 @@ import '../rust/third_party/app/api/gear.dart'
         GearFindingView,
         GearHit,
         GearKind,
-        GearRequestView;
+        GearRequestView,
+        ScanSlotView;
 import '../rust/third_party/app/api/history.dart' as rust_history;
 import '../rust/third_party/app/api/powder.dart' as rust_powder;
 import '../rust/third_party/app/api/powder.dart'
@@ -146,6 +148,7 @@ export '../rust/third_party/app/api/gear.dart'
         ChosenView,
         ClubGradesView,
         ClubNumbersView,
+        ClubScansView,
         ClubSpecsView,
         ClubStatsView,
         FaceDotView,
@@ -164,6 +167,8 @@ export '../rust/third_party/app/api/gear.dart'
         GearVariantView,
         GearWordsView,
         SameClubQuestion,
+        ScanSlotView,
+        ScanView,
         SceneClubView,
         SceneGearView,
         SpecRowView,
@@ -190,7 +195,8 @@ export '../rust/third_party/app/api/profile.dart'
 /// profile, and P27 the export's two and `about`. M46 P23 added the five the impact drill's strike
 /// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
 /// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views. M45 P31
-/// added the bag screen's scene, P32 the gear picker's eleven, and P33 the club view's three.
+/// added the bag screen's scene, P32 the gear picker's eleven, P33 the club view's three, P34 the ball
+/// view, and P36 the scan's four.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -642,6 +648,51 @@ abstract class GolfCore {
     required String root,
     required String playerId,
     required String from,
+  });
+
+  /// One club's scans, the newest first, under Rust's words for what a scan is. [club] and
+  /// [recordedAt] are the `SceneClubView`'s, handed back unparsed. **Writes nothing.** A [Refusal]
+  /// is a bag holding no such entry. [M45 P36]
+  Future<ClubScansView> clubScans({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  });
+
+  /// Begin a capture of one club's head: the scan's id and the folders [Phone.captureScan] writes
+  /// into, the images' made empty. Records nothing. A [Refusal] is a bag holding no such entry, or a
+  /// capture of this club begun in the same second. [M45 P36]
+  Future<ScanSlotView> beginScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String now,
+  });
+
+  /// Keep a capture once Swift has written its images and its model: the slot's [scanId] and
+  /// [capturedAt] handed back unparsed. A [Refusal] is a model missing or not a USDZ, or no image
+  /// kept, and records nothing. [M45 P36]
+  Future<ClubScansView> keepScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required String capturedAt,
+    required String now,
+  });
+
+  /// Keep a USDZ the golfer picked, the path [Phone.pickScan] answered, copied and kept with no
+  /// images. A [Refusal] is a file that is not a USDZ, and keeps nothing. [M45 P36]
+  Future<ClubScansView> importScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String usdz,
+    required String now,
   });
 }
 
@@ -1266,6 +1317,78 @@ class RustCore implements GolfCore {
     required String from,
   }) => _refusing(
     () => rust_gear.ballView(root: root, playerId: playerId, from: from),
+  );
+
+  @override
+  Future<ClubScansView> clubScans({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+  }) => _refusing(
+    () => rust_gear.clubScans(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+    ),
+  );
+
+  @override
+  Future<ScanSlotView> beginScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.beginScan(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<ClubScansView> keepScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String scanId,
+    required String capturedAt,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.keepScan(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+      scanId: scanId,
+      capturedAt: capturedAt,
+      now: now,
+    ),
+  );
+
+  @override
+  Future<ClubScansView> importScan({
+    required String root,
+    required String playerId,
+    required String club,
+    required String recordedAt,
+    required String usdz,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.importScan(
+      root: root,
+      playerId: playerId,
+      club: club,
+      recordedAt: recordedAt,
+      usdz: usdz,
+      now: now,
+    ),
   );
 }
 
