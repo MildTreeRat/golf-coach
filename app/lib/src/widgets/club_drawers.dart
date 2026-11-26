@@ -23,6 +23,11 @@ import 'topic_tile.dart';
 /// way (`progress_parts.dart`, `LabelView`, `StripDiagram`, `NumberTile`, `TopicTile`, `BlendCard`,
 /// `FindingList`), so a club's impact here is drawn as its drill tab draws it. Each tab still has the
 /// whole of its view; a drawer shows the summary and leaves out the tab's per-strike list.
+///
+/// **Since P34 the ball view's two drawers are here too** (D13), under the same rules: the left is the
+/// ball's spec and look in the left drawer's rows, by the same row and heading, and the right is a
+/// section per physical club that hit the ball, each its launch numbers as a club's right drawer draws
+/// them. The ball's has no scan prompt, since D3's scan is a club head's.
 
 /// Dart's words for the drawers, under rule 8: headings and controls, none about a value.
 abstract final class ClubDrawerWords {
@@ -45,7 +50,70 @@ abstract final class ClubDrawerWords {
       "Clubs aren't rendering correctly? Scan your clubs to attempt to resolve it";
 
   static const reading = 'Reading this club.';
+  static const readingBall = 'Reading this ball.';
+
+  /// What the ball's right drawer holds, said once under its heading: each club's numbers over the
+  /// shots it hit in this spell of play alone, two clubs of one slot apart (D12).
+  static const ballStatsNote =
+      'Only what each club hit while this ball was in play, each club on its own.';
 }
+
+/// Most of a phone's width, so a label or a strip in a right drawer is drawn large enough to read,
+/// with the club or the ball still showing at the drawer's side. P33's, by eye.
+double gearDrawerWidth(BuildContext context) =>
+    (MediaQuery.sizeOf(context).width * 0.88).clamp(280.0, 420.0);
+
+/// The two drawers' buttons at a gear view's foot, each at the edge its drawer slides in from (D8),
+/// keyed by [screen] (`('club', 'open-specs')`). The right one is left out when its drawer is not
+/// offered. The club view's since P33, shared with the ball view's since P34.
+class GearDrawerBar extends StatelessWidget {
+  const GearDrawerBar({
+    super.key,
+    required this.screen,
+    required this.onSpecs,
+    required this.onStats,
+  });
+
+  /// `club` or `ball`, the first half of each button's key.
+  final String screen;
+  final VoidCallback onSpecs;
+  final VoidCallback? onStats;
+
+  @override
+  Widget build(BuildContext context) {
+    final onStats = this.onStats;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
+      child: Row(
+        children: [
+          TextButton.icon(
+            key: ValueKey((screen, 'open-specs')),
+            onPressed: onSpecs,
+            icon: const Icon(Icons.chevron_right),
+            label: const Text(ClubDrawerWords.specsTitle),
+          ),
+          const Spacer(),
+          if (onStats != null)
+            TextButton.icon(
+              key: ValueKey((screen, 'open-stats')),
+              onPressed: onStats,
+              icon: const Icon(Icons.chevron_left),
+              iconAlignment: IconAlignment.end,
+              label: const Text(ClubDrawerWords.statsTitle),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// What a left drawer lays out once Rust has answered: the title, the line about the drawing, and
+/// the rows under their headings.
+typedef SpecsShown = ({
+  String title,
+  String? drawingNote,
+  List<SpecSectionView> sections,
+});
 
 /// The left drawer: the club's title, the line about its drawing, every value its spec and its
 /// finding state under Rust's headings, and the scan prompt at its foot (D3).
@@ -68,46 +136,19 @@ class ClubSpecsDrawer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     final specs = this.specs;
-    final problem = this.problem;
-    return ListView(
-      key: const ValueKey(('club-specs',)),
-      padding: const EdgeInsets.only(bottom: 24),
-      children: [
-        _DrawerHead(title: ClubDrawerWords.specsTitle),
-        if (problem != null)
-          ProgressNotice(
-            key: const ValueKey(('club-specs', 'problem')),
-            text: problem,
-          )
-        else if (specs == null)
-          const ProgressPlain(text: ClubDrawerWords.reading)
-        else ...[
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-            child: Text(
-              specs.title,
-              key: const ValueKey(('club-specs', 'title')),
-              style: theme.textTheme.titleMedium,
+    return _SpecsList(
+      name: 'club-specs',
+      shown: specs == null
+          ? null
+          : (
+              title: specs.title,
+              drawingNote: specs.drawingNote,
+              sections: specs.sections,
             ),
-          ),
-          if (specs.drawingNote case final note?)
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-              child: Text(
-                note,
-                key: const ValueKey(('club-specs', 'drawing')),
-                style: theme.textTheme.bodySmall,
-              ),
-            ),
-          for (final section in specs.sections)
-            ProgressSection(
-              key: ValueKey(('club-specs', 'section', section.title)),
-              title: section.title,
-              children: [for (final row in section.rows) _SpecRow(row: row)],
-            ),
-        ],
+      problem: problem,
+      reading: ClubDrawerWords.reading,
+      foot: [
         const SizedBox(height: 20),
         const Divider(height: 1),
         ListTile(
@@ -117,6 +158,97 @@ class ClubSpecsDrawer extends StatelessWidget {
           enabled: onScan != null,
           onTap: onScan,
         ),
+      ],
+    );
+  }
+}
+
+/// The ball view's left drawer (D13): the ball's title, the line about its drawing, and every value
+/// its finding states under Rust's `Ball` and `Look`, by the club's rows. [M45 P34]
+class BallSpecsDrawer extends StatelessWidget {
+  const BallSpecsDrawer({super.key, required this.view, required this.problem});
+
+  /// Rust's answer, `null` until it is in or when it refused.
+  final BallView? view;
+
+  /// Rust's refusal, shown in the drawer's place.
+  final String? problem;
+
+  @override
+  Widget build(BuildContext context) {
+    final view = this.view;
+    return _SpecsList(
+      name: 'ball-specs',
+      shown: view == null
+          ? null
+          : (
+              title: view.title,
+              drawingNote: view.drawingNote,
+              sections: view.sections,
+            ),
+      problem: problem,
+      reading: ClubDrawerWords.readingBall,
+    );
+  }
+}
+
+/// A left drawer's list, keyed by [name] (`('club-specs', 'title')`): its heading, then Rust's
+/// refusal, or the words that it is reading, or what it answered, then [foot].
+class _SpecsList extends StatelessWidget {
+  const _SpecsList({
+    required this.name,
+    required this.shown,
+    required this.problem,
+    required this.reading,
+    this.foot = const [],
+  });
+
+  final String name;
+  final SpecsShown? shown;
+  final String? problem;
+  final String reading;
+  final List<Widget> foot;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final shown = this.shown;
+    final problem = this.problem;
+    return ListView(
+      key: ValueKey((name,)),
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        _DrawerHead(title: ClubDrawerWords.specsTitle),
+        if (problem != null)
+          ProgressNotice(key: ValueKey((name, 'problem')), text: problem)
+        else if (shown == null)
+          ProgressPlain(text: reading)
+        else ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+            child: Text(
+              shown.title,
+              key: ValueKey((name, 'title')),
+              style: theme.textTheme.titleMedium,
+            ),
+          ),
+          if (shown.drawingNote case final note?)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+              child: Text(
+                note,
+                key: ValueKey((name, 'drawing')),
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+          for (final section in shown.sections)
+            ProgressSection(
+              key: ValueKey((name, 'section', section.title)),
+              title: section.title,
+              children: [for (final row in section.rows) _SpecRow(row: row)],
+            ),
+        ],
+        ...foot,
       ],
     );
   }
@@ -244,6 +376,88 @@ class ClubStatsDrawer extends StatelessWidget {
           if (stats.grades case final grades?) _GradesSection(view: grades),
         ],
       ],
+    );
+  }
+}
+
+/// The ball view's right drawer (D13): a section for each physical club that hit the ball while it
+/// was in play, in Rust's order, each that club's launch numbers as a club's right drawer draws them.
+/// Rust lists only a club with a spread shown, so the screen offers this drawer only when it lists one
+/// (C9's last rule), or to show its refusal. [M45 P34]
+class BallStatsDrawer extends StatelessWidget {
+  const BallStatsDrawer({
+    super.key,
+    required this.view,
+    required this.problem,
+    this.openerOf,
+  });
+
+  /// Rust's answer, `null` when it refused.
+  final BallView? view;
+
+  /// Rust's refusal, which refuses the whole drawer and is shown in its place, never as no data.
+  final String? problem;
+
+  /// What a tap on a club's title does: its own view, or `null` where there is none to open, and
+  /// then its title is not tappable.
+  final VoidCallback? Function(BallClubView club)? openerOf;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final view = this.view;
+    final problem = this.problem;
+    return ListView(
+      key: const ValueKey(('ball-stats',)),
+      padding: const EdgeInsets.only(bottom: 24),
+      children: [
+        _DrawerHead(title: ClubDrawerWords.statsTitle),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 0),
+          child: Text(
+            ClubDrawerWords.ballStatsNote,
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
+        if (problem != null)
+          ProgressNotice(
+            key: const ValueKey(('ball-stats', 'problem')),
+            text: problem,
+          )
+        else if (view != null)
+          for (final club in view.clubs)
+            ProgressSection(
+              key: ValueKey(('ball-stats', club.club, club.recordedAt)),
+              title: club.club,
+              children: [
+                _ClubLine(club: club, onOpen: openerOf?.call(club)),
+                ProgressLine(text: club.numbers.shots),
+                for (final row in club.numbers.numbers) NumberTile(row),
+              ],
+            ),
+      ],
+    );
+  }
+}
+
+/// A club's title in the ball's right drawer, as the bag screen titles it, and a way to its own view
+/// where there is one.
+class _ClubLine extends StatelessWidget {
+  const _ClubLine({required this.club, required this.onOpen});
+
+  final BallClubView club;
+  final VoidCallback? onOpen;
+
+  @override
+  Widget build(BuildContext context) {
+    final onOpen = this.onOpen;
+    return ListTile(
+      key: ValueKey(('ball-stats', 'open', club.club, club.recordedAt)),
+      contentPadding: EdgeInsets.zero,
+      dense: true,
+      title: Text(club.title),
+      trailing: onOpen == null ? null : const Icon(Icons.chevron_right),
+      onTap: onOpen,
     );
   }
 }

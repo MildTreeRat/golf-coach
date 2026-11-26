@@ -20,6 +20,7 @@ import '../rust/third_party/app/api/gear.dart' as rust_gear;
 import '../rust/third_party/app/api/gear.dart'
     show
         BagSceneView,
+        BallView,
         ClubSpecsView,
         ClubStatsView,
         FaceMapView,
@@ -134,11 +135,13 @@ export '../rust/third_party/app/api/powder.dart'
         StripView;
 // The 3D view's, as `widgets/gear_view.dart` passes them to Swift: each node's paints and words
 // (M45 P29), since P31 the bag screen's scene and what it says of each thing drawn, since P32
-// the picker's: a search, a finding, what is chosen, and a request to the lab, and since P33 the
-// club view's: its two drawers and its face map.
+// the picker's: a search, a finding, what is chosen, and a request to the lab, since P33 the
+// club view's: its two drawers and its face map, and since P34 the ball view's.
 export '../rust/third_party/app/api/gear.dart'
     show
         BagSceneView,
+        BallClubView,
+        BallView,
         ChosenClub,
         ChosenView,
         ClubGradesView,
@@ -629,6 +632,16 @@ abstract class GolfCore {
     required String playerId,
     required String club,
     required String recordedAt,
+  });
+
+  /// One ball's view (D13): its spec and look in Rust's rows, and each physical club's launch numbers
+  /// over the shots it hit while this ball was in play, none pooled with another club's (D12). [from]
+  /// is the `SceneGearView`'s, handed back unparsed, so a ball on the shelf opens its own spell of
+  /// play. **Writes nothing.** A [Refusal] is a golfer who put no ball in play then. [M45 P34]
+  Future<BallView> ballView({
+    required String root,
+    required String playerId,
+    required String from,
   });
 }
 
@@ -1244,6 +1257,15 @@ class RustCore implements GolfCore {
       club: club,
       recordedAt: recordedAt,
     ),
+  );
+
+  @override
+  Future<BallView> ballView({
+    required String root,
+    required String playerId,
+    required String from,
+  }) => _refusing(
+    () => rust_gear.ballView(root: root, playerId: playerId, from: from),
   );
 }
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../widgets/gear_view.dart';
+import 'ball_screen.dart';
 import 'club_screen.dart';
 import 'gear_pick_screen.dart';
 import 'setup_screen.dart';
@@ -30,6 +31,10 @@ import 'setup_screen.dart';
 /// below it down a phone's screen, past where P31's tests find the shelf. A choice writes through
 /// the model, which reads the bag again, so the scene is read again and the bag is drawn with what
 /// was chosen.
+///
+/// **Since M45 P34 a ball opens its own view** ([BallScreen], D13): the ball in play from its row or
+/// from its pocket once the clubs are fanned out, and a ball on the shelf from its row or from the
+/// shelf's view. The bag's own row still opens nothing.
 ///
 /// The view stays above the list and out of its scroll, since inside it a drag would be the list's
 /// before it was the view's turn. Under the golfer come the clubs in the bag, a row each that opens
@@ -217,8 +222,8 @@ class _BagScreenState extends State<BagScreen> {
   }
 
   /// A tap on the bag view (D7). In the bag, anything drawn is the bag, the clubs and the ball in it
-  /// included, so any of it fans the clubs out. Fanned out, a club opens and the bag takes them
-  /// back. The ball opens nothing yet: its own view is P34's.
+  /// included, so any of it fans the clubs out. Fanned out, a club opens, the ball in its pocket
+  /// opens (since P34), and the bag takes them back.
   void _pickedInBag(GearPick pick) {
     final scene = _scene;
     final node = pick.node;
@@ -229,12 +234,14 @@ class _BagScreenState extends State<BagScreen> {
       _fan(true);
     } else if (node == scene.bag.node) {
       _fan(false);
+    } else if (node == scene.ball.node) {
+      _openBall(scene.ball);
     } else if (_drawnAs(scene.clubs, node) case final club?) {
       _open(club);
     }
   }
 
-  /// A tap on the shelf: a club there opens its own view, with only its own numbers (D14).
+  /// A tap on the shelf: a club or a ball there opens its own view, with only its own numbers (D14).
   void _pickedOnShelf(GearPick pick) {
     final scene = _scene;
     final node = pick.node;
@@ -243,6 +250,9 @@ class _BagScreenState extends State<BagScreen> {
     }
     if (_drawnAs(scene.shelfClubs, node) case final club?) {
       _open(club);
+    } else if (scene.shelfBalls.where((ball) => ball.node == node).firstOrNull
+        case final ball?) {
+      _openBall(ball);
     }
   }
 
@@ -260,16 +270,48 @@ class _BagScreenState extends State<BagScreen> {
       return;
     }
     await _cover(
+      MaterialPageRoute<void>(builder: (_) => _clubScreen(scene, club)),
+    );
+  }
+
+  ClubScreen _clubScreen(BagSceneView scene, SceneClubView club) => ClubScreen(
+    model: widget.model,
+    playerId: scene.playerId,
+    club: club,
+    nodes: [
+      for (final node in scene.nodes)
+        if (node.name == club.headNode || node.name == club.shaftNode) node,
+    ],
+  );
+
+  /// The ball's own view (P34), with its node as Rust drew it for the bag or the shelf, read for the
+  /// golfer the scene was read for. A ball not chosen has none. A club its right drawer lists opens
+  /// from there, found in the bag or on the shelf by the key Rust gave both, and pushed over the
+  /// ball's view, which lets its own view go while covered, as this screen does.
+  Future<void> _openBall(SceneGearView ball) async {
+    final scene = _scene;
+    if (scene == null || ball.from == null) {
+      return;
+    }
+    await _cover(
       MaterialPageRoute<void>(
-        builder: (_) => ClubScreen(
+        builder: (_) => BallScreen(
           model: widget.model,
           playerId: scene.playerId,
-          club: club,
+          ball: ball,
           nodes: [
             for (final node in scene.nodes)
-              if (node.name == club.headNode || node.name == club.shaftNode)
-                node,
+              if (node.name == ball.node) node,
           ],
+          clubScreenOf: (hit) => switch ([...scene.clubs, ...scene.shelfClubs]
+              .where(
+                (club) =>
+                    club.club == hit.club && club.recordedAt == hit.recordedAt,
+              )
+              .firstOrNull) {
+            final club? => _clubScreen(scene, club),
+            null => null,
+          },
         ),
       ),
     );
@@ -409,8 +451,9 @@ class _BagScreenState extends State<BagScreen> {
                           ),
                           _GearRow(
                             key: const ValueKey(('gear', 'ball')),
-                            heading: 'Ball',
+                            heading: BallScreen.heading,
                             gear: scene.ball,
+                            onOpen: _openBall,
                           ),
                           if (scene.shelfClubs.isNotEmpty ||
                               scene.shelfBalls.isNotEmpty)
@@ -476,8 +519,9 @@ class _BagScreenState extends State<BagScreen> {
       for (final ball in scene.shelfBalls)
         _GearRow(
           key: ValueKey(('shelf', 'ball', ball.from)),
-          heading: 'Ball',
+          heading: BallScreen.heading,
           gear: ball,
+          onOpen: _openBall,
         ),
     ];
   }
@@ -529,21 +573,33 @@ class _FanBar extends StatelessWidget {
 }
 
 /// The bag carried or a ball, as Rust names it: what was chosen, when it was in play, and the one
-/// line Rust gave about what is drawn for it.
+/// line Rust gave about what is drawn for it. A ball chosen opens its own view from its row (P34),
+/// and the bag and a ball not chosen open nothing.
 class _GearRow extends StatelessWidget {
-  const _GearRow({super.key, required this.heading, required this.gear});
+  const _GearRow({
+    super.key,
+    required this.heading,
+    required this.gear,
+    this.onOpen,
+  });
 
   final String heading;
   final SceneGearView gear;
 
+  /// What a tap does, for a ball with a spell of play (`from`) to open.
+  final ValueChanged<SceneGearView>? onOpen;
+
   @override
   Widget build(BuildContext context) {
+    final onOpen = gear.from == null ? null : this.onOpen;
     return ListTile(
       leading: SizedBox(width: 48, child: Center(child: Text(heading))),
       title: Text(gear.title),
       subtitle: gear.dates == null && gear.note == null
           ? null
           : Text(_lines([gear.dates, gear.note])),
+      trailing: onOpen == null ? null : const Icon(Icons.chevron_right),
+      onTap: onOpen == null ? null : () => onOpen(gear),
     );
   }
 }

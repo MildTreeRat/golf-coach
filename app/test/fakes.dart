@@ -250,6 +250,14 @@ class FakeCore implements GolfCore {
   /// whose order the tests before P33 pin, since the bag screen's tests open a club's view.
   final List<String> clubViewsRead = [];
 
+  /// Each ball's view as `ball_view` answers it, by its `from`: a [BallView], or a `String` it refuses
+  /// with. A ball with nothing here is answered [plainBall], so a screen a test opens with no answer
+  /// given still opens. [M45 P34]
+  final Map<String, Object> ballViews = {};
+
+  /// Every `from` the ball view was asked for, in order. **Not in [calls]**, as [clubViewsRead] is not.
+  final List<String> ballViewsRead = [];
+
   /// What `gear_database` answers.
   GearDatabaseView gearDatabaseView = GearDatabaseView(
     revision: 3,
@@ -1144,6 +1152,20 @@ class FakeCore implements GolfCore {
     return answer as FaceMapView?;
   }
 
+  @override
+  Future<BallView> ballView({
+    required String root,
+    required String playerId,
+    required String from,
+  }) async {
+    ballViewsRead.add(from);
+    final answer = ballViews[from];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as BallView? ?? plainBall(from);
+  }
+
   GearChoices _choiceAnswer(String call) {
     if (choiceAnswers.isEmpty) {
       throw StateError('$call with no answer queued');
@@ -1219,6 +1241,17 @@ ClubSpecsView plainSpecs(String club, String recordedAt) => ClubSpecsView(
   drawingNote:
       'Drawn with a typical loft, lie and length: this club\'s loft, lie and '
       'length are not known',
+);
+
+/// A ball's view stating nothing and listing no club, in words shaped as Rust's: what the fake answers
+/// a ball it was given no view for, a finding the database does not hold. [M45 P34]
+BallView plainBall(String from) => BallView(
+  from: from,
+  title: 'No ball chosen',
+  dates: 'In play since 2026-11-25',
+  sections: const [],
+  drawingNote: 'A plain ball is drawn in its place',
+  clubs: const [],
 );
 
 /// [row] with another intent, everything else as it was. [M38 P22]

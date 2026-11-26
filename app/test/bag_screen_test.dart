@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/screens/bag_screen.dart';
+import 'package:golf_app/src/screens/ball_screen.dart';
 import 'package:golf_app/src/screens/club_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/gear_view.dart';
@@ -538,6 +539,181 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('club-pw')));
       await tester.pumpAndSettle();
       expect(core.calls.last, 'removeBagSlot pw');
+    },
+  );
+
+  testWidgets(
+    'the ball opens its own view from its row, and from its pocket once the clubs are fanned out, read with its own from and drawn alone',
+    (tester) async {
+      final views = mockViews();
+      final core = coreWith(scene());
+      await pumpBag(tester, core);
+      final bag = views.first;
+
+      await tester.tap(find.byKey(const ValueKey(('gear', 'ball'))));
+      await tester.pumpAndSettle();
+      expect(find.byType(BallScreen), findsOneWidget);
+      expect(core.ballViewsRead, ['2026-11-04T09:00:00Z']);
+      final alone = views.last;
+      expect(alone.names, ['ball']);
+      expect(alone.nodes.single['matrix'], isNull);
+      expect(
+        find.byType(GearView, skipOffstage: false),
+        findsOneWidget,
+        reason: 'the ball\'s, and neither the bag\'s nor the shelf\'s',
+      );
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // In the bag the ball is the bag, so a tap on it fans the clubs out and opens nothing.
+      final again = views.firstWhere(
+        (view) => view.id > alone.id && view.names.contains('bag'),
+      );
+      await tapView(tester, again, bagView(), {
+        'node': 'ball',
+        'group': 'cover',
+      });
+      expect(again.placed, hasLength(1));
+      expect(find.byType(BallScreen), findsNothing);
+      await tapView(tester, again, bagView(), {
+        'node': 'ball',
+        'group': 'print',
+      });
+      expect(find.byType(BallScreen), findsOneWidget);
+      expect(core.ballViewsRead, [
+        '2026-11-04T09:00:00Z',
+        '2026-11-04T09:00:00Z',
+      ]);
+      expect(bag.placed, isEmpty, reason: 'the first bag view was let go');
+    },
+  );
+
+  testWidgets(
+    'a ball on the shelf opens its own spell of play from a tap on it and from its row, and the bag\'s row opens nothing',
+    (tester) async {
+      final views = mockViews();
+      final core = coreWith(scene());
+      await pumpBag(tester, core);
+
+      await tester.tap(find.byKey(const ValueKey(('gear', 'bag'))));
+      await tester.pumpAndSettle();
+      expect(find.byType(BallScreen), findsNothing);
+      expect(find.byType(ClubScreen), findsNothing);
+
+      final shelf = views[1];
+      await tapView(tester, shelf, find.byType(GearView).last, {
+        'node': 'shelf.ball.2026-01-04T09:00:00Z',
+        'group': 'cover',
+      });
+      expect(find.byType(BallScreen), findsOneWidget);
+      expect(find.text('Played 2026-01-04 to 2026-11-04'), findsOneWidget);
+      expect(views.last.names, ['shelf.ball.2026-01-04T09:00:00Z']);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+
+      // P31's key holds the ball's `from` as Rust's `String?`, and a record key compares by its
+      // static type (P32's finding 3).
+      await tester.tap(
+        find.byKey(
+          const ValueKey<(String, String, String?)>((
+            'shelf',
+            'ball',
+            '2026-01-04T09:00:00Z',
+          )),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byType(BallScreen), findsOneWidget);
+      expect(core.ballViewsRead, [
+        '2026-01-04T09:00:00Z',
+        '2026-01-04T09:00:00Z',
+      ]);
+    },
+  );
+
+  testWidgets('a ball not chosen opens nothing from its row', (tester) async {
+    mockViews();
+    final core = coreWith(plainScene('aaron', const []));
+    await pumpBag(tester, core);
+    final row = find.byKey(const ValueKey(('gear', 'ball')));
+    expect(
+      find.descendant(of: row, matching: find.byIcon(Icons.chevron_right)),
+      findsNothing,
+    );
+    await tester.tap(row);
+    await tester.pumpAndSettle();
+    expect(find.byType(BallScreen), findsNothing);
+    expect(core.ballViewsRead, isEmpty);
+  });
+
+  testWidgets(
+    'a club the ball\'s drawer lists opens its own view over the ball\'s, found in the bag or on the shelf by Rust\'s key, and one the scene names not opens nothing',
+    (tester) async {
+      final views = mockViews();
+      final core = coreWith(scene());
+      core.ballViews['2026-11-04T09:00:00Z'] = BallView(
+        from: '2026-11-04T09:00:00Z',
+        title: 'Titleist Pro V1 (2025), White',
+        dates: 'In play since 2026-11-04',
+        sections: const [],
+        clubs: [
+          for (final (club, recordedAt) in [
+            ('7i', '2026-11-04T09:00:00Z'),
+            ('7i', '2026-01-04T09:00:00Z'),
+            ('9i', '2026-11-04T09:00:00Z'),
+          ])
+            BallClubView(
+              club: club,
+              recordedAt: recordedAt,
+              title: 'the $club of $recordedAt',
+              numbers: const ClubNumbersView(
+                nShots: 5,
+                shots: '5 tracked shot photos',
+                numbers: [],
+              ),
+            ),
+        ],
+      );
+      await pumpBag(tester, core);
+      await tester.tap(find.byKey(const ValueKey(('gear', 'ball'))));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey(('ball', 'open-stats'))));
+      await tester.pumpAndSettle();
+
+      Finder title(String club, String recordedAt) =>
+          find.byKey(ValueKey(('ball-stats', 'open', club, recordedAt)));
+      expect(
+        tester.widget<ListTile>(title('9i', '2026-11-04T09:00:00Z')).onTap,
+        isNull,
+        reason: 'no 9 iron in the bag or on the shelf',
+      );
+
+      await tester.tap(title('7i', '2026-01-04T09:00:00Z'));
+      await tester.pumpAndSettle();
+      expect(find.byType(ClubScreen), findsOneWidget);
+      expect(
+        tester.widget<ClubScreen>(find.byType(ClubScreen)).club,
+        scene().shelfClubs.single,
+      );
+      expect(views.last.names, [
+        'shelf.7i.2026-01-04T09:00:00Z.head',
+        'shelf.7i.2026-01-04T09:00:00Z.shaft',
+      ]);
+      expect(
+        find.byType(GearView, skipOffstage: false),
+        findsOneWidget,
+        reason: 'the club\'s alone: the ball\'s and the bag\'s are let go',
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.byType(BallScreen), findsOneWidget);
+      await tester.tap(title('7i', '2026-11-04T09:00:00Z'));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<ClubScreen>(find.byType(ClubScreen)).club,
+        scene().clubs[1],
+      );
     },
   );
 }

@@ -235,7 +235,7 @@ class _ClubScreenState extends State<ClubScreen> {
       ),
       drawer: Drawer(
         key: const ValueKey(('club', 'specs-drawer')),
-        width: _drawerWidth(context),
+        width: gearDrawerWidth(context),
         child: SafeArea(
           child: ClubSpecsDrawer(
             specs: _specs,
@@ -247,7 +247,7 @@ class _ClubScreenState extends State<ClubScreen> {
       endDrawer: statsOffered
           ? Drawer(
               key: const ValueKey(('club', 'stats-drawer')),
-              width: _drawerWidth(context),
+              width: gearDrawerWidth(context),
               child: SafeArea(
                 child: ClubStatsDrawer(stats: _stats, problem: _statsProblem),
               ),
@@ -276,7 +276,8 @@ class _ClubScreenState extends State<ClubScreen> {
             ),
             if (face != null)
               _FaceBar(face: face, shows: _shows, onShow: _show),
-            _DrawerBar(
+            GearDrawerBar(
+              screen: 'club',
               onSpecs: () => _scaffold.currentState?.openDrawer(),
               onStats: statsOffered
                   ? () => _scaffold.currentState?.openEndDrawer()
@@ -287,11 +288,6 @@ class _ClubScreenState extends State<ClubScreen> {
       ),
     );
   }
-
-  /// Most of a phone's width, so a label or a strip in the right drawer is drawn large enough to
-  /// read, with the club still showing at the drawer's side. P33's, by eye.
-  static double _drawerWidth(BuildContext context) =>
-      (MediaQuery.sizeOf(context).width * 0.88).clamp(280.0, 420.0);
 }
 
 /// The toggle (D10), and under it, with the strikes shown, how they are shown and Rust's lines about
@@ -362,42 +358,6 @@ class _FaceBar extends StatelessWidget {
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The two drawers' buttons, each at the edge its drawer slides in from (D8). The right one is left
-/// out when its drawer is not offered.
-class _DrawerBar extends StatelessWidget {
-  const _DrawerBar({required this.onSpecs, required this.onStats});
-
-  final VoidCallback onSpecs;
-  final VoidCallback? onStats;
-
-  @override
-  Widget build(BuildContext context) {
-    final onStats = this.onStats;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(8, 4, 8, 8),
-      child: Row(
-        children: [
-          TextButton.icon(
-            key: const ValueKey(('club', 'open-specs')),
-            onPressed: onSpecs,
-            icon: const Icon(Icons.chevron_right),
-            label: const Text(ClubDrawerWords.specsTitle),
-          ),
-          const Spacer(),
-          if (onStats != null)
-            TextButton.icon(
-              key: const ValueKey(('club', 'open-stats')),
-              onPressed: onStats,
-              icon: const Icon(Icons.chevron_left),
-              iconAlignment: IconAlignment.end,
-              label: const Text(ClubDrawerWords.statsTitle),
-            ),
         ],
       ),
     );

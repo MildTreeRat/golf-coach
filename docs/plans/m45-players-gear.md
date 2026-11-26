@@ -84,7 +84,7 @@ done:
 | **P31** | 🍎 The bag screen: the 3D bag, the fan-out, the past-clubs shelf, the ball | ✅ Done *(2026-11-25)* |
 | **P32** | 🍎 Picking from the database, and "Can't find it? Ask the lab" | ✅ Done *(2026-11-25)* |
 | **P33** | 🍎 The club view: the two drawers and the Actual / Impact toggle | ✅ Done *(2026-11-25)* |
-| **P34** | 🍎 The ball view | ⬜ |
+| **P34** | 🍎 The ball view | ✅ Done *(2026-11-25)* — resumed after the usage limit, nothing partial in the tree |
 | **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ⬜ |
 | **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ⬜ |
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ⬜ |
@@ -3440,3 +3440,90 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     should give `GearView.swift`'s `paint` and `frame` methods with the report's `painted`, `framed` and
     `paintErrors`, and `GearLook.swift`'s `Overlay` and `overlaid`. Those naming `GolfCore` should give
     its three club-view calls.
+
+### P34 (2026-11-25, resumed after the usage limit; only the started marker was in the tree)
+
+1. **What landed.** New: `app/lib/src/screens/ball_screen.dart` (`BallScreen`, the ball alone). In
+   `widgets/club_drawers.dart`: `BallSpecsDrawer` and `BallStatsDrawer`, and two pieces lifted out of
+   P33's code for both screens, `GearDrawerBar` (was `club_screen.dart`'s `_DrawerBar`, keyed by a
+   `screen` name, so the club's keys are what they were) and `gearDrawerWidth` (was
+   `ClubScreen._drawerWidth`), with the left drawer's list made one private `_SpecsList` that
+   `ClubSpecsDrawer` builds with the scan prompt as its foot. `GolfCore` gains `ballView` (`RustCore`'s
+   line) and `core_api.dart` exports `BallView` and `BallClubView`. The bag screen opens the ball (3).
+   `test/fakes.dart`'s `FakeCore` gains `ballViews` and `ballViewsRead` (kept out of `calls`, as
+   `clubViewsRead` is), with `plainBall` as the default answer. Tests: `test/ball_screen_test.dart` (7),
+   4 more in `test/bag_screen_test.dart`, and `integration_test/ball_screen_test.dart` (2, on the
+   Simulator, through real Rust and the bundled database). `flutter test` passes 321 (P33's 310 plus
+   these 11), and `flutter analyze` and `dart format` are clean. `sim_test.sh` passes the new file, and
+   P31's `bag_screen_test.dart`, P33's `club_screen_test.dart` and P32's `gear_pick_test.dart` again, one
+   at a time. Six breaks were each tried alone and put back, and each failed a pin: the right drawer
+   always offered, the ball's view kept while covered, the fanned ball opening nothing, a club found by
+   slot alone, a shelf ball read with the in-play ball's `from`, and the ball drawn where it stands in
+   the bag. **No existing test line was edited or removed**, no Swift changed, no crate changed (so no
+   cargo gate or clippy count moved), `crates/app/src/api/` is untouched (no codegen due), and `spec/`,
+   `gear/`, every version key and `MESH_VERSION` are unchanged. Docs truth passes (91).
+2. **The screen, under P33's rules** (`ball_screen.dart`'s doc). Rust's title, dates and note at the
+   top, the ball's node drawn where it was made (`matrix` `null`) and seen from `GearCamera.home`,
+   straight at the print on its `+z`, and the foot's `Specs` / `Your numbers`. Both drawers come from
+   the one call, `ball_view(root, player, from)`, with the scene's `from` handed back unparsed. **The
+   left drawer is offered for every ball**, as a club's is: the title, `drawing_note`, and the rows
+   under Rust's `Ball` and `Look` by the club's own row widget. **The right only when Rust lists a
+   club**, or to show a refusal. A refusal is shown in both drawers, since one call answers both, and
+   logged as `ball: …`. **No toggle and no scan prompt**: a ball has no face to paint, and D3's scan is a
+   club head's. **A ball no club has a spread with says nothing more** (P27's finding 8 left that to
+   P34): a club with nothing to show says nothing either, and a line would be Dart's words about a value.
+   Each club in the right drawer is a section headed by `ClubId`'s spelling, its title, its shots line
+   and its `NumberTile`s, in Rust's order, so two 7 irons are two sections (pinned).
+3. **How a ball is opened.** The ball in play from its row (`('gear', 'ball')`, now with a chevron) and,
+   once the clubs are fanned out, from a tap on it in its pocket. In the bag a tap on the ball still
+   fans the clubs out, as P31 made every tap there. A ball on the shelf opens from its row and from a
+   tap on it in the shelf's view, each with its own `from`, so its own spell of play. The bag's row
+   opens nothing, and nor does a ball not chosen (`from` `null`, no chevron). **P31's shelf ball rows
+   are keyed `ValueKey(('shelf', 'ball', ball.from))`, whose static type is `(String, String,
+   String?)`**: a finder needs `ValueKey<(String, String, String?)>`, as P32's finding 3 found for its
+   radios.
+4. **A club in the ball's right drawer opens that club's own view**, since P27 keyed and titled each row
+   for it. The bag screen finds it by Rust's key (`club` and `recorded_at`) among the clubs in the bag
+   and on the shelf, and a club found in neither has a title that opens nothing (pinned). **While a
+   screen covers the ball's, the ball's view is let go, by its own route's `secondaryAnimation`**: it
+   completes once the screen over it has slid in, and leaves `completed` as that screen starts to slide
+   away, which is the moment `_BagScreenState._cover` acts on, but read from the covered side, so it
+   holds whoever pushes. The bag screen stays let go throughout, since its own listener watches the
+   ball's route, whose animation a push over it does not move. **For P36 and P37: this is the simplest
+   way to give `ClubScreen` what P33's finding 6 asks**: about fifteen lines in its state
+   (`didChangeDependencies`, `dispose` and one status listener), and nothing changes in whoever pushes
+   the capture or the fit.
+5. **Not pooled, decided** (P24's finding 3 and P27's finding 8 left it to P34): each spell of play of a
+   ball stays its own shelf item and its own view. Pooling would need a new `Credits` over several
+   windows in `analysis::gear`, a facade change and a codegen run, and would make every spell open the
+   same numbers. A golfer piles up one item only by going back to a ball after another. **For P46**: if
+   the user finds the shelf's pile of balls wrong, that is the change to ask for.
+6. **Measured and seen on the Simulator.** The ball in play fills 28.5% of its view, and showed at the
+   first screenshot (1.2 s after Swift said it had drawn it, of which the screenshot's own wait is 1 s),
+   so with the bag screen's views let go there is no lag. The committed Pro V1's dimple count is cited
+   and drawn from (no typical line), and its rows read `3`, `cast Urethane Elastomer` and `388`, each with
+   its source. **In the fanned-out bag the ball is about ten points across and half behind the 7 iron's
+   shaft** (`target/m45/ball_screen_fanned.png`), more than P31's `pointOn` steps over, so the
+   integration test frames the bag's view on it first (`frame([ball])`) and then taps; the tap is still
+   Flutter's and the hit Swift's. With fourteen clubs standing in front it will often be hidden. The
+   row is the way in, and the fan bar's hint still names only clubs and the bag. **For P46**: whether a
+   ball that small should be tappable at all, or the hint name it, is the user's to say.
+7. **For P46: the yellow Pro V1 on the shelf is drawn white, with no `Look` rows and no print.** The
+   committed finding's variants (`white`, `high-optic-yellow`) carry names and no appearance, so rule 6
+   draws the plain cover, and the white in play has no print either. That is the finding's gap, not the
+   renderer's (P29's tests drew the print from a look they supplied). A later lookup that sources each
+   variant's cover colour and print fills it with no code.
+8. **For P38**: drive the ball's right drawer in the whole flow, which needs shots hit **after** a ball
+   is chosen (`choose_ball` before the shot photos), else Rust lists no club and the drawer is not
+   offered. The keys: `('gear', 'ball')`, `ValueKey<(String, String, String?)>(('shelf', 'ball',
+   from))`, `('ball', 'open-specs')`, `('ball', 'open-stats')`, `('ball', 'specs-drawer')`, `('ball',
+   'stats-drawer')`, `('ball-specs', 'title' | 'drawing' | 'problem')`, `('spec', <field>)`,
+   `('ball-stats', <club>, <recorded_at>)`, `('ball-stats', 'open', <club>, <recorded_at>)` and
+   `('ball-stats', 'problem')`. `integration_test/ball_screen_test.dart` has `ballShown` (the route on
+   top, then its view's channel). The ball's row is below every tick, so it needs `scrollUntilVisible`
+   once the scene is read (wait for `('in-bag', <club>)` first).
+9. **Still not built, each named before**: undoing a yes (P22's finding 4), putting a club back from the
+   shelf (P22's finding 9), and the line counting strikes before a club was in the bag (P26's finding 6).
+10. **For P47**: the docs naming the app's screens should list `screens/ball_screen.dart` and the bag
+    screen's ball hooks. Those naming the widgets should give `club_drawers.dart`'s `BallSpecsDrawer`,
+    `BallStatsDrawer`, `GearDrawerBar` and `gearDrawerWidth`, and those naming `GolfCore` its `ballView`.
