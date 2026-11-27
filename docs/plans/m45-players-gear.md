@@ -88,7 +88,7 @@ done:
 | **P35** | 🍎 `golf-lab gear-push`, and the phone reading the newer database | ✅ Done *(2026-11-25)* |
 | **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ✅ Done *(2026-11-25)* |
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ✅ Done *(2026-11-26)* — resumed; the first session was cut off before its commit |
-| **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ⬜ |
+| **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ✅ Done *(2026-11-26)* — resumed; the flow found a duplicate key in M38's finding list, fixed |
 | **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ⬜ |
 | **P40** | 🔎 Sweep: TaylorMade | ⬜ |
 | **P41** | 🔎 Sweep: Callaway (with Odyssey putters) | ⬜ |
@@ -748,6 +748,12 @@ binary scan.
 club view, and "Use the drawn head".
 
 ### P38 — 🍎 The whole gear flow, scripted
+
+**Decided (user, 2026-11-26)**: `app/tool/drill_flow.sh` has failed since M47 P3+P4 (photo 0's fixture
+check, and photo 4 is read where its `drawn` table expects a pick). Its re-pin stays with M47's P11. P38
+does not edit that test. It records the failure and its M47 cause in its findings, and still runs
+`powder_flow.sh` and its own `gear_flow.sh`. So "the drill flows still pass" holds for the powder flow
+only, by this decision.
 
 **Do**: `app/tool/gear_flow.sh` and its integration test: setup, pick a bag, a set and a ball, open the bag,
 fan it out, open a club, both drawers, the toggle, a request, an export, the lab's import, an answer, a push,
@@ -3806,3 +3812,89 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    `fit_matrix`, `Nudge`, `ScanBox`); those naming the facade its four fit calls and `crate::scan`'s fit;
    those naming the app's screens `screens/scan_fit_screen.dart`, opened from a kept scan's row; and those
    naming the native code `GearView.swift`'s `measure` and `fit` and a node's `scan`.
+
+### P38 (2026-11-26, cut off mid-run, then resumed and done the same day)
+
+1. **What landed.** `app/tool/gear_flow.sh` (new) and `app/integration_test/gear_flow_test.dart` (new),
+   run as two launches of the app with the lab between them, as `gear_push.sh` is (P35's finding 6).
+   The first launch (`GEAR_FLOW_STAGE=before`) starts from a data root nobody made: setup, the 7 iron
+   typed, then from setup's bag step the T150 set (7, 8 and 9 irons, and a yes joining the typed 7
+   iron), the Hoofer 14 in Navy/Grey and the 2025 Pro V1 in White; twelve shot photos and then the
+   iron label's drill hit with the 7 iron, both after the choices (P34's finding 8); the bag from
+   Settings, fanned out by a real tap on the bag and the 7 iron opened by a real tap on it in the row;
+   both drawers; Impact on the drill's real face map; the fixture scan imported, fitted, drawn and put
+   back; the ball's view and its right drawer; a request for "Titleist Pro V1 P38 (2025)" with a
+   photo, shown *waiting for the lab*; and Settings' Export. The script then imports the zip into
+   scratch directories (each of the gear file, the request, its photo and the scan the zip's bytes,
+   and a second import copying nothing), answers the request with a finding added to a scratch copy
+   of `gear/` (the committed 2025 Pro V1's sources under that name, never committed), runs
+   `gear-requests`, `gear-requests --answer`, `gear-check` and `gear-bundle` (revision 3 to 4) on the
+   copy, and pushes it with `gear-push --simulator`. The relaunch (`after`) reads the pushed database,
+   finds the request showing *In the gear database now: Titleist Pro V1 P38 (2025)*, opens the answer
+   from the request and plays that ball. **`gear_flow.sh` passed twice running** (2 min 19 s and 2 min
+   17 s; the first launch's test 71 s after a 9 s Xcode build, the relaunch's 5 s). Also, from the
+   flow's one fault: `app/lib/src/widgets/finding_list.dart` (finding 2) and
+   `app/test/finding_list_test.dart` (2 tests). `flutter test` passes 339 (P37's 337 and these 2),
+   `flutter analyze` and `dart format` are clean, and docs truth passes (91). `powder_flow.sh` held.
+   `drill_flow.sh` failed, as decided (finding 6). No crate was touched, so clippy is not run (rule
+   13) and `cargo fmt --check` is clean. **No existing test assertion was edited.** `spec/`, `gear/`,
+   the bundle, every version key and `MESH_VERSION` are unchanged. **The workspace ran once**, in
+   the first session at 17:07, against the crates as they stand (none has changed since): 195
+   `test result: ok` lines, 3,193 passed and none failed, the log in `target/m45/p38-workspace.txt`.
+   **The phase was resumed.** The first session wrote the script and the test, ran the workspace,
+   and ran the flow six times, the last stopping at the club's numbers (finding 3). It was cut off
+   after 17:18 with the tree as the resumed session found it. The resumed session kept its work and
+   made three changes to it (findings 2, 3 and 4), and the flow then passed.
+2. **The flow found a fault in M38's finding list, and it is fixed.** `feedback::profile_rules` can
+   list one metric as a weakness twice, an established bias and established scatter, bias first (its
+   order's tie rule), and twelve shots of the 7 iron did that for `face_to_path_deg` (mean 7.4°, its
+   interval 4.0 to 10.7; sd 5.2°). `FindingList` keyed each entry `weakness-<metric>`, so the two
+   entries shared a key and the grades section's build threw *Duplicate keys found* in the club's
+   right drawer (a debug build's check). The same list draws the Profile tab, so the tab would have
+   thrown on that club too. No earlier test had drawn a metric listed twice. The fix is Dart's alone: a metric's second entry on a side is
+   keyed `weakness-<metric>-2`, so every existing finder still finds the first by the key it always
+   had. **For P47**: the docs naming the Profile tab's keys should give the `-2`. **For P46**: if a
+   bias and its scatter should read as one finding, that is a change to Rust's words, not this list.
+3. **Twelve shots, not six: the six captures and their PNG copies.** A number's spread is shown from
+   ten shots (`contracts::baseline::DEFAULT_MINIMUM_N`), and the club's numbers section and the ball's
+   right drawer each wait for one shown (C9, the ball view's rule in P27). The repo holds six captures
+   (`spikes/vision-ocr/photos.json`), and the shot store is keyed by a photo's bytes, so the script
+   copies each as PNG with `sips` into `target/m45/gear-flow/captures/` and the batch is twelve
+   photos, each read by the Simulator's Vision. **So each screen is counted twice**, and every
+   interval in the flow is narrower than six real shots would give. That is likely why
+   `face_to_path_deg` established both a bias and scatter. The flow says the chain composes, not that
+   any number is right, as `whole_flow_test.dart` says of its own.
+4. **The scan prompt sat below the screen.** The set's finding gives the left drawer eleven rows,
+   where `scan_fit_test.dart`'s typed club has few, so the drawer reopened at its top had the scan
+   prompt in its list's cache extent, at y = 1,049 on an 874-point screen, where `scrollUntilVisible`
+   already found it and the tap missed (P37's finding 6's trap). `gear_flow_test.dart` has its own
+   `openScansOnScreen`, which `ensureVisible`s the prompt before its tap. `scan_fit_test.dart`'s
+   `openScans` is left as it is. A golfer scrolls to it, so nothing in the app changed.
+5. **What the flow measured** (`target/m45/gear-flow.txt`, written on each run). The left drawer
+   showed 11 rows, each with a source, the set's shaft model among them, and no typical value drawn.
+   The right drawer showed impact, numbers and grades, and no low point, since the 7 iron has done no
+   powder drill (D9's own example). Each of the face map's 10 dots sits exactly where its strike was
+   stored (`u + h / width` and `v − v / height` both spread 0.0000 over the ten). The dots changed
+   10,936 pixels of the club's view, across both halves of the face's box, as strikes toward the toe
+   and the heel should on a right-handed head (screenshot `target/m45/gear_flow_impact.png`). The tape:
+   of photos 0 to 9 and 0 again, photos 3 and 6 read *no new mark* and were answered as missed, so
+   12 strikes were stored and 10 placed. The zip held 94 entries, and the lab copied 68 files and then none. The 26 it ignored
+   are the phone's `.app/` (12 OCR box files, two logs and 12 tape originals), by the import's rule
+   that no store reads a dotted folder.
+6. **`drill_flow.sh` fails, as the user decided on 2026-11-26** (this section's note): photo 0 as
+   rendered is not `app/test/fixtures/strikepro_iron-square-right-logo-up-photo-0.png`
+   (`drill_flow_test.dart:250`, *photo 0 as rendered is P23's fixture, so the renderer has not
+   moved*). Its cause is M47's P3 and P4 (`1a7f536`), and its re-pin is M47's P11, so this phase did
+   not edit it. The gear flow does not lean on its `drawn` table's statuses: it answers whatever the
+   reader says, as a golfer would, and takes `drawn` only to aim a pick.
+7. **For P46**: the flow does not reach the past-clubs shelf with a retired club, since the yes
+   joins the typed 7 iron to the set's. That half of Exit 3 is the user's walk, as is the shelf's
+   ball. `gear_flow.sh` refuses a Simulator whose app holds a data root, and it uninstalls the app on
+   the way out, so the user's own Simulator data must not be on the "iPhone 17" when it runs (P35's
+   finding 7).
+8. **For P48**: `app/tool/gear_flow.sh 2>&1 | tail -20` runs `scan_fixture.sh` itself and needs `jq`
+   and `sips`. It writes under `target/m45/` (`gear-flow/`, `gear-flow.zip`, `gear-flow.json`,
+   `gear-flow.txt` and ten `gear_flow_*.png`) and a scratch folder it deletes. Never run it beside
+   another Simulator test (P37's finding 1).
+9. **For P47**: the docs naming `app/tool/` should list `gear_flow.sh` beside `gear_push.sh`, and
+   those naming the integration tests `gear_flow_test.dart` and its two stages.

@@ -12,7 +12,11 @@ import '../core/core_api.dart';
 ///
 /// Keyed `finding-list`. Inside it: `nothing-listed`, or `strengths` and `weaknesses`, each entry
 /// `strength-<metric>` or `weakness-<metric>`. A metric is the contract's name, `carry_distance_yds`, as
-/// the report prints it, since rule 8 leaves a friendlier word to Rust (P11 finding 11).
+/// the report prints it, since rule 8 leaves a friendlier word to Rust (P11 finding 11). **A metric
+/// can be a weakness twice**, an established bias and established scatter, bias first
+/// (`feedback::profile_rules`' order), so its second entry is `weakness-<metric>-2`: keyed by the
+/// metric alone, the two were duplicate keys, and the build threw on the first club that had both
+/// (the M45 plan's P38 finding 2).
 class FindingList extends StatelessWidget {
   const FindingList({
     super.key = const ValueKey('finding-list'),
@@ -79,18 +83,31 @@ class _Side extends StatelessWidget {
   final IconData icon;
   final List<FindingView> findings;
 
+  /// Each finding's key, in Rust's order: `<prefix>-<metric>`, and `-2` on a metric's second entry.
+  List<String> _keys() {
+    final seen = <String, int>{};
+    return [
+      for (final finding in findings)
+        switch (seen.update(finding.metric, (n) => n + 1, ifAbsent: () => 1)) {
+          1 => '$prefix-${finding.metric}',
+          final n => '$prefix-${finding.metric}-$n',
+        },
+    ];
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final keys = _keys();
     return Padding(
       padding: const EdgeInsets.only(bottom: 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(title, style: theme.textTheme.labelLarge),
-          for (final finding in findings)
+          for (final (i, finding) in findings.indexed)
             Padding(
-              key: ValueKey('$prefix-${finding.metric}'),
+              key: ValueKey(keys[i]),
               padding: const EdgeInsets.only(top: 6),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
