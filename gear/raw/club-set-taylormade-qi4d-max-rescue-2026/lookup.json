@@ -1,0 +1,95 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi4D Max Rescue",
+    "model_year": 2026,
+    "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi4D Max Rescue specifications loft lie length 2026 site:taylormadegolf.eu",
+      "results": [
+        {
+          "title": "Qi4D Max Rescueholz",
+          "url": "https://de.taylormadegolf.eu/Qi4D-Max-Rescue/DW-TC458.html?lang=de_DE"
+        },
+        {
+          "title": "Qi4D Max Lite Rescueholz",
+          "url": "https://de.taylormadegolf.eu/Qi4D-Max-Lite-Rescue/DW-TC459.html?lang=de_DE"
+        },
+        {
+          "title": "Performance Is In the Details: Introducing Qi4D Fairway Woods and Hybrids",
+          "url": "https://de.taylormadegolf.eu/clubhouse/1209246-performance-is-in-the-details-introducing-qi4d-fairway-woods-and-hybrids.html?lang=de_DE"
+        },
+        {
+          "title": "Qi4D Rescueholz",
+          "url": "https://de.taylormadegolf.eu/Qi4D-Rescue/DW-TC449.html?lang=de_DE"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Rescues/Qi4DRescues.pdf",
+      "title": "TaylorMade 2026 Qi4D rescue fitting-center sheet",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "used": true,
+      "quoted": "FEATURES AND BENEFITS THE RESCUE™ ELEVATED\n\n• Advanced multi-material construction creates the ultimate iron replacement option that offers high launch with maximum forgiveness. \n\nADJUSTABLE PERFORMANCE\n\n• Utilizing a single Trajectory Adjustment System (TAS) weight (8g) provides the golfer a more mass efficient way to adjust flight, spin and swingweight. \n\nCG OPTIMIZATION\n\n• Engineers strategically positioned the TAS weight back in the Qi4D Max Rescue™ for enhanced forgiveness. This, coupled with an ultralight carbon crown and a larger head size, ensures maximum peak trajectory and stability. \n\n| CLUB | LOFT | HAND | LIE | LENGTH | SW |\n| --- | --- | --- | --- | --- | --- |\n| Qi4D MAX RESCUE | 3-20° | RH/LH | 59º | 40.75” | D2 |\n| Qi4D MAX RESCUE | 4-23° | RH/LH | 59.5º | 40.25” | D2 |\n| Qi4D MAX RESCUE | 5-26° | RH/LH | 60º | 39.75” | D2 |\n| Qi4D MAX RESCUE | 6-30° | RH | 60.5º | 39.25” | D2 |\n| Qi4D MAX RESCUE | 7-34° | RH | 61º | 38.75” | D2 |\n\nHigh Launch / Mid Spin / Adjustable Slight Draw\n\nGolf Pride Z-Grip Black/Silver 0.600 52g REAX HL 50 (S,R,A)\n\nStated swingweight targets are averaged by shaft type and flex. © 2025 Taylor Made Golf Company, Inc. \nCustom Options available.",
+      "read": {
+        "clubs.3h": "20° RH/LH 59º 40.75” D2",
+        "clubs.4h": "23° RH/LH 59.5º 40.25” D2",
+        "clubs.5h": "26° RH/LH 60º 39.75” D2",
+        "not_clubs": "6-30° RH; 7-34° RH",
+        "clubs.*.shaft_model": "REAX HL 50 (S,R,A)",
+        "clubs.*.grip": "Golf Pride Z-Grip Black/Silver 0.600 52g",
+        "tas_not_head_weight": "8g",
+        "copyright": "© 2025"
+      }
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "used": true,
+      "quoted": "TaylorMade Media Team | January 8, 2026\nCARLSBAD, Calif. (Jan. 8, 2026)\nQi4D fairway woods and hybrids will be available for preorder at TaylorMadeGolf.ca on Jan. 8 and at retail locations on Jan. 29.\n\n#### Qi4D MAX RESCUE\nQi4D Max hybrids are ideal for golfers looking for more forgiveness and high launch. The larger head size inspires confidence at address. An 8g TAS weight is strategically positioned farther back in the head where it creates higher MOI for added forgiveness. Coupled with a lightweight carbon crown and golfers benefit from added stability and higher launch.\n\nQi4D Max Rescue Specs\n- Lofts: 3-hybrid (20°), 4-hybrid (23°), 5-hybrid (26°), 6-hybrid (30° ((RH only)), 7-hybrid (34° ((RH only))\n- Shafts: REAX HY 50 (S, R, A)\n- Grip: Golf Pride Z-Grip +2 Black/Silver 0.600 52g",
+      "read": {
+        "appearance.head_shape": "Qi4D Max hybrids",
+        "clubs.3h.loft_deg": "3-hybrid (20°)",
+        "clubs.4h.loft_deg": "4-hybrid (23°)",
+        "clubs.5h.loft_deg": "5-hybrid (26°)",
+        "not_clubs": "6-hybrid (30° RH only); 7-hybrid (34° RH only)",
+        "shaft_not_stored": "REAX HY 50 (S, R, A)",
+        "grip_not_stored": "Golf Pride Z-Grip +2 Black/Silver 0.600 52g",
+        "tas_not_head_weight": "8g TAS weight",
+        "dated_by": "January 8, 2026; retail locations on Jan. 29"
+      }
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Qi4D-Max-Rescue/DW-TC458.html?lang=de_DE",
+      "title": "TaylorMade Qi4D Max Rescue product page, Germany",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "used": true,
+      "quoted": "SCHLÄGER/ Hybrids/ Qi4D Max Rescueholz\nQi4D Max Hybrids verfügen über eine Multimaterialkonstruktion\nMit einem 8 g schweren Trajektorienanpassungssystem\n\n| SCHLÄGER | LOFT | HAND | LIE | VOLUMEN | LÄNGE | SCHWUNGGEWICHT |\n| 3 | 20° | RH/LH | 59° | 106 cm³ | 40,75\" | D2 |\n| 4 | 23° | RH/LH | 59,5° | 106 cm³ | 40,25\" | D2 |\n| 5 | 26° | RH/LH | 60° | 106 cm³ | 39,75\" | D2 |\n| 6 | 30° | RH | 60,5° | 106 cm³ | 39,25\" | D2 |\n| 7 | 34° | RH | 61° | 106 cm³ | 38,75\" | D2 |\n\nREAX HL 50 von KBS\n| Flex | Gewicht | Torque | Spitzengröße |\n| S | 51 g | 6,3° | .370 |\n| R | 50 g | 6,3° | .370 |\n| A | 48 g | 6,3° | .370 |\n\nGolf Pride ZGrip Plus2\n| Farbe | Größe | Gewicht | Round/Reminder | Fersengröße |\n| Schwarz/Silber | Standard | 52 g | Rund | .600 |",
+      "read": {
+        "appearance.head_shape": "Hybrids",
+        "clubs.*.head_type": "Rescue",
+        "clubs.3h": "20° RH/LH 59° 40,75\" D2",
+        "clubs.4h": "23° RH/LH 59,5° 40,25\" D2",
+        "clubs.5h": "26° RH/LH 60° 39,75\" D2",
+        "not_clubs": "6; 7",
+        "clubs.*.shaft_model": "REAX HL 50 von KBS",
+        "shaft_weights_not_stored": "S 51 g; R 50 g; A 48 g; torque 6,3°",
+        "grip_not_stored": "Golf Pride ZGrip Plus2 Schwarz/Silber 52 g .600",
+        "volume_not_a_field": "106 cm³",
+        "tas_not_head_weight": "8 g"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+    "words": "TaylorMade Media Team | January 8, 2026. available for preorder at TaylorMadeGolf.ca on Jan. 8 and at retail locations on Jan. 29."
+  },
+  "answer": "FOUND club-set-taylormade-qi4d-max-rescue-2026: 3 slots, loft lie length swing weight and shaft model from the sheet and the German page; blank: flex weight and torque (three flexes), hosel (no sleeve printed on this model's pages), grip plus (not added)."
+}

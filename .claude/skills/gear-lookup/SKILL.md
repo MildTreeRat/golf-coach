@@ -34,7 +34,10 @@ One or more items, separated by `;`:
   `make`, `model` and `model_year`, and its `note` and `source` (a page that showed the model and its
   year) go on the brief's notes line as a place to start, never as a value's source. An item that is
   `found`, `not_found` or `seeded` is passed over: **a `seeded` item is never looked up** (the user's
-  decision of 2026-11-18, the plan's P6 finding 4). `gear/README.md` gives the file's keys.
+  decision of 2026-11-18, the plan's P6 finding 4). **Decided (user, 2026-11-30)**: a `todo` is also
+  passed over unless it is in scope. In scope is `model_year` 2026 for every maker except PXG and
+  Takomo, which keep every year on the list. An out-of-scope `todo` stays `todo`. Do not mark it
+  `not_found`. `gear/README.md` gives the file's keys.
 
 No items, or ones you cannot place: stop and ask.
 
@@ -66,15 +69,18 @@ any `<id>-<yyyy>.json` beside it: `club_set Titleist T150` is the seeded `club-s
 
 ## 3. One subagent per item
 
-Look up each item yourself, **one at a time, on Grok** (`method.model` `grok-4.7`), on the brief
-below. **Never two items at once**: move its finding in (§4) and set its state in `gear/sweep.json`
-(§5) before the next begins. **Decided (user, 2026-11-30)**: every agent uses Grok. Do not pass
-`model: "sonnet"` and do not leave the sweep for a Claude Code session. This replaces the 2026-11-22
-Sonnet subagent rule and the 2026-11-29 line that kept Sonnet for P40–P45. One at a time still stands:
-M45 P11's first attempt launched eleven at once on Opus, and all eleven reached the 5-hour usage
-limit together, mid-research, with nothing on disk. A session cut off mid-sweep loses one item at
-most. Finish one item before reading the next, because a page read for one model is the thing most
-likely to leak into the next one's answer.
+Look each item up in this session, **one at a time**, on the brief below, and record `method.model`
+as `grok-4.7`. **Never two items at once**: move its finding in (§4) and set its state in
+`gear/sweep.json` (§5) before the next begins. **Decided (user, 2026-11-30), answering P40's second
+block**: yes. The `gear-lookup` subagent (`.cursor/agents/gear-lookup.md`, pinned at
+`grok-4.6[effort=medium,fast=false]`) was rejected, and the only named subagent model was
+`composer-2.5-fast`, so Grok 4.6 medium cannot be launched. Until that agent type is available, the
+session looks each item up itself and records `grok-4.7`. Do not launch `gear-lookup`, do not pass
+`model: "sonnet"`, and do not use composer. One at a time still stands: M45 P11's first attempt
+launched eleven at once on Opus, and all eleven reached the 5-hour usage limit together,
+mid-research, with nothing on disk. A session cut off mid-sweep loses one item at most. Finish one
+item before reading the next, because a page read for one model is the thing most likely to leak
+into the next one's answer.
 
 Each subagent writes only into its own scratch tree, `target/gear-drafts/<id>/` (git-ignored), never into
 `gear/`. You move a finding in after it passes (§4), so `gear/` never holds a refused file and the bundle
@@ -90,7 +96,7 @@ better than a guess. You work alone and report one line at the end.
 THE ITEM: kind <club_set|bag|ball>, make <make>, model <model>, year <year or "not given">.
 <request notes and photo path, or "no notes">
 SCRATCH TREE: <repo>/target/gear-drafts/<id>/   (write only here)
-NOW (UTC): <timestamp from §2>   MODEL: your own model id, as your environment names it.
+NOW (UTC): <timestamp from §2>   MODEL: grok-4.7
 
 1. FIND. Search for the maker's own page for this model first (live), then an archived copy of it
    (web.archive.org) if the live one is gone or behind a bot check, which you do not try to pass.
@@ -190,7 +196,7 @@ NOW (UTC): <timestamp from §2>   MODEL: your own model id, as your environment 
       method, retrieved_at, raw_dir, notes.
       A ClubSpec's keys in the field order of step 3 (club, make, model, model_year first). A source's:
       url, title, retrieved_at, fields. method = {"kind": "agent", "tool": "claude-code", "model":
-      "<your model id>"}. retrieved_at = NOW. raw_dir = "raw/<id>". notes = what a reader of the file
+      "grok-4.7"}. retrieved_at = NOW. raw_dir = "raw/<id>". notes = what a reader of the file
       should know about this answer (which blanks are the maker's and which you could not read, a
       disagreement between pages), short, or left out.
       Write it with `python3 -I`'s json.dumps(obj, indent=2, ensure_ascii=False) plus a final newline.

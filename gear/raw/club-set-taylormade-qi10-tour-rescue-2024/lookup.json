@@ -1,0 +1,127 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Tour Rescue",
+    "model_year": 2024,
+    "source": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 Tour Rescue sell sheet loft lie length specifications 2024",
+      "results": [
+        {
+          "title": "RESCUE",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Tour_Rescue_Sell_Sheet.pdf"
+        },
+        {
+          "title": "Qi10 Tour Rescue",
+          "url": "https://www.taylormadegolf.com/Qi10-Tour-Rescue/M1425007.html?lang=en_US"
+        },
+        {
+          "title": "TaylorMade Qi10 Tour Men's Rescue",
+          "url": "https://shop.greenteegolfshop.com/products/taylormade-qi10-tour-mens-rescue"
+        }
+      ]
+    },
+    {
+      "query": "Qi10 Tour Rescue site:taylormadegolf.com Qi10_Tour_Rescue_Sell_Sheet.pdf",
+      "results": [
+        {
+          "title": "RESCUE",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Tour_Rescue_Sell_Sheet.pdf"
+        },
+        {
+          "title": "Qi10 Tour Rescue",
+          "url": "https://www.taylormadegolf.com/Qi10-Tour-Rescue/M1425207.html?lang=en_US"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Tour_Rescue_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Tour Rescue sell sheet",
+      "retrieved_at": "2026-11-30T20:12:36Z",
+      "used": true,
+      "quoted": "ADJUSTABLE LOFT SLEEVE • Adjust the 3° loft sleeve to fine tune your preferred distance, trajectory and shot shape.\nSHAFT (MID FLIGHT) GRIP\nGolf Pride Z-Grip Black/Blue 0.600 52g\nMitsubishi Tensei AV Limited Blue HY 85 (X) / 75 ((S, R)\n| CLUB | LOFT | HAND | LIE | LENGTH | SW |\n| Qi10 Tour Rescue | 2-17° | RH | 56.5°-59.5° | 40.75 | D2 |\n| Qi10 Tour Rescue | 3-19.5° | RH/LH | 57°-60° | 40.25 | D2 |\n| Qi10 Tour Rescue | 4-22° | RH/LH | 57.5°-60.5° | 39.75 | D2 |\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2023 Taylor Made Golf Company, Inc.\n• Clean and powerful sound & feel is one of the key cornerstones of a TaylorMade Rescue",
+      "read": {
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "40.75",
+        "clubs.2h.hand": "RH",
+        "clubs.2h.lie_not_stored": "56.5°-59.5°",
+        "clubs.3h.loft_deg": "19.5°",
+        "clubs.3h.length_in": "40.25",
+        "clubs.3h.hand": "RH/LH",
+        "clubs.3h.lie_not_stored": "57°-60°",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "39.75",
+        "clubs.4h.hand": "RH/LH",
+        "clubs.4h.lie_not_stored": "57.5°-60.5°",
+        "clubs.*.swing_weight": "D2",
+        "clubs.*.shaft_model": "Mitsubishi Tensei AV Limited Blue HY",
+        "shaft_weights_not_stored": "85 (X) / 75 (S, R)",
+        "clubs.*.grip": "Golf Pride Z-Grip Black/Blue 0.600 52g",
+        "clubs.*.adjustable_hosel": "3° loft sleeve",
+        "clubs.*.head_type": "Rescue",
+        "copyright": "© 2023"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20250313141544/https://www.taylormadegolf.com/Qi10-Tour-Rescue/DW-TC310.html?lang=en_US",
+      "title": "TaylorMade Qi10 Tour Rescue product page, archived 13 March 2025",
+      "retrieved_at": "2026-11-30T20:12:36Z",
+      "used": true,
+      "quoted": "Hybrids\nQi10 Tour Rescue\nAdjust the 3° loft sleeve to fine tune your preferred distance, trajectory and shot shape.\nCLUB LOFT HAND LIE LENGTH SWING WEIGHT\n2 17° RH 56.5°-59.5° 40.75\" D2\n3 19.5° RH/LH 57°-60° 40.25\" D2\n4 22° RH/LH 57.5°-60.5° 39.75\" D2\nMitsubishi Tensei AV Limited Blue HY\nFlex Weight Torque\nX 95g 3.0\nS 79g 3.4\nR 68g 4.0\nGolf Pride Z-Grip\nSize Weight Round/Reminder Butt Size\nStandard 52g Round .600",
+      "read": {
+        "appearance.head_shape": "Hybrids",
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "40.75\"",
+        "clubs.2h.lie_not_stored": "56.5°-59.5°",
+        "clubs.3h.loft_deg": "19.5°",
+        "clubs.3h.length_in": "40.25\"",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "39.75\"",
+        "clubs.*.swing_weight": "D2",
+        "clubs.*.shaft_model": "Mitsubishi Tensei AV Limited Blue HY",
+        "shaft_weights_not_stored": "X 95g; S 79g; R 68g",
+        "grip_not_the_stored_line": "Golf Pride Z-Grip Standard 52g Round .600",
+        "clubs.*.adjustable_hosel": "3° loft sleeve",
+        "clubs.*.head_type": "Rescue"
+      }
+    },
+    {
+      "url": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/",
+      "title": "GolfWRX, Qi10 fairways and rescues launched, 9 January 2024",
+      "retrieved_at": "2026-11-30T20:12:36Z",
+      "used": true,
+      "quoted": "Jan 9, 2024\n## TaylorMade Qi10 Rescue\nTaylorMade’s new Qi10 Rescue clubs also come in three different models.\nThe Qi10 Tour Rescue model features a C300 face with a more compact look and a higher toe design.\nThe Qi10, Qi10 Max and Qi10 Tour rescue clubs will each sell for $299.99, and will hit stores on Feb. 2, 2024. Available options include the Qi10 Rescue (19, 22, 25, 29 and 33 degrees), the Qi10 Max (20, 23, 27, 31 and 35 degrees), and the Qi10 Tour (17, 19.5 and 22 degrees).",
+      "read": {
+        "dated_by": "Jan 9, 2024; will hit stores on Feb. 2, 2024",
+        "lofts_not_slotted": "Qi10 Tour (17, 19.5 and 22 degrees)"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi10-Tour-Rescue/M1425007.html?lang=en_US",
+      "title": "TaylorMade Qi10 Tour Rescue live product page",
+      "retrieved_at": "2026-11-30T20:12:36Z",
+      "used": false,
+      "quoted": "301 Moved Permanently",
+      "read": {}
+    },
+    {
+      "url": "https://shop.greenteegolfshop.com/products/taylormade-qi10-tour-mens-rescue",
+      "title": "retailer: Green Tee Golf Shop",
+      "retrieved_at": "2026-11-30T20:12:36Z",
+      "used": false,
+      "quoted": "404 Not Found",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/",
+    "words": "Jan 9, 2024. The Qi10, Qi10 Max and Qi10 Tour rescue clubs will each sell for $299.99, and will hit stores on Feb. 2, 2024."
+  },
+  "answer": "FOUND club-set-taylormade-qi10-tour-rescue-2024: 3 slots, lofts lengths swing weight shaft grip and hosel from 2 pages; blank: lie (a range on every row), shaft flex weight and torque (the sheet and the archive disagree, and each lists more than one), loft range (the 3° sleeve is the hosel)."
+}

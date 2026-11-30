@@ -44,7 +44,7 @@ items in that order. An item's keys:
 | `type` | For a club set, which club it is (`driver`, `fairway`, `hybrid`, `utility`, `irons`, `wedge`, `putter`, `complete_set`). A reading aid. |
 | `source` | One page that showed the model and its year, where the lookup can start. Never a value's source. |
 | `note` | Anything a looker-up should know (a putter line's heads, a year in doubt). |
-| `state` | `todo`, `found` (with `finding_id`, the finding's own id, which may be dated where the item is not), `not_found` (with `why`), or `seeded` (with `finding_id`, a seed's: never looked up, the user's decision of 2026-11-18). |
+| `state` | `todo`, `found` (with `finding_id`, the finding's own id, which may be dated where the item is not), `not_found` (with `why`), or `seeded` (with `finding_id`, a seed's: never looked up, the user's decision of 2026-11-18). A `todo` whose year is not 2026 stays `todo` and is not looked up, except PXG and Takomo, which keep every year (the user's decision of 2026-11-30, the plan's P39 to P45). |
 
 `gear-check gear/` reads it as one more file after the findings, and refuses it when an id is not its
 item's, an id is listed twice, a state is unknown, a `found` or `seeded` item names no finding of its kind

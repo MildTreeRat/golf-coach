@@ -90,12 +90,13 @@ done:
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ✅ Done *(2026-11-26)* — resumed; the first session was cut off before its commit |
 | **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ✅ Done *(2026-11-26)* — resumed; the flow found a duplicate key in M38's finding list, fixed |
 | **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ✅ Done *(2026-11-30)* — resumed; 68 items, none left todo |
-| **P40** | 🔎 Sweep: TaylorMade | 🔄 Started 2026-11-30 08:50 |
-| **P41** | 🔎 Sweep: Callaway (with Odyssey putters) | ⬜ |
-| **P42** | 🔎 Sweep: Ping | ⬜ |
-| **P43** | 🔎 Sweep: Cobra and Mizuno | ⬜ |
-| **P44** | 🔎 Sweep: Srixon and Cleveland | ⬜ |
-| **P45** | 🔎 Sweep: Wilson, PXG and Takomo (irons) | ⬜ |
+| **P40** | 🔎 Sweep: TaylorMade, 2026 only | 🔄 Started 2026-11-30 08:50 |
+| **P41** | 🔎 Sweep: Callaway (with Odyssey putters), 2026 only | ⬜ |
+| **P42** | 🔎 Sweep: Ping, 2026 only | ⬜ |
+| **P43** | 🔎 Sweep: Cobra and Mizuno, 2026 only | ⬜ |
+| **P44** | 🔎 Sweep: Srixon and Cleveland, 2026 only | ⬜ |
+| **P45** | 🔎 Sweep: Wilson 2026, plus PXG and Takomo (every year on the list) | ⬜ |
+| **P45b** | 🪟 A left-handed club is the right-handed mesh mirrored | ⬜ |
 | **P46** | 🧍 You, on the Simulator: your gear, end to end | ⬜ |
 | **P47** | 🪟 The docs say what M45 built | ⬜ |
 | **P48** | 🪟 Close: the gates, the ROADMAP, the WORKLOG | ⬜ |
@@ -115,15 +116,17 @@ onto the clubface. When a club does not look right, the club view offers *"Clubs
 Scan your clubs to attempt to resolve it"*, and a scanned head replaces the drawn one. The database is
 **built at the lab** by two interchangeable lookup methods with one output contract: **prod**, Claude with web
 search on the API key, and **dev**, a Claude Code session on the user's subscription. It is pre-filled with
-the major makers' 2022 to 2026 models, and grows when a golfer who cannot find something **asks the lab** from
+the major makers' 2026 models, plus PXG and Takomo across the years on the list. The 2022 to 2025
+rows stay on the list for a later fill. It grows when a golfer who cannot find something **asks the lab** from
 the phone. A club that leaves the bag keeps its own history, on a past-clubs shelf.
 
 ## Exit
 
 All of these hold:
-1. **The database** (P6, P39 to P45): the catalogue's rows and every item of `gear/sweep.json` are findings
-   (or are named in the sweep file as not found, with why), each passes `golf-lab gear-check`, and the
-   committed bundle is the tree (P5's pin).
+1. **The database** (P6, P39 to P45): the catalogue's rows and every in-scope item of `gear/sweep.json`
+   are findings (or are named in the sweep file as not found, with why), each passes `golf-lab gear-check`,
+   and the committed bundle is the tree (P5's pin). An item left `todo` by the 2026-11-30 scope decision
+   under P39 to P45 is the later fill, and this exit does not wait on it.
 2. **Two methods, one contract** (P8, P10): findings from the dev and prod methods both pass `gear-check`
    and are graded on the M43 answer key by the same grader, and C13's gate held, or the user waived it in
    writing in P10's finding.
@@ -266,7 +269,9 @@ app`. The bindings are regenerated at P28, which runs `codegen_check.sh` first.
   only its own numbers.
 - **D15 — The database is pre-filled by a sweep, run on the dev method**: Titleist, TaylorMade, Callaway, Ping,
   Cobra, Mizuno, Srixon, Cleveland, Wilson and PXG, **plus Takomo irons** (the user's addition), with clubs,
-  bags and balls of model years 2022 to 2026. Prod answers the phone's requests one at a time, and the
+  bags and balls of model years 2022 to 2026. **Narrowed (user, 2026-11-30)**: look up 2026 only for every
+  maker except PXG and Takomo, which keep every year already on the list. Older rows stay `todo`. Prod
+  answers the phone's requests one at a time, and the
   Batch API ("batch if it works") applies only if prod ever sweeps, which this plan does not.
 - **D16 — This is M45**, re-scoped: the ROADMAP's TODO and the visuals are one milestone.
 - **D17 — The exit is proven on the Simulator only.** Scanning is built and checked with a fixture, and the
@@ -798,11 +803,35 @@ session itself, one at a time, on the same brief and through the same `gear-chec
 
 **Decided (user, 2026-11-18)**: a `seeded` item is passed over, never looked up (P6's finding 4).
 
-**Do**: `/gear-lookup` over the group's `todo` items in `gear/sweep.json`, about four this session, each
-one found and checked, or marked `not_found` with why. Then `gear-bundle`. Commit and stay 🔄 until the
-group is done (rule 1).
-**Done**: the group's items are all `found` or `not_found`, `gear-check gear/` passes, and the bundle pin
-passes. The finding gives the counts and any model a later sweep should retry.
+**Decided (user, 2026-11-30)**: the sweep is too wide. What gets looked up now is **2026 only** for
+Titleist, TaylorMade, Callaway (with Odyssey and Toulon), Ping, Cobra, Mizuno, Srixon, Cleveland and
+Wilson, clubs, bags and balls. **PXG and Takomo keep every year already on the list** (Takomo is still
+irons only). Titleist's full list is already `found`, `not_found` or `seeded`, and those findings stay.
+Anything already found for an older year stays too. An older `todo` stays `todo`, with no `why` and no
+`not_found`: it is the later fill, and a phase does not look it up. A group is done when none of its
+in-scope items are still `todo`.
+
+**Do**: `/gear-lookup` over the group's **in-scope** `todo` items in `gear/sweep.json`, about four this
+session, each one found and checked, or marked `not_found` with why. Pass over an out-of-scope `todo`.
+Then `gear-bundle`. Commit and stay 🔄 until the group's in-scope items are done (rule 1).
+**Done**: the group's in-scope items are all `found` or `not_found`, `gear-check gear/` passes, and the
+bundle pin passes. The finding gives the counts, how many `todo` were left for later, and any model a
+later sweep should retry.
+
+### P45b — 🪟 A left-handed club is the right-handed mesh mirrored
+
+**Decided (user, 2026-11-30)**: a left-handed player gets the same club, mirrored, not a second finding.
+P12's finding 3 already names the mirror: `z` to `-z`, every triangle's winding reversed. `Transform`
+has no reflection, so the mirror is a mesh operation. Handedness is the player's, not the club's.
+
+**Read**: `crates/contracts/src/gear.rs` `PlayerGear`, `crates/gear/src/shaft.rs` `address_frame`, the
+face-map note in P12's finding 3, `app/lib/src/screens/bag_screen.dart`.
+**Touch**: `PlayerGear` (a handedness, default right, so a file written before this still parses),
+the mesh mirror beside `address_frame`, the bag scene so every drawn club uses the player's hand,
+and the bag screen's control that sets it.
+**Do**: right-handed stays the mesh as drawn. Left-handed mirrors it. A strike toward the toe still
+paints toward the toe after the mirror. One test draws a mesh and its mirror and checks the reflection.
+**Done**: the choice is on the bag screen, the default is right-handed, and the mirror test passes.
 
 ### P46 — 🧍 You, on the Simulator
 
@@ -4056,3 +4085,10 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     - Qi10 Max Rescue (2024): 3-rescue 20° at 40.75", lie 59° and D3, 4-rescue 23° at 40.25" and 59.5°, 5-rescue 27° at 39.75" and 60°, each RH/LH, from the sell sheet. The 6 at 31° and the 7 at 35° are right hand only and are not clubs. The shaft is two weights, Fujikura Speeder NX TCS 50 (R, A) and 60 (S), so it is blank. One grip, Lamkin Crossline 360 Black/Blue 47g. Golf Digest says the Qi10 Max has a fixed hosel, so the hosel is false, and that is not a loft range. The sheet is copyright 2023. Golf Digest dates the hybrids 9 January 2024, preorder that day and retail 2 February. The women's table is on the same PDF. Its loft column did not read, so loft is blank. Lie, length and swing weight did read: 4 at 59.5°, 38.75" and C4, and 5 at 60°, 38.25" and C4, right hand only. The women's shaft line read as Fujikura Speeder NXTCCS440, which is not stored. The women's grip is the block's Lamkin ST Soft Grey/White 0.580 40g, printed once above the driver table. The women's 6 and a rescue row with no club number are not stored. The US product page returned 301.
     - Qi10 Rescue (2024): 3-rescue 19°, lie 58°, 4-rescue 22°, lie 58.5°, and 5-rescue 25°, lie 59°, lengths 40.75, 40.25 and 39.75, swing weight D3, from the sell sheet. The text extraction prints those lengths with no inch mark. Golf Discount prints 40.75", 40.25" and 39.75", and RH/LH on the 3, the 4 and the 5. The 6 at 29° and the 7 at 33° are not clubs. Golf Discount prints those two right hand only. One shaft, Fujikura Ventus TR Blue HB, in 7S, 6R and 5A, so flex, weight and torque are blank. Golf Discount lists three shafts at 54 g, 66 g and 74 g or 75 g, which are not stored. One grip, Lamkin Crossline 360 Black/Blue 47g. Golf Digest says the Qi10 has a fixed hosel, so the hosel is false. Golf Digest prints the lofts 19, 22, 24, 29 and 33. The sheet and Golf Discount print the third loft at 25°, which is stored, and 24 is not. The sheet is copyright 2023. The same Golf Digest line dates preorder 9 January 2024 and retail 2 February. The sheet has no women's table.
 36. **For the resumer**: the next `todo` in file order is Qi10 Tour Rescue (2024). A search snippet is still not a quote. Do not store a lie from a range. Do not add the Stealth 2 Rescue 6 or 7, and do not store 7, 6 or 5 as a shaft weight. Do not store a Kalea Gold flex from the letter L, and do not store 40 as a weight. Do not change that grip to the German gold line, and do not store a lie the sheet does not print. Do not fill the Qi10 Max women's loft, and do not store Fujikura Speeder NXTCCS440. Do not store the Qi10 Rescue shaft weights 54, 66, 74 or 75, and do not store Golf Digest's 24°. The Golf Digest page also prints the Qi10 Max and the Qi10 Tour; the Tour is not the Qi10 Rescue finding. Do not copy a number out of this paragraph that the finding's own file does not hold.
+37. **Resumed again on 2026-11-30, and still not finished.** The forty-eight committed clubs were kept. The cut-off session had already written Qi10 Tour Rescue (2024) and marked it found; `gear-check` passed it, so it was kept. This session, on Grok (`method.model` `grok-4.7`), then looked up the three 2026 rescues, each checked before the next, and passed over every older `todo`. TaylorMade is 52 `found` and 61 `todo`, 12 of them 2026. `gear-check gear/` passes 132 files. `gear-bundle` wrote revision 19 (131 findings; revision 18 had 127). The bundle pin's form check passes: all 131 finding files match the bundle. Docs truth passes. `taylormadegolf.com` US product pages were not fetched. The 2026 fitting-center rescue sheet, the 8 January 2026 release, and the German product pages answered.
+38. **What this session found**, each checked before the next:
+    - Qi10 Tour Rescue (2024), kept from the cut-off: 2-rescue 17° at 40.75" and D2, 3-rescue 19.5° at 40.25" and D2, 4-rescue 22° at 39.75" and D2, from the sell sheet and the 13 March 2025 archive. The 2 is right hand only. Lie is a range on every row, so it is blank. One shaft, Mitsubishi Tensei AV Limited Blue HY. The sheet prints 85 (X) / 75 (S, R) and the archive prints X 95 g, S 79 g and R 68 g, so flex, weight and torque are blank. The grip stored is the sheet's Golf Pride Z-Grip Black/Blue 0.600 52g. Both pages say a 3° loft sleeve, so the hosel is true, and that span is not a loft range. The sheet is copyright 2023. GolfWRX dates retail at 2 February 2024.
+    - Qi4D Max Lite Rescue (2026): 4-rescue 23° at 40.25" and lie 59.5°, 5-rescue 26° at 39.75" and 60°, from the fitting sheet and the German page. The 6 at 30° and the 7 at 34° are not clubs. Swing weight is blank: the sheet prints D0 and the German page prints D2. The shaft is blank. The sheet prints REAX HL 45 (R, A), the release prints REAX HY 40 (S, R, A), and the German page prints Mitsubishi REAX 40 HY in L at 43 g and 6.8°. Flex is not taken from the letter L. The grip stored is the sheet's Golf Pride Z-Grip Black/White 0.600 43g. The release's +2 Black/Silver and the German page's ZGrip Plus2 are not added. The German comparison says Loft Sleeve Nein, so the hosel is false. The women's build is a variant, right hand only: 4 at 23°, 59.5°, 38.75" and C4, and 5 at 26°, 60°, 38.25" and C4. The women's shaft is blank: the sheet prints REAX Hy (40L) and the release prints Reax Hy 40 (L). The women's grip is Golf Pride Tour Velvet 360 Grey Cap 0.580 44g on both. The women's table prints no sleeve, so the women's hosel is blank. The 4 g figure is the TAS weight. Retail was 29 January 2026.
+    - Qi4D Max Rescue (2026): 3-rescue 20° at 40.75", lie 59° and D2, 4-rescue 23° at 40.25" and 59.5°, 5-rescue 26° at 39.75" and 60°, from the fitting sheet and the German page. The 6 and the 7 are not clubs. One shaft, REAX HL 50, in S, R and A, so flex, weight and torque are blank. The German rows print 51 g, 50 g and 48 g, each at 6.3°, which are not stored. The release prints REAX HY 50, which is not stored. The grip stored is the sheet's Golf Pride Z-Grip Black/Silver 0.600 52g. The plus on the release and the German page is not added. The Max section and the German page print no loft sleeve, so the hosel is blank. The 8 g figure is the TAS weight. There is no women's table. Retail was 29 January 2026.
+    - Qi4D Rescue (2026): 2-rescue 17° at 41.25" and D2, 3-rescue 19° at 40.75", 4-rescue 22° at 40.25", 5-rescue 25° at 39.75", from the fitting sheet and the German page. The 2 is right hand only. Lie is a range on every row, so it is blank. The shaft is blank. The sheet prints REAX 85X, 75S, 65R, 55A, the release prints REAX 85X, 75S, 65S, 55R, and the German page prints Mitsubishi REAX 85 HY in X and REAX von KBS 75/65/55. None of those weights is stored. The grip stored is the sheet's Golf Pride Z-Grip Black/Silver 0.600 52g. The plus is not added. The sheet, the release and the German page each say a 3° loft sleeve, so the hosel is true, and that span is not a loft range. The 8 g figure is the TAS weight. There is no women's table. Retail was 29 January 2026.
+39. **For the resumer**: the next in-scope `todo` in file order is Qi Max (2026), the irons. Older `todo` rows stay `todo`. A search snippet is still not a quote. Do not store the Qi4D Max Lite swing weight from either D0 or D2, and do not store a shaft from REAX HL 45, REAX HY 40, or Mitsubishi REAX 40 HY. Do not store 43 g or 6.8°. Do not add +2 to a sheet grip. Do not store a lie from a range. Do not fill the Qi4D Rescue shaft from any of its lines, and do not store 81 g, 76 g, 67 g or 57 g. Do not copy the Max Lite hosel onto the Max. The fitting sheet and the 8 January 2026 release print all three Qi4D rescues; each finding above is only its own section. Do not copy a number out of this paragraph that the finding's own file does not hold.

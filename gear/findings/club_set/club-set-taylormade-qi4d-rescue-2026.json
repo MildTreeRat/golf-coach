@@ -1,0 +1,134 @@
+{
+  "finding_id": "club-set-taylormade-qi4d-rescue-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi4D Rescue",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "2h",
+      "make": "TaylorMade",
+      "model": "Qi4D Rescue",
+      "model_year": 2026,
+      "head_type": "Rescue",
+      "loft_deg": 17.0,
+      "adjustable_hosel": true,
+      "length_in": 41.25,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    },
+    {
+      "club": "3h",
+      "make": "TaylorMade",
+      "model": "Qi4D Rescue",
+      "model_year": 2026,
+      "head_type": "Rescue",
+      "loft_deg": 19.0,
+      "adjustable_hosel": true,
+      "length_in": 40.75,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    },
+    {
+      "club": "4h",
+      "make": "TaylorMade",
+      "model": "Qi4D Rescue",
+      "model_year": 2026,
+      "head_type": "Rescue",
+      "loft_deg": 22.0,
+      "adjustable_hosel": true,
+      "length_in": 40.25,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    },
+    {
+      "club": "5h",
+      "make": "TaylorMade",
+      "model": "Qi4D Rescue",
+      "model_year": 2026,
+      "head_type": "Rescue",
+      "loft_deg": 25.0,
+      "adjustable_hosel": true,
+      "length_in": 39.75,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Rescues/Qi4DRescues.pdf",
+      "title": "TaylorMade 2026 Qi4D rescue fitting-center sheet",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.swing_weight",
+        "clubs.*.grip",
+        "clubs.2h.loft_deg",
+        "clubs.2h.length_in",
+        "clubs.3h.loft_deg",
+        "clubs.3h.length_in",
+        "clubs.4h.loft_deg",
+        "clubs.4h.length_in",
+        "clubs.5h.loft_deg",
+        "clubs.5h.length_in"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.2h.loft_deg",
+        "clubs.3h.loft_deg",
+        "clubs.4h.loft_deg",
+        "clubs.5h.loft_deg"
+      ]
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Qi4D-Rescue/DW-TC449.html?lang=de_DE",
+      "title": "TaylorMade Qi4D Rescue product page, Germany",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.swing_weight",
+        "clubs.2h.loft_deg",
+        "clubs.2h.length_in",
+        "clubs.3h.loft_deg",
+        "clubs.3h.length_in",
+        "clubs.4h.loft_deg",
+        "clubs.4h.length_in",
+        "clubs.5h.loft_deg",
+        "clubs.5h.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:11:46Z",
+  "raw_dir": "raw/club-set-taylormade-qi4d-rescue-2026",
+  "notes": "The 2-rescue, the 3-rescue, the 4-rescue and the 5-rescue are the clubs. The 2 is right hand only. The 3, the 4 and the 5 are RH/LH. Lie is a range on every row, 56 to 60, 56.5 to 60.5, 57 to 61 and 57.5 to 61.5, on the sheet and on the German page, so it is blank. Loft, length and swing weight D2 agree on those two pages. The shaft is blank. The sheet prints REAX 85X, 75S, 65R, 55A. The release prints REAX 85X, 75S, 65S, 55R. The German page prints Mitsubishi REAX 85 HY in X at 81 g and 3.4 degrees, and REAX von KBS 75/65/55 in S, R and A at 76 g, 67 g and 57 g. None of those weights is stored. The grip stored is the sheet's Golf Pride Z-Grip Black/Silver 0.600 52g. The release prints Z-Grip +2 Black/Silver, and the German page prints Golf Pride ZGrip Plus2 Schwarz/Silber 52 g .600. That plus is not added. The sheet, the release and the German page each say a 3 degree loft sleeve, so the hosel is true, and that span is not a loft range. The 8 g figure is the TAS weight. Volume is 106 cm3 and is not a field. There is no women's table. The sheet is copyright 2025. Retail was 29 January 2026. The same PDF and the same release print the Qi4D Max Rescue and the Qi4D Max Lite Rescue, which are not this finding."
+}

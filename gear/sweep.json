@@ -1537,7 +1537,8 @@
       "model_year": 2024,
       "type": "hybrid",
       "source": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi10-tour-rescue-2024"
     },
     {
       "id": "club-set-taylormade-qi35-max-lite-rescue-2025",
@@ -1581,7 +1582,8 @@
       "model_year": 2026,
       "type": "hybrid",
       "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-max-lite-rescue-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-max-rescue-2026",
@@ -1592,7 +1594,8 @@
       "model_year": 2026,
       "type": "hybrid",
       "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-max-rescue-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-rescue-2026",
@@ -1603,7 +1606,8 @@
       "model_year": 2026,
       "type": "hybrid",
       "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-rescue-2026"
     },
     {
       "id": "club-set-taylormade-stealth-dhy-2022",

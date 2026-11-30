@@ -1,0 +1,103 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi4D Rescue",
+    "model_year": 2026,
+    "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi4D Max Rescue specifications loft lie length 2026 site:taylormadegolf.eu",
+      "results": [
+        {
+          "title": "Qi4D Rescueholz",
+          "url": "https://de.taylormadegolf.eu/Qi4D-Rescue/DW-TC449.html?lang=de_DE"
+        },
+        {
+          "title": "Press Release | Qi4D Fairway Woods and Hybrids",
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA"
+        },
+        {
+          "title": "Qi4D rescues fitting sheet",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Rescues/Qi4DRescues.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Rescues/Qi4DRescues.pdf",
+      "title": "TaylorMade 2026 Qi4D rescue fitting-center sheet",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "used": true,
+      "quoted": "FEATURES AND BENEFITS RESCUE™ YOUR ROUND\n\n• Advanced multi-material construction combines 450 stainless steel and a carbon fiber crown creating the ultimate iron replacement option. \n• The Qi4D Rescue™ is designed to hit desired carry yardages while maintaining a steep landing angle, providing golfers the ultimate tool to hold greens with added utility from any lie. \n\nADJUSTABLE PERFORMANCE\n\n• Utilizing a single Trajectory Adjustment System (TAS) weight (8g) provides the golfer a more mass efficient way to adjust flight, spin and swingweight. \n• 3° loft sleeve can be used to adjust loft, lie and face angle for optimized flight. \n\n| CLUB | LOFT | HAND | LIE | LENGTH | SW |\n| --- | --- | --- | --- | --- | --- |\n| Qi4D RESCUE | 2-17° | RH | 56º - 60º | 41.25” | D2 |\n| Qi4D RESCUE | 3-19° | RH/LH | 56.5º - 60.5º | 40.75” | D2 |\n| Qi4D RESCUE | 4-22° | RH/LH | 57º - 61º | 40.25” | D2 |\n| Qi4D RESCUE | 5-25° | RH/LH | 57.5º - 61.5º | 39.75” | D2 |\n\nMid Launch / Mid Spin / Adjustable Neutral\n\nGolf Pride Z-Grip Black/Silver 0.600 52g REAX 85X, 75S, 65R, 55A\n\nStated swingweight targets are averaged by shaft type and flex. \nCustom Options available. \n\n© 2025 Taylor Made Golf Company, Inc.",
+      "read": {
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "41.25”",
+        "clubs.2h.hand": "RH",
+        "clubs.2h.lie_not_stored": "56º - 60º",
+        "clubs.3h.loft_deg": "19°",
+        "clubs.3h.length_in": "40.75”",
+        "clubs.3h.lie_not_stored": "56.5º - 60.5º",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "40.25”",
+        "clubs.4h.lie_not_stored": "57º - 61º",
+        "clubs.5h.loft_deg": "25°",
+        "clubs.5h.length_in": "39.75”",
+        "clubs.5h.lie_not_stored": "57.5º - 61.5º",
+        "clubs.*.swing_weight": "D2",
+        "clubs.*.grip": "Golf Pride Z-Grip Black/Silver 0.600 52g",
+        "shaft_not_stored": "REAX 85X, 75S, 65R, 55A",
+        "clubs.*.adjustable_hosel": "3° loft sleeve",
+        "tas_not_head_weight": "8g",
+        "copyright": "© 2025"
+      }
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "used": true,
+      "quoted": "TaylorMade Media Team | January 8, 2026\nCARLSBAD, Calif. (Jan. 8, 2026)\nQi4D fairway woods and hybrids will be available for preorder at TaylorMadeGolf.ca on Jan. 8 and at retail locations on Jan. 29.\n\n#### Qi4D RESCUE™\nAll lofts also incorporate an 8g TAS weight and 3° loft sleeve giving golfers unparalleled options for adjustability and customization.\n\nQi4D Rescue Specs\n- Lofts: 2-hybrid (17° ((RH only)), 3-hybrid (19°), 4-hybrid (22°), 5-hybrid (25°)\n- Shafts: REAX 85X, 75S, 65S, 55R\n- Grip: Golf Pride Z-Grip +2 Black/Silver 0.600 52g",
+      "read": {
+        "appearance.head_shape": "hybrids",
+        "clubs.2h.loft_deg": "2-hybrid (17° RH only)",
+        "clubs.3h.loft_deg": "3-hybrid (19°)",
+        "clubs.4h.loft_deg": "4-hybrid (22°)",
+        "clubs.5h.loft_deg": "5-hybrid (25°)",
+        "shaft_not_stored": "REAX 85X, 75S, 65S, 55R",
+        "grip_not_stored": "Golf Pride Z-Grip +2 Black/Silver 0.600 52g",
+        "clubs.*.adjustable_hosel": "3° loft sleeve",
+        "tas_not_head_weight": "8g TAS weight",
+        "dated_by": "January 8, 2026; retail locations on Jan. 29"
+      }
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Qi4D-Rescue/DW-TC449.html?lang=de_DE",
+      "title": "TaylorMade Qi4D Rescue product page, Germany",
+      "retrieved_at": "2026-11-30T21:11:46Z",
+      "used": true,
+      "quoted": "SCHLÄGER/ Hybrids/ Qi4D Rescueholz\nQi4D Hybrids kombinieren 450 Edelstahl mit einer ultraleichten Carbonfaserkrone\nMit einem 8 g schweren Trajektorienanpassungssystem\nEine 3°-Loft-Hülse bietet eine zusätzliche Einstellmöglichkeit, mit der Sie Ihren Loft, Lie-Winkel und Schlagflächenwinkel optimieren können.\n\n| SCHLÄGER | LOFT | HAND | LIE | VOLUMEN | LÄNGE | SCHWUNGGEWICHT |\n| 2 | 17° | RH | 56°-60° | 106 cm³ | 41,25\" | D2 |\n| 3 | 19° | RH/LH | 56,5°-60,5° | 106 cm³ | 40,75\" | D2 |\n| 4 | 22° | RH/LH | 57°-61° | 106 cm³ | 40,25\" | D2 |\n| 5 | 25° | RH/LH | 57,5°-61,5° | 106 cm³ | 39,75\" | D2 |\n\nMitsubishi REAX 85 HY\n| Flex | Gewicht | Torque |\n| X | 81 g | 3,4° |\n\nREAX von KBS 75/65/55\n| Flex | Gewicht | Torque |\n| S | 76 g | 2,8° |\n| R | 67 g | 3,2° |\n| A | 57 g | 3,4° |\n\nGolf Pride ZGrip Plus2\n| Farbe | Größe | Gewicht | Fersengröße |\n| Schwarz/Silber | Standard | 52 g | .600 |",
+      "read": {
+        "appearance.head_shape": "Hybrids",
+        "clubs.*.head_type": "Rescue",
+        "clubs.2h": "17° RH 41,25\" D2 lie 56°-60°",
+        "clubs.3h": "19° RH/LH 40,75\" D2 lie 56,5°-60,5°",
+        "clubs.4h": "22° RH/LH 40,25\" D2 lie 57°-61°",
+        "clubs.5h": "25° RH/LH 39,75\" D2 lie 57,5°-61,5°",
+        "clubs.*.adjustable_hosel": "3°-Loft-Hülse",
+        "shaft_not_stored": "Mitsubishi REAX 85 HY X 81 g 3,4°; REAX von KBS 75/65/55 S 76 g, R 67 g, A 57 g",
+        "grip_not_stored": "Golf Pride ZGrip Plus2 Schwarz/Silber 52 g .600",
+        "volume_not_a_field": "106 cm³",
+        "tas_not_head_weight": "8 g"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+    "words": "TaylorMade Media Team | January 8, 2026. available for preorder at TaylorMadeGolf.ca on Jan. 8 and at retail locations on Jan. 29."
+  },
+  "answer": "FOUND club-set-taylormade-qi4d-rescue-2026: 4 slots, loft length swing weight and a 3 degree loft sleeve from the sheet and the German page; blank: lie (a range on every row), shaft (four lines, and the release's flexes differ)."
+}
