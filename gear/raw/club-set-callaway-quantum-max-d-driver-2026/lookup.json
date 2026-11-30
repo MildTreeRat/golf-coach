@@ -1,0 +1,121 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Max D Driver",
+    "model_year": 2026,
+    "notes": "retail 2026-02-13. Start: https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids"
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Max D Driver 2026 specifications loft length lie",
+      "results": [
+        {
+          "title": "Quantum Max D Driver | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-d.html"
+        },
+        {
+          "title": "DRIVERS FAIRWAYS HYBRIDS",
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf"
+        },
+        {
+          "title": "MAX D DRIVER",
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-max-d-sell-sheet-final.pdf"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Quantum Max D Driver 2026 shaft grip swing weight OptiFit sell sheet",
+      "results": [
+        {
+          "title": "MAX D DRIVER",
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-max-d-sell-sheet-final.pdf"
+        },
+        {
+          "title": "Quantum Max D Driver | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-d.html"
+        }
+      ]
+    },
+    {
+      "query": "site:callawaymedia.com Quantum Max D Driver sell sheet 2026 shaft grip",
+      "results": [
+        {
+          "title": "Quantum Drivers – Callaway Media",
+          "url": "https://callawaymedia.com/portfolio/quantum-drivers/"
+        },
+        {
+          "title": "Quantum Max D Driver Features + Benefits",
+          "url": "https://callawaymedia.com/wp-content/uploads/2025/11/Quantum-Max-D-Driver.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-d.html",
+      "title": "Callaway Quantum Max D Driver product page",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "# Quantum Max D Driver\n\nMen's Quantum Max D Driver Product Specs\n\n| Loft | Availability | Standard Length | Lie | CC |\n| --- | --- | --- | --- | --- |\n| 9° (Adjustable) | RH/LH | 45.75\" | 59.0° | 460 |\n| 10.5° (Adjustable) | RH/LH | 45.75\" | 59.0° | 460 |\n| 12° (Adjustable) | RH | 45.75\" | 59.0° | 460 |\n\n## OptiFit Hosel Adjustability\n\nFeatures independent loft and lie adjustability, offering eight total configurations to fine-tune launch angle and shot shape—whether you’re looking for a higher trajectory, straighter ball flight, or a draw-biased setup.",
+      "read": {
+        "variants.9-0.clubs.driver.loft_deg": "9°",
+        "variants.9-0.clubs.driver.lie_deg": "59.0°",
+        "variants.9-0.clubs.driver.length_in": "45.75\"",
+        "variants.9-0.clubs.driver.adjustable_hosel": "Adjustable",
+        "variants.10-5.clubs.driver.loft_deg": "10.5°",
+        "variants.10-5.clubs.driver.lie_deg": "59.0°",
+        "variants.10-5.clubs.driver.length_in": "45.75\"",
+        "variants.12-0.clubs.driver.loft_deg": "12°",
+        "variants.12-0.clubs.driver.lie_deg": "59.0°",
+        "variants.12-0.clubs.driver.length_in": "45.75\"",
+        "appearance.head_shape": "Driver"
+      }
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "| | QUANTUM MAX D | | |\n| CLUB | 9˚ | 10.5˚ | 12˚ |\n| LIE | 59˚ | 59˚ | 59˚ |\n| CC | 460 CC | 460 CC | 460 CC |\n| LENGTH | 45.75” | 45.75” | 45.75” |\n| WMS LENGTH | 44.5” | 44.5” | 44.5” |\n| AVAILABILITY | RH/LH | RH/LH | RH |",
+      "read": {
+        "variants.9-0.clubs.driver.loft_deg": "9˚",
+        "variants.9-0.clubs.driver.lie_deg": "59˚",
+        "variants.9-0.clubs.driver.length_in": "45.75”",
+        "variants.9-0-womens.clubs.driver.length_in": "44.5”",
+        "variants.10-5.clubs.driver.length_in": "45.75”",
+        "variants.10-5-womens.clubs.driver.length_in": "44.5”",
+        "variants.12-0.clubs.driver.length_in": "45.75”",
+        "variants.12-0-womens.clubs.driver.length_in": "44.5”"
+      }
+    },
+    {
+      "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-max-d-sell-sheet-final.pdf",
+      "title": "retailer: Golf Centrum, Callaway Quantum Max D sell sheet",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "OptiFit Hosel Adjustability Features independent loft and lie adjustability, offering eight total configurations to fine-tune launch angle and shot shape—whether you’re looking for a higher trajectory, straighter ball flight, or a draw-biased setup.\n\nSHAFTS\n\nTRUE TEMPER DENALI FROST SILVER 50g (R)\n\n| | QUANTUM MAX D | | |\n| --- | --- | --- | --- |\n| CLUB | 9˚ | 10.5˚ | 12˚ |\n| LIE | 59˚ | 59˚ | 59˚ |\n| CC | 460 CC | 460 CC | 460 CC |\n| LENGTH | 45.75” | 45.75” | 45.75” |\n| WMS LENGTH | 44.5” | 44.5” | 44.5” |\n| LH AVAILABILITY GRIP | Custom Only | Custom Only | Custom Only |\n\nMITSUBISHI CHEMICAL VANQUISH 40g (R2)\n\nMITSUBISHI CHEMICAL ELDIO 40g (WMS)\n\nGOLF PRIDE TOUR VELVET 360\n\nWOMENS LAMKIN ST SOFT",
+      "read": {
+        "variants.9-0-womens.clubs.driver.shaft_model": "MITSUBISHI CHEMICAL ELDIO 40g (WMS)",
+        "variants.9-0-womens.clubs.driver.shaft_weight_g": "40g",
+        "variants.9-0.clubs.driver.grip": "GOLF PRIDE TOUR VELVET 360",
+        "variants.9-0-womens.clubs.driver.grip": "WOMENS LAMKIN ST SOFT",
+        "variants.9-0.clubs.driver.adjustable_hosel": "OptiFit Hosel Adjustability"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+      "title": "Callaway Quantum family press release",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "# Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons and Hybrids\n\nDate Published: January 16, 2026 Jeff Newton\n\nCARLSBAD, CA – January 16, 2026 – Callaway Golf, a leader in equipment design, performance, and innovation, today announced the all-new Quantum family of Drivers, Fairway Woods, Irons, and Hybrids.\n\nQuantum Drivers are available in Max, Max Fast, Max D, Triple Diamond, and Triple Diamond Max to maximize performance for players ranging from amateurs to the world’s best Tour professionals.\n\nQuantum Drivers, Fairway Woods, and Hybrids will all be available at retail in the U.S. starting February 13th and the irons will be available at U.S. retail starting on February 27.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+    "words": "Date Published: January 16, 2026. Quantum Drivers are available in Max, Max Fast, Max D, Triple Diamond, and Triple Diamond Max. Retail in the U.S. starting February 13th."
+  },
+  "answer": "FOUND club-set-callaway-quantum-max-d-driver-2026: 6 variants, lofts lies lengths grips and the women's shaft from 3 pages; blank: men's shaft (two printed), flex, loft range, swing weight."
+}

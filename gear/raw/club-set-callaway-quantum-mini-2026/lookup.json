@@ -1,0 +1,90 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Mini",
+    "model_year": 2026,
+    "notes": "mini driver; announced 2026-04-16, shelves 2026-04-29"
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Mini Driver 2026 loft lie length specifications",
+      "results": [
+        {
+          "title": "Quantum Mini Driver",
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-mini.html"
+        },
+        {
+          "title": "MINI DRIVER",
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/05/CA26SAL-QuantumMiniDriverSellSheetUpdates.pdf"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Quantum Mini Driver announced April 2026 retail site:callawaygolf.com",
+      "results": [
+        {
+          "title": "Callaway Golf Announces Quantum Mini Driver and Quantum Ti Fairway Woods",
+          "url": "https://www.callawaygolf.com/press/callaway-golf-announces-quantum-mini-driver-and-ti-fairway-woods"
+        },
+        {
+          "title": "Women's Quantum Mini Driver",
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-mini-womens.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-mini.html",
+      "title": "Callaway Quantum Mini Driver product page",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "# Quantum Mini Driver\n\n| Loft | Availability | Standard Length | Lie | CC |\n| --- | --- | --- | --- | --- |\n| 11.5° (Adjustable) | RH/LH | 44\" | 57.0° | 340 |\n| 13.5° (Adjustable) | RH/LH | 44\" | 57.0° | 340 |\n\n## Ball Flight Optimization\n\nAdjustable front-to-back weighting and the OptiFit 4 hosel dial in start line and shot shape—set the heavy weight forward for a flatter flight or back for more launch and forgiveness, then fine-tune loft and lie across seven hosel settings.",
+      "read": {
+        "variants.11-5.clubs.driver.length_in": "44\"",
+        "variants.11-5.clubs.driver.lie_deg": "57.0°",
+        "variants.13-5.clubs.driver.loft_deg": "13.5°"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-mini-womens.html",
+      "title": "Callaway Women's Quantum Mini Driver product page",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "# Women's Quantum Mini Driver\n\nLadies Right Hand | Loft 13.5°\n\n| Loft | Availability | Standard Length | Lie | CC |\n| --- | --- | --- | --- | --- |\n| 11.5° (Adjustable) | RH/LH | 42.5\" | 57.0° | 340 |\n| 13.5° (Adjustable) | RH/LH | 42.5\" | 57.0° | 340 |\n\n## Ball Flight Optimization\n\nAdjustable front-to-back weighting and the OptiFit 4 hosel dial in start line and shot shape—set the heavy weight forward for a flatter flight or back for more launch and forgiveness, then fine-tune loft and lie across seven hosel settings.",
+      "read": {
+        "variants.11-5-womens.clubs.driver.length_in": "42.5\"",
+        "variants.13-5-womens.clubs.driver.length_in": "42.5\"",
+        "variants.13-5-womens.clubs.driver.lie_deg": "57.0°"
+      }
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/05/CA26SAL-QuantumMiniDriverSellSheetUpdates.pdf",
+      "title": "Callaway Quantum Mini Driver sell sheet",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "SHAFTS\n\nFUJIKURA VENTUS BLACK/CHARCOAL 60g (S,X)\n\n| QUANTUM MINI DRIVER | | |\n| --- | --- | --- |\n| CLUB | 11.5˚ | 13.5˚ |\n| LIE | 57˚ | 57˚ |\n| CC | 340 CC | 340 CC |\n| LENGTH | 43.75” | 43.75” |\n| WOMEN’S LENGTH | N/A | 42.75” |\n| LH AVAILABILITY | YES | YES |\n\nTRUE TEMPER DENALI FROST SILVER 50g (R, S), 60g (S)\n\nMITSUBISHI CHEMICAL ELDIO 40g (WMS)\n\nGRIP\n\nGOLF PRIDE TOUR VELVET 360\n\nWOMENS LAMKIN ST SOFT\n\n©️2026 Callaway Golf Company.",
+      "read": {
+        "variants.11-5.clubs.driver.grip": "GOLF PRIDE TOUR VELVET 360",
+        "variants.11-5-womens.clubs.driver.shaft_model": "MITSUBISHI CHEMICAL ELDIO 40g (WMS)",
+        "variants.11-5-womens.clubs.driver.grip": "WOMENS LAMKIN ST SOFT",
+        "length not stored": "43.75” and 42.75”"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-announces-quantum-mini-driver-and-ti-fairway-woods",
+      "title": "Callaway Quantum Mini and Ti fairway press release",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "# Callaway Golf Announces Quantum Mini Driver and Quantum Ti Fairway Woods\n\nDate Published: April 15, 2026 Jeff Newton\n\nCARLSBAD, CA – April 15, 2026 – Callaway Golf today announced new Quantum Mini Drivers and Quantum Ti Fairways, which will all be available at retail on April 29.\n\nAvailable in 11.5 and 13.5 head models, Quantum Mini Drivers are available at a retail price of $549.99.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-announces-quantum-mini-driver-and-ti-fairway-woods",
+    "words": "Date Published: April 15, 2026. Quantum Mini Drivers and Quantum Ti Fairways will all be available at retail on April 29. Available in 11.5 and 13.5 head models."
+  },
+  "answer": "FOUND club-set-callaway-quantum-mini-2026: 4 variants; blank: men's shaft, flex, loft range. Length is the product pages' 44 and 42.5, not the sheet's 43.75 and 42.75."
+}

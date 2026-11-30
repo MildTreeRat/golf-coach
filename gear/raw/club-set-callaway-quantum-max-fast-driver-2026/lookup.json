@@ -1,0 +1,94 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Max Fast Driver",
+    "model_year": 2026,
+    "notes": "retail 2026-02-13"
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Max Fast Driver 2026 shaft grip Eldio OR Vanquish specifications",
+      "results": [
+        {
+          "title": "MAX FAST DRIVER",
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-max-fast-sell-sheet-final.pdf"
+        },
+        {
+          "title": "Women's Quantum Max Fast Driver | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-fast-womens.html"
+        },
+        {
+          "title": "Quantum Max Fast Driver | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-fast.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-fast.html",
+      "title": "Callaway Quantum Max Fast Driver product page",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "# Quantum Max Fast Driver\n\nMen's Quantum Max Fast Driver Product Specs\n\n| Loft | Availability | Standard Length | Lie | CC |\n| --- | --- | --- | --- | --- |\n| 10.5° (Adjustable) | RH | 45.75\" | 59.0° | 460 |\n| 12° (Adjustable) | RH | 45.75\" | 59.0° | 460 |",
+      "read": {
+        "variants.10-5.clubs.driver.loft_deg": "10.5°",
+        "variants.10-5.clubs.driver.lie_deg": "59.0°",
+        "variants.10-5.clubs.driver.length_in": "45.75\"",
+        "variants.12-0.clubs.driver.loft_deg": "12°",
+        "variants.12-0.clubs.driver.length_in": "45.75\""
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-fast-womens.html",
+      "title": "Callaway Women's Quantum Max Fast Driver product page",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "# Women's Quantum Max Fast Driver\n\nLadies Right Hand | Loft 10.5°\n\nWomen's Quantum Max Fast Driver Product Specs\n\n| Loft | Availability | Standard Length | Lie | CC |\n| --- | --- | --- | --- | --- |\n| 10.5° (Adjustable) | RH | 44.5\" | 59.0° | 460 |\n| 12° (Adjustable) | RH | 44.5\" | 59.0° | 460 |",
+      "read": {
+        "variants.10-5-womens.clubs.driver.length_in": "44.5\"",
+        "variants.12-0-womens.clubs.driver.length_in": "44.5\"",
+        "variants.10-5-womens.clubs.driver.lie_deg": "59.0°"
+      }
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "| | QUANTUM MAX FAST | | |\n| CLUB | 10.5˚ | | 12˚ |\n| LIE | 59˚ | | 59˚ |\n| CC | 460 CC | | 460 CC |\n| LENGTH | 45.75” | | 45.75” |\n| WMS LENGTH | 44.5” | | 44.5” |\n| AVAILABILITY | RH/LH | | RH/LH |",
+      "read": {
+        "variants.10-5.clubs.driver.lie_deg": "59˚",
+        "variants.10-5-womens.clubs.driver.length_in": "44.5”"
+      }
+    },
+    {
+      "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-max-fast-sell-sheet-final.pdf",
+      "title": "retailer: Golf Centrum, Callaway Quantum Max Fast sell sheet",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "SHAFTS\n\nMITSUBISHI CHEMICAL VANQUISH 40g (R2)\n\nMITSUBISHI CHEMICAL ELDIO 40g (WMS)\n\n| | QUANTUM MAX FAST | |\n| --- | --- | --- |\n| CLUB | 10.5˚ | 12˚ |\n| LIE | 59˚ | 59˚ |\n| CC | 460 CC | 460 CC |\n| LENGTH | 45.75” | 45.75” |\n| WMS LENGTH | 44.5” | 44.5” |\n| LAMKIN CROSSLINE 360 LH AVAILABILITY | No | No |\n\nGRIP\n\nWOMENS LAMKIN ST SOFT",
+      "read": {
+        "variants.10-5.clubs.driver.shaft_model": "MITSUBISHI CHEMICAL VANQUISH 40g (R2)",
+        "variants.10-5-womens.clubs.driver.shaft_model": "MITSUBISHI CHEMICAL ELDIO 40g (WMS)",
+        "variants.10-5.clubs.driver.grip": "LAMKIN CROSSLINE 360",
+        "variants.10-5-womens.clubs.driver.grip": "WOMENS LAMKIN ST SOFT"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+      "title": "Callaway Quantum family press release",
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "used": true,
+      "quoted": "Date Published: January 16, 2026. Quantum Drivers are available in Max, Max Fast, Max D, Triple Diamond, and Triple Diamond Max. Retail in the U.S. starting February 13th.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+    "words": "Date Published: January 16, 2026. Quantum Drivers are available in Max, Max Fast, Max D, Triple Diamond, and Triple Diamond Max. Retail in the U.S. starting February 13th."
+  },
+  "answer": "FOUND club-set-callaway-quantum-max-fast-driver-2026: 4 variants; blank: flex, loft range, swing weight."
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 22,
+  "revision": 24,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -1692,6 +1692,759 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-callaway-apex-dcb-2021",
       "notes": "Callaway's page titles the set \"Apex DCB 21 Irons\"; its spec heading and set names say \"2021 Apex DCB\", so the model is Apex DCB and the year 2021. The live product page now redirects to Callaway's homepage, so the maker's figures are read off Wayback snapshots of it (2021-05-13 for the stock grip and head words, 2024-07-17 for the spec table, which the 2025-05-16 snapshot repeats). The AW row is gw. Blank because the maker prints more than one: shaft (steel True Temper Elevate 85 or graphite UST Recoil Dart 65, with their flexes, weights, torque and kick point), swing weight (D2 steel, D0 graphite) and set composition (4-PW, 5-PW or 6-PW, each with or without AW); all kept in raw. Blank because no page printed them: bounce, finish, head weight and every colour. The grip is the 2021 page's stock grip; the 2024 configurator preselects a Lamkin UTx Chevron instead, not labelled stock. GolfLink's review calls the heads \"traditionally shaped blades\"; the maker's \"game-improvement iron\" wins."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-d-driver-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max D Driver",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max D Driver",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "9-0-womens",
+          "name": "9.0° Womens",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max D Driver",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Eldio",
+              "shaft_weight_g": 40.0,
+              "length_in": 44.5,
+              "grip": "Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max D Driver",
+              "model_year": 2026,
+              "loft_deg": 10.5,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "10-5-womens",
+          "name": "10.5° Womens",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max D Driver",
+              "model_year": 2026,
+              "loft_deg": 10.5,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Eldio",
+              "shaft_weight_g": 40.0,
+              "length_in": 44.5,
+              "grip": "Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max D Driver",
+              "model_year": 2026,
+              "loft_deg": 12.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "12-0-womens",
+          "name": "12.0° Womens",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max D Driver",
+              "model_year": 2026,
+              "loft_deg": 12.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Eldio",
+              "shaft_weight_g": 40.0,
+              "length_in": 44.5,
+              "grip": "Lamkin ST Soft"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-d.html",
+          "title": "Callaway Quantum Max D Driver product page",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0-womens",
+            "variants.9-0-womens.clubs.driver",
+            "variants.9-0-womens.clubs.driver.loft_deg",
+            "variants.9-0-womens.clubs.driver.lie_deg",
+            "variants.9-0-womens.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5-womens",
+            "variants.10-5-womens.clubs.driver",
+            "variants.10-5-womens.clubs.driver.loft_deg",
+            "variants.10-5-womens.clubs.driver.lie_deg",
+            "variants.10-5-womens.clubs.driver.length_in",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0-womens",
+            "variants.12-0-womens.clubs.driver",
+            "variants.12-0-womens.clubs.driver.loft_deg",
+            "variants.12-0-womens.clubs.driver.lie_deg",
+            "variants.12-0-womens.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-max-d-sell-sheet-final.pdf",
+          "title": "retailer: Golf Centrum, Callaway Quantum Max D sell sheet",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.grip",
+            "variants.9-0-womens",
+            "variants.9-0-womens.clubs.driver",
+            "variants.9-0-womens.clubs.driver.loft_deg",
+            "variants.9-0-womens.clubs.driver.lie_deg",
+            "variants.9-0-womens.clubs.driver.length_in",
+            "variants.9-0-womens.clubs.driver.adjustable_hosel",
+            "variants.9-0-womens.clubs.driver.grip",
+            "variants.9-0-womens.clubs.driver.shaft_model",
+            "variants.9-0-womens.clubs.driver.shaft_weight_g",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.grip",
+            "variants.10-5-womens",
+            "variants.10-5-womens.clubs.driver",
+            "variants.10-5-womens.clubs.driver.loft_deg",
+            "variants.10-5-womens.clubs.driver.lie_deg",
+            "variants.10-5-womens.clubs.driver.length_in",
+            "variants.10-5-womens.clubs.driver.adjustable_hosel",
+            "variants.10-5-womens.clubs.driver.grip",
+            "variants.10-5-womens.clubs.driver.shaft_model",
+            "variants.10-5-womens.clubs.driver.shaft_weight_g",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.grip",
+            "variants.12-0-womens",
+            "variants.12-0-womens.clubs.driver",
+            "variants.12-0-womens.clubs.driver.loft_deg",
+            "variants.12-0-womens.clubs.driver.lie_deg",
+            "variants.12-0-womens.clubs.driver.length_in",
+            "variants.12-0-womens.clubs.driver.adjustable_hosel",
+            "variants.12-0-womens.clubs.driver.grip",
+            "variants.12-0-womens.clubs.driver.shaft_model",
+            "variants.12-0-womens.clubs.driver.shaft_weight_g"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-d-driver-2026",
+      "notes": "Six variants, so the base clubs are empty: 9.0°, 10.5° and 12.0° at 45.75\", and the same three lofts at the chart's women's length of 44.5\". The 9.0° and the 10.5° are right and left; the 12.0° is right hand only. Lie is 59.0° on every column, including the women's length. Two men's shafts are printed, True Temper Denali Frost Silver 50g (R) and Mitsubishi Chemical Vanquish 40g (R2), so the men's shaft is blank. The women's shaft is Mitsubishi Chemical Eldio 40g, labeled WMS, so flex is blank and 40 is the weight. The men's grip is Golf Pride Tour Velvet 360. The women's grip is Lamkin ST Soft. The sell sheet's availability row extracted as Custom Only beside the word grip, and that row is not stored. OptiFit is eight configurations, and no degree span is printed, so loft range is blank. Swing weight is blank. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names the Max D driver and retail on 13 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-driver-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max Driver",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max Driver",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max Driver",
+              "model_year": 2026,
+              "loft_deg": 10.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max Driver",
+              "model_year": 2026,
+              "loft_deg": 12.0,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max.html",
+          "title": "Callaway Quantum Max Driver product page",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/callaway-quantum-max-driver-460cc-26-men",
+          "title": "retailer: Golfio, Callaway Quantum Max Driver",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-driver-2026",
+      "notes": "Three lofts, so the base clubs are empty. The 9.0° and the 10.5° are right and left. The 12.0° is left-hand custom only on the product page and on the spec chart. Golfio prints the 12° as RH/LH with a custom-only mark, and that hand is not stored. There is no women's length on this model's chart. Two shafts are printed, True Temper Denali Frost Silver and Mitsubishi Chemical Vanquish, and the product page says a listed shaft weight is a weight class, so the shaft, its weight and the swing weight are blank. One grip, Golf Pride Tour Velvet 360 Black Cap Chev 50g. The 50g is in the grip name. The 10g figure is the sole weight. OptiFit is eight configurations, and no degree span is printed on the maker's page, so loft range is blank. A USA 250 colourway page was not fetched, so it is not a variant. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names the Max driver and retail on 13 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-fast-driver-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Driver",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Driver",
+              "model_year": 2026,
+              "loft_deg": 10.5,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Vanquish",
+              "shaft_weight_g": 40.0,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline 360"
+            }
+          ]
+        },
+        {
+          "id": "10-5-womens",
+          "name": "10.5° Womens",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Driver",
+              "model_year": 2026,
+              "loft_deg": 10.5,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Eldio",
+              "shaft_weight_g": 40.0,
+              "length_in": 44.5,
+              "grip": "Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Driver",
+              "model_year": 2026,
+              "loft_deg": 12.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Vanquish",
+              "shaft_weight_g": 40.0,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline 360"
+            }
+          ]
+        },
+        {
+          "id": "12-0-womens",
+          "name": "12.0° Womens",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Driver",
+              "model_year": 2026,
+              "loft_deg": 12.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Eldio",
+              "shaft_weight_g": 40.0,
+              "length_in": 44.5,
+              "grip": "Lamkin ST Soft"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-fast.html",
+          "title": "Callaway Quantum Max Fast Driver product page",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-max-fast-womens.html",
+          "title": "Callaway Women's Quantum Max Fast Driver product page",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.10-5-womens",
+            "variants.10-5-womens.clubs.driver",
+            "variants.10-5-womens.clubs.driver.loft_deg",
+            "variants.10-5-womens.clubs.driver.lie_deg",
+            "variants.10-5-womens.clubs.driver.adjustable_hosel",
+            "variants.10-5-womens.clubs.driver.length_in",
+            "variants.12-0-womens",
+            "variants.12-0-womens.clubs.driver",
+            "variants.12-0-womens.clubs.driver.loft_deg",
+            "variants.12-0-womens.clubs.driver.lie_deg",
+            "variants.12-0-womens.clubs.driver.adjustable_hosel",
+            "variants.12-0-womens.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5-womens",
+            "variants.10-5-womens.clubs.driver",
+            "variants.10-5-womens.clubs.driver.loft_deg",
+            "variants.10-5-womens.clubs.driver.lie_deg",
+            "variants.10-5-womens.clubs.driver.length_in",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0-womens",
+            "variants.12-0-womens.clubs.driver",
+            "variants.12-0-womens.clubs.driver.loft_deg",
+            "variants.12-0-womens.clubs.driver.lie_deg",
+            "variants.12-0-womens.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-max-fast-sell-sheet-final.pdf",
+          "title": "retailer: Golf Centrum, Callaway Quantum Max Fast sell sheet",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.shaft_model",
+            "variants.10-5.clubs.driver.shaft_weight_g",
+            "variants.10-5.clubs.driver.grip",
+            "variants.10-5-womens",
+            "variants.10-5-womens.clubs.driver",
+            "variants.10-5-womens.clubs.driver.loft_deg",
+            "variants.10-5-womens.clubs.driver.lie_deg",
+            "variants.10-5-womens.clubs.driver.length_in",
+            "variants.10-5-womens.clubs.driver.shaft_model",
+            "variants.10-5-womens.clubs.driver.shaft_weight_g",
+            "variants.10-5-womens.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.lie_deg",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.shaft_model",
+            "variants.12-0.clubs.driver.shaft_weight_g",
+            "variants.12-0.clubs.driver.grip",
+            "variants.12-0-womens",
+            "variants.12-0-womens.clubs.driver",
+            "variants.12-0-womens.clubs.driver.loft_deg",
+            "variants.12-0-womens.clubs.driver.lie_deg",
+            "variants.12-0-womens.clubs.driver.length_in",
+            "variants.12-0-womens.clubs.driver.shaft_model",
+            "variants.12-0-womens.clubs.driver.shaft_weight_g",
+            "variants.12-0-womens.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-fast-driver-2026",
+      "notes": "Four variants, so the base clubs are empty: 10.5° and 12.0° at 45.75\", and the same two lofts at 44.5\" on the women's page. There is no 9°. Both product pages print right hand only. The spec chart prints RH/LH, and that hand is not stored. The sell sheet's last row merges Lamkin Crossline 360 with LH availability and prints No. Flex is blank: the men's shaft is printed (R2) and the women's (WMS), and neither word is a flex. Each build has one shaft at 40g, Mitsubishi Chemical Vanquish for men and Mitsubishi Chemical Eldio for women. The women's grip is Lamkin ST Soft. The lofts are marked Adjustable, and no degree span is printed, so loft range is blank. Swing weight is blank. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names the Max Fast driver and retail on 13 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-mini-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Mini",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "11-5",
+          "name": "11.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Mini",
+              "model_year": 2026,
+              "loft_deg": 11.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 44.0,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "11-5-womens",
+          "name": "11.5° Womens",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Mini",
+              "model_year": 2026,
+              "loft_deg": 11.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Eldio",
+              "shaft_weight_g": 40.0,
+              "length_in": 42.5,
+              "grip": "Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "13-5",
+          "name": "13.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Mini",
+              "model_year": 2026,
+              "loft_deg": 13.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 44.0,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "13-5-womens",
+          "name": "13.5° Womens",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Mini",
+              "model_year": 2026,
+              "loft_deg": 13.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Chemical Eldio",
+              "shaft_weight_g": 40.0,
+              "length_in": 42.5,
+              "grip": "Lamkin ST Soft"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-mini.html",
+          "title": "Callaway Quantum Mini Driver product page",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.11-5",
+            "variants.11-5.clubs.driver",
+            "variants.11-5.clubs.driver.loft_deg",
+            "variants.11-5.clubs.driver.lie_deg",
+            "variants.11-5.clubs.driver.adjustable_hosel",
+            "variants.11-5.clubs.driver.length_in",
+            "variants.13-5",
+            "variants.13-5.clubs.driver",
+            "variants.13-5.clubs.driver.loft_deg",
+            "variants.13-5.clubs.driver.lie_deg",
+            "variants.13-5.clubs.driver.adjustable_hosel",
+            "variants.13-5.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-mini-womens.html",
+          "title": "Callaway Women's Quantum Mini Driver product page",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.11-5-womens",
+            "variants.11-5-womens.clubs.driver",
+            "variants.11-5-womens.clubs.driver.loft_deg",
+            "variants.11-5-womens.clubs.driver.lie_deg",
+            "variants.11-5-womens.clubs.driver.adjustable_hosel",
+            "variants.11-5-womens.clubs.driver.length_in",
+            "variants.13-5-womens",
+            "variants.13-5-womens.clubs.driver",
+            "variants.13-5-womens.clubs.driver.loft_deg",
+            "variants.13-5-womens.clubs.driver.lie_deg",
+            "variants.13-5-womens.clubs.driver.adjustable_hosel",
+            "variants.13-5-womens.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/05/CA26SAL-QuantumMiniDriverSellSheetUpdates.pdf",
+          "title": "Callaway Quantum Mini Driver sell sheet",
+          "retrieved_at": "2026-11-30T22:09:40Z",
+          "fields": [
+            "variants.11-5",
+            "variants.11-5.clubs.driver",
+            "variants.11-5.clubs.driver.loft_deg",
+            "variants.11-5.clubs.driver.lie_deg",
+            "variants.11-5.clubs.driver.adjustable_hosel",
+            "variants.11-5.clubs.driver.grip",
+            "variants.11-5-womens",
+            "variants.11-5-womens.clubs.driver",
+            "variants.11-5-womens.clubs.driver.loft_deg",
+            "variants.11-5-womens.clubs.driver.lie_deg",
+            "variants.11-5-womens.clubs.driver.adjustable_hosel",
+            "variants.11-5-womens.clubs.driver.grip",
+            "variants.11-5-womens.clubs.driver.shaft_model",
+            "variants.11-5-womens.clubs.driver.shaft_weight_g",
+            "variants.13-5",
+            "variants.13-5.clubs.driver",
+            "variants.13-5.clubs.driver.loft_deg",
+            "variants.13-5.clubs.driver.lie_deg",
+            "variants.13-5.clubs.driver.adjustable_hosel",
+            "variants.13-5.clubs.driver.grip",
+            "variants.13-5-womens",
+            "variants.13-5-womens.clubs.driver",
+            "variants.13-5-womens.clubs.driver.loft_deg",
+            "variants.13-5-womens.clubs.driver.lie_deg",
+            "variants.13-5-womens.clubs.driver.adjustable_hosel",
+            "variants.13-5-womens.clubs.driver.grip",
+            "variants.13-5-womens.clubs.driver.shaft_model",
+            "variants.13-5-womens.clubs.driver.shaft_weight_g"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:09:40Z",
+      "raw_dir": "raw/club-set-callaway-quantum-mini-2026",
+      "notes": "Four variants, so the base clubs are empty. The product pages print 11.5° and 13.5° at 44\" for men and 42.5\" for women, lie 57.0°, right and left. The sell sheet prints 43.75\" and a women's 42.75\" on the 13.5° only, with the 11.5° women's length N/A, and those lengths are not stored. The men's shafts are Fujikura Ventus Black/Charcoal 60g (S, X) and True Temper Denali Frost Silver 50g (R, S) and 60g (S), so the men's shaft is blank. The women's shaft is Mitsubishi Chemical Eldio 40g, labeled WMS, so flex is blank. The men's grip is Golf Pride Tour Velvet 360. The women's grip is Lamkin ST Soft. OptiFit 4 is seven settings, and no degree span is printed, so loft range is blank. The press release also announces the Quantum Ti fairway, which is not this finding. The year is that release, 15 April 2026, retail 29 April."
     },
     {
       "finding_id": "club-set-cleveland-launcher-xl-halo-irons-2021",

@@ -2568,7 +2568,8 @@
       "type": "driver",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-d-driver-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-driver-2026",
@@ -2580,7 +2581,8 @@
       "type": "driver",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-driver-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-fast-driver-2026",
@@ -2592,7 +2594,8 @@
       "type": "driver",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-fast-driver-2026"
     },
     {
       "id": "club-set-callaway-quantum-mini-2026",
@@ -2604,7 +2607,8 @@
       "type": "driver",
       "source": "https://www.golfmonthly.com/news/callaway-launches-new-mini-driver-rocket-fairway-woods-and-zero-torque-putters",
       "note": "mini driver; announced 2026-04-16, shelves 2026-04-29",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-mini-2026"
     },
     {
       "id": "club-set-callaway-quantum-triple-diamond-driver-2026",
