@@ -1,0 +1,280 @@
+{
+  "finding_id": "club-set-callaway-quantum-max-fast-fairway-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Max Fast Fairway",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "3w-womens",
+      "name": "3W Womens",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Fairway",
+          "model_year": 2026,
+          "loft_deg": 16.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0,
+          "swing_weight": "C4"
+        }
+      ]
+    },
+    {
+      "id": "5w-womens",
+      "name": "5W Womens",
+      "clubs": [
+        {
+          "club": "5w",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Fairway",
+          "model_year": 2026,
+          "loft_deg": 19.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 41.5,
+          "swing_weight": "C4"
+        }
+      ]
+    },
+    {
+      "id": "7w-womens",
+      "name": "7W Womens",
+      "clubs": [
+        {
+          "club": "7w",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Fairway",
+          "model_year": 2026,
+          "loft_deg": 22.0,
+          "lie_deg": 59.0,
+          "length_in": 41.0,
+          "swing_weight": "C4"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Fairway",
+      "model_year": 2026,
+      "loft_deg": 16.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi Chemical Vanquish",
+      "length_in": 43.25,
+      "swing_weight": "D1",
+      "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+    },
+    {
+      "club": "5w",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Fairway",
+      "model_year": 2026,
+      "loft_deg": 19.0,
+      "lie_deg": 58.5,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi Chemical Vanquish",
+      "length_in": 42.75,
+      "swing_weight": "D1",
+      "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+    },
+    {
+      "club": "7w",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Fairway",
+      "model_year": 2026,
+      "loft_deg": 22.0,
+      "lie_deg": 59.0,
+      "shaft_model": "Mitsubishi Chemical Vanquish",
+      "length_in": 42.25,
+      "swing_weight": "D1",
+      "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-fast.html",
+      "title": "Callaway Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in"
+      ]
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-fast-womens.html",
+      "title": "Callaway Women's Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "variants.3w-womens",
+        "variants.3w-womens.clubs.3w",
+        "variants.3w-womens.clubs.3w.loft_deg",
+        "variants.3w-womens.clubs.3w.lie_deg",
+        "variants.3w-womens.clubs.3w.length_in",
+        "variants.3w-womens.clubs.3w.adjustable_hosel",
+        "variants.5w-womens",
+        "variants.5w-womens.clubs.5w",
+        "variants.5w-womens.clubs.5w.loft_deg",
+        "variants.5w-womens.clubs.5w.lie_deg",
+        "variants.5w-womens.clubs.5w.length_in",
+        "variants.5w-womens.clubs.5w.adjustable_hosel",
+        "variants.7w-womens",
+        "variants.7w-womens.clubs.7w",
+        "variants.7w-womens.clubs.7w.loft_deg",
+        "variants.7w-womens.clubs.7w.lie_deg",
+        "variants.7w-womens.clubs.7w.length_in"
+      ]
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "variants.3w-womens",
+        "variants.3w-womens.clubs.3w",
+        "variants.3w-womens.clubs.3w.loft_deg",
+        "variants.3w-womens.clubs.3w.lie_deg",
+        "variants.3w-womens.clubs.3w.length_in",
+        "variants.3w-womens.clubs.3w.adjustable_hosel",
+        "variants.5w-womens",
+        "variants.5w-womens.clubs.5w",
+        "variants.5w-womens.clubs.5w.loft_deg",
+        "variants.5w-womens.clubs.5w.lie_deg",
+        "variants.5w-womens.clubs.5w.length_in",
+        "variants.5w-womens.clubs.5w.adjustable_hosel",
+        "variants.7w-womens",
+        "variants.7w-womens.clubs.7w",
+        "variants.7w-womens.clubs.7w.loft_deg",
+        "variants.7w-womens.clubs.7w.lie_deg",
+        "variants.7w-womens.clubs.7w.length_in"
+      ]
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-fast.html",
+      "title": "Callaway Golf Europe Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.3w.shaft_model",
+        "clubs.3w.swing_weight",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.5w.shaft_model",
+        "clubs.5w.swing_weight",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.shaft_model",
+        "clubs.7w.swing_weight"
+      ]
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-fast-womens.html",
+      "title": "Callaway Golf Europe Women's Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "variants.3w-womens",
+        "variants.3w-womens.clubs.3w",
+        "variants.3w-womens.clubs.3w.loft_deg",
+        "variants.3w-womens.clubs.3w.lie_deg",
+        "variants.3w-womens.clubs.3w.length_in",
+        "variants.3w-womens.clubs.3w.adjustable_hosel",
+        "variants.3w-womens.clubs.3w.swing_weight",
+        "variants.5w-womens",
+        "variants.5w-womens.clubs.5w",
+        "variants.5w-womens.clubs.5w.loft_deg",
+        "variants.5w-womens.clubs.5w.lie_deg",
+        "variants.5w-womens.clubs.5w.length_in",
+        "variants.5w-womens.clubs.5w.adjustable_hosel",
+        "variants.5w-womens.clubs.5w.swing_weight",
+        "variants.7w-womens",
+        "variants.7w-womens.clubs.7w",
+        "variants.7w-womens.clubs.7w.loft_deg",
+        "variants.7w-womens.clubs.7w.lie_deg",
+        "variants.7w-womens.clubs.7w.length_in",
+        "variants.7w-womens.clubs.7w.swing_weight"
+      ]
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-fast-fairway-wood-26-men",
+      "title": "retailer: Golfio, Callaway Quantum Max Fast Fairway Wood",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.3w.shaft_model",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.5w.shaft_model",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.shaft_model",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:37:16Z",
+  "raw_dir": "raw/club-set-callaway-quantum-max-fast-fairway-2026",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base, all right hand only. The 9-wood is printed and is not a club. There is no 3HL. Women's lengths are a variant of each stored head. The 7-wood is not marked Adjustable, and OptiFit4 is headed 3W-5W, so the 7-wood hosel is blank. The US page says seven configurations and the Europe page says eight, and neither prints a degree span, so loft range is blank. One men's shaft, Mitsubishi Chemical Vanquish. Flex is R2, so it is blank. The Europe column is Weight Class 40g and Golfio's column is Weight 40g, so 40g is not stored. Swing weight is D1. One men's grip, LAMKIN CROSSLINE 360 BLACK CAP (33G), from the retailer; the maker's pages do not print a grip. The women's Europe row names Mitsubishi Chemical, flex L, weight class 40g and swing weight C4, and no shaft model, so the women's shaft is blank. Flex is the letter L, so it is blank, and 40g is not stored. Swing weight C4 is stored. Golfio names Mitsubishi Eldio White/Silver 40 Graphite, swing weight D0, a 5-wood length of 41 inches and a grip, which are not stored. The 40g in Speed Wave 2.0 is weight placed low and forward. The spec chart also prints the other Quantum fairways; those sections are not this finding. The year is the 16 January 2026 press release, which names Max Fast among the fairway woods and retail on 13 February."
+}

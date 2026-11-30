@@ -1,0 +1,94 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Ti Fairway",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Ti Fairway Woods 2026 specifications loft lie length site:callawaygolf.com",
+      "results": [
+        {
+          "title": "Quantum Ti Fairway Woods | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-ti.html"
+        },
+        {
+          "title": "Callaway Golf Announces Quantum Mini Driver and Quantum Ti Fairway Woods",
+          "url": "https://www.callawaygolf.com/press/callaway-golf-announces-quantum-mini-driver-and-ti-fairway-woods"
+        }
+      ]
+    },
+    {
+      "query": "site:golfio.com Callaway Quantum Ti Fairway Wood 2026 shaft grip",
+      "results": [
+        {
+          "title": "Callaway Quantum Ti Fairway Wood - 26 Men",
+          "url": "https://www.golfio.com/products/callaway-quantum-ti-fairway-wood-26-men"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-ti.html",
+      "title": "Callaway Quantum Ti Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "Men's Quantum Ti Fairway Woods Product Specs\n| CLUB | LOFT | LIE | CC | LENGTH | AVAILABILITY |\n| 3W | 15° | 56° | 170 CC | 43.25\" | RH/LH |\n| 5W | 18° | 56.5° | 155 CC | 42.75\" | RH/CUSTOM ONLY FOR LH |\nSpeed Wave 2.0 positions up to 70g of tungsten low and forward\n## OptiFit4 Hosel Adjustability (3W-5W)\noffering eight total configurations",
+      "read": {
+        "clubs.3w.loft_deg": "15°",
+        "clubs.3w.lie_deg": "56°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.5w.lie_deg": "56.5°",
+        "clubs.5w.length_in": "42.75\""
+      }
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-ti.html",
+      "title": "Callaway Golf Europe Quantum Ti Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "### Mens 2026 Quantum Ti Fairway Wood Product Specs\n| 3W | 15° | 56° | 170 CC | 43.25\" | RH/LH |\n| 5W | 18° | 56.5° | 155 CC | 42.75\" | RH/CUSTOM ONLY FOR LH |\n#### DENALI FROST SILVER\n| MANUFACTURER | SWINGWEIGHT | FLEX | WEIGHT CLASS | LAUNCH |\n| PROJECT X | D2 | Regular | 60g | MID |\n| PROJECT X | D2 | Stiff | 60g | MID |\n| PROJECT X | D3 | Stiff | 70g | MID |\n| PROJECT X | D3 | X-Stiff | 70g | MID |\npositions up to 40g of tungsten\noffering seven total configurations",
+      "read": {
+        "shaft": "PROJECT X DENALI FROST SILVER",
+        "swing": "D2 and D3",
+        "weight class": "60g and 70g"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-ti-fairway-wood-26-men",
+      "title": "retailer: Golfio, Callaway Quantum Ti Fairway Wood",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "| 3W | 15° | 56° | 170cc | 43.25\" | RH/LH |\n| 5W | 18° | 56.5° | 155cc | 42.75\" | RH/CUSTOM ONLY FOR LH |\nHand/Loft: RH - 3, 5 / LH - 3, 5 Custom Only\n##### TRUE TEMPER DENALI FROST SILVER - SHAFT\n| Regular | 60g | D2 | Mid |\n| Stiff | 60g | D2 | Mid |\n| Stiff | 70g | D3 | Mid |\n| X-Stiff | 70g | D3 | Mid |\n##### GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G - GRIP - GRIP\noffering eight total configurations\npositions up to 70g of tungsten",
+      "read": {
+        "grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G",
+        "shaft maker": "TRUE TEMPER"
+      }
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": false,
+      "quoted": "QUANTUM Ti FAIRWAY\n| CLUB | LOFT | LIE | LENGTH | CC | | AVAILABILITY |\n| 3W | 15° | 56° | 43.25” | 170 CC | | RH/LH |\n| 5W | 18° | 56.5° | 42.75” | 155 CC | LH Custom Only | |\nThe 5-wood row's last cells did not line up with the header.",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-announces-quantum-mini-driver-and-ti-fairway-woods",
+      "title": "Callaway Golf Announces Quantum Mini Driver and Quantum Ti Fairway Woods",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "Date Published: April 15, 2026\ntoday announced new Quantum Mini Drivers and Quantum Ti Fairways, which will all be available at retail on April 29.\nThey’re available at a retail price of $549.99 each.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-announces-quantum-mini-driver-and-ti-fairway-woods",
+    "words": "Date Published: April 15, 2026. Quantum Ti Fairways available at retail on April 29."
+  },
+  "answer": "FOUND club-set-callaway-quantum-ti-fairway-2026: 2 slots; blank: shaft, swing weight, loft range, no women's build."
+}

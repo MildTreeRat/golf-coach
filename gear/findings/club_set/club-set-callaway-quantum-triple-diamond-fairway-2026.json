@@ -1,0 +1,142 @@
+{
+  "finding_id": "club-set-callaway-quantum-triple-diamond-fairway-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Triple Diamond Fairway",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "Callaway",
+      "model": "Quantum Triple Diamond Fairway",
+      "model_year": 2026,
+      "loft_deg": 15.0,
+      "lie_deg": 55.0,
+      "adjustable_hosel": true,
+      "length_in": 43.25,
+      "grip": "GOLF PRIDE TOUR VELVET 360"
+    },
+    {
+      "club": "5w",
+      "make": "Callaway",
+      "model": "Quantum Triple Diamond Fairway",
+      "model_year": 2026,
+      "loft_deg": 18.0,
+      "lie_deg": 55.5,
+      "adjustable_hosel": true,
+      "length_in": 42.75,
+      "grip": "GOLF PRIDE TOUR VELVET 360"
+    },
+    {
+      "club": "7w",
+      "make": "Callaway",
+      "model": "Quantum Triple Diamond Fairway",
+      "model_year": 2026,
+      "loft_deg": 21.0,
+      "lie_deg": 56.0,
+      "length_in": 42.25,
+      "grip": "GOLF PRIDE TOUR VELVET 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-triple-diamond.html",
+      "title": "Callaway Quantum Triple Diamond Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in"
+      ]
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-triple-diamond.html",
+      "title": "Callaway Golf Europe Quantum Triple Diamond Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in"
+      ]
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in"
+      ]
+    },
+    {
+      "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-fwy-td-sell-sheet-final.pdf",
+      "title": "Callaway Quantum Triple Diamond Fairway sell sheet",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "clubs.3w.grip",
+        "clubs.5w.grip",
+        "clubs.7w.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:37:16Z",
+  "raw_dir": "raw/club-set-callaway-quantum-triple-diamond-fairway-2026",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base. There is no 3HL and no women's length. The 3-wood and the 5-wood are marked Adjustable. OptiFit4 is headed 3W-5W, so the 7-wood hosel is blank. The US page says seven configurations and the Europe page says eight, and neither prints a degree span, so loft range is blank. The US product page heads its table MEN'S QUANTUM MAX FAIRWAY WOODS PRODUCT SPECS. The numbers match the Europe page and the sell sheet, which are headed Triple Diamond, and those numbers are stored. The comparison lines that list a 3HL, a heavenwood, a 9-wood and an 11-wood are other models and are not stored. The product pages print the 3-wood RH/LH, the 5-wood right hand with left-hand custom only, and the 7-wood right hand only. The sell sheet's left-hand column prints Custom Only, Custom Only and No. That hand is not a stored field. The shaft is blank. The sell sheet prints Fujikura Ventus Black/Charcoal 70g in S and X. The Europe page also prints True Temper Denali Frost Silver at weight class 60g and swing weight D3, and Fujikura Ventus Black at 70g and 80g with swing weights D2 and D3. None of those is stored. One grip, GOLF PRIDE TOUR VELVET 360, from the sell sheet. The 40g figure is tungsten placed low and forward. The spec chart prints the other Quantum fairways; this finding is only the Triple Diamond Fairway section. The year is the 16 January 2026 press release, which names Triple Diamond among the fairway woods and retail on 13 February."
+}

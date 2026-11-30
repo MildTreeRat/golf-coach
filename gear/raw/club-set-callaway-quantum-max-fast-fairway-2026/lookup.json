@@ -1,0 +1,172 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Max Fast Fairway",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Max Fast Fairway 2026 specifications loft lie length",
+      "results": [
+        {
+          "title": "Quantum Max Fast Fairway Woods | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-fast.html"
+        },
+        {
+          "title": "DRIVERS FAIRWAYS HYBRIDS",
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf"
+        },
+        {
+          "title": "Callaway Quantum Max Fast Fairway Woods - Carl's Golfland",
+          "url": "https://www.carlsgolfland.com/callaway-quantum-max-fast-fairway-woods"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Quantum Max Fast Fairway women's shaft grip swing weight",
+      "results": [
+        {
+          "title": "Women's Quantum Max Fast Fairway Woods",
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-fast-womens.html"
+        },
+        {
+          "title": "Quantum Max Fast Fairway Woods | Callaway Golf Europe",
+          "url": "https://eu.callawaygolf.com/en/golf-clubs/fairway-woods/fwoods-2026-quantum-max-fast.html"
+        }
+      ]
+    },
+    {
+      "query": "site:golfio.com Callaway Quantum Max Fast Fairway Wood 2026",
+      "results": [
+        {
+          "title": "Callaway Quantum Max Fast Fairway Wood - 26 Men",
+          "url": "https://www.golfio.com/products/callaway-quantum-max-fast-fairway-wood-26-men"
+        },
+        {
+          "title": "Callaway Quantum Max Fast Fairway Wood - 26 Women",
+          "url": "https://www.golfio.com/products/callaway-quantum-max-fast-fairway-wood-26-women"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-fast.html",
+      "title": "Callaway Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "# Quantum Max Fast Fairway Woods\n| CLUB | LOFT | LIE | CC | LENGTH | AVAILABILITY |\n| 3W(Adjustable) | 16° | 58° | 170 CC | 43.25\" | RH |\n| 5W(Adjustable) | 19° | 58.5° | 150 CC | 42.75\" | RH |\n| 7W | 22° | 59° | 145 CC | 42.25\" | RH |\n| 9W | 25° | 59.5° | 140 CC | 41.75\" | RH |\n## OptiFit4 Hosel Adjustability (3W-5W)\nFeatures independent loft and lie adjustability, offering seven total configurations to fine-tune launch angle and shot shape.\nPositions up to 40g of weight low and forward for faster ball speeds and consistent launch.",
+      "read": {
+        "clubs.3w.loft_deg": "16°",
+        "clubs.3w.lie_deg": "58°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.5w.loft_deg": "19°",
+        "clubs.5w.lie_deg": "58.5°",
+        "clubs.5w.length_in": "42.75\"",
+        "clubs.7w.loft_deg": "22°",
+        "clubs.7w.lie_deg": "59°",
+        "clubs.7w.length_in": "42.25\""
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-fast-womens.html",
+      "title": "Callaway Women's Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "# Women's Quantum Max Fast Fairway Woods\n| CLUB | LOFT | LIE | CC | WOMENS LENGTH | AVAILABILITY |\n| 3W(Adjustable) | 16° | 58° | 170 CC | 42\" | RH |\n| 5W(Adjustable) | 19° | 58.5° | 150 CC | 41.5\" | RH |\n| 7W | 22° | 59° | 145 CC | 41\" | RH |\n| 9W | 25° | 59.5° | 140 CC | 40.5\" | RH |\n## OptiFit4 Hosel Adjustability (3W-5W)\nFeatures independent loft and lie adjustability, offering seven total configurations to fine-tune launch angle and shot shape.",
+      "read": {
+        "variants.3w-womens.clubs.3w.length_in": "42\"",
+        "variants.5w-womens.clubs.5w.length_in": "41.5\"",
+        "variants.7w-womens.clubs.7w.length_in": "41\""
+      }
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "QUANTUM MAX FAST FAIRWAY\n| CLUB | LOFT | LIE | LENGTH | WMS LENGTH | CC | AVAILABILITY |\n| 3W (Adj) | 16° | 58° | 43.25” | 42” | 170 CC | RH |\n| 5W (Adj) | 19° | 58.5° | 42.75” | 41.5” | 150 CC | RH |\n| 7W | 22° | 59° | 42.25” | 41” | 145 CC | RH |\n| 9W | 25° | 59.5° | 41.75” | 40.5” | 140 CC | RH |\n©2026 Callaway Golf Company.",
+      "read": {
+        "clubs.3w.length_in": "43.25”",
+        "variants.3w-womens.clubs.3w.length_in": "42”",
+        "variants.5w-womens.clubs.5w.length_in": "41.5”",
+        "variants.7w-womens.clubs.7w.length_in": "41”"
+      }
+    },
+    {
+      "url": "https://eu.callawaygolf.com/en/golf-clubs/fairway-woods/fwoods-2026-quantum-max-fast.html",
+      "title": "Callaway Golf Europe Quantum Max Fast Fairway Woods, live page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": false,
+      "quoted": "# Quantum Max Fast Fairway Woods\n## OptiFit4 Hosel Adjustability (3W-5W)\nFeatures independent loft and lie adjustability, offering eight total configurations to fine-tune launch angle and shot shape.\nThe product specs table did not render on this page.",
+      "read": {}
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-fast.html",
+      "title": "Callaway Golf Europe Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "### Mens Quantum Max Fast Fairway Woods Product Specs\n| CLUB | LOFT | LIE | CC | LENGTH | AVAILABILITY |\n| 3W(Adjustable) | 16° | 58° | 170 CC | 43.25\" | RH |\n| 5W(Adjustable) | 19° | 58.5° | 150 CC | 42.75\" | RH |\n| 7W | 22° | 59° | 145 CC | 42.25\" | RH |\n| 9W | 25° | 59.5° | 140 CC | 41.75\" | RH |\n#### VANQUISH\n| MANUFACTURER | SWINGWEIGHT | FLEX | WEIGHT CLASS | LAUNCH |\n| MITSUBISHI CHEMICAL | D1 | R2 | 40g | MID-HIGH |\noffering eight total configurations",
+      "read": {
+        "clubs.3w.shaft_model": "VANQUISH / MITSUBISHI CHEMICAL",
+        "clubs.3w.swing_weight": "D1",
+        "clubs.3w.shaft_flex": "R2",
+        "shaft weight class": "40g"
+      }
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-fast-womens.html",
+      "title": "Callaway Golf Europe Women's Quantum Max Fast Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "### Womens Women's Quantum Max Fast Fairway Woods Product Specs\n| CLUB | LOFT | LIE | CC | WOMENS LENGTH | AVAILABILITY |\n| 3W(Adjustable) | 16° | 58° | 170 CC | 42\" | RH |\n| 5W(Adjustable) | 19° | 58.5° | 150 CC | 41.5\" | RH |\n| 7W | 22° | 59° | 145 CC | 41\" | RH |\n| 9W | 25° | 59.5° | 140 CC | 40.5\" | RH |\n| MANUFACTURER | SWINGWEIGHT | FLEX | WEIGHT CLASS | LAUNCH |\n| MITSUBISHI CHEMICAL | C4 | L | 40g | HIGH |\nThe table has no shaft-model heading. offering eight total configurations",
+      "read": {
+        "variants.3w-womens.clubs.3w.swing_weight": "C4",
+        "flex": "L",
+        "weight class": "40g",
+        "manufacturer": "MITSUBISHI CHEMICAL"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-fast-fairway-wood-26-men",
+      "title": "retailer: Golfio, Callaway Quantum Max Fast Fairway Wood",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "| 3W(Adjustable) | 16° | 58° | 170cc | 43.25\" | RH |\n| 5W(Adjustable) | 19° | 58.5° | 150cc | 42.75\" | RH |\n| 7W | 22° | 59° | 145cc | 42.25\" | RH |\n| 9W | 25° | 59.5° | 140cc | 41.75\" | RH |\n##### MITSUBISHI CHEMICAL VANQUISH - SHAFT\n| Flex | Weight | Swingweight | Launch |\n| R2 | 40g | D1 | Mid-High |\n##### LAMKIN CROSSLINE 360 BLACK CAP (33G) - GRIP\noffering seven total configurations",
+      "read": {
+        "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)",
+        "shaft": "MITSUBISHI CHEMICAL VANQUISH",
+        "swing_weight": "D1",
+        "weight column": "40g"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-fast-fairway-wood-26-women",
+      "title": "retailer: Golfio, Callaway Quantum Max Fast Fairway Wood women",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": false,
+      "quoted": "| 3W(Adjustable) | 16° | 58° | 170cc | 42\" | RH |\n| 5W(Adjustable) | 19° | 58.5° | 150cc | 41\" | RH |\n| 7W | 22° | 59° | 145cc | 41\" | RH |\n| 9W | 25° | 59.5° | 140cc | 40.5\" | RH |\n##### MITSUBISHI ELDIO WHITE/SILVER 40 GRAPHITE - SHAFT\n| Flex | Weight | Swingweight | Launch |\n| L | 40g | D0 | High |\n##### LAMKIN COMFORT ST +2 SOFT CHEVRON BLACK (33G) - GRIP",
+      "read": {
+        "5w length": "41\"",
+        "swing_weight": "D0",
+        "shaft": "MITSUBISHI ELDIO WHITE/SILVER 40 GRAPHITE",
+        "grip": "LAMKIN COMFORT ST +2 SOFT CHEVRON BLACK (33G)"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+      "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons and Hybrids",
+      "retrieved_at": "2026-11-30T22:37:16Z",
+      "used": true,
+      "quoted": "Date Published: January 16, 2026\nQuantum Fairway Woods are available in Max, Max D, Triple Diamond, and Max Fast models.\nQuantum Drivers, Fairway Woods, and Hybrids will all be available at retail in the U.S. starting February 13th.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+    "words": "Date Published: January 16, 2026. Quantum Fairway Woods are available in Max, Max D, Triple Diamond, and Max Fast models. Retail in the U.S. starting February 13th."
+  },
+  "answer": "FOUND club-set-callaway-quantum-max-fast-fairway-2026: 3 slots and 3 women's variants; blank: 9-wood has no slot, loft range, flex, shaft weight, women's shaft and women's grip."
+}

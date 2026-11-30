@@ -2923,7 +2923,8 @@
       "type": "fairway",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-fast-fairway-2026"
     },
     {
       "id": "club-set-callaway-quantum-ti-fairway-2026",
@@ -2935,7 +2936,8 @@
       "type": "fairway",
       "source": "https://www.golfmonthly.com/news/callaway-launches-new-mini-driver-rocket-fairway-woods-and-zero-torque-putters",
       "note": "titanium fairway wood, 3 and 5 wood; announced 2026-04-16",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-ti-fairway-2026"
     },
     {
       "id": "club-set-callaway-quantum-triple-diamond-fairway-2026",
@@ -2947,7 +2949,8 @@
       "type": "fairway",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-triple-diamond-fairway-2026"
     },
     {
       "id": "club-set-callaway-rogue-st-max-hybrid-2022",
@@ -3150,7 +3153,8 @@
       "type": "hybrid",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-fast-hybrid-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-hybrid-2026",
