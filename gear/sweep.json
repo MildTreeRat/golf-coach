@@ -1045,7 +1045,8 @@
       "type": "driver",
       "source": "https://www.golfmagic.com/equipment/news/taylormade-golf-introduces-kalea-gold-premium-womens-line",
       "note": "Women's line; retail Sept 6 2024.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-kalea-gold-driver-2024"
     },
     {
       "id": "club-set-taylormade-qi10-driver-2024",
@@ -1056,7 +1057,8 @@
       "model_year": 2024,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi10-driver-2024"
     },
     {
       "id": "club-set-taylormade-qi10-ls-2024",
@@ -1067,7 +1069,8 @@
       "model_year": 2024,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi10-ls-2024"
     },
     {
       "id": "club-set-taylormade-qi10-max-driver-2024",
@@ -1078,7 +1081,8 @@
       "model_year": 2024,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi10-max-driver-2024"
     },
     {
       "id": "club-set-taylormade-qi35-driver-2025",

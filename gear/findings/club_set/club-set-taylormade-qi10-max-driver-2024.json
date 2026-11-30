@@ -1,0 +1,146 @@
+{
+  "finding_id": "club-set-taylormade-qi10-max-driver-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi10 Max Driver",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Driver",
+          "model_year": 2024,
+          "loft_deg": 9.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Driver",
+          "model_year": 2024,
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Driver",
+          "model_year": 2024,
+          "loft_deg": 12.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "women-s-10-5",
+      "name": "Women's 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Driver",
+          "model_year": 2024,
+          "loft_deg": 10.5,
+          "length_in": 44.0,
+          "swing_weight": "D0",
+          "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+        }
+      ]
+    },
+    {
+      "id": "women-s-12-0",
+      "name": "Women's 12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Driver",
+          "model_year": 2024,
+          "loft_deg": 12.0,
+          "length_in": 44.0,
+          "swing_weight": "D0",
+          "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781410067697/docs/productspecs/2024/Qi10_Max_Driver_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Max driver sell sheet (2024 product specs)",
+      "retrieved_at": "2026-11-30T16:20:44Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.12-0.clubs.driver.grip",
+        "variants.women-s-10-5",
+        "variants.women-s-10-5.clubs.driver",
+        "variants.women-s-10-5.clubs.driver.loft_deg",
+        "variants.women-s-10-5.clubs.driver.length_in",
+        "variants.women-s-10-5.clubs.driver.swing_weight",
+        "variants.women-s-10-5.clubs.driver.grip",
+        "variants.women-s-12-0",
+        "variants.women-s-12-0.clubs.driver",
+        "variants.women-s-12-0.clubs.driver.loft_deg",
+        "variants.women-s-12-0.clubs.driver.length_in",
+        "variants.women-s-12-0.clubs.driver.swing_weight",
+        "variants.women-s-12-0.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:20:44Z",
+  "raw_dir": "raw/club-set-taylormade-qi10-max-driver-2024",
+  "notes": "Five variants, so the base clubs are empty. Men's lie is 58°-62° and women's lie is 56°-60°, so lie is blank. Two men's shafts are named, so the men's shaft is blank. The women's shaft line did not read as a model name, so that shaft is blank. The women's sleeve is not printed on the women's section. The 4° loft sleeve (+/-2°) is not stored as a loft range. The custom booklet, updated 1/5/24, prints the women's driver at swing weight C7 and lie 58°-62°, and those figures are not stored. The women's product page returned 301. 10,000 g/cm is MOI, not a head weight. The sheet is copyright 2023. Retail is the 9 January 2024 release."
+}

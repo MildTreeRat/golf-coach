@@ -1,0 +1,102 @@
+{
+  "finding_id": "club-set-taylormade-qi10-driver-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi10 Driver",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Driver",
+          "model_year": 2024,
+          "loft_deg": 9.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Driver",
+          "model_year": 2024,
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi10 Driver",
+          "model_year": 2024,
+          "loft_deg": 12.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/TM23CWD002-Qi10-Driver-Sell-Sheet-v5-HI.pdf",
+      "title": "TaylorMade Qi10 driver sell sheet (2024 product specs)",
+      "retrieved_at": "2026-11-30T16:18:15Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.12-0.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:18:15Z",
+  "raw_dir": "raw/club-set-taylormade-qi10-driver-2024",
+  "notes": "Three lofts, so the base clubs are empty. Lie is 56°-60°, so it is blank. Two shafts are named, so the shaft is blank. The 12.0° is right hand only. The sleeve is the sheet's 4° loft sleeve (+/-2°), and that span is not stored as a loft range. The live product page returned 301. A search snippet of that page listed an 8° row, and the sheet does not, so there is no 8° variant. The sheet is copyright 2023. Retail is the 9 January 2024 release."
+}

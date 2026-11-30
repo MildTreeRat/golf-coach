@@ -1,0 +1,76 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 LS",
+    "year": 2024
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 LS driver 2024 sell sheet loft length specifications PDF",
+      "results": [
+        {
+          "title": "Qi10 LS driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2024/TM23CWD002-Qi10-LS-Driver-Sell-Sheet-v6-HI.pdf"
+        },
+        {
+          "title": "Qi10 LS Driver",
+          "url": "https://www.taylormadegolf.com/Qi10-LS-Driver/M1405807.html?lang=en_US"
+        },
+        {
+          "title": "2024 custom component booklet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1788756880930/docs/productspecs/2024/2024_Custom_Shafts.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2024/TM23CWD002-Qi10-LS-Driver-Sell-Sheet-v6-HI.pdf",
+      "title": "TaylorMade Qi10 LS driver sell sheet (2024 product specs)",
+      "retrieved_at": "2026-11-30T16:19:17Z",
+      "used": true,
+      "quoted": "• Control flight by sliding the 18g weight to create the desired draw or fade bias.\n• Adjust loft by using the included 4° loft sleeve (+/-2°).\nCLUB LOFT HAND LIE VOLUME LENGTH SW Qi10 LS 8.0° RH 54°-58° 460cc 45.75\" D4 Qi10 LS 9.0° RH/LH 54°-58° 460cc 45.75\" D4 Qi10 LS 10.5° RH/LH 54°-58° 460cc 45.75\" D4\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2023 Taylor Made Golf Company, Inc.\nSHAFT (MID FLIGHT) SHAFT (MID FLIGHT)\nMitsubishi Tensei AV Limited Blue 65 (R, S, X) Mitsubishi Tensei AV Limited Black 65 (S, X)\nGRIP\nGolf Pride Z-Grip Black/Blue 0.600 52g\nLAUNCH AND SPIN FLIGHT BIAS Mid-Launch / Low-Spin Adjustable Flight Bias\n## DRIVER",
+      "read": {
+        "lofts": "8.0° RH, 9.0° RH/LH, 10.5° RH/LH",
+        "lie": "54°-58°",
+        "volume": "460cc",
+        "length": "45.75\"",
+        "swing_weight": "D4",
+        "sliding_weight": "18g",
+        "sleeve": "4° loft sleeve (+/-2°)",
+        "shafts": "Mitsubishi Tensei AV Limited Blue 65 (R, S, X); Mitsubishi Tensei AV Limited Black 65 (S, X)",
+        "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g",
+        "category": "DRIVER"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1788756880930/docs/productspecs/2024/2024_Custom_Shafts.pdf",
+      "title": "TaylorMade 2024 custom component booklet",
+      "retrieved_at": "2026-11-30T16:19:17Z",
+      "used": false,
+      "quoted": "Updated as of 1/5/24\n| Qi10 LS DRIVER | 8° | RH | 54°-58° | 460CC | 45.75\" | D4 |\n| Qi10 LS DRIVER | 9° | RH/LH | 54°-58° | 460CC | 45.75\" | D4 |\n| Qi10 LS DRIVER | 10.5° | RH/LH | 54°-58° | 460CC | 45.75\" | D4 |\nTAYLORMADE JUNIOR SPEC EQUIPMENT\n| DRIVERS | LENGTH |\n| Qi10 LS DRIVER | 40\" |",
+      "read": {
+        "standard_length": "45.75\"",
+        "junior_length": "40\""
+      }
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+      "title": "PGA Tour, TaylorMade unveils 2024 Qi10 drivers (9 Jan 2024)",
+      "retrieved_at": "2026-11-30T16:19:17Z",
+      "used": false,
+      "quoted": "Jan 9, 2024\nQi10 LS also incorporates a new, more efficient moveable weight that features a single 18-gram steel sliding weight housed by an innovative track system.\nThe entire Qi10 family of drivers features a 4-degree loft sleeve (+/- 2)\nQi10 Max, Qi10 LS and Qi10 are available for pre-order at www.taylormadegolf.com and at retail starting Jan. 9 and available in stores Feb. 2.",
+      "read": {
+        "sliding_weight": "18-gram",
+        "retail": "Jan. 9"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+    "words": "Jan 9, 2024; Qi10 LS available for pre-order and at retail starting Jan. 9"
+  },
+  "answer": "FOUND club-set-taylormade-qi10-ls-2024: 3 variants, 8.0 9.0 and 10.5, length 45.75, swing weight D4, one grip; blank: lie, shaft (two), loft range, head weight (18 g is the sliding weight)."
+}

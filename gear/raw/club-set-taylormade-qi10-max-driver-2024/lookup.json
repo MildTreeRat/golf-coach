@@ -1,0 +1,94 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Max Driver",
+    "year": 2024
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 Max Driver 2024 sell sheet loft length women's specifications PDF",
+      "results": [
+        {
+          "title": "Qi10 Max Women's Driver",
+          "url": "https://www.taylormadegolf.com/Qi10-Max-Women%27s-Driver/M1424103.html?lang=en_US"
+        },
+        {
+          "title": "2024 custom component booklet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1788756880930/docs/productspecs/2024/2024_Custom_Shafts.pdf"
+        }
+      ]
+    },
+    {
+      "query": "TM23CWD002 Qi10 Max Driver Sell Sheet PDF taylormadegolf productspecs 2024",
+      "results": [
+        {
+          "title": "Qi10 Max driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781410067697/docs/productspecs/2024/Qi10_Max_Driver_Sell_Sheet.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781410067697/docs/productspecs/2024/Qi10_Max_Driver_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Max driver sell sheet (2024 product specs)",
+      "retrieved_at": "2026-11-30T16:20:44Z",
+      "used": true,
+      "quoted": "• Adjust loft by using the included 4° loft sleeve (+/-2°).\nCLUB LOFT HAND LIE VOLUME LENGTH SW Qi10 Max 9.0 RH/LH 58°-62° 460cc 45.5\" D4 Qi10 Max 10.5 RH/LH 58°-62° 460cc 45.5\" D4 Qi10 Max 12.0 RH/LH 58°-62° 460cc 45.5\" D4\nLAUNCH AND SPIN FLIGHT BIAS Mid-High Launch / Mid-Spin Neutral\n© 2023 Taylor Made Golf Company, Inc.\nSHAFT (HIGH FLIGHT) SHAFT (MID FLIGHT)\nFujikura Speeder NX TCS 50 (S, R, A) Mitsubishi Diamana T+ 60 (X ,S, R)\nGRIP\nGolf Pride Z-Grip Black/Blue 0.600 52g\n## DRIVER\nWOMENS SPEC\nSHAFT (HIGH FLIGHT)\nGRIP\nFujikura Speeder NXTCCS440\nLamkin ST Soft Grey/White 0.580 40g\nCLUB LOFT HAND LIE VOLUME LENGTH SW\nQi10 Max Driver 10.5° RH 56°-60° 460cc 44\" D0\nQi10 Max Driver 12.0° RH 56°-60° 460cc 44\" D0",
+      "read": {
+        "mens_lofts": "9.0 RH/LH, 10.5 RH/LH, 12.0 RH/LH",
+        "mens_lie": "58°-62°",
+        "mens_length": "45.5\"",
+        "mens_sw": "D4",
+        "mens_volume": "460cc",
+        "mens_shafts": "Fujikura Speeder NX TCS 50 (S, R, A); Mitsubishi Diamana T+ 60 (X, S, R)",
+        "mens_grip": "Golf Pride Z-Grip Black/Blue 0.600 52g",
+        "sleeve": "4° loft sleeve (+/-2°)",
+        "womens_lofts": "10.5° RH, 12.0° RH",
+        "womens_lie": "56°-60°",
+        "womens_length": "44\"",
+        "womens_sw": "D0",
+        "womens_shaft_as_read": "Fujikura Speeder NXTCCS440",
+        "womens_grip": "Lamkin ST Soft Grey/White 0.580 40g",
+        "moi": "10,000 g/cm"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1788756880930/docs/productspecs/2024/2024_Custom_Shafts.pdf",
+      "title": "TaylorMade 2024 custom component booklet",
+      "retrieved_at": "2026-11-30T16:20:44Z",
+      "used": false,
+      "quoted": "Updated as of 1/5/24\n| Qi10 MAX DRIVER | 9° | RH/LH | 58°- 62° | 460CC | 45.5\" | D4 |\n| Qi10 MAX DRIVER | 10.5° | RH/LH | 58°- 62° | 460CC | 45.5\" | D4 |\n| Qi10 MAX DRIVER | 12° | RH/LH | 58°- 62° | 460CC | 45.5\" | D4 |\n| Qi10 MAX WOMEN'S DRIVER | 10.5° | RH | 58°- 62° | 460CC | 44\" | C7 |\n| Qi10 MAX WOMEN'S DRIVER | 12° | RH | 58°- 62° | 460CC | 44\" | C7 |",
+      "read": {
+        "womens_sw": "C7",
+        "womens_lie": "58°- 62°",
+        "womens_length": "44\""
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi10-Max-Women%27s-Driver/M1424103.html?lang=en_US",
+      "title": "TaylorMade Qi10 Max Women's Driver (live)",
+      "retrieved_at": "2026-11-30T16:20:44Z",
+      "used": false,
+      "quoted": "WebFetch status 301 Moved Permanently. Not fetched again with curl.",
+      "read": {}
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+      "title": "PGA Tour, TaylorMade unveils 2024 Qi10 drivers (9 Jan 2024)",
+      "retrieved_at": "2026-11-30T16:20:44Z",
+      "used": false,
+      "quoted": "Jan 9, 2024\nQi10 Max, Qi10 LS and Qi10 are available for pre-order at www.taylormadegolf.com and at retail starting Jan. 9 and available in stores Feb. 2.",
+      "read": {
+        "retail": "Jan. 9"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+    "words": "Jan 9, 2024; Qi10 Max available for pre-order and at retail starting Jan. 9"
+  },
+  "answer": "FOUND club-set-taylormade-qi10-max-driver-2024: 5 variants, men's 9 10.5 12 at 45.5 and D4, women's 10.5 and 12 at 44 and D0; blank: lie, both shafts, women's hosel, loft range."
+}

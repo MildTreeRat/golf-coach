@@ -1,0 +1,77 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Driver",
+    "year": 2024
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 Driver 2024 specifications loft length lie sell sheet PDF",
+      "results": [
+        {
+          "title": "Qi10 Driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/TM23CWD002-Qi10-Driver-Sell-Sheet-v5-HI.pdf"
+        },
+        {
+          "title": "Qi10 Driver",
+          "url": "https://www.taylormadegolf.com/Qi10-Driver/M1414407.html?lang=en_US"
+        },
+        {
+          "title": "TaylorMade Qi10 driver review",
+          "url": "https://forgiving.golf/clubs/taylormade-qi10-driver"
+        },
+        {
+          "title": "TaylorMade Qi10 Driver | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-qi10-driver"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/TM23CWD002-Qi10-Driver-Sell-Sheet-v5-HI.pdf",
+      "title": "TaylorMade Qi10 driver sell sheet (2024 product specs)",
+      "retrieved_at": "2026-11-30T16:18:15Z",
+      "used": true,
+      "quoted": "PROVEN TAYLORMADE TECHNOLOGIES\n• Adjust loft by using the included 4° loft sleeve (+/-2°)\nCLUB LOFT HAND LIE VOLUME LENGTH SW Qi10 9.0 RH/LH 56°-60° 460cc 45.75\" D4 Qi10 10.5 RH/LH 56°-60° 460cc 45.75\" D4 Qi10 12.0 RH 56°-60° 460cc 45.75\" D4\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2023 Taylor Made Golf Company, Inc.\nSHAFT (MID FLIGHT) SHAFT (MID FLIGHT)\nFujikura Ventus TR Blue 5 (S, R, A) Mitsubishi Diamana T+ 60 (R,S, X)\n## DRIVER\nLAUNCH AND SPIN FLIGHT BIAS Mid-High Launch / Mid-Low Spin Neutral\nGRIP\nGolf Pride Z-Grip Black/Blue 0.600 52g",
+      "read": {
+        "lofts": "9.0 RH/LH, 10.5 RH/LH, 12.0 RH",
+        "lie": "56°-60°",
+        "volume": "460cc",
+        "length": "45.75\"",
+        "swing_weight": "D4",
+        "sleeve": "4° loft sleeve (+/-2°)",
+        "shafts": "Fujikura Ventus TR Blue 5 (S, R, A); Mitsubishi Diamana T+ 60 (R,S, X)",
+        "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g",
+        "category": "DRIVER",
+        "copyright": "© 2023 Taylor Made Golf Company, Inc."
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi10-Driver/M1414407.html?lang=en_US",
+      "title": "TaylorMade Qi10 Driver (live)",
+      "retrieved_at": "2026-11-30T16:18:15Z",
+      "used": false,
+      "quoted": "WebFetch status 301 Moved Permanently. Not fetched again with curl.",
+      "read": {}
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+      "title": "PGA Tour, TaylorMade unveils 2024 Qi10 drivers (9 Jan 2024)",
+      "retrieved_at": "2026-11-30T16:18:15Z",
+      "used": false,
+      "quoted": "Jan 9, 2024\nTaylorMade Golf unveils Qi10 drivers, fairway woods, rescues\nThe entire Qi10 family of drivers features a 4-degree loft sleeve (+/- 2)\nQi10 Max, Qi10 LS and Qi10 are available for pre-order at www.taylormadegolf.com and at retail starting Jan. 9 and available in stores Feb. 2.",
+      "read": {
+        "retail": "pre-order and retail starting Jan. 9, in stores Feb. 2",
+        "sleeve": "4-degree loft sleeve (+/- 2)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+    "words": "Jan 9, 2024; unveils 2024 Qi10; retail starting Jan. 9"
+  },
+  "answer": "FOUND club-set-taylormade-qi10-driver-2024: 3 variants, 9.0 10.5 and 12.0, length 45.75, swing weight D4, one grip, from the sell sheet; blank: lie (range), shaft (two named), loft range."
+}

@@ -1,0 +1,105 @@
+{
+  "finding_id": "club-set-taylormade-kalea-gold-driver-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Kalea Gold Driver",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "11-5",
+      "name": "11.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Kalea Gold Driver",
+          "model_year": 2024,
+          "loft_deg": 11.5,
+          "adjustable_hosel": true,
+          "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+          "shaft_material": "graphite",
+          "shaft_flex": "ladies",
+          "shaft_weight_g": 47.0,
+          "shaft_torque_deg": 5.9,
+          "length_in": 44.0,
+          "swing_weight": "C7",
+          "grip": "SuperStroke Traxion Tour Navy/White 37g"
+        }
+      ]
+    },
+    {
+      "id": "13-5",
+      "name": "13.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Kalea Gold Driver",
+          "model_year": 2024,
+          "loft_deg": 13.5,
+          "adjustable_hosel": true,
+          "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+          "shaft_material": "graphite",
+          "shaft_flex": "ladies",
+          "shaft_weight_g": 47.0,
+          "shaft_torque_deg": 5.9,
+          "length_in": 44.0,
+          "swing_weight": "C7",
+          "grip": "SuperStroke Traxion Tour Navy/White 37g"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.ca/on/demandware.static/-/Sites-TMaG-CA-Library/en_CA/v1794632947985/docs/productspecs/2024/2024-Kalea-Gold-Driver.pdf",
+      "title": "TaylorMade Kalea Gold driver sell sheet (2024 product specs)",
+      "retrieved_at": "2026-11-30T16:16:50Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.11-5",
+        "variants.11-5.clubs.driver",
+        "variants.11-5.clubs.driver.loft_deg",
+        "variants.11-5.clubs.driver.adjustable_hosel",
+        "variants.11-5.clubs.driver.shaft_model",
+        "variants.11-5.clubs.driver.shaft_material",
+        "variants.11-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.swing_weight",
+        "variants.11-5.clubs.driver.grip",
+        "variants.13-5",
+        "variants.13-5.clubs.driver",
+        "variants.13-5.clubs.driver.loft_deg",
+        "variants.13-5.clubs.driver.adjustable_hosel",
+        "variants.13-5.clubs.driver.shaft_model",
+        "variants.13-5.clubs.driver.shaft_material",
+        "variants.13-5.clubs.driver.length_in",
+        "variants.13-5.clubs.driver.swing_weight",
+        "variants.13-5.clubs.driver.grip"
+      ]
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Kalea-Gold-Driver/DW-TC347.html?lang=de_DE",
+      "title": "TaylorMade Kalea Gold Driver, German product page",
+      "retrieved_at": "2026-11-30T16:16:50Z",
+      "fields": [
+        "variants.11-5.clubs.driver.shaft_flex",
+        "variants.11-5.clubs.driver.shaft_weight_g",
+        "variants.11-5.clubs.driver.shaft_torque_deg",
+        "variants.13-5.clubs.driver.shaft_flex",
+        "variants.13-5.clubs.driver.shaft_weight_g",
+        "variants.13-5.clubs.driver.shaft_torque_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:16:50Z",
+  "raw_dir": "raw/club-set-taylormade-kalea-gold-driver-2024",
+  "notes": "Two lofts, so the base clubs are empty. Lie is 58°-62° on the sell sheet and the product page, so it is blank. The sell sheet's four-degree Loft Sleeve is the hosel. GolfMagic's introduction says a 2° loft sleeve, and that figure is not stored. One shaft, flex L on the product page, stored as ladies. Torque is printed 5,9. The German grip line adds gold and a .580 tip; the grip stored is the English sell sheet's. Head volume 460cc is not a spec field. The sheet's PAR date is 2/13/25, a later price line. Retail is the introduction's 6 September, and the article is dated 22 August 2024."
+}

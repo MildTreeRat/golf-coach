@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 8,
+  "revision": 9,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -5103,6 +5103,111 @@
       "notes": "Two lofts from the archived product page. The shaft table prints S at 4.4° torque and R at 4.5°, so flex and torque are blank; both rows are 65 g. The page's four-degree Loft Sleeve is the hosel. 2nd Swing prints a loft adjustment of +-2° and an X flex the maker's table does not, so the range is not stored. The 2024 Copper colourway was not on this page and was not fetched, so it is not a variant. The live maker page returned 301."
     },
     {
+      "finding_id": "club-set-taylormade-kalea-gold-driver-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Kalea Gold Driver",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "11-5",
+          "name": "11.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Kalea Gold Driver",
+              "model_year": 2024,
+              "loft_deg": 11.5,
+              "adjustable_hosel": true,
+              "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+              "shaft_material": "graphite",
+              "shaft_flex": "ladies",
+              "shaft_weight_g": 47.0,
+              "shaft_torque_deg": 5.9,
+              "length_in": 44.0,
+              "swing_weight": "C7",
+              "grip": "SuperStroke Traxion Tour Navy/White 37g"
+            }
+          ]
+        },
+        {
+          "id": "13-5",
+          "name": "13.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Kalea Gold Driver",
+              "model_year": 2024,
+              "loft_deg": 13.5,
+              "adjustable_hosel": true,
+              "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+              "shaft_material": "graphite",
+              "shaft_flex": "ladies",
+              "shaft_weight_g": 47.0,
+              "shaft_torque_deg": 5.9,
+              "length_in": 44.0,
+              "swing_weight": "C7",
+              "grip": "SuperStroke Traxion Tour Navy/White 37g"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.ca/on/demandware.static/-/Sites-TMaG-CA-Library/en_CA/v1794632947985/docs/productspecs/2024/2024-Kalea-Gold-Driver.pdf",
+          "title": "TaylorMade Kalea Gold driver sell sheet (2024 product specs)",
+          "retrieved_at": "2026-11-30T16:16:50Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.11-5",
+            "variants.11-5.clubs.driver",
+            "variants.11-5.clubs.driver.loft_deg",
+            "variants.11-5.clubs.driver.adjustable_hosel",
+            "variants.11-5.clubs.driver.shaft_model",
+            "variants.11-5.clubs.driver.shaft_material",
+            "variants.11-5.clubs.driver.length_in",
+            "variants.11-5.clubs.driver.swing_weight",
+            "variants.11-5.clubs.driver.grip",
+            "variants.13-5",
+            "variants.13-5.clubs.driver",
+            "variants.13-5.clubs.driver.loft_deg",
+            "variants.13-5.clubs.driver.adjustable_hosel",
+            "variants.13-5.clubs.driver.shaft_model",
+            "variants.13-5.clubs.driver.shaft_material",
+            "variants.13-5.clubs.driver.length_in",
+            "variants.13-5.clubs.driver.swing_weight",
+            "variants.13-5.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://de.taylormadegolf.eu/Kalea-Gold-Driver/DW-TC347.html?lang=de_DE",
+          "title": "TaylorMade Kalea Gold Driver, German product page",
+          "retrieved_at": "2026-11-30T16:16:50Z",
+          "fields": [
+            "variants.11-5.clubs.driver.shaft_flex",
+            "variants.11-5.clubs.driver.shaft_weight_g",
+            "variants.11-5.clubs.driver.shaft_torque_deg",
+            "variants.13-5.clubs.driver.shaft_flex",
+            "variants.13-5.clubs.driver.shaft_weight_g",
+            "variants.13-5.clubs.driver.shaft_torque_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:16:50Z",
+      "raw_dir": "raw/club-set-taylormade-kalea-gold-driver-2024",
+      "notes": "Two lofts, so the base clubs are empty. Lie is 58°-62° on the sell sheet and the product page, so it is blank. The sell sheet's four-degree Loft Sleeve is the hosel. GolfMagic's introduction says a 2° loft sleeve, and that figure is not stored. One shaft, flex L on the product page, stored as ladies. Torque is printed 5,9. The German grip line adds gold and a .580 tip; the grip stored is the English sell sheet's. Head volume 460cc is not a spec field. The sheet's PAR date is 2/13/25, a later price line. Retail is the introduction's 6 September, and the article is dated 22 August 2024."
+    },
+    {
       "finding_id": "club-set-taylormade-kalea-premier-driver-2022",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -5377,6 +5482,356 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-taylormade-p790-2019",
       "notes": "Read from TaylorMade's own product page for this model (SKU DW-AL464) through two Wayback copies, 2019-08-20 (marked Pre-Order Now!) and 2020-09-29, whose spec tables are identical: the live URL now redirects to the 2021 P790 (DW-TA228), and WebFetch cannot reach web.archive.org, so both copies were downloaded with curl and their text extracted with html.parser. The maker's page prints no year; 2019 is Golf Monthly's \"2019 TaylorMade P790 Irons Revealed\" (12 August 2019) and the press release's \"The all-new 2019 P·790\". The AW is gw. swing_weight is printed as steel/graphite (D2/D0, D3/D1). set_composition is the 2019 copy's set options; the press release says \"offered in 4I-PW\". Stock shaft, material and flex are blank: the maker names three stock shafts (True Temper Dynamic Gold 105 VSS, UST Recoil 780 and 760 with SMACWRAP) in Regular, Stiff and X-Stiff. head_shape is blank: the maker says forged hollow body, a players iron. Bounce, finish, colours, head and shaft weights, COR and conformance were printed by no page read. This is not the 2017 P790 (DW-WZ711), whose page prints more offset in the 3 to 6 irons (3.9, 3.6, 3.3, 3.0 mm) and separate steel lengths, nor the P790 Black, P790 Ti or P790 UDI, which are separate products."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi10-driver-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 Driver",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Driver",
+              "model_year": 2024,
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Driver",
+              "model_year": 2024,
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Driver",
+              "model_year": 2024,
+              "loft_deg": 12.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/TM23CWD002-Qi10-Driver-Sell-Sheet-v5-HI.pdf",
+          "title": "TaylorMade Qi10 driver sell sheet (2024 product specs)",
+          "retrieved_at": "2026-11-30T16:18:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.swing_weight",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.swing_weight",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.swing_weight",
+            "variants.12-0.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:18:15Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-driver-2024",
+      "notes": "Three lofts, so the base clubs are empty. Lie is 56°-60°, so it is blank. Two shafts are named, so the shaft is blank. The 12.0° is right hand only. The sleeve is the sheet's 4° loft sleeve (+/-2°), and that span is not stored as a loft range. The live product page returned 301. A search snippet of that page listed an 8° row, and the sheet does not, so there is no 8° variant. The sheet is copyright 2023. Retail is the 9 January 2024 release."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi10-ls-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 LS",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 LS",
+              "model_year": 2024,
+              "loft_deg": 8.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 LS",
+              "model_year": 2024,
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 LS",
+              "model_year": 2024,
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2024/TM23CWD002-Qi10-LS-Driver-Sell-Sheet-v6-HI.pdf",
+          "title": "TaylorMade Qi10 LS driver sell sheet (2024 product specs)",
+          "retrieved_at": "2026-11-30T16:19:17Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.adjustable_hosel",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.swing_weight",
+            "variants.8-0.clubs.driver.grip",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.swing_weight",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.swing_weight",
+            "variants.10-5.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:19:17Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-ls-2024",
+      "notes": "Three lofts, so the base clubs are empty. Lie is 54°-58°, so it is blank. Two shafts are named, so the shaft is blank. The 8.0° is right hand only. The 18 g figure is the sliding weight, not a head weight. The sleeve is the sheet's 4° loft sleeve (+/-2°), and that span is not stored as a loft range. A later table in the custom booklet prints 40\" under junior spec drivers, and that length is not stored. The sheet is copyright 2023. Retail is the 9 January 2024 release."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi10-max-driver-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Driver",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Driver",
+              "model_year": 2024,
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "length_in": 45.5,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Driver",
+              "model_year": 2024,
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Driver",
+              "model_year": 2024,
+              "loft_deg": 12.0,
+              "adjustable_hosel": true,
+              "length_in": 45.5,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "women-s-10-5",
+          "name": "Women's 10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Driver",
+              "model_year": 2024,
+              "loft_deg": 10.5,
+              "length_in": 44.0,
+              "swing_weight": "D0",
+              "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+            }
+          ]
+        },
+        {
+          "id": "women-s-12-0",
+          "name": "Women's 12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Driver",
+              "model_year": 2024,
+              "loft_deg": 12.0,
+              "length_in": 44.0,
+              "swing_weight": "D0",
+              "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781410067697/docs/productspecs/2024/Qi10_Max_Driver_Sell_Sheet.pdf",
+          "title": "TaylorMade Qi10 Max driver sell sheet (2024 product specs)",
+          "retrieved_at": "2026-11-30T16:20:44Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.swing_weight",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.swing_weight",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.swing_weight",
+            "variants.12-0.clubs.driver.grip",
+            "variants.women-s-10-5",
+            "variants.women-s-10-5.clubs.driver",
+            "variants.women-s-10-5.clubs.driver.loft_deg",
+            "variants.women-s-10-5.clubs.driver.length_in",
+            "variants.women-s-10-5.clubs.driver.swing_weight",
+            "variants.women-s-10-5.clubs.driver.grip",
+            "variants.women-s-12-0",
+            "variants.women-s-12-0.clubs.driver",
+            "variants.women-s-12-0.clubs.driver.loft_deg",
+            "variants.women-s-12-0.clubs.driver.length_in",
+            "variants.women-s-12-0.clubs.driver.swing_weight",
+            "variants.women-s-12-0.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:20:44Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-max-driver-2024",
+      "notes": "Five variants, so the base clubs are empty. Men's lie is 58°-62° and women's lie is 56°-60°, so lie is blank. Two men's shafts are named, so the men's shaft is blank. The women's shaft line did not read as a model name, so that shaft is blank. The women's sleeve is not printed on the women's section. The 4° loft sleeve (+/-2°) is not stored as a loft range. The custom booklet, updated 1/5/24, prints the women's driver at swing weight C7 and lie 58°-62°, and those figures are not stored. The women's product page returned 301. 10,000 g/cm is MOI, not a head weight. The sheet is copyright 2023. Retail is the 9 January 2024 release."
     },
     {
       "finding_id": "club-set-taylormade-r9-460-2009",
