@@ -1,0 +1,130 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "TaylorMade",
+    "model": "Tour Response",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "TaylorMade 2026 Tour Response golf ball pieces cover compression dimples Stripe",
+      "results": [
+        {
+          "title": "TaylorMade Tour Response 2026 Golf ball review",
+          "url": "https://www.nationalclubgolfer.com/us/reviews/balls/taylormade-tour-response-2026-golf-ball-review-new-and-improved/"
+        },
+        {
+          "title": "Tour Response Golf Balls",
+          "url": "https://www.taylormadegolf.com/Tour-Response-Golf-Balls/V9941801.html?lang=en_US"
+        },
+        {
+          "title": "TaylorMade 2026 Tour Response and SpeedSoft",
+          "url": "https://www.australiangolfdigest.com.au/taylormade-2026-tour-response-and-speedsoft-golf-balls-what-you-need-to-know/"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade reveals new Tour Response golf balls for 2026 Golfshake OR April 16",
+      "results": [
+        {
+          "title": "TaylorMade reveals new Tour Response golf balls for 2026",
+          "url": "https://www.golfshake.com/news/view/22688/TaylorMade_reveals_new_Tour_Response_golf_balls_for_2026.html"
+        },
+        {
+          "title": "TaylorMade Introduces 2026 Tour Response",
+          "url": "https://www.taylormadegolf.fr/clubhouse/1401671-taylormade-introduces-2026-tour-response-and-tour-response-stripe-golf-balls-featuring-revolutionary-microcoating-technology.html?lang=fr_FR"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.fr/clubhouse/1401671-taylormade-introduces-2026-tour-response-and-tour-response-stripe-golf-balls-featuring-revolutionary-microcoating-technology.html?lang=fr_FR",
+      "title": "TaylorMade Golf: 2026 Tour Response and Tour Response Stripe",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "used": true,
+      "quoted": "BASINGSTOKE, Hants. (April 16, 2026) – TaylorMade Golf Company today announces the launch of the 2026 Tour Response™ golf ball family, featuring revolutionary microcoating technology and new colourway options for Tour Response Stripe™.\nThe all-new Tour Response incorporates Tour technologies in a soft, low-compression golf ball.\nTour Response Stripe is now available in Clear and Mint options.\n100% Cast Urethane Cover: Tour Response golf balls utilise a 100% cast urethane cover.\nSpeed Wrapped Core: a soft inner core wrapped in a progressively firmer outer layer. This dual-core construction.\nTour Flight Dimple Pattern: The optimised dimple design promotes penetrating ball flight with reduced drag.",
+      "read": {
+        "ball.cover": "100% cast urethane",
+        "variants.clear": "Clear",
+        "variants.mint": "Mint",
+        "compression_not_stored": "low-compression",
+        "pieces_not_on_this_page": "dual-core construction",
+        "dimples_not_stored": "Tour Flight Dimple Pattern, no count",
+        "year": "April 16, 2026"
+      }
+    },
+    {
+      "url": "https://www.golfshake.com/news/view/22688/TaylorMade_reveals_new_Tour_Response_golf_balls_for_2026.html",
+      "title": "Golfshake: TaylorMade reveals new Tour Response golf balls for 2026",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "used": true,
+      "quoted": "Tour Response and Tour Response Stripe golf balls are now available April 16.\nThe all-new Tour Response incorporates Tour technologies in a soft, low-compression golf ball.\nTour Response Stripe is now available in Clear and Mint options.\n100% Cast Urethane Cover: Tour Response golf balls utilise a 100% cast urethane cover.",
+      "read": {
+        "ball.cover": "100% cast urethane",
+        "variants.clear": "Clear",
+        "variants.mint": "Mint"
+      }
+    },
+    {
+      "url": "https://www.golfbrothers.eu/taylormade-tour-response-golf-balls-2026",
+      "title": "retailer: Golf Brothers, TaylorMade Tour Response golf balls 2026",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "used": true,
+      "quoted": "Construction: 3-Piece\n- 100% Cast Urethane Cover\n- 3-Piece Construction\n- Low Compression (~70)\n- Packed as a Dozen: Each box contains 12 white golf balls\n| Construction | 3-piece |\n| Compression | ~70 (low compression) |\n| Cover Material | 100% Cast Urethane |\n| Dimple Pattern | Tour Flight Dimple Pattern |\n| Colour | White |",
+      "read": {
+        "ball.pieces": "3-Piece",
+        "ball.cover": "100% Cast Urethane",
+        "variants.white": "Colour White; 12 white golf balls",
+        "compression_not_stored": "~70",
+        "dimples_not_stored": "no count"
+      }
+    },
+    {
+      "url": "https://www.nationalclubgolfer.com/us/reviews/balls/taylormade-tour-response-2026-golf-ball-review-new-and-improved/",
+      "title": "review: National Club Golfer, TaylorMade Tour Response 2026",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "used": true,
+      "quoted": "published: May 18, 2026\n| Cover | 100% Cast Urethane |\n| Construction | 3 piece |\n| Compression | 70 |\nThe packaging very much still lets you know that it’s a Tour Response, sticking with the green colourway. I tested out the stripe version but other than looks does the exact same thing as the standard ball.\nThe 100% cast urethane cover now features TaylorMade’s new microcoating technology. This is combined with a Tour Flight Dimple Pattern.\nThere was been no change in compression both at 70.",
+      "read": {
+        "ball.pieces": "3 piece",
+        "ball.cover": "100% Cast Urethane",
+        "compression_not_stored": "70, the reviewer's comparison",
+        "colour_not_stored": "green colourway is the packaging"
+      }
+    },
+    {
+      "url": "https://golfballreviewer.com/balls/taylormade-tour-response/",
+      "title": "review: Golf Ball Reviewer, TaylorMade Tour Response",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "used": false,
+      "quoted": "TaylorMade doesn't publish a count. The site's data lists 322, taken from the USGA's list of conforming balls.\nTaylorMade lists Tour Response at 70.\nThe plain ball comes in white. The Tour Response Stripe is the same ball with an alignment stripe.\nSpecifications Dimples 322. Compression 70.\nThe 322 and the 70 are not stored. The release prints no dimple count and no compression number, and this page says the count is the reviewer's reading of the USGA list.",
+      "read": {
+        "dimples_not_stored": "322",
+        "compression_not_stored": "70"
+      }
+    },
+    {
+      "url": "https://www.australiangolfdigest.com.au/taylormade-2026-tour-response-and-speedsoft-golf-balls-what-you-need-to-know/",
+      "title": "Australian Golf Digest: 2026 Tour Response and SpeedSoft",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "used": false,
+      "quoted": "April 24th, 2026\nIt comes in standard Tour Response and Stripe versions, with the Stripe model featuring enhanced alignment visuals.\nNo piece count, cover, compression, dimple count or colour name.",
+      "read": {}
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Tour-Response-Golf-Balls/V9941801.html?lang=en_US",
+      "title": "TaylorMade: Tour Response Golf Balls",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "used": false,
+      "quoted": "The fetch returned 302 Found. Nothing from this page is stored.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.taylormadegolf.fr/clubhouse/1401671-taylormade-introduces-2026-tour-response-and-tour-response-stripe-golf-balls-featuring-revolutionary-microcoating-technology.html?lang=fr_FR",
+    "words": "BASINGSTOKE, Hants. (April 16, 2026) – TaylorMade Golf Company today announces the launch of the 2026 Tour Response"
+  },
+  "answer": "FOUND ball-taylormade-tour-response-2026: 3 pieces, 100% cast urethane cover, variants White, Clear, Mint. Blank: compression, dimples."
+}

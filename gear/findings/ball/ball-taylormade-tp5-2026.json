@@ -1,0 +1,68 @@
+{
+  "finding_id": "ball-taylormade-tp5-2026",
+  "kind": "ball",
+  "make": "TaylorMade",
+  "model": "TP5",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe"
+    },
+    {
+      "id": "pix",
+      "name": "pix"
+    }
+  ],
+  "ball": {
+    "cover": "cast urethane"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1793419870139/docs/productspecs/2026/balls/2026-TP5.pdf",
+      "title": "TaylorMade: 2026 TP5 sell sheet",
+      "retrieved_at": "2026-11-30T22:05:56Z",
+      "fields": [
+        "ball.cover"
+      ]
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE",
+      "title": "TaylorMade Golf: Built Better, 2026 TP5 and TP5x",
+      "retrieved_at": "2026-11-30T22:05:56Z",
+      "fields": [
+        "variants.white",
+        "variants.yellow",
+        "variants.stripe",
+        "variants.pix"
+      ]
+    },
+    {
+      "url": "https://www.golfdigest.com/story/taylormade-2026-tp5-and-tp5x-golf-balls-what-you-need-to-know",
+      "title": "Golf Digest: TaylorMade 2026 TP5 and TP5x golf balls",
+      "retrieved_at": "2026-11-30T22:05:56Z",
+      "fields": [
+        "variants.white",
+        "variants.yellow",
+        "variants.stripe",
+        "variants.pix"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:05:56Z",
+  "raw_dir": "raw/ball-taylormade-tp5-2026",
+  "notes": "Cover is the TP5 sheet's cast urethane. The release's ultrathin cast urethane sentence is in the TP5x section and is not stored here. Pieces are blank. The sheet and the release say five-layer, and that is not stored as a piece count. Compression is blank: neither page prints a number. Dimples are blank: the sheet names a Tour Flight Dimple Pattern and no count. White, yellow, Stripe and pix are the release's options, named for both TP5 and TP5x. NFL designs are not one named colour. Preorder 2 February 2026, retail 12 February 2026."
+}

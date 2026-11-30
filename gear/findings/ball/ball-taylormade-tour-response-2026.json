@@ -1,0 +1,74 @@
+{
+  "finding_id": "ball-taylormade-tour-response-2026",
+  "kind": "ball",
+  "make": "TaylorMade",
+  "model": "Tour Response",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "clear",
+      "name": "Clear"
+    },
+    {
+      "id": "mint",
+      "name": "Mint"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "100% cast urethane"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.fr/clubhouse/1401671-taylormade-introduces-2026-tour-response-and-tour-response-stripe-golf-balls-featuring-revolutionary-microcoating-technology.html?lang=fr_FR",
+      "title": "TaylorMade Golf: 2026 Tour Response and Tour Response Stripe",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "fields": [
+        "ball.cover",
+        "variants.clear",
+        "variants.mint"
+      ]
+    },
+    {
+      "url": "https://www.golfshake.com/news/view/22688/TaylorMade_reveals_new_Tour_Response_golf_balls_for_2026.html",
+      "title": "Golfshake: TaylorMade reveals new Tour Response golf balls for 2026",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "fields": [
+        "ball.cover",
+        "variants.clear",
+        "variants.mint"
+      ]
+    },
+    {
+      "url": "https://www.golfbrothers.eu/taylormade-tour-response-golf-balls-2026",
+      "title": "retailer: Golf Brothers, TaylorMade Tour Response golf balls 2026",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "variants.white"
+      ]
+    },
+    {
+      "url": "https://www.nationalclubgolfer.com/us/reviews/balls/taylormade-tour-response-2026-golf-ball-review-new-and-improved/",
+      "title": "review: National Club Golfer, TaylorMade Tour Response 2026",
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:04:28Z",
+  "raw_dir": "raw/ball-taylormade-tour-response-2026",
+  "notes": "Cover is the release's 100% cast urethane. Pieces are the retailers' 3. The release says dual-core and does not print a piece count. Compression is blank: the release says low-compression and prints no number. Golf Brothers prints ~70, and National Club Golfer's key facts print 70 as the reviewer's comparison with the previous ball. Neither is stored. Dimples are blank. The release names a Tour Flight Dimple Pattern and no count. A reviewer's 322, which that page says TaylorMade does not publish, is not stored. Clear and Mint are the Stripe colourways. White is Golf Brothers' colour for the plain ball. The green colourway in the National Club Golfer review is the packaging. The US product page returned 302. In shops 16 April 2026."
+}

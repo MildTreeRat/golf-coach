@@ -1,0 +1,73 @@
+{
+  "finding_id": "bag-taylormade-tour-staff-2026",
+  "kind": "bag",
+  "make": "TaylorMade",
+  "model": "Tour Staff",
+  "model_year": 2026,
+  "bag": {
+    "bag_type": "tour_staff",
+    "dividers": 6,
+    "pockets": 12,
+    "straps": 1
+  },
+  "sources": [
+    {
+      "url": "https://www.golfbox.com.au/bags/taylormade-2026-tour-staff-bag/",
+      "title": "retailer: GolfBox, TaylorMade 2026 Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.bag_type"
+      ]
+    },
+    {
+      "url": "https://www.golfonline.co.uk/taylormade-tour-staff-bag-2026",
+      "title": "retailer: GolfOnline, TaylorMade Qi4D Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps"
+      ]
+    },
+    {
+      "url": "https://www.golfdriver.nl/en/taylormade-qi4d-tour-staff-bag-2026.html",
+      "title": "retailer: Golfdriver, TaylorMade Qi4D Tour Staff Bag 2026",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps",
+        "bag.bag_type"
+      ]
+    },
+    {
+      "url": "https://www.golfgalaxy.com/p/taylormade-2026-tour-staff-bag-26tayagolffifqypn9qwc/26tayagolffifqypn9qwc",
+      "title": "retailer: Golf Galaxy, TaylorMade 2026 Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets"
+      ]
+    },
+    {
+      "url": "https://www.amazon.com/TaylorMade-Golf-Tour-Staff-Bag/dp/B0FXCVH8FX",
+      "title": "retailer: Amazon, TaylorMade Golf Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.bag_type"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:01:54Z",
+  "raw_dir": "raw/bag-taylormade-tour-staff-2026",
+  "notes": "Dividers are the 6-way top. The 3 continuous club dividers on Golfdriver are not the way count. Pockets are the printed 12. Straps are 1: GolfOnline prints Single Strap and Golfdriver prints a padded 3-point shoulder strap. bag_type is tour_staff. Golfbox prints Type Staff, Amazon prints Staff Golf Bag, and Golfdriver's spec line is Staff Bag / Pro Tourbag. Golfdriver's prose also calls it the most luxurious cartbag, and GolfOnline prints a cart-friendly base; neither is the type stored. stand_legs is blank: no page says the bag has none. Weight is blank: Amazon prints 11.2 LBS and an item weight of 7 pounds, Golf Galaxy prints ~12 lb, and Golfdriver prints approximately 5 kg. Colour is blank: Amazon prints Navy/Orange, Golfbox prints Navy, and Golfdriver prints Black Blue Orange, on one MPN or one EAN. Golf Galaxy's design line says a Qi35 colorway; GolfOnline and Golfdriver title the bag Qi4D. The model is the sweep's Tour Staff. taylormadegolf.com's Tour Staff page that answered is the 2023 bag, SKU V9765701, and nothing from it is stored."
+}

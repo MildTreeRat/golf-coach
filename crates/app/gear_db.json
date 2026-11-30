@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 21,
+  "revision": 22,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -310,6 +310,79 @@
       "retrieved_at": "2026-11-30T21:53:13Z",
       "raw_dir": "raw/bag-taylormade-signature-m4-stand-bag-2026",
       "notes": "The sweep item is Signature 4-Way Stand. The maker's page titles it Signature M4 Stand Bag, and HOTGOLF also calls it the Signature 4-Way bag. The maker page does not print a year; HOTGOLF's title dates it 2026. Straps are blank: the pages print a single and a double strap as options. Weight is blank. The maker page does not list colours. Grey and black are the two retailer pages fetched, not a full colour list. Reviews on the maker page mention navy and white, which are not stored. Amazon's 7 lb, 4 pockets and 15-way line are not stored. No hex colour was printed."
+    },
+    {
+      "finding_id": "bag-taylormade-tour-staff-2026",
+      "kind": "bag",
+      "make": "TaylorMade",
+      "model": "Tour Staff",
+      "model_year": 2026,
+      "bag": {
+        "bag_type": "tour_staff",
+        "dividers": 6,
+        "pockets": 12,
+        "straps": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.golfbox.com.au/bags/taylormade-2026-tour-staff-bag/",
+          "title": "retailer: GolfBox, TaylorMade 2026 Tour Staff Bag",
+          "retrieved_at": "2026-11-30T22:01:54Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.bag_type"
+          ]
+        },
+        {
+          "url": "https://www.golfonline.co.uk/taylormade-tour-staff-bag-2026",
+          "title": "retailer: GolfOnline, TaylorMade Qi4D Tour Staff Bag",
+          "retrieved_at": "2026-11-30T22:01:54Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.straps"
+          ]
+        },
+        {
+          "url": "https://www.golfdriver.nl/en/taylormade-qi4d-tour-staff-bag-2026.html",
+          "title": "retailer: Golfdriver, TaylorMade Qi4D Tour Staff Bag 2026",
+          "retrieved_at": "2026-11-30T22:01:54Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.straps",
+            "bag.bag_type"
+          ]
+        },
+        {
+          "url": "https://www.golfgalaxy.com/p/taylormade-2026-tour-staff-bag-26tayagolffifqypn9qwc/26tayagolffifqypn9qwc",
+          "title": "retailer: Golf Galaxy, TaylorMade 2026 Tour Staff Bag",
+          "retrieved_at": "2026-11-30T22:01:54Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        },
+        {
+          "url": "https://www.amazon.com/TaylorMade-Golf-Tour-Staff-Bag/dp/B0FXCVH8FX",
+          "title": "retailer: Amazon, TaylorMade Golf Tour Staff Bag",
+          "retrieved_at": "2026-11-30T22:01:54Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.bag_type"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "raw_dir": "raw/bag-taylormade-tour-staff-2026",
+      "notes": "Dividers are the 6-way top. The 3 continuous club dividers on Golfdriver are not the way count. Pockets are the printed 12. Straps are 1: GolfOnline prints Single Strap and Golfdriver prints a padded 3-point shoulder strap. bag_type is tour_staff. Golfbox prints Type Staff, Amazon prints Staff Golf Bag, and Golfdriver's spec line is Staff Bag / Pro Tourbag. Golfdriver's prose also calls it the most luxurious cartbag, and GolfOnline prints a cart-friendly base; neither is the type stored. stand_legs is blank: no page says the bag has none. Weight is blank: Amazon prints 11.2 LBS and an item weight of 7 pounds, Golf Galaxy prints ~12 lb, and Golfdriver prints approximately 5 kg. Colour is blank: Amazon prints Navy/Orange, Golfbox prints Navy, and Golfdriver prints Black Blue Orange, on one MPN or one EAN. Golf Galaxy's design line says a Qi35 colorway; GolfOnline and Golfdriver title the bag Qi4D. The model is the sweep's Tour Staff. taylormadegolf.com's Tour Staff page that answered is the 2023 bag, SKU V9765701, and nothing from it is stored."
     },
     {
       "finding_id": "bag-titleist-cart-14-stadry-2023",
@@ -634,6 +707,198 @@
       "retrieved_at": "2026-11-30T14:35:04Z",
       "raw_dir": "raw/bag-titleist-players-s5-2026",
       "notes": "The release's own heading is Players S5, not Players S5 StaDry. Legs are the S4 section's leg security, which this section says the S5 uses the same of. No colour is named. Weight converted from 5 lb."
+    },
+    {
+      "finding_id": "ball-taylormade-tour-response-2026",
+      "kind": "ball",
+      "make": "TaylorMade",
+      "model": "Tour Response",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "clear",
+          "name": "Clear"
+        },
+        {
+          "id": "mint",
+          "name": "Mint"
+        }
+      ],
+      "ball": {
+        "pieces": 3,
+        "cover": "100% cast urethane"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.fr/clubhouse/1401671-taylormade-introduces-2026-tour-response-and-tour-response-stripe-golf-balls-featuring-revolutionary-microcoating-technology.html?lang=fr_FR",
+          "title": "TaylorMade Golf: 2026 Tour Response and Tour Response Stripe",
+          "retrieved_at": "2026-11-30T22:04:28Z",
+          "fields": [
+            "ball.cover",
+            "variants.clear",
+            "variants.mint"
+          ]
+        },
+        {
+          "url": "https://www.golfshake.com/news/view/22688/TaylorMade_reveals_new_Tour_Response_golf_balls_for_2026.html",
+          "title": "Golfshake: TaylorMade reveals new Tour Response golf balls for 2026",
+          "retrieved_at": "2026-11-30T22:04:28Z",
+          "fields": [
+            "ball.cover",
+            "variants.clear",
+            "variants.mint"
+          ]
+        },
+        {
+          "url": "https://www.golfbrothers.eu/taylormade-tour-response-golf-balls-2026",
+          "title": "retailer: Golf Brothers, TaylorMade Tour Response golf balls 2026",
+          "retrieved_at": "2026-11-30T22:04:28Z",
+          "fields": [
+            "ball.pieces",
+            "ball.cover",
+            "variants.white"
+          ]
+        },
+        {
+          "url": "https://www.nationalclubgolfer.com/us/reviews/balls/taylormade-tour-response-2026-golf-ball-review-new-and-improved/",
+          "title": "review: National Club Golfer, TaylorMade Tour Response 2026",
+          "retrieved_at": "2026-11-30T22:04:28Z",
+          "fields": [
+            "ball.pieces",
+            "ball.cover"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:04:28Z",
+      "raw_dir": "raw/ball-taylormade-tour-response-2026",
+      "notes": "Cover is the release's 100% cast urethane. Pieces are the retailers' 3. The release says dual-core and does not print a piece count. Compression is blank: the release says low-compression and prints no number. Golf Brothers prints ~70, and National Club Golfer's key facts print 70 as the reviewer's comparison with the previous ball. Neither is stored. Dimples are blank. The release names a Tour Flight Dimple Pattern and no count. A reviewer's 322, which that page says TaylorMade does not publish, is not stored. Clear and Mint are the Stripe colourways. White is Golf Brothers' colour for the plain ball. The green colourway in the National Club Golfer review is the packaging. The US product page returned 302. In shops 16 April 2026."
+    },
+    {
+      "finding_id": "ball-taylormade-tp5-2026",
+      "kind": "ball",
+      "make": "TaylorMade",
+      "model": "TP5",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        },
+        {
+          "id": "stripe",
+          "name": "Stripe"
+        },
+        {
+          "id": "pix",
+          "name": "pix"
+        }
+      ],
+      "ball": {
+        "cover": "cast urethane"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1793419870139/docs/productspecs/2026/balls/2026-TP5.pdf",
+          "title": "TaylorMade: 2026 TP5 sell sheet",
+          "retrieved_at": "2026-11-30T22:05:56Z",
+          "fields": [
+            "ball.cover"
+          ]
+        },
+        {
+          "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE",
+          "title": "TaylorMade Golf: Built Better, 2026 TP5 and TP5x",
+          "retrieved_at": "2026-11-30T22:05:56Z",
+          "fields": [
+            "variants.white",
+            "variants.yellow",
+            "variants.stripe",
+            "variants.pix"
+          ]
+        },
+        {
+          "url": "https://www.golfdigest.com/story/taylormade-2026-tp5-and-tp5x-golf-balls-what-you-need-to-know",
+          "title": "Golf Digest: TaylorMade 2026 TP5 and TP5x golf balls",
+          "retrieved_at": "2026-11-30T22:05:56Z",
+          "fields": [
+            "variants.white",
+            "variants.yellow",
+            "variants.stripe",
+            "variants.pix"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:05:56Z",
+      "raw_dir": "raw/ball-taylormade-tp5-2026",
+      "notes": "Cover is the TP5 sheet's cast urethane. The release's ultrathin cast urethane sentence is in the TP5x section and is not stored here. Pieces are blank. The sheet and the release say five-layer, and that is not stored as a piece count. Compression is blank: neither page prints a number. Dimples are blank: the sheet names a Tour Flight Dimple Pattern and no count. White, yellow, Stripe and pix are the release's options, named for both TP5 and TP5x. NFL designs are not one named colour. Preorder 2 February 2026, retail 12 February 2026."
+    },
+    {
+      "finding_id": "ball-taylormade-tp5x-2026",
+      "kind": "ball",
+      "make": "TaylorMade",
+      "model": "TP5x",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        },
+        {
+          "id": "stripe",
+          "name": "Stripe"
+        },
+        {
+          "id": "pix",
+          "name": "pix"
+        }
+      ],
+      "ball": {
+        "cover": "ultrathin cast urethane"
+      },
+      "sources": [
+        {
+          "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE",
+          "title": "TaylorMade Golf: Built Better, 2026 TP5 and TP5x",
+          "retrieved_at": "2026-11-30T22:06:56Z",
+          "fields": [
+            "ball.cover",
+            "variants.white",
+            "variants.yellow",
+            "variants.stripe",
+            "variants.pix"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:06:56Z",
+      "raw_dir": "raw/ball-taylormade-tp5x-2026",
+      "notes": "Cover is the release's ultrathin cast urethane, in the TP5x section. The TP5x sheet prints no cover. Pieces are blank. The sheet and the release say five-layer, and that is not stored as a piece count. Compression is blank. Dimples are blank: the TP5x sheet names no pattern and no count. White, yellow, Stripe and pix are named for both TP5 and TP5x. NFL designs are not one named colour. The TP5 sheet's cover line is not copied here. Preorder 2 February 2026, retail 12 February 2026."
     },
     {
       "finding_id": "ball-titleist-avx-2022",

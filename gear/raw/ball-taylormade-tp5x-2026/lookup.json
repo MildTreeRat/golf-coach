@@ -1,0 +1,58 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "TaylorMade",
+    "model": "TP5x",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "2026-TP5x.pdf OR 2026 TP5x TaylorMade ultrathin cast urethane site:taylormadegolf.com",
+      "results": [
+        {
+          "title": "2026 TP5x sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1793419870139/docs/productspecs/2026/balls/2026-TP5x.pdf"
+        },
+        {
+          "title": "TaylorMade 2026 TP5 TP5x Press Release",
+          "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE",
+      "title": "TaylorMade Golf: Built Better, 2026 TP5 and TP5x",
+      "retrieved_at": "2026-11-30T22:06:56Z",
+      "used": true,
+      "quoted": "BASINGSTOKE, Hants. (Feb. 2, 2026)\nTP5 and TP5x white and yellow will RRP for £47.99. TP5 and TP5x Stripe and pix™ will RRP for £49.99.\navailable to purchase from February 12.\nTP5X – TAYLORMADE'S LOWEST SPINNING, FASTEST FIVE-LAYER TOUR BALL\nTP5x is TaylorMade’s lowest spinning, fastest five-layer Tour ball. That speed is largely attributed to new mantle layers, which include new materials for unparalleled ball speeds at the top of the bag.\nThe core also provides the foundation for firmer material composition in the three mantle layers that comprise the speed gradient.\nAround the green, the ultrathin cast urethane cover provides ample wedge spin for precise distance control and soft feel.\nTaylorMade will offer both TP5 and TP5x Stripe, as well as white, yellow, pix™ and officially licensed NFL designs.",
+      "read": {
+        "ball.cover": "ultrathin cast urethane",
+        "variants.white": "white",
+        "variants.yellow": "yellow",
+        "variants.stripe": "Stripe",
+        "variants.pix": "pix",
+        "pieces_not_stored": "five-layer",
+        "year": "Feb. 2, 2026"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1793419870139/docs/productspecs/2026/balls/2026-TP5x.pdf",
+      "title": "TaylorMade: 2026 TP5x sell sheet",
+      "retrieved_at": "2026-11-30T22:06:56Z",
+      "used": false,
+      "quoted": "PAR February 12, 2026\nNEW 5-Layer Construction – A new core formulation increases core COR for more ball speed on high-speed shots. An increased speed gradient, through the use of new, firmer material composition, is designed to add ball speed while fine tuning spin throughout flight.\nNEW Speed Wrapped Core – New low density core controls sound that allows us to create a faster design.\nFASTEST 5-LAYER TOUR BALL > LOW DRIVER SPIN\nThe sheet prints no cover, no colour and no dimple count.",
+      "read": {
+        "pieces_not_stored": "5-Layer",
+        "retail": "February 12, 2026"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE",
+    "words": "BASINGSTOKE, Hants. (Feb. 2, 2026) – TaylorMade Golf unveils their all-new TP5 and TP5x golf balls."
+  },
+  "answer": "FOUND ball-taylormade-tp5x-2026: ultrathin cast urethane cover, variants White, Yellow, Stripe, pix. Blank: pieces, compression, dimples."
+}

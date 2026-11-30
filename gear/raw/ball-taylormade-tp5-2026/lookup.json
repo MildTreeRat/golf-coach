@@ -1,0 +1,79 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "TaylorMade",
+    "model": "TP5",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "TaylorMade 2026 TP5 golf ball press release pieces cover dimples compression",
+      "results": [
+        {
+          "title": "TaylorMade 2026 TP5 TP5x Press Release",
+          "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE"
+        },
+        {
+          "title": "2026 TP5 sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1793419870139/docs/productspecs/2026/balls/2026-TP5.pdf"
+        },
+        {
+          "title": "TaylorMade 2026 TP5 and TP5x golf balls: What you need to know",
+          "url": "https://www.golfdigest.com/story/taylormade-2026-tp5-and-tp5x-golf-balls-what-you-need-to-know"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE",
+      "title": "TaylorMade Golf: Built Better, 2026 TP5 and TP5x",
+      "retrieved_at": "2026-11-30T22:05:56Z",
+      "used": true,
+      "quoted": "BASINGSTOKE, Hants. (Feb. 2, 2026) – TaylorMade Golf unveils their all-new TP5 and TP5x golf balls.\nBoth TP5 and TP5x will be available for preorder on February 2, and available to purchase from February 12. TP5 and TP5x white and yellow will RRP for £47.99. TP5 and TP5x Stripe and pix™ will RRP for £49.99.\nfind the optimal five-layer construction\nTP5 – TAYLORMADE'S SOFTEST FIVE-LAYER TOUR BALL IS NOW FASTER THAN EVER\nTaylorMade has also updated their Tour Flight Dimple Pattern in TP5. The reengineered design features new dimples that minimise turbulence.\nTaylorMade will offer both TP5 and TP5x Stripe, as well as white, yellow, pix™ and officially licensed NFL designs.\nThe ultrathin cast urethane sentence is under the TP5x heading and is not used for this finding.",
+      "read": {
+        "variants.white": "white",
+        "variants.yellow": "yellow",
+        "variants.stripe": "Stripe",
+        "variants.pix": "pix",
+        "pieces_not_stored": "five-layer",
+        "year": "Feb. 2, 2026",
+        "retail": "February 12"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1793419870139/docs/productspecs/2026/balls/2026-TP5.pdf",
+      "title": "TaylorMade: 2026 TP5 sell sheet",
+      "retrieved_at": "2026-11-30T22:05:56Z",
+      "used": true,
+      "quoted": "PAR February 12, 2026\nNEW 5-Layer Construction – Our largest core to date decreases contact time resulting in more energy retention and faster ball speeds on high swing-speed shots. New thinner mantle layers with new material compositions refine the speed gradient and fine tune spin throughout flight. A thinner more durable cast urethane cover pinches against the hardest outer mantle layer and the club face for high spin around the greens.\nNEW Tour Flight Dimple Pattern – Deeper dimple shape minimizes air turbulence.\nSOFTEST 5-LAYER TOUR BALL",
+      "read": {
+        "ball.cover": "cast urethane",
+        "pieces_not_stored": "5-Layer",
+        "dimples_not_stored": "no count",
+        "retail": "February 12, 2026"
+      }
+    },
+    {
+      "url": "https://www.golfdigest.com/story/taylormade-2026-tp5-and-tp5x-golf-balls-what-you-need-to-know",
+      "title": "Golf Digest: TaylorMade 2026 TP5 and TP5x golf balls",
+      "retrieved_at": "2026-11-30T22:05:56Z",
+      "used": true,
+      "quoted": "February 02, 2026\nThe TaylorMade TP5 and TP5x multilayer urethane-cover balls use a new microcoating technology.\nBoth TP5 and TP5x Stripe, white, yellow, and pix will sell for $58 per dozen.\nDigital prototyping allowed engineers to analyze more than 100,000 variations of TP5 and TP5x to find the optimal five-layer construction.\nFor the 2026 TP5, that led to a larger core.\nThe company also updated the dimple pattern for the TP5.",
+      "read": {
+        "variants.white": "white",
+        "variants.yellow": "yellow",
+        "variants.stripe": "Stripe",
+        "variants.pix": "pix",
+        "cover_not_stored_from_this_page": "urethane-cover",
+        "pieces_not_stored": "five-layer"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://de.taylormadegolf.eu/clubhouse/1264489-tp5-tp5x-press-release.html?lang=de_DE",
+    "words": "BASINGSTOKE, Hants. (Feb. 2, 2026) – TaylorMade Golf unveils their all-new TP5 and TP5x golf balls."
+  },
+  "answer": "FOUND ball-taylormade-tp5-2026: cast urethane cover, variants White, Yellow, Stripe, pix. Blank: pieces, compression, dimples."
+}

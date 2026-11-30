@@ -1,0 +1,158 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "TaylorMade",
+    "model": "Tour Staff",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "TaylorMade 2026 Tour Staff bag specifications dividers pockets weight",
+      "results": [
+        {
+          "title": "TaylorMade Qi4D Tour Staff Bag 2026",
+          "url": "https://www.golfdriver.nl/en/taylormade-qi4d-tour-staff-bag-2026.html"
+        },
+        {
+          "title": "TaylorMade 2026 Tour Staff Bag",
+          "url": "https://www.golfbox.com.au/bags/taylormade-2026-tour-staff-bag/"
+        },
+        {
+          "title": "TaylorMade Golf Tour Staff Bag",
+          "url": "https://www.amazon.com/TaylorMade-Golf-Tour-Staff-Bag/dp/B0FXCVH8FX"
+        },
+        {
+          "title": "TaylorMade Qi4D Tour Staff Bag",
+          "url": "https://www.golfonline.co.uk/taylormade-tour-staff-bag-2026"
+        },
+        {
+          "title": "TaylorMade 2026 Tour Staff Bag | Golf Galaxy",
+          "url": "https://www.golfgalaxy.com/p/taylormade-2026-tour-staff-bag-26tayagolffifqypn9qwc/26tayagolffifqypn9qwc"
+        }
+      ]
+    },
+    {
+      "query": "site:taylormadegolf.com 2026 Tour Staff Bag M2369001",
+      "results": [
+        {
+          "title": "Tour Staff Bag",
+          "url": "https://www.taylormadegolf.com/Tour-Staff-Bag/DW-TF519.html?lang=en_MX"
+        },
+        {
+          "title": "Qi10 Tour Staff Bag",
+          "url": "https://www.taylormadegolf.com/Qi10-Tour-Staff-Bag/N2644301.html"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Tour Staff Bag 2026 Navy OR Black/Blue colour M2369001",
+      "results": [
+        {
+          "title": "2026 Corporate Catalogue GBP",
+          "url": "https://www.eventcaddie.com/userfiles/file/TAY_251202%20Corporate%20Catalogue%20[%20A4%20]%20GBP%20V3.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.golfbox.com.au/bags/taylormade-2026-tour-staff-bag/",
+      "title": "retailer: GolfBox, TaylorMade 2026 Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "used": true,
+      "quoted": "# TaylorMade 2026 Tour Staff Bag\nBAG-TOUR TM26 STAFF\nFeatures & Benefits:\n- 12 total pockets\n- Quick access magnetic closure\n- 2 hard-shell stash pockets\nSKU: BAG-TOUR TM26 STAFF\nUPC: 1200102644662\nColour: Navy\nType: Staff\nWaterproof: Non-waterproof\nRain Hood: Included\nDividers: 6 Way Dividers\nMPN: M2369001\nClass: staff bags",
+      "read": {
+        "bag.pockets": "12 total pockets",
+        "bag.dividers": "6 Way Dividers",
+        "bag.bag_type": "Type: Staff",
+        "colour_not_stored": "Navy",
+        "year": "2026"
+      }
+    },
+    {
+      "url": "https://www.golfonline.co.uk/taylormade-tour-staff-bag-2026",
+      "title": "retailer: GolfOnline, TaylorMade Qi4D Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "used": true,
+      "quoted": "# TaylorMade Qi4D Tour Staff Bag\nPage image: tm26acc-uf126-m2369001_ex1.jpg\nTaylorMade’s 2026 Staff Bag boasts a premium design that seamlessly integrates with Qi4D technology.\nMuch like a caddie dedicated to a touring professional, the 2026 Tour Staff Bag serves as an active companion, ensuring that all your golfing essentials are conveniently at your fingertips.\n- 12 total pockets for ample storage of your gear\n- Quick access magnetic closure for instant retrieval of items\n- 2 hard shell stash pockets to protect valuables\n- 6-Way Top for organised club storage\n- Single Strap for easy carrying\n- Comfort Handle for effortless lifting\n- Cart Friendly base designed for stability on carts",
+      "read": {
+        "bag.pockets": "12 total pockets",
+        "bag.dividers": "6-Way Top",
+        "bag.straps": "Single Strap",
+        "base_not_a_type": "Cart Friendly base",
+        "year": "2026"
+      }
+    },
+    {
+      "url": "https://www.golfdriver.nl/en/taylormade-qi4d-tour-staff-bag-2026.html",
+      "title": "retailer: Golfdriver, TaylorMade Qi4D Tour Staff Bag 2026",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "used": true,
+      "quoted": "# TaylorMade Qi4D Tour Staff Bag 2026\nIntroduced in the 2026 TaylorMade Staff colours, this exclusive Qi4D Tour Staffbag is the most luxurious cartbag in the golf bag range.\nCurrent choice: Colour: Black Blue Orange\n#### Specifications\n- 6-way velour Top (9.5 inch x 11 inch)\n- Double handle in top, 1 handle on bottom\n- 3 continuous club dividers\n- A total of 12 mostly lockable compartments\n- Padded 3-point shoulder strap\n- Weight: approximately 5 kg\n- EAN: 1200102644662\n- Article number: TM026SB4662\n- Type Staff Bag / Pro Tourbag\n- Number of storage compartments 12\n- Number of compartments for clubs 6\n- Colour Black Blue Orange\n- Weight Approximately 5 kg\n- Waterproof No",
+      "read": {
+        "bag.dividers": "6-way velour Top; Number of compartments for clubs 6",
+        "bag.pockets": "12 mostly lockable compartments; Number of storage compartments 12",
+        "bag.straps": "Padded 3-point shoulder strap",
+        "bag.bag_type": "Type Staff Bag / Pro Tourbag",
+        "type_not_stored_from_prose": "most luxurious cartbag",
+        "dividers_not_the_way_count": "3 continuous club dividers",
+        "weight_not_stored": "approximately 5 kg",
+        "colour_not_stored": "Black Blue Orange"
+      }
+    },
+    {
+      "url": "https://www.golfgalaxy.com/p/taylormade-2026-tour-staff-bag-26tayagolffifqypn9qwc/26tayagolffifqypn9qwc",
+      "title": "retailer: Golf Galaxy, TaylorMade 2026 Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "used": true,
+      "quoted": "# TaylorMade 2026 Tour Staff Bag\nColor: Hardgoods\n### TOP\n- 6-way top\n### STORAGE\n- 12-pocket design\n- Quick access magnet closure\n- 2 hard shell stash pockets\n- 2 large well garment pockets\n### DESIGN\n- Premium Qi35 colorway and design\n- Hard shell hex side mold\n- Carbon fiber channel\n- Weight : ~12 lb",
+      "read": {
+        "bag.dividers": "6-way top",
+        "bag.pockets": "12-pocket design",
+        "weight_not_stored": "~12 lb",
+        "colourway_not_stored": "Premium Qi35 colorway and design",
+        "year": "2026"
+      }
+    },
+    {
+      "url": "https://www.amazon.com/TaylorMade-Golf-Tour-Staff-Bag/dp/B0FXCVH8FX",
+      "title": "retailer: Amazon, TaylorMade Golf Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "used": true,
+      "quoted": "# TaylorMade Golf Tour Staff Bag\n| Color | Navy/Orange |\n| Number of Dividers | 6 |\n| Item Weight | 7 pounds |\n| Number Of Pockets | 12 |\n| Golf Club Bag Type | Staff Golf Bag |\n| UPC | 197995121077 |\nModel Number M2369001\nA TOUR QUALITY EXPERIENCE Like a caddie to a touring professional, the 2026 Tour Staff Bag is a dynamic companion to your golfing experience, making sure everything you need to play your best golf stays within reach.\nKEY FEATURES 12 Total Pockets Quick Access Magnetic Closure 2 Hard Shell Stash Pockets 2 Large Well Garment Pockets Hard Shell Hex Side Mold Carbon Fiber Channel\n11.2 LBS",
+      "read": {
+        "bag.dividers": "Number of Dividers 6",
+        "bag.pockets": "Number Of Pockets 12; 12 Total Pockets",
+        "bag.bag_type": "Staff Golf Bag",
+        "weight_not_stored": "11.2 LBS and Item Weight 7 pounds",
+        "colour_not_stored": "Navy/Orange",
+        "year": "2026"
+      }
+    },
+    {
+      "url": "https://www.eventcaddie.com/userfiles/file/TAY_251202%20Corporate%20Catalogue%20[%20A4%20]%20GBP%20V3.pdf",
+      "title": "TaylorMade 2026 Corporate Catalogue GBP",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "used": false,
+      "quoted": "CORPORATE CATALOGUE 2026 / GOLF BAGS\nTOUR STAND BAG\nTOUR STAFF BAG\nCORPORATE CATALOGUE 2026 / TOUR BAGS\nM2382401 DRIVER\nNEW IN\nM2369001 DRIVER\nThe extraction puts DRIVER on the SKU line. That word is not stored as a colour.",
+      "read": {
+        "year": "CORPORATE CATALOGUE 2026",
+        "sku": "M2369001 under TOUR STAFF BAG"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Tour-Staff-Bag/DW-TF519.html?lang=en_MX",
+      "title": "TaylorMade: Tour Staff Bag",
+      "retrieved_at": "2026-11-30T22:01:54Z",
+      "used": false,
+      "quoted": "SKU V9765701\nTaylorMade’s 2023 Tour Staff Bag features a premium design to align with the latest Carbonwood Technology.\nThis is the 2023 bag, not the 2026 one. Nothing from it is stored.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfbox.com.au/bags/taylormade-2026-tour-staff-bag/",
+    "words": "TaylorMade 2026 Tour Staff Bag"
+  },
+  "answer": "FOUND bag-taylormade-tour-staff-2026: 6-way top, 12 pockets, 1 strap, type tour_staff. Blank: weight, colour, stand_legs."
+}

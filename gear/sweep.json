@@ -2178,7 +2178,8 @@
       "model_year": 2026,
       "source": "https://www.golfgalaxy.com/p/taylormade-2026-tour-staff-bag-26tayagolffifqypn9qwc/26tayagolffifqypn9qwc",
       "note": "retailer-dated 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-taylormade-tour-staff-2026"
     },
     {
       "id": "ball-taylormade-soft-response-2022",
@@ -2255,7 +2256,8 @@
       "model_year": 2026,
       "source": "https://www.australiangolfdigest.com.au/taylormade-2026-tour-response-and-speedsoft-golf-balls-what-you-need-to-know/",
       "note": "article dated Apr 24, 2026; UK release listed Apr 16, 2026 (microcoating); Stripe is a variant",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-taylormade-tour-response-2026"
     },
     {
       "id": "ball-taylormade-tp5-2026",
@@ -2266,7 +2268,8 @@
       "model_year": 2026,
       "source": "https://www.golfdigest.com/story/taylormade-2026-tp5-and-tp5x-golf-balls-what-you-need-to-know",
       "note": "article dated Feb 2, 2026; other sources say Feb or April 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-taylormade-tp5-2026"
     },
     {
       "id": "ball-taylormade-tp5x-2026",
@@ -2277,7 +2280,8 @@
       "model_year": 2026,
       "source": "https://www.golfdigest.com/story/taylormade-2026-tp5-and-tp5x-golf-balls-what-you-need-to-know",
       "note": "article dated Feb 2, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-taylormade-tp5x-2026"
     },
     {
       "id": "ball-taylormade-noodle-long-soft",
