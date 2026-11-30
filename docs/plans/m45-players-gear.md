@@ -145,8 +145,9 @@ All of these hold:
 ## Rules every phase keeps
 
 1. **Stop after every phase.** One phase, one session, one gate. **The exception is a 🔎 sweep phase**
-   (P11, P39 to P45): `gear/sweep.json` is its checkpoint, so when a session runs low it commits what is done,
-   leaves the row 🔄, and the next `/next-phase` resumes it (the skill's *Resuming*).
+   (P11, P39 to P45): `gear/sweep.json` is its checkpoint. A session looks up about four `todo` items,
+   commits, leaves the row 🔄, and stops. The next session resumes it (the skill's *Resuming*). An
+   orchestrator launches that next session itself; a hand-run `/next-phase` stops after the one batch.
 2. **Each phase commits its own work and never pushes.** One commit on `main` at the phase's end, with
    `git add` of the phase's own paths only, never `-A` or `.`, because other milestones may hold work in the
    tree. The message names the phase (`M45 P7: …`) and ends with the attribution lines. **No phase runs
@@ -784,8 +785,9 @@ Do not launch a Sonnet subagent, and do not leave a sweep waiting for Claude Cod
 
 **Decided (user, 2026-11-18)**: a `seeded` item is passed over, never looked up (P6's finding 4).
 
-**Do**: `/gear-lookup` over the group's `todo` items in `gear/sweep.json`, each one found and checked, or
-marked `not_found` with why. Then `gear-bundle`. A phase that runs out of room commits and stays 🔄 (rule 1).
+**Do**: `/gear-lookup` over the group's `todo` items in `gear/sweep.json`, about four this session, each
+one found and checked, or marked `not_found` with why. Then `gear-bundle`. Commit and stay 🔄 until the
+group is done (rule 1).
 **Done**: the group's items are all `found` or `not_found`, `gear-check gear/` passes, and the bundle pin
 passes. The finding gives the counts and any model a later sweep should retry.
 
@@ -3992,3 +3994,10 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
     - Qi4D LS (2026): 8.0°, 9.0° and 10.5° at 45.75" and D5. The 8.0° is right hand only. Lie is 54°–58°, so it is blank. Three shafts, so the shaft is blank. One grip. The sleeve is a 4° loft sleeve. The 15 g and 4 g figures are movable weights.
     - Qi4D Max Driver (2026): 9.0°, 10.5° and 12.0°, all right and left hand, at 45.75" and D4. Lie is 58°–62°, so it is blank. Three shafts, so the shaft is blank. One grip, and the product table's row is 58 g, not the other drivers' 52 g. The sleeve is a 4° loft sleeve. The 13 g and 4 g figures are movable weights.
 15. **For the resumer**: the next `todo` in file order is Qi4D Max Lite Driver (2026). A search snippet is still not a quote. The fitting-center PDF and the 8 January 2026 release print every Qi4D driver; a section read for one model is not the next model's finding. Do not fill a shaft the French page lists as three, and do not store a lie from a range. Do not add the R7 Quad Mini grip the two maker pages name differently, and do not drop the 15.5°. Do not copy the Qi4D Driver's 52 g grip onto the Max. Do not copy a number out of this paragraph that the finding's own file does not hold.
+16. **Resumed again on 2026-11-30, and still not finished.** The twenty drivers already in the tree were kept. This session, on Grok (`method.model` `grok-4.7`), looked up four more, each checked before the next. TaylorMade is 24 `found` and 89 `todo`. `gear-check gear/` passes 104 files. `gear-bundle` wrote revision 12 (103 findings; revision 11 had 99). The bundle pin passes, and all 103 finding files match the bundle's form. One of this session's files was rewritten from its bundle entry, values unchanged. `taylormadegolf.com` US product pages still return 302. The archived product page, the fitting-center sheet, the French product page and the 8 January 2026 release answered.
+17. **What this session found**, each checked before the next:
+    - Qi4D Max Lite Driver (2026): standard 10.5° and 12.0° at 45.75" and D0, right and left hand, and women's 10.5° and 12.0° at 44" and C3, right hand only. Lie is a range on every row, so it is blank. The women's 12° row is 56°–60° on the sell sheet and 58°–62° on the UK booklet. The standard shaft is REAX MR40 Blue in R, A and L, so flex, weight and torque are blank. The women's shaft is the same model printed (40L), so flex is blank. The men's grip is the French page's Golf Pride ZGrip Plus2. The release prints Z-Grip +2 Black/White 0.600 43g, and the sell sheet's line omits +2. The women's grip is the sell sheet's Golf Pride Tour Velvet 360 Grey Cap 0.580 44g. The 4 g figure is the TAS weight.
+    - Kalea Premier Fairway (2022): 3-wood 17° at 42", 5-wood 20.5° at 41", 7-wood 23° at 40.5", from the archived product page. One shaft, Kalea Premier 40 (lite), graphite, ladies, 47 g, torque printed 5.9. One grip, Lamkin Ladies Sonar. Lie and swing weight are not printed. Golf.com's 15 August 2022 report prints the 5-wood at 20° and calls the shaft 40 g; those are not stored. Retail was 14 October 2022.
+    - Stealth Fairway (2022): 3-wood 15° at 43.25" and lie 59°, 5-wood 18° at 42.25" and 59.5°, 7-wood 21° at 41.75" and 60°, swing weight D3. The 3HL at 16.5° is a variant. The 9-wood is not a club. Two men's shafts, so the men's shaft is blank. The women's build is a variant: 3HL 16.5° at 42.25", 5-wood 18° at 41.25", 7-wood 21° at 40.75", swing weight C8, one shaft, Aldila Ascent Ladies 45. GolfWRX prints the women's 5-wood at 19°; the sheet's 18° is stored. The sheet is copyright 2021. Retail was 4 February 2022.
+    - Stealth Plus Fairway (2022): 3-wood 15° at 43.25" and 5-wood 19° at 42.25", swing weight D3. The Rocket #3 at 13.5° is a variant, right hand only. Lie is a range on every row, so it is blank. One shaft in three flexes, so flex is blank. One grip. The 80 g figure is the sole plate. The sheet heads the rows Stealth Plus+. GolfWRX prints the 15° loft as "315 degrees", and that figure is not stored.
+18. **For the resumer**: the next `todo` in file order is Stealth 2 Fairway (2023). A search snippet is still not a quote. Do not store a lie from a range, and do not store the Qi4D Max Lite women's 12° lie from either page. Do not add +2 to the Max Lite sell sheet's grip line, and do not store the Kalea 5-wood at 20°. Do not store the Stealth women's 5-wood at 19°, and do not add the 9-wood. Do not treat GolfWRX's "315 degrees" as a Stealth Plus loft. Do not copy a number out of this paragraph that the finding's own file does not hold.

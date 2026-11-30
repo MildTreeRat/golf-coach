@@ -1,0 +1,195 @@
+{
+  "finding_id": "club-set-taylormade-qi4d-max-lite-driver-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi4D Max Lite Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Lite Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX MR40 Blue",
+          "length_in": 45.75,
+          "swing_weight": "D0",
+          "grip": "Golf Pride ZGrip Plus2"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Lite Driver",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX MR40 Blue",
+          "length_in": 45.75,
+          "swing_weight": "D0",
+          "grip": "Golf Pride ZGrip Plus2"
+        }
+      ]
+    },
+    {
+      "id": "women-s-10-5",
+      "name": "Women's 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Lite Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX MR40 Blue",
+          "length_in": 44.0,
+          "swing_weight": "C3",
+          "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+        }
+      ]
+    },
+    {
+      "id": "women-s-12-0",
+      "name": "Women's 12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Lite Driver",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX MR40 Blue",
+          "length_in": 44.0,
+          "swing_weight": "C3",
+          "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Drivers/Qi4DDrivers.pdf",
+      "title": "TaylorMade fitting-center Qi4D driver sell sheets",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.shaft_model",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.shaft_model",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.women-s-10-5",
+        "variants.women-s-10-5.clubs.driver",
+        "variants.women-s-10-5.clubs.driver.loft_deg",
+        "variants.women-s-10-5.clubs.driver.adjustable_hosel",
+        "variants.women-s-10-5.clubs.driver.shaft_model",
+        "variants.women-s-10-5.clubs.driver.length_in",
+        "variants.women-s-10-5.clubs.driver.swing_weight",
+        "variants.women-s-10-5.clubs.driver.grip",
+        "variants.women-s-12-0",
+        "variants.women-s-12-0.clubs.driver",
+        "variants.women-s-12-0.clubs.driver.loft_deg",
+        "variants.women-s-12-0.clubs.driver.adjustable_hosel",
+        "variants.women-s-12-0.clubs.driver.shaft_model",
+        "variants.women-s-12-0.clubs.driver.length_in",
+        "variants.women-s-12-0.clubs.driver.swing_weight",
+        "variants.women-s-12-0.clubs.driver.grip"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.fr/Qi4D-Max-Lite-Driver/DW-TC453.html?lang=fr_FR",
+      "title": "TaylorMade Qi4D Max Lite Driver, French product page",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.shaft_model",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.shaft_model",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.12-0.clubs.driver.grip"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.fr/clubhouse/1228463-qi4d-driver-press-release.html?lang=fr_FR",
+      "title": "TaylorMade Qi4D family press release, 8 January 2026",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.co.uk/on/demandware.static/-/Sites-TMaG-UK-Library/en_GB/v1739783003695/TaylorMade/Custom_Specs/custom_options.pdf",
+      "title": "TaylorMade UK custom component booklet, updated 19 February 2026",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.women-s-10-5",
+        "variants.women-s-10-5.clubs.driver",
+        "variants.women-s-10-5.clubs.driver.loft_deg",
+        "variants.women-s-10-5.clubs.driver.length_in",
+        "variants.women-s-10-5.clubs.driver.swing_weight",
+        "variants.women-s-12-0",
+        "variants.women-s-12-0.clubs.driver",
+        "variants.women-s-12-0.clubs.driver.loft_deg",
+        "variants.women-s-12-0.clubs.driver.length_in",
+        "variants.women-s-12-0.clubs.driver.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T17:04:44Z",
+  "raw_dir": "raw/club-set-taylormade-qi4d-max-lite-driver-2026",
+  "notes": "Two standard lofts, both right and left hand, and a women's build, right hand only, so the base clubs are empty. Lie is a range on every row, so it is blank. The women's 12° row is 56°–60° on the sell sheet and 58°–62° on the UK booklet. The standard shaft is REAX MR40 Blue in R, A and L, so flex, weight and torque are blank. The women's shaft is the same model printed (40L), so flex is blank. The sleeve is a 4° loft sleeve, and that span is not a loft range. The 4 g figure is the TAS weight, not a head weight. The men's grip is the French page's Golf Pride ZGrip Plus2. The release prints Golf Pride Z-Grip +2 Black/White 0.600 43g, and the sell sheet's line omits +2. The women's grip is the sell sheet's Golf Pride Tour Velvet 360 Grey Cap 0.580 44g. The release shortens that to Golf Pride Tour Velvet 360. The sheet is copyright 2025. The year is the 8 January 2026 release, which names the Qi4D Max Lite and retail on 29 January. The release and the sheet also print the other Qi4D drivers; those sections are not this finding."
+}

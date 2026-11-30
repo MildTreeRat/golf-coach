@@ -1,0 +1,159 @@
+{
+  "finding_id": "club-set-taylormade-kalea-premier-fairway-2022",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Kalea Premier Fairway",
+  "model_year": 2022,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Kalea Premier Fairway",
+      "model_year": 2022,
+      "loft_deg": 17.0,
+      "shaft_model": "Kalea Premier 40 (lite)",
+      "shaft_material": "graphite",
+      "shaft_flex": "ladies",
+      "shaft_weight_g": 47.0,
+      "shaft_torque_deg": 5.9,
+      "length_in": 42.0,
+      "grip": "Lamkin Ladies Sonar"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Kalea Premier Fairway",
+      "model_year": 2022,
+      "loft_deg": 20.5,
+      "shaft_model": "Kalea Premier 40 (lite)",
+      "shaft_material": "graphite",
+      "shaft_flex": "ladies",
+      "shaft_weight_g": 47.0,
+      "shaft_torque_deg": 5.9,
+      "length_in": 41.0,
+      "grip": "Lamkin Ladies Sonar"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Kalea Premier Fairway",
+      "model_year": 2022,
+      "loft_deg": 23.0,
+      "shaft_model": "Kalea Premier 40 (lite)",
+      "shaft_material": "graphite",
+      "shaft_flex": "ladies",
+      "shaft_weight_g": 47.0,
+      "shaft_torque_deg": 5.9,
+      "length_in": 40.5,
+      "grip": "Lamkin Ladies Sonar"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250313141543/https://www.taylormadegolf.com/Kalea-Premier-Women%27s-Fairway/DW-TA085.html?lang=en_US",
+      "title": "TaylorMade Kalea Premier Women's Fairway, archived product page",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.shaft_model",
+        "clubs.3w.shaft_material",
+        "clubs.3w.shaft_flex",
+        "clubs.3w.shaft_weight_g",
+        "clubs.3w.shaft_torque_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.shaft_model",
+        "clubs.5w.shaft_material",
+        "clubs.5w.shaft_flex",
+        "clubs.5w.shaft_weight_g",
+        "clubs.5w.shaft_torque_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.shaft_model",
+        "clubs.7w.shaft_material",
+        "clubs.7w.shaft_flex",
+        "clubs.7w.shaft_weight_g",
+        "clubs.7w.shaft_torque_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://www.golfio.com/products/taylormade-kalea-premier-fairway-wood-22-women",
+      "title": "retailer: Golfio, TaylorMade Kalea Premier Fairway Wood - 22 Women",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.shaft_model",
+        "clubs.3w.shaft_weight_g",
+        "clubs.3w.shaft_torque_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.shaft_model",
+        "clubs.5w.shaft_weight_g",
+        "clubs.5w.shaft_torque_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.shaft_model",
+        "clubs.7w.shaft_weight_g",
+        "clubs.7w.shaft_torque_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/taylormade-kalea-premier-fairway-wood",
+      "title": "retailer: 2nd Swing, TaylorMade Kalea Premier Fairway Wood",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.shaft_flex",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.shaft_flex",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.shaft_flex"
+      ]
+    },
+    {
+      "url": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/",
+      "title": "GOLF.com, TaylorMade Kalea Premier first look, 15 August 2022",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.7w.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T17:04:44Z",
+  "raw_dir": "raw/club-set-taylormade-kalea-premier-fairway-2022",
+  "notes": "Three fairway slots, so they are the base clubs. The live US shop returned 302; the 13 March 2025 archive of the product page is the spec. Lie and swing weight are not printed. The shaft table's only row is L, and the page's flex selector says Ladies, so the flex is ladies. Torque is printed as 5.9 under Torque, with no degree mark. The 180 cc figure is the head volume. The spec table prints RH for all three, while the same page's hand selector offers Right and Left. Golf.com's 15 August 2022 report prints the 5-wood at 20° and calls the shaft 40 g; the product page's 20.5° and 47 g are stored. That report says the 7-wood is right hand only, and retail was 14 October. The page titles the club Kalea Premier Women's Fairway."
+}

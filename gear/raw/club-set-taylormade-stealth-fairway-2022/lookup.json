@@ -1,0 +1,53 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth Fairway",
+    "year": 2022,
+    "notes": "Retail Feb 4 2022."
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth Fairway 2022 sell sheet specifications loft length PDF",
+      "results": [
+        {
+          "title": "Stealth fairway sell sheet",
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1772687255094/docs/productspecs/2022/TM21MWF003_ST_Fairway_Sell_Sheet_v4_HI.pdf"
+        },
+        {
+          "title": "2022 TaylorMade Stealth Plus, Stealth fairway woods and hybrids",
+          "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1772687255094/docs/productspecs/2022/TM21MWF003_ST_Fairway_Sell_Sheet_v4_HI.pdf",
+      "title": "TaylorMade Stealth fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "used": true,
+      "quoted": "| Stealth Fairway 3 | 15° | RH/LH | 59° | 190cc | 43.25\" | D3 |\n| Stealth Fairway 3HL | 16.5° | RH/LH | 59° | 190cc | 43.25\" | D3 |\n| Stealth Fairway 5 | 18° | RH/LH | 59.5° | 165cc | 42.25\" | D3 |\n| Stealth Fairway 7 | 21° | RH | 60° | 165cc | 41.75\" | D3 |\n| Stealth Fairway 9 | 24° | RH | 60.5° | 155cc | 41.25\" | D3 |\n| Stealth Women's Fairway 3HL | 16.5° | RH | 59° | 190cc | 42.25\" | C8 |\n| Stealth Women's Fairway 5 | 18° | RH | 59.5° | 165cc | 41.25\" | C8 |\n| Stealth Women's Fairway 7 | 21° | RH | 60° | 165cc | 40.75\" | C8 |\n| Stealth Women's Fairway 9 | 24° | RH | 60.5° | 155cc | 40.25\" | C8 |\nFujikura Ventus Red 6 FW (X,S)\nFujikura Ventus Red 5 FW (R,A)\nLamkin Crossline Blk/Red 50g 0.600 Round\nAldila Ascent Ladies 45 (L)\nLamkin Ladies Sonar 38g 0.580 Round\n© 2021 Taylor Made Golf Company, Inc.",
+      "read": {
+        "9_wood_not_a_club": "24° 41.25\"",
+        "mens_shafts_not_stored": "Ventus Red 6 FW (X,S) and Ventus Red 5 FW (R,A)"
+      }
+    },
+    {
+      "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+      "title": "GolfWRX, 4 January 2022",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "used": true,
+      "quoted": "Jan 4, 2022. ## Stealth Fairway. Lofts: 3/15 degrees, 3HL/16.5 degrees, 5/18 degrees, 7/21 degrees and 9/24 degrees. Stock Shaft: Fujikura Ventus Red. Availability: Pre-order on January 4 and at retail on February 4, 2022. Women's offerings include the Aldila Ascent Ladies shaft, with loft offerings including 3HL/16.5 degrees, 5/19 degrees, 7/21 degrees, 9/24 degrees.",
+      "read": {
+        "women_5_loft_not_stored": "19 degrees"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+    "words": "Jan 4, 2022. Pre-order on January 4 and at retail on February 4, 2022."
+  },
+  "answer": "FOUND club-set-taylormade-stealth-fairway-2022: 3 base slots plus a 3HL variant and a women's variant. The 9-wood is not a club. Men's shaft is blank because the sheet prints two."
+}

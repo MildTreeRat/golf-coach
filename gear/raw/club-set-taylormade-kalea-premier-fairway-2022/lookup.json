@@ -1,0 +1,132 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Kalea Premier Fairway",
+    "year": 2022,
+    "notes": "no notes"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Kalea Premier Fairway 2022 specifications loft lie length sell sheet",
+      "results": [
+        {
+          "title": "TaylorMade Kalea Premier Fairway Wood - 22 Women – Golfio",
+          "url": "https://www.golfio.com/products/taylormade-kalea-premier-fairway-wood-22-women"
+        },
+        {
+          "title": "Kalea Premier Women's Fairway",
+          "url": "https://www.taylormadegolf.com/Kalea-Premier-Women%27s-Fairway/DW-TA085.html?lang=en_US"
+        },
+        {
+          "title": "TaylorMade Kalea Premier Fairway Wood | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/taylormade-kalea-premier-fairway-wood"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Kalea Premier fairway launched 2022",
+      "results": [
+        {
+          "title": "FIRST LOOK: TaylorMade Kalea Premier women’s line",
+          "url": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/Kalea-Premier-Women%27s-Fairway/DW-TA085.html?lang=en_US",
+      "title": "TaylorMade Kalea Premier Women's Fairway, live",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "used": false,
+      "quoted": "WebFetch status 302 Found",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20250313141543/https://www.taylormadegolf.com/Kalea-Premier-Women%27s-Fairway/DW-TA085.html?lang=en_US",
+      "title": "TaylorMade Kalea Premier Women's Fairway, archived product page",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "used": true,
+      "quoted": "Specs Shaft Grip CLUB NUMBER LOFT HAND VOLUME LENGTH KALEA Premier Fairway 3 17° RH 180cc 42\" KALEA Premier Fairway 5 20.5° RH 180cc 41\" KALEA Premier Fairway 7 23° RH 180cc 40.5\" Kalea Premier 40 (lite) Flex Weight Torque Tip Size Launch Spin L 47g 5.9 .335 High High Lamkin Kalea Premier Model Color Size Weight Round/Reminder Butt Size Feel Logo Lamkin Ladies Sonar Grey/White Ladies 38g Round .580 Soft TaylorMade. Flex Select Flex Ladies. Shaft Select Shaft Graphite. Loft Select Loft 3 Wood 5 Wood 7 Wood.",
+      "read": {
+        "clubs.3w.loft_deg": "17°",
+        "clubs.3w.length_in": "42\"",
+        "clubs.5w.loft_deg": "20.5°",
+        "clubs.5w.length_in": "41\"",
+        "clubs.7w.loft_deg": "23°",
+        "clubs.7w.length_in": "40.5\"",
+        "shaft": "Kalea Premier 40 (lite), L, 47g, torque 5.9",
+        "shaft_material": "Graphite",
+        "shaft_flex_selector": "Ladies",
+        "grip": "Lamkin Ladies Sonar",
+        "volume": "180cc",
+        "hand_table": "RH"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/taylormade-kalea-premier-fairway-wood-22-women",
+      "title": "retailer: Golfio",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "used": true,
+      "quoted": "Kalea Premier Fairway 3 17° RH/LH 180cc 42\" | 5 20.5° RH/LH 180cc 41\" | 7 23° Rh 180cc 40.5\". Kalea Premier 40 (lite) L 47g 5.9. Lamkin Ladies Sonar Grey/White Ladies 38g Round .580 Soft TaylorMade. Note: this is for your reference only and does not denote the content of the product.",
+      "read": {
+        "hand_disagrees_with_maker": "3 and 5 RH/LH, 7 Rh"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/taylormade-kalea-premier-fairway-wood",
+      "title": "retailer: 2nd Swing",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "used": true,
+      "quoted": "LOFT SIZE LENGTH 17° 180cc 42\" 20.5° 180cc 41\" 23° 180cc 40.5\". Listings include Right Handed and Left Handed 5 Wood 20° Ladies TM KALEA Premier 40 Lite, and some Senior.",
+      "read": {
+        "listing_loft_not_stored": "5 Wood 20°",
+        "stock_flex": "Ladies"
+      }
+    },
+    {
+      "url": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/",
+      "title": "GOLF.com, 15 August 2022",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "used": true,
+      "quoted": "By: Ryan Barath August 15, 2022. The fairway woods come in the lofts 17° (3-wood), 20° (5-wood), and 23° (7-wood; RH Only), and like the driver are equipped with a Kalea Premier 40g shaft and 38g grip. The Taylormade Kalea Premier line is available for order now and will be on retail shelves on October 14th.",
+      "read": {
+        "5w_loft_not_stored": "20°",
+        "shaft_weight_not_stored": "40g",
+        "retail": "October 14th"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3w.length_in",
+      "printed": "42\"",
+      "value": 42.0,
+      "rule": "the printed inches, as a number"
+    },
+    {
+      "path": "clubs.5w.length_in",
+      "printed": "41\"",
+      "value": 41.0,
+      "rule": "the printed inches, as a number"
+    },
+    {
+      "path": "clubs.7w.length_in",
+      "printed": "40.5\"",
+      "value": 40.5,
+      "rule": "the printed inches, as a number"
+    },
+    {
+      "path": "clubs.*.shaft_torque_deg",
+      "printed": "5.9",
+      "value": 5.9,
+      "rule": "the Torque column, stored as degrees"
+    }
+  ],
+  "dated_by": {
+    "url": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/",
+    "words": "By: Ryan Barath August 15, 2022. Retail shelves on October 14th. The fairway woods come in the lofts 17° (3-wood), 20° (5-wood), and 23° (7-wood; RH Only)."
+  },
+  "answer": "FOUND club-set-taylormade-kalea-premier-fairway-2022: 3 slots, specs from the archived product page; blank: lie and swing weight, not printed. The 5-wood loft is the page's 20.5°, not Golf.com's 20°."
+}

@@ -1193,7 +1193,8 @@
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/08/what-to-know-about-taylormade-qi4d-driver-fairway-wood-hybrids-irons-scottie-scheffler-rory-mcilroy-tommy-fleetwood",
       "note": "Women's Max Lite is a variant.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-max-lite-driver-2026"
     },
     {
       "id": "club-set-taylormade-kalea-premier-fairway-2022",
@@ -1204,7 +1205,8 @@
       "model_year": 2022,
       "type": "fairway",
       "source": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-kalea-premier-fairway-2022"
     },
     {
       "id": "club-set-taylormade-stealth-fairway-2022",
@@ -1216,7 +1218,8 @@
       "type": "fairway",
       "source": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
       "note": "Retail Feb 4 2022.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-fairway-2022"
     },
     {
       "id": "club-set-taylormade-stealth-plus-fairway-2022",
@@ -1228,7 +1231,8 @@
       "type": "fairway",
       "source": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
       "note": "Retail Feb 4 2022.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-plus-fairway-2022"
     },
     {
       "id": "club-set-taylormade-stealth-2-fairway-2023",

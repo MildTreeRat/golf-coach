@@ -1,0 +1,198 @@
+{
+  "finding_id": "club-set-taylormade-stealth-fairway-2022",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth Fairway",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "3hl",
+      "name": "3HL",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Stealth Fairway",
+          "model_year": 2022,
+          "loft_deg": 16.5,
+          "lie_deg": 59.0,
+          "length_in": 43.25,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline Blk/Red"
+        }
+      ]
+    },
+    {
+      "id": "women-s",
+      "name": "Women's",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Stealth Fairway",
+          "model_year": 2022,
+          "loft_deg": 16.5,
+          "lie_deg": 59.0,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "length_in": 42.25,
+          "swing_weight": "C8",
+          "grip": "Lamkin Ladies Sonar"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Stealth Fairway",
+          "model_year": 2022,
+          "loft_deg": 18.0,
+          "lie_deg": 59.5,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "length_in": 41.25,
+          "swing_weight": "C8",
+          "grip": "Lamkin Ladies Sonar"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Stealth Fairway",
+          "model_year": 2022,
+          "loft_deg": 21.0,
+          "lie_deg": 60.0,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "length_in": 40.75,
+          "swing_weight": "C8",
+          "grip": "Lamkin Ladies Sonar"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Stealth Fairway",
+      "model_year": 2022,
+      "loft_deg": 15.0,
+      "lie_deg": 59.0,
+      "length_in": 43.25,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline Blk/Red"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Stealth Fairway",
+      "model_year": 2022,
+      "loft_deg": 18.0,
+      "lie_deg": 59.5,
+      "length_in": 42.25,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline Blk/Red"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Stealth Fairway",
+      "model_year": 2022,
+      "loft_deg": 21.0,
+      "lie_deg": 60.0,
+      "length_in": 41.75,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline Blk/Red"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1772687255094/docs/productspecs/2022/TM21MWF003_ST_Fairway_Sell_Sheet_v4_HI.pdf",
+      "title": "TaylorMade Stealth fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip",
+        "variants.3hl",
+        "variants.3hl.clubs.3w",
+        "variants.3hl.clubs.3w.loft_deg",
+        "variants.3hl.clubs.3w.lie_deg",
+        "variants.3hl.clubs.3w.length_in",
+        "variants.3hl.clubs.3w.swing_weight",
+        "variants.3hl.clubs.3w.grip",
+        "variants.women-s",
+        "variants.women-s.clubs.3w",
+        "variants.women-s.clubs.3w.loft_deg",
+        "variants.women-s.clubs.3w.lie_deg",
+        "variants.women-s.clubs.3w.length_in",
+        "variants.women-s.clubs.3w.swing_weight",
+        "variants.women-s.clubs.3w.grip",
+        "variants.women-s.clubs.3w.shaft_model",
+        "variants.women-s.clubs.3w.shaft_flex",
+        "variants.women-s.clubs.5w",
+        "variants.women-s.clubs.5w.loft_deg",
+        "variants.women-s.clubs.5w.lie_deg",
+        "variants.women-s.clubs.5w.length_in",
+        "variants.women-s.clubs.5w.swing_weight",
+        "variants.women-s.clubs.5w.grip",
+        "variants.women-s.clubs.5w.shaft_model",
+        "variants.women-s.clubs.5w.shaft_flex",
+        "variants.women-s.clubs.7w",
+        "variants.women-s.clubs.7w.loft_deg",
+        "variants.women-s.clubs.7w.lie_deg",
+        "variants.women-s.clubs.7w.length_in",
+        "variants.women-s.clubs.7w.swing_weight",
+        "variants.women-s.clubs.7w.grip",
+        "variants.women-s.clubs.7w.shaft_model",
+        "variants.women-s.clubs.7w.shaft_flex"
+      ]
+    },
+    {
+      "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+      "title": "GolfWRX, 2022 TaylorMade Stealth fairway woods, 4 January 2022",
+      "retrieved_at": "2026-11-30T17:04:44Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "variants.3hl",
+        "variants.3hl.clubs.3w",
+        "variants.3hl.clubs.3w.loft_deg",
+        "variants.women-s",
+        "variants.women-s.clubs.3w",
+        "variants.women-s.clubs.3w.loft_deg",
+        "variants.women-s.clubs.7w",
+        "variants.women-s.clubs.7w.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T17:04:44Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-fairway-2022",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The 3HL is a 16.5° 3-wood, so it is a variant, and the 9-wood has no slot. The men's shafts are two Fujikura Ventus Red fairway shafts, so the men's shaft is blank. The women's shaft is one, Aldila Ascent Ladies 45, printed (L), and the model name says Ladies, so the flex is ladies. The women's line has no 15° 3-wood; its 3-wood is the 3HL. GolfWRX prints the women's 5-wood at 19°; the sell sheet's 18° is stored. The sheet is copyright 2021. The year is the 4 January 2022 report, which says retail on 4 February. The same report's Stealth Plus section is not this finding. Head volumes and the women's 9-wood stay in the raw file."
+}
