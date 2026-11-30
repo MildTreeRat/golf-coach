@@ -1,0 +1,116 @@
+{
+  "finding_id": "club-set-taylormade-stealth-driver-2022",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth Driver",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "9",
+      "name": "9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth Driver",
+          "model_year": 2022,
+          "loft_deg": 9.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "grip": "Lamkin Crossline 360 Black/Red"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth Driver",
+          "model_year": 2022,
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "grip": "Lamkin Crossline 360 Black/Red"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth Driver",
+          "model_year": 2022,
+          "loft_deg": 12.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "grip": "Lamkin Crossline 360 Black/Red"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220111050520/https://www.taylormadegolf.com/Stealth-Driver/DW-TA026.html",
+      "title": "TaylorMade Stealth Driver (archived 11 January 2022)",
+      "retrieved_at": "2026-11-30T15:20:00Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.length_in",
+        "variants.9.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12",
+        "variants.12.clubs.driver",
+        "variants.12.clubs.driver.loft_deg",
+        "variants.12.clubs.driver.length_in",
+        "variants.12.clubs.driver.grip"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-driver",
+      "title": "retailer: 2nd Swing, TaylorMade Stealth Driver",
+      "retrieved_at": "2026-11-30T15:20:00Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.12",
+        "variants.12.clubs.driver",
+        "variants.12.clubs.driver.loft_deg",
+        "variants.12.clubs.driver.length_in",
+        "variants.9.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.12.clubs.driver.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T15:20:00Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-driver-2022",
+  "notes": "Three loft variants from the archived maker page. Lie is printed 56° - 60°, and swing weight D4/D5, so both are blank. Four shafts are listed, so the shaft is blank. The grip is the one named on the Grip tab. A 4° loft sleeve is a comparison-row label; the stored hosel comes from the retailer's +-2° loft adjustment. The live maker page returned 301."
+}

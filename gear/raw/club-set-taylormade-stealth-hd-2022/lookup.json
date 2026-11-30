@@ -1,0 +1,57 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth HD",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "site:taylormadegolf.com Stealth HD Driver",
+      "results": [
+        {
+          "title": "Stealth HD sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2022/TM21MWD005_ST_DRIVER_HD_Sell_Sheet_v6_HI.pdf"
+        },
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-hd-driver"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2022/TM21MWD005_ST_DRIVER_HD_Sell_Sheet_v6_HI.pdf",
+      "title": "TaylorMade Stealth HD driver sell sheet (2022 specs)",
+      "retrieved_at": "2026-11-30T15:16:21Z",
+      "used": true,
+      "quoted": "CLUB LOFT HAND LIE VOLUME LENGTH SW Stealth HD Driver 9.0° RH/LH 56°- 60° 460cc 45.75\" D4/D5 Stealth HD Driver 10.5° RH/LH 56°- 60° 460cc 45.75\" D4/D5 Stealth HD Driver 12.0° RH 56°- 60° 460cc 45.75\" D4/D5 Stealth HD Women's Driver 10.5° RH 56°- 60° 460cc 43.75\" C8 Stealth HD Women's Driver 12.0° RH 56°- 60° 460cc 43.75\" C8\nSHAFT (HIGH FLIGHT) Fujikura Air Speeder 45 (A, R, S)\nSHAFT WOMEN'S (HIGH FLIGHT) Aldila Ascent Ladies 45 (L)\nGRIP (MEN'S) Lamkin Crossline Blk/Red 50g 0.600 Round\nGRIP (WOMEN'S) Lamkin Ladies Sonar 38g 0.580 Round\nFLIGHT BIAS Max Draw\nHIGH DRAW DESIGN\n© 2021 Taylor Made Golf Company, Inc.",
+      "read": {
+        "men length": "45.75\"",
+        "women length": "43.75\"",
+        "women sw": "C8",
+        "men sw": "D4/D5",
+        "lie": "56°- 60°"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-hd-driver",
+      "title": "retailer: 2nd Swing, TaylorMade Stealth HD Driver",
+      "retrieved_at": "2026-11-30T15:16:21Z",
+      "used": true,
+      "quoted": "Available Lofts (Men): 9°, 10.5°, 12°\nAvailable Lofts (Women): 10.5°, 12°\nStock Length: 45 ¾”\nSwing Weight: D4/D5\nStock Grip: Lamkin Crossline Blk/Red 50g 0.600 Round\n9° 56°-60° 460cc 45.5\" D4 +-2°\n10.5° 56°-60° 460cc 45.5\" D4 +-2°\n12° 56°-60° 460cc 45.5\" D4 +-2°",
+      "read": {
+        "(not stored) table length": "45.5\"",
+        "(not stored) table swing": "D4",
+        "loft adj": "+-2°"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2022/TM21MWD005_ST_DRIVER_HD_Sell_Sheet_v6_HI.pdf",
+    "words": "the sheet lives under productspecs/2022 and is the Stealth HD driver sell sheet; the copyright line is 2021"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-hd-2022: 5 variants"
+}

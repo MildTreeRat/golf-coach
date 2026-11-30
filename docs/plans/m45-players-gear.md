@@ -90,7 +90,7 @@ done:
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ✅ Done *(2026-11-26)* — resumed; the first session was cut off before its commit |
 | **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ✅ Done *(2026-11-26)* — resumed; the flow found a duplicate key in M38's finding list, fixed |
 | **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ✅ Done *(2026-11-30)* — resumed; 68 items, none left todo |
-| **P40** | 🔎 Sweep: TaylorMade | ⬜ |
+| **P40** | 🔎 Sweep: TaylorMade | 🔄 Started 2026-11-30 08:50 |
 | **P41** | 🔎 Sweep: Callaway (with Odyssey putters) | ⬜ |
 | **P42** | 🔎 Sweep: Ping | ⬜ |
 | **P43** | 🔎 Sweep: Cobra and Mizuno | ⬜ |
@@ -531,7 +531,8 @@ all uncommitted). So P11 stays **one phase, done in parts**, strictly one after 
   Never two parts at once, and **never two research subagents at once**, within a part or across parts.
 - **Research subagents run on Sonnet** (the Agent tool's `model: "sonnet"`). The phase runner stays on its
   own model. P11 writes this rule and the one-at-a-time rule into `.claude/skills/gear-lookup/SKILL.md`
-  beside the `curl` rule below, so the sweeps (P39 to P45) inherit both.
+  beside the `curl` rule below, so the sweeps (P39 to P45) inherit both. **The model half was replaced
+  on 2026-11-30** (the decision under P39 to P45): every agent runs on Grok. One at a time still stands.
 - **A part's check**: `gear/sweep.json` parses, every row of the group has maker, kind, year and state, and
   each maker in the group has its clubs by line, bags and balls listed, or a line saying why a kind is
   absent (Takomo is irons only). Then the part's row below is ticked with its per-maker counts and the
@@ -772,6 +773,12 @@ with the model recorded as Grok. The Sonnet rule above still stands for P40–P4
 **Decided (user, 2026-11-30)**: resume **P39** before starting P40. The blocked question was answered
 yes. Eighteen Titleist items remain (the three Vokey lines, five bags, and ten balls). Do not start
 P40 until those are `found` or `not_found`.
+
+**Decided (user, 2026-11-30), answering P40's block**: every agent from now on runs on **Grok**.
+This replaces the 2026-11-22 rule that lookup subagents run on Sonnet, and the 2026-11-29 line that
+kept Sonnet for P40–P45. P40 through P45 look each item up in the Grok session itself, one at a time,
+on the same brief and through the same `gear-check`, with `method.model` recorded as `grok-4.7`.
+Do not launch a Sonnet subagent, and do not leave a sweep waiting for Claude Code.
 
 **Decided (user, 2026-11-20)**: plain `curl` to web.archive.org is allowed when a maker's page refuses the fetcher (P11 writes it into the skill).
 
@@ -3946,4 +3953,14 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    - Players 4 Carbon (2025): 4-way top, 6 pockets, 3.1 lb (1.41 kg), carbon fiber legs, a double strap. Colours black, navy and marble are Golf Business News's; the product page fetch named none. That report's 1.4 kg is not stored.
    - Players S4, Players S4 StaDry and Players S5 (2026): 4-way / 4-way / 5-way, 8 / 8 / 10 pockets, 4.8 lb (2.18 kg) / 5 lb (2.27 kg) / 5 lb (2.27 kg). The release's heading is Players S5, not Players S5 StaDry. Each has legs.
    - Ten balls, from the media-center releases. Dimples as printed: Tour Soft 346 (2022) and 386 (2026), TruFeel 376 (2022 and 2024), Velocity 350 (2022 and 2026), AVX 346 (2024 and 2026), Pro V1x 348 (2025), Pro V1x Left Dash 348 (2026). Pieces is 3 only where the release says three-piece (AVX 2024 and AVX 2026). A dual core is not a piece count, so Pro V1x and Left Dash leave pieces blank. Compression is never a number. Left Dash's sidestamp is –Pro V1x, and the release names no colour.
-8. **For P40**: Titleist is finished, so TaylorMade is the next sweep. The Sonnet rule stands for P40–P45; the Grok exception was this phase's remaining Titleist items only. A wedge line is one finding whose variants are the loft, bounce and grind models, slotted by the maker's pitching, gap, sand and lob headings, with the base `clubs` empty. A ladies length printed as an inch under the standard was left in the raw file. A search snippet is still not a quote.
+8. **For P40**: Titleist is finished, so TaylorMade is the next sweep. The same day's decision under P39 to P45 puts every remaining agent on Grok (`method.model` `grok-4.7`): the session looks each item up itself, one at a time. A wedge line is one finding whose variants are the loft, bounce and grind models, slotted by the maker's pitching, gap, sand and lob headings, with the base `clubs` empty. A ladies length printed as an inch under the standard was left in the raw file. A search snippet is still not a quote.
+
+### P40 (2026-11-30, resumed, not finished)
+
+1. **Resumed, and not finished.** The cut-off session had written the Grok decision into `.claude/skills/gear-lookup/SKILL.md` and into the P39-to-P45 section above, and no finding. The draft tree was empty. Those edits were kept. This session looked up four TaylorMade drivers, each checked before the next, on Grok (`method.model` `grok-4.7`). TaylorMade is 4 `found` and 109 `todo`. `gear-check gear/` passes 84 files. `gear-bundle` wrote revision 7 (83 findings; revision 6 had 79). The bundle pin passes. `taylormadegolf.com` product pages returned 301 to the fetcher. The 2022 sell-sheet PDFs and one archived product page answered.
+2. **What this session found**, each checked before the next:
+   - Kalea Premier Driver (2022): one 12.5° head, lie 59°, length 44.25", swing weight C9, shaft Kalea Premier 40 (lite) at 47 g and 5.9° torque, Lamkin Ladies Sonar. Two retailers. The maker's set page was the 301.
+   - Stealth Driver (2022): 9°, 10.5° and 12°, length 45.75", from the 11 January 2022 archive of the product page. Lie is printed 56°–60° and swing weight D4/D5, so both are blank. Four shafts, so the shaft is blank. Grip is Lamkin Crossline 360 Black/Red. The hosel is a retailer's ±2°.
+   - Stealth HD (2022): men's 9°, 10.5° and 12° at 45.75", and women's 10.5° and 12° at 43.75" with swing weight C8, from the maker's sell sheet. Men's swing weight is D4/D5, so it is blank. Women's shaft is Aldila Ascent Ladies 45 in ladies flex; the men's Air Speeder is one model in three flexes, so that flex is blank.
+   - Stealth Plus Driver (2022): 8°, 9° and 10.5° at 45.75". The sheet heads the rows Stealth Plus+. Lie 56°–60° and swing weight D4/D5 are blank. Two shafts, so the shaft is blank. One grip.
+3. **For the resumer**: the next `todo` in file order is BRNR Mini (2023). A search snippet is still not a quote. Sell sheets that a search listed and this session did not fetch, so they are not sources: the core Stealth sheet (the finding above already stands), a separate Stealth women's driver sheet, and the Stealth 2 and Stealth 2 HD sheets for 2023. The standard Stealth finding has no women's variant. Do not copy a number out of this paragraph that the finding's own file does not hold.

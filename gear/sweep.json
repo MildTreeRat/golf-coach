@@ -945,7 +945,8 @@
       "type": "driver",
       "source": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/",
       "note": "Women's line; on sale Sept 2022 (preorder Aug 15).",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-kalea-premier-driver-2022"
     },
     {
       "id": "club-set-taylormade-stealth-driver-2022",
@@ -956,7 +957,8 @@
       "model_year": 2022,
       "type": "driver",
       "source": "https://www.golfdigest.com/story/taylormade-stealth-drivers",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-driver-2022"
     },
     {
       "id": "club-set-taylormade-stealth-hd-2022",
@@ -968,7 +970,8 @@
       "type": "driver",
       "source": "https://www.golfdigest.com/story/taylormade-stealth-drivers",
       "note": "Draw-biased driver; no HD fairway or Rescue in 2022. Women's version is a variant.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-hd-2022"
     },
     {
       "id": "club-set-taylormade-stealth-plus-driver-2022",
@@ -979,7 +982,8 @@
       "model_year": 2022,
       "type": "driver",
       "source": "https://www.golfdigest.com/story/taylormade-stealth-drivers",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-plus-driver-2022"
     },
     {
       "id": "club-set-taylormade-brnr-mini-2023",

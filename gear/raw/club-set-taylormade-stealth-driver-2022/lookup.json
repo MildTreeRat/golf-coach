@@ -1,0 +1,78 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth Driver",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth driver 2022 specs",
+      "results": [
+        {
+          "title": "Stealth Driver",
+          "url": "https://www.taylormadegolf.com/Stealth-Driver/DW-TA026.html"
+        },
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-driver"
+        }
+      ]
+    },
+    {
+      "query": "web.archive.org CDX Stealth-Driver/DW-TA026.html",
+      "results": [
+        {
+          "title": "snapshot 20220111050520",
+          "url": "https://web.archive.org/web/20220111050520/https://www.taylormadegolf.com/Stealth-Driver/DW-TA026.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/Stealth-Driver/DW-TA026.html?lang=en_US",
+      "title": "TaylorMade Stealth Driver",
+      "retrieved_at": "2026-11-30T15:20:00Z",
+      "used": false,
+      "quoted": "",
+      "read": {
+        "error": "WebFetch 301"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20220111050520/https://www.taylormadegolf.com/Stealth-Driver/DW-TA026.html",
+      "title": "TaylorMade Stealth Driver (archived 11 January 2022)",
+      "retrieved_at": "2026-11-30T15:20:00Z",
+      "used": true,
+      "quoted": "Stealth Plus Driver\nStealth Driver\nStealth HD Driver\nStealth HD Women's Driver\n4° LOFT SLEEVE\nHAND & LOFT\nRH: 8\nRH/LH: 9, 10.5\nRH: 12\nRH/LH: 9, 10.5\nRH: 12\nRH/LH: 9, 10.5\nRH: 10.5, 12\nCLUB LOFT HAND LIE VOLUME LENGTH SWING WEIGHT\nStealth Driver 9° RH/LH 56° - 60° 460CC 45.75\" D4/D5\nStealth Driver 10.5° RH/LH 56° - 60° 460CC 45.75\" D4/D5\nStealth Driver 12° RH 56° - 60° 460CC 45.75\" D4/D5\nLamkin Crossline 360 Black/Red\nModel Crossline 360\nColor Black/Red\nSize Standard\nWeight 50g\nRound\nButt Size .600",
+      "read": {
+        "lofts": "9°, 10.5°, 12°",
+        "length": "45.75\"",
+        "lie": "56° - 60°",
+        "swing": "D4/D5",
+        "grip": "Lamkin Crossline 360 Black/Red",
+        "volume": "460CC",
+        "shafts": "Aldila Ascent Red, Ventus Red 5, GraphiteDesign Tour AD IZ 6, Mitsubishi Diamana ZF 60"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-driver",
+      "title": "retailer: 2nd Swing, TaylorMade Stealth Driver",
+      "retrieved_at": "2026-11-30T15:20:00Z",
+      "used": true,
+      "quoted": "Available Lofts: 9°, 10.5°, 12°\nStock Length: 45 ¾”\nSwing Weight: D4/D5\nLOFT LIE SIZE LENGTH SWINGWEIGHT LOFT ADJ\n9° 56°-60° 460cc 45.75\" D4 +-2°\n10.5° 56°-60° 460cc 45.75\" D4 +-2°\n12° 56°-60° 460cc 45.75\" D4 +-2°",
+      "read": {
+        "loft adj": "+-2°",
+        "length": "45.75\"",
+        "swing table": "D4, not stored; maker prints D4/D5"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://web.archive.org/web/20220111050520/https://www.taylormadegolf.com/Stealth-Driver/DW-TA026.html",
+    "words": "archived product page dated 11 January 2022, titled Stealth Driver, the year the item asked"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-driver-2022: 3 loft variants from the archived maker page"
+}

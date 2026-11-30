@@ -66,15 +66,15 @@ any `<id>-<yyyy>.json` beside it: `club_set Titleist T150` is the seeded `club-s
 
 ## 3. One subagent per item
 
-Launch each item as its own `general-purpose` subagent (it has WebSearch and WebFetch), **one at a
-time, on Sonnet** (the Agent tool's `model: "sonnet"`), with the brief below filled in. **Never two
-subagents at once**: wait for one to answer, move its finding in (§4) and set its state in
-`gear/sweep.json` (§5) before the next is launched (the user's decision of 2026-11-22). M45 P11's first
-attempt launched eleven at once on Opus, and all eleven reached the 5-hour usage limit together,
-mid-research, with nothing on disk. One at a time, a session cut off mid-sweep loses one item at most.
-You, the session running this skill, stay on your own model; only the subagents are Sonnet. Fresh
-subagents, because a page read for one model is the thing most likely to leak into the next one's
-answer.
+Look up each item yourself, **one at a time, on Grok** (`method.model` `grok-4.7`), on the brief
+below. **Never two items at once**: move its finding in (§4) and set its state in `gear/sweep.json`
+(§5) before the next begins. **Decided (user, 2026-11-30)**: every agent uses Grok. Do not pass
+`model: "sonnet"` and do not leave the sweep for a Claude Code session. This replaces the 2026-11-22
+Sonnet subagent rule and the 2026-11-29 line that kept Sonnet for P40–P45. One at a time still stands:
+M45 P11's first attempt launched eleven at once on Opus, and all eleven reached the 5-hour usage
+limit together, mid-research, with nothing on disk. A session cut off mid-sweep loses one item at
+most. Finish one item before reading the next, because a page read for one model is the thing most
+likely to leak into the next one's answer.
 
 Each subagent writes only into its own scratch tree, `target/gear-drafts/<id>/` (git-ignored), never into
 `gear/`. You move a finding in after it passes (§4), so `gear/` never holds a refused file and the bundle

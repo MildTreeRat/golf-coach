@@ -1,0 +1,87 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Kalea Premier Driver",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Kalea Premier Driver 2022 specifications loft lie length",
+      "results": [
+        {
+          "title": "TaylorMade Kalea Premier Driver (C3158829) | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-kalea-premier-driver/right-handed-ladies-c3158829"
+        },
+        {
+          "title": "TaylorMade Kalea Premier Driver 460cc 2022 Women",
+          "url": "https://www.outletsgolfs.com/taylormade-kalea-premier-driver-460cc-2022-women"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Kalea Premier driver official site specs",
+      "results": [
+        {
+          "title": "Kalea Premier 11 Piece Set",
+          "url": "https://www.taylormadegolf.com/Kalea-Premier-11-Piece-Set/DW-TA242.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-kalea-premier-driver/right-handed-ladies-c3158829",
+      "title": "retailer: 2nd Swing, TaylorMade Kalea Premier Driver (C3158829)",
+      "retrieved_at": "2026-11-30T15:07:42Z",
+      "used": true,
+      "quoted": "TaylorMade\n# Kalea Premier Driver\nShaft Model TM KALEA Premier 40 Lite\nShaft Flex Ladies\nClub Loft 12.5°\n| Model | Kalea Premier |\n| Shaft Flex | Ladies |\n| Club Loft | 12.5° |\n| Shaft Model | TM KALEA Premier 40 Lite |\n| Year Release | 2022 |\n#### Specs\nLoft Length Lie Size Swingweight Hand\n12.5° 44.25\" 59° 460cc C9 RH",
+      "read": {
+        "clubs.driver.loft_deg": "12.5°",
+        "clubs.driver.lie_deg": "59°",
+        "clubs.driver.length_in": "44.25\"",
+        "clubs.driver.swing_weight": "C9",
+        "clubs.driver.shaft_flex": "Ladies",
+        "(not stored) shaft model string": "TM KALEA Premier 40 Lite",
+        "(not stored) volume": "460cc",
+        "year": "Year Release 2022"
+      }
+    },
+    {
+      "url": "https://www.outletsgolfs.com/taylormade-kalea-premier-driver-460cc-2022-women",
+      "title": "retailer: outletsgolfs, TaylorMade Kalea Premier Driver 460cc 2022 Women",
+      "retrieved_at": "2026-11-30T15:07:42Z",
+      "used": true,
+      "quoted": "TaylorMade Kalea Premier Driver 460cc 2022 Women\n| Club | Loft | Hand | Volume | Length |\n| KALEA Premier Driver | 12.5° | RH/LH | 460CC | 44.25″ |\n##### Kalea Premier 40 (lite) – Shaft\n| Flex | Weight | Torque | Tip Size | Launch | Spin |\n| L | 47g | 5.9 | .335 | High | High |\n##### Lamkin Kalea Premier – Grip\n| Model | Color | Size | Weight |\n| Lamkin Ladies Sonar | Grey/White | Ladies | 38g |\n| Shaft | Kalea Premier 40 Graphite |\n| Flex | Ladies |\n| Loft | 12.5 |",
+      "read": {
+        "clubs.driver.loft_deg": "12.5°",
+        "clubs.driver.length_in": "44.25″",
+        "clubs.driver.shaft_model": "Kalea Premier 40 (lite)",
+        "clubs.driver.shaft_material": "Kalea Premier 40 Graphite",
+        "clubs.driver.shaft_flex": "L / Ladies",
+        "clubs.driver.shaft_weight_g": "47g",
+        "clubs.driver.shaft_torque_deg": "5.9",
+        "clubs.driver.grip": "Lamkin Ladies Sonar",
+        "(not stored) grip weight": "38g",
+        "(not stored) volume": "460CC",
+        "(not stored) interchangeable shaft": "No"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Kalea-Premier-11-Piece-Set/DW-TA242.html",
+      "title": "TaylorMade Kalea Premier 11 Piece Set",
+      "retrieved_at": "2026-11-30T15:07:42Z",
+      "used": false,
+      "quoted": "",
+      "read": {
+        "error": "WebFetch returned 301 Moved Permanently. Not read."
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-kalea-premier-driver/right-handed-ladies-c3158829",
+    "words": "Year Release | 2022"
+  },
+  "answer": "FOUND club-set-taylormade-kalea-premier-driver-2022: 1 slot, values from 2 pages; blank: hosel, loft range, head weight, kick point, colour. Maker page not read (301)."
+}

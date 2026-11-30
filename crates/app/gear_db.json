@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 6,
+  "revision": 7,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -5013,6 +5013,75 @@
       "notes": "Takomo's own page (takomogolf.com/products/iron-201-mkii) answered HTTP 429 on every fetch and no archived copy could be read, so every value is a review site's. Lofts, lies and lengths are golfergeeks.com's table (printed under 'Set Tested', no source named); its 7 iron loft agrees with golfalot and Breaking Eighty. Year 2026 is golfalot's 'Launch Date: January 2026' (NCG: 'The 2026 model'); the item gave none. Shaft and grip are golfalot's 'as standard'; it also mentions 'a choice of different shaft profiles', and reviewers' test sets had KBS Tour 120G stiff and KBS Tour Lite stiff, so flex, shaft material and weight are blank. Offset, head weight, swing weight and finish are blank because no readable page printed them as values (golfalot: 'brushed chrome effect', not classed chrome or satin). golfreviewsguide.com's '5-iron (22 degrees) to gap wedge (46 degrees)' disagrees with the rest and is not used."
     },
     {
+      "finding_id": "club-set-taylormade-kalea-premier-driver-2022",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Kalea Premier Driver",
+      "model_year": 2022,
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Kalea Premier Driver",
+          "model_year": 2022,
+          "loft_deg": 12.5,
+          "lie_deg": 59.0,
+          "shaft_model": "Kalea Premier 40 (lite)",
+          "shaft_material": "graphite",
+          "shaft_flex": "ladies",
+          "shaft_weight_g": 47.0,
+          "shaft_torque_deg": 5.9,
+          "length_in": 44.25,
+          "swing_weight": "C9",
+          "grip": "Lamkin Ladies Sonar"
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-kalea-premier-driver/right-handed-ladies-c3158829",
+          "title": "retailer: 2nd Swing, TaylorMade Kalea Premier Driver (C3158829)",
+          "retrieved_at": "2026-11-30T15:07:42Z",
+          "fields": [
+            "clubs.driver",
+            "clubs.driver.loft_deg",
+            "clubs.driver.lie_deg",
+            "clubs.driver.length_in",
+            "clubs.driver.swing_weight",
+            "clubs.driver.shaft_flex",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.outletsgolfs.com/taylormade-kalea-premier-driver-460cc-2022-women",
+          "title": "retailer: outletsgolfs, TaylorMade Kalea Premier Driver 460cc 2022 Women",
+          "retrieved_at": "2026-11-30T15:07:42Z",
+          "fields": [
+            "clubs.driver",
+            "clubs.driver.loft_deg",
+            "clubs.driver.length_in",
+            "clubs.driver.shaft_model",
+            "clubs.driver.shaft_material",
+            "clubs.driver.shaft_flex",
+            "clubs.driver.shaft_weight_g",
+            "clubs.driver.shaft_torque_deg",
+            "clubs.driver.grip",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T15:07:42Z",
+      "raw_dir": "raw/club-set-taylormade-kalea-premier-driver-2022",
+      "notes": "One loft, so the driver is the base club. Lie and swing weight C9 are the standalone listing. Shaft weight, torque and the Lamkin Ladies Sonar grip are that retailer's shaft and grip tables. Head volume 460cc is not a spec field. The maker's set page returned 301 and was not read."
+    },
+    {
       "finding_id": "club-set-taylormade-p790-2019",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -5429,6 +5498,401 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-taylormade-r9-460-2009",
       "notes": "Asked as \"R9 460 10.5°\": the maker sells the R9 460 driver in 8.5°, 9.5°, 10.5° and 11.5°, so this is model \"R9 460\" with the asked loft as variant 10-5. Year 2009 from Golf Monthly's launch report (\"available from May 21, 2009\"). The maker's spec table lists two stock shafts (Aldila REAX 60 in X/S/R/M/L, Aldila REAX 50 in L), so shaft model, flex, weight and torque are blank (all in raw); graphite is Golf Monthly's word, not the maker's. Flight Control Technology changes loft, lie and face angle, but no page printed a loft range or face angle, so both are blank. The 2009 maker spec table is a Flash movie and was not read; the 2011 archived spec page, a 2010 image-only maker spec sheet (not cited) and 2nd Swing agree on every figure."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-driver-2022",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth Driver",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "9",
+          "name": "9°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth Driver",
+              "model_year": 2022,
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline 360 Black/Red"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth Driver",
+              "model_year": 2022,
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline 360 Black/Red"
+            }
+          ]
+        },
+        {
+          "id": "12",
+          "name": "12°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth Driver",
+              "model_year": 2022,
+              "loft_deg": 12.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline 360 Black/Red"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20220111050520/https://www.taylormadegolf.com/Stealth-Driver/DW-TA026.html",
+          "title": "TaylorMade Stealth Driver (archived 11 January 2022)",
+          "retrieved_at": "2026-11-30T15:20:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.9.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12",
+            "variants.12.clubs.driver",
+            "variants.12.clubs.driver.loft_deg",
+            "variants.12.clubs.driver.length_in",
+            "variants.12.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-driver",
+          "title": "retailer: 2nd Swing, TaylorMade Stealth Driver",
+          "retrieved_at": "2026-11-30T15:20:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.12",
+            "variants.12.clubs.driver",
+            "variants.12.clubs.driver.loft_deg",
+            "variants.12.clubs.driver.length_in",
+            "variants.9.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.12.clubs.driver.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T15:20:00Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-driver-2022",
+      "notes": "Three loft variants from the archived maker page. Lie is printed 56° - 60°, and swing weight D4/D5, so both are blank. Four shafts are listed, so the shaft is blank. The grip is the one named on the Grip tab. A 4° loft sleeve is a comparison-row label; the stored hosel comes from the retailer's +-2° loft adjustment. The live maker page returned 301."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-hd-2022",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth HD",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth HD",
+              "model_year": 2022,
+              "head_type": "High Draw",
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Fujikura Air Speeder 45",
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline Blk/Red 50g 0.600 Round"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth HD",
+              "model_year": 2022,
+              "head_type": "High Draw",
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "shaft_model": "Fujikura Air Speeder 45",
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline Blk/Red 50g 0.600 Round"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth HD",
+              "model_year": 2022,
+              "head_type": "High Draw",
+              "loft_deg": 12.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Fujikura Air Speeder 45",
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline Blk/Red 50g 0.600 Round"
+            }
+          ]
+        },
+        {
+          "id": "women-s-10-5",
+          "name": "Women's 10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth HD",
+              "model_year": 2022,
+              "head_type": "High Draw",
+              "loft_deg": 10.5,
+              "shaft_model": "Aldila Ascent Ladies 45",
+              "shaft_flex": "ladies",
+              "length_in": 43.75,
+              "swing_weight": "C8",
+              "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+            }
+          ]
+        },
+        {
+          "id": "women-s-12-0",
+          "name": "Women's 12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth HD",
+              "model_year": 2022,
+              "head_type": "High Draw",
+              "loft_deg": 12.0,
+              "shaft_model": "Aldila Ascent Ladies 45",
+              "shaft_flex": "ladies",
+              "length_in": 43.75,
+              "swing_weight": "C8",
+              "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2022/TM21MWD005_ST_DRIVER_HD_Sell_Sheet_v6_HI.pdf",
+          "title": "TaylorMade Stealth HD driver sell sheet (2022 specs)",
+          "retrieved_at": "2026-11-30T15:16:21Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.head_type",
+            "variants.9-0.clubs.driver.shaft_model",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.head_type",
+            "variants.10-5.clubs.driver.shaft_model",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.head_type",
+            "variants.12-0.clubs.driver.shaft_model",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.grip",
+            "variants.women-s-10-5",
+            "variants.women-s-10-5.clubs.driver",
+            "variants.women-s-10-5.clubs.driver.loft_deg",
+            "variants.women-s-10-5.clubs.driver.head_type",
+            "variants.women-s-10-5.clubs.driver.shaft_model",
+            "variants.women-s-10-5.clubs.driver.length_in",
+            "variants.women-s-10-5.clubs.driver.grip",
+            "variants.women-s-10-5.clubs.driver.shaft_flex",
+            "variants.women-s-10-5.clubs.driver.swing_weight",
+            "variants.women-s-12-0",
+            "variants.women-s-12-0.clubs.driver",
+            "variants.women-s-12-0.clubs.driver.loft_deg",
+            "variants.women-s-12-0.clubs.driver.head_type",
+            "variants.women-s-12-0.clubs.driver.shaft_model",
+            "variants.women-s-12-0.clubs.driver.length_in",
+            "variants.women-s-12-0.clubs.driver.grip",
+            "variants.women-s-12-0.clubs.driver.shaft_flex",
+            "variants.women-s-12-0.clubs.driver.swing_weight"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-hd-driver",
+          "title": "retailer: 2nd Swing, TaylorMade Stealth HD Driver",
+          "retrieved_at": "2026-11-30T15:16:21Z",
+          "fields": [
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.grip",
+            "variants.women-s-10-5",
+            "variants.women-s-10-5.clubs.driver",
+            "variants.women-s-10-5.clubs.driver.loft_deg",
+            "variants.women-s-12-0",
+            "variants.women-s-12-0.clubs.driver",
+            "variants.women-s-12-0.clubs.driver.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T15:16:21Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-hd-2022",
+      "notes": "Men's lofts are the base variants and the women's heads are variants. Lie is 56-60 degrees on every row, so lie is blank. Men's swing weight is D4/D5, so it is blank; the women's rows print C8. Men's flexes are A, R and S on one shaft, so flex is blank. The women's length is the sheet's 43.75 inches. A retailer loft table prints 45.5 inches and D4; the maker's 45.75 inches and D4/D5 are what is kept, and the hosel is that retailer's +-2 degree loft adjustment, which the sheet does not print."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-plus-driver-2022",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth Plus Driver",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth Plus Driver",
+              "model_year": 2022,
+              "loft_deg": 8.0,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline Blk/Red 50g 0.600 Round"
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth Plus Driver",
+              "model_year": 2022,
+              "loft_deg": 9.0,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline Blk/Red 50g 0.600 Round"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth Plus Driver",
+              "model_year": 2022,
+              "loft_deg": 10.5,
+              "length_in": 45.75,
+              "grip": "Lamkin Crossline Blk/Red 50g 0.600 Round"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2022/TM21MWD005_ST_DRIVER_PLUS_Sell_Sheet_v6_HI.pdf",
+          "title": "TaylorMade Stealth Plus driver sell sheet (2022 specs)",
+          "retrieved_at": "2026-11-30T15:17:14Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.grip",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T15:17:14Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-plus-driver-2022",
+      "notes": "The sheet heads each row Stealth Plus+ Driver. Lie is 56-60 degrees and swing weight is D4/D5, so both are blank. Two stock shafts are named, so the shaft is blank. The 10g sliding weight is the sole weight, not a head weight. No loft sleeve is printed on this sheet."
     },
     {
       "finding_id": "club-set-titleist-gt1-driver-2025",
