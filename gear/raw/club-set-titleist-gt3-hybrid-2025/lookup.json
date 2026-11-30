@@ -1,0 +1,65 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT3 Hybrid",
+    "year": 2025,
+    "notes": "same hybrid release as GT2"
+  },
+  "searches": [
+    {
+      "query": "Titleist GT3 hybrid 3H 19 loft",
+      "results": [
+        {
+          "title": "Dick's",
+          "url": "https://www.dickssportinggoods.com/p/titleist-gt3-hybrid-25ttlmgt3pjxhzdblhyb/25ttlmgt3pjxhzdblhyb"
+        },
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt3-hybrid/gt3-hyg"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+      "title": "GT hybrids release",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "### GT3 HYBRID\n- Lofts: 19.0, 21.0, 24.0 (RH and LH)\n- Head volumes: 108cc, 109cc, 106cc\n- Standard lengths: 40.5”, 40”, 39.5” (1” under standard for Women’s, 2” under for Junior)\n- Standard lies: 57.0, 57.5, 58.0\n- SureFit Hosel",
+      "read": {
+        "appearance.head_shape": "GT3 HYBRID",
+        "volumes cc": "108, 109, 106"
+      }
+    },
+    {
+      "url": "https://www.dickssportinggoods.com/p/titleist-gt3-hybrid-25ttlmgt3pjxhzdblhyb/25ttlmgt3pjxhzdblhyb",
+      "title": "retailer: Dick's GT3 Hybrid",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "| 3H | 19.0° | 57.0° | 40.5\" | 108cc |\n| 4H | 21.0° | 57.5° | 40.0\" | 109cc |\n| 5H | 24.0° | 58.0° | 39.5\" | 106cc |",
+      "read": {
+        "clubs.3h": "3H 19.0°",
+        "clubs.4h": "4H 21.0°",
+        "clubs.5h": "5H 24.0°"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt3-hybrid/gt3-hyg",
+      "title": "retailer: 2nd Swing GT3 Hybrid",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Loft/Lie Adjustability: Titleist SureFit Hosel\nStock Grip: Titleist Universal 360\n| 3 | 19° | 40.5\" | 57° | 108cc |\n| 4 | 21° | 40\" | 57.5° | 109cc |\n| 5 | 24° | 39.5\" | 58° | 106cc |",
+      "read": {
+        "clubs.*.grip": "Titleist Universal 360"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+    "words": "Jan. 15, 2025; golf shops worldwide beginning February 21"
+  },
+  "answer": "FOUND club-set-titleist-gt3-hybrid-2025: 3 slots, from 3 pages; blank: shaft and flex."
+}

@@ -1,0 +1,110 @@
+{
+  "finding_id": "club-set-titleist-gt3-hybrid-2025",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GT3 Hybrid",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "Titleist",
+      "model": "GT3 Hybrid",
+      "model_year": 2025,
+      "head_type": "hybrid",
+      "loft_deg": 19.0,
+      "lie_deg": 57.0,
+      "adjustable_hosel": true,
+      "length_in": 40.5,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "4h",
+      "make": "Titleist",
+      "model": "GT3 Hybrid",
+      "model_year": 2025,
+      "head_type": "hybrid",
+      "loft_deg": 21.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 40.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "5h",
+      "make": "Titleist",
+      "model": "GT3 Hybrid",
+      "model_year": 2025,
+      "head_type": "hybrid",
+      "loft_deg": 24.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "length_in": 39.5,
+      "grip": "Titleist Universal 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+      "title": "Titleist Media Center: Titleist Introduces New GT1, GT2 and GT3 Hybrids (15 January 2025)",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.dickssportinggoods.com/p/titleist-gt3-hybrid-25ttlmgt3pjxhzdblhyb/25ttlmgt3pjxhzdblhyb",
+      "title": "retailer: Dick's Sporting Goods, Titleist GT3 Hybrid specification table",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt3-hybrid/gt3-hyg",
+      "title": "retailer: 2nd Swing, Titleist GT3 Hybrid specification table",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.*.grip",
+        "clubs.*.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:11:15Z",
+  "raw_dir": "raw/club-set-titleist-gt3-hybrid-2025",
+  "notes": "Hybrid numbers are Dick's and 2nd Swing's (3H 19°, 4H 21°, 5H 24°). Lie, length and head volume match the hybrid release on both (108, 109 and 106 cc, kept in the raw file). Women's length is 1 inch under and junior 2 inches under. In shops 21 February 2025. Shaft and flex are blank: several are listed. Grip is the one stock grip."
+}

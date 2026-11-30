@@ -1,0 +1,114 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT1 Hybrid",
+    "year": 2025,
+    "notes": "golf shops Feb 21 2025; date in the sweep note was from a search summary"
+  },
+  "searches": [
+    {
+      "query": "Titleist GT1 hybrid 4 hybrid 20 23 26",
+      "results": [
+        {
+          "title": "Titleist hybrid release",
+          "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/"
+        },
+        {
+          "title": "Golf Shop Online",
+          "url": "https://www.thegolfshoponline.co.uk/titleist-gt1-golf-hybrid/"
+        },
+        {
+          "title": "Click Golf",
+          "url": "https://www.clickgolf.co.uk/titleist-gt1-golf-hybrid-1685285.html"
+        },
+        {
+          "title": "Dick's",
+          "url": "https://www.dickssportinggoods.com/p/titleist-gt1-hybrid-25ttlmgt1rspdr50hhyb/25ttlmgt1rspdr50hhyb"
+        },
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt1-hybrid/gt1-hyg"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+      "title": "Titleist Introduces New GT1, GT2 and GT3 Hybrids",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (Jan. 15, 2025)\n### GT1 HYBRID\n- Lofts: 20.0, 23.0, 26.0, 29.0 (RH and LH)\n- Head volumes: 138cc, 138cc, 133cc, 133cc\n- Standard lengths: 40.5”, 40”, 39.5”, 39” (1” under standard for Women’s, 2” under for Junior)\n- Standard lies: 57.5, 58.0, 58.5, 59.0\n- SureFit Hosel\ngolf shops worldwide beginning February 21.",
+      "read": {
+        "appearance.head_shape": "GT1 HYBRID",
+        "adjustable_hosel": "SureFit Hosel",
+        "lies": "57.5, 58.0, 58.5, 59.0",
+        "lengths": "40.5, 40, 39.5, 39",
+        "(volumes cc)": "138, 138, 133, 133",
+        "dated": "Jan. 15, 2025; shops February 21"
+      }
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+      "title": "GT1 metals release",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "### GT1 HYBRIDS\n- Featured grip: Titleist Universal 360\n- SureFit Hosel\n- Lofts: 20.0, 23.0, 26.0, 29.0 (RH and LH)",
+      "read": {
+        "clubs.*.grip": "Titleist Universal 360"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt1-hybrid/gt1-hyg",
+      "title": "retailer: 2nd Swing GT1 Hybrid",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Stock Grip: Titleist Universal 360\nRight Handed 4 Hybrid 20°\nRight Handed 5 Hybrid 23°\nRight Handed 6 Hybrid 26°\n| 4 | 20° | 40.5\" | 57.5° | 138cc |\n| 5 | 23° | 40\" | 58° | 138cc |\n| 6 | 26° | 39.5\" | 58.5° | 133cc |\n| 7 | 29° | 39\" | 59° | 133cc |",
+      "read": {
+        "clubs.4h": "4 Hybrid 20°",
+        "clubs.5h": "5 Hybrid 23°",
+        "(not a club)": "6 Hybrid 26° and 7 Hybrid 29°"
+      }
+    },
+    {
+      "url": "https://www.thegolfshoponline.co.uk/titleist-gt1-golf-hybrid/",
+      "title": "retailer: Golf Shop Online GT1 Hybrid",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Standard Grip: Titleist Universal 360\n4 Hybrid (20°)\n5 Hybrid (23°)\n6 Hybrid (26°)\n7 Hybrid (29°)",
+      "read": {
+        "clubs.4h.loft_deg": "4 Hybrid (20°)",
+        "clubs.5h.loft_deg": "5 Hybrid (23°)"
+      }
+    },
+    {
+      "url": "https://www.dickssportinggoods.com/p/titleist-gt1-hybrid-25ttlmgt1rspdr50hhyb/25ttlmgt1rspdr50hhyb",
+      "title": "retailer: Dick's GT1 Hybrid",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "| 4H | 20.0° | 57.5° | 40.5\" | 138cc |\n| 5H | 23.0° | 58.0° | 40.0\" | 138cc |\n| 6H | 26.0° | 58.5° | 39.5\" | 133cc |",
+      "read": {
+        "clubs.4h": "4H 20.0°",
+        "clubs.5h": "5H 23.0°",
+        "(not a club)": "6H 26.0°; this table has no 29° row"
+      }
+    },
+    {
+      "url": "https://www.clickgolf.co.uk/titleist-gt1-golf-hybrid-1685285.html",
+      "title": "retailer: Click Golf GT1 Hybrid",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": false,
+      "quoted": "Loft | 3H - 20.0°, 4H - 23.0°, 5H - 26.0°, 6H - 29.0°\nStandard Length | 3H - 40.5'', 4H - 40.0\", 5H - 39.5'', 6H - 39.0''\nStandard Lie | 3H - 57.5°, 4H - 58.0°, 5H - 58.5°, 6H - 59.0°\nGrip | Titleist Universal 360° Black 52g",
+      "read": {
+        "(unused) numbering disagrees": "this page calls 20° a 3H; three other retailers call it a 4H"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+    "words": "CARLSBAD, Calif. (Jan. 15, 2025); golf shops worldwide beginning February 21"
+  },
+  "answer": "FOUND club-set-titleist-gt1-hybrid-2025: 2 slots, from 5 pages; blank: shaft and flex, the 26° and 29° (no slot), Click Golf's shifted numbers."
+}

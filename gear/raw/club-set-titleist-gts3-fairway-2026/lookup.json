@@ -1,0 +1,97 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GTS3 Fairway",
+    "year": 2026,
+    "notes": "same release as the GTS2 fairway"
+  },
+  "searches": [
+    {
+      "query": "Titleist GTS3 fairway 3 wood 5 wood 7 wood loft",
+      "results": [
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts3-fairway-wood/gts3-fwg"
+        },
+        {
+          "title": "GTS3 product",
+          "url": "https://www.titleist.com/product/gts3-fairway/682C.html"
+        },
+        {
+          "title": "Dallas Golf",
+          "url": "https://www.dallasgolf.com/titleist-gts-3-fairway-woods-2026/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+      "title": "GTS fairways release",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "GTS3\nNew to the GTS3 family is a 21-degree offering, giving players two distinct profiles in Titleist’s 7-wood loft.\n- Lofts: 15.0, 16.5, 18.0, 21.0\ngolf shops worldwide beginning June 11.",
+      "read": {
+        "clubs.7w": "21-degree ... 7-wood loft",
+        "dated": "shops June 11"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/specifications",
+      "title": "Titleist GTS Fairway Specifications",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "| GTS3 | - | RH/LH | RH/LH | RH/LH | RH/LH |\n| Lie | 56.0° | 56.0° | 56.0° | 57.0° | 57.5° |\n| Length | 43\" | 43\" | 43\" | 42\" | 41.5\" |",
+      "read": {
+        "15": "lie 56.0 length 43",
+        "18": "lie 57.0 length 42",
+        "21": "lie 57.5 length 41.5",
+        "(not a club) 16.5": "lie 56.0 length 43"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gts3-fairway/682C.html",
+      "title": "Titleist GTS3 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "GTS3 Fairway\nNew SureFit Adjustability\n*56.5° is the standard lie angle for GTS2/3 in the A1 SureFit Hosel position.\n#### Titleist Universal 360°\nA new 21° loft option also expands the lineup for players who want deep-face performance in a 7-wood.",
+      "read": {
+        "clubs.7w": "21° ... 7-wood",
+        "grip": "Titleist Universal 360°",
+        "adjustable_hosel": "New SureFit Adjustability",
+        "(footnote)": "56.5° A1 standard lie"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts3-fairway-wood/gts3-fwg",
+      "title": "retailer: 2nd Swing GTS3",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Adjustability: Titleist SureFit Hosel\nStock Grip: Titleist Universal 360 Standard\n3 Wood 15° 43\" 56°\n4 Wood 16.5° 43\" 56°\n5 Wood 18° 42\" 57°\n7 Wood 21° 41.5\" 57.5°",
+      "read": {
+        "clubs.3w": "3 Wood 15°",
+        "clubs.5w": "5 Wood 18°",
+        "clubs.7w": "7 Wood 21°",
+        "(not a club)": "4 Wood 16.5°"
+      }
+    },
+    {
+      "url": "https://www.dallasgolf.com/titleist-gts-3-fairway-woods-2026/",
+      "title": "retailer: Dallas Golf GTS3",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": false,
+      "quoted": "SufeFit Hosel: Allows for loft and lie adjustments (up to +1.5° / -0.75°)\nStock Grip: Titleist Universal 360 (52g, 0.580 Core)",
+      "read": {
+        "(unused) loft span": "up to +1.5° / -0.75°, not stored: the maker prints no span",
+        "(unused) the fetched page named no wood numbers": "a search snippet had; the page did not"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+    "words": "golf shops worldwide beginning June 11; the release is dated May 13, 2026"
+  },
+  "answer": "FOUND club-set-titleist-gts3-fairway-2026: 3 slots, from 4 pages; blank: shaft, flex, loft range, the 16.5° 4-wood, head volume."
+}

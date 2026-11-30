@@ -1,0 +1,123 @@
+{
+  "finding_id": "club-set-titleist-gt2-fairway-2024",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GT2 Fairway",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "3",
+      "name": "3+",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "GT2 Fairway",
+          "model_year": 2024,
+          "head_type": "fairway metal",
+          "loft_deg": 13.5,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "Titleist",
+      "model": "GT2 Fairway",
+      "model_year": 2024,
+      "head_type": "fairway metal",
+      "loft_deg": 15.0,
+      "lie_deg": 56.5,
+      "adjustable_hosel": true,
+      "length_in": 43.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "5w",
+      "make": "Titleist",
+      "model": "GT2 Fairway",
+      "model_year": 2024,
+      "head_type": "fairway metal",
+      "loft_deg": 18.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 42.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "7w",
+      "make": "Titleist",
+      "model": "GT2 Fairway",
+      "model_year": 2024,
+      "head_type": "fairway metal",
+      "loft_deg": 21.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "length_in": 41.5,
+      "grip": "Titleist Universal 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
+      "title": "Titleist Media Center: Titleist Launches New GT Fairway Metals (1 August 2024)",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.grip",
+        "variants.3.clubs.3w.head_type",
+        "variants.3.clubs.3w.adjustable_hosel",
+        "variants.3.clubs.3w.grip"
+      ]
+    },
+    {
+      "url": "https://www.thegolfshoponline.co.uk/titleist-gt2-fairway-wood/",
+      "title": "retailer: The Golf Shop Online, Titleist GT2 Fairway Wood loft list",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "variants.3",
+        "variants.3.clubs.3w",
+        "variants.3.clubs.3w.loft_deg",
+        "variants.3.clubs.3w.lie_deg",
+        "variants.3.clubs.3w.length_in"
+      ]
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/fairways/gt2",
+      "title": "Titleist: GT2 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:11:15Z",
+  "raw_dir": "raw/club-set-titleist-gt2-fairway-2024",
+  "notes": "Wood numbers are the retailer's (3+ Wood 13.5, 3 Wood 15.0, 5 Wood 18.0, 7 Wood 21.0); lie and length on those lofts match the launch release's lists (56.5, 56.5, 57.0, 57.5, 58.0 and 43, 43, 43, 42, 41.5). The 16.5° is a 4-wood, and there is no 4-wood slot, so it is not a club (170cc, lie 57.0°, length 43\" in the raw file). The 13.5° is the 3+ variant of the 3-wood. The US product page's converted table shows 56.5° in the 16.5° column; the release and the retailer both print 57.0°, and that head is not stored. Head volumes (200, 170, 170, 150, 145 cc) are in the raw file. In shops 23 August 2024. Shaft and flex are blank: the maker lists several. Grip is the one featured grip."
+}

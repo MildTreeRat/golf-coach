@@ -1,0 +1,89 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GTS2 Fairway",
+    "year": 2026,
+    "notes": "golf shops June 11 2026"
+  },
+  "searches": [
+    {
+      "query": "Titleist GTS2 fairway loft lie length 2026",
+      "results": [
+        {
+          "title": "GTS fairways release",
+          "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/"
+        },
+        {
+          "title": "GTS2 Fairway product",
+          "url": "https://www.titleist.com/product/gts2-fairway/681C.html"
+        },
+        {
+          "title": "Titleist specifications",
+          "url": "https://www.titleist.com/golf-clubs/specifications"
+        },
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts2-fairway-wood/gts2-fwg"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+      "title": "Titleist Introduces NEW GTS Fairways",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (May 13, 2026)\nGTS2\n- Lofts: 13.5, 15.0, 16.5, 18.0, 21.0\nwill be in golf shops worldwide beginning June 11.",
+      "read": {
+        "appearance.head_shape": "GTS fairways",
+        "dated": "May 13, 2026; shops June 11",
+        "(no lie or length on this page)": "lofts only"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/specifications",
+      "title": "Titleist GTS Fairway Specifications",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "| Fairways | 13.5° | 15° | 16.5° | 18.0° | 21.0° |\n| GTS2 | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH |\n| GTS3 | - | RH/LH | RH/LH | RH/LH | RH/LH |\n| Lie | 56.0° | 56.0° | 56.0° | 57.0° | 57.5° |\n| Length | 43\" | 43\" | 43\" | 42\" | 41.5\" |",
+      "read": {
+        "lies": "56.0, 56.0, 56.0, 57.0, 57.5",
+        "lengths": "43, 43, 43, 42, 41.5"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gts2-fairway/681C.html",
+      "title": "Titleist GTS2 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "GTS2 Fairway\nExpanded SureFit Adjustability\n| 13.5° | 15.0° | 16.5° | 18.0° | 21.0° |\n| 56.0° | 56.0° | 56.0° | 57.0° | 57.5° |\n| 43.0\" | 43.0\" | 43.0\" | 42.0\" | 41.5\" |\n*56.5° is the standard lie angle for GTS2/3 in the A1 SureFit Hosel position.\n#### Titleist Universal 360°",
+      "read": {
+        "adjustable_hosel": "Expanded SureFit Adjustability; A1 SureFit Hosel",
+        "grip": "Titleist Universal 360°",
+        "(footnote not stored as the lie)": "56.5° is the standard lie in the A1 position"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts2-fairway-wood/gts2-fwg",
+      "title": "retailer: 2nd Swing GTS2 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Adjustability: Titleist SureFit Hosel\nStock Grip: Titleist Universal 360 Standard\n3+ Wood 13.5° 43\" 56°\n3 Wood 15° 43\" 56°\n4 Wood 16.5° 43\" 56°\n5 Wood 18° 42\" 57°\n7 Wood 21° 41.5\" 57.5°",
+      "read": {
+        "clubs.3w": "3 Wood 15°",
+        "clubs.5w": "5 Wood 18°",
+        "clubs.7w": "7 Wood 21°",
+        "variants.3": "3+ Wood 13.5°",
+        "(not a club)": "4 Wood 16.5°"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+    "words": "CARLSBAD, Calif. (May 13, 2026); golf shops worldwide beginning June 11"
+  },
+  "answer": "FOUND club-set-titleist-gts2-fairway-2026: 3 slots plus a 3+ variant, from 4 pages; blank: shaft and flex, the 16.5° 4-wood, head volume."
+}

@@ -1,0 +1,136 @@
+{
+  "finding_id": "club-set-titleist-gts2-fairway-2026",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GTS2 Fairway",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "3",
+      "name": "3+",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "GTS2 Fairway",
+          "model_year": 2026,
+          "head_type": "fairway metal",
+          "loft_deg": 13.5,
+          "lie_deg": 56.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "Titleist",
+      "model": "GTS2 Fairway",
+      "model_year": 2026,
+      "head_type": "fairway metal",
+      "loft_deg": 15.0,
+      "lie_deg": 56.0,
+      "adjustable_hosel": true,
+      "length_in": 43.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "5w",
+      "make": "Titleist",
+      "model": "GTS2 Fairway",
+      "model_year": 2026,
+      "head_type": "fairway metal",
+      "loft_deg": 18.0,
+      "lie_deg": 57.0,
+      "adjustable_hosel": true,
+      "length_in": 42.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "7w",
+      "make": "Titleist",
+      "model": "GTS2 Fairway",
+      "model_year": 2026,
+      "head_type": "fairway metal",
+      "loft_deg": 21.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 41.5,
+      "grip": "Titleist Universal 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+      "title": "Titleist Media Center: Titleist Introduces NEW GTS Fairways (13 May 2026)",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.head_type",
+        "variants.3.clubs.3w.head_type"
+      ]
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/specifications",
+      "title": "Titleist: GTS Fairway Specifications",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "variants.3.clubs.3w.lie_deg",
+        "variants.3.clubs.3w.length_in"
+      ]
+    },
+    {
+      "url": "https://www.titleist.com/product/gts2-fairway/681C.html",
+      "title": "Titleist: GTS2 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.*.adjustable_hosel",
+        "clubs.*.grip",
+        "variants.3.clubs.3w.adjustable_hosel",
+        "variants.3.clubs.3w.grip",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts2-fairway-wood/gts2-fwg",
+      "title": "retailer: 2nd Swing, Titleist GTS2 Fairway Wood specification table",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "variants.3",
+        "variants.3.clubs.3w",
+        "variants.3.clubs.3w.loft_deg",
+        "variants.3.clubs.3w.lie_deg",
+        "variants.3.clubs.3w.length_in",
+        "clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:11:15Z",
+  "raw_dir": "raw/club-set-titleist-gts2-fairway-2026",
+  "notes": "Wood numbers are 2nd Swing's (3+ Wood 13.5°, 3 Wood 15°, 5 Wood 18°, 7 Wood 21°). Lie and length are Titleist's specifications page for that loft column, and 2nd Swing prints the same. The product page's table matches, and its footnote says 56.5° is the standard lie in the A1 SureFit hosel position; the stored lie is the table's 56.0°, 57.0° and 57.5°. The 16.5° is a 4-wood, and there is no 4-wood slot (lie 56.0°, length 43\" in the raw file). No page printed a head volume. Women's length is 1 inch under and junior 2 inches under. In shops 11 June 2026. Shaft and flex are blank: several are listed. Grip is the one grip the product page and 2nd Swing name."
+}

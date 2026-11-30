@@ -1,0 +1,82 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT1 Fairway",
+    "year": 2025,
+    "notes": "golf shops Feb 21 2025"
+  },
+  "searches": [
+    {
+      "query": "Titleist GT1 fairway wood loft 3 wood 5 wood 7 wood 2025",
+      "results": [
+        {
+          "title": "Titleist newsroom",
+          "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/"
+        },
+        {
+          "title": "The Golf Shop Online",
+          "url": "https://www.thegolfshoponline.co.uk/titleist-gt1-fairway-wood/"
+        },
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gt1-fairway-wood/gt1-fwg"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+      "title": "Titleist launches GT1 driver, fairway and hybrid",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (Jan. 15, 2025)\n### GT1 FAIRWAY METALS\n- Head volumes: 180cc, 180cc, 165cc, 165cc\n- Lofts: 15.0, 18.0, 21.0, 24.0 (RH and LH)\n- Standard lengths: 43”, 42”, 41.5”, 41” (1” under standard for Women’s, 2” under for Junior)\n- Standard lies: 56.5, 57.5, 58.0, 58.5\n- Featured grip: Golf Pride TV 360 Lite Plus Dark Gray Flat Cap\n- SureFit Hosel\nin UK and Ireland golf shops beginning Friday, February 21st.",
+      "read": {
+        "appearance.head_shape": "GT1 FAIRWAY METALS",
+        "clubs.*.head_type": "fairway metals",
+        "clubs.*.grip": "Golf Pride TV 360 Lite Plus Dark Gray Flat Cap",
+        "clubs.*.adjustable_hosel": "SureFit Hosel",
+        "lies by loft 15 18 21 24": "56.5, 57.5, 58.0, 58.5",
+        "lengths": "43, 42, 41.5, 41",
+        "(volumes cc)": "180, 180, 165, 165",
+        "(not a club) 24": "9-wood on the retailers",
+        "dated": "Jan. 15, 2025; shops February 21st"
+      }
+    },
+    {
+      "url": "https://www.thegolfshoponline.co.uk/titleist-gt1-fairway-wood/",
+      "title": "retailer: The Golf Shop Online GT1 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Standard Grip: Golf Pride Tour Velvet 360 Lite\n3 Wood (15.0°)\n- Head: 180cc\n- Standard Length: 43.0\"\n- Standard Lie: 56.5°\n5 Wood (18°)\n- Head: 180cc\n- Standard Length: 42.0\"\n- Standard Lie: 57.5°\n7 Wood (21°)\n- Head: 165cc\n- Standard Length: 41.5\"\n- Standard Lie: 58.0°\n9 Wood (24°)\n- Head: 165cc\n- Standard Length: 41.0\"\n- Standard Lie: 58.5°",
+      "read": {
+        "clubs.3w.loft_deg": "3 Wood (15.0°)",
+        "clubs.5w.loft_deg": "5 Wood (18°)",
+        "clubs.7w.loft_deg": "7 Wood (21°)",
+        "(not a club)": "9 Wood (24°)",
+        "(unused) grip": "Golf Pride Tour Velvet 360 Lite, not the release's name"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gt1-fairway-wood/gt1-fwg",
+      "title": "retailer: 2nd Swing GT1 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Stock Grip: Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap\n| Club | Loft | Length | Lie | Volume | Hand |\n| 3 | 15° | 43\" | 56.5° | 180cc | RH/LH |\n| 5 | 18° | 42\" | 57.5° | 180cc | RH/LH |\n| 7 | 21° | 41.5\" | 58° | 165cc | RH/LH |\n| 9 | 24° | 41\" | 58.5° | 165cc | RH/LH |",
+      "read": {
+        "clubs.3w": "3 15° 43\" 56.5°",
+        "clubs.5w": "5 18° 42\" 57.5°",
+        "clubs.7w": "7 21° 41.5\" 58°",
+        "(not a club)": "9 24°",
+        "(unused) grip": "Tour Velvet, not the release's TV 360"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+    "words": "CARLSBAD, Calif. (Jan. 15, 2025); UK and Ireland golf shops beginning Friday, February 21st"
+  },
+  "answer": "FOUND club-set-titleist-gt1-fairway-2025: 3 slots, from 3 pages; blank: shaft and flex, the 24° 9-wood (no slot)."
+}

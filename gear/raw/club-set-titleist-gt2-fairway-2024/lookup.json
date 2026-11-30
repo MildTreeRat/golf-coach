@@ -1,0 +1,93 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT2 Fairway",
+    "year": 2024,
+    "notes": "golf shops Aug 23 2024. Start: https://web.archive.org/web/2026/https://www.titleist.com/previous-models/fairways is not this item's source field; the sweep source was the previous-models drivers page. Looked up live."
+  },
+  "searches": [
+    {
+      "query": "Titleist GT2 Fairway 2024 loft lie length specifications",
+      "results": [
+        {
+          "title": "GT2 Fairway | Titleist",
+          "url": "https://www.titleist.com/golf-clubs/fairways/gt2"
+        },
+        {
+          "title": "Titleist Launches New GT Fairway Metals",
+          "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/"
+        },
+        {
+          "title": "Titleist GT2 Fairway Wood",
+          "url": "https://www.thegolfshoponline.co.uk/titleist-gt2-fairway-wood/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
+      "title": "Titleist Launches New GT Fairway Metals",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (Aug. 1, 2024) – The new Titleist GT2 and GT3 fairway metals\nGT fairways – available for fittings today – will be in golf shops worldwide on August 23rd.\n### GT2 FAIRWAY\nGT2 Fairway Specs:\n- Lofts: 13.5, 15.0, 16.5, 18.0, 21.0 (RH/LH)\n- Standard Lengths: 43”, 43”, 43”, 42”, 41.5”\n- Standard Lie: 56.5, 56.5, 57.0, 57.5, 58.0\n- Head: 200cc, 170cc, 170cc, 150 cc, 145 cc\n- Featured Grip: Titleist Universal 360 Grip\n- SureFit Hosel: Compatible with TSR, TSi, TS\nGT fairways are available in golf shops worldwide beginning Friday, August 23rd.",
+      "read": {
+        "clubs.*.head_type": "fairway metals",
+        "clubs.*.grip": "Titleist Universal 360 Grip",
+        "clubs.*.adjustable_hosel": "SureFit Hosel",
+        "(volumes cc, loft order 13.5 15 16.5 18 21)": "200, 170, 170, 150, 145",
+        "(not a club) 16.5": "loft 16.5, lie 57.0, length 43, head 170cc",
+        "dated": "Aug. 1, 2024; golf shops August 23rd"
+      }
+    },
+    {
+      "url": "https://www.thegolfshoponline.co.uk/titleist-gt2-fairway-wood/",
+      "title": "retailer: Titleist GT2 Fairway Wood",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "Available Lofts (RH and LH)\n3+ Wood (13.5°)\n- Head: 200cc\n- Standard Length: 43.0\"\n- Standard Lie: 56.5°\n3 Wood (15.0°)\n- Head: 170cc\n- Standard Length: 43.0\"\n- Standard Lie: 56.5°\n4 Wood (16.5°)\n- Head: 170cc\n- Standard Length: 43.0\"\n- Standard Lie: 57.0°\n5 Wood (18.0°)\n- Head: 150cc\n- Standard Length: 42.0\"\n- Standard Lie: 57.5°\n7 Wood (21.0°)\n- Head: 145cc\n- Standard Length: 41.5\"\n- Standard Lie: 58.0°\nStandard Grip: Titleist Universal 360\neach featuring Titleist's tried-and-tested SureFit hosel",
+      "read": {
+        "clubs.3w.loft_deg": "3 Wood (15.0°)",
+        "clubs.3w.lie_deg": "56.5°",
+        "clubs.3w.length_in": "43.0\"",
+        "clubs.5w.loft_deg": "5 Wood (18.0°)",
+        "clubs.5w.lie_deg": "57.5°",
+        "clubs.5w.length_in": "42.0\"",
+        "clubs.7w.loft_deg": "7 Wood (21.0°)",
+        "clubs.7w.lie_deg": "58.0°",
+        "clubs.7w.length_in": "41.5\"",
+        "variants.3.clubs.3w.loft_deg": "3+ Wood (13.5°)",
+        "variants.3.clubs.3w.lie_deg": "56.5°",
+        "variants.3.clubs.3w.length_in": "43.0\"",
+        "(not a club)": "4 Wood (16.5°), lie 57.0°, length 43.0\", 170cc"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/fairways/gt2",
+      "title": "GT2 Fairway | Fast & Forgiving Fairway Metal | Titleist",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "GT2 Fairway | Fast & Forgiving Fairway Metal | Titleist\n| 13.5° | 15.0° | 16.5° | 18.0° | 21.0° |\n| RH/LH | RH/LH | RH/LH | RH/LH | RH/LH |\n| - | RH/LH | RH/LH | RH/LH | - |\n| 56.5° | 56.5° | 56.5° | 57.5° | 58.0° |\n| 43.0\" | 43.0\" | 43.0\" | 42.0\" | 41.5\" |\n#### Titleist Universal 360",
+      "read": {
+        "appearance.head_shape": "Fairway",
+        "(unused) 16.5 lie on this table": "56.5°, against 57.0° on the release and the retailer; the 16.5° is not a stored club",
+        "(unused) grip cores": ".580 52g, .600 50g, U580 (Ladies) 40g — one grip, several cores"
+      }
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/fairways/gt2",
+      "title": "GT2 Fairway | Titleist Canada",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": false,
+      "quoted": "Same specification table as the US page: 13.5 to 21.0, lie row 56.5, 56.5, 56.5, 57.5, 58.0, length 43.0, 43.0, 43.0, 42.0, 41.5.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
+    "words": "CARLSBAD, Calif. (Aug. 1, 2024); golf shops worldwide on August 23rd"
+  },
+  "answer": "FOUND club-set-titleist-gt2-fairway-2024: 3 slots plus a 3+ variant, from 3 pages; blank: shaft and flex (several), the 16.5° 4-wood (no slot)."
+}

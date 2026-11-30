@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 4,
+  "revision": 5,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -4886,6 +4886,217 @@
       "notes": "Three variants by loft, each one men's driver. Lie 59.0 and length 45.5 in are the media center's men's standard figures (women's 44.5, junior 43.5 not used). adjustable_hosel from its 'SureFit Hosel'. Blank: loft range (only a retailer gave it), shaft, flex and grip (several options), head weight, swing weight, colours. Live titleist.com refused automated fetch (403); its archived copy was read for lofts."
     },
     {
+      "finding_id": "club-set-titleist-gt1-fairway-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT1 Fairway",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "GT1 Fairway",
+          "model_year": 2025,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Golf Pride TV 360 Lite Plus Dark Gray Flat Cap"
+        },
+        {
+          "club": "5w",
+          "make": "Titleist",
+          "model": "GT1 Fairway",
+          "model_year": 2025,
+          "head_type": "fairway metal",
+          "loft_deg": 18.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 42.0,
+          "grip": "Golf Pride TV 360 Lite Plus Dark Gray Flat Cap"
+        },
+        {
+          "club": "7w",
+          "make": "Titleist",
+          "model": "GT1 Fairway",
+          "model_year": 2025,
+          "head_type": "fairway metal",
+          "loft_deg": 21.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 41.5,
+          "grip": "Golf Pride TV 360 Lite Plus Dark Gray Flat Cap"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+          "title": "Titleist Media Center: Titleist Continues Metalwood Innovation with Launch of New GT1 Driver, Fairway and Hybrid (15 January 2025)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.thegolfshoponline.co.uk/titleist-gt1-fairway-wood/",
+          "title": "retailer: The Golf Shop Online, Titleist GT1 Fairway Wood loft list",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.7w",
+            "clubs.7w.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gt1-fairway-wood/gt1-fwg",
+          "title": "retailer: 2nd Swing, Titleist GT1 Fairway Wood specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gt1-fairway-2025",
+      "notes": "Wood numbers are two retailers' (3-wood 15°, 5-wood 18°, 7-wood 21°). Lie and length are the launch release's lists for those lofts, and 2nd Swing prints the same. The 24° is a 9-wood, and there is no 9-wood slot, so it is not a club (165cc, lie 58.5°, length 41\" in the raw file). Head volumes 180, 180, 165 and 165 cc are in the raw file. Women's length is 1 inch under standard and junior 2 inches under, as fitting lengths of the same heads, not separate clubs. In UK and Ireland shops 21 February 2025; the US release says shops worldwide the same day. Grip is the release's featured grip. The Golf Shop Online prints \"Golf Pride Tour Velvet 360 Lite\" and 2nd Swing \"Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap\"; the release's name is stored. Shaft and flex are blank: the release lists several."
+    },
+    {
+      "finding_id": "club-set-titleist-gt1-hybrid-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT1 Hybrid",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "4h",
+          "make": "Titleist",
+          "model": "GT1 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 20.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 40.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5h",
+          "make": "Titleist",
+          "model": "GT1 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 23.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 40.0,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+          "title": "Titleist Media Center: Titleist Introduces New GT1, GT2 and GT3 Hybrids (15 January 2025)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+          "title": "Titleist Media Center: GT1 driver, fairway and hybrid (15 January 2025)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt1-hybrid/gt1-hyg",
+          "title": "retailer: 2nd Swing, Titleist GT1 Hybrid specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://www.thegolfshoponline.co.uk/titleist-gt1-golf-hybrid/",
+          "title": "retailer: The Golf Shop Online, Titleist GT1 Hybrid loft list",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.5h",
+            "clubs.5h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.dickssportinggoods.com/p/titleist-gt1-hybrid-25ttlmgt1rspdr50hhyb/25ttlmgt1rspdr50hhyb",
+          "title": "retailer: Dick's Sporting Goods, Titleist GT1 Hybrid specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gt1-hybrid-2025",
+      "notes": "Three retailers name 20° as a 4-hybrid and 23° as a 5-hybrid (2nd Swing, Golf Shop Online, Dick's). Lie and length match the hybrid release (20.0 lie 57.5 length 40.5; 23.0 lie 58.0 length 40). Click Golf's table numbers the same lofts one lower (3H 20, 4H 23, 5H 26, 6H 29) and is not used. The 26° and 29° are a 6-hybrid and a 7-hybrid on the three retailers, and there is no slot for either (133cc, lies 58.5 and 59.0, lengths 39.5 and 39 in the raw file). Head volumes 138, 138, 133, 133 cc are in the raw file. Women's length is 1 inch under and junior 2 inches under. In shops 21 February 2025. Shaft and flex are blank: several are listed. Grip is the one featured grip."
+    },
+    {
       "finding_id": "club-set-titleist-gt2-driver-2024",
       "kind": "club_set",
       "make": "Titleist",
@@ -4994,6 +5205,233 @@
       "retrieved_at": "2026-11-27T02:33:33Z",
       "raw_dir": "raw/club-set-titleist-gt2-driver-2024",
       "notes": "One variant per loft. Shafts (several featured), grip, head weight and hosel range left blank: the maker's page lists options or no single figure. The maker's live product page returned 403."
+    },
+    {
+      "finding_id": "club-set-titleist-gt2-fairway-2024",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT2 Fairway",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "3",
+          "name": "3+",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Titleist",
+              "model": "GT2 Fairway",
+              "model_year": 2024,
+              "head_type": "fairway metal",
+              "loft_deg": 13.5,
+              "lie_deg": 56.5,
+              "adjustable_hosel": true,
+              "length_in": 43.0,
+              "grip": "Titleist Universal 360"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "GT2 Fairway",
+          "model_year": 2024,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5w",
+          "make": "Titleist",
+          "model": "GT2 Fairway",
+          "model_year": 2024,
+          "head_type": "fairway metal",
+          "loft_deg": 18.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 42.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "7w",
+          "make": "Titleist",
+          "model": "GT2 Fairway",
+          "model_year": 2024,
+          "head_type": "fairway metal",
+          "loft_deg": 21.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 41.5,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
+          "title": "Titleist Media Center: Titleist Launches New GT Fairway Metals (1 August 2024)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip",
+            "variants.3.clubs.3w.head_type",
+            "variants.3.clubs.3w.adjustable_hosel",
+            "variants.3.clubs.3w.grip"
+          ]
+        },
+        {
+          "url": "https://www.thegolfshoponline.co.uk/titleist-gt2-fairway-wood/",
+          "title": "retailer: The Golf Shop Online, Titleist GT2 Fairway Wood loft list",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3",
+            "variants.3.clubs.3w",
+            "variants.3.clubs.3w.loft_deg",
+            "variants.3.clubs.3w.lie_deg",
+            "variants.3.clubs.3w.length_in"
+          ]
+        },
+        {
+          "url": "https://www.titleist.com/golf-clubs/fairways/gt2",
+          "title": "Titleist: GT2 Fairway",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gt2-fairway-2024",
+      "notes": "Wood numbers are the retailer's (3+ Wood 13.5, 3 Wood 15.0, 5 Wood 18.0, 7 Wood 21.0); lie and length on those lofts match the launch release's lists (56.5, 56.5, 57.0, 57.5, 58.0 and 43, 43, 43, 42, 41.5). The 16.5° is a 4-wood, and there is no 4-wood slot, so it is not a club (170cc, lie 57.0°, length 43\" in the raw file). The 13.5° is the 3+ variant of the 3-wood. The US product page's converted table shows 56.5° in the 16.5° column; the release and the retailer both print 57.0°, and that head is not stored. Head volumes (200, 170, 170, 150, 145 cc) are in the raw file. In shops 23 August 2024. Shaft and flex are blank: the maker lists several. Grip is the one featured grip."
+    },
+    {
+      "finding_id": "club-set-titleist-gt2-hybrid-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT2 Hybrid",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Titleist",
+          "model": "GT2 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 18.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 40.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "4h",
+          "make": "Titleist",
+          "model": "GT2 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 21.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 40.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5h",
+          "make": "Titleist",
+          "model": "GT2 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 24.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 39.5,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+          "title": "Titleist Media Center: Titleist Introduces New GT1, GT2 and GT3 Hybrids (15 January 2025)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.dickssportinggoods.com/p/titleist-gt2-hybrid-25ttlmgt2pjxdnlrdhyb/25ttlmgt2pjxdnlrdhyb",
+          "title": "retailer: Dick's Sporting Goods, Titleist GT2 Hybrid specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt2-hybrid/gt2-hyg",
+          "title": "retailer: 2nd Swing, Titleist GT2 Hybrid specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.*.grip",
+            "clubs.*.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gt2-hybrid-2025",
+      "notes": "Hybrid numbers are Dick's and 2nd Swing's (3H 18°, 4H 21°, 5H 24°). Lie and length match the hybrid release, and Dick's volumes match it (138, 138, 133 cc, kept in the raw file). 2nd Swing prints 126, 124 and 123 cc for the same three heads, and those are not stored. Women's length is 1 inch under and junior 2 inches under. In shops 21 February 2025. Shaft and flex are blank: several are listed. Grip is the one stock grip 2nd Swing names."
     },
     {
       "finding_id": "club-set-titleist-gt3-driver-2024",
@@ -5112,6 +5550,216 @@
       "retrieved_at": "2026-11-27T02:33:33Z",
       "raw_dir": "raw/club-set-titleist-gt3-driver-2024",
       "notes": "One variant per loft. Shafts (line-wide options only), head weight (options only), SureFit hosel range left blank: page gives no single figure. Lie printed as 58.5 with an inch mark, recorded as 58.5 degrees as in the GT2 finding. Maker's page fetched by WebFetch; no live product page tried."
+    },
+    {
+      "finding_id": "club-set-titleist-gt3-fairway-2024",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT3 Fairway",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "high-trajectory",
+          "name": "High Trajectory",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Titleist",
+              "model": "GT3 Fairway",
+              "model_year": 2024,
+              "head_type": "fairway metal",
+              "loft_deg": 16.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 43.0,
+              "grip": "Titleist Universal 360"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "GT3 Fairway",
+          "model_year": 2024,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
+          "title": "Titleist Media Center: Titleist Launches New GT Fairway Metals (1 August 2024)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip",
+            "variants.high-trajectory.clubs.3w.head_type",
+            "variants.high-trajectory.clubs.3w.adjustable_hosel",
+            "variants.high-trajectory.clubs.3w.grip"
+          ]
+        },
+        {
+          "url": "https://www.golfgalaxy.com/p/titleist-gt3-fairway-wood-24ttlmgt3tns1kblkfwy/24ttlmgt3tns1kblkfwy",
+          "title": "retailer: Golf Galaxy, Titleist GT3 Fairway Wood specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "variants.high-trajectory",
+            "variants.high-trajectory.clubs.3w",
+            "variants.high-trajectory.clubs.3w.loft_deg",
+            "variants.high-trajectory.clubs.3w.lie_deg",
+            "variants.high-trajectory.clubs.3w.length_in"
+          ]
+        },
+        {
+          "url": "https://www.affordablegolf.co.uk/products/titleist-gt3-fairway-wood",
+          "title": "retailer: Affordable Golf, Titleist GT3 Fairway Wood loft table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "variants.high-trajectory",
+            "variants.high-trajectory.clubs.3w",
+            "variants.high-trajectory.clubs.3w.loft_deg",
+            "variants.high-trajectory.clubs.3w.lie_deg",
+            "variants.high-trajectory.clubs.3w.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gt3-fairway-2024",
+      "notes": "The 15° is a 3-wood on Golf Galaxy and on Affordable Golf, and the 16.5° is that 3-wood's high head (Golf Galaxy \"High Trajectory 3 Wood\", Affordable Golf \"3 Wood HL\"). Lie and length match the launch release (15.0 lie 56.5 length 43; 16.5 lie 57.0 length 43). The 18° is left out: Golf Galaxy and Your Golf Superstore call it a 5-wood, and Affordable Golf calls it a 4-wood (lie 57.5°, length 42\", 153cc in the raw file). Loft range is blank: Golf Galaxy prints -0.75° to +1.5° and 2nd Swing prints +/- 3°, and the release prints none. Head volumes 177, 177 and 153 cc are in the raw file. In shops 23 August 2024. A retailer titles the club 2025; the release is 2024. Shaft and flex are blank: several are listed. Grip is the one featured grip. 2nd Swing says left-handed heads are custom only; the release says RH/LH."
+    },
+    {
+      "finding_id": "club-set-titleist-gt3-hybrid-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT3 Hybrid",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Titleist",
+          "model": "GT3 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 19.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 40.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "4h",
+          "make": "Titleist",
+          "model": "GT3 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 21.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 40.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5h",
+          "make": "Titleist",
+          "model": "GT3 Hybrid",
+          "model_year": 2025,
+          "head_type": "hybrid",
+          "loft_deg": 24.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 39.5,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+          "title": "Titleist Media Center: Titleist Introduces New GT1, GT2 and GT3 Hybrids (15 January 2025)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.dickssportinggoods.com/p/titleist-gt3-hybrid-25ttlmgt3pjxhzdblhyb/25ttlmgt3pjxhzdblhyb",
+          "title": "retailer: Dick's Sporting Goods, Titleist GT3 Hybrid specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt3-hybrid/gt3-hyg",
+          "title": "retailer: 2nd Swing, Titleist GT3 Hybrid specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.*.grip",
+            "clubs.*.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gt3-hybrid-2025",
+      "notes": "Hybrid numbers are Dick's and 2nd Swing's (3H 19°, 4H 21°, 5H 24°). Lie, length and head volume match the hybrid release on both (108, 109 and 106 cc, kept in the raw file). Women's length is 1 inch under and junior 2 inches under. In shops 21 February 2025. Shaft and flex are blank: several are listed. Grip is the one stock grip."
     },
     {
       "finding_id": "club-set-titleist-gt4-2024",
@@ -5335,6 +5983,142 @@
       "notes": "One variant per loft. Lie 58.5 and length 45.5 are the standard figures for GTS2/3/4 in the A1 SureFit position, read from an archived copy of the maker's product page (live page returned 403). Shafts (several offered), grip, head weight, swing weight and loft range left blank: no single figure printed."
     },
     {
+      "finding_id": "club-set-titleist-gts2-fairway-2026",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GTS2 Fairway",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "3",
+          "name": "3+",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Titleist",
+              "model": "GTS2 Fairway",
+              "model_year": 2026,
+              "head_type": "fairway metal",
+              "loft_deg": 13.5,
+              "lie_deg": 56.0,
+              "adjustable_hosel": true,
+              "length_in": 43.0,
+              "grip": "Titleist Universal 360"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "GTS2 Fairway",
+          "model_year": 2026,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5w",
+          "make": "Titleist",
+          "model": "GTS2 Fairway",
+          "model_year": 2026,
+          "head_type": "fairway metal",
+          "loft_deg": 18.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "7w",
+          "make": "Titleist",
+          "model": "GTS2 Fairway",
+          "model_year": 2026,
+          "head_type": "fairway metal",
+          "loft_deg": 21.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 41.5,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+          "title": "Titleist Media Center: Titleist Introduces NEW GTS Fairways (13 May 2026)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type",
+            "variants.3.clubs.3w.head_type"
+          ]
+        },
+        {
+          "url": "https://www.titleist.com/golf-clubs/specifications",
+          "title": "Titleist: GTS Fairway Specifications",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "variants.3.clubs.3w.lie_deg",
+            "variants.3.clubs.3w.length_in"
+          ]
+        },
+        {
+          "url": "https://www.titleist.com/product/gts2-fairway/681C.html",
+          "title": "Titleist: GTS2 Fairway",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip",
+            "variants.3.clubs.3w.adjustable_hosel",
+            "variants.3.clubs.3w.grip",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts2-fairway-wood/gts2-fwg",
+          "title": "retailer: 2nd Swing, Titleist GTS2 Fairway Wood specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3",
+            "variants.3.clubs.3w",
+            "variants.3.clubs.3w.loft_deg",
+            "variants.3.clubs.3w.lie_deg",
+            "variants.3.clubs.3w.length_in",
+            "clubs.*.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gts2-fairway-2026",
+      "notes": "Wood numbers are 2nd Swing's (3+ Wood 13.5°, 3 Wood 15°, 5 Wood 18°, 7 Wood 21°). Lie and length are Titleist's specifications page for that loft column, and 2nd Swing prints the same. The product page's table matches, and its footnote says 56.5° is the standard lie in the A1 SureFit hosel position; the stored lie is the table's 56.0°, 57.0° and 57.5°. The 16.5° is a 4-wood, and there is no 4-wood slot (lie 56.0°, length 43\" in the raw file). No page printed a head volume. Women's length is 1 inch under and junior 2 inches under. In shops 11 June 2026. Shaft and flex are blank: several are listed. Grip is the one grip the product page and 2nd Swing name."
+    },
+    {
       "finding_id": "club-set-titleist-gts3-driver-2026",
       "kind": "club_set",
       "make": "Titleist",
@@ -5470,6 +6254,115 @@
       "retrieved_at": "2026-11-27T02:33:33Z",
       "raw_dir": "raw/club-set-titleist-gts3-driver-2026",
       "notes": "Lie 58.5 and length 45.5 come from the maker's shared GTS2/3/4 spec table (58.5 is the standard lie in the A1 SureFit hosel position); the table is not split per model, so they are read as GTS3's from its own page. Shaft, flex and grip are blank because the page lists several options. Head volume (460cc), loft range, weight, swing weight are not printed per slot or not read, so left blank. The maker's page was fetched from the Wayback archive because the live page returned 403."
+    },
+    {
+      "finding_id": "club-set-titleist-gts3-fairway-2026",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GTS3 Fairway",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "GTS3 Fairway",
+          "model_year": 2026,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5w",
+          "make": "Titleist",
+          "model": "GTS3 Fairway",
+          "model_year": 2026,
+          "head_type": "fairway metal",
+          "loft_deg": 18.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "7w",
+          "make": "Titleist",
+          "model": "GTS3 Fairway",
+          "model_year": 2026,
+          "head_type": "fairway metal",
+          "loft_deg": 21.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 41.5,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+          "title": "Titleist Media Center: Titleist Introduces NEW GTS Fairways (13 May 2026)",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type",
+            "clubs.7w"
+          ]
+        },
+        {
+          "url": "https://www.titleist.com/golf-clubs/specifications",
+          "title": "Titleist: GTS Fairway Specifications",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.*.lie_deg",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.titleist.com/product/gts3-fairway/682C.html",
+          "title": "Titleist: GTS3 Fairway",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip",
+            "clubs.7w"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts3-fairway-wood/gts3-fwg",
+          "title": "retailer: 2nd Swing, Titleist GTS3 Fairway Wood specification table",
+          "retrieved_at": "2026-11-30T14:11:15Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "clubs.*.grip",
+            "clubs.*.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "raw_dir": "raw/club-set-titleist-gts3-fairway-2026",
+      "notes": "Wood numbers are 2nd Swing's (3-wood 15°, 5-wood 18°, 7-wood 21°). The launch release and the product page both call the 21° a 7-wood. Lie and length are Titleist's specifications page, and 2nd Swing prints the same. The product page's footnote says 56.5° is the standard lie in the A1 SureFit hosel position; the stored lie is the table's. The 16.5° is a 4-wood on 2nd Swing, and there is no 4-wood slot (lie 56.0°, length 43\" in the raw file). A retailer prints a hosel span of up to +1.5° and -0.75°, and the maker prints none, so loft range is blank. No page printed a head volume. Women's length is 1 inch under and junior 2 inches under. In shops 11 June 2026. Shaft and flex are blank: several are listed. Grip is the one grip."
     },
     {
       "finding_id": "club-set-titleist-gts300-mini-driver-2026",

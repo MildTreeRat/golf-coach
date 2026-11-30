@@ -289,7 +289,8 @@
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
       "note": "golf shops Aug 23 2024",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt2-fairway-2024"
     },
     {
       "id": "club-set-titleist-gt3-fairway-2024",
@@ -300,7 +301,8 @@
       "model_year": 2024,
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt3-fairway-2024"
     },
     {
       "id": "club-set-titleist-gt1-fairway-2025",
@@ -311,7 +313,8 @@
       "model_year": 2025,
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt1-fairway-2025"
     },
     {
       "id": "club-set-titleist-gts2-fairway-2026",
@@ -323,7 +326,8 @@
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
       "note": "golf shops June 11 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gts2-fairway-2026"
     },
     {
       "id": "club-set-titleist-gts3-fairway-2026",
@@ -334,7 +338,8 @@
       "model_year": 2026,
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gts3-fairway-2026"
     },
     {
       "id": "club-set-titleist-tsr1-hybrid-2023",
@@ -383,7 +388,8 @@
       "type": "hybrid",
       "source": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
       "note": "golf shops Feb 21 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt1-hybrid-2025"
     },
     {
       "id": "club-set-titleist-gt2-hybrid-2025",
@@ -395,7 +401,8 @@
       "type": "hybrid",
       "source": "https://www.titleist.com/teamtitleist/th/b/blog/posts/titleist-introduces-new-gt1-gt2-and-gt3-hybrids",
       "note": "date from search summary (page itself 403): pre-sale Feb 4, shops Feb 21 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt2-hybrid-2025"
     },
     {
       "id": "club-set-titleist-gt3-hybrid-2025",
@@ -407,7 +414,8 @@
       "type": "hybrid",
       "source": "https://www.titleist.com/teamtitleist/th/b/blog/posts/titleist-introduces-new-gt1-gt2-and-gt3-hybrids",
       "note": "same note as GT2 Hybrid",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt3-hybrid-2025"
     },
     {
       "id": "club-set-titleist-t250-u-2025",

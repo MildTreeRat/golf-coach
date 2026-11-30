@@ -1,0 +1,109 @@
+{
+  "finding_id": "club-set-titleist-gts3-fairway-2026",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GTS3 Fairway",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "Titleist",
+      "model": "GTS3 Fairway",
+      "model_year": 2026,
+      "head_type": "fairway metal",
+      "loft_deg": 15.0,
+      "lie_deg": 56.0,
+      "adjustable_hosel": true,
+      "length_in": 43.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "5w",
+      "make": "Titleist",
+      "model": "GTS3 Fairway",
+      "model_year": 2026,
+      "head_type": "fairway metal",
+      "loft_deg": 18.0,
+      "lie_deg": 57.0,
+      "adjustable_hosel": true,
+      "length_in": 42.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "7w",
+      "make": "Titleist",
+      "model": "GTS3 Fairway",
+      "model_year": 2026,
+      "head_type": "fairway metal",
+      "loft_deg": 21.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 41.5,
+      "grip": "Titleist Universal 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265447-titleist-introduces-new-gts-fairways/",
+      "title": "Titleist Media Center: Titleist Introduces NEW GTS Fairways (13 May 2026)",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.head_type",
+        "clubs.7w"
+      ]
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/specifications",
+      "title": "Titleist: GTS Fairway Specifications",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.*.lie_deg",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.titleist.com/product/gts3-fairway/682C.html",
+      "title": "Titleist: GTS3 Fairway",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.grip",
+        "clubs.7w"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gts3-fairway-wood/gts3-fwg",
+      "title": "retailer: 2nd Swing, Titleist GTS3 Fairway Wood specification table",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "clubs.*.grip",
+        "clubs.*.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:11:15Z",
+  "raw_dir": "raw/club-set-titleist-gts3-fairway-2026",
+  "notes": "Wood numbers are 2nd Swing's (3-wood 15°, 5-wood 18°, 7-wood 21°). The launch release and the product page both call the 21° a 7-wood. Lie and length are Titleist's specifications page, and 2nd Swing prints the same. The product page's footnote says 56.5° is the standard lie in the A1 SureFit hosel position; the stored lie is the table's. The 16.5° is a 4-wood on 2nd Swing, and there is no 4-wood slot (lie 56.0°, length 43\" in the raw file). A retailer prints a hosel span of up to +1.5° and -0.75°, and the maker prints none, so loft range is blank. No page printed a head volume. Women's length is 1 inch under and junior 2 inches under. In shops 11 June 2026. Shaft and flex are blank: several are listed. Grip is the one grip."
+}

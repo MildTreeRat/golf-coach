@@ -1,0 +1,119 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT3 Fairway",
+    "year": 2024,
+    "notes": "same launch as the GT2 fairway"
+  },
+  "searches": [
+    {
+      "query": "Titleist GT3 fairway 3 wood 15 16.5 18 loft",
+      "results": [
+        {
+          "title": "Golf Galaxy",
+          "url": "https://www.golfgalaxy.com/p/titleist-gt3-fairway-wood-24ttlmgt3tns1kblkfwy/24ttlmgt3tns1kblkfwy"
+        },
+        {
+          "title": "Affordable Golf",
+          "url": "https://www.affordablegolf.co.uk/products/titleist-gt3-fairway-wood"
+        },
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gt3-fairway-wood/gt3-fwg"
+        },
+        {
+          "title": "Your Golf Superstore",
+          "url": "https://yourgolfsuperstore.com/shop/titleist-gt3-fairway-wood/"
+        },
+        {
+          "title": "The Golf Guys",
+          "url": "https://www.thegolfguys.com/products/titleist-gt3-fairway-wood"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
+      "title": "Titleist Launches New GT Fairway Metals",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "### GT3 FAIRWAY\nThe GT3 fairway offers controlled flight, fast ball speed and maximum adjustability.\nGT3 Fairway Specs:\n- Lofts: 15.0, 16.5, 18.0 (RH/LH)\n- Standard Lengths: 43”, 43”, 42”\n- Standard Lie: 56.5, 57.0, 57.5\n- Head: 177cc, 177cc, 153cc\n- Featured Grip: Titleist Universal 360 Grip\n- SureFit Hosel: Compatible with TSR, TSi, TS\ngolf shops worldwide on August 23rd.",
+      "read": {
+        "appearance.head_shape": "GT3 FAIRWAY",
+        "clubs.*.head_type": "fairway metals",
+        "clubs.*.grip": "Titleist Universal 360 Grip",
+        "clubs.*.adjustable_hosel": "SureFit Hosel",
+        "(volumes cc)": "177, 177, 153",
+        "(not stored) 18": "loft 18.0, lie 57.5, length 42, 153cc",
+        "dated": "Aug. 1, 2024; shops August 23rd"
+      }
+    },
+    {
+      "url": "https://www.golfgalaxy.com/p/titleist-gt3-fairway-wood-24ttlmgt3tns1kblkfwy/24ttlmgt3tns1kblkfwy",
+      "title": "retailer: Golf Galaxy Titleist GT3 Fairway Wood",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "| Club | Loft | Lie | Standard Length |\n| 3 Wood | 15.0° (-0.75° - +1.5°) | 56.5° (-0.75° - +1.5°) | 43.00\" |\n| High Trajectory 3 Wood | 16.5° (-0.75° - +1.5°) | 57.0° (-0.75° - +1.5°) | 43.00\" |\n| 5 Wood | 18.0° (-0.75° - +1.5°) | 57.5° (-0.75° - +1.5°) | 42.00\" |",
+      "read": {
+        "clubs.3w": "3 Wood 15.0° lie 56.5° length 43.00\"",
+        "variants.high-trajectory": "High Trajectory 3 Wood 16.5° lie 57.0° length 43.00\"",
+        "(not stored) 18 called a 5 wood here": "5 Wood 18.0°",
+        "(unused) loft adj": "-0.75° to +1.5°, not stored: 2nd Swing prints +/- 3°"
+      }
+    },
+    {
+      "url": "https://www.affordablegolf.co.uk/products/titleist-gt3-fairway-wood",
+      "title": "retailer: Affordable Golf Titleist GT3 Fairway Wood",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": true,
+      "quoted": "STANDARD GRIP Titleist Universal 360\n| Loft | Hand | Lie | Length | Volume |\n| 3 Wood 15* | RH/LH | 56.5* | 43\" | 177cc |\n| 3 Wood HL 16.5* | RH/LH | 57* | 43\" | 177cc |\n| 4 Wood 18* | RH/LH | 57.5* | 42\" | 153cc |",
+      "read": {
+        "clubs.3w": "3 Wood 15",
+        "variants.high-trajectory": "3 Wood HL 16.5",
+        "(not stored) 18 called a 4 wood here": "4 Wood 18"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-gt3-fairway-wood/gt3-fwg",
+      "title": "retailer: 2nd Swing Titleist GT3 Fairway Wood",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": false,
+      "quoted": "Lofts: 15°, 16.5°, 18° *LH available in custom only\nStandard Length: 43”, 43”, 42”\nStandard Lie: 56.5°, 57.0°, 57.5\nHead: 177cc, 177cc 153cc\nFeatured Grip: Titleist Universal 360 Grip\nSureFit Hosel: Compatible with TSR, TSi, TS\n15° 56.5° 177cc 43\" +/- 3°\n16.5° 57° 177cc 43\" +/- 3°\n18° 57.5° 153cc 42\" +/- 3°",
+      "read": {
+        "(unused) no wood numbers": "lofts only",
+        "(unused) loft adj": "+/- 3°",
+        "(unused) LH": "custom only, against the release's RH/LH"
+      }
+    },
+    {
+      "url": "https://yourgolfsuperstore.com/shop/titleist-gt3-fairway-wood/",
+      "title": "retailer: Your Golf Superstore Titleist GT3 Fairway Wood",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": false,
+      "quoted": "Loft | Choose an option 3 Wood - 15 5 Wood - 18\nAdditional information Loft | 3 Wood – 15, 5 Wood – 18, 3 Wood – 13.5, 3 Wood – 16.5, 7 Wood – 21",
+      "read": {
+        "(unused) this product's selector": "3 Wood - 15 and 5 Wood - 18",
+        "(unused) attribute list also has GT2 lofts": "13.5, 16.5 as 3 wood, 21 as 7 wood"
+      }
+    },
+    {
+      "url": "https://www.thegolfguys.com/products/titleist-gt3-fairway-wood",
+      "title": "retailer: The Golf Guys Titleist GT3 Fairway Wood",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "used": false,
+      "quoted": "Titleist GT3 2025 Fairway Wood (Prior Generation)\nLofts Available 15.0°, 16.5°, and 18.0°\nLengths 15.0°: 43\" 16.5°: 43\" 18.0°: 42\"\nLie Angles 15.0°: 56.5° 16.5°: 57.0° 18.0°: 57.5°",
+      "read": {
+        "(unused) no wood numbers on the fetched page": "a search snippet had named 3, 4 and 5 woods; the page did not",
+        "(unused) year on the title": "2025"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/239660-titleist-launches-new-gt-fairway-metals/",
+    "words": "Aug. 1, 2024; golf shops worldwide on August 23rd"
+  },
+  "answer": "FOUND club-set-titleist-gt3-fairway-2024: 1 slot plus a high-trajectory 3-wood, from 3 pages; blank: the 18° (4-wood on one page, 5-wood on two), shaft, flex, loft range."
+}

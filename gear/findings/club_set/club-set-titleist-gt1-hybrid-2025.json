@@ -1,0 +1,108 @@
+{
+  "finding_id": "club-set-titleist-gt1-hybrid-2025",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GT1 Hybrid",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "4h",
+      "make": "Titleist",
+      "model": "GT1 Hybrid",
+      "model_year": 2025,
+      "head_type": "hybrid",
+      "loft_deg": 20.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 40.5,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "5h",
+      "make": "Titleist",
+      "model": "GT1 Hybrid",
+      "model_year": 2025,
+      "head_type": "hybrid",
+      "loft_deg": 23.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "length_in": 40.0,
+      "grip": "Titleist Universal 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/245381-titleist-introduces-new-gt1-gt2-and-gt3-hybrids/",
+      "title": "Titleist Media Center: Titleist Introduces New GT1, GT2 and GT3 Hybrids (15 January 2025)",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+      "title": "Titleist Media Center: GT1 driver, fairway and hybrid (15 January 2025)",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-gt1-hybrid/gt1-hyg",
+      "title": "retailer: 2nd Swing, Titleist GT1 Hybrid specification table",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://www.thegolfshoponline.co.uk/titleist-gt1-golf-hybrid/",
+      "title": "retailer: The Golf Shop Online, Titleist GT1 Hybrid loft list",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.5h",
+        "clubs.5h.loft_deg"
+      ]
+    },
+    {
+      "url": "https://www.dickssportinggoods.com/p/titleist-gt1-hybrid-25ttlmgt1rspdr50hhyb/25ttlmgt1rspdr50hhyb",
+      "title": "retailer: Dick's Sporting Goods, Titleist GT1 Hybrid specification table",
+      "retrieved_at": "2026-11-30T14:11:15Z",
+      "fields": [
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:11:15Z",
+  "raw_dir": "raw/club-set-titleist-gt1-hybrid-2025",
+  "notes": "Three retailers name 20° as a 4-hybrid and 23° as a 5-hybrid (2nd Swing, Golf Shop Online, Dick's). Lie and length match the hybrid release (20.0 lie 57.5 length 40.5; 23.0 lie 58.0 length 40). Click Golf's table numbers the same lofts one lower (3H 20, 4H 23, 5H 26, 6H 29) and is not used. The 26° and 29° are a 6-hybrid and a 7-hybrid on the three retailers, and there is no slot for either (133cc, lies 58.5 and 59.0, lengths 39.5 and 39 in the raw file). Head volumes 138, 138, 133, 133 cc are in the raw file. Women's length is 1 inch under and junior 2 inches under. In shops 21 February 2025. Shaft and flex are blank: several are listed. Grip is the one featured grip."
+}
