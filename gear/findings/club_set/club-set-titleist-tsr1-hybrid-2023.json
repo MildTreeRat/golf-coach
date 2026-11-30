@@ -1,0 +1,70 @@
+{
+  "finding_id": "club-set-titleist-tsr1-hybrid-2023",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "TSR1 Hybrid",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "4h",
+      "make": "Titleist",
+      "model": "TSR1 Hybrid",
+      "model_year": 2023,
+      "head_type": "hybrid",
+      "loft_deg": 20.0,
+      "lie_deg": 57.0,
+      "adjustable_hosel": true,
+      "length_in": 40.5,
+      "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+    },
+    {
+      "club": "5h",
+      "make": "Titleist",
+      "model": "TSR1 Hybrid",
+      "model_year": 2023,
+      "head_type": "hybrid",
+      "loft_deg": 23.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 40.0,
+      "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+      "title": "Titleist Media Center: Titleist Introduces TSR1 Metals (23 January 2023)",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.*.head_type",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.5h",
+        "clubs.5h.loft_deg"
+      ]
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr1",
+      "title": "Titleist Canada: TSR1 Hybrid specifications",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T04:11:31Z",
+  "raw_dir": "raw/club-set-titleist-tsr1-hybrid-2023",
+  "notes": "The launch release names 4H 20°, 5H 23°, 6H 26° and 7H 29° (7H custom only). There is no 6-hybrid or 7-hybrid slot, so those two are not clubs (their TSR1 lengths are 39.5\" and 39\", lies 58.0° and 58.5°, in the raw file). Length is the spec table's \"Length (TSR1)\" row, which is longer than the shared Length row at 20° (40.5\" rather than 40.0\"). Lie is that table's column. Shaft and flex are blank: MMT SpeedMesh 50 (men's) and 40 (ladies), several flexes. The release's grip line says \"Golf Pride Tour Velvet 360 No Paintfill\"; the hybrid page spells the one stock grip \"Golf Pride Tour Velvet 360° No Fill Flat Cap\"."
+}

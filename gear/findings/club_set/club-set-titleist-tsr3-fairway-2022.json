@@ -1,0 +1,111 @@
+{
+  "finding_id": "club-set-titleist-tsr3-fairway-2022",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "TSR3 Fairway",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "13-5",
+      "name": "13.5°",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "TSR3 Fairway",
+          "model_year": 2022,
+          "head_type": "fairway metal",
+          "loft_deg": 13.5,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "Titleist",
+      "model": "TSR3 Fairway",
+      "model_year": 2022,
+      "head_type": "fairway metal",
+      "loft_deg": 15.0,
+      "lie_deg": 56.5,
+      "adjustable_hosel": true,
+      "length_in": 43.0
+    },
+    {
+      "club": "5w",
+      "make": "Titleist",
+      "model": "TSR3 Fairway",
+      "model_year": 2022,
+      "head_type": "fairway metal",
+      "loft_deg": 18.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 42.0
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/",
+      "title": "Titleist Media Center: Titleist Launches New TSR Fairway Metals (8 September 2022)",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.*.head_type",
+        "variants.13-5.clubs.3w.head_type"
+      ]
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/fairways/tsr3",
+      "title": "Titleist Canada: TSR3 Fairway specifications",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.adjustable_hosel",
+        "variants.13-5.clubs.3w.lie_deg",
+        "variants.13-5.clubs.3w.length_in",
+        "variants.13-5.clubs.3w.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-tsr3-fairway-wood",
+      "title": "retailer: 2nd Swing, Titleist TSR3 Fairway Wood",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "variants.13-5",
+        "variants.13-5.clubs.3w",
+        "variants.13-5.clubs.3w.loft_deg"
+      ]
+    },
+    {
+      "url": "https://www.rockbottomgolf.com/golf-clubs/fairway-woods/titleist-golf-tsr3-fairway-wood/",
+      "title": "retailer: Rock Bottom Golf, Titleist TSR3 Fairway Wood",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "variants.13-5.clubs.3w.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T04:11:31Z",
+  "raw_dir": "raw/club-set-titleist-tsr3-fairway-2022",
+  "notes": "15° is the 3-wood (2nd Swing listings say \"3 Wood 3W 15°\"; Rock Bottom says \"15* #3 Wood\"). 13.5° is also sold as a 3-wood and as a 3+ (2nd Swing prints both \"3 Wood 3W 13.5°\" and \"3+ Wood 13.5°\"; Rock Bottom says \"13.5* #3 Wood\"), so it is a variant of the 3-wood rather than its own slot. 18° is a 5-wood on Rock Bottom (\"18* #5 Wood\") and unnamed on 2nd Swing. 16.5° is left out: 2nd Swing calls it both \"3 Wood HL\" and \"4 Wood\", and Rock Bottom calls it \"#3 Wood\", so the slot would be a guess (lie 57°, length 43\" in the raw file). Lie and length are the maker's Canada table for that loft column. Shaft, flex and grip are blank: several options. No page printed a head volume. 2nd Swing's facts line says 13.5° and 18° are RH only; the maker's table marks those two LH cells as arriving spring 2023."
+}

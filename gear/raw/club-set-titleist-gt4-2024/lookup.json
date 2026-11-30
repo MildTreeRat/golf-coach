@@ -1,0 +1,27 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT4",
+    "year": 2024
+  },
+  "searches": [],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
+      "title": "Titleist Introduces All-New GT Driver Line | Titleist Newsroom",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "GT4 is a low-spin, 430cc driver designed to eliminate excessive spin and deliver a fast, penetrating trajectory.\nHead: 430cc\nLofts: 8.0, 9.0, 10.0 (RH/LH)\nStandard Length: 45.5\nStandard Lie: 58.5\nFeatured Grip: Titleist Universal 360 Grip\nWeight Options: 11 Gram (FWD) / 3 Gram (AFT)\nSureFit Hosel: Compatible with TSR, TSi, TS\nCARLSBAD, Calif. (Aug. 1, 2024)",
+      "read": {
+        "loft_deg": "Lofts: 8.0, 9.0, 10.0 (RH/LH)",
+        "lie_deg": "Standard Lie: 58.5",
+        "length_in": "Standard Length: 45.5",
+        "grip": "Featured Grip: Titleist Universal 360 Grip"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/ : CARLSBAD, Calif. (Aug. 1, 2024)",
+  "answer": "FOUND club-set-titleist-gt4-2024: 3 variants, 14 values from 1 pages; blank: shaft (page names none for GT4), head weight and SureFit range (options only), no other pages tried"
+}

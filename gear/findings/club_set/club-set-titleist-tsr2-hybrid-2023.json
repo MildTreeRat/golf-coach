@@ -1,0 +1,105 @@
+{
+  "finding_id": "club-set-titleist-tsr2-hybrid-2023",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "TSR2 Hybrid",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "Titleist",
+      "model": "TSR2 Hybrid",
+      "model_year": 2023,
+      "head_type": "hybrid",
+      "loft_deg": 18.0,
+      "lie_deg": 57.0,
+      "adjustable_hosel": true,
+      "shaft_material": "graphite",
+      "length_in": 40.5,
+      "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+    },
+    {
+      "club": "4h",
+      "make": "Titleist",
+      "model": "TSR2 Hybrid",
+      "model_year": 2023,
+      "head_type": "hybrid",
+      "loft_deg": 21.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "shaft_material": "graphite",
+      "length_in": 40.0,
+      "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+    },
+    {
+      "club": "5h",
+      "make": "Titleist",
+      "model": "TSR2 Hybrid",
+      "model_year": 2023,
+      "head_type": "hybrid",
+      "loft_deg": 24.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "shaft_material": "graphite",
+      "length_in": 39.5,
+      "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221494-titleist-introduces-new-tsr2-tsr3-hybrids",
+      "title": "Titleist Media Center: Titleist Introduces New TSR2 and TSR3 Hybrids (16 January 2023)",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.*.head_type",
+        "clubs.*.length_in",
+        "clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr2",
+      "title": "Titleist Canada: TSR2 Hybrid specifications",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-tsr2-hybrid",
+      "title": "retailer: 2nd Swing, Titleist TSR2 Hybrid",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.5h",
+        "clubs.5h.loft_deg"
+      ]
+    },
+    {
+      "url": "https://www.rockbottomgolf.com/golf-clubs/hybrids/titleist-golf-tsr2-hybrid/",
+      "title": "retailer: Rock Bottom Golf, Titleist TSR2 Hybrid",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.*.shaft_material"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T04:11:31Z",
+  "raw_dir": "raw/club-set-titleist-tsr2-hybrid-2023",
+  "notes": "2nd Swing's listings name the lofts: 3 Hybrid 18°, 4 Hybrid 21°, 5 Hybrid 24°. Lie and length are the maker's Canada table (18° is 57.0° and 40.5\", 21° is 57.5° and 40.0\", 24° is 58.0° and 39.5\"), which matches the release's \"Standard length: 40.5, 40, 39.5\". 2nd Swing prints lengths 0.75 inch shorter (39.75, 39.25, 38.75); the maker's figures are the ones stored. Shaft and flex are blank: four featured shafts. Shaft material graphite is the retailer's label. The one featured grip is Golf Pride Tour Velvet 360 No Fill Flat Cap."
+}

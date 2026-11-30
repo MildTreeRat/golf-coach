@@ -1,0 +1,103 @@
+{
+  "finding_id": "club-set-titleist-t200-2023",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "T200",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "head_type": "forged face, hollow-body construction",
+      "loft_deg": 21.0
+    },
+    {
+      "club": "5i",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "head_type": "forged face, hollow-body construction",
+      "loft_deg": 24.0
+    },
+    {
+      "club": "6i",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "head_type": "forged face, hollow-body construction",
+      "loft_deg": 27.0
+    },
+    {
+      "club": "7i",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "head_type": "forged face, hollow-body construction",
+      "loft_deg": 30.5
+    },
+    {
+      "club": "8i",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "head_type": "forged face, hollow-body construction",
+      "loft_deg": 34.5
+    },
+    {
+      "club": "9i",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "head_type": "forged face, hollow-body construction",
+      "loft_deg": 38.5
+    },
+    {
+      "club": "pw",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "head_type": "forged face, hollow-body construction",
+      "loft_deg": 43.0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260211010616/https://www.titleist.com/golf-clubs/irons/t200-2023",
+      "title": "T-Series T200 | The Player’s Distance Iron | Titleist (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.4i.head_type",
+        "clubs.5i.head_type",
+        "clubs.6i.head_type",
+        "clubs.7i.head_type",
+        "clubs.8i.head_type",
+        "clubs.9i.head_type",
+        "clubs.pw.head_type",
+        "clubs.4i.loft_deg",
+        "clubs.5i.loft_deg",
+        "clubs.6i.loft_deg",
+        "clubs.7i.loft_deg",
+        "clubs.8i.loft_deg",
+        "clubs.9i.loft_deg",
+        "clubs.pw.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-t200-2023",
+  "notes": "Lofts from the T200 column of the maker's archived spec table. The table's lie and length columns are not labelled by model, so they are left blank. Shaft options are several per slot, so left blank. The W (48 deg) slot is left out because a bare W names no slot; the T200 Utility Build is a separate page and not included. Year 2023 from the page's URL and the item's ask."
+}

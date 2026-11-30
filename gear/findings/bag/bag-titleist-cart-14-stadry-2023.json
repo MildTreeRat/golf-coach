@@ -1,0 +1,36 @@
+{
+  "finding_id": "bag-titleist-cart-14-stadry-2023",
+  "kind": "bag",
+  "make": "Titleist",
+  "model": "Cart 14 StaDry",
+  "model_year": 2023,
+  "bag": {
+    "bag_type": "cart",
+    "dividers": 14,
+    "pockets": 9,
+    "weight_kg": 2.7,
+    "straps": 1
+  },
+  "sources": [
+    {
+      "url": "https://www.nationalclubgolfer.com/reviews/titleist-cart-14-2023-stadry-golf-bag-review",
+      "title": "retailer/review: National Club Golfer, Titleist Cart 14 2023 StaDry golf bag review",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/bag-titleist-cart-14-stadry-2023",
+  "notes": "Titleist's own pages (titleist.co.uk, .eu, .ca) answered 403 and the archive was offline, so every value is from one review (May 2023) that calls it the 2023 model; year asked was 2022 (Titleist labels it 2022 per sweep, not confirmed here). Legs not stated, so stand_legs blank; bag_type cart is from the 14-way top and single strap. Colours and finish not read."
+}

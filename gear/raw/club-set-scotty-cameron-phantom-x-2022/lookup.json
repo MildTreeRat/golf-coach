@@ -1,0 +1,47 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Scotty Cameron",
+    "model": "Phantom X",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "Scotty Cameron Phantom X 2022 putter specifications loft lie",
+      "results": [
+        {
+          "title": "2022 Phantom X 5.5",
+          "url": "https://www.titleist.com/golf-clubs/putters/2022-phantom-x-5-5"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/212405-titleist-introduces-new-scotty-cameron-phantom-x-putters/",
+      "title": "Titleist media center",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "seven new models available on April 15 in golf shops worldwide.",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260722/https://www.titleist.com/golf-clubs/putters/2022-phantom-x-5s",
+      "title": "2022 Phantom X 5s (titleist.com, archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "PHANTOM X SPECIFICATIONS ... Model RH/LH Lengths Loft Lie Neck Toe Flow Offset Featured Grip | Phantom X 5 RH 33\", 34\", 35\" 3.5° 70° Mid Single Bend Minimum Full Shaft Pistolero Plus | ... Phantom X 5s RH 33\", 34\", 35\" 3.5° 70° Straight Shaft Minimum Zero Pistolero Plus | ... (every one of the ten rows reads 3.5° and 70° and Pistolero Plus)",
+      "read": {
+        "clubs.putter.loft_deg": "3.5°",
+        "clubs.putter.lie_deg": "70°",
+        "clubs.putter.grip": "Pistolero Plus"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/212405-titleist-introduces-new-scotty-cameron-phantom-x-putters/",
+    "words": "The new Phantom X 5s, 11 and 11.5 models will be available on June 17, 2022."
+  },
+  "answer": "FOUND club-set-scotty-cameron-phantom-x-2022: 10 variants, 40 values from 1 pages; blank: lengths (three options), offset in mm, head weight, shaft details, finish and head shape (maker's words only, no enum fit)"
+}

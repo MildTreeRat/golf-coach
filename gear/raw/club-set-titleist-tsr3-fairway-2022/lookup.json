@@ -1,0 +1,98 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR3 Fairway",
+    "year": 2022,
+    "notes": "Start: https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/"
+  },
+  "searches": [
+    {
+      "query": "Titleist TSR3 fairway 3 wood 13.5 15 16.5 18 loft",
+      "results": [
+        {
+          "title": "Titleist TSR3 Fairway Wood | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-tsr3-fairway-wood"
+        },
+        {
+          "title": "Titleist TSR3 Fairway Wood - 22 Men",
+          "url": "https://www.golfio.com/products/titleist-tsr3-fairway-wood-22-men"
+        },
+        {
+          "title": "Titleist Golf TSR3 Fairway Wood",
+          "url": "https://www.rockbottomgolf.com/golf-clubs/fairway-woods/titleist-golf-tsr3-fairway-wood/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/",
+      "title": "Titleist Launches New TSR Fairway Metals",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (Sept. 8, 2022)\nAvailable in golf shops on September 23, with nationwide fittings beginning today, the Titleist TSR2, TSR2+ and TSR3 fairways\nTSR3: For players seeking precision-tuned performance, featuring a lower, deeper CG and a new-and-improved 5-position SureFit Adjustable CG Track System.\n- Adjustable swing weight and CG location.\n- Mid/high launch, low-spin\n- Available lofts: RH: 13.5 | 15.0 | 16.5 | 18.0 | LH: 15.0, 16.5\nThe Titleist SureFit hosel for the TSR is compatible with all TSi, TS, 917, 915 and 913 fairway metals.",
+      "read": {
+        "clubs.*.head_type": "fairway metals",
+        "lofts": "13.5, 15.0, 16.5, 18.0",
+        "dated": "Sept. 8, 2022; shops September 23"
+      }
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/fairways/tsr3",
+      "title": "TSR3 Fairway | Golf Fairway Woods | Titleist",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "TSR3 Fairway | Golf Fairway Woods | Titleist\n- SureFit Adjustability\n| Fairways | 13.0° | 13.5° | 15° | 16.5° | 18.0° | 20.0° | 21.0° | 23.0° |\n| TSR 3 | - | RH/LH* | RH/LH | RH/LH | RH/LH* | - | - | - |\n| Lie | 56.5° | 56.5° | 56.5° | 57° | 57.5° | 58° | 58° | 58.5° |\n| Length | 43\" | 43\" | 43\" | 43\" | 42\" | 41.5\" | 41.5\" | 41.0\" |\n*LH Model Arriving Spring 2023.",
+      "read": {
+        "appearance.head_shape": "Golf Fairway Woods",
+        "13.5 lie/length": "56.5° / 43\"",
+        "15 lie/length": "56.5° / 43\"",
+        "18 lie/length": "57.5° / 42\"",
+        "(not a club) 16.5": "57° / 43\"",
+        "adjustable_hosel": "SureFit Adjustability"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/titleist-tsr3-fairway-wood-22-men",
+      "title": "Titleist TSR3 Fairway Wood - 22 Men – Golfio",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": false,
+      "quoted": "Fairways TSR3 Lie Length\n13.5° RH/LH* 56.5° 43\"\n15° RH/LH 56.5° 43\"\n16.5° RH/LH 57° 43\"\n18.0° RH/LH* 57.5° 42\"",
+      "read": {
+        "(unused)": "spec table reprints the maker's lofts, lie and length and names no wood number"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-tsr3-fairway-wood",
+      "title": "Titleist TSR3 Fairway Wood | 2nd Swing Golf",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "Right Handed 3 Wood HL 16.5°\nRight Handed 3 Wood 3W 15°\nRight Handed 3 Wood 3W 13.5°\nRight Handed 4 Wood 4W 16.5°\nRight Handed 3+ Wood 13.5°\nAvailable Lofts: 13.5° (RH only), 15°, 16.5°, 18° (RH only)\n13.5° 56.5° 43\" +-3°\n15° 56.5° 43\" +-3°\n16.5° 57° 43\" +-3°\n18° 57.5° 42\" +-3°\noffering 16 unique loft and lie settings",
+      "read": {
+        "clubs.3w.loft_deg": "3 Wood 3W 15°",
+        "variants.13-5.clubs.3w.loft_deg": "3+ Wood 13.5° and also 3 Wood 3W 13.5°",
+        "(not a club) 16.5": "called both 3 Wood HL 16.5° and 4 Wood 4W 16.5°",
+        "(unused) loft adj": "+-3° and also 16 settings, so loft_range_deg is blank"
+      }
+    },
+    {
+      "url": "https://www.rockbottomgolf.com/golf-clubs/fairway-woods/titleist-golf-tsr3-fairway-wood/",
+      "title": "Titleist Golf TSR3 Fairway Wood",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "13.5* - Stiff Flex - #3 Wood\n15* - Stiff Flex - #3 Wood\n16.5* - Stiff Flex - #3 Wood\n18* - Stiff Flex - #5 Wood\n| 13.5 | 56.5 | 43.00 |\n| 15 | 56.5 | 43.00 |\n| 16.5 | 56.5 | 43.00 |\n| 18 | 57.5 | 42.00 |",
+      "read": {
+        "clubs.5w.loft_deg": "18* #5 Wood",
+        "variants.13-5.clubs.3w.loft_deg": "13.5* #3 Wood",
+        "(unused) 16.5 lie on this page": "56.5, which disagrees with the maker's 57°; the maker's figure is the one stored, and 16.5 is not a club"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/",
+    "words": "CARLSBAD, Calif. (Sept. 8, 2022); Available in golf shops on September 23"
+  },
+  "answer": "FOUND club-set-titleist-tsr3-fairway-2022: 3w and 5w plus a 13.5° 3-wood variant, from 4 pages; blank: 16.5° (slot disputed), shaft, grip, volume, loft range."
+}

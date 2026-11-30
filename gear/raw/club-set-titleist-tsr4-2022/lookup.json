@@ -1,0 +1,45 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR4",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "Titleist TSR4 driver specifications loft",
+      "results": [
+        {
+          "title": "TSR4 Driver",
+          "url": "https://www.titleist.com/golf-clubs/drivers/tsr4"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://web.archive.org/web/20260610002215/https://www.titleist.com/golf-clubs/drivers/tsr4",
+      "title": "Titleist TSR4 Driver (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "TSR4 Driver\nSPECIFICATIONS\nDrivers 8.0° 9.0° 10.0° 11.0° 12.0° ... TSR 4 RH/LH* RH/LH RH/LH* - - Lie 58.5° Length 45.5\" ... SureFit Hosel Adjustability",
+      "read": {
+        "loft_deg": "8.0°, 9.0°, 10.0° (TSR 4 row)",
+        "lie_deg": "58.5°",
+        "length_in": "45.5\"",
+        "adjustable_hosel": "SureFit Hosel Adjustability"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20260615165321/https://www.titleist.com/previous-models/drivers",
+      "title": "Titleist previous models: Drivers (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "TSR4 Driver\n2022 - 2024",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://web.archive.org/web/20260615165321/https://www.titleist.com/previous-models/drivers : 'TSR4 Driver 2022 - 2024'",
+  "answer": "FOUND club-set-titleist-tsr4-2022: 3 variants, 12 values from 2 pages; blank: shaft/flex/grip (several options), head weight, swing weight, offset, face angle, loft range (not printed)"
+}

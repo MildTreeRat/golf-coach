@@ -1,0 +1,48 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Scotty Cameron",
+    "model": "Phantom",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Scotty Cameron Phantom 2026 putters specifications loft lie length",
+      "results": [
+        {
+          "title": "scotty cameron phantom 2026 putters",
+          "url": "https://golf.com/gear/scotty-cameron-phantom-2026-putters"
+        },
+        {
+          "title": "Scotty Cameron Adds New Phantom 3.2, 12 Models to Mallet Lineup",
+          "url": "https://www.titleist.com/teamtitleist/b/tourblog/posts/scotty-cameron-adds-new-phantom-3-2-12-models-to-mallet-lineup"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259188-scotty-cameron-introduces-new-phantom-mallet-putters/",
+      "title": "Scotty Cameron Introduces New Phantom Mallet Putters",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Phantom 5 (mid-bend shaft) | Phantom 5.2 (plumbing neck) | Phantom 5.5 (jet neck) | Phantom 5 OC (Onset Center low-torque design) | Phantom 7 (double-bend shaft) | Phantom 7.2 (plumbing neck) | Phantom 7.5 (jet neck) | Phantom 9R (mid-bend shaft) | Phantom 9.2R (plumbing neck); Each 2026 Phantom mallet features a new full-face Studio Carbon Steel (SCS) insert; Loft: 3.5 degrees; Lie: 70 degrees; Stock lengths: 33”, 34”, 35”; gray Full Contact grip; CARLSBAD, Calif. (Jan. 20, 2026); in golf shops worldwide beginning Feb. 27.",
+      "read": {
+        "variants.*.clubs.putter.loft_deg": "3.5 degrees",
+        "variants.*.clubs.putter.lie_deg": "70 degrees",
+        "length": "33, 34, 35 in (several; blank)"
+      }
+    },
+    {
+      "url": "https://www.scottycameron.com/articles/scotty-cameron-adds-new-phantom-3-2-and-12-models-to-the-mallet-lineup/",
+      "title": "Scotty Cameron Phantom 3.2 and 12 article",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/259188-scotty-cameron-introduces-new-phantom-mallet-putters/ : CARLSBAD, Calif. (Jan. 20, 2026)",
+  "answer": "FOUND club-set-scotty-cameron-phantom-2026: 9 variants, 27 values from 1 pages; blank: length (three stock options), head weight, offset, finish, shaft, grip colours and all other fields not printed; Phantom 3.2 and 12 not read from a page"
+}

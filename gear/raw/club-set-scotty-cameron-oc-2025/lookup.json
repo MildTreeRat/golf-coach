@@ -1,0 +1,58 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Scotty Cameron",
+    "model": "OC",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Scotty Cameron OC Onset Center low torque putters Phantom 11R OC specifications",
+      "results": [
+        {
+          "title": "Scotty Cameron Launches New OC (Onset Center) Low-Torque Putters",
+          "url": "https://mediacenter.titleist.com/en-CAS/256269-scotty-cameron-launches-new-oc-onset-center-low-torque-putters/"
+        },
+        {
+          "title": "Phantom 11R OC",
+          "url": "https://www.scottycameron.com/putters/phantom/phantom-11r-oc/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.titleist.com/teamtitleist/gb/b/weblog/posts/scotty-cameron-launches-new-oc-onset-center-low-torque-putters",
+      "title": "Team Titleist",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    },
+    {
+      "url": "https://www.scottycameron.com/putters/phantom/phantom-11r-oc/",
+      "title": "Phantom 11R OC",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-CAS/256269-scotty-cameron-launches-new-oc-onset-center-low-torque-putters/",
+      "title": "Scotty Cameron Launches New OC (Onset Center) Low-Torque Putters (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Two new models — the Phantom 11R OC and Studio Style Fastback OC\nLoft: 3.5 degrees\nLie angle: 70 degrees\nAvailable lengths: 33, 34, 35 inches\nOC putters are also equipped with a tapered Matador Mid grip.\nwill be in golf shops worldwide on Friday, November 14.\n(November 4, 2025)",
+      "read": {
+        "variants.phantom-11r-oc": "Two new models — the Phantom 11R OC and Studio Style Fastback OC",
+        "variants.studio-style-fastback-oc": "Two new models — the Phantom 11R OC and Studio Style Fastback OC",
+        "clubs.putter.loft_deg": "Loft: 3.5 degrees",
+        "clubs.putter.lie_deg": "Lie angle: 70 degrees",
+        "clubs.putter.grip": "OC putters are also equipped with a tapered Matador Mid grip."
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-CAS/256269-scotty-cameron-launches-new-oc-onset-center-low-torque-putters/ : press release (November 4, 2025), in shops Friday, November 14",
+  "answer": "FOUND club-set-scotty-cameron-oc-2025: 1 slot and 2 variants, 3 values from 1 page; blank: length (three offered), shaft/flex/weight (not specific), head weight (only a +15 g delta), maker's own scottycameron.com 403"
+}

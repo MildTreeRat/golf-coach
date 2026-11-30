@@ -1,0 +1,98 @@
+{
+  "finding_id": "club-set-titleist-t150-2025",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "T150",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "3i",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 19.0
+    },
+    {
+      "club": "4i",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 22.0
+    },
+    {
+      "club": "5i",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 25.0
+    },
+    {
+      "club": "6i",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 28.0
+    },
+    {
+      "club": "7i",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 32.0
+    },
+    {
+      "club": "8i",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 36.0
+    },
+    {
+      "club": "9i",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 40.0
+    },
+    {
+      "club": "pw",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "loft_deg": 44.0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
+      "title": "Titleist Launches New T-Series Iron Lineup (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "clubs.3i",
+        "clubs.3i.loft_deg",
+        "clubs.4i",
+        "clubs.4i.loft_deg",
+        "clubs.5i",
+        "clubs.5i.loft_deg",
+        "clubs.6i",
+        "clubs.6i.loft_deg",
+        "clubs.7i",
+        "clubs.7i.loft_deg",
+        "clubs.8i",
+        "clubs.8i.loft_deg",
+        "clubs.9i",
+        "clubs.9i.loft_deg",
+        "clubs.pw",
+        "clubs.pw.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-t150-2025",
+  "notes": "Lofts only, from the maker's launch article (dated July 10 2025). The 48 deg W is left out (slot would be a guess). The article prints no T150 lie, length, offset or swing weight; titleist.com's product page refused WebFetch (403) and has no archived copy. Shaft (AMT Tour Silver among a wide range) and grip (Universal 360 for the lineup) not attributed to a slot, so blank. Retailer tables seen only in search snippets, not fetched, so not used."
+}

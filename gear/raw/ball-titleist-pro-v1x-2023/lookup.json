@@ -1,0 +1,35 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "Pro V1x",
+    "year": 2023,
+    "notes": "retail 25 Jan 2023"
+  },
+  "searches": [],
+  "pages": [
+    {
+      "url": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
+      "title": "Titleist Pro V1 and Pro V1x Golf Balls (2023) | MyGolfSpy",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "The 2023 models feature high-gradient cores\nAvailability begins Jan 25.\nThe Pro V1 is still a mid-flight, mid spin ball while the Pro V1x remains Titleist’s highest-launching and -spinning option. Compression ratings haven’t changed, either. The Pro V1 is still a high-80s compression ball while the firmer Pro V1x runs in the high 90s.\nIn three-piece golf ball constructions like Titleist Pro V1\nIn true dual-core designs like the Pro V1x\nBoth the Pro V1 and Pro V1x feature the same softer urethane cover as the 2021 ball.\nYou can put whatever pattern you want on the new balls so long as what you want is an all-white or all-yellow ball.\nThe 2023 Titleist Pro V1 and Pro V1x golf balls will be available at retail beginning Jan. 25. ... Yellow versions will follow on Feb. 17.",
+      "read": {
+        "ball.cover": "softer urethane cover",
+        "(unused) pieces": "dual-core, no piece count printed",
+        "variants": "all-white or all-yellow",
+        "dated_by": {
+          "url": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
+          "words": "available at retail beginning Jan. 25"
+        },
+        "(unused) compression": "high 90s"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
+    "words": "available at retail beginning Jan. 25"
+  },
+  "answer": "FOUND ball-titleist-pro-v1x-2023: urethane cover, white and yellow; pieces, dimples and compression blank."
+}

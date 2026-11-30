@@ -1,0 +1,71 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Scotty Cameron",
+    "model": "Phantom",
+    "year": 2024
+  },
+  "searches": [
+    {
+      "query": "Scotty Cameron Phantom 2024 putter specs loft lie length",
+      "results": [
+        {
+          "title": "Phantom 5.5",
+          "url": "https://www.scottycameron.com/archives/putters/2024/phantom/phantom-5-5/"
+        },
+        {
+          "title": "phantom 7",
+          "url": "https://www.scottycameron.com/archives/putters/2024/phantom/phantom-7/"
+        },
+        {
+          "title": "phantom 5",
+          "url": "https://www.scottycameron.com/archives/putters/2024/phantom/phantom-5/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/233295-titleist-introduces-new-scotty-cameron-phantom-putters",
+      "title": "Titleist introduces new Scotty Cameron Phantom putters",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "The Phantom 5, 5.5, 5s, 7, 7.5, 9, and 9.5 went on sale worldwide in authorized golf shops starting \"March 29, 2024.\" The Phantom 11, 11.5, and 11 Long Design arrived on May 17, 2024. Ten mallet models on four head shapes, offered in 33\", 34\", 35\", and 38\" lengths.",
+      "read": {
+        "variants": "ten models listed",
+        "dates": "March 29, 2024 / May 17, 2024"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20260810195101/https://www.scottycameron.com/archives/putters/2024/phantom/phantom-5/",
+      "title": "Phantom 5 - Scotty Cameron (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Archival Putter 2024\nThe Phantom 5 stays true to its compact mallet configuration and blade-like feel with an updated, more modern shape, precision milled and engineered using a combination of 303 stainless steel and 6061 aircraft grade aluminum. Astute comparison to former versions reveals a straighter wing angle, while the updated topline includes elegantly milled sight dots accented with translucent smoke paintfill for confident alignment over every putt. Each component and contour of this tour-proven, near-face balanced mallet has been refined including its dual-milled face texture and one-piece body integrated with an updated, more rigid aluminum sole plate and stainless steel sole weights.\nWatch the video                            \nPlay\nSpecifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel face/body with 6061 aircraft aluminum sole/flange component\nOffset\nOne Shaft\nGrip\nFull Contact\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")\nOptions\nCustom RH Lengths\n½” lengths available\nCustom LH Lengths\n33\", 34\", 35\"\nCustom Loft\n-1º - +1º\nCustom Lie\n-2º - +2º",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "length": "33\", 34\", 35\""
+      }
+    },
+    {
+      "url": "https://www.scottycameron.com/archives/putters/2024/phantom/phantom-5/",
+      "title": "live Phantom 5, 403",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "",
+      "read": {}
+    },
+    {
+      "url": "https://development-na.titleist.com/product/phantom-5s/748C%3ACP-I748.html",
+      "title": "Phantom 5s, 403",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/233295-titleist-introduces-new-scotty-cameron-phantom-putters : \"went on sale ... starting March 29, 2024\"; archive page: \"Archival Putter 2024\"",
+  "answer": "FOUND club-set-scotty-cameron-phantom-2024: 10 variants, 12 values from 2 pages; blank: loft/lie for 9 of 10 models (pages blocked or unarchived), length (several options), all else not printed"
+}

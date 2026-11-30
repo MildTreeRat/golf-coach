@@ -1,0 +1,42 @@
+{
+  "finding_id": "ball-titleist-avx-2022",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "AVX",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "high-optic-yellow",
+      "name": "High Optic Yellow"
+    }
+  ],
+  "ball": {
+    "cover": "urethane",
+    "dimples": 348
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/209072-titleist-introduces-the-new-avx-golf-ball/",
+      "title": "Titleist Media Center: Titleist Introduces the New AVX Golf Ball (19 January 2022)",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.high-optic-yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T04:11:31Z",
+  "raw_dir": "raw/ball-titleist-avx-2022",
+  "notes": "The release says a multi-layered ball and names a core, a high-flex casing and a urethane cover, and it does not say how many pieces, so pieces is blank. Compression is \"low compression\", not a number. Dimples are the printed 348. In shops 4 February 2022."
+}

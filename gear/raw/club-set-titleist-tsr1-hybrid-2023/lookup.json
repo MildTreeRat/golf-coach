@@ -1,0 +1,58 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR1 Hybrid",
+    "year": 2023,
+    "notes": "Start: the TSR1 metals release"
+  },
+  "searches": [
+    {
+      "query": "Titleist TSR1 hybrid specifications",
+      "results": [
+        {
+          "title": "TSR1 Hybrid",
+          "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr1"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+      "title": "Titleist Introduces TSR1 Metals",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (Jan. 23, 2023)\nHybrid: RH and LH: 4H (20°), 5H (23°), 6H (26°), 7H (29° | custom only)\nHybrids: Mitsubishi MMT SpeedMesh 50 HY (Men’s) and 40 HY (Ladies)\nHybrid: 40.5”, 40”, 39.5”, 39” (Ladies 1” under men’s stock build)\nHybrids: Golf Pride Tour Velvet 360 No Paintfill\nin golf shops worldwide beginning Feb. 23.",
+      "read": {
+        "4h": "4H (20°)",
+        "5h": "5H (23°)",
+        "(not a club) 6H": "6H (26°)",
+        "(not a club) 7H": "7H (29° | custom only)",
+        "dated": "Jan. 23, 2023; shops Feb. 23"
+      }
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr1",
+      "title": "TSR1 Hybrid | Optimized Lightweight Hybrid | Titleist",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "TSR1 Hybrid | Optimized Lightweight Hybrid | Titleist\n- SureFit Adjustability\n| Hybrids | 18.0° | 19.0° | 20.0° | 21.0° | 23.0° | 24.0° | 26.0° | 29.0° |\n| TSR 1 | - | - | RH/LH | - | RH/LH | - | RH/LH | RH/LH |\n| Lie | 57.0° | 57.0° | 57.0° | 57.5° | 57.5° | 58.0° | 58.0° | 58.5° |\n| Length | 40.5\" | 40.5\" | 40.0\" | 40.0\" | 39.5\" | 39.5\" | 39.0\" | 38.5\" |\n| Length (TSR1) | - | - | 40.5\" | - | 40.0\" | - | 39.5\" | 39.0\" |\n#### Golf Pride Tour Velvet 360° No Fill Flat Cap",
+      "read": {
+        "appearance.head_shape": "Hybrid",
+        "4h": "20° lie 57.0 length TSR1 40.5",
+        "5h": "23° lie 57.5 length TSR1 40.0",
+        "(not a club) 26": "lie 58.0 length TSR1 39.5",
+        "(not a club) 29": "lie 58.5 length TSR1 39.0",
+        "grip": "Golf Pride Tour Velvet 360° No Fill Flat Cap",
+        "adjustable_hosel": "SureFit Adjustability"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+    "words": "CARLSBAD, Calif. (Jan. 23, 2023); in golf shops worldwide beginning Feb. 23"
+  },
+  "answer": "FOUND club-set-titleist-tsr1-hybrid-2023: 4h and 5h; 6H and 7H have no slot."
+}

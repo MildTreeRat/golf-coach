@@ -1,0 +1,84 @@
+{
+  "finding_id": "club-set-titleist-tsr1-fairway-2023",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "TSR1 Fairway",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "Titleist",
+      "model": "TSR1 Fairway",
+      "model_year": 2023,
+      "head_type": "fairway metal",
+      "loft_deg": 15.0,
+      "lie_deg": 56.5,
+      "adjustable_hosel": true,
+      "length_in": 43.0,
+      "grip": "Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap"
+    },
+    {
+      "club": "5w",
+      "make": "Titleist",
+      "model": "TSR1 Fairway",
+      "model_year": 2023,
+      "head_type": "fairway metal",
+      "loft_deg": 18.0,
+      "lie_deg": 57.5,
+      "adjustable_hosel": true,
+      "length_in": 42.0,
+      "grip": "Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap"
+    },
+    {
+      "club": "7w",
+      "make": "Titleist",
+      "model": "TSR1 Fairway",
+      "model_year": 2023,
+      "head_type": "fairway metal",
+      "loft_deg": 20.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "length_in": 41.5,
+      "grip": "Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+      "title": "Titleist Media Center: Titleist Introduces TSR1 Metals (23 January 2023)",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "clubs.*.head_type",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.7w",
+        "clubs.7w.loft_deg"
+      ]
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/fairways/tsr1",
+      "title": "Titleist Canada: TSR1 Fairway specifications",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T04:11:31Z",
+  "raw_dir": "raw/club-set-titleist-tsr1-fairway-2023",
+  "notes": "The launch release names the slots: 3W 15°, 5W 18°, 7W 20°, and a 9W 23° marked custom only. There is no 9-wood slot, so the 23° head is not a club (lie 58.5°, length 41\" in the raw file). Lie and length are the Canada spec table's column for that loft. The release also prints head volume 180cc, kept in the raw file (no spec field). Shaft and flex are blank: fairways come in Mitsubishi MMT SpeedMesh 40 (men's) and 35 (ladies), in more than one flex. The release's grip line is \"Golf Pride TV 360 Lite Plus Dark Gray Flat Cap\"; the fairway page spells the one stock grip \"Golf Pride Tour Velvet 360° Lite Plus Dark Gray Flat Cap\", which is the string stored. Ladies builds are 1 inch under the men's length and are not a separate variant."
+}

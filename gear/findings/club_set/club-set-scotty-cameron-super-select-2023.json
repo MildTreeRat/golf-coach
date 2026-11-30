@@ -1,0 +1,345 @@
+{
+  "finding_id": "club-set-scotty-cameron-super-select-2023",
+  "kind": "club_set",
+  "make": "Scotty Cameron",
+  "model": "Super Select",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "newport",
+      "name": "Newport",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolini Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-plus",
+      "name": "Newport Plus",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolini Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-2",
+      "name": "Newport 2",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolini Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-2-plus",
+      "name": "Newport 2 Plus",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolini Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-2-5-plus",
+      "name": "Newport 2.5 Plus",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolini Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "squareback-2",
+      "name": "Squareback 2",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolini Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "fastback-1-5",
+      "name": "Fastback 1.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "del-mar",
+      "name": "Del Mar",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "golo-6",
+      "name": "GOLO 6",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "golo-6-5",
+      "name": "GOLO 6.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Super Select",
+          "model_year": 2023,
+          "head_type": "303 stainless steel",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260515105046/https://www.scottycameron.com/archives/putters/2023/super-select/newport/",
+      "title": "maker (archived): Scotty Cameron archive page, Super Select Newport",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport",
+        "variants.newport.clubs.putter",
+        "variants.newport.clubs.putter.loft_deg",
+        "variants.newport.clubs.putter.lie_deg",
+        "variants.newport.clubs.putter.grip",
+        "variants.newport.clubs.putter.head_type",
+        "variants.newport.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20230125222753/https://www.scottycameron.com/putters/super-select/newport-plus/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport Plus",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-plus",
+        "variants.newport-plus.clubs.putter",
+        "variants.newport-plus.clubs.putter.loft_deg",
+        "variants.newport-plus.clubs.putter.lie_deg",
+        "variants.newport-plus.clubs.putter.grip",
+        "variants.newport-plus.clubs.putter.head_type",
+        "variants.newport-plus.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20230201195551/https://www.scottycameron.com/putters/super-select/newport-2/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport 2",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-2",
+        "variants.newport-2.clubs.putter",
+        "variants.newport-2.clubs.putter.loft_deg",
+        "variants.newport-2.clubs.putter.lie_deg",
+        "variants.newport-2.clubs.putter.grip",
+        "variants.newport-2.clubs.putter.head_type",
+        "variants.newport-2.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20230201190446/https://www.scottycameron.com/putters/super-select/newport-2-plus/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport 2 Plus",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-2-plus",
+        "variants.newport-2-plus.clubs.putter",
+        "variants.newport-2-plus.clubs.putter.loft_deg",
+        "variants.newport-2-plus.clubs.putter.lie_deg",
+        "variants.newport-2-plus.clubs.putter.grip",
+        "variants.newport-2-plus.clubs.putter.head_type",
+        "variants.newport-2-plus.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20240414165946/https://www.scottycameron.com/putters/super-select/newport-2-5-plus/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport 2.5 Plus",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-2-5-plus",
+        "variants.newport-2-5-plus.clubs.putter",
+        "variants.newport-2-5-plus.clubs.putter.loft_deg",
+        "variants.newport-2-5-plus.clubs.putter.lie_deg",
+        "variants.newport-2-5-plus.clubs.putter.grip",
+        "variants.newport-2-5-plus.clubs.putter.head_type",
+        "variants.newport-2-5-plus.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20230124104548/https://www.scottycameron.com/putters/super-select/squareback-2/",
+      "title": "maker (archived): Scotty Cameron Super Select Squareback 2",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.squareback-2",
+        "variants.squareback-2.clubs.putter",
+        "variants.squareback-2.clubs.putter.loft_deg",
+        "variants.squareback-2.clubs.putter.lie_deg",
+        "variants.squareback-2.clubs.putter.grip",
+        "variants.squareback-2.clubs.putter.head_type",
+        "variants.squareback-2.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20240414170151/https://www.scottycameron.com/putters/super-select/fastback-1-5/",
+      "title": "maker (archived): Scotty Cameron Super Select Fastback 1.5",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.fastback-1-5",
+        "variants.fastback-1-5.clubs.putter",
+        "variants.fastback-1-5.clubs.putter.loft_deg",
+        "variants.fastback-1-5.clubs.putter.lie_deg",
+        "variants.fastback-1-5.clubs.putter.grip",
+        "variants.fastback-1-5.clubs.putter.head_type",
+        "variants.fastback-1-5.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20230201193415/https://www.scottycameron.com/putters/super-select/del-mar/",
+      "title": "maker (archived): Scotty Cameron Super Select Del Mar",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.del-mar",
+        "variants.del-mar.clubs.putter",
+        "variants.del-mar.clubs.putter.loft_deg",
+        "variants.del-mar.clubs.putter.lie_deg",
+        "variants.del-mar.clubs.putter.grip",
+        "variants.del-mar.clubs.putter.head_type",
+        "variants.del-mar.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20230201195708/https://www.scottycameron.com/putters/super-select/golo-6/",
+      "title": "maker (archived): Scotty Cameron Super Select GOLO 6",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.golo-6",
+        "variants.golo-6.clubs.putter",
+        "variants.golo-6.clubs.putter.loft_deg",
+        "variants.golo-6.clubs.putter.lie_deg",
+        "variants.golo-6.clubs.putter.grip",
+        "variants.golo-6.clubs.putter.head_type",
+        "variants.golo-6.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20240414182757/https://www.scottycameron.com/putters/super-select/golo-6-5/",
+      "title": "maker (archived): Scotty Cameron Super Select GOLO 6.5",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.golo-6-5",
+        "variants.golo-6-5.clubs.putter",
+        "variants.golo-6-5.clubs.putter.loft_deg",
+        "variants.golo-6-5.clubs.putter.lie_deg",
+        "variants.golo-6-5.clubs.putter.grip",
+        "variants.golo-6-5.clubs.putter.head_type"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-scotty-cameron-super-select-2023",
+  "notes": "One variant per head. Putters: base clubs empty. Lengths are offered as 33, 34 and 35 inches so length_in is blank. Offset is printed as words (Full Shaft, 3/4 Shaft), not mm, so blank. GOLO 6.5 head_shape blank: its page does not call it a mallet or blade. Squareback 2 Long Design (2024) not covered. Only the maker's archived pages were readable; live pages returned 403. The Newport archive page is the one dating the model to 2023."
+}

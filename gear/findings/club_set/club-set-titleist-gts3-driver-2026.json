@@ -1,0 +1,137 @@
+{
+  "finding_id": "club-set-titleist-gts3-driver-2026",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GTS3 Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "8-0",
+      "name": "8.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS3 Driver",
+          "model_year": 2026,
+          "loft_deg": 8.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "9-0",
+      "name": "9.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS3 Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "10-0",
+      "name": "10.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS3 Driver",
+          "model_year": 2026,
+          "loft_deg": 10.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "11-0",
+      "name": "11.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS3 Driver",
+          "model_year": 2026,
+          "loft_deg": 11.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260809163511/https://www.titleist.com/product/gts3-driver/679C.html",
+      "title": "Titleist GTS3 Driver | Speed & Precision (maker product page, archived 2026-08-09)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.8-0",
+        "variants.8-0.clubs.driver",
+        "variants.8-0.clubs.driver.loft_deg",
+        "variants.8-0.clubs.driver.lie_deg",
+        "variants.8-0.clubs.driver.adjustable_hosel",
+        "variants.8-0.clubs.driver.length_in",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.10-0",
+        "variants.10-0.clubs.driver",
+        "variants.10-0.clubs.driver.loft_deg",
+        "variants.10-0.clubs.driver.lie_deg",
+        "variants.10-0.clubs.driver.adjustable_hosel",
+        "variants.10-0.clubs.driver.length_in",
+        "variants.11-0",
+        "variants.11-0.clubs.driver",
+        "variants.11-0.clubs.driver.loft_deg",
+        "variants.11-0.clubs.driver.lie_deg",
+        "variants.11-0.clubs.driver.adjustable_hosel",
+        "variants.11-0.clubs.driver.length_in"
+      ]
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+      "title": "Titleist Introduces New GTS Drivers | Titleist Newsroom",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.8-0",
+        "variants.8-0.clubs.driver",
+        "variants.8-0.clubs.driver.loft_deg",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.10-0",
+        "variants.10-0.clubs.driver",
+        "variants.10-0.clubs.driver.loft_deg",
+        "variants.11-0",
+        "variants.11-0.clubs.driver",
+        "variants.11-0.clubs.driver.loft_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-gts3-driver-2026",
+  "notes": "Lie 58.5 and length 45.5 come from the maker's shared GTS2/3/4 spec table (58.5 is the standard lie in the A1 SureFit hosel position); the table is not split per model, so they are read as GTS3's from its own page. Shaft, flex and grip are blank because the page lists several options. Head volume (460cc), loft range, weight, swing weight are not printed per slot or not read, so left blank. The maker's page was fetched from the Wayback archive because the live page returned 403."
+}

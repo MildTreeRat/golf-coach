@@ -1,0 +1,71 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "T100",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Titleist T100 irons 2025 specs loft lie length titleist.com",
+      "results": [
+        {
+          "title": "Titleist Launches New T-Series Iron Lineup",
+          "url": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/"
+        },
+        {
+          "title": "The Modern Tour Iron",
+          "url": "https://www.titleist.co.uk/golf-clubs/irons/t100"
+        },
+        {
+          "title": "The Modern Tour Iron",
+          "url": "https://www.titleist.com.au/golf-clubs/irons/2025-t100"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
+      "title": "Titleist Launches New T-Series Iron Lineup",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "New T-Series irons are available for fittings and pre-order today, July 10 ... 20 degrees (3-iron), 23, 26, 29, 33 (7-iron), 37, 41, 45 (P), 49 (W) ... True Temper AMT Tour White | X, S, R | Low launch, low spin (steel) ... Titleist Universal 360",
+      "read": {
+        "year": "2025 launch, July 10"
+      }
+    },
+    {
+      "url": "https://www.titleist.com.au/golf-clubs/irons/2025-t100",
+      "title": "live page",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403, not retried",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.co.uk/golf-clubs/irons/t100",
+      "title": "live page",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403, not retried",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20251122154021/https://www.titleist.com.au/golf-clubs/irons/2025-t100",
+      "title": "Titleist T100 Golf Irons | The Modern Tour Iron (archived 2025-11-22)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Irons / T100 / T150 / T250 / T250* / T350 | Lie | Length | 2 3 4 5 6 7 8 9 P W W2 | T100 lofts row: -- 20° 23° 26° 29° 33° 37° 41° 45° 49° -- | lie row: 60.5° 61° 61.5° 62° 62.5° 63° 63.5° 64° 64° 64° 64° | length row: 39.5\" 39\" 38.5\" 38\" 37.5\" 37\" 36.5\" 36\" 35.75\" 35.5\" 35.5\" | Titleist Universal 360 (Core .580 52g, .600 50g)",
+      "read": {
+        "clubs.3i..pw.loft_deg": "20,23,26,29,33,37,41,45",
+        "clubs.3i..pw.lie_deg": "61,61.5,62,62.5,63,63.5,64,64",
+        "clubs.3i..pw.length_in": "39,38.5,38,37.5,37,36.5,36,35.75",
+        "clubs.*.grip": "Titleist Universal 360"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/ : New T-Series irons ... pre-order today, July 10 (2025); page url 2025-t100",
+  "answer": "FOUND club-set-titleist-t100-2025: 8 slots, 32 values from 1 page; blank: shaft/flex (several options), W 49 deg slot (unnamed), all other fields not printed"
+}

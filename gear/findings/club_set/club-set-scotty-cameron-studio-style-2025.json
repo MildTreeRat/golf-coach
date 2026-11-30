@@ -1,0 +1,342 @@
+{
+  "finding_id": "club-set-scotty-cameron-studio-style-2025",
+  "kind": "club_set",
+  "make": "Scotty Cameron",
+  "model": "Studio Style",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "newport",
+      "name": "Newport",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-plus",
+      "name": "Newport Plus",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-2",
+      "name": "Newport 2",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-2-plus",
+      "name": "Newport 2 Plus",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "newport-2-5-plus",
+      "name": "Newport 2.5 Plus",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "fastback",
+      "name": "Fastback",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "fastback-1-5",
+      "name": "Fastback 1.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "squareback",
+      "name": "Squareback",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "squareback-2",
+      "name": "Squareback 2",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "catalina",
+      "name": "Catalina",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Studio Style",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Full Contact Slim"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260125124848/https://www.scottycameron.com/putters/studio-style/",
+      "title": "Scotty Cameron: Studio Style line (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport",
+        "variants.newport.appearance.head_shape",
+        "variants.newport-plus",
+        "variants.newport-plus.appearance.head_shape",
+        "variants.newport-2",
+        "variants.newport-2.appearance.head_shape",
+        "variants.newport-2-plus",
+        "variants.newport-2-plus.appearance.head_shape",
+        "variants.newport-2-5-plus",
+        "variants.newport-2-5-plus.appearance.head_shape",
+        "variants.fastback",
+        "variants.fastback.appearance.head_shape",
+        "variants.fastback-1-5",
+        "variants.fastback-1-5.appearance.head_shape",
+        "variants.squareback",
+        "variants.squareback.appearance.head_shape",
+        "variants.squareback-2",
+        "variants.squareback-2.appearance.head_shape",
+        "variants.catalina"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260218151631/https://www.scottycameron.com/putters/studio-style/newport/",
+      "title": "Scotty Cameron: Studio Style Newport (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport",
+        "variants.newport.clubs.putter",
+        "variants.newport.clubs.putter.loft_deg",
+        "variants.newport.clubs.putter.lie_deg",
+        "variants.newport.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260512091619/https://www.scottycameron.com/putters/studio-style/newport-plus/",
+      "title": "Scotty Cameron: Studio Style Newport Plus (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-plus",
+        "variants.newport-plus.clubs.putter",
+        "variants.newport-plus.clubs.putter.loft_deg",
+        "variants.newport-plus.clubs.putter.lie_deg",
+        "variants.newport-plus.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260810164221/https://www.scottycameron.com/putters/studio-style/newport-2/",
+      "title": "Scotty Cameron: Studio Style Newport 2 (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-2",
+        "variants.newport-2.clubs.putter",
+        "variants.newport-2.clubs.putter.loft_deg",
+        "variants.newport-2.clubs.putter.lie_deg",
+        "variants.newport-2.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260810173449/https://www.scottycameron.com/putters/studio-style/newport-2-plus/",
+      "title": "Scotty Cameron: Studio Style Newport 2 Plus (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-2-plus",
+        "variants.newport-2-plus.clubs.putter",
+        "variants.newport-2-plus.clubs.putter.loft_deg",
+        "variants.newport-2-plus.clubs.putter.lie_deg",
+        "variants.newport-2-plus.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260812181423/https://www.scottycameron.com/putters/studio-style/newport-2-5-plus/",
+      "title": "Scotty Cameron: Studio Style Newport 2.5 Plus (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.newport-2-5-plus",
+        "variants.newport-2-5-plus.clubs.putter",
+        "variants.newport-2-5-plus.clubs.putter.loft_deg",
+        "variants.newport-2-5-plus.clubs.putter.lie_deg",
+        "variants.newport-2-5-plus.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260812182433/https://www.scottycameron.com/putters/studio-style/fastback/",
+      "title": "Scotty Cameron: Studio Style Fastback (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.fastback",
+        "variants.fastback.clubs.putter",
+        "variants.fastback.clubs.putter.loft_deg",
+        "variants.fastback.clubs.putter.lie_deg",
+        "variants.fastback.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260514170252/https://www.scottycameron.com/putters/studio-style/fastback-1-5/",
+      "title": "Scotty Cameron: Studio Style Fastback 1.5 (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.fastback-1-5",
+        "variants.fastback-1-5.clubs.putter",
+        "variants.fastback-1-5.clubs.putter.loft_deg",
+        "variants.fastback-1-5.clubs.putter.lie_deg",
+        "variants.fastback-1-5.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260617191127/https://www.scottycameron.com/putters/studio-style/squareback/",
+      "title": "Scotty Cameron: Studio Style Squareback (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.squareback",
+        "variants.squareback.clubs.putter",
+        "variants.squareback.clubs.putter.loft_deg",
+        "variants.squareback.clubs.putter.lie_deg",
+        "variants.squareback.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260711015428/https://www.scottycameron.com/putters/studio-style/squareback-2/",
+      "title": "Scotty Cameron: Studio Style Squareback 2 (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.squareback-2",
+        "variants.squareback-2.clubs.putter",
+        "variants.squareback-2.clubs.putter.loft_deg",
+        "variants.squareback-2.clubs.putter.lie_deg",
+        "variants.squareback-2.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260810204907/https://www.scottycameron.com/putters/studio-style/catalina/",
+      "title": "Scotty Cameron: Studio Style Catalina (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.catalina",
+        "variants.catalina.clubs.putter",
+        "variants.catalina.clubs.putter.loft_deg",
+        "variants.catalina.clubs.putter.lie_deg",
+        "variants.catalina.clubs.putter.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-scotty-cameron-studio-style-2025",
+  "notes": "Studio Style is a line of putters, one variant per model on the maker's 2025 line page; Santa Fe, Fastback 2, Fastback 2 Long Design (added 2026) and Fastback OC are left out. Length is offered at 33, 34 and 35 in so left blank; offset and toe flow are printed as words only. Catalina's description names neither blade nor mallet, so its head_shape is blank. Maker pages read from web.archive.org copies of 2026 snapshots; the live pages refused fetching."
+}

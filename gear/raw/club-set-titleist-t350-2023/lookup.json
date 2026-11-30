@@ -1,0 +1,57 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "T350",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "Titleist T350 irons specifications loft lie length 2023",
+      "results": [
+        {
+          "title": "t350 2023",
+          "url": "https://www.titleist.com/golf-clubs/irons/t350-2023"
+        },
+        {
+          "title": "Titleist 2023 T350 Irons",
+          "url": "https://www.scheels.com/p/19666539967/?store=98"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/228473-titleist-introduces-next-generation-t-series-irons-t100-t150-t200-and-t350/",
+      "title": "media center",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 404",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/irons/t350-2023",
+      "title": "live page",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20251109133329/https://www.titleist.com/golf-clubs/irons/t350-2023",
+      "title": "Titleist T350 2023 irons page (archived 2025-11-09)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Irons T100 T150 T200 T350 T400 Lie Length 3 4 5 6 7 8 9 P W W2 W3 ... T350 lofts 20° 23° 26° 29° 33° 38° 43° 48° 53° ... Lie 61° 61.5° 62° 62.5° 63° 63.5° 64° 64° 64° 64° 64° ... Length 39.00\" 38.50\" 38.00\" 37.50\" 37.00\" 36.50\" 36.00\" 35.75\" 35.50\" 35.50\" 35.25\" ... Grips Titleist Universal 360 Core Weight .580 52g .600 50g",
+      "read": {
+        "clubs.7i.loft_deg": "29°",
+        "clubs.7i.lie_deg": "63°",
+        "clubs.7i.length_in": "37.00\"",
+        "clubs.*.grip": "Titleist Universal 360"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "URL slug t350-2023 (weak)",
+  "answer": "FOUND club-set-titleist-t350-2023: 7 slots, 35 values from 1 pages; blank: shafts (many options), 3i and W/W2 (unlabelled wedges), all other fields not printed"
+}

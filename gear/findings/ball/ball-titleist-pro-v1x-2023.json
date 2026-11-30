@@ -1,0 +1,40 @@
+{
+  "finding_id": "ball-titleist-pro-v1x-2023",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Pro V1x",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "cover": "urethane"
+  },
+  "sources": [
+    {
+      "url": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
+      "title": "review: MyGolfSpy, Titleist Pro V1 and Pro V1x Golf Balls (2023)",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "ball.cover",
+        "variants.white",
+        "variants.yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T04:11:31Z",
+  "raw_dir": "raw/ball-titleist-pro-v1x-2023",
+  "notes": "The same review calls the Pro V1x a dual-core design and does not print a piece count, so pieces is blank. Cover is the same softer urethane as the Pro V1. No dimple count. Compression is \"high 90s\", not a number. Colours are all-white or all-yellow."
+}

@@ -1,0 +1,96 @@
+{
+  "finding_id": "club-set-titleist-gt4-2024",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GT4",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "8-0",
+      "name": "8.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GT4",
+          "model_year": 2024,
+          "loft_deg": 8.0,
+          "lie_deg": 58.5,
+          "length_in": 45.5,
+          "grip": "Titleist Universal 360 Grip"
+        }
+      ]
+    },
+    {
+      "id": "9-0",
+      "name": "9.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GT4",
+          "model_year": 2024,
+          "loft_deg": 9.0,
+          "lie_deg": 58.5,
+          "length_in": 45.5,
+          "grip": "Titleist Universal 360 Grip"
+        }
+      ]
+    },
+    {
+      "id": "10-0",
+      "name": "10.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GT4",
+          "model_year": 2024,
+          "loft_deg": 10.0,
+          "lie_deg": 58.5,
+          "length_in": 45.5,
+          "grip": "Titleist Universal 360 Grip"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
+      "title": "Titleist Introduces All-New GT Driver Line | Titleist Newsroom",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.8-0",
+        "variants.8-0.clubs.driver",
+        "variants.8-0.clubs.driver.loft_deg",
+        "variants.8-0.clubs.driver.lie_deg",
+        "variants.8-0.clubs.driver.length_in",
+        "variants.8-0.clubs.driver.grip",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-0",
+        "variants.10-0.clubs.driver",
+        "variants.10-0.clubs.driver.loft_deg",
+        "variants.10-0.clubs.driver.lie_deg",
+        "variants.10-0.clubs.driver.length_in",
+        "variants.10-0.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-gt4-2024",
+  "notes": "One variant per loft. Shaft (none named for GT4), head weight (11 g/3 g options only) and SureFit hosel range left blank: page gives no single figure. Lie printed as 58.5 without a unit, recorded as degrees as in the GT2/GT3 findings. Maker's newsroom page only; no live product page tried."
+}

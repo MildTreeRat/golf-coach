@@ -1,0 +1,69 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "T350",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Titleist T350 irons 2025 specifications loft lie length",
+      "results": [
+        {
+          "title": "Titleist T350 Irons",
+          "url": "https://www.titleist.com/product/t350/563C.html"
+        },
+        {
+          "title": "The Ultimate Game Improvement Iron",
+          "url": "https://www.titleist.co.uk/golf-clubs/irons/t350"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
+      "title": "Titleist launches new T-Series iron lineup",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (July 10, 2025) / T350: 20 (4-iron), 23, 26, 29 (7-iron), 33, 38, 43 (P), 48 (W48), 53 (W53) / Grip: Titleist Universal 360",
+      "read": {
+        "year": "July 10, 2025"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/t350/563C.html",
+      "title": "Titleist T350 Irons (live)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.co.uk/golf-clubs/irons/t350",
+      "title": "Titleist UK T350 (live)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20251018161606/https://www.titleist.com/product/t350/563C.html",
+      "title": "Titleist T350 Golf Irons (archived 2025-10-18 copy of titleist.com product page)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nIron Specs\nShafts\nGrips\nScroll for more\nIrons                                            \nT350\nT100\nT150\nT250\nT250✶\nLie\nLength\n2\n3\n4\n5\n6\n7\n8\n9\nP\nW\nW2\n--\n--\n20°\n23°\n26°\n29°\n33°\n38°\n43°\n48°\n53°\n--\n20°\n23°\n26°\n29°\n33°\n37°\n41°\n45°\n49°\n--\n--\n19°\n22°\n25°\n28°\n32°\n36°\n40°\n44°\n48°\n--\n18°\n20°\n22°\n24°\n27°\n30.5°\n34.5°\n38.5°\n43°\n48°\n--\n--\n--\n--\n27°\n31°\n35°\n39°\n43°\n47°\n52°\n--\n60.5°\n61°\n61.5°\n62°\n62.5°\n63°\n63.5°\n64°\n64°\n64°\n64°\n39.5\"\n39\"\n38.5\"\n38\"\n37.5\"\n37\"\n36.5\"\n36\"\n35.75\"\n35.5\"\n35.5\"\n×\n×\n×\n×\n×\n×\n×\n                    \n---\nd/High\n×\nZoom\n                Titleist Universal 360\nCore\nWeight\n.580\n52g\n.600\n50g\nCompare\n---\nT350 Irons\nThe Ultimate Game Improvement Iron\nIncredibly long and impressively pure, T350 irons present the sharpest-looking path to maximum performance. With a forged face, hollow-body construction, and advanced technologies, T350 delivers farther, more forgiving performance at every point of impact.\nT350 Technology\nPure Good L\n---\nSelect Finish\n\t\t\t\t\t\t\t\t\t\t\t\tTour Chrome\nSelect Hand\nRight Hand",
+      "read": {
+        "clubs.*.loft_deg": "20 23 26 29 33 38 43 (4..P)",
+        "clubs.*.lie_deg": "61.5 62 62.5 63 63.5 64 64",
+        "clubs.*.length_in": "38.5 38 37.5 37 36.5 36 35.75",
+        "clubs.*.grip": "Titleist Universal 360",
+        "appearance.finish": "Tour Chrome",
+        "appearance.head_shape": "The Ultimate Game Improvement Iron"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/ : CARLSBAD, Calif. (July 10, 2025)",
+  "answer": "FOUND club-set-titleist-t350-2025: 7 slots, 37 values from 1 pages; blank: shafts (several options), offset/weights/swing weight/bounce not printed, W48 and W2 53 slots left out (labelled only W/W2)"
+}

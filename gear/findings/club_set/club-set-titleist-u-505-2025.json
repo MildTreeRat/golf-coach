@@ -1,0 +1,70 @@
+{
+  "finding_id": "club-set-titleist-u-505-2025",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "U•505",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "1i",
+      "make": "Titleist",
+      "model": "U•505",
+      "model_year": 2025,
+      "head_type": "hollow-body steel",
+      "loft_deg": 16.0
+    },
+    {
+      "club": "2i",
+      "make": "Titleist",
+      "model": "U•505",
+      "model_year": 2025,
+      "head_type": "hollow-body steel",
+      "loft_deg": 18.0
+    },
+    {
+      "club": "3i",
+      "make": "Titleist",
+      "model": "U•505",
+      "model_year": 2025,
+      "head_type": "hollow-body steel",
+      "loft_deg": 20.0
+    },
+    {
+      "club": "4i",
+      "make": "Titleist",
+      "model": "U•505",
+      "model_year": 2025,
+      "head_type": "hollow-body steel",
+      "loft_deg": 22.0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons",
+      "title": "Titleist Introduces New T250•U and U•505 Utility Irons (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "clubs.1i",
+        "clubs.2i",
+        "clubs.3i",
+        "clubs.4i",
+        "clubs.1i.loft_deg",
+        "clubs.1i.head_type",
+        "clubs.2i.loft_deg",
+        "clubs.2i.head_type",
+        "clubs.3i.loft_deg",
+        "clubs.3i.head_type",
+        "clubs.4i.loft_deg",
+        "clubs.4i.head_type"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-u-505-2025",
+  "notes": "Only the maker's launch release was read. Lie, length, shaft and grip left blank: release lists several shaft options and no lie or length."
+}

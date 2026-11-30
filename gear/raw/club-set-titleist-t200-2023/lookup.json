@@ -1,0 +1,56 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "T200",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "Titleist T200 irons 2023 specs loft lie length",
+      "results": [
+        {
+          "title": "t200 2023",
+          "url": "https://www.titleist.com/golf-clubs/irons/t200-2023"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.titleist.com/golf-clubs/irons/t200-2023",
+      "title": "maker live",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://golfbox.com.au/clubs/titleist-t200-2023-iron-steel-shaft",
+      "title": "retailer",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 404",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260211010616/https://www.titleist.com/golf-clubs/irons/t200-2023",
+      "title": "T-Series T200 | The Player’s Distance Iron | Titleist (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "With the new T200, distance has never felt so good. Built with a forged face, hollow-body construction and shaped by Tour technologies, it delivers incredible launch and forgiveness in a pure player’s design.\nIrons: T100 T150 T200 T350 T400; slots 3 4 5 6 7 8 9 P W W2 W3; T200 loft column: -- 21° 24° 27° 30.5° 34.5° 38.5° 43° 48° -- --",
+      "read": {
+        "clubs.4i.loft_deg": "21",
+        "clubs.5i.loft_deg": "24",
+        "clubs.6i.loft_deg": "27",
+        "clubs.7i.loft_deg": "30.5",
+        "clubs.8i.loft_deg": "34.5",
+        "clubs.9i.loft_deg": "38.5",
+        "clubs.pw.loft_deg": "43"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "URL slug t200-2023 on the maker's archived page",
+  "answer": "FOUND club-set-titleist-t200-2023: 7 slots, 14 values from 1 pages; blank: lie, length, shaft, grip etc. (table unlabelled by model / several options), W slot omitted"
+}

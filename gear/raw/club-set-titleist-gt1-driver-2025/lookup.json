@@ -1,0 +1,60 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT1 Driver",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Titleist GT1 driver specifications loft shaft titleist.com",
+      "results": [
+        {
+          "title": "Titleist GT1 Metals",
+          "url": "https://www.titleist.com/product/gt1-driver/672C.html"
+        },
+        {
+          "title": "GT1 Driver (globalgolf)",
+          "url": "https://www.globalgolf.com/golf-clubs/1083967-titleist-gt1-driver/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+      "title": "Titleist Media Center GT1 launch",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Lofts: 9.0, 10.0, 12.0 (RH and LH)\nStandard length: 45.5\" (Men's), 44.5\" (Women's), 43.5\" (Junior)\nStandard lie: 59.0\nSureFit Hosel\nStandard lie: 59.0",
+      "read": {
+        "lofts": "Lofts: 9.0, 10.0, 12.0 (RH and LH)",
+        "length": "Standard length: 45.5\" (Men's), 44.5\" (Women's), 43.5\" (Junior)",
+        "lie": "Standard lie: 59.0",
+        "hosel": "SureFit Hosel"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gt1-driver/672C.html",
+      "title": "Titleist GT1 live page",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260122195252/https://www.titleist.com/product/gt1-driver/672C.html",
+      "title": "Titleist GT1 Driver archived",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Head Size 460cc Loft Options 9.0°, 10.0°, 12.0°",
+      "read": {
+        "lofts": "Loft Options 9.0°, 10.0°, 12.0°",
+        "head": "Head Size 460cc"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/ : on sale in UK from Friday, February 21st (2025)",
+  "answer": "FOUND club-set-titleist-gt1-driver-2025: 3 variants, 9 values from 2 pages; blank: shaft/flex/grip (several options), loft range, head/swing weight, colours (not printed by maker)"
+}

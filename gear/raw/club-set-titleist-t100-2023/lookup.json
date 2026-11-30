@@ -1,0 +1,65 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "T100",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "Titleist T100 irons 2023 specs loft lie length offset",
+      "results": [
+        {
+          "title": "t100 2023",
+          "url": "https://www.titleist.com/golf-clubs/irons/t100-2023"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/228473-titleist-introduces-next-generation-t-series-irons-t100-t150-t200-and-t350/",
+      "title": "Titleist media center",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 404",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/irons/t100",
+      "title": "Titleist T100",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/irons/t100-2023",
+      "title": "live page",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 (not retried)",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260412084316/https://www.titleist.com/golf-clubs/irons/t100-2023",
+      "title": "Titleist T100 irons (2023) spec page, archived copy (titleist.com)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "The latest evolution of the T100 dual-cavity forged construction features an enhanced back bar to produce a more solid feel at impact. | Irons T100 T150 T200 T350 T400 Lie Length 3 4 5 6 7 8 9 P W W2 W3 21° 24° 27° 30° 34° 38° 42° 46° 50° -- -- ... 61° 61.5° 62° 62.5° 63° 63.5° 64° 64° 64° 64° 64° 39.00\" 38.50\" 38.00\" 37.50\" 37.00\" 36.50\" 36.00\" 35.75\" 35.50\" 35.50\" 35.25\"",
+      "read": {
+        "clubs.3i": "loft 21, lie 61, length 39",
+        "clubs.4i": "loft 24, lie 61.5, length 38.5",
+        "clubs.5i": "loft 27, lie 62, length 38",
+        "clubs.6i": "loft 30, lie 62.5, length 37.5",
+        "clubs.7i": "loft 34, lie 63, length 37",
+        "clubs.8i": "loft 38, lie 63.5, length 36.5",
+        "clubs.9i": "loft 42, lie 64, length 36",
+        "clubs.pw": "loft 46, lie 64, length 35.75"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://web.archive.org/web/20260412084316/https://www.titleist.com/golf-clubs/irons/t100-2023 : url slug t100-2023",
+  "answer": "FOUND club-set-titleist-t100-2023: 8 slots, 40 values from 1 pages; blank: everything but head_type, loft, lie, length (page prints no offset, swing weight, bounce; shaft and grip have several options; W (50 deg) slot left out as unlabelled)"
+}

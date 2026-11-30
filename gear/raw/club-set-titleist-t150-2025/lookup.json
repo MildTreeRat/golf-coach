@@ -1,0 +1,57 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "T150",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Titleist T150 irons 2025 specifications loft lie",
+      "results": [
+        {
+          "title": "Titleist Launches New T-Series Iron Lineup",
+          "url": "https://www.titleist.com/teamtitleist/b/tourblog/posts/titleist-launches-new-t-series-iron-lineup"
+        },
+        {
+          "title": "Titleist T150 Irons Specs — Loft & Lie Chart",
+          "url": "https://loftchart.com/titleist/t150-irons/"
+        },
+        {
+          "title": "Titleist 2025 T150 Irons",
+          "url": "https://www.golfgalaxy.com/p/titleist-2025-t150-irons-25titmgolft15025stxns/25titmgolft15025stxns"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
+      "title": "Titleist Launches New T-Series Iron Lineup (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "T150: 19 (3-iron), 22, 25, 28, 32 (7-iron), 36, 40, 44 (P), 48 (W) | \"July 10 2025, 08:55 (EDT)\" | \"Grip: Titleist Universal 360\" | \"New True Temper AMT Tour Silver | X, S, R | Mid launch, mid spin (steel)\"",
+      "read": {
+        "clubs.3i.loft_deg": "19",
+        "clubs.4i.loft_deg": "22",
+        "clubs.5i.loft_deg": "25",
+        "clubs.6i.loft_deg": "28",
+        "clubs.7i.loft_deg": "32",
+        "clubs.8i.loft_deg": "36",
+        "clubs.9i.loft_deg": "40",
+        "clubs.pw.loft_deg": "44"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/golf-clubs/irons/t150",
+      "title": "titleist.com T150",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/ \"July 10 2025, 08:55 (EDT)\"",
+  "answer": "FOUND club-set-titleist-t150-2025: 8 slots, 8 values from 1 pages; blank: lie, length and all other fields (maker article prints only lofts; titleist.com 403, no archive), W wedge left out"
+}

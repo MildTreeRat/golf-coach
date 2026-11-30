@@ -1,0 +1,38 @@
+{
+  "finding_id": "bag-titleist-players-4-2023",
+  "kind": "bag",
+  "make": "Titleist",
+  "model": "Players 4",
+  "model_year": 2023,
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 4,
+    "pockets": 6,
+    "weight_kg": 1.68,
+    "straps": 2,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
+      "title": "Titleist media center: Titleist Introduces New Players 4 StaDry, Players 4 and Players 5 Stand Bags",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/bag-titleist-players-4-2023",
+  "notes": "Single maker page (2023 launch release). Dividers read from the 4-way top cuff. Colours not stated in text; none recorded. Weight converted from 3.7 lb."
+}

@@ -1,0 +1,224 @@
+{
+  "finding_id": "club-set-scotty-cameron-phantom-2026",
+  "kind": "club_set",
+  "make": "Scotty Cameron",
+  "model": "Phantom",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "phantom-5",
+      "name": "Phantom 5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-5-2",
+      "name": "Phantom 5.2",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-5-5",
+      "name": "Phantom 5.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-5-oc",
+      "name": "Phantom 5 OC",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-7",
+      "name": "Phantom 7",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-7-2",
+      "name": "Phantom 7.2",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-7-5",
+      "name": "Phantom 7.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-9r",
+      "name": "Phantom 9R",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-9-2r",
+      "name": "Phantom 9.2R",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2026,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259188-scotty-cameron-introduces-new-phantom-mallet-putters/",
+      "title": "Scotty Cameron Introduces New Phantom Mallet Putters (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.phantom-5",
+        "variants.phantom-5.clubs.putter",
+        "variants.phantom-5.clubs.putter.loft_deg",
+        "variants.phantom-5.clubs.putter.lie_deg",
+        "variants.phantom-5.appearance.head_shape",
+        "variants.phantom-5-2",
+        "variants.phantom-5-2.clubs.putter",
+        "variants.phantom-5-2.clubs.putter.loft_deg",
+        "variants.phantom-5-2.clubs.putter.lie_deg",
+        "variants.phantom-5-2.appearance.head_shape",
+        "variants.phantom-5-5",
+        "variants.phantom-5-5.clubs.putter",
+        "variants.phantom-5-5.clubs.putter.loft_deg",
+        "variants.phantom-5-5.clubs.putter.lie_deg",
+        "variants.phantom-5-5.appearance.head_shape",
+        "variants.phantom-5-oc",
+        "variants.phantom-5-oc.clubs.putter",
+        "variants.phantom-5-oc.clubs.putter.loft_deg",
+        "variants.phantom-5-oc.clubs.putter.lie_deg",
+        "variants.phantom-5-oc.appearance.head_shape",
+        "variants.phantom-7",
+        "variants.phantom-7.clubs.putter",
+        "variants.phantom-7.clubs.putter.loft_deg",
+        "variants.phantom-7.clubs.putter.lie_deg",
+        "variants.phantom-7.appearance.head_shape",
+        "variants.phantom-7-2",
+        "variants.phantom-7-2.clubs.putter",
+        "variants.phantom-7-2.clubs.putter.loft_deg",
+        "variants.phantom-7-2.clubs.putter.lie_deg",
+        "variants.phantom-7-2.appearance.head_shape",
+        "variants.phantom-7-5",
+        "variants.phantom-7-5.clubs.putter",
+        "variants.phantom-7-5.clubs.putter.loft_deg",
+        "variants.phantom-7-5.clubs.putter.lie_deg",
+        "variants.phantom-7-5.appearance.head_shape",
+        "variants.phantom-9r",
+        "variants.phantom-9r.clubs.putter",
+        "variants.phantom-9r.clubs.putter.loft_deg",
+        "variants.phantom-9r.clubs.putter.lie_deg",
+        "variants.phantom-9r.appearance.head_shape",
+        "variants.phantom-9-2r",
+        "variants.phantom-9-2r.clubs.putter",
+        "variants.phantom-9-2r.clubs.putter.loft_deg",
+        "variants.phantom-9-2r.clubs.putter.lie_deg",
+        "variants.phantom-9-2r.appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-scotty-cameron-phantom-2026",
+  "notes": "One variant per head shape the maker's release lists. The release prints loft 3.5 and lie 70 once for the line, applied to every variant; stock lengths 33, 34 and 35 in are several options so length is blank. Head weight, offset, toe hang, finish and shaft are not printed there. Phantom 3.2 and 12 were added later in 2026 and were not read from a fetched page, so are not included. The maker's own scottycameron.com page returned 403."
+}

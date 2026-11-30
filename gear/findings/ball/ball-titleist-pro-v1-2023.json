@@ -1,0 +1,42 @@
+{
+  "finding_id": "ball-titleist-pro-v1-2023",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Pro V1",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "urethane"
+  },
+  "sources": [
+    {
+      "url": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
+      "title": "review: MyGolfSpy, Titleist Pro V1 and Pro V1x Golf Balls (2023)",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "variants.white",
+        "variants.yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T04:11:31Z",
+  "raw_dir": "raw/ball-titleist-pro-v1-2023",
+  "notes": "A review, not the maker's release. It calls the Pro V1 a three-piece construction and says both 2023 balls have the same softer urethane cover. It prints no dimple count. Compression is \"high-80s\", not a number. Colours are all-white or all-yellow; yellow follows on 17 February, retail of the ball begins 25 January 2023."
+}

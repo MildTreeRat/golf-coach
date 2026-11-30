@@ -1,0 +1,67 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR3 Driver",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "titleist.com/golf-clubs/drivers/tsr3 (live WebFetch)",
+      "results": [
+        {
+          "title": "HTTP 403 Forbidden, not retried",
+          "url": "https://www.titleist.com/golf-clubs/drivers/tsr3"
+        }
+      ]
+    },
+    {
+      "query": "web.archive.org cdx titleist.com/golf-clubs/drivers/tsr3*",
+      "results": [
+        {
+          "title": "snapshot 20251207123840",
+          "url": "https://web.archive.org/web/20251207123840/https://www.titleist.com/golf-clubs/drivers/tsr3"
+        }
+      ]
+    },
+    {
+      "query": "web.archive.org cdx titleist.com/previous-models/drivers",
+      "results": [
+        {
+          "title": "snapshot 20260615165321",
+          "url": "https://web.archive.org/web/20260615165321/https://www.titleist.com/previous-models/drivers"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://web.archive.org/web/20251207123840/https://www.titleist.com/golf-clubs/drivers/tsr3",
+      "title": "Titleist TSR3 Driver (maker's page, archived 2025-12-07)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "SPECIFICATIONS | Driver Specs | Shaft & Grip | If viewing on Mobile, scroll for more.→ | Drivers | 8.0° | 9.0° | 10.0° | 11.0° | 12.0° | TSi | 1 | - | RH | RH/LH | - | RH | TSR | 2 | RH/LH* | RH/LH | RH/LH | RH/LH | - | TSR | 3 | RH/LH | RH/LH | RH/LH | RH/LH* | - | TSR | 4 | RH/LH* | RH/LH | RH/LH* | - | - | Lie | ← | 58.5° | → | Length | ← | 45.5\" | → | Length (TSi1) | ← | 45.75\" | → | *LH Model Arriving Spring 2023. |                         Featured Shafts | Scroll for more |                     HZRDUS RED CB | Model | Flex | Weight | Torque | Launch | 50 | 5.0 | 51g | 5.9° | Mid-High | 5.5 | 52g | 5.2° | Mid-High | 6.0 | 52g | 4.8° | Mid-High | 60 | 5.0",
+      "read": {
+        "variants.8-0": "8.0° RH/LH",
+        "variants.9-0": "9.0° RH/LH",
+        "variants.10-0": "10.0° RH/LH",
+        "variants.11-0": "11.0° RH/LH*",
+        "clubs.driver.lie_deg": "58.5°",
+        "clubs.driver.length_in": "45.5\""
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20260615165321/https://www.titleist.com/previous-models/drivers",
+      "title": "Titleist previous models: drivers (maker's page, archived 2026-06-15)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "TSR3 Driver 2022 - 2024",
+      "read": {
+        "year": "2022 - 2024"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://web.archive.org/web/20260615165321/https://www.titleist.com/previous-models/drivers : TSR3 Driver '2022 - 2024'",
+  "answer": "FOUND club-set-titleist-tsr3-driver-2022: 4 variants, 12 values from 2 pages; blank: shaft/flex/grip (several options), head volume, swing weight, weights, face angle and other fields (not printed in the table); 12.0 degree not offered for TSR3"
+}

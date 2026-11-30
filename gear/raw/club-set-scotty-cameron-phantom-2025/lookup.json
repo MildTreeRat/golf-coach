@@ -1,0 +1,40 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Scotty Cameron",
+    "model": "Phantom",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Scotty Cameron Phantom 5.2 7.2 putter 2025 specs loft lie head weight",
+      "results": [
+        {
+          "title": "Phantom 5.2",
+          "url": "https://www.scottycameron.com/archives/putters/2025/phantom/phantom-5-2/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.worldwidegolfshops.com/insider/post/scotty-cameron-phantom-series-adds-more-exciting-options-for-golfers",
+      "title": "retailer blog",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "Both models incorporate an I-beam-style plumbing neck; Posted February 24, 2025",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260310062913/https://www.scottycameron.com/putters/phantom/phantom-5-2/",
+      "title": "Phantom 5.2 (2026 version, Studio Carbon Steel insert)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": null,
+  "answer": "NOT_FOUND club-set-scotty-cameron-phantom-2025: no fetched page printed a spec value for the 2025 Phantom 5.2/7.2 (maker's pages 403, archived maker pages are 2026 versions with a different insert, retailers 403); searches: 'Scotty Cameron Phantom 5.2 7.2 putter 2025 specs loft lie head weight'"
+}

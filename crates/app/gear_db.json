@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 3,
+  "revision": 4,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -158,6 +158,202 @@
       "notes": "PING titles the page \"Hoofer 14 Carry Bag\" and files it under Carry Bags, its name for its walking bags; it prints leg guards \"to help leg separation\" (so stand_legs) but never the word stand, so bag_type stand is the retailers' spec tables. Straps (2) are also the retailers' (TGW \"Dual Strap\", Golfballs.com \"Double Strap\"): PING prints \"Padded, Convertible Shoulder Straps\" with no count. Year is null: PING's pages carry none, and retailers sell 2023, 2025 and 2026 editions under this name with the same 14-way top, 17 pockets, 24L and 5.9 lbs. An earlier Hoofer 14 (8 pockets, about 5.5 lbs, 6 full-length dividers) is on Golfballs.com and in 2nd Swing's Specs block, kept in raw only. PING's colour selector prints its labels run together, so \"Black and Blue Mr. PING\" is read as one label (Golf HQ sells it as \"Mr. Ping\", slug mr-ping-black-and-blue); Gradient Mr. PING is PING Europe's limited edition. Colourway names only retailers print (Sand/Deep Red, Platinum Graffiti/Malibu Rose, TGW's Red/Grey and Grey/Pink) are kept in raw. No page gives a colour value, so panel_colours is blank. Pocket volume (24L) and material (300D polyester) have no field and are in raw."
     },
     {
+      "finding_id": "bag-titleist-cart-14-stadry-2023",
+      "kind": "bag",
+      "make": "Titleist",
+      "model": "Cart 14 StaDry",
+      "model_year": 2023,
+      "bag": {
+        "bag_type": "cart",
+        "dividers": 14,
+        "pockets": 9,
+        "weight_kg": 2.7,
+        "straps": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.nationalclubgolfer.com/reviews/titleist-cart-14-2023-stadry-golf-bag-review",
+          "title": "retailer/review: National Club Golfer, Titleist Cart 14 2023 StaDry golf bag review",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.straps"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/bag-titleist-cart-14-stadry-2023",
+      "notes": "Titleist's own pages (titleist.co.uk, .eu, .ca) answered 403 and the archive was offline, so every value is from one review (May 2023) that calls it the 2023 model; year asked was 2022 (Titleist labels it 2022 per sweep, not confirmed here). Legs not stated, so stand_legs blank; bag_type cart is from the 14-way top and single strap. Colours and finish not read."
+    },
+    {
+      "finding_id": "bag-titleist-players-4-2023",
+      "kind": "bag",
+      "make": "Titleist",
+      "model": "Players 4",
+      "model_year": 2023,
+      "bag": {
+        "bag_type": "stand",
+        "dividers": 4,
+        "pockets": 6,
+        "weight_kg": 1.68,
+        "straps": 2,
+        "stand_legs": true
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
+          "title": "Titleist media center: Titleist Introduces New Players 4 StaDry, Players 4 and Players 5 Stand Bags",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.straps",
+            "bag.stand_legs"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/bag-titleist-players-4-2023",
+      "notes": "Single maker page (2023 launch release). Dividers read from the 4-way top cuff. Colours not stated in text; none recorded. Weight converted from 3.7 lb."
+    },
+    {
+      "finding_id": "bag-titleist-players-4-stadry-2023",
+      "kind": "bag",
+      "make": "Titleist",
+      "model": "Players 4 StaDry",
+      "model_year": 2023,
+      "bag": {
+        "bag_type": "stand",
+        "dividers": 4,
+        "pockets": 6,
+        "weight_kg": 1.68,
+        "straps": 2,
+        "stand_legs": true
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
+          "title": "Titleist media center: Titleist Introduces New Players 4 StaDry, Players 4 and Players 5 Stand Bags",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.straps",
+            "bag.stand_legs"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/bag-titleist-players-4-stadry-2023",
+      "notes": "Single maker page (2023 launch release). Weight converted from 3.7 lb. No colours in page text; none recorded."
+    },
+    {
+      "finding_id": "ball-titleist-avx-2022",
+      "kind": "ball",
+      "make": "Titleist",
+      "model": "AVX",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "high-optic-yellow",
+          "name": "High Optic Yellow"
+        }
+      ],
+      "ball": {
+        "cover": "urethane",
+        "dimples": 348
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/209072-titleist-introduces-the-new-avx-golf-ball/",
+          "title": "Titleist Media Center: Titleist Introduces the New AVX Golf Ball (19 January 2022)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "ball.cover",
+            "ball.dimples",
+            "variants.white",
+            "variants.high-optic-yellow"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/ball-titleist-avx-2022",
+      "notes": "The release says a multi-layered ball and names a core, a high-flex casing and a urethane cover, and it does not say how many pieces, so pieces is blank. Compression is \"low compression\", not a number. Dimples are the printed 348. In shops 4 February 2022."
+    },
+    {
+      "finding_id": "ball-titleist-pro-v1-2023",
+      "kind": "ball",
+      "make": "Titleist",
+      "model": "Pro V1",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        }
+      ],
+      "ball": {
+        "pieces": 3,
+        "cover": "urethane"
+      },
+      "sources": [
+        {
+          "url": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
+          "title": "review: MyGolfSpy, Titleist Pro V1 and Pro V1x Golf Balls (2023)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "ball.pieces",
+            "ball.cover",
+            "variants.white",
+            "variants.yellow"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/ball-titleist-pro-v1-2023",
+      "notes": "A review, not the maker's release. It calls the Pro V1 a three-piece construction and says both 2023 balls have the same softer urethane cover. It prints no dimple count. Compression is \"high-80s\", not a number. Colours are all-white or all-yellow; yellow follows on 17 February, retail of the ball begins 25 January 2023."
+    },
+    {
       "finding_id": "ball-titleist-pro-v1-2025",
       "kind": "ball",
       "make": "Titleist",
@@ -218,6 +414,46 @@
       "retrieved_at": "2026-11-18T22:51:28Z",
       "raw_dir": "raw/ball-titleist-pro-v1-2025",
       "notes": "Titleist's product pages (titleist.com, titleist.co.uk, the Team Titleist blog) answered 403 and web.archive.org could not be fetched, so the maker's source is its Media Center launch release of 13 January 2025, which prints the 388 dimples, the soft cast Urethane Elastomer Cover and the two colours, but no piece count and no compression. Pieces (3) are two review sites' (Golfalot's spec table, Golf Monthly's text). Compression is blank: no maker page prints a number, and the one figure found (87, Golfers Authority) is unattributed on a page that also gives the Pro V1 352 dimples, so it is kept in raw only. Retailers call the yellow 'Yellow'; the maker's name 'High Optic Yellow' is used. The ball is also sold with an Enhanced Alignment sidestamp and in high play numbers, print options rather than colours, kept in raw. No page gave a colour value or the ball's print text, so appearance is blank."
+    },
+    {
+      "finding_id": "ball-titleist-pro-v1x-2023",
+      "kind": "ball",
+      "make": "Titleist",
+      "model": "Pro V1x",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        }
+      ],
+      "ball": {
+        "cover": "urethane"
+      },
+      "sources": [
+        {
+          "url": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
+          "title": "review: MyGolfSpy, Titleist Pro V1 and Pro V1x Golf Balls (2023)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "ball.cover",
+            "variants.white",
+            "variants.yellow"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/ball-titleist-pro-v1x-2023",
+      "notes": "The same review calls the Pro V1x a dual-core design and does not print a piece count, so pieces is blank. Cover is the same softer urethane as the Pro V1. No dimple count. Compression is \"high 90s\", not a number. Colours are all-white or all-yellow."
     },
     {
       "finding_id": "club-set-callaway-apex-dcb-2021",
@@ -2046,6 +2282,1428 @@
       "notes": "Read from PXG's own product pages for this model, GEN7 0311 XP Irons - Chrome (IR-PXG40-CHR) and - Black (IR-PXG40-BLK, headed Xtreme Dark), through Wayback copies of 2024-12-02 and 2024-12-05 whose spec tables are identical: the live pxg.com pages answered HTTP 429 to every fetch and WebFetch cannot reach web.archive.org, so both copies were downloaded with curl and their text extracted with html.parser. Golf Online's two retailer pages print the same table row for row. The maker labels its wedges W, G, S, L; G, S and L are gw, sw and lw, and the W row (41 deg, 36.25 in) is pw only because Golf Online's table labels it PW and GolfPass says the XP's pitching wedge is 41 degrees; the maker's sources do not claim the pw slot. The year is GolfPass's (dated August 7, 2024: \"Available as of August 7\"); the maker's pages print none, and the item gave none. head_type is the maker's page title (\"Players Distance Irons\"), so head_shape is blank. Offsets are printed in inches and converted. The grip is Golf Online's one listed grip; the maker names none. Stock shaft, material and flex are blank: the maker names none, and Golf Online lists \"Shaft: Nippon Modus Pro 105 R/S\" beside a Shaft Options selector it did not show, with two flexes. Swing weight, head and total weights, COR as a number (the maker says only that C.O.R. is maxed to the USGA limit) and conformance were printed by no page read. Golf Online's chrome page carries a feature line, \"Moderate offset and mid-size head design\", that is the P's profile and contradicts the maker's XP profile (\"Larger size head with additional offset\"); nothing was taken from it. This is not the 0311 P GEN7 (IR-PXG39), sold 4-W, G with less offset."
     },
     {
+      "finding_id": "club-set-scotty-cameron-oc-2025",
+      "kind": "club_set",
+      "make": "Scotty Cameron",
+      "model": "OC",
+      "model_year": 2025,
+      "variants": [
+        {
+          "id": "phantom-11r-oc",
+          "name": "Phantom 11R OC"
+        },
+        {
+          "id": "studio-style-fastback-oc",
+          "name": "Studio Style Fastback OC"
+        }
+      ],
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "OC",
+          "model_year": 2025,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Tapered Matador Mid"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-CAS/256269-scotty-cameron-launches-new-oc-onset-center-low-torque-putters/",
+          "title": "Scotty Cameron Launches New OC (Onset Center) Low-Torque Putters (Titleist media center)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.putter",
+            "clubs.putter.loft_deg",
+            "clubs.putter.lie_deg",
+            "clubs.putter.grip",
+            "variants.phantom-11r-oc",
+            "variants.studio-style-fastback-oc"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-scotty-cameron-oc-2025",
+      "notes": "OC is a line of two putters (Phantom 11R OC, Studio Style Fastback OC), the release's SPECS block gives loft and lie once for both. Lengths 33/34/35 offered so length left blank; head weight only stated as 15 g heavier than standard. Maker's own pages returned 403; source is Titleist's media center release dated 4 Nov 2025, in shops 14 Nov 2025."
+    },
+    {
+      "finding_id": "club-set-scotty-cameron-phantom-2024",
+      "kind": "club_set",
+      "make": "Scotty Cameron",
+      "model": "Phantom",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "phantom-5",
+          "name": "Phantom 5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-5-5",
+          "name": "Phantom 5.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-5s",
+          "name": "Phantom 5s",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-7",
+          "name": "Phantom 7",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-7-5",
+          "name": "Phantom 7.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-9",
+          "name": "Phantom 9",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-9-5",
+          "name": "Phantom 9.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-11",
+          "name": "Phantom 11",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-11-5",
+          "name": "Phantom 11.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-11-long-design",
+          "name": "Phantom 11 Long Design",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2024
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/233295-titleist-introduces-new-scotty-cameron-phantom-putters",
+          "title": "maker: Titleist media centre, new Scotty Cameron Phantom putters",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.phantom-5",
+            "variants.phantom-5.clubs.putter",
+            "variants.phantom-5.appearance.head_shape",
+            "variants.phantom-5-5",
+            "variants.phantom-5-5.clubs.putter",
+            "variants.phantom-5-5.appearance.head_shape",
+            "variants.phantom-5s",
+            "variants.phantom-5s.clubs.putter",
+            "variants.phantom-5s.appearance.head_shape",
+            "variants.phantom-7",
+            "variants.phantom-7.clubs.putter",
+            "variants.phantom-7.appearance.head_shape",
+            "variants.phantom-7-5",
+            "variants.phantom-7-5.clubs.putter",
+            "variants.phantom-7-5.appearance.head_shape",
+            "variants.phantom-9",
+            "variants.phantom-9.clubs.putter",
+            "variants.phantom-9.appearance.head_shape",
+            "variants.phantom-9-5",
+            "variants.phantom-9-5.clubs.putter",
+            "variants.phantom-9-5.appearance.head_shape",
+            "variants.phantom-11",
+            "variants.phantom-11.clubs.putter",
+            "variants.phantom-11.appearance.head_shape",
+            "variants.phantom-11-5",
+            "variants.phantom-11-5.clubs.putter",
+            "variants.phantom-11-5.appearance.head_shape",
+            "variants.phantom-11-long-design",
+            "variants.phantom-11-long-design.clubs.putter",
+            "variants.phantom-11-long-design.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260810195101/https://www.scottycameron.com/archives/putters/2024/phantom/phantom-5/",
+          "title": "maker: scottycameron.com Phantom 5 (2024 archive), archived",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.phantom-5",
+            "variants.phantom-5.clubs.putter",
+            "variants.phantom-5.clubs.putter.loft_deg",
+            "variants.phantom-5.clubs.putter.lie_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-scotty-cameron-phantom-2024",
+      "notes": "Putters: one variant per Phantom model, each a putter slot. Only the Phantom 5's loft and lie were read (maker's archived page); the other nine models' pages were live-403 or not archived, so their loft, lie and the rest are blank. Length is offered in several options (33, 34, 35 in), so left blank. head_shape mallet_putter from the press release's 'ten mallet models'."
+    },
+    {
+      "finding_id": "club-set-scotty-cameron-phantom-2026",
+      "kind": "club_set",
+      "make": "Scotty Cameron",
+      "model": "Phantom",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "phantom-5",
+          "name": "Phantom 5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-5-2",
+          "name": "Phantom 5.2",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-5-5",
+          "name": "Phantom 5.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-5-oc",
+          "name": "Phantom 5 OC",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-7",
+          "name": "Phantom 7",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-7-2",
+          "name": "Phantom 7.2",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-7-5",
+          "name": "Phantom 7.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-9r",
+          "name": "Phantom 9R",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "phantom-9-2r",
+          "name": "Phantom 9.2R",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom",
+              "model_year": 2026,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/259188-scotty-cameron-introduces-new-phantom-mallet-putters/",
+          "title": "Scotty Cameron Introduces New Phantom Mallet Putters (Titleist media center)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.phantom-5",
+            "variants.phantom-5.clubs.putter",
+            "variants.phantom-5.clubs.putter.loft_deg",
+            "variants.phantom-5.clubs.putter.lie_deg",
+            "variants.phantom-5.appearance.head_shape",
+            "variants.phantom-5-2",
+            "variants.phantom-5-2.clubs.putter",
+            "variants.phantom-5-2.clubs.putter.loft_deg",
+            "variants.phantom-5-2.clubs.putter.lie_deg",
+            "variants.phantom-5-2.appearance.head_shape",
+            "variants.phantom-5-5",
+            "variants.phantom-5-5.clubs.putter",
+            "variants.phantom-5-5.clubs.putter.loft_deg",
+            "variants.phantom-5-5.clubs.putter.lie_deg",
+            "variants.phantom-5-5.appearance.head_shape",
+            "variants.phantom-5-oc",
+            "variants.phantom-5-oc.clubs.putter",
+            "variants.phantom-5-oc.clubs.putter.loft_deg",
+            "variants.phantom-5-oc.clubs.putter.lie_deg",
+            "variants.phantom-5-oc.appearance.head_shape",
+            "variants.phantom-7",
+            "variants.phantom-7.clubs.putter",
+            "variants.phantom-7.clubs.putter.loft_deg",
+            "variants.phantom-7.clubs.putter.lie_deg",
+            "variants.phantom-7.appearance.head_shape",
+            "variants.phantom-7-2",
+            "variants.phantom-7-2.clubs.putter",
+            "variants.phantom-7-2.clubs.putter.loft_deg",
+            "variants.phantom-7-2.clubs.putter.lie_deg",
+            "variants.phantom-7-2.appearance.head_shape",
+            "variants.phantom-7-5",
+            "variants.phantom-7-5.clubs.putter",
+            "variants.phantom-7-5.clubs.putter.loft_deg",
+            "variants.phantom-7-5.clubs.putter.lie_deg",
+            "variants.phantom-7-5.appearance.head_shape",
+            "variants.phantom-9r",
+            "variants.phantom-9r.clubs.putter",
+            "variants.phantom-9r.clubs.putter.loft_deg",
+            "variants.phantom-9r.clubs.putter.lie_deg",
+            "variants.phantom-9r.appearance.head_shape",
+            "variants.phantom-9-2r",
+            "variants.phantom-9-2r.clubs.putter",
+            "variants.phantom-9-2r.clubs.putter.loft_deg",
+            "variants.phantom-9-2r.clubs.putter.lie_deg",
+            "variants.phantom-9-2r.appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-scotty-cameron-phantom-2026",
+      "notes": "One variant per head shape the maker's release lists. The release prints loft 3.5 and lie 70 once for the line, applied to every variant; stock lengths 33, 34 and 35 in are several options so length is blank. Head weight, offset, toe hang, finish and shaft are not printed there. Phantom 3.2 and 12 were added later in 2026 and were not read from a fetched page, so are not included. The maker's own scottycameron.com page returned 403."
+    },
+    {
+      "finding_id": "club-set-scotty-cameron-phantom-x-2022",
+      "kind": "club_set",
+      "make": "Scotty Cameron",
+      "model": "Phantom X",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "phantom-x-5",
+          "name": "Phantom X 5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-5-5",
+          "name": "Phantom X 5.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-5s",
+          "name": "Phantom X 5s",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-7",
+          "name": "Phantom X 7",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-7-5",
+          "name": "Phantom X 7.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-9",
+          "name": "Phantom X 9",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-9-5",
+          "name": "Phantom X 9.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-11",
+          "name": "Phantom X 11",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-11-5",
+          "name": "Phantom X 11.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        },
+        {
+          "id": "phantom-x-12",
+          "name": "Phantom X 12",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Phantom X",
+              "model_year": 2022,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260722/https://www.titleist.com/golf-clubs/putters/2022-phantom-x-5s",
+          "title": "2022 Phantom X 5s (titleist.com, archived copy): PHANTOM X SPECIFICATIONS table",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.putter",
+            "clubs.putter.loft_deg",
+            "clubs.putter.lie_deg",
+            "clubs.putter.grip",
+            "variants.phantom-x-5",
+            "variants.phantom-x-5.clubs.putter",
+            "variants.phantom-x-5.clubs.putter.loft_deg",
+            "variants.phantom-x-5.clubs.putter.lie_deg",
+            "variants.phantom-x-5.clubs.putter.grip",
+            "variants.phantom-x-5-5",
+            "variants.phantom-x-5-5.clubs.putter",
+            "variants.phantom-x-5-5.clubs.putter.loft_deg",
+            "variants.phantom-x-5-5.clubs.putter.lie_deg",
+            "variants.phantom-x-5-5.clubs.putter.grip",
+            "variants.phantom-x-5s",
+            "variants.phantom-x-5s.clubs.putter",
+            "variants.phantom-x-5s.clubs.putter.loft_deg",
+            "variants.phantom-x-5s.clubs.putter.lie_deg",
+            "variants.phantom-x-5s.clubs.putter.grip",
+            "variants.phantom-x-7",
+            "variants.phantom-x-7.clubs.putter",
+            "variants.phantom-x-7.clubs.putter.loft_deg",
+            "variants.phantom-x-7.clubs.putter.lie_deg",
+            "variants.phantom-x-7.clubs.putter.grip",
+            "variants.phantom-x-7-5",
+            "variants.phantom-x-7-5.clubs.putter",
+            "variants.phantom-x-7-5.clubs.putter.loft_deg",
+            "variants.phantom-x-7-5.clubs.putter.lie_deg",
+            "variants.phantom-x-7-5.clubs.putter.grip",
+            "variants.phantom-x-9",
+            "variants.phantom-x-9.clubs.putter",
+            "variants.phantom-x-9.clubs.putter.loft_deg",
+            "variants.phantom-x-9.clubs.putter.lie_deg",
+            "variants.phantom-x-9.clubs.putter.grip",
+            "variants.phantom-x-9-5",
+            "variants.phantom-x-9-5.clubs.putter",
+            "variants.phantom-x-9-5.clubs.putter.loft_deg",
+            "variants.phantom-x-9-5.clubs.putter.lie_deg",
+            "variants.phantom-x-9-5.clubs.putter.grip",
+            "variants.phantom-x-11",
+            "variants.phantom-x-11.clubs.putter",
+            "variants.phantom-x-11.clubs.putter.loft_deg",
+            "variants.phantom-x-11.clubs.putter.lie_deg",
+            "variants.phantom-x-11.clubs.putter.grip",
+            "variants.phantom-x-11-5",
+            "variants.phantom-x-11-5.clubs.putter",
+            "variants.phantom-x-11-5.clubs.putter.loft_deg",
+            "variants.phantom-x-11-5.clubs.putter.lie_deg",
+            "variants.phantom-x-11-5.clubs.putter.grip",
+            "variants.phantom-x-12",
+            "variants.phantom-x-12.clubs.putter",
+            "variants.phantom-x-12.clubs.putter.loft_deg",
+            "variants.phantom-x-12.clubs.putter.lie_deg",
+            "variants.phantom-x-12.clubs.putter.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-scotty-cameron-phantom-x-2022",
+      "notes": "Putters: one spec table prints loft, lie and featured grip for all ten models; all identical, so the base putter carries them and each variant repeats them. Lengths are 33, 34 or 35 in (options), left blank. Titleist's own table lists 11 and 11.5 as (2021) on the 5.5 page. Maker's scottycameron.com pages refused fetching (403)."
+    },
+    {
+      "finding_id": "club-set-scotty-cameron-studio-style-2025",
+      "kind": "club_set",
+      "make": "Scotty Cameron",
+      "model": "Studio Style",
+      "model_year": 2025,
+      "variants": [
+        {
+          "id": "newport",
+          "name": "Newport",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-plus",
+          "name": "Newport Plus",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-2",
+          "name": "Newport 2",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-2-plus",
+          "name": "Newport 2 Plus",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-2-5-plus",
+          "name": "Newport 2.5 Plus",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "fastback",
+          "name": "Fastback",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "fastback-1-5",
+          "name": "Fastback 1.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "squareback",
+          "name": "Squareback",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "squareback-2",
+          "name": "Squareback 2",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "catalina",
+          "name": "Catalina",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Studio Style",
+              "model_year": 2025,
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Full Contact Slim"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260125124848/https://www.scottycameron.com/putters/studio-style/",
+          "title": "Scotty Cameron: Studio Style line (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport",
+            "variants.newport.appearance.head_shape",
+            "variants.newport-plus",
+            "variants.newport-plus.appearance.head_shape",
+            "variants.newport-2",
+            "variants.newport-2.appearance.head_shape",
+            "variants.newport-2-plus",
+            "variants.newport-2-plus.appearance.head_shape",
+            "variants.newport-2-5-plus",
+            "variants.newport-2-5-plus.appearance.head_shape",
+            "variants.fastback",
+            "variants.fastback.appearance.head_shape",
+            "variants.fastback-1-5",
+            "variants.fastback-1-5.appearance.head_shape",
+            "variants.squareback",
+            "variants.squareback.appearance.head_shape",
+            "variants.squareback-2",
+            "variants.squareback-2.appearance.head_shape",
+            "variants.catalina"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260218151631/https://www.scottycameron.com/putters/studio-style/newport/",
+          "title": "Scotty Cameron: Studio Style Newport (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport",
+            "variants.newport.clubs.putter",
+            "variants.newport.clubs.putter.loft_deg",
+            "variants.newport.clubs.putter.lie_deg",
+            "variants.newport.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260512091619/https://www.scottycameron.com/putters/studio-style/newport-plus/",
+          "title": "Scotty Cameron: Studio Style Newport Plus (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-plus",
+            "variants.newport-plus.clubs.putter",
+            "variants.newport-plus.clubs.putter.loft_deg",
+            "variants.newport-plus.clubs.putter.lie_deg",
+            "variants.newport-plus.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260810164221/https://www.scottycameron.com/putters/studio-style/newport-2/",
+          "title": "Scotty Cameron: Studio Style Newport 2 (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-2",
+            "variants.newport-2.clubs.putter",
+            "variants.newport-2.clubs.putter.loft_deg",
+            "variants.newport-2.clubs.putter.lie_deg",
+            "variants.newport-2.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260810173449/https://www.scottycameron.com/putters/studio-style/newport-2-plus/",
+          "title": "Scotty Cameron: Studio Style Newport 2 Plus (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-2-plus",
+            "variants.newport-2-plus.clubs.putter",
+            "variants.newport-2-plus.clubs.putter.loft_deg",
+            "variants.newport-2-plus.clubs.putter.lie_deg",
+            "variants.newport-2-plus.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260812181423/https://www.scottycameron.com/putters/studio-style/newport-2-5-plus/",
+          "title": "Scotty Cameron: Studio Style Newport 2.5 Plus (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-2-5-plus",
+            "variants.newport-2-5-plus.clubs.putter",
+            "variants.newport-2-5-plus.clubs.putter.loft_deg",
+            "variants.newport-2-5-plus.clubs.putter.lie_deg",
+            "variants.newport-2-5-plus.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260812182433/https://www.scottycameron.com/putters/studio-style/fastback/",
+          "title": "Scotty Cameron: Studio Style Fastback (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.fastback",
+            "variants.fastback.clubs.putter",
+            "variants.fastback.clubs.putter.loft_deg",
+            "variants.fastback.clubs.putter.lie_deg",
+            "variants.fastback.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260514170252/https://www.scottycameron.com/putters/studio-style/fastback-1-5/",
+          "title": "Scotty Cameron: Studio Style Fastback 1.5 (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.fastback-1-5",
+            "variants.fastback-1-5.clubs.putter",
+            "variants.fastback-1-5.clubs.putter.loft_deg",
+            "variants.fastback-1-5.clubs.putter.lie_deg",
+            "variants.fastback-1-5.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260617191127/https://www.scottycameron.com/putters/studio-style/squareback/",
+          "title": "Scotty Cameron: Studio Style Squareback (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.squareback",
+            "variants.squareback.clubs.putter",
+            "variants.squareback.clubs.putter.loft_deg",
+            "variants.squareback.clubs.putter.lie_deg",
+            "variants.squareback.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260711015428/https://www.scottycameron.com/putters/studio-style/squareback-2/",
+          "title": "Scotty Cameron: Studio Style Squareback 2 (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.squareback-2",
+            "variants.squareback-2.clubs.putter",
+            "variants.squareback-2.clubs.putter.loft_deg",
+            "variants.squareback-2.clubs.putter.lie_deg",
+            "variants.squareback-2.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260810204907/https://www.scottycameron.com/putters/studio-style/catalina/",
+          "title": "Scotty Cameron: Studio Style Catalina (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.catalina",
+            "variants.catalina.clubs.putter",
+            "variants.catalina.clubs.putter.loft_deg",
+            "variants.catalina.clubs.putter.lie_deg",
+            "variants.catalina.clubs.putter.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-scotty-cameron-studio-style-2025",
+      "notes": "Studio Style is a line of putters, one variant per model on the maker's 2025 line page; Santa Fe, Fastback 2, Fastback 2 Long Design (added 2026) and Fastback OC are left out. Length is offered at 33, 34 and 35 in so left blank; offset and toe flow are printed as words only. Catalina's description names neither blade nor mallet, so its head_shape is blank. Maker pages read from web.archive.org copies of 2026 snapshots; the live pages refused fetching."
+    },
+    {
+      "finding_id": "club-set-scotty-cameron-super-select-2023",
+      "kind": "club_set",
+      "make": "Scotty Cameron",
+      "model": "Super Select",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "newport",
+          "name": "Newport",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolini Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-plus",
+          "name": "Newport Plus",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolini Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-2",
+          "name": "Newport 2",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolini Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-2-plus",
+          "name": "Newport 2 Plus",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolini Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "newport-2-5-plus",
+          "name": "Newport 2.5 Plus",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolini Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "squareback-2",
+          "name": "Squareback 2",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolini Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "fastback-1-5",
+          "name": "Fastback 1.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "del-mar",
+          "name": "Del Mar",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "golo-6",
+          "name": "GOLO 6",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "golo-6-5",
+          "name": "GOLO 6.5",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Scotty Cameron",
+              "model": "Super Select",
+              "model_year": 2023,
+              "head_type": "303 stainless steel",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "grip": "Pistolero Plus"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260515105046/https://www.scottycameron.com/archives/putters/2023/super-select/newport/",
+          "title": "maker (archived): Scotty Cameron archive page, Super Select Newport",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport",
+            "variants.newport.clubs.putter",
+            "variants.newport.clubs.putter.loft_deg",
+            "variants.newport.clubs.putter.lie_deg",
+            "variants.newport.clubs.putter.grip",
+            "variants.newport.clubs.putter.head_type",
+            "variants.newport.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20230125222753/https://www.scottycameron.com/putters/super-select/newport-plus/",
+          "title": "maker (archived): Scotty Cameron Super Select Newport Plus",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-plus",
+            "variants.newport-plus.clubs.putter",
+            "variants.newport-plus.clubs.putter.loft_deg",
+            "variants.newport-plus.clubs.putter.lie_deg",
+            "variants.newport-plus.clubs.putter.grip",
+            "variants.newport-plus.clubs.putter.head_type",
+            "variants.newport-plus.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20230201195551/https://www.scottycameron.com/putters/super-select/newport-2/",
+          "title": "maker (archived): Scotty Cameron Super Select Newport 2",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-2",
+            "variants.newport-2.clubs.putter",
+            "variants.newport-2.clubs.putter.loft_deg",
+            "variants.newport-2.clubs.putter.lie_deg",
+            "variants.newport-2.clubs.putter.grip",
+            "variants.newport-2.clubs.putter.head_type",
+            "variants.newport-2.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20230201190446/https://www.scottycameron.com/putters/super-select/newport-2-plus/",
+          "title": "maker (archived): Scotty Cameron Super Select Newport 2 Plus",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-2-plus",
+            "variants.newport-2-plus.clubs.putter",
+            "variants.newport-2-plus.clubs.putter.loft_deg",
+            "variants.newport-2-plus.clubs.putter.lie_deg",
+            "variants.newport-2-plus.clubs.putter.grip",
+            "variants.newport-2-plus.clubs.putter.head_type",
+            "variants.newport-2-plus.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20240414165946/https://www.scottycameron.com/putters/super-select/newport-2-5-plus/",
+          "title": "maker (archived): Scotty Cameron Super Select Newport 2.5 Plus",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.newport-2-5-plus",
+            "variants.newport-2-5-plus.clubs.putter",
+            "variants.newport-2-5-plus.clubs.putter.loft_deg",
+            "variants.newport-2-5-plus.clubs.putter.lie_deg",
+            "variants.newport-2-5-plus.clubs.putter.grip",
+            "variants.newport-2-5-plus.clubs.putter.head_type",
+            "variants.newport-2-5-plus.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20230124104548/https://www.scottycameron.com/putters/super-select/squareback-2/",
+          "title": "maker (archived): Scotty Cameron Super Select Squareback 2",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.squareback-2",
+            "variants.squareback-2.clubs.putter",
+            "variants.squareback-2.clubs.putter.loft_deg",
+            "variants.squareback-2.clubs.putter.lie_deg",
+            "variants.squareback-2.clubs.putter.grip",
+            "variants.squareback-2.clubs.putter.head_type",
+            "variants.squareback-2.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20240414170151/https://www.scottycameron.com/putters/super-select/fastback-1-5/",
+          "title": "maker (archived): Scotty Cameron Super Select Fastback 1.5",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.fastback-1-5",
+            "variants.fastback-1-5.clubs.putter",
+            "variants.fastback-1-5.clubs.putter.loft_deg",
+            "variants.fastback-1-5.clubs.putter.lie_deg",
+            "variants.fastback-1-5.clubs.putter.grip",
+            "variants.fastback-1-5.clubs.putter.head_type",
+            "variants.fastback-1-5.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20230201193415/https://www.scottycameron.com/putters/super-select/del-mar/",
+          "title": "maker (archived): Scotty Cameron Super Select Del Mar",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.del-mar",
+            "variants.del-mar.clubs.putter",
+            "variants.del-mar.clubs.putter.loft_deg",
+            "variants.del-mar.clubs.putter.lie_deg",
+            "variants.del-mar.clubs.putter.grip",
+            "variants.del-mar.clubs.putter.head_type",
+            "variants.del-mar.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20230201195708/https://www.scottycameron.com/putters/super-select/golo-6/",
+          "title": "maker (archived): Scotty Cameron Super Select GOLO 6",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.golo-6",
+            "variants.golo-6.clubs.putter",
+            "variants.golo-6.clubs.putter.loft_deg",
+            "variants.golo-6.clubs.putter.lie_deg",
+            "variants.golo-6.clubs.putter.grip",
+            "variants.golo-6.clubs.putter.head_type",
+            "variants.golo-6.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20240414182757/https://www.scottycameron.com/putters/super-select/golo-6-5/",
+          "title": "maker (archived): Scotty Cameron Super Select GOLO 6.5",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.golo-6-5",
+            "variants.golo-6-5.clubs.putter",
+            "variants.golo-6-5.clubs.putter.loft_deg",
+            "variants.golo-6-5.clubs.putter.lie_deg",
+            "variants.golo-6-5.clubs.putter.grip",
+            "variants.golo-6-5.clubs.putter.head_type"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-scotty-cameron-super-select-2023",
+      "notes": "One variant per head. Putters: base clubs empty. Lengths are offered as 33, 34 and 35 inches so length_in is blank. Offset is printed as words (Full Shaft, 3/4 Shaft), not mm, so blank. GOLO 6.5 head_shape blank: its page does not call it a mallet or blade. Squareback 2 Long Design (2024) not covered. Only the maker's archived pages were readable; live pages returned 403. The Newport archive page is the one dating the model to 2023."
+    },
+    {
       "finding_id": "club-set-srixon-zx7-mk-ii-2023",
       "kind": "club_set",
       "make": "Srixon",
@@ -3120,6 +4778,1134 @@
       "notes": "Asked as \"R9 460 10.5°\": the maker sells the R9 460 driver in 8.5°, 9.5°, 10.5° and 11.5°, so this is model \"R9 460\" with the asked loft as variant 10-5. Year 2009 from Golf Monthly's launch report (\"available from May 21, 2009\"). The maker's spec table lists two stock shafts (Aldila REAX 60 in X/S/R/M/L, Aldila REAX 50 in L), so shaft model, flex, weight and torque are blank (all in raw); graphite is Golf Monthly's word, not the maker's. Flight Control Technology changes loft, lie and face angle, but no page printed a loft range or face angle, so both are blank. The 2009 maker spec table is a Flash movie and was not read; the 2011 archived spec page, a 2010 image-only maker spec sheet (not cited) and 2nd Swing agree on every figure."
     },
     {
+      "finding_id": "club-set-titleist-gt1-driver-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT1 Driver",
+      "model_year": 2025,
+      "variants": [
+        {
+          "id": "9-degrees",
+          "name": "9 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT1 Driver",
+              "model_year": 2025,
+              "loft_deg": 9.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-degrees",
+          "name": "10 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT1 Driver",
+              "model_year": 2025,
+              "loft_deg": 10.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "12-degrees",
+          "name": "12 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT1 Driver",
+              "model_year": 2025,
+              "loft_deg": 12.0,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260122195252/https://www.titleist.com/product/gt1-driver/672C.html",
+          "title": "Titleist GT1 Driver product page (web.archive.org copy, 2026-01-22)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.9-degrees",
+            "variants.9-degrees.clubs.driver",
+            "variants.9-degrees.clubs.driver.loft_deg",
+            "variants.10-degrees",
+            "variants.10-degrees.clubs.driver",
+            "variants.10-degrees.clubs.driver.loft_deg",
+            "variants.12-degrees",
+            "variants.12-degrees.clubs.driver",
+            "variants.12-degrees.clubs.driver.loft_deg"
+          ]
+        },
+        {
+          "url": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
+          "title": "Titleist Media Center: GT1 driver, fairway and hybrid launch",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.9-degrees",
+            "variants.9-degrees.clubs.driver",
+            "variants.9-degrees.clubs.driver.loft_deg",
+            "variants.10-degrees",
+            "variants.10-degrees.clubs.driver",
+            "variants.10-degrees.clubs.driver.loft_deg",
+            "variants.12-degrees",
+            "variants.12-degrees.clubs.driver",
+            "variants.12-degrees.clubs.driver.loft_deg",
+            "variants.9-degrees.clubs.driver.lie_deg",
+            "variants.9-degrees.clubs.driver.adjustable_hosel",
+            "variants.9-degrees.clubs.driver.length_in",
+            "variants.10-degrees.clubs.driver.lie_deg",
+            "variants.10-degrees.clubs.driver.adjustable_hosel",
+            "variants.10-degrees.clubs.driver.length_in",
+            "variants.12-degrees.clubs.driver.lie_deg",
+            "variants.12-degrees.clubs.driver.adjustable_hosel",
+            "variants.12-degrees.clubs.driver.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gt1-driver-2025",
+      "notes": "Three variants by loft, each one men's driver. Lie 59.0 and length 45.5 in are the media center's men's standard figures (women's 44.5, junior 43.5 not used). adjustable_hosel from its 'SureFit Hosel'. Blank: loft range (only a retailer gave it), shaft, flex and grip (several options), head weight, swing weight, colours. Live titleist.com refused automated fetch (403); its archived copy was read for lofts."
+    },
+    {
+      "finding_id": "club-set-titleist-gt2-driver-2024",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT2 Driver",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT2 Driver",
+              "model_year": 2024,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT2 Driver",
+              "model_year": 2024,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-0",
+          "name": "10.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT2 Driver",
+              "model_year": 2024,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "11-0",
+          "name": "11.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT2 Driver",
+              "model_year": 2024,
+              "loft_deg": 11.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
+          "title": "Titleist Introduces All-New GT Driver Line",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.lie_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.10-0",
+            "variants.10-0.clubs.driver",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.10-0.clubs.driver.lie_deg",
+            "variants.10-0.clubs.driver.length_in",
+            "variants.11-0",
+            "variants.11-0.clubs.driver",
+            "variants.11-0.clubs.driver.loft_deg",
+            "variants.11-0.clubs.driver.lie_deg",
+            "variants.11-0.clubs.driver.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gt2-driver-2024",
+      "notes": "One variant per loft. Shafts (several featured), grip, head weight and hosel range left blank: the maker's page lists options or no single figure. The maker's live product page returned 403."
+    },
+    {
+      "finding_id": "club-set-titleist-gt3-driver-2024",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT3 Driver",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT3 Driver",
+              "model_year": 2024,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5,
+              "grip": "Titleist Universal 360 Grip"
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT3 Driver",
+              "model_year": 2024,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5,
+              "grip": "Titleist Universal 360 Grip"
+            }
+          ]
+        },
+        {
+          "id": "10-0",
+          "name": "10.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT3 Driver",
+              "model_year": 2024,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5,
+              "grip": "Titleist Universal 360 Grip"
+            }
+          ]
+        },
+        {
+          "id": "11-0",
+          "name": "11.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT3 Driver",
+              "model_year": 2024,
+              "loft_deg": 11.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5,
+              "grip": "Titleist Universal 360 Grip"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
+          "title": "Titleist Introduces All-New GT Driver Line | Titleist Newsroom",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.lie_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.grip",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-0",
+            "variants.10-0.clubs.driver",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.10-0.clubs.driver.lie_deg",
+            "variants.10-0.clubs.driver.length_in",
+            "variants.10-0.clubs.driver.grip",
+            "variants.11-0",
+            "variants.11-0.clubs.driver",
+            "variants.11-0.clubs.driver.loft_deg",
+            "variants.11-0.clubs.driver.lie_deg",
+            "variants.11-0.clubs.driver.length_in",
+            "variants.11-0.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gt3-driver-2024",
+      "notes": "One variant per loft. Shafts (line-wide options only), head weight (options only), SureFit hosel range left blank: page gives no single figure. Lie printed as 58.5 with an inch mark, recorded as 58.5 degrees as in the GT2 finding. Maker's page fetched by WebFetch; no live product page tried."
+    },
+    {
+      "finding_id": "club-set-titleist-gt4-2024",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GT4",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT4",
+              "model_year": 2024,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5,
+              "grip": "Titleist Universal 360 Grip"
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT4",
+              "model_year": 2024,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5,
+              "grip": "Titleist Universal 360 Grip"
+            }
+          ]
+        },
+        {
+          "id": "10-0",
+          "name": "10.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GT4",
+              "model_year": 2024,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "length_in": 45.5,
+              "grip": "Titleist Universal 360 Grip"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
+          "title": "Titleist Introduces All-New GT Driver Line | Titleist Newsroom",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.lie_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.grip",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-0",
+            "variants.10-0.clubs.driver",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.10-0.clubs.driver.lie_deg",
+            "variants.10-0.clubs.driver.length_in",
+            "variants.10-0.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gt4-2024",
+      "notes": "One variant per loft. Shaft (none named for GT4), head weight (11 g/3 g options only) and SureFit hosel range left blank: page gives no single figure. Lie printed as 58.5 without a unit, recorded as degrees as in the GT2/GT3 findings. Maker's newsroom page only; no live product page tried."
+    },
+    {
+      "finding_id": "club-set-titleist-gts2-driver-2026",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GTS2 Driver",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS2 Driver",
+              "model_year": 2026,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS2 Driver",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-0",
+          "name": "10.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS2 Driver",
+              "model_year": 2026,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "11-0",
+          "name": "11.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS2 Driver",
+              "model_year": 2026,
+              "loft_deg": 11.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+          "title": "Titleist Introduces New GTS Drivers",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.10-0",
+            "variants.10-0.clubs.driver",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.11-0",
+            "variants.11-0.clubs.driver",
+            "variants.11-0.clubs.driver.loft_deg"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260720161430/https://www.titleist.com/product/gts2-driver/678C.html",
+          "title": "Titleist GTS2 Driver (archived product page, 2026-07-20)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.8-0.clubs.driver.lie_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.10-0.clubs.driver.lie_deg",
+            "variants.10-0.clubs.driver.length_in",
+            "variants.10-0.clubs.driver.adjustable_hosel",
+            "variants.11-0.clubs.driver.lie_deg",
+            "variants.11-0.clubs.driver.length_in",
+            "variants.11-0.clubs.driver.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gts2-driver-2026",
+      "notes": "One variant per loft. Lie 58.5 and length 45.5 are the standard figures for GTS2/3/4 in the A1 SureFit position, read from an archived copy of the maker's product page (live page returned 403). Shafts (several offered), grip, head weight, swing weight and loft range left blank: no single figure printed."
+    },
+    {
+      "finding_id": "club-set-titleist-gts3-driver-2026",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GTS3 Driver",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS3 Driver",
+              "model_year": 2026,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS3 Driver",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-0",
+          "name": "10.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS3 Driver",
+              "model_year": 2026,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "11-0",
+          "name": "11.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS3 Driver",
+              "model_year": 2026,
+              "loft_deg": 11.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260809163511/https://www.titleist.com/product/gts3-driver/679C.html",
+          "title": "Titleist GTS3 Driver | Speed & Precision (maker product page, archived 2026-08-09)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.lie_deg",
+            "variants.8-0.clubs.driver.adjustable_hosel",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.10-0",
+            "variants.10-0.clubs.driver",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.10-0.clubs.driver.lie_deg",
+            "variants.10-0.clubs.driver.adjustable_hosel",
+            "variants.10-0.clubs.driver.length_in",
+            "variants.11-0",
+            "variants.11-0.clubs.driver",
+            "variants.11-0.clubs.driver.loft_deg",
+            "variants.11-0.clubs.driver.lie_deg",
+            "variants.11-0.clubs.driver.adjustable_hosel",
+            "variants.11-0.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+          "title": "Titleist Introduces New GTS Drivers | Titleist Newsroom",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.10-0",
+            "variants.10-0.clubs.driver",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.11-0",
+            "variants.11-0.clubs.driver",
+            "variants.11-0.clubs.driver.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gts3-driver-2026",
+      "notes": "Lie 58.5 and length 45.5 come from the maker's shared GTS2/3/4 spec table (58.5 is the standard lie in the A1 SureFit hosel position); the table is not split per model, so they are read as GTS3's from its own page. Shaft, flex and grip are blank because the page lists several options. Head volume (460cc), loft range, weight, swing weight are not printed per slot or not read, so left blank. The maker's page was fetched from the Wayback archive because the live page returned 403."
+    },
+    {
+      "finding_id": "club-set-titleist-gts300-mini-driver-2026",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GTS300 Mini Driver",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS300 Mini Driver",
+          "model_year": 2026,
+          "loft_deg": 13.0,
+          "lie_deg": 56.0,
+          "length_in": 43.5
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/267629-titleist-introduces-new-gts300-mini-driver/",
+          "title": "Titleist Introduces NEW GTS300 Mini Driver (Titleist media center)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.driver",
+            "clubs.driver.loft_deg",
+            "clubs.driver.lie_deg",
+            "clubs.driver.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gts300-mini-driver-2026",
+      "notes": "Slot driver chosen as nearest ClubId for a 13 deg mini driver (page names no slot). head_type is my label, unsourced by field. Length is the men's standard; women's 42.5 and junior 41.5 kept in raw only. Shaft options several, so blank. titleist.com product page refused (403)."
+    },
+    {
+      "finding_id": "club-set-titleist-gts4-2026",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "GTS4",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS4",
+              "model_year": 2026,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS4",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-0",
+          "name": "10.0",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "GTS4",
+              "model_year": 2026,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+          "title": "maker: Titleist media center, Titleist introduces new GTS drivers",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.8-0",
+            "variants.9-0",
+            "variants.10-0",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://web.archive.org/web/20260719095300/https://www.titleist.com/product/gts4-driver/680C.html",
+          "title": "maker: titleist.com GTS4 Driver product page (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.lie_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.10-0.clubs.driver",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.10-0.clubs.driver.lie_deg",
+            "variants.10-0.clubs.driver.length_in",
+            "variants.10-0.clubs.driver.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-gts4-2026",
+      "notes": "Year 2026 from the May 13, 2026 launch release. Live titleist.com refused fetch (403), so the archived copy is used. The spec table prints lie 58.5 and length 45.5 for the GTS family by loft row; lie is footnoted standard for GTS2/3/4. Shafts, flexes and grips have several options so are blank; head weight, loft range, face angle, swing weight not printed."
+    },
+    {
+      "finding_id": "club-set-titleist-t100-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "T100",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 21.0,
+          "lie_deg": 61.0,
+          "length_in": 39.0
+        },
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 24.0,
+          "lie_deg": 61.5,
+          "length_in": 38.5
+        },
+        {
+          "club": "5i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 27.0,
+          "lie_deg": 62.0,
+          "length_in": 38.0
+        },
+        {
+          "club": "6i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 30.0,
+          "lie_deg": 62.5,
+          "length_in": 37.5
+        },
+        {
+          "club": "7i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 34.0,
+          "lie_deg": 63.0,
+          "length_in": 37.0
+        },
+        {
+          "club": "8i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 38.0,
+          "lie_deg": 63.5,
+          "length_in": 36.5
+        },
+        {
+          "club": "9i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 42.0,
+          "lie_deg": 64.0,
+          "length_in": 36.0
+        },
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2023,
+          "head_type": "dual-cavity forged",
+          "loft_deg": 46.0,
+          "lie_deg": 64.0,
+          "length_in": 35.75
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260412084316/https://www.titleist.com/golf-clubs/irons/t100-2023",
+          "title": "Titleist T100 irons (2023) spec page, archived copy (titleist.com)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.3i",
+            "clubs.3i.head_type",
+            "clubs.3i.loft_deg",
+            "clubs.3i.lie_deg",
+            "clubs.3i.length_in",
+            "clubs.4i",
+            "clubs.4i.head_type",
+            "clubs.4i.loft_deg",
+            "clubs.4i.lie_deg",
+            "clubs.4i.length_in",
+            "clubs.5i",
+            "clubs.5i.head_type",
+            "clubs.5i.loft_deg",
+            "clubs.5i.lie_deg",
+            "clubs.5i.length_in",
+            "clubs.6i",
+            "clubs.6i.head_type",
+            "clubs.6i.loft_deg",
+            "clubs.6i.lie_deg",
+            "clubs.6i.length_in",
+            "clubs.7i",
+            "clubs.7i.head_type",
+            "clubs.7i.loft_deg",
+            "clubs.7i.lie_deg",
+            "clubs.7i.length_in",
+            "clubs.8i",
+            "clubs.8i.head_type",
+            "clubs.8i.loft_deg",
+            "clubs.8i.lie_deg",
+            "clubs.8i.length_in",
+            "clubs.9i",
+            "clubs.9i.head_type",
+            "clubs.9i.loft_deg",
+            "clubs.9i.lie_deg",
+            "clubs.9i.length_in",
+            "clubs.pw",
+            "clubs.pw.head_type",
+            "clubs.pw.loft_deg",
+            "clubs.pw.lie_deg",
+            "clubs.pw.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-t100-2023",
+      "notes": "Page's spec table is flattened in the archive: T100 lofts are the first row; the single lie and length rows were read as applying to the T100 tab. A 50 deg 'W' column has no slot name so it is left out. Shafts and grips list several options so stay blank. Year from the page's url slug t100-2023; head_type from the page's 'dual-cavity forged construction'."
+    },
+    {
+      "finding_id": "club-set-titleist-t100-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "T100",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 20.0,
+          "lie_deg": 61.0,
+          "length_in": 39.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 23.0,
+          "lie_deg": 61.5,
+          "length_in": 38.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 26.0,
+          "lie_deg": 62.0,
+          "length_in": 38.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "6i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 29.0,
+          "lie_deg": 62.5,
+          "length_in": 37.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "7i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 33.0,
+          "lie_deg": 63.0,
+          "length_in": 37.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "8i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 37.0,
+          "lie_deg": 63.5,
+          "length_in": 36.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "9i",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 41.0,
+          "lie_deg": 64.0,
+          "length_in": 36.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "T100",
+          "model_year": 2025,
+          "loft_deg": 45.0,
+          "lie_deg": 64.0,
+          "length_in": 35.75,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20251122154021/https://www.titleist.com.au/golf-clubs/irons/2025-t100",
+          "title": "Titleist T100 Golf Irons spec table (titleist.com.au, archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.3i",
+            "clubs.3i.loft_deg",
+            "clubs.3i.lie_deg",
+            "clubs.3i.length_in",
+            "clubs.3i.grip",
+            "clubs.4i",
+            "clubs.4i.loft_deg",
+            "clubs.4i.lie_deg",
+            "clubs.4i.length_in",
+            "clubs.4i.grip",
+            "clubs.5i",
+            "clubs.5i.loft_deg",
+            "clubs.5i.lie_deg",
+            "clubs.5i.length_in",
+            "clubs.5i.grip",
+            "clubs.6i",
+            "clubs.6i.loft_deg",
+            "clubs.6i.lie_deg",
+            "clubs.6i.length_in",
+            "clubs.6i.grip",
+            "clubs.7i",
+            "clubs.7i.loft_deg",
+            "clubs.7i.lie_deg",
+            "clubs.7i.length_in",
+            "clubs.7i.grip",
+            "clubs.8i",
+            "clubs.8i.loft_deg",
+            "clubs.8i.lie_deg",
+            "clubs.8i.length_in",
+            "clubs.8i.grip",
+            "clubs.9i",
+            "clubs.9i.loft_deg",
+            "clubs.9i.lie_deg",
+            "clubs.9i.length_in",
+            "clubs.9i.grip",
+            "clubs.pw",
+            "clubs.pw.loft_deg",
+            "clubs.pw.lie_deg",
+            "clubs.pw.length_in",
+            "clubs.pw.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-t100-2025",
+      "notes": "Table columns are 2..W2; T100 has no 2 iron, so lie/length were read by column position (7i = 63 deg, 37 in). The lie and length rows are printed once under the iron table, not per model, so they may be shared across T-series. The 49 deg 'W' slot is left out (slot not named). Shafts have several options (AMT Tour White, Silver, Black, Red, graphite) so shaft is blank. Live maker pages returned 403; the archived copy was used."
+    },
+    {
       "finding_id": "club-set-titleist-t150-2023",
       "kind": "club_set",
       "make": "Titleist",
@@ -3304,6 +6090,207 @@
       "notes": "4i: Stock steel shaft was the ascending-weight True Temper AMT Tour White (offered in regular and stiff, plus graphite and other no-upcharge options); I could not confirm the published loft, lie, offset or length figures for this slot so they are left blank rather than interpolated. 5i: AMT shafts step up in weight through the set, so no single shaft weight applies; loft/lie/length left null because I am not confident of the published numbers. 6i: Lofts in this model are stronger than the companion T100 of the same generation, but I cannot recall the exact published figure, so it is left blank. 8i: Numeric specs left blank deliberately; only the stock shaft and grip are reported with confidence. 9i: Loft, lie and length left null rather than derived from the set progression. pw: Because the set lofts are strengthened, many fitters add a gap wedge; the published W loft and bounce are left blank as I cannot confirm them."
     },
     {
+      "finding_id": "club-set-titleist-t150-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "T150",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 19.0
+        },
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 22.0
+        },
+        {
+          "club": "5i",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 25.0
+        },
+        {
+          "club": "6i",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 28.0
+        },
+        {
+          "club": "7i",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 32.0
+        },
+        {
+          "club": "8i",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 36.0
+        },
+        {
+          "club": "9i",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 40.0
+        },
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "T150",
+          "model_year": 2025,
+          "loft_deg": 44.0
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
+          "title": "Titleist Launches New T-Series Iron Lineup (Titleist media center)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.3i",
+            "clubs.3i.loft_deg",
+            "clubs.4i",
+            "clubs.4i.loft_deg",
+            "clubs.5i",
+            "clubs.5i.loft_deg",
+            "clubs.6i",
+            "clubs.6i.loft_deg",
+            "clubs.7i",
+            "clubs.7i.loft_deg",
+            "clubs.8i",
+            "clubs.8i.loft_deg",
+            "clubs.9i",
+            "clubs.9i.loft_deg",
+            "clubs.pw",
+            "clubs.pw.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-t150-2025",
+      "notes": "Lofts only, from the maker's launch article (dated July 10 2025). The 48 deg W is left out (slot would be a guess). The article prints no T150 lie, length, offset or swing weight; titleist.com's product page refused WebFetch (403) and has no archived copy. Shaft (AMT Tour Silver among a wide range) and grip (Universal 360 for the lineup) not attributed to a slot, so blank. Retailer tables seen only in search snippets, not fetched, so not used."
+    },
+    {
+      "finding_id": "club-set-titleist-t200-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "T200",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "T200",
+          "model_year": 2023,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 21.0
+        },
+        {
+          "club": "5i",
+          "make": "Titleist",
+          "model": "T200",
+          "model_year": 2023,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 24.0
+        },
+        {
+          "club": "6i",
+          "make": "Titleist",
+          "model": "T200",
+          "model_year": 2023,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 27.0
+        },
+        {
+          "club": "7i",
+          "make": "Titleist",
+          "model": "T200",
+          "model_year": 2023,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 30.5
+        },
+        {
+          "club": "8i",
+          "make": "Titleist",
+          "model": "T200",
+          "model_year": 2023,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 34.5
+        },
+        {
+          "club": "9i",
+          "make": "Titleist",
+          "model": "T200",
+          "model_year": 2023,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 38.5
+        },
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "T200",
+          "model_year": 2023,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 43.0
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260211010616/https://www.titleist.com/golf-clubs/irons/t200-2023",
+          "title": "T-Series T200 | The Player’s Distance Iron | Titleist (archived)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.4i.head_type",
+            "clubs.5i.head_type",
+            "clubs.6i.head_type",
+            "clubs.7i.head_type",
+            "clubs.8i.head_type",
+            "clubs.9i.head_type",
+            "clubs.pw.head_type",
+            "clubs.4i.loft_deg",
+            "clubs.5i.loft_deg",
+            "clubs.6i.loft_deg",
+            "clubs.7i.loft_deg",
+            "clubs.8i.loft_deg",
+            "clubs.9i.loft_deg",
+            "clubs.pw.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-t200-2023",
+      "notes": "Lofts from the T200 column of the maker's archived spec table. The table's lie and length columns are not labelled by model, so they are left blank. Shaft options are several per slot, so left blank. The W (48 deg) slot is left out because a bare W names no slot; the T200 Utility Build is a separate page and not included. Year 2023 from the page's URL and the item's ask."
+    },
+    {
       "finding_id": "club-set-titleist-t250-2025",
       "kind": "club_set",
       "make": "Titleist",
@@ -3338,6 +6325,1426 @@
       "retrieved_at": "2026-09-05T14:36:04.980652Z",
       "raw_dir": "raw/club-set-titleist-t250-2025",
       "notes": "M15 P1. The slot was declared a Titleist T150 at 32.0 deg by M12 P6's set lookup; the physical club is a 2025 Titleist T250. Loft 30.5, lie 63.0 and length 37.0 are the published figures for the T250 7 iron, read off the manufacturer's spec table -- book loft and not a measured one (ADR-026 s1). Every other spec field is left blank rather than carried over from the T150 row or interpolated across the set."
+    },
+    {
+      "finding_id": "club-set-titleist-t250-u-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "T250•U",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "2i",
+          "make": "Titleist",
+          "model": "T250•U",
+          "model_year": 2025,
+          "head_type": "hollow-body steel",
+          "loft_deg": 18.0
+        },
+        {
+          "club": "3i",
+          "make": "Titleist",
+          "model": "T250•U",
+          "model_year": 2025,
+          "head_type": "hollow-body steel",
+          "loft_deg": 20.0
+        },
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "T250•U",
+          "model_year": 2025,
+          "head_type": "hollow-body steel",
+          "loft_deg": 22.0
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons",
+          "title": "Titleist Introduces New T250•U and U•505 Utility Irons (Titleist media center)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.2i",
+            "clubs.3i",
+            "clubs.4i",
+            "clubs.2i.loft_deg",
+            "clubs.3i.loft_deg",
+            "clubs.4i.loft_deg",
+            "clubs.2i.head_type",
+            "clubs.3i.head_type",
+            "clubs.4i.head_type"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-t250-u-2025",
+      "notes": "Only the maker's launch release was readable (titleist.com product pages returned 403, no archive snapshot). Lie, length, shaft and grip left blank: the release lists several shaft options per slot and retailer lie/length figures disagree."
+    },
+    {
+      "finding_id": "club-set-titleist-t350-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2023,
+          "loft_deg": 20.0,
+          "lie_deg": 61.5,
+          "length_in": 38.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2023,
+          "loft_deg": 23.0,
+          "lie_deg": 62.0,
+          "length_in": 38.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "6i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2023,
+          "loft_deg": 26.0,
+          "lie_deg": 62.5,
+          "length_in": 37.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "7i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2023,
+          "loft_deg": 29.0,
+          "lie_deg": 63.0,
+          "length_in": 37.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "8i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2023,
+          "loft_deg": 33.0,
+          "lie_deg": 63.5,
+          "length_in": 36.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "9i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2023,
+          "loft_deg": 38.0,
+          "lie_deg": 64.0,
+          "length_in": 36.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2023,
+          "loft_deg": 43.0,
+          "lie_deg": 64.0,
+          "length_in": 35.75,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20251109133329/https://www.titleist.com/golf-clubs/irons/t350-2023",
+          "title": "Titleist T350 2023 irons page (archived 2025-11-09)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.4i.loft_deg",
+            "clubs.4i.lie_deg",
+            "clubs.4i.length_in",
+            "clubs.4i.grip",
+            "clubs.5i",
+            "clubs.5i.loft_deg",
+            "clubs.5i.lie_deg",
+            "clubs.5i.length_in",
+            "clubs.5i.grip",
+            "clubs.6i",
+            "clubs.6i.loft_deg",
+            "clubs.6i.lie_deg",
+            "clubs.6i.length_in",
+            "clubs.6i.grip",
+            "clubs.7i",
+            "clubs.7i.loft_deg",
+            "clubs.7i.lie_deg",
+            "clubs.7i.length_in",
+            "clubs.7i.grip",
+            "clubs.8i",
+            "clubs.8i.loft_deg",
+            "clubs.8i.lie_deg",
+            "clubs.8i.length_in",
+            "clubs.8i.grip",
+            "clubs.9i",
+            "clubs.9i.loft_deg",
+            "clubs.9i.lie_deg",
+            "clubs.9i.length_in",
+            "clubs.9i.grip",
+            "clubs.pw",
+            "clubs.pw.loft_deg",
+            "clubs.pw.lie_deg",
+            "clubs.pw.length_in",
+            "clubs.pw.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-t350-2023",
+      "notes": "Maker page is an archived copy (live page returned 403). The loft table has five unlabelled rows after the model tabs T100 T150 T200 T350 T400; the T350 row is taken as the fourth, which matches retailer listings (4i 20, PW 43) seen only in a search summary, not fetched. Lie and length rows are printed once for 3-W3. Wedges labelled only W and W2 are left out; the 3 iron has no T350 loft. Shafts have many options so shaft fields are blank. Year 2023 from the page URL slug and a retailer title only; the media-center page 404ed."
+    },
+    {
+      "finding_id": "club-set-titleist-t350-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2025,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 20.0,
+          "lie_deg": 61.5,
+          "length_in": 38.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "5i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2025,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 23.0,
+          "lie_deg": 62.0,
+          "length_in": 38.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "6i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2025,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 26.0,
+          "lie_deg": 62.5,
+          "length_in": 37.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "7i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2025,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 29.0,
+          "lie_deg": 63.0,
+          "length_in": 37.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "8i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2025,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 33.0,
+          "lie_deg": 63.5,
+          "length_in": 36.5,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "9i",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2025,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 38.0,
+          "lie_deg": 64.0,
+          "length_in": 36.0,
+          "grip": "Titleist Universal 360"
+        },
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "T350",
+          "model_year": 2025,
+          "head_type": "forged face, hollow-body construction",
+          "loft_deg": 43.0,
+          "lie_deg": 64.0,
+          "length_in": 35.75,
+          "grip": "Titleist Universal 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement",
+        "finish": "chrome"
+      },
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20251018161606/https://www.titleist.com/product/t350/563C.html",
+          "title": "Titleist T350 Golf Irons (archived 2025-10-18 copy of titleist.com product page)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.4i.head_type",
+            "clubs.4i.loft_deg",
+            "clubs.4i.lie_deg",
+            "clubs.4i.length_in",
+            "clubs.4i.grip",
+            "clubs.5i",
+            "clubs.5i.head_type",
+            "clubs.5i.loft_deg",
+            "clubs.5i.lie_deg",
+            "clubs.5i.length_in",
+            "clubs.5i.grip",
+            "clubs.6i",
+            "clubs.6i.head_type",
+            "clubs.6i.loft_deg",
+            "clubs.6i.lie_deg",
+            "clubs.6i.length_in",
+            "clubs.6i.grip",
+            "clubs.7i",
+            "clubs.7i.head_type",
+            "clubs.7i.loft_deg",
+            "clubs.7i.lie_deg",
+            "clubs.7i.length_in",
+            "clubs.7i.grip",
+            "clubs.8i",
+            "clubs.8i.head_type",
+            "clubs.8i.loft_deg",
+            "clubs.8i.lie_deg",
+            "clubs.8i.length_in",
+            "clubs.8i.grip",
+            "clubs.9i",
+            "clubs.9i.head_type",
+            "clubs.9i.loft_deg",
+            "clubs.9i.lie_deg",
+            "clubs.9i.length_in",
+            "clubs.9i.grip",
+            "clubs.pw",
+            "clubs.pw.head_type",
+            "clubs.pw.loft_deg",
+            "clubs.pw.lie_deg",
+            "clubs.pw.length_in",
+            "clubs.pw.grip",
+            "appearance.head_shape",
+            "appearance.finish"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-t350-2025",
+      "notes": "Slots 4i-pw only: the page's 48 and 53 degree irons are labelled only W and W2 in the spec table, so they are left out. Lie and length come from the spec table's shared Lie and Length columns, row-aligned to the 4-9, P rows (the table lists T350 and four other models beside one pair of columns); the live titleist.com page returned 403, so an archived copy was read. Shafts have many options and are blank; offset, weight, swing weight and bounce are not printed. The launch article (mediacenter.titleist.com, July 10, 2025) dated the year."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr1-driver-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR1 Driver",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "9-degree",
+          "name": "9 degree",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR1 Driver",
+              "model_year": 2023,
+              "head_type": "460cc",
+              "loft_deg": 9.0,
+              "length_in": 45.75,
+              "grip": "Golf Pride TV 360 Lite Gray Flat Cap"
+            }
+          ]
+        },
+        {
+          "id": "10-degree",
+          "name": "10 degree",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR1 Driver",
+              "model_year": 2023,
+              "head_type": "460cc",
+              "loft_deg": 10.0,
+              "length_in": 45.75,
+              "grip": "Golf Pride TV 360 Lite Gray Flat Cap"
+            }
+          ]
+        },
+        {
+          "id": "12-degree",
+          "name": "12 degree",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR1 Driver",
+              "model_year": 2023,
+              "head_type": "460cc",
+              "loft_deg": 12.0,
+              "length_in": 45.75,
+              "grip": "Golf Pride TV 360 Lite Gray Flat Cap"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+          "title": "Titleist media center: Titleist Introduces TSR1 Metals",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.9-degree",
+            "variants.9-degree.clubs.driver",
+            "variants.9-degree.clubs.driver.loft_deg",
+            "variants.9-degree.clubs.driver.length_in",
+            "variants.9-degree.clubs.driver.grip",
+            "variants.9-degree.clubs.driver.head_type",
+            "variants.10-degree",
+            "variants.10-degree.clubs.driver",
+            "variants.10-degree.clubs.driver.loft_deg",
+            "variants.10-degree.clubs.driver.length_in",
+            "variants.10-degree.clubs.driver.grip",
+            "variants.10-degree.clubs.driver.head_type",
+            "variants.12-degree",
+            "variants.12-degree.clubs.driver",
+            "variants.12-degree.clubs.driver.loft_deg",
+            "variants.12-degree.clubs.driver.length_in",
+            "variants.12-degree.clubs.driver.grip",
+            "variants.12-degree.clubs.driver.head_type"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-tsr1-driver-2023",
+      "notes": "Model 'TSR1 Driver' (maker sells TSR1 driver, fairway, hybrid). Lofts 9/10/12 right-handed; 9 and 12 are custom-only left-handed. Length 45.75 in is the men's; ladies 44.5 in. Shaft left blank: page names MMT SpeedMesh 40 (men's) and 35 (ladies), two options. Lie, adjustable hosel, weights not printed on the page fetched."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr1-fairway-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR1 Fairway",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "TSR1 Fairway",
+          "model_year": 2023,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0,
+          "grip": "Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap"
+        },
+        {
+          "club": "5w",
+          "make": "Titleist",
+          "model": "TSR1 Fairway",
+          "model_year": 2023,
+          "head_type": "fairway metal",
+          "loft_deg": 18.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 42.0,
+          "grip": "Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap"
+        },
+        {
+          "club": "7w",
+          "make": "Titleist",
+          "model": "TSR1 Fairway",
+          "model_year": 2023,
+          "head_type": "fairway metal",
+          "loft_deg": 20.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 41.5,
+          "grip": "Golf Pride Tour Velvet 360 Lite Plus Dark Gray Flat Cap"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+          "title": "Titleist Media Center: Titleist Introduces TSR1 Metals (23 January 2023)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.head_type",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.7w",
+            "clubs.7w.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.titleist.ca/golf-clubs/fairways/tsr1",
+          "title": "Titleist Canada: TSR1 Fairway specifications",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/club-set-titleist-tsr1-fairway-2023",
+      "notes": "The launch release names the slots: 3W 15°, 5W 18°, 7W 20°, and a 9W 23° marked custom only. There is no 9-wood slot, so the 23° head is not a club (lie 58.5°, length 41\" in the raw file). Lie and length are the Canada spec table's column for that loft. The release also prints head volume 180cc, kept in the raw file (no spec field). Shaft and flex are blank: fairways come in Mitsubishi MMT SpeedMesh 40 (men's) and 35 (ladies), in more than one flex. The release's grip line is \"Golf Pride TV 360 Lite Plus Dark Gray Flat Cap\"; the fairway page spells the one stock grip \"Golf Pride Tour Velvet 360° Lite Plus Dark Gray Flat Cap\", which is the string stored. Ladies builds are 1 inch under the men's length and are not a separate variant."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr1-hybrid-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR1 Hybrid",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "4h",
+          "make": "Titleist",
+          "model": "TSR1 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 20.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 40.5,
+          "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+        },
+        {
+          "club": "5h",
+          "make": "Titleist",
+          "model": "TSR1 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 23.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 40.0,
+          "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+          "title": "Titleist Media Center: Titleist Introduces TSR1 Metals (23 January 2023)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.head_type",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.5h",
+            "clubs.5h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr1",
+          "title": "Titleist Canada: TSR1 Hybrid specifications",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/club-set-titleist-tsr1-hybrid-2023",
+      "notes": "The launch release names 4H 20°, 5H 23°, 6H 26° and 7H 29° (7H custom only). There is no 6-hybrid or 7-hybrid slot, so those two are not clubs (their TSR1 lengths are 39.5\" and 39\", lies 58.0° and 58.5°, in the raw file). Length is the spec table's \"Length (TSR1)\" row, which is longer than the shared Length row at 20° (40.5\" rather than 40.0\"). Lie is that table's column. Shaft and flex are blank: MMT SpeedMesh 50 (men's) and 40 (ladies), several flexes. The release's grip line says \"Golf Pride Tour Velvet 360 No Paintfill\"; the hybrid page spells the one stock grip \"Golf Pride Tour Velvet 360° No Fill Flat Cap\"."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr2-driver-2022",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR2 Driver",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "8-degrees",
+          "name": "8 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR2 Driver",
+              "model_year": 2022,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "9-degrees",
+          "name": "9 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR2 Driver",
+              "model_year": 2022,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-degrees",
+          "name": "10 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR2 Driver",
+              "model_year": 2022,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "11-degrees",
+          "name": "11 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR2 Driver",
+              "model_year": 2022,
+              "loft_deg": 11.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260412022637/https://www.titleist.com/golf-clubs/drivers/tsr2",
+          "title": "Titleist TSR2 Driver (archived 2026-04-12): Specifications",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.8-degrees",
+            "variants.8-degrees.clubs.driver",
+            "variants.8-degrees.clubs.driver.loft_deg",
+            "variants.8-degrees.clubs.driver.lie_deg",
+            "variants.8-degrees.clubs.driver.adjustable_hosel",
+            "variants.8-degrees.clubs.driver.length_in",
+            "variants.9-degrees",
+            "variants.9-degrees.clubs.driver",
+            "variants.9-degrees.clubs.driver.loft_deg",
+            "variants.9-degrees.clubs.driver.lie_deg",
+            "variants.9-degrees.clubs.driver.adjustable_hosel",
+            "variants.9-degrees.clubs.driver.length_in",
+            "variants.10-degrees",
+            "variants.10-degrees.clubs.driver",
+            "variants.10-degrees.clubs.driver.loft_deg",
+            "variants.10-degrees.clubs.driver.lie_deg",
+            "variants.10-degrees.clubs.driver.adjustable_hosel",
+            "variants.10-degrees.clubs.driver.length_in",
+            "variants.11-degrees",
+            "variants.11-degrees.clubs.driver",
+            "variants.11-degrees.clubs.driver.loft_deg",
+            "variants.11-degrees.clubs.driver.lie_deg",
+            "variants.11-degrees.clubs.driver.adjustable_hosel",
+            "variants.11-degrees.clubs.driver.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-tsr2-driver-2022",
+      "notes": "One variant per loft in the maker's TSR2 row (8.0, 9.0, 10.0, 11.0; the 8.0 and 11.0 cells carry an asterisk about the left-handed model, which the page says arrived Spring 2023). Lie 58.5 and length 45.5 are printed once for the TSR family table and read as TSR2's; the table is shared with TSR3/TSR4 and TSi1 (whose length differs). Adjustable hosel from the page's 'SureFit Adjustability'. Shaft, flex, grip left blank: several options listed. Year 2022 from the previous-models page ('2022 - 2024'). Head weight, swing weight, offset, face angle, loft_range not printed. The previous-models page prints only the year, so it carries no field paths."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr2-fairway-2022",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR2 Fairway",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "tsr2",
+          "name": "TSR2+",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Titleist",
+              "model": "TSR2 Fairway",
+              "model_year": 2022,
+              "head_type": "fairway metal",
+              "loft_deg": 13.0,
+              "lie_deg": 56.5,
+              "adjustable_hosel": true,
+              "length_in": 43.0
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "TSR2 Fairway",
+          "model_year": 2022,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "Titleist",
+          "model": "TSR2 Fairway",
+          "model_year": 2022,
+          "head_type": "fairway metal",
+          "loft_deg": 18.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 42.0
+        },
+        {
+          "club": "7w",
+          "make": "Titleist",
+          "model": "TSR2 Fairway",
+          "model_year": 2022,
+          "head_type": "fairway metal",
+          "loft_deg": 21.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 41.5
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/",
+          "title": "Titleist Media Center: Titleist Launches New TSR Fairway Metals (8 September 2022)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.head_type",
+            "variants.tsr2",
+            "variants.tsr2.clubs.3w",
+            "variants.tsr2.clubs.3w.head_type",
+            "variants.tsr2.clubs.3w.loft_deg",
+            "variants.tsr2.clubs.3w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.titleist.ca/golf-clubs/fairways/tsr2",
+          "title": "Titleist Canada: TSR2 Fairway specifications",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "clubs.7w.adjustable_hosel",
+            "variants.tsr2",
+            "variants.tsr2.clubs.3w.lie_deg",
+            "variants.tsr2.clubs.3w.length_in",
+            "variants.tsr2.clubs.3w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.golfproductsstore.com/titleist-tsr2-fairway-wood",
+          "title": "retailer: Golf Products Store, Titleist TSR2 Fairway Wood loft list",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "variants.tsr2.clubs.3w.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/club-set-titleist-tsr2-fairway-2022",
+      "notes": "Wood numbers are the retailer's (#3 Wood 15, #5 Wood 18, #7 Wood 21, #3+ Wood 13); lie and length are the maker's Canada spec table for that loft column, shared with TSi1 and TSR3. The 16.5° head is sold as a 4-wood, and there is no 4-wood slot, so it is not a club (lie 57°, length 43\" in the raw file). TSR2+ is the 13° variant: the launch release calls it a tee-biased 3-wood. A retailer labels the model 2023; the launch release is 8 September 2022, in shops 23 September. Shaft, flex and grip are blank: the maker lists several. No page printed a head volume. LH 21° is marked on the maker's table as arriving spring 2023."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr2-hybrid-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR2 Hybrid",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Titleist",
+          "model": "TSR2 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 18.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "shaft_material": "graphite",
+          "length_in": 40.5,
+          "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+        },
+        {
+          "club": "4h",
+          "make": "Titleist",
+          "model": "TSR2 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 21.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "shaft_material": "graphite",
+          "length_in": 40.0,
+          "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+        },
+        {
+          "club": "5h",
+          "make": "Titleist",
+          "model": "TSR2 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 24.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "shaft_material": "graphite",
+          "length_in": 39.5,
+          "grip": "Golf Pride Tour Velvet 360 No Fill Flat Cap"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/221494-titleist-introduces-new-tsr2-tsr3-hybrids",
+          "title": "Titleist Media Center: Titleist Introduces New TSR2 and TSR3 Hybrids (16 January 2023)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.head_type",
+            "clubs.*.length_in",
+            "clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr2",
+          "title": "Titleist Canada: TSR2 Hybrid specifications",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-tsr2-hybrid",
+          "title": "retailer: 2nd Swing, Titleist TSR2 Hybrid",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.5h",
+            "clubs.5h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.rockbottomgolf.com/golf-clubs/hybrids/titleist-golf-tsr2-hybrid/",
+          "title": "retailer: Rock Bottom Golf, Titleist TSR2 Hybrid",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.shaft_material"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/club-set-titleist-tsr2-hybrid-2023",
+      "notes": "2nd Swing's listings name the lofts: 3 Hybrid 18°, 4 Hybrid 21°, 5 Hybrid 24°. Lie and length are the maker's Canada table (18° is 57.0° and 40.5\", 21° is 57.5° and 40.0\", 24° is 58.0° and 39.5\"), which matches the release's \"Standard length: 40.5, 40, 39.5\". 2nd Swing prints lengths 0.75 inch shorter (39.75, 39.25, 38.75); the maker's figures are the ones stored. Shaft and flex are blank: four featured shafts. Shaft material graphite is the retailer's label. The one featured grip is Golf Pride Tour Velvet 360 No Fill Flat Cap."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr3-driver-2022",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR3 Driver",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR3 Driver",
+              "model_year": 2022,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR3 Driver",
+              "model_year": 2022,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-0",
+          "name": "10.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR3 Driver",
+              "model_year": 2022,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "11-0",
+          "name": "11.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR3 Driver",
+              "model_year": 2022,
+              "loft_deg": 11.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20251207123840/https://www.titleist.com/golf-clubs/drivers/tsr3",
+          "title": "Titleist TSR3 Driver (maker's page, archived 2025-12-07)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.8-0",
+            "variants.9-0",
+            "variants.10-0",
+            "variants.11-0",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.lie_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.lie_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.10-0.clubs.driver.loft_deg",
+            "variants.10-0.clubs.driver.lie_deg",
+            "variants.10-0.clubs.driver.length_in",
+            "variants.11-0.clubs.driver.loft_deg",
+            "variants.11-0.clubs.driver.lie_deg",
+            "variants.11-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.10-0.clubs.driver.adjustable_hosel",
+            "variants.11-0.clubs.driver.adjustable_hosel",
+            "variants.8-0.clubs.driver",
+            "variants.9-0.clubs.driver",
+            "variants.10-0.clubs.driver",
+            "variants.11-0.clubs.driver"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-tsr3-driver-2022",
+      "notes": "Lofts 8, 9, 10, 11 are the columns of the maker's driver spec table with a TSR 3 entry (11 deg left-hand arriving spring 2023); 12 deg is a dash. Lie 58.5 and length 45.5 are the table's single figures for all TSR drivers. adjustable_hosel is from the page's SureFit hosel text, a standard-loft only; loft_range_deg not printed. Year 2022 from the previous-models page ('2022 - 2024'). Shafts and grips have several options, left blank."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr3-fairway-2022",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR3 Fairway",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "13-5",
+          "name": "13.5°",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Titleist",
+              "model": "TSR3 Fairway",
+              "model_year": 2022,
+              "head_type": "fairway metal",
+              "loft_deg": 13.5,
+              "lie_deg": 56.5,
+              "adjustable_hosel": true,
+              "length_in": 43.0
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Titleist",
+          "model": "TSR3 Fairway",
+          "model_year": 2022,
+          "head_type": "fairway metal",
+          "loft_deg": 15.0,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "Titleist",
+          "model": "TSR3 Fairway",
+          "model_year": 2022,
+          "head_type": "fairway metal",
+          "loft_deg": 18.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 42.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/",
+          "title": "Titleist Media Center: Titleist Launches New TSR Fairway Metals (8 September 2022)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.head_type",
+            "variants.13-5.clubs.3w.head_type"
+          ]
+        },
+        {
+          "url": "https://www.titleist.ca/golf-clubs/fairways/tsr3",
+          "title": "Titleist Canada: TSR3 Fairway specifications",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "variants.13-5.clubs.3w.lie_deg",
+            "variants.13-5.clubs.3w.length_in",
+            "variants.13-5.clubs.3w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/titleist-tsr3-fairway-wood",
+          "title": "retailer: 2nd Swing, Titleist TSR3 Fairway Wood",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "variants.13-5",
+            "variants.13-5.clubs.3w",
+            "variants.13-5.clubs.3w.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.rockbottomgolf.com/golf-clubs/fairway-woods/titleist-golf-tsr3-fairway-wood/",
+          "title": "retailer: Rock Bottom Golf, Titleist TSR3 Fairway Wood",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "variants.13-5.clubs.3w.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/club-set-titleist-tsr3-fairway-2022",
+      "notes": "15° is the 3-wood (2nd Swing listings say \"3 Wood 3W 15°\"; Rock Bottom says \"15* #3 Wood\"). 13.5° is also sold as a 3-wood and as a 3+ (2nd Swing prints both \"3 Wood 3W 13.5°\" and \"3+ Wood 13.5°\"; Rock Bottom says \"13.5* #3 Wood\"), so it is a variant of the 3-wood rather than its own slot. 18° is a 5-wood on Rock Bottom (\"18* #5 Wood\") and unnamed on 2nd Swing. 16.5° is left out: 2nd Swing calls it both \"3 Wood HL\" and \"4 Wood\", and Rock Bottom calls it \"#3 Wood\", so the slot would be a guess (lie 57°, length 43\" in the raw file). Lie and length are the maker's Canada table for that loft column. Shaft, flex and grip are blank: several options. No page printed a head volume. 2nd Swing's facts line says 13.5° and 18° are RH only; the maker's table marks those two LH cells as arriving spring 2023."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr3-hybrid-2023",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR3 Hybrid",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Titleist",
+          "model": "TSR3 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 19.0,
+          "lie_deg": 57.0,
+          "shaft_material": "graphite",
+          "length_in": 40.5,
+          "grip": "Golf Pride Tour Velvet 360 Flat Cap"
+        },
+        {
+          "club": "4h",
+          "make": "Titleist",
+          "model": "TSR3 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 21.0,
+          "lie_deg": 57.5,
+          "shaft_material": "graphite",
+          "length_in": 40.0,
+          "grip": "Golf Pride Tour Velvet 360 Flat Cap"
+        },
+        {
+          "club": "5h",
+          "make": "Titleist",
+          "model": "TSR3 Hybrid",
+          "model_year": 2023,
+          "head_type": "hybrid",
+          "loft_deg": 24.0,
+          "lie_deg": 58.0,
+          "shaft_material": "graphite",
+          "length_in": 39.5,
+          "grip": "Golf Pride Tour Velvet 360 Flat Cap"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/221494-titleist-introduces-new-tsr2-tsr3-hybrids",
+          "title": "Titleist Media Center: Titleist Introduces New TSR2 and TSR3 Hybrids (16 January 2023)",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.head_type",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr2",
+          "title": "Titleist Canada: hybrid specifications table, TSR 3 row",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.lie_deg",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-tsr3-hybrid",
+          "title": "retailer: 2nd Swing, Titleist TSR3 Hybrid",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://www.rockbottomgolf.com/golf-clubs/hybrids/titleist-golf-tsr3-hybrid/",
+          "title": "retailer: Rock Bottom Golf, Titleist TSR3 Hybrid",
+          "retrieved_at": "2026-11-30T04:11:31Z",
+          "fields": [
+            "clubs.*.shaft_material"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "raw_dir": "raw/club-set-titleist-tsr3-hybrid-2023",
+      "notes": "2nd Swing's listings name the lofts: 3 Hybrid 19°, 4 Hybrid 21°, 5 Hybrid 24°. Lie and length agree between that page (57°/40.50\", 57.5°/40.00\", 58°/39.50\") and the maker's shared hybrid table on the TSR2 Canada page, TSR 3 row. The release does not print a hosel adjustment range (it prints a 5-position SureFit CG track), so adjustable_hosel is blank. Shaft and flex are blank: four featured shafts. Shaft material graphite is the retailer's label. Grip is the release's one featured grip, \"Golf Pride Tour Velvet 360 Flat Cap | No Paint Fill\"; 2nd Swing shortens it to \"Golf Pride Tour Velvet 360 Flat Cap\"."
+    },
+    {
+      "finding_id": "club-set-titleist-tsr4-2022",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "TSR4",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "8-degrees",
+          "name": "8 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR4",
+              "model_year": 2022,
+              "loft_deg": 8.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "9-degrees",
+          "name": "9 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR4",
+              "model_year": 2022,
+              "loft_deg": 9.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        },
+        {
+          "id": "10-degrees",
+          "name": "10 degrees",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Titleist",
+              "model": "TSR4",
+              "model_year": 2022,
+              "loft_deg": 10.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 45.5
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20260610002215/https://www.titleist.com/golf-clubs/drivers/tsr4",
+          "title": "Titleist TSR4 Driver (archived 2026-06-10): Specifications",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "variants.8-degrees",
+            "variants.8-degrees.clubs.driver",
+            "variants.8-degrees.clubs.driver.loft_deg",
+            "variants.8-degrees.clubs.driver.lie_deg",
+            "variants.8-degrees.clubs.driver.adjustable_hosel",
+            "variants.8-degrees.clubs.driver.length_in",
+            "variants.9-degrees",
+            "variants.9-degrees.clubs.driver",
+            "variants.9-degrees.clubs.driver.loft_deg",
+            "variants.9-degrees.clubs.driver.lie_deg",
+            "variants.9-degrees.clubs.driver.adjustable_hosel",
+            "variants.9-degrees.clubs.driver.length_in",
+            "variants.10-degrees",
+            "variants.10-degrees.clubs.driver",
+            "variants.10-degrees.clubs.driver.loft_deg",
+            "variants.10-degrees.clubs.driver.lie_deg",
+            "variants.10-degrees.clubs.driver.adjustable_hosel",
+            "variants.10-degrees.clubs.driver.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-tsr4-2022",
+      "notes": "Sold as a driver only, so the model carries no type word. One variant per loft in the TSR 4 row (8.0, 9.0, 10.0; 11.0 and 12.0 are '-'; the 8.0 and 10.0 cells carry an asterisk about the left-handed model arriving Spring 2023). Lie 58.5 and length 45.5 are printed once for the TSR family table and read as TSR4's. Adjustable hosel from the page's 'SureFit Hosel Adjustability'. Shaft, flex, grip left blank: several options listed. Year 2022 from the previous-models page ('2022 - 2024'). Head weight, swing weight, offset, face angle, loft_range not printed. The previous-models page prints only the year, so it carries no field paths and is kept in raw only."
+    },
+    {
+      "finding_id": "club-set-titleist-u-505-2025",
+      "kind": "club_set",
+      "make": "Titleist",
+      "model": "U•505",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "1i",
+          "make": "Titleist",
+          "model": "U•505",
+          "model_year": 2025,
+          "head_type": "hollow-body steel",
+          "loft_deg": 16.0
+        },
+        {
+          "club": "2i",
+          "make": "Titleist",
+          "model": "U•505",
+          "model_year": 2025,
+          "head_type": "hollow-body steel",
+          "loft_deg": 18.0
+        },
+        {
+          "club": "3i",
+          "make": "Titleist",
+          "model": "U•505",
+          "model_year": 2025,
+          "head_type": "hollow-body steel",
+          "loft_deg": 20.0
+        },
+        {
+          "club": "4i",
+          "make": "Titleist",
+          "model": "U•505",
+          "model_year": 2025,
+          "head_type": "hollow-body steel",
+          "loft_deg": 22.0
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons",
+          "title": "Titleist Introduces New T250•U and U•505 Utility Irons (Titleist media center)",
+          "retrieved_at": "2026-11-27T02:33:33Z",
+          "fields": [
+            "clubs.1i",
+            "clubs.2i",
+            "clubs.3i",
+            "clubs.4i",
+            "clubs.1i.loft_deg",
+            "clubs.1i.head_type",
+            "clubs.2i.loft_deg",
+            "clubs.2i.head_type",
+            "clubs.3i.loft_deg",
+            "clubs.3i.head_type",
+            "clubs.4i.loft_deg",
+            "clubs.4i.head_type"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "claude-sonnet-5-5"
+      },
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "raw_dir": "raw/club-set-titleist-u-505-2025",
+      "notes": "Only the maker's launch release was read. Lie, length, shaft and grip left blank: release lists several shaft options and no lie or length."
     },
     {
       "finding_id": "club-set-wilson-staff-model-cb-2026",

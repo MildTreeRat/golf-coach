@@ -1,0 +1,27 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT3 Driver",
+    "year": 2024
+  },
+  "searches": [],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
+      "title": "Titleist Introduces All-New GT Driver Line | Titleist Newsroom",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Head: 460cc\nLofts: 8.0, 9.0, 10.0, 11.0 (RH/LH)\nStandard Length: 45.5”\nStandard Lie: 58.5”\nFeatured Grip: Titleist Universal 360 Grip\nSureFit Hosel: Compatible with TSR, TSi, TS\nGT drivers are available in golf shops worldwide beginning Friday, August 23rd.",
+      "read": {
+        "variants.*.clubs.driver.loft_deg": "Lofts: 8.0, 9.0, 10.0, 11.0 (RH/LH)",
+        "variants.*.clubs.driver.lie_deg": "Standard Lie: 58.5”",
+        "variants.*.clubs.driver.length_in": "Standard Length: 45.5”",
+        "variants.*.clubs.driver.grip": "Featured Grip: Titleist Universal 360 Grip"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/ : \"GT drivers are available in golf shops worldwide beginning Friday, August 23rd.\" (2024 release)",
+  "answer": "FOUND club-set-titleist-gt3-driver-2024: 4 variants, 17 values from 1 pages; blank: shafts (line-wide options only), head weight, adjustable hosel and loft range (page gives no per-setting figures beyond the loft list), face angle, swing weight and the rest not printed"
+}

@@ -1,0 +1,92 @@
+{
+  "finding_id": "club-set-titleist-tsr4-2022",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "TSR4",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "8-degrees",
+      "name": "8 degrees",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "TSR4",
+          "model_year": 2022,
+          "loft_deg": 8.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "9-degrees",
+      "name": "9 degrees",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "TSR4",
+          "model_year": 2022,
+          "loft_deg": 9.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "10-degrees",
+      "name": "10 degrees",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "TSR4",
+          "model_year": 2022,
+          "loft_deg": 10.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260610002215/https://www.titleist.com/golf-clubs/drivers/tsr4",
+      "title": "Titleist TSR4 Driver (archived 2026-06-10): Specifications",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.8-degrees",
+        "variants.8-degrees.clubs.driver",
+        "variants.8-degrees.clubs.driver.loft_deg",
+        "variants.8-degrees.clubs.driver.lie_deg",
+        "variants.8-degrees.clubs.driver.adjustable_hosel",
+        "variants.8-degrees.clubs.driver.length_in",
+        "variants.9-degrees",
+        "variants.9-degrees.clubs.driver",
+        "variants.9-degrees.clubs.driver.loft_deg",
+        "variants.9-degrees.clubs.driver.lie_deg",
+        "variants.9-degrees.clubs.driver.adjustable_hosel",
+        "variants.9-degrees.clubs.driver.length_in",
+        "variants.10-degrees",
+        "variants.10-degrees.clubs.driver",
+        "variants.10-degrees.clubs.driver.loft_deg",
+        "variants.10-degrees.clubs.driver.lie_deg",
+        "variants.10-degrees.clubs.driver.adjustable_hosel",
+        "variants.10-degrees.clubs.driver.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-tsr4-2022",
+  "notes": "Sold as a driver only, so the model carries no type word. One variant per loft in the TSR 4 row (8.0, 9.0, 10.0; 11.0 and 12.0 are '-'; the 8.0 and 10.0 cells carry an asterisk about the left-handed model arriving Spring 2023). Lie 58.5 and length 45.5 are printed once for the TSR family table and read as TSR4's. Adjustable hosel from the page's 'SureFit Hosel Adjustability'. Shaft, flex, grip left blank: several options listed. Year 2022 from the previous-models page ('2022 - 2024'). Head weight, swing weight, offset, face angle, loft_range not printed. The previous-models page prints only the year, so it carries no field paths and is kept in raw only."
+}

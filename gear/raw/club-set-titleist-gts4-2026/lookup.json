@@ -1,0 +1,75 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GTS4",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist GTS4 driver specs loft",
+      "results": [
+        {
+          "title": "Titleist GTS4 Driver",
+          "url": "https://www.titleist.com/product/gts4-driver/680C.html"
+        },
+        {
+          "title": "Titleist GTS4 Driver",
+          "url": "https://www.titleist.co.uk/golf-clubs/drivers/gts4"
+        },
+        {
+          "title": "titleist introduces new gts drivers",
+          "url": "https://www.titleist.com/teamtitleist/au/b/nzblog/posts/titleist-introduces-new-gts-drivers"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+      "title": "Titleist introduces new GTS drivers (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Lofts: \"8.0, 9.0, 10.0 (RH/LH)\"; \"CARLSBAD, Calif. (May 13, 2026)\"; \"GTS4 — Speed with maximum spin reduction\"",
+      "read": {
+        "variants.8-0": "8.0",
+        "variants.9-0": "9.0",
+        "variants.10-0": "10.0",
+        "appearance.head_shape": "NEW GTS4 driver"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gts4-driver/680C.html",
+      "title": "Titleist GTS4 Driver (live)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403, not fetched again",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.co.uk/golf-clubs/drivers/gts4",
+      "title": "Titleist UK GTS4",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403, not fetched again",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260719095300/https://www.titleist.com/product/gts4-driver/680C.html",
+      "title": "Titleist GTS4 Driver (archived 2026-07-19)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Head Size 460cc Loft Options 8°, 9°, 10° ... *58.5° is the standard lie angle for GTS2/3/4 in the A1 SureFit Hosel position. ... 45.5\" ... GTS4 Driver $699 ... Titleist Universal 360° ... Standard .580 52g / .600 50g",
+      "read": {
+        "variants.8-0.clubs.driver.loft_deg": "8°",
+        "variants.9-0.clubs.driver.loft_deg": "9°",
+        "variants.10-0.clubs.driver.loft_deg": "10°",
+        "lie_deg": "58.5°",
+        "length_in": "45.5\""
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/ : CARLSBAD, Calif. (May 13, 2026)",
+  "answer": "FOUND club-set-titleist-gts4-2026: 3 variants, 17 values from 2 pages; blank: shaft, flex, grip (several options), head weight, loft range, swing weight, face angle, bounce (not printed per loft)"
+}

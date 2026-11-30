@@ -1,0 +1,66 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GTS2 Driver",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist GTS2 driver specs loft shaft",
+      "results": [
+        {
+          "title": "Titleist GTS2 Driver",
+          "url": "https://www.titleist.com/product/gts2-driver/678C.html"
+        },
+        {
+          "title": "austads",
+          "url": "https://austads.com/products/titleist-gts2-driver"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+      "title": "Titleist Introduces New GTS Drivers",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "\"GTS2 — Speed with maximum stability\"; \"Lofts: 8.0, 9.0, 10.0, 11.0 (RH/LH)\"",
+      "read": {
+        "loft_deg": "8.0, 9.0, 10.0, 11.0"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gts2-driver/678C.html",
+      "title": "Titleist GTS2 Driver (live)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://austads.com/products/titleist-gts2-driver",
+      "title": "retailer: Austad's",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 429",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260720161430/https://www.titleist.com/product/gts2-driver/678C.html",
+      "title": "Titleist GTS2 Driver (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Lie*\nLength**\n8.0°\n9.0°\n10.0°\n11.0°\n58.5°\n45.5\"\n*58.5° is the standard lie angle for GTS2/3/4 in the A1 SureFit Hosel position.\nSureFit Hosel + Dual Weighting System",
+      "read": {
+        "lie_deg": "58.5°",
+        "length_in": "45.5\"",
+        "adjustable_hosel": "SureFit Hosel"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/ : announced May 13 2026, golf shops June 11",
+  "answer": "FOUND club-set-titleist-gts2-driver-2026: 4 variants, 16 values from 2 pages; blank: shaft/grip (several options), head weight, swing weight, loft range (no single figure printed)"
+}

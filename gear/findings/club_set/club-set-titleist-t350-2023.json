@@ -1,0 +1,131 @@
+{
+  "finding_id": "club-set-titleist-t350-2023",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "T350",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "loft_deg": 20.0,
+      "lie_deg": 61.5,
+      "length_in": 38.5,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "5i",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "loft_deg": 23.0,
+      "lie_deg": 62.0,
+      "length_in": 38.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "6i",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "loft_deg": 26.0,
+      "lie_deg": 62.5,
+      "length_in": 37.5,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "7i",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "loft_deg": 29.0,
+      "lie_deg": 63.0,
+      "length_in": 37.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "8i",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "loft_deg": 33.0,
+      "lie_deg": 63.5,
+      "length_in": 36.5,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "9i",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "loft_deg": 38.0,
+      "lie_deg": 64.0,
+      "length_in": 36.0,
+      "grip": "Titleist Universal 360"
+    },
+    {
+      "club": "pw",
+      "make": "Titleist",
+      "model": "T350",
+      "model_year": 2023,
+      "loft_deg": 43.0,
+      "lie_deg": 64.0,
+      "length_in": 35.75,
+      "grip": "Titleist Universal 360"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20251109133329/https://www.titleist.com/golf-clubs/irons/t350-2023",
+      "title": "Titleist T350 2023 irons page (archived 2025-11-09)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.4i.loft_deg",
+        "clubs.4i.lie_deg",
+        "clubs.4i.length_in",
+        "clubs.4i.grip",
+        "clubs.5i",
+        "clubs.5i.loft_deg",
+        "clubs.5i.lie_deg",
+        "clubs.5i.length_in",
+        "clubs.5i.grip",
+        "clubs.6i",
+        "clubs.6i.loft_deg",
+        "clubs.6i.lie_deg",
+        "clubs.6i.length_in",
+        "clubs.6i.grip",
+        "clubs.7i",
+        "clubs.7i.loft_deg",
+        "clubs.7i.lie_deg",
+        "clubs.7i.length_in",
+        "clubs.7i.grip",
+        "clubs.8i",
+        "clubs.8i.loft_deg",
+        "clubs.8i.lie_deg",
+        "clubs.8i.length_in",
+        "clubs.8i.grip",
+        "clubs.9i",
+        "clubs.9i.loft_deg",
+        "clubs.9i.lie_deg",
+        "clubs.9i.length_in",
+        "clubs.9i.grip",
+        "clubs.pw",
+        "clubs.pw.loft_deg",
+        "clubs.pw.lie_deg",
+        "clubs.pw.length_in",
+        "clubs.pw.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-t350-2023",
+  "notes": "Maker page is an archived copy (live page returned 403). The loft table has five unlabelled rows after the model tabs T100 T150 T200 T350 T400; the T350 row is taken as the fourth, which matches retailer listings (4i 20, PW 43) seen only in a search summary, not fetched. Lie and length rows are printed once for 3-W3. Wedges labelled only W and W2 are left out; the 3 iron has no T350 loft. Shafts have many options so shaft fields are blank. Year 2023 from the page URL slug and a retailer title only; the media-center page 404ed."
+}

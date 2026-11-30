@@ -1,0 +1,55 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GTS3 Driver",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist GTS3 driver specs loft",
+      "results": [
+        {
+          "title": "Titleist GTS3 Driver",
+          "url": "https://www.titleist.com/product/gts3-driver/679C.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+      "title": "Titleist Introduces New GTS Drivers",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Lofts: 8.0, 9.0, 10.0, 11.0 (RH/LH)",
+      "read": {
+        "variants.*.clubs.driver.loft_deg": "8.0, 9.0, 10.0, 11.0"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gts3-driver/679C.html",
+      "title": "live maker page",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403, not retried",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260809163511/https://www.titleist.com/product/gts3-driver/679C.html",
+      "title": "Titleist GTS3 Driver (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "tions | Driver Specs | Shafts | Grips | Scroll for more | Drivers                                             | GTS | 2 | GTS | 3 | GTS | 4 | Lie* | Length** | 8.0° | 9.0° | 10.0° | 11.0° | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH | RH/LH | - | 58.5° | 58.5° | 58.5° | 58.5° | 45.5\" | 45.5\" | 45.5\" | 45.5\" |                         *58.5° is the standard lie angle for  | GTS2/3/4 |  in the A1 SureFit Hosel position. | **44.5\" is the standard women's driver length. | **42.5\" is the standard junior/youth driver length. | × | × | × | × | × | × | × | × |                     Featured | Zoom |                 Mitsubishi Tensei 1K White RIP |                 Ideal for st",
+      "read": {
+        "lie": "58.5°",
+        "length": "45.5\"",
+        "lofts": "8.0° 9.0° 10.0° 11.0°",
+        "hosel": "SureFit Hosel"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/ : in golf shops worldwide beginning June 11; page marked New",
+  "answer": "FOUND club-set-titleist-gts3-driver-2026: 4 variants, 24 values from 2 pages; blank: shaft/flex/grip (several options), weights, swing weight, face angle, offset not printed per slot"
+}

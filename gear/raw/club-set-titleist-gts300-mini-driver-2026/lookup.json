@@ -1,0 +1,48 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GTS300 Mini Driver",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist GTS300 Mini Driver specs loft shaft",
+      "results": [
+        {
+          "title": "Titleist Introduces NEW GTS300 Mini Driver",
+          "url": "https://mediacenter.titleist.com/en-US/267629-titleist-introduces-new-gts300-mini-driver/"
+        },
+        {
+          "title": "Titleist GTS300 Mini Driver",
+          "url": "https://www.titleist.com/product/gts300-mini-driver/683C.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/267629-titleist-introduces-new-gts300-mini-driver/",
+      "title": "Titleist Introduces NEW GTS300 Mini Driver (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "\"Loft: 13.0\"; \"Dexterity: RH/LH\"; \"Head volume: 305cc\"; \"Standard lengths: 43.5” (Men’s), 42.5” (Women’s), 41.5” (Junior)\"; \"Standard lie: 56.0\"; \"CARLSBAD, Calif. (July 14, 2026)\"",
+      "read": {
+        "clubs.driver.loft_deg": "Loft: 13.0",
+        "clubs.driver.lie_deg": "Standard lie: 56.0",
+        "clubs.driver.length_in": "43.5” (Men’s)"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gts300-mini-driver/683C.html",
+      "title": "Titleist GTS300 Mini Driver",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/267629-titleist-introduces-new-gts300-mini-driver/ : CARLSBAD, Calif. (July 14, 2026)",
+  "answer": "FOUND club-set-titleist-gts300-mini-driver-2026: 1 slots or variants, 3 values from 1 pages; blank: shaft/grip (several options), weight, head weight, adjustability and all else unprinted or page blocked (titleist.com product page 403)"
+}

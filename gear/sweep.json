@@ -99,7 +99,8 @@
       "type": "driver",
       "source": "https://web.archive.org/web/2026/https://www.titleist.com/previous-models/drivers",
       "note": "shown June 2022, sold from autumn 2022",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr2-driver-2022"
     },
     {
       "id": "club-set-titleist-tsr3-driver-2022",
@@ -110,7 +111,8 @@
       "model_year": 2022,
       "type": "driver",
       "source": "https://web.archive.org/web/2026/https://www.titleist.com/previous-models/drivers",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr3-driver-2022"
     },
     {
       "id": "club-set-titleist-tsr4-2022",
@@ -122,7 +124,8 @@
       "type": "driver",
       "source": "https://web.archive.org/web/2026/https://www.titleist.com/previous-models/drivers",
       "note": "sold as a driver only, so no type word (the skill's step 2)",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr4-2022"
     },
     {
       "id": "club-set-titleist-tsr1-driver-2023",
@@ -134,7 +137,8 @@
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
       "note": "golf shops Feb 23 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr1-driver-2023"
     },
     {
       "id": "club-set-titleist-gt2-driver-2024",
@@ -146,7 +150,8 @@
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
       "note": "golf shops Aug 23 2024",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt2-driver-2024"
     },
     {
       "id": "club-set-titleist-gt3-driver-2024",
@@ -157,7 +162,8 @@
       "model_year": 2024,
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt3-driver-2024"
     },
     {
       "id": "club-set-titleist-gt4-2024",
@@ -169,7 +175,8 @@
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
       "note": "sold as a driver only, so no type word (the skill's step 2)",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt4-2024"
     },
     {
       "id": "club-set-titleist-gt1-driver-2025",
@@ -181,7 +188,8 @@
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-GB/245784-titleist-continues-metalwood-innovation-with-launch-of-new-gt1-driver-fairway-and-hybrid/",
       "note": "golf shops Feb 21 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gt1-driver-2025"
     },
     {
       "id": "club-set-titleist-gts2-driver-2026",
@@ -193,7 +201,8 @@
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
       "note": "announced May 13 2026, golf shops June 11",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gts2-driver-2026"
     },
     {
       "id": "club-set-titleist-gts3-driver-2026",
@@ -204,7 +213,8 @@
       "model_year": 2026,
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gts3-driver-2026"
     },
     {
       "id": "club-set-titleist-gts300-mini-driver-2026",
@@ -216,7 +226,8 @@
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/267629-titleist-introduces-new-gts300-mini-driver/",
       "note": "mini driver; announced July 14 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gts300-mini-driver-2026"
     },
     {
       "id": "club-set-titleist-gts4-2026",
@@ -228,7 +239,8 @@
       "type": "driver",
       "source": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
       "note": "sold as a driver only, so no type word (the skill's step 2)",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-gts4-2026"
     },
     {
       "id": "club-set-titleist-tsr2-fairway-2022",
@@ -240,7 +252,8 @@
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/",
       "note": "golf shops Sept 2022; the TSR2+ Fairway (a 13 degree head) is its variant: its name folds to this one's id",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr2-fairway-2022"
     },
     {
       "id": "club-set-titleist-tsr3-fairway-2022",
@@ -251,7 +264,8 @@
       "model_year": 2022,
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-US/217758-titleist-launches-new-tsr-fairway-metals/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr3-fairway-2022"
     },
     {
       "id": "club-set-titleist-tsr1-fairway-2023",
@@ -262,7 +276,8 @@
       "model_year": 2023,
       "type": "fairway",
       "source": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr1-fairway-2023"
     },
     {
       "id": "club-set-titleist-gt2-fairway-2024",
@@ -330,7 +345,8 @@
       "model_year": 2023,
       "type": "hybrid",
       "source": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr1-hybrid-2023"
     },
     {
       "id": "club-set-titleist-tsr2-hybrid-2023",
@@ -342,7 +358,8 @@
       "type": "hybrid",
       "source": "https://mediacenter.titleist.com/en-US/221494-titleist-introduces-new-tsr2-tsr3-hybrids",
       "note": "golf shops Feb 23 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr2-hybrid-2023"
     },
     {
       "id": "club-set-titleist-tsr3-hybrid-2023",
@@ -353,7 +370,8 @@
       "model_year": 2023,
       "type": "hybrid",
       "source": "https://mediacenter.titleist.com/en-US/221494-titleist-introduces-new-tsr2-tsr3-hybrids",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-tsr3-hybrid-2023"
     },
     {
       "id": "club-set-titleist-gt1-hybrid-2025",
@@ -401,7 +419,8 @@
       "type": "utility",
       "source": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons",
       "note": "golf shops Aug 21 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-t250-u-2025"
     },
     {
       "id": "club-set-titleist-u-505-2025",
@@ -413,7 +432,8 @@
       "type": "utility",
       "source": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons",
       "note": "next-generation U•505; the first U•505 (2021) is left out",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-u-505-2025"
     },
     {
       "id": "club-set-titleist-t100-2023",
@@ -425,7 +445,8 @@
       "type": "irons",
       "source": "https://mediacenter.titleist.com/en-US/228473-titleist-introduces-next-generation-t-series-irons-t100-t150-t200-and-t350/",
       "note": "maker's own (2023) label; Memorial 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-t100-2023"
     },
     {
       "id": "club-set-titleist-t150-2023",
@@ -449,7 +470,8 @@
       "type": "irons",
       "source": "https://mediacenter.titleist.com/en-US/228473-titleist-introduces-next-generation-t-series-irons-t100-t150-t200-and-t350/",
       "note": "2023 generation; includes the T200 Utility Build",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-t200-2023"
     },
     {
       "id": "club-set-titleist-t350-2023",
@@ -460,7 +482,8 @@
       "model_year": 2023,
       "type": "irons",
       "source": "https://mediacenter.titleist.com/en-US/228473-titleist-introduces-next-generation-t-series-irons-t100-t150-t200-and-t350/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-t350-2023"
     },
     {
       "id": "club-set-titleist-t100-2025",
@@ -472,7 +495,8 @@
       "type": "irons",
       "source": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
       "note": "next generation; shops Aug 21 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-t100-2025"
     },
     {
       "id": "club-set-titleist-t150-2025",
@@ -483,7 +507,8 @@
       "model_year": 2025,
       "type": "irons",
       "source": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-t150-2025"
     },
     {
       "id": "club-set-titleist-t250-2025",
@@ -507,7 +532,8 @@
       "model_year": 2025,
       "type": "irons",
       "source": "https://mediacenter.titleist.com/en-US/251760-titleist-launches-new-t-series-iron-lineup/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-t350-2025"
     },
     {
       "id": "club-set-titleist-vokey-design-sm9-2022",
@@ -553,7 +579,8 @@
       "type": "putter",
       "source": "https://mediacenter.titleist.com/en-US/212405-titleist-introduces-new-scotty-cameron-phantom-x-putters/",
       "note": "Heads: 5, 5.5, 7, 7.5, 9, 9.5, 12 (on sale Apr 15 2022); 5s, 11, 11.5 (Jun 17 2022).",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-scotty-cameron-phantom-x-2022"
     },
     {
       "id": "club-set-scotty-cameron-super-select-2023",
@@ -565,7 +592,8 @@
       "type": "putter",
       "source": "https://www.titleist.com/teamtitleist/b/tourblog/posts/titleist-introduces-new-scotty-cameron-super-select-putters",
       "note": "Heads: Newport, Newport Plus, Newport 2, Newport 2 Plus, Newport 2.5 Plus, Squareback 2 (Mar 17 2023); Fastback 1.5, Del Mar, GOLO 6, GOLO 6.5 (May 19 2023). Squareback 2 Long Design added May 17 2024.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-scotty-cameron-super-select-2023"
     },
     {
       "id": "club-set-scotty-cameron-phantom-2024",
@@ -577,7 +605,8 @@
       "type": "putter",
       "source": "https://mediacenter.titleist.com/en-US/233295-titleist-introduces-new-scotty-cameron-phantom-putters",
       "note": "Heads: 5, 5.5, 5s, 7, 7.5, 9, 9.5 (Mar 29 2024); 11, 11.5, 11 Long Design (May 17 2024).",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-scotty-cameron-phantom-2024"
     },
     {
       "id": "club-set-scotty-cameron-oc-2025",
@@ -589,7 +618,8 @@
       "type": "putter",
       "source": "https://www.titleist.com/teamtitleist/gb/b/weblog/posts/scotty-cameron-launches-new-oc-onset-center-low-torque-putters",
       "note": "Onset Center low-torque line, in shops Nov 14 2025: Phantom 11R OC, Studio Style Fastback OC; Phantom 5 OC later (2026 listing). Year inferred from search summary, page undated in snippet.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-scotty-cameron-oc-2025"
     },
     {
       "id": "club-set-scotty-cameron-phantom-2025",
@@ -601,7 +631,8 @@
       "type": "putter",
       "source": "https://www.worldwidegolfshops.com/insider/post/scotty-cameron-phantom-series-adds-more-exciting-options-for-golfers",
       "note": "Heads: 5.2, 7.2, announced Jan 2025, in shops Feb 14 2025 (per search summary of Titleist release); extends the 2024 Phantom line, listed separately as a 2025 release.",
-      "state": "todo"
+      "state": "not_found",
+      "why": "The 2025 Phantom 5.2 and 7.2 exist (a retailer's article names them), but no page printed a spec value: scottycameron.com and the retailers answered 403, and the only archived maker pages are the 2026 Phantom's, with a different insert (M45 P39)."
     },
     {
       "id": "club-set-scotty-cameron-studio-style-2025",
@@ -613,7 +644,8 @@
       "type": "putter",
       "source": "https://www.pgatour.com/article/news/equipment-report/2025/01/21/titleist-scotty-cameron-launches-new-2025-studio-style-putters-chain-link-face-inserts-newport-fastback-squareback-catalina",
       "note": "12 heads in shops Mar 14 2025 (Newport, Fastback, Squareback, Catalina among them); Santa Fe, Fastback 2, Fastback 2 Long Design added from Feb 12 2026.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-scotty-cameron-studio-style-2025"
     },
     {
       "id": "club-set-scotty-cameron-phantom-2026",
@@ -625,7 +657,8 @@
       "type": "putter",
       "source": "https://mediacenter.titleist.com/en-US/259188-scotty-cameron-introduces-new-phantom-mallet-putters/",
       "note": "Redesigned mallets with full-face Studio Carbon Steel insert, announced Jan 20 2026, in shops from Feb 27 2026; heads not enumerated (Phantom 5 OC is $549).",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-scotty-cameron-phantom-2026"
     },
     {
       "id": "bag-titleist-cart-14-stadry-2022",
@@ -636,7 +669,8 @@
       "model_year": 2022,
       "source": "https://www.titleist.co.uk/product/cart-14-stadry/23TGB70.html",
       "note": "Titleist pages label it 2022; reviews and retailers call it the 2023 model (National Club Golfer review 11 May 2023); no launch release found",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-cart-14-stadry-2023"
     },
     {
       "id": "bag-titleist-players-4-2023",
@@ -647,7 +681,8 @@
       "model_year": 2023,
       "source": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
       "note": "redesign introduced as new on 13 Apr 2023; an earlier Players 4 sold from 2021 or before",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-players-4-2023"
     },
     {
       "id": "bag-titleist-players-4-stadry-2023",
@@ -658,7 +693,8 @@
       "model_year": 2023,
       "source": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
       "note": "press release 13 Apr 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-players-4-stadry-2023"
     },
     {
       "id": "bag-titleist-players-5-2023",
@@ -724,7 +760,8 @@
       "model_year": 2022,
       "source": "https://mediacenter.titleist.com/en-US/209072-titleist-introduces-the-new-avx-golf-ball/",
       "note": "third generation, retail 4 Feb 2022; white and high optic yellow",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-avx-2022"
     },
     {
       "id": "ball-titleist-tour-soft-2022",
@@ -768,7 +805,8 @@
       "model_year": 2023,
       "source": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
       "note": "retail 25 Jan 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-pro-v1-2023"
     },
     {
       "id": "ball-titleist-pro-v1x-2023",
@@ -779,7 +817,8 @@
       "model_year": 2023,
       "source": "https://mygolfspy.com/news-opinion/titleist-pro-v1-and-pro-v1x-golf-balls-2023/",
       "note": "retail 25 Jan 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-pro-v1x-2023"
     },
     {
       "id": "ball-titleist-avx-2024",

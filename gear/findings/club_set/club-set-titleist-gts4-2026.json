@@ -1,0 +1,103 @@
+{
+  "finding_id": "club-set-titleist-gts4-2026",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "GTS4",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "8-0",
+      "name": "8.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS4",
+          "model_year": 2026,
+          "loft_deg": 8.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "9-0",
+      "name": "9.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS4",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "10-0",
+      "name": "10.0",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "GTS4",
+          "model_year": 2026,
+          "loft_deg": 10.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/265314-titleist-introduces-new-gts-drivers/",
+      "title": "maker: Titleist media center, Titleist introduces new GTS drivers",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.8-0",
+        "variants.9-0",
+        "variants.10-0",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260719095300/https://www.titleist.com/product/gts4-driver/680C.html",
+      "title": "maker: titleist.com GTS4 Driver product page (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.8-0.clubs.driver",
+        "variants.8-0.clubs.driver.loft_deg",
+        "variants.8-0.clubs.driver.lie_deg",
+        "variants.8-0.clubs.driver.length_in",
+        "variants.8-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.10-0.clubs.driver",
+        "variants.10-0.clubs.driver.loft_deg",
+        "variants.10-0.clubs.driver.lie_deg",
+        "variants.10-0.clubs.driver.length_in",
+        "variants.10-0.clubs.driver.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-gts4-2026",
+  "notes": "Year 2026 from the May 13, 2026 launch release. Live titleist.com refused fetch (403), so the archived copy is used. The spec table prints lie 58.5 and length 45.5 for the GTS family by loft row; lie is footnoted standard for GTS2/3/4. Shafts, flexes and grips have several options so are blank; head weight, loft range, face angle, swing weight not printed."
+}

@@ -1,0 +1,69 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "T250•U",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Titleist T250•U utility iron specs loft lie length",
+      "results": [
+        {
+          "title": "Titleist T250U Irons",
+          "url": "https://www.titleist.com/product/t250%E2%80%A2u/564C.html"
+        },
+        {
+          "title": "titleist t250 u utility iron",
+          "url": "https://austads.com/products/titleist-t250-u-utility-iron"
+        },
+        {
+          "title": "Titleist T250U Utility Iron Review",
+          "url": "https://www.golfmonthly.com/reviews/irons/titleist-t250u-utility-iron-review"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons",
+      "title": "Titleist Introduces New T250•U and U•505 Utility Irons (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "T250•U: 18 (2-iron), 20 (3-iron), 22 (4-iron) | T250•U, the more compact utility compared to U•505, is available in 2-, 3- and 4-iron models. | Both T250•U and U•505 irons feature high-strength, hollow-body steel constructions",
+      "read": {
+        "clubs.2i.loft_deg": "18",
+        "clubs.3i.loft_deg": "20",
+        "clubs.4i.loft_deg": "22",
+        "clubs.*.head_type": "high-strength, hollow-body steel constructions"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/t250%E2%80%A2u/564C.html",
+      "title": "Titleist T250U Irons",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.co.uk/golf-clubs/irons/t250u",
+      "title": "Titleist UK T250U",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://austads.com/products/titleist-t250-u-utility-iron",
+      "title": "retailer: Austad's",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 429",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons : available in golf shops beginning August 21 (2025 launch per the page's July 10 pre-order)",
+  "answer": "FOUND club-set-titleist-t250-u-2025: 3 slots or variants, 6 values from 1 pages; blank: everything but loft and head type (maker's pages 403 to fetch, no archive snapshot; shaft options several; retailer lie/length disagree so unused)"
+}

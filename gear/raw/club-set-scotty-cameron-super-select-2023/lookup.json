@@ -1,0 +1,176 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Scotty Cameron",
+    "model": "Super Select",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "Scotty Cameron Super Select 2023 Newport putter specs loft lie length",
+      "results": [
+        {
+          "title": "Super Select Newport",
+          "url": "https://scottycameron.com/archives/putters/2023/super-select/newport"
+        },
+        {
+          "title": "newport plus",
+          "url": "https://www.titleist.com/golf-clubs/putters/super-select/newport-plus"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.titleist.com/teamtitleist/b/tourblog/posts/titleist-introduces-new-scotty-cameron-super-select-putters",
+      "title": "Team Titleist blog",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260515105046/https://www.scottycameron.com/archives/putters/2023/super-select/newport/",
+      "title": "maker (archived): Scotty Cameron archive page, Super Select Newport",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\nFull Shaft\nGrip\nPistolini Plus\nWeights\n2 x 40 grams (33\")\n2 x 35 grams (34\")\n2 x 30 grams (35\")\n[passage] classic soft-bumpered blade",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolini Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20230125222753/https://www.scottycameron.com/putters/super-select/newport-plus/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport Plus",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\nFull Shaft\nGrip\nPistolini Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolini Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20230201195551/https://www.scottycameron.com/putters/super-select/newport-2/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport 2",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 Stainless Steel\nOffset\nFull Shaft\nGrip\nPistolini Plus\nWeights\n2 x 40 grams (33\")\n 2 x 35 grams (34\")\n 2 x 30 grams (35\")",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolini Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20230201190446/https://www.scottycameron.com/putters/super-select/newport-2-plus/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport 2 Plus",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 Stainless Steel\nOffset\nFull Shaft\nGrip\nPistolini Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolini Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20240414165946/https://www.scottycameron.com/putters/super-select/newport-2-5-plus/",
+      "title": "maker (archived): Scotty Cameron Super Select Newport 2.5 Plus",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\n3/4 Shaft\nGrip\nPistolini Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolini Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20230124104548/https://www.scottycameron.com/putters/super-select/squareback-2/",
+      "title": "maker (archived): Scotty Cameron Super Select Squareback 2",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\n3/4 Shaft\nGrip\nPistolini Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")\n[passage] a forgiving mid-mallet",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolini Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20240414170151/https://www.scottycameron.com/putters/super-select/fastback-1-5/",
+      "title": "maker (archived): Scotty Cameron Super Select Fastback 1.5",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\nFull Shaft\nGrip\nPistolero Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")\n[passage] a solid mid-mallet performer",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolero Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20230201193415/https://www.scottycameron.com/putters/super-select/del-mar/",
+      "title": "maker (archived): Scotty Cameron Super Select Del Mar",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\n3/4 Shaft\nGrip\nPistolero Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")\n[passage] compact mallet",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolero Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20230201195708/https://www.scottycameron.com/putters/super-select/golo-6/",
+      "title": "maker (archived): Scotty Cameron Super Select GOLO 6",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\nFull Shaft\nGrip\nPistolero Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")\n[passage] rounded compact mallet shape",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolero Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20240414182757/https://www.scottycameron.com/putters/super-select/golo-6-5/",
+      "title": "maker (archived): Scotty Cameron Super Select GOLO 6.5",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Specifications\nLoft\n3.5º\nLie\n70º\nLength\n33\", 34\", 35\"\nHead Material\n303 stainless steel\nOffset\n3/4 Shaft\nGrip\nPistolero Plus\nWeights\n2 x 20 grams (33\")\n 2 x 15 grams (34\")\n 2 x 10 grams (35\")",
+      "read": {
+        "loft": "3.5º",
+        "lie": "70º",
+        "head material": "303 stainless steel",
+        "grip": "Pistolero Plus",
+        "length": "33\", 34\", 35\" (three options, left blank)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://web.archive.org/web/20260515105046/https://www.scottycameron.com/archives/putters/2023/super-select/newport/ : 'Archival Putter 2023'",
+  "answer": "FOUND club-set-scotty-cameron-super-select-2023: 10 variants, 49 values from 10 pages; blank: lengths (33/34/35 options), offset text only, GOLO 6.5 head shape, finish and colours (not stated as defined values)"
+}

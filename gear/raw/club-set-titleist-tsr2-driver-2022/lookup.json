@@ -1,0 +1,57 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR2 Driver",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "Titleist TSR2 driver specifications loft lie length",
+      "results": [
+        {
+          "title": "TSR2 Driver",
+          "url": "https://titleist.com/golf-clubs/drivers/tsr2"
+        },
+        {
+          "title": "Titleist TSR2 Driver",
+          "url": "https://titleist.ca/golf-clubs/drivers/tsr2"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://titleist.com/golf-clubs/drivers/tsr2",
+      "title": "TSR2 Driver (live)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403 Forbidden",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260412022637/https://www.titleist.com/golf-clubs/drivers/tsr2",
+      "title": "Titleist TSR2 Driver (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "TSR2 Driver\nSPECIFICATIONS\nDrivers 8.0° 9.0° 10.0° 11.0° 12.0° ... TSR 2 RH/LH* RH/LH RH/LH RH/LH - ... Lie 58.5° Length 45.5\" ... SureFit Adjustability",
+      "read": {
+        "loft_deg": "8.0°, 9.0°, 10.0°, 11.0° (TSR 2 row)",
+        "lie_deg": "58.5°",
+        "length_in": "45.5\"",
+        "adjustable_hosel": "SureFit Adjustability"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20260615165321/https://www.titleist.com/previous-models/drivers",
+      "title": "Titleist previous models: Drivers (archived)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "TSR2 Driver\n2022 - 2024 \nDriver",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://web.archive.org/web/20260615165321/https://www.titleist.com/previous-models/drivers : 'TSR2 Driver 2022 - 2024'",
+  "answer": "FOUND club-set-titleist-tsr2-driver-2022: 4 variants, 16 values from 2 pages; blank: shaft/flex/grip (several options), head weight, swing weight, offset, face angle, loft range (not printed)"
+}

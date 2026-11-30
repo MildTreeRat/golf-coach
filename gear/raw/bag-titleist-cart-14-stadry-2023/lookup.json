@@ -1,0 +1,71 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Titleist",
+    "model": "Cart 14 StaDry",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "Titleist Cart 14 StaDry cart bag specifications weight dividers pockets",
+      "results": [
+        {
+          "title": "Cart Bags Cart 14 StaDry",
+          "url": "https://www.titleist.co.uk/product/cart-14-stadry/23TGB70.html"
+        }
+      ]
+    },
+    {
+      "query": "Titleist Cart 14 StaDry golf bag review 2023 weight pockets",
+      "results": [
+        {
+          "title": "titleist cart 14 2023 stadry golf bag review",
+          "url": "https://www.nationalclubgolfer.com/reviews/titleist-cart-14-2023-stadry-golf-bag-review"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.titleist.co.uk/product/cart-14-stadry/23TGB70.html",
+      "title": "Titleist UK",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://www.titleist.eu/product/cart-14-stadry/23TGB70.html",
+      "title": "Titleist EU",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://titleist.ca/product/cart-14-stadry/23TGB70.html",
+      "title": "Titleist CA",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://www.nationalclubgolfer.com/reviews/titleist-cart-14-2023-stadry-golf-bag-review",
+      "title": "retailer/review: National Club Golfer, Titleist Cart 14 2023 StaDry golf bag review",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "weighing in at just 2.7kg | 14-way club divider | It has a whopping nine pockets | It has a solid premium single strap | published: May 11, 2023 | the 2023 model might just be the best in class",
+      "read": {
+        "bag.weight_kg": "weighing in at just 2.7kg",
+        "bag.dividers": "14-way club divider",
+        "bag.pockets": "It has a whopping nine pockets",
+        "bag.straps": "It has a solid premium single strap",
+        "year": "the 2023 model might just be the best in class"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://www.nationalclubgolfer.com/reviews/titleist-cart-14-2023-stadry-golf-bag-review : the 2023 model might just be the best in class",
+  "answer": "FOUND bag-titleist-cart-14-stadry-2023: 1 bag, 5 values from 1 pages; blank: stand_legs, colours (maker pages 403, archive offline), weight/pockets from review only"
+}

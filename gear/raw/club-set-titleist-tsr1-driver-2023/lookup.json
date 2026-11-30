@@ -1,0 +1,37 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR1 Driver",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "Titleist TSR1 driver specs loft shaft Titleist.com",
+      "results": [
+        {
+          "title": "Titleist Introduces TSR1 Metals",
+          "url": "https://www.titleist.com/teamtitleist/b/tourblog/posts/titleist-introduces-tsr1-metals"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+      "title": "Titleist Introduces TSR1 Metals",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Driver: RH: 9°, 10°, 12° | LH: 10° (9° and 12° custom only); Driver: 45.75” (44.5” Ladies); Drivers: Golf Pride TV 360 Lite Gray Flat Cap; Driver and fairways: Mitsubishi MMT SpeedMesh 40 (Men's) and 35 (Ladies); As a maximum performance 460cc driver, TSR1 is roughly 40 grams lighter than TSR2,; available for pre-sale on Feb. 2 and in golf shops worldwide beginning Feb. 23",
+      "read": {
+        "loft_deg": "9°, 10°, 12°",
+        "length_in": "45.75”",
+        "grip": "Golf Pride TV 360 Lite Gray Flat Cap",
+        "head_type": "460cc driver"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch : golf shops worldwide beginning Feb. 23 (2023)",
+  "answer": "FOUND club-set-titleist-tsr1-driver-2023: 3 variants, 12 values from 1 page; blank: lie, weights, shaft (men's 40 and ladies 35 both named), flex, adjustable hosel not printed on the page"
+}

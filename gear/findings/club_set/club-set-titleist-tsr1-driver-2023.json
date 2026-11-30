@@ -1,0 +1,92 @@
+{
+  "finding_id": "club-set-titleist-tsr1-driver-2023",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "TSR1 Driver",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "9-degree",
+      "name": "9 degree",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "TSR1 Driver",
+          "model_year": 2023,
+          "head_type": "460cc",
+          "loft_deg": 9.0,
+          "length_in": 45.75,
+          "grip": "Golf Pride TV 360 Lite Gray Flat Cap"
+        }
+      ]
+    },
+    {
+      "id": "10-degree",
+      "name": "10 degree",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "TSR1 Driver",
+          "model_year": 2023,
+          "head_type": "460cc",
+          "loft_deg": 10.0,
+          "length_in": 45.75,
+          "grip": "Golf Pride TV 360 Lite Gray Flat Cap"
+        }
+      ]
+    },
+    {
+      "id": "12-degree",
+      "name": "12 degree",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Titleist",
+          "model": "TSR1 Driver",
+          "model_year": 2023,
+          "head_type": "460cc",
+          "loft_deg": 12.0,
+          "length_in": 45.75,
+          "grip": "Golf Pride TV 360 Lite Gray Flat Cap"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+      "title": "Titleist media center: Titleist Introduces TSR1 Metals",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.9-degree",
+        "variants.9-degree.clubs.driver",
+        "variants.9-degree.clubs.driver.loft_deg",
+        "variants.9-degree.clubs.driver.length_in",
+        "variants.9-degree.clubs.driver.grip",
+        "variants.9-degree.clubs.driver.head_type",
+        "variants.10-degree",
+        "variants.10-degree.clubs.driver",
+        "variants.10-degree.clubs.driver.loft_deg",
+        "variants.10-degree.clubs.driver.length_in",
+        "variants.10-degree.clubs.driver.grip",
+        "variants.10-degree.clubs.driver.head_type",
+        "variants.12-degree",
+        "variants.12-degree.clubs.driver",
+        "variants.12-degree.clubs.driver.loft_deg",
+        "variants.12-degree.clubs.driver.length_in",
+        "variants.12-degree.clubs.driver.grip",
+        "variants.12-degree.clubs.driver.head_type"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-titleist-tsr1-driver-2023",
+  "notes": "Model 'TSR1 Driver' (maker sells TSR1 driver, fairway, hybrid). Lofts 9/10/12 right-handed; 9 and 12 are custom-only left-handed. Length 45.75 in is the men's; ladies 44.5 in. Shaft left blank: page names MMT SpeedMesh 40 (men's) and 35 (ladies), two options. Lie, adjustable hosel, weights not printed on the page fetched."
+}

@@ -1,0 +1,241 @@
+{
+  "finding_id": "club-set-scotty-cameron-phantom-x-2022",
+  "kind": "club_set",
+  "make": "Scotty Cameron",
+  "model": "Phantom X",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "phantom-x-5",
+      "name": "Phantom X 5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-5-5",
+      "name": "Phantom X 5.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-5s",
+      "name": "Phantom X 5s",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-7",
+      "name": "Phantom X 7",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-7-5",
+      "name": "Phantom X 7.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-9",
+      "name": "Phantom X 9",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-9-5",
+      "name": "Phantom X 9.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-11",
+      "name": "Phantom X 11",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-11-5",
+      "name": "Phantom X 11.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    },
+    {
+      "id": "phantom-x-12",
+      "name": "Phantom X 12",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom X",
+          "model_year": 2022,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "grip": "Pistolero Plus"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "putter",
+      "make": "Scotty Cameron",
+      "model": "Phantom X",
+      "model_year": 2022,
+      "loft_deg": 3.5,
+      "lie_deg": 70.0,
+      "grip": "Pistolero Plus"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20260722/https://www.titleist.com/golf-clubs/putters/2022-phantom-x-5s",
+      "title": "2022 Phantom X 5s (titleist.com, archived copy): PHANTOM X SPECIFICATIONS table",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "clubs.putter",
+        "clubs.putter.loft_deg",
+        "clubs.putter.lie_deg",
+        "clubs.putter.grip",
+        "variants.phantom-x-5",
+        "variants.phantom-x-5.clubs.putter",
+        "variants.phantom-x-5.clubs.putter.loft_deg",
+        "variants.phantom-x-5.clubs.putter.lie_deg",
+        "variants.phantom-x-5.clubs.putter.grip",
+        "variants.phantom-x-5-5",
+        "variants.phantom-x-5-5.clubs.putter",
+        "variants.phantom-x-5-5.clubs.putter.loft_deg",
+        "variants.phantom-x-5-5.clubs.putter.lie_deg",
+        "variants.phantom-x-5-5.clubs.putter.grip",
+        "variants.phantom-x-5s",
+        "variants.phantom-x-5s.clubs.putter",
+        "variants.phantom-x-5s.clubs.putter.loft_deg",
+        "variants.phantom-x-5s.clubs.putter.lie_deg",
+        "variants.phantom-x-5s.clubs.putter.grip",
+        "variants.phantom-x-7",
+        "variants.phantom-x-7.clubs.putter",
+        "variants.phantom-x-7.clubs.putter.loft_deg",
+        "variants.phantom-x-7.clubs.putter.lie_deg",
+        "variants.phantom-x-7.clubs.putter.grip",
+        "variants.phantom-x-7-5",
+        "variants.phantom-x-7-5.clubs.putter",
+        "variants.phantom-x-7-5.clubs.putter.loft_deg",
+        "variants.phantom-x-7-5.clubs.putter.lie_deg",
+        "variants.phantom-x-7-5.clubs.putter.grip",
+        "variants.phantom-x-9",
+        "variants.phantom-x-9.clubs.putter",
+        "variants.phantom-x-9.clubs.putter.loft_deg",
+        "variants.phantom-x-9.clubs.putter.lie_deg",
+        "variants.phantom-x-9.clubs.putter.grip",
+        "variants.phantom-x-9-5",
+        "variants.phantom-x-9-5.clubs.putter",
+        "variants.phantom-x-9-5.clubs.putter.loft_deg",
+        "variants.phantom-x-9-5.clubs.putter.lie_deg",
+        "variants.phantom-x-9-5.clubs.putter.grip",
+        "variants.phantom-x-11",
+        "variants.phantom-x-11.clubs.putter",
+        "variants.phantom-x-11.clubs.putter.loft_deg",
+        "variants.phantom-x-11.clubs.putter.lie_deg",
+        "variants.phantom-x-11.clubs.putter.grip",
+        "variants.phantom-x-11-5",
+        "variants.phantom-x-11-5.clubs.putter",
+        "variants.phantom-x-11-5.clubs.putter.loft_deg",
+        "variants.phantom-x-11-5.clubs.putter.lie_deg",
+        "variants.phantom-x-11-5.clubs.putter.grip",
+        "variants.phantom-x-12",
+        "variants.phantom-x-12.clubs.putter",
+        "variants.phantom-x-12.clubs.putter.loft_deg",
+        "variants.phantom-x-12.clubs.putter.lie_deg",
+        "variants.phantom-x-12.clubs.putter.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-scotty-cameron-phantom-x-2022",
+  "notes": "Putters: one spec table prints loft, lie and featured grip for all ten models; all identical, so the base putter carries them and each variant repeats them. Lengths are 33, 34 or 35 in (options), left blank. Titleist's own table lists 11 and 11.5 as (2021) on the 5.5 page. Maker's scottycameron.com pages refused fetching (403)."
+}

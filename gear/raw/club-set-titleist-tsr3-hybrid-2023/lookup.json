@@ -1,0 +1,75 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR3 Hybrid",
+    "year": 2023,
+    "notes": "same release as TSR2 Hybrid"
+  },
+  "searches": [
+    {
+      "query": "Titleist TSR3 hybrid 19 21 24",
+      "results": [
+        {
+          "title": "2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-tsr3-hybrid"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221494-titleist-introduces-new-tsr2-tsr3-hybrids",
+      "title": "Titleist Introduces New TSR2 & TSR3 Hybrids",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "TSR3: ... RH and LH Lofts: 19°, 21°, 24°\n- Enhanced 5-position SureFit CG Adjustability\nStandard length: 40.5”, 40”, 39.5”\nFeatured Grip: Golf Pride Tour Velvet 360 Flat Cap | No Paint Fill\nCARLSBAD, Calif. (Jan. 16, 2023)\nin golf shops worldwide beginning Feb. 23.",
+      "read": {
+        "lofts": "19, 21, 24",
+        "head_type": "hybrid",
+        "grip": "Golf Pride Tour Velvet 360 Flat Cap | No Paint Fill",
+        "(not a hosel range)": "5-position SureFit CG Adjustability"
+      }
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/hybrids/tsr2",
+      "title": "TSR2 Hybrid specifications table including the TSR 3 row",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "| Hybrids | 18.0° | 19.0° | 20.0° | 21.0° | 23.0° | 24.0° | 26.0° | 29.0° |\n| TSR 3 | - | RH/LH | - | RH/LH | - | RH/LH | - | - |\n| Lie | 57.0° | 57.0° | 57.0° | 57.5° | 57.5° | 58.0° | 58.0° | 58.5° |\n| Length | 40.5\" | 40.5\" | 40.0\" | 40.0\" | 39.5\" | 39.5\" | 39.0\" | 38.5\" |",
+      "read": {
+        "19": "lie 57.0 length 40.5",
+        "21": "lie 57.5 length 40.0",
+        "24": "lie 58.0 length 39.5"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/hybrids/titleist-tsr3-hybrid",
+      "title": "Titleist TSR3 Hybrid | 2nd Swing",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "Right Handed 3 Hybrid 19°\nRight Handed 4 Hybrid 21°\nRight Handed 5 Hybrid 24°\nAvailable Lofts: 19, 21, 24 degrees\nStandard Lengths: 40.5”, 40”, 39.5”\nStock Grip: Golf Pride Tour Velvet 360 Flat Cap\n19° 57° 40.50\"\n21° 57.5° 40.00\"\n24° 58° 39.50\"",
+      "read": {
+        "3h": "3 Hybrid 19°",
+        "4h": "4 Hybrid 21°",
+        "5h": "5 Hybrid 24°"
+      }
+    },
+    {
+      "url": "https://www.rockbottomgolf.com/golf-clubs/hybrids/titleist-golf-tsr3-hybrid/",
+      "title": "Titleist Golf TSR3 Hybrid",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "Shaft Material: Graphite\n| 19 | 57 | 40.5 |\n| 21 | 57.5 | 40 |\n| 24 | 58 | 39.5 |",
+      "read": {
+        "shaft_material": "Graphite"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/221494-titleist-introduces-new-tsr2-tsr3-hybrids",
+    "words": "CARLSBAD, Calif. (Jan. 16, 2023); in golf shops worldwide beginning Feb. 23"
+  },
+  "answer": "FOUND club-set-titleist-tsr3-hybrid-2023: 3h 4h 5h. adjustable_hosel blank."
+}

@@ -89,7 +89,7 @@ done:
 | **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ✅ Done *(2026-11-25)* |
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ✅ Done *(2026-11-26)* — resumed; the first session was cut off before its commit |
 | **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ✅ Done *(2026-11-26)* — resumed; the flow found a duplicate key in M38's finding list, fixed |
-| **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ⬜ |
+| **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | 🔄 Started 2026-11-26 20:32 |
 | **P40** | 🔎 Sweep: TaylorMade | ⬜ |
 | **P41** | 🔎 Sweep: Callaway (with Odyssey putters) | ⬜ |
 | **P42** | 🔎 Sweep: Ping | ⬜ |
@@ -764,6 +764,10 @@ and the answer appearing. The drill flows still pass. The workspace runs once.
 **Decided (user, 2026-11-22)**: each lookup's subagent runs on **Sonnet**, and lookups run **one at a time**,
 never two subagents at once (P11 writes both into the skill). Parallel lookups on Opus spent the 5-hour
 usage limit within minutes in P11's first attempt.
+
+**Decided (user, 2026-11-29)**: Sonnet is out of weekly usage, so the remaining **P39** Titleist lookups
+(with Scotty Cameron) run on **Grok**, one at a time, on the same brief and through the same `gear-check`,
+with the model recorded as Grok. The Sonnet rule above still stands for P40–P45.
 
 **Decided (user, 2026-11-20)**: plain `curl` to web.archive.org is allowed when a maker's page refuses the fetcher (P11 writes it into the skill).
 
@@ -3898,3 +3902,24 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    another Simulator test (P37's finding 1).
 9. **For P47**: the docs naming `app/tool/` should list `gear_flow.sh` beside `gear_push.sh`, and
    those naming the integration tests `gear_flow_test.dart` and its two stages.
+
+### P39 (2026-11-26, cut off, then resumed 2026-11-29 and still open)
+
+1. **Resumed, and not finished.** The first session (Sonnet, one lookup at a time) had already
+   written 29 findings and one `not_found`, all uncommitted, and `gear-check gear/` passed them.
+   They were kept. This session, on Grok (`method.model` `grok-4.7`, the user's decision of
+   2026-11-29), added nine more and stopped with the row still 🔄. Titleist (with Scotty Cameron)
+   is 39 `found`, 1 `not_found`, 2 `seeded`, 26 `todo`. `gear-check gear/` passes 54 files.
+   `gear-bundle` wrote revision 4 (53 findings; the committed bundle was revision 3 with 15).
+   The bundle pin passes, all 53 finding files match the bundle's form (nine of the first
+   session's were rewritten from their bundle entries, values unchanged), and docs truth passes.
+2. **What this session found**, each checked before the next:
+   - TSR2 Fairway (2022): 3w 15°, 5w 18°, 7w 21°, and a TSR2+ variant at 13° (the release calls it a 3-wood). The 16.5° is sold as a 4-wood and there is no 4-wood slot, so it is not a club.
+   - TSR3 Fairway (2022): 3w 15°, 5w 18°, and a 13.5° 3-wood variant. 16.5° is left out: one retailer calls it a 3-wood HL, a 4-wood and a 3-wood.
+   - TSR1 Fairway (2023): 3w 15°, 5w 18°, 7w 20°. The 9-wood at 23° is custom only and has no slot. The release prints 180cc, kept in the raw file.
+   - TSR1 Hybrid (2023): 4h 20°, 5h 23°. 6H 26° and 7H 29° have no slot. Length is the table's "Length (TSR1)" row.
+   - TSR2 Hybrid (2023): 3h 18°, 4h 21°, 5h 24°. 2nd Swing prints lengths 0.75 inch under the maker's; the maker's are stored.
+   - TSR3 Hybrid (2023): 3h 19°, 4h 21°, 5h 24°. `adjustable_hosel` is blank: the release prints a SureFit CG track and not a hosel range.
+   - AVX (2022): urethane cover, 348 dimples, white and high optic yellow. Pieces and compression are blank (the release says multi-layered and "low compression", not a count or a number).
+   - Pro V1 (2023) and Pro V1x (2023), from one MyGolfSpy review: Pro V1 is three-piece; Pro V1x is called dual-core with no piece count, so pieces is blank. Both have a urethane cover and white and yellow. No dimple count. Compression is "high-80s" and "high 90s", not numbers.
+3. **For the resumer**: the 26 `todo` items are the GT and GTS fairways, the three GT hybrids, the three Vokey lines, five bags, and twelve balls (Tour Soft, TruFeel and Velocity for 2022 and 2026, AVX 2024 and 2026, TruFeel 2024, Pro V1x 2025, Pro V1x Left Dash 2026). Titleist Canada spec pages and the media center answered; titleist.com itself was not re-fetched. A search snippet is not a quote: Rock Bottom's fetched page did not contain the "#3 Hybrid" labels a search result had shown, and 2nd Swing's own listings were what named the hybrid slots. A 4-wood, a 6-hybrid, a 7-hybrid and a 9-wood have no `ClubId`, so those heads stay in the raw file. `gear/raw/club-set-titleist-t275/` is a NOT_FOUND for a model that is not a sweep item; nothing names it. The Phantom 2025 `not_found` and its raw folder were the first session's and were kept.

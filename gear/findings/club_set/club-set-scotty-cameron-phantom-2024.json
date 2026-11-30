@@ -1,0 +1,219 @@
+{
+  "finding_id": "club-set-scotty-cameron-phantom-2024",
+  "kind": "club_set",
+  "make": "Scotty Cameron",
+  "model": "Phantom",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "phantom-5",
+      "name": "Phantom 5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024,
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-5-5",
+      "name": "Phantom 5.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-5s",
+      "name": "Phantom 5s",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-7",
+      "name": "Phantom 7",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-7-5",
+      "name": "Phantom 7.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-9",
+      "name": "Phantom 9",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-9-5",
+      "name": "Phantom 9.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-11",
+      "name": "Phantom 11",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-11-5",
+      "name": "Phantom 11.5",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "phantom-11-long-design",
+      "name": "Phantom 11 Long Design",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Scotty Cameron",
+          "model": "Phantom",
+          "model_year": 2024
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/233295-titleist-introduces-new-scotty-cameron-phantom-putters",
+      "title": "maker: Titleist media centre, new Scotty Cameron Phantom putters",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.phantom-5",
+        "variants.phantom-5.clubs.putter",
+        "variants.phantom-5.appearance.head_shape",
+        "variants.phantom-5-5",
+        "variants.phantom-5-5.clubs.putter",
+        "variants.phantom-5-5.appearance.head_shape",
+        "variants.phantom-5s",
+        "variants.phantom-5s.clubs.putter",
+        "variants.phantom-5s.appearance.head_shape",
+        "variants.phantom-7",
+        "variants.phantom-7.clubs.putter",
+        "variants.phantom-7.appearance.head_shape",
+        "variants.phantom-7-5",
+        "variants.phantom-7-5.clubs.putter",
+        "variants.phantom-7-5.appearance.head_shape",
+        "variants.phantom-9",
+        "variants.phantom-9.clubs.putter",
+        "variants.phantom-9.appearance.head_shape",
+        "variants.phantom-9-5",
+        "variants.phantom-9-5.clubs.putter",
+        "variants.phantom-9-5.appearance.head_shape",
+        "variants.phantom-11",
+        "variants.phantom-11.clubs.putter",
+        "variants.phantom-11.appearance.head_shape",
+        "variants.phantom-11-5",
+        "variants.phantom-11-5.clubs.putter",
+        "variants.phantom-11-5.appearance.head_shape",
+        "variants.phantom-11-long-design",
+        "variants.phantom-11-long-design.clubs.putter",
+        "variants.phantom-11-long-design.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://web.archive.org/web/20260810195101/https://www.scottycameron.com/archives/putters/2024/phantom/phantom-5/",
+      "title": "maker: scottycameron.com Phantom 5 (2024 archive), archived",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "fields": [
+        "variants.phantom-5",
+        "variants.phantom-5.clubs.putter",
+        "variants.phantom-5.clubs.putter.loft_deg",
+        "variants.phantom-5.clubs.putter.lie_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "claude-sonnet-5-5"
+  },
+  "retrieved_at": "2026-11-27T02:33:33Z",
+  "raw_dir": "raw/club-set-scotty-cameron-phantom-2024",
+  "notes": "Putters: one variant per Phantom model, each a putter slot. Only the Phantom 5's loft and lie were read (maker's archived page); the other nine models' pages were live-403 or not archived, so their loft, lie and the rest are blank. Length is offered in several options (33, 34, 35 in), so left blank. head_shape mallet_putter from the press release's 'ten mallet models'."
+}

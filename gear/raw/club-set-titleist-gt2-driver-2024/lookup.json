@@ -1,0 +1,52 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "GT2 Driver",
+    "year": 2024
+  },
+  "searches": [
+    {
+      "query": "Titleist GT2 driver specifications loft shaft length",
+      "results": [
+        {
+          "title": "Titleist GT2 Metals",
+          "url": "https://www.titleist.com/product/gt2-driver/667C.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/",
+      "title": "Titleist Introduces All-New GT Driver Line",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "Lofts: 8.0, 9.0, 10.0, 11.0 (RH/LH) | Standard Length: 45.5” | Standard Lie: 58.5” | GT drivers are available in golf shops worldwide beginning Friday, August 23rd.",
+      "read": {
+        "loft": "8.0, 9.0, 10.0, 11.0",
+        "length": "45.5”",
+        "lie": "58.5”"
+      }
+    },
+    {
+      "url": "https://www.titleist.com/product/gt2-driver/667C.html",
+      "title": "Titleist GT2 Metals (live)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "HTTP 403",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20260415/https://www.titleist.com/product/gt2-driver/667C.html",
+      "title": "archived GT2 page",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": false,
+      "quoted": "multi-model comparison table, column order not clear",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/239661-titleist-introduces-all-new-gt-driver-line/ : available beginning Friday, August 23rd (2024)",
+  "answer": "FOUND club-set-titleist-gt2-driver-2024: 4 slots or variants, 17 values from 1 pages; blank: shaft, grip, head weight, hosel range (options or not printed)"
+}

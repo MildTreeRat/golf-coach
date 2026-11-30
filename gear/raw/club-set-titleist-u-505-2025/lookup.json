@@ -1,0 +1,28 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "U•505",
+    "year": 2025
+  },
+  "searches": [],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons",
+      "title": "Titleist Introduces New T250•U and U•505 Utility Irons (Titleist media center)",
+      "retrieved_at": "2026-11-27T02:33:33Z",
+      "used": true,
+      "quoted": "U•505: 16 (1-iron), 18 (2-iron), 20 (3-iron), 22 (4-iron)\nBoth T250•U and U•505 irons feature high-strength, hollow-body steel constructions.",
+      "read": {
+        "clubs.1i.loft_deg": "16",
+        "clubs.2i.loft_deg": "18",
+        "clubs.3i.loft_deg": "20",
+        "clubs.4i.loft_deg": "22",
+        "clubs.*.head_type": "hollow-body steel"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": "https://mediacenter.titleist.com/en-US/251761-titleist-introduces-new-t250-u-and-u-505-utility-irons : arrive in golf shops beginning Thursday, August 21 (2025 launch, July 10 pre-order)",
+  "answer": "FOUND club-set-titleist-u-505-2025: 4 slots, 8 values from 1 pages; blank: lie, length, shaft, grip, weights (not printed or several options)"
+}

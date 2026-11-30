@@ -1,0 +1,36 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "AVX",
+    "year": 2022,
+    "notes": "third generation, retail 4 Feb 2022; white and high optic yellow"
+  },
+  "searches": [],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/209072-titleist-introduces-the-new-avx-golf-ball/",
+      "title": "Titleist Introduces the New AVX Golf Ball",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "FAIRHAVEN, Mass. (Jan. 19, 2022) – Titleist introduces the third generation of its AVX golf ball\nwho prioritize distance and extremely soft feel in a urethane covered golf ball.\nWith AVX, the 348 catenary dimple pattern is optimized specifically for the low flight window of AVX\n• NEW 348 TETRAHEDRAL CATENARY AERODYNAMIC DIMPLE PATTERN\n– Increases the soft (urethane cover) over hard (high flex casing) differential\nAVX is offered in both white and high optic yellow, and will be available in golf shops worldwide beginning February 4, 2022.",
+      "read": {
+        "ball.cover": "urethane cover",
+        "ball.dimples": "348",
+        "variants": "white and high optic yellow",
+        "dated_by": {
+          "url": "https://mediacenter.titleist.com/en-US/209072-titleist-introduces-the-new-avx-golf-ball/",
+          "words": "FAIRHAVEN, Mass. (Jan. 19, 2022); golf shops worldwide beginning February 4, 2022"
+        },
+        "(unused) pieces": "multi-layered; core, high flex casing, urethane cover, no piece count",
+        "(unused) compression": "low compression"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/209072-titleist-introduces-the-new-avx-golf-ball/",
+    "words": "FAIRHAVEN, Mass. (Jan. 19, 2022); golf shops worldwide beginning February 4, 2022"
+  },
+  "answer": "FOUND ball-titleist-avx-2022: urethane cover, 348 dimples, white and high optic yellow; pieces and compression blank."
+}

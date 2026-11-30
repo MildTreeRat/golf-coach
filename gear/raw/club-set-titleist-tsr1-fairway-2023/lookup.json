@@ -1,0 +1,59 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "TSR1 Fairway",
+    "year": 2023,
+    "notes": "Start: https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch"
+  },
+  "searches": [
+    {
+      "query": "Titleist TSR1 fairway specifications",
+      "results": [
+        {
+          "title": "TSR1 Fairway",
+          "url": "https://www.titleist.ca/golf-clubs/fairways/tsr1"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+      "title": "Titleist Introduces TSR1 Metals",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "CARLSBAD, Calif. (Jan. 23, 2023) - Titleist introduces the final additions to its breakthrough TSR metalwood family with the launch of the new TSR1 driver, fairway and hybrid.\nTSR1 metals will be available for fittings and presale on Feb. 2 and in golf shops worldwide on Feb. 23.\nTSR1 fairways have a larger footprint than the TSR2 offerings at 180cc, however, TSR1 is 20 grams lighter.\nFairway: RH and LH: 3W (15°), 5W (18°), 7W (20°), 9W (23° | custom only)\nDriver and fairways: Mitsubishi MMT SpeedMesh 40 (Men’s) and 35 (Ladies)\nTSR1 Standard Lengths\nFairway: 43”, 42”, 41.5”, 41” (Ladies 1” under men’s stock build)\nFairways: Golf Pride TV 360 Lite Plus Dark Gray Flat Cap\nin golf shops worldwide beginning Feb. 23.",
+      "read": {
+        "clubs.3w.loft_deg": "3W (15°)",
+        "clubs.5w.loft_deg": "5W (18°)",
+        "clubs.7w.loft_deg": "7W (20°)",
+        "(not a club) 9W": "9W (23° | custom only)",
+        "(not used) head volume": "180cc",
+        "dated": "Jan. 23, 2023; shops Feb. 23"
+      }
+    },
+    {
+      "url": "https://www.titleist.ca/golf-clubs/fairways/tsr1",
+      "title": "TSR1 Fairway | Ultra-Lightweight Fairway Wood | Titleist",
+      "retrieved_at": "2026-11-30T04:11:31Z",
+      "used": true,
+      "quoted": "TSR1 Fairway | Ultra-Lightweight Fairway Wood | Titleist\n- SureFit Adjustability\n| Fairways | 13.0° | 13.5° | 15° | 16.5° | 18.0° | 20.0° | 21.0° | 23.0° |\n| TSR 1 | - | - | RH/LH | - | RH/LH | RH/LH | - | RH/LH |\n| Lie | 56.5° | 56.5° | 56.5° | 57° | 57.5° | 58° | 58° | 58.5° |\n| Length | 43\" | 43\" | 43\" | 43\" | 42\" | 41.5\" | 41.5\" | 41.0\" |\n#### Golf Pride Tour Velvet 360° Lite Plus Dark Gray Flat Cap",
+      "read": {
+        "appearance.head_shape": "Fairway Wood",
+        "3w": "15° lie 56.5 length 43",
+        "5w": "18° lie 57.5 length 42",
+        "7w": "20° lie 58 length 41.5",
+        "(not a club) 23": "lie 58.5 length 41.0",
+        "grip": "Golf Pride Tour Velvet 360° Lite Plus Dark Gray Flat Cap",
+        "adjustable_hosel": "SureFit Adjustability"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/221487-titleist-introduces-tsr1-metals-ultra-lightweight-designs-for-effortless-distance-and-launch",
+    "words": "CARLSBAD, Calif. (Jan. 23, 2023); in golf shops worldwide beginning Feb. 23"
+  },
+  "answer": "FOUND club-set-titleist-tsr1-fairway-2023: 3w 5w 7w from 2 maker pages; blank: 9W 23° (no slot, custom only), shaft and flex (two weights), volume stored only in raw."
+}
