@@ -1,0 +1,46 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "Velocity",
+    "year": 2022,
+    "notes": "the sweep source was a news reprint; the maker's release is this page"
+  },
+  "searches": [
+    {
+      "query": "Titleist Velocity golf ball February 2022",
+      "results": [
+        {
+          "title": "Built for Distance: Titleist Introduces the New Velocity Golf Ball",
+          "url": "https://mediacenter.titleist.com/en-US/209487-built-for-distance-titleist-introduces-the-new-velocity-golf-ball/"
+        },
+        {
+          "title": "The Golf News Net",
+          "url": "https://thegolfnewsnet.com/ryan_ballengee/2022/02/03/titleist-introduces-new-velocity-and-trufeel-golf-balls-125220/amp"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/209487-built-for-distance-titleist-introduces-the-new-velocity-golf-ball/",
+      "title": "Titleist Media Center: Velocity, 3 February 2022",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "February 3 2022. REFORMULATED NaZ+ COVER. A spherically-tiled 350 Octahedral DIMPLE DESIGN. higher compression core. Standard White Velocity is available Feb. 4. Matte Orange, Matte Green and New Matte Blue will be available beginning Oct. 1, 2022.",
+      "read": {
+        "ball.cover": "NaZ+ COVER",
+        "ball.dimples": "350 Octahedral",
+        "colours": "White, Matte Orange, Matte Green, Matte Blue",
+        "(not stored) pieces": "core and cover, no count",
+        "(not stored) compression": "higher compression"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/209487-built-for-distance-titleist-introduces-the-new-velocity-golf-ball/",
+    "words": "February 3 2022; shops February 4"
+  },
+  "answer": "FOUND ball-titleist-velocity-2022"
+}

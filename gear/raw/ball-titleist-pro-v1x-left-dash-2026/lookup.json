@@ -1,0 +1,56 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "Pro V1x Left Dash",
+    "year": 2026,
+    "notes": "sold as -Pro V1x"
+  },
+  "searches": [
+    {
+      "query": "Titleist Pro V1x Left Dash 2026 retail",
+      "results": [
+        {
+          "title": "US retail release",
+          "url": "https://mediacenter.titleist.com/en-US/259181-titleist-introduces-new-pro-v1x-left-dash-pro-v1x-golf-balls/"
+        },
+        {
+          "title": "Tour debut",
+          "url": "https://mediacenter.titleist.com/en-GB/254091-now-on-tour-new-titleist-pro-v1x-left-dash-pro-v1x/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259181-titleist-introduces-new-pro-v1x-left-dash-pro-v1x-golf-balls/",
+      "title": "Titleist Media Center: Left Dash retail, 7 January 2026",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "January 7 2026. designated by –Pro V1x on its sidestamp. A thinner cast urethane cover. a spherically-tiled 348 tetrahedral dimple design. faster high gradient dual core. thicker, high-flex casing layer. available in golf shops worldwide beginning Wednesday, January 21.",
+      "read": {
+        "ball.cover": "cast urethane cover",
+        "ball.dimples": "348 tetrahedral",
+        "appearance.print_text": "–Pro V1x on its sidestamp",
+        "(not stored) pieces": "dual core, casing and cover, no count",
+        "(not stored) colour": "none named"
+      }
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-GB/254091-now-on-tour-new-titleist-pro-v1x-left-dash-pro-v1x/",
+      "title": "Titleist Media Center: Left Dash on tour, 8 September 2025",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": false,
+      "quoted": "September 8 2025. Pro V1x Left Dash (designated by –Pro V1x on its sidestamp). The page prints no dimple count, cover material or colour.",
+      "read": {
+        "(not a field)": "tour debut only"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/259181-titleist-introduces-new-pro-v1x-left-dash-pro-v1x-golf-balls/",
+    "words": "January 7 2026; golf shops worldwide beginning January 21"
+  },
+  "answer": "FOUND ball-titleist-pro-v1x-left-dash-2026"
+}

@@ -1,0 +1,42 @@
+{
+  "finding_id": "ball-titleist-tour-soft-2022",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Tour Soft",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "cover": "4CE grafted",
+    "dimples": 346
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/214467-new-titleist-tour-soft-optimizes-aerodynamics-for-exceptional-tee-through-green-performance/",
+      "title": "Titleist Media Center: New Titleist Tour Soft (19 May 2022)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/ball-titleist-tour-soft-2022",
+  "notes": "Pieces is blank: the release names a core and a 4CE grafted cover and does not say how many pieces. Compression is \"soft\", not a number. Dimples are the printed 346. In shops 20 May 2022."
+}

@@ -1,0 +1,38 @@
+{
+  "finding_id": "bag-titleist-players-s5-2026",
+  "kind": "bag",
+  "make": "Titleist",
+  "model": "Players S5",
+  "model_year": 2026,
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 5,
+    "pockets": 10,
+    "weight_kg": 2.27,
+    "straps": 2,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
+      "title": "Titleist Media Center: Players S4, Players S4 StaDry and Players S5 (18 February 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/bag-titleist-players-s5-2026",
+  "notes": "The release's own heading is Players S5, not Players S5 StaDry. Legs are the S4 section's leg security, which this section says the S5 uses the same of. No colour is named. Weight converted from 5 lb."
+}

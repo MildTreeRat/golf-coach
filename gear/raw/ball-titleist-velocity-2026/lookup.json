@@ -1,0 +1,41 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "Velocity",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist Velocity 2026",
+      "results": [
+        {
+          "title": "Titleist Media Center: NEW Velocity Golf Balls (21 January 2026)",
+          "url": "https://mediacenter.titleist.com/en-US/259486-titleist-introduces-new-velocity-golf-balls"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259486-titleist-introduces-new-velocity-golf-balls",
+      "title": "Titleist Media Center: NEW Velocity Golf Balls (21 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "January 21 2026. a slightly firmer ionomer cover. An improved 350 octahedral dimple design. offered in white as well as green and orange. now available in golf shops worldwide. reducing the overall compression of Velocity through a softer core formulation.",
+      "read": {
+        "ball.cover": "ionomer cover",
+        "ball.dimples": "350 octahedral",
+        "colours": "white, green and orange",
+        "(not stored) pieces": "a core and a cover are named, not a piece count",
+        "(not stored) compression": "compression is discussed and not given as a number"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/259486-titleist-introduces-new-velocity-golf-balls",
+    "words": "January 21 2026; now available"
+  },
+  "answer": "FOUND ball-titleist-velocity-2026"
+}

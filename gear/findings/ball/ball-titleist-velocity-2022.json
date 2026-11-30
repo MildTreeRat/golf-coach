@@ -1,0 +1,52 @@
+{
+  "finding_id": "ball-titleist-velocity-2022",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Velocity",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "matte-orange",
+      "name": "Matte Orange"
+    },
+    {
+      "id": "matte-green",
+      "name": "Matte Green"
+    },
+    {
+      "id": "matte-blue",
+      "name": "Matte Blue"
+    }
+  ],
+  "ball": {
+    "cover": "NaZ+",
+    "dimples": 350
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/209487-built-for-distance-titleist-introduces-the-new-velocity-golf-ball/",
+      "title": "Titleist Media Center: Built for Distance, the New Velocity (3 February 2022)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.matte-orange",
+        "variants.matte-green",
+        "variants.matte-blue"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/ball-titleist-velocity-2022",
+  "notes": "Pieces is blank: the release names an LSX core and a NaZ+ cover and does not say how many pieces. Compression is \"higher compression\", not a number. Dimples are the printed 350. White on 4 February 2022; Matte Orange, Matte Green and Matte Blue on 1 October 2022."
+}

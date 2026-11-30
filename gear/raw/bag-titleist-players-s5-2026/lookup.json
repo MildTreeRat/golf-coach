@@ -1,0 +1,49 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Titleist",
+    "model": "Players S5",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist Players S5 2026 stand bag",
+      "results": [
+        {
+          "title": "Titleist Media Center: Players S4, Players S4 StaDry and Players S5 (18 February 2026)",
+          "url": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
+      "title": "Titleist Media Center: Players S4, Players S4 StaDry and Players S5 (18 February 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "The Players S5 Stand Bag features the same redesigned stand system, premium double strap and durable materials as the S4 but with a 5-way top cuff. New 5-way top cuff. Top Cuff: 5 | Weight (lbs): 5 | Pockets: 10 | Strap: Premium Double. The S4 section of this release says reliable leg security.",
+      "read": {
+        "bag.bag_type": "Players S5 Stand Bag",
+        "bag.dividers": "Top Cuff: 5; 5-way top cuff",
+        "bag.pockets": "Pockets: 10",
+        "bag.weight_kg": "Weight (lbs): 5",
+        "bag.straps": "Strap: Premium Double",
+        "bag.stand_legs": "the same redesigned stand system as the S4, whose section says leg security"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "5 lb",
+      "value": 2.27,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
+    "words": "February 18 2026"
+  },
+  "answer": "FOUND bag-titleist-players-s5-2026"
+}

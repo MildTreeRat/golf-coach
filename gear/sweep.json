@@ -552,7 +552,8 @@
       "model_year": 2022,
       "type": "wedge",
       "source": "https://web.archive.org/web/2026/https://www.titleist.com/previous-models/wedges",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-vokey-design-sm9-2022"
     },
     {
       "id": "club-set-titleist-vokey-design-sm10-2024",
@@ -563,7 +564,8 @@
       "model_year": 2024,
       "type": "wedge",
       "source": "https://web.archive.org/web/2026/https://www.titleist.com/previous-models/wedges",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-vokey-design-sm10-2024"
     },
     {
       "id": "club-set-titleist-vokey-design-sm11-2026",
@@ -575,7 +577,8 @@
       "type": "wedge",
       "source": "https://mediacenter.titleist.com/en-US/259217-titleist-introduces-new-vokey-design-sm11-wedges/",
       "note": "shops Feb 20 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-titleist-vokey-design-sm11-2026"
     },
     {
       "id": "club-set-scotty-cameron-phantom-x-2022",
@@ -713,7 +716,8 @@
       "model_year": 2023,
       "source": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
       "note": "press release 13 Apr 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-players-5-2023"
     },
     {
       "id": "bag-titleist-players-4-carbon-2025",
@@ -724,7 +728,8 @@
       "model_year": 2025,
       "source": "https://golfbusinessnews.com/news/new-products/titleist-launches-new-golf-bag-lineup/",
       "note": "at retail by 4 Mar 2025 per Golf Business News",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-players-4-carbon-2025"
     },
     {
       "id": "bag-titleist-players-s4-2026",
@@ -735,7 +740,8 @@
       "model_year": 2026,
       "source": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
       "note": "press release 18 Feb 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-players-s4-2026"
     },
     {
       "id": "bag-titleist-players-s4-stadry-2026",
@@ -746,7 +752,8 @@
       "model_year": 2026,
       "source": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
       "note": "press release 18 Feb 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-players-s4-stadry-2026"
     },
     {
       "id": "bag-titleist-players-s5-2026",
@@ -757,7 +764,8 @@
       "model_year": 2026,
       "source": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
       "note": "press release 18 Feb 2026; some regional titles say Players S5 StaDry",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-titleist-players-s5-2026"
     },
     {
       "id": "ball-titleist-avx-2022",
@@ -780,7 +788,8 @@
       "model_year": 2022,
       "source": "https://mediacenter.titleist.com/en-US/214467-new-titleist-tour-soft-optimizes-aerodynamics-for-exceptional-tee-through-green-performance/",
       "note": "third generation, 19 May 2022, on sale 20 May",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-tour-soft-2022"
     },
     {
       "id": "ball-titleist-trufeel-2022",
@@ -791,7 +800,8 @@
       "model_year": 2022,
       "source": "https://mediacenter.titleist.com/en-US/209489-titleist-introduces-new-trufeel-golf-ball/",
       "note": "Feb 2022",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-trufeel-2022"
     },
     {
       "id": "ball-titleist-velocity-2022",
@@ -802,7 +812,8 @@
       "model_year": 2022,
       "source": "https://thegolfnewsnet.com/ryan_ballengee/2022/02/03/titleist-introduces-new-velocity-and-trufeel-golf-balls-125220/amp",
       "note": "Feb 2022",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-velocity-2022"
     },
     {
       "id": "ball-titleist-pro-v1-2023",
@@ -837,7 +848,8 @@
       "model_year": 2024,
       "source": "https://mediacenter.titleist.com/en-CA/233518-titleist-introduces-next-generation-avx-golf-balls/",
       "note": "retail 24 Jan 2024",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-avx-2024"
     },
     {
       "id": "ball-titleist-trufeel-2024",
@@ -848,7 +860,8 @@
       "model_year": 2024,
       "source": "https://mediacenter.titleist.com/en-CA/233514-titleist-introduces-new-trufeel-the-softest-titleist-golf-ball/",
       "note": "release 10 Jan 2024, retail 24 Jan 2024",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-trufeel-2024"
     },
     {
       "id": "ball-titleist-pro-v1-2025",
@@ -871,7 +884,8 @@
       "model_year": 2025,
       "source": "https://mediacenter.titleist.com/en-US/245600-titleist-introduces-new-pro-v1-and-pro-v1x-golf-balls/",
       "note": "retail 25 Jan 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-pro-v1x-2025"
     },
     {
       "id": "ball-titleist-avx-2026",
@@ -882,7 +896,8 @@
       "model_year": 2026,
       "source": "https://mediacenter.titleist.com/en-US/259277-titleist-introduces-new-avx-golf-balls/",
       "note": "retail 21 Jan 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-avx-2026"
     },
     {
       "id": "ball-titleist-pro-v1x-left-dash-2026",
@@ -893,7 +908,8 @@
       "model_year": 2026,
       "source": "https://mediacenter.titleist.com/en-GB/254091-now-on-tour-new-titleist-pro-v1x-left-dash-pro-v1x/",
       "note": "tour debut 8 Sep 2025; release of retail ball 8 Jan 2026 (mediacenter en-AU 259250), sold as -Pro V1x",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-pro-v1x-left-dash-2026"
     },
     {
       "id": "ball-titleist-tour-soft-2026",
@@ -904,7 +920,8 @@
       "model_year": 2026,
       "source": "https://mediacenter.titleist.com/en-US/259487-titleist-introduces-new-tour-soft-golf-balls",
       "note": "release 21 Jan 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-tour-soft-2026"
     },
     {
       "id": "ball-titleist-velocity-2026",
@@ -915,7 +932,8 @@
       "model_year": 2026,
       "source": "https://mediacenter.titleist.com/en-US/259486-titleist-introduces-new-velocity-golf-balls",
       "note": "release 21 Jan 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-titleist-velocity-2026"
     },
     {
       "id": "club-set-taylormade-kalea-premier-driver-2022",

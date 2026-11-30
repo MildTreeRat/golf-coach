@@ -1,0 +1,41 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "Tour Soft",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "Titleist Tour Soft 2022 golf ball",
+      "results": [
+        {
+          "title": "Titleist Media Center: New Titleist Tour Soft (19 May 2022)",
+          "url": "https://mediacenter.titleist.com/en-US/214467-new-titleist-tour-soft-optimizes-aerodynamics-for-exceptional-tee-through-green-performance/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/214467-new-titleist-tour-soft-optimizes-aerodynamics-for-exceptional-tee-through-green-performance/",
+      "title": "Titleist Media Center: New Titleist Tour Soft (19 May 2022)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "May 19 2022. third generation Tour Soft. Thin 4CE grafted COVER formulation. New 346 quadrilateral dipyramid DIMPLE DESIGN. available in golf shops worldwide beginning May 20 in White and Yellow (#1-4). same soft compression as the current generation.",
+      "read": {
+        "ball.cover": "Thin 4CE grafted COVER",
+        "ball.dimples": "346 quadrilateral dipyramid",
+        "colours": "White and Yellow",
+        "(not stored) compression": "same soft compression",
+        "(not stored) pieces": "a core and a cover are named, not a piece count"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/214467-new-titleist-tour-soft-optimizes-aerodynamics-for-exceptional-tee-through-green-performance/",
+    "words": "May 19 2022; shops May 20"
+  },
+  "answer": "FOUND ball-titleist-tour-soft-2022"
+}

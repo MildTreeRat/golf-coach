@@ -1,0 +1,41 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "Tour Soft",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist Tour Soft 2026",
+      "results": [
+        {
+          "title": "Titleist Media Center: NEW Tour Soft Golf Balls (21 January 2026)",
+          "url": "https://mediacenter.titleist.com/en-US/259487-titleist-introduces-new-tour-soft-golf-balls"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259487-titleist-introduces-new-tour-soft-golf-balls",
+      "title": "Titleist Media Center: NEW Tour Soft Golf Balls (21 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "January 21 2026. A new 386 quadrilateral dipyramid dimple pattern. elastomer cover blend. offered in white and yellow. now available in golf shops worldwide.",
+      "read": {
+        "ball.cover": "elastomer cover blend",
+        "ball.dimples": "386 quadrilateral dipyramid",
+        "colours": "white and yellow",
+        "(not stored) pieces": "a core and a cover are named, not a piece count",
+        "(not stored) compression": "very soft, not a number"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/259487-titleist-introduces-new-tour-soft-golf-balls",
+    "words": "January 21 2026; now available"
+  },
+  "answer": "FOUND ball-titleist-tour-soft-2026"
+}

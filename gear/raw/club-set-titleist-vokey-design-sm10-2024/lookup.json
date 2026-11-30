@@ -1,0 +1,70 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "Vokey Design SM10",
+    "year": 2024,
+    "notes": null
+  },
+  "searches": [
+    {
+      "query": "Titleist Vokey SM10 wedge specifications loft bounce grind",
+      "results": [
+        {
+          "title": "Vokey SM10 Wedges",
+          "url": "https://www.titleist.com/golf-clubs/wedges/sm10"
+        },
+        {
+          "title": "Titleist Introduces New Vokey Design SM10 Wedges",
+          "url": "https://mediacenter.titleist.com/en-US/233293-titleist-introduces-new-vokey-design-sm10-wedges/"
+        },
+        {
+          "title": "Titleist Adds 58.06K, 60.06K",
+          "url": "https://mediacenter.titleist.com/en-US/245568-titleist-adds-58-06k-60-06k-lob-wedge-models-to-vokey-design-sm10-lineup/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.titleist.com/golf-clubs/wedges/sm10",
+      "title": "Titleist: Vokey SM10 Wedges",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "Pitching (46°-48°): 46.10 46° 10° F 35.75\" D3; 48.10 48° 10° F 35.75\" D3. Gap (50°-52°): 50.08 50° 8° F 35.50\" D3; 50.12 50° 12° F 35.50\" D3; 52.08 52° 8° F 35.50\" D3; 52.12 52° 12° F 35.50\" D3. Sand (54°-56°): 54.08 54° 8° M 35.25\" D5; 54.10 54° 10° S 35.25\" D5; 54.12 54° 12° D 35.25\" D5; 54.14 54° 14° F 35.25\" D5; 56.08 56° 8° M 35.25\" D5; 56.10 56° 10° S 35.25\" D5; 56.12 56° 12° D 35.25\" D5; 56.14 56° 14° F 35.25\" D5. Lob (58°-62°): 58.04 58° 4° T 35.00\" D5; 58.08 58° 8° M 35.00\" D5; 58.10 58° 10° S 35.00\" D5; 58.12 58° 12° D 35.00\" D5; 58.14 58° 14° K 35.00\" D5; 60.04 60° 4° T 35.00\" D5; 60.08 60° 8° M 35.00\" D5; 60.10 60° 10° S 35.00\" D5; 60.12 60° 12° D 35.00\" D5; 60.14 60° 14° K 35.00\" D5; 62.08 62° 8° M 35.00\" D5. Target swingweight is based on stock specs and may vary based on customization. Standard lie angle for all models is 64°. Ladies length is -1\" from standard lengths listed above. Choose Your Finish: Tour Chrome, Nickel, Jet Black and Raw.",
+      "read": {
+        "table": "25 models as quoted",
+        "(not stored) ladies length": "-1 inch from standard"
+      }
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-US/233293-titleist-introduces-new-vokey-design-sm10-wedges/",
+      "title": "Titleist Media Center: SM10 introduction (22 January 2024)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": false,
+      "quoted": "January 22 2024. six different tour-proven sole grinds (F, S, M, K, T and D) – with a total of 25 unique loft, bounce and grind combinations. Full loft, grind and bounce options: 46.10F, 48.10F, 50.08F, 50.12F, 52.08F, 52.12F, 54.08M, 54.10S, 54.12D, 54.14F, 56.08M, 56.10S, 56.12D, 54.14F, 58.04T, 58.08M, 58.10S, 58.12D, 58.14K, 60.04T, 60.08M, 60.10S, 60.12D, 60.14K, 62.08M. STOCK SHAFT AND GRIP Shaft: True Temper Dynamic Gold S200 | Grip: NEW Titleist Universal 360 Grip. in golf shops worldwide March 8. three finishes: Tour Chrome, Jet Black, and a new Nickel finish. A Raw finish is also available through custom order.",
+      "read": {
+        "(not a field) year": "22 January 2024; shops 8 March 2024",
+        "(not stored) list typo": "54.14F is printed twice and 56.14F is not in this list"
+      }
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-US/245568-titleist-adds-58-06k-60-06k-lob-wedge-models-to-vokey-design-sm10-lineup/",
+      "title": "Titleist Media Center: 58.06K and 60.06K (16 January 2025)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "January 16 2025. the addition of two new tour-proven offerings – the 58.06K and 60.06K lob wedges. we crafted a K Grind sole with 6 degrees of effective bounce. now 27 different loft, bounce and grind combinations. The SM10 58.14K and 60.14K wedges have 14 degrees of bounce ... while the SM10 58.06K and 60.06K wedges have 6 degrees of bounce. in golf shops worldwide beginning Friday, March 7. Available in Tour Chrome, Jet Black and Nickel finishes. Raw finish available for custom only.",
+      "read": {
+        "variants.58-06-k": "58.06K lob wedge, 6 degrees of bounce, K grind",
+        "variants.60-06-k": "60.06K lob wedge, 6 degrees of bounce, K grind",
+        "(not stored) length lie swing weight": "not printed for these two"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/233293-titleist-introduces-new-vokey-design-sm10-wedges/",
+    "words": "January 22 2024; golf shops worldwide March 8"
+  },
+  "answer": "FOUND club-set-titleist-vokey-design-sm10-2024: 27 variants. 25 from the specification table; 58.06 K and 60.06 K from the 2025 extension, without length, lie or swing weight."
+}

@@ -1,0 +1,41 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "Pro V1x",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "Titleist Pro V1x 2025",
+      "results": [
+        {
+          "title": "Titleist Media Center: New Pro V1 and Pro V1x (13 January 2025)",
+          "url": "https://mediacenter.titleist.com/en-US/245600-titleist-introduces-new-pro-v1-and-pro-v1x-golf-balls/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/245600-titleist-introduces-new-pro-v1-and-pro-v1x-golf-balls/",
+      "title": "Titleist Media Center: New Pro V1 and Pro V1x (13 January 2025)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "January 13 2025. NEW Pro V1x features a new faster high gradient dual-core. Pro V1x's spherically tiled 348 tetrahedral dimple design. soft cast Urethane Elastomer Cover. available in both White and High Optic Yellow, in golf shops worldwide on January 25. the dual core Pro V1x must pass more than 120 quality checks.",
+      "read": {
+        "ball.cover": "soft cast Urethane Elastomer Cover",
+        "ball.dimples": "348 tetrahedral",
+        "colours": "White and High Optic Yellow",
+        "(not stored) pieces": "dual-core, not a piece count",
+        "(not stored) compression": "firmer feel, not a number"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/245600-titleist-introduces-new-pro-v1-and-pro-v1x-golf-balls/",
+    "words": "January 13 2025; shops January 25"
+  },
+  "answer": "FOUND ball-titleist-pro-v1x-2025"
+}

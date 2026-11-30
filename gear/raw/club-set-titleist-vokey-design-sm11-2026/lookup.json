@@ -1,0 +1,52 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "Vokey Design SM11",
+    "year": 2026,
+    "notes": "shops Feb 20 2026"
+  },
+  "searches": [
+    {
+      "query": "Titleist Vokey Design SM11 wedge specifications 2026",
+      "results": [
+        {
+          "title": "Vokey Design SM11",
+          "url": "https://www.titleist.com/product/vokey-sm11/MASTER-SM11.html"
+        },
+        {
+          "title": "Titleist Newsroom SM11",
+          "url": "https://mediacenter.titleist.com/en-US/259072-titleist-introduces-new-vokey-design-sm11-wedges/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.titleist.com/product/vokey-sm11/MASTER-SM11.html",
+      "title": "Titleist: Vokey SM11",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "Pitching (44°-48°): 44.10 44° 10° F 35.75\" D3; 46.10 46° 10° F 35.75\" D3; 48.10 48° 10° F 35.75\" D3. Gap: 50.08 50° 8° F 35.50\" D3; 50.12 50° 12° F 35.50\" D3; 52.08 52° 8° F 35.50\" D3; 52.12 52° 12° F 35.50\" D3. Sand: 54.08 54° 8° M; 54.10 54° 10° S; 54.12 54° 12° D; 54.14 54° 14° F; 56.08 56° 8° M; 56.10 56° 10° S; 56.12 56° 12° D; 56.14 56° 14° F; each 35.25\" D5. Lob (58°-60°): 58.04 58° 4° T; 58.06 58° 6° K; 58.08 58° 8° M; 58.10 58° 10° S; 58.12 58° 12° D; 58.12 58° 12° K; 60.04 60° 4° T; 60.06 60° 6° K; 60.08 60° 8° M; 60.10 60° 10° S; 60.12 60° 12° D; 60.12 60° 12° K; each 35.00\" D5. Standard lie angle for all models is 64°. Ladies' length is -1,\" and Junior length is -2\" from standard lengths listed above. Grip table: Titleist Universal 360. Finishes: Tour Chrome, Nickel, Jet Black and Raw. 27 distinct configurations.",
+      "read": {
+        "table": "27 models"
+      }
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259072-titleist-introduces-new-vokey-design-sm11-wedges/",
+      "title": "Titleist Media Center: SM11 (19 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": false,
+      "quoted": "January 19 2026. 27 unique configurations of six tour-proven grinds: F, S, M, D, K and T. New to the lineup is the 44.10F. The higher-bounce K Grind lob wedge (58.12K, 60.12K) now features 12 degrees of bounce, having measured at 14 degrees previously. Full matrix: 44.10F, 46.10F, 48.10F, 50.08F, 50.12F, 52.08F, 52.12F, 54.08M, 54.10S, 54.12D, 54.14F, 56.08M, 56.10S, 56.12D, 56.14F, 58.04T, 58.06K, 58.08M, 58.10S, 58.12D, 58.12K, 60.04T, 60.06K, 60.08M, 60.10S, 60.12D, 60.12K. Grip: Titleist Universal 360. in golf shops worldwide beginning Friday, Feb. 20. Tour Chrome, Nickel and Jet Black. Raw custom.",
+      "read": {
+        "(not a field) year": "19 January 2026; shops 20 February 2026"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/259072-titleist-introduces-new-vokey-design-sm11-wedges/",
+    "words": "January 19 2026; golf shops worldwide on Feb. 20"
+  },
+  "answer": "FOUND club-set-titleist-vokey-design-sm11-2026: 27 variants from the product specification table."
+}

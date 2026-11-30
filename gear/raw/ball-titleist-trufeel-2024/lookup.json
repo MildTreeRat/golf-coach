@@ -1,0 +1,41 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "TruFeel",
+    "year": 2024
+  },
+  "searches": [
+    {
+      "query": "Titleist TruFeel 2024 golf ball",
+      "results": [
+        {
+          "title": "Titleist Media Center: Titleist Introduces New TruFeel (10 January 2024)",
+          "url": "https://mediacenter.titleist.com/en-CA/233514-titleist-introduces-new-trufeel-the-softest-titleist-golf-ball/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-CA/233514-titleist-introduces-new-trufeel-the-softest-titleist-golf-ball/",
+      "title": "Titleist Media Center: Titleist Introduces New TruFeel (10 January 2024)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "January 10 2024. Softer 3.0 TruFlex cover. spherically tiled 376 tetrahedral dimple design. New TruFeel golf balls (White) will be available in golf shops worldwide on January 24, 2024. Yellow TruFeel will be available on March 1, 2024 with Matte Red available on May 15, 2024.",
+      "read": {
+        "ball.cover": "3.0 TruFlex cover",
+        "ball.dimples": "376 tetrahedral",
+        "colours": "White, Yellow, Matte Red",
+        "(not stored) pieces": "a core and a cover are named, not a piece count",
+        "(not stored) compression": "ultra-soft, not a number"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-CA/233514-titleist-introduces-new-trufeel-the-softest-titleist-golf-ball/",
+    "words": "January 10 2024; White in shops January 24"
+  },
+  "answer": "FOUND ball-titleist-trufeel-2024"
+}

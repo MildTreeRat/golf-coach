@@ -1,0 +1,47 @@
+{
+  "finding_id": "ball-titleist-velocity-2026",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Velocity",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "green",
+      "name": "Green"
+    },
+    {
+      "id": "orange",
+      "name": "Orange"
+    }
+  ],
+  "ball": {
+    "cover": "ionomer",
+    "dimples": 350
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259486-titleist-introduces-new-velocity-golf-balls",
+      "title": "Titleist Media Center: NEW Velocity Golf Balls (21 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.green",
+        "variants.orange"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/ball-titleist-velocity-2026",
+  "notes": "Pieces is blank. Compression is not a number. Dimples are the printed 350. Colours are white, green and orange. In shops 21 January 2026."
+}

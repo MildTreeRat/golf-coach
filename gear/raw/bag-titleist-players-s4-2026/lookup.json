@@ -1,0 +1,49 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Titleist",
+    "model": "Players S4",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist Players S4 2026 stand bag",
+      "results": [
+        {
+          "title": "Titleist Media Center: Players S4, Players S4 StaDry and Players S5 (18 February 2026)",
+          "url": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
+      "title": "Titleist Media Center: Players S4, Players S4 StaDry and Players S5 (18 February 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "The Players S4 Stand Bag features an all-new stand system and top cuff. Redesigned stand system for reliable leg security and stability. New 4-way top cuff. Top Cuff: 4 | Weight (lbs): 4.8 | Pockets: 8 | Strap: Premium Double. February 18 2026. available now.",
+      "read": {
+        "bag.bag_type": "Players S4 Stand Bag",
+        "bag.dividers": "Top Cuff: 4; 4-way top cuff",
+        "bag.pockets": "Pockets: 8",
+        "bag.weight_kg": "Weight (lbs): 4.8",
+        "bag.straps": "Strap: Premium Double",
+        "bag.stand_legs": "reliable leg security and stability"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "4.8 lb",
+      "value": 2.18,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/261693-titleist-introduces-new-players-s4-players-s4-stadry-and-players-s5-stand-bags/",
+    "words": "February 18 2026; available now in golf shops"
+  },
+  "answer": "FOUND bag-titleist-players-s4-2026"
+}

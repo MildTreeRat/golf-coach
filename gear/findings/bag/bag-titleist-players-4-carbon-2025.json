@@ -1,0 +1,62 @@
+{
+  "finding_id": "bag-titleist-players-4-carbon-2025",
+  "kind": "bag",
+  "make": "Titleist",
+  "model": "Players 4 Carbon",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "black",
+      "name": "black"
+    },
+    {
+      "id": "navy",
+      "name": "navy"
+    },
+    {
+      "id": "marble",
+      "name": "marble"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 4,
+    "pockets": 6,
+    "weight_kg": 1.41,
+    "straps": 2,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://www.titleist.com/product/players-4-carbon/25TBSX5.html",
+      "title": "Titleist: Players 4 Carbon Stand Bag",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://golfbusinessnews.com/news/new-products/titleist-launches-new-golf-bag-lineup/",
+      "title": "Golf Business News: Titleist launches new golf bag lineup (4 March 2025)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "variants.black",
+        "variants.navy",
+        "variants.marble"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/bag-titleist-players-4-carbon-2025",
+  "notes": "The product page's specification table prints 3.1 lb, which converts to 1.41 kg. The same page also says just over 3 pounds. Golf Business News prints 1.4 kg and is not stored. Colours black, navy and marble are that report's, and the product page fetch did not name them. No hex was printed. In the 2025 collection, at retail on 4 March 2025."
+}

@@ -1,0 +1,34 @@
+{
+  "finding_id": "ball-titleist-pro-v1x-left-dash-2026",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Pro V1x Left Dash",
+  "model_year": 2026,
+  "ball": {
+    "cover": "cast urethane",
+    "dimples": 348
+  },
+  "appearance": {
+    "print_text": "–Pro V1x"
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259181-titleist-introduces-new-pro-v1x-left-dash-pro-v1x-golf-balls/",
+      "title": "Titleist Media Center: NEW Pro V1x Left Dash (7 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "appearance.print_text"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/ball-titleist-pro-v1x-left-dash-2026",
+  "notes": "Pieces is blank: the release names a dual core, a casing layer and a cast urethane cover, and it does not give a piece count. Compression is \"firmer feel\", not a number. Dimples are the printed 348. The sidestamp is –Pro V1x. No colour is named. In shops 21 January 2026. The September 2025 tour note names the model and the same sidestamp and prints no specification."
+}

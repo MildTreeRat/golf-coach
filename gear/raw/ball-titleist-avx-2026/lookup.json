@@ -1,0 +1,40 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "AVX",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Titleist AVX 2026",
+      "results": [
+        {
+          "title": "Titleist Media Center: NEW AVX Golf Balls (14 January 2026)",
+          "url": "https://mediacenter.titleist.com/en-US/259277-titleist-introduces-new-avx-golf-balls/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259277-titleist-introduces-new-avx-golf-balls/",
+      "title": "Titleist Media Center: NEW AVX Golf Balls (14 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "January 14 2026. The advantage of AVX is that it's a three-piece golf ball. Having the core, the casing layer and the cover. new reformulated urethane cover. Optimized aerodynamics with 346 quadrilateral dipyramid catenary dimple design. offered in white and high-optic yellow. available in golf shops worldwide beginning Wednesday, Jan. 21.",
+      "read": {
+        "ball.pieces": "a three-piece golf ball",
+        "ball.cover": "urethane cover",
+        "ball.dimples": "346",
+        "colours": "white and high-optic yellow"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/259277-titleist-introduces-new-avx-golf-balls/",
+    "words": "January 14 2026; shops January 21"
+  },
+  "answer": "FOUND ball-titleist-avx-2026"
+}

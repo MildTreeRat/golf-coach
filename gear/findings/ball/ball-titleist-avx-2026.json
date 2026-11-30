@@ -1,0 +1,44 @@
+{
+  "finding_id": "ball-titleist-avx-2026",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "AVX",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "high-optic-yellow",
+      "name": "High Optic Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "urethane",
+    "dimples": 346
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259277-titleist-introduces-new-avx-golf-balls/",
+      "title": "Titleist Media Center: NEW AVX Golf Balls (14 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.high-optic-yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/ball-titleist-avx-2026",
+  "notes": "Pieces is the release's \"three-piece golf ball\", named as core, casing layer and cover. Compression is \"very soft\", not a number. Dimples are the printed 346. In shops 21 January 2026."
+}

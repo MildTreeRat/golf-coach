@@ -1,0 +1,84 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Titleist",
+    "model": "Vokey Design SM9",
+    "year": 2022,
+    "notes": "source https://web.archive.org/web/2026/https://www.titleist.com/previous-models/wedges"
+  },
+  "searches": [
+    {
+      "query": "Titleist Vokey Design SM9 wedge specifications loft lie bounce grind 2022",
+      "results": [
+        {
+          "title": "Vokey SM9 Golf Wedges - Spin Milled | Titleist",
+          "url": "https://www.titleist.com/golf-clubs/wedges/sm9"
+        },
+        {
+          "title": "Titleist Introduces New Vokey Design SM9 Wedges",
+          "url": "https://mediacenter.titleist.com/en-US/209155-titleist-introduces-new-vokey-design-sm9-wedges/"
+        },
+        {
+          "title": "Titleist Vokey Design SM9 Wedge | Dick's Sporting Goods",
+          "url": "https://www.dickssportinggoods.com/p/titleist-vokey-design-sm9-wedge-22ttlmsm9brshstllwdg/22ttlmsm9brshstllwdg"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.titleist.com/golf-clubs/wedges/sm9",
+      "title": "Titleist: Vokey SM9 Golf Wedges",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "PITCHING WEDGES | 46.10 | 46° | 10° | F | 35.75\" | LOB WEDGES | 58.04 | 58° | 4° | T | 35.00\"\n| 48.10 | 48° | 10° | F | 35.75\" | | 58.08 | 58° | 8° | M | 35.00\"\nGAP WEDGES | 50.08 | 50° | 8° | F | 35.50\" | | 58.10 | 58° | 10° | S | 35.00\"\n| 50.12 | 50° | 12° | F | 35.50\" | | 58.12 | 58° | 12° | D | 35.00\"\n| 52.08 | 52° | 8° | F | 35.50\" | | 58.14 | 58° | 14° | K | 35.00\"\n| 52.12 | 52° | 12° | F | 35.50\" | | 60.04 | 60° | 4° | L | 35.00\"\nSAND WEDGES | 54.10 | 54° | 10° | S | 35.25\" | | 60.04 | 60° | 4° | T | 35.00\"\n| 54.12 | 54° | 12° | D | 35.25\" | | 60.08 | 60° | 8° | M | 35.00\"\n| 54.14 | 54° | 14° | F | 35.25\" | | 60.10 | 60° | 10° | S | 35.00\"\n| 56.08 | 56° | 8° | M | 35.25\" | | 60.12 | 60° | 12° | D | 35.00\"\n| 56.10 | 56° | 10° | S | 35.25\" | | 60.14 | 60° | 14° | K | 35.00\"\n| 56.12 | 56° | 12° | D | 35.25\" | | 62.08 | 62° | 8° | M | 35.00\"\n| 56.14 | 56° | 14° | F | 35.25\" |\nStandard Lie Angle for all models is 64°\nTrue Temper Dynamic Gold | S200 | 130g | 1.6° | Low\nKBS Tour Lite 95 | Wedge | 95g | 2° | Mid/High\nTensei AM2 Red (Regular) | R | 65g | 3.0° | High\nTensei AM2 Red (Ladies) | L | 56g | 3.0° | High\nGolf Pride Tour Velvet 360 White Flat Cap\nSharper Shotmaking ... the T Grind ... Now part of the SM9 family.",
+      "read": {
+        "variants.46-10-f.clubs.pw": "46.10 loft 46° bounce 10° grind F length 35.75\"",
+        "variants.48-10-f.clubs.pw": "48.10 loft 48° bounce 10° grind F length 35.75\"",
+        "variants.50-08-f.clubs.gw": "50.08 loft 50° bounce 8° grind F length 35.5\"",
+        "variants.50-12-f.clubs.gw": "50.12 loft 50° bounce 12° grind F length 35.5\"",
+        "variants.52-08-f.clubs.gw": "52.08 loft 52° bounce 8° grind F length 35.5\"",
+        "variants.52-12-f.clubs.gw": "52.12 loft 52° bounce 12° grind F length 35.5\"",
+        "variants.54-10-s.clubs.sw": "54.10 loft 54° bounce 10° grind S length 35.25\"",
+        "variants.54-12-d.clubs.sw": "54.12 loft 54° bounce 12° grind D length 35.25\"",
+        "variants.54-14-f.clubs.sw": "54.14 loft 54° bounce 14° grind F length 35.25\"",
+        "variants.56-08-m.clubs.sw": "56.08 loft 56° bounce 8° grind M length 35.25\"",
+        "variants.56-10-s.clubs.sw": "56.10 loft 56° bounce 10° grind S length 35.25\"",
+        "variants.56-12-d.clubs.sw": "56.12 loft 56° bounce 12° grind D length 35.25\"",
+        "variants.56-14-f.clubs.sw": "56.14 loft 56° bounce 14° grind F length 35.25\"",
+        "variants.58-04-t.clubs.lw": "58.04 loft 58° bounce 4° grind T length 35.0\"",
+        "variants.58-08-m.clubs.lw": "58.08 loft 58° bounce 8° grind M length 35.0\"",
+        "variants.58-10-s.clubs.lw": "58.10 loft 58° bounce 10° grind S length 35.0\"",
+        "variants.58-12-d.clubs.lw": "58.12 loft 58° bounce 12° grind D length 35.0\"",
+        "variants.58-14-k.clubs.lw": "58.14 loft 58° bounce 14° grind K length 35.0\"",
+        "variants.60-04-l.clubs.lw": "60.04 loft 60° bounce 4° grind L length 35.0\"",
+        "variants.60-04-t.clubs.lw": "60.04 loft 60° bounce 4° grind T length 35.0\"",
+        "variants.60-08-m.clubs.lw": "60.08 loft 60° bounce 8° grind M length 35.0\"",
+        "variants.60-10-s.clubs.lw": "60.10 loft 60° bounce 10° grind S length 35.0\"",
+        "variants.60-12-d.clubs.lw": "60.12 loft 60° bounce 12° grind D length 35.0\"",
+        "variants.60-14-k.clubs.lw": "60.14 loft 60° bounce 14° grind K length 35.0\"",
+        "variants.62-08-m.clubs.lw": "62.08 loft 62° bounce 8° grind M length 35.0\""
+      }
+    },
+    {
+      "url": "https://mediacenter.titleist.com/en-US/209155-titleist-introduces-new-vokey-design-sm9-wedges/",
+      "title": "Titleist Media Center: Titleist Introduces New Vokey Design SM9 Wedges (24 January 2022)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": false,
+      "quoted": "January 24 2022, 08:50 (EST). The new SM9 wedges are Vokey's most versatile, accurate and forgiving yet, offering six grind options and a total of 23 different models ranging in lofts from 46* to 62* for precision fitting. The wedges are available in three finishes – Tour Chrome, Brushed Steel and Jet Black – with Raw as a custom option. Vokey's six Tour-proven sole grinds – F, S, M, K, L and D. STOCK SHAFT and GRIP Shaft: True Temper Dynamic Gold S200 | Grip: Tour Velvet 360 White. They arrive in golf shops on March 11, 2022.",
+      "read": {
+        "(not a field) year": "January 24 2022; shops March 11, 2022",
+        "(not a field) launch count": "six grinds, 23 models; T grind is not in this release",
+        "(not stored) stock shaft": "True Temper Dynamic Gold S200",
+        "(not stored) stock grip": "Tour Velvet 360 White",
+        "(not stored) finishes": "Tour Chrome, Brushed Steel, Jet Black; Raw custom"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/209155-titleist-introduces-new-vokey-design-sm9-wedges/",
+    "words": "January 24 2022; golf shops on March 11, 2022"
+  },
+  "answer": "FOUND club-set-titleist-vokey-design-sm9-2022: 25 variants, loft lie bounce grind and length from the product page; blank: shaft, flex, grip and finish, because the page lists four shafts and the release lists three finishes."
+}

@@ -1,0 +1,47 @@
+{
+  "finding_id": "ball-titleist-trufeel-2022",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "TruFeel",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "high-optic-yellow",
+      "name": "High Optic Yellow"
+    },
+    {
+      "id": "matte-red",
+      "name": "Matte Red"
+    }
+  ],
+  "ball": {
+    "cover": "TruFlex",
+    "dimples": 376
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/209489-titleist-introduces-new-trufeel-golf-ball/",
+      "title": "Titleist Media Center: Titleist Introduces New TruFeel Golf Ball (3 February 2022)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.high-optic-yellow",
+        "variants.matte-red"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/ball-titleist-trufeel-2022",
+  "notes": "Pieces is blank. Compression is \"low compression\", not a number. Dimples are the printed 376. White and High Optic Yellow on 4 February 2022; Matte Red on 1 October 2022."
+}

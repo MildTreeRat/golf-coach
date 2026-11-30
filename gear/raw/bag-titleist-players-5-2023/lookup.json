@@ -1,0 +1,48 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Titleist",
+    "model": "Players 5",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "Titleist Players 5 2023 stand bag",
+      "results": [
+        {
+          "title": "Titleist Media Center: Players 4 StaDry, Players 4 and Players 5 (13 April 2023)",
+          "url": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
+      "title": "Titleist Media Center: Players 4 StaDry, Players 4 and Players 5 (13 April 2023)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "The 2023 Players 4 StaDry, Players 4 and Players 5 stand bags are available now in golf shops worldwide. The re-designed Players 5 Stand Bag is optimized for convenience, durability and ease of use. Larger than the Players 4 model, the Players 5 delivers a versatile design that features abundant storage, a premium double strap and an all-new, 5-way top cuff. Top Cuff: 5 | Weight (lbs): 4.3 | Pockets: 7 | Strap: Premium Double | Price: $265. dated April 13 2023.",
+      "read": {
+        "bag.bag_type": "Players 5 Stand Bag; the release's stand bags",
+        "bag.dividers": "Top Cuff: 5; 5-way top cuff",
+        "bag.pockets": "Pockets: 7",
+        "bag.weight_kg": "Weight (lbs): 4.3",
+        "bag.straps": "Strap: Premium Double"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "4.3 lb",
+      "value": 1.95,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/224838-titleist-introduces-new-players-4-stadry-players-4-and-players-5-stand-bags/",
+    "words": "April 13 2023; available now"
+  },
+  "answer": "FOUND bag-titleist-players-5-2023"
+}

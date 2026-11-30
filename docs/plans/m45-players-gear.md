@@ -89,7 +89,7 @@ done:
 | **P36** | 🍎 Scanning: capture behind the LiDAR check, USDZ import, every image kept | ✅ Done *(2026-11-25)* |
 | **P37** | 🍎 Fitting a scanned head, and switching back to the generated one | ✅ Done *(2026-11-26)* — resumed; the first session was cut off before its commit |
 | **P38** | 🍎 The whole gear flow on the Simulator, scripted (`app/tool/gear_flow.sh`) | ✅ Done *(2026-11-26)* — resumed; the flow found a duplicate key in M38's finding list, fixed |
-| **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | 🔄 Started 2026-11-26 20:32 |
+| **P39** | 🔎 Sweep: Titleist (with Scotty Cameron putters) | ✅ Done *(2026-11-30)* — resumed; 68 items, none left todo |
 | **P40** | 🔎 Sweep: TaylorMade | ⬜ |
 | **P41** | 🔎 Sweep: Callaway (with Odyssey putters) | ⬜ |
 | **P42** | 🔎 Sweep: Ping | ⬜ |
@@ -768,6 +768,10 @@ usage limit within minutes in P11's first attempt.
 **Decided (user, 2026-11-29)**: Sonnet is out of weekly usage, so the remaining **P39** Titleist lookups
 (with Scotty Cameron) run on **Grok**, one at a time, on the same brief and through the same `gear-check`,
 with the model recorded as Grok. The Sonnet rule above still stands for P40–P45.
+
+**Decided (user, 2026-11-30)**: resume **P39** before starting P40. The blocked question was answered
+yes. Eighteen Titleist items remain (the three Vokey lines, five bags, and ten balls). Do not start
+P40 until those are `found` or `not_found`.
 
 **Decided (user, 2026-11-20)**: plain `curl` to web.archive.org is allowed when a maker's page refuses the fetcher (P11 writes it into the skill).
 
@@ -3903,7 +3907,7 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 9. **For P47**: the docs naming `app/tool/` should list `gear_flow.sh` beside `gear_push.sh`, and
    those naming the integration tests `gear_flow_test.dart` and its two stages.
 
-### P39 (2026-11-26, cut off, then resumed 2026-11-29 and again 2026-11-30, still open)
+### P39 (2026-11-26, cut off, then resumed 2026-11-29 and 2026-11-30, done 2026-11-30)
 
 1. **Resumed, and not finished.** The first session (Sonnet, one lookup at a time) had already
    written 29 findings and one `not_found`, all uncommitted, and `gear-check gear/` passed them.
@@ -3933,3 +3937,13 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
    - GT3 Hybrid (2025): 3-hybrid 19°, 4-hybrid 21°, 5-hybrid 24°. Volumes 108, 109 and 106 cc agree on the release, Dick's and 2nd Swing.
    - GTS2 Fairway (2026): 3-wood 15°, 5-wood 18°, 7-wood 21°, and a 3+ at 13.5°. The 16.5° is a 4-wood and is not a club. The specifications page prints lies 56.0°, 57.0° and 57.5°, which are stored; the product page's footnote says 56.5° is the standard lie in the A1 SureFit position. In shops 11 June 2026. No head volume was printed.
    - GTS3 Fairway (2026): 3-wood 15°, 5-wood 18°, 7-wood 21°. The release and the product page both call the 21° a 7-wood. The 16.5° is a 4-wood and is not a club. The same A1 footnote applies. A retailer prints a hosel span of up to +1.5° and −0.75°, and the maker prints none, so loft range is blank.
+6. **Resumed again on 2026-11-30, and finished.** The earlier findings were kept. This session, on Grok (`method.model` `grok-4.7`), looked up the last 18 Titleist items, each checked before the next. Titleist (with Scotty Cameron) is 65 `found`, 1 `not_found`, 2 `seeded`, and no `todo`. `gear-check gear/` passes 80 files. `gear-bundle` wrote revision 6 (79 findings; revision 5 had 61). The bundle pin passes, and all 79 finding files match the bundle's form. Docs truth passes.
+7. **What this session found**, each checked before the next:
+   - Vokey Design SM9 (2022): 25 loft, bounce and grind variants, from the product page. Pitching is pw (46° and 48°), gap is gw, sand is sw, lob is lw. Lie 64°. The January 2022 release named 23 models and six grinds; the page now includes the T grind. Shaft, grip and finish are blank (four shafts, three finishes plus Raw custom).
+   - Vokey Design SM10 (2024): 25 models from the specification table, including 56.14 F, plus 58.06 K and 60.06 K from the January 2025 extension. Those two have loft, bounce and grind only: the extension prints no length, lie or swing weight, and the product table does not list them. The 2024 and 2025 release lists both repeat 54.14F and omit 56.14F; the table is stored. Swing weight is the table's target.
+   - Vokey Design SM11 (2026): 27 models, including 44.10 F as a pitching wedge, and no 62°. 58.12 and 60.12 are each sold as D and as K. The sweep's en-US link 259217 answered 404; the US release is 259072. In shops 20 February 2026.
+   - Players 5 (2023): 5-way top, 7 pockets, 4.3 lb (1.95 kg), a double strap. `stand_legs` is blank: the Players 5 section of the shared release does not repeat the legs sentence.
+   - Players 4 Carbon (2025): 4-way top, 6 pockets, 3.1 lb (1.41 kg), carbon fiber legs, a double strap. Colours black, navy and marble are Golf Business News's; the product page fetch named none. That report's 1.4 kg is not stored.
+   - Players S4, Players S4 StaDry and Players S5 (2026): 4-way / 4-way / 5-way, 8 / 8 / 10 pockets, 4.8 lb (2.18 kg) / 5 lb (2.27 kg) / 5 lb (2.27 kg). The release's heading is Players S5, not Players S5 StaDry. Each has legs.
+   - Ten balls, from the media-center releases. Dimples as printed: Tour Soft 346 (2022) and 386 (2026), TruFeel 376 (2022 and 2024), Velocity 350 (2022 and 2026), AVX 346 (2024 and 2026), Pro V1x 348 (2025), Pro V1x Left Dash 348 (2026). Pieces is 3 only where the release says three-piece (AVX 2024 and AVX 2026). A dual core is not a piece count, so Pro V1x and Left Dash leave pieces blank. Compression is never a number. Left Dash's sidestamp is –Pro V1x, and the release names no colour.
+8. **For P40**: Titleist is finished, so TaylorMade is the next sweep. The Sonnet rule stands for P40–P45; the Grok exception was this phase's remaining Titleist items only. A wedge line is one finding whose variants are the loft, bounce and grind models, slotted by the maker's pitching, gap, sand and lob headings, with the base `clubs` empty. A ladies length printed as an inch under the standard was left in the raw file. A search snippet is still not a quote.

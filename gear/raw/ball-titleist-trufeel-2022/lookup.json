@@ -1,0 +1,41 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Titleist",
+    "model": "TruFeel",
+    "year": 2022
+  },
+  "searches": [
+    {
+      "query": "Titleist TruFeel 2022 golf ball",
+      "results": [
+        {
+          "title": "Titleist Media Center: Titleist Introduces New TruFeel Golf Ball (3 February 2022)",
+          "url": "https://mediacenter.titleist.com/en-US/209489-titleist-introduces-new-trufeel-golf-ball/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/209489-titleist-introduces-new-trufeel-golf-ball/",
+      "title": "Titleist Media Center: Titleist Introduces New TruFeel Golf Ball (3 February 2022)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "used": true,
+      "quoted": "February 3 2022. NEW, Thinner Reformulated TruFlex Cover. Spherically-Tiled 376 Tetrahedral Dimple Design. Low Compression TruTouch Core. TruFeel is offered in both White and High Optic Yellow, and are available in golf shops worldwide beginning Feb. 4, 2022. Matte Red golf balls will be available beginning Oct. 1, 2022.",
+      "read": {
+        "ball.cover": "TruFlex Cover",
+        "ball.dimples": "376 Tetrahedral",
+        "colours": "White, High Optic Yellow, Matte Red",
+        "(not stored) compression": "Low Compression",
+        "(not stored) pieces": "a core and a cover are named, not a piece count"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mediacenter.titleist.com/en-US/209489-titleist-introduces-new-trufeel-golf-ball/",
+    "words": "February 3 2022; shops February 4"
+  },
+  "answer": "FOUND ball-titleist-trufeel-2022"
+}

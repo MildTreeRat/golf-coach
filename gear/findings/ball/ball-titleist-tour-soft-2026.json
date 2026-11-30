@@ -1,0 +1,42 @@
+{
+  "finding_id": "ball-titleist-tour-soft-2026",
+  "kind": "ball",
+  "make": "Titleist",
+  "model": "Tour Soft",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "cover": "elastomer",
+    "dimples": 386
+  },
+  "sources": [
+    {
+      "url": "https://mediacenter.titleist.com/en-US/259487-titleist-introduces-new-tour-soft-golf-balls",
+      "title": "Titleist Media Center: NEW Tour Soft Golf Balls (21 January 2026)",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/ball-titleist-tour-soft-2026",
+  "notes": "Pieces is blank. Compression is not a number. Dimples are the printed 386. The cover is the release's elastomer cover blend, not the prior generation's 4CE name. In shops 21 January 2026."
+}

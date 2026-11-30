@@ -1,0 +1,786 @@
+{
+  "finding_id": "club-set-titleist-vokey-design-sm11-2026",
+  "kind": "club_set",
+  "make": "Titleist",
+  "model": "Vokey Design SM11",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "44-10-f",
+      "name": "44.10 F",
+      "clubs": [
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 44.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "F",
+          "length_in": 35.75,
+          "swing_weight": "D3",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "46-10-f",
+      "name": "46.10 F",
+      "clubs": [
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 46.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "F",
+          "length_in": 35.75,
+          "swing_weight": "D3",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "48-10-f",
+      "name": "48.10 F",
+      "clubs": [
+        {
+          "club": "pw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 48.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "F",
+          "length_in": 35.75,
+          "swing_weight": "D3",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "50-08-f",
+      "name": "50.08 F",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 8.0,
+          "grind": "F",
+          "length_in": 35.5,
+          "swing_weight": "D3",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "50-12-f",
+      "name": "50.12 F",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "F",
+          "length_in": 35.5,
+          "swing_weight": "D3",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "52-08-f",
+      "name": "52.08 F",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 52.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 8.0,
+          "grind": "F",
+          "length_in": 35.5,
+          "swing_weight": "D3",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "52-12-f",
+      "name": "52.12 F",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 52.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "F",
+          "length_in": 35.5,
+          "swing_weight": "D3",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "54-08-m",
+      "name": "54.08 M",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 8.0,
+          "grind": "M",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "54-10-s",
+      "name": "54.10 S",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "54-12-d",
+      "name": "54.12 D",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "D",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "54-14-f",
+      "name": "54.14 F",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 14.0,
+          "grind": "F",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "56-08-m",
+      "name": "56.08 M",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 8.0,
+          "grind": "M",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "56-10-s",
+      "name": "56.10 S",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "56-12-d",
+      "name": "56.12 D",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "D",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "56-14-f",
+      "name": "56.14 F",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 14.0,
+          "grind": "F",
+          "length_in": 35.25,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "58-04-t",
+      "name": "58.04 T",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 4.0,
+          "grind": "T",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "58-06-k",
+      "name": "58.06 K",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 6.0,
+          "grind": "K",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "58-08-m",
+      "name": "58.08 M",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 8.0,
+          "grind": "M",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "58-10-s",
+      "name": "58.10 S",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "58-12-d",
+      "name": "58.12 D",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "D",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "58-12-k",
+      "name": "58.12 K",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "K",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "60-04-t",
+      "name": "60.04 T",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 4.0,
+          "grind": "T",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "60-06-k",
+      "name": "60.06 K",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 6.0,
+          "grind": "K",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "60-08-m",
+      "name": "60.08 M",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 8.0,
+          "grind": "M",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "60-10-s",
+      "name": "60.10 S",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "60-12-d",
+      "name": "60.12 D",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "D",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    },
+    {
+      "id": "60-12-k",
+      "name": "60.12 K",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "Titleist",
+          "model": "Vokey Design SM11",
+          "model_year": 2026,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "K",
+          "length_in": 35.0,
+          "swing_weight": "D5",
+          "grip": "Titleist Universal 360"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "wedge"
+  },
+  "sources": [
+    {
+      "url": "https://www.titleist.com/product/vokey-sm11/MASTER-SM11.html",
+      "title": "Titleist: Vokey Design SM11 specifications",
+      "retrieved_at": "2026-11-30T14:35:04Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.44-10-f",
+        "variants.44-10-f.clubs.*",
+        "variants.44-10-f.clubs.*.loft_deg",
+        "variants.44-10-f.clubs.*.lie_deg",
+        "variants.44-10-f.clubs.*.bounce_deg",
+        "variants.44-10-f.clubs.*.grind",
+        "variants.44-10-f.clubs.*.length_in",
+        "variants.44-10-f.clubs.*.swing_weight",
+        "variants.44-10-f.clubs.*.grip",
+        "variants.46-10-f",
+        "variants.46-10-f.clubs.*",
+        "variants.46-10-f.clubs.*.loft_deg",
+        "variants.46-10-f.clubs.*.lie_deg",
+        "variants.46-10-f.clubs.*.bounce_deg",
+        "variants.46-10-f.clubs.*.grind",
+        "variants.46-10-f.clubs.*.length_in",
+        "variants.46-10-f.clubs.*.swing_weight",
+        "variants.46-10-f.clubs.*.grip",
+        "variants.48-10-f",
+        "variants.48-10-f.clubs.*",
+        "variants.48-10-f.clubs.*.loft_deg",
+        "variants.48-10-f.clubs.*.lie_deg",
+        "variants.48-10-f.clubs.*.bounce_deg",
+        "variants.48-10-f.clubs.*.grind",
+        "variants.48-10-f.clubs.*.length_in",
+        "variants.48-10-f.clubs.*.swing_weight",
+        "variants.48-10-f.clubs.*.grip",
+        "variants.50-08-f",
+        "variants.50-08-f.clubs.*",
+        "variants.50-08-f.clubs.*.loft_deg",
+        "variants.50-08-f.clubs.*.lie_deg",
+        "variants.50-08-f.clubs.*.bounce_deg",
+        "variants.50-08-f.clubs.*.grind",
+        "variants.50-08-f.clubs.*.length_in",
+        "variants.50-08-f.clubs.*.swing_weight",
+        "variants.50-08-f.clubs.*.grip",
+        "variants.50-12-f",
+        "variants.50-12-f.clubs.*",
+        "variants.50-12-f.clubs.*.loft_deg",
+        "variants.50-12-f.clubs.*.lie_deg",
+        "variants.50-12-f.clubs.*.bounce_deg",
+        "variants.50-12-f.clubs.*.grind",
+        "variants.50-12-f.clubs.*.length_in",
+        "variants.50-12-f.clubs.*.swing_weight",
+        "variants.50-12-f.clubs.*.grip",
+        "variants.52-08-f",
+        "variants.52-08-f.clubs.*",
+        "variants.52-08-f.clubs.*.loft_deg",
+        "variants.52-08-f.clubs.*.lie_deg",
+        "variants.52-08-f.clubs.*.bounce_deg",
+        "variants.52-08-f.clubs.*.grind",
+        "variants.52-08-f.clubs.*.length_in",
+        "variants.52-08-f.clubs.*.swing_weight",
+        "variants.52-08-f.clubs.*.grip",
+        "variants.52-12-f",
+        "variants.52-12-f.clubs.*",
+        "variants.52-12-f.clubs.*.loft_deg",
+        "variants.52-12-f.clubs.*.lie_deg",
+        "variants.52-12-f.clubs.*.bounce_deg",
+        "variants.52-12-f.clubs.*.grind",
+        "variants.52-12-f.clubs.*.length_in",
+        "variants.52-12-f.clubs.*.swing_weight",
+        "variants.52-12-f.clubs.*.grip",
+        "variants.54-08-m",
+        "variants.54-08-m.clubs.*",
+        "variants.54-08-m.clubs.*.loft_deg",
+        "variants.54-08-m.clubs.*.lie_deg",
+        "variants.54-08-m.clubs.*.bounce_deg",
+        "variants.54-08-m.clubs.*.grind",
+        "variants.54-08-m.clubs.*.length_in",
+        "variants.54-08-m.clubs.*.swing_weight",
+        "variants.54-08-m.clubs.*.grip",
+        "variants.54-10-s",
+        "variants.54-10-s.clubs.*",
+        "variants.54-10-s.clubs.*.loft_deg",
+        "variants.54-10-s.clubs.*.lie_deg",
+        "variants.54-10-s.clubs.*.bounce_deg",
+        "variants.54-10-s.clubs.*.grind",
+        "variants.54-10-s.clubs.*.length_in",
+        "variants.54-10-s.clubs.*.swing_weight",
+        "variants.54-10-s.clubs.*.grip",
+        "variants.54-12-d",
+        "variants.54-12-d.clubs.*",
+        "variants.54-12-d.clubs.*.loft_deg",
+        "variants.54-12-d.clubs.*.lie_deg",
+        "variants.54-12-d.clubs.*.bounce_deg",
+        "variants.54-12-d.clubs.*.grind",
+        "variants.54-12-d.clubs.*.length_in",
+        "variants.54-12-d.clubs.*.swing_weight",
+        "variants.54-12-d.clubs.*.grip",
+        "variants.54-14-f",
+        "variants.54-14-f.clubs.*",
+        "variants.54-14-f.clubs.*.loft_deg",
+        "variants.54-14-f.clubs.*.lie_deg",
+        "variants.54-14-f.clubs.*.bounce_deg",
+        "variants.54-14-f.clubs.*.grind",
+        "variants.54-14-f.clubs.*.length_in",
+        "variants.54-14-f.clubs.*.swing_weight",
+        "variants.54-14-f.clubs.*.grip",
+        "variants.56-08-m",
+        "variants.56-08-m.clubs.*",
+        "variants.56-08-m.clubs.*.loft_deg",
+        "variants.56-08-m.clubs.*.lie_deg",
+        "variants.56-08-m.clubs.*.bounce_deg",
+        "variants.56-08-m.clubs.*.grind",
+        "variants.56-08-m.clubs.*.length_in",
+        "variants.56-08-m.clubs.*.swing_weight",
+        "variants.56-08-m.clubs.*.grip",
+        "variants.56-10-s",
+        "variants.56-10-s.clubs.*",
+        "variants.56-10-s.clubs.*.loft_deg",
+        "variants.56-10-s.clubs.*.lie_deg",
+        "variants.56-10-s.clubs.*.bounce_deg",
+        "variants.56-10-s.clubs.*.grind",
+        "variants.56-10-s.clubs.*.length_in",
+        "variants.56-10-s.clubs.*.swing_weight",
+        "variants.56-10-s.clubs.*.grip",
+        "variants.56-12-d",
+        "variants.56-12-d.clubs.*",
+        "variants.56-12-d.clubs.*.loft_deg",
+        "variants.56-12-d.clubs.*.lie_deg",
+        "variants.56-12-d.clubs.*.bounce_deg",
+        "variants.56-12-d.clubs.*.grind",
+        "variants.56-12-d.clubs.*.length_in",
+        "variants.56-12-d.clubs.*.swing_weight",
+        "variants.56-12-d.clubs.*.grip",
+        "variants.56-14-f",
+        "variants.56-14-f.clubs.*",
+        "variants.56-14-f.clubs.*.loft_deg",
+        "variants.56-14-f.clubs.*.lie_deg",
+        "variants.56-14-f.clubs.*.bounce_deg",
+        "variants.56-14-f.clubs.*.grind",
+        "variants.56-14-f.clubs.*.length_in",
+        "variants.56-14-f.clubs.*.swing_weight",
+        "variants.56-14-f.clubs.*.grip",
+        "variants.58-04-t",
+        "variants.58-04-t.clubs.*",
+        "variants.58-04-t.clubs.*.loft_deg",
+        "variants.58-04-t.clubs.*.lie_deg",
+        "variants.58-04-t.clubs.*.bounce_deg",
+        "variants.58-04-t.clubs.*.grind",
+        "variants.58-04-t.clubs.*.length_in",
+        "variants.58-04-t.clubs.*.swing_weight",
+        "variants.58-04-t.clubs.*.grip",
+        "variants.58-06-k",
+        "variants.58-06-k.clubs.*",
+        "variants.58-06-k.clubs.*.loft_deg",
+        "variants.58-06-k.clubs.*.lie_deg",
+        "variants.58-06-k.clubs.*.bounce_deg",
+        "variants.58-06-k.clubs.*.grind",
+        "variants.58-06-k.clubs.*.length_in",
+        "variants.58-06-k.clubs.*.swing_weight",
+        "variants.58-06-k.clubs.*.grip",
+        "variants.58-08-m",
+        "variants.58-08-m.clubs.*",
+        "variants.58-08-m.clubs.*.loft_deg",
+        "variants.58-08-m.clubs.*.lie_deg",
+        "variants.58-08-m.clubs.*.bounce_deg",
+        "variants.58-08-m.clubs.*.grind",
+        "variants.58-08-m.clubs.*.length_in",
+        "variants.58-08-m.clubs.*.swing_weight",
+        "variants.58-08-m.clubs.*.grip",
+        "variants.58-10-s",
+        "variants.58-10-s.clubs.*",
+        "variants.58-10-s.clubs.*.loft_deg",
+        "variants.58-10-s.clubs.*.lie_deg",
+        "variants.58-10-s.clubs.*.bounce_deg",
+        "variants.58-10-s.clubs.*.grind",
+        "variants.58-10-s.clubs.*.length_in",
+        "variants.58-10-s.clubs.*.swing_weight",
+        "variants.58-10-s.clubs.*.grip",
+        "variants.58-12-d",
+        "variants.58-12-d.clubs.*",
+        "variants.58-12-d.clubs.*.loft_deg",
+        "variants.58-12-d.clubs.*.lie_deg",
+        "variants.58-12-d.clubs.*.bounce_deg",
+        "variants.58-12-d.clubs.*.grind",
+        "variants.58-12-d.clubs.*.length_in",
+        "variants.58-12-d.clubs.*.swing_weight",
+        "variants.58-12-d.clubs.*.grip",
+        "variants.58-12-k",
+        "variants.58-12-k.clubs.*",
+        "variants.58-12-k.clubs.*.loft_deg",
+        "variants.58-12-k.clubs.*.lie_deg",
+        "variants.58-12-k.clubs.*.bounce_deg",
+        "variants.58-12-k.clubs.*.grind",
+        "variants.58-12-k.clubs.*.length_in",
+        "variants.58-12-k.clubs.*.swing_weight",
+        "variants.58-12-k.clubs.*.grip",
+        "variants.60-04-t",
+        "variants.60-04-t.clubs.*",
+        "variants.60-04-t.clubs.*.loft_deg",
+        "variants.60-04-t.clubs.*.lie_deg",
+        "variants.60-04-t.clubs.*.bounce_deg",
+        "variants.60-04-t.clubs.*.grind",
+        "variants.60-04-t.clubs.*.length_in",
+        "variants.60-04-t.clubs.*.swing_weight",
+        "variants.60-04-t.clubs.*.grip",
+        "variants.60-06-k",
+        "variants.60-06-k.clubs.*",
+        "variants.60-06-k.clubs.*.loft_deg",
+        "variants.60-06-k.clubs.*.lie_deg",
+        "variants.60-06-k.clubs.*.bounce_deg",
+        "variants.60-06-k.clubs.*.grind",
+        "variants.60-06-k.clubs.*.length_in",
+        "variants.60-06-k.clubs.*.swing_weight",
+        "variants.60-06-k.clubs.*.grip",
+        "variants.60-08-m",
+        "variants.60-08-m.clubs.*",
+        "variants.60-08-m.clubs.*.loft_deg",
+        "variants.60-08-m.clubs.*.lie_deg",
+        "variants.60-08-m.clubs.*.bounce_deg",
+        "variants.60-08-m.clubs.*.grind",
+        "variants.60-08-m.clubs.*.length_in",
+        "variants.60-08-m.clubs.*.swing_weight",
+        "variants.60-08-m.clubs.*.grip",
+        "variants.60-10-s",
+        "variants.60-10-s.clubs.*",
+        "variants.60-10-s.clubs.*.loft_deg",
+        "variants.60-10-s.clubs.*.lie_deg",
+        "variants.60-10-s.clubs.*.bounce_deg",
+        "variants.60-10-s.clubs.*.grind",
+        "variants.60-10-s.clubs.*.length_in",
+        "variants.60-10-s.clubs.*.swing_weight",
+        "variants.60-10-s.clubs.*.grip",
+        "variants.60-12-d",
+        "variants.60-12-d.clubs.*",
+        "variants.60-12-d.clubs.*.loft_deg",
+        "variants.60-12-d.clubs.*.lie_deg",
+        "variants.60-12-d.clubs.*.bounce_deg",
+        "variants.60-12-d.clubs.*.grind",
+        "variants.60-12-d.clubs.*.length_in",
+        "variants.60-12-d.clubs.*.swing_weight",
+        "variants.60-12-d.clubs.*.grip",
+        "variants.60-12-k",
+        "variants.60-12-k.clubs.*",
+        "variants.60-12-k.clubs.*.loft_deg",
+        "variants.60-12-k.clubs.*.lie_deg",
+        "variants.60-12-k.clubs.*.bounce_deg",
+        "variants.60-12-k.clubs.*.grind",
+        "variants.60-12-k.clubs.*.length_in",
+        "variants.60-12-k.clubs.*.swing_weight",
+        "variants.60-12-k.clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T14:35:04Z",
+  "raw_dir": "raw/club-set-titleist-vokey-design-sm11-2026",
+  "notes": "Twenty-seven models from the product page, the same matrix the 19 January 2026 release lists. Pitching includes the new 44.10 F. There is no 62°. The 58.12 and 60.12 are each sold as D and as K. Lie is 64°. Swing weight is the table's target, D3 at 44°–52° and D5 at 54°–60°. Ladies length is one inch under the standard and junior length two inches under, and neither is stored as its own models. Finishes are Tour Chrome, Nickel, Jet Black and Raw, so finish is blank. The specification lists several shafts (Dynamic Gold, Dynamic Gold 105, MCA MMT AMC Red), so shaft is blank. The one grip name in that table is Titleist Universal 360. In shops 20 February 2026. The sweep's en-US media-center link (259217) answered 404; the US release is 259072."
+}
