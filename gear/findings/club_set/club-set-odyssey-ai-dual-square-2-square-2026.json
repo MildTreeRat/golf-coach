@@ -1,0 +1,202 @@
+{
+  "finding_id": "club-set-odyssey-ai-dual-square-2-square-2026",
+  "kind": "club_set",
+  "make": "Odyssey",
+  "model": "Ai-DUAL Square 2 Square",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "7",
+      "name": "#7",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL Square 2 Square",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 72.0,
+          "head_weight_g": 360.0,
+          "shaft_model": "Black SL 120",
+          "grip": "S2S Offset Reverse Taper 2.0 White/Black"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "jailbird",
+      "name": "Jailbird",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL Square 2 Square",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 72.0,
+          "head_weight_g": 360.0,
+          "shaft_model": "Black SL 120",
+          "grip": "S2S Offset Reverse Taper 2.0 White/Black"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "max-1-2-ball",
+      "name": "MAX 1/2 Ball",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL Square 2 Square",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 72.0,
+          "head_weight_g": 365.0,
+          "shaft_model": "Black SL 120"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "max-1-2-ball-cruiser",
+      "name": "MAX 1/2 Ball Cruiser",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL Square 2 Square",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 72.0,
+          "head_weight_g": 380.0,
+          "shaft_model": "Black SL 140",
+          "length_in": 38.0,
+          "grip": "Cruiser Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "max-1-2-ball-broomstick",
+      "name": "MAX 1/2 Ball Broomstick",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL Square 2 Square",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "shaft_model": "SL 180",
+          "shaft_material": "steel",
+          "grip": "Broomstick Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-seven.html",
+      "title": "Odyssey Ai-DUAL Square 2 Square #7 Putter",
+      "retrieved_at": "2026-11-30T23:27:12Z",
+      "fields": [
+        "variants.7",
+        "variants.7.clubs.putter",
+        "variants.7.clubs.putter.head_type",
+        "variants.7.clubs.putter.loft_deg",
+        "variants.7.appearance.head_shape",
+        "variants.7.clubs.putter.lie_deg",
+        "variants.7.clubs.putter.head_weight_g",
+        "variants.7.clubs.putter.shaft_model",
+        "variants.7.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-jailbird.html",
+      "title": "Odyssey Ai-DUAL Square 2 Square Jailbird Putter",
+      "retrieved_at": "2026-11-30T23:27:12Z",
+      "fields": [
+        "variants.jailbird",
+        "variants.jailbird.clubs.putter",
+        "variants.jailbird.clubs.putter.head_type",
+        "variants.jailbird.clubs.putter.loft_deg",
+        "variants.jailbird.appearance.head_shape",
+        "variants.jailbird.clubs.putter.lie_deg",
+        "variants.jailbird.clubs.putter.head_weight_g",
+        "variants.jailbird.clubs.putter.shaft_model",
+        "variants.jailbird.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-max-1-2-ball.html",
+      "title": "Odyssey Ai-DUAL Square 2 Square MAX 1/2 Ball Putter",
+      "retrieved_at": "2026-11-30T23:27:12Z",
+      "fields": [
+        "variants.max-1-2-ball",
+        "variants.max-1-2-ball.clubs.putter",
+        "variants.max-1-2-ball.clubs.putter.head_type",
+        "variants.max-1-2-ball.clubs.putter.loft_deg",
+        "variants.max-1-2-ball.appearance.head_shape",
+        "variants.max-1-2-ball.clubs.putter.lie_deg",
+        "variants.max-1-2-ball.clubs.putter.head_weight_g",
+        "variants.max-1-2-ball.clubs.putter.shaft_model"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-max-1-2-ball-cruiser.html",
+      "title": "Odyssey Ai-DUAL Square 2 Square MAX 1/2 Ball Cruiser Putter",
+      "retrieved_at": "2026-11-30T23:27:12Z",
+      "fields": [
+        "variants.max-1-2-ball-cruiser",
+        "variants.max-1-2-ball-cruiser.clubs.putter",
+        "variants.max-1-2-ball-cruiser.clubs.putter.head_type",
+        "variants.max-1-2-ball-cruiser.clubs.putter.loft_deg",
+        "variants.max-1-2-ball-cruiser.appearance.head_shape",
+        "variants.max-1-2-ball-cruiser.clubs.putter.lie_deg",
+        "variants.max-1-2-ball-cruiser.clubs.putter.head_weight_g",
+        "variants.max-1-2-ball-cruiser.clubs.putter.shaft_model",
+        "variants.max-1-2-ball-cruiser.clubs.putter.length_in",
+        "variants.max-1-2-ball-cruiser.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-max-1-2-ball-broomstick.html",
+      "title": "Odyssey Ai-DUAL Square 2 Square MAX 1/2 Ball Broomstick Putter",
+      "retrieved_at": "2026-11-30T23:27:12Z",
+      "fields": [
+        "variants.max-1-2-ball-broomstick",
+        "variants.max-1-2-ball-broomstick.clubs.putter",
+        "variants.max-1-2-ball-broomstick.clubs.putter.head_type",
+        "variants.max-1-2-ball-broomstick.clubs.putter.loft_deg",
+        "variants.max-1-2-ball-broomstick.appearance.head_shape",
+        "variants.max-1-2-ball-broomstick.clubs.putter.shaft_model",
+        "variants.max-1-2-ball-broomstick.clubs.putter.shaft_material",
+        "variants.max-1-2-ball-broomstick.clubs.putter.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:27:12Z",
+  "raw_dir": "raw/club-set-odyssey-ai-dual-square-2-square-2026",
+  "notes": "Five heads, and no base set. Length is blank on #7, Jailbird and MAX 1/2 Ball: the #7 page prints 33 and 34 inches, and the sell sheet prints 33, 34 and 35. Jailbird and MAX print 33, 34 and 35. The cruiser is 38 inches. The broomstick length, lie and head weight are blank: its page's table prints the cruiser's 38 inches, 72 degrees and 380g, its selector prints 48 inches, and the sell sheet prints 48 inches, lie 78 degrees and 500g. The broomstick shaft is the page's SL 180, and steel is the selector's Black Steel. 2 degrees of forward press is not an offset. Offset N/A and toe hang are not stored. The MAX page names a reverse taper grip and does not print the model the #7 selector prints, so that grip is blank. SL 120 and SL 140 are not called steel. The 17 inch figure is the cruiser grip. The year is the 16 January 2026 press."
+}

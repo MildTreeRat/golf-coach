@@ -1,0 +1,144 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Max OS Irons",
+    "model_year": 2026,
+    "note": "announced Jan 16 2026, irons retail Feb 27"
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Max OS Irons 2026 specifications loft lie length",
+      "results": [
+        {
+          "title": "Quantum Max OS Irons | Callaway Golf",
+          "url": "https://prodpwa.callawaygolf.ca/en/golf-clubs/irons/irons-2026-quantum-max-os.html"
+        },
+        {
+          "title": "Callaway Quantum Max OS Irons - Carl's Golfland",
+          "url": "https://www.carlsgolfland.com/callaway-quantum-max-os-irons"
+        },
+        {
+          "title": "Quantum Max OS Irons | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-os.html"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Quantum Max OS Irons 2026 women's shaft grip swing weight retail date",
+      "results": [
+        {
+          "title": "Callaway Women's Quantum Max OS Irons - Carl's Golfland",
+          "url": "https://www.carlsgolfland.com/callaway-womens-quantum-max-os-irons"
+        },
+        {
+          "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons, and Hybrids",
+          "url": "https://ir.callawaygolf.com/news-releases/news-release-details/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and"
+        },
+        {
+          "title": "Women's Quantum Max OS Irons",
+          "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-os-womens.html"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Quantum Max OS Irons stock shaft grip",
+      "results": [
+        {
+          "title": "Callaway Quantum Max OS Iron Set | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/iron-sets/callaway-quantum-max-os-iron-set"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://prodpwa.callawaygolf.ca/en/golf-clubs/irons/irons-2026-quantum-max-os.html",
+      "title": "Callaway Quantum Max OS Irons product page",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "used": true,
+      "quoted": "Men's Quantum Max OS Irons Product Specs\n\n| CLUB | Loft | HL Spec (Custom Only) | Lie | Length | Offset (mm) | LH AVAILABILITY |\n| --- | --- | --- | --- | --- | --- | --- |\n| 4 | 19° | 21° | 60.375° | 39.125\" | 6.35 | RH/LH |\n| 5 | 22° | 24° | 61.00° | 38.50\" | 5.89 | RH/LH |\n| 6 | 25° | 27° | 61.625° | 37.875\" | 5.41 | RH/LH |\n| 7 | 29° | 31° | 62.25° | 37.25\" | 4.80 | RH/LH |\n| 8 | 33° | 35° | 62.875° | 36.625\" | 4.19 | RH/LH |\n| 9 | 37° | 39° | 63.50° | 36.00\" | 3.56 | RH/LH |\n| PW | 42° | 44° | 63.75° | 35.75\" | 2.79 | RH/LH |\n| AW | 47° | 49° | 64.00° | 35.50\" | 2.21 | RH/LH |\n| GW | 51° | 53° | 64.00° | 35.50\" | 1.65 | RH/LH |\n| SW | 55° | 57° | 64.00° | 35.25\" | 1.12 | RH/LH |\n\nUrethane Microspheres enhance sound and feel at impact by absorbing unwanted vibration, delivering a softer, forged-like sensation in a high-speed game-improvement head.\n\nHand/Loft\nRH/LH - 4-9, PW, AW, GW, SW",
+      "read": {
+        "clubs.4i.loft_deg": "19°",
+        "clubs.4i.lie_deg": "60.375°",
+        "clubs.4i.length_in": "39.125\"",
+        "clubs.4i.offset_mm": "6.35",
+        "variants.hl.clubs.4i.loft_deg": "21°",
+        "variants.gw.clubs.gw.loft_deg": "51°",
+        "variants.gw-hl.clubs.gw.loft_deg": "53°",
+        "clubs.sw.loft_deg": "55°",
+        "variants.hl.clubs.sw.loft_deg": "57°"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-os-womens.html",
+      "title": "Callaway Women's Quantum Max OS Irons product page",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "used": true,
+      "quoted": "# Women's Quantum Max OS Irons\n\n| CLUB | Loft | HL Spec- (Custom only) | Lie | Women's Length | Offset (mm) | LH AVAILABILITY |\n| --- | --- | --- | --- | --- | --- | --- |\n| 4 | 19° | 21° | 60.375° | 38.125\" | 6.35 | RH/LH |\n| 5 | 22° | 24° | 61.00° | 37.50\" | 5.89 | RH/LH |\n| 6 | 25° | 27° | 61.625° | 36.875\" | 5.41 | RH/LH |\n| 7 | 29° | 31° | 62.25° | 36.25\" | 4.80 | RH/LH |\n| 8 | 33° | 35° | 62.875° | 35.625\" | 4.19 | RH/LH |\n| 9 | 37° | 39° | 63.50° | 35.00\" | 3.56 | RH/LH |\n| PW | 42° | 44° | 63.75° | 34.75\" | 2.79 | RH/LH |\n| AW | 47° | 49° | 64.00° | 34.50\" | 2.21 | RH/LH |\n| GW | 51° | 53° | 64.00° | 34.50\" | 1.65 | RH/LH |\n| SW | 55° | 57° | 64.00° | 34.25\" | 1.12 | RH/LH |\n\nUrethane Microspheres enhance sound and feel at impact by absorbing unwanted vibration, delivering a softer, forged-like sensation in a high-speed game-improvement head.",
+      "read": {
+        "variants.women-s.clubs.4i.length_in": "38.125\"",
+        "variants.women-s.clubs.5i.length_in": "37.50\"",
+        "variants.women-s.clubs.sw.length_in": "34.25\"",
+        "variants.hl-women-s.clubs.4i.loft_deg": "21°",
+        "variants.gw-women-s.clubs.gw.loft_deg": "51°",
+        "variants.gw-hl-women-s.clubs.gw.loft_deg": "53°"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-os.html",
+      "title": "Callaway Quantum Max OS Irons US product page",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "used": false,
+      "quoted": "# Quantum Max OS Irons\nUrethane Microspheres enhance sound and feel at impact by absorbing unwanted vibration, delivering a softer, forged-like sensation in a high-speed game-improvement head.\nHand/Loft\nRH/LH - 4-9, PW, AW, GW, SW\nThe US product page did not print the specification table.",
+      "read": {}
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-quantum-max-os-irons",
+      "title": "retailer: Carl's Golfland, Callaway Quantum Max OS Irons",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "used": true,
+      "quoted": "Callaway Quantum Max OS Irons Feature:\n\n- Stock Steel Shaft: True Temper Elevate 85\n- Stock Graphite Shafts: Mitsubishi Vanquish PL, Project X Denali Frost Silver\n- Stock Grip: Lamkin Crossline 360\n\n#### Specifications\n\nClub Loft Lie Length Offset Availability\n4 19° 60.375° 39.125\" 6.35mm RH/LH\n5 22° 61° 38.5\" 5.89mm RH/LH\n6 25° 61.625° 37.875\" 5.41mm RH/LH\n7 29° 62.25° 37.25\" 4.80mm RH/LH\n8 33° 62.875° 36.625\" 4.19mm RH/LH\n9 37° 63.5° 36\" 3.56mm RH/LH\nPW 42° 63.75° 35.75\" 2.79mm RH/LH\nAW 47° 64° 35.5\" 2.21mm RH/LH\nGW 51° 64° 35.5\" 1.65mm RH/LH\nSW 55° 64° 35.25\" 1.12mm RH/LH\n\n#### True Temper Elevate Black 85\nFlex Weight Class Swingweight Launch\nRegular 85g D2 Mid-High\nStiff 85g D2 Mid-High\n\n#### Mitsubishi Vanquish 5\nFlex Weight Class Swingweight Launch\nR2 (Senior) 50g D1 High\n\n#### Project X Denali Frost Silver 60\nRegular 60g D2 Mid-High\n\n#### Project X Denali Frost Silver 70\nStiff 70g D2 Mid-High\n\nthe super game-improvement Max OS",
+      "read": {
+        "clubs.*.grip": "Lamkin Crossline 360"
+      }
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-womens-quantum-max-os-irons",
+      "title": "retailer: Carl's Golfland, Callaway Women's Quantum Max OS Irons",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "used": true,
+      "quoted": "Callaway Women's Quantum Max OS Irons Feature:\n\n- Stock Shaft: Mitsubishi Eldio Ladies\n- Stock Grip: Women's Lamkin ST Soft\n\n#### Specifications\n\nClub Loft Lie Length Offset Availability\n5 22° 61° 37.5\" 5.89mm RH/LH\n6 25° 61.625° 36.875\" 5.41mm RH/LH\n7 29° 62.25° 36.25\" 4.80mm RH/LH\n8 33° 62.875° 35.625\" 4.19mm RH/LH\n9 37° 63.5° 35\" 3.56mm RH/LH\nPW 42° 63.75° 34.75\" 2.79mm RH/LH\nAW 47° 64° 34.5\" 2.21mm RH/LH\nGW 51° 64° 34.5\" 1.65mm RH/LH\nSW 55° 64° 34.25\" 1.12mm RH/LH\n\n#### Mitsubishi Eldio White/Silver 40\nFlex Weight Class Swingweight Launch\nLadies 40g D0 High",
+      "read": {
+        "variants.women-s.clubs.*.shaft_model": "Mitsubishi Eldio White/Silver 40",
+        "variants.women-s.clubs.*.shaft_flex": "Ladies",
+        "variants.women-s.clubs.*.swing_weight": "D0",
+        "variants.women-s.clubs.*.grip": "Women's Lamkin ST Soft"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/callaway-quantum-max-os-iron-set",
+      "title": "retailer: 2nd Swing, Callaway Quantum Max OS Iron Set",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "used": false,
+      "quoted": "Construction: Cast\nCategory: Super Game Improvement\nStock Set Makeup: 4 – PW\nQuantum Max OS HL Specs are 2° Weak\nStock Shafts and Grips\nStock Steel Shafts: True Temper Elevate 85 (R, S)\nStock Graphite Shafts: Project X Denali Frost Silver 60 (R), Project X Denali Frost Silver 70 (S), Mitsubishi Chemical Vanquish 50 (SR)\nStock Grips: Lamkin Crossline Chev Logo Gray/Black Standard 50g, Women’s Lamkin Comfort ST Soft Chev Logo Black/Silver Undersize 44g\n\nClub Loft Length Lie Offset (mm) Hand\n4 19° 39.125\" 60.375° 6.35 RH/LH\n5 22° 38.5\" 61° 5.89 RH/LH\n6 25° 37.875\" 61.625° 5.41 RH/LH\n7 29° 37.25\" 62.25° 4.80 RH/LH\n8 33° 36.625\" 62.875° 4.19 RH/LH\n9 37° 36\" 63.5° 3.56 RH/LH\nPW 42° 35.75\" 63.75° 2.79 RH/LH\nAW 47° 35.5\" 64° 2.21 RH/LH\nGW 51° 35.5\" 64° 1.65 RH/LH\nSW 55° 35.25\" 64° 1.12 RH/LH",
+      "read": {}
+    },
+    {
+      "url": "https://ir.callawaygolf.com/news-releases/news-release-details/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and",
+      "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons, and Hybrids",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "used": true,
+      "quoted": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons, and Hybrids\nJanuary 16, 2026 at 10:00 AM EST\nJan. 16, 2026\nThis lineup is available in Max, Max OS (super game-improvement) and Max Fast offerings.\nQuantum Drivers, Fairway Woods, and Hybrids will all be available at retail in the U.S. starting February 13th and the Irons will be available at U.S. retail starting on February 27th.",
+      "read": {
+        "appearance.head_shape": "Max OS (super game-improvement)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://ir.callawaygolf.com/news-releases/news-release-details/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and",
+    "words": "January 16, 2026. The Irons will be available at U.S. retail starting on February 27th."
+  },
+  "answer": "FOUND club-set-callaway-quantum-max-os-irons-2026: 9 base slots and 7 variants. Men's shaft and swing weight blank (several). Women's flex stored from Ladies. 40g, 50g, 60g, 70g and 85g are weight classes and are not stored."
+}

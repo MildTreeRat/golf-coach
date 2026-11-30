@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 28,
+  "revision": 29,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -4496,6 +4496,675 @@
       "notes": "The 3-hybrid, 4-hybrid and 5-hybrid are the base, RH/LH. The 6-hybrid, 7-hybrid and 8-hybrid are printed and are not clubs. Women's lengths are a variant of each stored head. Every stored head is marked Adjustable. The page says seven unique ball flight options, and that is not a degree span, so loft range is blank. Two men's shafts, Mitsubishi Chemical Vanquish and True Temper Denali Frost Silver, so the men's shaft is blank. Men's swing weight is D1 and D2, so it is blank. Men's flex is R2, Regular and Stiff, so it is blank. The weight-class figures 50g, 60g and 70g are not stored. The men's grip is LAMKIN CROSSLINE 360 BLACK CAP (33G). The women's shaft is blank: the Europe row names Mitsubishi Chemical and no model, and Golfio's heading names Eldio White/Silver 40 while its manufacturer cell says Fujikura. Women's flex is L, so it is blank. 40g is a weight class. Women's swing weight is the Europe page's C6. Golfio prints D0, which is not stored. The women's grip is LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS. The men's page's lightest-hybrid lines are comparison cards for other models and are not stored. The year is the 16 January 2026 press release, which names Max OS among the hybrids and retail on 13 February."
     },
     {
+      "finding_id": "club-set-callaway-quantum-max-os-irons-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "gw",
+          "name": "GW",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 51.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.65,
+              "length_in": 35.5,
+              "grip": "Lamkin Crossline 360"
+            }
+          ]
+        },
+        {
+          "id": "gw-hl",
+          "name": "GW HL",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 53.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.65,
+              "length_in": 35.5,
+              "grip": "Lamkin Crossline 360"
+            }
+          ]
+        },
+        {
+          "id": "hl",
+          "name": "HL",
+          "clubs": [
+            {
+              "club": "4i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 21.0,
+              "lie_deg": 60.375,
+              "offset_mm": 6.35,
+              "length_in": 39.125,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "5i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 24.0,
+              "lie_deg": 61.0,
+              "offset_mm": 5.89,
+              "length_in": 38.5,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "6i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 27.0,
+              "lie_deg": 61.625,
+              "offset_mm": 5.41,
+              "length_in": 37.875,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "7i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 31.0,
+              "lie_deg": 62.25,
+              "offset_mm": 4.8,
+              "length_in": 37.25,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "8i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 35.0,
+              "lie_deg": 62.875,
+              "offset_mm": 4.19,
+              "length_in": 36.625,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "9i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 39.0,
+              "lie_deg": 63.5,
+              "offset_mm": 3.56,
+              "length_in": 36.0,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "pw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 44.0,
+              "lie_deg": 63.75,
+              "offset_mm": 2.79,
+              "length_in": 35.75,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 49.0,
+              "lie_deg": 64.0,
+              "offset_mm": 2.21,
+              "length_in": 35.5,
+              "grip": "Lamkin Crossline 360"
+            },
+            {
+              "club": "sw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 57.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.12,
+              "length_in": 35.25,
+              "grip": "Lamkin Crossline 360"
+            }
+          ]
+        },
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "4i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 19.0,
+              "lie_deg": 60.375,
+              "offset_mm": 6.35,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 38.125,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "5i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 22.0,
+              "lie_deg": 61.0,
+              "offset_mm": 5.89,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 37.5,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "6i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 25.0,
+              "lie_deg": 61.625,
+              "offset_mm": 5.41,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 36.875,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "7i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 29.0,
+              "lie_deg": 62.25,
+              "offset_mm": 4.8,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 36.25,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "8i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 33.0,
+              "lie_deg": 62.875,
+              "offset_mm": 4.19,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 35.625,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "9i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 37.0,
+              "lie_deg": 63.5,
+              "offset_mm": 3.56,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 35.0,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "pw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 42.0,
+              "lie_deg": 63.75,
+              "offset_mm": 2.79,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.75,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 47.0,
+              "lie_deg": 64.0,
+              "offset_mm": 2.21,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.5,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "sw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 55.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.12,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.25,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "gw-women-s",
+          "name": "GW Women's",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 51.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.65,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.5,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "hl-women-s",
+          "name": "HL Women's",
+          "clubs": [
+            {
+              "club": "4i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 21.0,
+              "lie_deg": 60.375,
+              "offset_mm": 6.35,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 38.125,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "5i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 24.0,
+              "lie_deg": 61.0,
+              "offset_mm": 5.89,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 37.5,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "6i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 27.0,
+              "lie_deg": 61.625,
+              "offset_mm": 5.41,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 36.875,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "7i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 31.0,
+              "lie_deg": 62.25,
+              "offset_mm": 4.8,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 36.25,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "8i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 35.0,
+              "lie_deg": 62.875,
+              "offset_mm": 4.19,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 35.625,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "9i",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 39.0,
+              "lie_deg": 63.5,
+              "offset_mm": 3.56,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 35.0,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "pw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 44.0,
+              "lie_deg": 63.75,
+              "offset_mm": 2.79,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.75,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 49.0,
+              "lie_deg": 64.0,
+              "offset_mm": 2.21,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.5,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "sw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 57.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.12,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.25,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "gw-hl-women-s",
+          "name": "GW HL Women's",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max OS Irons",
+              "model_year": 2026,
+              "loft_deg": 53.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.65,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_flex": "ladies",
+              "length_in": 34.5,
+              "swing_weight": "D0",
+              "grip": "Women's Lamkin ST Soft"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 19.0,
+          "lie_deg": 60.375,
+          "offset_mm": 6.35,
+          "length_in": 39.125,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 22.0,
+          "lie_deg": 61.0,
+          "offset_mm": 5.89,
+          "length_in": 38.5,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 25.0,
+          "lie_deg": 61.625,
+          "offset_mm": 5.41,
+          "length_in": 37.875,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 29.0,
+          "lie_deg": 62.25,
+          "offset_mm": 4.8,
+          "length_in": 37.25,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 33.0,
+          "lie_deg": 62.875,
+          "offset_mm": 4.19,
+          "length_in": 36.625,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 37.0,
+          "lie_deg": 63.5,
+          "offset_mm": 3.56,
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 42.0,
+          "lie_deg": 63.75,
+          "offset_mm": 2.79,
+          "length_in": 35.75,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 47.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.21,
+          "length_in": 35.5,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 55.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.12,
+          "length_in": 35.25,
+          "grip": "Lamkin Crossline 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://prodpwa.callawaygolf.ca/en/golf-clubs/irons/irons-2026-quantum-max-os.html",
+          "title": "Callaway Quantum Max OS Irons product page",
+          "retrieved_at": "2026-11-30T23:21:02Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "variants.gw",
+            "variants.gw.clubs.gw",
+            "variants.gw.clubs.gw.loft_deg",
+            "variants.gw.clubs.gw.lie_deg",
+            "variants.gw.clubs.gw.offset_mm",
+            "variants.gw.clubs.gw.length_in",
+            "variants.hl",
+            "variants.hl.clubs.*",
+            "variants.hl.clubs.*.loft_deg",
+            "variants.hl.clubs.*.lie_deg",
+            "variants.hl.clubs.*.offset_mm",
+            "variants.hl.clubs.*.length_in",
+            "variants.gw-hl",
+            "variants.gw-hl.clubs.gw",
+            "variants.gw-hl.clubs.gw.loft_deg",
+            "variants.gw-hl.clubs.gw.lie_deg",
+            "variants.gw-hl.clubs.gw.offset_mm",
+            "variants.gw-hl.clubs.gw.length_in"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-os-womens.html",
+          "title": "Callaway Women's Quantum Max OS Irons product page",
+          "retrieved_at": "2026-11-30T23:21:02Z",
+          "fields": [
+            "variants.women-s",
+            "variants.women-s.clubs.*",
+            "variants.women-s.clubs.*.loft_deg",
+            "variants.women-s.clubs.*.lie_deg",
+            "variants.women-s.clubs.*.offset_mm",
+            "variants.women-s.clubs.*.length_in",
+            "variants.gw-women-s",
+            "variants.gw-women-s.clubs.gw",
+            "variants.gw-women-s.clubs.gw.loft_deg",
+            "variants.gw-women-s.clubs.gw.lie_deg",
+            "variants.gw-women-s.clubs.gw.offset_mm",
+            "variants.gw-women-s.clubs.gw.length_in",
+            "variants.hl-women-s",
+            "variants.hl-women-s.clubs.*",
+            "variants.hl-women-s.clubs.*.loft_deg",
+            "variants.hl-women-s.clubs.*.lie_deg",
+            "variants.hl-women-s.clubs.*.offset_mm",
+            "variants.hl-women-s.clubs.*.length_in",
+            "variants.gw-hl-women-s",
+            "variants.gw-hl-women-s.clubs.gw",
+            "variants.gw-hl-women-s.clubs.gw.loft_deg",
+            "variants.gw-hl-women-s.clubs.gw.lie_deg",
+            "variants.gw-hl-women-s.clubs.gw.offset_mm",
+            "variants.gw-hl-women-s.clubs.gw.length_in"
+          ]
+        },
+        {
+          "url": "https://www.carlsgolfland.com/callaway-quantum-max-os-irons",
+          "title": "retailer: Carl's Golfland, Callaway Quantum Max OS Irons",
+          "retrieved_at": "2026-11-30T23:21:02Z",
+          "fields": [
+            "clubs.*.grip",
+            "variants.gw.clubs.gw.grip",
+            "variants.hl.clubs.*.grip",
+            "variants.gw-hl.clubs.gw.grip"
+          ]
+        },
+        {
+          "url": "https://www.carlsgolfland.com/callaway-womens-quantum-max-os-irons",
+          "title": "retailer: Carl's Golfland, Callaway Women's Quantum Max OS Irons",
+          "retrieved_at": "2026-11-30T23:21:02Z",
+          "fields": [
+            "variants.women-s.clubs.*.shaft_model",
+            "variants.women-s.clubs.*.shaft_flex",
+            "variants.women-s.clubs.*.swing_weight",
+            "variants.women-s.clubs.*.grip",
+            "variants.gw-women-s.clubs.gw.shaft_model",
+            "variants.gw-women-s.clubs.gw.shaft_flex",
+            "variants.gw-women-s.clubs.gw.swing_weight",
+            "variants.gw-women-s.clubs.gw.grip",
+            "variants.hl-women-s.clubs.*.shaft_model",
+            "variants.hl-women-s.clubs.*.shaft_flex",
+            "variants.hl-women-s.clubs.*.swing_weight",
+            "variants.hl-women-s.clubs.*.grip",
+            "variants.gw-hl-women-s.clubs.gw.shaft_model",
+            "variants.gw-hl-women-s.clubs.gw.shaft_flex",
+            "variants.gw-hl-women-s.clubs.gw.swing_weight",
+            "variants.gw-hl-women-s.clubs.gw.grip"
+          ]
+        },
+        {
+          "url": "https://ir.callawaygolf.com/news-releases/news-release-details/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and",
+          "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons, and Hybrids",
+          "retrieved_at": "2026-11-30T23:21:02Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-os-irons-2026",
+      "notes": "The base is the 4-iron through the sand wedge. The pitching wedge is the table's PW. The approach wedge, labelled AW, is the gap wedge. The table's GW is also a gap wedge, so it is the GW variant and not a second club in the base. There is no lob. The LH column is RH/LH. HL lofts are the custom-only column. The GW head's HL loft is its own variant. Women's lengths are the women's product page, including the 4-iron. Carl's women's table starts at the 5-iron. The men's shaft is blank: Carl's names True Temper Elevate 85, Mitsubishi Vanquish PL and Project X Denali Frost Silver, and 2nd Swing names Elevate 85, Denali Frost Silver 60 and 70, and Vanquish 50. Men's swing weight is D1 and D2, so it is blank. 85g, 50g, 60g and 70g are weight classes. The men's grip is Carl's Lamkin Crossline 360. 2nd Swing prints Lamkin Crossline Chev Logo Gray/Black Standard 50g, which is not stored. The women's shaft is Mitsubishi Eldio White/Silver 40. Carl's feature line says Mitsubishi Eldio Ladies. Flex is the table's Ladies. 40g is a weight class. Women's swing weight is D0. The women's grip is Women's Lamkin ST Soft. 2nd Swing prints Women's Lamkin Comfort ST Soft Chev Logo Black/Silver Undersize 44g, which is not stored. No loft range. The year is the 16 January 2026 press, and the irons' retail date is 27 February."
+    },
+    {
       "finding_id": "club-set-callaway-quantum-mini-2026",
       "kind": "club_set",
       "make": "Callaway",
@@ -6053,6 +6722,677 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-mizuno-jpx925-forged-2025",
       "notes": "Make, model and year as asked; Mizuno spells it JPX925 Forged (mizunogolf.com) and JPX 925 Forged (its EMEA and press pages). Year 2025 is the US and European launch (golf.com: pre-order Jan. 24, retail Feb. 6; Mizuno's UK release: available from 3 February 2025); it was sold in Japan from autumn 2024 (golf.com; tourspecgolf.com: 'Release Date: Mid-late September 2024'). Loft, lie, offset (printed in inches, converted) and length are Mizuno's own table, 4 to GW; the Forged Black's table is identical, so its variant holds no clubs (Mizuno: RH only). Bounce is retailers': tourspecgolf.com prints 5 to GW and Carl's Golfland 4 to GW, agreeing on 5 to GW, so the 4 iron's 2 deg is Carl's alone; Mizuno prints none. Carl's also prints lies 0.5 deg flatter (60 to 63) and larger offsets (0.155 to 0.094 in) than Mizuno, whose figures are kept. Stock shaft, flex and shaft material are blank: Mizuno's regional listings each name a different one (EMEA N.S. Pro Modus Tour 115 S and MMT 85 R; Mizuno USA MMT 85 Stiff, C Taper Lite Reg/Stiff; the Black set Dynamic Gold Mid 115 Tour Issue S400 Black), and mizunogolf.com lists custom options without a stock one. The grip MCC Teams Black/Grey is the EMEA 5-PW set's (both EMEA listings print it); the 4 iron and GW grips are blank (Carl's: 'Golf Pride MCC Black/Grey'). head_shape is cavity from Mizuno's 'Type: MIDSIZE CAVITY'. Swing weight, head weight, total weight and hex colours were not printed by any page read; tourspecgolf.com's balance (D0 to D3) and 7 iron club weights are per Japanese-market shaft and kept in raw only."
+    },
+    {
+      "finding_id": "club-set-odyssey-ai-dual-2026",
+      "kind": "club_set",
+      "make": "Odyssey",
+      "model": "Ai-DUAL",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "1",
+          "name": "#1",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL",
+              "model_year": 2026,
+              "head_type": "Blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 350.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel",
+              "grip": "Odyssey Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "double-wide",
+          "name": "Double Wide",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL",
+              "model_year": 2026,
+              "head_type": "Blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel",
+              "grip": "Odyssey Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "7-db",
+          "name": "#7 DB",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel",
+              "grip": "Odyssey Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "7-s",
+          "name": "#7 S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel",
+              "grip": "Odyssey Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "jailbird-mini",
+          "name": "Jailbird Mini",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "jailbird-cruiser",
+          "name": "Jailbird Cruiser",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "shaft_model": "SL 140",
+              "length_in": 38.0,
+              "grip": "Cruiser Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/01/Ai-DUAL-Sell-Sheet.pdf",
+          "title": "Odyssey Ai-DUAL sell sheet, January 2026",
+          "retrieved_at": "2026-11-30T23:24:18Z",
+          "fields": [
+            "variants.1",
+            "variants.1.clubs.putter",
+            "variants.1.clubs.putter.head_type",
+            "variants.1.clubs.putter.loft_deg",
+            "variants.1.clubs.putter.lie_deg",
+            "variants.1.clubs.putter.head_weight_g",
+            "variants.1.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-1-ch.html",
+          "title": "Odyssey Ai-DUAL #1 Putter",
+          "retrieved_at": "2026-11-30T23:24:18Z",
+          "fields": [
+            "variants.1.clubs.putter.shaft_model",
+            "variants.1.clubs.putter.shaft_material",
+            "variants.1.clubs.putter.grip",
+            "variants.1.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-dw-db.html",
+          "title": "Odyssey Ai-DUAL Double Wide Putter",
+          "retrieved_at": "2026-11-30T23:24:18Z",
+          "fields": [
+            "variants.double-wide",
+            "variants.double-wide.clubs.putter",
+            "variants.double-wide.clubs.putter.head_type",
+            "variants.double-wide.clubs.putter.loft_deg",
+            "variants.double-wide.clubs.putter.lie_deg",
+            "variants.double-wide.clubs.putter.shaft_model",
+            "variants.double-wide.clubs.putter.shaft_material",
+            "variants.double-wide.clubs.putter.grip",
+            "variants.double-wide.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-7-db.html",
+          "title": "Odyssey Ai-DUAL #7 Double Bend Putter",
+          "retrieved_at": "2026-11-30T23:24:18Z",
+          "fields": [
+            "variants.7-db",
+            "variants.7-db.clubs.putter",
+            "variants.7-db.clubs.putter.head_type",
+            "variants.7-db.clubs.putter.loft_deg",
+            "variants.7-db.clubs.putter.lie_deg",
+            "variants.7-db.clubs.putter.head_weight_g",
+            "variants.7-db.clubs.putter.shaft_model",
+            "variants.7-db.clubs.putter.shaft_material",
+            "variants.7-db.clubs.putter.grip",
+            "variants.7-db.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-7-s.html",
+          "title": "Odyssey Ai-DUAL #7 Slant Putter",
+          "retrieved_at": "2026-11-30T23:24:18Z",
+          "fields": [
+            "variants.7-s",
+            "variants.7-s.clubs.putter",
+            "variants.7-s.clubs.putter.head_type",
+            "variants.7-s.clubs.putter.loft_deg",
+            "variants.7-s.clubs.putter.lie_deg",
+            "variants.7-s.clubs.putter.head_weight_g",
+            "variants.7-s.clubs.putter.shaft_model",
+            "variants.7-s.clubs.putter.shaft_material",
+            "variants.7-s.clubs.putter.grip",
+            "variants.7-s.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-jailbird-mini-db.html",
+          "title": "Odyssey Ai-DUAL Jailbird Mini Putter",
+          "retrieved_at": "2026-11-30T23:24:18Z",
+          "fields": [
+            "variants.jailbird-mini",
+            "variants.jailbird-mini.clubs.putter",
+            "variants.jailbird-mini.clubs.putter.head_type",
+            "variants.jailbird-mini.clubs.putter.loft_deg",
+            "variants.jailbird-mini.clubs.putter.lie_deg",
+            "variants.jailbird-mini.clubs.putter.head_weight_g",
+            "variants.jailbird-mini.clubs.putter.shaft_model",
+            "variants.jailbird-mini.clubs.putter.shaft_material",
+            "variants.jailbird-mini.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-jailbird-db.html",
+          "title": "Odyssey Ai-DUAL Jailbird Cruiser Double Bend Putter",
+          "retrieved_at": "2026-11-30T23:24:18Z",
+          "fields": [
+            "variants.jailbird-cruiser",
+            "variants.jailbird-cruiser.clubs.putter",
+            "variants.jailbird-cruiser.clubs.putter.head_type",
+            "variants.jailbird-cruiser.clubs.putter.loft_deg",
+            "variants.jailbird-cruiser.clubs.putter.lie_deg",
+            "variants.jailbird-cruiser.clubs.putter.head_weight_g",
+            "variants.jailbird-cruiser.clubs.putter.shaft_model",
+            "variants.jailbird-cruiser.clubs.putter.length_in",
+            "variants.jailbird-cruiser.clubs.putter.grip",
+            "variants.jailbird-cruiser.appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "raw_dir": "raw/club-set-odyssey-ai-dual-2026",
+      "notes": "Six heads, and no base set. #1, Double Wide, #7 DB, #7 S and Jailbird Mini are the January sell sheet's Standard rows. Jailbird Cruiser is the product page that is not a half-ball model. Half-ball heads and Square 2 Square heads are other models. The #1 product page prints no spec table, so its loft, lie, head type and 350g are the sell sheet. Length is blank on every standard head: the pages print 33, 34 and 35 inches. The cruiser length is 38 inches. Offset is printed Full, 3/4 or 1/2, which is not a millimetre, so it is blank. Toe hang is not a field. The 20 gram figure and the sheet's 20-30 grams are counterbalance weight, not a shaft weight. Double Wide head weight is blank: the product page prints 355g and the sell sheet's standard row prints 360g. The Jailbird Mini fetch printed no grip name. SL 140 is not called steel. The 17 inch figure is the cruiser grip, not the club. The press of 16 January 2026 does not print a retail day."
+    },
+    {
+      "finding_id": "club-set-odyssey-ai-dual-half-ball-2026",
+      "kind": "club_set",
+      "make": "Odyssey",
+      "model": "Ai-DUAL Half Ball",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "double-wide-1-2-ball",
+          "name": "Double Wide 1/2 Ball",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Half Ball",
+              "model_year": 2026,
+              "head_type": "Blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel",
+              "grip": "Odyssey Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "jailbird-mini-1-2-ball",
+          "name": "Jailbird Mini 1/2 Ball",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Half Ball",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "7-1-2-ball-s",
+          "name": "#7 1/2 Ball S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Half Ball",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel",
+              "grip": "Odyssey Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "7-1-2-ball-cruiser",
+          "name": "#7 1/2 Ball Cruiser",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Half Ball",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "shaft_model": "SL 140",
+              "length_in": 38.0,
+              "grip": "Cruiser Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "jailbird-1-2-ball-cruiser",
+          "name": "Jailbird 1/2 Ball Cruiser",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Half Ball",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "shaft_model": "SL 140",
+              "length_in": 38.0,
+              "grip": "Cruiser Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-dw-1-2-ball-db.html",
+          "title": "Odyssey Ai-DUAL Double Wide 1/2 Ball Putter",
+          "retrieved_at": "2026-11-30T23:25:54Z",
+          "fields": [
+            "variants.double-wide-1-2-ball",
+            "variants.double-wide-1-2-ball.clubs.putter",
+            "variants.double-wide-1-2-ball.clubs.putter.head_type",
+            "variants.double-wide-1-2-ball.clubs.putter.loft_deg",
+            "variants.double-wide-1-2-ball.clubs.putter.lie_deg",
+            "variants.double-wide-1-2-ball.clubs.putter.head_weight_g",
+            "variants.double-wide-1-2-ball.clubs.putter.shaft_model",
+            "variants.double-wide-1-2-ball.appearance.head_shape",
+            "variants.double-wide-1-2-ball.clubs.putter.shaft_material",
+            "variants.double-wide-1-2-ball.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-jailbird-mini-1-2-ball-db.html",
+          "title": "Odyssey Ai-DUAL Jailbird Mini 1/2 Ball Putter",
+          "retrieved_at": "2026-11-30T23:25:54Z",
+          "fields": [
+            "variants.jailbird-mini-1-2-ball",
+            "variants.jailbird-mini-1-2-ball.clubs.putter",
+            "variants.jailbird-mini-1-2-ball.clubs.putter.head_type",
+            "variants.jailbird-mini-1-2-ball.clubs.putter.loft_deg",
+            "variants.jailbird-mini-1-2-ball.clubs.putter.lie_deg",
+            "variants.jailbird-mini-1-2-ball.clubs.putter.head_weight_g",
+            "variants.jailbird-mini-1-2-ball.clubs.putter.shaft_model",
+            "variants.jailbird-mini-1-2-ball.appearance.head_shape",
+            "variants.jailbird-mini-1-2-ball.clubs.putter.shaft_material"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-7-1-2-ball-s.html",
+          "title": "Odyssey Ai-DUAL #7 1/2 Ball Slant Putter",
+          "retrieved_at": "2026-11-30T23:25:54Z",
+          "fields": [
+            "variants.7-1-2-ball-s",
+            "variants.7-1-2-ball-s.clubs.putter",
+            "variants.7-1-2-ball-s.clubs.putter.head_type",
+            "variants.7-1-2-ball-s.clubs.putter.loft_deg",
+            "variants.7-1-2-ball-s.clubs.putter.lie_deg",
+            "variants.7-1-2-ball-s.clubs.putter.head_weight_g",
+            "variants.7-1-2-ball-s.clubs.putter.shaft_model",
+            "variants.7-1-2-ball-s.appearance.head_shape",
+            "variants.7-1-2-ball-s.clubs.putter.shaft_material",
+            "variants.7-1-2-ball-s.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-7-1-2-ball-db.html",
+          "title": "Odyssey Ai-DUAL #7 1/2 Ball Cruiser Putter",
+          "retrieved_at": "2026-11-30T23:25:54Z",
+          "fields": [
+            "variants.7-1-2-ball-cruiser",
+            "variants.7-1-2-ball-cruiser.clubs.putter",
+            "variants.7-1-2-ball-cruiser.clubs.putter.head_type",
+            "variants.7-1-2-ball-cruiser.clubs.putter.loft_deg",
+            "variants.7-1-2-ball-cruiser.clubs.putter.lie_deg",
+            "variants.7-1-2-ball-cruiser.clubs.putter.head_weight_g",
+            "variants.7-1-2-ball-cruiser.clubs.putter.shaft_model",
+            "variants.7-1-2-ball-cruiser.appearance.head_shape",
+            "variants.7-1-2-ball-cruiser.clubs.putter.length_in",
+            "variants.7-1-2-ball-cruiser.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-jailbird-1-2-ball-db.html",
+          "title": "Odyssey Ai-DUAL Jailbird 1/2 Ball Cruiser Putter",
+          "retrieved_at": "2026-11-30T23:25:54Z",
+          "fields": [
+            "variants.jailbird-1-2-ball-cruiser",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter.head_type",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter.loft_deg",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter.lie_deg",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter.head_weight_g",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter.shaft_model",
+            "variants.jailbird-1-2-ball-cruiser.appearance.head_shape",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter.length_in",
+            "variants.jailbird-1-2-ball-cruiser.clubs.putter.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:25:54Z",
+      "raw_dir": "raw/club-set-odyssey-ai-dual-half-ball-2026",
+      "notes": "Five half-ball heads, and no base set. The maker prints 1/2 Ball and ½ Ball. Length is blank on Double Wide, Jailbird Mini and #7 S: each table prints 33, 34 and 35 inches. The Double Wide page also prints a selected build at 34 in, which is not stored. The two cruisers are 38 inches. The 20 gram figure is counterbalance weight, not a shaft weight. Toe hang is not a field. The Jailbird Mini fetch printed no grip name. SL 140 is not called steel. The 17 inch figure is the cruiser grip. The sweep note named three heads; the pages also sell Double Wide and the Jailbird cruiser. Square 2 Square is not this finding. The year is the 16 January 2026 press, which prints no retail day."
+    },
+    {
+      "finding_id": "club-set-odyssey-ai-dual-square-2-square-2026",
+      "kind": "club_set",
+      "make": "Odyssey",
+      "model": "Ai-DUAL Square 2 Square",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "7",
+          "name": "#7",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Square 2 Square",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 72.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "Black SL 120",
+              "grip": "S2S Offset Reverse Taper 2.0 White/Black"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "jailbird",
+          "name": "Jailbird",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Square 2 Square",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 72.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "Black SL 120",
+              "grip": "S2S Offset Reverse Taper 2.0 White/Black"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "max-1-2-ball",
+          "name": "MAX 1/2 Ball",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Square 2 Square",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 72.0,
+              "head_weight_g": 365.0,
+              "shaft_model": "Black SL 120"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "max-1-2-ball-cruiser",
+          "name": "MAX 1/2 Ball Cruiser",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Square 2 Square",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 72.0,
+              "head_weight_g": 380.0,
+              "shaft_model": "Black SL 140",
+              "length_in": 38.0,
+              "grip": "Cruiser Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "max-1-2-ball-broomstick",
+          "name": "MAX 1/2 Ball Broomstick",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Ai-DUAL Square 2 Square",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "shaft_model": "SL 180",
+              "shaft_material": "steel",
+              "grip": "Broomstick Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-seven.html",
+          "title": "Odyssey Ai-DUAL Square 2 Square #7 Putter",
+          "retrieved_at": "2026-11-30T23:27:12Z",
+          "fields": [
+            "variants.7",
+            "variants.7.clubs.putter",
+            "variants.7.clubs.putter.head_type",
+            "variants.7.clubs.putter.loft_deg",
+            "variants.7.appearance.head_shape",
+            "variants.7.clubs.putter.lie_deg",
+            "variants.7.clubs.putter.head_weight_g",
+            "variants.7.clubs.putter.shaft_model",
+            "variants.7.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-jailbird.html",
+          "title": "Odyssey Ai-DUAL Square 2 Square Jailbird Putter",
+          "retrieved_at": "2026-11-30T23:27:12Z",
+          "fields": [
+            "variants.jailbird",
+            "variants.jailbird.clubs.putter",
+            "variants.jailbird.clubs.putter.head_type",
+            "variants.jailbird.clubs.putter.loft_deg",
+            "variants.jailbird.appearance.head_shape",
+            "variants.jailbird.clubs.putter.lie_deg",
+            "variants.jailbird.clubs.putter.head_weight_g",
+            "variants.jailbird.clubs.putter.shaft_model",
+            "variants.jailbird.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-max-1-2-ball.html",
+          "title": "Odyssey Ai-DUAL Square 2 Square MAX 1/2 Ball Putter",
+          "retrieved_at": "2026-11-30T23:27:12Z",
+          "fields": [
+            "variants.max-1-2-ball",
+            "variants.max-1-2-ball.clubs.putter",
+            "variants.max-1-2-ball.clubs.putter.head_type",
+            "variants.max-1-2-ball.clubs.putter.loft_deg",
+            "variants.max-1-2-ball.appearance.head_shape",
+            "variants.max-1-2-ball.clubs.putter.lie_deg",
+            "variants.max-1-2-ball.clubs.putter.head_weight_g",
+            "variants.max-1-2-ball.clubs.putter.shaft_model"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-max-1-2-ball-cruiser.html",
+          "title": "Odyssey Ai-DUAL Square 2 Square MAX 1/2 Ball Cruiser Putter",
+          "retrieved_at": "2026-11-30T23:27:12Z",
+          "fields": [
+            "variants.max-1-2-ball-cruiser",
+            "variants.max-1-2-ball-cruiser.clubs.putter",
+            "variants.max-1-2-ball-cruiser.clubs.putter.head_type",
+            "variants.max-1-2-ball-cruiser.clubs.putter.loft_deg",
+            "variants.max-1-2-ball-cruiser.appearance.head_shape",
+            "variants.max-1-2-ball-cruiser.clubs.putter.lie_deg",
+            "variants.max-1-2-ball-cruiser.clubs.putter.head_weight_g",
+            "variants.max-1-2-ball-cruiser.clubs.putter.shaft_model",
+            "variants.max-1-2-ball-cruiser.clubs.putter.length_in",
+            "variants.max-1-2-ball-cruiser.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-to-square-ai-dual-max-1-2-ball-broomstick.html",
+          "title": "Odyssey Ai-DUAL Square 2 Square MAX 1/2 Ball Broomstick Putter",
+          "retrieved_at": "2026-11-30T23:27:12Z",
+          "fields": [
+            "variants.max-1-2-ball-broomstick",
+            "variants.max-1-2-ball-broomstick.clubs.putter",
+            "variants.max-1-2-ball-broomstick.clubs.putter.head_type",
+            "variants.max-1-2-ball-broomstick.clubs.putter.loft_deg",
+            "variants.max-1-2-ball-broomstick.appearance.head_shape",
+            "variants.max-1-2-ball-broomstick.clubs.putter.shaft_model",
+            "variants.max-1-2-ball-broomstick.clubs.putter.shaft_material",
+            "variants.max-1-2-ball-broomstick.clubs.putter.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:27:12Z",
+      "raw_dir": "raw/club-set-odyssey-ai-dual-square-2-square-2026",
+      "notes": "Five heads, and no base set. Length is blank on #7, Jailbird and MAX 1/2 Ball: the #7 page prints 33 and 34 inches, and the sell sheet prints 33, 34 and 35. Jailbird and MAX print 33, 34 and 35. The cruiser is 38 inches. The broomstick length, lie and head weight are blank: its page's table prints the cruiser's 38 inches, 72 degrees and 380g, its selector prints 48 inches, and the sell sheet prints 48 inches, lie 78 degrees and 500g. The broomstick shaft is the page's SL 180, and steel is the selector's Black Steel. 2 degrees of forward press is not an offset. Offset N/A and toe hang are not stored. The MAX page names a reverse taper grip and does not print the model the #7 selector prints, so that grip is blank. SL 120 and SL 140 are not called steel. The 17 inch figure is the cruiser grip. The year is the 16 January 2026 press."
     },
     {
       "finding_id": "club-set-ping-i230-2022",

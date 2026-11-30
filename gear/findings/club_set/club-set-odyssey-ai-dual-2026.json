@@ -1,0 +1,257 @@
+{
+  "finding_id": "club-set-odyssey-ai-dual-2026",
+  "kind": "club_set",
+  "make": "Odyssey",
+  "model": "Ai-DUAL",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "1",
+      "name": "#1",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL",
+          "model_year": 2026,
+          "head_type": "Blade",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 350.0,
+          "shaft_model": "SL 90",
+          "shaft_material": "steel",
+          "grip": "Odyssey Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "double-wide",
+      "name": "Double Wide",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL",
+          "model_year": 2026,
+          "head_type": "Blade",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "shaft_model": "SL 90",
+          "shaft_material": "steel",
+          "grip": "Odyssey Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "7-db",
+      "name": "#7 DB",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "shaft_model": "SL 90",
+          "shaft_material": "steel",
+          "grip": "Odyssey Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "7-s",
+      "name": "#7 S",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "shaft_model": "SL 90",
+          "shaft_material": "steel",
+          "grip": "Odyssey Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "jailbird-mini",
+      "name": "Jailbird Mini",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "shaft_model": "SL 90",
+          "shaft_material": "steel"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "jailbird-cruiser",
+      "name": "Jailbird Cruiser",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Ai-DUAL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "shaft_model": "SL 140",
+          "length_in": 38.0,
+          "grip": "Cruiser Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/01/Ai-DUAL-Sell-Sheet.pdf",
+      "title": "Odyssey Ai-DUAL sell sheet, January 2026",
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "fields": [
+        "variants.1",
+        "variants.1.clubs.putter",
+        "variants.1.clubs.putter.head_type",
+        "variants.1.clubs.putter.loft_deg",
+        "variants.1.clubs.putter.lie_deg",
+        "variants.1.clubs.putter.head_weight_g",
+        "variants.1.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-1-ch.html",
+      "title": "Odyssey Ai-DUAL #1 Putter",
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "fields": [
+        "variants.1.clubs.putter.shaft_model",
+        "variants.1.clubs.putter.shaft_material",
+        "variants.1.clubs.putter.grip",
+        "variants.1.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-dw-db.html",
+      "title": "Odyssey Ai-DUAL Double Wide Putter",
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "fields": [
+        "variants.double-wide",
+        "variants.double-wide.clubs.putter",
+        "variants.double-wide.clubs.putter.head_type",
+        "variants.double-wide.clubs.putter.loft_deg",
+        "variants.double-wide.clubs.putter.lie_deg",
+        "variants.double-wide.clubs.putter.shaft_model",
+        "variants.double-wide.clubs.putter.shaft_material",
+        "variants.double-wide.clubs.putter.grip",
+        "variants.double-wide.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-7-db.html",
+      "title": "Odyssey Ai-DUAL #7 Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "fields": [
+        "variants.7-db",
+        "variants.7-db.clubs.putter",
+        "variants.7-db.clubs.putter.head_type",
+        "variants.7-db.clubs.putter.loft_deg",
+        "variants.7-db.clubs.putter.lie_deg",
+        "variants.7-db.clubs.putter.head_weight_g",
+        "variants.7-db.clubs.putter.shaft_model",
+        "variants.7-db.clubs.putter.shaft_material",
+        "variants.7-db.clubs.putter.grip",
+        "variants.7-db.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-7-s.html",
+      "title": "Odyssey Ai-DUAL #7 Slant Putter",
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "fields": [
+        "variants.7-s",
+        "variants.7-s.clubs.putter",
+        "variants.7-s.clubs.putter.head_type",
+        "variants.7-s.clubs.putter.loft_deg",
+        "variants.7-s.clubs.putter.lie_deg",
+        "variants.7-s.clubs.putter.head_weight_g",
+        "variants.7-s.clubs.putter.shaft_model",
+        "variants.7-s.clubs.putter.shaft_material",
+        "variants.7-s.clubs.putter.grip",
+        "variants.7-s.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-jailbird-mini-db.html",
+      "title": "Odyssey Ai-DUAL Jailbird Mini Putter",
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "fields": [
+        "variants.jailbird-mini",
+        "variants.jailbird-mini.clubs.putter",
+        "variants.jailbird-mini.clubs.putter.head_type",
+        "variants.jailbird-mini.clubs.putter.loft_deg",
+        "variants.jailbird-mini.clubs.putter.lie_deg",
+        "variants.jailbird-mini.clubs.putter.head_weight_g",
+        "variants.jailbird-mini.clubs.putter.shaft_model",
+        "variants.jailbird-mini.clubs.putter.shaft_material",
+        "variants.jailbird-mini.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-jailbird-db.html",
+      "title": "Odyssey Ai-DUAL Jailbird Cruiser Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:24:18Z",
+      "fields": [
+        "variants.jailbird-cruiser",
+        "variants.jailbird-cruiser.clubs.putter",
+        "variants.jailbird-cruiser.clubs.putter.head_type",
+        "variants.jailbird-cruiser.clubs.putter.loft_deg",
+        "variants.jailbird-cruiser.clubs.putter.lie_deg",
+        "variants.jailbird-cruiser.clubs.putter.head_weight_g",
+        "variants.jailbird-cruiser.clubs.putter.shaft_model",
+        "variants.jailbird-cruiser.clubs.putter.length_in",
+        "variants.jailbird-cruiser.clubs.putter.grip",
+        "variants.jailbird-cruiser.appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:24:18Z",
+  "raw_dir": "raw/club-set-odyssey-ai-dual-2026",
+  "notes": "Six heads, and no base set. #1, Double Wide, #7 DB, #7 S and Jailbird Mini are the January sell sheet's Standard rows. Jailbird Cruiser is the product page that is not a half-ball model. Half-ball heads and Square 2 Square heads are other models. The #1 product page prints no spec table, so its loft, lie, head type and 350g are the sell sheet. Length is blank on every standard head: the pages print 33, 34 and 35 inches. The cruiser length is 38 inches. Offset is printed Full, 3/4 or 1/2, which is not a millimetre, so it is blank. Toe hang is not a field. The 20 gram figure and the sheet's 20-30 grams are counterbalance weight, not a shaft weight. Double Wide head weight is blank: the product page prints 355g and the sell sheet's standard row prints 360g. The Jailbird Mini fetch printed no grip name. SL 140 is not called steel. The 17 inch figure is the cruiser grip, not the club. The press of 16 January 2026 does not print a retail day."
+}

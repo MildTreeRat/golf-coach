@@ -1,0 +1,102 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Odyssey",
+    "model": "Ai-DUAL Half Ball",
+    "model_year": 2026,
+    "note": "Heads Jailbird Mini Half Ball, #7 Half Ball Slant, #7 Half Ball Cruiser; same launch as Ai-DUAL."
+  },
+  "searches": [
+    {
+      "query": "site:odyssey.callawaygolf.com Ai-DUAL Jailbird Mini 1/2 Ball #7 S 1/2 Ball putter 2026",
+      "results": [
+        {
+          "title": "Odyssey Ai-DUAL Double Wide 1/2 Ball Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-dw-1-2-ball-db.html"
+        },
+        {
+          "title": "Odyssey Ai-DUAL Jailbird Mini 1/2 Ball Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-jailbird-mini-1-2-ball-db.html"
+        },
+        {
+          "title": "Odyssey Ai-DUAL #7 1/2 Ball Slant Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-7-1-2-ball-s.html"
+        },
+        {
+          "title": "Odyssey Ai-DUAL #7 1/2 Ball Cruiser Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-7-1-2-ball-db.html"
+        },
+        {
+          "title": "Odyssey Ai-DUAL Jailbird 1/2 Ball Cruiser Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-jailbird-1-2-ball-db.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-dw-1-2-ball-db.html",
+      "title": "Odyssey Ai-DUAL Double Wide 1/2 Ball Putter",
+      "retrieved_at": "2026-11-30T23:25:54Z",
+      "used": true,
+      "quoted": "Ai-DUAL Double Wide ½ Ball | Blade | 3° | 70° | RH | 33\",34\",35\" | 10° | 355g. Odyssey Ai-DUAL SL 90 Stepless Steel | Standard Flex | Length 34 in. ## SL 90 Shaft A lightweight steel shaft with 20 grams of counterbalance weight. ## Odyssey Pistol Grip. wider bodied blade.",
+      "read": {
+        "head_weight_g": 355.0
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-jailbird-mini-1-2-ball-db.html",
+      "title": "Odyssey Ai-DUAL Jailbird Mini 1/2 Ball Putter",
+      "retrieved_at": "2026-11-30T23:25:54Z",
+      "used": true,
+      "quoted": "Ai-DUAL Jailbird Mini ½ Ball | Mallet | 3° | 70° | RH/LH | 33\",34\",35\" | 0° | 360g. ## SL 90 Shaft A lightweight steel shaft with 20 grams of counterbalance weight. This midsize pistol is a proven size and shape. The fetch printed no grip heading.",
+      "read": {
+        "head_weight_g": 360.0
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-7-1-2-ball-s.html",
+      "title": "Odyssey Ai-DUAL #7 1/2 Ball Slant Putter",
+      "retrieved_at": "2026-11-30T23:25:54Z",
+      "used": true,
+      "quoted": "Ai-DUAL #7 ½ Ball S | Mallet | 3° | 70° | RH | 33\",34\",35\" | 35° | 360g. ## SL 90 Shaft A lightweight steel shaft with 20 grams of counterbalance weight. ## Odyssey Pistol Grip.",
+      "read": {
+        "head_weight_g": 360.0
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-7-1-2-ball-db.html",
+      "title": "Odyssey Ai-DUAL #7 1/2 Ball Cruiser Putter",
+      "retrieved_at": "2026-11-30T23:25:54Z",
+      "used": true,
+      "quoted": "Ai-DUAL #7 1/2 Ball Cruiser | Mallet | 3° | 70° | RH | 38\" | 0° | 380g. ## SL 140 Shaft A heavier shaft. ## Cruiser Grip This longer 17\" grip.",
+      "read": {
+        "head_weight_g": 380.0
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-ai-dual-cruiser-jailbird-1-2-ball-db.html",
+      "title": "Odyssey Ai-DUAL Jailbird 1/2 Ball Cruiser Putter",
+      "retrieved_at": "2026-11-30T23:25:54Z",
+      "used": true,
+      "quoted": "Ai-DUAL Jailbird 1/2 Ball Cruiser | Mallet | 3° | 70° | RH/LH | 38\" | 0° | 380g. ## SL 140 Shaft A heavier shaft. ## Cruiser Grip This longer 17\" grip.",
+      "read": {
+        "head_weight_g": 380.0
+      }
+    },
+    {
+      "url": "https://callawaygolf.com/press/new-odyssey-ai-dual-putters-announced",
+      "title": "New Odyssey Ai-DUAL Putters Announced",
+      "retrieved_at": "2026-11-30T23:25:54Z",
+      "used": false,
+      "quoted": "Date Published: January 16, 2026. their new 2026 lineup of Ai-Dual, Ai-Dual ½ Ball and Ai-Dual Square 2 Square Putters.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://callawaygolf.com/press/new-odyssey-ai-dual-putters-announced",
+    "words": "Date Published: January 16, 2026. Ai-Dual ½ Ball"
+  },
+  "answer": "FOUND club-set-odyssey-ai-dual-half-ball-2026: 5 variants. Standard lengths blank. Jailbird Mini grip blank."
+}

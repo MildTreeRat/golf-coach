@@ -1,0 +1,669 @@
+{
+  "finding_id": "club-set-callaway-quantum-max-os-irons-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Max OS Irons",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "gw",
+      "name": "GW",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 51.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.65,
+          "length_in": 35.5,
+          "grip": "Lamkin Crossline 360"
+        }
+      ]
+    },
+    {
+      "id": "gw-hl",
+      "name": "GW HL",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 53.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.65,
+          "length_in": 35.5,
+          "grip": "Lamkin Crossline 360"
+        }
+      ]
+    },
+    {
+      "id": "hl",
+      "name": "HL",
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 60.375,
+          "offset_mm": 6.35,
+          "length_in": 39.125,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 24.0,
+          "lie_deg": 61.0,
+          "offset_mm": 5.89,
+          "length_in": 38.5,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 27.0,
+          "lie_deg": 61.625,
+          "offset_mm": 5.41,
+          "length_in": 37.875,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 31.0,
+          "lie_deg": 62.25,
+          "offset_mm": 4.8,
+          "length_in": 37.25,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 35.0,
+          "lie_deg": 62.875,
+          "offset_mm": 4.19,
+          "length_in": 36.625,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 39.0,
+          "lie_deg": 63.5,
+          "offset_mm": 3.56,
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 44.0,
+          "lie_deg": 63.75,
+          "offset_mm": 2.79,
+          "length_in": 35.75,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 49.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.21,
+          "length_in": 35.5,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 57.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.12,
+          "length_in": 35.25,
+          "grip": "Lamkin Crossline 360"
+        }
+      ]
+    },
+    {
+      "id": "women-s",
+      "name": "Women's",
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 19.0,
+          "lie_deg": 60.375,
+          "offset_mm": 6.35,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 38.125,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 22.0,
+          "lie_deg": 61.0,
+          "offset_mm": 5.89,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 37.5,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 25.0,
+          "lie_deg": 61.625,
+          "offset_mm": 5.41,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 36.875,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 29.0,
+          "lie_deg": 62.25,
+          "offset_mm": 4.8,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 36.25,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 33.0,
+          "lie_deg": 62.875,
+          "offset_mm": 4.19,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 35.625,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 37.0,
+          "lie_deg": 63.5,
+          "offset_mm": 3.56,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 35.0,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 42.0,
+          "lie_deg": 63.75,
+          "offset_mm": 2.79,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.75,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 47.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.21,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.5,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 55.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.12,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.25,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        }
+      ]
+    },
+    {
+      "id": "gw-women-s",
+      "name": "GW Women's",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 51.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.65,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.5,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        }
+      ]
+    },
+    {
+      "id": "hl-women-s",
+      "name": "HL Women's",
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 60.375,
+          "offset_mm": 6.35,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 38.125,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 24.0,
+          "lie_deg": 61.0,
+          "offset_mm": 5.89,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 37.5,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 27.0,
+          "lie_deg": 61.625,
+          "offset_mm": 5.41,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 36.875,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 31.0,
+          "lie_deg": 62.25,
+          "offset_mm": 4.8,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 36.25,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 35.0,
+          "lie_deg": 62.875,
+          "offset_mm": 4.19,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 35.625,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 39.0,
+          "lie_deg": 63.5,
+          "offset_mm": 3.56,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 35.0,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 44.0,
+          "lie_deg": 63.75,
+          "offset_mm": 2.79,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.75,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 49.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.21,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.5,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 57.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.12,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.25,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        }
+      ]
+    },
+    {
+      "id": "gw-hl-women-s",
+      "name": "GW HL Women's",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max OS Irons",
+          "model_year": 2026,
+          "loft_deg": 53.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.65,
+          "shaft_model": "Mitsubishi Eldio White/Silver 40",
+          "shaft_flex": "ladies",
+          "length_in": 34.5,
+          "swing_weight": "D0",
+          "grip": "Women's Lamkin ST Soft"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 19.0,
+      "lie_deg": 60.375,
+      "offset_mm": 6.35,
+      "length_in": 39.125,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "5i",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 22.0,
+      "lie_deg": 61.0,
+      "offset_mm": 5.89,
+      "length_in": 38.5,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "6i",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 25.0,
+      "lie_deg": 61.625,
+      "offset_mm": 5.41,
+      "length_in": 37.875,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "7i",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 29.0,
+      "lie_deg": 62.25,
+      "offset_mm": 4.8,
+      "length_in": 37.25,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "8i",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 33.0,
+      "lie_deg": 62.875,
+      "offset_mm": 4.19,
+      "length_in": 36.625,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "9i",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 37.0,
+      "lie_deg": 63.5,
+      "offset_mm": 3.56,
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "pw",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 42.0,
+      "lie_deg": 63.75,
+      "offset_mm": 2.79,
+      "length_in": 35.75,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "gw",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 47.0,
+      "lie_deg": 64.0,
+      "offset_mm": 2.21,
+      "length_in": 35.5,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "sw",
+      "make": "Callaway",
+      "model": "Quantum Max OS Irons",
+      "model_year": 2026,
+      "loft_deg": 55.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.12,
+      "length_in": 35.25,
+      "grip": "Lamkin Crossline 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://prodpwa.callawaygolf.ca/en/golf-clubs/irons/irons-2026-quantum-max-os.html",
+      "title": "Callaway Quantum Max OS Irons product page",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "variants.gw",
+        "variants.gw.clubs.gw",
+        "variants.gw.clubs.gw.loft_deg",
+        "variants.gw.clubs.gw.lie_deg",
+        "variants.gw.clubs.gw.offset_mm",
+        "variants.gw.clubs.gw.length_in",
+        "variants.hl",
+        "variants.hl.clubs.*",
+        "variants.hl.clubs.*.loft_deg",
+        "variants.hl.clubs.*.lie_deg",
+        "variants.hl.clubs.*.offset_mm",
+        "variants.hl.clubs.*.length_in",
+        "variants.gw-hl",
+        "variants.gw-hl.clubs.gw",
+        "variants.gw-hl.clubs.gw.loft_deg",
+        "variants.gw-hl.clubs.gw.lie_deg",
+        "variants.gw-hl.clubs.gw.offset_mm",
+        "variants.gw-hl.clubs.gw.length_in"
+      ]
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-os-womens.html",
+      "title": "Callaway Women's Quantum Max OS Irons product page",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "fields": [
+        "variants.women-s",
+        "variants.women-s.clubs.*",
+        "variants.women-s.clubs.*.loft_deg",
+        "variants.women-s.clubs.*.lie_deg",
+        "variants.women-s.clubs.*.offset_mm",
+        "variants.women-s.clubs.*.length_in",
+        "variants.gw-women-s",
+        "variants.gw-women-s.clubs.gw",
+        "variants.gw-women-s.clubs.gw.loft_deg",
+        "variants.gw-women-s.clubs.gw.lie_deg",
+        "variants.gw-women-s.clubs.gw.offset_mm",
+        "variants.gw-women-s.clubs.gw.length_in",
+        "variants.hl-women-s",
+        "variants.hl-women-s.clubs.*",
+        "variants.hl-women-s.clubs.*.loft_deg",
+        "variants.hl-women-s.clubs.*.lie_deg",
+        "variants.hl-women-s.clubs.*.offset_mm",
+        "variants.hl-women-s.clubs.*.length_in",
+        "variants.gw-hl-women-s",
+        "variants.gw-hl-women-s.clubs.gw",
+        "variants.gw-hl-women-s.clubs.gw.loft_deg",
+        "variants.gw-hl-women-s.clubs.gw.lie_deg",
+        "variants.gw-hl-women-s.clubs.gw.offset_mm",
+        "variants.gw-hl-women-s.clubs.gw.length_in"
+      ]
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-quantum-max-os-irons",
+      "title": "retailer: Carl's Golfland, Callaway Quantum Max OS Irons",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "fields": [
+        "clubs.*.grip",
+        "variants.gw.clubs.gw.grip",
+        "variants.hl.clubs.*.grip",
+        "variants.gw-hl.clubs.gw.grip"
+      ]
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-womens-quantum-max-os-irons",
+      "title": "retailer: Carl's Golfland, Callaway Women's Quantum Max OS Irons",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "fields": [
+        "variants.women-s.clubs.*.shaft_model",
+        "variants.women-s.clubs.*.shaft_flex",
+        "variants.women-s.clubs.*.swing_weight",
+        "variants.women-s.clubs.*.grip",
+        "variants.gw-women-s.clubs.gw.shaft_model",
+        "variants.gw-women-s.clubs.gw.shaft_flex",
+        "variants.gw-women-s.clubs.gw.swing_weight",
+        "variants.gw-women-s.clubs.gw.grip",
+        "variants.hl-women-s.clubs.*.shaft_model",
+        "variants.hl-women-s.clubs.*.shaft_flex",
+        "variants.hl-women-s.clubs.*.swing_weight",
+        "variants.hl-women-s.clubs.*.grip",
+        "variants.gw-hl-women-s.clubs.gw.shaft_model",
+        "variants.gw-hl-women-s.clubs.gw.shaft_flex",
+        "variants.gw-hl-women-s.clubs.gw.swing_weight",
+        "variants.gw-hl-women-s.clubs.gw.grip"
+      ]
+    },
+    {
+      "url": "https://ir.callawaygolf.com/news-releases/news-release-details/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and",
+      "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons, and Hybrids",
+      "retrieved_at": "2026-11-30T23:21:02Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:21:02Z",
+  "raw_dir": "raw/club-set-callaway-quantum-max-os-irons-2026",
+  "notes": "The base is the 4-iron through the sand wedge. The pitching wedge is the table's PW. The approach wedge, labelled AW, is the gap wedge. The table's GW is also a gap wedge, so it is the GW variant and not a second club in the base. There is no lob. The LH column is RH/LH. HL lofts are the custom-only column. The GW head's HL loft is its own variant. Women's lengths are the women's product page, including the 4-iron. Carl's women's table starts at the 5-iron. The men's shaft is blank: Carl's names True Temper Elevate 85, Mitsubishi Vanquish PL and Project X Denali Frost Silver, and 2nd Swing names Elevate 85, Denali Frost Silver 60 and 70, and Vanquish 50. Men's swing weight is D1 and D2, so it is blank. 85g, 50g, 60g and 70g are weight classes. The men's grip is Carl's Lamkin Crossline 360. 2nd Swing prints Lamkin Crossline Chev Logo Gray/Black Standard 50g, which is not stored. The women's shaft is Mitsubishi Eldio White/Silver 40. Carl's feature line says Mitsubishi Eldio Ladies. Flex is the table's Ladies. 40g is a weight class. Women's swing weight is D0. The women's grip is Women's Lamkin ST Soft. 2nd Swing prints Women's Lamkin Comfort ST Soft Chev Logo Black/Silver Undersize 44g, which is not stored. No loft range. The year is the 16 January 2026 press, and the irons' retail date is 27 February."
+}

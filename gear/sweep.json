@@ -3565,7 +3565,8 @@
       "type": "irons",
       "source": "https://callawaygolf.gcs-web.com/node/26876",
       "note": "announced Jan 16 2026, irons retail Feb 27",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-os-irons-2026"
     },
     {
       "id": "club-set-callaway-jaws-raw-2022",
@@ -3769,7 +3770,8 @@
       "type": "putter",
       "source": "https://callawaygolf.com/press/new-odyssey-ai-dual-putters-announced",
       "note": "Press 16 Jan 2026, retail 23 Jan; heads #7 Double Bend, Double Wide, Jailbird Mini, #1 blade, Cruiser versions.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-odyssey-ai-dual-2026"
     },
     {
       "id": "club-set-odyssey-ai-dual-half-ball-2026",
@@ -3781,7 +3783,8 @@
       "type": "putter",
       "source": "https://callawaygolf.com/press/new-odyssey-ai-dual-putters-announced",
       "note": "Heads Jailbird Mini Half Ball, #7 Half Ball Slant, #7 Half Ball Cruiser; same launch as Ai-DUAL.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-odyssey-ai-dual-half-ball-2026"
     },
     {
       "id": "club-set-odyssey-ai-dual-square-2-square-2026",
@@ -3793,7 +3796,8 @@
       "type": "putter",
       "source": "https://callawaygolf.com/press/new-odyssey-ai-dual-putters-announced",
       "note": "Zero-torque; head Jailbird Center Shaft (others possible); same launch as Ai-DUAL.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-odyssey-ai-dual-square-2-square-2026"
     },
     {
       "id": "club-set-odyssey-damascus-milled-2026",
