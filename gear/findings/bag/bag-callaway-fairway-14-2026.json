@@ -1,0 +1,36 @@
+{
+  "finding_id": "bag-callaway-fairway-14-2026",
+  "kind": "bag",
+  "make": "Callaway",
+  "model": "Fairway 14",
+  "model_year": 2026,
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 14,
+    "pockets": 11,
+    "weight_kg": 2.72,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-14-hg-stand.html",
+      "title": "Callaway Quantum Fairway 14 Stand Golf Bag, 2026",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:30:29Z",
+  "raw_dir": "raw/bag-callaway-fairway-14-2026",
+  "notes": "The heading is Quantum Fairway 14 Stand Golf Bag. The prose calls it the Fairway 14, and the model stays Fairway 14. It has a leg mechanism, so it is a stand bag, and the Lowrider landing zone is the cart surface. Straps are blank: the page prints ANAMATIC Strap and ANAMATIC Straps and no count. Weight converted from 6 lb. No colour is named. The body does not print a year; the URL is bags-2026."
+}

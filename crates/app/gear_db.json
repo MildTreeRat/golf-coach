@@ -1,7 +1,75 @@
 {
   "schema_version": 1,
-  "revision": 29,
+  "revision": 30,
   "findings": [
+    {
+      "finding_id": "bag-callaway-cargo-cart-2026",
+      "kind": "bag",
+      "make": "Callaway",
+      "model": "Cargo Cart",
+      "model_year": 2026,
+      "bag": {
+        "bag_type": "cart",
+        "dividers": 14,
+        "pockets": 16
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-hg-cargo-cart.html",
+          "title": "Callaway CARGO Cart Bag, 2026",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "raw_dir": "raw/bag-callaway-cargo-cart-2026",
+      "notes": "The page heading is Quantum CARGO Cart Bag, and the title and the prose call it the Callaway Cargo, a cart bag. The model stays Cargo Cart. Weight, straps and stand legs are blank: the page prints none, and it does not say the bag has no legs. 14 is the full-length club dividers, and the top is also called 14-way. No colour is named. The body does not print a year; the page URL is bags-2026."
+    },
+    {
+      "finding_id": "bag-callaway-fairway-14-2026",
+      "kind": "bag",
+      "make": "Callaway",
+      "model": "Fairway 14",
+      "model_year": 2026,
+      "bag": {
+        "bag_type": "stand",
+        "dividers": 14,
+        "pockets": 11,
+        "weight_kg": 2.72,
+        "stand_legs": true
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-14-hg-stand.html",
+          "title": "Callaway Quantum Fairway 14 Stand Golf Bag, 2026",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "raw_dir": "raw/bag-callaway-fairway-14-2026",
+      "notes": "The heading is Quantum Fairway 14 Stand Golf Bag. The prose calls it the Fairway 14, and the model stays Fairway 14. It has a leg mechanism, so it is a stand bag, and the Lowrider landing zone is the cart surface. Straps are blank: the page prints ANAMATIC Strap and ANAMATIC Straps and no count. Weight converted from 6 lb. No colour is named. The body does not print a year; the URL is bags-2026."
+    },
     {
       "finding_id": "bag-ping-hoofer-14",
       "kind": "bag",
@@ -7393,6 +7461,473 @@
       "retrieved_at": "2026-11-30T23:27:12Z",
       "raw_dir": "raw/club-set-odyssey-ai-dual-square-2-square-2026",
       "notes": "Five heads, and no base set. Length is blank on #7, Jailbird and MAX 1/2 Ball: the #7 page prints 33 and 34 inches, and the sell sheet prints 33, 34 and 35. Jailbird and MAX print 33, 34 and 35. The cruiser is 38 inches. The broomstick length, lie and head weight are blank: its page's table prints the cruiser's 38 inches, 72 degrees and 380g, its selector prints 48 inches, and the sell sheet prints 48 inches, lie 78 degrees and 500g. The broomstick shaft is the page's SL 180, and steel is the selector's Black Steel. 2 degrees of forward press is not an offset. Offset N/A and toe hang are not stored. The MAX page names a reverse taper grip and does not print the model the #7 selector prints, so that grip is blank. SL 120 and SL 140 are not called steel. The 17 inch figure is the cruiser grip. The year is the 16 January 2026 press."
+    },
+    {
+      "finding_id": "club-set-odyssey-damascus-milled-2026",
+      "kind": "club_set",
+      "make": "Odyssey",
+      "model": "Damascus Milled",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "seven-db",
+          "name": "Seven DB",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Damascus Milled",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL90",
+              "shaft_material": "steel",
+              "grip": "New Rubber Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "seven-ch",
+          "name": "Seven CH",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Damascus Milled",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL 90",
+              "shaft_material": "steel",
+              "grip": "New Rubber Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "rossie-s",
+          "name": "Rossie S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Damascus Milled",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL90",
+              "shaft_material": "steel",
+              "grip": "New Rubber Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "jailbird-mini-db",
+          "name": "Jailbird Mini DB",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Damascus Milled",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL90",
+              "shaft_material": "steel",
+              "grip": "New Rubber Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "one-wide-sb",
+          "name": "One Wide SB",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Damascus Milled",
+              "model_year": 2026,
+              "head_type": "Blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 350.0,
+              "shaft_model": "SL90",
+              "shaft_material": "steel",
+              "grip": "New Rubber Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "two-ch",
+          "name": "Two CH",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Damascus Milled",
+              "model_year": 2026,
+              "head_type": "Blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 350.0,
+              "shaft_model": "SL90",
+              "shaft_material": "steel",
+              "grip": "New Rubber Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "seven-square-2-square",
+          "name": "Seven Square 2 Square",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "Damascus Milled",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 72.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL 120",
+              "grip": "New Reverse Taper Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-seven-db.html",
+          "title": "Odyssey Damascus Milled Seven Double Bend Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.seven-db",
+            "variants.seven-db.clubs.putter",
+            "variants.seven-db.clubs.putter.head_type",
+            "variants.seven-db.clubs.putter.loft_deg",
+            "variants.seven-db.clubs.putter.lie_deg",
+            "variants.seven-db.clubs.putter.head_weight_g",
+            "variants.seven-db.clubs.putter.shaft_model",
+            "variants.seven-db.clubs.putter.shaft_material",
+            "variants.seven-db.clubs.putter.grip",
+            "variants.seven-db.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.expressgolf.co.uk/product/odyssey-damascus-milled-seven-ch-putter/",
+          "title": "retailer: Express Golf, Odyssey Damascus Milled Seven CH Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.seven-ch",
+            "variants.seven-ch.clubs.putter",
+            "variants.seven-ch.clubs.putter.head_type",
+            "variants.seven-ch.clubs.putter.loft_deg",
+            "variants.seven-ch.clubs.putter.lie_deg",
+            "variants.seven-ch.clubs.putter.head_weight_g",
+            "variants.seven-ch.clubs.putter.shaft_model",
+            "variants.seven-ch.clubs.putter.shaft_material",
+            "variants.seven-ch.clubs.putter.grip",
+            "variants.seven-ch.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-rossie-s.html",
+          "title": "Odyssey Damascus Milled Rossie Slant Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.rossie-s",
+            "variants.rossie-s.clubs.putter",
+            "variants.rossie-s.clubs.putter.head_type",
+            "variants.rossie-s.clubs.putter.loft_deg",
+            "variants.rossie-s.clubs.putter.lie_deg",
+            "variants.rossie-s.clubs.putter.head_weight_g",
+            "variants.rossie-s.clubs.putter.shaft_model",
+            "variants.rossie-s.clubs.putter.shaft_material",
+            "variants.rossie-s.clubs.putter.grip",
+            "variants.rossie-s.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-jailbird-mini-db.html",
+          "title": "Odyssey Damascus Milled Jailbird Mini Double Bend Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.jailbird-mini-db",
+            "variants.jailbird-mini-db.clubs.putter",
+            "variants.jailbird-mini-db.clubs.putter.head_type",
+            "variants.jailbird-mini-db.clubs.putter.loft_deg",
+            "variants.jailbird-mini-db.clubs.putter.lie_deg",
+            "variants.jailbird-mini-db.clubs.putter.head_weight_g",
+            "variants.jailbird-mini-db.clubs.putter.shaft_model",
+            "variants.jailbird-mini-db.clubs.putter.shaft_material",
+            "variants.jailbird-mini-db.clubs.putter.grip",
+            "variants.jailbird-mini-db.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-one-wide-sb.html",
+          "title": "Odyssey Damascus Milled One Wide Single Bend Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.one-wide-sb",
+            "variants.one-wide-sb.clubs.putter",
+            "variants.one-wide-sb.clubs.putter.head_type",
+            "variants.one-wide-sb.clubs.putter.loft_deg",
+            "variants.one-wide-sb.clubs.putter.lie_deg",
+            "variants.one-wide-sb.clubs.putter.head_weight_g",
+            "variants.one-wide-sb.clubs.putter.shaft_model",
+            "variants.one-wide-sb.clubs.putter.shaft_material",
+            "variants.one-wide-sb.clubs.putter.grip",
+            "variants.one-wide-sb.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-two-ch.html",
+          "title": "Odyssey Damascus Milled Two Crank Hosel Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.two-ch",
+            "variants.two-ch.clubs.putter",
+            "variants.two-ch.clubs.putter.head_type",
+            "variants.two-ch.clubs.putter.loft_deg",
+            "variants.two-ch.clubs.putter.lie_deg",
+            "variants.two-ch.clubs.putter.head_weight_g",
+            "variants.two-ch.clubs.putter.shaft_model",
+            "variants.two-ch.clubs.putter.shaft_material",
+            "variants.two-ch.clubs.putter.grip",
+            "variants.two-ch.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-2-square-damascus-milled-seven-cs.html",
+          "title": "Odyssey Damascus Milled Square 2 Square Seven Center Shaft Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.seven-square-2-square",
+            "variants.seven-square-2-square.clubs.putter",
+            "variants.seven-square-2-square.clubs.putter.head_type",
+            "variants.seven-square-2-square.clubs.putter.loft_deg",
+            "variants.seven-square-2-square.clubs.putter.lie_deg",
+            "variants.seven-square-2-square.clubs.putter.head_weight_g",
+            "variants.seven-square-2-square.clubs.putter.shaft_model",
+            "variants.seven-square-2-square.clubs.putter.grip",
+            "variants.seven-square-2-square.appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "raw_dir": "raw/club-set-odyssey-damascus-milled-2026",
+      "notes": "Seven heads, and no base set. Length is blank on every head: the tables print 34 and 35 inches, and Seven Square 2 Square prints 33, 34 and 35. Offset is printed 3/4, 1/2 or Full, which is not a millimetre. The 20 gram figure is counterbalance weight, not a shaft weight. Blasted silver is not one of the four finishes. Seven DB, Jailbird Mini, Seven CH and Seven Square 2 Square print the head weight with no unit. Seven CH is a retailer's table: the maker's Seven CH page returned none, and that page's information line says Grip: Odyssey beside the Rubber Tour Pistol heading. The retailer prints SL 90 with a space. Seven Square 2 Square is on the maker's site under this name; Golf Business News' list of six heads does not name it. Its shaft is SL 120 and the page does not say steel, its grip is the Reverse Taper, its lie is 72, and 2 degrees of shaft lean is not an offset. One Wide, Rossie, Seven CH and Seven Square 2 Square are right hand only. GOLF.com calls the first drop No. 7 CH and SB; the maker's Seven page is Double Bend, so no SB head is stored. Retail was 5 May 2026."
+    },
+    {
+      "finding_id": "club-set-odyssey-trtl-2026",
+      "kind": "club_set",
+      "make": "Odyssey",
+      "model": "TRTL",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "trtl-db",
+          "name": "TRTL DB",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "TRTL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL 120",
+              "grip": "New Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter",
+            "finish": "black"
+          }
+        },
+        {
+          "id": "trtl-ch",
+          "name": "TRTL CH",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "TRTL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "shaft_model": "SL 120",
+              "shaft_material": "steel",
+              "grip": "New Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter",
+            "finish": "black"
+          }
+        },
+        {
+          "id": "trtl-s",
+          "name": "TRTL S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "TRTL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 355.0,
+              "shaft_model": "SL 120",
+              "grip": "New Tour Pistol Grip"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter",
+            "finish": "black"
+          }
+        },
+        {
+          "id": "trtl-max-s2s",
+          "name": "TRTL Max S2S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Odyssey",
+              "model": "TRTL",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 375.0,
+              "shaft_model": "SL 120",
+              "grip": "New Reverse Taper 2.0"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter",
+            "finish": "black"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-db.html",
+          "title": "Odyssey TRTL Double Bend Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.trtl-db",
+            "variants.trtl-db.clubs.putter",
+            "variants.trtl-db.clubs.putter.head_type",
+            "variants.trtl-db.clubs.putter.loft_deg",
+            "variants.trtl-db.clubs.putter.lie_deg",
+            "variants.trtl-db.clubs.putter.head_weight_g",
+            "variants.trtl-db.clubs.putter.shaft_model",
+            "variants.trtl-db.clubs.putter.grip",
+            "variants.trtl-db.appearance.head_shape",
+            "variants.trtl-db.appearance.finish"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-ch.html",
+          "title": "Odyssey TRTL Crank Hosel Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.trtl-ch",
+            "variants.trtl-ch.clubs.putter",
+            "variants.trtl-ch.clubs.putter.head_type",
+            "variants.trtl-ch.clubs.putter.loft_deg",
+            "variants.trtl-ch.clubs.putter.lie_deg",
+            "variants.trtl-ch.clubs.putter.head_weight_g",
+            "variants.trtl-ch.clubs.putter.shaft_model",
+            "variants.trtl-ch.clubs.putter.shaft_material",
+            "variants.trtl-ch.clubs.putter.grip",
+            "variants.trtl-ch.appearance.head_shape",
+            "variants.trtl-ch.appearance.finish"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-slant.html",
+          "title": "Odyssey TRTL Slant Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.trtl-s",
+            "variants.trtl-s.clubs.putter",
+            "variants.trtl-s.clubs.putter.head_type",
+            "variants.trtl-s.clubs.putter.loft_deg",
+            "variants.trtl-s.clubs.putter.lie_deg",
+            "variants.trtl-s.clubs.putter.head_weight_g",
+            "variants.trtl-s.clubs.putter.shaft_model",
+            "variants.trtl-s.clubs.putter.grip",
+            "variants.trtl-s.appearance.head_shape",
+            "variants.trtl-s.appearance.finish"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-square-2-square-trtl-max.html",
+          "title": "Odyssey Square 2 Square TRTL Max Putter",
+          "retrieved_at": "2026-11-30T23:30:29Z",
+          "fields": [
+            "variants.trtl-max-s2s",
+            "variants.trtl-max-s2s.clubs.putter",
+            "variants.trtl-max-s2s.clubs.putter.head_type",
+            "variants.trtl-max-s2s.clubs.putter.loft_deg",
+            "variants.trtl-max-s2s.clubs.putter.lie_deg",
+            "variants.trtl-max-s2s.clubs.putter.head_weight_g",
+            "variants.trtl-max-s2s.clubs.putter.shaft_model",
+            "variants.trtl-max-s2s.clubs.putter.grip",
+            "variants.trtl-max-s2s.appearance.head_shape",
+            "variants.trtl-max-s2s.appearance.finish"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "raw_dir": "raw/club-set-odyssey-trtl-2026",
+      "notes": "Four heads, and no base set. The product URLs say 2027. The press dates the announcement 28 October 2026 and retail 6 November 2026, which is the year stored. Length is blank: every table prints 33, 34 and 35 inches. The crank-hosel selector's 34 inches is one build. Offset is 3/4 Shaft, Full Shaft, 1/2 Shaft or N/A, not a millimetre. Front and back weights, and the 2.5 g and 5 g sole weights, are not a head weight. The crank hosel is right hand only, and so is the slant. Shaft material is blank except on the crank hosel, whose selector says Black Steel. Standard Flex is not a flex. The Max grip is New Reverse Taper 2.0, and 2 degrees of shaft lean is not an offset. Finish is the black PVD on the steel body."
     },
     {
       "finding_id": "club-set-ping-i230-2022",

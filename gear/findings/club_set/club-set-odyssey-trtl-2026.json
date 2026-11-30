@@ -1,0 +1,177 @@
+{
+  "finding_id": "club-set-odyssey-trtl-2026",
+  "kind": "club_set",
+  "make": "Odyssey",
+  "model": "TRTL",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "trtl-db",
+      "name": "TRTL DB",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "TRTL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 355.0,
+          "shaft_model": "SL 120",
+          "grip": "New Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter",
+        "finish": "black"
+      }
+    },
+    {
+      "id": "trtl-ch",
+      "name": "TRTL CH",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "TRTL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "shaft_model": "SL 120",
+          "shaft_material": "steel",
+          "grip": "New Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter",
+        "finish": "black"
+      }
+    },
+    {
+      "id": "trtl-s",
+      "name": "TRTL S",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "TRTL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 355.0,
+          "shaft_model": "SL 120",
+          "grip": "New Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter",
+        "finish": "black"
+      }
+    },
+    {
+      "id": "trtl-max-s2s",
+      "name": "TRTL Max S2S",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "TRTL",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 375.0,
+          "shaft_model": "SL 120",
+          "grip": "New Reverse Taper 2.0"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter",
+        "finish": "black"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-db.html",
+      "title": "Odyssey TRTL Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.trtl-db",
+        "variants.trtl-db.clubs.putter",
+        "variants.trtl-db.clubs.putter.head_type",
+        "variants.trtl-db.clubs.putter.loft_deg",
+        "variants.trtl-db.clubs.putter.lie_deg",
+        "variants.trtl-db.clubs.putter.head_weight_g",
+        "variants.trtl-db.clubs.putter.shaft_model",
+        "variants.trtl-db.clubs.putter.grip",
+        "variants.trtl-db.appearance.head_shape",
+        "variants.trtl-db.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-ch.html",
+      "title": "Odyssey TRTL Crank Hosel Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.trtl-ch",
+        "variants.trtl-ch.clubs.putter",
+        "variants.trtl-ch.clubs.putter.head_type",
+        "variants.trtl-ch.clubs.putter.loft_deg",
+        "variants.trtl-ch.clubs.putter.lie_deg",
+        "variants.trtl-ch.clubs.putter.head_weight_g",
+        "variants.trtl-ch.clubs.putter.shaft_model",
+        "variants.trtl-ch.clubs.putter.shaft_material",
+        "variants.trtl-ch.clubs.putter.grip",
+        "variants.trtl-ch.appearance.head_shape",
+        "variants.trtl-ch.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-slant.html",
+      "title": "Odyssey TRTL Slant Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.trtl-s",
+        "variants.trtl-s.clubs.putter",
+        "variants.trtl-s.clubs.putter.head_type",
+        "variants.trtl-s.clubs.putter.loft_deg",
+        "variants.trtl-s.clubs.putter.lie_deg",
+        "variants.trtl-s.clubs.putter.head_weight_g",
+        "variants.trtl-s.clubs.putter.shaft_model",
+        "variants.trtl-s.clubs.putter.grip",
+        "variants.trtl-s.appearance.head_shape",
+        "variants.trtl-s.appearance.finish"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-square-2-square-trtl-max.html",
+      "title": "Odyssey Square 2 Square TRTL Max Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.trtl-max-s2s",
+        "variants.trtl-max-s2s.clubs.putter",
+        "variants.trtl-max-s2s.clubs.putter.head_type",
+        "variants.trtl-max-s2s.clubs.putter.loft_deg",
+        "variants.trtl-max-s2s.clubs.putter.lie_deg",
+        "variants.trtl-max-s2s.clubs.putter.head_weight_g",
+        "variants.trtl-max-s2s.clubs.putter.shaft_model",
+        "variants.trtl-max-s2s.clubs.putter.grip",
+        "variants.trtl-max-s2s.appearance.head_shape",
+        "variants.trtl-max-s2s.appearance.finish"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:30:29Z",
+  "raw_dir": "raw/club-set-odyssey-trtl-2026",
+  "notes": "Four heads, and no base set. The product URLs say 2027. The press dates the announcement 28 October 2026 and retail 6 November 2026, which is the year stored. Length is blank: every table prints 33, 34 and 35 inches. The crank-hosel selector's 34 inches is one build. Offset is 3/4 Shaft, Full Shaft, 1/2 Shaft or N/A, not a millimetre. Front and back weights, and the 2.5 g and 5 g sole weights, are not a head weight. The crank hosel is right hand only, and so is the slant. Shaft material is blank except on the crank hosel, whose selector says Black Steel. Standard Flex is not a flex. The Max grip is New Reverse Taper 2.0, and 2 degrees of shaft lean is not an offset. Finish is the black PVD on the steel body."
+}

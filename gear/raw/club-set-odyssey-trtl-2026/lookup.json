@@ -1,0 +1,124 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Odyssey",
+    "model": "TRTL",
+    "model_year": 2026,
+    "note": "Announced 28 Oct 2026, retail 6 Nov; Ai-Star insert; heads TRTL mid-mallet (CH, DB, S neck) and TRTL Max Square 2 Square."
+  },
+  "searches": [
+    {
+      "query": "Odyssey TRTL putter 2026 specifications loft lie heads",
+      "results": [
+        {
+          "title": "TRTL Double Bend Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-db.html"
+        },
+        {
+          "title": "Square 2 Square TRTL Max Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-square-2-square-trtl-max.html"
+        },
+        {
+          "title": "TRTL S Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-slant.html"
+        },
+        {
+          "title": "TRTL CH Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-ch.html"
+        },
+        {
+          "title": "Odyssey Golf Announces New TRTL Putters",
+          "url": "https://odyssey.callawaygolf.com/press/odyssey-golf-announces-new-trtl-putters"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-db.html",
+      "title": "Odyssey TRTL Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "TRTL DB | Mallet | DB | 3° | 70° | RH/LH | 33\",34\",35\" | 3/4 Shaft | 0° | 355G | 5 | 15. The steel body is finished in a premium black PVD. ## Black SL 120 Shaft Our Tour preferred SL 120 shaft available in a beautiful black PVD. ## New Tour Pistol Grip.",
+      "read": {
+        "variants.trtl-db.clubs.putter.head_weight_g": "355G",
+        "variants.trtl-db.clubs.putter.shaft_model": "SL 120",
+        "variants.trtl-db.appearance.finish": "premium black PVD"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-ch.html",
+      "title": "Odyssey TRTL Crank Hosel Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Mens Right Hand. Shaft: Odyssey SL 120 TRTL Black Steel | Standard Flex | Length 34 in. TRTL CH | Mallet | CH | 3° | 70° | RH | 33\",34\",35\" | Full Shaft | 20° | 360G | 2.5 | 10. The steel body is finished in a premium black PVD. ## Black SL 120 Shaft. ## New Tour Pistol Grip.",
+      "read": {
+        "variants.trtl-ch.clubs.putter.head_weight_g": "360G",
+        "variants.trtl-ch.clubs.putter.shaft_material": "Black Steel",
+        "variants.trtl-ch.clubs.putter.length_in": "34 in on the selector, not stored"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-trtl-slant.html",
+      "title": "Odyssey TRTL Slant Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "TRTL S | Mallet | S | 3° | 70° | RH | 33\",34\",35\" | 1/2 Shaft | 30° | 355G | 5 | 10. The steel body is finished in a premium black PVD. ## Black SL 120 Shaft. ## New Tour Pistol Grip.",
+      "read": {
+        "variants.trtl-s.clubs.putter.head_weight_g": "355G"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2027-square-2-square-trtl-max.html",
+      "title": "Odyssey Square 2 Square TRTL Max Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "TRTL MAX S2S | Mallet | S2S | 3° | 70° | RH/LH | 33\",34\",35\" | N/A | 90° UP | 375G | 10 | 10. The steel body is finished in a premium black PVD, while a lightweight aluminum shell. ## Black SL 120 Shaft. ## New Reverse Taper 2.0 This new grip is a slimmer version of our Reverse Taper grip designed to offset the 2° of shaft lean.",
+      "read": {
+        "variants.trtl-max-s2s.clubs.putter.head_weight_g": "375G",
+        "variants.trtl-max-s2s.clubs.putter.grip": "New Reverse Taper 2.0"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/press/odyssey-golf-announces-new-trtl-putters",
+      "title": "Odyssey Golf Announces New TRTL Putters",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Date Published: October 28, 2026. available at retail starting November 6th. Crank Hosel, Double Bend, and S Neck offerings. The new TRTL Max shape features Odyssey's popular Square 2 Square design. The body of the putters are crafted from steel and finished in a premium black PVD, the shell is made from a lightweight ABS and the sole or belly is made from lightweight aerospace-grade aluminum – the S2S model also has an aluminum shell. The TRTL lineup was first launched earlier this year in Japan. available at retail starting November 6th. The TRTL Crank Hosel, Double Bend and S Neck models have a retail price of $349.99, and the TRTL Max Square 2 Square is $399.99.",
+      "read": {
+        "dated_by": "October 28, 2026; retail November 6th"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "variants.trtl-db.clubs.putter.head_weight_g",
+      "printed": "355G",
+      "value": 355,
+      "rule": "G is grams"
+    },
+    {
+      "path": "variants.trtl-ch.clubs.putter.head_weight_g",
+      "printed": "360G",
+      "value": 360,
+      "rule": "G is grams"
+    },
+    {
+      "path": "variants.trtl-s.clubs.putter.head_weight_g",
+      "printed": "355G",
+      "value": 355,
+      "rule": "G is grams"
+    },
+    {
+      "path": "variants.trtl-max-s2s.clubs.putter.head_weight_g",
+      "printed": "375G",
+      "value": 375,
+      "rule": "G is grams"
+    }
+  ],
+  "dated_by": {
+    "url": "https://odyssey.callawaygolf.com/press/odyssey-golf-announces-new-trtl-putters",
+    "words": "Date Published: October 28, 2026. available at retail starting November 6th."
+  },
+  "answer": "FOUND club-set-odyssey-trtl-2026: 4 variants."
+}

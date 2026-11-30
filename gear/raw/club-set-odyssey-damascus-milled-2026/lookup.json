@@ -1,0 +1,227 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Odyssey",
+    "model": "Damascus Milled",
+    "model_year": 2026,
+    "note": "Pre-order 28 Apr 2026, retail 5 May, $699; heads Seven, One, Two, Rossie S, Jailbird Mini and others added in drops. Press calls it tightly allocated; kept as a retail line."
+  },
+  "searches": [
+    {
+      "query": "Odyssey Damascus Milled 2026 putter specifications loft lie heads",
+      "results": [
+        {
+          "title": "Damascus Milled Seven DB Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-seven-db.html"
+        },
+        {
+          "title": "Damascus Milled One Wide SB Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-one-wide-sb.html"
+        },
+        {
+          "title": "Damascus Milled Two CH Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-two-ch.html"
+        },
+        {
+          "title": "Damascus Milled Rossie Slant Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-rossie-s.html"
+        },
+        {
+          "title": "Damascus Milled Jailbird Mini Double Bend Putter",
+          "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-jailbird-mini-db.html"
+        }
+      ]
+    },
+    {
+      "query": "Odyssey announces Damascus Milled putters April 2026 press release",
+      "results": [
+        {
+          "title": "Odyssey limited Damascus Milled drop",
+          "url": "https://golf.com/gear/putters/odyssey-damascus-milled-mark-push-premium-putters/"
+        },
+        {
+          "title": "Odyssey introduces Damascus Milled Putter Collection",
+          "url": "https://www.golfbusinessnews.com/news/new-products/odyssey-introduces-damascus-milled-putter-collection/"
+        }
+      ]
+    },
+    {
+      "query": "Damascus Milled Seven CH putter specs loft",
+      "results": [
+        {
+          "title": "Odyssey Damascus Milled Seven CH Putter - Express Golf",
+          "url": "https://www.expressgolf.co.uk/product/odyssey-damascus-milled-seven-ch-putter/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-seven-db.html",
+      "title": "Odyssey Damascus Milled Seven Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Seven | Mallet | DB | 3 | 70 | RH/LH | 34\", 35\" | 3/4 | 0° | 355. ## New Rubber Tour Pistol Grip Developed in collaboration with Golf Pride. ## SL90 Shaft A lightweight steel shaft featuring 20 grams of counterbalance weight in the butt end. ## Beautiful Blasted Silver Finish.",
+      "read": {
+        "variants.seven-db.clubs.putter.loft_deg": "3",
+        "variants.seven-db.clubs.putter.lie_deg": "70",
+        "variants.seven-db.clubs.putter.head_weight_g": "355",
+        "variants.seven-db.clubs.putter.shaft_model": "SL90",
+        "variants.seven-db.clubs.putter.grip": "New Rubber Tour Pistol Grip"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-seven-ch.html",
+      "title": "Odyssey site, guessed Seven CH url",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": false,
+      "quoted": "The fetch returned the site chrome and no product title, no spec table, no shaft and no grip.",
+      "read": {}
+    },
+    {
+      "url": "https://www.expressgolf.co.uk/product/odyssey-damascus-milled-seven-ch-putter/",
+      "title": "retailer: Express Golf, Odyssey Damascus Milled Seven CH Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Information: Head : Damascus Milled Seven CH. Length: 34, 35 Inch. Head Type: Mallet. Grip: Odyssey. ## New Rubber Tour Pistol Grip. ## SL 90 Shaft A lightweight steel shaft featuring 20 grams of counterbalance weight in the butt end. Mens 2026 Damascus Milled Seven CH Putter Product Specs: Seven | Mallet | CH | 3 | 70 | RH | 34″, 35″ | Full | 20° | 355.",
+      "read": {
+        "variants.seven-ch.clubs.putter.head_type": "Mallet",
+        "variants.seven-ch.clubs.putter.loft_deg": "3",
+        "variants.seven-ch.clubs.putter.lie_deg": "70",
+        "variants.seven-ch.clubs.putter.head_weight_g": "355",
+        "variants.seven-ch.clubs.putter.shaft_model": "SL 90",
+        "variants.seven-ch.clubs.putter.grip": "New Rubber Tour Pistol Grip"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-rossie-s.html",
+      "title": "Odyssey Damascus Milled Rossie Slant Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "The Rossie S is one of Odyssey's classic shapes and S neck version. Rossie | Mallet | S | 3° | 70° | RH | 34\", 35\" | 1/2 | 40° | 355G. ## New Rubber Tour Pistol Grip. ## SL90 Shaft A lightweight steel shaft featuring 20 grams of counterbalance weight in the butt end.",
+      "read": {
+        "variants.rossie-s.clubs.putter.head_weight_g": "355G",
+        "variants.rossie-s.clubs.putter.loft_deg": "3°",
+        "variants.rossie-s.clubs.putter.lie_deg": "70°"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-jailbird-mini-db.html",
+      "title": "Odyssey Damascus Milled Jailbird Mini Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Jailbird Mini | Mallet | DB | 3 | 70 | RH/LH | 34\", 35\" | 3/4 | 0° | 355. ## New Rubber Tour Pistol Grip. ## SL90 Shaft A lightweight steel shaft featuring 20 grams of counterbalance weight in the butt end.",
+      "read": {
+        "variants.jailbird-mini-db.clubs.putter.head_weight_g": "355",
+        "variants.jailbird-mini-db.clubs.putter.loft_deg": "3",
+        "variants.jailbird-mini-db.clubs.putter.lie_deg": "70"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-one-wide-sb.html",
+      "title": "Odyssey Damascus Milled One Wide Single Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "One Wide | Blade | SB | 3° | 70° | RH | 34\", 35\" | 1/2 | 10° | 350G. ## New Rubber Tour Pistol Grip. ## SL90 Shaft A lightweight steel shaft featuring 20 grams of counterbalance weight in the butt end.",
+      "read": {
+        "variants.one-wide-sb.clubs.putter.head_type": "Blade",
+        "variants.one-wide-sb.clubs.putter.head_weight_g": "350G",
+        "variants.one-wide-sb.clubs.putter.loft_deg": "3°",
+        "variants.one-wide-sb.clubs.putter.lie_deg": "70°"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-two-ch.html",
+      "title": "Odyssey Damascus Milled Two Crank Hosel Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Two | Blade | CH | 3° | 70° | RH/LH | 34\", 35\" | Full | 45° | 350G. ## New Rubber Tour Pistol Grip. ## SL90 Shaft A lightweight steel shaft featuring 20 grams of counterbalance weight in the butt end.",
+      "read": {
+        "variants.two-ch.clubs.putter.head_type": "Blade",
+        "variants.two-ch.clubs.putter.head_weight_g": "350G"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-2-square-damascus-milled-seven-cs.html",
+      "title": "Odyssey Damascus Milled Square 2 Square Seven Center Shaft Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Seven Square 2 Square | Mallet | S2S | 3 | 72 | RH | 33\",34\",35\" | 90° UP | 355. ## New Reverse Taper Grip This grip is designed to offset the 2° of shaft lean that these putters come with. ## Black SL 120 Shaft The standard length models come with our SL 120 shaft, developed based on Tour player feedback, it is heavier and stiffer than our SL 90 and ideally suited for this style of putter. Finished in a black PVD finish.",
+      "read": {
+        "variants.seven-square-2-square.clubs.putter.lie_deg": "72",
+        "variants.seven-square-2-square.clubs.putter.head_weight_g": "355",
+        "variants.seven-square-2-square.clubs.putter.shaft_model": "SL 120",
+        "variants.seven-square-2-square.clubs.putter.grip": "New Reverse Taper Grip"
+      }
+    },
+    {
+      "url": "https://golf.com/gear/putters/odyssey-damascus-milled-mark-push-premium-putters/",
+      "title": "GOLF.com: Odyssey limited Damascus Milled drop",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "By: Jack Hirsh April 28, 2026. The first extremely limited drop of Damascus Milled putters will feature the popular No. 7 shape in both single-bend and crank hosel configurations. Odyssey’s new Odyssey Damascus Milled No. 7 CH and SB are available for pre-order starting April 28 and will arrive at retail locations on May 5. Each putter will cost $699. The putters will come with an SL90 shaft and a new Rubber Tour Pistol grip designed with Golf Pride.",
+      "read": {
+        "dated_by": "April 28, 2026; retail May 5"
+      }
+    },
+    {
+      "url": "https://www.golfbusinessnews.com/news/new-products/odyssey-introduces-damascus-milled-putter-collection/",
+      "title": "Golf Business News: Odyssey introduces Damascus Milled Putter Collection",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "Published 10:57 29th April 2026. The Damascus Milled family comprises six models. Golfers can choose from four mallet options — Seven DB, Seven CH, Rossie S and Jailbird Mini — alongside two classic blade profiles, the One Wide and Two. Available at retail from May 5.",
+      "read": {
+        "models_named": "Seven DB, Seven CH, Rossie S, Jailbird Mini, One Wide, Two"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "variants.seven-db.clubs.putter.head_weight_g",
+      "printed": "355",
+      "value": 355,
+      "rule": "Head Weight column; this cell prints no unit"
+    },
+    {
+      "path": "variants.jailbird-mini-db.clubs.putter.head_weight_g",
+      "printed": "355",
+      "value": 355,
+      "rule": "Head Weight column; this cell prints no unit"
+    },
+    {
+      "path": "variants.seven-ch.clubs.putter.head_weight_g",
+      "printed": "355",
+      "value": 355,
+      "rule": "Head Weight column; this cell prints no unit"
+    },
+    {
+      "path": "variants.seven-square-2-square.clubs.putter.head_weight_g",
+      "printed": "355",
+      "value": 355,
+      "rule": "Head Weight column; this cell prints no unit"
+    },
+    {
+      "path": "variants.one-wide-sb.clubs.putter.head_weight_g",
+      "printed": "350G",
+      "value": 350,
+      "rule": "G is grams"
+    },
+    {
+      "path": "variants.two-ch.clubs.putter.head_weight_g",
+      "printed": "350G",
+      "value": 350,
+      "rule": "G is grams"
+    },
+    {
+      "path": "variants.rossie-s.clubs.putter.head_weight_g",
+      "printed": "355G",
+      "value": 355,
+      "rule": "G is grams"
+    }
+  ],
+  "dated_by": {
+    "url": "https://golf.com/gear/putters/odyssey-damascus-milled-mark-push-premium-putters/",
+    "words": "By: Jack Hirsh April 28, 2026. Pre-order starting April 28 and retail on May 5."
+  },
+  "answer": "FOUND club-set-odyssey-damascus-milled-2026: 7 variants."
+}

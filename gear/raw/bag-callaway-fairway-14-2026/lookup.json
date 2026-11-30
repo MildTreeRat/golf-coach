@@ -1,0 +1,49 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Callaway",
+    "model": "Fairway 14",
+    "model_year": 2026,
+    "note": "Stand bag; label 2026 (Quantum Fairway 14, HG)"
+  },
+  "searches": [
+    {
+      "query": "Callaway Fairway 14 stand bag 2026",
+      "results": [
+        {
+          "title": "Quantum Fairway 14 Stand Golf Bag",
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-14-hg-stand.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-14-hg-stand.html",
+      "title": "Callaway Quantum Fairway 14 Stand Golf Bag",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "# Quantum Fairway 14 Stand Golf Bag. The ALL-NEW Fairway 14 Golf Bag is engineered for golfers who demand top-tier organization and stability whether walking or riding. Featuring a 14-Way Shaft Shield Top with 14 Full-Length Dividers. Weight: 6lbs, Dividers: 14 Full-Length, and Pockets: 11. 14 Full Length Dividers. 11 Pockets. PRODUCT SPECIFICATIONS Weight 6lbs. ## ANAMATIC STRAPS. ## Lowrider Landing Zone The Lowrider Landing Zone integrates the leg mechanism within the design to form a flat, uniform surface.",
+      "read": {
+        "bag.bag_type": "Stand Golf Bag; leg mechanism",
+        "bag.dividers": "14 Full-Length",
+        "bag.pockets": "11",
+        "bag.weight_kg": "6lbs",
+        "bag.stand_legs": "integrates the leg mechanism"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "6lbs",
+      "value": 2.72,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-14-hg-stand.html",
+    "words": "The product URL is bags-2026-fairway-14-hg-stand. The body does not print a year."
+  },
+  "answer": "FOUND bag-callaway-fairway-14-2026: stand, 14 dividers, 11 pockets, 6 lb."
+}

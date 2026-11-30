@@ -1,0 +1,52 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Callaway",
+    "model": "Cargo Cart",
+    "model_year": 2026,
+    "note": "Cart bag; in the article's 2026 lineup"
+  },
+  "searches": [
+    {
+      "query": "Callaway Cargo Cart bag 2026 dividers pockets weight",
+      "results": [
+        {
+          "title": "Callaway CARGO Cart Bag",
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-hg-cargo-cart.html"
+        },
+        {
+          "title": "Callaway's Latest Golf Bags",
+          "url": "https://thereviewcaddie.com/callaways-latest-golf-bags/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-hg-cargo-cart.html",
+      "title": "Callaway CARGO Cart Bag",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": true,
+      "quoted": "# Quantum CARGO Cart Bag. The Callaway Cargo is the largest cart bag ever crafted by Callaway. LOWRIDER Cart Compatibility. 14-Way Shaft Shield Arena Top. 14 Full Length Club Dividers. 16 Pockets. PRODUCT SPECIFICATIONS Dimensions 36\"H x 11\"W x 17\"D. Capacity 45+ Liters. Bag Features 16 Pockets, 14 Full Length Club Dividers.",
+      "read": {
+        "bag.bag_type": "cart bag",
+        "bag.dividers": "14 Full Length Club Dividers",
+        "bag.pockets": "16 Pockets"
+      }
+    },
+    {
+      "url": "https://thereviewcaddie.com/callaways-latest-golf-bags/",
+      "title": "The Review Caddie: Callaway's Latest Golf Bags",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "used": false,
+      "quoted": "Cargo Cart Bag : For golfers who carry everything. Highlights: Larger, deeper pockets across the board. Easy-access storage. Stable base designed for heavier loads. The page prints no divider count, pocket count or weight.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-hg-cargo-cart.html",
+    "words": "The product URL is bags-2026-hg-cargo-cart. The body does not print a year."
+  },
+  "answer": "FOUND bag-callaway-cargo-cart-2026: cart, 14 dividers, 16 pockets."
+}

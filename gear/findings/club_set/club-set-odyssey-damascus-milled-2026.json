@@ -1,0 +1,290 @@
+{
+  "finding_id": "club-set-odyssey-damascus-milled-2026",
+  "kind": "club_set",
+  "make": "Odyssey",
+  "model": "Damascus Milled",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "seven-db",
+      "name": "Seven DB",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Damascus Milled",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 355.0,
+          "shaft_model": "SL90",
+          "shaft_material": "steel",
+          "grip": "New Rubber Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "seven-ch",
+      "name": "Seven CH",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Damascus Milled",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 355.0,
+          "shaft_model": "SL 90",
+          "shaft_material": "steel",
+          "grip": "New Rubber Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "rossie-s",
+      "name": "Rossie S",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Damascus Milled",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 355.0,
+          "shaft_model": "SL90",
+          "shaft_material": "steel",
+          "grip": "New Rubber Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "jailbird-mini-db",
+      "name": "Jailbird Mini DB",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Damascus Milled",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 355.0,
+          "shaft_model": "SL90",
+          "shaft_material": "steel",
+          "grip": "New Rubber Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "one-wide-sb",
+      "name": "One Wide SB",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Damascus Milled",
+          "model_year": 2026,
+          "head_type": "Blade",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 350.0,
+          "shaft_model": "SL90",
+          "shaft_material": "steel",
+          "grip": "New Rubber Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "two-ch",
+      "name": "Two CH",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Damascus Milled",
+          "model_year": 2026,
+          "head_type": "Blade",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 350.0,
+          "shaft_model": "SL90",
+          "shaft_material": "steel",
+          "grip": "New Rubber Tour Pistol Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "seven-square-2-square",
+      "name": "Seven Square 2 Square",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Odyssey",
+          "model": "Damascus Milled",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 72.0,
+          "head_weight_g": 355.0,
+          "shaft_model": "SL 120",
+          "grip": "New Reverse Taper Grip"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-seven-db.html",
+      "title": "Odyssey Damascus Milled Seven Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.seven-db",
+        "variants.seven-db.clubs.putter",
+        "variants.seven-db.clubs.putter.head_type",
+        "variants.seven-db.clubs.putter.loft_deg",
+        "variants.seven-db.clubs.putter.lie_deg",
+        "variants.seven-db.clubs.putter.head_weight_g",
+        "variants.seven-db.clubs.putter.shaft_model",
+        "variants.seven-db.clubs.putter.shaft_material",
+        "variants.seven-db.clubs.putter.grip",
+        "variants.seven-db.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.expressgolf.co.uk/product/odyssey-damascus-milled-seven-ch-putter/",
+      "title": "retailer: Express Golf, Odyssey Damascus Milled Seven CH Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.seven-ch",
+        "variants.seven-ch.clubs.putter",
+        "variants.seven-ch.clubs.putter.head_type",
+        "variants.seven-ch.clubs.putter.loft_deg",
+        "variants.seven-ch.clubs.putter.lie_deg",
+        "variants.seven-ch.clubs.putter.head_weight_g",
+        "variants.seven-ch.clubs.putter.shaft_model",
+        "variants.seven-ch.clubs.putter.shaft_material",
+        "variants.seven-ch.clubs.putter.grip",
+        "variants.seven-ch.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-rossie-s.html",
+      "title": "Odyssey Damascus Milled Rossie Slant Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.rossie-s",
+        "variants.rossie-s.clubs.putter",
+        "variants.rossie-s.clubs.putter.head_type",
+        "variants.rossie-s.clubs.putter.loft_deg",
+        "variants.rossie-s.clubs.putter.lie_deg",
+        "variants.rossie-s.clubs.putter.head_weight_g",
+        "variants.rossie-s.clubs.putter.shaft_model",
+        "variants.rossie-s.clubs.putter.shaft_material",
+        "variants.rossie-s.clubs.putter.grip",
+        "variants.rossie-s.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-jailbird-mini-db.html",
+      "title": "Odyssey Damascus Milled Jailbird Mini Double Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.jailbird-mini-db",
+        "variants.jailbird-mini-db.clubs.putter",
+        "variants.jailbird-mini-db.clubs.putter.head_type",
+        "variants.jailbird-mini-db.clubs.putter.loft_deg",
+        "variants.jailbird-mini-db.clubs.putter.lie_deg",
+        "variants.jailbird-mini-db.clubs.putter.head_weight_g",
+        "variants.jailbird-mini-db.clubs.putter.shaft_model",
+        "variants.jailbird-mini-db.clubs.putter.shaft_material",
+        "variants.jailbird-mini-db.clubs.putter.grip",
+        "variants.jailbird-mini-db.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-one-wide-sb.html",
+      "title": "Odyssey Damascus Milled One Wide Single Bend Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.one-wide-sb",
+        "variants.one-wide-sb.clubs.putter",
+        "variants.one-wide-sb.clubs.putter.head_type",
+        "variants.one-wide-sb.clubs.putter.loft_deg",
+        "variants.one-wide-sb.clubs.putter.lie_deg",
+        "variants.one-wide-sb.clubs.putter.head_weight_g",
+        "variants.one-wide-sb.clubs.putter.shaft_model",
+        "variants.one-wide-sb.clubs.putter.shaft_material",
+        "variants.one-wide-sb.clubs.putter.grip",
+        "variants.one-wide-sb.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-damascus-milled-two-ch.html",
+      "title": "Odyssey Damascus Milled Two Crank Hosel Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.two-ch",
+        "variants.two-ch.clubs.putter",
+        "variants.two-ch.clubs.putter.head_type",
+        "variants.two-ch.clubs.putter.loft_deg",
+        "variants.two-ch.clubs.putter.lie_deg",
+        "variants.two-ch.clubs.putter.head_weight_g",
+        "variants.two-ch.clubs.putter.shaft_model",
+        "variants.two-ch.clubs.putter.shaft_material",
+        "variants.two-ch.clubs.putter.grip",
+        "variants.two-ch.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/putters/putters-2026-square-2-square-damascus-milled-seven-cs.html",
+      "title": "Odyssey Damascus Milled Square 2 Square Seven Center Shaft Putter",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "variants.seven-square-2-square",
+        "variants.seven-square-2-square.clubs.putter",
+        "variants.seven-square-2-square.clubs.putter.head_type",
+        "variants.seven-square-2-square.clubs.putter.loft_deg",
+        "variants.seven-square-2-square.clubs.putter.lie_deg",
+        "variants.seven-square-2-square.clubs.putter.head_weight_g",
+        "variants.seven-square-2-square.clubs.putter.shaft_model",
+        "variants.seven-square-2-square.clubs.putter.grip",
+        "variants.seven-square-2-square.appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:30:29Z",
+  "raw_dir": "raw/club-set-odyssey-damascus-milled-2026",
+  "notes": "Seven heads, and no base set. Length is blank on every head: the tables print 34 and 35 inches, and Seven Square 2 Square prints 33, 34 and 35. Offset is printed 3/4, 1/2 or Full, which is not a millimetre. The 20 gram figure is counterbalance weight, not a shaft weight. Blasted silver is not one of the four finishes. Seven DB, Jailbird Mini, Seven CH and Seven Square 2 Square print the head weight with no unit. Seven CH is a retailer's table: the maker's Seven CH page returned none, and that page's information line says Grip: Odyssey beside the Rubber Tour Pistol heading. The retailer prints SL 90 with a space. Seven Square 2 Square is on the maker's site under this name; Golf Business News' list of six heads does not name it. Its shaft is SL 120 and the page does not say steel, its grip is the Reverse Taper, its lie is 72, and 2 degrees of shaft lean is not an offset. One Wide, Rossie, Seven CH and Seven Square 2 Square are right hand only. GOLF.com calls the first drop No. 7 CH and SB; the maker's Seven page is Double Bend, so no SB head is stored. Retail was 5 May 2026."
+}

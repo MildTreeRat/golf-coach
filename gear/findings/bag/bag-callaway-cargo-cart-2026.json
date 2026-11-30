@@ -1,0 +1,32 @@
+{
+  "finding_id": "bag-callaway-cargo-cart-2026",
+  "kind": "bag",
+  "make": "Callaway",
+  "model": "Cargo Cart",
+  "model_year": 2026,
+  "bag": {
+    "bag_type": "cart",
+    "dividers": 14,
+    "pockets": 16
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-hg-cargo-cart.html",
+      "title": "Callaway CARGO Cart Bag, 2026",
+      "retrieved_at": "2026-11-30T23:30:29Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:30:29Z",
+  "raw_dir": "raw/bag-callaway-cargo-cart-2026",
+  "notes": "The page heading is Quantum CARGO Cart Bag, and the title and the prose call it the Callaway Cargo, a cart bag. The model stays Cargo Cart. Weight, straps and stand legs are blank: the page prints none, and it does not say the bag has no legs. 14 is the full-length club dividers, and the top is also called 14-way. No colour is named. The body does not print a year; the page URL is bags-2026."
+}
