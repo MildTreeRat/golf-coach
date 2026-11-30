@@ -1,0 +1,66 @@
+{
+  "finding_id": "ball-callaway-chrome-soft-2026",
+  "kind": "ball",
+  "make": "Callaway",
+  "model": "Chrome Soft",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "high-performance Tour Urethane"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls",
+      "title": "Callaway Golf: Chrome Tour, Chrome Tour X, and Chrome Soft, 6 January 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "ball.cover"
+      ]
+    },
+    {
+      "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMESOFT/BP_020519.html?pid=642126312",
+      "title": "Callaway Korea: Chrome Soft 26, white",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "ball.pieces",
+        "variants.white"
+      ]
+    },
+    {
+      "url": "https://www.callawaygolf.com/balls/mens-golf-balls-chrome-soft/balls-2026-chrome-soft-yellow.html",
+      "title": "Callaway Chrome Soft Yellow Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "variants.yellow"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/balls/callaway-chrome-soft-golf-ball-2026-review/",
+      "title": "review: Today's Golfer, Callaway Chrome Soft 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "ball.pieces",
+        "variants.white",
+        "variants.yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:42:42Z",
+  "raw_dir": "raw/ball-callaway-chrome-soft-2026",
+  "notes": "Cover is the 6 January 2026 release's high-performance Tour Urethane, in the sentence about the lineup. The yellow page heads the cover Tour Level Urethane. The Korean table prints a high-performance tour urethane soft cover. Pieces are the Korean table's 3피스, and Today's Golfer prints 3-piece. Compression is blank: the pages say soft and print no number. Dimples are blank. The release names Seamless Tour Aero and no count. Today's Golfer prints 332, which is not stored. White is the Korean table's 화이트 and Today's Golfer's White. Yellow is the yellow page's Color- Yellow. Triple Track, 360 Triple Track and TruTrack are Today's Golfer's alternative models, not colours of this finding. Retail was 30 January 2026. The US product page printed no piece count, cover material or colour."
+}

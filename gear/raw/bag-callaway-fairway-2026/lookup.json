@@ -1,0 +1,124 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Callaway",
+    "model": "Fairway+",
+    "model_year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Fairway+ 2026 stand golf bag site:callawaygolf.com",
+      "results": [
+        {
+          "title": "Fairway + Stand Golf Bag",
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-plus-stand.html"
+        },
+        {
+          "title": "Fairway + Stand Bag",
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/stand-bags/spr5846810.html"
+        },
+        {
+          "title": "Fairway + Stand Golf Bag",
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/spr5907662.html"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Fairway+ OR Fairway Plus 2026 bag dividers pockets",
+      "results": [
+        {
+          "title": "Callaway Fairway+ Stand Bag - Carl's Golfland",
+          "url": "https://www.carlsgolfland.com/callaway-fairway-plus-stand-bag-2026"
+        },
+        {
+          "title": "Callaway Fairway Plus Stand Bag | Moss (2026) - Riverside",
+          "url": "https://www.riversidegolf.ca/product/callaway-fairway-plus-stand-bag-moss-2026/"
+        }
+      ]
+    },
+    {
+      "query": "Callaway 2026 Fairway+ Stand Black/Khaki OR Moss OR Ice Blue bag",
+      "results": [
+        {
+          "title": "Callaway Fairway+ Stand Bag - 26",
+          "url": "https://www.golfio.com/products/callaway-fairway-stand-bag-26"
+        },
+        {
+          "title": "Callaway 2026 Fairway Plus Golf Stand Bag",
+          "url": "https://golfsuperstore.com/products/callaway-2026-fairway-plus-golf-stand-bag"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-plus-stand.html",
+      "title": "Callaway Fairway + Stand Golf Bag, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Fairway + Stand Golf Bag\n\nThe ALL-NEW Fairway+ Golf Bag is engineered for the hybrid golfer who wants performance walking or riding the course. Featuring a 5-Way Shaft Shield™ Top with full-length dividers for increased club protection and the ALL-NEW Lowrider Landing Zone™ for smooth, secure cart compatibility, this bag is built for versatility on any course. The Pro Balance Strap System™ combines Callaway’s redesigned ANAMATIC™ Straps with the Parabolic Hip Pad to deliver all-day comfort. This bag combines comfort, stability, and convenience in every round. Weight: 5lbs, Dividers: 5 Full-Length, and Pockets: 9. Logo Ready.\n\n### TECHNOLOGY & FEATURES\n\n- 5-Way SHAFT SHIELD™ Top\n- Integrated LOWRIDER LANDING ZONE™\n- ANAMATIC™ Strap\n- Parabolic Hip Pad\n- 5 Full Length Dividers\n- 9 Pockets\n- Logo Ready\n\n### PRODUCT SPECIFICATIONS\n\nDimensions 36\" H 8\" W 12\" D\n\nMaterials Polyester\n\nWeight 5lbs\n\n## ANAMATIC STRAPS ™\n\nThe ANAMATIC Straps™ combine breathable materials with a redesigned shape and connection points for maximum stability and all-day comfort.\n\n## Lowrider Landing Zone ™\n\nThe Lowrider Landing Zone™ integrates the leg mechanism within the design to form a flat, uniform surface, ensuring a secure, stable fit on both carts and push carts throughout the round.\n\nColor- Black/Khaki",
+      "read": {
+        "bag.bag_type": "Fairway + Stand Golf Bag; integrates the leg mechanism",
+        "bag.dividers": "Dividers: 5 Full-Length; 5 Full Length Dividers",
+        "bag.pockets": "Pockets: 9; 9 Pockets",
+        "bag.weight_kg": "Weight: 5lbs",
+        "bag.stand_legs": "integrates the leg mechanism",
+        "variants.black-khaki": "Color- Black/Khaki"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/spr5907662.html",
+      "title": "Callaway Fairway + Stand Golf Bag, same 2026 product",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Fairway + Stand Golf Bag\n\nThe ALL-NEW Fairway+ Golf Bag is engineered for the hybrid golfer who wants performance walking or riding the course. Featuring a 5-Way Shaft Shield™ Top with full-length dividers for increased club protection and the ALL-NEW Lowrider Landing Zone™ for smooth, secure cart compatibility, this bag is built for versatility on any course. The Pro Balance Strap System™ combines Callaway’s redesigned ANAMATIC™ Straps with the Parabolic Hip Pad to deliver all-day comfort. This bag combines comfort, stability, and convenience in every round. Weight: 5lbs, Dividers: 5 Full-Length, and Pockets: 9. Logo Ready.\n\nPage image path: sits/bags-2026-fairway-plus-stand/bags-2026-fairway-plus-stand_1___1.png\n\n## Lowrider Landing Zone ™\n\nThe Lowrider Landing Zone™ integrates the leg mechanism within the design to form a flat, uniform surface, ensuring a secure, stable fit on both carts and push carts throughout the round.\n\n### TECHNOLOGY & FEATURES\n\n- 5-Way SHAFT SHIELD™ Top\n- Integrated LOWRIDER LANDING ZONE™\n- ANAMATIC™ Strap\n- Parabolic Hip Pad\n- 5 Full Length Dividers\n- 9 Pockets\n- Logo Ready\n\n### PRODUCT SPECIFICATIONS\n\nDimensions 36\" H 8\" W 12\" D\n\nMaterials Polyester\n\nWeight 5lbs",
+      "read": {
+        "bag.bag_type": "Fairway + Stand Golf Bag; integrates the leg mechanism",
+        "bag.dividers": "Dividers: 5 Full-Length",
+        "bag.pockets": "Pockets: 9",
+        "bag.weight_kg": "Weight: 5lbs",
+        "bag.stand_legs": "integrates the leg mechanism"
+      }
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-fairway-plus-stand-bag-2026",
+      "title": "retailer: Carl's Golfland, Callaway Fairway+ Stand Bag 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Callaway Fairway+ Stand Bag 2026\n\nThe Callaway Fairway+ Stand Bag features a five-way top with full-length dividers, allowing your clubs to slide in easily and stay protected. The Fairway+ features a lowrider top with rubber overmold grips and nine pockets, providing ample room for your essentials.\n\nCallaway Fairway+ Stand Bag Features:\n\n- Mid-sized 5-way lowrider landing zone top with full-length dividers\n- 9 Pockets\n- Weighs: 5 lbs\n- Single strap ready\n- Integrates seamlessly with most push carts",
+      "read": {
+        "bag.bag_type": "Stand Bag",
+        "bag.dividers": "five-way top; 5-way",
+        "bag.pockets": "nine pockets; 9 Pockets",
+        "bag.weight_kg": "Weighs: 5 lbs"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-fairway-stand-bag-26",
+      "title": "retailer: Golfio, Callaway Fairway+ Stand Bag - 26",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Callaway Fairway+ Stand Bag - 26\n\nThe ALL-NEW Fairway+ Golf Bag is engineered for the hybrid golfer who wants performance walking or riding the course. Featuring a 5-Way Shaft Shield™ Top with full-length dividers for increased club protection and the ALL-NEW Lowrider Landing Zone™ for smooth, secure cart compatibility, this bag is built for versatility on any course. The Pro Balance Strap System™ combines Callaway’s redesigned ANAMATIC™ Straps with the Parabolic Hip Pad to deliver all-day comfort. This bag combines comfort, stability, and convenience in every round. Weight: 5lbs, Dividers: 5 Full-Length, and Pockets: 9. Logo Ready.\n\n##### FEATURES\n\n- 5-Way SHAFT SHIELD™ Top\n- Integrated LOWRIDER LANDING ZONE™\n- ANAMATIC™ Strap\n- Parabolic Hip Pad\n- 5 Full Length Dividers\n- 9 Pockets\n- Logo Ready\n- Dimensions: 36\" H 8\" W 12\" D\n- Materials: Polyester\n- Weight: 5lbs\n\n##### LOWRIDER LANDING ZONE ™\n\nThe Lowrider Landing Zone™ integrates the leg mechanism within the design to form a flat, uniform surface, ensuring a secure, stable fit on both carts and push carts throughout the round.\n\n#### Specification\n\n| Top | Top Size | Full Length Divider | Pockets | Rainhood Included | Strap | Waterproof | Weight | MSRP |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 5-Way Top | 9\" | Yes | 9 | Yes | Dual Strap | No | 5 lbs | $279.99 |",
+      "read": {
+        "bag.dividers": "Dividers: 5 Full-Length; 5-Way Top",
+        "bag.pockets": "Pockets: 9",
+        "bag.weight_kg": "Weight: 5lbs; 5 lbs",
+        "bag.stand_legs": "integrates the leg mechanism",
+        "bag.bag_type": "Stand Bag"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "5lbs",
+      "value": 2.27,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.carlsgolfland.com/callaway-fairway-plus-stand-bag-2026",
+    "words": "Callaway Fairway+ Stand Bag 2026. The maker URL is bags-2026-fairway-plus-stand."
+  },
+  "answer": "FOUND bag-callaway-fairway-2026: stand bag, 5 dividers, 9 pockets, 5 lb, legs, one colour Black/Khaki. Straps blank."
+}

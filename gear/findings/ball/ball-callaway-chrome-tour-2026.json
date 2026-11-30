@@ -1,0 +1,66 @@
+{
+  "finding_id": "ball-callaway-chrome-tour-2026",
+  "kind": "ball",
+  "make": "Callaway",
+  "model": "Chrome Tour",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 4,
+    "cover": "Tour Level Urethane"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour.html",
+      "title": "Callaway Chrome Tour Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "ball.cover"
+      ]
+    },
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour-yellow.html",
+      "title": "Callaway Chrome Tour Yellow Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "ball.cover",
+        "variants.yellow"
+      ]
+    },
+    {
+      "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMETOUR/BP_020534.html?pid=643216312",
+      "title": "Callaway Korea: Chrome Tour 26, yellow",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "ball.pieces",
+        "variants.yellow"
+      ]
+    },
+    {
+      "url": "https://www.all4golf.com/callaway-chrome-tour-2026-golf-balls-pack-of-12-white-5138975",
+      "title": "retailer: All4Golf, Callaway Chrome Tour 2026, white",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "ball.pieces",
+        "variants.white"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:42:42Z",
+  "raw_dir": "raw/ball-callaway-chrome-tour-2026",
+  "notes": "Cover is the product page's Tour Level Urethane. The 6 January 2026 release says a high-performance Tour Urethane cover for the lineup, and that phrase is not the string stored. Pieces are the Korean table's 4피스, and All4Golf prints 4-piece. That is not the Chrome Soft count. Compression is blank. The release's 16% flex modulus is not a compression. Dimples are blank. The pages name Seamless Tour Aero and print no count. White is All4Golf's pack of 12, white. Yellow is the yellow page's Color- Yellow and the Korean table's 옐로우. Triple Track and the other named balls on the product page are not colours of this finding. Retail was 30 January 2026."
+}

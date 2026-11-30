@@ -1,0 +1,78 @@
+{
+  "finding_id": "bag-callaway-fairway-2026",
+  "kind": "bag",
+  "make": "Callaway",
+  "model": "Fairway+",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "black-khaki",
+      "name": "Black/Khaki"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 5,
+    "pockets": 9,
+    "weight_kg": 2.27,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-plus-stand.html",
+      "title": "Callaway Fairway + Stand Golf Bag, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs",
+        "variants.black-khaki"
+      ]
+    },
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/spr5907662.html",
+      "title": "Callaway Fairway + Stand Golf Bag, same 2026 product",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-fairway-plus-stand-bag-2026",
+      "title": "retailer: Carl's Golfland, Callaway Fairway+ Stand Bag 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg"
+      ]
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-fairway-stand-bag-26",
+      "title": "retailer: Golfio, Callaway Fairway+ Stand Bag - 26",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:42:42Z",
+  "raw_dir": "raw/bag-callaway-fairway-2026",
+  "notes": "The heading is Fairway + Stand Golf Bag. The prose calls it the Fairway+, and the model stays Fairway+. It has a leg mechanism, so it is a stand bag. Straps are blank: the maker prints ANAMATIC Strap and ANAMATIC Straps and no count. Golfio's table prints Dual Strap and Carl's prints Single strap ready, so neither count is stored. Weight converted from 5 lb. The maker page names Black/Khaki. The body does not print a year; the URL is bags-2026 and Carl's title dates it 2026."
+}

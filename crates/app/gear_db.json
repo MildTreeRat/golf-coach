@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 30,
+  "revision": 31,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -69,6 +69,185 @@
       "retrieved_at": "2026-11-30T23:30:29Z",
       "raw_dir": "raw/bag-callaway-fairway-14-2026",
       "notes": "The heading is Quantum Fairway 14 Stand Golf Bag. The prose calls it the Fairway 14, and the model stays Fairway 14. It has a leg mechanism, so it is a stand bag, and the Lowrider landing zone is the cart surface. Straps are blank: the page prints ANAMATIC Strap and ANAMATIC Straps and no count. Weight converted from 6 lb. No colour is named. The body does not print a year; the URL is bags-2026."
+    },
+    {
+      "finding_id": "bag-callaway-fairway-2026",
+      "kind": "bag",
+      "make": "Callaway",
+      "model": "Fairway+",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "black-khaki",
+          "name": "Black/Khaki"
+        }
+      ],
+      "bag": {
+        "bag_type": "stand",
+        "dividers": 5,
+        "pockets": 9,
+        "weight_kg": 2.27,
+        "stand_legs": true
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-fairway-plus-stand.html",
+          "title": "Callaway Fairway + Stand Golf Bag, 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs",
+            "variants.black-khaki"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/spr5907662.html",
+          "title": "Callaway Fairway + Stand Golf Bag, same 2026 product",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs"
+          ]
+        },
+        {
+          "url": "https://www.carlsgolfland.com/callaway-fairway-plus-stand-bag-2026",
+          "title": "retailer: Carl's Golfland, Callaway Fairway+ Stand Bag 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/callaway-fairway-stand-bag-26",
+          "title": "retailer: Golfio, Callaway Fairway+ Stand Bag - 26",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.stand_legs"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "raw_dir": "raw/bag-callaway-fairway-2026",
+      "notes": "The heading is Fairway + Stand Golf Bag. The prose calls it the Fairway+, and the model stays Fairway+. It has a leg mechanism, so it is a stand bag. Straps are blank: the maker prints ANAMATIC Strap and ANAMATIC Straps and no count. Golfio's table prints Dual Strap and Carl's prints Single strap ready, so neither count is stored. Weight converted from 5 lb. The maker page names Black/Khaki. The body does not print a year; the URL is bags-2026 and Carl's title dates it 2026."
+    },
+    {
+      "finding_id": "bag-callaway-org-14-2026",
+      "kind": "bag",
+      "make": "Callaway",
+      "model": "ORG 14",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "lime-silver",
+          "name": "Lime/Silver"
+        },
+        {
+          "id": "tan-marine-orange",
+          "name": "Tan/Marine/Orange"
+        },
+        {
+          "id": "silver-cardinal",
+          "name": "Silver/Cardinal"
+        },
+        {
+          "id": "silver-neptune",
+          "name": "Silver/Neptune"
+        },
+        {
+          "id": "baja-palms",
+          "name": "Baja Palms"
+        },
+        {
+          "id": "pink-heather",
+          "name": "Pink/Heather"
+        },
+        {
+          "id": "white-ice-blue",
+          "name": "White/Ice Blue"
+        },
+        {
+          "id": "silver",
+          "name": "Silver"
+        }
+      ],
+      "bag": {
+        "bag_type": "cart",
+        "dividers": 14,
+        "pockets": 10
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-org-14-hg-cart.html",
+          "title": "Callaway Quantum ORG 14 Cart Bag, 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        },
+        {
+          "url": "https://www.dickssportinggoods.com/p/callaway-2026-org-14-cart-bag-26calagolf2026cllwigi/26calagolf2026cllwigi",
+          "title": "retailer: Dick's Sporting Goods, Callaway 2026 ORG 14 Cart Bag",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        },
+        {
+          "url": "https://bubbagolf.com/products/org-14-cart-bag-26",
+          "title": "retailer: Bubba Golf, ORG 14 Cart Bag '26",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "variants.silver"
+          ]
+        },
+        {
+          "url": "https://austads.com/collections/callaway-golf-bags",
+          "title": "retailer: Austad's Golf, Callaway ORG 14 Cart Bag 26",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "variants.lime-silver",
+            "variants.tan-marine-orange",
+            "variants.silver-cardinal",
+            "variants.silver-neptune",
+            "variants.baja-palms",
+            "variants.pink-heather",
+            "variants.white-ice-blue"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "raw_dir": "raw/bag-callaway-org-14-2026",
+      "notes": "The heading is Quantum ORG 14 Cart Bag. The prose calls it the ORG 14, and the model stays ORG 14. It is a cart bag. Weight is blank: the maker prints none, and Dick's prints ~6 lb. Straps and stand legs are blank. The maker page names no colour. Austad's lists seven colourways and Bubba names Silver. Dick's image path says Gray_Baja_Palms and the body does not, so that name is not a variant. A Dick's review says the dividers are not full length. The count stored is the spec line's 14. The page title is 2026 ORG 14 Cart Bag. The ORG 14 HD page was not fetched."
     },
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -775,6 +954,138 @@
       "retrieved_at": "2026-11-30T14:35:04Z",
       "raw_dir": "raw/bag-titleist-players-s5-2026",
       "notes": "The release's own heading is Players S5, not Players S5 StaDry. Legs are the S4 section's leg security, which this section says the S5 uses the same of. No colour is named. Weight converted from 5 lb."
+    },
+    {
+      "finding_id": "ball-callaway-chrome-soft-2026",
+      "kind": "ball",
+      "make": "Callaway",
+      "model": "Chrome Soft",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        }
+      ],
+      "ball": {
+        "pieces": 3,
+        "cover": "high-performance Tour Urethane"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls",
+          "title": "Callaway Golf: Chrome Tour, Chrome Tour X, and Chrome Soft, 6 January 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "ball.cover"
+          ]
+        },
+        {
+          "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMESOFT/BP_020519.html?pid=642126312",
+          "title": "Callaway Korea: Chrome Soft 26, white",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "ball.pieces",
+            "variants.white"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/balls/mens-golf-balls-chrome-soft/balls-2026-chrome-soft-yellow.html",
+          "title": "Callaway Chrome Soft Yellow Golf Balls, 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "variants.yellow"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/balls/callaway-chrome-soft-golf-ball-2026-review/",
+          "title": "review: Today's Golfer, Callaway Chrome Soft 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "ball.pieces",
+            "variants.white",
+            "variants.yellow"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "raw_dir": "raw/ball-callaway-chrome-soft-2026",
+      "notes": "Cover is the 6 January 2026 release's high-performance Tour Urethane, in the sentence about the lineup. The yellow page heads the cover Tour Level Urethane. The Korean table prints a high-performance tour urethane soft cover. Pieces are the Korean table's 3피스, and Today's Golfer prints 3-piece. Compression is blank: the pages say soft and print no number. Dimples are blank. The release names Seamless Tour Aero and no count. Today's Golfer prints 332, which is not stored. White is the Korean table's 화이트 and Today's Golfer's White. Yellow is the yellow page's Color- Yellow. Triple Track, 360 Triple Track and TruTrack are Today's Golfer's alternative models, not colours of this finding. Retail was 30 January 2026. The US product page printed no piece count, cover material or colour."
+    },
+    {
+      "finding_id": "ball-callaway-chrome-tour-2026",
+      "kind": "ball",
+      "make": "Callaway",
+      "model": "Chrome Tour",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        }
+      ],
+      "ball": {
+        "pieces": 4,
+        "cover": "Tour Level Urethane"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour.html",
+          "title": "Callaway Chrome Tour Golf Balls, 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "ball.cover"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour-yellow.html",
+          "title": "Callaway Chrome Tour Yellow Golf Balls, 2026",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "ball.cover",
+            "variants.yellow"
+          ]
+        },
+        {
+          "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMETOUR/BP_020534.html?pid=643216312",
+          "title": "Callaway Korea: Chrome Tour 26, yellow",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "ball.pieces",
+            "variants.yellow"
+          ]
+        },
+        {
+          "url": "https://www.all4golf.com/callaway-chrome-tour-2026-golf-balls-pack-of-12-white-5138975",
+          "title": "retailer: All4Golf, Callaway Chrome Tour 2026, white",
+          "retrieved_at": "2026-11-30T23:42:42Z",
+          "fields": [
+            "ball.pieces",
+            "variants.white"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "raw_dir": "raw/ball-callaway-chrome-tour-2026",
+      "notes": "Cover is the product page's Tour Level Urethane. The 6 January 2026 release says a high-performance Tour Urethane cover for the lineup, and that phrase is not the string stored. Pieces are the Korean table's 4피스, and All4Golf prints 4-piece. That is not the Chrome Soft count. Compression is blank. The release's 16% flex modulus is not a compression. Dimples are blank. The pages name Seamless Tour Aero and print no count. White is All4Golf's pack of 12, white. Yellow is the yellow page's Color- Yellow and the Korean table's 옐로우. Triple Track and the other named balls on the product page are not colours of this finding. Retail was 30 January 2026."
     },
     {
       "finding_id": "ball-taylormade-tour-response-2026",

@@ -1,0 +1,102 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Callaway",
+    "model": "Chrome Soft",
+    "model_year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Chrome Soft 2026 golf ball site:callawaygolf.com",
+      "results": [
+        {
+          "title": "Chrome Soft Golf Balls",
+          "url": "https://www.callawaygolf.com/balls/mens-golf-balls-chrome-soft/balls-2026-chrome-soft.html"
+        },
+        {
+          "title": "Callaway Golf Introduces Chrome Tour, Chrome Tour X, and Chrome Soft Balls",
+          "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls"
+        },
+        {
+          "title": "Chrome Soft 26",
+          "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMESOFT/BP_020519.html?pid=642126312"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Chrome Soft 2026 3-piece urethane white yellow",
+      "results": [
+        {
+          "title": "Today's Golfer: Callaway Chrome Soft 2026",
+          "url": "https://www.todays-golfer.com/equipment/balls/callaway-chrome-soft-golf-ball-2026-review/"
+        },
+        {
+          "title": "Chrome Soft Yellow Golf Balls",
+          "url": "https://www.callawaygolf.com/balls/mens-golf-balls-chrome-soft/balls-2026-chrome-soft-yellow.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/balls/mens-golf-balls-chrome-soft/balls-2026-chrome-soft.html",
+      "title": "Callaway Chrome Soft Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": false,
+      "quoted": "# Chrome Soft Golf Balls\n\nChrome Soft is engineered for outstanding tour performance with new speed technology for players who want fast ball speeds, higher ball flight, greenside control and soft feel.\n\nThe revolutionary new Tour Fast Mantle uses a material that generates more distance through an optimized core/layer system.\n\n## CONSISTENT: Advanced Seamless Tour Aero\n\nUniquely designed aerodynamic package and industry-leading Precision Technology manufacturing to provide the ultimate in consistency.\n\nThis high performance cover is developed for incredible shot stopping wedge control with soft feel.",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls",
+      "title": "Callaway Golf: Chrome Tour, Chrome Tour X, and Chrome Soft, 6 January 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Callaway Golf Introduces Chrome Tour, Chrome Tour X, and Chrome Soft Balls\n\nDate Published: January 6, 2026\n\nCARLSBAD, CA. January 6, 2026 – Today Callaway Golf announced their new Chrome Tour, Chrome Tour X, and Chrome Soft Golf Balls, all available at retail on January 30th.\n\nThe new lineup features a revolutionary Tour Fast Mantle, with a 16% higher flex modulus, created to increase ball speed by acting like a stiffer spring at impact; it’s the first time that this material has been used in a golf ball.\n\nThis lineup also features Callaway’s Seamless Tour Aero with an Optimized Hybrid Aero Pattern that provides incredible distance and flight consistency. A high-performance Tour Urethane cover is used for exceptional feel and greenside control.\n\nChrome Soft is for the player looking for the benefits of a Tour Ball with Increased launch and a lower full shot profile for longer distance with incredible greenside control and soft feel.\n\nCallaway’s Chrome lineup of golf balls is available for pre-order starting today and at retailers starting on January 30 at a price of $57.99/dozen.",
+      "read": {
+        "ball.cover": "A high-performance Tour Urethane cover"
+      }
+    },
+    {
+      "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMESOFT/BP_020519.html?pid=642126312",
+      "title": "Callaway Korea: Chrome Soft 26, white",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Chrome Soft 26\n\n색상:화이트\n\n### 크롬소프트 화이트\n\n| 컬러 | 화이트 |\n| 구조 | 3피스 |\n| 코어 소재 | 하이퍼 패스트 소프트 코어 |\n| 커버 소재 | 하이 퍼포먼스 투어 우레탄 소프트 커버 |\n| 딤플 패턴 | 심리스 투어 에어로 |\n\n| 동일모델의 출시년월 | 2026.01 |",
+      "read": {
+        "ball.pieces": "3피스",
+        "variants.white": "컬러 화이트",
+        "ball.cover": "하이 퍼포먼스 투어 우레탄 소프트 커버"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/balls/mens-golf-balls-chrome-soft/balls-2026-chrome-soft-yellow.html",
+      "title": "Callaway Chrome Soft Yellow Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Chrome Soft Yellow Golf Balls\n\nChrome Soft is engineered for outstanding tour performance with new speed technology for players who want fast ball speeds, higher ball flight, greenside control and soft feel. Plus, on a high visibility yellow ball.\n\nColor- Yellow\n\n## CONSISTENT: Advanced Seamless Tour Aero\n\n## CONTROL: Tour Level Urethane Cover\n\nThis high performance cover is developed for incredible shot stopping wedge control with soft feel.\n\n## Yellow Golf Ball\n\nBright high-visibility color makes it easier to spot in the air, find in the rough, and follow on every shot.",
+      "read": {
+        "variants.yellow": "Color- Yellow",
+        "ball.cover": "Tour Level Urethane Cover"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/balls/callaway-chrome-soft-golf-ball-2026-review/",
+      "title": "review: Today's Golfer, Callaway Chrome Soft 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Is 2026 the year the Callaway Chrome Soft makes a comeback?\n\nLast updated: 05 February 2026\n\n| Construction | 3-piece |\n| Cover | Urethane |\n| Dimples | 332 |\n| Feel | Soft |\n| Color options | White; Yellow |\n| Alternative models | Triple Track; 360 Triple Track; TruTrack |\n\n- Precision Tour urethane cover\n\nanyone wanting a solid, three-piece urethane golf ball\n\n### Callaway Chrome Soft Golf Balls\n\nColors: White; Yellow\nConstruction: 3-Piece\nCover: Urethane\nDimples: 332",
+      "read": {
+        "ball.pieces": "3-piece; 3-Piece",
+        "variants.white": "White",
+        "variants.yellow": "Yellow",
+        "ball.dimples": "332, not stored"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls",
+    "words": "Date Published: January 6, 2026. Retail on January 30th. The product URL is balls-2026-chrome-soft."
+  },
+  "answer": "FOUND ball-callaway-chrome-soft-2026: 3 pieces, urethane cover, white and yellow. Compression and dimples blank."
+}

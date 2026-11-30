@@ -4023,7 +4023,8 @@
       "model_year": 2026,
       "source": "https://thereviewcaddie.com/callaways-latest-golf-bags/",
       "note": "Stand bag; 'Fairway Plus' in the article's 2026 lineup",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-callaway-fairway-2026"
     },
     {
       "id": "bag-callaway-org-14-2026",
@@ -4034,7 +4035,8 @@
       "model_year": 2026,
       "source": "https://thereviewcaddie.com/callaways-latest-golf-bags/",
       "note": "Cart bag; in the article's 2026 lineup",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-callaway-org-14-2026"
     },
     {
       "id": "bag-callaway-par-3-hd",
@@ -4199,7 +4201,8 @@
       "model_year": 2026,
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/06/callaway-introduces-2026-chrome-tour-tour-x-and-soft-golf-balls-schauffele-min-woo-lee-burns-bhatia",
       "note": "Announced 2026-01-06 with the Chrome Tour pair; MyGolfSpy says it only had updated paint, so it may be the 2024 ball",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-callaway-chrome-soft-2026"
     },
     {
       "id": "ball-callaway-chrome-tour-2026",
@@ -4210,7 +4213,8 @@
       "model_year": 2026,
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/06/callaway-introduces-2026-chrome-tour-tour-x-and-soft-golf-balls-schauffele-min-woo-lee-burns-bhatia",
       "note": "Announced 2026-01-06; retail 2026-01-30; new Tour Fast Mantle",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-callaway-chrome-tour-2026"
     },
     {
       "id": "ball-callaway-chrome-tour-triple-diamond-2026",

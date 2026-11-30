@@ -1,0 +1,102 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Callaway",
+    "model": "ORG 14",
+    "model_year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway ORG 14 2026 cart bag site:callawaygolf.com",
+      "results": [
+        {
+          "title": "2026 ORG 14 Cart Bag",
+          "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-org-14-hg-cart.html"
+        },
+        {
+          "title": "Org 14 HD Cart Bag",
+          "url": "https://eu.callawaygolf.com/en/se/callaway-golf/gear/golf-bags/cart-bags/bags-2026-org-14-hd-cart.html"
+        }
+      ]
+    },
+    {
+      "query": "Callaway 2026 ORG 14 Cart Bag weight pounds color",
+      "results": [
+        {
+          "title": "Callaway 2026 ORG 14 Cart Bag | Dick's Sporting Goods",
+          "url": "https://www.dickssportinggoods.com/p/callaway-2026-org-14-cart-bag-26calagolf2026cllwigi/26calagolf2026cllwigi"
+        },
+        {
+          "title": "ORG 14 Cart Bag '26",
+          "url": "https://bubbagolf.com/products/org-14-cart-bag-26"
+        },
+        {
+          "title": "Callaway Golf Bags – Austad's Golf",
+          "url": "https://austads.com/collections/callaway-golf-bags"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-org-14-hg-cart.html",
+      "title": "Callaway Quantum ORG 14 Cart Bag, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "2026 ORG 14 Cart Bag\n\n# Quantum ORG 14 Cart Bag\n\nThe ORG 14 Cart bag boasts a modern, sleek design that is perfect for any golfer looking to elevate their game, with features that ensure it's every cart-ready and equipped to handle all your essentials with ease.\n\n### TECHNOLOGY & FEATURES\n\n- 14-Way Shaft Shield™ Top\n- LOWRIDER™ Compatible\n- Front Facing GPS Pocket\n- Oversized, Cooler Lined Pocket\n- Rapid Access Pocket\n- 14 Full Length Club Dividers\n- 10 Pockets\n- Logo Ready\n\n### PRODUCT SPECIFICATIONS\n\nDimensions 36H x 10W x 16D(inches)\n\nCapacity 33 Liters\n\nBag Features 10 Pockets, 14 Full Length Dividers",
+      "read": {
+        "bag.bag_type": "Quantum ORG 14 Cart Bag; cart-ready",
+        "bag.dividers": "14 Full Length Club Dividers; 14-Way",
+        "bag.pockets": "10 Pockets"
+      }
+    },
+    {
+      "url": "https://www.dickssportinggoods.com/p/callaway-2026-org-14-cart-bag-26calagolf2026cllwigi/26calagolf2026cllwigi",
+      "title": "retailer: Dick's Sporting Goods, Callaway 2026 ORG 14 Cart Bag",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "Callaway 2026 ORG 14 Cart Bag | Dick's Sporting Goods\n\nColor:\n\nSelectable group\n\n### Top:\n\n- 14-Way Shaft Shield™ top for enhanced club and shaft protection\n- 14 full-length club dividers to keep clubs organized and separated\n- LOWRIDER™ compatible for secure cart integration\n\n### Storage:\n\n- 10 total pockets for comprehensive storage\n- 33-liter capacity\n\n### Design:\n\n- Cart-ready construction for effortless use on the course\n- Dimensions: 36H × 10W × 16D (inches)\n\n- Weight : ~6 lb\n\nPage image path includes Gray_Baja_Palms. The body does not print that colour name.\n\nReview: The specifications say \"14-Way Full Length Dividers\", this is 100% incorrect. The side with the putter well is all open, all 3 top slots go to one big pocket.",
+      "read": {
+        "bag.bag_type": "Cart Bag; Cart-ready construction",
+        "bag.dividers": "14 full-length club dividers; 14-Way",
+        "bag.pockets": "10 total pockets",
+        "bag.weight_kg": "~6 lb, not stored"
+      }
+    },
+    {
+      "url": "https://bubbagolf.com/products/org-14-cart-bag-26",
+      "title": "retailer: Bubba Golf, ORG 14 Cart Bag '26",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# ORG 14 Cart Bag '26\n\nColor — Silver\n\nThe NEW ORG 14 Cart bag boasts a modern, sleek design that is perfect for any golfer looking to elevate their game, with features that ensure it's every cart-ready and equipped to handle all your essentials with ease.\n\n### TECHNOLOGY & FEATURES\n\n14-Way Shaft Shield™ Top\nLOWRIDER™ Compatible\n14 Full Length Club Dividers\n10 Pockets\n\n### PRODUCT SPECIFICATIONS\n\nBag Features 10 Pockets, 14 Full Length Dividers",
+      "read": {
+        "bag.bag_type": "ORG 14 Cart Bag",
+        "bag.dividers": "14 Full Length Club Dividers",
+        "bag.pockets": "10 Pockets",
+        "variants.silver": "Color — Silver"
+      }
+    },
+    {
+      "url": "https://austads.com/collections/callaway-golf-bags",
+      "title": "retailer: Austad's Golf, Callaway ORG 14 Cart Bag 26",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "Callaway ORG 14 Cart Bag 26\n\n$299.99\n\nLime/Silver Tan/Marine/Orange Silver/Cardinal Silver/Neptune Baja Palms Pink/Heather White/Ice Blue\n\nAvailable in 7 colors",
+      "read": {
+        "variants.lime-silver": "Lime/Silver",
+        "variants.tan-marine-orange": "Tan/Marine/Orange",
+        "variants.silver-cardinal": "Silver/Cardinal",
+        "variants.silver-neptune": "Silver/Neptune",
+        "variants.baja-palms": "Baja Palms",
+        "variants.pink-heather": "Pink/Heather",
+        "variants.white-ice-blue": "White/Ice Blue"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/accessories/golf-bags/bags-2026-org-14-hg-cart.html",
+    "words": "2026 ORG 14 Cart Bag"
+  },
+  "answer": "FOUND bag-callaway-org-14-2026: cart bag, 14 dividers, 10 pockets, eight colourways. Weight, straps and stand legs blank."
+}

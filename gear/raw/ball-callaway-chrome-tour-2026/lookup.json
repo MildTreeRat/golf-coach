@@ -1,0 +1,101 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Callaway",
+    "model": "Chrome Tour",
+    "model_year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Chrome Tour 2026 golf ball site:callawaygolf.com",
+      "results": [
+        {
+          "title": "Chrome Tour Golf Balls",
+          "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour.html"
+        },
+        {
+          "title": "Chrome Tour 26",
+          "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMETOUR/BP_020534.html?pid=643216312"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Chrome Tour 2026 4-piece white yellow",
+      "results": [
+        {
+          "title": "Chrome Tour Yellow Golf Balls",
+          "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour-yellow.html"
+        },
+        {
+          "title": "Callaway Chrome Tour 2026 golf balls - pack of 12, white",
+          "url": "https://www.all4golf.com/callaway-chrome-tour-2026-golf-balls-pack-of-12-white-5138975"
+        },
+        {
+          "title": "Callaway Golf Introduces Chrome Tour, Chrome Tour X, and Chrome Soft Balls",
+          "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour.html",
+      "title": "Callaway Chrome Tour Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Chrome Tour Golf Balls\n\nChrome Tour is engineered for outstanding tour performance with new speed technology for players who want outstanding performance, exceptional speed, consistent flight and greenside control.\n\n## FAST: New Tour Fast Mantle\n\nThe revolutionary new Tour Fast Mantle uses a material that generates more speed through an optimized core/layer system.\n\n## CONSISTENT: Advanced Seamless Tour Aero\n\nUniquely designed aerodynamic package and industry-leading Precision Technology manufacturing to provide the ultimate in consistency.\n\n## CONTROL: Tour Level Urethane Cover\n\nThis high performance cover is developed for exceptional feel and greenside control.",
+      "read": {
+        "ball.cover": "Tour Level Urethane Cover"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-balls/balls-2026-chrome-tour-yellow.html",
+      "title": "Callaway Chrome Tour Yellow Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Chrome Tour Yellow Golf Balls\n\nChrome Tour is engineered for outstanding tour performance with new speed technology for players who want outstanding performance, exceptional speed, consistent flight and greenside control. Plus, on a high visibility yellow ball.\n\nColor- Yellow\n\n## CONTROL: Tour Level Urethane Cover\n\nThis high performance cover is developed for exceptional feel and greenside control.\n\n## Yellow Golf Ball\n\nBright high-visibility color makes it easier to spot in the air, find in the rough, and follow on every shot.",
+      "read": {
+        "ball.cover": "Tour Level Urethane Cover",
+        "variants.yellow": "Color- Yellow"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls",
+      "title": "Callaway Golf: Chrome Tour, Chrome Tour X, and Chrome Soft, 6 January 2026",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Callaway Golf Introduces Chrome Tour, Chrome Tour X, and Chrome Soft Balls\n\nDate Published: January 6, 2026\n\nCARLSBAD, CA. January 6, 2026 – Today Callaway Golf announced their new Chrome Tour, Chrome Tour X, and Chrome Soft Golf Balls, all available at retail on January 30th.\n\nThis lineup also features Callaway’s Seamless Tour Aero with an Optimized Hybrid Aero Pattern that provides incredible distance and flight consistency. A high-performance Tour Urethane cover is used for exceptional feel and greenside control.\n\nChrome Tour is designed for the player looking for incredible speed and distance off the tee and a mid-spin profile for the best combination of distance, consistent flight and greenside control.\n\nat retailers starting on January 30 at a price of $57.99/dozen.",
+      "read": {
+        "ball.cover": "A high-performance Tour Urethane cover"
+      }
+    },
+    {
+      "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMETOUR/BP_020534.html?pid=643216312",
+      "title": "Callaway Korea: Chrome Tour 26, yellow",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Chrome Tour 26 (크롬투어 26)\n\n색상:옐로우\n\n### [온라인 단독] 크롬투어 옐로우\n\n| 컬러 | 옐로우 |\n| 구조 | 4피스 |\n| 코어 소재 | 하이퍼 패스트 소프트 코어 |\n| 커버 소재 | 하이 퍼포먼스 투어 우레탄 소프트 커버 |\n| 딤플 패턴 | 심리스 투어 에어로 |\n\n| 동일모델의 출시년월 | 2026.01 |",
+      "read": {
+        "ball.pieces": "4피스",
+        "variants.yellow": "컬러 옐로우"
+      }
+    },
+    {
+      "url": "https://www.all4golf.com/callaway-chrome-tour-2026-golf-balls-pack-of-12-white-5138975",
+      "title": "retailer: All4Golf, Callaway Chrome Tour 2026, white",
+      "retrieved_at": "2026-11-30T23:42:42Z",
+      "used": true,
+      "quoted": "# Callaway Chrome Tour 2026 golf balls - pack of 12, white\n\n- Tour urethane cover for exceptional feel and strong spin control on the green\n- Construction: 4-piece\n\n| Construction | 4-piece |",
+      "read": {
+        "ball.pieces": "Construction: 4-piece",
+        "variants.white": "pack of 12, white"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-golf-balls",
+    "words": "Date Published: January 6, 2026. Retail on January 30th."
+  },
+  "answer": "FOUND ball-callaway-chrome-tour-2026: 4 pieces, Tour Level Urethane, white and yellow. Compression and dimples blank."
+}
