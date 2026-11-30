@@ -1341,7 +1341,8 @@
       "model_year": 2025,
       "type": "fairway",
       "source": "https://golfwrx.com/752149/taylormade-unveils-new-qi35-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-max-fairway-2025"
     },
     {
       "id": "club-set-taylormade-qi35-max-lite-fairway-2025",
@@ -1352,7 +1353,8 @@
       "model_year": 2025,
       "type": "fairway",
       "source": "https://golfwrx.com/752149/taylormade-unveils-new-qi35-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-max-lite-fairway-2025"
     },
     {
       "id": "club-set-taylormade-qi35-tour-2025",
@@ -1364,7 +1366,8 @@
       "type": "fairway",
       "source": "https://golfwrx.com/752149/taylormade-unveils-new-qi35-fairway-woods-and-hybrids/",
       "note": "Fairway only.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-tour-2025"
     },
     {
       "id": "club-set-taylormade-qi4d-fairway-2026",
@@ -1375,7 +1378,8 @@
       "model_year": 2026,
       "type": "fairway",
       "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-fairway-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-max-fairway-2026",

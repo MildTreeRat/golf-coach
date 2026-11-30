@@ -1,0 +1,116 @@
+{
+  "finding_id": "club-set-taylormade-qi35-tour-2025",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi35 Tour",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Qi35 Tour",
+      "model_year": 2025,
+      "loft_deg": 15.0,
+      "adjustable_hosel": true,
+      "length_in": 43.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Qi35 Tour",
+      "model_year": 2025,
+      "loft_deg": 18.0,
+      "adjustable_hosel": true,
+      "length_in": 42.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Qi35 Tour",
+      "model_year": 2025,
+      "loft_deg": 21.0,
+      "adjustable_hosel": true,
+      "length_in": 41.75,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1783707184876/docs/productspecs/2025/Qi35-Tour-Fairway.pdf",
+      "title": "TaylorMade Qi35 Tour Fairway sell sheet",
+      "retrieved_at": "2026-11-30T19:00:58Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/890709-taylormade-introduces-qi35-fairway-woods-and-hybrids.html?lang=en_CA",
+      "title": "TaylorMade Qi35 fairway woods and hybrids release, 7 January 2025",
+      "retrieved_at": "2026-11-30T19:00:58Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.adjustable_hosel",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.adjustable_hosel",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.adjustable_hosel",
+        "clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-tmag-custom-catalog-us/en_AU/v1776383177799/pdf/Custom_Shafts.pdf",
+      "title": "TaylorMade custom component booklet, updated 5 February 2025",
+      "retrieved_at": "2026-11-30T19:00:58Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T19:00:58Z",
+  "raw_dir": "raw/club-set-taylormade-qi35-tour-2025",
+  "notes": "This finding is the fairway. The sheet heads the rows Qi35 TOUR FWY. The 3-wood, 5-wood and 7-wood are the base clubs. The 7-wood is right hand only. Lie is a range on every row, so lie is blank. The shaft is two weights, Mitsubishi Kaili Blue DarkWave FW 75 (X, S) and 65 (R), so the shaft, flex, weight and torque are blank. The 40 g figure is the sliding weight, not a head weight. The release names a 4 degree loft sleeve on the Tour, and the same release names a sleeve in all 3-woods and 5-woods and the Qi35 Tour 7-wood, so the hosel is true on all three. That span is not a loft range. The sell sheet includes a 4 degree loft sleeve in the suite and does not name the rows. The custom booklet prints the 7-wood at 42.25 inches. The sell sheet prints 41.75 inches, which is stored. Volume is not a field. The sheet is copyright 2024 and filed under productspecs/2025. The year is the 7 January 2025 release, which says retail on 30 January. The same release and booklet print the other Qi35 fairways, which are not this finding."
+}

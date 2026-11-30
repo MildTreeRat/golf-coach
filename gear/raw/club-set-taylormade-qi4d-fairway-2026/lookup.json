@@ -1,0 +1,70 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi4D Fairway",
+    "model_year": 2026,
+    "note": "no notes",
+    "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi4D Fairway sell sheet PDF productspecs 2026 loft length",
+      "results": [
+        {
+          "title": "2026 Qi4D fairways fitting-center sheet",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade introduces Qi4D fairway woods January 2026",
+      "results": [
+        {
+          "title": "Qi4D fairway woods and hybrids press release",
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf",
+      "title": "TaylorMade 2026 Qi4D fairway fitting-center sheet",
+      "retrieved_at": "2026-11-30T19:01:45Z",
+      "used": true,
+      "quoted": "## FAIRWAY\n\nFEATURES AND BENEFITS\n\nPROVEN RECIPE\n\n• The Qi4D fairway is designed for golfers who want the most advanced technology while still prioritizing versatility and control with amazing distance.\n• Utilizing a single Trajectory Adjustment System weight (8g x1) provides the golfer a more mass efficient way to adjust flight, spin and swing weight.\n• 4° loft sleeve can be used to adjust loft, lie and face angle for optimized flight and is available in all lofts.\n\n| CLUB | LOFT | HAND | LIE | VOLUME | LENGTH | SW |\n| --- | --- | --- | --- | --- | --- | --- |\n| Qi4D FAIRWAY | 3-15° | RH/LH | 56° - 60° | 185cc | 43.25\" | D3 |\n| Qi4D FAIRWAY | 3HL-16.5° | RH | 56° - 60° | 185cc | 43.25\" | D3 |\n| Qi4D FAIRWAY | 5-18° | RH/LH | 56.5° - 60.5° | 170cc | 42.25\" | D3 |\n| Qi4D FAIRWAY | 7-21° | RH/LH | 56.5° - 60.5° | 170cc | 41.75\" | D3 |\n| Qi4D FAIRWAY | 9-24° | RH | 57° - 61° | 155cc | 41.25\" | D3 |\n\nMid-High Launch / Mid Spin / Adjustable Neutral\n\nGolf Pride Z-Grip Black/Silver 0.600 52g REAX FW 65 (X,S) 55 (R,A) © 2025 Taylor Made Golf Company, Inc. Stated swingweight targets are averaged by shaft type and flex. Custom Options available.\n",
+      "read": {
+        "clubs.3w": "3-15° RH/LH 56° - 60° 185cc 43.25\" D3",
+        "variants.3hl.clubs.3w": "3HL-16.5° RH 56° - 60° 185cc 43.25\" D3",
+        "clubs.5w": "5-18° RH/LH 56.5° - 60.5° 170cc 42.25\" D3",
+        "clubs.7w": "7-21° RH/LH 56.5° - 60.5° 170cc 41.75\" D3",
+        "not_a_club": "9-24° RH 57° - 61° 155cc 41.25\" D3",
+        "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g",
+        "shaft_not_stored": "REAX FW 65 (X,S) 55 (R,A)",
+        "hosel": "4° loft sleeve ... available in all lofts",
+        "weight_not_stored": "8g x1"
+      }
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+      "retrieved_at": "2026-11-30T19:01:45Z",
+      "used": true,
+      "quoted": "TaylorMade Media Team | January 8, 2026\n\nCARLSBAD, Calif. (Jan. 8, 2026) – TaylorMade announces the release of the Qi4D family of fairway woods and hybrids.\n\nQi4D fairway woods and hybrids will be available for preorder at TaylorMadeGolf.ca on Jan. 8 and at retail locations on Jan. 29.\n\nAdditionally, TaylorMade is incorporating a 4° loft sleeve in more fairway wood heads than ever before (including all lofts in Qi4D and Qi4D Tour) adding yet another layer of adjustability and customization for loft, lie angle and face angle.\n\n#### Qi4D FAIRWAYS\n\nBased on extensive Tour feedback, Qi4D fairway wood heads (185cc) feature tucked protrusions in the heel and toe and refined sit points.\n\nAn 8g TAS weight allows golfers to optimize spin and launch in the most mass efficient way possible. Additionally, 4° loft sleeves are found in all lofts and allow golfers to fully customize loft, lie angle and face angle to their specific needs.\n\nQi4D fairway woods will sell for $519.99 CAD.\n\nQi4D Fairway Woods Specs\n\n- Lofts: 3-wood (15°), 3-HL (16.5°) ((RH only)), 5-wood (18°), 7-wood (21°), 9-wood (24° ((RH only))\n- Shafts: REAX FW 65 (X, S), 55 (R, A)\n- Grip: Golf Pride Z-Grip +2 Black/Silver 0.600 52g\n",
+      "read": {
+        "dated_by": "January 8, 2026; retail on Jan. 29",
+        "lofts": "3-wood (15°), 3-HL (16.5°) ((RH only)), 5-wood (18°), 7-wood (21°), 9-wood (24° ((RH only))",
+        "hosel": "4° loft sleeves are found in all lofts",
+        "grip_not_stored": "Golf Pride Z-Grip +2 Black/Silver 0.600 52g",
+        "shaft_not_stored": "REAX FW 65 (X, S), 55 (R, A)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+    "words": "January 8, 2026. Preorder on Jan. 8 and at retail locations on Jan. 29."
+  },
+  "answer": "FOUND club-set-taylormade-qi4d-fairway-2026: 3 base slots and a 3HL variant. Lie blank (ranges). Shaft blank (two weights). Hosel true on every stored head. 9-wood is not a club. Grip is the sheet's line, without the release's +2."
+}

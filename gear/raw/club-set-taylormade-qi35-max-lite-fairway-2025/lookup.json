@@ -1,0 +1,83 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi35 Max Lite Fairway",
+    "model_year": 2025,
+    "note": "no notes",
+    "source": "https://golfwrx.com/752149/taylormade-unveils-new-qi35-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi35 Max Lite Fairway sell sheet PDF productspecs 2025 loft length",
+      "results": [
+        {
+          "title": "Qi35 Max Lite Fairway sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789531567602/docs/productspecs/2025/Qi35-Max-Lite-Fairway.pdf"
+        },
+        {
+          "title": "TaylorMade custom component booklet",
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-tmag-custom-catalog-us/en_AU/v1776383177799/pdf/Custom_Shafts.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789531567602/docs/productspecs/2025/Qi35-Max-Lite-Fairway.pdf",
+      "title": "TaylorMade Qi35 Max Lite Fairway sell sheet",
+      "retrieved_at": "2026-11-30T19:00:17Z",
+      "used": true,
+      "quoted": "## FAIRWAY\n\nFEATURES AND BENEFITS ADVANCED MULTI-MATERIAL CONSTRUCTION chromium carbon, steel, and aluminum work together seamlessly creating the perfect blend of form and function. All paired with an ultra-light component package for increased speed and ease of use.\n\n4° LOFT SLEEVE has been added to core lofts giving the golfer the ability to dial in distance, flight and preferred face angle.\n\nMODIFIED CG LOCATIONS for improved energy transfer while a new face profile and head shape create versatility off the tee and from the deck.\n\nNEW TSS WEIGHTING SYSTEM has been integrated in all lofts allowing for precise swing weight adjustment during stock and custom assembly.\n\nOUR LARGEST ADDRESS SHAPE creates our easiest to launch and most forgiving fairway in the Qi35 lineup. Including Twist Face®, Thru-Slot Speed Pocket™, 4° loft sleeve and Infinity Carbon Crown provide the ultimate suite of technologies.\n\nLAUNCH AND SPIN FLIGHT BIAS\n\nHigh-Launch / Mid-Spin / Adjustable Slight Draw\n\nSHAFT (HIGH FLIGHT) GRIP\n\nMitsubishi Vanquish 4 (R, R2/A) Golf Pride Z-Grip Black/White 0.600 43g\n\n| CLUB | LOFT | HAND | LIE | VOLUME | LENGTH | SW |\n| --- | --- | --- | --- | --- | --- | --- |\n| Qi35 MAX LITE FWY | 3-15.5° | RH/LH | 57° - 61° | 190cc | 43.25\" | D1 |\n| Qi35 MAX LITE FWY | 5-18.5° | RH/LH | 57.5° - 61.5° | 175cc | 42.25\" | D1 |\n| Qi35 MAX LITE FWY | 7-21.5° | RH/LH | 60º | 175cc | 41.75\" | D1 |\n\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2024 Taylor Made Golf Company, Inc.\n",
+      "read": {
+        "appearance.head_shape": "FAIRWAY",
+        "clubs.3w.loft_deg": "3-15.5°",
+        "clubs.3w.lie_deg": "57° - 61°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.3w.swing_weight": "D1",
+        "clubs.5w.loft_deg": "5-18.5°",
+        "clubs.5w.lie_deg": "57.5° - 61.5°",
+        "clubs.5w.length_in": "42.25\"",
+        "clubs.7w.loft_deg": "7-21.5°",
+        "clubs.7w.lie_deg": "60º",
+        "clubs.7w.length_in": "41.75\"",
+        "shaft_model": "Mitsubishi Vanquish 4 (R, R2/A)",
+        "grip": "Golf Pride Z-Grip Black/White 0.600 43g"
+      }
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/890709-taylormade-introduces-qi35-fairway-woods-and-hybrids.html?lang=en_CA",
+      "title": "TaylorMade Qi35 fairway woods and hybrids release, 7 January 2025",
+      "retrieved_at": "2026-11-30T19:00:17Z",
+      "used": true,
+      "quoted": "| January 7, 2025\n\nCARLSBAD, Calif. (Jan. 7, 2025) - TaylorMade Golf announces the release of Qi35 fairway woods and hybrids.\n\nQi35 fairway woods and hybrids will be available for preorder starting Jan. 7 at taylormadegolf.ca and available for purchase at worldwide retail locations starting Jan. 30.\n\n### Qi35 MAX LITE\n\nThe ultralightweight and high MOI design of Qi35 Max Lite gives golfers increased forgiveness and enhances launch. By taking weight out of the head, shaft and grip, the Qi35 Max Lite helps golfers achieve faster swing speeds and more distance as a result.\n\nThe high MOI, 200cc head promotes high launch and the modified CG location enhances energy transfer between the clubface and the ball.\n\nThe 3 and 5-woods come with a 4° loft sleeve while the 7-wood is bonded.\n\nQi35 Max Lite fairway woods are available for $499.99 CAD in 3-wood (15.5° RH/LH), 5-wood (18.5° RH/LH), and 7-wood (21.5° RH/LH). The stock shaft is the Mitsubishi Vanquish 4 (R, R2/A) and the stock grip is the Golf Pride Z-Grip Black/White 0.600 43g.\n",
+      "read": {
+        "dated_by": "January 7, 2025; retail starting Jan. 30",
+        "clubs.3w.adjustable_hosel": "The 3 and 5-woods come with a 4° loft sleeve",
+        "clubs.7w.adjustable_hosel": "the 7-wood is bonded",
+        "lofts": "3-wood (15.5° RH/LH), 5-wood (18.5° RH/LH), and 7-wood (21.5° RH/LH)",
+        "shaft_model": "Mitsubishi Vanquish 4 (R, R2/A)",
+        "grip": "Golf Pride Z-Grip Black/White 0.600 43g",
+        "volume_not_stored": "200cc"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-tmag-custom-catalog-us/en_AU/v1776383177799/pdf/Custom_Shafts.pdf",
+      "title": "TaylorMade custom component booklet, updated 5 February 2025",
+      "retrieved_at": "2026-11-30T19:00:17Z",
+      "used": true,
+      "quoted": "CUSTOM COMPONENT BOOKLET\nUpdated as of 2/5/25\n2025 - MAY UPDATES\n\n| Qi35 MAX LITE FAIRWAY | 3 | 15.5° | RH/LH | 57° - 61° | 190CC | 43.25\" | D1 |\n| Qi35 MAX LITE FAIRWAY | 5 | 18.5° | RH/LH | 57.5° - 61.5° | 175CC | 42.25\" | D1 |\n| Qi35 MAX LITE FAIRWAY | 7 | 21.5° | RH/LH | 60° | 175CC | 41.75\" | D1 |\n| Qi35 MAX LITE WOMEN'S FAIRWAY | 3 | 15.5° | RH | 57° - 61° | 190CC | 42\" | C5 |\n| Qi35 MAX LITE WOMEN'S FAIRWAY | 5 | 18.5° | RH | 57.5° - 61.5° | 175CC | 41\" | C5 |\n| Qi35 MAX LITE WOMEN'S FAIRWAY | 7 | 21.5° | RH | 60° | 175CC | 40.5\" | C5 |\n",
+      "read": {
+        "variants.women-s.clubs.3w": "15.5° RH 57° - 61° 42\" C5",
+        "variants.women-s.clubs.5w": "18.5° RH 57.5° - 61.5° 41\" C5",
+        "variants.women-s.clubs.7w": "21.5° RH 60° 40.5\" C5"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/890709-taylormade-introduces-qi35-fairway-woods-and-hybrids.html?lang=en_CA",
+    "words": "January 7, 2025. Available for purchase at worldwide retail locations starting Jan. 30."
+  },
+  "answer": "FOUND club-set-taylormade-qi35-max-lite-fairway-2025: 3 base slots and a Women's variant, from the sell sheet, the 7 January 2025 release, and the custom booklet. Lie blank where it is a range. Hosel true on the base 3 and 5, false on the base 7. Women's shaft, grip and hosel blank."
+}
