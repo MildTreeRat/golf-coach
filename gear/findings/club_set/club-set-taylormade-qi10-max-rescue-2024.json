@@ -1,0 +1,140 @@
+{
+  "finding_id": "club-set-taylormade-qi10-max-rescue-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi10 Max Rescue",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "women-s",
+      "name": "Women's",
+      "clubs": [
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "lie_deg": 59.5,
+          "adjustable_hosel": false,
+          "length_in": 38.75,
+          "swing_weight": "C4",
+          "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "lie_deg": 60.0,
+          "adjustable_hosel": false,
+          "length_in": 38.25,
+          "swing_weight": "C4",
+          "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Rescue",
+      "model_year": 2024,
+      "head_type": "Rescue",
+      "loft_deg": 20.0,
+      "lie_deg": 59.0,
+      "adjustable_hosel": false,
+      "length_in": 40.75,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Blue 47g"
+    },
+    {
+      "club": "4h",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Rescue",
+      "model_year": 2024,
+      "head_type": "Rescue",
+      "loft_deg": 23.0,
+      "lie_deg": 59.5,
+      "adjustable_hosel": false,
+      "length_in": 40.25,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Blue 47g"
+    },
+    {
+      "club": "5h",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Rescue",
+      "model_year": 2024,
+      "head_type": "Rescue",
+      "loft_deg": 27.0,
+      "lie_deg": 60.0,
+      "adjustable_hosel": false,
+      "length_in": 39.75,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Blue 47g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789531567602/docs/productspecs/2024/Qi10_Max_Rescue_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Max Rescue sell sheet",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.lie_deg",
+        "clubs.*.swing_weight",
+        "clubs.*.grip",
+        "clubs.3h.loft_deg",
+        "clubs.3h.length_in",
+        "clubs.4h.loft_deg",
+        "clubs.4h.length_in",
+        "clubs.5h.loft_deg",
+        "clubs.5h.length_in",
+        "variants.women-s",
+        "variants.women-s.clubs.4h",
+        "variants.women-s.clubs.5h",
+        "variants.women-s.clubs.*.head_type",
+        "variants.women-s.clubs.*.lie_deg",
+        "variants.women-s.clubs.*.length_in",
+        "variants.women-s.clubs.*.swing_weight",
+        "variants.women-s.clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know",
+      "title": "Golf Digest, TaylorMade Qi10 hybrids, 9 January 2024",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.adjustable_hosel",
+        "variants.women-s.clubs.*.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+      "title": "PGA Tour, TaylorMade Qi10, 9 January 2024",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.head_type"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T20:02:25Z",
+  "raw_dir": "raw/club-set-taylormade-qi10-max-rescue-2024",
+  "notes": "The sell sheet prints 3 at 20°, 4 at 23° and 5 at 27°, each RH/LH, lie 59°, 59.5° and 60°, length 40.75\", 40.25\" and 39.75\", swing weight D3. The 6 at 31° and the 7 at 35° are right hand only and are not clubs. The shaft is two weights, Speeder NX TCS 50 (R, A) and 60 (S), so it is blank. One grip. Golf Digest says the Qi10 Max has a fixed hosel, so the hosel is false, and that span is not a loft range. The sheet is copyright 2023. Golf Digest dates the hybrids 9 January 2024, preorder that day and retail 2 February. The women's table is on the same PDF. Its loft column did not read, so loft is blank. Lie, length and swing weight did read: 4 at 59.5°, 38.75\" and C4, and 5 at 60°, 38.25\" and C4, right hand only. The women's shaft line read as Fujikura Speeder NXTCCS440, which is not stored. The women's grip is the block's Lamkin ST Soft Grey/White 0.580 40g, printed once above the driver table. The women's 6 and a rescue row with no club number are not stored. The US product page returned 301."
+}

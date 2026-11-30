@@ -1,0 +1,103 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Rescue",
+    "model_year": 2024,
+    "source": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 Rescue 2024 sell sheet specifications loft length PDF not Max",
+      "results": [
+        {
+          "title": "RESCUE",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1782454354570/docs/productspecs/2024/Qi10_Rescue_Sell_Sheet.pdf"
+        },
+        {
+          "title": "RESCUE",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Rescue_Sell_Sheet.pdf"
+        },
+        {
+          "title": "TaylorMade Qi10 Rescue | Golf Discount",
+          "url": "https://www.golfdiscount.com/products/taylormade-2024-qi10-rescue"
+        },
+        {
+          "title": "TaylorMade Qi10 Hybrid (2024 archive edition)",
+          "url": "https://golfclubreference.com/clubs/taylormade-qi10-hybrid-2024"
+        },
+        {
+          "title": "TaylorMade Qi10 Rescue",
+          "url": "https://www.golfbox.com.au/clubs/taylormade-qi10-rescue/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1782454354570/docs/productspecs/2024/Qi10_Rescue_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Rescue sell sheet",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "Internal front-back split weighting creates a versatile Rescue with extremely long distance and easy, high launch.\nCLUB LOFT LIE LENGTH SW Qi10 Rescue 3-19° 58° 40.75 D3 Qi10 Rescue 4-22° 58.5° 40.25 D3 Qi10 Rescue 5-25° 59° 39.75 D3 Qi10 Rescue 6-29° 59.5° 39.25 D3 Qi10 Rescue 7-33° 60° 38.75 D3\nSHAFT (MID FLIGHT) Fujikura Ventus TR Blue HB (7S, 6R, 5A)\nGRIP Lamkin Crossline 360 Black/Blue 47g\nLAUNCH AND SPIN FLIGHT BIAS Mid-High Launch / Mid-Low Spin Neutral\n© 2023 Taylor Made Golf Company, Inc.",
+      "read": {
+        "clubs.3h.loft_deg": "19°",
+        "clubs.3h.lie_deg": "58°",
+        "clubs.3h.length_in": "40.75",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.lie_deg": "58.5°",
+        "clubs.4h.length_in": "40.25",
+        "clubs.5h.loft_deg": "25°",
+        "clubs.5h.lie_deg": "59°",
+        "clubs.5h.length_in": "39.75",
+        "clubs.*.swing_weight": "D3",
+        "clubs.*.shaft_model": "Fujikura Ventus TR Blue HB (7S, 6R, 5A)",
+        "clubs.*.grip": "Lamkin Crossline 360 Black/Blue 47g",
+        "clubs.*.head_type": "Rescue",
+        "not_a_club": "6-29° 59.5° 39.25 D3; 7-33° 60° 38.75 D3",
+        "copyright": "© 2023"
+      }
+    },
+    {
+      "url": "https://www.golfdiscount.com/products/taylormade-2024-qi10-rescue",
+      "title": "retailer: Golf Discount, TaylorMade Qi10 Rescue",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "# TaylorMade Qi10 Rescue\nQi10 Rescue is a perfectly balanced hybrid\n| Head | Loft | Hand | Lie Angle | Length | Swing Weight |\n| 3H | 19° | RH/LH | 58° | 40.75\" | D3 |\n| 4H | 22° | RH/LH | 58.5° | 40.25\" | D3 |\n| 5H | 25° | RH/LH | 59° | 39.75\" | D3 |\n| 6H | 29° | RH | 59.5° | 39.25\" | D3 |\n| 7H | 33° | RH | 60° | 38.75\" | D3 |\n| Fujikura Ventus TR Blue 5 HB | 54g | Mid-High | Mid-Low | R2 (Senior) |\n| Fujikura Ventus TR Blue 6 HB | 66g (R) | Mid-High | Mid-Low | Regular |\n| Fujikura Ventus TR Blue 7 HB | 74g (R); 75g (S) | Mid-High | Mid-Low | Regular, Stiff |\n| Lamkin Crossline 360 | 58 Round | 47g |",
+      "read": {
+        "clubs.3h.loft_deg": "19°",
+        "clubs.3h.length_in": "40.75\"",
+        "clubs.3h.lie_deg": "58°",
+        "clubs.3h.hand": "RH/LH",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "40.25\"",
+        "clubs.5h.loft_deg": "25°",
+        "clubs.5h.length_in": "39.75\"",
+        "clubs.*.swing_weight": "D3",
+        "appearance.head_shape": "hybrid",
+        "shaft_weights_not_stored": "5 HB 54g; 6 HB 66g (R); 7 HB 74g (R); 75g (S)",
+        "not_a_club": "6H 29° RH; 7H 33° RH"
+      }
+    },
+    {
+      "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know",
+      "title": "Golf Digest, TaylorMade Qi10 hybrids, 9 January 2024",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "By Mike Stachura\nJanuary 09, 2024\nThe TaylorMade Qi10 hybrids feature three different shapes\nPRICE: $300. Qi10: 19, 22, 24, 29, 33 degrees, with fixed hosel; Qi10 Max: 20, 23, 27, 31, 35 degrees, with fixed hosel; Qi10 Tour: 17, 19.5, 22 degrees, with adjustable hosel +/- 1.5 degrees. Available for pre order Jan. 9, at retail Feb. 2.",
+      "read": {
+        "dated_by": "January 09, 2024",
+        "retail": "pre order Jan. 9, at retail Feb. 2",
+        "loft_not_stored": "Qi10: 19, 22, 24, 29, 33 degrees",
+        "clubs.*.adjustable_hosel": "fixed hosel",
+        "appearance.head_shape": "hybrids"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know",
+    "words": "January 09, 2024. Available for pre order Jan. 9, at retail Feb. 2. The sell sheet is copyright 2023."
+  },
+  "answer": "FOUND club-set-taylormade-qi10-rescue-2024: 3 slots, from 3 pages; blank: flex weight torque; 6 and 7 are not clubs. Golf Digest's 24° is not stored."
+}

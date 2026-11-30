@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 17,
+  "revision": 18,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -5314,6 +5314,92 @@
       "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The sheet has no lie column, so lie is blank. The shaft is one model, and the word Graphite is printed. Flex is blank: the sheet prints 40-L and does not print the word ladies. The 40 is not printed as grams, so shaft weight is blank. The German page prints the same lofts, lengths and swing weight, and RH only, where the Canadian sheet prints RH/LH. Its grip table adds gold to the colour; the sheet's Navy/White line is stored. The sheet's PAR 2/13/25 is a price date, not the model year. The year is Golf Post's 21 August 2024 report, which says retail on 6 September 2024. Today's Golfer prints the same lofts, shaft and grip and does not put a year on its September 6 sentence."
     },
     {
+      "finding_id": "club-set-taylormade-kalea-gold-rescue-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Kalea Gold Rescue",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Kalea Gold Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 23.0,
+          "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+          "shaft_material": "graphite",
+          "shaft_weight_g": 47.0,
+          "shaft_torque_deg": 5.9,
+          "length_in": 38.75,
+          "swing_weight": "C3",
+          "grip": "SuperStroke Traxion Tour Navy/White 37g"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Kalea Gold Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 27.0,
+          "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+          "shaft_material": "graphite",
+          "shaft_weight_g": 47.0,
+          "shaft_torque_deg": 5.9,
+          "length_in": 38.25,
+          "swing_weight": "C3",
+          "grip": "SuperStroke Traxion Tour Navy/White 37g"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.ca/on/demandware.static/-/Sites-TMaG-CA-Library/en_CA/v1794632947985/docs/productspecs/2024/2024-Kalea-Gold-Hybrid.pdf",
+          "title": "TaylorMade Kalea Gold Rescue sell sheet",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.shaft_model",
+            "clubs.*.shaft_material",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.4h.loft_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://de.taylormadegolf.eu/Kalea-Gold-Rescue/DW-TC349.html?lang=de_DE",
+          "title": "TaylorMade Kalea Gold Rescue, German product page",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.shaft_model",
+            "clubs.*.shaft_material",
+            "clubs.*.shaft_weight_g",
+            "clubs.*.shaft_torque_deg",
+            "clubs.*.swing_weight",
+            "clubs.4h.loft_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "raw_dir": "raw/club-set-taylormade-kalea-gold-rescue-2024",
+      "notes": "The Canadian sell sheet prints 4HY 23° at 38.75\" and 5HY 27° at 38.25\", both RH/LH and C3. The 6HY at 31° and the 7HY at 35° are not clubs. There is no lie column and no loft sleeve, so lie and the hosel are blank. The shaft is one model, Kalea Gold Ultralight Graphite 40-L, and the word Graphite is printed. Flex is blank: the sheet prints 40-L and the German page prints L, not the word ladies. 40 is not a weight. The German shaft table prints 47 g and torque 5,9, which are stored. The grip stored is the sheet's SuperStroke Traxion Tour Navy/White 37g. The German grip table prints Weiß/Marineblau/Gold, 37 g, .580 and Rund, and does not print Navy/White. The German club table prints RH where the sheet prints RH/LH. PAR 2/13/25 is a price date. Bunkered dates the range, including the rescue, available 6 September 2024."
+    },
+    {
       "finding_id": "club-set-taylormade-kalea-premier-driver-2022",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -6484,6 +6570,260 @@
       "retrieved_at": "2026-11-30T18:52:53Z",
       "raw_dir": "raw/club-set-taylormade-qi10-max-fairway-2024",
       "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The sheet prints no loft sleeve, so the hosel is blank. The men's shaft is one model, Fujikura Speeder NX TCS 50, in S, R and A, so flex, weight and torque are blank. The 50 is not printed as grams. The women's table is on the same sheet and its loft column did not read, so loft is blank there, and the shaft line read as Fujikura Speeder NXTCCS440, which is not stored. The women's lies, lengths and swing weight did read, and they are not the men's. The grip on that table is Lamkin ST Soft Grey/White 0.580 40g. Golf Retailing says the women's offering is the same lofts with a Speeder NX TCS 40, and those figures are not stored. The live US product page returned 301. The sheet is copyright 2023 and filed under productspecs/2024. The year is Golf Retailing's 9 January 2024 report, which says this model is at retail on 2 February 2024."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi10-max-rescue-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Rescue",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "4h",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Rescue",
+              "model_year": 2024,
+              "head_type": "Rescue",
+              "lie_deg": 59.5,
+              "adjustable_hosel": false,
+              "length_in": 38.75,
+              "swing_weight": "C4",
+              "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+            },
+            {
+              "club": "5h",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Rescue",
+              "model_year": 2024,
+              "head_type": "Rescue",
+              "lie_deg": 60.0,
+              "adjustable_hosel": false,
+              "length_in": 38.25,
+              "swing_weight": "C4",
+              "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 20.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": false,
+          "length_in": 40.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Blue 47g"
+        },
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 23.0,
+          "lie_deg": 59.5,
+          "adjustable_hosel": false,
+          "length_in": 40.25,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Blue 47g"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 27.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": false,
+          "length_in": 39.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Blue 47g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789531567602/docs/productspecs/2024/Qi10_Max_Rescue_Sell_Sheet.pdf",
+          "title": "TaylorMade Qi10 Max Rescue sell sheet",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.lie_deg",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.3h.loft_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.length_in",
+            "variants.women-s",
+            "variants.women-s.clubs.4h",
+            "variants.women-s.clubs.5h",
+            "variants.women-s.clubs.*.head_type",
+            "variants.women-s.clubs.*.lie_deg",
+            "variants.women-s.clubs.*.length_in",
+            "variants.women-s.clubs.*.swing_weight",
+            "variants.women-s.clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know",
+          "title": "Golf Digest, TaylorMade Qi10 hybrids, 9 January 2024",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel",
+            "variants.women-s.clubs.*.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+          "title": "PGA Tour, TaylorMade Qi10, 9 January 2024",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-max-rescue-2024",
+      "notes": "The sell sheet prints 3 at 20°, 4 at 23° and 5 at 27°, each RH/LH, lie 59°, 59.5° and 60°, length 40.75\", 40.25\" and 39.75\", swing weight D3. The 6 at 31° and the 7 at 35° are right hand only and are not clubs. The shaft is two weights, Speeder NX TCS 50 (R, A) and 60 (S), so it is blank. One grip. Golf Digest says the Qi10 Max has a fixed hosel, so the hosel is false, and that span is not a loft range. The sheet is copyright 2023. Golf Digest dates the hybrids 9 January 2024, preorder that day and retail 2 February. The women's table is on the same PDF. Its loft column did not read, so loft is blank. Lie, length and swing weight did read: 4 at 59.5°, 38.75\" and C4, and 5 at 60°, 38.25\" and C4, right hand only. The women's shaft line read as Fujikura Speeder NXTCCS440, which is not stored. The women's grip is the block's Lamkin ST Soft Grey/White 0.580 40g, printed once above the driver table. The women's 6 and a rescue row with no club number are not stored. The US product page returned 301."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi10-rescue-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 Rescue",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "TaylorMade",
+          "model": "Qi10 Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 19.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": false,
+          "shaft_model": "Fujikura Ventus TR Blue HB",
+          "length_in": 40.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Blue 47g"
+        },
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Qi10 Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 22.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": false,
+          "shaft_model": "Fujikura Ventus TR Blue HB",
+          "length_in": 40.25,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Blue 47g"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Qi10 Rescue",
+          "model_year": 2024,
+          "head_type": "Rescue",
+          "loft_deg": 25.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": false,
+          "shaft_model": "Fujikura Ventus TR Blue HB",
+          "length_in": 39.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Blue 47g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1782454354570/docs/productspecs/2024/Qi10_Rescue_Sell_Sheet.pdf",
+          "title": "TaylorMade Qi10 Rescue sell sheet",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.lie_deg",
+            "clubs.*.shaft_model",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.3h.loft_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.golfdiscount.com/products/taylormade-2024-qi10-rescue",
+          "title": "retailer: Golf Discount, TaylorMade Qi10 Rescue",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.lie_deg",
+            "clubs.*.swing_weight",
+            "clubs.3h.loft_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know",
+          "title": "Golf Digest, TaylorMade Qi10 hybrids, 9 January 2024",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-rescue-2024",
+      "notes": "The sell sheet prints 3 at 19°, lie 58°, 4 at 22°, lie 58.5°, and 5 at 25°, lie 59°, lengths 40.75, 40.25 and 39.75, swing weight D3. The text extraction prints those lengths with no inch mark. Golf Discount prints 40.75\", 40.25\" and 39.75\". The 6 at 29° and the 7 at 33° are not clubs. Golf Discount prints the 6 and the 7 right hand only, and the 3, 4 and 5 RH/LH. The shaft is one model, Fujikura Ventus TR Blue HB, in 7S, 6R and 5A, so flex, weight and torque are blank. Golf Discount lists three shafts at 54 g, 66 g and 74 g or 75 g, which are not stored. One grip on the sheet. Golf Digest says the Qi10 has a fixed hosel, so the hosel is false. Golf Digest prints the lofts 19, 22, 24, 29 and 33. The sheet and Golf Discount print the third loft at 25°, which is stored, and 24 is not. The sheet is copyright 2023. Golf Digest dates the hybrids 9 January 2024, preorder that day and retail 2 February. The sheet has no women's table."
     },
     {
       "finding_id": "club-set-taylormade-qi10-tour-fairway-2024",
@@ -10210,6 +10550,99 @@
       "retrieved_at": "2026-11-30T19:59:00Z",
       "raw_dir": "raw/club-set-taylormade-stealth-2-plus-rescue-2023",
       "notes": "Lie is a range on every row, so it is blank. The 2 is right hand only. The loft sleeve is +/- 1.5°, and that span is not a loft range. The shaft is Mitsubishi Kai'li Red HY (95X, 85S, 75R), so flex, weight and torque are blank. The release prints Golf Pride's Z-Grip (52g) and omits Plus2, which is not dropped from the sheet's grip line. The sheet is copyright 2022. Retail was 17 February 2023. The US product page returned 301."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-2-rescue-2023",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Rescue",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 19.0,
+          "lie_deg": 58.0,
+          "shaft_model": "Fujikura Ventus TR Red HB",
+          "length_in": 40.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+        },
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 22.0,
+          "lie_deg": 58.5,
+          "shaft_model": "Fujikura Ventus TR Red HB",
+          "length_in": 40.25,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 25.0,
+          "lie_deg": 59.0,
+          "shaft_model": "Fujikura Ventus TR Red HB",
+          "length_in": 39.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773848176396/docs/productspecs/2023/TM22MWR003-Stealth-2-Rescue-Sell-Sheet-v5-HI.pdf",
+          "title": "TaylorMade Stealth 2 Rescue sell sheet",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.shaft_model",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+          "title": "GOLF.com, TaylorMade Stealth 2 fairway woods and hybrids, 10 January 2023",
+          "retrieved_at": "2026-11-30T20:02:25Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-2-rescue-2023",
+      "notes": "The sell sheet prints #3 19°, #4 22° and #5 25°, each RH/LH. The #6 at 28° and the #7 at 31° are right hand only and are not clubs. Lie is one figure on each stored row (the #4 prints 58.5 with no degree mark). The shaft is one model in 7S, 6R and 5A, so flex, weight and torque are blank; 7, 6 and 5 are not grams. The sheet prints no loft sleeve, so the hosel is blank. The sheet is copyright 2022. GOLF.com dates preorder 10 January 2023 and retail 17 February 2023, and lists the same five lofts. The US product page returned 301 and was not read."
     },
     {
       "finding_id": "club-set-taylormade-stealth-driver-2022",

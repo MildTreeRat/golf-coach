@@ -1,0 +1,93 @@
+{
+  "finding_id": "club-set-taylormade-stealth-2-rescue-2023",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth 2 Rescue",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Rescue",
+      "model_year": 2023,
+      "head_type": "Rescue",
+      "loft_deg": 19.0,
+      "lie_deg": 58.0,
+      "shaft_model": "Fujikura Ventus TR Red HB",
+      "length_in": 40.75,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+    },
+    {
+      "club": "4h",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Rescue",
+      "model_year": 2023,
+      "head_type": "Rescue",
+      "loft_deg": 22.0,
+      "lie_deg": 58.5,
+      "shaft_model": "Fujikura Ventus TR Red HB",
+      "length_in": 40.25,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+    },
+    {
+      "club": "5h",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Rescue",
+      "model_year": 2023,
+      "head_type": "Rescue",
+      "loft_deg": 25.0,
+      "lie_deg": 59.0,
+      "shaft_model": "Fujikura Ventus TR Red HB",
+      "length_in": 39.75,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773848176396/docs/productspecs/2023/TM22MWR003-Stealth-2-Rescue-Sell-Sheet-v5-HI.pdf",
+      "title": "TaylorMade Stealth 2 Rescue sell sheet",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.shaft_model",
+        "clubs.*.swing_weight",
+        "clubs.*.grip",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in"
+      ]
+    },
+    {
+      "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+      "title": "GOLF.com, TaylorMade Stealth 2 fairway woods and hybrids, 10 January 2023",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T20:02:25Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-2-rescue-2023",
+  "notes": "The sell sheet prints #3 19°, #4 22° and #5 25°, each RH/LH. The #6 at 28° and the #7 at 31° are right hand only and are not clubs. Lie is one figure on each stored row (the #4 prints 58.5 with no degree mark). The shaft is one model in 7S, 6R and 5A, so flex, weight and torque are blank; 7, 6 and 5 are not grams. The sheet prints no loft sleeve, so the hosel is blank. The sheet is copyright 2022. GOLF.com dates preorder 10 January 2023 and retail 17 February 2023, and lists the same five lofts. The US product page returned 301 and was not read."
+}

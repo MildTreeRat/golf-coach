@@ -1,0 +1,86 @@
+{
+  "finding_id": "club-set-taylormade-kalea-gold-rescue-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Kalea Gold Rescue",
+  "model_year": 2024,
+  "clubs": [
+    {
+      "club": "4h",
+      "make": "TaylorMade",
+      "model": "Kalea Gold Rescue",
+      "model_year": 2024,
+      "head_type": "Rescue",
+      "loft_deg": 23.0,
+      "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+      "shaft_material": "graphite",
+      "shaft_weight_g": 47.0,
+      "shaft_torque_deg": 5.9,
+      "length_in": 38.75,
+      "swing_weight": "C3",
+      "grip": "SuperStroke Traxion Tour Navy/White 37g"
+    },
+    {
+      "club": "5h",
+      "make": "TaylorMade",
+      "model": "Kalea Gold Rescue",
+      "model_year": 2024,
+      "head_type": "Rescue",
+      "loft_deg": 27.0,
+      "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+      "shaft_material": "graphite",
+      "shaft_weight_g": 47.0,
+      "shaft_torque_deg": 5.9,
+      "length_in": 38.25,
+      "swing_weight": "C3",
+      "grip": "SuperStroke Traxion Tour Navy/White 37g"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.ca/on/demandware.static/-/Sites-TMaG-CA-Library/en_CA/v1794632947985/docs/productspecs/2024/2024-Kalea-Gold-Hybrid.pdf",
+      "title": "TaylorMade Kalea Gold Rescue sell sheet",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "fields": [
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.shaft_model",
+        "clubs.*.shaft_material",
+        "clubs.*.swing_weight",
+        "clubs.*.grip",
+        "clubs.4h.loft_deg",
+        "clubs.4h.length_in",
+        "clubs.5h.loft_deg",
+        "clubs.5h.length_in"
+      ]
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Kalea-Gold-Rescue/DW-TC349.html?lang=de_DE",
+      "title": "TaylorMade Kalea Gold Rescue, German product page",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "fields": [
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.shaft_model",
+        "clubs.*.shaft_material",
+        "clubs.*.shaft_weight_g",
+        "clubs.*.shaft_torque_deg",
+        "clubs.*.swing_weight",
+        "clubs.4h.loft_deg",
+        "clubs.4h.length_in",
+        "clubs.5h.loft_deg",
+        "clubs.5h.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T20:02:25Z",
+  "raw_dir": "raw/club-set-taylormade-kalea-gold-rescue-2024",
+  "notes": "The Canadian sell sheet prints 4HY 23° at 38.75\" and 5HY 27° at 38.25\", both RH/LH and C3. The 6HY at 31° and the 7HY at 35° are not clubs. There is no lie column and no loft sleeve, so lie and the hosel are blank. The shaft is one model, Kalea Gold Ultralight Graphite 40-L, and the word Graphite is printed. Flex is blank: the sheet prints 40-L and the German page prints L, not the word ladies. 40 is not a weight. The German shaft table prints 47 g and torque 5,9, which are stored. The grip stored is the sheet's SuperStroke Traxion Tour Navy/White 37g. The German grip table prints Weiß/Marineblau/Gold, 37 g, .580 and Rund, and does not print Navy/White. The German club table prints RH where the sheet prints RH/LH. PAR 2/13/25 is a price date. Bunkered dates the range, including the rescue, available 6 September 2024."
+}

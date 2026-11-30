@@ -1,0 +1,135 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Max Rescue",
+    "model_year": 2024,
+    "source": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 Max Rescue 2024 specifications loft length sell sheet",
+      "results": [
+        {
+          "title": "RESCUE",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789531567602/docs/productspecs/2024/Qi10_Max_Rescue_Sell_Sheet.pdf"
+        },
+        {
+          "title": "Qi10 Max Rescue",
+          "url": "https://www.taylormadegolf.com/Qi10-Max-Rescue/DW-TC303.html"
+        },
+        {
+          "title": "TaylorMade Qi10 Max Rescue Hybrid - 24 Men",
+          "url": "https://www.golfio.com/products/taylormade-qi10-max-rescue-hybrid-24-men"
+        },
+        {
+          "title": "TaylorMade Qi10 MAX Rescue | Dick's Sporting Goods",
+          "url": "https://www.dickssportinggoods.com/p/taylormade-qi10-max-rescue-23tymmtm24mxhybsrhyb/23tymmtm24mxhybsrhyb"
+        },
+        {
+          "title": "TaylorMade Qi10 MAX Rescue Gents LH | Irish Golf Store",
+          "url": "https://www.mcguirksgolf.com/p/taylormade-qi10-max-rescue-gents-lh/p-ta24c0801tayqi10maxrescuegentslh"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Qi10 Max Rescue launch January 2024 retail date",
+      "results": [
+        {
+          "title": "TaylorMade Golf unveils Qi10 drivers, fairway woods, rescues - PGA Tour",
+          "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues"
+        },
+        {
+          "title": "TaylorMade Qi10 hybrids: What you need to know | GolfDigest.com",
+          "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know"
+        },
+        {
+          "title": "All-New Qi10 Fairways and Rescues from TaylorMade Golf",
+          "url": "https://www.worldwidegolfshops.com/insider/post/all-new-qi10-fairways-and-rescues-from-taylormade-golf"
+        },
+        {
+          "title": "TaylorMade Golf Introduces the All-New Qi10 Fairway and Qi10 Rescue Family - Golf Retailing",
+          "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/"
+        },
+        {
+          "title": "TaylorMade’s new Qi10, Qi10 Max and Qi10 Tour fairway woods and rescue clubs launched – GolfWRX",
+          "url": "https://golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789531567602/docs/productspecs/2024/Qi10_Max_Rescue_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Max Rescue sell sheet",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "Extreme perimeter weighting and ultra-low CG creates a versatile Rescue engineered for high launch, long carry distance and max forgiveness.\nCLUB LOFT HAND LIE LENGTH SW Qi10 Max Rescue 3-20° RH/LH 59° 40.75” D3 Qi10 Max Rescue 4-23° RH/LH 59.5° 40.25” D3 Qi10 Max Rescue 5-27° RH/LH 60° 39.75” D3 Qi10 Max Rescue 6-31° RH 60.5° 39.25” D3 Qi10 Max Rescue 7-35° RH 61° 38.75” D3\nSHAFT (HIGH FLIGHT) Fujikura Speeder NX TCS 50 (R, A) / 60 (S)\nGRIP Lamkin Crossline 360 Black/Blue 47g\n© 2023 Taylor Made Golf Company, Inc.\nWOMENS SPEC\nSHAFT (HIGH FLIGHT) Fujikura Speeder NXTCCS440\nGRIP Lamkin ST Soft Grey/White 0.580 40g\nCLUB LOFT HAND LIE LENGTH SW Qi10 Max Rescue 4 RH 59.5° 38.75\" C4 Qi10 Max Rescue 5 RH 60° 38.25\" C4 Qi10 Max Rescue 6 RH 60.5° 37.75\" C4 Qi10 Max Rescue RH 61° 37.25\" C4\n© 2023 Taylor Made Golf Company, Inc.",
+      "read": {
+        "clubs.3h.loft_deg": "20°",
+        "clubs.3h.lie_deg": "59°",
+        "clubs.3h.length_in": "40.75”",
+        "clubs.3h.hand": "RH/LH",
+        "clubs.4h.loft_deg": "23°",
+        "clubs.4h.lie_deg": "59.5°",
+        "clubs.4h.length_in": "40.25”",
+        "clubs.5h.loft_deg": "27°",
+        "clubs.5h.lie_deg": "60°",
+        "clubs.5h.length_in": "39.75”",
+        "clubs.*.swing_weight": "D3",
+        "clubs.*.grip": "Lamkin Crossline 360 Black/Blue 47g",
+        "shaft_not_stored": "Fujikura Speeder NX TCS 50 (R, A) / 60 (S)",
+        "not_a_club": "6-31° RH 60.5° 39.25” D3; 7-35° RH 61° 38.75” D3",
+        "variants.women-s.clubs.4h.lie_deg": "59.5°",
+        "variants.women-s.clubs.4h.length_in": "38.75\"",
+        "variants.women-s.clubs.5h.lie_deg": "60°",
+        "variants.women-s.clubs.5h.length_in": "38.25\"",
+        "variants.women-s.clubs.*.swing_weight": "C4",
+        "variants.women-s.clubs.*.grip": "Lamkin ST Soft Grey/White 0.580 40g",
+        "womens_loft_not_read": "loft column empty on the women's rescue rows",
+        "womens_shaft_not_stored": "Fujikura Speeder NXTCCS440",
+        "copyright": "© 2023"
+      }
+    },
+    {
+      "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know",
+      "title": "Golf Digest, TaylorMade Qi10 hybrids, 9 January 2024",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "By Mike Stachura\nJanuary 09, 2024\nThe TaylorMade Qi10 hybrids feature three different shapes\nPRICE: $300. Qi10: 19, 22, 24, 29, 33 degrees, with fixed hosel; Qi10 Max: 20, 23, 27, 31, 35 degrees, with fixed hosel; Qi10 Tour: 17, 19.5, 22 degrees, with adjustable hosel +/- 1.5 degrees. Available for pre order Jan. 9, at retail Feb. 2.\nThere’s a reason TaylorMade’s hybrid clubs have gone by the name “Rescue” for decades",
+      "read": {
+        "dated_by": "January 09, 2024",
+        "retail": "pre order Jan. 9, at retail Feb. 2",
+        "lofts_unnamed": "Qi10 Max: 20, 23, 27, 31, 35 degrees",
+        "clubs.*.adjustable_hosel": "fixed hosel",
+        "appearance.head_shape": "hybrids"
+      }
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2024/01/09/taylormade-golf-unveils-2024-qi10-max-qi10-ls-and-qi10-drivers-fairway-woods-and-rescues",
+      "title": "PGA Tour, TaylorMade Qi10, 9 January 2024",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "Jan 9, 2024\nThe Qi10 family of rescue clubs is headlined by the all-new Carbon Crown in the Qi10 and Qi10 Max models\nFeaturing rear-leaning perimeter weighting and ultra-low CG, the Qi10 Max is a versatile Rescue engineered for high launch and max forgiveness.\nBoth Qi10 and Qi10 Max hybrids have the proven V Steel™ sole to improve turn interaction and versatility.\nBoth fairways and hybrids come in three different models: Qi10, Qi10 Max and Qi10 Tour. They are available for preorder starting Jan. 9.",
+      "read": {
+        "dated_by": "Jan 9, 2024",
+        "appearance.head_shape": "hybrids",
+        "clubs.*.head_type": "versatile Rescue"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi10-Max-Rescue/DW-TC303.html?lang=en_US",
+      "title": "TaylorMade Qi10 Max Rescue product page",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 301 Moved Permanently",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfdigest.com/story/taylormade-qi10-hybrids--what-you-need-to-know",
+    "words": "January 09, 2024. Available for pre order Jan. 9, at retail Feb. 2. The PGA Tour page is dated Jan 9, 2024 and says the fairways and hybrids are available for preorder starting Jan. 9. The sell sheet is copyright 2023."
+  },
+  "answer": "FOUND club-set-taylormade-qi10-max-rescue-2024: 3 slots and a women's variant of 2 slots; blank: shaft, women's loft; 6 and 7 are not clubs."
+}

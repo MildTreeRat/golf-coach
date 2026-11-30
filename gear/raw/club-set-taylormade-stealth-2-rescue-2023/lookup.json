@@ -1,0 +1,117 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 Rescue",
+    "model_year": 2023,
+    "source": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 Rescue 2023 specifications loft length sell sheet",
+      "results": [
+        {
+          "title": "RESCUE",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773848176396/docs/productspecs/2023/TM22MWR003-Stealth-2-Rescue-Sell-Sheet-v5-HI.pdf"
+        },
+        {
+          "title": "Stealth 2 Rescue",
+          "url": "https://www.taylormadegolf.com/Stealth-2-Rescue/N7462605.html?bvstate=pg%3A3%2Fct%3Ar&lang=en_US"
+        },
+        {
+          "title": "TaylorMade Stealth 2 Rescue Hybrid | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/hybrids/taylormade-stealth-2-rescue-hybrid"
+        },
+        {
+          "title": "TaylorMade Stealth 2 Rescue Hybrid - 23 Men – Golfio",
+          "url": "https://www.golfio.com/products/taylormade-stealth-2-rescue-hybrid-23-men"
+        },
+        {
+          "title": "TaylorMade Stealth 2 Rescue – Mulligan Golf Point",
+          "url": "https://mulligan.it/en/products/taylormade-stealth-2-rescue-bf"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Stealth 2 Rescue launch date January 2023 women's specifications sell sheet",
+      "results": [
+        {
+          "title": "GolfWRX Launch Report: 2023 TaylorMade Stealth 2 fairway woods, hybrids",
+          "url": "https://golfwrx.com/702032/golfwrx-launch-report-2023-taylormade-stealth-2-fairway-woods-hybrids/"
+        },
+        {
+          "title": "TaylorMade Stealth 2 fairway woods and hybrids | FIRST LOOK | GOLF.com",
+          "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/"
+        },
+        {
+          "title": "TaylorMade Stealth 2 HD Rescue Hybrid 2023 Women",
+          "url": "https://www.outletsgolfs.com/taylormade-stealth-2-hd-rescue-hybrid-2023-women/"
+        },
+        {
+          "title": "RESCUE",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773848176396/docs/productspecs/2023/TM22MWR003-Stealth-2-Rescue-Sell-Sheet-v5-HI.pdf"
+        },
+        {
+          "title": "Fujikura Speeder NX Red (60S, 50R, 50A)",
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1772687255094/docs/productspecs/2023/TM22MWR006-Stealth-2-HD-Rescue-Sell-Sheet-v7-HI.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773848176396/docs/productspecs/2023/TM22MWR003-Stealth-2-Rescue-Sell-Sheet-v5-HI.pdf",
+      "title": "TaylorMade Stealth 2 Rescue sell sheet",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "Variable face thickness engineered to maximize ball speed across the face while maintaining conformance and improving durability in each individual hybrid.\nSHAFT (HIGH FLIGHT)\nSH Fujikura Ventus TR Red HB (7S, 6R, 5A)\nGRIP\nSH Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed\n| CLUB | LOFT | HAND | LIE | LENGTH | SW |\n| Stealth 2 Rescue #3 | 19° | RH/LH | 58º | 40.75” | D3 |\n| Stealth 2 Rescue #4 | 22° | RH/LH | 58.5 | 40.25” | D3 |\n| Stealth 2 Rescue #5 | 25° | RH/LH | 59º | 39.75” | D3 |\n| Stealth 2 Rescue #6 | 28° | RH | 59.5º | 39.25” | D3 |\n| Stealth 2 Rescue #7 | 31° | RH | 60º | 38.75” | D3 |\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2022 Taylor Made Golf Company, Inc.",
+      "read": {
+        "clubs.3h.loft_deg": "19°",
+        "clubs.3h.lie_deg": "58º",
+        "clubs.3h.length_in": "40.75”",
+        "clubs.3h.hand": "RH/LH",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.lie_deg": "58.5",
+        "clubs.4h.length_in": "40.25”",
+        "clubs.4h.hand": "RH/LH",
+        "clubs.5h.loft_deg": "25°",
+        "clubs.5h.lie_deg": "59º",
+        "clubs.5h.length_in": "39.75”",
+        "clubs.5h.hand": "RH/LH",
+        "not_a_club": "#6 28° RH 59.5º 39.25” D3; #7 31° RH 60º 38.75” D3",
+        "clubs.*.swing_weight": "D3",
+        "clubs.*.shaft_model": "Fujikura Ventus TR Red HB (7S, 6R, 5A)",
+        "clubs.*.grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed",
+        "appearance.head_shape": "each individual hybrid",
+        "copyright": "© 2022 Taylor Made Golf Company, Inc."
+      }
+    },
+    {
+      "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+      "title": "GOLF.com, TaylorMade Stealth 2 fairway woods and hybrids, 10 January 2023",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": true,
+      "quoted": "By: Ryan Barath January 10, 2023\nPre-orders for the Stealth 2 fairway woods and hybrids start Jan. 10, with the clubs arriving in retail shops on Feb. 17.\n### Stealth 2 Hybrids\nHybrids have come a long way, and the Stealth 2 Rescues — as TaylorMade calls them — are no exception.\nThe Stealth 2 Rescue comes in lofts of 19°, 22°, 25°, 28° (RH only) and 31° (RH only)\nStealth 2 Plus, Stealth 2 and Stealth 2 HD Rescues clubs will be available for preorder on Jan. 10 and at retail on Feb. 17. Stealth 2 Plus is $299.99, while Stealth 2 Rescue and Stealth 2 HD Rescue are both $279.99.",
+      "read": {
+        "dated_by": "By: Ryan Barath January 10, 2023",
+        "retail": "at retail on Feb. 17",
+        "lofts_unnamed": "19°, 22°, 25°, 28° (RH only) and 31° (RH only)",
+        "appearance.head_shape": "Stealth 2 Hybrids"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Stealth-2-Rescue/N7462605.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Rescue product page",
+      "retrieved_at": "2026-11-30T20:02:25Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 301 Moved Permanently",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+    "words": "By: Ryan Barath January 10, 2023. Pre-orders start Jan. 10, retail on Feb. 17. The sell sheet is copyright 2022."
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-rescue-2023: 3 slots, from 2 pages; blank: flex weight torque hosel, and #6 and #7 are not clubs."
+}
