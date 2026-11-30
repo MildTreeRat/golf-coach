@@ -1,0 +1,102 @@
+{
+  "finding_id": "club-set-taylormade-qi35-driver-2025",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi35 Driver",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi35 Driver",
+          "model_year": 2025,
+          "loft_deg": 9.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi35 Driver",
+          "model_year": 2025,
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi35 Driver",
+          "model_year": 2025,
+          "loft_deg": 12.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1747681602384/docs/productspecs/2025/Qi35-Core-Driver.pdf",
+      "title": "TaylorMade Qi35 driver sell sheet (2025 product specs)",
+      "retrieved_at": "2026-11-30T16:38:12Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.12-0.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:38:12Z",
+  "raw_dir": "raw/club-set-taylormade-qi35-driver-2025",
+  "notes": "Three lofts, so the base clubs are empty. Lie is 56°-60°, so it is blank. Two shafts are named, so the shaft is blank. The 12.0° is right hand only. The sleeve is the sheet's 4° loft sleeve, and that span is not stored as a loft range. The 13 g and 3 g figures are moveable weights, not a head weight. The live product page returned 301. The sheet is copyright 2024. The year is the 7 January 2025 PGA Tour report."
+}

@@ -1,0 +1,75 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi35 Max Driver",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi35 Max Driver 2025 sell sheet PDF site:taylormadegolf.com productspecs",
+      "results": [
+        {
+          "title": "Qi35 Max Driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1784786557256/docs/productspecs/2025/Qi35-Max-Driver.pdf"
+        },
+        {
+          "title": "Qi35 Max Driver",
+          "url": "https://www.taylormadegolf.com/Qi35-Max-Driver/DW-TC375.html?lang=en_US"
+        },
+        {
+          "title": "Qi35 Max Driver | TaylorMade",
+          "url": "https://www.taylormadegolf.com/Qi35-Max-Driver/M1451609.html?lang=en_US"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1784786557256/docs/productspecs/2025/Qi35-Max-Driver.pdf",
+      "title": "TaylorMade Qi35 Max driver sell sheet (2025 product specs)",
+      "retrieved_at": "2026-11-30T16:38:12Z",
+      "used": true,
+      "quoted": "FEATURES AND BENEFITS\n\nQUEST FOR LAUNCH Qi35 Max has a very low CG projection with 10K MOI creating efficient launch and spin over a larger area of the face.\n\nMULTI-MATERIAL CONSTRUCTION chromium carbon, steel, aluminum, tungsten and titanium work together seamlessly creating the perfect blend of form and function.\n\nFOURTH GENERATION CARBON TWIST FACE for maximum energy transfer and alignment benefits.\n\nNEW SYMMETRIC INERTIA GENERATOR includes a massive 34g tungsten weight creating the best launch conditions we have seen in a 10k TaylorMade driver.\n\nHIGH INERTIA SHAPE paired with Thru-Slot Speed Pocket™, 4° loft sleeve and Infinity Carbon Crown provide the ultimate suite of technologies.\n\nCLUB LOFT HAND LIE VOLUME LENGTH SW Qi35 MAX 9.0° RH/LH 58°-62° 460cc 45.75\" D5 Qi35 MAX 10.5° RH/LH 58°-62° 460cc 45.75\" D5 Qi35 MAX 12.0° RH/LH 58°-62° 460cc 45.75\" D5\n\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2024 Taylor Made Golf Company, Inc.\n\nSHAFT (MID FLIGHT) SHAFT (LOW FLIGHT)\n\nFujikura AirSpeeder 25’ (5S, 5R, 5A) Mitsubishi Diamana T+ 60 (X, S)\n\n## DRIVER\n\nLAUNCH AND SPIN FLIGHT BIAS\n\nHigh-Launch / Mid-Spin Slight Draw\n\nGRIP\n\nGolf Pride Z-Grip Black/Silver 0.600 58",
+      "read": {
+        "lofts": "9.0° RH/LH, 10.5° RH/LH, 12.0° RH/LH",
+        "lie": "58°-62°",
+        "volume": "460cc",
+        "length": "45.75\"",
+        "swing_weight": "D5",
+        "sleeve": "4° loft sleeve",
+        "weight": "34g tungsten weight",
+        "shafts": "Fujikura AirSpeeder 25’ (5S, 5R, 5A); Mitsubishi Diamana T+ 60 (X, S)",
+        "grip": "Golf Pride Z-Grip Black/Silver 0.600 58",
+        "category": "DRIVER",
+        "copyright": "© 2024 Taylor Made Golf Company, Inc."
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi35-Max-Driver/DW-TC375.html?lang=en_US",
+      "title": "TaylorMade Qi35 Max Driver (live)",
+      "retrieved_at": "2026-11-30T16:38:12Z",
+      "used": false,
+      "quoted": "WebFetch status 301 Moved Permanently. Not fetched again with curl.",
+      "read": {}
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
+      "title": "PGA Tour, what to know about TaylorMade Qi35 driver launch (7 Jan 2025)",
+      "retrieved_at": "2026-11-30T16:38:12Z",
+      "used": false,
+      "quoted": "Jan 7, 2025\n\nNew 2025 drivers spotted at Grant Thornton Invitational\n\nTaylorMade has launched their new Qi35 models.\n\nThe Qi35 Max features a rear fixed tungsten weight resulting in 34 grams without increasing overall head weight.",
+      "read": {
+        "date": "Jan 7, 2025",
+        "year": "New 2025 drivers; TaylorMade has launched their new Qi35 models",
+        "max": "The Qi35 Max features a rear fixed tungsten weight resulting in 34 grams without increasing overall head weight"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
+    "words": "Jan 7, 2025; New 2025 drivers; The Qi35 Max features a rear fixed tungsten weight"
+  },
+  "answer": "FOUND club-set-taylormade-qi35-max-driver-2025: 3 variants, 9.0 10.5 and 12.0, length 45.75, swing weight D5, one grip as printed, from the sell sheet; blank: lie (range), shaft (two named), loft range, head weight."
+}

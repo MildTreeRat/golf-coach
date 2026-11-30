@@ -1,0 +1,82 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi35 Driver",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi35 Driver 2025 specifications sell sheet loft length lie",
+      "results": [
+        {
+          "title": "Qi35 Driver | TaylorMade",
+          "url": "https://www.taylormadegolf.com/Qi35-Driver/DW-TC370.html?lang=en_US"
+        },
+        {
+          "title": "Qi35 Core Driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1747681602384/docs/productspecs/2025/Qi35-Core-Driver.pdf"
+        },
+        {
+          "title": "TaylorMade Qi35 Driver - Carl's Golfland",
+          "url": "https://www.carlsgolfland.com/taylormade-qi35-driver"
+        },
+        {
+          "title": "Qi35 driver sell sheets",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2025Drivers/Qi35DriverSellSheets.pdf"
+        },
+        {
+          "title": "TaylorMade Qi35 Driver | Golf Discount",
+          "url": "https://www.golfdiscount.com/products/taylormade-qi35-driver"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1747681602384/docs/productspecs/2025/Qi35-Core-Driver.pdf",
+      "title": "TaylorMade Qi35 driver sell sheet (2025 product specs)",
+      "retrieved_at": "2026-11-30T16:38:12Z",
+      "used": true,
+      "quoted": "FEATURES AND BENEFITS\n\nQUEST FOR LAUNCH Qi35 has a near zero CG projection with incredible MOI creating efficient launch and spin over a larger area of the face.\n\nTRAJECTORY ADJUSTMENT SYSTEM includes two moveable weights (13g x1 / 3g x1) creating the most mass efficient CG adjustments for spin and shot shape control.\n\nMULTI-MATERIAL CONSTRUCTION chromium carbon, steel, aluminum, tungsten and titanium work together seamlessly creating the perfect blend of form and function.\n\nFOURTH GENERATION CARBON TWIST FACE creates maximum energy transfer with enhanced alignment benefits.\n\nHIGH INERTIA SHAPE paired with Twist Face®, Thru-Slot Speed Pocket™, 4° loft sleeve and Infinity Carbon Crown provide the ultimate suite of technologies.\n\nCLUB LOFT HAND LIE VOLUME LENGTH SW Qi35 9.0° RH/LH 56°-60° 460cc 45.75\" D3 Qi35 10.5° RH/LH 56°-60° 460cc 45.75\" D3 Qi35 12.0° RH 56°-60° 460cc 45.75\" D3\n\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2024 Taylor Made Golf Company, Inc.\n\nSHAFT (MID FLIGHT) SHAFT (LOW FLIGHT)\n\nFujikura Ventus Blue 25’ (5S, 5R, 5A) Mitsubishi Diamana T+ 60 (X, S)\n\n## DRIVER\n\nLAUNCH AND SPIN FLIGHT BIAS\n\nMid High-Launch / Mid-Low Spin / Adjustable Adjustable\n\nGRIP\n\nGolf Pride Z-Grip Black/Silver 0.600 52g",
+      "read": {
+        "lofts": "9.0° RH/LH, 10.5° RH/LH, 12.0° RH",
+        "lie": "56°-60°",
+        "volume": "460cc",
+        "length": "45.75\"",
+        "swing_weight": "D3",
+        "sleeve": "4° loft sleeve",
+        "weights": "13g x1 / 3g x1 moveable",
+        "shafts": "Fujikura Ventus Blue 25’ (5S, 5R, 5A); Mitsubishi Diamana T+ 60 (X, S)",
+        "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g",
+        "category": "DRIVER",
+        "copyright": "© 2024 Taylor Made Golf Company, Inc."
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi35-Driver/DW-TC370.html?lang=en_US",
+      "title": "TaylorMade Qi35 Driver (live)",
+      "retrieved_at": "2026-11-30T16:38:12Z",
+      "used": false,
+      "quoted": "WebFetch status 301 Moved Permanently. Not fetched again with curl.",
+      "read": {}
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
+      "title": "PGA Tour, what to know about TaylorMade Qi35 driver launch (7 Jan 2025)",
+      "retrieved_at": "2026-11-30T16:38:12Z",
+      "used": false,
+      "quoted": "What to know about TaylorMade’s Qi35 driver, woods launch - PGA Tour\n\nJan 7, 2025\n\n# What to know about TaylorMade’s Qi35 driver, woods launch\n\nNew 2025 drivers spotted at Grant Thornton Invitational\n\nWritten by Alistair Cameron\n\nOff the back of a 2024 season seeing 13 wins by drivers from TaylorMade, 11 of which came with their Qi10 lineup, TaylorMade has launched their new Qi35 models. First seen in the bag of women’s world No. 1 Nelly Korda at the 2024 Grant Thornton Invitational, a handful of PGA TOUR stars put the new driver in play to start the season at The Sentry.",
+      "read": {
+        "date": "Jan 7, 2025",
+        "year": "New 2025 drivers; TaylorMade has launched their new Qi35 models"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
+    "words": "Jan 7, 2025; New 2025 drivers; TaylorMade has launched their new Qi35 models"
+  },
+  "answer": "FOUND club-set-taylormade-qi35-driver-2025: 3 variants, 9.0 10.5 and 12.0, length 45.75, swing weight D3, one grip, from the sell sheet; blank: lie (range), shaft (two named), loft range."
+}

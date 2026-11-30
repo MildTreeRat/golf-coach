@@ -1093,7 +1093,8 @@
       "model_year": 2025,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-driver-2025"
     },
     {
       "id": "club-set-taylormade-qi35-ls-2025",
@@ -1104,7 +1105,8 @@
       "model_year": 2025,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-ls-2025"
     },
     {
       "id": "club-set-taylormade-qi35-max-driver-2025",
@@ -1115,7 +1117,8 @@
       "model_year": 2025,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-max-driver-2025"
     },
     {
       "id": "club-set-taylormade-qi35-max-lite-driver-2025",
@@ -1127,7 +1130,8 @@
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2025/01/07/what-to-know-about-taylormade-qi35-driver-launch",
       "note": "Women's Max Lite is a variant.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-max-lite-driver-2025"
     },
     {
       "id": "club-set-taylormade-r7-quad-mini-2025",
