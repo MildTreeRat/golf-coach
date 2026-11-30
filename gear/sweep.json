@@ -1440,7 +1440,8 @@
       "type": "hybrid",
       "source": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
       "note": "One report: Stealth Plus Rescue in stores Apr 1 2022.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-plus-rescue-2022"
     },
     {
       "id": "club-set-taylormade-stealth-rescue-2022",
@@ -1452,7 +1453,8 @@
       "type": "hybrid",
       "source": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
       "note": "Retail Feb 4 2022.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-rescue-2022"
     },
     {
       "id": "club-set-taylormade-stealth-2-hd-rescue-2023",
@@ -1463,7 +1465,8 @@
       "model_year": 2023,
       "type": "hybrid",
       "source": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-2-hd-rescue-2023"
     },
     {
       "id": "club-set-taylormade-stealth-2-plus-rescue-2023",
@@ -1474,7 +1477,8 @@
       "model_year": 2023,
       "type": "hybrid",
       "source": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-2-plus-rescue-2023"
     },
     {
       "id": "club-set-taylormade-stealth-2-rescue-2023",

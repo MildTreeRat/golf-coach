@@ -1,0 +1,184 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth Plus Rescue",
+    "model_year": 2022,
+    "note": "One report: Stealth Plus Rescue in stores Apr 1 2022.",
+    "source": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth Plus Rescue 2022 specifications loft length",
+      "results": [
+        {
+          "title": "Learn More :: About Stealth :: Stealth Rescue",
+          "url": "https://taylormadegolf.com.my/tm-learn-more/about-stealth/stealth-rescue/"
+        },
+        {
+          "title": "TGW Stealth Rescue review",
+          "url": "https://www.tgw.com/golf-guide/taylormade-stealth-rescues-review/"
+        },
+        {
+          "title": "TaylorMade Stealth Plus+ Rescue Hybrid 2022",
+          "url": "https://www.outletsgolfs.com/taylormade-stealth-plus-rescue-hybrid-2022/"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Stealth Plus Rescue sell sheet PDF",
+      "results": [
+        {
+          "title": "CUSTOM COMPONENT booklet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1657426197528/manuals/Custom_Components_Jan.pdf"
+        },
+        {
+          "title": "Today's Golfer Stealth Rescue review",
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/stealth/stealth/"
+        }
+      ]
+    },
+    {
+      "query": "web.archive.org CDX Stealth-Plus-Rescue",
+      "results": [
+        {
+          "title": "Stealth Plus Rescue DW-TA039, 8 March 2022",
+          "url": "https://web.archive.org/web/20220308124308/https://www.taylormadegolf.com/Stealth-Plus-Rescue/DW-TA039.html?lang=en_US"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://web.archive.org/web/20220308124308/https://www.taylormadegolf.com/Stealth-Plus-Rescue/DW-TA039.html?lang=en_US",
+      "title": "TaylorMade Stealth Plus Rescue, archived 8 March 2022",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": true,
+      "quoted": "Engineered to complement the performance of Stealth™ fairways, the new Stealth Plus Rescue was designed to deliver the distance and forgiveness of a hybrid with the workability and control of an iron.\nAdjustable Loft Sleeve\nProvides +/- 1.5° adjustability and personalization to optimize trajectory and face angle.\nNUMBER\nLOFT\nHAND\nLIE\nLENGTH\nSWING WEIGHT\nStealth Plus Rescue\n2\n17°\nRH\n56.5°-59.5°\n40.75\"\nD3\nStealth Plus Rescue\n3\n19.5°\nRH/LH\n57°-60°\n40.25\"\nD3\nStealth Plus Rescue\n4\n22°\nRH/LH\n57.5°-60.5°\n39.75\"\nD3\nProject X HZRDUS Smoke RDX Red\nFlex\nWeight\nTorque\nX\n80g\n2.2\nS\n80g\n2.4\nProject X HZRDUS Smoke RDX Red\nR\n70g\n2.8\nLamkin Crossline 360 Black/Red\nModel\nColor\nSize\nWeight\nRound/Reminder\nButt Size\nFeel\nCrossline 360\nBlack/Red\nStandard\n50g\nRound\n.600\nTextured",
+      "read": {
+        "appearance.head_shape": "hybrid",
+        "clubs.2h": "2",
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "40.75\"",
+        "clubs.2h.swing_weight": "D3",
+        "clubs.3h": "3",
+        "clubs.3h.loft_deg": "19.5°",
+        "clubs.3h.length_in": "40.25\"",
+        "clubs.3h.swing_weight": "D3",
+        "clubs.4h": "4",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "39.75\"",
+        "clubs.4h.swing_weight": "D3",
+        "clubs.*.head_type": "Rescue",
+        "clubs.*.adjustable_hosel": "+/- 1.5°",
+        "clubs.*.shaft_model": "Project X HZRDUS Smoke RDX Red",
+        "clubs.*.grip": "Lamkin Crossline 360 Black/Red 50g Round .600"
+      }
+    },
+    {
+      "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+      "title": "GolfWRX, 4 January 2022",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": true,
+      "quoted": "TaylorMade has today introduced its all-new Stealth Plus and Stealth fairway woods along with expanded hybrid offerings with the Stealth Plus Rescue and Stealth Rescue.\nthe Stealth Plus also features an adjustable loft sleeve that provides +/-1.5 degrees loft so players can optimize trajectory.\n- Lofts: Stealth Plus: 2/17, 3/19.5 and 4/22 degrees; Stealth Rescue: 3/19 degrees, 4/22 degrees, 5/25 degrees, 6/28 degrees and 7/31 degrees\n- Stock Shaft: Stealth Plus: Project X HZRDUS Smoke RDX Red HY (Additional shafts available at no cost); Stealth Rescue: Fujikura Ventus Red\n- Availability: Pre-order on January 4 and at retail on February 4, 2022\n- Pricing: Stealth Plus $299.99, Stealth Rescue $279.99",
+      "read": {
+        "clubs.2h.loft_deg": "2/17",
+        "clubs.3h.loft_deg": "3/19.5",
+        "clubs.4h.loft_deg": "4/22",
+        "clubs.*.adjustable_hosel": "+/-1.5 degrees",
+        "dated": "at retail on February 4, 2022",
+        "shaft_not_stored": "Project X HZRDUS Smoke RDX Red HY"
+      }
+    },
+    {
+      "url": "https://www.tgw.com/golf-guide/taylormade-stealth-rescues-review/",
+      "title": "retailer: TGW",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": true,
+      "quoted": "## TaylorMade Stealth Plus Rescue Specs\nHybrid Loft Length Lie\n2 Rescue 17° 40.75\" 56.5-59.5°\n3 Rescue 19.5° 40.25\" 57-60°\n4 Rescue 22° 39.75\" 57.5-60.5°",
+      "read": {
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "40.75\"",
+        "clubs.3h.loft_deg": "19.5°",
+        "clubs.3h.length_in": "40.25\"",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "39.75\""
+      }
+    },
+    {
+      "url": "https://www.globalgolf.com/golf-clubs/hybrid/?tag=670",
+      "title": "retailer: GlobalGolf",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": true,
+      "quoted": "### TaylorMade Stealth Plus+ Rescue Specs\n| Club | Loft | Dexterity | Lie Angle | Length | Swing Weight |\n| 2 | 17° | RH | 56.5-59.5° | 40.75\" | D3 |\n| 3 | 19.5° | RH/LH | 57-60° | 40.25\" | D3 |\n| 4 | 22° | RH/LH | 57.5-60.5° | 39.75\" | D3 |\n### TaylorMade Stealth Plus+ Rescue Shaft Options\n| Project X HZRDUS Smoke RDX Red HY 75 | X-Stiff | Mid |\n| Project X HZRDUS Smoke RDX Red HY 75 | Stiff | Mid |\n| Project X HZRDUS Smoke RDX Red HY 70 | Regular | Mid |\n### TaylorMade Stealth Plus+ Rescue Grip Options\n| Lamkin Crossline | 50g | Standard | Black/Red | 60R |",
+      "read": {
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "40.75\"",
+        "clubs.2h.swing_weight": "D3",
+        "clubs.3h.loft_deg": "19.5°",
+        "clubs.3h.length_in": "40.25\"",
+        "clubs.3h.swing_weight": "D3",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "39.75\"",
+        "clubs.4h.swing_weight": "D3",
+        "shaft_not_stored": "HY 75 and HY 70"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/stealth/stealth/",
+      "title": "Today's Golfer",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": true,
+      "quoted": "### TaylorMade Stealth Plus+ Rescue\nRRP £249 | Lofts 13°, 15°, 19° | Stock shaft Project X Hzrdus Smoke Red RDX 70 FW (75X, 75S, 70R) | Adjustable Yes (+/- 1.5º) | Stock grips Lamkin Crossline Black/Red Grip 50g 0.600 Round | Available April 1, 2022\n### TaylorMade Stealth Plus+ Rescue\nRRP: £249\nLofts: 17° - #2 / 19.5° - #3 / 22° - #4\nStock shaft: Project X HZRDUS Smoke RDX Red\nStock grip: Lamkin Crossline 360\nAdjustable hosel: Yes (+/- 1.5°)\nReleased: April 1, 2022",
+      "read": {
+        "clubs.2h.loft_deg": "17° - #2",
+        "clubs.3h.loft_deg": "19.5° - #3",
+        "clubs.4h.loft_deg": "22° - #4",
+        "clubs.*.shaft_model": "Project X HZRDUS Smoke RDX Red",
+        "clubs.*.adjustable_hosel": "Yes (+/- 1.5°)",
+        "glance_not_stored": "Lofts 13°, 15°, 19°; Available April 1, 2022"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1657426197528/manuals/Custom_Components_Jan.pdf",
+      "title": "TaylorMade custom component booklet, 10 January 2022",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": true,
+      "quoted": "CUSTOM COMPONENT BOOKLET Updated as of 1/10/22\n| STEALTH PLUS+ RESCUE | PLUS+ RESCUE | FAIRWAY 2 | 17° | RH | 56.5°-59.5° | | 40.75\" | D3 |\n| STEALTH PLUS+ RESCUE | | 3 | 19.5° | RH/LH | 57°-60° | | 40.25\" | D3 |\n| STEALTH PLUS+ RESCUE | | 4 | 22° | RH/LH | 57.5°-60.5° | | 39.75\" | D3 |",
+      "read": {
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "40.75\"",
+        "clubs.2h.swing_weight": "D3",
+        "clubs.3h.loft_deg": "19.5°",
+        "clubs.3h.length_in": "40.25\"",
+        "clubs.3h.swing_weight": "D3",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "39.75\"",
+        "clubs.4h.swing_weight": "D3",
+        "number_cell": "the 2 row's number cell printed FAIRWAY 2"
+      }
+    },
+    {
+      "url": "https://taylormadegolf.com.my/tm-learn-more/about-stealth/stealth-rescue/",
+      "title": "TaylorMade Golf Malaysia Stealth Rescue learn-more",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": false,
+      "quoted": "Fetched URL returned an MST Golf shop page, not the Stealth Rescue specifications.",
+      "read": {}
+    },
+    {
+      "url": "https://www.golfbox.com.au/clubs/taylormade-stealth-plus-rescue/",
+      "title": "Golfbox Stealth Plus+ Rescue",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "used": false,
+      "quoted": "404 Not Found",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+    "words": "at retail on February 4, 2022"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-plus-rescue-2022: 3 slots, lofts lengths swing weight shaft grip and hosel from the archived product page; blank: lie (a range), shaft flex weight and torque (80 g and 70 g)."
+}

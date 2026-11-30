@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 16,
+  "revision": 17,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -9707,6 +9707,212 @@
       "notes": "The 3-wood, 5-wood and 7-wood are the base clubs, and the women's build is a variant. The men's shaft line is Fujikura Speeder NX Red in 60 S and 50 R and A, two weights, so the men's shaft is blank. The women's shaft is one, Aldila Ascent Ladies 45, printed (L), and the model name says Ladies, so the flex is ladies. The women's 7-wood length is blank: the women's sheet's fetch printed 40.05 inches and the 15 August 2023 custom booklet printed 40.5 inches. That booklet prints the men's 7-wood at 23 degrees; the sell sheet's 22 degrees is stored. The booklet's women's swing weight C4, lies and volumes are not stored. Golf.com lists HD lofts of 16 and 18 degrees; the sheet's 16, 19 and 22 are stored. Both sheets are copyright 2022. The year is Golf.com's 10 January 2023 report, which says retail on 17 February. Head volumes stay in the raw file."
     },
     {
+      "finding_id": "club-set-taylormade-stealth-2-hd-rescue-2023",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth 2 HD Rescue",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "4h",
+              "make": "TaylorMade",
+              "model": "Stealth 2 HD Rescue",
+              "model_year": 2023,
+              "head_type": "Rescue",
+              "loft_deg": 23.0,
+              "shaft_model": "Aldila Ascent Ladies",
+              "shaft_flex": "ladies",
+              "grip": "Lamkin Ladies Sonar 38g"
+            },
+            {
+              "club": "5h",
+              "make": "TaylorMade",
+              "model": "Stealth 2 HD Rescue",
+              "model_year": 2023,
+              "head_type": "Rescue",
+              "loft_deg": 27.0,
+              "shaft_model": "Aldila Ascent Ladies",
+              "shaft_flex": "ladies",
+              "grip": "Lamkin Ladies Sonar 38g"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 20.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": false,
+          "shaft_model": "Fujikura Speeder NX Red",
+          "length_in": 40.75,
+          "swing_weight": "D2",
+          "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+        },
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 23.0,
+          "lie_deg": 59.5,
+          "adjustable_hosel": false,
+          "shaft_model": "Fujikura Speeder NX Red",
+          "length_in": 40.25,
+          "swing_weight": "D2",
+          "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 27.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": false,
+          "shaft_model": "Fujikura Speeder NX Red",
+          "length_in": 39.75,
+          "swing_weight": "D2",
+          "grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781197048133/docs/productspecs/2023/TM22MWR006-Stealth-2-HD-Rescue-Sell-Sheet-v7-HI.pdf",
+          "title": "TaylorMade Stealth 2 HD Rescue sell sheet",
+          "retrieved_at": "2026-11-30T19:57:41Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.shaft_model",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1791173258934/docs/productspecs/2023/TM22MWR006-Stealth-2-HD-Rescue-Sell-Sheet-v7-HI.pdf",
+          "title": "TaylorMade Australia Stealth 2 HD Rescue sell sheet",
+          "retrieved_at": "2026-11-30T19:57:41Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.shaft_model",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.golfretailing.com/news/taylormade-golf-company-announces-new-family-of-stealth-2-fairways-and-hybrids/",
+          "title": "Golf Retailing, TaylorMade Stealth 2 fairways and hybrids, 10 January 2023",
+          "retrieved_at": "2026-11-30T19:57:41Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.shaft_model",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.5h.loft_deg",
+            "variants.women-s",
+            "variants.women-s.clubs.4h",
+            "variants.women-s.clubs.5h",
+            "variants.women-s.clubs.4h.head_type",
+            "variants.women-s.clubs.5h.head_type",
+            "variants.women-s.clubs.*.shaft_model",
+            "variants.women-s.clubs.*.shaft_flex",
+            "variants.women-s.clubs.*.grip",
+            "variants.women-s.clubs.4h.loft_deg",
+            "variants.women-s.clubs.5h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://golfwrx.com/702032/golfwrx-launch-report-2023-taylormade-stealth-2-fairway-woods-hybrids/",
+          "title": "GolfWRX, 2023 TaylorMade Stealth 2 fairways and hybrids, 10 January 2023",
+          "retrieved_at": "2026-11-30T19:57:41Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.shaft_model",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.5h.loft_deg",
+            "variants.women-s",
+            "variants.women-s.clubs.4h",
+            "variants.women-s.clubs.5h",
+            "variants.women-s.clubs.4h.head_type",
+            "variants.women-s.clubs.5h.head_type",
+            "variants.women-s.clubs.*.shaft_model",
+            "variants.women-s.clubs.*.shaft_flex",
+            "variants.women-s.clubs.*.grip",
+            "variants.women-s.clubs.4h.loft_deg",
+            "variants.women-s.clubs.5h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/taylormade-stealth-2-rescue-hybrid/",
+          "title": "Today's Golfer, Stealth 2 Rescue hybrids review",
+          "retrieved_at": "2026-11-30T19:57:41Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.shaft_model",
+            "clubs.*.adjustable_hosel",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.5h.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:57:41Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-2-hd-rescue-2023",
+      "notes": "The 6 at 31° is not a club, and the women's 6 is not either. The 5 is right hand only. The men's shaft is Fujikura Speeder NX Red (60S, 50R, 50A), so flex, weight and torque are blank. Today's Golfer says the hosel is no. The sheet is copyright 2022. Retail was 17 February 2023. The women's 4 and 5 have loft, shaft and grip only. No fetched page printed a women's lie, length or swing weight. The Australian women's product page returned 301. The women's shaft is Aldila Ascent Ladies, so the flex is ladies, and no weight was printed."
+    },
+    {
       "finding_id": "club-set-taylormade-stealth-2-plus-driver-2023",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -9876,6 +10082,134 @@
       "retrieved_at": "2026-11-30T17:24:42Z",
       "raw_dir": "raw/club-set-taylormade-stealth-2-plus-fairway-2023",
       "notes": "The 3-wood and the 5-wood are the base clubs. Lie is a range on both rows, so it is blank. The product page prints 57 to 61 and 57.5 to 61.5. The 15 August 2023 custom booklet's spec table prints 57 to 59 and 57.5 to 59.5, and its sleeve table prints 56.5 to 60.5 and 57 to 61. None of those is stored. The shaft is one model, Mitsubishi Kai'li Red FW, in three flexes, so flex, weight and torque are blank. The page's 2 degree loft sleeve is the hosel, and that span is not a loft range. The 50 g figure is the sliding weight, not a head weight. The live US page returned 302. The year is the page's own sentence, In 2023. Head volumes stay in the raw file."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-2-plus-rescue-2023",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Plus Rescue",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "2h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 Plus Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 17.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Red HY",
+          "length_in": 41.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+        },
+        {
+          "club": "3h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 Plus Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 19.5,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Red HY",
+          "length_in": 40.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+        },
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Stealth 2 Plus Rescue",
+          "model_year": 2023,
+          "head_type": "Rescue",
+          "loft_deg": 22.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Red HY",
+          "length_in": 40.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781197048133/docs/productspecs/2023/TM22MWR003-Stealth-2-Plus-Rescue-Sell-Sheet-v5-H.pdf",
+          "title": "TaylorMade Stealth 2 Plus Rescue sell sheet",
+          "retrieved_at": "2026-11-30T19:59:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.shaft_model",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.2h.loft_deg",
+            "clubs.2h.length_in",
+            "clubs.3h.loft_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.golfretailing.com/news/taylormade-golf-company-announces-new-family-of-stealth-2-fairways-and-hybrids/",
+          "title": "Golf Retailing, TaylorMade Stealth 2 fairways and hybrids, 10 January 2023",
+          "retrieved_at": "2026-11-30T19:59:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.*.shaft_model",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://golfwrx.com/702032/golfwrx-launch-report-2023-taylormade-stealth-2-fairway-woods-hybrids/",
+          "title": "GolfWRX, 2023 TaylorMade Stealth 2 fairways and hybrids, 10 January 2023",
+          "retrieved_at": "2026-11-30T19:59:00Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.*.shaft_model",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/taylormade-stealth-2-rescue-hybrid/",
+          "title": "Today's Golfer, Stealth 2 Rescue hybrids review",
+          "retrieved_at": "2026-11-30T19:59:00Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.*.shaft_model",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:59:00Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-2-plus-rescue-2023",
+      "notes": "Lie is a range on every row, so it is blank. The 2 is right hand only. The loft sleeve is +/- 1.5°, and that span is not a loft range. The shaft is Mitsubishi Kai'li Red HY (95X, 85S, 75R), so flex, weight and torque are blank. The release prints Golf Pride's Z-Grip (52g) and omits Plus2, which is not dropped from the sheet's grip line. The sheet is copyright 2022. Retail was 17 February 2023. The US product page returned 301."
     },
     {
       "finding_id": "club-set-taylormade-stealth-driver-2022",
@@ -10571,6 +10905,340 @@
       "retrieved_at": "2026-11-30T17:04:44Z",
       "raw_dir": "raw/club-set-taylormade-stealth-plus-fairway-2022",
       "notes": "The 15° 3-wood and the 19° 5-wood are the base clubs. The Rocket #3 is a 13.5° 3-wood, right hand only, so it is a variant. Lie is a range on every row, 57°–61° on the 3-woods and 57.5°–61.5° on the 5-wood, so it is blank. The shaft is one model in three flexes (X, S, R), so flex is blank. The 6.5, 6.0 and 5.5 figures sit beside those flexes and are not stored as torque. The 80 g figure is the V Steel sole plate, not a head weight. The sheet prints no loft sleeve. GolfWRX calls the head adjustable and prints the 15° loft as \"315 degrees\", so neither the hosel nor that loft is taken from the report. The sheet heads the rows Stealth Plus+. It is copyright 2021. The year is the 4 January 2022 report, which says retail on 4 February. The report's Stealth section is not this finding."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-plus-rescue-2022",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth Plus Rescue",
+      "model_year": 2022,
+      "clubs": [
+        {
+          "club": "2h",
+          "make": "TaylorMade",
+          "model": "Stealth Plus Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 17.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Project X HZRDUS Smoke RDX Red",
+          "length_in": 40.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Red 50g 0.600 Round"
+        },
+        {
+          "club": "3h",
+          "make": "TaylorMade",
+          "model": "Stealth Plus Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 19.5,
+          "adjustable_hosel": true,
+          "shaft_model": "Project X HZRDUS Smoke RDX Red",
+          "length_in": 40.25,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Red 50g 0.600 Round"
+        },
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Stealth Plus Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 22.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Project X HZRDUS Smoke RDX Red",
+          "length_in": 39.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline 360 Black/Red 50g 0.600 Round"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20220308124308/https://www.taylormadegolf.com/Stealth-Plus-Rescue/DW-TA039.html?lang=en_US",
+          "title": "TaylorMade Stealth Plus Rescue, archived 8 March 2022",
+          "retrieved_at": "2026-11-30T19:51:44Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.shaft_model",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.2h.length_in",
+            "clubs.3h.length_in",
+            "clubs.4h.length_in"
+          ]
+        },
+        {
+          "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+          "title": "GolfWRX, 2022 TaylorMade Stealth Plus and Stealth fairways and hybrids, 4 January 2022",
+          "retrieved_at": "2026-11-30T19:51:44Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel",
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.tgw.com/golf-guide/taylormade-stealth-rescues-review/",
+          "title": "retailer: TGW Stealth Rescue review",
+          "retrieved_at": "2026-11-30T19:51:44Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.2h.length_in",
+            "clubs.3h.length_in",
+            "clubs.4h.length_in"
+          ]
+        },
+        {
+          "url": "https://www.globalgolf.com/golf-clubs/hybrid/?tag=670",
+          "title": "retailer: GlobalGolf Stealth hybrid specs",
+          "retrieved_at": "2026-11-30T19:51:44Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.2h.length_in",
+            "clubs.3h.length_in",
+            "clubs.4h.length_in",
+            "clubs.*.swing_weight"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/stealth/stealth/",
+          "title": "Today's Golfer, Stealth and Stealth Plus+ Rescue review",
+          "retrieved_at": "2026-11-30T19:51:44Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.*.shaft_model",
+            "clubs.*.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1657426197528/manuals/Custom_Components_Jan.pdf",
+          "title": "TaylorMade custom component booklet, updated 10 January 2022",
+          "retrieved_at": "2026-11-30T19:51:44Z",
+          "fields": [
+            "clubs.2h.loft_deg",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.2h.length_in",
+            "clubs.3h.length_in",
+            "clubs.4h.length_in",
+            "clubs.*.swing_weight"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-plus-rescue-2022",
+      "notes": "Lie is a range on every row, so it is blank. The 2 is right hand only. The loft sleeve is +/- 1.5°, and that span is not a loft range. The shaft heading is one name; the table prints X and S at 80 g and R at 70 g, with torque 2.2, 2.4 and 2.8, so flex, weight and torque are blank. GolfWRX adds HY to the shaft name and dates retail at 4 February 2022. Today's Golfer's glance prints lofts 13°, 15° and 19° and a release of 1 April 2022; its product-information block prints 17°, 19.5° and 22°. The glance lofts, the April date and GlobalGolf's 75 g shaft are not stored. The body also prints Stealth Plus+."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-rescue-2022",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth Rescue",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "4h",
+              "make": "TaylorMade",
+              "model": "Stealth Rescue",
+              "model_year": 2022,
+              "head_type": "Rescue",
+              "loft_deg": 23.0,
+              "lie_deg": 60.5,
+              "shaft_model": "Aldila Ascent Ladies 45",
+              "shaft_flex": "ladies",
+              "length_in": 38.75,
+              "swing_weight": "C8",
+              "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+            },
+            {
+              "club": "5h",
+              "make": "TaylorMade",
+              "model": "Stealth Rescue",
+              "model_year": 2022,
+              "head_type": "Rescue",
+              "loft_deg": 26.0,
+              "lie_deg": 61.0,
+              "shaft_model": "Aldila Ascent Ladies 45",
+              "shaft_flex": "ladies",
+              "length_in": 38.25,
+              "swing_weight": "C8",
+              "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "TaylorMade",
+          "model": "Stealth Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 19.0,
+          "lie_deg": 60.0,
+          "shaft_model": "Fujikura Ventus Red",
+          "length_in": 40.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline Blk/Red 48.5g 0.600 Ribbed"
+        },
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Stealth Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 22.0,
+          "lie_deg": 60.5,
+          "shaft_model": "Fujikura Ventus Red",
+          "length_in": 40.25,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline Blk/Red 48.5g 0.600 Ribbed"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Stealth Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 25.0,
+          "lie_deg": 61.0,
+          "shaft_model": "Fujikura Ventus Red",
+          "length_in": 39.75,
+          "swing_weight": "D3",
+          "grip": "Lamkin Crossline Blk/Red 48.5g 0.600 Ribbed"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1792383089169/docs/productspecs/2022/TM21MWR003_ST_Rescue_Sell_Sheet_v8_HI.pdf",
+          "title": "TaylorMade Stealth Rescue sell sheet",
+          "retrieved_at": "2026-11-30T19:54:58Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.head_type",
+            "clubs.*.shaft_model",
+            "clubs.*.swing_weight",
+            "clubs.*.grip",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "variants.women-s",
+            "variants.women-s.clubs.4h",
+            "variants.women-s.clubs.5h",
+            "variants.women-s.clubs.*.head_type",
+            "variants.women-s.clubs.*.shaft_model",
+            "variants.women-s.clubs.*.shaft_flex",
+            "variants.women-s.clubs.*.swing_weight",
+            "variants.women-s.clubs.*.grip",
+            "variants.women-s.clubs.4h.loft_deg",
+            "variants.women-s.clubs.4h.lie_deg",
+            "variants.women-s.clubs.4h.length_in",
+            "variants.women-s.clubs.5h.loft_deg",
+            "variants.women-s.clubs.5h.lie_deg",
+            "variants.women-s.clubs.5h.length_in"
+          ]
+        },
+        {
+          "url": "https://forum.mygolfspy.com/topic/48367-2022-taylormade-stealth-fairway-woods-and-hybrids-line-official-launch/",
+          "title": "TaylorMade release, Stealth fairways and hybrids, 4 January 2022",
+          "retrieved_at": "2026-11-30T19:54:58Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.shaft_model",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.5h.loft_deg",
+            "variants.women-s",
+            "variants.women-s.clubs.4h",
+            "variants.women-s.clubs.5h",
+            "variants.women-s.clubs.4h.loft_deg",
+            "variants.women-s.clubs.5h.loft_deg"
+          ]
+        },
+        {
+          "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+          "title": "GolfWRX, 2022 TaylorMade Stealth Plus and Stealth fairways and hybrids, 4 January 2022",
+          "retrieved_at": "2026-11-30T19:54:58Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.shaft_model",
+            "clubs.3h.loft_deg",
+            "clubs.4h.loft_deg",
+            "clubs.5h.loft_deg",
+            "variants.women-s",
+            "variants.women-s.clubs.4h",
+            "variants.women-s.clubs.5h",
+            "variants.women-s.clubs.4h.loft_deg",
+            "variants.women-s.clubs.5h.loft_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:54:58Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-rescue-2022",
+      "notes": "The 6 at 28° and the 7 at 31° are not clubs, and the women's 6 and 7 are not either. The sheet prints no loft sleeve, so the hosel is blank. The men's shaft is Fujikura Ventus Red (7S, 6R, 5A), so flex, weight and torque are blank. The women's shaft is Aldila Ascent Ladies 45 (L). The model name says Ladies, so the flex is ladies, and 45 is not a weight. The sheet is copyright 2021. Retail was 4 February 2022. The release's respectively puts the Plus on 1 April and this rescue on 4 February. The women's sole is bright silver PVD and the crown dark silver, which is not a finish. The US product page returned 301."
     },
     {
       "finding_id": "club-set-titleist-gt1-driver-2025",

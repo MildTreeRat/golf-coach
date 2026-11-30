@@ -1,0 +1,117 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 HD Rescue",
+    "model_year": 2023,
+    "source": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 HD Rescue 2023 sell sheet specifications loft length",
+      "results": [
+        {
+          "title": "US sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781197048133/docs/productspecs/2023/TM22MWR006-Stealth-2-HD-Rescue-Sell-Sheet-v7-HI.pdf"
+        },
+        {
+          "title": "Australia sell sheet",
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1791173258934/docs/productspecs/2023/TM22MWR006-Stealth-2-HD-Rescue-Sell-Sheet-v7-HI.pdf"
+        },
+        {
+          "title": "Golf Retailing, 10 January 2023",
+          "url": "https://www.golfretailing.com/news/taylormade-golf-company-announces-new-family-of-stealth-2-fairways-and-hybrids/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781197048133/docs/productspecs/2023/TM22MWR006-Stealth-2-HD-Rescue-Sell-Sheet-v7-HI.pdf",
+      "title": "US sell sheet",
+      "retrieved_at": "2026-11-30T19:57:41Z",
+      "used": true,
+      "quoted": "CLUB LOFT HAND LIE LENGTH SW Stealth 2 HD Rescue #3 20° RH/LH 59° 40.75” D2 Stealth 2 HD Rescue #4 23° RH/LH 59.5° 40.25” D2 Stealth 2 HD Rescue #5 27° RH 60° 39.75” D2 Stealth 2 HD Rescue #6 31° RH 60.5° 39.25” D2\nSHAFT\nSH Fujikura Speeder NX Red (60S, 50R, 50A)\nGRIP\nSH Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed\n© 2022 Taylor Made Golf Company, Inc.\n## RESCUE™",
+      "read": {
+        "clubs.3h.loft_deg": "20°",
+        "clubs.3h.lie_deg": "59°",
+        "clubs.3h.length_in": "40.75”",
+        "clubs.3h.swing_weight": "D2",
+        "clubs.4h.loft_deg": "23°",
+        "clubs.4h.lie_deg": "59.5°",
+        "clubs.4h.length_in": "40.25”",
+        "clubs.5h.loft_deg": "27°",
+        "clubs.5h.lie_deg": "60°",
+        "clubs.5h.length_in": "39.75”",
+        "not_a_club": "#6 31° 60.5° 39.25” D2",
+        "clubs.*.shaft_model": "Fujikura Speeder NX Red (60S, 50R, 50A)",
+        "clubs.*.grip": "Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1791173258934/docs/productspecs/2023/TM22MWR006-Stealth-2-HD-Rescue-Sell-Sheet-v7-HI.pdf",
+      "title": "Australia sell sheet",
+      "retrieved_at": "2026-11-30T19:57:41Z",
+      "used": true,
+      "quoted": "CLUB LOFT HAND LIE LENGTH SW Stealth 2 HD Rescue #3 20° RH/LH 59° 40.75” D2 Stealth 2 HD Rescue #4 23° RH/LH 59.5° 40.25” D2 Stealth 2 HD Rescue #5 27° RH 60° 39.75” D2 Stealth 2 HD Rescue #6 31° RH 60.5° 39.25” D2\nSHAFT\nSH Fujikura Speeder NX Red (60S, 50R, 50A)\nGRIP\nSH Lamkin Crossline 360 Black/Red 47g 0.600 Ribbed\n© 2022 Taylor Made Golf Company, Inc.\n## RESCUE™",
+      "read": {
+        "same_table": "the Australian sheet prints the same table"
+      }
+    },
+    {
+      "url": "https://www.golfretailing.com/news/taylormade-golf-company-announces-new-family-of-stealth-2-fairways-and-hybrids/",
+      "title": "Golf Retailing, 10 January 2023",
+      "retrieved_at": "2026-11-30T19:57:41Z",
+      "used": true,
+      "quoted": "January 10, 2023\nthe Stealth 2 family of fairway woods and Rescue clubs has the potential to change the trajectory of fairway and hybrid design\nStealth 2 Plus, Stealth 2 and Stealth 2 HD Rescues clubs will be available for preorder on January 10 and at retail on February 17, 2023.\nStealth 2 HD Rescue has an MSRP of $279.99 USD will be offered in lofts of 3/20°, 4/23°, 5/27° and 6/31°. It will be offered in the Fujikura Speeder NX Red (60-S, 50-R, 50-A) shaft, with numerous custom shaft options available. Stealth 2 HD Rescue comes stock with the Lamkin Crossline 360 grip (47g).\nStealth 2 HD Women’s Rescue offerings include the Aldila Ascent Ladies shaft and the Lamkin Ladies Sonar grip (38g). Loft offerings include 4/23°, 5/27° and 6/31°.",
+      "read": {
+        "clubs.3h.loft_deg": "3/20°",
+        "clubs.4h.loft_deg": "4/23°",
+        "clubs.5h.loft_deg": "5/27°",
+        "variants.women-s.clubs.4h.loft_deg": "4/23°",
+        "variants.women-s.clubs.5h.loft_deg": "5/27°",
+        "women_not_a_club": "6/31°",
+        "dated": "at retail on February 17, 2023"
+      }
+    },
+    {
+      "url": "https://golfwrx.com/702032/golfwrx-launch-report-2023-taylormade-stealth-2-fairway-woods-hybrids/",
+      "title": "GolfWRX, 10 January 2023",
+      "retrieved_at": "2026-11-30T19:57:41Z",
+      "used": true,
+      "quoted": "Jan 10, 2023\n### Stealth 2 HD\nMSRP: $279.99 Lofts: 3/20, 4/23, 5/27, 6/31 degrees Stock shaft: Fujikura Speeder NX Red (60-S, 50-R, 50-A) Stock grip: Lamkin’s Crossline 360 grip (47g)\nStealth 2 HD Women’s Rescue offerings include the Aldila Ascent Ladies shaft and the Lamkin Ladies Sonar grip (38g). Loft offerings include 4/23°, 5/27° and 6/31°.\nAvailability: Preorder on January 10. At retail on February 17.",
+      "read": {
+        "clubs.3h.loft_deg": "3/20",
+        "clubs.4h.loft_deg": "4/23",
+        "clubs.5h.loft_deg": "5/27",
+        "variants.women-s.clubs.4h.loft_deg": "4/23°",
+        "variants.women-s.clubs.5h.loft_deg": "5/27°"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/taylormade-stealth-2-rescue-hybrid/",
+      "title": "Today's Golfer",
+      "retrieved_at": "2026-11-30T19:57:41Z",
+      "used": true,
+      "quoted": "TaylorMade have expanded their hybrid golf club range for 2023.\n### TaylorMade Stealth 2 HD Rescue Hybrid\nRRP: £239 / $279.99\nLofts: 3H - 20° / 4H – 23° / 5H – 27° / 6H - 31°\nStock shaft: Fujikura Speeder NX Red\nAdjustable hosel: No",
+      "read": {
+        "clubs.*.adjustable_hosel": "No",
+        "appearance.head_shape": "hybrid"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/Stealth-2-HD-Women%27s-Rescue/DW-TA126.html?lang=en_AU",
+      "title": "TaylorMade Australia Stealth 2 HD Women's Rescue",
+      "retrieved_at": "2026-11-30T19:57:41Z",
+      "used": false,
+      "quoted": "301 Moved Permanently",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfretailing.com/news/taylormade-golf-company-announces-new-family-of-stealth-2-fairways-and-hybrids/",
+    "words": "at retail on February 17, 2023"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-hd-rescue-2023: 3 slots and a women's variant of 2 lofts; blank: men's shaft flex weight and torque, women's lie length and swing weight. The 6 is not a club."
+}

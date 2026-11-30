@@ -1,0 +1,160 @@
+{
+  "finding_id": "club-set-taylormade-stealth-plus-rescue-2022",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth Plus Rescue",
+  "model_year": 2022,
+  "clubs": [
+    {
+      "club": "2h",
+      "make": "TaylorMade",
+      "model": "Stealth Plus Rescue",
+      "model_year": 2022,
+      "head_type": "Rescue",
+      "loft_deg": 17.0,
+      "adjustable_hosel": true,
+      "shaft_model": "Project X HZRDUS Smoke RDX Red",
+      "length_in": 40.75,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Red 50g 0.600 Round"
+    },
+    {
+      "club": "3h",
+      "make": "TaylorMade",
+      "model": "Stealth Plus Rescue",
+      "model_year": 2022,
+      "head_type": "Rescue",
+      "loft_deg": 19.5,
+      "adjustable_hosel": true,
+      "shaft_model": "Project X HZRDUS Smoke RDX Red",
+      "length_in": 40.25,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Red 50g 0.600 Round"
+    },
+    {
+      "club": "4h",
+      "make": "TaylorMade",
+      "model": "Stealth Plus Rescue",
+      "model_year": 2022,
+      "head_type": "Rescue",
+      "loft_deg": 22.0,
+      "adjustable_hosel": true,
+      "shaft_model": "Project X HZRDUS Smoke RDX Red",
+      "length_in": 39.75,
+      "swing_weight": "D3",
+      "grip": "Lamkin Crossline 360 Black/Red 50g 0.600 Round"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20220308124308/https://www.taylormadegolf.com/Stealth-Plus-Rescue/DW-TA039.html?lang=en_US",
+      "title": "TaylorMade Stealth Plus Rescue, archived 8 March 2022",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.shaft_model",
+        "clubs.*.swing_weight",
+        "clubs.*.grip",
+        "clubs.2h.loft_deg",
+        "clubs.3h.loft_deg",
+        "clubs.4h.loft_deg",
+        "clubs.2h.length_in",
+        "clubs.3h.length_in",
+        "clubs.4h.length_in"
+      ]
+    },
+    {
+      "url": "https://golfwrx.com/666933/2022-taylormade-stealth-plus-stealth-fairway-woods-and-hybrids/",
+      "title": "GolfWRX, 2022 TaylorMade Stealth Plus and Stealth fairways and hybrids, 4 January 2022",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.adjustable_hosel",
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.2h.loft_deg",
+        "clubs.3h.loft_deg",
+        "clubs.4h.loft_deg"
+      ]
+    },
+    {
+      "url": "https://www.tgw.com/golf-guide/taylormade-stealth-rescues-review/",
+      "title": "retailer: TGW Stealth Rescue review",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.2h.loft_deg",
+        "clubs.3h.loft_deg",
+        "clubs.4h.loft_deg",
+        "clubs.2h.length_in",
+        "clubs.3h.length_in",
+        "clubs.4h.length_in"
+      ]
+    },
+    {
+      "url": "https://www.globalgolf.com/golf-clubs/hybrid/?tag=670",
+      "title": "retailer: GlobalGolf Stealth hybrid specs",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.2h.loft_deg",
+        "clubs.3h.loft_deg",
+        "clubs.4h.loft_deg",
+        "clubs.2h.length_in",
+        "clubs.3h.length_in",
+        "clubs.4h.length_in",
+        "clubs.*.swing_weight"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/stealth/stealth/",
+      "title": "Today's Golfer, Stealth and Stealth Plus+ Rescue review",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.2h.loft_deg",
+        "clubs.3h.loft_deg",
+        "clubs.4h.loft_deg",
+        "clubs.*.shaft_model",
+        "clubs.*.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1657426197528/manuals/Custom_Components_Jan.pdf",
+      "title": "TaylorMade custom component booklet, updated 10 January 2022",
+      "retrieved_at": "2026-11-30T19:51:44Z",
+      "fields": [
+        "clubs.2h.loft_deg",
+        "clubs.3h.loft_deg",
+        "clubs.4h.loft_deg",
+        "clubs.2h.length_in",
+        "clubs.3h.length_in",
+        "clubs.4h.length_in",
+        "clubs.*.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T19:51:44Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-plus-rescue-2022",
+  "notes": "Lie is a range on every row, so it is blank. The 2 is right hand only. The loft sleeve is +/- 1.5°, and that span is not a loft range. The shaft heading is one name; the table prints X and S at 80 g and R at 70 g, with torque 2.2, 2.4 and 2.8, so flex, weight and torque are blank. GolfWRX adds HY to the shaft name and dates retail at 4 February 2022. Today's Golfer's glance prints lofts 13°, 15° and 19° and a release of 1 April 2022; its product-information block prints 17°, 19.5° and 22°. The glance lofts, the April date and GlobalGolf's 75 g shaft are not stored. The body also prints Stealth Plus+."
+}

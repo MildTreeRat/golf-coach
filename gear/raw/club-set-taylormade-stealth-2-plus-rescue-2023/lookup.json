@@ -1,0 +1,98 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 Plus Rescue",
+    "model_year": 2023,
+    "source": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TM22MWR003-Stealth-2-Plus-Rescue-Sell-Sheet TaylorMade",
+      "results": [
+        {
+          "title": "Stealth 2 Plus Rescue sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781197048133/docs/productspecs/2023/TM22MWR003-Stealth-2-Plus-Rescue-Sell-Sheet-v5-H.pdf"
+        },
+        {
+          "title": "Stealth 2 Plus Rescue product page",
+          "url": "https://www.taylormadegolf.com/Stealth-2-Plus-Rescue-/DW-TA104.html?lang=en_US"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1781197048133/docs/productspecs/2023/TM22MWR003-Stealth-2-Plus-Rescue-Sell-Sheet-v5-H.pdf",
+      "title": "TaylorMade Stealth 2 Plus Rescue sell sheet",
+      "retrieved_at": "2026-11-30T19:59:00Z",
+      "used": true,
+      "quoted": "Variable face thickness engineered to maximize ball speed across the face while maintaining conformance and improving durability in each individual hybrid.\nThe compact design offers control and workability similar to irons with the added forgiveness of a Rescue.\nADJUSTABLE LOFT SLEEVE\nProvides +/- 1.5° adjustability and personalization to optimize trajectory and face angle.\nCLUB LOFT HAND LIE LENGTH SW Stealth 2 Plus Rescue #2 17° RH 56.5°- 59.5° 41.25\" D3 Stealth 2 Plus Rescue #3 19.5° RH/LH 57.0°- 60.0° 40.75\" D3 Stealth 2 Plus Rescue #4 22° RH/LH 57.5°- 60.5° 40.25\" D3\nSHAFT (MID-FLIGHT)\nSH Mitsubishi Kai’li Red HY (95X, 85S, 75R)\nGRIP\nSH Golf Pride Z-Grip Plus2 Black/Red 0.600 52g\n© 2022 Taylor Made Golf Company, Inc.\n## RESCUE™",
+      "read": {
+        "clubs.2h.loft_deg": "17°",
+        "clubs.2h.length_in": "41.25\"",
+        "clubs.2h.swing_weight": "D3",
+        "clubs.3h.loft_deg": "19.5°",
+        "clubs.3h.length_in": "40.75\"",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.4h.length_in": "40.25\"",
+        "lie_not_stored": "56.5°-59.5°, 57.0°-60.0°, 57.5°-60.5°",
+        "clubs.*.shaft_model": "Mitsubishi Kai'li Red HY (95X, 85S, 75R)",
+        "clubs.*.grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g",
+        "clubs.*.adjustable_hosel": "+/- 1.5°",
+        "appearance.head_shape": "hybrid"
+      }
+    },
+    {
+      "url": "https://www.golfretailing.com/news/taylormade-golf-company-announces-new-family-of-stealth-2-fairways-and-hybrids/",
+      "title": "Golf Retailing, 10 January 2023",
+      "retrieved_at": "2026-11-30T19:59:00Z",
+      "used": true,
+      "quoted": "January 10, 2023\nthe Stealth 2 family of fairway woods and Rescue clubs has the potential to change the trajectory of fairway and hybrid design\nStealth 2 Plus, Stealth 2 and Stealth 2 HD Rescues clubs will be available for preorder on January 10 and at retail on February 17, 2023. Stealth 2 Plus has an MSRP of $299.99 USD and will be offered in lofts of 2/17°, 3/19.5° and 4/22°. It will be offered in the Mitsubishi Kai’li Red HY (95X, 85S, 75R) shaft, with numerous custom shaft options available. It comes stock with the Golf Pride’s Z-Grip (52g).",
+      "read": {
+        "clubs.2h.loft_deg": "2/17°",
+        "clubs.3h.loft_deg": "3/19.5°",
+        "clubs.4h.loft_deg": "4/22°",
+        "dated": "at retail on February 17, 2023",
+        "grip_not_stored": "Golf Pride's Z-Grip (52g)"
+      }
+    },
+    {
+      "url": "https://golfwrx.com/702032/golfwrx-launch-report-2023-taylormade-stealth-2-fairway-woods-hybrids/",
+      "title": "GolfWRX, 10 January 2023",
+      "retrieved_at": "2026-11-30T19:59:00Z",
+      "used": true,
+      "quoted": "Jan 10, 2023\n### Stealth 2 Plus\nMSRP: $299.99 Lofts: 2/17 degrees, 3/19.5 degrees, 4/22 degrees Stock shaft: Mitsubishi Kai’li Red HY (95X, 85S, 75R) Stock grip: Golf Pride’s Z-Grip (52g)\nAvailability: Preorder on January 10. At retail on February 17.",
+      "read": {
+        "clubs.2h.loft_deg": "2/17",
+        "clubs.3h.loft_deg": "3/19.5",
+        "clubs.4h.loft_deg": "4/22"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/taylormade/taylormade-stealth-2-rescue-hybrid/",
+      "title": "Today's Golfer",
+      "retrieved_at": "2026-11-30T19:59:00Z",
+      "used": true,
+      "quoted": "TaylorMade have expanded their hybrid golf club range for 2023.\n### TaylorMade Stealth 2 Plus Rescue Hybrid\nRRP: £249 / $299.99\nLofts: 2H - 17° / 3H - 19.5° / 4H - 22°\nStock shafts: Mitsubishi Kail Li Red\nAdjustable hosel: Yes +/- 1.5°",
+      "read": {
+        "clubs.*.adjustable_hosel": "Yes +/- 1.5°",
+        "shaft_not_stored": "Mitsubishi Kail Li Red"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Stealth-2-Plus-Rescue-/DW-TA104.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Plus Rescue product page",
+      "retrieved_at": "2026-11-30T19:59:00Z",
+      "used": false,
+      "quoted": "301 Moved Permanently",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfretailing.com/news/taylormade-golf-company-announces-new-family-of-stealth-2-fairways-and-hybrids/",
+    "words": "at retail on February 17, 2023"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-plus-rescue-2023: 3 slots from the sell sheet; blank: lie (a range), shaft flex weight and torque."
+}
