@@ -1,0 +1,124 @@
+{
+  "finding_id": "club-set-taylormade-qi4d-ls-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi4D LS",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "8-0",
+      "name": "8.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi4D LS",
+          "model_year": 2026,
+          "loft_deg": 8.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D5",
+          "grip": "Golf Pride ZGrip Plus2"
+        }
+      ]
+    },
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi4D LS",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D5",
+          "grip": "Golf Pride ZGrip Plus2"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Qi4D LS",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "swing_weight": "D5",
+          "grip": "Golf Pride ZGrip Plus2"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Drivers/Qi4DDrivers.pdf",
+      "title": "TaylorMade fitting-center Qi4D driver sell sheets",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "fields": [
+        "variants.8-0",
+        "variants.8-0.clubs.driver",
+        "variants.8-0.clubs.driver.loft_deg",
+        "variants.8-0.clubs.driver.adjustable_hosel",
+        "variants.8-0.clubs.driver.length_in",
+        "variants.8-0.clubs.driver.swing_weight",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.fr/Qi4D-LS-Driver/DW-TC438.html?lang=fr_FR",
+      "title": "TaylorMade Qi4D LS Driver, French product page",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.8-0",
+        "variants.8-0.clubs.driver",
+        "variants.8-0.clubs.driver.loft_deg",
+        "variants.8-0.clubs.driver.length_in",
+        "variants.8-0.clubs.driver.swing_weight",
+        "variants.8-0.clubs.driver.grip",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:47:28Z",
+  "raw_dir": "raw/club-set-taylormade-qi4d-ls-2026",
+  "notes": "Three lofts, so the base clubs are empty. The pages title it Qi4D LS Driver. The 8.0° is right hand only; the 9.0° and the 10.5° are right and left. Lie is 54°–58°, so it is blank. The French page lists three REAX 60 shafts, so the shaft is blank. One grip, Golf Pride ZGrip Plus2, in black/silver at 52 g and .600. The sleeve is the sheet's 4° loft sleeve, and that span is not a loft range. The 15 g and 4 g figures are movable weights, not a head weight. The sheet is copyright 2025. The year is the 8 January 2026 PGA Tour report, which names the Qi4D LS."
+}

@@ -1,0 +1,145 @@
+{
+  "finding_id": "club-set-taylormade-r7-quad-mini-2025",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "R7 Quad Mini",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "11-5",
+      "name": "11.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "R7 Quad Mini",
+          "model_year": 2025,
+          "loft_deg": 11.5,
+          "lie_deg": 57.0,
+          "shaft_model": "Fujikura Speeder MD",
+          "length_in": 43.75,
+          "swing_weight": "D4"
+        }
+      ]
+    },
+    {
+      "id": "13-5",
+      "name": "13.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "R7 Quad Mini",
+          "model_year": 2025,
+          "loft_deg": 13.5,
+          "lie_deg": 57.0,
+          "shaft_model": "Fujikura Speeder MD",
+          "length_in": 43.75,
+          "swing_weight": "D4"
+        }
+      ]
+    },
+    {
+      "id": "15-5",
+      "name": "15.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "R7 Quad Mini",
+          "model_year": 2025,
+          "loft_deg": 15.5,
+          "lie_deg": 57.0,
+          "shaft_model": "Fujikura Speeder MD",
+          "length_in": 43.75,
+          "swing_weight": "D4"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20250415153138/https://www.taylormadegolf.com/R7-Quad-Mini-Driver/DW-TC416.html",
+      "title": "TaylorMade R7 Quad Mini Driver product page, archived 15 April 2025",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "fields": [
+        "variants.11-5",
+        "variants.11-5.clubs.driver",
+        "variants.11-5.clubs.driver.loft_deg",
+        "variants.11-5.clubs.driver.lie_deg",
+        "variants.11-5.clubs.driver.shaft_model",
+        "variants.11-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.swing_weight",
+        "variants.13-5",
+        "variants.13-5.clubs.driver",
+        "variants.13-5.clubs.driver.loft_deg",
+        "variants.13-5.clubs.driver.lie_deg",
+        "variants.13-5.clubs.driver.shaft_model",
+        "variants.13-5.clubs.driver.length_in",
+        "variants.13-5.clubs.driver.swing_weight"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/979060-r7-quad-mini-driver-news-release.html?lang=en_CA",
+      "title": "TaylorMade R7 Quad Mini Driver news release, 15 April 2025",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.11-5",
+        "variants.11-5.clubs.driver",
+        "variants.11-5.clubs.driver.loft_deg",
+        "variants.11-5.clubs.driver.lie_deg",
+        "variants.11-5.clubs.driver.shaft_model",
+        "variants.11-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.swing_weight",
+        "variants.13-5",
+        "variants.13-5.clubs.driver",
+        "variants.13-5.clubs.driver.loft_deg",
+        "variants.13-5.clubs.driver.lie_deg",
+        "variants.13-5.clubs.driver.shaft_model",
+        "variants.13-5.clubs.driver.length_in",
+        "variants.13-5.clubs.driver.swing_weight"
+      ]
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/R7-Quad-Mini-Driver/DW-TC416.html?lang=de_DE",
+      "title": "TaylorMade R7 Quad Mini Driver, German product page",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.11-5",
+        "variants.11-5.clubs.driver",
+        "variants.11-5.clubs.driver.loft_deg",
+        "variants.11-5.clubs.driver.lie_deg",
+        "variants.11-5.clubs.driver.shaft_model",
+        "variants.11-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.swing_weight",
+        "variants.13-5",
+        "variants.13-5.clubs.driver",
+        "variants.13-5.clubs.driver.loft_deg",
+        "variants.13-5.clubs.driver.lie_deg",
+        "variants.13-5.clubs.driver.shaft_model",
+        "variants.13-5.clubs.driver.length_in",
+        "variants.13-5.clubs.driver.swing_weight",
+        "variants.15-5",
+        "variants.15-5.clubs.driver",
+        "variants.15-5.clubs.driver.loft_deg",
+        "variants.15-5.clubs.driver.lie_deg",
+        "variants.15-5.clubs.driver.shaft_model",
+        "variants.15-5.clubs.driver.length_in",
+        "variants.15-5.clubs.driver.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:47:28Z",
+  "raw_dir": "raw/club-set-taylormade-r7-quad-mini-2025",
+  "notes": "Three lofts, so the base clubs are empty. The pages title it R7 Quad Mini Driver. The 11.5° is right and left hand and the 13.5° is right hand only, on the 15 April 2025 release and the archived US page of that day. The current German product page adds a 15.5° right-hand head those two do not list. Lie is 57°, length 43.75 inches and swing weight D4 on every loft. The shaft is the Fujikura Speeder MD in three flexes, so flex, weight and torque are blank. The English pages name the grip Golf Pride Z-Grip Black/Red 52g 0.600 and the German page names Golf Pride Z-Grip Team USA, black/red, 52 g and .600, so the grip is blank. The tip is .355 on the US page and .335 on the German page, and it is not stored. Two 13 g and two 4 g movable weights are not a head weight and not a loft sleeve, so the hosel is blank. The release calls the head black and the crown a satin Infinity Carbon Crown, so finish is blank. Head volume is 305 cc. The year is the 15 April 2025 release."
+}

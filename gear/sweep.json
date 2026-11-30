@@ -1143,7 +1143,8 @@
       "type": "driver",
       "source": "https://golfwrx.com/757738/taylormade-keeps-mini-driver-nostalgia-trains-rolling-with-r7-quad-mini-driver/",
       "note": "Mini driver; preorder Apr 15 2025, retail May 1 2025.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-r7-quad-mini-2025"
     },
     {
       "id": "club-set-taylormade-qi4d-driver-2026",
@@ -1155,7 +1156,8 @@
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/08/what-to-know-about-taylormade-qi4d-driver-fairway-wood-hybrids-irons-scottie-scheffler-rory-mcilroy-tommy-fleetwood",
       "note": "Retail Jan 29 2026.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-driver-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-ls-2026",
@@ -1166,7 +1168,8 @@
       "model_year": 2026,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/08/what-to-know-about-taylormade-qi4d-driver-fairway-wood-hybrids-irons-scottie-scheffler-rory-mcilroy-tommy-fleetwood",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-ls-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-max-driver-2026",
@@ -1177,7 +1180,8 @@
       "model_year": 2026,
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/08/what-to-know-about-taylormade-qi4d-driver-fairway-wood-hybrids-irons-scottie-scheffler-rory-mcilroy-tommy-fleetwood",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-max-driver-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-max-lite-driver-2026",

@@ -1,0 +1,81 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi4D LS",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi4D LS Driver product page specifications loft grip",
+      "results": [
+        {
+          "title": "Driver Qi4D LS",
+          "url": "https://www.taylormadegolf.fr/Qi4D-LS-Driver/DW-TC438.html?lang=fr_FR"
+        },
+        {
+          "title": "Qi4D drivers sell sheet",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Drivers/Qi4DDrivers.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Drivers/Qi4DDrivers.pdf",
+      "title": "TaylorMade fitting-center Qi4D driver sell sheets",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "used": true,
+      "quoted": "Qi4D LS is the lowest spinning option in the Qi4D lineup. Utilizing two Trajectory Adjustment System weights (15g / 4g) provides the golfer our most mass efficient way to adjust flight and spin. 4° loft sleeve can be used to adjust loft, lie and face angle for optimized flight. CLUB LOFT HAND LIE VOLUME LENGTH SW Qi4D LS DRIVER 8.0° RH 54°-58° 460cc 45.75\" D5 Qi4D LS DRIVER 9.0° RH/LH 54°-58° 460cc 45.75\" D5 Qi4D LS DRIVER 10.5° RH/LH 54°-58° 460cc 45.75\" D5 © 2025 Taylor Made Golf Company, Inc.",
+      "read": {
+        "lofts": "8.0 RH, 9.0 RH/LH, 10.5 RH/LH",
+        "lie not stored": "54°-58°",
+        "length": "45.75\"",
+        "swing_weight": "D5",
+        "sleeve": "4° loft sleeve",
+        "weights not stored": "15g / 4g"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.fr/Qi4D-LS-Driver/DW-TC438.html?lang=fr_FR",
+      "title": "TaylorMade Qi4D LS Driver, French product page",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "used": true,
+      "quoted": "CLUBS/ Drivers/ Driver Qi4D LS. Main et Loft Driver Qi4D LS: Main droite - 8°,9°,10,5° Main gauche - 9°,10,5°. LOFT MAIN LIE VOLUME LONGUEUR MASSE DE SWING 8° Droite 54° - 58° 460 CC 45,75 po D5 9° Droite/Gauche 54° - 58° 460 CC 45,75 po D5 10,5° Droite/Gauche 54° - 58° 460 CC 45,75 po D5 Mitsubishi REAX 60 rotation haute Rouge: X 67g 4,3°; S 67g 4,6°; R 67g 4,7°. Mitsubishi REAX 60 Rotation moyenne bleu: X 63g 4,3°; S 63g 4,5°; R 63g 4,7°. Mitsubishi REAX 60 faible rotation blanc: X 65g 3,5°; S 65g 3,9°; R 65g 4,2°. Golf Pride ZGrip Plus2 Couleur Noir/Argent Dimensions Normal Poids 52g Rond Taille de l’arrière .600",
+      "read": {
+        "appearance.head_shape": "Drivers",
+        "grip": "Golf Pride ZGrip Plus2",
+        "shafts not stored": "three REAX 60"
+      }
+    },
+    {
+      "url": "https://www.pgatour.com/article/news/equipment-report/2026/01/08/what-to-know-about-taylormade-qi4d-driver-fairway-wood-hybrids-irons-scottie-scheffler-rory-mcilroy-tommy-fleetwood",
+      "title": "PGA Tour, TaylorMade launches Qi4D lineup, 8 January 2026",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "used": true,
+      "quoted": "Jan 8, 2026. TaylorMade has launched its newest lineup for 2026 with the Qi4D family of drivers. Qi4D LS: Qi4D LS is the fastest, lowest-spinning head in the lineup and utilizes two weights as well as a 4-degree loft sleeve. Qi4D lines will be available for preorder on Jan. 8 and at retail locations on Jan. 29.",
+      "read": {
+        "year": "Jan 8, 2026"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "variants.*.clubs.driver.length_in",
+      "printed": "45.75\" and 45,75 po",
+      "value": 45.75,
+      "rule": "already inches"
+    },
+    {
+      "path": "variants.10-5.clubs.driver.loft_deg",
+      "printed": "10.5° and 10,5°",
+      "value": 10.5,
+      "rule": "the printed degree"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.pgatour.com/article/news/equipment-report/2026/01/08/what-to-know-about-taylormade-qi4d-driver-fairway-wood-hybrids-irons-scottie-scheffler-rory-mcilroy-tommy-fleetwood",
+    "words": "Jan 8, 2026; lineup for 2026; names the Qi4D LS"
+  },
+  "answer": "FOUND club-set-taylormade-qi4d-ls-2026: 3 variants; blank: lie, shaft, loft range"
+}

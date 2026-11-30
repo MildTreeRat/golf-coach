@@ -1,0 +1,149 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "R7 Quad Mini",
+    "year": 2025
+  },
+  "searches": [
+    {
+      "query": "TaylorMade R7 Quad Mini driver official specs sell sheet 2025",
+      "results": [
+        {
+          "title": "R7 Quad Mini Driver News Release | TaylorMade Golf",
+          "url": "https://fr.taylormadegolf.ca/clubhouse/979060-r7-quad-mini-driver-news-release.html?lang=en_CA"
+        },
+        {
+          "title": "R7 Quad Mini Driver | TaylorMade",
+          "url": "https://www.taylormadegolf.com/R7-Quad-Mini-Driver/DW-TC416.html?lang=en_US"
+        },
+        {
+          "title": "R7 Quad Mini Driver",
+          "url": "https://www.taylormadegolf.com/R7-Quad-Mini-Driver/M1458309.html?lang=en_US"
+        },
+        {
+          "title": "R7 Quad Mini Driver",
+          "url": "https://de.taylormadegolf.eu/R7-Quad-Mini-Driver/DW-TC416.html?lang=de_DE"
+        }
+      ]
+    },
+    {
+      "query": "R7 Quad Mini Driver site:taylormadegolf.com demandware.static productspecs pdf",
+      "results": [
+        {
+          "title": "R7 Quad Mini Driver | TaylorMade",
+          "url": "https://www.taylormadegolf.com/R7-Quad-Mini-Driver/DW-TC416.html?lang=en_US"
+        },
+        {
+          "title": "2005-era r7 quad driver sheet, not this model",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1463473265710/docs/productspecs/05_r7_quad_driver.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/979060-r7-quad-mini-driver-news-release.html?lang=en_CA",
+      "title": "TaylorMade R7 Quad Mini Driver news release, 15 April 2025",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "used": true,
+      "quoted": "Timeless Tradition Meets Modern Technology: TaylorMade Introduces R7 Quad Mini Driver | April 15, 2025. The R7 Quad Mini Driver will be available for preorder on April 15 for $699.99 CAD at TaylorMadeGolf.ca, and available for purchase at retail outlets on May 1. The Quad Weighting System includes two 13g and two 4g weights with two ports at the back of the clubhead and one each on the toe and heel. The incorporation of a satin Infinity Carbon Crown allowed engineers to not only save weight, but relocate it to other parts of the head where it’s used more efficiently. The stock Fujikura Speeder MD (Mini Driver) shaft is specifically designed to help keep spin rates low while also aiding in stability without adding weight. Aesthetically, golfers will appreciate the black head with white, red and yellow accents that harken back to 2004 and the era of the original R7. Featuring four movable TAS (Trajectory Adjustment System) weights. We couldn’t be more excited to continue setting the pace in the Mini Driver category. R7 QUAD MINI SPECS The R7 Quad Mini Driver is available in 11.5° of loft in both right and left-handed. The 13.5° head is available in right-handed only. The lie angle is 57° and the head measures 305cc. The length is 43.75” and the swing weight is D4. The stock shaft is the Fujikura Speeder MD in 6x, 6S and 5R. The stock grip is the Golf Pride Z-Grip Black/Red 52g 0.600.",
+      "read": {
+        "variants.11-5.clubs.driver.loft_deg": "11.5°",
+        "variants.13-5.clubs.driver.loft_deg": "13.5°",
+        "variants.11-5.clubs.driver.lie_deg": "57°",
+        "variants.13-5.clubs.driver.lie_deg": "57°",
+        "variants.11-5.clubs.driver.length_in": "43.75”",
+        "variants.13-5.clubs.driver.length_in": "43.75”",
+        "variants.11-5.clubs.driver.swing_weight": "D4",
+        "variants.13-5.clubs.driver.swing_weight": "D4",
+        "variants.11-5.clubs.driver.shaft_model": "Fujikura Speeder MD",
+        "variants.13-5.clubs.driver.shaft_model": "Fujikura Speeder MD",
+        "appearance.head_shape": "Mini Driver",
+        "grip not stored": "Golf Pride Z-Grip Black/Red 52g 0.600",
+        "volume not stored": "305cc"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20250415153138/https://www.taylormadegolf.com/R7-Quad-Mini-Driver/DW-TC416.html",
+      "title": "TaylorMade R7 Quad Mini Driver product page, archived 15 April 2025",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "used": true,
+      "quoted": "R7 Quad Mini Driver | TaylorMade. Label --> Loft Select Loft 11.5° 13.5°. SKU DW-TC416. Pre-Order Now. Shipping May 1st. Clubs / R7 Quad Mini Driver. R7 QUAD WEIGHTING SYSTEM With four movable weights (13g x2, 4g x2) the R7 Quad Mini Driver gives you maximum adjustability to dial in spin, trajectory and shot shape exactly to your liking. THE LOOK OF CONFIDENCE Featuring a satin Infinity Carbon Crown, the R7 Quad Mini Driver’s profile inspires confidence in the playing position. Specs Shaft Grip LOFT HAND LIE VOLUME LENGTH SWING WEIGHT 11.5° RH/LH 57° 305CC 43.75\" D4 13.5° RH 57° 305CC 43.75\" D4 Fujikura Speeder MD Flex Weight Torque Tip Size Launch Spin X 62g 4.3 .355 Mid Mid-Low S 58g 4.4 .355 Mid Mid R 52g 4.5 .355 Mid Mid Golf Pride Z-Grip Black/Red Color Size Weight Round/Reminder Butt Size Black/Red Standard 52g Round .600",
+      "read": {
+        "variants.11-5.clubs.driver.loft_deg": "11.5°",
+        "variants.11-5.clubs.driver hand": "RH/LH",
+        "variants.13-5.clubs.driver.loft_deg": "13.5°",
+        "variants.13-5.clubs.driver hand": "RH",
+        "lie": "57°",
+        "length": "43.75\"",
+        "swing_weight": "D4",
+        "shaft_model": "Fujikura Speeder MD",
+        "shaft table not stored": "X 62g 4.3 .355; S 58g 4.4 .355; R 52g 4.5 .355",
+        "grip not stored": "Golf Pride Z-Grip Black/Red, Black/Red, Standard, 52g, Round, .600",
+        "15.5": "not on this page"
+      }
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/R7-Quad-Mini-Driver/DW-TC416.html?lang=de_DE",
+      "title": "TaylorMade R7 Quad Mini Driver, German product page",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "used": true,
+      "quoted": "R7 Quad Mini Driver. SCHLÄGER/ Driver/ R7 Quad Mini Driver. Der R7 Quad Mini Driver ist unser erster vollständig einstellbarer Mini-Driver. Mit vier beweglichen Gewichten (2 x 13 g, 2 x 4 g). Mit seiner satinierten Infinity-Carbon-Krone. LOFT HAND LIE VOLUMEN LÄNGE SCHWUNGGEWICHT 11,5° RH/LH 57° 305 cm³ 43,75\" D4 13,5° RH 57° 305 cm³ 43,75\" D4 15,5° RH 57° 305 cm³ 43,75\" D4 Fujikura Speeder MD Flex Gewicht Torque Spitzengröße Schlag Spin X 62 g 4,3 .335 Mittel Mittel-niedrig S 58 g 4,4 .335 Mittel Mittel R 52 g 4,5 .335 Mittel Mittel Golf Pride Z-Grip Team USA Farbe Größe Gewicht Round/Reminder Fersengröße Schwarz/Rot Standard 52 g Rund .600",
+      "read": {
+        "appearance.head_shape": "Driver",
+        "variants.11-5": "11,5° RH/LH 57° 305 cm³ 43,75\" D4",
+        "variants.13-5": "13,5° RH 57° 305 cm³ 43,75\" D4",
+        "variants.15-5": "15,5° RH 57° 305 cm³ 43,75\" D4",
+        "shaft_model": "Fujikura Speeder MD",
+        "shaft table not stored": "X 62 g 4,3 .335; S 58 g 4,4 .335; R 52 g 4,5 .335",
+        "grip not stored": "Golf Pride Z-Grip Team USA, Schwarz/Rot, Standard, 52 g, Rund, .600"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/R7-Quad-Mini-Driver/DW-TC416.html?lang=en_US",
+      "title": "TaylorMade R7 Quad Mini Driver US product page",
+      "retrieved_at": "2026-11-30T16:47:28Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 301 Moved Permanently",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "variants.*.clubs.driver.length_in",
+      "printed": "43.75\"",
+      "value": 43.75,
+      "rule": "already inches"
+    },
+    {
+      "path": "variants.*.clubs.driver.lie_deg",
+      "printed": "57°",
+      "value": 57.0,
+      "rule": "the printed degree"
+    },
+    {
+      "path": "variants.11-5.clubs.driver.loft_deg",
+      "printed": "11.5°",
+      "value": 11.5,
+      "rule": "the printed degree"
+    },
+    {
+      "path": "variants.13-5.clubs.driver.loft_deg",
+      "printed": "13.5°",
+      "value": 13.5,
+      "rule": "the printed degree"
+    },
+    {
+      "path": "variants.15-5.clubs.driver.loft_deg",
+      "printed": "15,5°",
+      "value": 15.5,
+      "rule": "German comma is the decimal point"
+    }
+  ],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/979060-r7-quad-mini-driver-news-release.html?lang=en_CA",
+    "words": "April 15, 2025"
+  },
+  "answer": "FOUND club-set-taylormade-r7-quad-mini-2025: 3 variants, lie length swing weight and shaft model from the 15 April 2025 release, the archived US page, and the German page; blank: flex, shaft weight, torque, grip, hosel, finish"
+}
