@@ -1,0 +1,106 @@
+{
+  "finding_id": "club-set-taylormade-kalea-gold-fairway-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Kalea Gold Fairway",
+  "model_year": 2024,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Kalea Gold Fairway",
+      "model_year": 2024,
+      "loft_deg": 16.0,
+      "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+      "shaft_material": "graphite",
+      "length_in": 42.0,
+      "swing_weight": "C3",
+      "grip": "SuperStroke Traxion Tour Navy/White 37g"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Kalea Gold Fairway",
+      "model_year": 2024,
+      "loft_deg": 20.0,
+      "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+      "shaft_material": "graphite",
+      "length_in": 41.0,
+      "swing_weight": "C3",
+      "grip": "SuperStroke Traxion Tour Navy/White 37g"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Kalea Gold Fairway",
+      "model_year": 2024,
+      "loft_deg": 24.0,
+      "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+      "shaft_material": "graphite",
+      "length_in": 40.5,
+      "swing_weight": "C3",
+      "grip": "SuperStroke Traxion Tour Navy/White 37g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.ca/on/demandware.static/-/Sites-TMaG-CA-Library/en_CA/v1790136618169/docs/productspecs/2024/2024-Kalea-Gold-Fairway.pdf",
+      "title": "TaylorMade Kalea Gold Fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:26:35Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.shaft_model",
+        "clubs.3w.shaft_material",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.shaft_model",
+        "clubs.5w.shaft_material",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.shaft_model",
+        "clubs.7w.shaft_material",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Kalea-Gold-Fairway/DW-TC348.html?lang=de_DE",
+      "title": "TaylorMade Kalea Gold Fairway, German product page",
+      "retrieved_at": "2026-11-30T17:26:35Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T17:26:35Z",
+  "raw_dir": "raw/club-set-taylormade-kalea-gold-fairway-2024",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The sheet has no lie column, so lie is blank. The shaft is one model, and the word Graphite is printed. Flex is blank: the sheet prints 40-L and does not print the word ladies. The 40 is not printed as grams, so shaft weight is blank. The German page prints the same lofts, lengths and swing weight, and RH only, where the Canadian sheet prints RH/LH. Its grip table adds gold to the colour; the sheet's Navy/White line is stored. The sheet's PAR 2/13/25 is a price date, not the model year. The year is Golf Post's 21 August 2024 report, which says retail on 6 September 2024. Today's Golfer prints the same lofts, shaft and grip and does not put a year on its September 6 sentence."
+}

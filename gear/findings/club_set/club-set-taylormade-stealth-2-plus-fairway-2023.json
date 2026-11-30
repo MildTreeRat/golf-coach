@@ -1,0 +1,68 @@
+{
+  "finding_id": "club-set-taylormade-stealth-2-plus-fairway-2023",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth 2 Plus Fairway",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Plus Fairway",
+      "model_year": 2023,
+      "loft_deg": 15.0,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi Kai'li Red FW",
+      "length_in": 43.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Plus 2"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Plus Fairway",
+      "model_year": 2023,
+      "loft_deg": 18.0,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi Kai'li Red FW",
+      "length_in": 42.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Plus 2"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20230508212948/https://www.taylormadegolf.com/Stealth-2-Plus-Fairway/DW-TA103.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Plus Fairway product page, archived 8 May 2023",
+      "retrieved_at": "2026-11-30T17:24:42Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.adjustable_hosel",
+        "clubs.3w.shaft_model",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.adjustable_hosel",
+        "clubs.5w.shaft_model",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T17:24:42Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-2-plus-fairway-2023",
+  "notes": "The 3-wood and the 5-wood are the base clubs. Lie is a range on both rows, so it is blank. The product page prints 57 to 61 and 57.5 to 61.5. The 15 August 2023 custom booklet's spec table prints 57 to 59 and 57.5 to 59.5, and its sleeve table prints 56.5 to 60.5 and 57 to 61. None of those is stored. The shaft is one model, Mitsubishi Kai'li Red FW, in three flexes, so flex, weight and torque are blank. The page's 2 degree loft sleeve is the hosel, and that span is not a loft range. The 50 g figure is the sliding weight, not a head weight. The live US page returned 302. The year is the page's own sentence, In 2023. Head volumes stay in the raw file."
+}

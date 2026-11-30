@@ -1,0 +1,87 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 HD Fairway",
+    "year": 2023,
+    "notes": "source https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 HD Fairway 2023 sell sheet",
+      "results": [
+        {
+          "title": "Stealth 2 HD Fairway sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1779422751880/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Fairway-Sell-Sheet-v7-HI.pdf"
+        },
+        {
+          "title": "Stealth 2 HD Women's Fairway sell sheet",
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1772687255094/docs/productspecs/2023/TM22MWF003-Stealth-2-HD-Womens-Fairway-Sell-Sheet-v7-H.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1779422751880/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Fairway-Sell-Sheet-v7-HI.pdf",
+      "title": "TaylorMade Stealth 2 HD Fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:23:11Z",
+      "used": true,
+      "quoted": "CLUB LOFT HAND LIE VOLUME LENGTH SW Stealth 2 HD Fairway 3 16° RH/LH 59° 200cc 43.25\" D2 Stealth 2 HD Fairway 5 19° RH/LH 59.5° 185cc 42.25\" D2 Stealth 2 HD Fairway 7 22° RH 60° 170cc 41.75\" D2\nLAUNCH AND SPIN FLIGHT BIAS High Launch / Mid Spin Draw\nSHAFT (HIGH FLIGHT)\nSH Fujikura Speeder NX RED (60S, 50 R,A)\nGRIP\nSH Golf Pride Z-Grip Plus2 Black/Red 0.600 52g\n## FAIRWAY\n© 2022 Taylor Made Golf Company, Inc.",
+      "read": {
+        "clubs.3w.loft_deg": "16°",
+        "clubs.5w.loft_deg": "19°",
+        "clubs.7w.loft_deg": "22°",
+        "mens_shaft_not_stored": "Fujikura Speeder NX RED (60S, 50 R,A)"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1772687255094/docs/productspecs/2023/TM22MWF003-Stealth-2-HD-Womens-Fairway-Sell-Sheet-v7-H.pdf",
+      "title": "TaylorMade Stealth 2 HD Women's Fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:23:11Z",
+      "used": true,
+      "quoted": "Stealth 2 HD Women's Fairway #3 | 16° | RH | 59° | 200cc | 42.00\" | C5\nStealth 2 HD Women's Fairway #5 | 19° | RH | 60° | 185cc | 41.00\" | C5\nStealth 2 HD Women's Fairway #7 | 22° | RH | 60.5° | 170cc | 40.05\" | C5\nSHAFT (HIGH FLIGHT)\nSH Aldila Ascent Ladies 45 (L)\nGRIP\nLamkin Ladies Sonar 38g 0.580 Round\n## FAIRWAY\n© 2022 Taylor Made Golf Company, Inc.",
+      "read": {
+        "women_7_length_not_stored": "40.05\"",
+        "variants.women-s.clubs.3w.shaft_model": "Aldila Ascent Ladies 45 (L)",
+        "variants.women-s.clubs.3w.shaft_flex": "Ladies and (L)"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1704949555266/TaylorMade/plp/2023/custom/pdf/custom_options.pdf",
+      "title": "TaylorMade custom component booklet Pacific, updated 15 August 2023",
+      "retrieved_at": "2026-11-30T17:23:11Z",
+      "used": false,
+      "quoted": "STEALTH 2 HD FAIRWAY 3 16° RH/LH 59° 200CC 43.25\" D2\nSTEALTH 2 HD FAIRWAY 5 19° RH/LH 59.5° 185CC 42.25\" D2\nSTEALTH 2 HD FAIRWAY 7 23° RH 60° 170CC 41.75\" D2\nSTEALTH 2 WOMEN'S FAIRWAY 3 16° RH 59° 200CC 42\" C4\nSTEALTH 2 WOMEN'S FAIRWAY 5 19° RH 59.5° 170CC 41\" C4\nSTEALTH 2 WOMEN'S FAIRWAY 7 22° RH 60° 160CC 40.5\" C4",
+      "read": {
+        "mens_7_loft_not_stored": "23°",
+        "women_7_length_not_stored": "40.5\"",
+        "women_swing_weight_not_stored": "C4"
+      }
+    },
+    {
+      "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+      "title": "GOLF.com, TaylorMade Stealth 2 fairway woods and hybrids, 10 January 2023",
+      "retrieved_at": "2026-11-30T17:23:11Z",
+      "used": true,
+      "quoted": "By: Ryan Barath January 10, 2023. Pre-orders for the Stealth 2 fairway woods and hybrids start Jan. 10, with the clubs arriving in retail shops on Feb. 17. The Stealth 2 HD comes in lofts of 16° and 18° for both right-and left-handed players.",
+      "read": {
+        "hd_18_not_stored": "18°"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1779422751880/docs/productspecs/2023/TM22MWF003-Stealth-2-HD-Womens-Fairway-Sell-Sheet-v7-HI.pdf",
+      "title": "US library copy of the women's sheet, HI filename",
+      "retrieved_at": "2026-11-30T17:23:11Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 404 Not Found",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+    "words": "By: Ryan Barath January 10, 2023. Pre-orders for the Stealth 2 fairway woods and hybrids start Jan. 10, with the clubs arriving in retail shops on Feb. 17."
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-hd-fairway-2023: 3 base slots and a women's variant. Men's shaft is blank (two weights). Women's 7-wood length is blank (40.05 and 40.5). Booklet's 23 degree 7-wood is not stored."
+}

@@ -1,0 +1,81 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Kalea Gold Fairway",
+    "year": 2024,
+    "notes": "Part of the Kalea Gold launch. source https://www.golfmagic.com/equipment/news/taylormade-golf-introduces-kalea-gold-premium-womens-line"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Kalea Gold Fairway 2024 sell sheet specifications loft length ladies",
+      "results": [
+        {
+          "title": "2024 Kalea Gold Fairway sell sheet",
+          "url": "https://www.taylormadegolf.ca/on/demandware.static/-/Sites-TMaG-CA-Library/en_CA/v1790136618169/docs/productspecs/2024/2024-Kalea-Gold-Fairway.pdf"
+        },
+        {
+          "title": "Kalea Gold Fairway-Holz",
+          "url": "https://de.taylormadegolf.eu/Kalea-Gold-Fairway/DW-TC348.html?lang=de_DE"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.ca/on/demandware.static/-/Sites-TMaG-CA-Library/en_CA/v1790136618169/docs/productspecs/2024/2024-Kalea-Gold-Fairway.pdf",
+      "title": "TaylorMade Kalea Gold Fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:26:35Z",
+      "used": true,
+      "quoted": "NPSP $299.99 W/S $255.00 PAR 2/13/25\nFAIRWAY\nNew fairway design made specifically for women, providing easy launch from any condition.\nCLUB LOFT HAND LENGTH SWINGWEIGHT\n3W 16º RH/LH 42\" C3\n5W 20º RH/LH 41\" C3\n7W 24º RH/LH 40.5\" C3\nSHAFT (MID FLIGHT) Kalea Gold Ultralight Graphite 40-L\nGRIP SuperStroke Traxion Tour Navy/White 37g\nLAUNCH AND SPIN High-Launch / Mid Spin\nFLIGHT BIAS Draw",
+      "read": {
+        "clubs.3w.loft_deg": "16º",
+        "clubs.3w.length_in": "42\"",
+        "clubs.5w.loft_deg": "20º",
+        "clubs.7w.loft_deg": "24º",
+        "clubs.7w.length_in": "40.5\"",
+        "shaft_model": "Kalea Gold Ultralight Graphite 40-L",
+        "shaft_material": "Graphite",
+        "flex_not_stored": "40-L",
+        "grip": "SuperStroke Traxion Tour Navy/White 37g"
+      }
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Kalea-Gold-Fairway/DW-TC348.html?lang=de_DE",
+      "title": "TaylorMade Kalea Gold Fairway, German product page",
+      "retrieved_at": "2026-11-30T17:26:35Z",
+      "used": true,
+      "quoted": "SCHLÄGER LOFT HAND LÄNGE M/W SCHWUNGGEWICHT\n3 16° RH 42\" C3\n5 20° RH 41\" C3\n7 24° RH 40,5\" C3\nModell Traxion Tour (Kalea Gold) Farbe Weiß/Marineblau/Gold Größe Standard Gewicht 37 g Fersengröße .580 Typ Rund",
+      "read": {
+        "hands_not_a_field": "RH",
+        "grip_colour_not_stored": "Weiß/Marineblau/Gold"
+      }
+    },
+    {
+      "url": "https://www.golfpost.com/taylormade-kalea-gold-family-2024-888125670/",
+      "title": "Golf Post, Kalea Gold, 21 August 2024",
+      "retrieved_at": "2026-11-30T17:26:35Z",
+      "used": true,
+      "quoted": "Elena Reiter 21.08.2024. The fairway woods and rescue clubs in the line are also equipped with the latest technologies. The Kalea Gold clubs will be available to pre-order from 20 August 2024 and will be available in stores from 6 September 2024.",
+      "read": {
+        "dated_by": "21.08.2024; stores from 6 September 2024"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/news-and-events/equipment-news/everything-you-need-to-know-taylormade-kalea-gold-womens-golf-clubs/",
+      "title": "Today's Golfer, Kalea Gold first look",
+      "retrieved_at": "2026-11-30T17:26:35Z",
+      "used": false,
+      "quoted": "Last updated: 07 February 2025. Lofts: 3-wood (16°), 5-wood (20°) and 7-wood (24°). Stock Shaft: Kalea Gold Ultralight Graphite 40-L. Stock Grip: SuperStroke Traxion Tour Navy/White 37g. The TaylorMade Kalea Gold range will be available for preorder on August 20 and available at retail on September 6.",
+      "read": {
+        "year_not_on_the_retail_sentence": "September 6"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfpost.com/taylormade-kalea-gold-family-2024-888125670/",
+    "words": "Elena Reiter 21.08.2024. The Kalea Gold clubs will be available to pre-order from 20 August 2024 and will be available in stores from 6 September 2024."
+  },
+  "answer": "FOUND club-set-taylormade-kalea-gold-fairway-2024: 3 slots. Lie is blank. Shaft flex is blank because the sheet prints 40-L and not the word ladies. The 7-wood is labeled 7W at 24 degrees, so it is a club."
+}

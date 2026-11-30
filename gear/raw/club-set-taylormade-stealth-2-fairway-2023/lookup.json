@@ -1,0 +1,112 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 Fairway",
+    "year": 2023,
+    "notes": "source https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 Fairway 2023 sell sheet specifications loft length PDF",
+      "results": [
+        {
+          "title": "CUSTOM COMPONENT BOOKLET PACIFIC",
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1704949555266/TaylorMade/plp/2023/custom/pdf/custom_options.pdf"
+        },
+        {
+          "title": "Stealth 2 Fairway",
+          "url": "https://www.taylormadegolf.com/Stealth-2-Fairway/N7472007.html"
+        }
+      ]
+    },
+    {
+      "query": "Stealth 2 Fairway Sell Sheet TM22 filetype:pdf",
+      "results": [
+        {
+          "title": "Stealth 2 HD Fairway sell sheet (not this model)",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1779422751880/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Fairway-Sell-Sheet-v7-HI.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/Stealth-2-Fairway/N7472007.html",
+      "title": "TaylorMade Stealth 2 Fairway, live US page",
+      "retrieved_at": "2026-11-30T17:21:24Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 301 Moved Permanently",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20230509203834/https://www.taylormadegolf.com/Stealth-2-Fairway/DW-TA115.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Fairway product page, archived 9 May 2023",
+      "retrieved_at": "2026-11-30T17:21:24Z",
+      "used": true,
+      "quoted": "CLUB LOFT HAND LIE VOLUME LENGTH SWING WEIGHT\n3 15° RH/LH 59° 185cc 43.25\" D3\n3HL 16.5° RH/LH 59° 185cc 43.25\" D3\n5 18° RH/LH 59.5° 170cc 42.25\" D3\n7 21° RH 60° 170cc 41.75\" D3\n9 24° RH 60.5° 155cc 41.25\" D3\nFujikura Ventus TR Red FW\nFlex Weight Torque Tip Size Launch Spin\nX 63g 3.8 .335 Mid-High Mid\nS 62g 4 .335 Mid-High Mid\nR 53g 4.2 .335 Mid-High Mid\nA 52g 4.4 .335 Mid-High Mid\nGolf Pride Z-Grip Plus 2\nColor Size Weight Round/Reminder Butt Size\nBlack/Red Standard 52g Round .600",
+      "read": {
+        "clubs.3w.loft_deg": "15°",
+        "clubs.3w.lie_deg": "59°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.3w.swing_weight": "D3",
+        "clubs.3w.shaft_model": "Fujikura Ventus TR Red FW",
+        "clubs.3w.grip": "Golf Pride Z-Grip Plus 2",
+        "variants.3hl.clubs.3w.loft_deg": "16.5°",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.5w.lie_deg": "59.5°",
+        "clubs.5w.length_in": "42.25\"",
+        "clubs.7w.loft_deg": "21°",
+        "clubs.7w.lie_deg": "60°",
+        "clubs.7w.length_in": "41.75\"",
+        "9_wood_not_a_club": "9 24° RH 60.5° 155cc 41.25\" D3",
+        "shaft_flex_not_stored": "X, S, R, A with weights 63g, 62g, 53g, 52g and torques 3.8, 4, 4.2, 4.4"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20250313141600/https://www.taylormadegolf.com/Stealth-2-Fairway/DW-TA115.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Fairway product page, archived 13 March 2025",
+      "retrieved_at": "2026-11-30T17:21:24Z",
+      "used": false,
+      "quoted": "CLUB LOFT HAND LIE VOLUME LENGTH SWING WEIGHT\n3 15° RH/LH 59° 185cc 43.25\" D3\n3HL 16.5° RH/LH 59° 185cc 43.25\" D3\n5 18° RH/LH 59.5° 170cc 42.25\" D3\n7 21° RH 60° 170cc 41.75\" D3\n9 24° RH 60.5° 155cc 41.25\" D3\nFujikura Ventus TR Red FW\nFlex Weight Torque Tip Size Launch Spin\nX 63g 3.8 .335 Mid-High Mid\nS 62g 4 .335 Mid-High Mid\nR 53g 4.2 .335 Mid-High Mid\nA 52g 4.4 .335 Mid-High Mid\nGolf Pride Z-Grip Plus 2\nColor Size Weight Round/Reminder Butt Size\nBlack/Red Standard 52g Round .600",
+      "read": {
+        "same_table_as_2023_archive": "D3"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1704949555266/TaylorMade/plp/2023/custom/pdf/custom_options.pdf",
+      "title": "TaylorMade custom component booklet Pacific, updated 15 August 2023",
+      "retrieved_at": "2026-11-30T17:21:24Z",
+      "used": false,
+      "quoted": "Updated as of 15/8/23\nSTEALTH 2 FAIRWAY 3 15° RH/LH 59° 185CC 43.25\" D2\nSTEALTH 2 FAIRWAY 3HL 16.5° RH/LH 59° 185CC 43.25\" D2\nSTEALTH 2 FAIRWAY 5 18° RH/LH 59.5° 170CC 42.25\" D2\nSTEALTH 2 FAIRWAY 7 21° RH 60° 170CC 41.75\" D2\nSTEALTH 2 FAIRWAY 9 24° RH 60.5° 155CC 41.25\" D2\nFAIRWAYS STEALTH 2 PLUS FAIRWAY | STEALTH 2 FAIRWAY | STEALTH 2 HD FAIRWAY\nSIZE (3W) 170CC | 190CC | 200CC",
+      "read": {
+        "swing_weight_not_stored": "D2",
+        "comparison_3w_volume_not_stored": "190CC"
+      }
+    },
+    {
+      "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+      "title": "GOLF.com, TaylorMade Stealth 2 fairway woods and hybrids, 10 January 2023",
+      "retrieved_at": "2026-11-30T17:21:24Z",
+      "used": true,
+      "quoted": "By: Ryan Barath January 10, 2023. Pre-orders for the Stealth 2 fairway woods and hybrids start Jan. 10, with the clubs arriving in retail shops on Feb. 17. The Stealth 2 comes in lofts of 15°, 16.5°, 18°, 21° (RH only) and 24° (RH only).",
+      "read": {
+        "dated_by": "January 10, 2023; retail Feb. 17"
+      }
+    },
+    {
+      "url": "https://flashgolf.co.uk/product/stealth-2-fairway/",
+      "title": "Flash Golf Stealth 2 Fairway",
+      "retrieved_at": "2026-11-30T17:21:24Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 503 Service Unavailable",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/",
+    "words": "By: Ryan Barath January 10, 2023. Pre-orders for the Stealth 2 fairway woods and hybrids start Jan. 10, with the clubs arriving in retail shops on Feb. 17."
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-fairway-2023: 3 base slots plus a 3HL variant. The 9-wood is not a club. Shaft flex is blank because the page prints four flexes. The booklet's D2 swing weight is not stored."
+}

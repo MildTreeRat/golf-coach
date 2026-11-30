@@ -1,0 +1,115 @@
+{
+  "finding_id": "club-set-taylormade-stealth-2-fairway-2023",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth 2 Fairway",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "3hl",
+      "name": "3HL",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Stealth 2 Fairway",
+          "model_year": 2023,
+          "loft_deg": 16.5,
+          "lie_deg": 59.0,
+          "shaft_model": "Fujikura Ventus TR Red FW",
+          "length_in": 43.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Plus 2"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Fairway",
+      "model_year": 2023,
+      "loft_deg": 15.0,
+      "lie_deg": 59.0,
+      "shaft_model": "Fujikura Ventus TR Red FW",
+      "length_in": 43.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Plus 2"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Fairway",
+      "model_year": 2023,
+      "loft_deg": 18.0,
+      "lie_deg": 59.5,
+      "shaft_model": "Fujikura Ventus TR Red FW",
+      "length_in": 42.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Plus 2"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Fairway",
+      "model_year": 2023,
+      "loft_deg": 21.0,
+      "lie_deg": 60.0,
+      "shaft_model": "Fujikura Ventus TR Red FW",
+      "length_in": 41.75,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Plus 2"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20230509203834/https://www.taylormadegolf.com/Stealth-2-Fairway/DW-TA115.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Fairway product page, archived 9 May 2023",
+      "retrieved_at": "2026-11-30T17:21:24Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.shaft_model",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.shaft_model",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.shaft_model",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip",
+        "variants.3hl",
+        "variants.3hl.clubs.3w",
+        "variants.3hl.clubs.3w.loft_deg",
+        "variants.3hl.clubs.3w.lie_deg",
+        "variants.3hl.clubs.3w.shaft_model",
+        "variants.3hl.clubs.3w.length_in",
+        "variants.3hl.clubs.3w.swing_weight",
+        "variants.3hl.clubs.3w.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T17:21:24Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-2-fairway-2023",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The 3HL is a 16.5 degree 3-wood, so it is a variant, and the 9-wood has no slot. The shaft is one model, Fujikura Ventus TR Red FW, in four flexes, so flex, weight and torque are blank. The May 2023 product page and the March 2025 archive of the same page both print swing weight D3. The 15 August 2023 custom booklet prints D2, which is not stored, and its comparison prints a 190cc 3-wood where the product page prints 185cc. Volume is not a spec field. The booklet's women's fairway rows follow the HD table and are not this finding. The live US product page returned 301. The year is Golf.com's 10 January 2023 report, which says retail on 17 February."
+}

@@ -1,0 +1,158 @@
+{
+  "finding_id": "club-set-taylormade-stealth-2-hd-fairway-2023",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth 2 HD Fairway",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "women-s",
+      "name": "Women's",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Fairway",
+          "model_year": 2023,
+          "loft_deg": 16.0,
+          "lie_deg": 59.0,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "length_in": 42.0,
+          "swing_weight": "C5",
+          "grip": "Lamkin Ladies Sonar"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Fairway",
+          "model_year": 2023,
+          "loft_deg": 19.0,
+          "lie_deg": 60.0,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "length_in": 41.0,
+          "swing_weight": "C5",
+          "grip": "Lamkin Ladies Sonar"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Fairway",
+          "model_year": 2023,
+          "loft_deg": 22.0,
+          "lie_deg": 60.5,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "swing_weight": "C5",
+          "grip": "Lamkin Ladies Sonar"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 HD Fairway",
+      "model_year": 2023,
+      "loft_deg": 16.0,
+      "lie_deg": 59.0,
+      "length_in": 43.25,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Plus2 Black/Red"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 HD Fairway",
+      "model_year": 2023,
+      "loft_deg": 19.0,
+      "lie_deg": 59.5,
+      "length_in": 42.25,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Plus2 Black/Red"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Stealth 2 HD Fairway",
+      "model_year": 2023,
+      "loft_deg": 22.0,
+      "lie_deg": 60.0,
+      "length_in": 41.75,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Plus2 Black/Red"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1779422751880/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Fairway-Sell-Sheet-v7-HI.pdf",
+      "title": "TaylorMade Stealth 2 HD Fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:23:11Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1772687255094/docs/productspecs/2023/TM22MWF003-Stealth-2-HD-Womens-Fairway-Sell-Sheet-v7-H.pdf",
+      "title": "TaylorMade Stealth 2 HD Women's Fairway sell sheet",
+      "retrieved_at": "2026-11-30T17:23:11Z",
+      "fields": [
+        "variants.women-s",
+        "variants.women-s.clubs.3w",
+        "variants.women-s.clubs.3w.loft_deg",
+        "variants.women-s.clubs.3w.lie_deg",
+        "variants.women-s.clubs.3w.shaft_model",
+        "variants.women-s.clubs.3w.shaft_flex",
+        "variants.women-s.clubs.3w.length_in",
+        "variants.women-s.clubs.3w.swing_weight",
+        "variants.women-s.clubs.3w.grip",
+        "variants.women-s.clubs.5w",
+        "variants.women-s.clubs.5w.loft_deg",
+        "variants.women-s.clubs.5w.lie_deg",
+        "variants.women-s.clubs.5w.shaft_model",
+        "variants.women-s.clubs.5w.shaft_flex",
+        "variants.women-s.clubs.5w.length_in",
+        "variants.women-s.clubs.5w.swing_weight",
+        "variants.women-s.clubs.5w.grip",
+        "variants.women-s.clubs.7w",
+        "variants.women-s.clubs.7w.loft_deg",
+        "variants.women-s.clubs.7w.lie_deg",
+        "variants.women-s.clubs.7w.shaft_model",
+        "variants.women-s.clubs.7w.shaft_flex",
+        "variants.women-s.clubs.7w.swing_weight",
+        "variants.women-s.clubs.7w.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T17:23:11Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-2-hd-fairway-2023",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base clubs, and the women's build is a variant. The men's shaft line is Fujikura Speeder NX Red in 60 S and 50 R and A, two weights, so the men's shaft is blank. The women's shaft is one, Aldila Ascent Ladies 45, printed (L), and the model name says Ladies, so the flex is ladies. The women's 7-wood length is blank: the women's sheet's fetch printed 40.05 inches and the 15 August 2023 custom booklet printed 40.5 inches. That booklet prints the men's 7-wood at 23 degrees; the sell sheet's 22 degrees is stored. The booklet's women's swing weight C4, lies and volumes are not stored. Golf.com lists HD lofts of 16 and 18 degrees; the sheet's 16, 19 and 22 are stored. Both sheets are copyright 2022. The year is Golf.com's 10 January 2023 report, which says retail on 17 February. Head volumes stay in the raw file."
+}

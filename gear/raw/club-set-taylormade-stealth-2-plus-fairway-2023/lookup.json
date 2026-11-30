@@ -1,0 +1,69 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 Plus Fairway",
+    "year": 2023,
+    "notes": "source https://golf.com/gear/taylormade-stealth2-fairway-woods-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 Plus Fairway 2023 sell sheet loft lie",
+      "results": [
+        {
+          "title": "Stealth 2 Plus Fairway",
+          "url": "https://www.taylormadegolf.com/Stealth-2-Plus-Fairway/DW-TA103.html"
+        },
+        {
+          "title": "CUSTOM COMPONENT BOOKLET PACIFIC",
+          "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1704949555266/TaylorMade/plp/2023/custom/pdf/custom_options.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/Stealth-2-Plus-Fairway/DW-TA103.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Plus Fairway, live US page",
+      "retrieved_at": "2026-11-30T17:24:42Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 302 Found",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20230508212948/https://www.taylormadegolf.com/Stealth-2-Plus-Fairway/DW-TA103.html?lang=en_US",
+      "title": "TaylorMade Stealth 2 Plus Fairway product page, archived 8 May 2023",
+      "retrieved_at": "2026-11-30T17:24:42Z",
+      "used": true,
+      "quoted": "In 2023, engineers tweaked the recipe to make it even more potent.\nA combination of the 50g sliding weight and the 2° loft sleeve delivers a wide range of flight and performance characteristics.\nCLUB LOFT HAND LIE VOLUME LENGTH SWING WEIGHT\n3 15° RH/LH 57° - 61° 170cc 43.25\" D3\n5 18° RH/LH 57.5° - 61.5° 150cc 42.25\" D3\nMitsubishi Kai'li Red FW\nFlex Weight Torque Tip Size Launch Spin\nX 78.6g 4.2 .335 High Mid\nS 76.5g 4.2 .335 High Mid\nR 73.5g 4.1 .335 High Mid\nGolf Pride Z-Grip Plus 2\nColor Size Weight Round/Reminder Butt Size\nBlack/Red Standard 52g Round .600",
+      "read": {
+        "clubs.3w.loft_deg": "15°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.3w.swing_weight": "D3",
+        "clubs.3w.lie_not_stored": "57° - 61°",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.5w.length_in": "42.25\"",
+        "clubs.5w.lie_not_stored": "57.5° - 61.5°",
+        "adjustable_hosel": "2° loft sleeve",
+        "head_weight_not_stored": "50g sliding weight",
+        "shaft_flex_not_stored": "X 78.6g, S 76.5g, R 73.5g"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com.au/on/demandware.static/-/Sites-TMaG-AU-Library/en_AU/v1704949555266/TaylorMade/plp/2023/custom/pdf/custom_options.pdf",
+      "title": "TaylorMade custom component booklet Pacific, updated 15 August 2023",
+      "retrieved_at": "2026-11-30T17:24:42Z",
+      "used": false,
+      "quoted": "STEALTH 2 PLUS+ FAIRWAY 3 15° RH/LH 57°-59° 170CC 43.25\" D3\nSTEALTH 2 PLUS+ FAIRWAY 5 18° RH/LH 57.5°-59.5° 150CC 42.25\" D3\nFAIRWAY | LOFT | LOFT SLEEVE ADJUSTMENTS FACE ANGLE | 3 WOOD LIE | 5 WOOD LIE | TIP DIAMETER\nPLUS FAIRWAY | 2° + / - | 4° +/- | 56.5° - 60.5° | 57° - 61° | 0.335",
+      "read": {
+        "lie_ranges_not_stored": "57-59, 57.5-59.5, 56.5-60.5, 57-61"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://web.archive.org/web/20230508212948/https://www.taylormadegolf.com/Stealth-2-Plus-Fairway/DW-TA103.html?lang=en_US",
+    "words": "In 2023, engineers tweaked the recipe to make it even more potent."
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-plus-fairway-2023: 2 slots. Lie is blank because every page prints a range and the ranges disagree. The 2 degree loft sleeve is the hosel and is not a loft range. Shaft flex is blank."
+}
