@@ -1,0 +1,94 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi4D Tour",
+    "model_year": 2026,
+    "note": "Fairway only, 175cc.",
+    "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "site:taylormadeperformancefittingcenter.com Qi4D Max Fairway sell sheet 2026",
+      "results": [
+        {
+          "title": "FAIRWAY",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf"
+        },
+        {
+          "title": "CUSTOM COMPONENT BOOKLET December 2025",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026ComponentBook/2026%20Custom%20Component%20Book.pdf"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Qi4D Max Fairway 2026 specifications loft length lie",
+      "results": [
+        {
+          "title": "CUSTOM COMPONENT BOOKLET July 2026",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf",
+      "title": "TaylorMade 2026 Qi4D fairway fitting-center sheet",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "used": true,
+      "quoted": "Mid Launch / Mid-Low Spin / Adjustable Adjustable\nGolf Pride Z-Grip Black/Silver 0.600 52g REAX 75 (X.S) 65 ( R )\nStated swingweight targets are averaged by shaft type and flex. © 2025 Taylor Made Golf Company, Inc.\nQi4D TOUR FAIRWAY 3-15° RH/LH 57° - 61° 170cc 43.25\" D3\nQi4D TOUR FAIRWAY 5-18° RH/LH 57.5° - 61.5° 150cc 42.25\" D3\nQi4D TOUR FAIRWAY 7-21° RH 58° - 62° 150cc 41.75\" D3\nUtilizing three Trajectory Adjustment System weights (15g x 1 / 4g x 2) provides the golfer the most mass efficient way to adjust shot shape and spin.\n4° loft sleeve can be used to adjust loft, lie and face angle for optimized flight.\nA large 60g tungsten mass pad moves the center of gravity extremely low and forward.",
+      "read": {
+        "lofts": "15, 18, 21",
+        "lengths": "43.25, 42.25, 41.75",
+        "sw": "D3",
+        "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g",
+        "shaft_two_weights": "REAX 75 (X.S) and 65 (R)",
+        "3w_volume_not_stored": "170cc",
+        "lie": "ranges"
+      }
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "used": true,
+      "quoted": "TaylorMade Media Team | January 8, 2026\nQi4D fairway woods and hybrids will be available for preorder at TaylorMadeGolf.ca on Jan. 8 and at retail locations on Jan. 29.\nQi4D Tour fairway woods (175cc) employ advanced multimaterial construction. A 65g tungsten mass pad sits low and directly behind the titanium face.\nQi4D Tour fairway woods utilize three TAS weights (15g x1 / 4g x2).\nAll Qi4D Tour heads include a 4° loft sleeve which allows golfers full customization with the ability to dial in loft, lie angle and face angle.\nQi4D Tour Fairway Wood Specs\n- Lofts: 3-wood (15°), 5-wood (18°), 7-wood (21° ((RH only))\n- Shafts: REAX FW 75 (X, S) 65 (R)\n- Grip: Golf Pride Z-Grip +2 Black/Silver 0.600 52",
+      "read": {
+        "year": "January 8, 2026; retail Jan. 29",
+        "lofts": "15, 18, 21 RH only on the 7",
+        "hosel": "All Qi4D Tour heads include a 4° loft sleeve",
+        "grip_not_stored": "Z-Grip +2, 52 with no unit",
+        "volume_not_stored": "175cc"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+      "title": "TaylorMade custom component booklet, updated 31 July 2026",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "used": true,
+      "quoted": "Updated as of 07/31/26\n| Qi4D Tour Fairway | 3 | 15° | RH/LH | 57°-61° | 175CC | 43.25\" | D3 |\n| Qi4D Tour Fairway | 5 | 18° | RH/LH | 57.5°-61.5° | 150CC | 42.25\" | D3 |\n| Qi4D Tour Fairway | 7 | 21° | RH | 58°-62° | 150CC | 41.75\" | D3 |\n| FAIRWAYS | Qi4D TOUR FAIRWAY | Qi4D FAIRWAY | Qi4D MAX FAIRWAY | Qi4D MAX LITE FAIRWAY |\n| ADJUSTABLE LOFT SLEEVE | 3,5,7 | 3,3HL, 5,7,9 | 3, 5 | 3, 5 |",
+      "read": {
+        "sleeve_column": "3,5,7",
+        "3w_volume_not_stored": "175CC"
+      }
+    },
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026ComponentBook/2026%20Custom%20Component%20Book.pdf",
+      "title": "TaylorMade custom component booklet, updated 2 December 2025",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "used": true,
+      "quoted": "Updated as of 12/02/25\n| Qi4D Tour Fairway | 3 | 15° | RH/LH | 57°-61° | 175CC | 43.25\" | D3 |\n| Qi4D Tour Fairway | 5 | 18° | RH/LH | 57.5°-61.5° | 150CC | 42.25\" | D3 |\n| Qi4D Tour Fairway | 7 | 21° | RH | 58°-62° | 150CC | 41.75\" | D3 |\n| FAIRWAYS | Qi4D TOUR FAIRWAY | Qi4D FAIRWAY | Qi4D MAX FAIRWAY | Qi4D MAX LITE FAIRWAY |\n| ADJUSTABLE LOFT SLEEVE | 3,5,7 | 3,3HL, 5,7,9 | 3, 5 | 3, 5 |",
+      "read": {
+        "sleeve_column": "3,5,7",
+        "3w_volume_not_stored": "175CC"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+    "words": "TaylorMade Media Team | January 8, 2026. Retail locations on Jan. 29."
+  },
+  "answer": "FOUND club-set-taylormade-qi4d-tour-2026: 3 slots from 4 pages; blank: lie (ranges), shaft (two weights), loft range (the sleeve is the hosel), head weight."
+}

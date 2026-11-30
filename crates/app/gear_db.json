@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 15,
+  "revision": 16,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -5542,6 +5542,91 @@
       "notes": "Three fairway slots, so they are the base clubs. The live US shop returned 302; the 13 March 2025 archive of the product page is the spec. Lie and swing weight are not printed. The shaft table's only row is L, and the page's flex selector says Ladies, so the flex is ladies. Torque is printed as 5.9 under Torque, with no degree mark. The 180 cc figure is the head volume. The spec table prints RH for all three, while the same page's hand selector offers Right and Left. Golf.com's 15 August 2022 report prints the 5-wood at 20° and calls the shaft 40 g; the product page's 20.5° and 47 g are stored. That report says the 7-wood is right hand only, and retail was 14 October. The page titles the club Kalea Premier Women's Fairway."
     },
     {
+      "finding_id": "club-set-taylormade-kalea-premier-rescue-2022",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Kalea Premier Rescue",
+      "model_year": 2022,
+      "clubs": [
+        {
+          "club": "4h",
+          "make": "TaylorMade",
+          "model": "Kalea Premier Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 23.0,
+          "shaft_model": "KALEA Premier 40 (Lite)",
+          "length_in": 38.75,
+          "grip": "Lampkin Sonar 38g 0.580 Round"
+        },
+        {
+          "club": "5h",
+          "make": "TaylorMade",
+          "model": "Kalea Premier Rescue",
+          "model_year": 2022,
+          "head_type": "Rescue",
+          "loft_deg": 27.0,
+          "shaft_model": "KALEA Premier 40 (Lite)",
+          "length_in": 38.25,
+          "grip": "Lampkin Sonar 38g 0.580 Round"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://golf-for-all.de/mediafiles/PDF/TM22BRD027_KALEA_Premier_Rescue_Sell_Sheet_GER%20V3.pdf",
+          "title": "TaylorMade Kalea Premier Rescue sell sheet",
+          "retrieved_at": "2026-11-30T19:13:58Z",
+          "fields": [
+            "clubs.4h",
+            "clubs.4h.head_type",
+            "clubs.4h.loft_deg",
+            "clubs.4h.shaft_model",
+            "clubs.4h.length_in",
+            "clubs.4h.grip",
+            "clubs.5h",
+            "clubs.5h.head_type",
+            "clubs.5h.loft_deg",
+            "clubs.5h.shaft_model",
+            "clubs.5h.length_in",
+            "clubs.5h.grip"
+          ]
+        },
+        {
+          "url": "https://golfnews.co.uk/golf-equipment-and-gear/new-gear/taylormade-launches-kalea-premier-range-of-clubs-for-women/",
+          "title": "Golf News, TaylorMade launches Kalea Premier, 23 August 2022",
+          "retrieved_at": "2026-11-30T19:13:58Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/taylormade-kalea-premier-rescue-hybrid-22-women",
+          "title": "retailer: Golfio, TaylorMade Kalea Premier Rescue Hybrid",
+          "retrieved_at": "2026-11-30T19:13:58Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.length_in",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:13:58Z",
+      "raw_dir": "raw/club-set-taylormade-kalea-premier-rescue-2022",
+      "notes": "The 4-rescue at 23 degrees is the 4-hybrid and the 5-rescue at 27 degrees is the 5-hybrid. The 6 at 31 degrees and the 7 at 35 degrees are not clubs. Lie and swing weight are blank: the sell sheet prints neither. The shaft is the sheet's one model, KALEA Premier 40 (Lite). Flex, weight and torque are blank. Lite is not a flex, and a retailer's L, 47 g and 5.9 are not stored. The grip stored is the sheet's Lampkin Sonar 38g 0.580 Round. The 23 August 2022 launch report prints Lamkin, and that spelling is not stored. The report's Ladies is not on the sheet, so it is not added. The sheet's extracted header says VOLUMEN where the figures are in inches; the retailer labels the same figures Length, and they are stored as length. The sheet prints RH/LH on the 4 and the 5. The launch report says right hand only, which is not used. Hand is not a field. The report says the range can be ordered with loft and lie adjusted, and that is not a hosel. The year is that report, 23 August 2022, which says retail on 2 September. The sheet's filename is TM22. The same report prints the driver, the fairways, the irons and the putter, which are not this finding."
+    },
+    {
       "finding_id": "club-set-taylormade-p790-2019",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -8010,6 +8095,137 @@
       "notes": "Three lofts, all right and left hand, so the base clubs are empty. Lie is 58°–62°, so it is blank. The French page lists three REAX shafts, so the shaft is blank. One grip, Golf Pride ZGrip Plus2, in black/silver at 58 g and .600. The release prints that grip as Golf Pride Z-Grip +2 Black/Silver 0.600 58g. The sleeve is a 4° loft sleeve, and that span is not a loft range. The 13 g and 4 g figures are movable weights, not a head weight. The sheet is copyright 2025. The year is the 8 January 2026 release, which names the Qi4D Max and retail on 29 January. The release and the sheet also print the other Qi4D drivers; those sections are not this finding."
     },
     {
+      "finding_id": "club-set-taylormade-qi4d-max-fairway-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi4D Max Fairway",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Fairway",
+          "model_year": 2026,
+          "loft_deg": 15.0,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX FW 55",
+          "length_in": 43.25,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Fairway",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX FW 55",
+          "length_in": 42.25,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Fairway",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": false,
+          "shaft_model": "REAX FW 55",
+          "length_in": 41.75,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf",
+          "title": "TaylorMade 2026 Qi4D fairway fitting-center sheet",
+          "retrieved_at": "2026-11-30T19:07:20Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.shaft_model",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.shaft_model",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.5w.grip",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.adjustable_hosel",
+            "clubs.7w.shaft_model",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "clubs.7w.grip"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+          "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+          "retrieved_at": "2026-11-30T19:07:20Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.shaft_model",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.shaft_model",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.shaft_model"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+          "title": "TaylorMade custom component booklet, updated 31 July 2026",
+          "retrieved_at": "2026-11-30T19:07:20Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:07:20Z",
+      "raw_dir": "raw/club-set-taylormade-qi4d-max-fairway-2026",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The 9-wood at 24 degrees is right hand only and is not a club. Lie is a range on the 3-wood and the 5-wood, so those are blank. The 7-wood lie is 60 degrees. The shaft is one model, REAX FW 55, in S, R and A, so flex, weight and torque are blank. The grip stored is the fitting sheet's Golf Pride Z-Grip Black/Silver 0.600 52g. The release prints Z-Grip +2, and that plus is not added. The 8 g figure is the TAS weight, not a head weight. The sheet says a 4 degree loft sleeve is in core lofts (3 and 5 only), and the release says the 3 and the 5 employ one, so the 7-wood hosel is false. That span is not a loft range. Volume is not a field. The release's 200cc is the family's headline; the sheet prints 200cc, 190cc and 170cc. The sheet is copyright 2025 and filed under 2026Fairways. The year is the 8 January 2026 release, which says retail on 29 January. The August booklet's Max table matches the sheet. The same sheet, the same release and the same booklet print Qi4D, Qi4D Tour and Qi4D Max Lite, which are not this finding."
+    },
+    {
       "finding_id": "club-set-taylormade-qi4d-max-lite-driver-2026",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -8203,6 +8419,395 @@
       "retrieved_at": "2026-11-30T17:04:44Z",
       "raw_dir": "raw/club-set-taylormade-qi4d-max-lite-driver-2026",
       "notes": "Two standard lofts, both right and left hand, and a women's build, right hand only, so the base clubs are empty. Lie is a range on every row, so it is blank. The women's 12° row is 56°–60° on the sell sheet and 58°–62° on the UK booklet. The standard shaft is REAX MR40 Blue in R, A and L, so flex, weight and torque are blank. The women's shaft is the same model printed (40L), so flex is blank. The sleeve is a 4° loft sleeve, and that span is not a loft range. The 4 g figure is the TAS weight, not a head weight. The men's grip is the French page's Golf Pride ZGrip Plus2. The release prints Golf Pride Z-Grip +2 Black/White 0.600 43g, and the sell sheet's line omits +2. The women's grip is the sell sheet's Golf Pride Tour Velvet 360 Grey Cap 0.580 44g. The release shortens that to Golf Pride Tour Velvet 360. The sheet is copyright 2025. The year is the 8 January 2026 release, which names the Qi4D Max Lite and retail on 29 January. The release and the sheet also print the other Qi4D drivers; those sections are not this finding."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi4d-max-lite-fairway-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi4D Max Lite Fairway",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "TaylorMade",
+              "model": "Qi4D Max Lite Fairway",
+              "model_year": 2026,
+              "loft_deg": 15.0,
+              "adjustable_hosel": true,
+              "length_in": 42.0,
+              "swing_weight": "C5",
+              "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+            },
+            {
+              "club": "5w",
+              "make": "TaylorMade",
+              "model": "Qi4D Max Lite Fairway",
+              "model_year": 2026,
+              "loft_deg": 18.0,
+              "adjustable_hosel": true,
+              "length_in": 41.0,
+              "swing_weight": "C5",
+              "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+            },
+            {
+              "club": "7w",
+              "make": "TaylorMade",
+              "model": "Qi4D Max Lite Fairway",
+              "model_year": 2026,
+              "loft_deg": 21.0,
+              "lie_deg": 60.0,
+              "adjustable_hosel": false,
+              "length_in": 40.5,
+              "swing_weight": "C5",
+              "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Lite Fairway",
+          "model_year": 2026,
+          "loft_deg": 15.0,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX FW 45",
+          "length_in": 43.25,
+          "swing_weight": "D0",
+          "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Lite Fairway",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "adjustable_hosel": true,
+          "shaft_model": "REAX FW 45",
+          "length_in": 42.25,
+          "swing_weight": "D0",
+          "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Qi4D Max Lite Fairway",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": false,
+          "shaft_model": "REAX FW 45",
+          "length_in": 41.75,
+          "swing_weight": "D0",
+          "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf",
+          "title": "TaylorMade 2026 Qi4D fairway fitting-center sheet",
+          "retrieved_at": "2026-11-30T19:09:39Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.women-s",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.shaft_model",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.shaft_model",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.5w.grip",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.adjustable_hosel",
+            "clubs.7w.shaft_model",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "clubs.7w.grip",
+            "variants.women-s.clubs.3w",
+            "variants.women-s.clubs.3w.loft_deg",
+            "variants.women-s.clubs.3w.adjustable_hosel",
+            "variants.women-s.clubs.3w.length_in",
+            "variants.women-s.clubs.3w.swing_weight",
+            "variants.women-s.clubs.3w.grip",
+            "variants.women-s.clubs.5w",
+            "variants.women-s.clubs.5w.loft_deg",
+            "variants.women-s.clubs.5w.adjustable_hosel",
+            "variants.women-s.clubs.5w.length_in",
+            "variants.women-s.clubs.5w.swing_weight",
+            "variants.women-s.clubs.5w.grip",
+            "variants.women-s.clubs.7w",
+            "variants.women-s.clubs.7w.loft_deg",
+            "variants.women-s.clubs.7w.lie_deg",
+            "variants.women-s.clubs.7w.adjustable_hosel",
+            "variants.women-s.clubs.7w.length_in",
+            "variants.women-s.clubs.7w.swing_weight",
+            "variants.women-s.clubs.7w.grip"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+          "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+          "retrieved_at": "2026-11-30T19:09:39Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.women-s",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.shaft_model",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.shaft_model",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.shaft_model",
+            "variants.women-s.clubs.3w",
+            "variants.women-s.clubs.3w.loft_deg",
+            "variants.women-s.clubs.5w",
+            "variants.women-s.clubs.5w.loft_deg",
+            "variants.women-s.clubs.7w",
+            "variants.women-s.clubs.7w.loft_deg"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+          "title": "TaylorMade custom component booklet, updated 31 July 2026",
+          "retrieved_at": "2026-11-30T19:09:39Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.women-s",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "variants.women-s.clubs.3w",
+            "variants.women-s.clubs.3w.loft_deg",
+            "variants.women-s.clubs.3w.length_in",
+            "variants.women-s.clubs.3w.swing_weight",
+            "variants.women-s.clubs.5w",
+            "variants.women-s.clubs.5w.loft_deg",
+            "variants.women-s.clubs.5w.length_in",
+            "variants.women-s.clubs.5w.swing_weight",
+            "variants.women-s.clubs.7w",
+            "variants.women-s.clubs.7w.loft_deg",
+            "variants.women-s.clubs.7w.lie_deg",
+            "variants.women-s.clubs.7w.length_in",
+            "variants.women-s.clubs.7w.swing_weight"
+          ]
+        },
+        {
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026ComponentBook/2026%20Custom%20Component%20Book.pdf",
+          "title": "TaylorMade custom component booklet, updated 2 December 2025",
+          "retrieved_at": "2026-11-30T19:09:39Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.women-s",
+            "clubs.3w",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.5w",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.7w",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "variants.women-s.clubs.3w",
+            "variants.women-s.clubs.3w.loft_deg",
+            "variants.women-s.clubs.3w.length_in",
+            "variants.women-s.clubs.3w.swing_weight",
+            "variants.women-s.clubs.5w",
+            "variants.women-s.clubs.5w.loft_deg",
+            "variants.women-s.clubs.5w.length_in",
+            "variants.women-s.clubs.5w.swing_weight",
+            "variants.women-s.clubs.7w",
+            "variants.women-s.clubs.7w.loft_deg",
+            "variants.women-s.clubs.7w.lie_deg",
+            "variants.women-s.clubs.7w.length_in",
+            "variants.women-s.clubs.7w.swing_weight"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:09:39Z",
+      "raw_dir": "raw/club-set-taylormade-qi4d-max-lite-fairway-2026",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The women's build is a variant, right hand only, with the same three lofts. The 9-wood at 24 degrees is right hand only and is not a club. Lie is a range on the 3-wood and the 5-wood of both builds, so those are blank. The 7-wood lie is 60 degrees on both. The standard shaft is one model, REAX FW 45, in R and A, so flex, weight and torque are blank. The women's shaft is blank: the sheet prints REAX FW (40L) and the release prints REAX FW 40 (L). Flex is not taken from the letter L, and 40 is not stored as a weight. The grip stored on both builds is the sheet's Golf Pride Tour Velvet 360 Grey Cap 0.580 44g. The release prints a Z-Grip +2 Black/White 0.600 43g on the standard build, which is not stored, and it omits 44g on the women's grip. The 4 g figure is the TAS weight, and the sheet's 21 g lighter is not a head weight. The sheet says a 4 degree loft sleeve is in core lofts (3 and 5 only) on both the standard and the women's pages, and the release says the 3 and the 5 employ one, so each 7-wood hosel is false. That span is not a loft range. Volume is not a field. The December 2025 booklet prints the standard lofts at 15.5, 18.5 and 21.5 degrees, which are not stored. The fitting sheet, the 8 January 2026 release and the 31 July 2026 booklet print 15, 18 and 21. The year is that release, which says retail on 29 January. The same pages print Qi4D, Qi4D Tour and Qi4D Max, which are not this finding."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi4d-tour-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi4D Tour",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi4D Tour",
+          "model_year": 2026,
+          "loft_deg": 15.0,
+          "adjustable_hosel": true,
+          "length_in": 43.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi4D Tour",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "adjustable_hosel": true,
+          "length_in": 42.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Qi4D Tour",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "adjustable_hosel": true,
+          "length_in": 41.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf",
+          "title": "TaylorMade 2026 Qi4D fairway fitting-center sheet",
+          "retrieved_at": "2026-11-30T19:11:10Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.5w.grip",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "clubs.7w.grip"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+          "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+          "retrieved_at": "2026-11-30T19:11:10Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.3w.loft_deg",
+            "clubs.5w.loft_deg",
+            "clubs.7w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+          "title": "TaylorMade custom component booklet, updated 31 July 2026",
+          "retrieved_at": "2026-11-30T19:11:10Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.3w.loft_deg",
+            "clubs.5w.loft_deg",
+            "clubs.7w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w.adjustable_hosel",
+            "clubs.3w.length_in",
+            "clubs.5w.length_in",
+            "clubs.7w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.5w.swing_weight",
+            "clubs.7w.swing_weight"
+          ]
+        },
+        {
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026ComponentBook/2026%20Custom%20Component%20Book.pdf",
+          "title": "TaylorMade custom component booklet, updated 2 December 2025",
+          "retrieved_at": "2026-11-30T19:11:10Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.3w.loft_deg",
+            "clubs.5w.loft_deg",
+            "clubs.7w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w.adjustable_hosel",
+            "clubs.3w.length_in",
+            "clubs.5w.length_in",
+            "clubs.7w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.5w.swing_weight",
+            "clubs.7w.swing_weight"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "raw_dir": "raw/club-set-taylormade-qi4d-tour-2026",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The 7-wood is right hand only. There is no 9-wood. Lie is a range on every row, so lie is blank. The shaft is two weights, REAX 75 (X, S) and 65 (R) on the sheet and REAX FW 75 and 65 on the release, so the shaft, flex, weight and torque are blank. The grip stored is the sheet's Golf Pride Z-Grip Black/Silver 0.600 52g. The release prints Z-Grip +2 and 52 with no unit, and that plus is not added. The 15 g and 4 g figures are TAS weights, and the 60 g figure is the tungsten mass pad, none of them a head weight. The release says every Tour head includes a 4 degree loft sleeve, and both booklets list the sleeve on the 3, the 5 and the 7, so the hosel is true on all three. That span is not a loft range. Volume is not a field. The release and both booklets print the 3-wood at 175cc; the fitting sheet prints 170cc, and the 5-wood and the 7-wood are 150cc on the sheet and in both booklets. The year is the 8 January 2026 release, which says retail on 29 January. The same pages print Qi4D, Qi4D Max and Qi4D Max Lite, which are not this finding."
     },
     {
       "finding_id": "club-set-taylormade-r7-quad-mini-2025",

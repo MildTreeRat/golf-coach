@@ -1,0 +1,141 @@
+{
+  "finding_id": "club-set-taylormade-qi4d-tour-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi4D Tour",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Qi4D Tour",
+      "model_year": 2026,
+      "loft_deg": 15.0,
+      "adjustable_hosel": true,
+      "length_in": 43.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Qi4D Tour",
+      "model_year": 2026,
+      "loft_deg": 18.0,
+      "adjustable_hosel": true,
+      "length_in": 42.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Qi4D Tour",
+      "model_year": 2026,
+      "loft_deg": 21.0,
+      "adjustable_hosel": true,
+      "length_in": 41.75,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf",
+      "title": "TaylorMade 2026 Qi4D fairway fitting-center sheet",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.3w.loft_deg",
+        "clubs.5w.loft_deg",
+        "clubs.7w.loft_deg",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+      "title": "TaylorMade custom component booklet, updated 31 July 2026",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.3w.loft_deg",
+        "clubs.5w.loft_deg",
+        "clubs.7w.loft_deg",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w.adjustable_hosel",
+        "clubs.3w.length_in",
+        "clubs.5w.length_in",
+        "clubs.7w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.5w.swing_weight",
+        "clubs.7w.swing_weight"
+      ]
+    },
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026ComponentBook/2026%20Custom%20Component%20Book.pdf",
+      "title": "TaylorMade custom component booklet, updated 2 December 2025",
+      "retrieved_at": "2026-11-30T19:11:10Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.3w.loft_deg",
+        "clubs.5w.loft_deg",
+        "clubs.7w.loft_deg",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w.adjustable_hosel",
+        "clubs.7w.adjustable_hosel",
+        "clubs.3w.length_in",
+        "clubs.5w.length_in",
+        "clubs.7w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.5w.swing_weight",
+        "clubs.7w.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T19:11:10Z",
+  "raw_dir": "raw/club-set-taylormade-qi4d-tour-2026",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The 7-wood is right hand only. There is no 9-wood. Lie is a range on every row, so lie is blank. The shaft is two weights, REAX 75 (X, S) and 65 (R) on the sheet and REAX FW 75 and 65 on the release, so the shaft, flex, weight and torque are blank. The grip stored is the sheet's Golf Pride Z-Grip Black/Silver 0.600 52g. The release prints Z-Grip +2 and 52 with no unit, and that plus is not added. The 15 g and 4 g figures are TAS weights, and the 60 g figure is the tungsten mass pad, none of them a head weight. The release says every Tour head includes a 4 degree loft sleeve, and both booklets list the sleeve on the 3, the 5 and the 7, so the hosel is true on all three. That span is not a loft range. Volume is not a field. The release and both booklets print the 3-wood at 175cc; the fitting sheet prints 170cc, and the 5-wood and the 7-wood are 150cc on the sheet and in both booklets. The year is the 8 January 2026 release, which says retail on 29 January. The same pages print Qi4D, Qi4D Max and Qi4D Max Lite, which are not this finding."
+}

@@ -1390,7 +1390,8 @@
       "model_year": 2026,
       "type": "fairway",
       "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-max-fairway-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-max-lite-fairway-2026",
@@ -1401,7 +1402,8 @@
       "model_year": 2026,
       "type": "fairway",
       "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-max-lite-fairway-2026"
     },
     {
       "id": "club-set-taylormade-qi4d-tour-2026",
@@ -1413,7 +1415,8 @@
       "type": "fairway",
       "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/",
       "note": "Fairway only, 175cc.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi4d-tour-2026"
     },
     {
       "id": "club-set-taylormade-kalea-premier-rescue-2022",
@@ -1424,7 +1427,8 @@
       "model_year": 2022,
       "type": "hybrid",
       "source": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-kalea-premier-rescue-2022"
     },
     {
       "id": "club-set-taylormade-stealth-plus-rescue-2022",

@@ -1,0 +1,81 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Kalea Premier Rescue",
+    "model_year": 2022,
+    "note": null,
+    "source": "https://golf.com/gear/taylormade-kalea-premier-womens-clubs-speed/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Kalea Premier Rescue 2022 specifications loft lie length",
+      "results": [
+        {
+          "title": "MADE for MORE",
+          "url": "https://golf-for-all.de/mediafiles/PDF/TM22BRD027_KALEA_Premier_Rescue_Sell_Sheet_GER%20V3.pdf"
+        },
+        {
+          "title": "TaylorMade Kalea Premier Rescue Hybrid - 22 Women – Golfio",
+          "url": "https://www.golfio.com/products/taylormade-kalea-premier-rescue-hybrid-22-women"
+        }
+      ]
+    },
+    {
+      "query": "Kalea Premier Rescue 2022 TaylorMade retail shaft Lamkin",
+      "results": [
+        {
+          "title": "TaylorMade launches Kalea Premier range of clubs for women",
+          "url": "https://golfnews.co.uk/golf-equipment-and-gear/new-gear/taylormade-launches-kalea-premier-range-of-clubs-for-women/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://golf-for-all.de/mediafiles/PDF/TM22BRD027_KALEA_Premier_Rescue_Sell_Sheet_GER%20V3.pdf",
+      "title": "TaylorMade Kalea Premier Rescue sell sheet",
+      "retrieved_at": "2026-11-30T19:13:58Z",
+      "used": true,
+      "quoted": "SCHAFT (HOHER LAUNCH) KALEA Premier 40 (Lite)\nGRIFF Lampkin Sonar 38g 0.580 Round\n#### RESCUE\nSCHLÄGER LOFT HAND VOLUMEN\nKALEA Premier Rescue #4 23° RH/LH 38.75\"\nKALEA Premier Rescue #5 27° RH/LH 38.25\"\nKALEA Premier Rescue #6 31° RH/LH 37.75\"\nKALEA Premier Rescue #7 35° RH 37.25\"",
+      "read": {
+        "4h": "23° 38.75\"",
+        "5h": "27° 38.25\"",
+        "shaft": "KALEA Premier 40 (Lite)",
+        "grip": "Lampkin Sonar 38g 0.580 Round",
+        "6_and_7": "not clubs"
+      }
+    },
+    {
+      "url": "https://golfnews.co.uk/golf-equipment-and-gear/new-gear/taylormade-launches-kalea-premier-range-of-clubs-for-women/",
+      "title": "Golf News, TaylorMade launches Kalea Premier, 23 August 2022",
+      "retrieved_at": "2026-11-30T19:13:58Z",
+      "used": true,
+      "quoted": "23 August 2022\nthe Kalea Premier range includes a driver, fairway woods, hybrids, irons, wedges and a putter.\nAvailable for pre-orders now, the range will be at retail on September 2.\nKalea Premier Rescue ... Offered in 23°, 27°, 31° and 35° lofts (RH only) with stock Kalea Premier 40 shaft and Lamkin Sonar 38g 0.580 Round grips.",
+      "read": {
+        "year": "23 August 2022, retail September 2",
+        "lofts": "23, 27, 31, 35",
+        "grip_not_stored": "Lamkin Sonar 38g 0.580 Round",
+        "hand_not_used": "RH only"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/taylormade-kalea-premier-rescue-hybrid-22-women",
+      "title": "retailer: Golfio",
+      "retrieved_at": "2026-11-30T19:13:58Z",
+      "used": true,
+      "quoted": "TaylorMade Kalea Premier Rescue Hybrid\n| Head | Number | Loft | Hand | Length |\n| Kalea Premier Rescue | 4 | 23° | RH/LH | 38.75\" |\n| Kalea Premier Rescue | 5 | 27° | RH/LH | 38.25\" |\n| Kalea Premier Rescue | 6 | 31° | RH/LH | 37.75\" |\n| Kalea Premier Rescue | 7 | 35° | RH | 37.25\" |\nKalea Premier 40 (lite) - Shaft\n| Flex | Weight | Torque | Tip Size | Launch | Spin |\n| L | 47g | 5.9 | .335 | High | High |\nLamkin Ladies Sonar | Grey/White | Ladies | 38g | Round | .580",
+      "read": {
+        "lengths": "38.75 and 38.25 labeled Length",
+        "shaft_table_not_stored": "L, 47g, 5.9",
+        "grip_not_stored": "Lamkin Ladies Sonar"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golfnews.co.uk/golf-equipment-and-gear/new-gear/taylormade-launches-kalea-premier-range-of-clubs-for-women/",
+    "words": "23 August 2022. The range will be at retail on September 2."
+  },
+  "answer": "FOUND club-set-taylormade-kalea-premier-rescue-2022: 2 slots from 3 pages; blank: lie, swing weight, flex, shaft weight and torque, hosel, the 6 and the 7."
+}

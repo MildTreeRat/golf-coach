@@ -1,0 +1,99 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi4D Max Lite Fairway",
+    "model_year": 2026,
+    "note": null,
+    "source": "https://golfwrx.com/771046/new-for-2026-taylormades-qi4d-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi4D Max Fairway 2026 specifications loft length lie",
+      "results": [
+        {
+          "title": "CUSTOM COMPONENT BOOKLET",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf"
+        }
+      ]
+    },
+    {
+      "query": "site:taylormadeperformancefittingcenter.com Qi4D Max Fairway sell sheet 2026",
+      "results": [
+        {
+          "title": "FAIRWAY",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf"
+        },
+        {
+          "title": "CUSTOM COMPONENT BOOKLET",
+          "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026ComponentBook/2026%20Custom%20Component%20Book.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026Fairways/Qi4DFairways.pdf",
+      "title": "TaylorMade 2026 Qi4D fairway fitting-center sheet",
+      "retrieved_at": "2026-11-30T19:09:39Z",
+      "used": true,
+      "quoted": "The Qi4D Max Lite fairway is designed for golfers who are looking for a fairway that’s easy to launch due to a shallower face with maximum forgiveness.\nFor golfers seeking increased clubhead speed, Qi4D Max Lite Fairway is up to 21g lighter than the Qi4D Max Fairway.\nThe rearward placement of the Trajectory Adjustment System weight (4g x 1) concentrates mass as far back as possible, thereby increasing the overall moment of inertia of the head.\nUtilizing a single Trajectory Adjustment System weight (4g x1) provides the golfer a more mass efficient way to adjust flight, spin and swing weight.\n4° loft sleeve can be used to adjust loft, lie and face angle for optimized flight in core lofts (3 and 5 only).\n| CLUB | LOFT | HAND | LIE | VOLUME | LENGTH | SW |\n| Qi4D MAX LITE FAIRWAY | 3-15° | RH/LH | 57° - 61° | 200cc | 43.25” | D0 |\n| Qi4D MAX LITE FAIRWAY | 5-18° | RH/LH | 57.5° - 61.5° | 190cc | 42.25” | D0 |\n| Qi4D MAX LITE FAIRWAY | 7-21° | RH/LH | 60° | 170cc | 41.75” | D0 |\n| Qi4D MAX LITE FAIRWAY | 9-24° | RH | 60.5° | 170cc | 41.25” | D0 |\nGolf Pride Tour Velvet 360 Grey Cap 0.580 44g REAX FW 45 (R,A)\n© 2025 Taylor Made Golf Company, Inc.\nWOMENS SPEC\n4° loft sleeve can be used to adjust loft, lie and face angle for optimized flight in core lofts (3 and 5 only).\n| CLUB | LOFT | HAND | LIE | VOLUME | LENGTH | SW |\n| Qi4D MAX LITE WOMENS FW | 3-15° | RH | 57° - 61° | 190cc | 42\" | C5 |\n| Qi4D MAX LITE WOMENS FW | 5-18° | RH | 57.5° - 61.5° | 175cc | 41\" | C5 |\n| Qi4D MAX LITE WOMENS FW | 7-21° | RH | 60 | 175cc | 40.5\" | C5 |\nGolf Pride Tour Velvet 360 Grey Cap 0.580 44g REAX FW (40L)",
+      "read": {
+        "standard_lofts": "15, 18, 21",
+        "women_lofts": "15, 18, 21",
+        "standard_sw": "D0",
+        "women_sw": "C5",
+        "shaft_standard": "REAX FW 45 (R,A)",
+        "shaft_women_not_stored": "REAX FW (40L)",
+        "grip": "Golf Pride Tour Velvet 360 Grey Cap 0.580 44g",
+        "hosel": "4° loft sleeve in core lofts (3 and 5 only), both sections",
+        "9w": "not a club"
+      }
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi4D fairway woods and hybrids release, 8 January 2026",
+      "retrieved_at": "2026-11-30T19:09:39Z",
+      "used": true,
+      "quoted": "TaylorMade Media Team | January 8, 2026\nQi4D fairway woods and hybrids will be available for preorder at TaylorMadeGolf.ca on Jan. 8 and at retail locations on Jan. 29.\nThe rearward orientation of a reshaped 8g TAS weight (in Qi4D Max) and 4g TAS weight (in Qi4D Max Lite) concentrates mass in the back of the head.\nQi4D Max and Qi4D Max Lite 3- and 5-woods employ a 4° loft sleeve giving golfers more adjustability for loft, lie angle and face angle.\nQi4D Max Lite Fairway Wood Specs\n- Lofts: 3-wood (15°), 5-wood (18°), 7-wood (21°), 9-wood (24° ((RH only))\n- Shafts: REAX FW 45 (R, A)\n- Grip: Golf Pride Z-Grip +2 Black/White 0.600 43g\nQi4D Max Lite Fairway Woods Women’s Spec\n- Lofts: 15° (RH only), 18° (RH only), 21° (RH only)\n- Shaft: REAX FW 40 (L)\n- Grip: Golf Pride Tour Velvet 360 Grey Cap 0.580",
+      "read": {
+        "year": "January 8, 2026; retail Jan. 29",
+        "standard_lofts": "15, 18, 21",
+        "women_lofts": "15, 18, 21 RH only",
+        "shaft_standard": "REAX FW 45 (R, A)",
+        "shaft_women_not_stored": "REAX FW 40 (L)",
+        "grip_standard_not_stored": "Golf Pride Z-Grip +2 Black/White 0.600 43g",
+        "grip_women_shorter": "Golf Pride Tour Velvet 360 Grey Cap 0.580"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+      "title": "TaylorMade custom component booklet, updated 31 July 2026",
+      "retrieved_at": "2026-11-30T19:09:39Z",
+      "used": true,
+      "quoted": "Updated as of 07/31/26\n| Qi4D Max Lite Fairway | 3 | 15° | RH/LH | 57° - 61° | 200CC | 43.25\" | D0 |\n| Qi4D Max Lite Fairway | 5 | 18° | RH/LH | 57.5° - 61.5° | 190CC | 42.25\" | D0 |\n| Qi4D Max Lite Fairway | 7 | 21° | RH/LH | 60° | 170CC | 41.75\" | D0 |\n| Qi4D Max Lite Fairway | 9 | 24° | RH | 60.5° | 170CC | 41.25\" | D0 |\n| Qi4D Max Lite Women's Fairway | 3 | 15° | RH | 57° - 61° | 190CC | 42\" | C5 |\n| Qi4D Max Lite Women's Fairway | 5 | 18° | RH | 57.5° - 61.5° | 175CC | 41\" | C5 |\n| Qi4D Max Lite Women's Fairway | 7 | 21° | RH | 60° | 175CC | 40.5\" | C5 |\n| FAIRWAYS | Qi4D TOUR FAIRWAY | Qi4D FAIRWAY | Qi4D MAX FAIRWAY | Qi4D MAX LITE FAIRWAY |\n| ADJUSTABLE LOFT SLEEVE | 3,5,7 | 3,3HL, 5,7,9 | 3, 5 | 3, 5 |",
+      "read": {
+        "standard_lofts": "15, 18, 21",
+        "sleeve": "Qi4D MAX LITE FAIRWAY column is 3, 5"
+      }
+    },
+    {
+      "url": "https://taylormadeperformancefittingcenter.com/Site/Documents/SellSheets2020/2026ComponentBook/2026%20Custom%20Component%20Book.pdf",
+      "title": "TaylorMade custom component booklet, updated 2 December 2025",
+      "retrieved_at": "2026-11-30T19:09:39Z",
+      "used": true,
+      "quoted": "Updated as of 12/02/25\n| Qi4D Max Lite Fairway | 3 | 15.5° | RH/LH | 57° - 61° | 200CC | 43.25\" | D0 |\n| Qi4D Max Lite Fairway | 5 | 18.5° | RH/LH | 57.5° - 61.5° | 190CC | 42.25\" | D0 |\n| Qi4D Max Lite Fairway | 7 | 21.5° | RH/LH | 60° | 170CC | 41.75\" | D0 |\n| Qi4D Max Lite Fairway | 9 | 24° | RH | 60.5° | 170CC | 41.25\" | D0 |\n| Qi4D Max Lite Women's Fairway | 3 | 15° | RH | 57° - 61° | 190CC | 42\" | C5 |\n| Qi4D Max Lite Women's Fairway | 5 | 18° | RH | 57.5° - 61.5° | 175CC | 41\" | C5 |\n| Qi4D Max Lite Women's Fairway | 7 | 21° | RH | 60° | 175CC | 40.5\" | C5 |\n| FAIRWAYS | Qi4D TOUR FAIRWAY | Qi4D FAIRWAY | Qi4D MAX FAIRWAY | Qi4D MAX LITE FAIRWAY |\n| ADJUSTABLE LOFT SLEEVE | 3,5,7 | 3,3HL, 5,7,9 | 3, 5 | 3, 5 |",
+      "read": {
+        "standard_lofts_not_stored": "15.5, 18.5, 21.5",
+        "women_lofts": "15, 18, 21",
+        "sleeve": "3, 5"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/1233045-qi4d-fairway-rescue-press-release.html?lang=en_CA",
+    "words": "TaylorMade Media Team | January 8, 2026. Retail locations on Jan. 29."
+  },
+  "answer": "FOUND club-set-taylormade-qi4d-max-lite-fairway-2026: 3 slots plus a women's variant, from 4 pages; blank: lies that are ranges, shaft flex, women's shaft, loft range, head weight, 9-wood."
+}
