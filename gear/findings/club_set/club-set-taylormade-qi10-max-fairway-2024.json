@@ -1,0 +1,158 @@
+{
+  "finding_id": "club-set-taylormade-qi10-max-fairway-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi10 Max Fairway",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "women-s",
+      "name": "Women's",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Fairway",
+          "model_year": 2024,
+          "lie_deg": 59.5,
+          "length_in": 42.0,
+          "swing_weight": "C7",
+          "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Fairway",
+          "model_year": 2024,
+          "lie_deg": 60.0,
+          "length_in": 41.0,
+          "swing_weight": "C7",
+          "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Fairway",
+          "model_year": 2024,
+          "lie_deg": 60.5,
+          "length_in": 40.5,
+          "swing_weight": "C7",
+          "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Fairway",
+      "model_year": 2024,
+      "loft_deg": 16.0,
+      "lie_deg": 59.0,
+      "shaft_model": "Fujikura Speeder NX TCS 50",
+      "length_in": 43.25,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Fairway",
+      "model_year": 2024,
+      "loft_deg": 19.0,
+      "lie_deg": 59.5,
+      "shaft_model": "Fujikura Speeder NX TCS 50",
+      "length_in": 42.25,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+    },
+    {
+      "club": "7w",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Fairway",
+      "model_year": 2024,
+      "loft_deg": 22.0,
+      "lie_deg": 60.0,
+      "shaft_model": "Fujikura Speeder NX TCS 50",
+      "length_in": 41.75,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Max_Fairway_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Max Fairway sell sheet",
+      "retrieved_at": "2026-11-30T18:52:53Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.lie_deg",
+        "clubs.3w.shaft_model",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.lie_deg",
+        "clubs.5w.shaft_model",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.lie_deg",
+        "clubs.7w.shaft_model",
+        "clubs.7w.length_in",
+        "clubs.7w.swing_weight",
+        "clubs.7w.grip",
+        "variants.women-s",
+        "variants.women-s.clubs.3w",
+        "variants.women-s.clubs.3w.lie_deg",
+        "variants.women-s.clubs.3w.length_in",
+        "variants.women-s.clubs.3w.swing_weight",
+        "variants.women-s.clubs.3w.grip",
+        "variants.women-s.clubs.5w",
+        "variants.women-s.clubs.5w.lie_deg",
+        "variants.women-s.clubs.5w.length_in",
+        "variants.women-s.clubs.5w.swing_weight",
+        "variants.women-s.clubs.5w.grip",
+        "variants.women-s.clubs.7w",
+        "variants.women-s.clubs.7w.lie_deg",
+        "variants.women-s.clubs.7w.length_in",
+        "variants.women-s.clubs.7w.swing_weight",
+        "variants.women-s.clubs.7w.grip"
+      ]
+    },
+    {
+      "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+      "title": "Golf Retailing, TaylorMade Qi10 fairway family, 9 January 2024",
+      "retrieved_at": "2026-11-30T18:52:53Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.shaft_model",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.shaft_model",
+        "clubs.7w",
+        "clubs.7w.loft_deg",
+        "clubs.7w.shaft_model"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T18:52:53Z",
+  "raw_dir": "raw/club-set-taylormade-qi10-max-fairway-2024",
+  "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The sheet prints no loft sleeve, so the hosel is blank. The men's shaft is one model, Fujikura Speeder NX TCS 50, in S, R and A, so flex, weight and torque are blank. The 50 is not printed as grams. The women's table is on the same sheet and its loft column did not read, so loft is blank there, and the shaft line read as Fujikura Speeder NXTCCS440, which is not stored. The women's lies, lengths and swing weight did read, and they are not the men's. The grip on that table is Lamkin ST Soft Grey/White 0.580 40g. Golf Retailing says the women's offering is the same lofts with a Speeder NX TCS 40, and those figures are not stored. The live US product page returned 301. The sheet is copyright 2023 and filed under productspecs/2024. The year is Golf Retailing's 9 January 2024 report, which says this model is at retail on 2 February 2024."
+}

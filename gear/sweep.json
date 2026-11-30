@@ -1292,7 +1292,8 @@
       "model_year": 2024,
       "type": "fairway",
       "source": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi10-fairway-2024"
     },
     {
       "id": "club-set-taylormade-qi10-max-fairway-2024",
@@ -1303,7 +1304,8 @@
       "model_year": 2024,
       "type": "fairway",
       "source": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi10-max-fairway-2024"
     },
     {
       "id": "club-set-taylormade-qi10-tour-fairway-2024",
@@ -1315,7 +1317,8 @@
       "type": "fairway",
       "source": "https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/",
       "note": "Retail Feb 16 2024.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi10-tour-fairway-2024"
     },
     {
       "id": "club-set-taylormade-qi35-fairway-2025",
@@ -1326,7 +1329,8 @@
       "model_year": 2025,
       "type": "fairway",
       "source": "https://golfwrx.com/752149/taylormade-unveils-new-qi35-fairway-woods-and-hybrids/",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi35-fairway-2025"
     },
     {
       "id": "club-set-taylormade-qi35-max-fairway-2025",

@@ -1,0 +1,78 @@
+{
+  "finding_id": "club-set-taylormade-qi10-tour-fairway-2024",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi10 Tour Fairway",
+  "model_year": 2024,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "TaylorMade",
+      "model": "Qi10 Tour Fairway",
+      "model_year": 2024,
+      "loft_deg": 15.0,
+      "adjustable_hosel": true,
+      "length_in": 43.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+    },
+    {
+      "club": "5w",
+      "make": "TaylorMade",
+      "model": "Qi10 Tour Fairway",
+      "model_year": 2024,
+      "loft_deg": 18.0,
+      "adjustable_hosel": true,
+      "length_in": 42.25,
+      "swing_weight": "D3",
+      "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1776658206802/docs/productspecs/2024/Qi10_Tour_Fairway_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Tour Fairway sell sheet",
+      "retrieved_at": "2026-11-30T18:54:11Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.adjustable_hosel",
+        "clubs.3w.length_in",
+        "clubs.3w.swing_weight",
+        "clubs.3w.grip",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.adjustable_hosel",
+        "clubs.5w.length_in",
+        "clubs.5w.swing_weight",
+        "clubs.5w.grip"
+      ]
+    },
+    {
+      "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+      "title": "Golf Retailing, TaylorMade Qi10 fairway family, 9 January 2024",
+      "retrieved_at": "2026-11-30T18:54:11Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3w",
+        "clubs.3w.loft_deg",
+        "clubs.3w.adjustable_hosel",
+        "clubs.5w",
+        "clubs.5w.loft_deg",
+        "clubs.5w.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T18:54:11Z",
+  "raw_dir": "raw/club-set-taylormade-qi10-tour-fairway-2024",
+  "notes": "The 3-wood and the 5-wood are the base clubs. There is no 7-wood on the sheet. Lie is a range on both rows, 57°-61° and 57.5°-61.5°, so it is blank. The shaft line is Mitsubishi Tensei AV Limited Blue FW in two weights, 75 (X, S) and 65 (R), so the shaft, flex, weight and torque are blank. The 50g figure is the sliding weight, not a head weight. The sheet's 4° loft sleeve is the hosel, and that span is not a loft range. Golf Retailing prints the same lofts and calls the sleeve 2°, which is not stored, and it prints a Z-Grip Plus2 where the sheet prints Z-Grip Black/Blue. The live US product page returned 301. A separate Qi10 Tour Exclusive 6-wood page is not this model. The sheet is copyright 2023 and filed under productspecs/2024. The loft column prints 3-15 and 5-18 without a degree mark; Golf Retailing prints 15° and 18°. The year is that 9 January 2024 report, which says this model is at retail on 16 February 2024."
+}

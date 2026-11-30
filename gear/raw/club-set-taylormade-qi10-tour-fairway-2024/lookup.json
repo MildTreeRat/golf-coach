@@ -1,0 +1,83 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Tour Fairway",
+    "year": 2024,
+    "notes": "Retail Feb 16 2024. source https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/"
+  },
+  "searches": [
+    {
+      "query": "Qi10 Tour Fairway sell sheet",
+      "results": [
+        {
+          "title": "Qi10 Tour Fairway sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1776658206802/docs/productspecs/2024/Qi10_Tour_Fairway_Sell_Sheet.pdf"
+        }
+      ]
+    },
+    {
+      "query": "site:taylormadegolf.com Qi10 Tour Fairway product page",
+      "results": [
+        {
+          "title": "Qi10 Tour Fairway",
+          "url": "https://www.taylormadegolf.com/Qi10-Tour-Fairway/M1417407.html?lang=en_US"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1776658206802/docs/productspecs/2024/Qi10_Tour_Fairway_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Tour Fairway sell sheet",
+      "retrieved_at": "2026-11-30T18:54:11Z",
+      "used": true,
+      "quoted": "FAIRWAY\n\nFEATURES AND BENEFITS NEW INFINITY CARBON CROWN W/ ENHANCED ALIGNMENT\n\n• The new Infinity Carbon Crown and sleek hosel design frees up mass for optimal weight distribution and lower CG to deliver longer distance.\n• The clean address view highlights the advanced laser alignment feature that allows for precision aim.\n\nMASSIVE 50-GRAM SLIDING WEIGHT\n\n• Take control of your flight by sliding the re-designed 50g weight to produce your desired distance, launch and spin.\n• The new lower profile weight is engineered to optimize CG for easier launch, reduced spin and extreme distance.\n• The new meticulously shaped head design sits beautifully behind the ball, square to target and provides confidence to the player in any situation.\n• The slightly more compact 170cc head size provides the optimal blend of forgiveness and versatility.\n\nTOUR INSPIRED SHAPE\n\nPROVEN TAYLORMADE TECHNOLOGIES\n\n• Adjust your desired shot shape by using the 4° loft sleeve to dial in distance, launch and shot shape.\n\nLAUNCH AND SPIN FLIGHT BIAS Mid Launch / Adjustable Spin Neutral\n\nSHAFT (MID FLIGHT) GRIP\n\nGolf Pride Z-Grip Black/Blue 0.600 52g\n\nMitsubishi Tensei AV Limited Blue FW\n\n75 (X, S) / 65 (R)\n\nCLUB LOFT HAND LIE VOLUME LENGTH SW\nQi10 Tour Fairway 3-15 RH/LH 57°-61° 170cc 43.25\" D3\nQi10 Tour Fairway 5-18 RH/LH 57.5°-61.5° 150cc 42.25\" D3\n\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2023 Taylor Made Golf Company, Inc.",
+      "read": {
+        "clubs.3w.loft_deg": "3-15",
+        "clubs.3w.lie_not_stored": "57°-61°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.3w.swing_weight": "D3",
+        "clubs.5w.loft_deg": "5-18",
+        "clubs.5w.lie_not_stored": "57.5°-61.5°",
+        "clubs.5w.length_in": "42.25\"",
+        "clubs.5w.swing_weight": "D3",
+        "shaft_not_stored": "Mitsubishi Tensei AV Limited Blue FW 75 (X, S) / 65 (R)",
+        "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g",
+        "hosel": "4° loft sleeve",
+        "sliding_weight_not_head": "50g",
+        "heading": "FAIRWAY",
+        "copyright": "© 2023"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi10-Tour-Fairway/M1417407.html?lang=en_US",
+      "title": "TaylorMade Qi10 Tour Fairway product page",
+      "retrieved_at": "2026-11-30T18:54:11Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 301 Moved Permanently",
+      "read": {}
+    },
+    {
+      "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+      "title": "Golf Retailing, TaylorMade Qi10 fairway family, 9 January 2024",
+      "retrieved_at": "2026-11-30T18:54:11Z",
+      "used": true,
+      "quoted": "January 9, 2024.\n\nThe Qi10 Tour fairway features a titanium head that frees up additional mass for precise CG placement in a compact, Tour-proven shape. It boasts a lower profile moveable weight system with a 50g sliding weight and a 2° loft sleeve to offer versatile flight options.\n\nThe Qi10 family of fairways are available for preorder starting Jan. 9th, 2024. Qi10 Max and Qi10 will be available at retail starting Feb. 2, 2024 and Qi10 Tour will be available at retail starting Feb. 16, 2024.\n\nQi10 Tour fairways have an RRP of £379 / €479 / 5,399SEK / 5,099NOK / 3,699DKK / 479CHF and available in both RH and LH 3-wood (15°) and 5-wood (18°). Qi10, Qi10 Max and Qi10 Tour fairways come with Golf Pride’s Z-Grip Plus2 0.600 52g.",
+      "read": {
+        "dated_by": "January 9, 2024; Qi10 Tour retail Feb. 16, 2024",
+        "clubs.3w.loft_deg": "15°",
+        "clubs.5w.loft_deg": "18°",
+        "hosel_span_not_stored": "2° loft sleeve",
+        "grip_not_stored": "Golf Pride’s Z-Grip Plus2 0.600 52g",
+        "sliding_weight_not_head": "50g"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+    "words": "January 9, 2024. Qi10 Tour will be available at retail starting Feb. 16, 2024."
+  },
+  "answer": "FOUND club-set-taylormade-qi10-tour-fairway-2024: 2 slots, from 2 pages; blank: lie (ranges), shaft (two weights)."
+}

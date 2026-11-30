@@ -1,0 +1,90 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Max Fairway",
+    "year": 2024,
+    "notes": "source https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 Max Fairway sell sheet PDF 2024 site:taylormadegolf.com",
+      "results": [
+        {
+          "title": "Qi10 Max Fairway sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Max_Fairway_Sell_Sheet.pdf"
+        },
+        {
+          "title": "Qi10 Max Fairway product page",
+          "url": "https://www.taylormadegolf.com/Qi10-Max-Fairway/M1411207.html?lang=en_US"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Max_Fairway_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Max Fairway sell sheet",
+      "retrieved_at": "2026-11-30T18:52:53Z",
+      "used": true,
+      "quoted": "FEATURES AND BENEFITS NEW INFINITY CARBON CROWN W/ ENHANCED ALIGNMENT\n\n• The new Infinity Carbon Crown and sleek hosel design frees up mass for optimal weight distribution and lower CG to deliver longer distance.\n• The clean address view highlights the advanced laser alignment feature that allows for precision aim.\n\nEFFORTLESS PERFORMANCE\n\n• The larger 200cc head size and infinity carbon crown provides the platform to move mass to the far perimeter of the club for extreme forgiveness with the highest MOI fairway TaylorMade has produced.\n• A very low CG and additional loft is provided for a fairway wood designed for extremely high launch and optimized for carry distance.\n\nCONFIDENCE INSPIRING ADDRESS SHAPE • A slightly shallower, oversized 200cc head provides confidence for players who typically struggle to hit fairway woods off the deck or from the tee.\n\nPROVEN TAYLORMADE TECHNOLOGIES\n\n• V Steel™ is a modern classic. This iconic TaylorMade technology stays true to its heritage by improving turf interaction and versatility.\n• Protect ball speed with the Thru-Slot Speed Pocket, designed to optimize ball speed on low face hits.\n• Twist Face uses corrective face angles designed to overcome inherent golfer tendencies on mis-hits and to produce straighter shots\n\nCLUB LOFT HAND LIE VOLUME LENGTH SW\n\nQi10 Max Fairway 3-16° RH/LH 59° 200cc 43.25\" D2 Qi10 Max Fairway 5-19° RH/LH 59.5° 180cc 42.25\" D2 Qi10 Max Fairway 7-22° RH/LH 60° 165cc 41.75\" D2\n\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2023 Taylor Made Golf Company, Inc.\n\nSHAFT (MID FLIGHT) GRIP\n\nFujikura Speeder NX TCS 50 (S, R, A) Golf Pride Z-Grip Black/Blue 0.600 52g\n\n## FAIRWAY\n\nLAUNCH AND SPIN FLIGHT BIAS\n\nHigh Launch / Mid Spin Neutral\n\nWOMENS SPEC\n\nThe Women's Qi10 Max lineup is engineered for extreme forgiveness and playability.\n\nSHAFT (HIGH FLIGHT) GRIP\n\nFujikura Speeder NXTCCS440\n\nLamkin ST Soft Grey/White 0.580 40g\n\nCLUB LOFT HAND LIE VOLUME LENGTH SW\n\nQi10 Max Fairway 3 RH 59.5° 200cc 42\" C7\nQi10 Max Fairway 5 RH 60° 180cc 41\" C7\nQi10 Max Fairway 7 RH 60.5° 165cc 40.5\" C7",
+      "read": {
+        "clubs.3w.loft_deg": "16°",
+        "clubs.3w.lie_deg": "59°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.3w.swing_weight": "D2",
+        "clubs.5w.loft_deg": "19°",
+        "clubs.5w.lie_deg": "59.5°",
+        "clubs.5w.length_in": "42.25\"",
+        "clubs.7w.loft_deg": "22°",
+        "clubs.7w.lie_deg": "60°",
+        "clubs.7w.length_in": "41.75\"",
+        "shaft_model": "Fujikura Speeder NX TCS 50 (S, R, A)",
+        "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g",
+        "women.3w.lie_deg": "59.5°",
+        "women.3w.length_in": "42\"",
+        "women.3w.swing_weight": "C7",
+        "women.3w.loft": "not read",
+        "women.5w.lie_deg": "60°",
+        "women.5w.length_in": "41\"",
+        "women.7w.lie_deg": "60.5°",
+        "women.7w.length_in": "40.5\"",
+        "women.shaft_not_stored": "Fujikura Speeder NXTCCS440",
+        "women.grip": "Lamkin ST Soft Grey/White 0.580 40g",
+        "heading": "FAIRWAY",
+        "copyright": "© 2023"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi10-Max-Fairway/M1411207.html?lang=en_US",
+      "title": "TaylorMade Qi10 Max Fairway product page",
+      "retrieved_at": "2026-11-30T18:52:53Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 301 Moved Permanently",
+      "read": {}
+    },
+    {
+      "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+      "title": "Golf Retailing, TaylorMade Qi10 fairway family, 9 January 2024",
+      "retrieved_at": "2026-11-30T18:52:53Z",
+      "used": true,
+      "quoted": "January 9, 2024. Qi10 Max and Qi10 will be available at retail starting Feb. 2, 2024.\n\nQi10 Max fairways also have an RRP of £309 and available in both RH and LH 3-Wood (16°), 5-Wood (19°), and 7-Wood (22°) with Fujikura Speeder NX TCS 50 (S, R, A) shafts. There is also a women’s Qi10 Max offering in the same lofts with Fujikura Speeder NX TCS 40 shaft at the same price.\n\nQI10 Max women’s fairways have Lamkin’s ST Soft Grey/White 0.580 40g grip.",
+      "read": {
+        "dated_by": "January 9, 2024; Qi10 Max retail Feb. 2, 2024",
+        "clubs.3w.loft_deg": "16°",
+        "clubs.5w.loft_deg": "19°",
+        "clubs.7w.loft_deg": "22°",
+        "shaft_model": "Fujikura Speeder NX TCS 50 (S, R, A)",
+        "women.loft_not_stored": "same lofts",
+        "women.shaft_not_stored": "Fujikura Speeder NX TCS 40",
+        "women.grip": "Lamkin’s ST Soft Grey/White 0.580 40g"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+    "words": "January 9, 2024. Qi10 Max and Qi10 will be available at retail starting Feb. 2, 2024."
+  },
+  "answer": "FOUND club-set-taylormade-qi10-max-fairway-2024: 3 slots and a women's variant, from 2 pages; blank: hosel, men's flex, women's loft and women's shaft."
+}

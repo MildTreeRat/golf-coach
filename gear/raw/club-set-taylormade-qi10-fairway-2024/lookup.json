@@ -1,0 +1,98 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi10 Fairway",
+    "year": 2024,
+    "notes": "source https://www.golfwrx.com/730397/taylormades-new-qi10-qi10-max-and-qi10-tour-fairway-woods-and-rescue-clubs-launched/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi10 Fairway wood 2024 specs loft lie length sell sheet PDF",
+      "results": [
+        {
+          "title": "Qi10 Fairway sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Fairway_Sell_Sheet.pdf"
+        },
+        {
+          "title": "Qi10 Fairway product page",
+          "url": "https://www.taylormadegolf.com/Qi10-Fairway/M1404709.html"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Qi10 Fairway wood retail date January 2024 official",
+      "results": [
+        {
+          "title": "Golf Retailing, 9 January 2024",
+          "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Fairway_Sell_Sheet.pdf",
+      "title": "TaylorMade Qi10 Fairway sell sheet",
+      "retrieved_at": "2026-11-30T18:51:17Z",
+      "used": true,
+      "quoted": "FEATURES AND BENEFITS\n\n### NEW INFINITY CARBON CROWN W/ ENHANCED ALIGNMENT\n\n• The new Infinity Carbon Crown and sleek hosel design frees up mass for optimal weight distribution and lower CG to deliver longer distance.\n• The clean address view highlights the advanced laser alignment feature that allows for precision aim.\n\n### UNMATCHED ALL-AROUND PERFORMANCE\n\n• Lower CG projection aids in creating a fairway that is easier to launch, provides additional forgiveness and creates the platform for incredible distance.\n• Mid-face height is engineered for versatility with easy launch from even the tightest lies and with confidence off the tee.\n\n### MODERN HEAD SHAPING\n\n• The 190cc head provides the framework for the perfect blend of a tour-proven performance and versatility with ease of use for all levels of golfers.\n\n### PROVEN TAYLORMADE TECHNOLOGIES\n\n• Adjust your desired shot shape by using the 4° loft sleeve to dial in distance, launch and shot shape.\n• Protect ball speed with the Thru-Slot Speed Pocket, designed to optimize ball speed on low face hits.\n• Clean and powerful sound & feel is one of the key cornerstones of a TaylorMade Rescue, as it builds confidence.\n• Twist Face uses corrective face angles designed to overcome inherent golfer tendencies on mis-hits and to produce straighter shots\nCLUB LOFT HAND LIE VOLUME LENGTH SW\nQi10 Fairway 3-15° RH/LH 58.5° 195cc 43.25\" D3\nQi10 Fairway 3HL-16.5° RH 59° 195cc 43.25\" D3\nQi10 Fairway 5-18° RH/LH 59.5° 175cc 42.25\" D3\nQi10 Fairway 7-21° RH/LH 60° 175cc 41.75\" D3\nQi10 Fairway 9-24° RH 60.5° 160cc 41.25\" D3\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2023 Taylor Made Golf Company, Inc.\n\nSHAFT (MID FLIGHT) GRIP\n\nFujikura Ventus TR Blue FW 6 (R, S, X) Golf Pride Z-Grip Black/Blue 0.600 52g\n\n## FAIRWAY\n\nLAUNCH AND SPIN FLIGHT BIAS Mid-High Launch / Mid-Low Spin Neutral",
+      "read": {
+        "clubs.3w.loft_deg": "15°",
+        "clubs.3w.lie_deg": "58.5°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.3w.swing_weight": "D3",
+        "clubs.3w.hand": "RH/LH",
+        "variants.3hl.clubs.3w.loft_deg": "16.5°",
+        "variants.3hl.clubs.3w.lie_deg": "59°",
+        "variants.3hl.clubs.3w.length_in": "43.25\"",
+        "variants.3hl.clubs.3w.hand": "RH",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.5w.lie_deg": "59.5°",
+        "clubs.5w.length_in": "42.25\"",
+        "clubs.7w.loft_deg": "21°",
+        "clubs.7w.lie_deg": "60°",
+        "clubs.7w.length_in": "41.75\"",
+        "left_out_9w": "9-24° RH 60.5° 160cc 41.25\" D3",
+        "shaft_model": "Fujikura Ventus TR Blue FW 6 (R, S, X)",
+        "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g",
+        "hosel": "4° loft sleeve",
+        "volume_not_stored_features": "190cc",
+        "volume_not_stored_3w": "195cc",
+        "copyright": "© 2023",
+        "heading": "FAIRWAY"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/Qi10-Fairway/M1404709.html",
+      "title": "TaylorMade Qi10 Fairway product page",
+      "retrieved_at": "2026-11-30T18:51:17Z",
+      "used": false,
+      "quoted": "Error fetching URL, status code: 301 Moved Permanently",
+      "read": {}
+    },
+    {
+      "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+      "title": "Golf Retailing, TaylorMade Qi10 Fairway family, 9 January 2024",
+      "retrieved_at": "2026-11-30T18:51:17Z",
+      "used": true,
+      "quoted": "TaylorMade Golf Introduces the All-New Qi10 Fairway and Qi10 Rescue Family\n\nBy Dan Owen - January 9, 2024\n\nBoth fairways and hybrids come in three different models: Qi10, Qi10 Max and Qi10 Tour. They are available for preorder starting Jan. 9, 2024.\n\nThe Qi10 family of fairways are available for preorder starting Jan. 9th, 2024. Qi10 Max and Qi10 will be available at retail starting Feb. 2, 2024 and Qi10 Tour will be available at retail starting Feb. 16, 2024.\n\nQi10 fairways have an RRP of RRP of £309 / €379 / 4,499SEK / 4,299NOK / 2,999DKK / 379CHF and available in 3-wood (15°, RH/LH), 3-wood HL (16.5°, RH), 5-wood (18°, RH/LH), 7-wood (21°, RH/LH) and 9-wood (24°, RH) with Fujikura Ventus TR Blue FW 6 (R, S, X).\n\nQi10, Qi10 Max and Qi10 Tour fairways come with Golf Pride’s Z-Grip Plus2 0.600 52g.",
+      "read": {
+        "dated_by": "January 9, 2024; retail starting Feb. 2, 2024",
+        "clubs.3w.loft_deg": "15°",
+        "variants.3hl.clubs.3w.loft_deg": "16.5°",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.7w.loft_deg": "21°",
+        "left_out_9w": "24°",
+        "shaft_model": "Fujikura Ventus TR Blue FW 6 (R, S, X)",
+        "grip_not_stored": "Golf Pride’s Z-Grip Plus2 0.600 52g"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+    "words": "January 9, 2024. Qi10 Max and Qi10 will be available at retail starting Feb. 2, 2024."
+  },
+  "answer": "FOUND club-set-taylormade-qi10-fairway-2024: 3 slots and 1 variant, from 2 pages; blank: flex, shaft weight and torque (three flexes), loft range (the sleeve is the hosel), the 9-wood (no slot). Grip is the sheet's, not the press page's Plus2."
+}

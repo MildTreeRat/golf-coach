@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 13,
+  "revision": 14,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -5851,6 +5851,150 @@
       "notes": "Three lofts, so the base clubs are empty. Lie is 56°-60°, so it is blank. Two shafts are named, so the shaft is blank. The 12.0° is right hand only. The sleeve is the sheet's 4° loft sleeve (+/-2°), and that span is not stored as a loft range. The live product page returned 301. A search snippet of that page listed an 8° row, and the sheet does not, so there is no 8° variant. The sheet is copyright 2023. Retail is the 9 January 2024 release."
     },
     {
+      "finding_id": "club-set-taylormade-qi10-fairway-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 Fairway",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "3hl",
+          "name": "3HL",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "TaylorMade",
+              "model": "Qi10 Fairway",
+              "model_year": 2024,
+              "loft_deg": 16.5,
+              "lie_deg": 59.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Fujikura Ventus TR Blue FW 6",
+              "length_in": 43.25,
+              "swing_weight": "D3",
+              "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi10 Fairway",
+          "model_year": 2024,
+          "loft_deg": 15.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "shaft_model": "Fujikura Ventus TR Blue FW 6",
+          "length_in": 43.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi10 Fairway",
+          "model_year": 2024,
+          "loft_deg": 18.0,
+          "lie_deg": 59.5,
+          "adjustable_hosel": true,
+          "shaft_model": "Fujikura Ventus TR Blue FW 6",
+          "length_in": 42.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Qi10 Fairway",
+          "model_year": 2024,
+          "loft_deg": 21.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Fujikura Ventus TR Blue FW 6",
+          "length_in": 41.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Fairway_Sell_Sheet.pdf",
+          "title": "TaylorMade Qi10 Fairway sell sheet",
+          "retrieved_at": "2026-11-30T18:51:17Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.shaft_model",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.shaft_model",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.5w.grip",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.adjustable_hosel",
+            "clubs.7w.shaft_model",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "clubs.7w.grip",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.adjustable_hosel",
+            "variants.3hl.clubs.3w.shaft_model",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.swing_weight",
+            "variants.3hl.clubs.3w.grip"
+          ]
+        },
+        {
+          "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+          "title": "Golf Retailing, TaylorMade Qi10 Fairway family, 9 January 2024",
+          "retrieved_at": "2026-11-30T18:51:17Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.shaft_model",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.shaft_model",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.shaft_model",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.shaft_model"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T18:51:17Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-fairway-2024",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The 3HL is a 16.5 degree 3-wood, right hand only, so it is a variant. The 9-wood has no slot. Lie is one figure on each row, so it is stored. The shaft is one model, Fujikura Ventus TR Blue FW 6, in R, S and X, so flex, weight and torque are blank. The 6 is part of the model name and is not printed as grams. The sheet's 4° loft sleeve is the hosel, and that span is not a loft range. The features line says a 190cc head and the table prints 195cc for the 3-wood; volume is not a spec field. Golf Retailing prints the same lofts and the same shaft, and a grip of Z-Grip Plus2, which is not stored; the sheet's Z-Grip Black/Blue line is. The live US product page returned 301. The sheet is copyright 2023 and filed under productspecs/2024. The year is Golf Retailing's 9 January 2024 report, which says this model is at retail on 2 February 2024."
+    },
+    {
       "finding_id": "club-set-taylormade-qi10-ls-2024",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -6099,6 +6243,242 @@
       "notes": "Five variants, so the base clubs are empty. Men's lie is 58°-62° and women's lie is 56°-60°, so lie is blank. Two men's shafts are named, so the men's shaft is blank. The women's shaft line did not read as a model name, so that shaft is blank. The women's sleeve is not printed on the women's section. The 4° loft sleeve (+/-2°) is not stored as a loft range. The custom booklet, updated 1/5/24, prints the women's driver at swing weight C7 and lie 58°-62°, and those figures are not stored. The women's product page returned 301. 10,000 g/cm is MOI, not a head weight. The sheet is copyright 2023. Retail is the 9 January 2024 release."
     },
     {
+      "finding_id": "club-set-taylormade-qi10-max-fairway-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 Max Fairway",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Fairway",
+              "model_year": 2024,
+              "lie_deg": 59.5,
+              "length_in": 42.0,
+              "swing_weight": "C7",
+              "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+            },
+            {
+              "club": "5w",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Fairway",
+              "model_year": 2024,
+              "lie_deg": 60.0,
+              "length_in": 41.0,
+              "swing_weight": "C7",
+              "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+            },
+            {
+              "club": "7w",
+              "make": "TaylorMade",
+              "model": "Qi10 Max Fairway",
+              "model_year": 2024,
+              "lie_deg": 60.5,
+              "length_in": 40.5,
+              "swing_weight": "C7",
+              "grip": "Lamkin ST Soft Grey/White 0.580 40g"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Fairway",
+          "model_year": 2024,
+          "loft_deg": 16.0,
+          "lie_deg": 59.0,
+          "shaft_model": "Fujikura Speeder NX TCS 50",
+          "length_in": 43.25,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Fairway",
+          "model_year": 2024,
+          "loft_deg": 19.0,
+          "lie_deg": 59.5,
+          "shaft_model": "Fujikura Speeder NX TCS 50",
+          "length_in": 42.25,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Qi10 Max Fairway",
+          "model_year": 2024,
+          "loft_deg": 22.0,
+          "lie_deg": 60.0,
+          "shaft_model": "Fujikura Speeder NX TCS 50",
+          "length_in": 41.75,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2024/Qi10_Max_Fairway_Sell_Sheet.pdf",
+          "title": "TaylorMade Qi10 Max Fairway sell sheet",
+          "retrieved_at": "2026-11-30T18:52:53Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.shaft_model",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.shaft_model",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.5w.grip",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.shaft_model",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "clubs.7w.grip",
+            "variants.women-s",
+            "variants.women-s.clubs.3w",
+            "variants.women-s.clubs.3w.lie_deg",
+            "variants.women-s.clubs.3w.length_in",
+            "variants.women-s.clubs.3w.swing_weight",
+            "variants.women-s.clubs.3w.grip",
+            "variants.women-s.clubs.5w",
+            "variants.women-s.clubs.5w.lie_deg",
+            "variants.women-s.clubs.5w.length_in",
+            "variants.women-s.clubs.5w.swing_weight",
+            "variants.women-s.clubs.5w.grip",
+            "variants.women-s.clubs.7w",
+            "variants.women-s.clubs.7w.lie_deg",
+            "variants.women-s.clubs.7w.length_in",
+            "variants.women-s.clubs.7w.swing_weight",
+            "variants.women-s.clubs.7w.grip"
+          ]
+        },
+        {
+          "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+          "title": "Golf Retailing, TaylorMade Qi10 fairway family, 9 January 2024",
+          "retrieved_at": "2026-11-30T18:52:53Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.shaft_model",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.shaft_model",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.shaft_model"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T18:52:53Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-max-fairway-2024",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The sheet prints no loft sleeve, so the hosel is blank. The men's shaft is one model, Fujikura Speeder NX TCS 50, in S, R and A, so flex, weight and torque are blank. The 50 is not printed as grams. The women's table is on the same sheet and its loft column did not read, so loft is blank there, and the shaft line read as Fujikura Speeder NXTCCS440, which is not stored. The women's lies, lengths and swing weight did read, and they are not the men's. The grip on that table is Lamkin ST Soft Grey/White 0.580 40g. Golf Retailing says the women's offering is the same lofts with a Speeder NX TCS 40, and those figures are not stored. The live US product page returned 301. The sheet is copyright 2023 and filed under productspecs/2024. The year is Golf Retailing's 9 January 2024 report, which says this model is at retail on 2 February 2024."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi10-tour-fairway-2024",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi10 Tour Fairway",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi10 Tour Fairway",
+          "model_year": 2024,
+          "loft_deg": 15.0,
+          "adjustable_hosel": true,
+          "length_in": 43.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi10 Tour Fairway",
+          "model_year": 2024,
+          "loft_deg": 18.0,
+          "adjustable_hosel": true,
+          "length_in": 42.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Blue 0.600 52g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1776658206802/docs/productspecs/2024/Qi10_Tour_Fairway_Sell_Sheet.pdf",
+          "title": "TaylorMade Qi10 Tour Fairway sell sheet",
+          "retrieved_at": "2026-11-30T18:54:11Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.5w.grip"
+          ]
+        },
+        {
+          "url": "https://www.golfretailing.com/news/taylormade-golf-introduces-the-all-new-qi10-fairway-and-qi10-rescue-family/",
+          "title": "Golf Retailing, TaylorMade Qi10 fairway family, 9 January 2024",
+          "retrieved_at": "2026-11-30T18:54:11Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T18:54:11Z",
+      "raw_dir": "raw/club-set-taylormade-qi10-tour-fairway-2024",
+      "notes": "The 3-wood and the 5-wood are the base clubs. There is no 7-wood on the sheet. Lie is a range on both rows, 57°-61° and 57.5°-61.5°, so it is blank. The shaft line is Mitsubishi Tensei AV Limited Blue FW in two weights, 75 (X, S) and 65 (R), so the shaft, flex, weight and torque are blank. The 50g figure is the sliding weight, not a head weight. The sheet's 4° loft sleeve is the hosel, and that span is not a loft range. Golf Retailing prints the same lofts and calls the sleeve 2°, which is not stored, and it prints a Z-Grip Plus2 where the sheet prints Z-Grip Black/Blue. The live US product page returned 301. A separate Qi10 Tour Exclusive 6-wood page is not this model. The sheet is copyright 2023 and filed under productspecs/2024. The loft column prints 3-15 and 5-18 without a degree mark; Golf Retailing prints 15° and 18°. The year is that 9 January 2024 report, which says this model is at retail on 16 February 2024."
+    },
+    {
       "finding_id": "club-set-taylormade-qi35-driver-2025",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -6199,6 +6579,134 @@
       "retrieved_at": "2026-11-30T16:38:12Z",
       "raw_dir": "raw/club-set-taylormade-qi35-driver-2025",
       "notes": "Three lofts, so the base clubs are empty. Lie is 56°-60°, so it is blank. Two shafts are named, so the shaft is blank. The 12.0° is right hand only. The sleeve is the sheet's 4° loft sleeve, and that span is not stored as a loft range. The 13 g and 3 g figures are moveable weights, not a head weight. The live product page returned 301. The sheet is copyright 2024. The year is the 7 January 2025 PGA Tour report."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi35-fairway-2025",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi35 Fairway",
+      "model_year": 2025,
+      "variants": [
+        {
+          "id": "3hl",
+          "name": "3HL",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "TaylorMade",
+              "model": "Qi35 Fairway",
+              "model_year": 2025,
+              "loft_deg": 16.5,
+              "adjustable_hosel": true,
+              "length_in": 43.25,
+              "swing_weight": "D3",
+              "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "TaylorMade",
+          "model": "Qi35 Fairway",
+          "model_year": 2025,
+          "loft_deg": 15.0,
+          "adjustable_hosel": true,
+          "length_in": 43.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        },
+        {
+          "club": "5w",
+          "make": "TaylorMade",
+          "model": "Qi35 Fairway",
+          "model_year": 2025,
+          "loft_deg": 18.0,
+          "adjustable_hosel": true,
+          "length_in": 42.25,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        },
+        {
+          "club": "7w",
+          "make": "TaylorMade",
+          "model": "Qi35 Fairway",
+          "model_year": 2025,
+          "loft_deg": 21.0,
+          "lie_deg": 58.0,
+          "length_in": 41.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2025/Qi35-Core-Fairway.pdf",
+          "title": "TaylorMade Qi35 Fairway sell sheet",
+          "retrieved_at": "2026-11-30T18:55:22Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.swing_weight",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.swing_weight",
+            "clubs.5w.grip",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "clubs.7w.swing_weight",
+            "clubs.7w.grip",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.swing_weight",
+            "variants.3hl.clubs.3w.grip"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/890709-taylormade-introduces-qi35-fairway-woods-and-hybrids.html?lang=en_CA",
+          "title": "TaylorMade Qi35 fairway woods and hybrids release, 7 January 2025",
+          "retrieved_at": "2026-11-30T18:55:22Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.adjustable_hosel",
+            "clubs.3w.grip",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.adjustable_hosel",
+            "clubs.5w.grip",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.grip",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.adjustable_hosel",
+            "variants.3hl.clubs.3w.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T18:55:22Z",
+      "raw_dir": "raw/club-set-taylormade-qi35-fairway-2025",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base clubs. The 3HL is a 16.5 degree 3-wood, right hand only, so it is a variant. Lie is a range on the 3-wood, the 3HL and the 5-wood, so those lies are blank. The 7-wood lie is 58 degrees, one figure, so it is stored. The shaft line is Fujikura Ventus Blue FW 25 in two weights, 6 (X, S) and 5 (R, A), so the shaft, flex, weight and torque are blank. The release names a 4° loft sleeve on the 3, 3HL and 5, and names the Tour 7-wood separately, so the 7-wood hosel is blank. That span is not a loft range. The sheet says a 4° sleeve was added to core lofts and does not name which rows. The same release prints Qi35 Max, Qi35 Tour and Qi35 Max Lite sections, which are not this finding. The sheet is copyright 2024 and filed under productspecs/2025. The year is the 7 January 2025 release, which says retail on 30 January."
     },
     {
       "finding_id": "club-set-taylormade-qi35-ls-2025",

@@ -1,0 +1,81 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Qi35 Fairway",
+    "year": 2025,
+    "notes": "source https://golfwrx.com/752149/taylormade-unveils-new-qi35-fairway-woods-and-hybrids/"
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Qi35 Fairway sell sheet PDF 2025 site:taylormadegolf.com specifications loft",
+      "results": [
+        {
+          "title": "Qi35 Core Fairway sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2025/Qi35-Core-Fairway.pdf"
+        }
+      ]
+    },
+    {
+      "query": "TaylorMade Qi35 fairway woods retail date 2025 official announcement",
+      "results": [
+        {
+          "title": "TaylorMade Qi35 fairway woods and hybrids, 7 January 2025",
+          "url": "https://fr.taylormadegolf.ca/clubhouse/890709-taylormade-introduces-qi35-fairway-woods-and-hybrids.html?lang=en_CA"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/default/v1773248876706/docs/productspecs/2025/Qi35-Core-Fairway.pdf",
+      "title": "TaylorMade Qi35 Fairway sell sheet",
+      "retrieved_at": "2026-11-30T18:55:22Z",
+      "used": true,
+      "quoted": "F A I R W A Y\n\nFEATURES AND BENEFITS\n\nADVANCED MULTI-MATERIAL CONSTRUCTION chromium carbon, steel, and aluminum work together seamlessly creating the perfect blend of form and function from any lie or condition.\n\nMODIFIED CG LOCATIONS for improved energy transfer while a new face profile and head shape create versatility off the tee and from the deck.\n\nNEW TSS WEIGHTING SYSTEM has been integrated in all lofts allowing for precise swing weight adjustment during stock and custom assembly.\n\nCONFIDENCE INSPIRING address shape with Twist Face®, Thru-Slot Speed Pocket™, four-degree Loft Sleeve and Infinity Carbon Crown provide the ultimate suite of technologies.\n\n4° LOFT SLEEVE has been added to core lofts giving the golfer the ability to dial in distance, flight and preferred face angle.\n\nLAUNCH AND SPIN FLIGHT BIAS\n\nMid-High Launch / Mid-Spin | Adjustable Neutral\n\nSHAFT (MID FLIGHT) GRIP\n\nFujikura Ventus Blue FW 25’ 6 (X,S) 5 (R,A) Golf Pride Z-Grip Black/Silver 0.600 52g\n\nCLUB LOFT HAND LIE VOLUME LENGTH SW\nQi35 FWY 3-15° RH/LH 57° - 61° 185 43.25” D3\nQi35 FWY 3HL-16.5° RH 57° - 61° 185 43.25” D3\nQi35 FWY 5-18° RH/LH 57.5° - 61.5° 165 42.25” D3\nQi35 FWY 7-21° RH/LH 58º 165 41.75” D3\n\nCustom Options available. Stated swingweight targets represent stock build configurations only. © 2024 Taylor Made Golf Company, Inc.",
+      "read": {
+        "clubs.3w.loft_deg": "15°",
+        "clubs.3w.lie_not_stored": "57° - 61°",
+        "clubs.3w.length_in": "43.25”",
+        "clubs.3w.swing_weight": "D3",
+        "variants.3hl.loft_deg": "16.5°",
+        "variants.3hl.lie_not_stored": "57° - 61°",
+        "variants.3hl.hand": "RH",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.5w.lie_not_stored": "57.5° - 61.5°",
+        "clubs.5w.length_in": "42.25”",
+        "clubs.7w.loft_deg": "21°",
+        "clubs.7w.lie_deg": "58º",
+        "clubs.7w.length_in": "41.75”",
+        "shaft_not_stored": "Fujikura Ventus Blue FW 25’ 6 (X,S) 5 (R,A)",
+        "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g",
+        "hosel_phrase": "4° LOFT SLEEVE has been added to core lofts",
+        "heading": "FAIRWAY",
+        "copyright": "© 2024"
+      }
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/890709-taylormade-introduces-qi35-fairway-woods-and-hybrids.html?lang=en_CA",
+      "title": "TaylorMade Qi35 fairway woods and hybrids release, 7 January 2025",
+      "retrieved_at": "2026-11-30T18:55:22Z",
+      "used": true,
+      "quoted": "January 7, 2025. CARLSBAD, Calif. (Jan. 7, 2025) - TaylorMade Golf announces the release of Qi35 fairway woods and hybrids.\n\nQi35 fairway woods and hybrids will be available for preorder starting Jan. 7 at taylormadegolf.ca and available for purchase at worldwide retail locations starting Jan. 30.\n\nLike never before, Qi35 fairway woods allow golfers to unlock another level of optimization through the incorporation of 4° loft sleeves in all 3 and 5-woods and the Qi35 Tour 7-wood.\n\n### Qi35\n\nCoupled with a 4° loft sleeve in the 3, 3HL and 5-woods, and there are plenty of fitting and customization options.\n\nQi35 fairway woods are available for $499.99 CAD in 3-wood (15° RH/LH), 3-HL (16.5° RH), 5-wood (18° RH/LH) and 7-wood (21° RH/LH). The stock shaft is the Fujikura Ventus Blue FW 25’ 6 (X, S) 5 (R, A). The stock grip is the Golf Pride Z-Grip Black/Silver 0.600 52g.",
+      "read": {
+        "dated_by": "January 7, 2025; retail Jan. 30",
+        "clubs.3w.loft_deg": "15°",
+        "variants.3hl.loft_deg": "16.5°",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.7w.loft_deg": "21°",
+        "hosel": "4° loft sleeve in the 3, 3HL and 5-woods",
+        "shaft_not_stored": "Fujikura Ventus Blue FW 25’ 6 (X, S) 5 (R, A)",
+        "grip": "Golf Pride Z-Grip Black/Silver 0.600 52g"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://fr.taylormadegolf.ca/clubhouse/890709-taylormade-introduces-qi35-fairway-woods-and-hybrids.html?lang=en_CA",
+    "words": "January 7, 2025. available for purchase at worldwide retail locations starting Jan. 30."
+  },
+  "answer": "FOUND club-set-taylormade-qi35-fairway-2025: 3 slots and 1 variant, from 2 pages; blank: lie on 3, 3HL and 5 (ranges), shaft (two weights), 7-wood hosel."
+}
