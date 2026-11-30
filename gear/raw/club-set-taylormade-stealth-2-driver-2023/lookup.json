@@ -1,0 +1,55 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 Driver",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 driver sell sheet PDF productspecs 2023",
+      "results": [
+        {
+          "title": "Stealth 2 Driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1783707184876/docs/productspecs/2023/TM22MWD006-Stealth-2-Driver-Sell-Sheet.pdf"
+        },
+        {
+          "title": "TaylorMade Stealth 2 Driver | 2nd Swing",
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-2-driver"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1783707184876/docs/productspecs/2023/TM22MWD006-Stealth-2-Driver-Sell-Sheet.pdf",
+      "title": "TaylorMade Stealth 2 driver sell sheet (2023 specs)",
+      "retrieved_at": "2026-11-30T16:12:00Z",
+      "used": true,
+      "quoted": "CLUB LOFT HAND LIE VOLUME LENGTH SW Stealth 2 Driver 9.0° RH/LH 56º - 60º 460cc 45.75\" D3/D4 Stealth 2 Driver 10.5° RH/LH 56º - 60º 460cc 45.75\" D3/D4 Stealth 2 Driver 12.0° RH 56º - 60º 460cc 45.75\" D3/D4\nSHAFT (MID-HIGH FLIGHT) Fujikura Ventus Red TR 5 (S, R, A)\nSHAFT (MID FLIGHT) Mitsubishi Diamana S+ 60 (X, S, R)\nGRIP Golf Pride Z-Grip Plus2 Black/Red 0.600 52g\nLAUNCH AND SPIN Mid-High Launch / Mid-Low Spin\nFLIGHT BIAS Neutral\nIt weighs 24g (2g lighter than the original Stealth face)\nIt is outfitted with a 25g rear weight\n© 2022 Taylor Made Golf Company, Inc.",
+      "read": {
+        "lofts": "9.0, 10.5, 12.0",
+        "length": "45.75\"",
+        "lie": "56º - 60º",
+        "sw": "D3/D4",
+        "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-2-driver",
+      "title": "retailer: 2nd Swing, TaylorMade Stealth 2 Driver",
+      "retrieved_at": "2026-11-30T16:12:00Z",
+      "used": true,
+      "quoted": "Available Lofts: 9, 10.5, 12 degrees\nStandard Length: 45.75”\nStock Grip: Golf Pride Z Grip Plus2\nLOFT LIE SIZE LENGTH SWINGWEIGHT LOFT ADJ\n9° 56°-60° 460cc 45.75\" D4 +-2°\n10.5° 56°-60° 460cc 45.75\" D4 +-2°\n12° 56°-60° 460cc 45.75\" D4 +-2°",
+      "read": {
+        "loft_adj": "+-2°"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1783707184876/docs/productspecs/2023/TM22MWD006-Stealth-2-Driver-Sell-Sheet.pdf",
+    "words": "productspecs/2023 sell sheet; copyright line 2022"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-driver-2023: 3 loft variants"
+}

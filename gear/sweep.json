@@ -995,7 +995,8 @@
       "type": "driver",
       "source": "https://www.golfbusinessnews.com/news/new-products/taylormade-launches-brnr-mini-driver/",
       "note": "Mini driver; retail 21 April 2023 per golfbusinessnews.com/news/new-products/taylormade-launches-brnr-mini-driver/. BRNR Mini Copper (April 2024) treated as a colourway variant.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-brnr-mini-2023"
     },
     {
       "id": "club-set-taylormade-stealth-2-driver-2023",
@@ -1006,7 +1007,8 @@
       "model_year": 2023,
       "type": "driver",
       "source": "https://www.golfmonthly.com/features/when-can-i-buy-the-taylormade-stealth-2-driver-and-how-much-will-it-cost",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-2-driver-2023"
     },
     {
       "id": "club-set-taylormade-stealth-2-hd-driver-2023",
@@ -1018,7 +1020,8 @@
       "type": "driver",
       "source": "https://www.golfmonthly.com/features/when-can-i-buy-the-taylormade-stealth-2-driver-and-how-much-will-it-cost",
       "note": "Women's HD is a variant.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-2-hd-driver-2023"
     },
     {
       "id": "club-set-taylormade-stealth-2-plus-driver-2023",
@@ -1029,7 +1032,8 @@
       "model_year": 2023,
       "type": "driver",
       "source": "https://www.golfmonthly.com/features/when-can-i-buy-the-taylormade-stealth-2-driver-and-how-much-will-it-cost",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-stealth-2-plus-driver-2023"
     },
     {
       "id": "club-set-taylormade-kalea-gold-driver-2024",

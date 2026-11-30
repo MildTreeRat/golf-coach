@@ -1,0 +1,79 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 Plus Driver",
+    "year": 2023
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 Plus driver sell sheet PDF",
+      "results": [
+        {
+          "title": "Stealth 2 Plus driver sell sheet",
+          "url": "https://richardballardgolfacademy.com/wp-content/uploads/2023/01/TM22MWD006-Stealth-2-Plus-Driver-Sell-Sheet-v5-HI.pdf"
+        },
+        {
+          "title": "Stealth 2 Plus Driver product page",
+          "url": "https://www.taylormadegolf.com/Stealth-2-Plus-Driver/DW-TA101.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/Stealth-2-Plus-Driver/DW-TA101.html",
+      "title": "Stealth 2 Plus Driver (live)",
+      "retrieved_at": "2026-11-30T16:28:00Z",
+      "used": false,
+      "quoted": "WebFetch status 301 Moved Permanently.",
+      "read": {}
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2023/TM22MWD006-Stealth-2-Plus-Driver-Sell-Sheet-v5-HI.pdf",
+      "title": "maker sell sheet, cache v1794719538282",
+      "retrieved_at": "2026-11-30T16:28:00Z",
+      "used": false,
+      "quoted": "WebFetch status 404 Not Found.",
+      "read": {}
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1779336659920/docs/productspecs/2023/TM22MWD006-Stealth-2-Plus-Driver-Sell-Sheet-v5-HI.pdf",
+      "title": "maker sell sheet, cache v1779336659920",
+      "retrieved_at": "2026-11-30T16:28:00Z",
+      "used": false,
+      "quoted": "WebFetch status 404 Not Found.",
+      "read": {}
+    },
+    {
+      "url": "https://richardballardgolfacademy.com/wp-content/uploads/2023/01/TM22MWD006-Stealth-2-Plus-Driver-Sell-Sheet-v5-HI.pdf",
+      "title": "TaylorMade Stealth 2 Plus driver sell sheet (hosted copy, 2023 specs)",
+      "retrieved_at": "2026-11-30T16:28:00Z",
+      "used": true,
+      "quoted": "CLUB LOFT HAND LIE VOLUME LENGTH SW Stealth 2 Plus Driver 8.0° RH 54°- 58° 460cc 45.75\" D4/D5 Stealth 2 Plus Driver 9.0° RH/LH 54°- 58° 460cc 45.75\" D4/D5 Stealth 2 Plus Driver 10.5° RH/LH 54°- 58° 460cc 45.75\" D4/D5\nSHAFT (MIDFLIGHT) Mitsubishi Kai’li Red 60 (X, S)\nSHAFT (LOW FLIGHT) Project X Hzrdus Black (Gen4) 60 (X/6.5, S/6.0)\nGRIP Golf Pride Z-Grip Plus2 Black/Red 0.600 52g\nLAUNCH AND SPIN Mid-Launch / Low Spin\nFLIGHT BIAS Adjustable\nIt is outfitted with a 15g rear weight\nallowed for the use of a 15g sliding weight\n© 2022 Taylor Made Golf Company, Inc.",
+      "read": {
+        "lofts": "8.0, 9.0, 10.5",
+        "length": "45.75\"",
+        "lie": "54°- 58°",
+        "sw": "D4/D5"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/taylormade/taylormade-stealth-2-drivers/",
+      "title": "Today's Golfer, TaylorMade Stealth 2 drivers review",
+      "retrieved_at": "2026-11-30T16:28:00Z",
+      "used": true,
+      "quoted": "TaylorMade Stealth 2 Plus driver\nLofts: 8°, 9°, 10.5°\nStock shaft: Mitsubishi Kai’li Red (Mid Flight), Project X HZRDUS Black (Low Flight)\nAdjustable hosel: +/-2°\nFlight bias: Adjustable\nLie angle: 56°\nShaft length: 45.75”",
+      "read": {
+        "hosel": "+/-2°",
+        "lie": "56°"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://richardballardgolfacademy.com/wp-content/uploads/2023/01/TM22MWD006-Stealth-2-Plus-Driver-Sell-Sheet-v5-HI.pdf",
+    "words": "filename and copyright line © 2022 Taylor Made Golf Company, Inc.; the sheet is the 2023 Stealth 2 Plus"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-plus-driver-2023: 3 loft variants"
+}

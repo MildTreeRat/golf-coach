@@ -1,0 +1,165 @@
+{
+  "finding_id": "club-set-taylormade-stealth-2-hd-driver-2023",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Stealth 2 HD Driver",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Driver",
+          "model_year": 2023,
+          "head_type": "High Draw",
+          "loft_deg": 9.0,
+          "length_in": 45.5,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Driver",
+          "model_year": 2023,
+          "head_type": "High Draw",
+          "loft_deg": 10.5,
+          "length_in": 45.5,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Driver",
+          "model_year": 2023,
+          "head_type": "High Draw",
+          "loft_deg": 12.0,
+          "length_in": 45.5,
+          "swing_weight": "D2",
+          "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+        }
+      ]
+    },
+    {
+      "id": "women-s-10-5",
+      "name": "Women's 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Driver",
+          "model_year": 2023,
+          "head_type": "High Draw",
+          "loft_deg": 10.5,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "length_in": 44.0,
+          "swing_weight": "C7",
+          "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+        }
+      ]
+    },
+    {
+      "id": "women-s-12-0",
+      "name": "Women's 12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "Stealth 2 HD Driver",
+          "model_year": 2023,
+          "head_type": "High Draw",
+          "loft_deg": 12.0,
+          "shaft_model": "Aldila Ascent Ladies 45",
+          "shaft_flex": "ladies",
+          "length_in": 44.0,
+          "swing_weight": "C7",
+          "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Driver-Sell-Sheet-v5-HI.pdf",
+      "title": "TaylorMade Stealth 2 HD driver sell sheet (2023 specs)",
+      "retrieved_at": "2026-11-30T16:20:00Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.head_type",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.head_type",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.head_type",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.12-0.clubs.driver.grip"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773115531847/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Womens-Driver-Sell-Sheet-v6-H.pdf",
+      "title": "TaylorMade Stealth 2 HD women's driver sell sheet (2023 specs)",
+      "retrieved_at": "2026-11-30T16:20:00Z",
+      "fields": [
+        "variants.women-s-10-5",
+        "variants.women-s-10-5.clubs.driver",
+        "variants.women-s-10-5.clubs.driver.head_type",
+        "variants.women-s-10-5.clubs.driver.loft_deg",
+        "variants.women-s-10-5.clubs.driver.shaft_model",
+        "variants.women-s-10-5.clubs.driver.shaft_flex",
+        "variants.women-s-10-5.clubs.driver.length_in",
+        "variants.women-s-10-5.clubs.driver.swing_weight",
+        "variants.women-s-10-5.clubs.driver.grip",
+        "variants.women-s-12-0",
+        "variants.women-s-12-0.clubs.driver",
+        "variants.women-s-12-0.clubs.driver.head_type",
+        "variants.women-s-12-0.clubs.driver.loft_deg",
+        "variants.women-s-12-0.clubs.driver.shaft_model",
+        "variants.women-s-12-0.clubs.driver.shaft_flex",
+        "variants.women-s-12-0.clubs.driver.length_in",
+        "variants.women-s-12-0.clubs.driver.swing_weight",
+        "variants.women-s-12-0.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:20:00Z",
+  "raw_dir": "raw/club-set-taylormade-stealth-2-hd-driver-2023",
+  "notes": "The women's sheet heads its rows Stealth 2 HD Women's Driver, stored as variants of this model. Lie is 58°-62° on both sheets, so it is blank. The men's shaft is Speeder NX Red 60 (S) and 50 (R, A), two weights, so the shaft is blank. Neither sheet prints a loft sleeve. The 24 g figure is the face and the 30 g is the men's rear weight, not a head weight. The women's sheet says the head is lighter and prints no weight."
+}

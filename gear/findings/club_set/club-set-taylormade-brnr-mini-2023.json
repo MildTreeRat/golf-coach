@@ -1,0 +1,90 @@
+{
+  "finding_id": "club-set-taylormade-brnr-mini-2023",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "BRNR Mini",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "11-5",
+      "name": "11.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "BRNR Mini",
+          "model_year": 2023,
+          "loft_deg": 11.5,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "shaft_model": "UST Mamiya ProForce 65- Retro Burner Edition",
+          "shaft_weight_g": 65.0,
+          "length_in": 43.75,
+          "swing_weight": "D4",
+          "grip": "SuperStroke S Tech Black/Copper"
+        }
+      ]
+    },
+    {
+      "id": "13-5",
+      "name": "13.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "TaylorMade",
+          "model": "BRNR Mini",
+          "model_year": 2023,
+          "loft_deg": 13.5,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "shaft_model": "UST Mamiya ProForce 65- Retro Burner Edition",
+          "shaft_weight_g": 65.0,
+          "length_in": 43.75,
+          "swing_weight": "D4",
+          "grip": "SuperStroke S Tech Black/Copper"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://web.archive.org/web/20230417160341/https://www.taylormadegolf.com/BRNR-Mini-Driver/DW-TA111.html",
+      "title": "TaylorMade BRNR Mini Driver (archived 17 April 2023)",
+      "retrieved_at": "2026-11-30T16:05:00Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.11-5",
+        "variants.11-5.clubs.driver",
+        "variants.11-5.clubs.driver.loft_deg",
+        "variants.11-5.clubs.driver.lie_deg",
+        "variants.11-5.clubs.driver.adjustable_hosel",
+        "variants.11-5.clubs.driver.shaft_model",
+        "variants.11-5.clubs.driver.shaft_weight_g",
+        "variants.11-5.clubs.driver.length_in",
+        "variants.11-5.clubs.driver.swing_weight",
+        "variants.11-5.clubs.driver.grip",
+        "variants.13-5",
+        "variants.13-5.clubs.driver",
+        "variants.13-5.clubs.driver.loft_deg",
+        "variants.13-5.clubs.driver.lie_deg",
+        "variants.13-5.clubs.driver.adjustable_hosel",
+        "variants.13-5.clubs.driver.shaft_model",
+        "variants.13-5.clubs.driver.shaft_weight_g",
+        "variants.13-5.clubs.driver.length_in",
+        "variants.13-5.clubs.driver.swing_weight",
+        "variants.13-5.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T16:05:00Z",
+  "raw_dir": "raw/club-set-taylormade-brnr-mini-2023",
+  "notes": "Two lofts from the archived product page. The shaft table prints S at 4.4° torque and R at 4.5°, so flex and torque are blank; both rows are 65 g. The page's four-degree Loft Sleeve is the hosel. 2nd Swing prints a loft adjustment of +-2° and an X flex the maker's table does not, so the range is not stored. The 2024 Copper colourway was not on this page and was not fetched, so it is not a variant. The live maker page returned 301."
+}

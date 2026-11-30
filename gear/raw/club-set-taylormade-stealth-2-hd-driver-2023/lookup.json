@@ -1,0 +1,58 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "TaylorMade",
+    "model": "Stealth 2 HD Driver",
+    "year": 2023,
+    "notes": "Women's HD is a variant."
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Stealth 2 HD driver sell sheet PDF site:taylormadegolf.com productspecs 2023",
+      "results": [
+        {
+          "title": "Stealth 2 HD driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Driver-Sell-Sheet-v5-HI.pdf"
+        },
+        {
+          "title": "Stealth 2 HD women's driver sell sheet",
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773115531847/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Womens-Driver-Sell-Sheet-v6-H.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Driver-Sell-Sheet-v5-HI.pdf",
+      "title": "TaylorMade Stealth 2 HD driver sell sheet (2023 specs)",
+      "retrieved_at": "2026-11-30T16:20:00Z",
+      "used": true,
+      "quoted": "HIGH DRAW DESIGN WITH FORGIVENESS\nCLUB LOFT HAND LIE VOLUME LENGTH SW Stealth 2 HD Driver 9.0° RH/LH 58°- 62° 460cc 45.5\" D2 Stealth 2 HD Driver 10.5° RH/LH 58°- 62° 460cc 45.5\" D2 Stealth 2 HD Driver 12.0° RH/LH 58°- 62° 460cc 45.5\" D2\nSHAFT (HIGH FLIGHT) Fujikura Speeder NX Red 60 (S), 50 (R, A)\nGRIP Golf Pride Z-Grip Plus2 Black/Red 0.600 52g\nLAUNCH AND SPIN High Launch / Mid Spin\nFLIGHT BIAS Draw\nIt weighs 24g (2g lighter than the original Stealth face)\nIt is outfitted with a massive 30g rear weight\n© 2022 Taylor Made Golf Company, Inc.",
+      "read": {
+        "lofts": "9.0, 10.5, 12.0",
+        "length": "45.5\"",
+        "sw": "D2",
+        "lie": "58°- 62°"
+      }
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773115531847/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Womens-Driver-Sell-Sheet-v6-H.pdf",
+      "title": "TaylorMade Stealth 2 HD women's driver sell sheet (2023 specs)",
+      "retrieved_at": "2026-11-30T16:20:00Z",
+      "used": true,
+      "quoted": "DRIVER\nHIGH DRAW DESIGN WITH FORGIVENESS\nFeaturing lighter head weight than the standard model, Stealth 2 HD Women’s driver is designed to enhance clubhead speed.\nSHAFT (HIGH FLIGHT) Aldila Ascent Ladies 45 (L)\nGRIP (WOMEN’S) Lamkin Ladies Sonar 38g 0.580 Round\nStealth 2 HD Women’s Driver 10.5° RH 58°- 62° 460cc 44\" C7\nStealth 2 HD Women’s Driver 12.0° RH 58°- 62° 460cc 44\" C7\nLAUNCH AND SPIN High Launch / Mid Spin\nFLIGHT BIAS Draw\n© 2022 Taylor Made Golf Company, Inc.",
+      "read": {
+        "lofts": "10.5, 12.0",
+        "length": "44\"",
+        "sw": "C7",
+        "shaft": "Aldila Ascent Ladies 45 (L)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Driver-Sell-Sheet-v5-HI.pdf",
+    "words": "productspecs/2023 sell sheet; copyright line 2022"
+  },
+  "answer": "FOUND club-set-taylormade-stealth-2-hd-driver-2023: 5 variants (3 men's, 2 women's)"
+}

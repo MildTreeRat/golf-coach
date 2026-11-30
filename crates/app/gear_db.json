@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 7,
+  "revision": 8,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -5013,6 +5013,96 @@
       "notes": "Takomo's own page (takomogolf.com/products/iron-201-mkii) answered HTTP 429 on every fetch and no archived copy could be read, so every value is a review site's. Lofts, lies and lengths are golfergeeks.com's table (printed under 'Set Tested', no source named); its 7 iron loft agrees with golfalot and Breaking Eighty. Year 2026 is golfalot's 'Launch Date: January 2026' (NCG: 'The 2026 model'); the item gave none. Shaft and grip are golfalot's 'as standard'; it also mentions 'a choice of different shaft profiles', and reviewers' test sets had KBS Tour 120G stiff and KBS Tour Lite stiff, so flex, shaft material and weight are blank. Offset, head weight, swing weight and finish are blank because no readable page printed them as values (golfalot: 'brushed chrome effect', not classed chrome or satin). golfreviewsguide.com's '5-iron (22 degrees) to gap wedge (46 degrees)' disagrees with the rest and is not used."
     },
     {
+      "finding_id": "club-set-taylormade-brnr-mini-2023",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "BRNR Mini",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "11-5",
+          "name": "11.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "BRNR Mini",
+              "model_year": 2023,
+              "loft_deg": 11.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "shaft_model": "UST Mamiya ProForce 65- Retro Burner Edition",
+              "shaft_weight_g": 65.0,
+              "length_in": 43.75,
+              "swing_weight": "D4",
+              "grip": "SuperStroke S Tech Black/Copper"
+            }
+          ]
+        },
+        {
+          "id": "13-5",
+          "name": "13.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "BRNR Mini",
+              "model_year": 2023,
+              "loft_deg": 13.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "shaft_model": "UST Mamiya ProForce 65- Retro Burner Edition",
+              "shaft_weight_g": 65.0,
+              "length_in": 43.75,
+              "swing_weight": "D4",
+              "grip": "SuperStroke S Tech Black/Copper"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://web.archive.org/web/20230417160341/https://www.taylormadegolf.com/BRNR-Mini-Driver/DW-TA111.html",
+          "title": "TaylorMade BRNR Mini Driver (archived 17 April 2023)",
+          "retrieved_at": "2026-11-30T16:05:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.11-5",
+            "variants.11-5.clubs.driver",
+            "variants.11-5.clubs.driver.loft_deg",
+            "variants.11-5.clubs.driver.lie_deg",
+            "variants.11-5.clubs.driver.adjustable_hosel",
+            "variants.11-5.clubs.driver.shaft_model",
+            "variants.11-5.clubs.driver.shaft_weight_g",
+            "variants.11-5.clubs.driver.length_in",
+            "variants.11-5.clubs.driver.swing_weight",
+            "variants.11-5.clubs.driver.grip",
+            "variants.13-5",
+            "variants.13-5.clubs.driver",
+            "variants.13-5.clubs.driver.loft_deg",
+            "variants.13-5.clubs.driver.lie_deg",
+            "variants.13-5.clubs.driver.adjustable_hosel",
+            "variants.13-5.clubs.driver.shaft_model",
+            "variants.13-5.clubs.driver.shaft_weight_g",
+            "variants.13-5.clubs.driver.length_in",
+            "variants.13-5.clubs.driver.swing_weight",
+            "variants.13-5.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:05:00Z",
+      "raw_dir": "raw/club-set-taylormade-brnr-mini-2023",
+      "notes": "Two lofts from the archived product page. The shaft table prints S at 4.4° torque and R at 4.5°, so flex and torque are blank; both rows are 65 g. The page's four-degree Loft Sleeve is the hosel. 2nd Swing prints a loft adjustment of +-2° and an X flex the maker's table does not, so the range is not stored. The 2024 Copper colourway was not on this page and was not fetched, so it is not a variant. The live maker page returned 301."
+    },
+    {
       "finding_id": "club-set-taylormade-kalea-premier-driver-2022",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -5498,6 +5588,377 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-taylormade-r9-460-2009",
       "notes": "Asked as \"R9 460 10.5°\": the maker sells the R9 460 driver in 8.5°, 9.5°, 10.5° and 11.5°, so this is model \"R9 460\" with the asked loft as variant 10-5. Year 2009 from Golf Monthly's launch report (\"available from May 21, 2009\"). The maker's spec table lists two stock shafts (Aldila REAX 60 in X/S/R/M/L, Aldila REAX 50 in L), so shaft model, flex, weight and torque are blank (all in raw); graphite is Golf Monthly's word, not the maker's. Flight Control Technology changes loft, lie and face angle, but no page printed a loft range or face angle, so both are blank. The 2009 maker spec table is a Flash movie and was not read; the 2011 archived spec page, a 2010 image-only maker spec sheet (not cited) and 2nd Swing agree on every figure."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-2-driver-2023",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Driver",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 Driver",
+              "model_year": 2023,
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 Driver",
+              "model_year": 2023,
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 Driver",
+              "model_year": 2023,
+              "loft_deg": 12.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1783707184876/docs/productspecs/2023/TM22MWD006-Stealth-2-Driver-Sell-Sheet.pdf",
+          "title": "TaylorMade Stealth 2 driver sell sheet (2023 specs)",
+          "retrieved_at": "2026-11-30T16:12:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/drivers/taylormade-stealth-2-driver",
+          "title": "retailer: 2nd Swing, TaylorMade Stealth 2 Driver",
+          "retrieved_at": "2026-11-30T16:12:00Z",
+          "fields": [
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.12-0.clubs.driver.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:12:00Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-2-driver-2023",
+      "notes": "Lie is 56º-60º and swing weight is D3/D4, so both are blank. Two shafts are named, so the shaft is blank. The 24 g figure is the face and the 25 g is the rear weight, not a head weight. The sheet prints no loft sleeve; the hosel is the retailer's +-2° loft adjustment. The retailer prints swing weight D4, and the sheet's D3/D4 is kept by leaving it blank."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-2-hd-driver-2023",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth 2 HD Driver",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 HD Driver",
+              "model_year": 2023,
+              "head_type": "High Draw",
+              "loft_deg": 9.0,
+              "length_in": 45.5,
+              "swing_weight": "D2",
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 HD Driver",
+              "model_year": 2023,
+              "head_type": "High Draw",
+              "loft_deg": 10.5,
+              "length_in": 45.5,
+              "swing_weight": "D2",
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "12-0",
+          "name": "12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 HD Driver",
+              "model_year": 2023,
+              "head_type": "High Draw",
+              "loft_deg": 12.0,
+              "length_in": 45.5,
+              "swing_weight": "D2",
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "women-s-10-5",
+          "name": "Women's 10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 HD Driver",
+              "model_year": 2023,
+              "head_type": "High Draw",
+              "loft_deg": 10.5,
+              "shaft_model": "Aldila Ascent Ladies 45",
+              "shaft_flex": "ladies",
+              "length_in": 44.0,
+              "swing_weight": "C7",
+              "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+            }
+          ]
+        },
+        {
+          "id": "women-s-12-0",
+          "name": "Women's 12.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 HD Driver",
+              "model_year": 2023,
+              "head_type": "High Draw",
+              "loft_deg": 12.0,
+              "shaft_model": "Aldila Ascent Ladies 45",
+              "shaft_flex": "ladies",
+              "length_in": 44.0,
+              "swing_weight": "C7",
+              "grip": "Lamkin Ladies Sonar 38g 0.580 Round"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1794719538282/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Driver-Sell-Sheet-v5-HI.pdf",
+          "title": "TaylorMade Stealth 2 HD driver sell sheet (2023 specs)",
+          "retrieved_at": "2026-11-30T16:20:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.head_type",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.swing_weight",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.head_type",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.swing_weight",
+            "variants.10-5.clubs.driver.grip",
+            "variants.12-0",
+            "variants.12-0.clubs.driver",
+            "variants.12-0.clubs.driver.head_type",
+            "variants.12-0.clubs.driver.loft_deg",
+            "variants.12-0.clubs.driver.length_in",
+            "variants.12-0.clubs.driver.swing_weight",
+            "variants.12-0.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1773115531847/docs/productspecs/2023/TM22MWD006-Stealth-2-HD-Womens-Driver-Sell-Sheet-v6-H.pdf",
+          "title": "TaylorMade Stealth 2 HD women's driver sell sheet (2023 specs)",
+          "retrieved_at": "2026-11-30T16:20:00Z",
+          "fields": [
+            "variants.women-s-10-5",
+            "variants.women-s-10-5.clubs.driver",
+            "variants.women-s-10-5.clubs.driver.head_type",
+            "variants.women-s-10-5.clubs.driver.loft_deg",
+            "variants.women-s-10-5.clubs.driver.shaft_model",
+            "variants.women-s-10-5.clubs.driver.shaft_flex",
+            "variants.women-s-10-5.clubs.driver.length_in",
+            "variants.women-s-10-5.clubs.driver.swing_weight",
+            "variants.women-s-10-5.clubs.driver.grip",
+            "variants.women-s-12-0",
+            "variants.women-s-12-0.clubs.driver",
+            "variants.women-s-12-0.clubs.driver.head_type",
+            "variants.women-s-12-0.clubs.driver.loft_deg",
+            "variants.women-s-12-0.clubs.driver.shaft_model",
+            "variants.women-s-12-0.clubs.driver.shaft_flex",
+            "variants.women-s-12-0.clubs.driver.length_in",
+            "variants.women-s-12-0.clubs.driver.swing_weight",
+            "variants.women-s-12-0.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:20:00Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-2-hd-driver-2023",
+      "notes": "The women's sheet heads its rows Stealth 2 HD Women's Driver, stored as variants of this model. Lie is 58°-62° on both sheets, so it is blank. The men's shaft is Speeder NX Red 60 (S) and 50 (R, A), two weights, so the shaft is blank. Neither sheet prints a loft sleeve. The 24 g figure is the face and the 30 g is the men's rear weight, not a head weight. The women's sheet says the head is lighter and prints no weight."
+    },
+    {
+      "finding_id": "club-set-taylormade-stealth-2-plus-driver-2023",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Stealth 2 Plus Driver",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "8-0",
+          "name": "8.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 Plus Driver",
+              "model_year": 2023,
+              "loft_deg": 8.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "9-0",
+          "name": "9.0°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 Plus Driver",
+              "model_year": 2023,
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "TaylorMade",
+              "model": "Stealth 2 Plus Driver",
+              "model_year": 2023,
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Z-Grip Plus2 Black/Red 0.600 52g"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://richardballardgolfacademy.com/wp-content/uploads/2023/01/TM22MWD006-Stealth-2-Plus-Driver-Sell-Sheet-v5-HI.pdf",
+          "title": "TaylorMade Stealth 2 Plus driver sell sheet (hosted copy, 2023 specs)",
+          "retrieved_at": "2026-11-30T16:28:00Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8-0",
+            "variants.8-0.clubs.driver",
+            "variants.8-0.clubs.driver.loft_deg",
+            "variants.8-0.clubs.driver.length_in",
+            "variants.8-0.clubs.driver.grip",
+            "variants.9-0",
+            "variants.9-0.clubs.driver",
+            "variants.9-0.clubs.driver.loft_deg",
+            "variants.9-0.clubs.driver.length_in",
+            "variants.9-0.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/taylormade/taylormade-stealth-2-drivers/",
+          "title": "Today's Golfer, TaylorMade Stealth 2 drivers review",
+          "retrieved_at": "2026-11-30T16:28:00Z",
+          "fields": [
+            "variants.8-0.clubs.driver.adjustable_hosel",
+            "variants.9-0.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T16:28:00Z",
+      "raw_dir": "raw/club-set-taylormade-stealth-2-plus-driver-2023",
+      "notes": "The maker's product page returned 301 and two demandware URLs for this sheet returned 404, so the sheet is the copy at the academy URL, copyright Taylor Made 2022, filename TM22MWD006. Lie is 54°-58° and swing weight is D4/D5, so both are blank. Two shafts are named, so the shaft is blank. The 15 g figures are the rear weight and the sliding weight, not a head weight. Today's Golfer prints lie 56°, which is not stored. The hosel is that review's +/-2°. A Red Bull colourway page was not fetched, so it is not a variant."
     },
     {
       "finding_id": "club-set-taylormade-stealth-driver-2022",
