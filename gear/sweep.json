@@ -4225,7 +4225,8 @@
       "model_year": 2026,
       "source": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-triple-diamond-2026-golf-ball",
       "note": "New generation, press release dated 2026-04-24",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-callaway-chrome-tour-triple-diamond-2026"
     },
     {
       "id": "ball-callaway-chrome-tour-x-2026",
@@ -4236,7 +4237,8 @@
       "model_year": 2026,
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/06/callaway-introduces-2026-chrome-tour-tour-x-and-soft-golf-balls-schauffele-min-woo-lee-burns-bhatia",
       "note": "Announced 2026-01-06; retail 2026-01-30",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-callaway-chrome-tour-x-2026"
     },
     {
       "id": "club-set-ping-g-le3-driver-2023",

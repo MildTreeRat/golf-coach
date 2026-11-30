@@ -1,0 +1,57 @@
+{
+  "finding_id": "ball-callaway-chrome-tour-x-2026",
+  "kind": "ball",
+  "make": "Callaway",
+  "model": "Chrome Tour X",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 4,
+    "cover": "Tour Level Urethane"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-x-balls/balls-2026-chrome-tour-x.html",
+      "title": "Callaway Chrome Tour X Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:56:42Z",
+      "fields": [
+        "ball.cover"
+      ]
+    },
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-x-balls/balls-2026-chrome-tour-x-yellow.html",
+      "title": "Callaway Chrome Tour X Yellow Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:56:42Z",
+      "fields": [
+        "ball.cover",
+        "variants.yellow"
+      ]
+    },
+    {
+      "url": "https://kr.callawaygolf.com/BALLS/Shop%20by%20Model/CHROMETOUR%20X/BP_020539.html?pid=643226312",
+      "title": "Callaway Korea: Chrome Tour X 26, white",
+      "retrieved_at": "2026-11-30T23:56:42Z",
+      "fields": [
+        "ball.pieces",
+        "variants.white"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:56:42Z",
+  "raw_dir": "raw/ball-callaway-chrome-tour-x-2026",
+  "notes": "Cover is this product page's Tour Level Urethane. The yellow page repeats that heading. The 6 January 2026 release says a high-performance Tour Urethane cover for the lineup, and that phrase is not the string stored. The Korean cover line is not the string stored. Pieces are the Korean table's 4피스 on the Chrome Tour X white page, headed Chrome Tour X 26. Compression is blank. The release's 16% flex modulus is not a compression. Dimples are blank. The pages name Seamless Tour Aero and print no count. White is the Korean table's 화이트. Yellow is the yellow page's Color- Yellow. Triple Track, TruTrack and 360 are other product names on the Korea page and are not colours. The release's Chrome Tour and Chrome Soft sentences are not this finding. Retail was 30 January 2026."
+}

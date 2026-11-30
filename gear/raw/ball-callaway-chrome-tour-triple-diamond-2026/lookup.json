@@ -1,0 +1,108 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Callaway",
+    "model": "Chrome Tour Triple Diamond",
+    "model_year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Chrome Tour Triple Diamond 2026 golf ball site:callawaygolf.com",
+      "results": [
+        {
+          "title": "Chrome Tour Triple Diamond Golf Balls",
+          "url": "https://www.callawaygolf.com/balls/chrome-tour-td-balls/balls-2026-chrome-tour-td.html"
+        },
+        {
+          "title": "Callaway Announces New Chrome Tour Triple Diamond Golf Ball",
+          "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-triple-diamond-2026-golf-ball"
+        },
+        {
+          "title": "Chrome Tour Triple Diamond Triple Track Golf Balls",
+          "url": "https://www.callawaygolf.com/balls/chrome-tour-td-balls/balls-2026-chrome-tour-td-triple-track.html"
+        },
+        {
+          "title": "2026 Chrome Tour Golf Balls",
+          "url": "https://www.callawaygolf.com/chrome-tour-2026"
+        }
+      ]
+    },
+    {
+      "query": "Chrome Tour Triple Diamond 2026 4-piece OR 3-piece OR dimple OR compression yellow white",
+      "results": [
+        {
+          "title": "Carl's Golfland: Callaway Chrome Tour Triple Diamond Golf Balls 2026",
+          "url": "https://www.carlsgolfland.com/callaway-chrome-tour-triple-diamond-white-golf-balls"
+        },
+        {
+          "title": "GolfBox: Callaway Chrome Tour Triple Diamond 2026 Golf Balls",
+          "url": "https://www.golfbox.com.au/balls/callaway-chrome-tour-triple-diamond-2026-golf-balls/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-td-balls/balls-2026-chrome-tour-td.html",
+      "title": "Callaway Chrome Tour Triple Diamond Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "used": true,
+      "quoted": "# Chrome Tour Triple Diamond Golf Balls\n\n$57.99\n\nChrome Tour has set the new gold standard in performance for the best in distance, feel, shot shaping, and control. Now our Chrome Tour Triple Diamond provides all these major-winning performance characteristics in a design for faster swinging players who prefer a consistently penetrating flight, slightly firmer feel, and lower spin on full shots. Every detail has been optimized including a new Seamless Tour Aero, and a high-performance Tour urethane cover.\n\n## FAST: New Tour Fast Mantle\n\nThe revolutionary new Tour Fast Mantle uses a material that offers excellent distance through an optimized core/layer system.\n\n## CONSISTENT: Advanced Seamless Tour Aero\n\nUniquely designed aerodynamic package and industry-leading Precision Technology manufacturing to provide the ultimate in consistency.\n\n## CONTROL: Tour Level Urethane Cover\n\nThis high performance cover is developed for exceptional feel and greenside control.",
+      "read": {
+        "ball.cover": "Tour Level Urethane Cover"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-triple-diamond-2026-golf-ball",
+      "title": "Callaway Golf: Chrome Tour Triple Diamond, 24 April 2026",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "used": true,
+      "quoted": "# Callaway Announces New Chrome Tour Triple Diamond Golf Ball\n\nDate Published: April 24, 2026 Jeff Newton\n\nCARLSBAD, CA. April 24, 2026 – Today Callaway Golf, one of the industry’s leaders in equipment design, performance, and innovation, announced their new Chrome Tour Triple Diamond Golf Balls, available at retail on April 24th.\n\nEvery detail has been optimized including a new Tour Fast Mantle, Seamless Tour Aero, and a high-performance Tour urethane cover.\n\nAnd the high-performance Tour Urethane cover is developed for exceptional feel and greenside control.\n\n“The Tour Fast Mantle is a higher flex modulus, and we’re applying that technology to the Chrome Tour Triple Diamond to ensure that it is an incredibly fast golf ball,” said Eric Loper, Sr. Director of Golf Ball R&D.",
+      "read": {
+        "dated_by": "Date Published: April 24, 2026"
+      }
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-chrome-tour-triple-diamond-white-golf-balls",
+      "title": "retailer: Carl's Golfland, Callaway Chrome Tour Triple Diamond Golf Balls 2026",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "used": true,
+      "quoted": "# Callaway Chrome Tour Triple Diamond Golf Balls 2026\n\nCallaway Chrome Tour Triple Diamond Golf Balls Feature:\n\n- Precision Tour Urethane Cover generates exceptional feel and greenside control\n\n#### Chrome Family Comparison Chart\n\n| Model | Feel | Long Game Spin | Short Game Spin | Workability | Type |\n| --- | --- | --- | --- | --- | --- |\n| Chrome Soft | Soft | Low | High | Medium High | 3 Piece |\n| Chrome Tour | Medium | Low | High | High | 4 Piece |\n| Chrome Tour X | Medium Firm | Mid | Maximum | High | 4 Piece |\n| Chrome Tour ♦♦♦ | Medium Firm | Low | Medium High | Medium High | 4 Piece |",
+      "read": {
+        "ball.pieces": "4 Piece"
+      }
+    },
+    {
+      "url": "https://www.golfbox.com.au/balls/callaway-chrome-tour-triple-diamond-2026-golf-balls/",
+      "title": "retailer: GolfBox, Callaway Chrome Tour Triple Diamond 2026 Golf Balls",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "used": false,
+      "quoted": "## Specifications:\n\n- Feel: Medium\n- Long Game Spin: Low\n- Short Game Spin: High\n- Workability: Medium-high\n- Type 4 Piece\n\nProduct Info\n\nSKU:\nBALL-CG26 CHR TOUR TD DZ WHI\nColour:\nAlignment\nConstruction:\n3 Piece\nPackaging:\nSleeve of 3",
+      "read": {
+        "ball.pieces": "Type 4 Piece; Construction: 3 Piece"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/chrome-tour-2026",
+      "title": "Callaway 2026 Chrome Tour family page",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "used": false,
+      "quoted": "## Chrome Tour Triple Diamond\n\nFor players who want a tour quality ball with fast ball speeds, higher ball flight, greenside control and soft feel.\n\n### Chrome Tour Triple Diamond '25 Golf Balls",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-td-balls/balls-2026-chrome-tour-td-yellow.html",
+      "title": "Callaway Chrome Tour Triple Diamond yellow, not a product page",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "used": false,
+      "quoted": "Callaway Golf\n\n2-YEAR WARRANTY*\n\nCallaway products are backed for two years.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-announces-new-chrome-tour-triple-diamond-2026-golf-ball",
+    "words": "Date Published: April 24, 2026. Available at retail on April 24th."
+  },
+  "answer": "FOUND ball-callaway-chrome-tour-triple-diamond-2026: no colour variants, cover and 4 pieces from 2 pages; blank: compression, dimples, colour."
+}

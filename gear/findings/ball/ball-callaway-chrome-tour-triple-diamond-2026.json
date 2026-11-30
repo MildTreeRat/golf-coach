@@ -1,0 +1,37 @@
+{
+  "finding_id": "ball-callaway-chrome-tour-triple-diamond-2026",
+  "kind": "ball",
+  "make": "Callaway",
+  "model": "Chrome Tour Triple Diamond",
+  "model_year": 2026,
+  "ball": {
+    "pieces": 4,
+    "cover": "Tour Level Urethane"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/balls/chrome-tour-td-balls/balls-2026-chrome-tour-td.html",
+      "title": "Callaway Chrome Tour Triple Diamond Golf Balls, 2026",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "fields": [
+        "ball.cover"
+      ]
+    },
+    {
+      "url": "https://www.carlsgolfland.com/callaway-chrome-tour-triple-diamond-white-golf-balls",
+      "title": "retailer: Carl's Golfland, Callaway Chrome Tour Triple Diamond Golf Balls 2026",
+      "retrieved_at": "2026-11-30T23:55:07Z",
+      "fields": [
+        "ball.pieces"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:55:07Z",
+  "raw_dir": "raw/ball-callaway-chrome-tour-triple-diamond-2026",
+  "notes": "Cover is the product page's Tour Level Urethane. The same page's introduction and the 24 April 2026 release say a high-performance Tour urethane cover, and that phrase is not the string stored. Pieces are Carl's chart row Chrome Tour ♦♦♦, Type 4 Piece. The maker prints no piece count. GolfBox prints Type 4 Piece and Construction 3 Piece, so that page is not a source. Compression is blank. Dimples are blank: the pages name Seamless Tour Aero and print no count. No fetched page printed a colour name. Carl's URL contains white and GolfBox's SKU ends WHI, and neither body printed White. The yellow URL returned no product. Triple Track is a separate model and is not a variant. The family page's Triple Diamond line says higher ball flight and soft feel, which is not this product page, and it lists a '25 ball. Retail was 24 April 2026."
+}
