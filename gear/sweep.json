@@ -1823,7 +1823,8 @@
       "type": "irons",
       "source": "https://irishgolfer.ie/gear/2026/01/08/taylormade-introduces-qi-max-and-qi-max-hl-irons",
       "note": "Qi4D-era game-improvement irons, announced Jan 8, 2026; one review says Jan 29 retail.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi-max-2026"
     },
     {
       "id": "club-set-taylormade-qi-max-hl-2026",
@@ -1835,7 +1836,8 @@
       "type": "irons",
       "source": "https://irishgolfer.ie/gear/2026/01/08/taylormade-introduces-qi-max-and-qi-max-hl-irons",
       "note": "Lighter Qi Max, announced Jan 8, 2026; could be held as a Qi Max variant.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-qi-max-hl-2026"
     },
     {
       "id": "club-set-taylormade-hi-toe-3-2022",
@@ -1895,7 +1897,8 @@
       "type": "wedge",
       "source": "https://golfwrx.com/784158/taylormade-unveils-new-hi-toe-5-wedges/",
       "note": "Announced Aug 2026, retail Sept 3, 2026.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-hi-toe-5-2026"
     },
     {
       "id": "club-set-taylormade-spider-gt-2022",
@@ -1979,7 +1982,8 @@
       "type": "putter",
       "source": "https://golfalot.com/brand/taylormade/taylormade-updates-spider-putters-for-2026",
       "note": "New Spider Tour family, online June 2, retail June 4, 2026. Heads: Spider Tour, Tour X, Tour F, Tour V, shown with Torched PVD finish.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-spider-tour-2026"
     },
     {
       "id": "club-set-taylormade-spider-zt-max-2026",

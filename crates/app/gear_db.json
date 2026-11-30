@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 19,
+  "revision": 20,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -5103,6 +5103,278 @@
       "notes": "Two lofts from the archived product page. The shaft table prints S at 4.4° torque and R at 4.5°, so flex and torque are blank; both rows are 65 g. The page's four-degree Loft Sleeve is the hosel. 2nd Swing prints a loft adjustment of +-2° and an X flex the maker's table does not, so the range is not stored. The 2024 Copper colourway was not on this page and was not fetched, so it is not a variant. The live maker page returned 301."
     },
     {
+      "finding_id": "club-set-taylormade-hi-toe-5-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Hi-Toe 5",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "50-09-ats",
+          "name": "50.09 ATS",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "TaylorMade",
+              "model": "Hi-Toe 5",
+              "model_year": 2026,
+              "head_type": "fully forged from soft carbon steel",
+              "loft_deg": 50.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 9.0,
+              "grind": "ATS",
+              "length_in": 35.5,
+              "swing_weight": "D3",
+              "grip": "SuperStroke Crossline 2.0 Noir / Cuivre 52 g 0,580"
+            }
+          ]
+        },
+        {
+          "id": "60-10-ats",
+          "name": "60.10 ATS",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "TaylorMade",
+              "model": "Hi-Toe 5",
+              "model_year": 2026,
+              "head_type": "fully forged from soft carbon steel",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "ATS",
+              "length_in": 35.0,
+              "swing_weight": "D5",
+              "grip": "SuperStroke Crossline 2.0 Noir / Cuivre 52 g 0,580"
+            }
+          ]
+        },
+        {
+          "id": "60-11-atv",
+          "name": "60.11 ATV",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "TaylorMade",
+              "model": "Hi-Toe 5",
+              "model_year": 2026,
+              "head_type": "fully forged from soft carbon steel",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 11.0,
+              "grind": "ATV",
+              "length_in": 35.0,
+              "swing_weight": "D5",
+              "grip": "SuperStroke Crossline 2.0 Noir / Cuivre 52 g 0,580"
+            }
+          ]
+        },
+        {
+          "id": "60-12-atx",
+          "name": "60.12 ATX",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "TaylorMade",
+              "model": "Hi-Toe 5",
+              "model_year": 2026,
+              "head_type": "fully forged from soft carbon steel",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "ATX",
+              "length_in": 35.0,
+              "swing_weight": "D5",
+              "grip": "SuperStroke Crossline 2.0 Noir / Cuivre 52 g 0,580"
+            }
+          ]
+        },
+        {
+          "id": "60-14-atw",
+          "name": "60.14 ATW",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "TaylorMade",
+              "model": "Hi-Toe 5",
+              "model_year": 2026,
+              "head_type": "fully forged from soft carbon steel",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 14.0,
+              "grind": "ATW",
+              "length_in": 35.0,
+              "swing_weight": "D3",
+              "grip": "SuperStroke Crossline 2.0 Noir / Cuivre 52 g 0,580"
+            }
+          ]
+        },
+        {
+          "id": "60-08-atc",
+          "name": "60.08 ATC",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "TaylorMade",
+              "model": "Hi-Toe 5",
+              "model_year": 2026,
+              "head_type": "fully forged from soft carbon steel",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "ATC",
+              "length_in": 35.0,
+              "swing_weight": "D5",
+              "grip": "SuperStroke Crossline 2.0 Noir / Cuivre 52 g 0,580"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "wedge"
+      },
+      "sources": [
+        {
+          "url": "https://www.todays-golfer.com/news-and-events/equipment-news/taylormade-reveal-hi-toe-5-wedges/",
+          "title": "Today's Golfer: TaylorMade Hi-Toe 5 wedges",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "variants.50-09-ats",
+            "variants.50-09-ats.clubs.gw",
+            "variants.50-09-ats.clubs.gw.head_type",
+            "variants.50-09-ats.clubs.gw.lie_deg",
+            "variants.50-09-ats.clubs.gw.bounce_deg",
+            "variants.50-09-ats.clubs.gw.grind",
+            "variants.50-09-ats.clubs.gw.length_in",
+            "variants.50-09-ats.clubs.gw.swing_weight",
+            "variants.60-10-ats",
+            "variants.60-10-ats.clubs.lw",
+            "variants.60-10-ats.clubs.lw.head_type",
+            "variants.60-10-ats.clubs.lw.lie_deg",
+            "variants.60-10-ats.clubs.lw.bounce_deg",
+            "variants.60-10-ats.clubs.lw.grind",
+            "variants.60-10-ats.clubs.lw.length_in",
+            "variants.60-10-ats.clubs.lw.swing_weight",
+            "variants.60-11-atv",
+            "variants.60-11-atv.clubs.lw",
+            "variants.60-11-atv.clubs.lw.head_type",
+            "variants.60-11-atv.clubs.lw.lie_deg",
+            "variants.60-11-atv.clubs.lw.bounce_deg",
+            "variants.60-11-atv.clubs.lw.grind",
+            "variants.60-11-atv.clubs.lw.length_in",
+            "variants.60-11-atv.clubs.lw.swing_weight",
+            "variants.60-12-atx",
+            "variants.60-12-atx.clubs.lw",
+            "variants.60-12-atx.clubs.lw.head_type",
+            "variants.60-12-atx.clubs.lw.lie_deg",
+            "variants.60-12-atx.clubs.lw.bounce_deg",
+            "variants.60-12-atx.clubs.lw.grind",
+            "variants.60-12-atx.clubs.lw.length_in",
+            "variants.60-12-atx.clubs.lw.swing_weight",
+            "variants.60-14-atw",
+            "variants.60-14-atw.clubs.lw",
+            "variants.60-14-atw.clubs.lw.head_type",
+            "variants.60-14-atw.clubs.lw.lie_deg",
+            "variants.60-14-atw.clubs.lw.bounce_deg",
+            "variants.60-14-atw.clubs.lw.grind",
+            "variants.60-14-atw.clubs.lw.length_in",
+            "variants.60-14-atw.clubs.lw.swing_weight",
+            "variants.60-08-atc",
+            "variants.60-08-atc.clubs.lw",
+            "variants.60-08-atc.clubs.lw.head_type",
+            "variants.60-08-atc.clubs.lw.lie_deg",
+            "variants.60-08-atc.clubs.lw.bounce_deg",
+            "variants.60-08-atc.clubs.lw.grind",
+            "variants.60-08-atc.clubs.lw.swing_weight",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/Hi-Toe-5-Wedge/DW-TC708.html?lang=en_CA",
+          "title": "TaylorMade Hi-Toe 5 wedge page, Canada",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "variants.50-09-ats",
+            "variants.50-09-ats.clubs.gw",
+            "variants.50-09-ats.clubs.gw.lie_deg",
+            "variants.50-09-ats.clubs.gw.bounce_deg",
+            "variants.50-09-ats.clubs.gw.grind",
+            "variants.50-09-ats.clubs.gw.length_in",
+            "variants.50-09-ats.clubs.gw.swing_weight",
+            "variants.50-09-ats.clubs.gw.grip",
+            "variants.60-10-ats",
+            "variants.60-10-ats.clubs.lw",
+            "variants.60-10-ats.clubs.lw.lie_deg",
+            "variants.60-10-ats.clubs.lw.bounce_deg",
+            "variants.60-10-ats.clubs.lw.grind",
+            "variants.60-10-ats.clubs.lw.length_in",
+            "variants.60-10-ats.clubs.lw.swing_weight",
+            "variants.60-10-ats.clubs.lw.grip",
+            "variants.60-11-atv",
+            "variants.60-11-atv.clubs.lw",
+            "variants.60-11-atv.clubs.lw.lie_deg",
+            "variants.60-11-atv.clubs.lw.bounce_deg",
+            "variants.60-11-atv.clubs.lw.grind",
+            "variants.60-11-atv.clubs.lw.length_in",
+            "variants.60-11-atv.clubs.lw.swing_weight",
+            "variants.60-11-atv.clubs.lw.grip",
+            "variants.60-12-atx",
+            "variants.60-12-atx.clubs.lw",
+            "variants.60-12-atx.clubs.lw.lie_deg",
+            "variants.60-12-atx.clubs.lw.bounce_deg",
+            "variants.60-12-atx.clubs.lw.grind",
+            "variants.60-12-atx.clubs.lw.length_in",
+            "variants.60-12-atx.clubs.lw.swing_weight",
+            "variants.60-12-atx.clubs.lw.grip",
+            "variants.60-14-atw",
+            "variants.60-14-atw.clubs.lw",
+            "variants.60-14-atw.clubs.lw.lie_deg",
+            "variants.60-14-atw.clubs.lw.bounce_deg",
+            "variants.60-14-atw.clubs.lw.grind",
+            "variants.60-14-atw.clubs.lw.length_in",
+            "variants.60-14-atw.clubs.lw.swing_weight",
+            "variants.60-14-atw.clubs.lw.grip",
+            "variants.60-08-atc",
+            "variants.60-08-atc.clubs.lw",
+            "variants.60-08-atc.clubs.lw.lie_deg",
+            "variants.60-08-atc.clubs.lw.bounce_deg",
+            "variants.60-08-atc.clubs.lw.grind",
+            "variants.60-08-atc.clubs.lw.length_in",
+            "variants.60-08-atc.clubs.lw.swing_weight",
+            "variants.60-08-atc.clubs.lw.grip"
+          ]
+        },
+        {
+          "url": "https://golfreviewsguide.com/taylormade-hi-toe-5-wedges/",
+          "title": "review: Golf Reviews Guide, TaylorMade Hi-Toe 5 wedges",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "variants.50-09-ats.clubs.gw",
+            "variants.50-09-ats.clubs.gw.loft_deg",
+            "variants.60-10-ats.clubs.lw",
+            "variants.60-10-ats.clubs.lw.loft_deg",
+            "variants.60-11-atv.clubs.lw",
+            "variants.60-11-atv.clubs.lw.loft_deg",
+            "variants.60-12-atx.clubs.lw",
+            "variants.60-12-atx.clubs.lw.loft_deg",
+            "variants.60-14-atw.clubs.lw",
+            "variants.60-14-atw.clubs.lw.loft_deg",
+            "variants.60-08-atc.clubs.lw",
+            "variants.60-08-atc.clubs.lw.loft_deg",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "raw_dir": "raw/club-set-taylormade-hi-toe-5-2026",
+      "notes": "The loft column prints 50.09 and the bounce column prints 9; the loft stored is 50. Golf Reviews Guide calls the range 50 degree gap wedges to 60 degree lob wedges, which is what slots the 50.09 as a gap wedge and the 60s as lob wedges. 52.09, 54.10, 56.10, 58.10, 58.11, 58.12, 58.14 and 58.08 are not clubs: no fetched page named those lofts gap, sand or lob. Today's Golfer prints the ATC length as N/A; the Canadian page prints 35,00 po, stored on the 60.08. The shaft is blank: KBS Hi-Rev 2.0 and UST Recoil DART. Today's Golfer prints the graphite at 80 and the Canadian page prints 90 g. The 50.09 and the 60.08 are right hand only. ATC is custom only. Stock finish is Aged Copper. Satin Chrome is custom. The face is described as raw, and another page also names PVD black, so finish is blank. Preorder 6 August 2026, retail 3 September 2026."
+    },
+    {
       "finding_id": "club-set-taylormade-kalea-gold-driver-2024",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -5918,6 +6190,472 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-taylormade-p790-2019",
       "notes": "Read from TaylorMade's own product page for this model (SKU DW-AL464) through two Wayback copies, 2019-08-20 (marked Pre-Order Now!) and 2020-09-29, whose spec tables are identical: the live URL now redirects to the 2021 P790 (DW-TA228), and WebFetch cannot reach web.archive.org, so both copies were downloaded with curl and their text extracted with html.parser. The maker's page prints no year; 2019 is Golf Monthly's \"2019 TaylorMade P790 Irons Revealed\" (12 August 2019) and the press release's \"The all-new 2019 P·790\". The AW is gw. swing_weight is printed as steel/graphite (D2/D0, D3/D1). set_composition is the 2019 copy's set options; the press release says \"offered in 4I-PW\". Stock shaft, material and flex are blank: the maker names three stock shafts (True Temper Dynamic Gold 105 VSS, UST Recoil 780 and 760 with SMACWRAP) in Regular, Stiff and X-Stiff. head_shape is blank: the maker says forged hollow body, a players iron. Bounce, finish, colours, head and shaft weights, COR and conformance were printed by no page read. This is not the 2017 P790 (DW-WZ711), whose page prints more offset in the 3 to 6 irons (3.9, 3.6, 3.3, 3.0 mm) and separate steel lengths, nor the P790 Black, P790 Ti or P790 UDI, which are separate products."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi-max-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 18.5,
+          "lie_deg": 61.5,
+          "offset_mm": 5.1,
+          "length_in": 39.125,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "5i",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 21.0,
+          "lie_deg": 62.0,
+          "offset_mm": 4.7,
+          "length_in": 38.5,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "6i",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 24.0,
+          "lie_deg": 62.5,
+          "offset_mm": 4.3,
+          "length_in": 37.88,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "7i",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 28.0,
+          "lie_deg": 63.0,
+          "offset_mm": 3.9,
+          "length_in": 37.25,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "8i",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 32.5,
+          "lie_deg": 63.5,
+          "offset_mm": 3.4,
+          "length_in": 36.75,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "9i",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 37.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.9,
+          "length_in": 36.25,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "pw",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 42.5,
+          "lie_deg": 64.5,
+          "offset_mm": 2.4,
+          "length_in": 35.75,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "gw",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 48.0,
+          "lie_deg": 64.5,
+          "offset_mm": 1.9,
+          "length_in": 35.5,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "sw",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 54.0,
+          "lie_deg": 64.5,
+          "offset_mm": 1.4,
+          "length_in": 35.25,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        },
+        {
+          "club": "lw",
+          "make": "TaylorMade",
+          "model": "Qi Max",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 58.0,
+          "lie_deg": 64.5,
+          "offset_mm": 1.3,
+          "length_in": 35.0,
+          "grip": "SuperStroke Crossline 360 Black 47g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789877478245/docs/productspecs/2026/irons/2026-Qi-Max-Irons.pdf",
+          "title": "TaylorMade 2026 Qi Max irons spec sheet",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "clubs.*.head_type",
+            "clubs.4i.offset_mm",
+            "clubs.5i.offset_mm",
+            "clubs.6i.offset_mm",
+            "clubs.7i.offset_mm",
+            "clubs.8i.offset_mm",
+            "clubs.pw.offset_mm",
+            "clubs.gw.offset_mm",
+            "clubs.sw.offset_mm",
+            "clubs.lw.offset_mm",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.golfdiscount.com/products/taylormade-qi-max-irons-2026",
+          "title": "retailer: Golf Discount, TaylorMade Qi Max Irons",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "clubs.*.offset_mm",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1234957-qi-max-iron-press-release.html?lang=en_CA",
+          "title": "TaylorMade Qi Max and Qi Max HL irons press release, 8 January 2026",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "raw_dir": "raw/club-set-taylormade-qi-max-2026",
+      "notes": "The sell sheet's 9-iron offset extracted as 2.9m; Golf Discount prints 2.9mm, which is stored. Swing weight is blank: the sheet prints a steel build and a graphite build. The shaft is blank: KBS Max 85 MT (S, R) and REAX by KBS (75S, 65R, 55A). The lob wedge is right hand only on the sheet; 4-iron through sand wedge are RH/LH. Preorder 8 January 2026, retail 29 January 2026. The sheet is copyright 2025. Qi Max HL is a separate model."
+    },
+    {
+      "finding_id": "club-set-taylormade-qi-max-hl-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "5i",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 23.5,
+              "lie_deg": 62.0,
+              "offset_mm": 5.2,
+              "length_in": 37.5,
+              "swing_weight": "C0",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            },
+            {
+              "club": "6i",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 27.0,
+              "lie_deg": 62.5,
+              "offset_mm": 4.8,
+              "length_in": 36.88,
+              "swing_weight": "C0",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            },
+            {
+              "club": "7i",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 31.0,
+              "lie_deg": 63.0,
+              "offset_mm": 4.3,
+              "length_in": 36.25,
+              "swing_weight": "C0",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            },
+            {
+              "club": "8i",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 35.5,
+              "lie_deg": 63.5,
+              "offset_mm": 3.7,
+              "length_in": 35.75,
+              "swing_weight": "C0",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            },
+            {
+              "club": "9i",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 40.0,
+              "lie_deg": 64.0,
+              "offset_mm": 3.2,
+              "length_in": 35.25,
+              "swing_weight": "C0",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            },
+            {
+              "club": "pw",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 44.5,
+              "lie_deg": 64.5,
+              "offset_mm": 2.8,
+              "length_in": 34.75,
+              "swing_weight": "C0",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            },
+            {
+              "club": "gw",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 50.0,
+              "lie_deg": 64.5,
+              "offset_mm": 2.2,
+              "length_in": 34.5,
+              "swing_weight": "C0",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            },
+            {
+              "club": "sw",
+              "make": "TaylorMade",
+              "model": "Qi Max HL",
+              "model_year": 2026,
+              "head_type": "game improvement iron",
+              "loft_deg": 55.0,
+              "lie_deg": 64.5,
+              "offset_mm": 1.4,
+              "length_in": 34.25,
+              "swing_weight": "C1",
+              "grip": "SuperStroke Crossline Lite 360 Black 42g"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "5i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 23.5,
+          "lie_deg": 62.0,
+          "offset_mm": 5.2,
+          "length_in": 38.5,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "6i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 27.0,
+          "lie_deg": 62.5,
+          "offset_mm": 4.8,
+          "length_in": 37.88,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "7i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 31.0,
+          "lie_deg": 63.0,
+          "offset_mm": 4.3,
+          "length_in": 37.25,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "8i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 35.5,
+          "lie_deg": 63.5,
+          "offset_mm": 3.7,
+          "length_in": 36.75,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "9i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 40.0,
+          "lie_deg": 64.0,
+          "offset_mm": 3.2,
+          "length_in": 36.25,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "pw",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 44.5,
+          "lie_deg": 64.5,
+          "offset_mm": 2.8,
+          "length_in": 35.75,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "gw",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 50.0,
+          "lie_deg": 64.5,
+          "offset_mm": 2.2,
+          "length_in": 35.5,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "sw",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 55.0,
+          "lie_deg": 64.5,
+          "offset_mm": 1.4,
+          "length_in": 35.25,
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789877478245/docs/productspecs/2026/irons/2026-Qi-Max-HL-Irons.pdf",
+          "title": "TaylorMade 2026 Qi Max HL irons spec sheet",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "appearance.head_shape",
+            "variants.women-s",
+            "variants.women-s.clubs.*",
+            "variants.women-s.clubs.*.head_type",
+            "variants.women-s.clubs.*.loft_deg",
+            "variants.women-s.clubs.*.lie_deg",
+            "variants.women-s.clubs.*.offset_mm",
+            "variants.women-s.clubs.*.swing_weight",
+            "variants.women-s.clubs.*.grip"
+          ]
+        },
+        {
+          "url": "https://de.taylormadegolf.eu/Qi-Max-HL-Irons/DW-TC680.html?lang=de_DE",
+          "title": "TaylorMade Qi Max HL Eisen product page, Germany",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "variants.women-s",
+            "variants.women-s.clubs.*",
+            "variants.women-s.clubs.*.loft_deg",
+            "variants.women-s.clubs.*.lie_deg",
+            "variants.women-s.clubs.*.length_in",
+            "variants.women-s.clubs.*.swing_weight"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1234957-qi-max-iron-press-release.html?lang=en_CA",
+          "title": "TaylorMade Qi Max and Qi Max HL irons press release, 8 January 2026",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "raw_dir": "raw/club-set-taylormade-qi-max-hl-2026",
+      "notes": "Standard swing weight is blank: the sell sheet prints steel C9 (sand wedge D0) and graphite C7 (sand wedge C8). The German page prints D0/C8 and D1/C9, which are not stored. Women's is a variant. The German page prints a length row one inch under the sheet's, and both pages print women's swing weight C0 (sand wedge C1). Women's offset is the sheet's single offset row; the German page prints no offset. The shaft is blank: KBS MAX Lite (S, R) and REAX HL by KBS (50S, 50R, 50A, 45L). The German shaft tables' grams and torque are not stored, and 45 is not a weight. The German page's SuperStroke at 47 g and Tour Velvet are not the sheet's grip. The release says the lofts are 3° weaker than Qi Max; the sheet's lofts are stored. No 4-iron and no lob wedge. The 56 g figure is a mass difference, not a head weight. Preorder 8 January 2026, retail 29 January 2026. The sheet is copyright 2025."
     },
     {
       "finding_id": "club-set-taylormade-qi10-driver-2024",
@@ -10012,6 +10750,141 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-taylormade-r9-460-2009",
       "notes": "Asked as \"R9 460 10.5°\": the maker sells the R9 460 driver in 8.5°, 9.5°, 10.5° and 11.5°, so this is model \"R9 460\" with the asked loft as variant 10-5. Year 2009 from Golf Monthly's launch report (\"available from May 21, 2009\"). The maker's spec table lists two stock shafts (Aldila REAX 60 in X/S/R/M/L, Aldila REAX 50 in L), so shaft model, flex, weight and torque are blank (all in raw); graphite is Golf Monthly's word, not the maker's. Flight Control Technology changes loft, lie and face angle, but no page printed a loft range or face angle, so both are blank. The 2009 maker spec table is a Flash movie and was not read; the 2011 archived spec page, a 2010 image-only maker spec sheet (not cited) and 2nd Swing agree on every figure."
+    },
+    {
+      "finding_id": "club-set-taylormade-spider-tour-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Spider Tour",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "spider-tour",
+          "name": "Spider Tour",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "Spider Tour",
+              "model_year": 2026,
+              "head_type": "classic Spider shape",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "shaft_model": "KBS CT Putter 120 Stepless black"
+            }
+          ]
+        },
+        {
+          "id": "spider-tour-x",
+          "name": "Spider Tour X",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "Spider Tour",
+              "model_year": 2026,
+              "head_type": "high-MOI mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "shaft_model": "KBS CT Putter 120 Stepless black",
+              "grip": "SuperStroke Pistol 1.0"
+            }
+          ]
+        },
+        {
+          "id": "spider-tour-f",
+          "name": "Spider Tour F",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "Spider Tour",
+              "model_year": 2026,
+              "head_type": "fang-style mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "shaft_model": "KBS CT Putter 120 Stepless black",
+              "grip": "SuperStroke Pistol 1.0"
+            }
+          ]
+        },
+        {
+          "id": "spider-tour-v",
+          "name": "Spider Tour V",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "Spider Tour",
+              "model_year": 2026,
+              "head_type": "blade-like Spider",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "shaft_model": "KBS CT Putter 120 Stepless black",
+              "grip": "SuperStroke Pistol 1.0"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter",
+        "finish": "black"
+      },
+      "sources": [
+        {
+          "url": "https://golf.com/gear/putters/taylormades-2026-spider-tour-torched/",
+          "title": "GOLF.com: TaylorMade 2026 Spider Tour line",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "appearance.head_shape",
+            "appearance.finish",
+            "variants.spider-tour",
+            "variants.spider-tour.clubs.putter",
+            "variants.spider-tour.clubs.putter.head_type",
+            "variants.spider-tour.clubs.putter.loft_deg",
+            "variants.spider-tour.clubs.putter.lie_deg",
+            "variants.spider-tour.clubs.putter.shaft_model",
+            "variants.spider-tour-x",
+            "variants.spider-tour-x.clubs.putter",
+            "variants.spider-tour-x.clubs.putter.head_type",
+            "variants.spider-tour-x.clubs.putter.loft_deg",
+            "variants.spider-tour-x.clubs.putter.lie_deg",
+            "variants.spider-tour-x.clubs.putter.shaft_model",
+            "variants.spider-tour-x.clubs.putter.grip",
+            "variants.spider-tour-f",
+            "variants.spider-tour-f.clubs.putter",
+            "variants.spider-tour-f.clubs.putter.head_type",
+            "variants.spider-tour-f.clubs.putter.loft_deg",
+            "variants.spider-tour-f.clubs.putter.lie_deg",
+            "variants.spider-tour-f.clubs.putter.shaft_model",
+            "variants.spider-tour-f.clubs.putter.grip",
+            "variants.spider-tour-v",
+            "variants.spider-tour-v.clubs.putter",
+            "variants.spider-tour-v.clubs.putter.head_type",
+            "variants.spider-tour-v.clubs.putter.loft_deg",
+            "variants.spider-tour-v.clubs.putter.lie_deg",
+            "variants.spider-tour-v.clubs.putter.shaft_model",
+            "variants.spider-tour-v.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/news-and-events/equipment-news/taylormade-spider-putters-2026/",
+          "title": "Today's Golfer: TaylorMade Spider putters 2026",
+          "retrieved_at": "2026-11-30T21:23:36Z",
+          "fields": [
+            "variants.spider-tour",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "raw_dir": "raw/club-set-taylormade-spider-tour-2026",
+      "notes": "Four head shapes are the variants. Hosel and toe-hang options are not a spec field, so they stay in the raw file. Length is blank: stock is 35 inches, every right-hand putter is also offered at 34, and the Spider Tour and Spider Tour X Small Slant at 33. The Spider Tour grip is blank because the counterbalance hosel comes with a 13.75 inch SuperStroke 2.0 XL and the other stock grip is the Pistol 1.0. 120 in the shaft name is not stored as a weight. The Spider Tour V and the Spider Tour F L-Neck are right hand only. Center-of-gravity depths are not a head weight. Finish is the torched PVD. Spider ZT Max is a separate model and is not in this finding. On sale 4 June 2026."
     },
     {
       "finding_id": "club-set-taylormade-stealth-2-driver-2023",

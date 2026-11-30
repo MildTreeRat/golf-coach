@@ -1,0 +1,279 @@
+{
+  "finding_id": "club-set-taylormade-qi-max-hl-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi Max HL",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "women-s",
+      "name": "Women's",
+      "clubs": [
+        {
+          "club": "5i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 23.5,
+          "lie_deg": 62.0,
+          "offset_mm": 5.2,
+          "length_in": 37.5,
+          "swing_weight": "C0",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "6i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 27.0,
+          "lie_deg": 62.5,
+          "offset_mm": 4.8,
+          "length_in": 36.88,
+          "swing_weight": "C0",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "7i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 31.0,
+          "lie_deg": 63.0,
+          "offset_mm": 4.3,
+          "length_in": 36.25,
+          "swing_weight": "C0",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "8i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 35.5,
+          "lie_deg": 63.5,
+          "offset_mm": 3.7,
+          "length_in": 35.75,
+          "swing_weight": "C0",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "9i",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 40.0,
+          "lie_deg": 64.0,
+          "offset_mm": 3.2,
+          "length_in": 35.25,
+          "swing_weight": "C0",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "pw",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 44.5,
+          "lie_deg": 64.5,
+          "offset_mm": 2.8,
+          "length_in": 34.75,
+          "swing_weight": "C0",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "gw",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 50.0,
+          "lie_deg": 64.5,
+          "offset_mm": 2.2,
+          "length_in": 34.5,
+          "swing_weight": "C0",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        },
+        {
+          "club": "sw",
+          "make": "TaylorMade",
+          "model": "Qi Max HL",
+          "model_year": 2026,
+          "head_type": "game improvement iron",
+          "loft_deg": 55.0,
+          "lie_deg": 64.5,
+          "offset_mm": 1.4,
+          "length_in": 34.25,
+          "swing_weight": "C1",
+          "grip": "SuperStroke Crossline Lite 360 Black 42g"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "5i",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 23.5,
+      "lie_deg": 62.0,
+      "offset_mm": 5.2,
+      "length_in": 38.5,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    },
+    {
+      "club": "6i",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 27.0,
+      "lie_deg": 62.5,
+      "offset_mm": 4.8,
+      "length_in": 37.88,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    },
+    {
+      "club": "7i",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 31.0,
+      "lie_deg": 63.0,
+      "offset_mm": 4.3,
+      "length_in": 37.25,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    },
+    {
+      "club": "8i",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 35.5,
+      "lie_deg": 63.5,
+      "offset_mm": 3.7,
+      "length_in": 36.75,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    },
+    {
+      "club": "9i",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 40.0,
+      "lie_deg": 64.0,
+      "offset_mm": 3.2,
+      "length_in": 36.25,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    },
+    {
+      "club": "pw",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 44.5,
+      "lie_deg": 64.5,
+      "offset_mm": 2.8,
+      "length_in": 35.75,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    },
+    {
+      "club": "gw",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 50.0,
+      "lie_deg": 64.5,
+      "offset_mm": 2.2,
+      "length_in": 35.5,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    },
+    {
+      "club": "sw",
+      "make": "TaylorMade",
+      "model": "Qi Max HL",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 55.0,
+      "lie_deg": 64.5,
+      "offset_mm": 1.4,
+      "length_in": 35.25,
+      "grip": "SuperStroke Crossline Lite 360 Black 42g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789877478245/docs/productspecs/2026/irons/2026-Qi-Max-HL-Irons.pdf",
+      "title": "TaylorMade 2026 Qi Max HL irons spec sheet",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "appearance.head_shape",
+        "variants.women-s",
+        "variants.women-s.clubs.*",
+        "variants.women-s.clubs.*.head_type",
+        "variants.women-s.clubs.*.loft_deg",
+        "variants.women-s.clubs.*.lie_deg",
+        "variants.women-s.clubs.*.offset_mm",
+        "variants.women-s.clubs.*.swing_weight",
+        "variants.women-s.clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://de.taylormadegolf.eu/Qi-Max-HL-Irons/DW-TC680.html?lang=de_DE",
+      "title": "TaylorMade Qi Max HL Eisen product page, Germany",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "variants.women-s",
+        "variants.women-s.clubs.*",
+        "variants.women-s.clubs.*.loft_deg",
+        "variants.women-s.clubs.*.lie_deg",
+        "variants.women-s.clubs.*.length_in",
+        "variants.women-s.clubs.*.swing_weight"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1234957-qi-max-iron-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi Max and Qi Max HL irons press release, 8 January 2026",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:23:36Z",
+  "raw_dir": "raw/club-set-taylormade-qi-max-hl-2026",
+  "notes": "Standard swing weight is blank: the sell sheet prints steel C9 (sand wedge D0) and graphite C7 (sand wedge C8). The German page prints D0/C8 and D1/C9, which are not stored. Women's is a variant. The German page prints a length row one inch under the sheet's, and both pages print women's swing weight C0 (sand wedge C1). Women's offset is the sheet's single offset row; the German page prints no offset. The shaft is blank: KBS MAX Lite (S, R) and REAX HL by KBS (50S, 50R, 50A, 45L). The German shaft tables' grams and torque are not stored, and 45 is not a weight. The German page's SuperStroke at 47 g and Tour Velvet are not the sheet's grip. The release says the lofts are 3° weaker than Qi Max; the sheet's lofts are stored. No 4-iron and no lob wedge. The 56 g figure is a mass difference, not a head weight. Preorder 8 January 2026, retail 29 January 2026. The sheet is copyright 2025."
+}

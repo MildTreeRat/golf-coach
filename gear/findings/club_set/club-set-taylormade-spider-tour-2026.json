@@ -1,0 +1,135 @@
+{
+  "finding_id": "club-set-taylormade-spider-tour-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Spider Tour",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "spider-tour",
+      "name": "Spider Tour",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "Spider Tour",
+          "model_year": 2026,
+          "head_type": "classic Spider shape",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "shaft_model": "KBS CT Putter 120 Stepless black"
+        }
+      ]
+    },
+    {
+      "id": "spider-tour-x",
+      "name": "Spider Tour X",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "Spider Tour",
+          "model_year": 2026,
+          "head_type": "high-MOI mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "shaft_model": "KBS CT Putter 120 Stepless black",
+          "grip": "SuperStroke Pistol 1.0"
+        }
+      ]
+    },
+    {
+      "id": "spider-tour-f",
+      "name": "Spider Tour F",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "Spider Tour",
+          "model_year": 2026,
+          "head_type": "fang-style mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "shaft_model": "KBS CT Putter 120 Stepless black",
+          "grip": "SuperStroke Pistol 1.0"
+        }
+      ]
+    },
+    {
+      "id": "spider-tour-v",
+      "name": "Spider Tour V",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "Spider Tour",
+          "model_year": 2026,
+          "head_type": "blade-like Spider",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "shaft_model": "KBS CT Putter 120 Stepless black",
+          "grip": "SuperStroke Pistol 1.0"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "mallet_putter",
+    "finish": "black"
+  },
+  "sources": [
+    {
+      "url": "https://golf.com/gear/putters/taylormades-2026-spider-tour-torched/",
+      "title": "GOLF.com: TaylorMade 2026 Spider Tour line",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "appearance.head_shape",
+        "appearance.finish",
+        "variants.spider-tour",
+        "variants.spider-tour.clubs.putter",
+        "variants.spider-tour.clubs.putter.head_type",
+        "variants.spider-tour.clubs.putter.loft_deg",
+        "variants.spider-tour.clubs.putter.lie_deg",
+        "variants.spider-tour.clubs.putter.shaft_model",
+        "variants.spider-tour-x",
+        "variants.spider-tour-x.clubs.putter",
+        "variants.spider-tour-x.clubs.putter.head_type",
+        "variants.spider-tour-x.clubs.putter.loft_deg",
+        "variants.spider-tour-x.clubs.putter.lie_deg",
+        "variants.spider-tour-x.clubs.putter.shaft_model",
+        "variants.spider-tour-x.clubs.putter.grip",
+        "variants.spider-tour-f",
+        "variants.spider-tour-f.clubs.putter",
+        "variants.spider-tour-f.clubs.putter.head_type",
+        "variants.spider-tour-f.clubs.putter.loft_deg",
+        "variants.spider-tour-f.clubs.putter.lie_deg",
+        "variants.spider-tour-f.clubs.putter.shaft_model",
+        "variants.spider-tour-f.clubs.putter.grip",
+        "variants.spider-tour-v",
+        "variants.spider-tour-v.clubs.putter",
+        "variants.spider-tour-v.clubs.putter.head_type",
+        "variants.spider-tour-v.clubs.putter.loft_deg",
+        "variants.spider-tour-v.clubs.putter.lie_deg",
+        "variants.spider-tour-v.clubs.putter.shaft_model",
+        "variants.spider-tour-v.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/news-and-events/equipment-news/taylormade-spider-putters-2026/",
+      "title": "Today's Golfer: TaylorMade Spider putters 2026",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "variants.spider-tour",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:23:36Z",
+  "raw_dir": "raw/club-set-taylormade-spider-tour-2026",
+  "notes": "Four head shapes are the variants. Hosel and toe-hang options are not a spec field, so they stay in the raw file. Length is blank: stock is 35 inches, every right-hand putter is also offered at 34, and the Spider Tour and Spider Tour X Small Slant at 33. The Spider Tour grip is blank because the counterbalance hosel comes with a 13.75 inch SuperStroke 2.0 XL and the other stock grip is the Pistol 1.0. 120 in the shaft name is not stored as a weight. The Spider Tour V and the Spider Tour F L-Neck are right hand only. Center-of-gravity depths are not a head weight. Finish is the torched PVD. Spider ZT Max is a separate model and is not in this finding. On sale 4 June 2026."
+}

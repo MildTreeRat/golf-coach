@@ -1,0 +1,187 @@
+{
+  "finding_id": "club-set-taylormade-qi-max-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Qi Max",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 18.5,
+      "lie_deg": 61.5,
+      "offset_mm": 5.1,
+      "length_in": 39.125,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "5i",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 21.0,
+      "lie_deg": 62.0,
+      "offset_mm": 4.7,
+      "length_in": 38.5,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "6i",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 24.0,
+      "lie_deg": 62.5,
+      "offset_mm": 4.3,
+      "length_in": 37.88,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "7i",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 28.0,
+      "lie_deg": 63.0,
+      "offset_mm": 3.9,
+      "length_in": 37.25,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "8i",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 32.5,
+      "lie_deg": 63.5,
+      "offset_mm": 3.4,
+      "length_in": 36.75,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "9i",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 37.0,
+      "lie_deg": 64.0,
+      "offset_mm": 2.9,
+      "length_in": 36.25,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "pw",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 42.5,
+      "lie_deg": 64.5,
+      "offset_mm": 2.4,
+      "length_in": 35.75,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "gw",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 48.0,
+      "lie_deg": 64.5,
+      "offset_mm": 1.9,
+      "length_in": 35.5,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "sw",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 54.0,
+      "lie_deg": 64.5,
+      "offset_mm": 1.4,
+      "length_in": 35.25,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    },
+    {
+      "club": "lw",
+      "make": "TaylorMade",
+      "model": "Qi Max",
+      "model_year": 2026,
+      "head_type": "game improvement iron",
+      "loft_deg": 58.0,
+      "lie_deg": 64.5,
+      "offset_mm": 1.3,
+      "length_in": 35.0,
+      "grip": "SuperStroke Crossline 360 Black 47g"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-TMaG-Library/en_US/v1789877478245/docs/productspecs/2026/irons/2026-Qi-Max-Irons.pdf",
+      "title": "TaylorMade 2026 Qi Max irons spec sheet",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "clubs.*.head_type",
+        "clubs.4i.offset_mm",
+        "clubs.5i.offset_mm",
+        "clubs.6i.offset_mm",
+        "clubs.7i.offset_mm",
+        "clubs.8i.offset_mm",
+        "clubs.pw.offset_mm",
+        "clubs.gw.offset_mm",
+        "clubs.sw.offset_mm",
+        "clubs.lw.offset_mm",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.golfdiscount.com/products/taylormade-qi-max-irons-2026",
+      "title": "retailer: Golf Discount, TaylorMade Qi Max Irons",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "clubs.*.offset_mm",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1234957-qi-max-iron-press-release.html?lang=en_CA",
+      "title": "TaylorMade Qi Max and Qi Max HL irons press release, 8 January 2026",
+      "retrieved_at": "2026-11-30T21:23:36Z",
+      "fields": [
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:23:36Z",
+  "raw_dir": "raw/club-set-taylormade-qi-max-2026",
+  "notes": "The sell sheet's 9-iron offset extracted as 2.9m; Golf Discount prints 2.9mm, which is stored. Swing weight is blank: the sheet prints a steel build and a graphite build. The shaft is blank: KBS Max 85 MT (S, R) and REAX by KBS (75S, 65R, 55A). The lob wedge is right hand only on the sheet; 4-iron through sand wedge are RH/LH. Preorder 8 January 2026, retail 29 January 2026. The sheet is copyright 2025. Qi Max HL is a separate model."
+}
