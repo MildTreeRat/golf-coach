@@ -1,0 +1,131 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Triple Diamond Driver",
+    "model_year": 2026,
+    "notes": "retail 2026-02-13"
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Triple Diamond Driver 2026 specifications loft lie length",
+      "results": [
+        {
+          "title": "Quantum Triple Diamond Driver | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html"
+        },
+        {
+          "title": "DRIVERS FAIRWAYS HYBRIDS",
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf"
+        },
+        {
+          "title": "TRIPLE DIAMOND DRIVER",
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-td-sell-sheet-final.pdf"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Quantum Triple Diamond Driver stock shaft Fujikura Ventus Black 2026",
+      "results": [
+        {
+          "title": "Callaway Golf Europe | Quantum Triple Diamond Driver",
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html"
+        },
+        {
+          "title": "Callaway Quantum Triple Diamond driver review",
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/callaway-quantum-triple-diamond-driver-review/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html",
+      "title": "Callaway Quantum Triple Diamond Driver product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "# Quantum Triple Diamond Driver\n\n| Loft | Availability | Standard Length | Lie | CC |\n| --- | --- | --- | --- | --- |\n| 8° (Adjustable) | RH | 45.75\" | 57.0° | 450 |\n| 9° (Adjustable) | RH/LH | 45.75\" | 57.0° | 450 |\n| 10.5° (Adjustable) | RH/LH | 45.75\" | 57.0° | 450 |\n\n## Advanced Perimeter Weighting (APW) – Neutral & Fade Settings\n\nThe refined 10g weight system lets you adjust for a neutral or fade setup, helping you fine-tune shot shape and launch direction.\n\n## Tour-Validated Shape\n\nTour-inspired and compact, Quantum Triple Diamond is built for better players who want lower spin, workability, and a penetrating flight. A deeper face, fade-ready weighting, and a Tour-validated, 450cc shape deliver the speed and control better players demand.",
+      "read": {
+        "variants.8.clubs.driver.loft_deg": "8°",
+        "variants.8.clubs.driver.lie_deg": "57.0°",
+        "variants.8.clubs.driver.length_in": "45.75\"",
+        "variants.9.clubs.driver.loft_deg": "9°",
+        "variants.9.clubs.driver.lie_deg": "57.0°",
+        "variants.9.clubs.driver.length_in": "45.75\"",
+        "variants.10-5.clubs.driver.loft_deg": "10.5°",
+        "variants.10-5.clubs.driver.lie_deg": "57.0°",
+        "variants.10-5.clubs.driver.length_in": "45.75\"",
+        "appearance.head_shape": "Driver"
+      }
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "| | QUANTUM TRIPLE DIAMOND | | |\n| CLUB | 8˚ | 9˚ | 10.5˚ |\n| LIE | 57˚ | 57˚ | 57˚ |\n| CC | 450 CC | 450 CC | 450 CC |\n| LENGTH | 45.75” | 45.75” | 45.75” |\n| AVAILABILITY | RH | RH/LH | RH/LH |",
+      "read": {
+        "variants.8.clubs.driver.loft_deg": "8˚",
+        "variants.8.clubs.driver.lie_deg": "57˚",
+        "variants.8.clubs.driver.length_in": "45.75”",
+        "variants.9.clubs.driver.loft_deg": "9˚",
+        "variants.10-5.clubs.driver.loft_deg": "10.5˚"
+      }
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html",
+      "title": "Callaway Golf Europe Quantum Triple Diamond Driver product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "### Mens Quantum Triple Diamond Driver Product Specs\n\n| Loft | Availability | Standard Length | Lie | CC |\n| --- | --- | --- | --- | --- |\n| 8° (Adjustable) | RH | 45.75\" | 57.0° | 450 |\n| 9° (Adjustable) | RH/LH | 45.75\" | 57.0° | 450 |\n| 10.5° (Adjustable) | RH/LH | 45.75\" | 57.0° | 450 |\n\n#### DENALI FROST SILVER\n\n| MANUFACTURER | SWINGWEIGHT | FLEX | WEIGHT CLASS | LAUNCH |\n| --- | --- | --- | --- | --- |\n| PROJECT X | D2 | Stiff | 50g | MID |\n\n#### VENTUS BLACK\n\n| MANUFACTURER | SWINGWEIGHT | FLEX | WEIGHT CLASS | LAUNCH |\n| --- | --- | --- | --- | --- |\n| FUJIKURA | D2 | Stiff | 60g | LOW-MID |\n| FUJIKURA | D2 | X-Stiff | 60g | LOW-MID |\n| FUJIKURA | D3 | Stiff | 70g | LOW-MID |\n| FUJIKURA | D3 | X-Stiff | 70g | LOW-MID |",
+      "read": {
+        "variants.8.clubs.driver.loft_deg": "8°",
+        "variants.8.clubs.driver.lie_deg": "57.0°",
+        "variants.8.clubs.driver.length_in": "45.75\"",
+        "shafts": "Project X Denali Frost Silver 50g; Fujikura Ventus Black 60g and 70g"
+      }
+    },
+    {
+      "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-td-sell-sheet-final.pdf",
+      "title": "Callaway Quantum Triple Diamond driver sell sheet",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "SHAFTS\n\nFUJIKURA VENTUS BLACK 60g (S, X)\n\n| | QUANTUM TRIPLE DIAMOND | | |\n| --- | --- | --- | --- |\n| CLUB | 8˚ | 9˚ | 10.5˚ |\n| LIE | 57˚ | 57˚ | 57˚ |\n| CC | 450 CC | 450 CC | 450 CC |\n| LENGTH | 45.75” | 45.75” | 45.75” |\n| LH AVAILABILITY | No | Custom Only | Custom Only |\n\nGRIP\n\nGOLF PRIDE TOUR VELVET 360",
+      "read": {
+        "variants.8.clubs.driver.loft_deg": "8˚",
+        "variants.8.clubs.driver.lie_deg": "57˚",
+        "variants.8.clubs.driver.length_in": "45.75”",
+        "variants.8.clubs.driver.grip": "GOLF PRIDE TOUR VELVET 360",
+        "lh": "No / Custom Only / Custom Only"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/callaway-quantum-triple-diamond-driver-review/",
+      "title": "review: Today's Golfer, Callaway Quantum Triple Diamond driver",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "| Lofts | 8˚(RH), 9˚ 10.5˚ (RH/LH) |\n| Head Size | 450cc |\n| Standard Length | 45.75\" |\n| Stock Shafts | FUJIKURA VENTUS BLACK60g (S, X), 70g (S, X), TRUE TEMPER DENALI FROST SILVER 50g (S) |\n\nYou also get plenty of adjustability, with adjustable perimeter weighting and the OptiFit hosel allowing you to fine-tune launch and spin.\n\nLaunched: January 16, 2026\n\nLofts: 8° (RH) / 9° / 10.5° (RH/LH)\n\nStandard Shaft Length: 45.75”\n\nStock Shaft Options: FUJIKURA VENTUS BLACK60g (S, X), 70g (S, X), TRUE TEMPER DENALI FROST SILVER 50g (S)\n\nStock Grip: Golf Pride Tour Velvet 360",
+      "read": {
+        "variants.8.clubs.driver.loft_deg": "8°",
+        "variants.9.clubs.driver.loft_deg": "9°",
+        "variants.10-5.clubs.driver.loft_deg": "10.5°",
+        "variants.8.clubs.driver.length_in": "45.75\"",
+        "variants.8.clubs.driver.grip": "Golf Pride Tour Velvet 360"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+      "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons and Hybrids",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "Date Published: January 16, 2026 Jeff Newton\n\nCARLSBAD, CA – January 16, 2026 – Callaway Golf, a leader in equipment design, performance, and innovation, today announced the all-new Quantum family of Drivers, Fairway Woods, Irons, and Hybrids.\n\nQuantum Drivers are available in Max, Max Fast, Max D, Triple Diamond, and Triple Diamond Max to maximize performance for players ranging from amateurs to the world’s best Tour professionals.\n\nQuantum Drivers, Fairway Woods, and Hybrids will all be available at retail in the U.S. starting February 13th and the irons will be available at U.S. retail starting on February 27.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+    "words": "Date Published: January 16, 2026. Quantum Drivers are available in Max, Max Fast, Max D, Triple Diamond, and Triple Diamond Max. Retail in the U.S. starting February 13th."
+  },
+  "answer": "FOUND club-set-callaway-quantum-triple-diamond-driver-2026: 3 variants, loft lie length hosel and grip from the product page, the spec chart, the sell sheet and Today's Golfer; blank: shaft (three stock shafts), swing weight (D2 and D3), shaft weight (weight class), loft range (no degree span)."
+}

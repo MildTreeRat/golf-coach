@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 24,
+  "revision": 25,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -1945,6 +1945,346 @@
       "notes": "Six variants, so the base clubs are empty: 9.0°, 10.5° and 12.0° at 45.75\", and the same three lofts at the chart's women's length of 44.5\". The 9.0° and the 10.5° are right and left; the 12.0° is right hand only. Lie is 59.0° on every column, including the women's length. Two men's shafts are printed, True Temper Denali Frost Silver 50g (R) and Mitsubishi Chemical Vanquish 40g (R2), so the men's shaft is blank. The women's shaft is Mitsubishi Chemical Eldio 40g, labeled WMS, so flex is blank and 40 is the weight. The men's grip is Golf Pride Tour Velvet 360. The women's grip is Lamkin ST Soft. The sell sheet's availability row extracted as Custom Only beside the word grip, and that row is not stored. OptiFit is eight configurations, and no degree span is printed, so loft range is blank. Swing weight is blank. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names the Max D driver and retail on 13 February."
     },
     {
+      "finding_id": "club-set-callaway-quantum-max-d-fairway-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max D Fairway",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "3hl",
+          "name": "3HL",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Callaway",
+              "model": "Quantum Max D Fairway",
+              "model_year": 2026,
+              "loft_deg": 16.5,
+              "lie_deg": 58.0,
+              "adjustable_hosel": true,
+              "length_in": 43.25,
+              "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+            }
+          ]
+        },
+        {
+          "id": "3w-womens",
+          "name": "3W Womens",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Callaway",
+              "model": "Quantum Max D Fairway",
+              "model_year": 2026,
+              "loft_deg": 15.0,
+              "lie_deg": 58.0,
+              "adjustable_hosel": true,
+              "length_in": 42.0,
+              "swing_weight": "C6"
+            }
+          ]
+        },
+        {
+          "id": "3hl-womens",
+          "name": "3HL Womens",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Callaway",
+              "model": "Quantum Max D Fairway",
+              "model_year": 2026,
+              "loft_deg": 16.5,
+              "lie_deg": 58.0,
+              "adjustable_hosel": true,
+              "length_in": 42.0,
+              "swing_weight": "C6"
+            }
+          ]
+        },
+        {
+          "id": "5w-womens",
+          "name": "5W Womens",
+          "clubs": [
+            {
+              "club": "5w",
+              "make": "Callaway",
+              "model": "Quantum Max D Fairway",
+              "model_year": 2026,
+              "loft_deg": 18.0,
+              "lie_deg": 58.5,
+              "adjustable_hosel": true,
+              "length_in": 41.5,
+              "swing_weight": "C6"
+            }
+          ]
+        },
+        {
+          "id": "7w-womens",
+          "name": "7W Womens",
+          "clubs": [
+            {
+              "club": "7w",
+              "make": "Callaway",
+              "model": "Quantum Max D Fairway",
+              "model_year": 2026,
+              "loft_deg": 21.5,
+              "lie_deg": 59.0,
+              "length_in": 41.0,
+              "swing_weight": "C6"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Callaway",
+          "model": "Quantum Max D Fairway",
+          "model_year": 2026,
+          "loft_deg": 15.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "length_in": 43.25,
+          "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+        },
+        {
+          "club": "5w",
+          "make": "Callaway",
+          "model": "Quantum Max D Fairway",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "length_in": 42.75,
+          "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+        },
+        {
+          "club": "7w",
+          "make": "Callaway",
+          "model": "Quantum Max D Fairway",
+          "model_year": 2026,
+          "loft_deg": 21.5,
+          "lie_deg": 59.0,
+          "length_in": 42.25,
+          "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-d.html",
+          "title": "Callaway Quantum Max D Fairway Woods product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-d-womens.html",
+          "title": "Callaway Women's Quantum Max D Fairway Woods product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.3w-womens",
+            "variants.3w-womens.clubs.3w",
+            "variants.3w-womens.clubs.3w.loft_deg",
+            "variants.3w-womens.clubs.3w.lie_deg",
+            "variants.3w-womens.clubs.3w.length_in",
+            "variants.3w-womens.clubs.3w.adjustable_hosel",
+            "variants.3hl-womens",
+            "variants.3hl-womens.clubs.3w",
+            "variants.3hl-womens.clubs.3w.loft_deg",
+            "variants.3hl-womens.clubs.3w.lie_deg",
+            "variants.3hl-womens.clubs.3w.length_in",
+            "variants.3hl-womens.clubs.3w.adjustable_hosel",
+            "variants.5w-womens",
+            "variants.5w-womens.clubs.5w",
+            "variants.5w-womens.clubs.5w.loft_deg",
+            "variants.5w-womens.clubs.5w.lie_deg",
+            "variants.5w-womens.clubs.5w.length_in",
+            "variants.5w-womens.clubs.5w.adjustable_hosel",
+            "variants.7w-womens",
+            "variants.7w-womens.clubs.7w",
+            "variants.7w-womens.clubs.7w.loft_deg",
+            "variants.7w-womens.clubs.7w.lie_deg",
+            "variants.7w-womens.clubs.7w.length_in"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel",
+            "variants.3w-womens",
+            "variants.3w-womens.clubs.3w",
+            "variants.3w-womens.clubs.3w.loft_deg",
+            "variants.3w-womens.clubs.3w.lie_deg",
+            "variants.3w-womens.clubs.3w.length_in",
+            "variants.3w-womens.clubs.3w.adjustable_hosel",
+            "variants.3hl-womens",
+            "variants.3hl-womens.clubs.3w",
+            "variants.3hl-womens.clubs.3w.loft_deg",
+            "variants.3hl-womens.clubs.3w.lie_deg",
+            "variants.3hl-womens.clubs.3w.length_in",
+            "variants.3hl-womens.clubs.3w.adjustable_hosel",
+            "variants.5w-womens",
+            "variants.5w-womens.clubs.5w",
+            "variants.5w-womens.clubs.5w.loft_deg",
+            "variants.5w-womens.clubs.5w.lie_deg",
+            "variants.5w-womens.clubs.5w.length_in",
+            "variants.5w-womens.clubs.5w.adjustable_hosel",
+            "variants.7w-womens",
+            "variants.7w-womens.clubs.7w",
+            "variants.7w-womens.clubs.7w.loft_deg",
+            "variants.7w-womens.clubs.7w.lie_deg",
+            "variants.7w-womens.clubs.7w.length_in"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-d.html",
+          "title": "Callaway Golf Europe Quantum Max D Fairway Woods product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-d-womens.html",
+          "title": "Callaway Golf Europe Women's Quantum Max D Fairway Woods product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.3w-womens",
+            "variants.3w-womens.clubs.3w",
+            "variants.3w-womens.clubs.3w.loft_deg",
+            "variants.3w-womens.clubs.3w.lie_deg",
+            "variants.3w-womens.clubs.3w.length_in",
+            "variants.3w-womens.clubs.3w.adjustable_hosel",
+            "variants.3hl-womens",
+            "variants.3hl-womens.clubs.3w",
+            "variants.3hl-womens.clubs.3w.loft_deg",
+            "variants.3hl-womens.clubs.3w.lie_deg",
+            "variants.3hl-womens.clubs.3w.length_in",
+            "variants.3hl-womens.clubs.3w.adjustable_hosel",
+            "variants.5w-womens",
+            "variants.5w-womens.clubs.5w",
+            "variants.5w-womens.clubs.5w.loft_deg",
+            "variants.5w-womens.clubs.5w.lie_deg",
+            "variants.5w-womens.clubs.5w.length_in",
+            "variants.5w-womens.clubs.5w.adjustable_hosel",
+            "variants.7w-womens",
+            "variants.7w-womens.clubs.7w",
+            "variants.7w-womens.clubs.7w.loft_deg",
+            "variants.7w-womens.clubs.7w.lie_deg",
+            "variants.7w-womens.clubs.7w.length_in",
+            "variants.3w-womens.clubs.3w.swing_weight",
+            "variants.3hl-womens.clubs.3w.swing_weight",
+            "variants.5w-womens.clubs.5w.swing_weight",
+            "variants.7w-womens.clubs.7w.swing_weight"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/callaway-quantum-max-d-fairway-wood-26-men",
+          "title": "retailer: Golfio, Callaway Quantum Max D Fairway Wood",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "clubs.3w.grip",
+            "clubs.5w.grip",
+            "clubs.7w.grip",
+            "variants.3hl.clubs.3w.grip",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-d-fairway-2026",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base. The 3HL at 16.5° is a variant, right hand only, and the 7-wood is right hand only. The 3-wood and the 5-wood are right and left. Women's lengths are a variant of each head, from the women's product page, and they match the spec chart's WMS column. The 7-wood is not marked Adjustable, and OptiFit4 is headed 3W-5W, so the 7-wood hosel is blank. The US page says seven configurations and the Europe page says eight, and neither prints a degree span, so loft range is blank. The men's shaft is blank. The Europe page prints Mitsubishi Chemical Vanquish at weight class 40g and 50g, and True Temper Denali Frost Silver at 50g and 60g. Swing weight on those rows is D1, D2 and D3, so it is blank. The column is Weight Class, so no shaft weight is stored. One men's grip, Golf Pride Tour Velvet 360 Black Cap Chev 50g. The women's shaft row names Mitsubishi Chemical, flex L, weight class 40g and swing weight C6. The model name is not printed and flex is the letter L, so the women's shaft, flex and weight are blank. Swing weight C6 is stored. The women's grip is not printed. The 40g in Speed Wave 2.0 is weight placed low and forward. The spec chart also prints the other Quantum fairways; those sections are not this finding. The year is the 16 January 2026 press release, which names Max D among the fairway woods and retail on 13 February."
+    },
+    {
       "finding_id": "club-set-callaway-quantum-max-driver-2026",
       "kind": "club_set",
       "make": "Callaway",
@@ -2074,6 +2414,332 @@
       "retrieved_at": "2026-11-30T22:09:40Z",
       "raw_dir": "raw/club-set-callaway-quantum-max-driver-2026",
       "notes": "Three lofts, so the base clubs are empty. The 9.0° and the 10.5° are right and left. The 12.0° is left-hand custom only on the product page and on the spec chart. Golfio prints the 12° as RH/LH with a custom-only mark, and that hand is not stored. There is no women's length on this model's chart. Two shafts are printed, True Temper Denali Frost Silver and Mitsubishi Chemical Vanquish, and the product page says a listed shaft weight is a weight class, so the shaft, its weight and the swing weight are blank. One grip, Golf Pride Tour Velvet 360 Black Cap Chev 50g. The 50g is in the grip name. The 10g figure is the sole weight. OptiFit is eight configurations, and no degree span is printed on the maker's page, so loft range is blank. A USA 250 colourway page was not fetched, so it is not a variant. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names the Max driver and retail on 13 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-fairway-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max Fairway",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "3hl",
+          "name": "3HL",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Callaway",
+              "model": "Quantum Max Fairway",
+              "model_year": 2026,
+              "loft_deg": 16.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 43.25,
+              "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+            }
+          ]
+        },
+        {
+          "id": "3w-womens",
+          "name": "3W Womens",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Callaway",
+              "model": "Quantum Max Fairway",
+              "model_year": 2026,
+              "loft_deg": 15.0,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_material": "graphite",
+              "length_in": 42.0,
+              "swing_weight": "C6"
+            }
+          ]
+        },
+        {
+          "id": "3hl-womens",
+          "name": "3HL Womens",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Callaway",
+              "model": "Quantum Max Fairway",
+              "model_year": 2026,
+              "loft_deg": 16.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_material": "graphite",
+              "length_in": 42.0,
+              "swing_weight": "C6"
+            }
+          ]
+        },
+        {
+          "id": "5w-womens",
+          "name": "5W Womens",
+          "clubs": [
+            {
+              "club": "5w",
+              "make": "Callaway",
+              "model": "Quantum Max Fairway",
+              "model_year": 2026,
+              "loft_deg": 18.0,
+              "lie_deg": 57.5,
+              "adjustable_hosel": true,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_material": "graphite",
+              "length_in": 41.5,
+              "swing_weight": "C6"
+            }
+          ]
+        },
+        {
+          "id": "7w-womens",
+          "name": "7W Womens",
+          "clubs": [
+            {
+              "club": "7w",
+              "make": "Callaway",
+              "model": "Quantum Max Fairway",
+              "model_year": 2026,
+              "loft_deg": 21.0,
+              "lie_deg": 58.0,
+              "shaft_model": "Mitsubishi Eldio White/Silver 40",
+              "shaft_material": "graphite",
+              "length_in": 41.0,
+              "swing_weight": "C6"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Callaway",
+          "model": "Quantum Max Fairway",
+          "model_year": 2026,
+          "loft_deg": 15.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 43.25,
+          "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+        },
+        {
+          "club": "5w",
+          "make": "Callaway",
+          "model": "Quantum Max Fairway",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "lie_deg": 57.5,
+          "adjustable_hosel": true,
+          "length_in": 42.75,
+          "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+        },
+        {
+          "club": "7w",
+          "make": "Callaway",
+          "model": "Quantum Max Fairway",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 58.0,
+          "length_in": 42.25,
+          "grip": "Golf Pride Tour Velvet 360 Black Cap Chev 50g"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max.html",
+          "title": "Callaway Quantum Max Fairway Woods product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel",
+            "variants.3w-womens",
+            "variants.3w-womens.clubs.3w",
+            "variants.3w-womens.clubs.3w.loft_deg",
+            "variants.3w-womens.clubs.3w.lie_deg",
+            "variants.3w-womens.clubs.3w.length_in",
+            "variants.3w-womens.clubs.3w.adjustable_hosel",
+            "variants.3hl-womens",
+            "variants.3hl-womens.clubs.3w",
+            "variants.3hl-womens.clubs.3w.loft_deg",
+            "variants.3hl-womens.clubs.3w.lie_deg",
+            "variants.3hl-womens.clubs.3w.length_in",
+            "variants.3hl-womens.clubs.3w.adjustable_hosel",
+            "variants.5w-womens",
+            "variants.5w-womens.clubs.5w",
+            "variants.5w-womens.clubs.5w.loft_deg",
+            "variants.5w-womens.clubs.5w.lie_deg",
+            "variants.5w-womens.clubs.5w.length_in",
+            "variants.5w-womens.clubs.5w.adjustable_hosel",
+            "variants.7w-womens",
+            "variants.7w-womens.clubs.7w",
+            "variants.7w-womens.clubs.7w.loft_deg",
+            "variants.7w-womens.clubs.7w.lie_deg",
+            "variants.7w-womens.clubs.7w.length_in"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max.html",
+          "title": "Callaway Golf Europe Quantum Max Fairway Woods product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-womens.html",
+          "title": "Callaway Golf Europe Women's Quantum Max Fairway Woods product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.3w-womens",
+            "variants.3w-womens.clubs.3w",
+            "variants.3w-womens.clubs.3w.loft_deg",
+            "variants.3w-womens.clubs.3w.lie_deg",
+            "variants.3w-womens.clubs.3w.length_in",
+            "variants.3w-womens.clubs.3w.adjustable_hosel",
+            "variants.3hl-womens",
+            "variants.3hl-womens.clubs.3w",
+            "variants.3hl-womens.clubs.3w.loft_deg",
+            "variants.3hl-womens.clubs.3w.lie_deg",
+            "variants.3hl-womens.clubs.3w.length_in",
+            "variants.3hl-womens.clubs.3w.adjustable_hosel",
+            "variants.5w-womens",
+            "variants.5w-womens.clubs.5w",
+            "variants.5w-womens.clubs.5w.loft_deg",
+            "variants.5w-womens.clubs.5w.lie_deg",
+            "variants.5w-womens.clubs.5w.length_in",
+            "variants.5w-womens.clubs.5w.adjustable_hosel",
+            "variants.7w-womens",
+            "variants.7w-womens.clubs.7w",
+            "variants.7w-womens.clubs.7w.loft_deg",
+            "variants.7w-womens.clubs.7w.lie_deg",
+            "variants.7w-womens.clubs.7w.length_in",
+            "variants.3w-womens.clubs.3w.shaft_model",
+            "variants.3w-womens.clubs.3w.shaft_material",
+            "variants.3hl-womens.clubs.3w.shaft_model",
+            "variants.3hl-womens.clubs.3w.shaft_material",
+            "variants.5w-womens.clubs.5w.shaft_model",
+            "variants.5w-womens.clubs.5w.shaft_material",
+            "variants.7w-womens.clubs.7w.shaft_model",
+            "variants.7w-womens.clubs.7w.shaft_material",
+            "variants.3w-womens.clubs.3w.swing_weight",
+            "variants.3hl-womens.clubs.3w.swing_weight",
+            "variants.5w-womens.clubs.5w.swing_weight",
+            "variants.7w-womens.clubs.7w.swing_weight"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/callaway-quantum-max-fairway-wood-26-men",
+          "title": "retailer: Golfio, Callaway Quantum Max Fairway Wood",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.3w.loft_deg",
+            "clubs.3w.lie_deg",
+            "clubs.3w.length_in",
+            "clubs.3w.adjustable_hosel",
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "clubs.7w",
+            "clubs.7w.loft_deg",
+            "clubs.7w.lie_deg",
+            "clubs.7w.length_in",
+            "variants.3hl",
+            "variants.3hl.clubs.3w",
+            "variants.3hl.clubs.3w.loft_deg",
+            "variants.3hl.clubs.3w.lie_deg",
+            "variants.3hl.clubs.3w.length_in",
+            "variants.3hl.clubs.3w.adjustable_hosel",
+            "clubs.3w.grip",
+            "clubs.5w.grip",
+            "clubs.7w.grip",
+            "variants.3hl.clubs.3w.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-fairway-2026",
+      "notes": "The 3-wood, 5-wood and 7-wood are the base. The 3HL at 16.5° is a variant and is right hand only. The 7-wood is right and left, at 21° and lie 58°. Heavenwood, the 9-wood and the 11-wood are printed and are not clubs. Women's lengths are a variant of each stored head. The heavenwood, 9-wood and 11-wood women's lengths stay in the raw file. The 7-wood is not marked Adjustable, and OptiFit4 is headed 3W-5W, so the 7-wood hosel is blank. The US page says seven configurations and the Europe page says eight, and neither prints a degree span, so loft range is blank. The men's shaft is blank. The Europe page prints Mitsubishi Chemical Vanquish and Project X Denali Frost Silver. Golfio heads the Denali table True Temper. Swing weight on those rows is D1, D2 and D3. The column is Weight Class, so no shaft weight is stored. One men's grip, Golf Pride Tour Velvet 360 Black Cap Chev 50g. The women's page shows one shaft, Mitsubishi Eldio White/Silver 40 Graphite, and one spec row at swing weight C6, flex L and weight class 40g. Flex is the letter L, so it is blank, and 40g is not stored. The women's grip is not printed. The 40g in Speed Wave 2.0 is weight placed low and forward. The spec chart also prints the other Quantum fairways; those sections are not this finding. The year is the 16 January 2026 press release, which names Max among the fairway woods and retail on 13 February."
     },
     {
       "finding_id": "club-set-callaway-quantum-max-fast-driver-2026",
@@ -2445,6 +3111,356 @@
       "retrieved_at": "2026-11-30T22:09:40Z",
       "raw_dir": "raw/club-set-callaway-quantum-mini-2026",
       "notes": "Four variants, so the base clubs are empty. The product pages print 11.5° and 13.5° at 44\" for men and 42.5\" for women, lie 57.0°, right and left. The sell sheet prints 43.75\" and a women's 42.75\" on the 13.5° only, with the 11.5° women's length N/A, and those lengths are not stored. The men's shafts are Fujikura Ventus Black/Charcoal 60g (S, X) and True Temper Denali Frost Silver 50g (R, S) and 60g (S), so the men's shaft is blank. The women's shaft is Mitsubishi Chemical Eldio 40g, labeled WMS, so flex is blank. The men's grip is Golf Pride Tour Velvet 360. The women's grip is Lamkin ST Soft. OptiFit 4 is seven settings, and no degree span is printed, so loft range is blank. The press release also announces the Quantum Ti fairway, which is not this finding. The year is that release, 15 April 2026, retail 29 April."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-triple-diamond-driver-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Triple Diamond Driver",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "8",
+          "name": "8°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Triple Diamond Driver",
+              "model_year": 2026,
+              "loft_deg": 8.0,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "9",
+          "name": "9°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Triple Diamond Driver",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Triple Diamond Driver",
+              "model_year": 2026,
+              "loft_deg": 10.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html",
+          "title": "Callaway Quantum Triple Diamond Driver product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.8",
+            "variants.8.clubs.driver",
+            "variants.8.clubs.driver.loft_deg",
+            "variants.8.clubs.driver.lie_deg",
+            "variants.8.clubs.driver.length_in",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.8.clubs.driver.adjustable_hosel",
+            "variants.9.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.8",
+            "variants.8.clubs.driver",
+            "variants.8.clubs.driver.loft_deg",
+            "variants.8.clubs.driver.lie_deg",
+            "variants.8.clubs.driver.length_in",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html",
+          "title": "Callaway Golf Europe Quantum Triple Diamond Driver product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.8",
+            "variants.8.clubs.driver",
+            "variants.8.clubs.driver.loft_deg",
+            "variants.8.clubs.driver.lie_deg",
+            "variants.8.clubs.driver.length_in",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.8.clubs.driver.adjustable_hosel",
+            "variants.9.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-td-sell-sheet-final.pdf",
+          "title": "Callaway Quantum Triple Diamond driver sell sheet",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.8",
+            "variants.8.clubs.driver",
+            "variants.8.clubs.driver.loft_deg",
+            "variants.8.clubs.driver.lie_deg",
+            "variants.8.clubs.driver.length_in",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.8.clubs.driver.grip",
+            "variants.9.clubs.driver.grip",
+            "variants.10-5.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/callaway-quantum-triple-diamond-driver-review/",
+          "title": "review: Today's Golfer, Callaway Quantum Triple Diamond driver",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.8",
+            "variants.8.clubs.driver",
+            "variants.8.clubs.driver.loft_deg",
+            "variants.8.clubs.driver.length_in",
+            "variants.8.clubs.driver.adjustable_hosel",
+            "variants.8.clubs.driver.grip",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.9.clubs.driver.adjustable_hosel",
+            "variants.9.clubs.driver.grip",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "raw_dir": "raw/club-set-callaway-quantum-triple-diamond-driver-2026",
+      "notes": "Three lofts, so the base clubs are empty. The 8° is right hand only. The 9° and the 10.5° are right and left on the product page and the spec chart. The sell sheet prints left-hand availability as No, Custom Only and Custom Only, and that hand is not stored. There is no women's length on this model's chart. The shaft is blank. The sell sheet prints Fujikura Ventus Black 60g in S and X. The Europe product page also prints Project X Denali Frost Silver at weight class 50g and Fujikura Ventus Black at 60g and 70g. Today's Golfer prints those three stock shafts. The Europe page heads the column Weight Class, so no shaft weight is stored. Swing weight is D2 and D3, so it is blank. One grip, Golf Pride Tour Velvet 360. The 10g figure is the weight system. Each loft is marked Adjustable, and no degree span is printed, so loft range is blank. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names the Triple Diamond driver and retail on 13 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-triple-diamond-max-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Triple Diamond Max",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "9",
+          "name": "9°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Triple Diamond Max",
+              "model_year": 2026,
+              "loft_deg": 9.0,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D2",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "10-5",
+          "name": "10.5°",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Callaway",
+              "model": "Quantum Triple Diamond Max",
+              "model_year": 2026,
+              "loft_deg": 10.5,
+              "lie_deg": 57.0,
+              "adjustable_hosel": true,
+              "length_in": 45.75,
+              "swing_weight": "D2",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-triple-diamond-max.html",
+          "title": "Callaway Quantum Triple Diamond Max Driver product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.9.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/drivers/drivers-2026-quantum-triple-diamond-max.html",
+          "title": "Callaway Golf Europe Quantum Triple Diamond Max Driver product page",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.9.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.9.clubs.driver.swing_weight",
+            "variants.10-5.clubs.driver.swing_weight"
+          ]
+        },
+        {
+          "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-td-max-sell-sheet-final.pdf",
+          "title": "Callaway Quantum Triple Diamond Max driver sell sheet",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.lie_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.lie_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.9.clubs.driver.grip",
+            "variants.10-5.clubs.driver.grip"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/callaway-quantum-triple-diamond-max-driver-review/",
+          "title": "review: Today's Golfer, Callaway Quantum Triple Diamond Max driver",
+          "retrieved_at": "2026-11-30T22:25:36Z",
+          "fields": [
+            "variants.9",
+            "variants.9.clubs.driver",
+            "variants.9.clubs.driver.loft_deg",
+            "variants.9.clubs.driver.length_in",
+            "variants.10-5",
+            "variants.10-5.clubs.driver",
+            "variants.10-5.clubs.driver.loft_deg",
+            "variants.10-5.clubs.driver.length_in",
+            "variants.9.clubs.driver.adjustable_hosel",
+            "variants.10-5.clubs.driver.adjustable_hosel",
+            "variants.9.clubs.driver.grip",
+            "variants.10-5.clubs.driver.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "raw_dir": "raw/club-set-callaway-quantum-triple-diamond-max-2026",
+      "notes": "Two lofts, so the base clubs are empty. There is no 8°. Both lofts are right and left on the product page and the spec chart. The sell sheet prints left-hand availability as Custom Only on both, and that hand is not stored. There is no women's length on this model's chart. The shaft is blank. The sell sheet prints Fujikura Ventus Black/Charcoal 60g in S and X. The Europe product page also prints Project X Denali Frost Silver at weight class 50g, stiff, and Fujikura Ventus Black at 60g in stiff and X-stiff. Today's Golfer prints both stock shafts. The Europe page heads the column Weight Class, so no shaft weight is stored. Every stock row on that page prints swing weight D2, which is stored. One grip, Golf Pride Tour Velvet 360. The 10g figure is the weight system. Each loft is marked Adjustable, and no degree span is printed, so loft range is blank. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names Triple Diamond Max and retail on 13 February."
     },
     {
       "finding_id": "club-set-cleveland-launcher-xl-halo-irons-2021",

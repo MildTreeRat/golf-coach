@@ -2620,7 +2620,8 @@
       "type": "driver",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-triple-diamond-driver-2026"
     },
     {
       "id": "club-set-callaway-quantum-triple-diamond-max-2026",
@@ -2632,7 +2633,8 @@
       "type": "driver",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-triple-diamond-max-2026"
     },
     {
       "id": "club-set-callaway-rogue-st-max-d-fairway-2022",
@@ -2895,7 +2897,8 @@
       "type": "fairway",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-d-fairway-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-fairway-2026",
@@ -2907,7 +2910,8 @@
       "type": "fairway",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-fairway-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-fast-fairway-2026",

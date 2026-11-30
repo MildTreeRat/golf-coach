@@ -1,0 +1,196 @@
+{
+  "finding_id": "club-set-callaway-quantum-triple-diamond-driver-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Triple Diamond Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "8",
+      "name": "8°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Callaway",
+          "model": "Quantum Triple Diamond Driver",
+          "model_year": 2026,
+          "loft_deg": 8.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Callaway",
+          "model": "Quantum Triple Diamond Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Callaway",
+          "model": "Quantum Triple Diamond Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "length_in": 45.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html",
+      "title": "Callaway Quantum Triple Diamond Driver product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.8",
+        "variants.8.clubs.driver",
+        "variants.8.clubs.driver.loft_deg",
+        "variants.8.clubs.driver.lie_deg",
+        "variants.8.clubs.driver.length_in",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.8.clubs.driver.adjustable_hosel",
+        "variants.9.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "fields": [
+        "variants.8",
+        "variants.8.clubs.driver",
+        "variants.8.clubs.driver.loft_deg",
+        "variants.8.clubs.driver.lie_deg",
+        "variants.8.clubs.driver.length_in",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.length_in"
+      ]
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/drivers/drivers-2026-quantum-triple-diamond.html",
+      "title": "Callaway Golf Europe Quantum Triple Diamond Driver product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "fields": [
+        "variants.8",
+        "variants.8.clubs.driver",
+        "variants.8.clubs.driver.loft_deg",
+        "variants.8.clubs.driver.lie_deg",
+        "variants.8.clubs.driver.length_in",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.8.clubs.driver.adjustable_hosel",
+        "variants.9.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.golfcentrum.sk/api/v1/file?query=media%2F172628%2F2026-quantum-driver-td-sell-sheet-final.pdf",
+      "title": "Callaway Quantum Triple Diamond driver sell sheet",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "fields": [
+        "variants.8",
+        "variants.8.clubs.driver",
+        "variants.8.clubs.driver.loft_deg",
+        "variants.8.clubs.driver.lie_deg",
+        "variants.8.clubs.driver.length_in",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.8.clubs.driver.grip",
+        "variants.9.clubs.driver.grip",
+        "variants.10-5.clubs.driver.grip"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/callaway-quantum-triple-diamond-driver-review/",
+      "title": "review: Today's Golfer, Callaway Quantum Triple Diamond driver",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "fields": [
+        "variants.8",
+        "variants.8.clubs.driver",
+        "variants.8.clubs.driver.loft_deg",
+        "variants.8.clubs.driver.length_in",
+        "variants.8.clubs.driver.adjustable_hosel",
+        "variants.8.clubs.driver.grip",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.length_in",
+        "variants.9.clubs.driver.adjustable_hosel",
+        "variants.9.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:25:36Z",
+  "raw_dir": "raw/club-set-callaway-quantum-triple-diamond-driver-2026",
+  "notes": "Three lofts, so the base clubs are empty. The 8° is right hand only. The 9° and the 10.5° are right and left on the product page and the spec chart. The sell sheet prints left-hand availability as No, Custom Only and Custom Only, and that hand is not stored. There is no women's length on this model's chart. The shaft is blank. The sell sheet prints Fujikura Ventus Black 60g in S and X. The Europe product page also prints Project X Denali Frost Silver at weight class 50g and Fujikura Ventus Black at 60g and 70g. Today's Golfer prints those three stock shafts. The Europe page heads the column Weight Class, so no shaft weight is stored. Swing weight is D2 and D3, so it is blank. One grip, Golf Pride Tour Velvet 360. The 10g figure is the weight system. Each loft is marked Adjustable, and no degree span is printed, so loft range is blank. The spec chart also prints the other Quantum models; those sections are not this finding. The year is the 16 January 2026 press release, which names the Triple Diamond driver and retail on 13 February."
+}

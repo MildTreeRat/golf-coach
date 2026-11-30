@@ -1,0 +1,92 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Max Fairway",
+    "model_year": 2026,
+    "notes": "retail 2026-02-13"
+  },
+  "searches": [
+    {
+      "query": "site:callawaygolf.com Quantum Max Fairway Woods 2026 fwoods-2026-quantum-max",
+      "results": [
+        {
+          "title": "Quantum Max Fairway Woods | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max.html"
+        },
+        {
+          "title": "Women's Quantum Max Fairway Woods",
+          "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-womens.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max.html",
+      "title": "Callaway Quantum Max Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "# Quantum Max Fairway Woods\n\n| CLUB | LOFT | LIE | CC | LENGTH | AVAILABILITY |\n| 3W (Adjustable) | 15° | 57° | 160 CC | 43.25\" | RH/LH |\n| 3HL (Adjustable) | 16.5° | 57° | 160 CC | 43.25\" | RH |\n| 5W (Adjustable) | 18° | 57.5° | 140 CC | 42.75\" | RH/LH |\n| 7W | 21° | 58° | 135 CC | 42.25\" | RH/LH |\n| HEAVENWOOD | 20° | 57.5° | 150 CC | 43\" | RH |\n| 9W | 24° | 59° | 130 CC | 41.75\" | RH |\n| 11W | 27° | 60° | 125 CC | 41.25\" | RH |\n\n## OptiFit4 Hosel Adjustability (3W-5W)\n\nFeatures independent loft and lie adjustability, offering seven total configurations to fine-tune launch angle and shot shape.\n\nPositions up to 40g of weight low and forward for faster ball speeds and consistent launch.",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/woods/fwoods-2026-quantum-max-womens.html",
+      "title": "Callaway Women's Quantum Max Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": false,
+      "quoted": "# Women's Quantum Max Fairway Woods\n\nWomen's Quantum Max Fairway Woods Product Specs\n\nThe specification table did not render on this fetch.",
+      "read": {}
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "| CLUB | LOFT | LIE | LENGTH | WMS LENGTH | CC | AVAILABILITY |\n| 3W (Adj) | 15° | 57° | 43.25” | 42” | 160 CC | RH/LH |\n| 3HL (Adj) | 16.5° | 57° | 43.25” | 42” | 160 CC | RH |\n| 5W (Adj) | 18° | 57.5° | 42.75” | 41.5” | 140 CC | RH/LH |\n| 7W | 21° | 58° | 42.25” | 41” | 135 CC | RH/LH |\n| HVN | 20° | 57.5° | 43” | 41.75” | 150 CC | RH |\n| 9W | 24° | 59° | 41.75” | 40.5” | 130 CC | RH |\n| 11W | 27° | 60° | 41.25” | 40” | 125 CC | RH |",
+      "read": {}
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max.html",
+      "title": "Callaway Golf Europe Quantum Max Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "| 3W (Adjustable) | 15° | 57° | 160 CC | 43.25\" | RH/LH |\n| 3HL (Adjustable) | 16.5° | 57° | 160 CC | 43.25\" | RH |\n| 5W (Adjustable) | 18° | 57.5° | 140 CC | 42.75\" | RH/LH |\n| 7W | 21° | 58° | 135 CC | 42.25\" | RH/LH |\n| HEAVENWOOD | 20° | 57.5° | 150 CC | 43\" | RH |\n| 9W | 24° | 59° | 130 CC | 41.75\" | RH |\n| 11W | 27° | 60° | 125 CC | 41.25\" | RH |\n\n#### VANQUISH\n| MITSUBISHI CHEMICAL | D1 | R2 | 40g | MID-HIGH |\n| MITSUBISHI CHEMICAL | D1 | R2 | 50g | MID-HIGH |\n| MITSUBISHI CHEMICAL | D1 | Regular | 50g | MID-HIGH |\n\n#### DENALI FROST SILVER\n| PROJECT X | D2 | Regular | 50g | MID |\n| PROJECT X | D2 | Stiff | 50g | MID |\n| PROJECT X | D3 | Stiff | 60g | MID |\n| PROJECT X | D3 | X-Stiff | 60g | MID |\n\noffering eight total configurations",
+      "read": {}
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/woods/fwoods-2026-quantum-max-womens.html",
+      "title": "Callaway Golf Europe Women's Quantum Max Fairway Woods product page",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "Shaft\n\nMitsubishi Eldio White/Silver 40 Graphite Womens STD\n\n| 3W (Adjustable) | 15° | 57° | 160 CC | 42\" | RH/LH |\n| 3HL (Adjustable) | 16.5° | 57° | 160 CC | 42\" | RH |\n| 5W (Adjustable) | 18° | 57.5° | 140 CC | 41.5\" | RH/LH |\n| 7W | 21° | 58° | 135 CC | 41\" | RH/LH |\n| HEAVENWOOD | 20° | 57.5° | 150 CC | 41.75\" | RH |\n| 9W | 24° | 59° | 130 CC | 40.5\" | RH |\n| 11W | 27° | 60° | 125 CC | 40\" | RH |\n\n| MANUFACTURER | SWINGWEIGHT | FLEX | WEIGHT CLASS | LAUNCH |\n| MITSUBISHI CHEMICAL | C6 | L | 40g | HIGH |",
+      "read": {
+        "shaft_model": "Mitsubishi Eldio White/Silver 40",
+        "swing_weight": "C6",
+        "flex": "L"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-fairway-wood-26-men",
+      "title": "retailer: Golfio, Callaway Quantum Max Fairway Wood",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "| 3W (Adjustable) | 15° | 57° | 160cc | 43.25\" | RH/LH |\n| 3HL (Adjustable) | 16.5° | 57° | 160cc | 43.25\" | RH |\n| 5W (Adjustable) | 18° | 57.5° | 140cc | 42.75\" | RH/LH |\n| 7W | 21° | 58° | 135cc | 42.25\" | RH/LH |\n| HEAVENWOOD | 20° | 57.5° | 150cc | 43\" | RH |\n| 9W | 24° | 59° | 130cc | 41.75\" | RH |\n| 11W | 27° | 60° | 125cc | 41.25\" | RH |\n\nHAND & LOFT: RH - 3, 3HL, 5, 7, HVN, 9, 11 | LH - 3, 5, 7\n\n##### TRUE TEMPER DENALI FROST SILVER - SHAFT\n\n##### MITSUBISHI CHEMICAL VANQUISH - SHAFT\n\n##### GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G - GRIP",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+      "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons and Hybrids",
+      "retrieved_at": "2026-11-30T22:25:36Z",
+      "used": true,
+      "quoted": "Date Published: January 16, 2026 Jeff Newton\n\nQuantum Fairway Woods are available in Max, Max D, Triple Diamond, and Max Fast models.\n\nQuantum Drivers, Fairway Woods, and Hybrids will all be available at retail in the U.S. starting February 13th.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+    "words": "Date Published: January 16, 2026. Quantum Fairway Woods are available in Max, Max D, Triple Diamond, and Max Fast. Retail in the U.S. starting February 13th."
+  },
+  "answer": "FOUND club-set-callaway-quantum-max-fairway-2026: 3w, 5w, 7w, 3HL and four women's variants. Heavenwood, 9-wood and 11-wood are not clubs. Blank: men's shaft and swing weight, women's flex, weight and grip."
+}
