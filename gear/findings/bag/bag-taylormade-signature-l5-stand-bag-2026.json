@@ -1,0 +1,90 @@
+{
+  "finding_id": "bag-taylormade-signature-l5-stand-bag-2026",
+  "kind": "bag",
+  "make": "TaylorMade",
+  "model": "Signature L5 Stand Bag",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "gray",
+      "name": "Gray"
+    },
+    {
+      "id": "navy",
+      "name": "Navy"
+    },
+    {
+      "id": "ivory",
+      "name": "Ivory"
+    },
+    {
+      "id": "sage",
+      "name": "Sage"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 5,
+    "pockets": 7,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://fr.taylormadegolf.ca/Signature-L5-Stand-Bag/DW-UF125.html?lang=en_CA",
+      "title": "TaylorMade Golf Canada: Signature L5 Stand Bag",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.bag_type",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.carlsgolfland.com/taylormade-signature-l5-stand-bag",
+      "title": "retailer: Carl's Golfland, TaylorMade Signature L5 Stand Bag 2026",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.bag_type",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://club14golf.com/products/taylormade-signature-l5-stand-golf-bag-2026",
+      "title": "retailer: Club 14 Golf, TaylorMade Signature L5 Stand Golf Bag 2026",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets"
+      ]
+    },
+    {
+      "url": "https://www.golfbags.com/golf-bags/taylormade-golf-signature-l5-stand-bag/",
+      "title": "retailer: GolfBags.com, TaylorMade Signature L5 Stand Bag",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "variants.black",
+        "variants.gray",
+        "variants.navy",
+        "variants.ivory",
+        "variants.sage"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:54:59Z",
+  "raw_dir": "raw/bag-taylormade-signature-l5-stand-bag-2026",
+  "notes": "The sweep item is Signature 5-Way Stand. The maker's page titles it Signature L5 Stand Bag. Straps are blank: the pages print a single and a double strap, and GolfBags.com's data field says Double. Weight is blank. Colours are GolfBags.com's option list. A search snippet of Club 14 listed Light Blue, and the fetched page did not, so Light Blue is not a variant. A review's cream is not stored. GolfBags.com's promo text says New For 2027. Carl's and Club 14 title the bag 2026, which is the year stored. No hex colour was printed."
+}

@@ -1,0 +1,292 @@
+{
+  "finding_id": "club-set-taylormade-systm2-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "SYSTM2",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "soto-12",
+      "name": "Soto 12",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "blade",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "soto-short-curve",
+      "name": "Soto Short Curve",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "blade"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "juno-12",
+      "name": "Juno 12",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "blade",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "del-monte-12",
+      "name": "Del Monte 12",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "blade",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "del-monte-short-curve",
+      "name": "Del Monte Short Curve",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "blade"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "bandon-12",
+      "name": "Bandon 12",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "mid-mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "bandon-72",
+      "name": "Bandon 72",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "mid-mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "ardmore-12",
+      "name": "Ardmore 12",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "mid-mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "ardmore-72",
+      "name": "Ardmore 72",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "SYSTM2",
+          "model_year": 2026,
+          "head_type": "mid-mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1318698-systm2-putter-press-release.html?lang=en_CA",
+      "title": "TaylorMade Golf: SYSTM2 putter press release",
+      "retrieved_at": "2026-11-30T21:48:10Z",
+      "fields": [
+        "variants.soto-12",
+        "variants.soto-12.clubs.putter",
+        "variants.soto-12.clubs.putter.head_type",
+        "variants.soto-12.appearance.head_shape",
+        "variants.soto-short-curve",
+        "variants.soto-short-curve.clubs.putter",
+        "variants.soto-short-curve.clubs.putter.head_type",
+        "variants.soto-short-curve.appearance.head_shape",
+        "variants.juno-12",
+        "variants.juno-12.clubs.putter",
+        "variants.juno-12.clubs.putter.head_type",
+        "variants.juno-12.appearance.head_shape",
+        "variants.del-monte-12",
+        "variants.del-monte-12.clubs.putter",
+        "variants.del-monte-12.clubs.putter.head_type",
+        "variants.del-monte-12.appearance.head_shape",
+        "variants.del-monte-short-curve",
+        "variants.del-monte-short-curve.clubs.putter",
+        "variants.del-monte-short-curve.clubs.putter.head_type",
+        "variants.del-monte-short-curve.appearance.head_shape",
+        "variants.bandon-12",
+        "variants.bandon-12.clubs.putter",
+        "variants.bandon-12.clubs.putter.head_type",
+        "variants.bandon-12.appearance.head_shape",
+        "variants.bandon-72",
+        "variants.bandon-72.clubs.putter",
+        "variants.bandon-72.clubs.putter.head_type",
+        "variants.bandon-72.appearance.head_shape",
+        "variants.ardmore-12",
+        "variants.ardmore-12.clubs.putter",
+        "variants.ardmore-12.clubs.putter.head_type",
+        "variants.ardmore-12.appearance.head_shape",
+        "variants.ardmore-72",
+        "variants.ardmore-72.clubs.putter",
+        "variants.ardmore-72.clubs.putter.head_type",
+        "variants.ardmore-72.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1314188-systm2-putters-deep-dive.html?lang=en_CA",
+      "title": "TaylorMade Golf: SYSTM2 putters deep dive",
+      "retrieved_at": "2026-11-30T21:48:10Z",
+      "fields": [
+        "variants.soto-12",
+        "variants.soto-short-curve",
+        "variants.juno-12",
+        "variants.del-monte-12",
+        "variants.del-monte-short-curve",
+        "variants.bandon-12",
+        "variants.bandon-72",
+        "variants.ardmore-12",
+        "variants.ardmore-72"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1475742135726/pdf/Custom_Iron_Shafts.pdf",
+      "title": "TaylorMade custom component booklet, updated 07/31/26",
+      "retrieved_at": "2026-11-30T21:48:10Z",
+      "fields": [
+        "variants.soto-12",
+        "variants.soto-12.clubs.putter.loft_deg",
+        "variants.soto-12.clubs.putter.lie_deg",
+        "variants.juno-12",
+        "variants.juno-12.clubs.putter.loft_deg",
+        "variants.juno-12.clubs.putter.lie_deg",
+        "variants.del-monte-12",
+        "variants.del-monte-12.clubs.putter.loft_deg",
+        "variants.del-monte-12.clubs.putter.lie_deg",
+        "variants.bandon-12",
+        "variants.bandon-12.clubs.putter.loft_deg",
+        "variants.bandon-12.clubs.putter.lie_deg",
+        "variants.bandon-72",
+        "variants.bandon-72.clubs.putter.loft_deg",
+        "variants.bandon-72.clubs.putter.lie_deg",
+        "variants.ardmore-12",
+        "variants.ardmore-12.clubs.putter.loft_deg",
+        "variants.ardmore-12.clubs.putter.lie_deg",
+        "variants.ardmore-72",
+        "variants.ardmore-72.clubs.putter.loft_deg",
+        "variants.ardmore-72.clubs.putter.lie_deg"
+      ]
+    },
+    {
+      "url": "https://golf.com/gear/putters/taylormade-debuts-systm2-putters/",
+      "title": "GOLF.com: TaylorMade debuts SYSTM2 putters",
+      "retrieved_at": "2026-11-30T21:48:10Z",
+      "fields": [
+        "variants.soto-12",
+        "variants.soto-12.clubs.putter.loft_deg",
+        "variants.soto-12.clubs.putter.lie_deg",
+        "variants.juno-12",
+        "variants.juno-12.clubs.putter.loft_deg",
+        "variants.juno-12.clubs.putter.lie_deg",
+        "variants.del-monte-12",
+        "variants.del-monte-12.clubs.putter.loft_deg",
+        "variants.del-monte-12.clubs.putter.lie_deg",
+        "variants.bandon-12",
+        "variants.bandon-12.clubs.putter.loft_deg",
+        "variants.bandon-12.clubs.putter.lie_deg",
+        "variants.bandon-72",
+        "variants.bandon-72.clubs.putter.loft_deg",
+        "variants.bandon-72.clubs.putter.lie_deg",
+        "variants.ardmore-12",
+        "variants.ardmore-12.clubs.putter.loft_deg",
+        "variants.ardmore-12.clubs.putter.lie_deg",
+        "variants.ardmore-72",
+        "variants.ardmore-72.clubs.putter.loft_deg",
+        "variants.ardmore-72.clubs.putter.lie_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:48:10Z",
+  "raw_dir": "raw/club-set-taylormade-systm2-2026",
+  "notes": "Nine configurations. The press names a short-curve hosel on Soto and Del Monte, right hand only, which the booklet's seven-row table does not list. Juno has no short curve on the press, so Today's Golfer's Juno 92 is not a variant. Short-curve loft and lie are blank. Length is blank on every variant: 34 and 35 inches. Offset is full-shaft, half-shaft or three-quarter shaft, not a millimetre. The booklet prints the single-bend mallets right hand only, and the press prints them for both hands. Finish is two-tone, satin scratch silver and black PVD. No shaft or grip was printed. Center-of-gravity depths are not a head weight. The booklet rows do not print the word SYSTM2. On sale 26 March 2026."
+}

@@ -1,0 +1,87 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "TaylorMade",
+    "model": "Signature 5-Way Stand",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Signature L5 5-way stand bag 2026 specifications pockets",
+      "results": [
+        {
+          "title": "TaylorMade Signature L5 Stand Bag - Carl's Golfland",
+          "url": "https://www.carlsgolfland.com/taylormade-signature-l5-stand-bag"
+        },
+        {
+          "title": "TaylorMade Signature L5 Stand Golf Bag 2026",
+          "url": "https://club14golf.com/products/taylormade-signature-l5-stand-golf-bag-2026"
+        },
+        {
+          "title": "Sac Signature L5 Stand Bag",
+          "url": "https://fr.taylormadegolf.ca/Signature-L5-Stand-Bag/DW-UF125.html?lang=en_CA"
+        },
+        {
+          "title": "TaylorMade Golf Signature L5 Stand Bag",
+          "url": "https://www.golfbags.com/golf-bags/taylormade-golf-signature-l5-stand-bag/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://fr.taylormadegolf.ca/Signature-L5-Stand-Bag/DW-UF125.html?lang=en_CA",
+      "title": "TaylorMade Golf Canada: Signature L5 Stand Bag",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "used": true,
+      "quoted": "# Sac Signature L5 Stand Bag\nAvec son espace de rangement élargi et ses détails raffinés, ce sac Signature L5 Stand Bag est l’accessoire par excellence parmi tous les sacs sur pied.\nUGS DW-UF125\n- 7 poches\n- Ouverture à 5 compartiments enveloppés de velours\n- Option de sangle réglable simple et double\n",
+      "read": {
+        "bag.pockets": "7 poches",
+        "bag.dividers": "5 compartiments",
+        "bag.bag_type": "sacs sur pied"
+      }
+    },
+    {
+      "url": "https://www.carlsgolfland.com/taylormade-signature-l5-stand-bag",
+      "title": "retailer: Carl's Golfland, TaylorMade Signature L5 Stand Bag 2026",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "used": true,
+      "quoted": "# TaylorMade Signature L5 Stand Bag 2026\nFeatures such as comfortable single and double straps, seven pockets, stand functionality, and a cart strap pass-through give the Signature L5 bag a distinctive design.\n- Valour wrapped five-way top\n- Seven pockets\n- Adjustable dual & single strap option\n",
+      "read": {
+        "bag.stand_legs": "stand functionality",
+        "bag.pockets": "seven pockets",
+        "bag.dividers": "five-way top",
+        "year": "2026"
+      }
+    },
+    {
+      "url": "https://club14golf.com/products/taylormade-signature-l5-stand-golf-bag-2026",
+      "title": "retailer: Club 14 Golf, TaylorMade Signature L5 Stand Golf Bag 2026",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "used": true,
+      "quoted": "# TaylorMade Signature L5 Stand Golf Bag 2026\n7 pockets Velour-wrapped 5-way top Adjustable dual and single strap option\nThe fetched page did not list colours.\n",
+      "read": {
+        "bag.pockets": "7 pockets",
+        "bag.dividers": "5-way top"
+      }
+    },
+    {
+      "url": "https://www.golfbags.com/golf-bags/taylormade-golf-signature-l5-stand-bag/",
+      "title": "retailer: GolfBags.com, TaylorMade Signature L5 Stand Bag",
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "used": true,
+      "quoted": "# TaylorMade Golf Signature L5 Stand Bag\nSKU: 02TAY26SGS5\nOptions: * Choose Options Black Gray Navy Ivory Sage\n- 7 pockets\n- Velour-wrapped 5-way top\n- Adjustable dual and single strap option\nCarry Strap: Double\n__pdpImgPromoText: New For 2027!\nExpanded storage and refined details make the Signature L5 Stand Bag the ultimate statement in premium stand bags.\n",
+      "read": {
+        "colours": "Black Gray Navy Ivory Sage",
+        "year_not_stored": "New For 2027!",
+        "straps_not_stored": "Carry Strap: Double, and dual and single in the features"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.carlsgolfland.com/taylormade-signature-l5-stand-bag",
+    "words": "TaylorMade Signature L5 Stand Bag 2026"
+  },
+  "answer": "FOUND bag-taylormade-signature-l5-stand-bag-2026: stand bag, 5 dividers, 7 pockets, five colours; blank: weight, straps. Promo text says 2027; the 2026 titles are stored."
+}

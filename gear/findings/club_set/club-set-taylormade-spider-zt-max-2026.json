@@ -1,0 +1,167 @@
+{
+  "finding_id": "club-set-taylormade-spider-zt-max-2026",
+  "kind": "club_set",
+  "make": "TaylorMade",
+  "model": "Spider ZT Max",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "spider-zt-max-standard",
+      "name": "Spider ZT Max Standard",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "Spider ZT Max",
+          "model_year": 2026,
+          "head_type": "high-MOI mallet putter",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "head_weight_g": 379.0,
+          "shaft_model": "KBS CT Putter 120 Stepless",
+          "grip": "SuperStroke Off-Axis Tour 2.0"
+        }
+      ]
+    },
+    {
+      "id": "spider-zt-max-counterbalance",
+      "name": "Spider ZT Max Counterbalance",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "Spider ZT Max",
+          "model_year": 2026,
+          "head_type": "high-MOI mallet putter",
+          "loft_deg": 3.5,
+          "lie_deg": 70.0,
+          "head_weight_g": 398.0,
+          "shaft_model": "KBS Custom Graphite",
+          "shaft_material": "graphite",
+          "shaft_weight_g": 155.0
+        }
+      ]
+    },
+    {
+      "id": "spider-zt-max-long",
+      "name": "Spider ZT Max Long",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "TaylorMade",
+          "model": "Spider ZT Max",
+          "model_year": 2026,
+          "head_type": "high-MOI mallet putter",
+          "loft_deg": 3.0,
+          "lie_deg": 79.0,
+          "head_weight_g": 472.0,
+          "shaft_model": "KBS Custom Graphite",
+          "shaft_material": "graphite",
+          "shaft_weight_g": 210.0,
+          "length_in": 46.0,
+          "grip": "SuperStroke Split Pistol"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "mallet_putter"
+  },
+  "sources": [
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1488445-spider-zt-max-press-release.html?lang=en_CA",
+      "title": "TaylorMade Golf: Spider ZT Max press release",
+      "retrieved_at": "2026-11-30T21:43:02Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.spider-zt-max-standard",
+        "variants.spider-zt-max-standard.clubs.putter",
+        "variants.spider-zt-max-standard.clubs.putter.head_type",
+        "variants.spider-zt-max-standard.clubs.putter.loft_deg",
+        "variants.spider-zt-max-standard.clubs.putter.lie_deg",
+        "variants.spider-zt-max-standard.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-standard.clubs.putter.shaft_model",
+        "variants.spider-zt-max-standard.clubs.putter.grip",
+        "variants.spider-zt-max-counterbalance",
+        "variants.spider-zt-max-counterbalance.clubs.putter",
+        "variants.spider-zt-max-counterbalance.clubs.putter.head_type",
+        "variants.spider-zt-max-counterbalance.clubs.putter.loft_deg",
+        "variants.spider-zt-max-counterbalance.clubs.putter.lie_deg",
+        "variants.spider-zt-max-counterbalance.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-counterbalance.clubs.putter.shaft_model",
+        "variants.spider-zt-max-counterbalance.clubs.putter.shaft_material",
+        "variants.spider-zt-max-counterbalance.clubs.putter.shaft_weight_g",
+        "variants.spider-zt-max-long",
+        "variants.spider-zt-max-long.clubs.putter",
+        "variants.spider-zt-max-long.clubs.putter.head_type",
+        "variants.spider-zt-max-long.clubs.putter.loft_deg",
+        "variants.spider-zt-max-long.clubs.putter.lie_deg",
+        "variants.spider-zt-max-long.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-long.clubs.putter.shaft_model",
+        "variants.spider-zt-max-long.clubs.putter.shaft_material",
+        "variants.spider-zt-max-long.clubs.putter.shaft_weight_g",
+        "variants.spider-zt-max-long.clubs.putter.length_in",
+        "variants.spider-zt-max-long.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://fr.taylormadegolf.ca/clubhouse/1478925-spider-zt-max.html?lang=en_CA",
+      "title": "TaylorMade Golf: A deep dive into the Spider ZT Max line",
+      "retrieved_at": "2026-11-30T21:43:02Z",
+      "fields": [
+        "variants.spider-zt-max-standard",
+        "variants.spider-zt-max-standard.clubs.putter",
+        "variants.spider-zt-max-standard.clubs.putter.loft_deg",
+        "variants.spider-zt-max-standard.clubs.putter.lie_deg",
+        "variants.spider-zt-max-standard.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-standard.clubs.putter.shaft_model",
+        "variants.spider-zt-max-standard.clubs.putter.grip",
+        "variants.spider-zt-max-counterbalance",
+        "variants.spider-zt-max-counterbalance.clubs.putter",
+        "variants.spider-zt-max-counterbalance.clubs.putter.loft_deg",
+        "variants.spider-zt-max-counterbalance.clubs.putter.lie_deg",
+        "variants.spider-zt-max-counterbalance.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-counterbalance.clubs.putter.shaft_model",
+        "variants.spider-zt-max-counterbalance.clubs.putter.shaft_material",
+        "variants.spider-zt-max-counterbalance.clubs.putter.shaft_weight_g",
+        "variants.spider-zt-max-long",
+        "variants.spider-zt-max-long.clubs.putter",
+        "variants.spider-zt-max-long.clubs.putter.loft_deg",
+        "variants.spider-zt-max-long.clubs.putter.lie_deg",
+        "variants.spider-zt-max-long.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-long.clubs.putter.shaft_model",
+        "variants.spider-zt-max-long.clubs.putter.shaft_material",
+        "variants.spider-zt-max-long.clubs.putter.shaft_weight_g",
+        "variants.spider-zt-max-long.clubs.putter.length_in",
+        "variants.spider-zt-max-long.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+      "title": "TaylorMade custom component booklet, updated 07/31/26",
+      "retrieved_at": "2026-11-30T21:43:02Z",
+      "fields": [
+        "variants.spider-zt-max-standard",
+        "variants.spider-zt-max-standard.clubs.putter.loft_deg",
+        "variants.spider-zt-max-standard.clubs.putter.lie_deg",
+        "variants.spider-zt-max-standard.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-counterbalance",
+        "variants.spider-zt-max-counterbalance.clubs.putter.loft_deg",
+        "variants.spider-zt-max-counterbalance.clubs.putter.lie_deg",
+        "variants.spider-zt-max-counterbalance.clubs.putter.head_weight_g",
+        "variants.spider-zt-max-long",
+        "variants.spider-zt-max-long.clubs.putter.loft_deg",
+        "variants.spider-zt-max-long.clubs.putter.lie_deg",
+        "variants.spider-zt-max-long.clubs.putter.head_weight_g"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:43:02Z",
+  "raw_dir": "raw/club-set-taylormade-spider-zt-max-2026",
+  "notes": "Three configurations are the variants. Standard length is blank: the press release lists 34 and 35 inches, and the deep dive lists 33, 34 and 35. Counterbalance length is blank (36 and 38 inches) and its grip is blank (SuperStroke 2.0 XL and SuperStroke 3.0). The Long is 46 inches and right hand only. 34 mm of onset is not stored as offset. The booklet's offset column prints ON SET, and its 35 mm is a center-of-gravity location. 120 in the Standard shaft name is not stored as a weight. The booklet abbreviates Counterbalance as CB. On sale 4 June 2026."
+}

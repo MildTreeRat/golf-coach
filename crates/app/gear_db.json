@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 20,
+  "revision": 21,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -156,6 +156,160 @@
       "retrieved_at": "2026-11-18T22:51:28Z",
       "raw_dir": "raw/bag-ping-hoofer-14",
       "notes": "PING titles the page \"Hoofer 14 Carry Bag\" and files it under Carry Bags, its name for its walking bags; it prints leg guards \"to help leg separation\" (so stand_legs) but never the word stand, so bag_type stand is the retailers' spec tables. Straps (2) are also the retailers' (TGW \"Dual Strap\", Golfballs.com \"Double Strap\"): PING prints \"Padded, Convertible Shoulder Straps\" with no count. Year is null: PING's pages carry none, and retailers sell 2023, 2025 and 2026 editions under this name with the same 14-way top, 17 pockets, 24L and 5.9 lbs. An earlier Hoofer 14 (8 pockets, about 5.5 lbs, 6 full-length dividers) is on Golfballs.com and in 2nd Swing's Specs block, kept in raw only. PING's colour selector prints its labels run together, so \"Black and Blue Mr. PING\" is read as one label (Golf HQ sells it as \"Mr. Ping\", slug mr-ping-black-and-blue); Gradient Mr. PING is PING Europe's limited edition. Colourway names only retailers print (Sand/Deep Red, Platinum Graffiti/Malibu Rose, TGW's Red/Grey and Grey/Pink) are kept in raw. No page gives a colour value, so panel_colours is blank. Pocket volume (24L) and material (300D polyester) have no field and are in raw."
+    },
+    {
+      "finding_id": "bag-taylormade-signature-l5-stand-bag-2026",
+      "kind": "bag",
+      "make": "TaylorMade",
+      "model": "Signature L5 Stand Bag",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "black",
+          "name": "Black"
+        },
+        {
+          "id": "gray",
+          "name": "Gray"
+        },
+        {
+          "id": "navy",
+          "name": "Navy"
+        },
+        {
+          "id": "ivory",
+          "name": "Ivory"
+        },
+        {
+          "id": "sage",
+          "name": "Sage"
+        }
+      ],
+      "bag": {
+        "bag_type": "stand",
+        "dividers": 5,
+        "pockets": 7,
+        "stand_legs": true
+      },
+      "sources": [
+        {
+          "url": "https://fr.taylormadegolf.ca/Signature-L5-Stand-Bag/DW-UF125.html?lang=en_CA",
+          "title": "TaylorMade Golf Canada: Signature L5 Stand Bag",
+          "retrieved_at": "2026-11-30T21:54:59Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.bag_type",
+            "bag.stand_legs"
+          ]
+        },
+        {
+          "url": "https://www.carlsgolfland.com/taylormade-signature-l5-stand-bag",
+          "title": "retailer: Carl's Golfland, TaylorMade Signature L5 Stand Bag 2026",
+          "retrieved_at": "2026-11-30T21:54:59Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "bag.bag_type",
+            "bag.stand_legs"
+          ]
+        },
+        {
+          "url": "https://club14golf.com/products/taylormade-signature-l5-stand-golf-bag-2026",
+          "title": "retailer: Club 14 Golf, TaylorMade Signature L5 Stand Golf Bag 2026",
+          "retrieved_at": "2026-11-30T21:54:59Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        },
+        {
+          "url": "https://www.golfbags.com/golf-bags/taylormade-golf-signature-l5-stand-bag/",
+          "title": "retailer: GolfBags.com, TaylorMade Signature L5 Stand Bag",
+          "retrieved_at": "2026-11-30T21:54:59Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "variants.black",
+            "variants.gray",
+            "variants.navy",
+            "variants.ivory",
+            "variants.sage"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:54:59Z",
+      "raw_dir": "raw/bag-taylormade-signature-l5-stand-bag-2026",
+      "notes": "The sweep item is Signature 5-Way Stand. The maker's page titles it Signature L5 Stand Bag. Straps are blank: the pages print a single and a double strap, and GolfBags.com's data field says Double. Weight is blank. Colours are GolfBags.com's option list. A search snippet of Club 14 listed Light Blue, and the fetched page did not, so Light Blue is not a variant. A review's cream is not stored. GolfBags.com's promo text says New For 2027. Carl's and Club 14 title the bag 2026, which is the year stored. No hex colour was printed."
+    },
+    {
+      "finding_id": "bag-taylormade-signature-m4-stand-bag-2026",
+      "kind": "bag",
+      "make": "TaylorMade",
+      "model": "Signature M4 Stand Bag",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "grey",
+          "name": "Grey"
+        },
+        {
+          "id": "black",
+          "name": "Black"
+        }
+      ],
+      "bag": {
+        "bag_type": "stand",
+        "dividers": 4,
+        "pockets": 6,
+        "stand_legs": true
+      },
+      "sources": [
+        {
+          "url": "https://fr.taylormadegolf.ca/Signature-M4-Stand-Bag/DW-UF124.html?lang=en_CA",
+          "title": "TaylorMade Golf Canada: Signature M4 Stand Bag",
+          "retrieved_at": "2026-11-30T21:53:13Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        },
+        {
+          "url": "https://www.hotgolf.co.uk/product/taylormade-2026-signature-m4-stand-bag-grey/",
+          "title": "retailer: HOTGOLF, TaylorMade 2026 Signature M4 Stand Bag grey",
+          "retrieved_at": "2026-11-30T21:53:13Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.stand_legs",
+            "variants.grey"
+          ]
+        },
+        {
+          "url": "https://www.golfbrothers.eu/taylormade-signature-m4-stand-bag-black",
+          "title": "retailer: Golf Brothers, TaylorMade Signature M4 stand bag black",
+          "retrieved_at": "2026-11-30T21:53:13Z",
+          "fields": [
+            "bag.dividers",
+            "bag.pockets",
+            "variants.black"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:53:13Z",
+      "raw_dir": "raw/bag-taylormade-signature-m4-stand-bag-2026",
+      "notes": "The sweep item is Signature 4-Way Stand. The maker's page titles it Signature M4 Stand Bag, and HOTGOLF also calls it the Signature 4-Way bag. The maker page does not print a year; HOTGOLF's title dates it 2026. Straps are blank: the pages print a single and a double strap as options. Weight is blank. The maker page does not list colours. Grey and black are the two retailer pages fetched, not a full colour list. Reviews on the maker page mention navy and white, which are not stored. Amazon's 7 lb, 4 pockets and 15-way line are not stored. No hex colour was printed."
     },
     {
       "finding_id": "bag-titleist-cart-14-stadry-2023",
@@ -10887,6 +11041,173 @@
       "notes": "Four head shapes are the variants. Hosel and toe-hang options are not a spec field, so they stay in the raw file. Length is blank: stock is 35 inches, every right-hand putter is also offered at 34, and the Spider Tour and Spider Tour X Small Slant at 33. The Spider Tour grip is blank because the counterbalance hosel comes with a 13.75 inch SuperStroke 2.0 XL and the other stock grip is the Pistol 1.0. 120 in the shaft name is not stored as a weight. The Spider Tour V and the Spider Tour F L-Neck are right hand only. Center-of-gravity depths are not a head weight. Finish is the torched PVD. Spider ZT Max is a separate model and is not in this finding. On sale 4 June 2026."
     },
     {
+      "finding_id": "club-set-taylormade-spider-zt-max-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "Spider ZT Max",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "spider-zt-max-standard",
+          "name": "Spider ZT Max Standard",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "Spider ZT Max",
+              "model_year": 2026,
+              "head_type": "high-MOI mallet putter",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "head_weight_g": 379.0,
+              "shaft_model": "KBS CT Putter 120 Stepless",
+              "grip": "SuperStroke Off-Axis Tour 2.0"
+            }
+          ]
+        },
+        {
+          "id": "spider-zt-max-counterbalance",
+          "name": "Spider ZT Max Counterbalance",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "Spider ZT Max",
+              "model_year": 2026,
+              "head_type": "high-MOI mallet putter",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0,
+              "head_weight_g": 398.0,
+              "shaft_model": "KBS Custom Graphite",
+              "shaft_material": "graphite",
+              "shaft_weight_g": 155.0
+            }
+          ]
+        },
+        {
+          "id": "spider-zt-max-long",
+          "name": "Spider ZT Max Long",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "Spider ZT Max",
+              "model_year": 2026,
+              "head_type": "high-MOI mallet putter",
+              "loft_deg": 3.0,
+              "lie_deg": 79.0,
+              "head_weight_g": 472.0,
+              "shaft_model": "KBS Custom Graphite",
+              "shaft_material": "graphite",
+              "shaft_weight_g": 210.0,
+              "length_in": 46.0,
+              "grip": "SuperStroke Split Pistol"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      },
+      "sources": [
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1488445-spider-zt-max-press-release.html?lang=en_CA",
+          "title": "TaylorMade Golf: Spider ZT Max press release",
+          "retrieved_at": "2026-11-30T21:43:02Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.spider-zt-max-standard",
+            "variants.spider-zt-max-standard.clubs.putter",
+            "variants.spider-zt-max-standard.clubs.putter.head_type",
+            "variants.spider-zt-max-standard.clubs.putter.loft_deg",
+            "variants.spider-zt-max-standard.clubs.putter.lie_deg",
+            "variants.spider-zt-max-standard.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-standard.clubs.putter.shaft_model",
+            "variants.spider-zt-max-standard.clubs.putter.grip",
+            "variants.spider-zt-max-counterbalance",
+            "variants.spider-zt-max-counterbalance.clubs.putter",
+            "variants.spider-zt-max-counterbalance.clubs.putter.head_type",
+            "variants.spider-zt-max-counterbalance.clubs.putter.loft_deg",
+            "variants.spider-zt-max-counterbalance.clubs.putter.lie_deg",
+            "variants.spider-zt-max-counterbalance.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-counterbalance.clubs.putter.shaft_model",
+            "variants.spider-zt-max-counterbalance.clubs.putter.shaft_material",
+            "variants.spider-zt-max-counterbalance.clubs.putter.shaft_weight_g",
+            "variants.spider-zt-max-long",
+            "variants.spider-zt-max-long.clubs.putter",
+            "variants.spider-zt-max-long.clubs.putter.head_type",
+            "variants.spider-zt-max-long.clubs.putter.loft_deg",
+            "variants.spider-zt-max-long.clubs.putter.lie_deg",
+            "variants.spider-zt-max-long.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-long.clubs.putter.shaft_model",
+            "variants.spider-zt-max-long.clubs.putter.shaft_material",
+            "variants.spider-zt-max-long.clubs.putter.shaft_weight_g",
+            "variants.spider-zt-max-long.clubs.putter.length_in",
+            "variants.spider-zt-max-long.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1478925-spider-zt-max.html?lang=en_CA",
+          "title": "TaylorMade Golf: A deep dive into the Spider ZT Max line",
+          "retrieved_at": "2026-11-30T21:43:02Z",
+          "fields": [
+            "variants.spider-zt-max-standard",
+            "variants.spider-zt-max-standard.clubs.putter",
+            "variants.spider-zt-max-standard.clubs.putter.loft_deg",
+            "variants.spider-zt-max-standard.clubs.putter.lie_deg",
+            "variants.spider-zt-max-standard.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-standard.clubs.putter.shaft_model",
+            "variants.spider-zt-max-standard.clubs.putter.grip",
+            "variants.spider-zt-max-counterbalance",
+            "variants.spider-zt-max-counterbalance.clubs.putter",
+            "variants.spider-zt-max-counterbalance.clubs.putter.loft_deg",
+            "variants.spider-zt-max-counterbalance.clubs.putter.lie_deg",
+            "variants.spider-zt-max-counterbalance.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-counterbalance.clubs.putter.shaft_model",
+            "variants.spider-zt-max-counterbalance.clubs.putter.shaft_material",
+            "variants.spider-zt-max-counterbalance.clubs.putter.shaft_weight_g",
+            "variants.spider-zt-max-long",
+            "variants.spider-zt-max-long.clubs.putter",
+            "variants.spider-zt-max-long.clubs.putter.loft_deg",
+            "variants.spider-zt-max-long.clubs.putter.lie_deg",
+            "variants.spider-zt-max-long.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-long.clubs.putter.shaft_model",
+            "variants.spider-zt-max-long.clubs.putter.shaft_material",
+            "variants.spider-zt-max-long.clubs.putter.shaft_weight_g",
+            "variants.spider-zt-max-long.clubs.putter.length_in",
+            "variants.spider-zt-max-long.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/pdf/Custom_Shafts.pdf",
+          "title": "TaylorMade custom component booklet, updated 07/31/26",
+          "retrieved_at": "2026-11-30T21:43:02Z",
+          "fields": [
+            "variants.spider-zt-max-standard",
+            "variants.spider-zt-max-standard.clubs.putter.loft_deg",
+            "variants.spider-zt-max-standard.clubs.putter.lie_deg",
+            "variants.spider-zt-max-standard.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-counterbalance",
+            "variants.spider-zt-max-counterbalance.clubs.putter.loft_deg",
+            "variants.spider-zt-max-counterbalance.clubs.putter.lie_deg",
+            "variants.spider-zt-max-counterbalance.clubs.putter.head_weight_g",
+            "variants.spider-zt-max-long",
+            "variants.spider-zt-max-long.clubs.putter.loft_deg",
+            "variants.spider-zt-max-long.clubs.putter.lie_deg",
+            "variants.spider-zt-max-long.clubs.putter.head_weight_g"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:43:02Z",
+      "raw_dir": "raw/club-set-taylormade-spider-zt-max-2026",
+      "notes": "Three configurations are the variants. Standard length is blank: the press release lists 34 and 35 inches, and the deep dive lists 33, 34 and 35. Counterbalance length is blank (36 and 38 inches) and its grip is blank (SuperStroke 2.0 XL and SuperStroke 3.0). The Long is 46 inches and right hand only. 34 mm of onset is not stored as offset. The booklet's offset column prints ON SET, and its 35 mm is a center-of-gravity location. 120 in the Standard shaft name is not stored as a weight. The booklet abbreviates Counterbalance as CB. On sale 4 June 2026."
+    },
+    {
       "finding_id": "club-set-taylormade-stealth-2-driver-2023",
       "kind": "club_set",
       "make": "TaylorMade",
@@ -13053,6 +13374,298 @@
       "retrieved_at": "2026-11-30T19:54:58Z",
       "raw_dir": "raw/club-set-taylormade-stealth-rescue-2022",
       "notes": "The 6 at 28° and the 7 at 31° are not clubs, and the women's 6 and 7 are not either. The sheet prints no loft sleeve, so the hosel is blank. The men's shaft is Fujikura Ventus Red (7S, 6R, 5A), so flex, weight and torque are blank. The women's shaft is Aldila Ascent Ladies 45 (L). The model name says Ladies, so the flex is ladies, and 45 is not a weight. The sheet is copyright 2021. Retail was 4 February 2022. The release's respectively puts the Plus on 1 April and this rescue on 4 February. The women's sole is bright silver PVD and the crown dark silver, which is not a finish. The US product page returned 301."
+    },
+    {
+      "finding_id": "club-set-taylormade-systm2-2026",
+      "kind": "club_set",
+      "make": "TaylorMade",
+      "model": "SYSTM2",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "soto-12",
+          "name": "Soto 12",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "blade",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "soto-short-curve",
+          "name": "Soto Short Curve",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "blade"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "juno-12",
+          "name": "Juno 12",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "blade",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "del-monte-12",
+          "name": "Del Monte 12",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "blade",
+              "loft_deg": 3.5,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "del-monte-short-curve",
+          "name": "Del Monte Short Curve",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "blade"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "bandon-12",
+          "name": "Bandon 12",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "mid-mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "bandon-72",
+          "name": "Bandon 72",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "mid-mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "ardmore-12",
+          "name": "Ardmore 12",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "mid-mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "ardmore-72",
+          "name": "Ardmore 72",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "TaylorMade",
+              "model": "SYSTM2",
+              "model_year": 2026,
+              "head_type": "mid-mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1318698-systm2-putter-press-release.html?lang=en_CA",
+          "title": "TaylorMade Golf: SYSTM2 putter press release",
+          "retrieved_at": "2026-11-30T21:48:10Z",
+          "fields": [
+            "variants.soto-12",
+            "variants.soto-12.clubs.putter",
+            "variants.soto-12.clubs.putter.head_type",
+            "variants.soto-12.appearance.head_shape",
+            "variants.soto-short-curve",
+            "variants.soto-short-curve.clubs.putter",
+            "variants.soto-short-curve.clubs.putter.head_type",
+            "variants.soto-short-curve.appearance.head_shape",
+            "variants.juno-12",
+            "variants.juno-12.clubs.putter",
+            "variants.juno-12.clubs.putter.head_type",
+            "variants.juno-12.appearance.head_shape",
+            "variants.del-monte-12",
+            "variants.del-monte-12.clubs.putter",
+            "variants.del-monte-12.clubs.putter.head_type",
+            "variants.del-monte-12.appearance.head_shape",
+            "variants.del-monte-short-curve",
+            "variants.del-monte-short-curve.clubs.putter",
+            "variants.del-monte-short-curve.clubs.putter.head_type",
+            "variants.del-monte-short-curve.appearance.head_shape",
+            "variants.bandon-12",
+            "variants.bandon-12.clubs.putter",
+            "variants.bandon-12.clubs.putter.head_type",
+            "variants.bandon-12.appearance.head_shape",
+            "variants.bandon-72",
+            "variants.bandon-72.clubs.putter",
+            "variants.bandon-72.clubs.putter.head_type",
+            "variants.bandon-72.appearance.head_shape",
+            "variants.ardmore-12",
+            "variants.ardmore-12.clubs.putter",
+            "variants.ardmore-12.clubs.putter.head_type",
+            "variants.ardmore-12.appearance.head_shape",
+            "variants.ardmore-72",
+            "variants.ardmore-72.clubs.putter",
+            "variants.ardmore-72.clubs.putter.head_type",
+            "variants.ardmore-72.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://fr.taylormadegolf.ca/clubhouse/1314188-systm2-putters-deep-dive.html?lang=en_CA",
+          "title": "TaylorMade Golf: SYSTM2 putters deep dive",
+          "retrieved_at": "2026-11-30T21:48:10Z",
+          "fields": [
+            "variants.soto-12",
+            "variants.soto-short-curve",
+            "variants.juno-12",
+            "variants.del-monte-12",
+            "variants.del-monte-short-curve",
+            "variants.bandon-12",
+            "variants.bandon-72",
+            "variants.ardmore-12",
+            "variants.ardmore-72"
+          ]
+        },
+        {
+          "url": "https://www.taylormadegolf.com/on/demandware.static/-/Sites-tmag-custom-catalog-us/default/v1475742135726/pdf/Custom_Iron_Shafts.pdf",
+          "title": "TaylorMade custom component booklet, updated 07/31/26",
+          "retrieved_at": "2026-11-30T21:48:10Z",
+          "fields": [
+            "variants.soto-12",
+            "variants.soto-12.clubs.putter.loft_deg",
+            "variants.soto-12.clubs.putter.lie_deg",
+            "variants.juno-12",
+            "variants.juno-12.clubs.putter.loft_deg",
+            "variants.juno-12.clubs.putter.lie_deg",
+            "variants.del-monte-12",
+            "variants.del-monte-12.clubs.putter.loft_deg",
+            "variants.del-monte-12.clubs.putter.lie_deg",
+            "variants.bandon-12",
+            "variants.bandon-12.clubs.putter.loft_deg",
+            "variants.bandon-12.clubs.putter.lie_deg",
+            "variants.bandon-72",
+            "variants.bandon-72.clubs.putter.loft_deg",
+            "variants.bandon-72.clubs.putter.lie_deg",
+            "variants.ardmore-12",
+            "variants.ardmore-12.clubs.putter.loft_deg",
+            "variants.ardmore-12.clubs.putter.lie_deg",
+            "variants.ardmore-72",
+            "variants.ardmore-72.clubs.putter.loft_deg",
+            "variants.ardmore-72.clubs.putter.lie_deg"
+          ]
+        },
+        {
+          "url": "https://golf.com/gear/putters/taylormade-debuts-systm2-putters/",
+          "title": "GOLF.com: TaylorMade debuts SYSTM2 putters",
+          "retrieved_at": "2026-11-30T21:48:10Z",
+          "fields": [
+            "variants.soto-12",
+            "variants.soto-12.clubs.putter.loft_deg",
+            "variants.soto-12.clubs.putter.lie_deg",
+            "variants.juno-12",
+            "variants.juno-12.clubs.putter.loft_deg",
+            "variants.juno-12.clubs.putter.lie_deg",
+            "variants.del-monte-12",
+            "variants.del-monte-12.clubs.putter.loft_deg",
+            "variants.del-monte-12.clubs.putter.lie_deg",
+            "variants.bandon-12",
+            "variants.bandon-12.clubs.putter.loft_deg",
+            "variants.bandon-12.clubs.putter.lie_deg",
+            "variants.bandon-72",
+            "variants.bandon-72.clubs.putter.loft_deg",
+            "variants.bandon-72.clubs.putter.lie_deg",
+            "variants.ardmore-12",
+            "variants.ardmore-12.clubs.putter.loft_deg",
+            "variants.ardmore-12.clubs.putter.lie_deg",
+            "variants.ardmore-72",
+            "variants.ardmore-72.clubs.putter.loft_deg",
+            "variants.ardmore-72.clubs.putter.lie_deg"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T21:48:10Z",
+      "raw_dir": "raw/club-set-taylormade-systm2-2026",
+      "notes": "Nine configurations. The press names a short-curve hosel on Soto and Del Monte, right hand only, which the booklet's seven-row table does not list. Juno has no short curve on the press, so Today's Golfer's Juno 92 is not a variant. Short-curve loft and lie are blank. Length is blank on every variant: 34 and 35 inches. Offset is full-shaft, half-shaft or three-quarter shaft, not a millimetre. The booklet prints the single-bend mallets right hand only, and the press prints them for both hands. Finish is two-tone, satin scratch silver and black PVD. No shaft or grip was printed. Center-of-gravity depths are not a head weight. The booklet rows do not print the word SYSTM2. On sale 26 March 2026."
     },
     {
       "finding_id": "club-set-titleist-gt1-driver-2025",

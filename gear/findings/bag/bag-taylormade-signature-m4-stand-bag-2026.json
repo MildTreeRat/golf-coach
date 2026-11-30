@@ -1,0 +1,64 @@
+{
+  "finding_id": "bag-taylormade-signature-m4-stand-bag-2026",
+  "kind": "bag",
+  "make": "TaylorMade",
+  "model": "Signature M4 Stand Bag",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "grey",
+      "name": "Grey"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 4,
+    "pockets": 6,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://fr.taylormadegolf.ca/Signature-M4-Stand-Bag/DW-UF124.html?lang=en_CA",
+      "title": "TaylorMade Golf Canada: Signature M4 Stand Bag",
+      "retrieved_at": "2026-11-30T21:53:13Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets"
+      ]
+    },
+    {
+      "url": "https://www.hotgolf.co.uk/product/taylormade-2026-signature-m4-stand-bag-grey/",
+      "title": "retailer: HOTGOLF, TaylorMade 2026 Signature M4 Stand Bag grey",
+      "retrieved_at": "2026-11-30T21:53:13Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.stand_legs",
+        "variants.grey"
+      ]
+    },
+    {
+      "url": "https://www.golfbrothers.eu/taylormade-signature-m4-stand-bag-black",
+      "title": "retailer: Golf Brothers, TaylorMade Signature M4 stand bag black",
+      "retrieved_at": "2026-11-30T21:53:13Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "variants.black"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T21:53:13Z",
+  "raw_dir": "raw/bag-taylormade-signature-m4-stand-bag-2026",
+  "notes": "The sweep item is Signature 4-Way Stand. The maker's page titles it Signature M4 Stand Bag, and HOTGOLF also calls it the Signature 4-Way bag. The maker page does not print a year; HOTGOLF's title dates it 2026. Straps are blank: the pages print a single and a double strap as options. Weight is blank. The maker page does not list colours. Grey and black are the two retailer pages fetched, not a full colour list. Reviews on the maker page mention navy and white, which are not stored. Amazon's 7 lb, 4 pockets and 15-way line are not stored. No hex colour was printed."
+}

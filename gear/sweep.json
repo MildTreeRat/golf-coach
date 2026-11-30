@@ -1995,7 +1995,8 @@
       "type": "putter",
       "source": "https://golf.com/gear/putters/taylormade-spider-zt-max/",
       "note": "High-MOI mallet; orders from June 4, 2026. Standard, Counterbalance and Long. Could be held as a Spider ZT variant.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-spider-zt-max-2026"
     },
     {
       "id": "club-set-taylormade-systm2-2026",
@@ -2007,7 +2008,8 @@
       "type": "putter",
       "source": "https://golfwrx.com/775261/taylormade-unveils-new-systm-2-putters/",
       "note": "MIM construction; ordering from March 26, 2026. Blades and mid-mallets (sources count five or seven heads).",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-taylormade-systm2-2026"
     },
     {
       "id": "club-set-taylormade-kalea-premier-complete-set-2022",
@@ -2152,7 +2154,8 @@
       "model_year": 2026,
       "source": "https://www.dickssportinggoods.com/p/taylormade-2026-signature-4-way-stand-bag-25tayagolf2026sgntiaj/25tayagolf2026sgntiaj",
       "note": "retailer-dated 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-taylormade-signature-m4-stand-bag-2026"
     },
     {
       "id": "bag-taylormade-signature-5-way-stand-2026",
@@ -2163,7 +2166,8 @@
       "model_year": 2026,
       "source": "https://www.dickssportinggoods.com/p/taylormade-2026-signature-5-way-stand-bag-25tayagolf2026sgntejw/25tayagolf2026sgntejw",
       "note": "also called Signature L5; retailer-dated 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-taylormade-signature-l5-stand-bag-2026"
     },
     {
       "id": "bag-taylormade-tour-staff-2026",

@@ -1,0 +1,77 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "TaylorMade",
+    "model": "Signature 4-Way Stand",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "TaylorMade Signature 4-Way Stand bag 2026 specifications weight pockets",
+      "results": [
+        {
+          "title": "TaylorMade 2026 Signature M4 Stand Bag – Grey | HOTGOLF",
+          "url": "https://www.hotgolf.co.uk/product/taylormade-2026-signature-m4-stand-bag-grey/"
+        },
+        {
+          "title": "TaylorMade Signature M4 stand bag, black | Golf Brothers",
+          "url": "https://www.golfbrothers.eu/taylormade-signature-m4-stand-bag-black"
+        },
+        {
+          "title": "Sac Signature M4 Stand Bag",
+          "url": "https://fr.taylormadegolf.ca/Signature-M4-Stand-Bag/DW-UF124.html?lang=en_CA"
+        },
+        {
+          "title": "Amazon Signature Stand Bag 4 Way Top",
+          "url": "https://www.amazon.com/Taylormade-Signature-M4-Stand-Bag/dp/B0FY2K7LYN"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://fr.taylormadegolf.ca/Signature-M4-Stand-Bag/DW-UF124.html?lang=en_CA",
+      "title": "TaylorMade Golf Canada: Signature M4 Stand Bag",
+      "retrieved_at": "2026-11-30T21:53:13Z",
+      "used": true,
+      "quoted": "# Sac Signature M4 Stand Bag\n\nLe sac Stand Bag Signature M4 présente un design élégant et résistant aux intempéries avec du cuir de polyuréthane de première qualité et un espace de rangement polyvalent pour chaque partie.\n\nUGS DW-UF124\n\nLes détails\n- 6 poches\n- Ouverture à 4 compartiments en velours doux\n- Option de sangle réglable simple et double\n- Courroie pour voiturette\n- Pochette à doublure douce pour objets de valeur\n- Poche pour parapluie avec sangle traditionnelle et tendeur\n- Poche à fermeture magnétique pour bouteille\n- Pochette pour carte de pointage\n\nTissu et technologie\n- Cuir de polyuréthane mat résistant aux intempéries\n- Capuchon de pluie assorti en cuir de polyuréthane\n- Coussin lombaire à la hanche en polyuréthane, pour le porter confortablement comme un sac à dos\n\nReviews mention navy blue and white. Those are not a colour list.\n",
+      "read": {
+        "bag.pockets": "6 poches",
+        "bag.dividers": "Ouverture à 4 compartiments",
+        "straps_not_stored": "Option de sangle réglable simple et double"
+      }
+    },
+    {
+      "url": "https://www.hotgolf.co.uk/product/taylormade-2026-signature-m4-stand-bag-grey/",
+      "title": "retailer: HOTGOLF, TaylorMade 2026 Signature M4 Stand Bag grey",
+      "retrieved_at": "2026-11-30T21:53:13Z",
+      "used": true,
+      "quoted": "# TAYLORMADE 2026 SIGNATURE M4 STAND BAG – GREY\n\nFeatures such as comfortable single and double straps, six pockets, stand functionality, and a cart strap pass-through give the Signature 4-Way bag a distinctive design.\n\n- Valour wrapped four-way top\n- Six pockets including Scorecard sleeve\n- Adjustable dual & single strap option\n",
+      "read": {
+        "bag.stand_legs": "stand functionality",
+        "bag.pockets": "six pockets",
+        "bag.dividers": "four-way top",
+        "variants.grey": "GREY",
+        "dated_by": "TAYLORMADE 2026 SIGNATURE M4 STAND BAG"
+      }
+    },
+    {
+      "url": "https://www.golfbrothers.eu/taylormade-signature-m4-stand-bag-black",
+      "title": "retailer: Golf Brothers, TaylorMade Signature M4 stand bag black",
+      "retrieved_at": "2026-11-30T21:53:13Z",
+      "used": true,
+      "quoted": "# TaylorMade Signature M4 stand bag, black\n\nDividers: 4-Way\nProduct Name: TaylorMade Signature M4 Stand Bag\nSKU: DW-UF124\nBag Type: Stand / Carry Bag\nColour (this variant): Black\nTop Cuff: 9\" 4-way velour-wrapped divider top\nNumber of Pockets: 6\nStrap System: Adjustable dual & single strap with PU lumbar hip pad\n",
+      "read": {
+        "bag.dividers": "4-Way",
+        "bag.pockets": "6",
+        "variants.black": "Black"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.hotgolf.co.uk/product/taylormade-2026-signature-m4-stand-bag-grey/",
+    "words": "TAYLORMADE 2026 SIGNATURE M4 STAND BAG"
+  },
+  "answer": "FOUND bag-taylormade-signature-m4-stand-bag-2026: stand bag, 4 dividers, 6 pockets, legs from stand functionality; blank: weight, straps (single and double), a full colour list."
+}
