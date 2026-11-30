@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 27,
+  "revision": 28,
   "findings": [
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -3461,6 +3461,1039 @@
       "retrieved_at": "2026-11-30T22:37:16Z",
       "raw_dir": "raw/club-set-callaway-quantum-max-fast-hybrid-2026",
       "notes": "The 3-hybrid, 4-hybrid and 5-hybrid are the base, right hand only on the spec table. The 6-hybrid, 7-hybrid and 8-hybrid are printed and are not clubs. Women's lengths are a variant of each stored head. Every stored head is marked Adjustable. The page says seven unique ball flight options, and that is not a degree span, so loft range is blank. One men's shaft, Mitsubishi Chemical Vanquish. Flex is R2, so it is blank. The Europe column is Weight Class 40g and Golfio's column is Weight 40g, so 40g is not stored. Swing weight is D1. The 4-hybrid and the 5-hybrid grip is LAMKIN CROSSLINE 360 BLACK CAP (33G), from the retailer. Golfio's loft table starts at the 4-hybrid, so the 3-hybrid grip is blank. The maker's page does print the 3-hybrid. The spec chart's Max Fast Hybrid section also starts at the 4-hybrid. The women's shaft and grip are blank. The Europe women's page did not answer. The 6, 7 and 8 women's lengths stay in the raw file. The spec chart prints the other Quantum hybrids; this finding is only the Max Fast section. The year is the 16 January 2026 press release, which names Max Fast among the hybrids and retail on 13 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-fast-irons-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "gw",
+          "name": "GW",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 50.0,
+              "lie_deg": 63.75,
+              "offset_mm": 2.06,
+              "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+              "shaft_material": "graphite",
+              "length_in": 35.5,
+              "grip": "Lamkin Crossline 360"
+            }
+          ]
+        },
+        {
+          "id": "gw-women-s",
+          "name": "GW Women's",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 50.0,
+              "lie_deg": 63.75,
+              "offset_mm": 2.06,
+              "length_in": 34.5,
+              "grip": "Women's Lamkin ST Soft"
+            }
+          ]
+        },
+        {
+          "id": "women-s",
+          "name": "Women's",
+          "clubs": [
+            {
+              "club": "5i",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 22.0,
+              "lie_deg": 60.75,
+              "offset_mm": 5.72,
+              "length_in": 37.75,
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "6i",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 25.0,
+              "lie_deg": 61.375,
+              "offset_mm": 5.18,
+              "length_in": 37.125,
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "7i",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 28.0,
+              "lie_deg": 62.0,
+              "offset_mm": 4.67,
+              "length_in": 36.5,
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "8i",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 32.0,
+              "lie_deg": 62.5,
+              "offset_mm": 4.41,
+              "length_in": 35.875,
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "9i",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 37.0,
+              "lie_deg": 63.0,
+              "offset_mm": 3.61,
+              "length_in": 35.25,
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "pw",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 42.0,
+              "lie_deg": 63.25,
+              "offset_mm": 3.07,
+              "length_in": 35.0,
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 46.0,
+              "lie_deg": 63.5,
+              "offset_mm": 2.06,
+              "length_in": 34.75,
+              "grip": "Women's Lamkin ST Soft"
+            },
+            {
+              "club": "sw",
+              "make": "Callaway",
+              "model": "Quantum Max Fast Irons",
+              "model_year": 2026,
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "offset_mm": 2.06,
+              "length_in": 34.25,
+              "grip": "Women's Lamkin ST Soft"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 22.0,
+          "lie_deg": 60.75,
+          "offset_mm": 5.72,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 38.75,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 25.0,
+          "lie_deg": 61.375,
+          "offset_mm": 5.18,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 38.125,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 28.0,
+          "lie_deg": 62.0,
+          "offset_mm": 4.67,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 37.5,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 32.0,
+          "lie_deg": 62.5,
+          "offset_mm": 4.41,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 36.875,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 37.0,
+          "lie_deg": 63.0,
+          "offset_mm": 3.61,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 36.25,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 42.0,
+          "lie_deg": 63.25,
+          "offset_mm": 3.07,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 46.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.06,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 35.75,
+          "grip": "Lamkin Crossline 360"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.06,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 35.25,
+          "grip": "Lamkin Crossline 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-fast.html",
+          "title": "Callaway Quantum Max Fast Irons product page",
+          "retrieved_at": "2026-11-30T22:59:37Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://odyssey.callawaygolf.com/product/irons-2026-quantum-max-fast",
+          "title": "Callaway Quantum Max Fast Irons product page",
+          "retrieved_at": "2026-11-30T22:59:37Z",
+          "fields": [
+            "clubs.*.shaft_model",
+            "clubs.*.shaft_material",
+            "variants.gw.clubs.gw.shaft_model",
+            "variants.gw.clubs.gw.shaft_material"
+          ]
+        },
+        {
+          "url": "https://www.golfdiscount.com/products/callaway-quantum-max-fast-irons-2026",
+          "title": "retailer: Golf Discount, Callaway Quantum Max Fast Irons",
+          "retrieved_at": "2026-11-30T22:59:37Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "variants.women-s",
+            "variants.women-s.clubs.*",
+            "variants.women-s.clubs.*.loft_deg",
+            "variants.women-s.clubs.*.lie_deg",
+            "variants.women-s.clubs.*.offset_mm",
+            "variants.women-s.clubs.*.length_in",
+            "variants.women-s.clubs.*.grip",
+            "variants.gw",
+            "variants.gw.clubs.gw",
+            "variants.gw.clubs.gw.loft_deg",
+            "variants.gw.clubs.gw.lie_deg",
+            "variants.gw.clubs.gw.offset_mm",
+            "variants.gw.clubs.gw.length_in",
+            "variants.gw.clubs.gw.grip",
+            "variants.gw-women-s",
+            "variants.gw-women-s.clubs.gw",
+            "variants.gw-women-s.clubs.gw.loft_deg",
+            "variants.gw-women-s.clubs.gw.lie_deg",
+            "variants.gw-women-s.clubs.gw.offset_mm",
+            "variants.gw-women-s.clubs.gw.length_in",
+            "variants.gw-women-s.clubs.gw.grip"
+          ]
+        },
+        {
+          "url": "https://mygolfspy.com/news-opinion/the-new-callaway-quantum-irons-days-of-future-past/",
+          "title": "MyGolfSpy, The New Callaway Quantum Irons",
+          "retrieved_at": "2026-11-30T22:59:37Z",
+          "fields": [
+            "clubs.*.grip",
+            "variants.gw.clubs.gw.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:59:37Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-fast-irons-2026",
+      "notes": "The base is the 5-iron through the sand wedge. The pitching wedge is the table's P. The approach wedge, labelled A, is the gap wedge. The table's G is also a gap wedge, so it is the GW variant and not a second club in the base. There is no 4-iron and no lob. The LH column is No on every row. A compare module prints RH/LH and 4-9, and that line is not stored. Every stored head carries the maker page's one shaft, Mitsubishi Vanquish 40 IR/HYB, graphite. Flex is blank: the configurator prints Light Flex and the retailer prints R2. The retailer's 40g weight is not stored. The men's grip is Lamkin Crossline 360. Women's lengths are one variant, and the G head at the women's length is its own variant. The women's shaft is blank: the retailer prints Mitsubishi Chemical Eldio and the review prints Mitsubishi Eldio White. Women's flex is printed Women's, so it is blank. The women's grip is Women's Lamkin ST Soft. No loft range. MyGolfSpy says the optional HL spec is for the Max and the Max OS, and there is no HL model of the Max Fast, so no HL lofts are stored. The maker's US page did not print the spec table. The year is the 16 January 2026 press, and the irons' retail date is 27 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-hybrid-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max Hybrid",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Callaway",
+          "model": "Quantum Max Hybrid",
+          "model_year": 2026,
+          "loft_deg": 19.0,
+          "lie_deg": 58.75,
+          "adjustable_hosel": true,
+          "length_in": 40.75,
+          "grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G"
+        },
+        {
+          "club": "4h",
+          "make": "Callaway",
+          "model": "Quantum Max Hybrid",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 59.375,
+          "adjustable_hosel": true,
+          "length_in": 40.125,
+          "grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G"
+        },
+        {
+          "club": "5h",
+          "make": "Callaway",
+          "model": "Quantum Max Hybrid",
+          "model_year": 2026,
+          "loft_deg": 24.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": true,
+          "length_in": 39.5,
+          "grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max.html",
+          "title": "Callaway Quantum Max Hybrids product page",
+          "retrieved_at": "2026-11-30T22:52:40Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.3h.adjustable_hosel",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.4h.adjustable_hosel",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.5h.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+          "title": "Callaway 2026 club spec charts",
+          "retrieved_at": "2026-11-30T22:52:40Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.3h.adjustable_hosel",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.4h.adjustable_hosel",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.5h.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max.html",
+          "title": "Callaway Golf Europe Quantum Max Hybrids product page",
+          "retrieved_at": "2026-11-30T22:52:40Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.3h.adjustable_hosel",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.4h.adjustable_hosel",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.5h.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/callaway-quantum-max-hybrid-26-men",
+          "title": "retailer: Golfio, Callaway Quantum Max Hybrid",
+          "retrieved_at": "2026-11-30T22:52:40Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.3h.adjustable_hosel",
+            "clubs.3h.grip",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.4h.adjustable_hosel",
+            "clubs.4h.grip",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.5h.adjustable_hosel",
+            "clubs.5h.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-hybrid-2026",
+      "notes": "The 3-hybrid, 4-hybrid and 5-hybrid are the base. The 6-hybrid, 7-hybrid and 8-hybrid are printed and are not clubs. The 3, 4 and 5 are RH/LH. Every stored head is marked Adjustable. The page says seven unique ball flight options, and that is not a degree span, so loft range is blank. Two stock shafts, Mitsubishi Chemical Vanquish and True Temper Denali Frost Silver, so the shaft is blank. Swing weight is D1 on Vanquish and D2 on Denali, so it is blank. Flex is R2, Regular and Stiff, so it is blank. The weight-class figures 50g, 60g and 70g are not stored. One grip, GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G, from the retailer, whose loft table starts at the 3-hybrid. The spec chart's Quantum Max Hybrid table has no women's length column. The US and Australia women's pages printed no spec table, and the Europe women's page returned 404, so there is no women's variant. The sell sheet prints no spec table. Golfio's overview sentence names Quantum Max Fast as a fairway wood, and that sentence is not stored. The spec chart prints the other Quantum hybrids; this finding is only the Max section. The year is the 16 January 2026 press release, which names Max among the hybrids and retail on 13 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-irons-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "gw",
+          "name": "GW",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 51.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.37,
+              "length_in": 35.5,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "gw-hl",
+          "name": "GW HL",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 53.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.37,
+              "length_in": 35.5,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "hl",
+          "name": "HL",
+          "clubs": [
+            {
+              "club": "4i",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 21.0,
+              "lie_deg": 60.375,
+              "offset_mm": 5.08,
+              "length_in": 39.125,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "5i",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 24.0,
+              "lie_deg": 61.0,
+              "offset_mm": 4.67,
+              "length_in": 38.5,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "6i",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 27.0,
+              "lie_deg": 61.625,
+              "offset_mm": 4.24,
+              "length_in": 37.875,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "7i",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 31.0,
+              "lie_deg": 62.25,
+              "offset_mm": 3.71,
+              "length_in": 37.25,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "8i",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 35.0,
+              "lie_deg": 62.875,
+              "offset_mm": 3.15,
+              "length_in": 36.625,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "9i",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 39.0,
+              "lie_deg": 63.5,
+              "offset_mm": 2.59,
+              "length_in": 36.0,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "pw",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 44.0,
+              "lie_deg": 63.75,
+              "offset_mm": 1.91,
+              "length_in": 35.75,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "gw",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 49.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.6,
+              "length_in": 35.5,
+              "grip": "Golf Pride Tour Velvet 360"
+            },
+            {
+              "club": "sw",
+              "make": "Callaway",
+              "model": "Quantum Max Irons",
+              "model_year": 2026,
+              "loft_deg": 57.0,
+              "lie_deg": 64.0,
+              "offset_mm": 1.12,
+              "length_in": 35.25,
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 19.0,
+          "lie_deg": 60.375,
+          "offset_mm": 5.08,
+          "length_in": 39.125,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 22.0,
+          "lie_deg": 61.0,
+          "offset_mm": 4.67,
+          "length_in": 38.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 25.0,
+          "lie_deg": 61.625,
+          "offset_mm": 4.24,
+          "length_in": 37.875,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 29.0,
+          "lie_deg": 62.25,
+          "offset_mm": 3.71,
+          "length_in": 37.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 33.0,
+          "lie_deg": 62.875,
+          "offset_mm": 3.15,
+          "length_in": 36.625,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 37.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.59,
+          "length_in": 36.0,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 42.0,
+          "lie_deg": 63.75,
+          "offset_mm": 1.91,
+          "length_in": 35.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 47.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.6,
+          "length_in": 35.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 55.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.12,
+          "length_in": 35.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max.html",
+          "title": "Callaway Quantum Max Irons product page",
+          "retrieved_at": "2026-11-30T23:01:05Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.golfdiscount.com/products/callaway-quantum-max-irons-2026",
+          "title": "retailer: Golf Discount, Callaway Quantum Max Irons",
+          "retrieved_at": "2026-11-30T23:01:05Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "variants.hl",
+            "variants.hl.clubs.*",
+            "variants.hl.clubs.*.loft_deg",
+            "variants.hl.clubs.*.lie_deg",
+            "variants.hl.clubs.*.offset_mm",
+            "variants.hl.clubs.*.length_in",
+            "variants.hl.clubs.*.grip",
+            "variants.gw",
+            "variants.gw.clubs.gw",
+            "variants.gw.clubs.gw.loft_deg",
+            "variants.gw.clubs.gw.lie_deg",
+            "variants.gw.clubs.gw.offset_mm",
+            "variants.gw.clubs.gw.length_in",
+            "variants.gw.clubs.gw.grip",
+            "variants.gw-hl",
+            "variants.gw-hl.clubs.gw",
+            "variants.gw-hl.clubs.gw.loft_deg",
+            "variants.gw-hl.clubs.gw.lie_deg",
+            "variants.gw-hl.clubs.gw.offset_mm",
+            "variants.gw-hl.clubs.gw.length_in",
+            "variants.gw-hl.clubs.gw.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-irons-2026",
+      "notes": "The base is the 4-iron through the sand wedge. The pitching wedge is the table's P. The approach wedge, labelled A at 47°, is the gap wedge. The table's G at 51° is also a gap wedge, so it is the GW variant. There is no lob. The LH column is Yes on every row. The HL column is a custom variant: MyGolfSpy says the HL spec for the Max is custom order and not on the rack, and the G head's HL loft is its own variant. Three stock shafts, KBS Max 90, True Temper Denali Frost Silver and Mitsubishi Chemical Vanquish, so the shaft is blank. Flex is Regular and Stiff, and R2, so it is blank. The weight column's 90g, 60g / 70g and 50g are not stored. MyGolfSpy names the graphite as Project X Denali Frost Blue, which is not stored. One grip, Golf Pride Tour Velvet 360. The retailer's table has no women's length column, and the women's product page printed no table, so there is no women's variant. The maker's US page did not print the spec table. The configurator's KBS MAX 90 selection is one of the three shafts. The year is the 16 January 2026 press, and the irons' retail date is 27 February."
+    },
+    {
+      "finding_id": "club-set-callaway-quantum-max-os-hybrid-2026",
+      "kind": "club_set",
+      "make": "Callaway",
+      "model": "Quantum Max OS Hybrid",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "3h-womens",
+          "name": "3H Womens",
+          "clubs": [
+            {
+              "club": "3h",
+              "make": "Callaway",
+              "model": "Quantum Max OS Hybrid",
+              "model_year": 2026,
+              "loft_deg": 18.0,
+              "lie_deg": 58.75,
+              "adjustable_hosel": true,
+              "length_in": 39.75,
+              "swing_weight": "C6",
+              "grip": "LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS"
+            }
+          ]
+        },
+        {
+          "id": "4h-womens",
+          "name": "4H Womens",
+          "clubs": [
+            {
+              "club": "4h",
+              "make": "Callaway",
+              "model": "Quantum Max OS Hybrid",
+              "model_year": 2026,
+              "loft_deg": 20.0,
+              "lie_deg": 59.375,
+              "adjustable_hosel": true,
+              "length_in": 39.125,
+              "swing_weight": "C6",
+              "grip": "LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS"
+            }
+          ]
+        },
+        {
+          "id": "5h-womens",
+          "name": "5H Womens",
+          "clubs": [
+            {
+              "club": "5h",
+              "make": "Callaway",
+              "model": "Quantum Max OS Hybrid",
+              "model_year": 2026,
+              "loft_deg": 23.0,
+              "lie_deg": 60.0,
+              "adjustable_hosel": true,
+              "length_in": 38.5,
+              "swing_weight": "C6",
+              "grip": "LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS"
+            }
+          ]
+        }
+      ],
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Callaway",
+          "model": "Quantum Max OS Hybrid",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "lie_deg": 58.75,
+          "adjustable_hosel": true,
+          "length_in": 40.75,
+          "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+        },
+        {
+          "club": "4h",
+          "make": "Callaway",
+          "model": "Quantum Max OS Hybrid",
+          "model_year": 2026,
+          "loft_deg": 20.0,
+          "lie_deg": 59.375,
+          "adjustable_hosel": true,
+          "length_in": 40.125,
+          "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+        },
+        {
+          "club": "5h",
+          "make": "Callaway",
+          "model": "Quantum Max OS Hybrid",
+          "model_year": 2026,
+          "loft_deg": 23.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": true,
+          "length_in": 39.5,
+          "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max-os.html",
+          "title": "Callaway Quantum Max OS Hybrids product page",
+          "retrieved_at": "2026-11-30T22:54:39Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.3h.adjustable_hosel",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.4h.adjustable_hosel",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.5h.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max-os-womens.html",
+          "title": "Callaway Women's Quantum Max OS Hybrids product page",
+          "retrieved_at": "2026-11-30T22:54:39Z",
+          "fields": [
+            "variants.3h-womens",
+            "variants.3h-womens.clubs.3h",
+            "variants.3h-womens.clubs.3h.loft_deg",
+            "variants.3h-womens.clubs.3h.lie_deg",
+            "variants.3h-womens.clubs.3h.length_in",
+            "variants.3h-womens.clubs.3h.adjustable_hosel",
+            "variants.4h-womens",
+            "variants.4h-womens.clubs.4h",
+            "variants.4h-womens.clubs.4h.loft_deg",
+            "variants.4h-womens.clubs.4h.lie_deg",
+            "variants.4h-womens.clubs.4h.length_in",
+            "variants.4h-womens.clubs.4h.adjustable_hosel",
+            "variants.5h-womens",
+            "variants.5h-womens.clubs.5h",
+            "variants.5h-womens.clubs.5h.loft_deg",
+            "variants.5h-womens.clubs.5h.lie_deg",
+            "variants.5h-womens.clubs.5h.length_in",
+            "variants.5h-womens.clubs.5h.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max-os.html",
+          "title": "Callaway Golf Europe Quantum Max OS Hybrids product page",
+          "retrieved_at": "2026-11-30T22:54:39Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.3h.adjustable_hosel",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.4h.adjustable_hosel",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.5h.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max-os-womens.html",
+          "title": "Callaway Golf Europe Women's Quantum Max OS Hybrids product page",
+          "retrieved_at": "2026-11-30T22:54:39Z",
+          "fields": [
+            "variants.3h-womens",
+            "variants.3h-womens.clubs.3h",
+            "variants.3h-womens.clubs.3h.loft_deg",
+            "variants.3h-womens.clubs.3h.lie_deg",
+            "variants.3h-womens.clubs.3h.length_in",
+            "variants.3h-womens.clubs.3h.adjustable_hosel",
+            "variants.3h-womens.clubs.3h.swing_weight",
+            "variants.4h-womens",
+            "variants.4h-womens.clubs.4h",
+            "variants.4h-womens.clubs.4h.loft_deg",
+            "variants.4h-womens.clubs.4h.lie_deg",
+            "variants.4h-womens.clubs.4h.length_in",
+            "variants.4h-womens.clubs.4h.adjustable_hosel",
+            "variants.4h-womens.clubs.4h.swing_weight",
+            "variants.5h-womens",
+            "variants.5h-womens.clubs.5h",
+            "variants.5h-womens.clubs.5h.loft_deg",
+            "variants.5h-womens.clubs.5h.lie_deg",
+            "variants.5h-womens.clubs.5h.length_in",
+            "variants.5h-womens.clubs.5h.adjustable_hosel",
+            "variants.5h-womens.clubs.5h.swing_weight"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/callaway-quantum-max-os-hybrid-26-men",
+          "title": "retailer: Golfio, Callaway Quantum Max OS Hybrid",
+          "retrieved_at": "2026-11-30T22:54:39Z",
+          "fields": [
+            "clubs.3h",
+            "clubs.3h.loft_deg",
+            "clubs.3h.lie_deg",
+            "clubs.3h.length_in",
+            "clubs.3h.adjustable_hosel",
+            "clubs.3h.grip",
+            "clubs.4h",
+            "clubs.4h.loft_deg",
+            "clubs.4h.lie_deg",
+            "clubs.4h.length_in",
+            "clubs.4h.adjustable_hosel",
+            "clubs.4h.grip",
+            "clubs.5h",
+            "clubs.5h.loft_deg",
+            "clubs.5h.lie_deg",
+            "clubs.5h.length_in",
+            "clubs.5h.adjustable_hosel",
+            "clubs.5h.grip"
+          ]
+        },
+        {
+          "url": "https://www.golfio.com/products/callaway-quantum-max-os-hybrid-26-women",
+          "title": "retailer: Golfio, Callaway Quantum Max OS Hybrid women",
+          "retrieved_at": "2026-11-30T22:54:39Z",
+          "fields": [
+            "variants.3h-womens",
+            "variants.3h-womens.clubs.3h",
+            "variants.3h-womens.clubs.3h.loft_deg",
+            "variants.3h-womens.clubs.3h.lie_deg",
+            "variants.3h-womens.clubs.3h.length_in",
+            "variants.3h-womens.clubs.3h.adjustable_hosel",
+            "variants.3h-womens.clubs.3h.grip",
+            "variants.4h-womens",
+            "variants.4h-womens.clubs.4h",
+            "variants.4h-womens.clubs.4h.loft_deg",
+            "variants.4h-womens.clubs.4h.lie_deg",
+            "variants.4h-womens.clubs.4h.length_in",
+            "variants.4h-womens.clubs.4h.adjustable_hosel",
+            "variants.4h-womens.clubs.4h.grip",
+            "variants.5h-womens",
+            "variants.5h-womens.clubs.5h",
+            "variants.5h-womens.clubs.5h.loft_deg",
+            "variants.5h-womens.clubs.5h.lie_deg",
+            "variants.5h-womens.clubs.5h.length_in",
+            "variants.5h-womens.clubs.5h.adjustable_hosel",
+            "variants.5h-womens.clubs.5h.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-11-30T22:54:39Z",
+      "raw_dir": "raw/club-set-callaway-quantum-max-os-hybrid-2026",
+      "notes": "The 3-hybrid, 4-hybrid and 5-hybrid are the base, RH/LH. The 6-hybrid, 7-hybrid and 8-hybrid are printed and are not clubs. Women's lengths are a variant of each stored head. Every stored head is marked Adjustable. The page says seven unique ball flight options, and that is not a degree span, so loft range is blank. Two men's shafts, Mitsubishi Chemical Vanquish and True Temper Denali Frost Silver, so the men's shaft is blank. Men's swing weight is D1 and D2, so it is blank. Men's flex is R2, Regular and Stiff, so it is blank. The weight-class figures 50g, 60g and 70g are not stored. The men's grip is LAMKIN CROSSLINE 360 BLACK CAP (33G). The women's shaft is blank: the Europe row names Mitsubishi Chemical and no model, and Golfio's heading names Eldio White/Silver 40 while its manufacturer cell says Fujikura. Women's flex is L, so it is blank. 40g is a weight class. Women's swing weight is the Europe page's C6. Golfio prints D0, which is not stored. The women's grip is LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS. The men's page's lightest-hybrid lines are comparison cards for other models and are not stored. The year is the 16 January 2026 press release, which names Max OS among the hybrids and retail on 13 February."
     },
     {
       "finding_id": "club-set-callaway-quantum-mini-2026",

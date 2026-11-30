@@ -1,0 +1,262 @@
+{
+  "finding_id": "club-set-callaway-quantum-max-os-hybrid-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Max OS Hybrid",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "3h-womens",
+      "name": "3H Womens",
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Callaway",
+          "model": "Quantum Max OS Hybrid",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "lie_deg": 58.75,
+          "adjustable_hosel": true,
+          "length_in": 39.75,
+          "swing_weight": "C6",
+          "grip": "LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS"
+        }
+      ]
+    },
+    {
+      "id": "4h-womens",
+      "name": "4H Womens",
+      "clubs": [
+        {
+          "club": "4h",
+          "make": "Callaway",
+          "model": "Quantum Max OS Hybrid",
+          "model_year": 2026,
+          "loft_deg": 20.0,
+          "lie_deg": 59.375,
+          "adjustable_hosel": true,
+          "length_in": 39.125,
+          "swing_weight": "C6",
+          "grip": "LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS"
+        }
+      ]
+    },
+    {
+      "id": "5h-womens",
+      "name": "5H Womens",
+      "clubs": [
+        {
+          "club": "5h",
+          "make": "Callaway",
+          "model": "Quantum Max OS Hybrid",
+          "model_year": 2026,
+          "loft_deg": 23.0,
+          "lie_deg": 60.0,
+          "adjustable_hosel": true,
+          "length_in": 38.5,
+          "swing_weight": "C6",
+          "grip": "LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "Callaway",
+      "model": "Quantum Max OS Hybrid",
+      "model_year": 2026,
+      "loft_deg": 18.0,
+      "lie_deg": 58.75,
+      "adjustable_hosel": true,
+      "length_in": 40.75,
+      "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+    },
+    {
+      "club": "4h",
+      "make": "Callaway",
+      "model": "Quantum Max OS Hybrid",
+      "model_year": 2026,
+      "loft_deg": 20.0,
+      "lie_deg": 59.375,
+      "adjustable_hosel": true,
+      "length_in": 40.125,
+      "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+    },
+    {
+      "club": "5h",
+      "make": "Callaway",
+      "model": "Quantum Max OS Hybrid",
+      "model_year": 2026,
+      "loft_deg": 23.0,
+      "lie_deg": 60.0,
+      "adjustable_hosel": true,
+      "length_in": 39.5,
+      "grip": "LAMKIN CROSSLINE 360 BLACK CAP (33G)"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max-os.html",
+      "title": "Callaway Quantum Max OS Hybrids product page",
+      "retrieved_at": "2026-11-30T22:54:39Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.3h.adjustable_hosel",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.4h.adjustable_hosel",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.5h.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max-os-womens.html",
+      "title": "Callaway Women's Quantum Max OS Hybrids product page",
+      "retrieved_at": "2026-11-30T22:54:39Z",
+      "fields": [
+        "variants.3h-womens",
+        "variants.3h-womens.clubs.3h",
+        "variants.3h-womens.clubs.3h.loft_deg",
+        "variants.3h-womens.clubs.3h.lie_deg",
+        "variants.3h-womens.clubs.3h.length_in",
+        "variants.3h-womens.clubs.3h.adjustable_hosel",
+        "variants.4h-womens",
+        "variants.4h-womens.clubs.4h",
+        "variants.4h-womens.clubs.4h.loft_deg",
+        "variants.4h-womens.clubs.4h.lie_deg",
+        "variants.4h-womens.clubs.4h.length_in",
+        "variants.4h-womens.clubs.4h.adjustable_hosel",
+        "variants.5h-womens",
+        "variants.5h-womens.clubs.5h",
+        "variants.5h-womens.clubs.5h.loft_deg",
+        "variants.5h-womens.clubs.5h.lie_deg",
+        "variants.5h-womens.clubs.5h.length_in",
+        "variants.5h-womens.clubs.5h.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max-os.html",
+      "title": "Callaway Golf Europe Quantum Max OS Hybrids product page",
+      "retrieved_at": "2026-11-30T22:54:39Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.3h.adjustable_hosel",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.4h.adjustable_hosel",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.5h.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max-os-womens.html",
+      "title": "Callaway Golf Europe Women's Quantum Max OS Hybrids product page",
+      "retrieved_at": "2026-11-30T22:54:39Z",
+      "fields": [
+        "variants.3h-womens",
+        "variants.3h-womens.clubs.3h",
+        "variants.3h-womens.clubs.3h.loft_deg",
+        "variants.3h-womens.clubs.3h.lie_deg",
+        "variants.3h-womens.clubs.3h.length_in",
+        "variants.3h-womens.clubs.3h.adjustable_hosel",
+        "variants.3h-womens.clubs.3h.swing_weight",
+        "variants.4h-womens",
+        "variants.4h-womens.clubs.4h",
+        "variants.4h-womens.clubs.4h.loft_deg",
+        "variants.4h-womens.clubs.4h.lie_deg",
+        "variants.4h-womens.clubs.4h.length_in",
+        "variants.4h-womens.clubs.4h.adjustable_hosel",
+        "variants.4h-womens.clubs.4h.swing_weight",
+        "variants.5h-womens",
+        "variants.5h-womens.clubs.5h",
+        "variants.5h-womens.clubs.5h.loft_deg",
+        "variants.5h-womens.clubs.5h.lie_deg",
+        "variants.5h-womens.clubs.5h.length_in",
+        "variants.5h-womens.clubs.5h.adjustable_hosel",
+        "variants.5h-womens.clubs.5h.swing_weight"
+      ]
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-os-hybrid-26-men",
+      "title": "retailer: Golfio, Callaway Quantum Max OS Hybrid",
+      "retrieved_at": "2026-11-30T22:54:39Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.3h.adjustable_hosel",
+        "clubs.3h.grip",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.4h.adjustable_hosel",
+        "clubs.4h.grip",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.5h.adjustable_hosel",
+        "clubs.5h.grip"
+      ]
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-os-hybrid-26-women",
+      "title": "retailer: Golfio, Callaway Quantum Max OS Hybrid women",
+      "retrieved_at": "2026-11-30T22:54:39Z",
+      "fields": [
+        "variants.3h-womens",
+        "variants.3h-womens.clubs.3h",
+        "variants.3h-womens.clubs.3h.loft_deg",
+        "variants.3h-womens.clubs.3h.lie_deg",
+        "variants.3h-womens.clubs.3h.length_in",
+        "variants.3h-womens.clubs.3h.adjustable_hosel",
+        "variants.3h-womens.clubs.3h.grip",
+        "variants.4h-womens",
+        "variants.4h-womens.clubs.4h",
+        "variants.4h-womens.clubs.4h.loft_deg",
+        "variants.4h-womens.clubs.4h.lie_deg",
+        "variants.4h-womens.clubs.4h.length_in",
+        "variants.4h-womens.clubs.4h.adjustable_hosel",
+        "variants.4h-womens.clubs.4h.grip",
+        "variants.5h-womens",
+        "variants.5h-womens.clubs.5h",
+        "variants.5h-womens.clubs.5h.loft_deg",
+        "variants.5h-womens.clubs.5h.lie_deg",
+        "variants.5h-womens.clubs.5h.length_in",
+        "variants.5h-womens.clubs.5h.adjustable_hosel",
+        "variants.5h-womens.clubs.5h.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:54:39Z",
+  "raw_dir": "raw/club-set-callaway-quantum-max-os-hybrid-2026",
+  "notes": "The 3-hybrid, 4-hybrid and 5-hybrid are the base, RH/LH. The 6-hybrid, 7-hybrid and 8-hybrid are printed and are not clubs. Women's lengths are a variant of each stored head. Every stored head is marked Adjustable. The page says seven unique ball flight options, and that is not a degree span, so loft range is blank. Two men's shafts, Mitsubishi Chemical Vanquish and True Temper Denali Frost Silver, so the men's shaft is blank. Men's swing weight is D1 and D2, so it is blank. Men's flex is R2, Regular and Stiff, so it is blank. The weight-class figures 50g, 60g and 70g are not stored. The men's grip is LAMKIN CROSSLINE 360 BLACK CAP (33G). The women's shaft is blank: the Europe row names Mitsubishi Chemical and no model, and Golfio's heading names Eldio White/Silver 40 while its manufacturer cell says Fujikura. Women's flex is L, so it is blank. 40g is a weight class. Women's swing weight is the Europe page's C6. Golfio prints D0, which is not stored. The women's grip is LAMKIN COMFORT ST+2 SOFT CHEVRON BLACK/SILVER WOMENS. The men's page's lightest-hybrid lines are comparison cards for other models and are not stored. The year is the 16 January 2026 press release, which names Max OS among the hybrids and retail on 13 February."
+}

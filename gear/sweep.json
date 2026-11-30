@@ -3166,7 +3166,8 @@
       "type": "hybrid",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-hybrid-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-os-hybrid-2026",
@@ -3178,7 +3179,8 @@
       "type": "hybrid",
       "source": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
       "note": "retail 2026-02-13",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-os-hybrid-2026"
     },
     {
       "id": "club-set-callaway-apex-ut-2023",
@@ -3537,7 +3539,8 @@
       "type": "irons",
       "source": "https://callawaygolf.gcs-web.com/node/26876",
       "note": "announced Jan 16 2026, irons retail Feb 27",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-fast-irons-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-irons-2026",
@@ -3549,7 +3552,8 @@
       "type": "irons",
       "source": "https://callawaygolf.gcs-web.com/node/26876",
       "note": "announced Jan 16 2026, irons retail Feb 27",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-callaway-quantum-max-irons-2026"
     },
     {
       "id": "club-set-callaway-quantum-max-os-irons-2026",

@@ -1,0 +1,147 @@
+{
+  "finding_id": "club-set-callaway-quantum-max-hybrid-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Max Hybrid",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "Callaway",
+      "model": "Quantum Max Hybrid",
+      "model_year": 2026,
+      "loft_deg": 19.0,
+      "lie_deg": 58.75,
+      "adjustable_hosel": true,
+      "length_in": 40.75,
+      "grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G"
+    },
+    {
+      "club": "4h",
+      "make": "Callaway",
+      "model": "Quantum Max Hybrid",
+      "model_year": 2026,
+      "loft_deg": 21.0,
+      "lie_deg": 59.375,
+      "adjustable_hosel": true,
+      "length_in": 40.125,
+      "grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G"
+    },
+    {
+      "club": "5h",
+      "make": "Callaway",
+      "model": "Quantum Max Hybrid",
+      "model_year": 2026,
+      "loft_deg": 24.0,
+      "lie_deg": 60.0,
+      "adjustable_hosel": true,
+      "length_in": 39.5,
+      "grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max.html",
+      "title": "Callaway Quantum Max Hybrids product page",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.3h.adjustable_hosel",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.4h.adjustable_hosel",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.5h.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.3h.adjustable_hosel",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.4h.adjustable_hosel",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.5h.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max.html",
+      "title": "Callaway Golf Europe Quantum Max Hybrids product page",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.3h.adjustable_hosel",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.4h.adjustable_hosel",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.5h.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-hybrid-26-men",
+      "title": "retailer: Golfio, Callaway Quantum Max Hybrid",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.3h.loft_deg",
+        "clubs.3h.lie_deg",
+        "clubs.3h.length_in",
+        "clubs.3h.adjustable_hosel",
+        "clubs.3h.grip",
+        "clubs.4h",
+        "clubs.4h.loft_deg",
+        "clubs.4h.lie_deg",
+        "clubs.4h.length_in",
+        "clubs.4h.adjustable_hosel",
+        "clubs.4h.grip",
+        "clubs.5h",
+        "clubs.5h.loft_deg",
+        "clubs.5h.lie_deg",
+        "clubs.5h.length_in",
+        "clubs.5h.adjustable_hosel",
+        "clubs.5h.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:52:40Z",
+  "raw_dir": "raw/club-set-callaway-quantum-max-hybrid-2026",
+  "notes": "The 3-hybrid, 4-hybrid and 5-hybrid are the base. The 6-hybrid, 7-hybrid and 8-hybrid are printed and are not clubs. The 3, 4 and 5 are RH/LH. Every stored head is marked Adjustable. The page says seven unique ball flight options, and that is not a degree span, so loft range is blank. Two stock shafts, Mitsubishi Chemical Vanquish and True Temper Denali Frost Silver, so the shaft is blank. Swing weight is D1 on Vanquish and D2 on Denali, so it is blank. Flex is R2, Regular and Stiff, so it is blank. The weight-class figures 50g, 60g and 70g are not stored. One grip, GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G, from the retailer, whose loft table starts at the 3-hybrid. The spec chart's Quantum Max Hybrid table has no women's length column. The US and Australia women's pages printed no spec table, and the Europe women's page returned 404, so there is no women's variant. The sell sheet prints no spec table. Golfio's overview sentence names Quantum Max Fast as a fairway wood, and that sentence is not stored. The spec chart prints the other Quantum hybrids; this finding is only the Max section. The year is the 16 January 2026 press release, which names Max among the hybrids and retail on 13 February."
+}

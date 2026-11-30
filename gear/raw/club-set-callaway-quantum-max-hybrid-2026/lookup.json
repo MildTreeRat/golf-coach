@@ -1,0 +1,203 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Max Hybrid",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Max Hybrid 2026 specifications loft lie length site:callawaygolf.com",
+      "results": [
+        {
+          "title": "Quantum Max Hybrids | Callaway Golf",
+          "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max.html"
+        },
+        {
+          "title": "Women's Quantum Max Hybrids",
+          "url": "https://au.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max-womens.html"
+        }
+      ]
+    },
+    {
+      "query": "Callaway Quantum Max Hybrid 2026 women's shaft grip",
+      "results": [
+        {
+          "title": "Callaway Golf Europe | Quantum Max Hybrids",
+          "url": "https://eu.callawaygolf.com/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max.html"
+        },
+        {
+          "title": "DRIVERS FAIRWAYS HYBRIDS",
+          "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf"
+        },
+        {
+          "title": "Quantum Max Hybrids sell sheet",
+          "url": "https://callawaymedia.com/wp-content/uploads/2025/11/Quantum-Max-Hybrids-1.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max.html",
+      "title": "Callaway Quantum Max Hybrids product page",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": true,
+      "quoted": "MEN'S QUANTUM MAX HYBRIDS PRODUCT SPECS\n| CLUB | LOFT | LIE | CC | LENGTH | AVAILABILITY |\n| 3H (Adjustable) | 19° | 58.75° | 105 CC | 40.75\" | RH/LH |\n| 4H (Adjustable) | 21° | 59.375° | 106 CC | 40.125\" | RH/LH |\n| 5H (Adjustable) | 24° | 60.00° | 100 CC | 39.50\" | RH/LH |\n| 6H (Adjustable) | 27° | 60.625° | 94 CC | 38.875\" | RH |\n| 7H (Adjustable) | 30° | 61.25° | 89 CC | 38.25\" | RH |\n| 8H (Adjustable) | 33° | 61.875° | 86 CC | 37.625\" | RH |\nthe OptiFit4 hosel lets you adjust loft and lie for optimized launch, gap consistency, and seven unique ball flight options.\nRH - 3, 4, 5, 6, 7, 8 LH - 3, 4, 5",
+      "read": {
+        "clubs.3h.loft_deg": "19°",
+        "clubs.3h.lie_deg": "58.75°",
+        "clubs.3h.length_in": "40.75\"",
+        "clubs.4h.loft_deg": "21°",
+        "clubs.4h.lie_deg": "59.375°",
+        "clubs.4h.length_in": "40.125\"",
+        "clubs.5h.loft_deg": "24°",
+        "clubs.5h.lie_deg": "60.00°",
+        "clubs.5h.length_in": "39.50\""
+      }
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2026/02/2026_Club-Spec-Charts_final.pdf",
+      "title": "Callaway 2026 club spec charts",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": true,
+      "quoted": "QUANTUM MAX HYBRID\n| CLUB | LOFT | LIE | LENGTH | | CC | AVAILABILITY |\n| 3H (Adj) | 19° | 58.75° | 40.75” | 105 CC | | RH/LH |\n| 4H (Adj) | 21° | 59.375° | 40.125” | 106 CC | | RH/LH |\n| 5H (Adj) | 24° | 60° | 39.5” | 100 CC | | RH/LH |\n| 6H (Adj) | 27° | 60.625° | 38.875” | 94 CC | | RH |\n| 7H (Adj) | 30° | 61.25° | 38.25” | 89 CC | | RH |\n| 8H (Adj) | 33° | 61.875° | 37.625” | 86 CC | | RH |\nThe next heading is QUANTUM MAX OS HYBRID, which is not this finding. This table has no WMS LENGTH column.",
+      "read": {
+        "clubs.3h.loft_deg": "19°",
+        "clubs.3h.lie_deg": "58.75°",
+        "clubs.3h.length_in": "40.75”",
+        "clubs.4h.loft_deg": "21°",
+        "clubs.4h.lie_deg": "59.375°",
+        "clubs.4h.length_in": "40.125”",
+        "clubs.5h.loft_deg": "24°",
+        "clubs.5h.lie_deg": "60°",
+        "clubs.5h.length_in": "39.5”"
+      }
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max.html",
+      "title": "Callaway Golf Europe Quantum Max Hybrids product page",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": true,
+      "quoted": "Mens Quantum Max Hybrids Product Specs\n| 3H (Adjustable) | 19° | 58.75° | 105 CC | 40.75\" | RH/LH |\n| 4H (Adjustable) | 21° | 59.375° | 106 CC | 40.125\" | RH/LH |\n| 5H (Adjustable) | 24° | 60.00° | 100 CC | 39.50\" | RH/LH |\n| 6H (Adjustable) | 27° | 60.625° | 94 CC | 38.875\" | RH |\n| 7H (Adjustable) | 30° | 61.25° | 89 CC | 38.25\" | RH |\n| 8H (Adjustable) | 33° | 61.875° | 86 CC | 37.625\" | RH |\n#### VANQUISH\n| MITSUBISHI CHEMICAL | D1 | R2 | 50g | MID-HIGH |\nThe 50g column is WEIGHT CLASS.\n#### DENALI FROST SILVER\n| TRUE TEMPER | D2 | Regular | 60g | MID-HIGH |\n| TRUE TEMPER | D2 | Stiff | 70g | MID-HIGH |\nThe 60g and 70g columns are WEIGHT CLASS.\nseven unique ball flight options.",
+      "read": {
+        "clubs.3h.loft_deg": "19°",
+        "clubs.4h.loft_deg": "21°",
+        "clubs.5h.loft_deg": "24°"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/callaway-quantum-max-hybrid-26-men",
+      "title": "retailer: Golfio, Callaway Quantum Max Hybrid",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": true,
+      "quoted": "HAND & LOFT: RH - 3, 4, 5, 6, 7, 8 | LH - 3, 4, 5\n| 3H (Adjustable) | 19° | 58.75° | 105cc | 40.75\" | RH/LH |\n| 4H (Adjustable) | 21° | 59.375° | 106cc | 40.125\" | RH/LH |\n| 5H (Adjustable) | 24° | 60.00° | 100cc | 39.50\" | RH/LH |\n| 6H (Adjustable) | 27° | 60.625° | 94cc | 38.875\" | RH |\n| 7H (Adjustable) | 30° | 61.25° | 89cc | 38.25\" | RH |\n| 8H (Adjustable) | 33° | 61.875° | 86cc | 37.625\" | RH |\n##### TRUE TEMPER DENALI FROST SILVER - SHAFT\n| Regular | 60g | D2 | Mid-High |\n| Stiff | 70g | D2 | Mid-High |\n##### MITSUBISHI CHEMICAL VANQUISH - SHAFT\n| R2 | 50g | D1 | Mid-High |\n##### GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G - GRIP\nThe overview sentence says Quantum Max Fast is our lightest fairway wood. That sentence is not this product.",
+      "read": {
+        "clubs.3h.grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G",
+        "clubs.4h.grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G",
+        "clubs.5h.grip": "GOLF PRIDE TOUR VELVET 360 BLACK CAP CHEV 50G"
+      }
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max-womens.html",
+      "title": "Callaway Women's Quantum Max Hybrids product page",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": false,
+      "quoted": "The page returned a warranty and address block and no specification table.",
+      "read": {}
+    },
+    {
+      "url": "https://au.callawaygolf.com/golf-clubs/hybrids/hybrids-2026-quantum-max-womens.html",
+      "title": "Callaway Australia Women's Quantum Max Hybrids product page",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": false,
+      "quoted": "Women's Quantum Max Hybrids. The page printed the product sentence and a gallery, and no specification table.",
+      "read": {}
+    },
+    {
+      "url": "https://aadh-prd.my.commercecloud.salesforce.com/s/CG4_EU/en/gb/golf-clubs/hybrids/hybrids-2026-quantum-max-womens.html",
+      "title": "Callaway Golf Europe Women's Quantum Max Hybrids product page",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": false,
+      "quoted": "HTTP 404. No table was read.",
+      "read": {}
+    },
+    {
+      "url": "https://callawaymedia.com/wp-content/uploads/2025/11/Quantum-Max-Hybrids-1.pdf",
+      "title": "Callaway Quantum Max Hybrids sell sheet",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": false,
+      "quoted": "Quantum Max Hybrids. Features and the seven unique ball flight options. No loft, lie, length, shaft or grip table.",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+      "title": "Callaway Golf Introduces Quantum Drivers, Fairway Woods, Irons and Hybrids",
+      "retrieved_at": "2026-11-30T22:52:40Z",
+      "used": true,
+      "quoted": "Date Published: January 16, 2026. Hybrids are available in Max, Max OS, and Max Fast. Quantum Drivers, Fairway Woods, and Hybrids will all be available at retail in the U.S. starting February 13th.",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3h.loft_deg",
+      "printed": "19°",
+      "value": 19.0,
+      "rule": "degree sign dropped"
+    },
+    {
+      "path": "clubs.4h.loft_deg",
+      "printed": "21°",
+      "value": 21.0,
+      "rule": "degree sign dropped"
+    },
+    {
+      "path": "clubs.5h.loft_deg",
+      "printed": "24°",
+      "value": 24.0,
+      "rule": "degree sign dropped"
+    },
+    {
+      "path": "clubs.3h.lie_deg",
+      "printed": "58.75°",
+      "value": 58.75,
+      "rule": "degree sign dropped"
+    },
+    {
+      "path": "clubs.4h.lie_deg",
+      "printed": "59.375°",
+      "value": 59.375,
+      "rule": "degree sign dropped"
+    },
+    {
+      "path": "clubs.5h.lie_deg",
+      "printed": "60.00°",
+      "value": 60.0,
+      "rule": "degree sign dropped"
+    },
+    {
+      "path": "clubs.3h.length_in",
+      "printed": "40.75\"",
+      "value": 40.75,
+      "rule": "inch mark dropped"
+    },
+    {
+      "path": "clubs.4h.length_in",
+      "printed": "40.125\"",
+      "value": 40.125,
+      "rule": "inch mark dropped"
+    },
+    {
+      "path": "clubs.5h.length_in",
+      "printed": "39.50\"",
+      "value": 39.5,
+      "rule": "inch mark dropped"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+    "words": "Date Published: January 16, 2026. Hybrids are available in Max, Max OS, and Max Fast. Retail in the U.S. starting February 13th."
+  },
+  "answer": "FOUND club-set-callaway-quantum-max-hybrid-2026: 3 slots, loft lie length adjustable and one grip from 4 pages; blank: shaft (two models), swing weight (D1 and D2), flex, loft range, women's length."
+}

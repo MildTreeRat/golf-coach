@@ -1,0 +1,93 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Callaway",
+    "model": "Quantum Max Irons",
+    "year": 2026
+  },
+  "searches": [
+    {
+      "query": "Callaway Quantum Max Irons 2026 specifications",
+      "results": [
+        {
+          "title": "Quantum Max Irons",
+          "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max.html"
+        },
+        {
+          "title": "Callaway Quantum Max Irons",
+          "url": "https://www.golfdiscount.com/products/callaway-quantum-max-irons-2026"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max.html",
+      "title": "Callaway Quantum Max Irons product page",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "used": true,
+      "quoted": "a softer, forged-like sensation in a high-speed game-improvement head. Custom HL (High-Launch) Spec Available. Hand/Loft RH/LH - 4-9, PW, AW, GW, SW. The fetched page did not include the specification table.",
+      "read": {
+        "appearance.head_shape": "game-improvement"
+      }
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/product/irons-2026-quantum-max",
+      "title": "Callaway Quantum Max Irons product page",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "used": false,
+      "quoted": "Complete selections\nKBS MAX 90 Steel | Stiff Flex\nRH/LH - 4-9, PW, AW, GW, SW\nThe specification table was not in this fetch.",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-womens.html",
+      "title": "Callaway Women's Quantum Max Irons product page",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "used": false,
+      "quoted": "The fetch returned a warranty and an address and no specification table.",
+      "read": {}
+    },
+    {
+      "url": "https://www.golfdiscount.com/products/callaway-quantum-max-irons-2026",
+      "title": "retailer: Golf Discount, Callaway Quantum Max Irons",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "used": true,
+      "quoted": "| 4 | 19° | 21° | 60.375° | 39.125\" | 5.08 | Yes |\n| 5 | 22° | 24° | 61° | 38.5\" | 4.67 | Yes |\n| 6 | 25° | 27° | 61.625° | 37.875\" | 4.24 | Yes |\n| 7 | 29° | 31° | 62.25° | 37.25\" | 3.71 | Yes |\n| 8 | 33° | 35° | 62.875° | 36.625\" | 3.15 | Yes |\n| 9 | 37° | 39° | 63.5° | 36\" | 2.59 | Yes |\n| P | 42° | 44° | 63.75° | 35.75\" | 1.91 | Yes |\n| A | 47° | 49° | 64° | 35.5\" | 1.60 | Yes |\n| G | 51° | 53° | 64° | 35.5\" | 1.37 | Yes |\n| S | 55° | 57° | 64° | 35.25\" | 1.12 | Yes |\nColumns are Club, Loft, HL Spec*, Lie, Length, Offset (mm), LH.\n| KBS Max 90 | Steel | 90g | Regular, Stiff |\n| True Temper Denali Frost Silver | Graphite | 60g / 70g | Regular, Stiff |\n| Mitsubishi Chemical Vanquish | Graphite | 50g | R2 |\n| Golf Pride Tour Velvet 360 |",
+      "read": {
+        "clubs.7i.loft_deg": "29°",
+        "clubs.gw.loft_deg": "47°",
+        "variants.gw.clubs.gw.loft_deg": "51°",
+        "variants.hl.clubs.7i.loft_deg": "31°"
+      }
+    },
+    {
+      "url": "https://mygolfspy.com/news-opinion/the-new-callaway-quantum-irons-days-of-future-past/",
+      "title": "MyGolfSpy, The New Callaway Quantum Irons",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "used": true,
+      "quoted": "The Callaway Quantum Max and Max OS irons are available in a 4-iron through a set with matching sand wedge. Stock steel shafts include the KBS Max 90 for the Quantum Max. Both irons feature the Project X Denali Frost Blue as the stock graphite. The Tour Velvet 360 is the stock grip for the Max and Max OS. It is, however, offering an optional HL Spec for the Max and Max OS. It'll be available through custom order; it just won't be on the rack. Retail on Feb. 27.",
+      "read": {}
+    },
+    {
+      "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+      "title": "Callaway Golf Introduces Quantum",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "used": true,
+      "quoted": "Date Published: January 16, 2026. This lineup is available in Max, Max OS (super game-improvement) and Max Fast offerings. The irons will be available at U.S. retail starting on February 27.",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": "1.60",
+      "value": 1.6,
+      "rule": "already millimetres"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.callawaygolf.com/press/callaway-golf-introduces-quantum-drivers-fairway-woods-irons-and-hybrids",
+    "words": "Date Published: January 16, 2026. Irons retail starting on February 27. The lineup includes Max."
+  },
+  "answer": "FOUND club-set-callaway-quantum-max-irons-2026: 9 base slots, an HL variant and a GW variant; blank: shaft, flex, women's length, loft range."
+}

@@ -1,0 +1,320 @@
+{
+  "finding_id": "club-set-callaway-quantum-max-fast-irons-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Max Fast Irons",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "gw",
+      "name": "GW",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 50.0,
+          "lie_deg": 63.75,
+          "offset_mm": 2.06,
+          "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+          "shaft_material": "graphite",
+          "length_in": 35.5,
+          "grip": "Lamkin Crossline 360"
+        }
+      ]
+    },
+    {
+      "id": "gw-women-s",
+      "name": "GW Women's",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 50.0,
+          "lie_deg": 63.75,
+          "offset_mm": 2.06,
+          "length_in": 34.5,
+          "grip": "Women's Lamkin ST Soft"
+        }
+      ]
+    },
+    {
+      "id": "women-s",
+      "name": "Women's",
+      "clubs": [
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 22.0,
+          "lie_deg": 60.75,
+          "offset_mm": 5.72,
+          "length_in": 37.75,
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 25.0,
+          "lie_deg": 61.375,
+          "offset_mm": 5.18,
+          "length_in": 37.125,
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 28.0,
+          "lie_deg": 62.0,
+          "offset_mm": 4.67,
+          "length_in": 36.5,
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 32.0,
+          "lie_deg": 62.5,
+          "offset_mm": 4.41,
+          "length_in": 35.875,
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 37.0,
+          "lie_deg": 63.0,
+          "offset_mm": 3.61,
+          "length_in": 35.25,
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 42.0,
+          "lie_deg": 63.25,
+          "offset_mm": 3.07,
+          "length_in": 35.0,
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 46.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.06,
+          "length_in": 34.75,
+          "grip": "Women's Lamkin ST Soft"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max Fast Irons",
+          "model_year": 2026,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.06,
+          "length_in": 34.25,
+          "grip": "Women's Lamkin ST Soft"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "5i",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 22.0,
+      "lie_deg": 60.75,
+      "offset_mm": 5.72,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 38.75,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "6i",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 25.0,
+      "lie_deg": 61.375,
+      "offset_mm": 5.18,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 38.125,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "7i",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 28.0,
+      "lie_deg": 62.0,
+      "offset_mm": 4.67,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 37.5,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "8i",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 32.0,
+      "lie_deg": 62.5,
+      "offset_mm": 4.41,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 36.875,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "9i",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 37.0,
+      "lie_deg": 63.0,
+      "offset_mm": 3.61,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 36.25,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "pw",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 42.0,
+      "lie_deg": 63.25,
+      "offset_mm": 3.07,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "gw",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 46.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.06,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 35.75,
+      "grip": "Lamkin Crossline 360"
+    },
+    {
+      "club": "sw",
+      "make": "Callaway",
+      "model": "Quantum Max Fast Irons",
+      "model_year": 2026,
+      "loft_deg": 56.0,
+      "lie_deg": 64.0,
+      "offset_mm": 2.06,
+      "shaft_model": "Mitsubishi Vanquish 40 IR/HYB",
+      "shaft_material": "graphite",
+      "length_in": 35.25,
+      "grip": "Lamkin Crossline 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max-fast.html",
+      "title": "Callaway Quantum Max Fast Irons product page",
+      "retrieved_at": "2026-11-30T22:59:37Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://odyssey.callawaygolf.com/product/irons-2026-quantum-max-fast",
+      "title": "Callaway Quantum Max Fast Irons product page",
+      "retrieved_at": "2026-11-30T22:59:37Z",
+      "fields": [
+        "clubs.*.shaft_model",
+        "clubs.*.shaft_material",
+        "variants.gw.clubs.gw.shaft_model",
+        "variants.gw.clubs.gw.shaft_material"
+      ]
+    },
+    {
+      "url": "https://www.golfdiscount.com/products/callaway-quantum-max-fast-irons-2026",
+      "title": "retailer: Golf Discount, Callaway Quantum Max Fast Irons",
+      "retrieved_at": "2026-11-30T22:59:37Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "variants.women-s",
+        "variants.women-s.clubs.*",
+        "variants.women-s.clubs.*.loft_deg",
+        "variants.women-s.clubs.*.lie_deg",
+        "variants.women-s.clubs.*.offset_mm",
+        "variants.women-s.clubs.*.length_in",
+        "variants.women-s.clubs.*.grip",
+        "variants.gw",
+        "variants.gw.clubs.gw",
+        "variants.gw.clubs.gw.loft_deg",
+        "variants.gw.clubs.gw.lie_deg",
+        "variants.gw.clubs.gw.offset_mm",
+        "variants.gw.clubs.gw.length_in",
+        "variants.gw.clubs.gw.grip",
+        "variants.gw-women-s",
+        "variants.gw-women-s.clubs.gw",
+        "variants.gw-women-s.clubs.gw.loft_deg",
+        "variants.gw-women-s.clubs.gw.lie_deg",
+        "variants.gw-women-s.clubs.gw.offset_mm",
+        "variants.gw-women-s.clubs.gw.length_in",
+        "variants.gw-women-s.clubs.gw.grip"
+      ]
+    },
+    {
+      "url": "https://mygolfspy.com/news-opinion/the-new-callaway-quantum-irons-days-of-future-past/",
+      "title": "MyGolfSpy, The New Callaway Quantum Irons",
+      "retrieved_at": "2026-11-30T22:59:37Z",
+      "fields": [
+        "clubs.*.grip",
+        "variants.gw.clubs.gw.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T22:59:37Z",
+  "raw_dir": "raw/club-set-callaway-quantum-max-fast-irons-2026",
+  "notes": "The base is the 5-iron through the sand wedge. The pitching wedge is the table's P. The approach wedge, labelled A, is the gap wedge. The table's G is also a gap wedge, so it is the GW variant and not a second club in the base. There is no 4-iron and no lob. The LH column is No on every row. A compare module prints RH/LH and 4-9, and that line is not stored. Every stored head carries the maker page's one shaft, Mitsubishi Vanquish 40 IR/HYB, graphite. Flex is blank: the configurator prints Light Flex and the retailer prints R2. The retailer's 40g weight is not stored. The men's grip is Lamkin Crossline 360. Women's lengths are one variant, and the G head at the women's length is its own variant. The women's shaft is blank: the retailer prints Mitsubishi Chemical Eldio and the review prints Mitsubishi Eldio White. Women's flex is printed Women's, so it is blank. The women's grip is Women's Lamkin ST Soft. No loft range. MyGolfSpy says the optional HL spec is for the Max and the Max OS, and there is no HL model of the Max Fast, so no HL lofts are stored. The maker's US page did not print the spec table. The year is the 16 January 2026 press, and the irons' retail date is 27 February."
+}

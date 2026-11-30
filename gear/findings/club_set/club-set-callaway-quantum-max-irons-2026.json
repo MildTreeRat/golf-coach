@@ -1,0 +1,304 @@
+{
+  "finding_id": "club-set-callaway-quantum-max-irons-2026",
+  "kind": "club_set",
+  "make": "Callaway",
+  "model": "Quantum Max Irons",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "gw",
+      "name": "GW",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 51.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.37,
+          "length_in": 35.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "gw-hl",
+      "name": "GW HL",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 53.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.37,
+          "length_in": 35.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "hl",
+      "name": "HL",
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 60.375,
+          "offset_mm": 5.08,
+          "length_in": 39.125,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "5i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 24.0,
+          "lie_deg": 61.0,
+          "offset_mm": 4.67,
+          "length_in": 38.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "6i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 27.0,
+          "lie_deg": 61.625,
+          "offset_mm": 4.24,
+          "length_in": 37.875,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "7i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 31.0,
+          "lie_deg": 62.25,
+          "offset_mm": 3.71,
+          "length_in": 37.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "8i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 35.0,
+          "lie_deg": 62.875,
+          "offset_mm": 3.15,
+          "length_in": 36.625,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "9i",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 39.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.59,
+          "length_in": 36.0,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "pw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 44.0,
+          "lie_deg": 63.75,
+          "offset_mm": 1.91,
+          "length_in": 35.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "gw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 49.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.6,
+          "length_in": 35.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "sw",
+          "make": "Callaway",
+          "model": "Quantum Max Irons",
+          "model_year": 2026,
+          "loft_deg": 57.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.12,
+          "length_in": 35.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 19.0,
+      "lie_deg": 60.375,
+      "offset_mm": 5.08,
+      "length_in": 39.125,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "5i",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 22.0,
+      "lie_deg": 61.0,
+      "offset_mm": 4.67,
+      "length_in": 38.5,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "6i",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 25.0,
+      "lie_deg": 61.625,
+      "offset_mm": 4.24,
+      "length_in": 37.875,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "7i",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 29.0,
+      "lie_deg": 62.25,
+      "offset_mm": 3.71,
+      "length_in": 37.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "8i",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 33.0,
+      "lie_deg": 62.875,
+      "offset_mm": 3.15,
+      "length_in": 36.625,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "9i",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 37.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.59,
+      "length_in": 36.0,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "pw",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 42.0,
+      "lie_deg": 63.75,
+      "offset_mm": 1.91,
+      "length_in": 35.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "gw",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 47.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.6,
+      "length_in": 35.5,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "sw",
+      "make": "Callaway",
+      "model": "Quantum Max Irons",
+      "model_year": 2026,
+      "loft_deg": 55.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.12,
+      "length_in": 35.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.callawaygolf.com/golf-clubs/irons/irons-2026-quantum-max.html",
+      "title": "Callaway Quantum Max Irons product page",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.golfdiscount.com/products/callaway-quantum-max-irons-2026",
+      "title": "retailer: Golf Discount, Callaway Quantum Max Irons",
+      "retrieved_at": "2026-11-30T23:01:05Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "variants.hl",
+        "variants.hl.clubs.*",
+        "variants.hl.clubs.*.loft_deg",
+        "variants.hl.clubs.*.lie_deg",
+        "variants.hl.clubs.*.offset_mm",
+        "variants.hl.clubs.*.length_in",
+        "variants.hl.clubs.*.grip",
+        "variants.gw",
+        "variants.gw.clubs.gw",
+        "variants.gw.clubs.gw.loft_deg",
+        "variants.gw.clubs.gw.lie_deg",
+        "variants.gw.clubs.gw.offset_mm",
+        "variants.gw.clubs.gw.length_in",
+        "variants.gw.clubs.gw.grip",
+        "variants.gw-hl",
+        "variants.gw-hl.clubs.gw",
+        "variants.gw-hl.clubs.gw.loft_deg",
+        "variants.gw-hl.clubs.gw.lie_deg",
+        "variants.gw-hl.clubs.gw.offset_mm",
+        "variants.gw-hl.clubs.gw.length_in",
+        "variants.gw-hl.clubs.gw.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:01:05Z",
+  "raw_dir": "raw/club-set-callaway-quantum-max-irons-2026",
+  "notes": "The base is the 4-iron through the sand wedge. The pitching wedge is the table's P. The approach wedge, labelled A at 47°, is the gap wedge. The table's G at 51° is also a gap wedge, so it is the GW variant. There is no lob. The LH column is Yes on every row. The HL column is a custom variant: MyGolfSpy says the HL spec for the Max is custom order and not on the rack, and the G head's HL loft is its own variant. Three stock shafts, KBS Max 90, True Temper Denali Frost Silver and Mitsubishi Chemical Vanquish, so the shaft is blank. Flex is Regular and Stiff, and R2, so it is blank. The weight column's 90g, 60g / 70g and 50g are not stored. MyGolfSpy names the graphite as Project X Denali Frost Blue, which is not stored. One grip, Golf Pride Tour Velvet 360. The retailer's table has no women's length column, and the women's product page printed no table, so there is no women's variant. The maker's US page did not print the spec table. The configurator's KBS MAX 90 selection is one of the three shafts. The year is the 16 January 2026 press, and the irons' retail date is 27 February."
+}
