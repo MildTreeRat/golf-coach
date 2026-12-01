@@ -1,0 +1,140 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Wilson",
+    "model": "Dynapwr Forged",
+    "model_year": 2026,
+    "note": "updated Dynapwr Forged, pre-order 5 Feb 2026; the 2024 Dynapower Forged is the earlier one",
+    "source": "https://mygolfspy.com/news-opinion/wilson-rounds-out-its-2026-lineup-with-a-new-dynapower-forged/"
+  },
+  "searches": [
+    {
+      "query": "Wilson DYNAPWR Forged irons 2026 specifications loft lie length site:wilson.com",
+      "results": [
+        {
+          "title": "Wilson DYNAPWR Forged Steel Irons",
+          "url": "https://www.wilson.com/en-us/products/dynapwr-forged-steel-irons-wg1p0383"
+        },
+        {
+          "title": "Wilson DYNAPWR Forged Graphite Irons",
+          "url": "https://www.wilson.com/en-us/products/dynapwr-forged-graphite-irons-wg1p0384"
+        }
+      ]
+    },
+    {
+      "query": "DYNAPWR Forged offset 6-iron hosel specifications",
+      "results": [
+        {
+          "title": "Wilson 2026 DYNAPWR Forged Custom Fit Irons | Golf USA",
+          "url": "https://golfusa.com/product/wilson-2026-dynapwr-forged-custom-fit-irons/"
+        },
+        {
+          "title": "Wilson Dynapwr Forged Irons | Golf Discount",
+          "url": "https://www.golfdiscount.com/products/wilson-dynapwr-forged-irons-2026"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.wilson.com/en-us/products/dynapwr-forged-steel-irons-wg1p0383",
+      "title": "Wilson DYNAPWR Forged Steel Irons",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": true,
+      "quoted": "# DYNAPWR Forged Steel Irons\n\nA slim, cavity back iron featuring a forged 8620 carbon steel face and body with a polished mirror finish that delivers the performance of a players distance club, with a softer, more responsive feel.\n\nPage image: WG1P038301_1_DynaPWR_Forged_2026_Iron_Address\n\nForged 8620 Carbon Steel One of the softest materials on the market, the Forged 8620 Carbon Steel provides workability and instant feedback at impact.\n\n| Grip Model | Crossline 360 Black |\n| Grip Model Manufacturer | Lamkin |\n| Shaft Manufacturer | KBS Tour Lite |\n| Shaft Material | Steel |\n| Shaft Model | Tour Lite |\n| Model Number | WG1P0383 |\n\n| DYNAPWR Forged Steel Irons RH / 5-GW / S | WG1P038302S |\n| DYNAPWR Forged Steel Irons RH / 5-GW / R | WG1P038302R |\n| DYNAPWR Forged Steel Irons LH / 5-GW / S | WG1P038303S |\n\nIron Loft Lie Length Bounce Hosel Offset Swing Weight (Steel) Swing Weight (Graphite) Hand\n3* 19.0° 59.5° 39.25\" 2.5° 0.150\" D2.0 D1.0 RH\n4* 21.5° 60.0° 38.75\" 3.0° 0.140\" D2.0 D1.0 RH/LH\n5 24.5° 61.0° 38.25\" 3.5° 0.130\" D2.0 D1.0 RH/LH\n6 27.5° 61.5° 37.75\" 4.5° 0.1 1 7\" D2.0 D1.0 RH/LH\n7 30.5° 62.0° 37.25\" 5.0° 0.095\" D2.0 D1.0 RH/LH\n8 34.5° 63.0° 36.75\" 5.5° 0.084\" D2.0 D1.0 RH/LH\n9 39.0° 63.5° 36.25\" 6.5° 0.067\" D2.0 D1.0 RH/LH\nPW 44.0° 64.0° 35.75\" 7.0° 0.045\" D2.0 D1.0 RH/LH\nGW 49.0° 64.0° 35.50\" 8.0° 0.035\" D2.0 D1.0 RH/LH\n",
+      "read": {
+        "appearance.head_shape": "cavity back iron",
+        "variants.steel.clubs.*.shaft_model": "KBS Tour Lite",
+        "variants.steel.clubs.*.shaft_material": "Steel",
+        "variants.steel.clubs.*.swing_weight": "D2.0",
+        "variants.graphite.clubs.*.swing_weight": "D1.0 column, not stored from this page",
+        "variants.steel.clubs.6i.offset_mm": "cell split as 0.1 1 7, not stored from this page"
+      }
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/dynapwr-forged-graphite-irons-wg1p0384",
+      "title": "Wilson DYNAPWR Forged Graphite Irons",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": true,
+      "quoted": "# DYNAPWR Forged Graphite Irons\n\nA slim, cavity back iron featuring a forged 8620 carbon steel face and body with a polished mirror finish that delivers the performance of a players distance club, with a softer, more responsive feel.\n\nPage image: WG1P038402_13_DynaPWR_Forged_2026_Iron_Hero\n\n| Grip Model | Crossline 360 Black |\n| Grip Model Manufacturer | Lamkin |\n| Shaft Manufacturer | UST Mamiya Recoil Dart HDC 70 |\n| Shaft Material | Graphite |\n| Shaft Model | Recoil Dart HDC 70 |\n| Model Number | WG1P0384 |\n\n| DYNAPWR Forged Graphite Irons RH / 5-GW / R | WG1P038402R |\n\nIron Loft Lie Length Bounce Hosel Offset Swing Weight (Steel) Swing Weight (Graphite) Hand\n3* 19.0° 59.5° 39.25\" 2.5° 0.150\" D2.0 D1.0 RH\n4* 21.5° 60.0° 38.75\" 3.0° 0.140\" D2.0 D1.0 RH/LH\n5 24.5° 61.0° 38.25\" 3.5° 0.130\" D2.0 D1.0 RH/LH\n6 27.5° 61.5° 37.75\" 4.5° 0.1 1 7\" D2.0 D1.0 RH/LH\n7 30.5° 62.0° 37.25\" 5.0° 0.095\" D2.0 D1.0 RH/LH\n8 34.5° 63.0° 36.75\" 5.5° 0.084\" D2.0 D1.0 RH/LH\n9 39.0° 63.5° 36.25\" 6.5° 0.067\" D2.0 D1.0 RH/LH\nPW 44.0° 64.0° 35.75\" 7.0° 0.045\" D2.0 D1.0 RH/LH\nGW 49.0° 64.0° 35.50\" 8.0° 0.035\" D2.0 D1.0 RH/LH\n",
+      "read": {
+        "variants.graphite.clubs.*.shaft_model": "UST Mamiya Recoil Dart HDC 70",
+        "variants.graphite.clubs.*.shaft_material": "Graphite",
+        "variants.graphite.clubs.*.shaft_flex": "R",
+        "variants.graphite.clubs.*.swing_weight": "D1.0"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/wilson-2026-dynapwr-forged-custom-fit-irons/",
+      "title": "retailer: Golf USA, Wilson 2026 DYNAPWR Forged",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": true,
+      "quoted": "# Wilson 2026 DYNAPWR Forged Custom Fit Irons\n\n| Iron | Loft | Lie | Length | Bounce | Hosel Offset | Swing Weight (Steel) | Swing Weight (Graphite) | Hand |\n| 3* | 19.0° | 59.5° | 39.25\" | 2.5° | 0.150\" | D2.0 | D1.0 | RH |\n| 4* | 21.5° | 60.0° | 38.75\" | 3.0° | 0.140\" | D2.0 | D1.0 | RH/LH |\n| 5 | 24.5° | 61.0° | 38.25\" | 3.5° | 0.130\" | D2.0 | D1.0 | RH/LH |\n| 6 | 27.5° | 61.5° | 37.75\" | 4.5° | 0.117\" | D2.0 | D1.0 | RH/LH |\n| 7 | 30.5° | 62.0° | 37.25\" | 5.0° | 0.095\" | D2.0 | D1.0 | RH/LH |\n| 8 | 34.5° | 63.0° | 36.75\" | 5.5° | 0.084\" | D2.0 | D1.0 | RH/LH |\n| 9 | 39.0° | 63.5° | 36.25\" | 6.5° | 0.067\" | D2.0 | D1.0 | RH/LH |\n| PW | 44.0° | 64.0° | 35.75\" | 7.0° | 0.045\" | D2.0 | D1.0 | RH/LH |\n| GW | 49.0° | 64.0° | 35.50\" | 8.0° | 0.035\" | D2.0 | D1.0 | RH/LH |\n",
+      "read": {
+        "variants.steel.clubs.6i.offset_mm": "0.117\"",
+        "variants.graphite.clubs.6i.offset_mm": "0.117\""
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": "0.150\"",
+      "value": 3.81,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": "0.140\"",
+      "value": 3.56,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": "0.130\"",
+      "value": 3.3,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": "0.117\"",
+      "value": 2.97,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": "0.095\"",
+      "value": 2.41,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": "0.084\"",
+      "value": 2.13,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": "0.067\"",
+      "value": 1.7,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.pw.offset_mm",
+      "printed": "0.045\"",
+      "value": 1.14,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": "0.035\"",
+      "value": 0.89,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.wilson.com/en-us/products/dynapwr-forged-steel-irons-wg1p0383",
+    "words": "DynaPWR_Forged_2026_Iron"
+  },
+  "answer": "FOUND club-set-wilson-dynapwr-forged-2026: 2 variants, 9 slots, values from 3 pages; blank: steel flex, finish, the star on the 3 and 4"
+}

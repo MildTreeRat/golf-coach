@@ -1,0 +1,163 @@
+{
+  "finding_id": "club-set-wilson-dynapwr-max-2026",
+  "kind": "club_set",
+  "make": "Wilson",
+  "model": "DYNAPWR Max+",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Wilson",
+          "model": "DYNAPWR Max+",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "shaft_model": "True Temper Lin-Q Power-Core Blue",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3.5",
+          "grip": "Lamkin Crossline 360 Black"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Wilson",
+          "model": "DYNAPWR Max+",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "shaft_model": "True Temper Lin-Q Power-Core Blue",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3.5",
+          "grip": "Lamkin Crossline 360 Black"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Wilson",
+          "model": "DYNAPWR Max+",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "shaft_model": "True Temper Lin-Q Power-Core Blue",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3.5",
+          "grip": "Lamkin Crossline 360 Black"
+        }
+      ]
+    },
+    {
+      "id": "12-0-lite",
+      "name": "12.0° LITE",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Wilson",
+          "model": "DYNAPWR Max+",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "shaft_model": "UST Mamiya Helium NCT 4",
+          "shaft_material": "graphite",
+          "length_in": 44.75,
+          "swing_weight": "D0",
+          "grip": "Lamkin Crossline 360 Black"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.wilson.com/en-us/products/dynapwr-max-driver-wg1p0389",
+      "title": "Wilson DYNAPWR Max+ Driver",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "fields": [
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.shaft_model",
+        "variants.9-0.clubs.driver.shaft_material",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.shaft_model",
+        "variants.10-5.clubs.driver.shaft_material",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.lie_deg",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.shaft_model",
+        "variants.12-0.clubs.driver.shaft_material",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.12-0.clubs.driver.grip",
+        "variants.12-0-lite",
+        "variants.12-0-lite.clubs.driver",
+        "variants.12-0-lite.clubs.driver.loft_deg",
+        "variants.12-0-lite.clubs.driver.lie_deg",
+        "variants.12-0-lite.clubs.driver.length_in",
+        "variants.12-0-lite.clubs.driver.swing_weight",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/dynapwr-max-driver-lite-wg1p0390",
+      "title": "Wilson DYNAPWR Max+ Driver Lite",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "fields": [
+        "variants.12-0-lite",
+        "variants.12-0-lite.clubs.driver",
+        "variants.12-0-lite.clubs.driver.loft_deg",
+        "variants.12-0-lite.clubs.driver.lie_deg",
+        "variants.12-0-lite.clubs.driver.adjustable_hosel",
+        "variants.12-0-lite.clubs.driver.shaft_model",
+        "variants.12-0-lite.clubs.driver.shaft_material",
+        "variants.12-0-lite.clubs.driver.length_in",
+        "variants.12-0-lite.clubs.driver.swing_weight",
+        "variants.12-0-lite.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:16:34Z",
+  "raw_dir": "raw/club-set-wilson-dynapwr-max-2026",
+  "notes": "Four loft rows, so four variants and no base club. The stored model is the page's DYNAPWR Max+. The sweep item said Dynapwr Max+. The standard product (WG1P0389) names one shaft, True Temper Lin-Q Power-Core Blue, and the Shaft Model cell is Lin-Q Power-Core Blue. Its SKUs are S, R and A, so flex is blank. The 12.0° LITE is its own product (WG1P0390) and names one shaft, UST Mamiya Helium NCT 4. Its only SKU is L, and a review calls that flex Lite, which is not a stored flex. Both pages name one grip, Lamkin Crossline 360 Black. Lie is 57.0° on every row. Length is 45.75\" on the 9.0°, 10.5° and 12.0°, and 44.75\" on the 12.0° LITE. Swing weight is D3.5 on the first three and D0 on the LITE. Each product page says a 6-way adjustable hosel and prints no loft range. The 26 g figure is the flippable rear weight, not a head weight. Volume is 460 and has no field. Shaft weight is not printed. Today's Golfer dates the launch at Jan 29, 2026, and calls the standard shaft UST LIN-Q. The maker's page says True Temper, so the maker's name is stored. That date is not a spec field. The price is not stored."
+}

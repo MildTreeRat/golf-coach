@@ -1,0 +1,99 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Wilson",
+    "model": "Staff Model Blade",
+    "model_year": 2026,
+    "note": "new generation; the 2024 Blade is the earlier one",
+    "source": "https://www.golfmagic.com/equipment/news/wilson-staff-model-irons-2026"
+  },
+  "searches": [
+    {
+      "query": "Wilson Staff Model Blade irons 2026 specifications loft lie site:wilson.com",
+      "results": [
+        {
+          "title": "Wilson Staff Model Blade Irons | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/staff-model-blade-irons-wg1p0385"
+        },
+        {
+          "title": "Wilson Staff Model Blade Irons | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-gb/products/staff-model-blade-irons-wg1p0385"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.wilson.com/en-us/products/staff-model-blade-irons-wg1p0385",
+      "title": "Wilson Staff Model Blade Irons",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": true,
+      "quoted": "# Staff Model Blade Irons\n\nPage image: WG1P038501_0_Staff_Model_Blade_2026_Iron_Hero\n\nEngineered for ultimate precision and control, the Staff Model Blade blends a classic design with modern performance. Forged 8620 carbon steel delivers exceptional feel, while the precision milled face enhances spin and control. Refined toe weighting and a Fluid Feel Hosel enhance forgiveness without compromising workability, all within a compact, tour-inspired profile finished in sleek brushed satin.\n\nModern Blade Shape A modernized blade design that features a compact head, reduced offset, and shorter, sharper edges for a more refined, tour-inspired look at address.\n\nBrushed Satin Finish A modern brushed satin finish enhances the classic design of the club, adding a refined, elegant look.\n\n| Grip Model | Golf Pride Z Grip |\n| Grip Model Manufacturer | Golf Pride |\n| Shaft Manufacturer | True Temper Dynamic Gold Mid 115 |\n| Shaft Material | Steel |\n| Shaft Model | Dynamic Gold Mid 115 |\n| Model Number | WG1P0385 |\n\n| Staff Model Blade Irons RH / 4-PW / S | WG1P038501S |\n\nIron Loft Lie Length Bounce Hosel Offset Swing Weight Hand\n3* 20° 59.5° 39.25\" 2.5° 0.105\" D2.0 RH/LH*\n4 23° 60° 38.75\" 2.5° 0.095\" D2.0 RH/LH*\n5 26° 61° 38.25\" 2.5° 0.085\" D2.0 RH/LH*\n6 30° 61.5° 37.75\" 3.0° 0.075\" D2.0 RH/LH*\n7 34° 62° 37.25\" 4.0° 0.065\" D2.0 RH/LH*\n8 38° 63° 36.75\" 5.0° 0.058\" D2.0 RH/LH*\n9 42° 63.5° 36.25\" 5.5° 0.052\" D2.0 RH/LH*\nPW 46° 64° 35.75\" 6.0° 0.045\" D2.0 RH/LH*\n",
+      "read": {
+        "appearance.head_shape": "Modern Blade Shape",
+        "appearance.finish": "Brushed Satin Finish",
+        "clubs.*.shaft_model": "True Temper Dynamic Gold Mid 115",
+        "clubs.*.shaft_material": "Steel",
+        "clubs.*.shaft_flex": "S",
+        "clubs.*.grip": "Golf Pride Z Grip",
+        "clubs.*.swing_weight": "D2.0",
+        "clubs.7i.loft_deg": "34°"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": "0.105\"",
+      "value": 2.67,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": "0.095\"",
+      "value": 2.41,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": "0.085\"",
+      "value": 2.16,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": "0.075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": "0.065\"",
+      "value": 1.65,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": "0.058\"",
+      "value": 1.47,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": "0.052\"",
+      "value": 1.32,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.pw.offset_mm",
+      "printed": "0.045\"",
+      "value": 1.14,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.wilson.com/en-us/products/staff-model-blade-irons-wg1p0385",
+    "words": "Staff_Model_Blade_2026_Iron"
+  },
+  "answer": "FOUND club-set-wilson-staff-model-blade-2026: 8 slots, values from 1 page; blank: shaft weight, the stars, no gap wedge"
+}

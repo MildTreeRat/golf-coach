@@ -1,0 +1,123 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Wilson",
+    "model": "Dynapwr Max+",
+    "model_year": 2026,
+    "note": "announced 2026-01-29, retail Feb 12 2026; Wilson's fourth Dynapwr driver",
+    "source": "https://golf.com/gear/drivers/wilson-dynapwr-max-plus-driver"
+  },
+  "searches": [
+    {
+      "query": "Wilson Dynapwr Max+ 2026 driver specifications loft lie length",
+      "results": [
+        {
+          "title": "Wilson DYNAPWR Max+ Driver | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/dynapwr-max-driver-wg1p0389"
+        },
+        {
+          "title": "Wilson DYNAPWR Max+ Driver 2026 - GolfOnline",
+          "url": "https://www.golfonline.co.uk/wilson-dynapower-max-plus-driver"
+        },
+        {
+          "title": "Wilson DYNAPWR Max+ Golf Driver",
+          "url": "https://www.golfgeardirect.co.uk/wilson-dynapwr-max-golf-driver-1761898.html"
+        },
+        {
+          "title": "Golf-PDP-Specs-WG1P0389-WG1P0390-DynapwrMaxPlusDriver",
+          "url": "https://www.wilson.com/en-us/pages/golf-pdp-specs-wg1p0389-dynapwrmaxplusdriver"
+        },
+        {
+          "title": "Wilson Dynapower Max+ driver review: A 10k model for all",
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/wilson-dynapwr-max-plus-10k-driver/"
+        }
+      ]
+    },
+    {
+      "query": "Wilson DYNAPWR Max+ Driver 12 Lite WG1P0390 shaft Helium site:wilson.com",
+      "results": [
+        {
+          "title": "Wilson DYNAPWR Max+ Driver Lite | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/dynapwr-max-driver-lite-wg1p0390"
+        },
+        {
+          "title": "Wilson DYNAPWR Max+ Driver Lite | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-gb/products/dynapwr-max-driver-lite-wg1p0390"
+        },
+        {
+          "title": "Golf-PDP-Specs-WG1P0389-WG1P0390-DynapwrMaxPlusDriver",
+          "url": "https://www.wilson.com/en-us/pages/golf-pdp-specs-wg1p0389-dynapwrmaxplusdriver"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.wilson.com/en-us/products/dynapwr-max-driver-wg1p0389",
+      "title": "Wilson DYNAPWR Max+ Driver",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": true,
+      "quoted": "# DYNAPWR Max+ Driver\n\nSurpassing the 10k MOI mark, DYNAPWR Max+ is the straightest and most forgiving driver Wilson has ever made.\n\nOverview\n\nEngineered for golfers who demand stability, consistency, and straighter shots off the tee, DYNAPWR Max+ is Wilson’s most forgiving driver ever, boasting an impressive MOI of over 10k. A larger head shape boosts forgiveness, while the newly optimized PKR-360 face delivers faster ball speeds and better spin retention for more distance and control across the face. Fully customizable to fit your swing, the Max+ features a flippable 26g weight and a 6-way adjustable hosel, giving you the power to fine-tune your launch and ball flight.\n\nTechnology\n\nAdjustable Hosel 6-way adjustable hosel to optimize face angle and shot shaping.\n\nCustomizable Rear Weighting Flippable (26g) rear weight allows you to fine-tune shot shaping for more fairways.\n\nProduct Details\n\n| Composition | 100% Steel |\n| Gender | Men |\n| Grip Model | Crossline 360 Black |\n| Grip Model Manufacturer | Lamkin |\n| Series Franchise | DYNAPWR |\n| Shaft Manufacturer | True Temper Lin-Q Power-Core Blue |\n| Shaft Material | Graphite |\n| Shaft Model | Lin-Q Power-Core Blue |\n| Model Number | WG1P0389 |\n\n| Name | SKU |\n| DYNAPWR Max+ Driver RH / 9 / S | WG1P038901S |\n| DYNAPWR Max+ Driver RH / 9 / R | WG1P038901R |\n| DYNAPWR Max+ Driver RH / 10.5 / S | WG1P038902S |\n| DYNAPWR Max+ Driver RH / 10.5 / A | WG1P038902A |\n| DYNAPWR Max+ Driver RH / 10.5 / R | WG1P038902R |\n| DYNAPWR Max+ Driver RH / 12 / A | WG1P038904A |\n| DYNAPWR Max+ Driver RH / 12 / R | WG1P038904R |\n| DYNAPWR Max+ Driver LH / 10.5 / R | WG1P038903R |\n\n## Specifications\n\nLoft Lie Volume (cc) Length Swing Weight Hand\n\n9.0° 57.0° 460 45.75\" D3.5 RH\n10.5° 57.0° 460 45.75\" D3.5 RH/LH\n12.0° 57.0° 460 45.75\" D3.5 RH\n12.0° LITE 57.0° 460 44.75\" D0 RH\n",
+      "read": {
+        "variants.9-0.clubs.driver.loft_deg": "9.0°",
+        "variants.10-5.clubs.driver.loft_deg": "10.5°",
+        "variants.12-0.clubs.driver.loft_deg": "12.0°",
+        "variants.12-0-lite.clubs.driver.loft_deg": "12.0° LITE",
+        "variants.9-0.clubs.driver.lie_deg": "57.0°",
+        "variants.10-5.clubs.driver.lie_deg": "57.0°",
+        "variants.12-0.clubs.driver.lie_deg": "57.0°",
+        "variants.12-0-lite.clubs.driver.lie_deg": "57.0°",
+        "variants.9-0.clubs.driver.length_in": "45.75\"",
+        "variants.10-5.clubs.driver.length_in": "45.75\"",
+        "variants.12-0.clubs.driver.length_in": "45.75\"",
+        "variants.12-0-lite.clubs.driver.length_in": "44.75\"",
+        "variants.9-0.clubs.driver.swing_weight": "D3.5",
+        "variants.10-5.clubs.driver.swing_weight": "D3.5",
+        "variants.12-0.clubs.driver.swing_weight": "D3.5",
+        "variants.12-0-lite.clubs.driver.swing_weight": "D0",
+        "variants.9-0.clubs.driver.shaft_model": "True Temper Lin-Q Power-Core Blue",
+        "variants.9-0.clubs.driver.shaft_material": "Graphite",
+        "variants.9-0.clubs.driver.grip": "Lamkin / Crossline 360 Black",
+        "variants.9-0.clubs.driver.adjustable_hosel": "6-way adjustable hosel",
+        "appearance.head_shape": "DYNAPWR Max+ Driver"
+      }
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/dynapwr-max-driver-lite-wg1p0390",
+      "title": "Wilson DYNAPWR Max+ Driver Lite",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": true,
+      "quoted": "# DYNAPWR Max+ Driver Lite\n\nSurpassing the 10k MOI mark, DYNAPWR Max+ is the straightest and most forgiving driver Wilson has ever made.\n\nOverview\n\nEngineered for golfers who demand stability, consistency, and straighter shots off the tee, DYNAPWR Max+ is Wilson’s most forgiving driver ever, boasting an impressive MOI of over 10k. A larger head shape boosts forgiveness, while the newly optimized PKR-360 face delivers faster ball speeds and better spin retention for more distance and control across the face. Fully customizable to fit your swing, the Max+ features a flippable 26g weight and a 6-way adjustable hosel, giving you the power to fine-tune your launch and ball flight.\n\nTechnology\n\nAdjustable Hosel 6-way adjustable hosel to optimize face angle and shot shaping.\n\nCustomizable Rear Weighting Flippable (26g) rear weight allows you to fine-tune shot shaping for more fairways.\n\nProduct Details\n\n| Composition | 100% Steel |\n| Gender | Unisex |\n| Grip Model | Crossline 360 Black |\n| Grip Model Manufacturer | Lamkin |\n| Series Franchise | DYNAPWR |\n| Shaft Manufacturer | UST Mamiya Helium NCT 4 |\n| Shaft Material | Graphite |\n| Shaft Model | Helium NCT 4 |\n| Model Number | WG1P0390 |\n\n| Name | SKU |\n| DYNAPWR Max+ Driver Lite RH / 12 / L | WG1P039001L |\n\n## Specifications\n\nLoft Lie Volume (cc) Length Swing Weight Hand\n\n9.0° 57.0° 460 45.75\" D3.5 RH\n10.5° 57.0° 460 45.75\" D3.5 RH/LH\n12.0° 57.0° 460 45.75\" D3.5 RH\n12.0° LITE 57.0° 460 44.75\" D0 RH\n",
+      "read": {
+        "variants.12-0-lite.clubs.driver.shaft_model": "UST Mamiya Helium NCT 4",
+        "variants.12-0-lite.clubs.driver.shaft_material": "Graphite",
+        "variants.12-0-lite.clubs.driver.grip": "Lamkin / Crossline 360 Black",
+        "variants.12-0-lite.clubs.driver.adjustable_hosel": "6-way adjustable hosel",
+        "variants.12-0-lite.clubs.driver.length_in": "44.75\"",
+        "variants.12-0-lite.clubs.driver.swing_weight": "D0"
+      }
+    },
+    {
+      "url": "https://www.wilson.com/en-us/pages/golf-pdp-specs-wg1p0389-dynapwrmaxplusdriver",
+      "title": "Golf-PDP-Specs-WG1P0389-WG1P0390-DynapwrMaxPlusDriver",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": false,
+      "quoted": "# Golf-PDP-Specs-WG1P0389-WG1P0390-DynapwrMaxPlusDriver\n\nLoft Lie Volume (cc) Length Swing Weight Hand\n\n9.0° 57.0° 460 45.75\" D3.5 RH\n10.5° 57.0° 460 45.75\" D3.5 RH/LH\n12.0° 57.0° 460 45.75\" D3.5 RH\n12.0° LITE 57.0° 460 44.75\" D0 RH\n",
+      "read": {}
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/wilson-dynapwr-max-plus-10k-driver/",
+      "title": "Wilson Dynapower Max+ driver review",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": false,
+      "quoted": "# The Wilson Dynapower Max+ Driver is the first driver I've considered putting in play all year\n\nLast updated: 05 February 2026\n\nNow, in 2026, we have another Wilson Dynapower driver to add into the mix – the Wilson Dynapower Max+.\n\n| Lofts | 9° / 10.5° / 12° / 12° Lite |\n| Head size | 460cc |\n| Stock shaft flex options | Regular | Stiff | Lite |\n| Standard shaft length | 45.75” |\n| Stock shaft options | UST LIN-Q Power Core Blue | (12° Lite) UST Helium NCT 4 Lightweight |\n| Stock grip | Lamkin Crossline 360 Black |\n| Lie angle | 57.0° |\n\nLaunched: Jan 29, 2026\n\nLofts: 9° / 10.5° / 12° / 12° Lite\nHead Size: 460cc\nStock Shaft Flex Options: Regular | Stiff | Lite\nStandard Shaft Length: 45.75”\nStock Shaft Options: UST LIN-Q Power Core Blue | (12° Lite) UST Helium NCT 4 Lightweight\nStock Grip: Lamkin Crossline 360 Black\nLie Angle: 57.0°\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/wilson-dynapwr-max-plus-10k-driver/",
+    "words": "Launched: Jan 29, 2026"
+  },
+  "answer": "FOUND club-set-wilson-dynapwr-max-2026: 4 variants, values from 2 pages; blank: flex, shaft weight, head weight, loft range, volume"
+}

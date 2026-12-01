@@ -1,0 +1,112 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Wilson",
+    "model": "Staff Model XB",
+    "model_year": 2026,
+    "note": "new hollow-body players-performance model",
+    "source": "https://www.golfmagic.com/equipment/news/wilson-staff-model-irons-2026"
+  },
+  "searches": [
+    {
+      "query": "Wilson Staff Model XB irons 2026 specifications loft lie site:wilson.com",
+      "results": [
+        {
+          "title": "Wilson Staff Model XB Irons | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/staff-model-xb-irons-wg1p0387"
+        },
+        {
+          "title": "Wilson Staff Model XB Irons | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-gb/products/staff-model-xb-irons-wg1p0387"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.wilson.com/en-us/products/staff-model-xb-irons-wg1p0387",
+      "title": "Wilson Staff Model XB Irons",
+      "retrieved_at": "2026-12-01T02:16:34Z",
+      "used": true,
+      "quoted": "# Staff Model XB Irons\n\nPage image: WG1P038702_0_Staff_Model_XB_2026_Iron_Hero\n\nA sleek hollow-body design that offers maximum distance and forgiveness while maintaining minimal offset and a thin top line.\n\nA modern hollow-body design that has been optimized for maximum distance and forgiveness. Engineered with advanced Hollow Body Construction for faster ball speeds and higher MOI, the Staff Model XB iron delivers powerful performance in a sleek, slim profile with a thin topline and minimal offset—ideal for golfers who value both precision and playability.\n\nFluid Feel Hosel Forged 8620 Carbon Steel\n\nBrushed Satin Finish A modern brushed satin finish enhances the classic design of the club, adding a refined, elegant look.\n\nModern Head Shape A modern cavity back that features a compact head, reduced offset, and shorter, sharper edges for a more refined, tour-inspired look at address.\n\n| Grip Model | Golf Pride Z Grip |\n| Grip Model Manufacturer | Golf Pride |\n| Shaft Manufacturer | Nippon Modus Tour 110 |\n| Shaft Material | Steel |\n| Shaft Model | Modus Tour 110 |\n| Model Number | WG1P0387 |\n\n| Staff Model XB Irons RH / 4-PW / S | WG1P038703S |\n| Staff Model XB Irons RH / 4-PW / R | WG1P038703R |\n| Staff Model XB Irons LH / 4-PW / S | WG1P038702S |\n\nIron Loft Lie Length Bounce Hosel Offset Swing Weight Hand\n2* 17.0° 59.5° 39.75\" 2.5° 0.120\" D2.0 RH/LH\n3* 19.0° 59.5° 39.25\" 2.5° 0.120\" D2.0 RH/LH\n4 22.0° 60° 38.75\" 2.5° 0.110\" D2.0 RH/LH\n5 25.0° 61° 38.25\" 2.5° 0.100\" D2.0 RH/LH\n6 28.5° 61.5° 37.75\" 3.0° 0.090\" D2.0 RH/LH\n7 32.0° 62° 37.25\" 4.0° 0.075\" D2.0 RH/LH\n8 36.0° 63° 36.75\" 5.0° 0.065\" D2.0 RH/LH\n9 40.5° 63.5° 36.25\" 5.5° 0.055\" D2.0 RH/LH\nPW 46.0° 64° 35.75\" 6.0° 0.050\" D2.0 RH/LH\nGW* 50.0° 64° 35.50\" 7.0° 0.050\" D2.0 RH/LH\n",
+      "read": {
+        "appearance.head_shape": "A modern cavity back",
+        "appearance.finish": "Brushed Satin Finish",
+        "clubs.*.head_type": "Hollow Body Construction",
+        "clubs.*.shaft_model": "Nippon Modus Tour 110",
+        "clubs.*.shaft_material": "Steel",
+        "clubs.*.grip": "Golf Pride Z Grip",
+        "clubs.7i.loft_deg": "32.0°",
+        "clubs.2i.loft_deg": "17.0°",
+        "clubs.gw.loft_deg": "50.0°"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.2i.offset_mm",
+      "printed": "0.120\"",
+      "value": 3.05,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": "0.120\"",
+      "value": 3.05,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": "0.110\"",
+      "value": 2.79,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": "0.100\"",
+      "value": 2.54,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": "0.090\"",
+      "value": 2.29,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": "0.075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": "0.065\"",
+      "value": 1.65,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": "0.055\"",
+      "value": 1.4,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.pw.offset_mm",
+      "printed": "0.050\"",
+      "value": 1.27,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": "0.050\"",
+      "value": 1.27,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.wilson.com/en-us/products/staff-model-xb-irons-wg1p0387",
+    "words": "Staff_Model_XB_2026_Iron"
+  },
+  "answer": "FOUND club-set-wilson-staff-model-xb-2026: 10 slots, values from 1 page; blank: flex, shaft weight, the stars"
+}

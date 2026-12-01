@@ -6953,7 +6953,8 @@
       "type": "driver",
       "source": "https://golf.com/gear/drivers/wilson-dynapwr-max-plus-driver",
       "note": "announced 2026-01-29, retail Feb 12 2026; Wilson's fourth Dynapwr driver",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-wilson-dynapwr-max-2026"
     },
     {
       "id": "club-set-wilson-launch-pad-2-fairway-2022",
@@ -7146,7 +7147,8 @@
       "type": "irons",
       "source": "https://mygolfspy.com/news-opinion/wilson-rounds-out-its-2026-lineup-with-a-new-dynapower-forged/",
       "note": "updated Dynapwr Forged, pre-order 5 Feb 2026; the 2024 Dynapower Forged is the earlier one",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-wilson-dynapwr-forged-2026"
     },
     {
       "id": "club-set-wilson-staff-model-blade-2026",
@@ -7158,7 +7160,8 @@
       "type": "irons",
       "source": "https://www.golfmagic.com/equipment/news/wilson-staff-model-irons-2026",
       "note": "new generation; the 2024 Blade is the earlier one",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-wilson-staff-model-blade-2026"
     },
     {
       "id": "club-set-wilson-staff-model-cb-2026",
@@ -7183,7 +7186,8 @@
       "type": "irons",
       "source": "https://www.golfmagic.com/equipment/news/wilson-staff-model-irons-2026",
       "note": "new hollow-body players-performance model",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-wilson-staff-model-xb-2026"
     },
     {
       "id": "club-set-wilson-staff-model-zm-2024",
