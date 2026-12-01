@@ -1,0 +1,101 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Lightning Hybrid",
+    "model_year": 2025,
+    "note": "On sale 2025-12-02. https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do"
+  },
+  "searches": [
+    {
+      "query": "PXG Lightning Hybrid specifications loft lie length head weight site:pxg.com",
+      "results": [
+        {
+          "title": "PXG Lightning Hybrids",
+          "url": "https://www.pxg.com/products/lightning-hybrids"
+        },
+        {
+          "title": "PXG Canada Lightning Hybrids",
+          "url": "https://ca.pxg.com/products/lightning-hybrids"
+        },
+        {
+          "title": "PXG Canada Lightning Hybrids, French",
+          "url": "https://ca.pxg.com/fr/products/lightning-hybrids"
+        }
+      ]
+    },
+    {
+      "query": "PXG Lightning Tour Hybrid specs loft 2025",
+      "results": [
+        {
+          "title": "Today's Golfer Lightning first look",
+          "url": "https://www.todays-golfer.com/news-and-events/equipment-news/pxg-lightning-drivers-fairways-hybrids-first-look/"
+        },
+        {
+          "title": "GolfWRX Lightning fairways and hybrids",
+          "url": "https://golfwrx.com/770049/pxg-launches-lightning-fairway-woods-hybrids/"
+        },
+        {
+          "title": "Golf Digest Lightning preview",
+          "url": "https://www.golfdigest.com/story/pxg-lightning-driver-fairway-wood-hybrid-preview"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/lightning-hybrids",
+      "title": "PXG Lightning Hybrids",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "used": true,
+      "quoted": "Lightning Hybrids. Adjustable Hosel: The adjustable hosel allows for easy loft and lie fine-tuning. No loft range is printed. Precision Weighting Technology: three precision weight ports - two 2.5g weights and one heavy 12.5g weight. Fitters can reposition up to 20 grams of mass. Lightning Hybrids Specs | Club - Loft | Dexterity | Standard Length | Standard Lie | Head Weight | 2 - 17° | RH only | 40.75\" | 58° | 230g | 3 - 19° | RH / LH | 40.25\" | 58.5° | 235g | 4 - 22° | RH / LH | 39.75\" | 59° | 240g | 5 - 25° | RH / LH | 39.25\" | 59.5° | 245g | 6 - 28° | RH / LH | 38.75\" | 60° | 250g | 7 - 31° | RH / LH | 38.25\" | 60.5° | 255g | 8 - 34° | RH / LH | 37.75\" | 61° | 260g. Preferred Shaft Flex lists Ladies, Senior, Regular, Stiff and Extra Stiff. Preferred Shaft Material describes GRAPHITE and STEEL. Preferred Grip Size lists Undersize, Standard, Midsize and Oversize. Regular price Starting at $249.00.",
+      "read": {
+        "hosel": "adjustable, no range",
+        "sole_weights": "2.5g, 12.5g, up to 20 grams",
+        "8": "left out",
+        "shaft": "not one model",
+        "grip": "sizes only"
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/lightning-hybrids",
+      "title": "PXG Canada Lightning Hybrids",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "used": true,
+      "quoted": "Adjustable Hosel: The adjustable hosel allows for easy loft and lie fine-tuning. Lightning Hybrids Model Specs | Club | Loft | Lie Angle | Standard Length (in) | Head Weight | 2 (RH only) | 17° | 58° | 40.75” | 230g | 3 | 19° | 58.5° | 40.25” | 235g | 4 | 22° | 59° | 39.75” | 240g | 5 | 25° | 59.5° | 39.25” | 245g | 6 | 28° | 60° | 38.75” | 250g | 7 | 31° | 60.5° | 38.25” | 255g | 8 | 34° | 61° | 37.75\" | 260g. Two 2.5g weights and one heavy 12.5g weight. Up to 20 grams.",
+      "read": {
+        "hosel": "adjustable, no range",
+        "lengths": "inch marks"
+      }
+    },
+    {
+      "url": "https://uk.pxg.com/products/lightning-hybrids",
+      "title": "PXG UK Lightning Hybrids",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "used": true,
+      "quoted": "Adjustable Hosel: The adjustable hosel allows for easy loft and lie fine-tuning. Lightning Hybrids Model Specs | Club | Loft | Lie Angle | Standard Length (in) | Head Weight | 2 (RH only) | 17° | 58° | 40.75” | 230g | 3 | 19° | 58.5° | 40.25” | 235g | 4 | 22° | 59° | 39.75” | 240g | 5 | 25° | 59.5° | 39.25” | 245g | 6 | 28° | 60° | 38.75” | 250g | 7 | 31° | 60.5° | 38.25” | 255g | 8 | 34° | 61° | 37.75\" | 260g.",
+      "read": {
+        "hosel": "adjustable, no range",
+        "lengths": "inch marks"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+      "title": "PXG Lightning metalwoods launch",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "used": true,
+      "quoted": "December 2, 2025. Scottsdale, AZ (Dec. 2, 2025) – PXG today unveiled its all-new Lightning Metalwoods family, a new generation of PXG drivers, fairway woods, and hybrids. PXG Lightning Hybrids extend the family's speed and stability benefits into a compact, high-launching design. Across the driver, fairway, and hybrid offerings, PXG's adjustable hosel work together to give fitters broad control. The post prints no hybrid loft, lie, length or head weight.",
+      "read": {
+        "date": "2 December 2025",
+        "hosel": "adjustable, named for the hybrid offerings, no range",
+        "specs": "not printed"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+    "words": "December 2, 2025. Scottsdale, AZ (Dec. 2, 2025). PXG Lightning Hybrids."
+  },
+  "answer": "FOUND club-set-pxg-lightning-hybrid-2025: 4 slots, 6, 7 and 8 left out; blank: head type, shaft, grip, loft range."
+}

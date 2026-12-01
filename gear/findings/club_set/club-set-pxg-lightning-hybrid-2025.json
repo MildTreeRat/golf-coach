@@ -1,0 +1,126 @@
+{
+  "finding_id": "club-set-pxg-lightning-hybrid-2025",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Lightning Hybrid",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "2h",
+      "make": "PXG",
+      "model": "Lightning Hybrid",
+      "model_year": 2025,
+      "loft_deg": 17.0,
+      "lie_deg": 58.0,
+      "head_weight_g": 230.0,
+      "adjustable_hosel": true,
+      "length_in": 40.75
+    },
+    {
+      "club": "3h",
+      "make": "PXG",
+      "model": "Lightning Hybrid",
+      "model_year": 2025,
+      "loft_deg": 19.0,
+      "lie_deg": 58.5,
+      "head_weight_g": 235.0,
+      "adjustable_hosel": true,
+      "length_in": 40.25
+    },
+    {
+      "club": "4h",
+      "make": "PXG",
+      "model": "Lightning Hybrid",
+      "model_year": 2025,
+      "loft_deg": 22.0,
+      "lie_deg": 59.0,
+      "head_weight_g": 240.0,
+      "adjustable_hosel": true,
+      "length_in": 39.75
+    },
+    {
+      "club": "5h",
+      "make": "PXG",
+      "model": "Lightning Hybrid",
+      "model_year": 2025,
+      "loft_deg": 25.0,
+      "lie_deg": 59.5,
+      "head_weight_g": 245.0,
+      "adjustable_hosel": true,
+      "length_in": 39.25
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/lightning-hybrids",
+      "title": "PXG Lightning Hybrids",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://ca.pxg.com/products/lightning-hybrids",
+      "title": "PXG Canada Lightning Hybrids",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://uk.pxg.com/products/lightning-hybrids",
+      "title": "PXG UK Lightning Hybrids",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "fields": [
+        "clubs.2h",
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+      "title": "PXG Lightning metalwoods launch",
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:38:04Z",
+  "raw_dir": "raw/club-set-pxg-lightning-hybrid-2025",
+  "notes": "Four clubs and no variant. The stored model stays Lightning Hybrid. These are the US, Canada and UK pages' figures. Lofts are 17°, 19°, 22° and 25°. Lies are 58°, 58.5°, 59° and 59.5°. Lengths are 40.75\", 40.25\", 39.75\" and 39.25\", and these cells are inch marks. Head weight is 230g, 235g, 240g and 245g. The 6 is printed at 28°, lie 60°, length 38.75\" and head weight 250g. The 7 is printed at 31°, lie 60.5°, length 38.25\" and head weight 255g. The 8 is printed at 34°, lie 61°, length 37.75\" and head weight 260g. All three are left out because there is no 6-hybrid slot, no 7-hybrid slot and no 8-hybrid slot. The product pages list one hybrid and no Tour hybrid, so there is no variant. The pages say an adjustable hosel and print no loft range. The 2.5g and 12.5g figures, and up to 20 grams, are sole weights, not a head weight. The preferred-shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. Squared head design is geometry, and the launch calls the hybrid a compact, high-launching design. Neither is a stored head type. The hybrid is the shape. Dexterity is not a field. The 2 is printed RH only. The launch heading and the dateline are 2 December 2025. The price is not stored."
+}

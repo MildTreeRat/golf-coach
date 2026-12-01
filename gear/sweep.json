@@ -7765,7 +7765,8 @@
       "model_year": 2024,
       "type": "hybrid",
       "source": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-black-ops-hybrid-2024"
     },
     {
       "id": "club-set-pxg-lightning-hybrid-2025",
@@ -7777,7 +7778,8 @@
       "type": "hybrid",
       "source": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
       "note": "On sale 2025-12-02",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-lightning-hybrid-2025"
     },
     {
       "id": "club-set-pxg-wildcat-hybrid-2025",
@@ -7788,7 +7790,8 @@
       "model_year": 2025,
       "type": "hybrid",
       "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
-      "state": "todo"
+      "state": "not_found",
+      "why": "The maker's pages print only a 6-hybrid, and there is no 6-hybrid slot, so no finding was written."
     },
     {
       "id": "club-set-pxg-0317-x-driving-iron-2024",
@@ -7800,7 +7803,8 @@
       "type": "utility",
       "source": "https://thegolfwire.com/pxg-0317-x-driving-iron/",
       "note": "Press release 2024-01-30, on sale 2024-02-01; 18 degrees",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0317-x-driving-iron-2024"
     },
     {
       "id": "club-set-pxg-0311-x-gen8-driving-iron-2026",

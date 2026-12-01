@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 50,
+  "revision": 51,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -17320,6 +17320,68 @@
       "notes": "Read from PXG's own product pages for this model, GEN7 0311 XP Irons - Chrome (IR-PXG40-CHR) and - Black (IR-PXG40-BLK, headed Xtreme Dark), through Wayback copies of 2024-12-02 and 2024-12-05 whose spec tables are identical: the live pxg.com pages answered HTTP 429 to every fetch and WebFetch cannot reach web.archive.org, so both copies were downloaded with curl and their text extracted with html.parser. Golf Online's two retailer pages print the same table row for row. The maker labels its wedges W, G, S, L; G, S and L are gw, sw and lw, and the W row (41 deg, 36.25 in) is pw only because Golf Online's table labels it PW and GolfPass says the XP's pitching wedge is 41 degrees; the maker's sources do not claim the pw slot. The year is GolfPass's (dated August 7, 2024: \"Available as of August 7\"); the maker's pages print none, and the item gave none. head_type is the maker's page title (\"Players Distance Irons\"), so head_shape is blank. Offsets are printed in inches and converted. The grip is Golf Online's one listed grip; the maker names none. Stock shaft, material and flex are blank: the maker names none, and Golf Online lists \"Shaft: Nippon Modus Pro 105 R/S\" beside a Shaft Options selector it did not show, with two flexes. Swing weight, head and total weights, COR as a number (the maker says only that C.O.R. is maxed to the USGA limit) and conformance were printed by no page read. Golf Online's chrome page carries a feature line, \"Moderate offset and mid-size head design\", that is the P's profile and contradicts the maker's XP profile (\"Larger size head with additional offset\"); nothing was taken from it. This is not the 0311 P GEN7 (IR-PXG39), sold 4-W, G with less offset."
     },
     {
+      "finding_id": "club-set-pxg-0317-x-driving-iron-2024",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0317 X Driving Iron",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "2i",
+          "make": "PXG",
+          "model": "0317 X Driving Iron",
+          "model_year": 2024,
+          "loft_deg": 18.0,
+          "lie_deg": 60.0,
+          "bounce_deg": 2.0,
+          "offset_mm": 3.43,
+          "length_in": 40.125
+        }
+      ],
+      "appearance": {
+        "finish": "chrome"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/0317x-driving-iron",
+          "title": "PXG 0317X Driving Iron",
+          "retrieved_at": "2026-12-01T03:41:25Z",
+          "fields": [
+            "clubs.2i",
+            "clubs.2i.loft_deg",
+            "clubs.2i.lie_deg",
+            "clubs.2i.bounce_deg",
+            "clubs.2i.offset_mm",
+            "clubs.2i.length_in"
+          ]
+        },
+        {
+          "url": "https://www.prweb.com/releases/new-pxg-0317-x-driving-irons--penetrating-performance-by-design-302047822.html",
+          "title": "PXG 0317 X Driving Iron release, PRWeb",
+          "retrieved_at": "2026-12-01T03:41:25Z",
+          "fields": [
+            "appearance.finish"
+          ]
+        },
+        {
+          "url": "https://thegolfwire.com/pxg-0317-x-driving-iron/",
+          "title": "PXG 0317 X Driving Iron release, The Golf Wire",
+          "retrieved_at": "2026-12-01T03:41:25Z",
+          "fields": [
+            "appearance.finish"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "raw_dir": "raw/club-set-pxg-0317-x-driving-iron-2024",
+      "notes": "One club, the 2, and no variant. The stored model stays 0317 X Driving Iron. The US page's table prints 2 - 18°. The set makeup is 2*. The UK table and Golf USA label the same row X, and the numbers match, so the slot is the US page's 2. The release says similar specs to a 2-iron, and that sentence is not the loft. The stored loft is the table's 18°. Lie is 60°. Length is 40.125\". Offset is printed .135\" and stored as 3.43 mm. Bounce is 2°. The release says a chrome finish, so the finish is chrome. Longer blade length is not the blade head shape, and a hollow cavity is not a cavity back, so head shape is blank. Low Spin and Low Launch are benefit lines. The comparison says Launch Mid and Spin Low, so neither word is stored. The 15-gram tungsten sentence is the 0317 T model and is not a head weight. 0.058\" is face thickness and has no field. The shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. The release says the loft can be adjusted stronger or weaker, and the product page does not say the hosel is adjustable, so the hosel is blank. The 0317 T, CB and ST tables are a different page and are not stored. The release is 30 January 2024. The price is not stored."
+    },
+    {
       "finding_id": "club-set-pxg-black-ops-driver-2024",
       "kind": "club_set",
       "make": "PXG",
@@ -17660,6 +17722,154 @@
       "retrieved_at": "2026-12-01T03:12:58Z",
       "raw_dir": "raw/club-set-pxg-black-ops-fairway-2024",
       "notes": "Three clubs and no variant. The stored model stays Black Ops Fairway. The 4-wood is printed at 17°, lie 58.5°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. The 9-wood is printed at 24°, lie 60°, length 41.5\" and head mass 230g, and it is left out because there is no 9-wood slot. Head volume is printed and has no field. The US and UK pages print the 5-wood at 220g and the 7-wood at 225g. Today's Golfer, updated 25 April 2024, prints 219 g and 224 g and does not list a 9-wood. The maker's pages win. The head design calls it a low profile head shape, so that is the head type. Mid-spin Performance is a benefit line and is not stored as a second type. The fairway is the shape. Neither maker page says the hosel is adjustable, so the hosel is blank. The review names many shafts, so the shaft is blank. The review says the clubs come with PXG Z5 Black grips as standard. The 12.5 g and 2.5 g figures are sole weights, not a head weight. Dexterity is not a field. The media alert dates the lineup at 4 January 2024 and deployment at 11 January 2024. Neither date is a spec field. The live pages print no year. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-black-ops-hybrid-2024",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Black Ops Hybrid",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "2h",
+          "make": "PXG",
+          "model": "Black Ops Hybrid",
+          "model_year": 2024,
+          "loft_deg": 17.0,
+          "lie_deg": 58.0,
+          "head_weight_g": 230.0,
+          "length_in": 40.75
+        },
+        {
+          "club": "3h",
+          "make": "PXG",
+          "model": "Black Ops Hybrid",
+          "model_year": 2024,
+          "loft_deg": 19.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 235.0,
+          "length_in": 40.25
+        },
+        {
+          "club": "4h",
+          "make": "PXG",
+          "model": "Black Ops Hybrid",
+          "model_year": 2024,
+          "loft_deg": 22.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 240.0,
+          "length_in": 39.75
+        },
+        {
+          "club": "5h",
+          "make": "PXG",
+          "model": "Black Ops Hybrid",
+          "model_year": 2024,
+          "loft_deg": 25.0,
+          "lie_deg": 59.5,
+          "head_weight_g": 245.0,
+          "length_in": 39.25
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/black-ops-hybrids",
+          "title": "PXG Black Ops Hybrids",
+          "retrieved_at": "2026-12-01T03:36:28Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://ca.pxg.com/products/black-ops-hybrids",
+          "title": "PXG Canada Black Ops Hybrids",
+          "retrieved_at": "2026-12-01T03:36:28Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://uk.pxg.com/products/black-ops-hybrids",
+          "title": "PXG UK Black Ops Hybrids",
+          "retrieved_at": "2026-12-01T03:36:28Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://ca.pxg.com/fr/products/black-ops-hybrids",
+          "title": "PXG Canada Black Ops Hybrids, French",
+          "retrieved_at": "2026-12-01T03:36:28Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/rescue-clubs/pxg/pxg-0311-black-ops-hybrid/",
+          "title": "review: Today's Golfer PXG 0311 Black Ops Hybrid",
+          "retrieved_at": "2026-12-01T03:36:28Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/blogs/the-range/new-pxg-black-ops-golf-clubs-are-a-complete-total-victory-in-woods-engineering",
+          "title": "PXG Black Ops woods launch",
+          "retrieved_at": "2026-12-01T03:36:28Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:36:28Z",
+      "raw_dir": "raw/club-set-pxg-black-ops-hybrid-2024",
+      "notes": "Four clubs and no variant. The stored model stays Black Ops Hybrid. These are the US, Canada and UK pages' figures. Lofts are 17°, 19°, 22° and 25°. Lies are 58°, 58.5°, 59° and 59.5°. Lengths are 40.75\", 40.25\", 39.75\" and 39.25\", and these cells are inch marks. Head weight is 230g, 235g, 240g and 245g. The 6 is printed at 28°, lie 60°, length 38.75\" and head weight 250g, and the 7 at 31°, lie 60.5°, length 38.25\" and head weight 255g. Both are left out because there is no 6-hybrid slot and no 7-hybrid slot. Today's Golfer's spec table prints 18° for the 3. Its product information prints 19°. The maker's three English pages print 19°, and that is stored. The French page's degree column is labeled ball position, so lie is taken from the English pages, which label the same numbers Standard Lie. The benefits line says Mid-spin Performance. That line is not the head type. The head design describes a squared face and a flat sole and does not name a type, so head type is blank. The hybrid is the shape. The fetched product pages do not say the hosel is adjustable, so the hosel is blank. Today's Golfer names many shafts, so the shaft is blank. It says the grip is PXG Z5 Black in four sizes, so the grip is blank. The 12.5 g and 2.5 g figures on that review are sole weights, not a head weight. The launch post's sole-weight grams are the driver's and are not stored. Dexterity is not a field. The launch heading is 10 January 2024 and the dateline says 11 January 2024. The price is not stored."
     },
     {
       "finding_id": "club-set-pxg-lightning-driver-2025",
@@ -18149,6 +18359,132 @@
       "retrieved_at": "2026-12-01T03:12:58Z",
       "raw_dir": "raw/club-set-pxg-lightning-fairway-2025",
       "notes": "Two variants and no base club. The stored model stays Lightning Fairway. Lightning Fairways is the standard head and Lightning Tour Fairways is the second. The standard 4-wood is printed at 17°, lie 58.5°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. The 9-wood is printed at 24°, lie 60°, length 41.5\" and head mass 230g, and the 11-wood at 27°, lie 60.5°, length 41\" and head mass 235g. Both are left out because there is no 9-wood slot and no 11-wood slot. The Tour table prints only the 3 and the 5. The standard 7-wood loft is the maker's 21°. Today's Golfer prints 22° for that row. The maker's page wins. The Tour 3-wood lie is 58° and the Tour 5-wood lie is 58.5°. Those are this table's lies. The FAQ calls the standard head a larger head profile and the Tour head compact, so those are the head types. The fairway is the shape. The page says an adjustable hosel and prints no loft range. Head volume is printed and has no field. Up to 20 grams is movable mass, not a head weight. 12.5% is the face compared with Black Ops, not a weight. No page names one shaft or one grip. Today's Golfer says the Tour 5-wood is right hand only. The maker's table prints RH / LH. Dexterity is not a field. The hybrid table on that review is not this finding. The launch is 2 December 2025 and is not a spec field. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-lightning-hybrid-2025",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Lightning Hybrid",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "2h",
+          "make": "PXG",
+          "model": "Lightning Hybrid",
+          "model_year": 2025,
+          "loft_deg": 17.0,
+          "lie_deg": 58.0,
+          "head_weight_g": 230.0,
+          "adjustable_hosel": true,
+          "length_in": 40.75
+        },
+        {
+          "club": "3h",
+          "make": "PXG",
+          "model": "Lightning Hybrid",
+          "model_year": 2025,
+          "loft_deg": 19.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 235.0,
+          "adjustable_hosel": true,
+          "length_in": 40.25
+        },
+        {
+          "club": "4h",
+          "make": "PXG",
+          "model": "Lightning Hybrid",
+          "model_year": 2025,
+          "loft_deg": 22.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 240.0,
+          "adjustable_hosel": true,
+          "length_in": 39.75
+        },
+        {
+          "club": "5h",
+          "make": "PXG",
+          "model": "Lightning Hybrid",
+          "model_year": 2025,
+          "loft_deg": 25.0,
+          "lie_deg": 59.5,
+          "head_weight_g": 245.0,
+          "adjustable_hosel": true,
+          "length_in": 39.25
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/lightning-hybrids",
+          "title": "PXG Lightning Hybrids",
+          "retrieved_at": "2026-12-01T03:38:04Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "clubs.*.adjustable_hosel",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://ca.pxg.com/products/lightning-hybrids",
+          "title": "PXG Canada Lightning Hybrids",
+          "retrieved_at": "2026-12-01T03:38:04Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "clubs.*.adjustable_hosel",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://uk.pxg.com/products/lightning-hybrids",
+          "title": "PXG UK Lightning Hybrids",
+          "retrieved_at": "2026-12-01T03:38:04Z",
+          "fields": [
+            "clubs.2h",
+            "clubs.3h",
+            "clubs.4h",
+            "clubs.5h",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "clubs.*.adjustable_hosel",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+          "title": "PXG Lightning metalwoods launch",
+          "retrieved_at": "2026-12-01T03:38:04Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:38:04Z",
+      "raw_dir": "raw/club-set-pxg-lightning-hybrid-2025",
+      "notes": "Four clubs and no variant. The stored model stays Lightning Hybrid. These are the US, Canada and UK pages' figures. Lofts are 17°, 19°, 22° and 25°. Lies are 58°, 58.5°, 59° and 59.5°. Lengths are 40.75\", 40.25\", 39.75\" and 39.25\", and these cells are inch marks. Head weight is 230g, 235g, 240g and 245g. The 6 is printed at 28°, lie 60°, length 38.75\" and head weight 250g. The 7 is printed at 31°, lie 60.5°, length 38.25\" and head weight 255g. The 8 is printed at 34°, lie 61°, length 37.75\" and head weight 260g. All three are left out because there is no 6-hybrid slot, no 7-hybrid slot and no 8-hybrid slot. The product pages list one hybrid and no Tour hybrid, so there is no variant. The pages say an adjustable hosel and print no loft range. The 2.5g and 12.5g figures, and up to 20 grams, are sole weights, not a head weight. The preferred-shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. Squared head design is geometry, and the launch calls the hybrid a compact, high-launching design. Neither is a stored head type. The hybrid is the shape. Dexterity is not a field. The 2 is printed RH only. The launch heading and the dateline are 2 December 2025. The price is not stored."
     },
     {
       "finding_id": "club-set-pxg-secret-weapon-2025",

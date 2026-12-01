@@ -1,0 +1,79 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Wildcat Hybrid",
+    "model_year": 2025,
+    "note": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers"
+  },
+  "searches": [
+    {
+      "query": "PXG Wildcat Hybrid specifications loft lie length head weight site:pxg.com",
+      "results": [
+        {
+          "title": "Women's Wildcat Hybrids",
+          "url": "https://www.pxg.com/products/womens-wildcat-hybrids"
+        },
+        {
+          "title": "Wildcat Hybrids",
+          "url": "https://www.pxg.com/products/wildcat-hybrids"
+        },
+        {
+          "title": "Wildcat Hybrids | PXG Canada",
+          "url": "https://ca.pxg.com/products/wildcat-hybrids"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-hybrids",
+      "title": "PXG Wildcat Hybrids",
+      "retrieved_at": "2026-12-01T03:39:34Z",
+      "used": true,
+      "quoted": "PXG's Wildcat 6-Hybrid is your all-around easy-to-hit club. The fixed hosel lets you focus on your game, not adjustments. Wildcat Hybrids Specs | Club - Loft | Dexterity | Standard Length | Standard Lie | Head Weight | 6 - 28° | RH / LH | 38.75\" | 60° | 244g. No other club is in the table. Regular price Starting at $189.99.",
+      "read": {
+        "only_club": "6-hybrid",
+        "loft": "28°",
+        "lie": "60°",
+        "length": "38.75\"",
+        "head_weight": "244g",
+        "hosel": "fixed",
+        "slot": "no 6-hybrid slot, so no finding"
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/wildcat-hybrids",
+      "title": "PXG Canada Wildcat Hybrids",
+      "retrieved_at": "2026-12-01T03:39:34Z",
+      "used": true,
+      "quoted": "The fixed hosel lets you focus on your game, not adjustments. PXG's Wildcat 6-Hybrid. Wildcat Hybrids Model Specs | Offerings | Club | Loft | Standard Length | Standard Lie | Stock SW | Shaft | Women's Stock Offering | 6 | 28° | 38.25” | 60° | C4 | Cypher 2.0 50 4.0 | Men's Stock Offering | 6 | 28° | 38.75” | 60° | C4 | Cypher 2.0 50 4.0. No head-weight column. No other club.",
+      "read": {
+        "only_club": "6",
+        "mens_length": "38.75\"",
+        "womens_length": "38.25\", not a separate finding's",
+        "swing_weight": "C4",
+        "shaft": "Cypher 2.0 50 4.0 on both stock rows",
+        "hosel": "fixed"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
+      "title": "PXG Wildcat line launch",
+      "retrieved_at": "2026-12-01T03:39:34Z",
+      "used": true,
+      "quoted": "Jan 28, 2025. Scottsdale, AZ (Jan. 28, 2025). Super Game Improvement club line, the PXG Wildcat. Complementing the PXG Wildcat driver are the PXG Wildcat fairway wood and PXG Wildcat hybrid. The collection is a convenient nine-club set, which includes a driver, a 5-fairway wood, a 6-hybrid, a 7-iron through sand wedge, and a putter. The hybrid paragraph prints no loft, lie, length or head weight.",
+      "read": {
+        "date": "28 January 2025",
+        "line": "Super Game Improvement",
+        "hybrid": "named as a 6-hybrid, no degrees"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
+    "words": "Jan 28, 2025. PXG Wildcat hybrid. a 6-hybrid."
+  },
+  "answer": "NOT_FOUND club-set-pxg-wildcat-hybrid-2025: the maker's pages print only a 6-hybrid, and there is no 6-hybrid slot."
+}

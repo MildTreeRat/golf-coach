@@ -1,0 +1,62 @@
+{
+  "finding_id": "club-set-pxg-0317-x-driving-iron-2024",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0317 X Driving Iron",
+  "model_year": 2024,
+  "clubs": [
+    {
+      "club": "2i",
+      "make": "PXG",
+      "model": "0317 X Driving Iron",
+      "model_year": 2024,
+      "loft_deg": 18.0,
+      "lie_deg": 60.0,
+      "bounce_deg": 2.0,
+      "offset_mm": 3.43,
+      "length_in": 40.125
+    }
+  ],
+  "appearance": {
+    "finish": "chrome"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/0317x-driving-iron",
+      "title": "PXG 0317X Driving Iron",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "fields": [
+        "clubs.2i",
+        "clubs.2i.loft_deg",
+        "clubs.2i.lie_deg",
+        "clubs.2i.bounce_deg",
+        "clubs.2i.offset_mm",
+        "clubs.2i.length_in"
+      ]
+    },
+    {
+      "url": "https://www.prweb.com/releases/new-pxg-0317-x-driving-irons--penetrating-performance-by-design-302047822.html",
+      "title": "PXG 0317 X Driving Iron release, PRWeb",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "fields": [
+        "appearance.finish"
+      ]
+    },
+    {
+      "url": "https://thegolfwire.com/pxg-0317-x-driving-iron/",
+      "title": "PXG 0317 X Driving Iron release, The Golf Wire",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "fields": [
+        "appearance.finish"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:41:25Z",
+  "raw_dir": "raw/club-set-pxg-0317-x-driving-iron-2024",
+  "notes": "One club, the 2, and no variant. The stored model stays 0317 X Driving Iron. The US page's table prints 2 - 18°. The set makeup is 2*. The UK table and Golf USA label the same row X, and the numbers match, so the slot is the US page's 2. The release says similar specs to a 2-iron, and that sentence is not the loft. The stored loft is the table's 18°. Lie is 60°. Length is 40.125\". Offset is printed .135\" and stored as 3.43 mm. Bounce is 2°. The release says a chrome finish, so the finish is chrome. Longer blade length is not the blade head shape, and a hollow cavity is not a cavity back, so head shape is blank. Low Spin and Low Launch are benefit lines. The comparison says Launch Mid and Spin Low, so neither word is stored. The 15-gram tungsten sentence is the 0317 T model and is not a head weight. 0.058\" is face thickness and has no field. The shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. The release says the loft can be adjusted stronger or weaker, and the product page does not say the hosel is adjustable, so the hosel is blank. The 0317 T, CB and ST tables are a different page and are not stored. The release is 30 January 2024. The price is not stored."
+}

@@ -1,0 +1,119 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0317 X Driving Iron",
+    "model_year": 2024,
+    "note": "Press release 2024-01-30, on sale 2024-02-01; 18 degrees. https://thegolfwire.com/pxg-0317-x-driving-iron/"
+  },
+  "searches": [
+    {
+      "query": "PXG 0317 X Driving Iron specifications loft lie length 2024",
+      "results": [
+        {
+          "title": "PXG 0317 X Custom Fit Driving Iron | Golf USA",
+          "url": "https://golfusa.com/product/pxg-0317-x-custom-fit-driving-iron/"
+        },
+        {
+          "title": "New PXG 0317 X Driving Irons, PRWeb",
+          "url": "https://www.prweb.com/releases/new-pxg-0317-x-driving-irons--penetrating-performance-by-design-302047822.html"
+        }
+      ]
+    },
+    {
+      "query": "site:pxg.com 0317 X Driving Iron loft specifications",
+      "results": [
+        {
+          "title": "0317X Driving Iron",
+          "url": "https://www.pxg.com/products/0317x-driving-iron"
+        },
+        {
+          "title": "0317X Driving Iron | PXG UK",
+          "url": "https://uk.pxg.com/products/0317x-driving-iron"
+        },
+        {
+          "title": "PXG 0317 Irons",
+          "url": "https://www.pxg.com/products/0317-irons"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/0317x-driving-iron",
+      "title": "PXG 0317X Driving Iron",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "used": true,
+      "quoted": "0317X Driving Iron. Set Make Up 2*. Construction 3X Forged · XCOR2 · Thinnest Face in Golf. Performance Benefits: Low Spin, Low Launch. Comparison: Launch Mid, Spin Low. 0317X Driving Iron Specs | Club - Loft | Dexterity | Standard Length | Standard Lie | Offset | Bounce | 2 - 18° | RH / LH | 40.125\" | 60° | .135\" | 2°. Tungsten Toe Weighting: Featured in the 0317 T model - A 15-gram internal tungsten weight. Ultra-Thin Face: 0.058\" (~1.55mm) thick. Weighting is not intended to be adjusted after purchase. The fetched body does not say the hosel is adjustable and does not say chrome. Preferred Shaft Flex lists Ladies, Senior, Regular, Stiff and Extra Stiff. Preferred Shaft Material describes GRAPHITE and STEEL. Preferred Grip Size lists Undersize, Standard, Midsize and Oversize. Regular price Starting at $189.99.",
+      "read": {
+        "club": "2",
+        "set_makeup": "2*",
+        "loft": "18°",
+        "offset_printed": ".135\"",
+        "15g": "0317 T, not this club",
+        "face": "0.058\", not stored",
+        "hosel": "not printed",
+        "launch_words": "benefits Low Launch, comparison Launch Mid, not stored"
+      }
+    },
+    {
+      "url": "https://uk.pxg.com/products/0317x-driving-iron",
+      "title": "PXG UK 0317X Driving Iron",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "used": false,
+      "quoted": "Set Make Up 2*. 0317 X Driving Iron Model Specs | Club | Loft | Standard Length (in) | Standard Lie | Offset | Bounce | X | 18° | 40.125\" | 60° | .135\" | 2°. The row is labeled X. The numbers match the US page. Not used as the slot's source.",
+      "read": {
+        "club_label": "X",
+        "set_makeup": "2*"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0317-x-custom-fit-driving-iron/",
+      "title": "retailer: Golf USA PXG 0317 X Custom Fit Driving Iron",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "used": false,
+      "quoted": "Club | Loft | Standard Length (inches) | Standard Lie | Offset (inches) | Bounce | X | 18° | 40.125\" | 60° | .135\" | 2°. Benefits include Low Spin and Low Launch. The row is labeled X. $189.99. Not used as the slot's source.",
+      "read": {
+        "club_label": "X"
+      }
+    },
+    {
+      "url": "https://www.prweb.com/releases/new-pxg-0317-x-driving-irons--penetrating-performance-by-design-302047822.html",
+      "title": "PXG 0317 X Driving Iron release, PRWeb",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "used": true,
+      "quoted": "Jan 30, 2024. SCOTTSDALE, Ariz., Jan. 30, 2024. The PXG 0317 X Driving Iron is triple forged from 8620 soft carbon steel. The clubhead, which presents a taller and longer blade length than a traditional player's iron. Available now in a chrome finish, the PXG 0317 X Driving Iron has a standard 18-degree loft, similar specs to a 2-iron, but can be easily adjusted stronger or weaker. No lie, length, offset or bounce is printed.",
+      "read": {
+        "date": "30 January 2024",
+        "finish": "chrome",
+        "loft_sentence": "18-degree, similar specs to a 2-iron, not the stored loft source",
+        "hosel": "not named"
+      }
+    },
+    {
+      "url": "https://thegolfwire.com/pxg-0317-x-driving-iron/",
+      "title": "PXG 0317 X Driving Iron release, The Golf Wire",
+      "retrieved_at": "2026-12-01T03:41:25Z",
+      "used": true,
+      "quoted": "January 30, 2024. Available now in a chrome finish, the PXG 0317 X Driving Iron has a standard 18-degree loft, similar specs to a 2-iron, but can be easily adjusted stronger or weaker. No lie, length, offset or bounce is printed. The page does not say 1 February.",
+      "read": {
+        "date": "30 January 2024",
+        "finish": "chrome",
+        "feb_1": "not printed"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.2i.offset_mm",
+      "printed": ".135\"",
+      "value": 3.43,
+      "rule": "inches x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://thegolfwire.com/pxg-0317-x-driving-iron/",
+    "words": "January 30, 2024. PXG 0317 X Driving Iron."
+  },
+  "answer": "FOUND club-set-pxg-0317-x-driving-iron-2024: 1 slot, the 2; blank: head shape, head type, shaft, grip, hosel."
+}
