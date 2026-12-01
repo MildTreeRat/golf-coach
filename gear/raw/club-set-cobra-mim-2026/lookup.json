@@ -1,0 +1,182 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Cobra",
+    "model": "MIM",
+    "model_year": 2026,
+    "notes": "heads: Sport-40, Sport-60, Widesport, Nova, Nova SL, Stingray, Stingray PL, Camino, Blazer; retail Mar 13, 2026. Start: https://golf.com/gear/putters/cobra-3dp-tour-mim-putters-push-innovation-2026"
+  },
+  "searches": [
+    {
+      "query": "Cobra MIM putter 2026 site:cobragolf.com",
+      "results": [
+        {
+          "title": "MIM Putters – COBRA Golf",
+          "url": "https://www.cobragolf.com/collections/mim-putters"
+        },
+        {
+          "title": "MIM Nova Putter – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/mim-nova-putter"
+        },
+        {
+          "title": "MIM Stingray-20 Putter – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/mim-stingray-20-putter"
+        },
+        {
+          "title": "MIM Nova-30 Putter",
+          "url": "https://www.cobragolf.com/products/mim-nova-30-putter"
+        }
+      ]
+    },
+    {
+      "query": "Cobra MIM \"Nova SL\" OR \"Stingray PL\" putter 2026 site:cobragolf.com",
+      "results": [
+        {
+          "title": "MIM Nova Putter – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/mim-nova-putter"
+        },
+        {
+          "title": "MIM Stingray-20 Putter – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/mim-stingray-20-putter"
+        },
+        {
+          "title": "MIM Putters – COBRA Golf",
+          "url": "https://www.cobragolf.com/collections/mim-putters"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.cobragolf.com/products/mim-nova-putter",
+      "title": "MIM Nova Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Nova Putter – COBRA Golf\n\n# MIM Nova Putter\n\nDescription\n\nThe MIM Nova is a fang‑style mallet built for players with a neutral path.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Fang | Single Bend | 0.0° | 34.00\" | 360.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n| Fang | Single Bend | 0.0° | 35.00\" | 365.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.nova.clubs.putter.head_type": "Fang",
+        "variants.nova.clubs.putter.lie_deg": "70.0°",
+        "variants.nova.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.nova.appearance.head_shape": "The MIM Nova is a fang‑style mallet built for players with a neutral path."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-stingray-putter",
+      "title": "MIM Stingray Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Stingray Putter – COBRA Golf\n\n# MIM Stingray Putter\n\nDescription\n\nThe MIM Stingray is a rounded mallet built for players with a neutral path.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Mallet | Single Bend | 0.0° | 33.00\" | 375.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n| Mallet | Single Bend | 0.0° | 34.00\" | 370.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n| Mallet | Single Bend | 0.0° | 35.00\" | 365.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.stingray.clubs.putter.head_type": "Mallet",
+        "variants.stingray.clubs.putter.lie_deg": "70.0°",
+        "variants.stingray.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.stingray.appearance.head_shape": "The MIM Stingray is a rounded mallet built for players with a neutral path."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-stingray-20-putter",
+      "title": "MIM Stingray-20 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Stingray-20 Putter – COBRA Golf\n\n# MIM Stingray-20 Putter\n\nDescription\n\nThe MIM Stingray-20 is a rounded mallet with a traditional plumber’s neck, designed for players with a slight arc stroke.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Mallet | Plumber | 20.0° | 34.00\" | 370.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n| Mallet | Plumber | 20.0° | 35.00\" | 365.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.stingray-20.clubs.putter.head_type": "Mallet",
+        "variants.stingray-20.clubs.putter.lie_deg": "70.0°",
+        "variants.stingray-20.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.stingray-20.appearance.head_shape": "The MIM Stingray-20 is a rounded mallet with a traditional plumber’s neck, designed for players with a slight arc stroke."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-nova-30-putter",
+      "title": "MIM Nova-30 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Nova-30 Putter – COBRA Golf\n\n# MIM Nova-30 Putter\n\nDescription\n\nThe MIM Nova‑30 is a compact fang‑style mallet with a short‑slant hosel designed for slight‑arc strokes.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Fang | Slant | 30.0° | 34.00\" | 360.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n| Fang | Slant | 30.0° | 35.00\" | 365.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.nova-30.clubs.putter.head_type": "Fang",
+        "variants.nova-30.clubs.putter.lie_deg": "70.0°",
+        "variants.nova-30.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.nova-30.appearance.head_shape": "The MIM Nova‑30 is a compact fang‑style mallet with a short‑slant hosel designed for slight‑arc strokes."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-sport-40-putter",
+      "title": "MIM Sport-40 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Sport-40 Putter – COBRA Golf\n\n# MIM Sport-40 Putter\n\nDescription\n\nThe MIM Sport-40 is a traditional plumber’s neck blade designed for players with a slight arc stroke.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Blade | Plumber | 40.0° | 33.00\" | 370.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n| Blade | Plumber | 40.0° | 34.00\" | 360.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n| Blade | Plumber | 40.0° | 35.00\" | 350.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.sport-40.clubs.putter.head_type": "Blade",
+        "variants.sport-40.clubs.putter.lie_deg": "70.0°",
+        "variants.sport-40.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.sport-40.appearance.head_shape": "The MIM Sport-40 is a traditional plumber’s neck blade designed for players with a slight arc stroke."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-sport-60-putter",
+      "title": "MIM Sport-60 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Sport-60 Putter – COBRA Golf\n\n# MIM Sport-60 Putter\n\nDescription\n\nThe MIM Sport-60 is a compact flow‑neck blade built for strong‑arc strokes.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Blade | Flow Neck | 60.0° | 34.00\" | 360.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n| Blade | Flow Neck | 60.0° | 35.00\" | 350.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.sport-60.clubs.putter.head_type": "Blade",
+        "variants.sport-60.clubs.putter.lie_deg": "70.0°",
+        "variants.sport-60.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.sport-60.appearance.head_shape": "The MIM Sport-60 is a compact flow‑neck blade built for strong‑arc strokes."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-widesport-putter",
+      "title": "MIM Widesport Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Widesport Putter – COBRA Golf\n\n# MIM Widesport Putter\n\nDescription\n\nThe MIM Widesport is a wide-body blade designed for players with a neutral path.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Oversize Blade | Single Bend | 0.0° | 34.00\" | 360.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n| Oversize Blade | Single Bend | 0.0° | 35.00\" | 350.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.widesport.clubs.putter.head_type": "Oversize Blade",
+        "variants.widesport.clubs.putter.lie_deg": "70.0°",
+        "variants.widesport.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.widesport.appearance.head_shape": "The MIM Widesport is a wide-body blade designed for players with a neutral path."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-blazer-putter",
+      "title": "MIM Blazer Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Blazer Putter – COBRA Golf\n\n# MIM Blazer Putter\n\nDescription\n\nThe MIM Blazer is a traditional half-moon mallet designed for players with a neutral path.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Mallet | Single Bend | 0.0° | 34.00\" | 375.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n| Mallet | Single Bend | 0.0° | 35.00\" | 365.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.blazer.clubs.putter.head_type": "Mallet",
+        "variants.blazer.clubs.putter.lie_deg": "70.0°",
+        "variants.blazer.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.blazer.appearance.head_shape": "The MIM Blazer is a traditional half-moon mallet designed for players with a neutral path."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-camino-putter",
+      "title": "MIM Camino Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Camino Putter – COBRA Golf\n\n# MIM Camino Putter\n\nDescription\n\nThe MIM Camino is a compact, hollow mallet, designed for players with a neutral path.\n\n### LA GOLF’s Descending Loft Technology™\n\nLA GOLF’s patented Descending Loft Technology™ features four face lofts (4°, 3°, 2°, 1°) that optimize launch regardless of shaft lean or head position at impact.\n\n### Adjustable Weighting System\n\nAdditional weights sold separately. (5g, 10g, 15g, 20g, 25g, 30g)\n\n### Product Specifications\n\n| SHAPE/PROFILE | HOSEL TYPE | TOE HANG | CUT LENGTH | HEAD WEIGHT | LOFT | LIE ANGLE | RH/LH |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| Mallet | Single Bend | 0.0° | 34.00\" | 375.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n| Mallet | Single Bend | 0.0° | 35.00\" | 365.0 g | DLT: 4°, 3°, 2°, 1° | 70.0° | RH/LH |\n\n*Select head/shaft/flex offerings are custom only (see product options in drop down selection)\n\n#### KBS CT TOUR",
+      "read": {
+        "variants.camino.clubs.putter.head_type": "Mallet",
+        "variants.camino.clubs.putter.lie_deg": "70.0°",
+        "variants.camino.clubs.putter.loft_range_deg": "DLT: 4°, 3°, 2°, 1°",
+        "variants.camino.appearance.head_shape": "The MIM Camino is a compact, hollow mallet, designed for players with a neutral path."
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/mim-putters",
+      "title": "MIM Putters – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "MIM Putters – COBRA Golf\n\n# MIM Putters\n\n### MIM Nova Putter\n2026 Putter\n### MIM Stingray-20 Putter\n2026 Putter\n### MIM Stingray Putter\n2026 Putter\n### MIM Nova-30 Putter\n2026 Putter\n### MIM Sport-40 Putter\n2026 Putter\n### MIM Blazer Putter\n2026 Putter\n### MIM Sport-60 Putter\n2026 Putter\n### MIM Widesport Putter\n2026 Putter\n### MIM Camino Putter\n2026 Putter",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.cobragolf.com/collections/mim-putters",
+    "words": "MIM Nova Putter / 2026 Putter, and the same label on the other eight products"
+  },
+  "answer": "FOUND club-set-cobra-mim-2026: 9 variants, lie and loft range and shape on each, from 10 pages; blank: loft, shaft, grip, length and head weight, because every head prints more than one cut length. Nova SL and Stingray PL are not on the collection. Retail day not on the page."
+}

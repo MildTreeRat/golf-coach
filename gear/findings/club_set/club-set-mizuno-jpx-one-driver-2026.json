@@ -1,0 +1,193 @@
+{
+  "finding_id": "club-set-mizuno-jpx-one-driver-2026",
+  "kind": "club_set",
+  "make": "Mizuno",
+  "model": "JPX One Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "jpx-one-9",
+      "name": "JPX ONE 9",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Mizuno",
+          "model": "JPX One Driver",
+          "model_year": 2026,
+          "head_type": "driver",
+          "loft_deg": 9.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            7.0,
+            11.0
+          ],
+          "length_in": 45.75
+        }
+      ]
+    },
+    {
+      "id": "jpx-one-10-5",
+      "name": "JPX ONE 10.5",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Mizuno",
+          "model": "JPX One Driver",
+          "model_year": 2026,
+          "head_type": "driver",
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "length_in": 45.75
+        }
+      ]
+    },
+    {
+      "id": "jpx-one-12",
+      "name": "JPX ONE 12",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Mizuno",
+          "model": "JPX One Driver",
+          "model_year": 2026,
+          "head_type": "driver",
+          "loft_deg": 12.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            10.0,
+            14.0
+          ],
+          "length_in": 45.75
+        }
+      ]
+    },
+    {
+      "id": "jpx-one-select-9",
+      "name": "JPX ONE SELECT 9",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Mizuno",
+          "model": "JPX One Driver",
+          "model_year": 2026,
+          "head_type": "driver",
+          "loft_deg": 9.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            7.0,
+            11.0
+          ],
+          "length_in": 45.75
+        }
+      ]
+    },
+    {
+      "id": "jpx-one-select-10-5",
+      "name": "JPX ONE SELECT 10.5",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Mizuno",
+          "model": "JPX One Driver",
+          "model_year": 2026,
+          "head_type": "driver",
+          "loft_deg": 10.5,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "length_in": 45.75
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+      "title": "JPX ONE Driver - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-9",
+        "variants.jpx-one-9.clubs.driver",
+        "variants.jpx-one-9.clubs.driver.head_type",
+        "variants.jpx-one-9.clubs.driver.loft_deg",
+        "variants.jpx-one-9.clubs.driver.adjustable_hosel",
+        "variants.jpx-one-9.clubs.driver.loft_range_deg",
+        "variants.jpx-one-9.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+      "title": "JPX ONE Driver - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-10-5",
+        "variants.jpx-one-10-5.clubs.driver",
+        "variants.jpx-one-10-5.clubs.driver.head_type",
+        "variants.jpx-one-10-5.clubs.driver.loft_deg",
+        "variants.jpx-one-10-5.clubs.driver.adjustable_hosel",
+        "variants.jpx-one-10-5.clubs.driver.loft_range_deg",
+        "variants.jpx-one-10-5.clubs.driver.length_in"
+      ]
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+      "title": "JPX ONE Driver - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-12",
+        "variants.jpx-one-12.clubs.driver",
+        "variants.jpx-one-12.clubs.driver.head_type",
+        "variants.jpx-one-12.clubs.driver.loft_deg",
+        "variants.jpx-one-12.clubs.driver.adjustable_hosel",
+        "variants.jpx-one-12.clubs.driver.loft_range_deg",
+        "variants.jpx-one-12.clubs.driver.length_in"
+      ]
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+      "title": "JPX ONE Driver - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-select-9",
+        "variants.jpx-one-select-9.clubs.driver",
+        "variants.jpx-one-select-9.clubs.driver.head_type",
+        "variants.jpx-one-select-9.clubs.driver.loft_deg",
+        "variants.jpx-one-select-9.clubs.driver.adjustable_hosel",
+        "variants.jpx-one-select-9.clubs.driver.loft_range_deg",
+        "variants.jpx-one-select-9.clubs.driver.length_in"
+      ]
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+      "title": "JPX ONE Driver - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-select-10-5",
+        "variants.jpx-one-select-10-5.clubs.driver",
+        "variants.jpx-one-select-10-5.clubs.driver.head_type",
+        "variants.jpx-one-select-10-5.clubs.driver.loft_deg",
+        "variants.jpx-one-select-10-5.clubs.driver.adjustable_hosel",
+        "variants.jpx-one-select-10-5.clubs.driver.loft_range_deg",
+        "variants.jpx-one-select-10-5.clubs.driver.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:54:02Z",
+  "raw_dir": "raw/club-set-mizuno-jpx-one-driver-2026",
+  "notes": "The US page spells it JPX ONE Driver. The stored model stays JPX One Driver. JPX ONE SELECT is a variant of this driver, not a second finding. The table names each model by its loft and prints a loft range, so the model number is the standard loft and the column is the range. It prints a lie range and no standard lie, so lie is blank. Length is 45.75\" on every row. Volume is 460cc and has no field. 11g is a back weight, not a head weight. The Quick Switch adaptor is 4 degrees of loft adjustability. Custom Shafts and Custom Grips name more than one of each, so shaft, flex, weight and grip are blank. Dexterity is printed and has no field. The Japan release dates the series 6 March 2026. The US page prints no retail day, so the sweep note's 22 January is not stored. The release's ブラックIP・ミラー＆ショット仕上げ is not one finish, so finish is blank."
+}

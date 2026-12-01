@@ -1,0 +1,325 @@
+{
+  "finding_id": "club-set-cobra-mim-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "MIM",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "nova",
+      "name": "Nova",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Fang",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "stingray",
+      "name": "Stingray",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "stingray-20",
+      "name": "Stingray-20",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "nova-30",
+      "name": "Nova-30",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Fang",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "sport-40",
+      "name": "Sport-40",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Blade",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "sport-60",
+      "name": "Sport-60",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Blade",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "widesport",
+      "name": "Widesport",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Oversize Blade",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "blazer",
+      "name": "Blazer",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "camino",
+      "name": "Camino",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "MIM",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/mim-nova-putter",
+      "title": "MIM Nova Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.nova",
+        "variants.nova.clubs.putter",
+        "variants.nova.clubs.putter.head_type",
+        "variants.nova.clubs.putter.lie_deg",
+        "variants.nova.clubs.putter.loft_range_deg",
+        "variants.nova.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-stingray-putter",
+      "title": "MIM Stingray Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.stingray",
+        "variants.stingray.clubs.putter",
+        "variants.stingray.clubs.putter.head_type",
+        "variants.stingray.clubs.putter.lie_deg",
+        "variants.stingray.clubs.putter.loft_range_deg",
+        "variants.stingray.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-stingray-20-putter",
+      "title": "MIM Stingray-20 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.stingray-20",
+        "variants.stingray-20.clubs.putter",
+        "variants.stingray-20.clubs.putter.head_type",
+        "variants.stingray-20.clubs.putter.lie_deg",
+        "variants.stingray-20.clubs.putter.loft_range_deg",
+        "variants.stingray-20.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-nova-30-putter",
+      "title": "MIM Nova-30 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.nova-30",
+        "variants.nova-30.clubs.putter",
+        "variants.nova-30.clubs.putter.head_type",
+        "variants.nova-30.clubs.putter.lie_deg",
+        "variants.nova-30.clubs.putter.loft_range_deg",
+        "variants.nova-30.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-sport-40-putter",
+      "title": "MIM Sport-40 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.sport-40",
+        "variants.sport-40.clubs.putter",
+        "variants.sport-40.clubs.putter.head_type",
+        "variants.sport-40.clubs.putter.lie_deg",
+        "variants.sport-40.clubs.putter.loft_range_deg",
+        "variants.sport-40.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-sport-60-putter",
+      "title": "MIM Sport-60 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.sport-60",
+        "variants.sport-60.clubs.putter",
+        "variants.sport-60.clubs.putter.head_type",
+        "variants.sport-60.clubs.putter.lie_deg",
+        "variants.sport-60.clubs.putter.loft_range_deg",
+        "variants.sport-60.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-widesport-putter",
+      "title": "MIM Widesport Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.widesport",
+        "variants.widesport.clubs.putter",
+        "variants.widesport.clubs.putter.head_type",
+        "variants.widesport.clubs.putter.lie_deg",
+        "variants.widesport.clubs.putter.loft_range_deg",
+        "variants.widesport.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-blazer-putter",
+      "title": "MIM Blazer Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.blazer",
+        "variants.blazer.clubs.putter",
+        "variants.blazer.clubs.putter.head_type",
+        "variants.blazer.clubs.putter.lie_deg",
+        "variants.blazer.clubs.putter.loft_range_deg",
+        "variants.blazer.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/mim-camino-putter",
+      "title": "MIM Camino Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.camino",
+        "variants.camino.clubs.putter",
+        "variants.camino.clubs.putter.head_type",
+        "variants.camino.clubs.putter.lie_deg",
+        "variants.camino.clubs.putter.loft_range_deg",
+        "variants.camino.appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:54:02Z",
+  "raw_dir": "raw/club-set-cobra-mim-2026",
+  "notes": "The MIM collection labels each of these nine products 2026 Putter. Each product page prints no year and no retail day, so the sweep note's 13 March is not stored. The stored model stays MIM. The collection lists Nova, Nova-30, Stingray, Stingray-20, Sport-40, Sport-60, Widesport, Blazer and Camino. It does not list the sweep note's Nova SL or Stingray PL, so those are not variants. Every head prints more than one cut length, and the head weights differ with the length, so length and head weight are blank. Lie is 70.0° on every row. Loft is four face lofts, 4°, 3°, 2° and 1°, so the range is stored and no single loft. The 5 g to 30 g weights are sold separately and are not a head weight. Each page heads a KBS CT TOUR section and prints no flex, weight or shaft column, so the shaft is blank. Grip is not printed. A review that names a SuperStroke grip is not the stock grip. Toe hang and hosel have no field. The blade pages say blade. The mallet pages say mallet, including Nova's fang-style mallet, so the table's Fang is the head type and the shape is a mallet. Stingray-20, Sport-60, Widesport and Blazer print RH only. The other tables print RH/LH. These weights are this line's tables, not the 3DP Tour tables."
+}

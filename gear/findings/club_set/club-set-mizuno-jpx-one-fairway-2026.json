@@ -1,0 +1,151 @@
+{
+  "finding_id": "club-set-mizuno-jpx-one-fairway-2026",
+  "kind": "club_set",
+  "make": "Mizuno",
+  "model": "JPX One Fairway",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "jpx-one-3t",
+      "name": "JPX ONE 3T",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Mizuno",
+          "model": "JPX One Fairway",
+          "model_year": 2026,
+          "head_type": "fairway",
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            13.0,
+            17.0
+          ],
+          "length_in": 43.25
+        }
+      ]
+    },
+    {
+      "id": "jpx-one-3",
+      "name": "JPX ONE 3",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Mizuno",
+          "model": "JPX One Fairway",
+          "model_year": 2026,
+          "head_type": "fairway",
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            13.0,
+            17.0
+          ],
+          "length_in": 43.25
+        }
+      ]
+    },
+    {
+      "id": "jpx-one-5",
+      "name": "JPX ONE 5",
+      "clubs": [
+        {
+          "club": "5w",
+          "make": "Mizuno",
+          "model": "JPX One Fairway",
+          "model_year": 2026,
+          "head_type": "fairway",
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            16.0,
+            20.0
+          ],
+          "length_in": 42.75
+        }
+      ]
+    },
+    {
+      "id": "jpx-one-7",
+      "name": "JPX ONE 7",
+      "clubs": [
+        {
+          "club": "7w",
+          "make": "Mizuno",
+          "model": "JPX One Fairway",
+          "model_year": 2026,
+          "head_type": "fairway",
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            19.0,
+            23.0
+          ],
+          "length_in": 42.25
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+      "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-3t",
+        "variants.jpx-one-3t.clubs.3w",
+        "variants.jpx-one-3t.clubs.3w.head_type",
+        "variants.jpx-one-3t.clubs.3w.adjustable_hosel",
+        "variants.jpx-one-3t.clubs.3w.loft_range_deg",
+        "variants.jpx-one-3t.clubs.3w.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+      "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-3",
+        "variants.jpx-one-3.clubs.3w",
+        "variants.jpx-one-3.clubs.3w.head_type",
+        "variants.jpx-one-3.clubs.3w.adjustable_hosel",
+        "variants.jpx-one-3.clubs.3w.loft_range_deg",
+        "variants.jpx-one-3.clubs.3w.length_in"
+      ]
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+      "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-5",
+        "variants.jpx-one-5.clubs.5w",
+        "variants.jpx-one-5.clubs.5w.head_type",
+        "variants.jpx-one-5.clubs.5w.adjustable_hosel",
+        "variants.jpx-one-5.clubs.5w.loft_range_deg",
+        "variants.jpx-one-5.clubs.5w.length_in"
+      ]
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+      "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.jpx-one-7",
+        "variants.jpx-one-7.clubs.7w",
+        "variants.jpx-one-7.clubs.7w.head_type",
+        "variants.jpx-one-7.clubs.7w.adjustable_hosel",
+        "variants.jpx-one-7.clubs.7w.loft_range_deg",
+        "variants.jpx-one-7.clubs.7w.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:54:02Z",
+  "raw_dir": "raw/club-set-mizuno-jpx-one-fairway-2026",
+  "notes": "The US page spells it JPX ONE Fairways. The stored model stays JPX One Fairway. 3T is a 3-wood variant. The 9 is printed at loft range 22-26, lie range 59.5–62.5 and 41.75\", and it is left out because there is no 9-wood slot. The table prints a loft range and no standard loft, so loft is blank. It prints a lie range and no standard lie, so lie is blank. Length is the one figure on each stored row. The Quick Switch adaptor is 4 degrees of loft adjustability. Custom Shafts and Custom Grips name more than one of each, so shaft, flex, weight and grip are blank. The table lists 3T, 3, 5, 7 and 9, and it does not list a 3TW. Dexterity is printed and has no field. The Japan release dates the fairway 6 March 2026. The US page prints no retail day, so the sweep note's 22 January is not stored. These figures are this page's table, not the driver's."
+}

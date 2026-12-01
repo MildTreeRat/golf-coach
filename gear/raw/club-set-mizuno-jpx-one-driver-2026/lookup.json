@@ -1,0 +1,78 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Mizuno",
+    "model": "JPX One Driver",
+    "model_year": 2026,
+    "notes": "retail Jan 22 2026; JPX One Select is the compact variant. Start: https://golf.com/gear/drivers/mizuno-launches-jpx-one-woods-nanoalloy-driver"
+  },
+  "searches": [
+    {
+      "query": "Mizuno JPX One Driver 2026 site:mizunogolf.com OR site:mizuno.com specifications",
+      "results": [
+        {
+          "title": "club-specification - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/club-specification/"
+        },
+        {
+          "title": "JPX ONE Driver - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/"
+        },
+        {
+          "title": "ゴルフクラブ「JPX ONE」発売｜ミズノ株式会社",
+          "url": "https://corp.mizuno.com/jp/news-release/2026/20260129_02"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+      "title": "JPX ONE Driver - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "JPX ONE Driver - Mizuno Golf Official Website\n\n# JPX ONE Driver\n\nJPX ONE features a slightly larger footprint for higher stability and straighter ball flight. JPX ONE SELECT features a tour preferred profile using the same JPX ONE Tech.\n\n- Quick Switch Adaptor\n- 11g Back Weight\n\n## QUICK SWITCH ADJUSTABILITY\n\n4 degrees of loft adjustability to fine-tune look and trajectory.\n\n### Specs and Options\n\n- Specification Specs\n- Custom Shafts\n- Custom Grips\n\n#### JPX ONE Driver Specification\n\n| Model | Loft Range° | Lie Range° | Volume | Length |\n| --- | --- | --- | --- | --- |\n| JPX ONE 9 | 7.0–11.0 | 59.0–62.0 | 460cc | 45.75″ |\n| JPX ONE 10.5 | 8.5–12.5 | 59.0–62.0 | 460cc | 45.75″ |\n| JPX ONE 12 | 10.0–14.0 | 59.0–62.0 | 460cc | 45.75″ |\n\nDexterity: JPX ONE 10.5 RH & LH JPX ONE 9 & 12 RH Only\n\n#### JPX ONE SELECT Driver Specification\n\n| Model | Loft Range° | Lie Range° | Volume | Length |\n| --- | --- | --- | --- | --- |\n| JPX ONE SELECT 9 | 7.0–11.0 | 56.5–59.5 | 460cc | 45.75″ |\n| JPX ONE SELECT 10.5 | 8.5–12.5 | 56.5–59.5 | 460cc | 45.75″ |\n\nDexterity: JPX ONE SELECT 9 RH & LH JPX ONE SELECT 10.5 RH Only\n\n#### Fujikura Ventus Black TR 6/7 Graphite\n Up Charge Shaft\n#### Mitsubishi Chemical BASSARA E-SERIES 42 Graphite\n#### Mitsubishi Chemical Tensei 1K Blue with X-Link 55 Graphite\n#### True Temper Denali Frost Blue 40/50 Graphite\n#### UST HeLIUM NanoCore 40\n\n##### Golf Pride MCC Plus 4 Grey - Mens\n##### SuperStroke REVL Comfort Wrap White - Mens\n##### SuperStroke Crossline 2.0 Black - Mens\n",
+      "read": {
+        "variants.jpx-one-9.clubs.driver.loft_deg": "JPX ONE 9",
+        "variants.jpx-one-9.clubs.driver.loft_range_deg": "7.0–11.0",
+        "variants.jpx-one-9.clubs.driver.length_in": "45.75″",
+        "variants.jpx-one-10-5.clubs.driver.loft_deg": "JPX ONE 10.5",
+        "variants.jpx-one-10-5.clubs.driver.loft_range_deg": "8.5–12.5",
+        "variants.jpx-one-10-5.clubs.driver.length_in": "45.75″",
+        "variants.jpx-one-12.clubs.driver.loft_deg": "JPX ONE 12",
+        "variants.jpx-one-12.clubs.driver.loft_range_deg": "10.0–14.0",
+        "variants.jpx-one-12.clubs.driver.length_in": "45.75″",
+        "variants.jpx-one-select-9.clubs.driver.loft_deg": "JPX ONE SELECT 9",
+        "variants.jpx-one-select-9.clubs.driver.loft_range_deg": "7.0–11.0",
+        "variants.jpx-one-select-9.clubs.driver.length_in": "45.75″",
+        "variants.jpx-one-select-10-5.clubs.driver.loft_deg": "JPX ONE SELECT 10.5",
+        "variants.jpx-one-select-10-5.clubs.driver.loft_range_deg": "8.5–12.5",
+        "variants.jpx-one-select-10-5.clubs.driver.length_in": "45.75″",
+        "appearance.head_shape": "JPX ONE Driver",
+        "variants.*.adjustable_hosel": "QUICK SWITCH ADJUSTABILITY / 4 degrees of loft adjustability / Quick Switch Adaptor"
+      }
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/club-specification/",
+      "title": "club-specification - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "club-specification - Mizuno Golf Official Website\n\n# club-specification\n\n#### JPX ONE Driver Specification\n\n| Model | Loft Range° | Lie Range° | Volume | Length |\n| --- | --- | --- | --- | --- |\n| JPX ONE 9 | 7.0–11.0 | 59.0–62.0 | 460cc | 45.75″ |\n| JPX ONE 10.5 | 8.5–12.5 | 59.0–62.0 | 460cc | 45.75″ |\n| JPX ONE 12 | 10.0–14.0 | 59.0–62.0 | 460cc | 45.75″ |\n\nDexterity: JPX ONE 10.5 RH & LH JPX ONE 9 & 12 RH Only\n\n#### JPX ONE SELECT Driver Specification\n\n| Model | Loft Range° | Lie Range° | Volume | Length |\n| --- | --- | --- | --- | --- |\n| JPX ONE SELECT 9 | 7.0–11.0 | 56.5–59.5 | 460cc | 45.75″ |\n| JPX ONE SELECT 10.5 | 8.5–12.5 | 56.5–59.5 | 460cc | 45.75″ |\n\nDexterity: JPX ONE SELECT 9 RH & LH JPX ONE SELECT 10.5 RH Only\n",
+      "read": {}
+    },
+    {
+      "url": "https://corp.mizuno.com/jp/news-release/2026/20260129_02",
+      "title": "ゴルフクラブ「JPX ONE」発売｜ミズノ株式会社",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "ゴルフクラブ「JPX ONE」発売｜ミズノ株式会社\n\nゴルフクラブ「JPX ONE」発売\n\n 2026/01/29\n\nミズノは、世界で初めて『NANOALLOY®』（ナノアロイ）適用素材をフェースに搭載し、ミズノ史上最高のボール初速を達成した「JPX ONE」（ジェーピーエックス ワン）シリーズを3月6日に全国のミズノゴルフ取扱店で発売します。\n\n| 商品名 | JPX ONE ドライバー | JPX ONE SELECT ドライバー |\n| 発売日 | 2026年3月6日 | |\n| 仕上げ | ブラックIP・ミラー＆ショット仕上げ | ブラックIP・ミラー＆ショット仕上げ |\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://corp.mizuno.com/jp/news-release/2026/20260129_02",
+    "words": "2026/01/29 and 発売日 2026年3月6日"
+  },
+  "answer": "FOUND club-set-mizuno-jpx-one-driver-2026: 5 variants, standard loft, loft range, length and adjustable hosel from the US page; blank: lie, shaft, grip, head weight. Japan release dates 6 March 2026."
+}

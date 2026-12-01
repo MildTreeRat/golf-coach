@@ -1,0 +1,59 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Mizuno",
+    "model": "JPX One Fairway",
+    "model_year": 2026,
+    "notes": "retail Jan 22 2026; includes 3T compact head. Start: https://golf.com/gear/drivers/mizuno-launches-jpx-one-woods-nanoalloy-driver"
+  },
+  "searches": [
+    {
+      "query": "Mizuno JPX ONE Fairway 2026 club specification site:mizunogolf.com",
+      "results": [
+        {
+          "title": "club-specification - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/club-specification/"
+        },
+        {
+          "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+      "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "JPX ONE Fairway - Mizuno Golf Official Website\n\n# JPX ONE Fairways\n\n## QUICK SWITCH ADJUSTABILITY\n\n4 degrees of loft adjustability to fine-tune look and trajectory.\n\n### Specs and Options\n\n- Specification Specs\n- Custom Shafts\n- Custom Grips\n\n#### JPX ONE Fairway Specification\n\n| Model | Loft Range° | Lie Range° | Length |\n| --- | --- | --- | --- |\n| JPX ONE 3T | 13-17 | 57.0–60.0 | 43.25″ |\n| JPX ONE 3 | 13-17 | 58.0–61.0 | 43.25″ |\n| JPX ONE 5 | 16-20 | 58.5–61.5 | 42.75″ |\n| JPX ONE 7 | 19-23 | 59.0–62.0 | 42.25″ |\n| JPX ONE 9 | 22-26 | 59.5–62.5 | 41.75″ |\n\nDexterity: JPX ONE 3 & 5 RH & LH JPX ONE 3T, 7, 9 RH Only\n\n#### Fujikura Ventus Black TR 6/7 Graphite\n Up Charge Shaft\n#### Mitsubishi Chemical BASSARA E-SERIES 42 Graphite\n#### UST HeLIUM NanoCore 40\n\n##### Golf Pride Tour Velvet Cord 360 Grey - Mens\n##### Golf Pride MCC Plus 4 Grey - Mens\n##### Golf Pride Mizuno J112 - Mens\n",
+      "read": {
+        "appearance.head_shape": "JPX ONE Fairways",
+        "adjustable_hosel": "QUICK SWITCH ADJUSTABILITY / 4 degrees of loft adjustability",
+        "variants.jpx-one-3t.clubs.3w.loft_range_deg": "13-17",
+        "variants.jpx-one-3t.clubs.3w.length_in": "43.25″",
+        "variants.jpx-one-3.clubs.3w.loft_range_deg": "13-17",
+        "variants.jpx-one-3.clubs.3w.length_in": "43.25″",
+        "variants.jpx-one-5.clubs.5w.loft_range_deg": "16-20",
+        "variants.jpx-one-5.clubs.5w.length_in": "42.75″",
+        "variants.jpx-one-7.clubs.7w.loft_range_deg": "19-23",
+        "variants.jpx-one-7.clubs.7w.length_in": "42.25″"
+      }
+    },
+    {
+      "url": "https://corp.mizuno.com/jp/news-release/2026/20260129_02",
+      "title": "ゴルフクラブ「JPX ONE」発売｜ミズノ株式会社",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "used": true,
+      "quoted": "| 商品名 | JPX ONE フェアウエーウッド | JPX ONE ユーティリティ |\n| 発売日 | 2026年3月6日 | |\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://corp.mizuno.com/jp/news-release/2026/20260129_02",
+    "words": "JPX ONE フェアウエーウッド / 発売日 2026年3月6日"
+  },
+  "answer": "FOUND club-set-mizuno-jpx-one-fairway-2026: 4 variants, loft range and length on each, the 9-wood left out; blank: loft, lie, shaft, grip. Japan release dates 6 March 2026."
+}

@@ -1,0 +1,325 @@
+{
+  "finding_id": "club-set-cobra-3dp-tour-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "3DP Tour",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "grandsport-35",
+      "name": "GRANDSPORT 35",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Oversize Blade",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "agera",
+      "name": "AGERA",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Oversize Mallet",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "agera-rs",
+      "name": "AGERA RS",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "agera-rs-30",
+      "name": "AGERA RS 30",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "agera-counterbalance",
+      "name": "AGERA COUNTERBALANCE",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Oversize Mallet",
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ],
+          "length_in": 38.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "agera-rs-counterbalance",
+      "name": "AGERA RS COUNTERBALANCE",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ],
+          "length_in": 38.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "supernova",
+      "name": "SUPERNOVA",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Oversize Fang",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supernova-30",
+      "name": "SUPERNOVA 30",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Oversize Fang",
+          "lie_deg": 70.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "supernova-counterbalance",
+      "name": "SUPERNOVA COUNTERBALANCE",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Cobra",
+          "model": "3DP Tour",
+          "model_year": 2026,
+          "head_type": "Oversize Fang",
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "loft_range_deg": [
+            1.0,
+            4.0
+          ],
+          "length_in": 38.0
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-grandsport-35-putter",
+      "title": "3DP TOUR GRANDSPORT 35 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.grandsport-35",
+        "variants.grandsport-35.clubs.putter",
+        "variants.grandsport-35.clubs.putter.head_type",
+        "variants.grandsport-35.clubs.putter.lie_deg",
+        "variants.grandsport-35.clubs.putter.loft_range_deg",
+        "variants.grandsport-35.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-agera-putter",
+      "title": "3DP TOUR AGERA Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.agera",
+        "variants.agera.clubs.putter",
+        "variants.agera.clubs.putter.head_type",
+        "variants.agera.clubs.putter.lie_deg",
+        "variants.agera.clubs.putter.loft_range_deg",
+        "variants.agera.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-agera-rs-putter",
+      "title": "3DP TOUR AGERA RS Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.agera-rs",
+        "variants.agera-rs.clubs.putter",
+        "variants.agera-rs.clubs.putter.head_type",
+        "variants.agera-rs.clubs.putter.lie_deg",
+        "variants.agera-rs.clubs.putter.loft_range_deg",
+        "variants.agera-rs.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-agera-rs-30-putter",
+      "title": "3DP TOUR AGERA RS 30 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.agera-rs-30",
+        "variants.agera-rs-30.clubs.putter",
+        "variants.agera-rs-30.clubs.putter.head_type",
+        "variants.agera-rs-30.clubs.putter.lie_deg",
+        "variants.agera-rs-30.clubs.putter.loft_range_deg",
+        "variants.agera-rs-30.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-agera-counterbalance-putter",
+      "title": "3DP TOUR AGERA COUNTERBALANCE Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.agera-counterbalance",
+        "variants.agera-counterbalance.clubs.putter",
+        "variants.agera-counterbalance.clubs.putter.head_type",
+        "variants.agera-counterbalance.clubs.putter.lie_deg",
+        "variants.agera-counterbalance.clubs.putter.loft_range_deg",
+        "variants.agera-counterbalance.clubs.putter.head_weight_g",
+        "variants.agera-counterbalance.clubs.putter.length_in",
+        "variants.agera-counterbalance.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-agera-rs-counterbalance-putter",
+      "title": "3DP TOUR AGERA RS COUNTERBALANCE Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.agera-rs-counterbalance",
+        "variants.agera-rs-counterbalance.clubs.putter",
+        "variants.agera-rs-counterbalance.clubs.putter.head_type",
+        "variants.agera-rs-counterbalance.clubs.putter.lie_deg",
+        "variants.agera-rs-counterbalance.clubs.putter.loft_range_deg",
+        "variants.agera-rs-counterbalance.clubs.putter.head_weight_g",
+        "variants.agera-rs-counterbalance.clubs.putter.length_in",
+        "variants.agera-rs-counterbalance.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-supernova-putter",
+      "title": "3DP TOUR SUPERNOVA Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.supernova",
+        "variants.supernova.clubs.putter",
+        "variants.supernova.clubs.putter.head_type",
+        "variants.supernova.clubs.putter.lie_deg",
+        "variants.supernova.clubs.putter.loft_range_deg"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-supernova-30-putter",
+      "title": "3DP TOUR SUPERNOVA 30 Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.supernova-30",
+        "variants.supernova-30.clubs.putter",
+        "variants.supernova-30.clubs.putter.head_type",
+        "variants.supernova-30.clubs.putter.lie_deg",
+        "variants.supernova-30.clubs.putter.loft_range_deg"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/3dp-tour-supernova-counterbalance-putter",
+      "title": "3DP TOUR SUPERNOVA COUNTERBALANCE Putter – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "fields": [
+        "variants.supernova-counterbalance",
+        "variants.supernova-counterbalance.clubs.putter",
+        "variants.supernova-counterbalance.clubs.putter.head_type",
+        "variants.supernova-counterbalance.clubs.putter.lie_deg",
+        "variants.supernova-counterbalance.clubs.putter.loft_range_deg",
+        "variants.supernova-counterbalance.clubs.putter.head_weight_g",
+        "variants.supernova-counterbalance.clubs.putter.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:54:02Z",
+  "raw_dir": "raw/club-set-cobra-3dp-tour-2026",
+  "notes": "The putter collection labels each of these nine products 2026 Putter. Each product page prints no year and no retail day, so the sweep note's 13 March is not stored. The stored model stays 3DP Tour. This is the putter line. The 3DP irons collection's Tour card was not read for these numbers. Six heads print two cut lengths, 34.00\" and 35.00\", with head weights 10 g apart, so length and head weight are blank there. Each counterbalance prints one row, 38.00\" and 380.0 g, which is stored. Lie is 70.0° on every row. Loft is four face lofts, 4°, 3°, 2° and 1°, so the range is stored and no single loft. The 5 g to 30 g weights are sold separately and are not a head weight. Each page heads a KBS CT TOUR section and prints no flex, weight or shaft column, so the shaft is blank. Grip is not printed. Toe hang and hosel have no field. GrandSport's page says a blade, the Agera pages say a mallet, and fang is not a head shape, so Supernova's shape is blank. Agera RS 30 and Agera RS Counterbalance print RH only. The other tables print RH/LH."
+}

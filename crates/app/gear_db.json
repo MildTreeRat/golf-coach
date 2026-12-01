@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 36,
+  "revision": 37,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -6946,6 +6946,331 @@
       "notes": "The product page heads the model COBRA 3DP MB Irons. It is irons only, so the stored model stays 3DP MB. The 3DP collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 9 January is not stored. Each spec row names one steel shaft, S - KBS $-TAPER, and the shaft table prints only S at 120g, stored as stiff and 120. The footnote offers custom steel and graphite, which are not that row. The shaft table prints tip .335 and the footnote says custom .355 taper tip; tip has no field. 60g is saved weight replaced with tungsten, not a head weight. Grip, swing weight and bounce are not printed. The table prints RH/LH. The compare block also names a second head; that column is not stored. The prose calls this head the smallest muscle back blade, so the shape is blade."
     },
     {
+      "finding_id": "club-set-cobra-3dp-tour-2026",
+      "kind": "club_set",
+      "make": "Cobra",
+      "model": "3DP Tour",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "grandsport-35",
+          "name": "GRANDSPORT 35",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Oversize Blade",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "agera",
+          "name": "AGERA",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Oversize Mallet",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "agera-rs",
+          "name": "AGERA RS",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "agera-rs-30",
+          "name": "AGERA RS 30",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "agera-counterbalance",
+          "name": "AGERA COUNTERBALANCE",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Oversize Mallet",
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ],
+              "length_in": 38.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "agera-rs-counterbalance",
+          "name": "AGERA RS COUNTERBALANCE",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ],
+              "length_in": 38.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "supernova",
+          "name": "SUPERNOVA",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Oversize Fang",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "supernova-30",
+          "name": "SUPERNOVA 30",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Oversize Fang",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ]
+        },
+        {
+          "id": "supernova-counterbalance",
+          "name": "SUPERNOVA COUNTERBALANCE",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "3DP Tour",
+              "model_year": 2026,
+              "head_type": "Oversize Fang",
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ],
+              "length_in": 38.0
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-grandsport-35-putter",
+          "title": "3DP TOUR GRANDSPORT 35 Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.grandsport-35",
+            "variants.grandsport-35.clubs.putter",
+            "variants.grandsport-35.clubs.putter.head_type",
+            "variants.grandsport-35.clubs.putter.lie_deg",
+            "variants.grandsport-35.clubs.putter.loft_range_deg",
+            "variants.grandsport-35.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-agera-putter",
+          "title": "3DP TOUR AGERA Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.agera",
+            "variants.agera.clubs.putter",
+            "variants.agera.clubs.putter.head_type",
+            "variants.agera.clubs.putter.lie_deg",
+            "variants.agera.clubs.putter.loft_range_deg",
+            "variants.agera.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-agera-rs-putter",
+          "title": "3DP TOUR AGERA RS Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.agera-rs",
+            "variants.agera-rs.clubs.putter",
+            "variants.agera-rs.clubs.putter.head_type",
+            "variants.agera-rs.clubs.putter.lie_deg",
+            "variants.agera-rs.clubs.putter.loft_range_deg",
+            "variants.agera-rs.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-agera-rs-30-putter",
+          "title": "3DP TOUR AGERA RS 30 Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.agera-rs-30",
+            "variants.agera-rs-30.clubs.putter",
+            "variants.agera-rs-30.clubs.putter.head_type",
+            "variants.agera-rs-30.clubs.putter.lie_deg",
+            "variants.agera-rs-30.clubs.putter.loft_range_deg",
+            "variants.agera-rs-30.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-agera-counterbalance-putter",
+          "title": "3DP TOUR AGERA COUNTERBALANCE Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.agera-counterbalance",
+            "variants.agera-counterbalance.clubs.putter",
+            "variants.agera-counterbalance.clubs.putter.head_type",
+            "variants.agera-counterbalance.clubs.putter.lie_deg",
+            "variants.agera-counterbalance.clubs.putter.loft_range_deg",
+            "variants.agera-counterbalance.clubs.putter.head_weight_g",
+            "variants.agera-counterbalance.clubs.putter.length_in",
+            "variants.agera-counterbalance.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-agera-rs-counterbalance-putter",
+          "title": "3DP TOUR AGERA RS COUNTERBALANCE Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.agera-rs-counterbalance",
+            "variants.agera-rs-counterbalance.clubs.putter",
+            "variants.agera-rs-counterbalance.clubs.putter.head_type",
+            "variants.agera-rs-counterbalance.clubs.putter.lie_deg",
+            "variants.agera-rs-counterbalance.clubs.putter.loft_range_deg",
+            "variants.agera-rs-counterbalance.clubs.putter.head_weight_g",
+            "variants.agera-rs-counterbalance.clubs.putter.length_in",
+            "variants.agera-rs-counterbalance.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-supernova-putter",
+          "title": "3DP TOUR SUPERNOVA Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.supernova",
+            "variants.supernova.clubs.putter",
+            "variants.supernova.clubs.putter.head_type",
+            "variants.supernova.clubs.putter.lie_deg",
+            "variants.supernova.clubs.putter.loft_range_deg"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-supernova-30-putter",
+          "title": "3DP TOUR SUPERNOVA 30 Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.supernova-30",
+            "variants.supernova-30.clubs.putter",
+            "variants.supernova-30.clubs.putter.head_type",
+            "variants.supernova-30.clubs.putter.lie_deg",
+            "variants.supernova-30.clubs.putter.loft_range_deg"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/3dp-tour-supernova-counterbalance-putter",
+          "title": "3DP TOUR SUPERNOVA COUNTERBALANCE Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.supernova-counterbalance",
+            "variants.supernova-counterbalance.clubs.putter",
+            "variants.supernova-counterbalance.clubs.putter.head_type",
+            "variants.supernova-counterbalance.clubs.putter.lie_deg",
+            "variants.supernova-counterbalance.clubs.putter.loft_range_deg",
+            "variants.supernova-counterbalance.clubs.putter.head_weight_g",
+            "variants.supernova-counterbalance.clubs.putter.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "raw_dir": "raw/club-set-cobra-3dp-tour-2026",
+      "notes": "The putter collection labels each of these nine products 2026 Putter. Each product page prints no year and no retail day, so the sweep note's 13 March is not stored. The stored model stays 3DP Tour. This is the putter line. The 3DP irons collection's Tour card was not read for these numbers. Six heads print two cut lengths, 34.00\" and 35.00\", with head weights 10 g apart, so length and head weight are blank there. Each counterbalance prints one row, 38.00\" and 380.0 g, which is stored. Lie is 70.0° on every row. Loft is four face lofts, 4°, 3°, 2° and 1°, so the range is stored and no single loft. The 5 g to 30 g weights are sold separately and are not a head weight. Each page heads a KBS CT TOUR section and prints no flex, weight or shaft column, so the shaft is blank. Grip is not printed. Toe hang and hosel have no field. GrandSport's page says a blade, the Agera pages say a mallet, and fang is not a head shape, so Supernova's shape is blank. Agera RS 30 and Agera RS Counterbalance print RH only. The other tables print RH/LH."
+    },
+    {
       "finding_id": "club-set-cobra-3dp-x-2026",
       "kind": "club_set",
       "make": "Cobra",
@@ -7565,6 +7890,331 @@
       "retrieved_at": "2026-12-01T00:27:05Z",
       "raw_dir": "raw/club-set-cobra-king-tec-mini-driver-2026",
       "notes": "One driver at 13.5°, so there is no variant. The sweep item is King Tec-MD. The product page heads the model KING TEC Mini Driver, which is the name stored. The drivers collection labels that product 2026 Driver. The product page prints no year and no retail day, so the sweep note's 12 January and 16 January are not stored. Flex is X, S and R, so flex is blank. Shaft weight is 66.5g on X and S and 64.5g on R, so weight is blank. The table prints RH only. The 12g and 2g weights are movable and are not a head weight. The prose says 303cc and the table says 300.0 cc, and volume has no field. The grip and the swing weight are not printed. FutureFit33 is 33 settings; the stored loft range is the printed 11.5° to 15.5°. The EU product page prints the same specification table."
+    },
+    {
+      "finding_id": "club-set-cobra-mim-2026",
+      "kind": "club_set",
+      "make": "Cobra",
+      "model": "MIM",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "nova",
+          "name": "Nova",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Fang",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "stingray",
+          "name": "Stingray",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "stingray-20",
+          "name": "Stingray-20",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "nova-30",
+          "name": "Nova-30",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Fang",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "sport-40",
+          "name": "Sport-40",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Blade",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "sport-60",
+          "name": "Sport-60",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Blade",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "widesport",
+          "name": "Widesport",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Oversize Blade",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "blazer",
+          "name": "Blazer",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "camino",
+          "name": "Camino",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Cobra",
+              "model": "MIM",
+              "model_year": 2026,
+              "head_type": "Mallet",
+              "lie_deg": 70.0,
+              "loft_range_deg": [
+                1.0,
+                4.0
+              ]
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cobragolf.com/products/mim-nova-putter",
+          "title": "MIM Nova Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.nova",
+            "variants.nova.clubs.putter",
+            "variants.nova.clubs.putter.head_type",
+            "variants.nova.clubs.putter.lie_deg",
+            "variants.nova.clubs.putter.loft_range_deg",
+            "variants.nova.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-stingray-putter",
+          "title": "MIM Stingray Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.stingray",
+            "variants.stingray.clubs.putter",
+            "variants.stingray.clubs.putter.head_type",
+            "variants.stingray.clubs.putter.lie_deg",
+            "variants.stingray.clubs.putter.loft_range_deg",
+            "variants.stingray.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-stingray-20-putter",
+          "title": "MIM Stingray-20 Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.stingray-20",
+            "variants.stingray-20.clubs.putter",
+            "variants.stingray-20.clubs.putter.head_type",
+            "variants.stingray-20.clubs.putter.lie_deg",
+            "variants.stingray-20.clubs.putter.loft_range_deg",
+            "variants.stingray-20.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-nova-30-putter",
+          "title": "MIM Nova-30 Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.nova-30",
+            "variants.nova-30.clubs.putter",
+            "variants.nova-30.clubs.putter.head_type",
+            "variants.nova-30.clubs.putter.lie_deg",
+            "variants.nova-30.clubs.putter.loft_range_deg",
+            "variants.nova-30.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-sport-40-putter",
+          "title": "MIM Sport-40 Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.sport-40",
+            "variants.sport-40.clubs.putter",
+            "variants.sport-40.clubs.putter.head_type",
+            "variants.sport-40.clubs.putter.lie_deg",
+            "variants.sport-40.clubs.putter.loft_range_deg",
+            "variants.sport-40.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-sport-60-putter",
+          "title": "MIM Sport-60 Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.sport-60",
+            "variants.sport-60.clubs.putter",
+            "variants.sport-60.clubs.putter.head_type",
+            "variants.sport-60.clubs.putter.lie_deg",
+            "variants.sport-60.clubs.putter.loft_range_deg",
+            "variants.sport-60.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-widesport-putter",
+          "title": "MIM Widesport Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.widesport",
+            "variants.widesport.clubs.putter",
+            "variants.widesport.clubs.putter.head_type",
+            "variants.widesport.clubs.putter.lie_deg",
+            "variants.widesport.clubs.putter.loft_range_deg",
+            "variants.widesport.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-blazer-putter",
+          "title": "MIM Blazer Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.blazer",
+            "variants.blazer.clubs.putter",
+            "variants.blazer.clubs.putter.head_type",
+            "variants.blazer.clubs.putter.lie_deg",
+            "variants.blazer.clubs.putter.loft_range_deg",
+            "variants.blazer.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.cobragolf.com/products/mim-camino-putter",
+          "title": "MIM Camino Putter – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.camino",
+            "variants.camino.clubs.putter",
+            "variants.camino.clubs.putter.head_type",
+            "variants.camino.clubs.putter.lie_deg",
+            "variants.camino.clubs.putter.loft_range_deg",
+            "variants.camino.appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "raw_dir": "raw/club-set-cobra-mim-2026",
+      "notes": "The MIM collection labels each of these nine products 2026 Putter. Each product page prints no year and no retail day, so the sweep note's 13 March is not stored. The stored model stays MIM. The collection lists Nova, Nova-30, Stingray, Stingray-20, Sport-40, Sport-60, Widesport, Blazer and Camino. It does not list the sweep note's Nova SL or Stingray PL, so those are not variants. Every head prints more than one cut length, and the head weights differ with the length, so length and head weight are blank. Lie is 70.0° on every row. Loft is four face lofts, 4°, 3°, 2° and 1°, so the range is stored and no single loft. The 5 g to 30 g weights are sold separately and are not a head weight. Each page heads a KBS CT TOUR section and prints no flex, weight or shaft column, so the shaft is blank. Grip is not printed. A review that names a SuperStroke grip is not the stock grip. Toe hang and hosel have no field. The blade pages say blade. The mallet pages say mallet, including Nova's fang-style mallet, so the table's Fang is the head type and the shape is a mallet. Stingray-20, Sport-60, Widesport and Blazer print RH only. The other tables print RH/LH. These weights are this line's tables, not the 3DP Tour tables."
     },
     {
       "finding_id": "club-set-cobra-optm-driver-2026",
@@ -8436,6 +9086,350 @@
       "retrieved_at": "2026-12-01T00:27:05Z",
       "raw_dir": "raw/club-set-cobra-optm-hybrid-2026",
       "notes": "Three slots, 3H, 4H and 5H. The 6H is printed at 28.0°, lie 59.5°, length 39.00\" and swing weight D1.5, and it is left out because there is no 6-hybrid slot. Each stored row names more than one shaft, so the shaft, flex and weight are blank. The 5H left-hand row names only KBS PGH 75, and that is not stored as the shaft. Swing weight D1.5 is on every row. The column header is GRAPHITE, and the shaft section calls the KBS PGH a graphite hybrid shaft. The fixed back weight is printed with no gram figure. Women's OPTM Hybrid is a separate product on the collection and its table was not read. The product page prints no year. The collection labels OPTM Hybrid 2026 Hybrid. Length is 40.88\", 40.25\" and 39.63\" as printed."
+    },
+    {
+      "finding_id": "club-set-mizuno-jpx-one-driver-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "JPX One Driver",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "jpx-one-9",
+          "name": "JPX ONE 9",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Mizuno",
+              "model": "JPX One Driver",
+              "model_year": 2026,
+              "head_type": "driver",
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                7.0,
+                11.0
+              ],
+              "length_in": 45.75
+            }
+          ]
+        },
+        {
+          "id": "jpx-one-10-5",
+          "name": "JPX ONE 10.5",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Mizuno",
+              "model": "JPX One Driver",
+              "model_year": 2026,
+              "head_type": "driver",
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                8.5,
+                12.5
+              ],
+              "length_in": 45.75
+            }
+          ]
+        },
+        {
+          "id": "jpx-one-12",
+          "name": "JPX ONE 12",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Mizuno",
+              "model": "JPX One Driver",
+              "model_year": 2026,
+              "head_type": "driver",
+              "loft_deg": 12.0,
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                10.0,
+                14.0
+              ],
+              "length_in": 45.75
+            }
+          ]
+        },
+        {
+          "id": "jpx-one-select-9",
+          "name": "JPX ONE SELECT 9",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Mizuno",
+              "model": "JPX One Driver",
+              "model_year": 2026,
+              "head_type": "driver",
+              "loft_deg": 9.0,
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                7.0,
+                11.0
+              ],
+              "length_in": 45.75
+            }
+          ]
+        },
+        {
+          "id": "jpx-one-select-10-5",
+          "name": "JPX ONE SELECT 10.5",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Mizuno",
+              "model": "JPX One Driver",
+              "model_year": 2026,
+              "head_type": "driver",
+              "loft_deg": 10.5,
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                8.5,
+                12.5
+              ],
+              "length_in": 45.75
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "driver"
+      },
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+          "title": "JPX ONE Driver - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-9",
+            "variants.jpx-one-9.clubs.driver",
+            "variants.jpx-one-9.clubs.driver.head_type",
+            "variants.jpx-one-9.clubs.driver.loft_deg",
+            "variants.jpx-one-9.clubs.driver.adjustable_hosel",
+            "variants.jpx-one-9.clubs.driver.loft_range_deg",
+            "variants.jpx-one-9.clubs.driver.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+          "title": "JPX ONE Driver - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-10-5",
+            "variants.jpx-one-10-5.clubs.driver",
+            "variants.jpx-one-10-5.clubs.driver.head_type",
+            "variants.jpx-one-10-5.clubs.driver.loft_deg",
+            "variants.jpx-one-10-5.clubs.driver.adjustable_hosel",
+            "variants.jpx-one-10-5.clubs.driver.loft_range_deg",
+            "variants.jpx-one-10-5.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+          "title": "JPX ONE Driver - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-12",
+            "variants.jpx-one-12.clubs.driver",
+            "variants.jpx-one-12.clubs.driver.head_type",
+            "variants.jpx-one-12.clubs.driver.loft_deg",
+            "variants.jpx-one-12.clubs.driver.adjustable_hosel",
+            "variants.jpx-one-12.clubs.driver.loft_range_deg",
+            "variants.jpx-one-12.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+          "title": "JPX ONE Driver - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-select-9",
+            "variants.jpx-one-select-9.clubs.driver",
+            "variants.jpx-one-select-9.clubs.driver.head_type",
+            "variants.jpx-one-select-9.clubs.driver.loft_deg",
+            "variants.jpx-one-select-9.clubs.driver.adjustable_hosel",
+            "variants.jpx-one-select-9.clubs.driver.loft_range_deg",
+            "variants.jpx-one-select-9.clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-driver/",
+          "title": "JPX ONE Driver - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-select-10-5",
+            "variants.jpx-one-select-10-5.clubs.driver",
+            "variants.jpx-one-select-10-5.clubs.driver.head_type",
+            "variants.jpx-one-select-10-5.clubs.driver.loft_deg",
+            "variants.jpx-one-select-10-5.clubs.driver.adjustable_hosel",
+            "variants.jpx-one-select-10-5.clubs.driver.loft_range_deg",
+            "variants.jpx-one-select-10-5.clubs.driver.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "raw_dir": "raw/club-set-mizuno-jpx-one-driver-2026",
+      "notes": "The US page spells it JPX ONE Driver. The stored model stays JPX One Driver. JPX ONE SELECT is a variant of this driver, not a second finding. The table names each model by its loft and prints a loft range, so the model number is the standard loft and the column is the range. It prints a lie range and no standard lie, so lie is blank. Length is 45.75\" on every row. Volume is 460cc and has no field. 11g is a back weight, not a head weight. The Quick Switch adaptor is 4 degrees of loft adjustability. Custom Shafts and Custom Grips name more than one of each, so shaft, flex, weight and grip are blank. Dexterity is printed and has no field. The Japan release dates the series 6 March 2026. The US page prints no retail day, so the sweep note's 22 January is not stored. The release's ブラックIP・ミラー＆ショット仕上げ is not one finish, so finish is blank."
+    },
+    {
+      "finding_id": "club-set-mizuno-jpx-one-fairway-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "JPX One Fairway",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "jpx-one-3t",
+          "name": "JPX ONE 3T",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Mizuno",
+              "model": "JPX One Fairway",
+              "model_year": 2026,
+              "head_type": "fairway",
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                13.0,
+                17.0
+              ],
+              "length_in": 43.25
+            }
+          ]
+        },
+        {
+          "id": "jpx-one-3",
+          "name": "JPX ONE 3",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "Mizuno",
+              "model": "JPX One Fairway",
+              "model_year": 2026,
+              "head_type": "fairway",
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                13.0,
+                17.0
+              ],
+              "length_in": 43.25
+            }
+          ]
+        },
+        {
+          "id": "jpx-one-5",
+          "name": "JPX ONE 5",
+          "clubs": [
+            {
+              "club": "5w",
+              "make": "Mizuno",
+              "model": "JPX One Fairway",
+              "model_year": 2026,
+              "head_type": "fairway",
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                16.0,
+                20.0
+              ],
+              "length_in": 42.75
+            }
+          ]
+        },
+        {
+          "id": "jpx-one-7",
+          "name": "JPX ONE 7",
+          "clubs": [
+            {
+              "club": "7w",
+              "make": "Mizuno",
+              "model": "JPX One Fairway",
+              "model_year": 2026,
+              "head_type": "fairway",
+              "adjustable_hosel": true,
+              "loft_range_deg": [
+                19.0,
+                23.0
+              ],
+              "length_in": 42.25
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+          "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-3t",
+            "variants.jpx-one-3t.clubs.3w",
+            "variants.jpx-one-3t.clubs.3w.head_type",
+            "variants.jpx-one-3t.clubs.3w.adjustable_hosel",
+            "variants.jpx-one-3t.clubs.3w.loft_range_deg",
+            "variants.jpx-one-3t.clubs.3w.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+          "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-3",
+            "variants.jpx-one-3.clubs.3w",
+            "variants.jpx-one-3.clubs.3w.head_type",
+            "variants.jpx-one-3.clubs.3w.adjustable_hosel",
+            "variants.jpx-one-3.clubs.3w.loft_range_deg",
+            "variants.jpx-one-3.clubs.3w.length_in"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+          "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-5",
+            "variants.jpx-one-5.clubs.5w",
+            "variants.jpx-one-5.clubs.5w.head_type",
+            "variants.jpx-one-5.clubs.5w.adjustable_hosel",
+            "variants.jpx-one-5.clubs.5w.loft_range_deg",
+            "variants.jpx-one-5.clubs.5w.length_in"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-fairway/",
+          "title": "JPX ONE Fairway - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T00:54:02Z",
+          "fields": [
+            "variants.jpx-one-7",
+            "variants.jpx-one-7.clubs.7w",
+            "variants.jpx-one-7.clubs.7w.head_type",
+            "variants.jpx-one-7.clubs.7w.adjustable_hosel",
+            "variants.jpx-one-7.clubs.7w.loft_range_deg",
+            "variants.jpx-one-7.clubs.7w.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:54:02Z",
+      "raw_dir": "raw/club-set-mizuno-jpx-one-fairway-2026",
+      "notes": "The US page spells it JPX ONE Fairways. The stored model stays JPX One Fairway. 3T is a 3-wood variant. The 9 is printed at loft range 22-26, lie range 59.5–62.5 and 41.75\", and it is left out because there is no 9-wood slot. The table prints a loft range and no standard loft, so loft is blank. It prints a lie range and no standard lie, so lie is blank. Length is the one figure on each stored row. The Quick Switch adaptor is 4 degrees of loft adjustability. Custom Shafts and Custom Grips name more than one of each, so shaft, flex, weight and grip are blank. The table lists 3T, 3, 5, 7 and 9, and it does not list a 3TW. Dexterity is printed and has no field. The Japan release dates the fairway 6 March 2026. The US page prints no retail day, so the sweep note's 22 January is not stored. These figures are this page's table, not the driver's."
     },
     {
       "finding_id": "club-set-mizuno-jpx925-forged-2025",
