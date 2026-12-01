@@ -1,0 +1,171 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 T GEN5",
+    "model_year": 2022,
+    "note": "Iron names T, P, XP from golf.com captions; PXG's exact spelling not confirmed. https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 T GEN5 irons specs loft lie 0311 T GEN5 IRONS SPECS",
+      "results": [
+        {
+          "title": "PXG 0311 T GEN5, PXG Korea",
+          "url": "https://www.pxg.co.kr/clubs/irons/0311-t-gen5/0311-t-gen5.asp"
+        },
+        {
+          "title": "PXG 0311 T GEN5 Custom Fit Irons, Golf USA",
+          "url": "https://golfusa.com/product/pxg-0311-t-gen5-custom-fit-irons/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/irons/0311-t-gen5/0311-t-gen5.asp",
+      "title": "PXG 0311 T GEN5 Irons, PXG Korea",
+      "retrieved_at": "2026-12-01T03:52:03Z",
+      "used": true,
+      "quoted": "## TOUR PERFORMANCE\n\nPXG 0311 T GEN5. Minimal offset and a narrow sole.\n\n### ULTRA-THIN FACE\n\n페이스 두께는 0.058인치(~1.55mm)에 불과합니다.\n\nPERFORMANCE BENEFITS\n\n- Unbelievably High MOI for a Blade-Style Club\n\n## PXG 0311 T GEN5 IRONS SPECS\n\n| Club | Lofts | Standard Length (inches) | Standard Lie | Offset (inches) | Bounce |\n| 4 | 22.5° | 38.875\" | 61.0° | .130\" | 3° |\n| 5 | 25° | 38.25\" | 61.5° | .110\" | 4° |\n| 6 | 28° | 37.625\" | 62.0° | .090\" | 5° |\n| 7 | 32° | 37\" | 62.5° | .075\" | 7° |\n| 8 | 36° | 36.5\" | 63.0° | .058\" | 9° |\n| 9 | 41° | 36\" | 63.5° | .040\" | 11° |\n| W | 46° | 35.75\" | 64.0° | .020\" | 12° |\n| G | 51° | 35.5\" | 64.0° | .015\" | 12° |",
+      "read": {
+        "clubs.4i.loft_deg": "22.5°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.offset_mm": ".130\"",
+        "clubs.4i.bounce_deg": "3°",
+        "clubs.5i.loft_deg": "25°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.offset_mm": ".110\"",
+        "clubs.5i.bounce_deg": "4°",
+        "clubs.6i.loft_deg": "28°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "5°",
+        "clubs.7i.loft_deg": "32°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "7°",
+        "clubs.8i.loft_deg": "36°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.offset_mm": ".058\"",
+        "clubs.8i.bounce_deg": "9°",
+        "clubs.9i.loft_deg": "41°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.offset_mm": ".040\"",
+        "clubs.9i.bounce_deg": "11°",
+        "clubs.gw.loft_deg": "51°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.offset_mm": ".015\"",
+        "clubs.gw.bounce_deg": "12°"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-t-gen5-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0311 T GEN5 Custom Fit Irons",
+      "retrieved_at": "2026-12-01T03:52:03Z",
+      "used": true,
+      "quoted": "# PXG 0311 T GEN5 Custom Fit Irons\n\n## TOUR PERFORMANCE\n\nFeaturing a new, patented core material, minimal offset, and a narrow sole.\n\n## PXG 0311 T GEN5 IRONS SPECS\n\n| Club | Loft | Standard Length (inches) | Standard Lie | Offset (inches) | Bounce |\n| 4 | 22.5° | 38.875\" | 61.0° | .130\" | 3° |\n| 5 | 25° | 38.25\" | 61.5° | .110\" | 4° |\n| 6 | 28° | 37.625\" | 62.0° | .090\" | 5° |\n| 7 | 32° | 37\" | 62.5° | .075\" | 7° |\n| 8 | 36° | 36.5\" | 63.0° | .058\" | 9° |\n| 9 | 41° | 36\" | 63.5° | .040\" | 11° |\n| W | 46° | 35.75\" | 64.0° | .020\" | 12° |\n| G | 51° | 35.5\" | 64.0° | .015\" | 12° |",
+      "read": {
+        "clubs.4i.loft_deg": "22.5°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.offset_mm": ".130\"",
+        "clubs.4i.bounce_deg": "3°",
+        "clubs.5i.loft_deg": "25°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.offset_mm": ".110\"",
+        "clubs.5i.bounce_deg": "4°",
+        "clubs.6i.loft_deg": "28°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "5°",
+        "clubs.7i.loft_deg": "32°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "7°",
+        "clubs.8i.loft_deg": "36°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.offset_mm": ".058\"",
+        "clubs.8i.bounce_deg": "9°",
+        "clubs.9i.loft_deg": "41°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.offset_mm": ".040\"",
+        "clubs.9i.bounce_deg": "11°",
+        "clubs.gw.loft_deg": "51°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.offset_mm": ".015\"",
+        "clubs.gw.bounce_deg": "12°"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+      "title": "PXG GEN5 lineup release",
+      "retrieved_at": "2026-12-01T03:52:03Z",
+      "used": true,
+      "quoted": "Apr 14, 2022\n\nSCOTTSDALE, Ariz. (April 14, 2022)\n\nPXG 0311 T Irons put skilled golfers in total control of every shot.\n\nPXG 0311 GEN5 Irons are available in Chrome, and an exclusive Xtreme Dark finish.\n\nThe release names any shaft in PXG's matrix. It prints no loft, lie, length, offset or bounce for the T.",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".130\"",
+      "value": 3.3,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".110\"",
+      "value": 2.79,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".090\"",
+      "value": 2.29,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".058\"",
+      "value": 1.47,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".040\"",
+      "value": 1.02,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".015\"",
+      "value": 0.38,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+    "words": "Apr 14, 2022. The release names PXG 0311 T Irons in the GEN5 iron lineup."
+  },
+  "answer": "FOUND club-set-pxg-0311-t-gen5-2022: 7 slots. The W is left out. The Korea page and Golf USA print the same table."
+}

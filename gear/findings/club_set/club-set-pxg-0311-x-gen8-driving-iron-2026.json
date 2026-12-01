@@ -1,0 +1,43 @@
+{
+  "finding_id": "club-set-pxg-0311-x-gen8-driving-iron-2026",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 X GEN8 Driving Iron",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "2i",
+      "make": "PXG",
+      "model": "0311 X GEN8 Driving Iron",
+      "model_year": 2026,
+      "loft_deg": 18.0,
+      "lie_deg": 60.25,
+      "bounce_deg": 2.0,
+      "offset_mm": 3.43,
+      "length_in": 40.125
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/gen8-driving-iron",
+      "title": "PXG 0311 X GEN8 Driving Iron",
+      "retrieved_at": "2026-12-01T03:46:54Z",
+      "fields": [
+        "clubs.2i",
+        "clubs.2i.loft_deg",
+        "clubs.2i.lie_deg",
+        "clubs.2i.bounce_deg",
+        "clubs.2i.offset_mm",
+        "clubs.2i.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:46:54Z",
+  "raw_dir": "raw/club-set-pxg-0311-x-gen8-driving-iron-2026",
+  "notes": "One club, the 2, and no variant. The stored model stays 0311 X GEN8 Driving Iron. The US page's table prints 2 - 18°. The set makeup is 2*. The star is not a spec. The stored loft is the table's 18°. Lie is 60.25°. Length is 40.125\". Offset is printed .135\" and stored as 3.43 mm. Bounce is 2°. Tour-inspired shaping and a compact profile are not a blade or a cavity back, so head shape is blank. Launch Mid-Low and Spin Low are comparison lines and are not stored. The FAQ says the club can be bent up to 2 degrees stronger or weaker, and the product page does not say the hosel is adjustable, so the hosel is blank and no loft range is stored. Adjustable Dual Perimeter Weighting names no gram, so head weight is blank. The shaft section names flex bands and both graphite and steel, and the FAQ says a wide range of shafts, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. The product page prints no year and no finish. GOLF.com's 15 January 2026 article includes this driving iron and dates the GEN8 order start that day, so the year stays 2026. Its 18 degrees matches the table and is not a second source. The maker's GEN8 irons post of the same day names T, P and XP and does not name this driving iron, so its loft lines and its Chrome and Xtreme Dark sentence are not stored. The price is not stored."
+}

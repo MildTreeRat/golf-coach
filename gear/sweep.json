@@ -7816,7 +7816,8 @@
       "type": "utility",
       "source": "https://pluggedingolf.com/pxg-0311-x-gen8-driving-iron-review/",
       "note": "Released with the GEN8 irons (Jan 2026) per coverage; own date not confirmed",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-x-gen8-driving-iron-2026"
     },
     {
       "id": "club-set-pxg-0211-xcor2-2022",
@@ -7828,7 +7829,8 @@
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-07-21/new-pxg-0211-xcor2tm-irons-make-cutting-edge-golf-club-technology-affordable",
       "note": "Released 2022-07-21",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0211-xcor2-2022"
     },
     {
       "id": "club-set-pxg-0311-p-gen5-2022",
@@ -7839,7 +7841,8 @@
       "model_year": 2022,
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-p-gen5-2022"
     },
     {
       "id": "club-set-pxg-0311-t-gen5-2022",
@@ -7851,7 +7854,8 @@
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
       "note": "Iron names T, P, XP from golf.com captions; PXG's exact spelling not confirmed",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-t-gen5-2022"
     },
     {
       "id": "club-set-pxg-0311-xp-gen5-2022",
