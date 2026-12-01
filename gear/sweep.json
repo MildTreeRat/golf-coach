@@ -4735,7 +4735,8 @@
       "type": "putter",
       "source": "https://golf.com/gear/putters/ping-scottsdale-tec-putters-zero-torque",
       "note": "Preorder Mar 31, retail Apr 9 2026. Heads include Ally Blue Onset, Ketsch Onset, Hayden, Ally Blue H, Ketsch 4.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-ping-scottsdale-tec-2026"
     },
     {
       "id": "bag-ping-hoofer-tour-2025",
@@ -4768,7 +4769,8 @@
       "model_year": 2026,
       "source": "https://www.nationalclubgolfer.com/reviews/bags/ping-reserve-stand-bag-review",
       "note": "Stand bag; 'brand new' in NCG review of 3 April 2026; retailers title it 2026. A wwgolf page lists a 2027 edition, not seen as a separate model.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "bag-ping-reserve-2026"
     },
     {
       "id": "club-set-cobra-air-x-driver-2022",

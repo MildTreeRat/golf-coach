@@ -1,0 +1,65 @@
+{
+  "finding_id": "bag-ping-reserve-2026",
+  "kind": "bag",
+  "make": "PING",
+  "model": "Reserve",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "navy-blue",
+      "name": "Navy Blue"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 4,
+    "pockets": 7,
+    "weight_kg": 2.99,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://ping.com/en-us/shop/bags/carry-bags/ping-reserve",
+      "title": "PING Reserve Carry Bag | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg"
+      ]
+    },
+    {
+      "url": "https://www.nationalclubgolfer.com/reviews/bags/ping-reserve-stand-bag-review/",
+      "title": "Ping Reserve golf stand bag review: Puzzling yet delightful",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.golfmonthly.com/reviews/bags/ping-reserve-stand-bag-review",
+      "title": "Ping Reserve Stand Bag Review | Golf Monthly",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.navy-blue",
+        "variants.black"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:15:23Z",
+  "raw_dir": "raw/bag-ping-reserve-2026",
+  "notes": "The heading is PING RESERVE and the title calls it a Carry Bag. The model stays Reserve. It has legs, so it is a stand bag. The maker page does not mention the legs. Straps are blank: the pages print single and double, and the bag converts between them. Weight converted from 6.6 lbs. NCG's prose and Golf Monthly print 3kg, which is not stored. Dividers are the 4-way top. The review's two full-length dividers are not the count. No colour is named on the maker page. Golf Monthly names Navy Blue and Black. NCG names Navy as one of two and does not name the second. The image file says acorn, which is not stored. The maker page does not print a year. The reviews are dated 3 April and 21 April 2026."
+}

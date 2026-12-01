@@ -1,0 +1,329 @@
+{
+  "finding_id": "club-set-ping-scottsdale-tec-2026",
+  "kind": "club_set",
+  "make": "PING",
+  "model": "Scottsdale TEC",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "ally-blue-onset",
+      "name": "Ally Blue Onset",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PING",
+          "model": "Scottsdale TEC",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 20.0,
+          "head_weight_g": 370.0,
+          "adjustable_hosel": false,
+          "shaft_model": "Matte-black stepless steel",
+          "shaft_material": "steel",
+          "length_in": 35.0,
+          "grip": "PING SuperStroke 2.0 Pistol Tour"
+        }
+      ]
+    },
+    {
+      "id": "ally-blue-onset-cb",
+      "name": "Ally Blue Onset CB",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PING",
+          "model": "Scottsdale TEC",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 20.0,
+          "head_weight_g": 370.0,
+          "adjustable_hosel": false,
+          "shaft_model": "Matte-black stepless steel",
+          "shaft_material": "steel",
+          "length_in": 37.75,
+          "grip": "17\" PING SuperStroke 1.0 Pistol Tour"
+        }
+      ]
+    },
+    {
+      "id": "ally-blue-h",
+      "name": "Ally Blue H",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PING",
+          "model": "Scottsdale TEC",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 20.0,
+          "head_weight_g": 370.0,
+          "loft_range_deg": [
+            1.0,
+            6.0
+          ],
+          "shaft_model": "Matte-black stepless steel",
+          "shaft_material": "steel",
+          "length_in": 35.0,
+          "grip": "PING SuperStroke 2.0 Pistol Tour"
+        }
+      ]
+    },
+    {
+      "id": "ally-blue-h-cb",
+      "name": "Ally Blue H CB",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PING",
+          "model": "Scottsdale TEC",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 20.0,
+          "head_weight_g": 370.0,
+          "loft_range_deg": [
+            1.0,
+            6.0
+          ],
+          "shaft_model": "Matte-black stepless steel",
+          "shaft_material": "steel",
+          "length_in": 37.75,
+          "grip": "17\" PING Superstroke 1.0 Pistol Tour"
+        }
+      ]
+    },
+    {
+      "id": "ketsch-onset",
+      "name": "Ketsch Onset",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PING",
+          "model": "Scottsdale TEC",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 20.0,
+          "head_weight_g": 350.0,
+          "adjustable_hosel": false,
+          "shaft_model": "Matte-black stepless steel",
+          "shaft_material": "steel",
+          "length_in": 35.0,
+          "grip": "PING SuperStroke 2.0 Pistol Tour"
+        }
+      ]
+    },
+    {
+      "id": "ketsch-4",
+      "name": "Ketsch 4",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PING",
+          "model": "Scottsdale TEC",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 20.0,
+          "head_weight_g": 365.0,
+          "loft_range_deg": [
+            1.0,
+            6.0
+          ],
+          "shaft_model": "Matte Black Stepless Steel",
+          "shaft_material": "steel",
+          "length_in": 35.0,
+          "grip": "PING SuperStroke 2.0 Pistol Tour"
+        }
+      ]
+    },
+    {
+      "id": "hayden",
+      "name": "Hayden",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PING",
+          "model": "Scottsdale TEC",
+          "model_year": 2026,
+          "head_type": "Mallet",
+          "loft_deg": 3.0,
+          "lie_deg": 20.0,
+          "head_weight_g": 360.0,
+          "loft_range_deg": [
+            1.0,
+            6.0
+          ],
+          "shaft_model": "Matte-black stepless steel",
+          "shaft_material": "steel",
+          "length_in": 35.0,
+          "grip": "PING SuperStroke 2.0 Pistol Tour"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "mallet_putter"
+  },
+  "sources": [
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/scottsdale-tec/view",
+      "title": "Scottsdale TEC Putters | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.ally-blue-onset",
+        "variants.ally-blue-onset-cb",
+        "variants.ally-blue-h",
+        "variants.ally-blue-h-cb",
+        "variants.ketsch-onset",
+        "variants.ketsch-4",
+        "variants.hayden"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/discover-ping/news/new-scottsdale-tec-putters-employ-eye-tracking-research-to-advance-alignment-tech",
+      "title": "PING Scottsdale TEC Putters & Alignment Tech | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/scottsdale-tec-ally-blue-onset-putter",
+      "title": "Scottsdale TEC Ally Blue Onset Putter | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.ally-blue-onset",
+        "variants.ally-blue-onset.clubs.putter",
+        "variants.ally-blue-onset.clubs.putter.head_type",
+        "variants.ally-blue-onset.clubs.putter.loft_deg",
+        "variants.ally-blue-onset.clubs.putter.lie_deg",
+        "variants.ally-blue-onset.clubs.putter.head_weight_g",
+        "variants.ally-blue-onset.clubs.putter.adjustable_hosel",
+        "variants.ally-blue-onset.clubs.putter.shaft_model",
+        "variants.ally-blue-onset.clubs.putter.shaft_material",
+        "variants.ally-blue-onset.clubs.putter.length_in",
+        "variants.ally-blue-onset.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/scottsdale-tec-ally-blue-onset-cb-putter",
+      "title": "Scottsdale TEC Ally Blue Onset CB Putter | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.ally-blue-onset-cb",
+        "variants.ally-blue-onset-cb.clubs.putter",
+        "variants.ally-blue-onset-cb.clubs.putter.head_type",
+        "variants.ally-blue-onset-cb.clubs.putter.loft_deg",
+        "variants.ally-blue-onset-cb.clubs.putter.lie_deg",
+        "variants.ally-blue-onset-cb.clubs.putter.head_weight_g",
+        "variants.ally-blue-onset-cb.clubs.putter.adjustable_hosel",
+        "variants.ally-blue-onset-cb.clubs.putter.shaft_model",
+        "variants.ally-blue-onset-cb.clubs.putter.shaft_material",
+        "variants.ally-blue-onset-cb.clubs.putter.length_in",
+        "variants.ally-blue-onset-cb.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/all-putters/scottsdale-tec-ally-blue-h-putter",
+      "title": "Scottsdale TEC Ally Blue H putter | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.ally-blue-h",
+        "variants.ally-blue-h.clubs.putter",
+        "variants.ally-blue-h.clubs.putter.head_type",
+        "variants.ally-blue-h.clubs.putter.loft_deg",
+        "variants.ally-blue-h.clubs.putter.lie_deg",
+        "variants.ally-blue-h.clubs.putter.head_weight_g",
+        "variants.ally-blue-h.clubs.putter.loft_range_deg",
+        "variants.ally-blue-h.clubs.putter.shaft_model",
+        "variants.ally-blue-h.clubs.putter.shaft_material",
+        "variants.ally-blue-h.clubs.putter.length_in",
+        "variants.ally-blue-h.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/all-putters/scottsdale-tec-ally-blue-h-cb-putter",
+      "title": "Scottsdale TEC Ally Blue H CB putter | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.ally-blue-h-cb",
+        "variants.ally-blue-h-cb.clubs.putter",
+        "variants.ally-blue-h-cb.clubs.putter.head_type",
+        "variants.ally-blue-h-cb.clubs.putter.loft_deg",
+        "variants.ally-blue-h-cb.clubs.putter.lie_deg",
+        "variants.ally-blue-h-cb.clubs.putter.head_weight_g",
+        "variants.ally-blue-h-cb.clubs.putter.loft_range_deg",
+        "variants.ally-blue-h-cb.clubs.putter.shaft_model",
+        "variants.ally-blue-h-cb.clubs.putter.shaft_material",
+        "variants.ally-blue-h-cb.clubs.putter.length_in",
+        "variants.ally-blue-h-cb.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/scottsdale-tec-ketsch-onset-putter",
+      "title": "Scottsdale TEC Ketsch Onset Putter | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.ketsch-onset",
+        "variants.ketsch-onset.clubs.putter",
+        "variants.ketsch-onset.clubs.putter.head_type",
+        "variants.ketsch-onset.clubs.putter.loft_deg",
+        "variants.ketsch-onset.clubs.putter.lie_deg",
+        "variants.ketsch-onset.clubs.putter.head_weight_g",
+        "variants.ketsch-onset.clubs.putter.adjustable_hosel",
+        "variants.ketsch-onset.clubs.putter.shaft_model",
+        "variants.ketsch-onset.clubs.putter.shaft_material",
+        "variants.ketsch-onset.clubs.putter.length_in",
+        "variants.ketsch-onset.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/all-putters/scottsdale-tec-ketsch-4-putter",
+      "title": "Scottsdale TEC Ketsch 4 Putter | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.ketsch-4",
+        "variants.ketsch-4.clubs.putter",
+        "variants.ketsch-4.clubs.putter.head_type",
+        "variants.ketsch-4.clubs.putter.loft_deg",
+        "variants.ketsch-4.clubs.putter.lie_deg",
+        "variants.ketsch-4.clubs.putter.head_weight_g",
+        "variants.ketsch-4.clubs.putter.loft_range_deg",
+        "variants.ketsch-4.clubs.putter.shaft_model",
+        "variants.ketsch-4.clubs.putter.shaft_material",
+        "variants.ketsch-4.clubs.putter.length_in",
+        "variants.ketsch-4.clubs.putter.grip"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/putters/scottsdale-tec-hayden-putter",
+      "title": "Scottsdale TEC Hayden Putter | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "fields": [
+        "variants.hayden",
+        "variants.hayden.clubs.putter",
+        "variants.hayden.clubs.putter.head_type",
+        "variants.hayden.clubs.putter.loft_deg",
+        "variants.hayden.clubs.putter.lie_deg",
+        "variants.hayden.clubs.putter.head_weight_g",
+        "variants.hayden.clubs.putter.loft_range_deg",
+        "variants.hayden.clubs.putter.shaft_model",
+        "variants.hayden.clubs.putter.shaft_material",
+        "variants.hayden.clubs.putter.length_in",
+        "variants.hayden.clubs.putter.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:15:23Z",
+  "raw_dir": "raw/club-set-ping-scottsdale-tec-2026",
+  "notes": "Seven heads and no base set. The family page lists Ally Blue Onset, Ally Blue Onset CB, Ally Blue H, Ally Blue H CB, Ketsch Onset, Ketsch 4 and Hayden. The 31 March 2026 news specs four and names three for pre-order; Ally Blue H, Ally Blue H CB and Ketsch 4 are their own pages. The news prints the Onset CB standard length as 35 inches and the Hayden grip as the 17-inch SuperStroke 1.0; the product pages print 37.75 inches and the SuperStroke 2.0, which are stored. Offset is Onset, Full Shaft or 3/4 Shaft, not a millimetre. The shaft cell is matte-black stepless steel, stored as the shaft, and the material is steel. Flex is not printed. Loft range is the printed +3/-2 on the four heads that print it, and the hosel is not called adjustable there. Lie spans are not a field. The three onset heads say non-adjustable. White is not a stored finish. The sweep note's 9 April retail day is not on the news page."
+}

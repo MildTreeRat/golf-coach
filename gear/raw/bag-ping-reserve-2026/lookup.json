@@ -1,0 +1,97 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "PING",
+    "model": "Reserve",
+    "model_year": 2026,
+    "notes": "Stand bag; 'brand new' in NCG review of 3 April 2026; retailers title it 2026. A wwgolf page lists a 2027 edition, not seen as a separate model. Start: https://www.nationalclubgolfer.com/reviews/bags/ping-reserve-stand-bag-review"
+  },
+  "searches": [
+    {
+      "query": "PING Reserve stand bag 2026 official site:ping.com specifications",
+      "results": [
+        {
+          "title": "PING Reserve Carry Bag | PING",
+          "url": "https://ping.com/en-us/shop/bags/carry-bags/ping-reserve"
+        },
+        {
+          "title": "PING Reserve Carry Bag | PING",
+          "url": "https://eu.ping.com/en-gb/bags/carry-bags/ping-reserve"
+        },
+        {
+          "title": "Episode 83: Soft Goods Design & Development",
+          "url": "https://ping.com/en-us/discover-ping/proving-grounds/episode-83-soft-goods-design-development"
+        }
+      ]
+    },
+    {
+      "query": "PING Reserve bag 2026 legs stand OR \"no legs\" OR \"stand bag\"",
+      "results": [
+        {
+          "title": "Ping Reserve golf stand bag review",
+          "url": "https://www.nationalclubgolfer.com/reviews/bags/ping-reserve-stand-bag-review/"
+        },
+        {
+          "title": "Ping Reserve Stand Bag Review | Golf Monthly",
+          "url": "https://www.golfmonthly.com/reviews/bags/ping-reserve-stand-bag-review"
+        },
+        {
+          "title": "PING Reserve Stand Bag | 2026 - Just Say Golf",
+          "url": "https://www.justsaygolf.com/ping-reserve-stand-bag-2026/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://ping.com/en-us/shop/bags/carry-bags/ping-reserve",
+      "title": "PING Reserve Carry Bag | PING",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "used": true,
+      "quoted": "# PING RESERVE\n\nThe Reserve is for the golfer who seeks premium quality with an eye for detail and a desire for something different. The ultra-soft, high-grade PU leather has a slight sheen and with understated branding it conveys a clean, striking profile. Its smaller, distinctive design stands out from the field, offering golfers the practical attributes they need to make their day on the course more enjoyable.\n\n## PRODUCT SPECIFICATIONS\n\nDETAILS\n\n- All-New Bag\n- 4-Way Top\n- 6.6 lbs.\n- 7 Pockets\n- 14L Pocket Volume\n- High-Grade, Durable PU Leather\n- Cushioned Single and Double Straps\n- Magnetic Ball Pocket\n- Wrapped Top Handle\n- Cart-Strap Channel\n- Apparel Pocket Removable for Customization\n- Metal PING Badge on Spine\n- Accessories and other items displayed with bags not included.",
+      "read": {
+        "bag.dividers": "4-Way Top",
+        "bag.pockets": "7 Pockets",
+        "bag.weight_kg": "6.6 lbs."
+      }
+    },
+    {
+      "url": "https://www.nationalclubgolfer.com/reviews/bags/ping-reserve-stand-bag-review/",
+      "title": "Ping Reserve golf stand bag review: Puzzling yet delightful",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "used": true,
+      "quoted": "published: Apr 3, 2026\n\n# Ping Reserve golf stand bag review: Puzzling yet delightful\n\n## Key Facts\n\n| Top Dividers | 4 |\n| Weight (lbs) | 6.6 |\n| Pockets | 7 |\n| Strap | Double or Single |\n\nThe 4-way top (7 x 7 inches) with just two full length dividers is only marginally smaller than my Hoofer Lite.\n\nMy test model came in Navy which is one of two colour options available.\n\nThe Reserve weighs 3kg which is heavier than your average carry bag.\n\n### The legs\n\nThe legs work properly – they deploy easily and retract securely as I stride down the middle of the fairway.",
+      "read": {
+        "bag.dividers": "Top Dividers | 4",
+        "bag.pockets": "Pockets | 7",
+        "bag.weight_kg": "Weight (lbs) | 6.6",
+        "bag.stand_legs": "The legs work properly – they deploy easily and retract securely",
+        "bag.bag_type": "the legs deploy"
+      }
+    },
+    {
+      "url": "https://www.golfmonthly.com/reviews/bags/ping-reserve-stand-bag-review",
+      "title": "Ping Reserve Stand Bag Review | Golf Monthly",
+      "retrieved_at": "2026-12-01T00:15:23Z",
+      "used": true,
+      "quoted": "Published 21 April 2026\n\nFor the time being, the Reserve is only available in Navy Blue or Black, but I'm sure more colours will follow soon.\n\nSeven pockets in total give you plenty of storage options, which you would hope for from a bag that weighs in at 3kg (6.6lbs).\n\nIt's convertible between a single and a double strap, too, which is a nice touch.",
+      "read": {
+        "variants.navy-blue": "Navy Blue",
+        "variants.black": "Black"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "6.6 lbs.",
+      "value": 2.99,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.nationalclubgolfer.com/reviews/bags/ping-reserve-stand-bag-review/",
+    "words": "published: Apr 3, 2026"
+  },
+  "answer": "FOUND bag-ping-reserve-2026: stand bag, 4 dividers, 7 pockets, 2.99 kg from 6.6 lbs, legs from the NCG review. Blank: straps (single and double), finish colours as hex, the 3kg prose, the two full-length dividers, acorn from the image file."
+}
