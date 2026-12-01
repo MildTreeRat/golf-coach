@@ -1,0 +1,171 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 P GEN6",
+    "model_year": 2023,
+    "note": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 P GEN6 irons specs loft lie offset bounce",
+      "results": [
+        {
+          "title": "PXG 0311 P GEN6, PXG Korea",
+          "url": "https://www.pxg.co.kr/clubs/irons/0311-p-gen6/0311-p-gen6.asp"
+        },
+        {
+          "title": "PXG 0311 P GEN6 IRON SPECS, PXG Australia",
+          "url": "https://pxg.com.au/pages/pxg-0311-p-gen6-iron-specs"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://pxg.com.au/pages/pxg-0311-p-gen6-iron-specs",
+      "title": "PXG 0311 P GEN6 IRON SPECS, PXG Australia",
+      "retrieved_at": "2026-12-01T04:04:59Z",
+      "used": true,
+      "quoted": "# PXG 0311 P GEN6 IRON SPECS\n\n| Club | Lofts | Standard Length (inches) | Standard Lie | Offset | Bounce |\n| 4 | 20.5° | 38.875\" | 61° | .220\" | 6° |\n| 5 | 23° | 38.25\" | 61.5° | .190\" | 7° |\n| 6 | 26° | 37.625\" | 62° | .160\" | 8° |\n| 7 | 30° | 37\" | 62.5° | .130\" | 9° |\n| 8 | 34° | 36.5\" | 63° | .100\" | 10° |\n| 9 | 39° | 36\" | 63.5° | .075\" | 11° |\n| W | 44° | 35.75\" | 64° | .050\" | 12° |\n| G | 49° | 35.5\" | 64° | .040\" | 12° |",
+      "read": {
+        "clubs.4i.loft_deg": "20.5°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.offset_mm": ".220\"",
+        "clubs.5i.loft_deg": "23°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.offset_mm": ".190\"",
+        "clubs.6i.loft_deg": "26°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.offset_mm": ".160\"",
+        "clubs.7i.loft_deg": "30°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.offset_mm": ".130\"",
+        "clubs.8i.loft_deg": "34°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.offset_mm": ".100\"",
+        "clubs.9i.loft_deg": "39°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.bounce_deg": "11°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.offset_mm": ".075\"",
+        "clubs.gw.loft_deg": "49°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.bounce_deg": "12°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.offset_mm": ".040\""
+      }
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/irons/0311-p-gen6/0311-p-gen6.asp",
+      "title": "PXG 0311 P GEN6 Irons, PXG Korea",
+      "retrieved_at": "2026-12-01T04:04:59Z",
+      "used": true,
+      "quoted": "크롬 또는 익스트림 다크 타입의 헤드 옵션을 제공합니다\n\n### VARIABLE ULTRA-THIN FACE\n\n두께가 0.050”(~1.27mm) 에 불과하며\n\n## PXG 0311 P GEN6 IRON SPECS\n\n| Club | Lofts | Standard Length | Standard Lie | Offset | Bounce |\n| 4 | 20.5° | 38.875\" | 61° | .220\" | 6° |\n| 5 | 23° | 38.25\" | 61.5° | .190\" | 7° |\n| 6 | 26° | 37.625\" | 62° | .160\" | 8° |\n| 7 | 30° | 37\" | 62.5° | .130\" | 9° |\n| 8 | 34° | 36.5\" | 63° | .100\" | 10° |\n| 9 | 39° | 36 | 63.5° | .075\" | 11° |\n| W | 44° | 35.75 | 64° | .050\" | 12° |\n| G | 49° | 35.5 | 64° | .040\" | 12° |\n\nAVAILABLE IRONS\n4, 5, 6, 7, 8, 9, W, G",
+      "read": {
+        "clubs.4i.loft_deg": "20.5°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.offset_mm": ".220\"",
+        "clubs.5i.loft_deg": "23°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.offset_mm": ".190\"",
+        "clubs.6i.loft_deg": "26°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.offset_mm": ".160\"",
+        "clubs.7i.loft_deg": "30°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.offset_mm": ".130\"",
+        "clubs.8i.loft_deg": "34°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.offset_mm": ".100\"",
+        "clubs.9i.loft_deg": "39°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.bounce_deg": "11°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.offset_mm": ".075\"",
+        "clubs.gw.loft_deg": "49°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.bounce_deg": "12°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.offset_mm": ".040\""
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+      "title": "PXG 0311 GEN6 release, 22 March 2023",
+      "retrieved_at": "2026-12-01T04:04:59Z",
+      "used": true,
+      "quoted": "Mar 22, 2023\n\nScottsdale, AZ (March 23, 2023)\n\nThe milled HT1770 Variable Ultra-Thin Face saves approximately five grams of mass\n\nPXG 0311 GEN6 Irons are available in two models – Players (P) and Xtreme Performance (XP). PXG 0311 P GEN6 Irons provide an ideal balance of workability and forgiveness. These irons, designed for low to mid-handicap players, feature moderate offset and a mid-size head design with a clean aesthetic.\n\nPrice: $219.99 Chrome / $289.99 Black Label Elite P Available Lofts: 4, 5, 6, 7, 8, 9, W, G",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".220\"",
+      "value": 5.59,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".190\"",
+      "value": 4.83,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".160\"",
+      "value": 4.06,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".130\"",
+      "value": 3.3,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".100\"",
+      "value": 2.54,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".040\"",
+      "value": 1.02,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+    "words": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023)."
+  },
+  "answer": "FOUND club-set-pxg-0311-p-gen6-2023: 7 slots. The W row is left out."
+}

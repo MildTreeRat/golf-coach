@@ -1,0 +1,263 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0317 ST",
+    "model_year": 2022,
+    "note": "Blades; dated 2022-10-21 by a Japanese PXG reprint only. https://openers.jp/en/design/design_product/2M7py"
+  },
+  "searches": [
+    {
+      "query": "PXG 0317 ST irons 2022 specs loft lie offset bounce official",
+      "results": [
+        {
+          "title": "PXG 0317 Irons",
+          "url": "https://www.pxg.com/products/0317-irons"
+        },
+        {
+          "title": "PXG 0317 ST Blades, PXG Korea",
+          "url": "https://www.pxg.co.kr/clubs/irons/0317_st/0317_st.asp"
+        },
+        {
+          "title": "Golf USA 0317 ST",
+          "url": "https://golfusa.com/product/pxg-0317-st-milled-blade-custom-fit-irons/"
+        },
+        {
+          "title": "2nd Swing 0317 ST",
+          "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-st-milled-blades-chrome-iron-set"
+        }
+      ]
+    },
+    {
+      "query": "PXG 0317 ST blades launch October 2022 specs loft",
+      "results": [
+        {
+          "title": "PXG release, 28 September 2022",
+          "url": "https://www.prweb.com/releases/pxg-releases-milled-blades-engineered-for-precision-and-control-on-the-golf-course-846277379.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/0317-irons",
+      "title": "PXG 0317 Irons, the ST table",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "used": true,
+      "quoted": "### 0317 ST Milled Blades\n\nSet Make Up\n3–G\n\nConstruction\n3X Forged · Solid-Bodied Muscle Back · Milled\n\nBest For\nPlayers who prioritize precision, feedback, and maximum shot-making control in a tour-inspired blade\n\n0317 ST\n\n| Club - Loft | Dexterity | Standard Length | Standard Lie | Offset | Bounce |\n| 3 - 21° | RH / LH | 39.5\" | 60.5° | .135\" | 4° |\n| 4 - 24° | RH / LH | 38.875\" | 61° | .120\" | 5° |\n| 5 - 27° | RH / LH | 38.25\" | 61.5° | .105\" | 6° |\n| 6 - 30° | RH / LH | 37.625\" | 62° | .090\" | 7° |\n| 7 - 33° | RH / LH | 37\" | 62.5° | .075\" | 8° |\n| 8 - 37° | RH / LH | 36.5\" | 63° | .060\" | 10° |\n| 9 - 42° | RH / LH | 36\" | 63.5° | .045\" | 12° |\n| W - 46° | RH / LH | 35.75\" | 64° | .030\" | 14° |\n| G - 50° | RH / LH | 35.5\" | 64° | .020\" | 14° |\n\nPreferred Shaft Material: GRAPHITE shafts and STEEL shafts.\nPreferred Grip Size: Undersize, Standard, Midsize, Oversize.\nThe 15-gram tungsten sentence is the 0317 T model.\nThe page banner says 2026 TOUR Winning Irons.",
+      "read": {
+        "clubs.3i.loft_deg": "21°",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.bounce_deg": "4°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.offset_mm": ".135\"",
+        "clubs.4i.loft_deg": "24°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.bounce_deg": "5°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.offset_mm": ".120\"",
+        "clubs.5i.loft_deg": "27°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.bounce_deg": "6°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.offset_mm": ".105\"",
+        "clubs.6i.loft_deg": "30°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.bounce_deg": "7°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.7i.loft_deg": "33°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.bounce_deg": "8°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.8i.loft_deg": "37°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.9i.loft_deg": "42°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.offset_mm": ".045\"",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.bounce_deg": "14°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.offset_mm": ".020\""
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0317-st-milled-blade-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0317 ST Players Milled Blade",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "used": true,
+      "quoted": "# PXG 0317 ST Players Milled Blade Custom Fit Irons\n\nPXG 0317 ST irons are muscle-back blades for golfers who prioritize precise contact, trajectory control and shot shaping.\n- Chrome finish.\n\n## PXG 0317 ST IRON SPECS\n\n| Club | Loft | Standard Length (inches) | Standard Lie | Offset (inches) | Bounce |\n| 3 (CB) | 21° | 39.5\" | 60.5° | .135\" | 4° |\n| 4 (CB) | 24° | 38.875\" | 61° | .120\" | 5° |\n| 5 | 27° | 38.25\" | 61.5° | .105\" | 6° |\n| 6 | 30° | 37.625\" | 62° | .090\" | 7° |\n| 7 | 33° | 37\" | 62.5° | .075\" | 8° |\n| 8 | 37° | 36.5\" | 63° | .060\" | 10° |\n| 9 | 42° | 36\" | 63.5° | .045\" | 12° |\n| W | 46° | 35.75\" | 64° | .030\" | 14° |\n| G | 50° | 35.5\" | 64° | .020\" | 14° |",
+      "read": {
+        "clubs.3i.loft_deg": "21°",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.bounce_deg": "4°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.offset_mm": ".135\"",
+        "clubs.4i.loft_deg": "24°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.bounce_deg": "5°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.offset_mm": ".120\"",
+        "clubs.5i.loft_deg": "27°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.bounce_deg": "6°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.offset_mm": ".105\"",
+        "clubs.6i.loft_deg": "30°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.bounce_deg": "7°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.7i.loft_deg": "33°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.bounce_deg": "8°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.8i.loft_deg": "37°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.9i.loft_deg": "42°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.offset_mm": ".045\"",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.bounce_deg": "14°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.offset_mm": ".020\""
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-st-milled-blades-chrome-iron-set",
+      "title": "retailer: 2nd Swing, PXG 0317 ST Milled Blades Chrome",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "used": true,
+      "quoted": "# PXG 0317 ST Milled Blades Chrome Iron Set\n\nCategory: Blade\nMaterial: 3x Forged 8620 Soft Carbon Steel\nStock Shaft: True Temper Dynamic Gold Mid 115\nStock Grip: PXG Z5 Black\nStock Set Makeup: 3 - GW\n\n| Club | Loft | Length | Lie | Offset | Bounce | Hand |\n| 3 | 21° | 39.5\" | 60.5° | .135\" | 4° | RH/LH |\n| 4 | 24° | 38.875\" | 61° | .120\" | 5° | RH/LH |\n| 5 | 27° | 38.25\" | 61.5° | .105\" | 6° | RH/LH |\n| 6 | 30° | 37.625\" | 62° | .090\" | 7° | RH/LH |\n| 7 | 33° | 37\" | 62.5° | .075\" | 8° | RH/LH |\n| 8 | 37° | 36.5\" | 63° | .060\" | 10° | RH/LH |\n| 9 | 42° | 36\" | 63.5° | .045\" | 12° | RH/LH |\n| PW | 46° | 35.75\" | 64° | .030\" | 14° | RH/LH |\n| GW | 50° | 35.5\" | 64° | .020\" | 14° | RH/LH |",
+      "read": {
+        "clubs.3i.loft_deg": "21°",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.bounce_deg": "4°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.offset_mm": ".135\"",
+        "clubs.4i.loft_deg": "24°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.bounce_deg": "5°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.offset_mm": ".120\"",
+        "clubs.5i.loft_deg": "27°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.bounce_deg": "6°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.offset_mm": ".105\"",
+        "clubs.6i.loft_deg": "30°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.bounce_deg": "7°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.7i.loft_deg": "33°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.bounce_deg": "8°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.8i.loft_deg": "37°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.9i.loft_deg": "42°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.offset_mm": ".045\"",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.bounce_deg": "14°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.offset_mm": ".020\""
+      }
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/irons/0317_st/0317_st.asp",
+      "title": "PXG 0317 ST Blades, PXG Korea",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "used": false,
+      "quoted": "## PXG 0317 ST BLADES SPECS\n\n| Club | Loft | Standard Length (inches) | Standard Lie | Offset (inches) | Bounce |\n| 3 | 21° | 39.5\" | 60.5° | .135\" | 2° |\n| 4 | 23° | 38.875\" | 61° | .120\" | 3° |\n| 5 | 26° | 38.25\" | 61.5° | .105\" | 4° |\n| 6 | 29° | 37.625\" | 62° | .090\" | 5° |\n| 7 | 33° | 37\" | 62.5° | .070\" | 6° |\n| 8 | 37° | 36.5\" | 63° | .060\" | 7° |\n| 9 | 42° | 36\" | 63.5° | .045\" | 8° |\n| W | 47° | 35.75\" | 64° | .030\" | 10° |\n| G | 52° | 35.5\" | 64° | .020\" | 12° |\n\n크롬 및 익스트림 다크 피니시 두 가지 마감이 있습니다.",
+      "read": {
+        "note": "different table, not stored"
+      }
+    },
+    {
+      "url": "https://www.prweb.com/releases/pxg-releases-milled-blades-engineered-for-precision-and-control-on-the-golf-course-846277379.html",
+      "title": "PXG release, 28 September 2022",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "used": true,
+      "quoted": "Sep 28, 2022, 07:10 ET\n\nSCOTTSDALE, Ariz., Sept. 28, 2022 /PRNewswire-PRWeb/ -- PXG has released its latest innovation in golf equipment – its new milled PXG 0317 ST Blades.\n\nthese pure blades feature a tour-inspired design\n\nHarder-to-hit 3- and 4-irons feature a cavity back that makes it easier to hit the ball up in the air and increases forgiveness on mishits. The remaining clubs in the set feature a solid-body design that delivers a penetrating trajectory with high spin, exceptional consistency, and maximum control.\n\nThe large tungsten weight on the back of the clubhead is used to optimize the swing weight/head weight target\n\nThe new milled PXG 0317 ST Blades are available in a Chrome or Xtreme Dark finish.",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": ".135\"",
+      "value": 3.43,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".120\"",
+      "value": 3.05,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".105\"",
+      "value": 2.67,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".090\"",
+      "value": 2.29,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".060\"",
+      "value": 1.52,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".045\"",
+      "value": 1.14,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".020\"",
+      "value": 0.51,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.prweb.com/releases/pxg-releases-milled-blades-engineered-for-precision-and-control-on-the-golf-course-846277379.html",
+    "words": "Sep 28, 2022. SCOTTSDALE, Ariz., Sept. 28, 2022."
+  },
+  "answer": "FOUND club-set-pxg-0317-st-2022: 8 slots from the live ST table; the Korea table was not stored."
+}

@@ -1,0 +1,199 @@
+{
+  "finding_id": "club-set-pxg-0311-xp-gen5-2022",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 XP GEN5",
+  "model_year": 2022,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "0311 XP GEN5",
+      "model_year": 2022,
+      "head_type": "Xtreme Performance",
+      "loft_deg": 18.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 6.0,
+      "offset_mm": 6.1,
+      "length_in": 39.375
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "0311 XP GEN5",
+      "model_year": 2022,
+      "head_type": "Xtreme Performance",
+      "loft_deg": 20.0,
+      "lie_deg": 61.0,
+      "bounce_deg": 7.0,
+      "offset_mm": 5.33,
+      "length_in": 38.75
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "0311 XP GEN5",
+      "model_year": 2022,
+      "head_type": "Xtreme Performance",
+      "loft_deg": 23.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 8.0,
+      "offset_mm": 4.57,
+      "length_in": 38.125
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "0311 XP GEN5",
+      "model_year": 2022,
+      "head_type": "Xtreme Performance",
+      "loft_deg": 27.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 9.0,
+      "offset_mm": 3.81,
+      "length_in": 37.5
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "0311 XP GEN5",
+      "model_year": 2022,
+      "head_type": "Xtreme Performance",
+      "loft_deg": 31.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 10.0,
+      "offset_mm": 3.05,
+      "length_in": 37.0
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "0311 XP GEN5",
+      "model_year": 2022,
+      "head_type": "Xtreme Performance",
+      "loft_deg": 36.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 11.0,
+      "offset_mm": 2.41,
+      "length_in": 36.5
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "0311 XP GEN5",
+      "model_year": 2022,
+      "head_type": "Xtreme Performance",
+      "loft_deg": 47.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.52,
+      "length_in": 36.0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/irons/0311-xp-gen5/0311-xp-gen5.asp",
+      "title": "PXG 0311 XP GEN5 Irons, PXG Korea",
+      "retrieved_at": "2026-12-01T03:59:48Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/golf-iron-buying-guide",
+      "title": "PXG Irons Guide, PXG",
+      "retrieved_at": "2026-12-01T03:59:48Z",
+      "fields": [
+        "clubs.*.head_type"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-xp-gen5-custom-fit-irons-2/",
+      "title": "retailer: Golf USA, PXG 0311 XP GEN5 Custom Fit Irons",
+      "retrieved_at": "2026-12-01T03:59:48Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0311-xp-gen5-chrome-iron-set",
+      "title": "retailer: 2nd Swing, PXG 0311 XP GEN5 Chrome Iron Set",
+      "retrieved_at": "2026-12-01T03:59:48Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/irons/gen5-iron-comparison/gen5-iron-comparison.asp",
+      "title": "GEN5 iron comparison, PXG Korea",
+      "retrieved_at": "2026-12-01T03:59:48Z",
+      "fields": [
+        "clubs.*",
+        "clubs.4i",
+        "clubs.4i.loft_deg",
+        "clubs.4i.lie_deg",
+        "clubs.4i.length_in",
+        "clubs.4i.offset_mm",
+        "clubs.4i.bounce_deg",
+        "clubs.5i",
+        "clubs.5i.loft_deg",
+        "clubs.5i.lie_deg",
+        "clubs.5i.length_in",
+        "clubs.5i.offset_mm",
+        "clubs.5i.bounce_deg",
+        "clubs.6i",
+        "clubs.6i.loft_deg",
+        "clubs.6i.lie_deg",
+        "clubs.6i.length_in",
+        "clubs.6i.offset_mm",
+        "clubs.6i.bounce_deg",
+        "clubs.7i",
+        "clubs.7i.loft_deg",
+        "clubs.7i.lie_deg",
+        "clubs.7i.length_in",
+        "clubs.7i.offset_mm",
+        "clubs.7i.bounce_deg",
+        "clubs.8i",
+        "clubs.8i.loft_deg",
+        "clubs.8i.lie_deg",
+        "clubs.8i.length_in",
+        "clubs.8i.offset_mm",
+        "clubs.8i.bounce_deg",
+        "clubs.9i",
+        "clubs.9i.loft_deg",
+        "clubs.9i.lie_deg",
+        "clubs.9i.length_in",
+        "clubs.gw",
+        "clubs.gw.loft_deg",
+        "clubs.gw.lie_deg",
+        "clubs.gw.length_in",
+        "clubs.gw.offset_mm",
+        "clubs.gw.bounce_deg"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:59:48Z",
+  "raw_dir": "raw/club-set-pxg-0311-xp-gen5-2022",
+  "notes": "4 through 9 and G, and no variant. The stored model stays 0311 XP GEN5. G is the gap wedge. The product page labels the 41° row W. Golf USA labels it W and 2nd Swing labels it PW. The row is left out because the maker's label is only W. The product page prints that row at length 36\", offset .070\" and bounce 12°. The comparison page prints length 36 1/4\". Golf USA and 2nd Swing print 36.25\". Those lengths are not stored. Lofts, lies, lengths, offsets and bounce for 4 through 9 and G are the product page's table. Golf USA and 2nd Swing print the same cells for those clubs. The comparison page's XP table prints the 9-iron offset .070\" and bounce 12°. The product page prints .095\" and 11°. The product page is stored. Offset is printed in inches and stored in millimetres. The page heading is Xtreme Performance, so that is the head type. Maximum forgiveness, and a retailer sentence about game-improvement irons, are not the game-improvement head shape, so head shape is blank. The release says Chrome and Xtreme Dark, so finish is blank. 0.058 inch is face thickness and has no field. The weighting sentence names five heel and toe weights and one large weight, and no gram, so head weight is blank. The release names an Aerotech shaft or any other shaft in the matrix, so the shaft is blank. The grip is not named. The hosel is not mentioned, so it is blank. The release dates the lineup 14 April 2022 and the buying guide says Released in 2022. That date is not a spec field. The price is not stored."
+}

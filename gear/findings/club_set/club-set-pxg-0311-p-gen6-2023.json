@@ -1,0 +1,122 @@
+{
+  "finding_id": "club-set-pxg-0311-p-gen6-2023",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 P GEN6",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "0311 P GEN6",
+      "model_year": 2023,
+      "loft_deg": 20.5,
+      "lie_deg": 61.0,
+      "bounce_deg": 6.0,
+      "offset_mm": 5.59,
+      "length_in": 38.875
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "0311 P GEN6",
+      "model_year": 2023,
+      "loft_deg": 23.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 7.0,
+      "offset_mm": 4.83,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "0311 P GEN6",
+      "model_year": 2023,
+      "loft_deg": 26.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 8.0,
+      "offset_mm": 4.06,
+      "length_in": 37.625
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "0311 P GEN6",
+      "model_year": 2023,
+      "loft_deg": 30.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 9.0,
+      "offset_mm": 3.3,
+      "length_in": 37.0
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "0311 P GEN6",
+      "model_year": 2023,
+      "loft_deg": 34.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 10.0,
+      "offset_mm": 2.54,
+      "length_in": 36.5
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "0311 P GEN6",
+      "model_year": 2023,
+      "loft_deg": 39.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 11.0,
+      "offset_mm": 1.9,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "0311 P GEN6",
+      "model_year": 2023,
+      "loft_deg": 49.0,
+      "lie_deg": 64.0,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.02,
+      "length_in": 35.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://pxg.com.au/pages/pxg-0311-p-gen6-iron-specs",
+      "title": "PXG 0311 P GEN6 IRON SPECS, PXG Australia",
+      "retrieved_at": "2026-12-01T04:04:59Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/irons/0311-p-gen6/0311-p-gen6.asp",
+      "title": "PXG 0311 P GEN6 Irons, PXG Korea",
+      "retrieved_at": "2026-12-01T04:04:59Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:04:59Z",
+  "raw_dir": "raw/club-set-pxg-0311-p-gen6-2023",
+  "notes": "4 through 9 and G, and no variant. The stored model stays 0311 P GEN6. G is the gap wedge. The maker's table labels the 44° row W. The row is left out because the label is only W. It prints loft 44°, lie 64°, length 35.75\", offset .050\" and bounce 12°. Lofts, lies, offsets and bounce are the Australia page and the Korea page. The Australia lengths all carry inch marks, including the 9 at 36\" and the G at 35.5\". The Korea length cells for the 9, the W and the G omit the inch mark, and the Australia figures are stored. Offset is printed in inches and stored in millimetres. The release calls the P an ideal balance of workability and forgiveness, with moderate offset and a mid-size head. That is not a cavity back or a players cavity, so head shape is blank. Chrome and Black Label Elite are both named, and the Korea page says chrome or Xtreme Dark, so finish is blank. 0.050 inch is face thickness. About five grams is mass saved from the face. Neither is a head weight. The release says the clubs are built to spec and names no one shaft, so the shaft is blank. The grip is not named. The hosel is not mentioned, so it is blank. The release heading is 22 March 2023 and the dateline says 23 March 2023. That date is not a spec field. The XP table on the one-sheet is the next model and is not stored. The price is not stored."
+}

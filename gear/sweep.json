@@ -7866,7 +7866,8 @@
       "model_year": 2022,
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-xp-gen5-2022"
     },
     {
       "id": "club-set-pxg-0317-st-2022",
@@ -7878,7 +7879,8 @@
       "type": "irons",
       "source": "https://openers.jp/en/design/design_product/2M7py",
       "note": "Blades; dated 2022-10-21 by a Japanese PXG reprint only",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0317-st-2022"
     },
     {
       "id": "club-set-pxg-0311-p-gen6-2023",
@@ -7889,7 +7891,8 @@
       "model_year": 2023,
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-p-gen6-2023"
     },
     {
       "id": "club-set-pxg-0311-xp-gen6-2023",
@@ -7900,7 +7903,8 @@
       "model_year": 2023,
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-xp-gen6-2023"
     },
     {
       "id": "club-set-pxg-0317-cb-2023",

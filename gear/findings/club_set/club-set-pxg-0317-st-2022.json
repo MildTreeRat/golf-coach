@@ -1,0 +1,146 @@
+{
+  "finding_id": "club-set-pxg-0317-st-2022",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0317 ST",
+  "model_year": 2022,
+  "clubs": [
+    {
+      "club": "3i",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 21.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 4.0,
+      "offset_mm": 3.43,
+      "length_in": 39.5
+    },
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 24.0,
+      "lie_deg": 61.0,
+      "bounce_deg": 5.0,
+      "offset_mm": 3.05,
+      "length_in": 38.875
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 27.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 6.0,
+      "offset_mm": 2.67,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 30.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 7.0,
+      "offset_mm": 2.29,
+      "length_in": 37.625
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 33.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 8.0,
+      "offset_mm": 1.9,
+      "length_in": 37.0
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 37.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 10.0,
+      "offset_mm": 1.52,
+      "length_in": 36.5
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 42.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.14,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "0317 ST",
+      "model_year": 2022,
+      "loft_deg": 50.0,
+      "lie_deg": 64.0,
+      "bounce_deg": 14.0,
+      "offset_mm": 0.51,
+      "length_in": 35.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/0317-irons",
+      "title": "PXG 0317 Irons, the ST table",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0317-st-milled-blade-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0317 ST Players Milled Blade",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-st-milled-blades-chrome-iron-set",
+      "title": "retailer: 2nd Swing, PXG 0317 ST Milled Blades Chrome",
+      "retrieved_at": "2026-12-01T04:03:33Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:03:33Z",
+  "raw_dir": "raw/club-set-pxg-0317-st-2022",
+  "notes": "3 through 9 and G, and no variant. The stored model stays 0317 ST. G is the gap wedge. The maker's ST table labels the 46° row W. 2nd Swing labels that row PW. The row is left out because the maker's label is only W. It prints loft 46°, lie 64°, length 35.75\", offset .030\" and bounce 14°. Lofts, lies, lengths, offsets and bounce are the live US page's 0317 ST table. Golf USA and 2nd Swing print the same cells. The same page's 0317 CB table prints the same figures and is not this finding. The T table is not stored. The Korea ST page prints a different table, including a 4 at 23° and a G at 52°, and it is not stored. Offset is printed in inches and stored in millimetres. The release calls the set pure blades and also says the 3 and the 4 are a cavity back and the remaining clubs are a solid-body design. The live page calls the ST a solid-bodied muscle back and a blade. The set is mixed, so head shape is blank. Chrome and Xtreme Dark are both named, so finish is blank. The live page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. 2nd Swing names True Temper Dynamic Gold Mid 115 and a PXG Z5 Black grip. The maker's page does not, so neither is stored. The large tungsten weight names no gram, and the 15-gram sentence is the T model. Head weight is blank. The hosel is not mentioned, so it is blank. The release is 28 September 2022. The banner says 2026 TOUR Winning Irons, which is not the model year. The price is not stored."
+}

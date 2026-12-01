@@ -1,0 +1,149 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 XP GEN6",
+    "model_year": 2023,
+    "note": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 XP GEN6 irons specs site:pxg.co.kr",
+      "results": [
+        {
+          "title": "PXG 0311 XP GEN6 Irons, PXG Korea",
+          "url": "https://www.pxg.co.kr/clubs/irons/0311-xp-gen6/0311-xp-gen6.asp"
+        },
+        {
+          "title": "women's double chrome, shorter lengths, not stored",
+          "url": "https://www.pxg.co.kr/product/view.asp?pno=10707"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/irons/0311-xp-gen6/0311-xp-gen6.asp",
+      "title": "PXG 0311 XP GEN6 Irons, PXG Korea",
+      "retrieved_at": "2026-12-01T04:05:58Z",
+      "used": true,
+      "quoted": "## PXG 0311 XP GEN6 IRON SPECS\n\n| Club | Lofts | Standard Length | Standard Lie | Offset | Bounce |\n| 4 | 18° | 39.375\" | 60.5° | .250\" | 6° |\n| 5 | 20° | 38.75\" | 61° | .220\" | 7° |\n| 6 | 23° | 38.125\" | 61.5° | .190\" | 8° |\n| 7 | 27° | 37.5\" | 62° | .160\" | 9° |\n| 8 | 31° | 37\" | 62.5° | .130\" | 10° |\n| 9 | 36° | 36.5\" | 63° | .105\" | 11° |\n| W | 41° | 36.25\" | 63.5° | .080\" | 12° |\n| G | 47° | 36\" | 63.5° | .070\" | 12° |\n| S | 54° | 35.75\" | 63.5° | .040\" | 13° |\n| L | 60° | 35.5\" | 63.5° | .030\" | 13° |\n\n크롬 또는 익스트림 다크 타입의 헤드 옵션을 제공합니다.\n\n두께가 0.050”(~1.27mm)\n\nAVAILABLE IRONS\n4, 5, 6, 7, 8, 9, W, G, S, L",
+      "read": {
+        "clubs.4i.loft_deg": "18°",
+        "clubs.4i.lie_deg": "60.5°",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.4i.length_in": "39.375\"",
+        "clubs.4i.offset_mm": ".250\"",
+        "clubs.5i.loft_deg": "20°",
+        "clubs.5i.lie_deg": "61°",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.5i.length_in": "38.75\"",
+        "clubs.5i.offset_mm": ".220\"",
+        "clubs.6i.loft_deg": "23°",
+        "clubs.6i.lie_deg": "61.5°",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.6i.length_in": "38.125\"",
+        "clubs.6i.offset_mm": ".190\"",
+        "clubs.7i.loft_deg": "27°",
+        "clubs.7i.lie_deg": "62°",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.7i.length_in": "37.5\"",
+        "clubs.7i.offset_mm": ".160\"",
+        "clubs.8i.loft_deg": "31°",
+        "clubs.8i.lie_deg": "62.5°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.length_in": "37\"",
+        "clubs.8i.offset_mm": ".130\"",
+        "clubs.9i.loft_deg": "36°",
+        "clubs.9i.lie_deg": "63°",
+        "clubs.9i.bounce_deg": "11°",
+        "clubs.9i.length_in": "36.5\"",
+        "clubs.9i.offset_mm": ".105\"",
+        "clubs.gw.loft_deg": "47°",
+        "clubs.gw.lie_deg": "63.5°",
+        "clubs.gw.bounce_deg": "12°",
+        "clubs.gw.length_in": "36\"",
+        "clubs.gw.offset_mm": ".070\"",
+        "clubs.sw.loft_deg": "54°",
+        "clubs.sw.lie_deg": "63.5°",
+        "clubs.sw.bounce_deg": "13°",
+        "clubs.sw.length_in": "35.75\"",
+        "clubs.sw.offset_mm": ".040\"",
+        "clubs.lw.loft_deg": "60°",
+        "clubs.lw.lie_deg": "63.5°",
+        "clubs.lw.bounce_deg": "13°",
+        "clubs.lw.length_in": "35.5\"",
+        "clubs.lw.offset_mm": ".030\""
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+      "title": "PXG 0311 GEN6 release, 22 March 2023",
+      "retrieved_at": "2026-12-01T04:05:58Z",
+      "used": true,
+      "quoted": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023). XP Available Lofts: 4, 5, 6, 7, 8, 9, W, G, S, L. Designed for mid to high-handicap players, PXG 0311 XP GEN6 Irons feature a larger head with more offset.",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".250\"",
+      "value": 6.35,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".220\"",
+      "value": 5.59,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".190\"",
+      "value": 4.83,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".160\"",
+      "value": 4.06,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".130\"",
+      "value": 3.3,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".105\"",
+      "value": 2.67,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".070\"",
+      "value": 1.78,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.sw.offset_mm",
+      "printed": ".040\"",
+      "value": 1.02,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.lw.offset_mm",
+      "printed": ".030\"",
+      "value": 0.76,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+    "words": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023)."
+  },
+  "answer": "FOUND club-set-pxg-0311-xp-gen6-2023: 9 slots. W left out. S and L stored. Women's shorter lengths not stored."
+}
