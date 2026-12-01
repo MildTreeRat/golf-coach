@@ -1,0 +1,131 @@
+{
+  "finding_id": "club-set-cobra-king-max-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "KING MAX",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 21.0,
+      "lie_deg": 62.5,
+      "offset_mm": 7.6,
+      "length_in": 39.25
+    },
+    {
+      "club": "5i",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 23.5,
+      "lie_deg": 63.0,
+      "offset_mm": 6.7,
+      "length_in": 38.5
+    },
+    {
+      "club": "6i",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 26.5,
+      "lie_deg": 63.5,
+      "offset_mm": 5.9,
+      "length_in": 37.75
+    },
+    {
+      "club": "7i",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 29.5,
+      "lie_deg": 64.0,
+      "offset_mm": 5.2,
+      "length_in": 37.25
+    },
+    {
+      "club": "8i",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 34.0,
+      "lie_deg": 64.5,
+      "offset_mm": 4.5,
+      "length_in": 36.75
+    },
+    {
+      "club": "9i",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 39.0,
+      "lie_deg": 65.0,
+      "offset_mm": 3.8,
+      "length_in": 36.25
+    },
+    {
+      "club": "pw",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 44.5,
+      "lie_deg": 65.0,
+      "offset_mm": 3.2,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 50.0,
+      "lie_deg": 65.0,
+      "offset_mm": 2.6,
+      "length_in": 35.75
+    },
+    {
+      "club": "sw",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "head_type": "oversized",
+      "loft_deg": 56.0,
+      "lie_deg": 65.0,
+      "offset_mm": 2.1,
+      "length_in": 35.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/king-max-irons",
+      "title": "KING MAX Irons – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:50:03Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:50:03Z",
+  "raw_dir": "raw/club-set-cobra-king-max-2026",
+  "notes": "The product page heads the model KING MAX Irons. It is irons only, so the stored model stays KING MAX. The KING Irons collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 6 February is not stored. The page says an oversized shape and a super playable iron, and 2-degree weaker lofts versus the standard KING iron. It does not say game improvement or super game improvement, so head shape is blank. The stored lofts are the table's own, not a 2-degree shift applied to another head. Each row names a steel shaft and three graphite shafts, so shaft, flex, material and weight are blank. Steel swing weight is D2.5 and the graphite column prints D3, D2.5 and D1.5, so swing weight is blank. 80g is the catapult weight, not a head weight. Bounce is described and not numbered. The configurator names no grip. Stock set comps print Steel 5-GW and Graphite 5-PW with GW. The spec table also prints a 4 and an SW, which are stored. The table prints RH/LH. Women's KING MAX is a separate product and its table was not read."
+}

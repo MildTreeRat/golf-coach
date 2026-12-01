@@ -1,0 +1,151 @@
+{
+  "finding_id": "club-set-cobra-3dp-x-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "3DP X",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 20.0,
+      "lie_deg": 62.0,
+      "offset_mm": 5.4,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 38.75
+    },
+    {
+      "club": "5i",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 23.0,
+      "lie_deg": 62.5,
+      "offset_mm": 4.7,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 26.0,
+      "lie_deg": 63.0,
+      "offset_mm": 4.0,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 37.75
+    },
+    {
+      "club": "7i",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 29.0,
+      "lie_deg": 63.5,
+      "offset_mm": 3.3,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 37.25
+    },
+    {
+      "club": "8i",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 33.0,
+      "lie_deg": 64.0,
+      "offset_mm": 2.8,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 36.75
+    },
+    {
+      "club": "9i",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 38.0,
+      "lie_deg": 64.5,
+      "offset_mm": 2.4,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 36.25
+    },
+    {
+      "club": "pw",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 43.0,
+      "lie_deg": 65.0,
+      "offset_mm": 2.1,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 48.0,
+      "lie_deg": 65.0,
+      "offset_mm": 1.8,
+      "shaft_model": "KBS TOUR LITE",
+      "shaft_material": "steel",
+      "shaft_weight_g": 105.0,
+      "length_in": 35.75
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/cobra-3dp-x-irons",
+      "title": "COBRA 3DP X Irons – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:46:46Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.shaft_model",
+        "clubs.*.shaft_material",
+        "clubs.*.shaft_weight_g",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:46:46Z",
+  "raw_dir": "raw/club-set-cobra-3dp-x-2026",
+  "notes": "The product page heads the model COBRA 3DP X Irons. It is irons only, so the stored model stays 3DP X. The 3DP collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 9 January is not stored. Each spec row names one shaft, KBS TOUR LITE, in S and R, so flex is blank. Both shaft rows print 105g, which is stored. The column is STEEL. Custom graphite is not the stock row. The shaft table prints tip .370 and .355; tip has no field. No head weight is printed. Grip, swing weight and bounce are not printed. The table prints RH/LH. The page calls this a Super Game Improvement iron in a compact player's-inspired shape, so the shape is game improvement. The compare block's muscle-back line is the other head and is not stored."
+}

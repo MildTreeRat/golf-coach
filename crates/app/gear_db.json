@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 35,
+  "revision": 36,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -6784,6 +6784,579 @@
       "retrieved_at": "2026-11-19T21:56:03Z",
       "raw_dir": "raw/club-set-cleveland-launcher-xl-halo-irons-2021",
       "notes": "Model is \"Launcher XL Halo Irons\", not the item's \"Launcher XL Halo\": in 2021 Cleveland sold Launcher XL Halo hybrids, Hy-Woods and fairway woods under the same name (the maker's own pages link them), so the irons are their own finding; the women's Launcher XL Halo irons are a separate product too. Year 2021 is the launch reviews' (MyGolfSpy 2021-08-18, The Golf News Net 2021-08-24); the maker's pages print none. Read from the maker's US product page through its Wayback copy of 2021-10-27 (the 2022-05-22 copy prints the same table), because clevelandgolf.com now redirects to us.dunlopsports.com, which answers 404 for this model. Eight slots, 4 to PW and SW; the DW (Dual Wedge: 49.5, 65.0, 1.25 mm, 35.75 in) is left out because it is labelled only DW (MyGolfSpy calls D Cleveland's gap; the maker does not), and SW is right-handed only. The Accuracy Build variant is the maker's preconfigured option: same head, shaft and grip, 0.5 in shorter, no 8 g grip weight. Blank on purpose: shaft_model, shaft_material, shaft_flex, shaft_weight_g and swing_weight, because the maker prints two stock shafts (True Temper XP 90 steel, R/S, 98 g; Project X Cypher Irons graphite, A/R/S, 59-62 g) with a swing weight per shaft (D1 steel, D0 graphite; D2/D1 on the wedges); finish, which no page states; bounce, face angle, head and total weight, COR and conformance, which no page printed. head_shape is the reviews' (\"Super Game Improvement\"); the maker says \"Hybrid-Iron\". golfonline.co.uk agrees with the maker's table but names the stock steel shaft Dynamic Gold DST 98, not the maker's True Temper XP 90; the maker stands."
+    },
+    {
+      "finding_id": "club-set-cobra-3dp-mb-2026",
+      "kind": "club_set",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 24.0,
+          "lie_deg": 60.5,
+          "offset_mm": 3.0,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 38.75
+        },
+        {
+          "club": "5i",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 27.0,
+          "lie_deg": 61.0,
+          "offset_mm": 2.8,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 30.0,
+          "lie_deg": 61.5,
+          "offset_mm": 2.5,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 37.75
+        },
+        {
+          "club": "7i",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 34.0,
+          "lie_deg": 62.0,
+          "offset_mm": 2.2,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 37.25
+        },
+        {
+          "club": "8i",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 38.0,
+          "lie_deg": 62.5,
+          "offset_mm": 1.9,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 36.75
+        },
+        {
+          "club": "9i",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 42.0,
+          "lie_deg": 63.0,
+          "offset_mm": 1.6,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 36.25
+        },
+        {
+          "club": "pw",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 46.0,
+          "lie_deg": 63.5,
+          "offset_mm": 1.6,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 36.0
+        },
+        {
+          "club": "gw",
+          "make": "Cobra",
+          "model": "3DP MB",
+          "model_year": 2026,
+          "head_type": "muscle back blade",
+          "loft_deg": 50.0,
+          "lie_deg": 63.5,
+          "offset_mm": 1.6,
+          "shaft_model": "KBS $-TAPER",
+          "shaft_material": "steel",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 120.0,
+          "length_in": 35.75
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade"
+      },
+      "sources": [
+        {
+          "url": "https://www.cobragolf.com/products/cobra-3dp-mb-irons",
+          "title": "COBRA 3DP MB Irons – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:44:49Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.shaft_model",
+            "clubs.*.shaft_material",
+            "clubs.*.shaft_flex",
+            "clubs.*.shaft_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:44:49Z",
+      "raw_dir": "raw/club-set-cobra-3dp-mb-2026",
+      "notes": "The product page heads the model COBRA 3DP MB Irons. It is irons only, so the stored model stays 3DP MB. The 3DP collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 9 January is not stored. Each spec row names one steel shaft, S - KBS $-TAPER, and the shaft table prints only S at 120g, stored as stiff and 120. The footnote offers custom steel and graphite, which are not that row. The shaft table prints tip .335 and the footnote says custom .355 taper tip; tip has no field. 60g is saved weight replaced with tungsten, not a head weight. Grip, swing weight and bounce are not printed. The table prints RH/LH. The compare block also names a second head; that column is not stored. The prose calls this head the smallest muscle back blade, so the shape is blade."
+    },
+    {
+      "finding_id": "club-set-cobra-3dp-x-2026",
+      "kind": "club_set",
+      "make": "Cobra",
+      "model": "3DP X",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 20.0,
+          "lie_deg": 62.0,
+          "offset_mm": 5.4,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 38.75
+        },
+        {
+          "club": "5i",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 23.0,
+          "lie_deg": 62.5,
+          "offset_mm": 4.7,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 26.0,
+          "lie_deg": 63.0,
+          "offset_mm": 4.0,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 37.75
+        },
+        {
+          "club": "7i",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 29.0,
+          "lie_deg": 63.5,
+          "offset_mm": 3.3,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 37.25
+        },
+        {
+          "club": "8i",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 33.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.8,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 36.75
+        },
+        {
+          "club": "9i",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 38.0,
+          "lie_deg": 64.5,
+          "offset_mm": 2.4,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 36.25
+        },
+        {
+          "club": "pw",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 43.0,
+          "lie_deg": 65.0,
+          "offset_mm": 2.1,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 36.0
+        },
+        {
+          "club": "gw",
+          "make": "Cobra",
+          "model": "3DP X",
+          "model_year": 2026,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 48.0,
+          "lie_deg": 65.0,
+          "offset_mm": 1.8,
+          "shaft_model": "KBS TOUR LITE",
+          "shaft_material": "steel",
+          "shaft_weight_g": 105.0,
+          "length_in": 35.75
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://www.cobragolf.com/products/cobra-3dp-x-irons",
+          "title": "COBRA 3DP X Irons – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:46:46Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.shaft_model",
+            "clubs.*.shaft_material",
+            "clubs.*.shaft_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:46:46Z",
+      "raw_dir": "raw/club-set-cobra-3dp-x-2026",
+      "notes": "The product page heads the model COBRA 3DP X Irons. It is irons only, so the stored model stays 3DP X. The 3DP collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 9 January is not stored. Each spec row names one shaft, KBS TOUR LITE, in S and R, so flex is blank. Both shaft rows print 105g, which is stored. The column is STEEL. Custom graphite is not the stock row. The shaft table prints tip .370 and .355; tip has no field. No head weight is printed. Grip, swing weight and bounce are not printed. The table prints RH/LH. The page calls this a Super Game Improvement iron in a compact player's-inspired shape, so the shape is game improvement. The compare block's muscle-back line is the other head and is not stored."
+    },
+    {
+      "finding_id": "club-set-cobra-king-2026",
+      "kind": "club_set",
+      "make": "Cobra",
+      "model": "KING",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 19.0,
+          "lie_deg": 62.0,
+          "offset_mm": 5.4,
+          "length_in": 39.25
+        },
+        {
+          "club": "5i",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 21.5,
+          "lie_deg": 62.5,
+          "offset_mm": 4.6,
+          "length_in": 38.5
+        },
+        {
+          "club": "6i",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 24.5,
+          "lie_deg": 63.0,
+          "offset_mm": 3.9,
+          "length_in": 37.75
+        },
+        {
+          "club": "7i",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 27.5,
+          "lie_deg": 63.5,
+          "offset_mm": 3.2,
+          "length_in": 37.25
+        },
+        {
+          "club": "8i",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 32.0,
+          "lie_deg": 64.0,
+          "offset_mm": 2.7,
+          "length_in": 36.75
+        },
+        {
+          "club": "9i",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 37.0,
+          "lie_deg": 64.5,
+          "offset_mm": 2.1,
+          "length_in": 36.25
+        },
+        {
+          "club": "pw",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 42.5,
+          "lie_deg": 65.0,
+          "offset_mm": 1.6,
+          "length_in": 36.0
+        },
+        {
+          "club": "gw",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 48.0,
+          "lie_deg": 65.0,
+          "offset_mm": 1.1,
+          "length_in": 35.75
+        },
+        {
+          "club": "sw",
+          "make": "Cobra",
+          "model": "KING",
+          "model_year": 2026,
+          "head_type": "traditional shape",
+          "loft_deg": 54.0,
+          "lie_deg": 65.0,
+          "offset_mm": 1.1,
+          "length_in": 35.5
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cobragolf.com/products/king-irons",
+          "title": "KING Irons – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:48:50Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:48:50Z",
+      "raw_dir": "raw/club-set-cobra-king-2026",
+      "notes": "The product page heads the model KING Irons. It is irons only, so the stored model stays KING. The KING Irons collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 6 February is not stored. The page says a traditional shape and a super playable iron. It does not say game improvement, cavity back, or blade, so head shape is blank. Each row names a steel shaft and three graphite shafts, so shaft, flex, material and weight are blank. Steel swing weight is D2.5 and the graphite column prints D3, D2.5 and D1.5, so swing weight is blank. 80g is the catapult weight, not a head weight. Bounce is described and not numbered. A SuperStroke Crossline 360 Black STD 60R heading has only a star rating, and the configurator names no grip, so grip is blank. Stock set comps print Steel 4-PW, Steel 5-GW, and Graphite 5-PW with GW. The spec table also prints an SW, which is stored. The table prints RH/LH."
+    },
+    {
+      "finding_id": "club-set-cobra-king-max-2026",
+      "kind": "club_set",
+      "make": "Cobra",
+      "model": "KING MAX",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 21.0,
+          "lie_deg": 62.5,
+          "offset_mm": 7.6,
+          "length_in": 39.25
+        },
+        {
+          "club": "5i",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 23.5,
+          "lie_deg": 63.0,
+          "offset_mm": 6.7,
+          "length_in": 38.5
+        },
+        {
+          "club": "6i",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 26.5,
+          "lie_deg": 63.5,
+          "offset_mm": 5.9,
+          "length_in": 37.75
+        },
+        {
+          "club": "7i",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 29.5,
+          "lie_deg": 64.0,
+          "offset_mm": 5.2,
+          "length_in": 37.25
+        },
+        {
+          "club": "8i",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 34.0,
+          "lie_deg": 64.5,
+          "offset_mm": 4.5,
+          "length_in": 36.75
+        },
+        {
+          "club": "9i",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 39.0,
+          "lie_deg": 65.0,
+          "offset_mm": 3.8,
+          "length_in": 36.25
+        },
+        {
+          "club": "pw",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 44.5,
+          "lie_deg": 65.0,
+          "offset_mm": 3.2,
+          "length_in": 36.0
+        },
+        {
+          "club": "gw",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 50.0,
+          "lie_deg": 65.0,
+          "offset_mm": 2.6,
+          "length_in": 35.75
+        },
+        {
+          "club": "sw",
+          "make": "Cobra",
+          "model": "KING MAX",
+          "model_year": 2026,
+          "head_type": "oversized",
+          "loft_deg": 56.0,
+          "lie_deg": 65.0,
+          "offset_mm": 2.1,
+          "length_in": 35.5
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.cobragolf.com/products/king-max-irons",
+          "title": "KING MAX Irons – COBRA Golf",
+          "retrieved_at": "2026-12-01T00:50:03Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T00:50:03Z",
+      "raw_dir": "raw/club-set-cobra-king-max-2026",
+      "notes": "The product page heads the model KING MAX Irons. It is irons only, so the stored model stays KING MAX. The KING Irons collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 6 February is not stored. The page says an oversized shape and a super playable iron, and 2-degree weaker lofts versus the standard KING iron. It does not say game improvement or super game improvement, so head shape is blank. The stored lofts are the table's own, not a 2-degree shift applied to another head. Each row names a steel shaft and three graphite shafts, so shaft, flex, material and weight are blank. Steel swing weight is D2.5 and the graphite column prints D3, D2.5 and D1.5, so swing weight is blank. 80g is the catapult weight, not a head weight. Bounce is described and not numbered. The configurator names no grip. Stock set comps print Steel 5-GW and Graphite 5-PW with GW. The spec table also prints a 4 and an SW, which are stored. The table prints RH/LH. Women's KING MAX is a separate product and its table was not read."
     },
     {
       "finding_id": "club-set-cobra-king-tec-hybrid-2025",

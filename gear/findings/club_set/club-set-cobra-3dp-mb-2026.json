@@ -1,0 +1,160 @@
+{
+  "finding_id": "club-set-cobra-3dp-mb-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "3DP MB",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 24.0,
+      "lie_deg": 60.5,
+      "offset_mm": 3.0,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 38.75
+    },
+    {
+      "club": "5i",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 27.0,
+      "lie_deg": 61.0,
+      "offset_mm": 2.8,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 30.0,
+      "lie_deg": 61.5,
+      "offset_mm": 2.5,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 37.75
+    },
+    {
+      "club": "7i",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 34.0,
+      "lie_deg": 62.0,
+      "offset_mm": 2.2,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 37.25
+    },
+    {
+      "club": "8i",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 38.0,
+      "lie_deg": 62.5,
+      "offset_mm": 1.9,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 36.75
+    },
+    {
+      "club": "9i",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 42.0,
+      "lie_deg": 63.0,
+      "offset_mm": 1.6,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 36.25
+    },
+    {
+      "club": "pw",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 46.0,
+      "lie_deg": 63.5,
+      "offset_mm": 1.6,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "Cobra",
+      "model": "3DP MB",
+      "model_year": 2026,
+      "head_type": "muscle back blade",
+      "loft_deg": 50.0,
+      "lie_deg": 63.5,
+      "offset_mm": 1.6,
+      "shaft_model": "KBS $-TAPER",
+      "shaft_material": "steel",
+      "shaft_flex": "stiff",
+      "shaft_weight_g": 120.0,
+      "length_in": 35.75
+    }
+  ],
+  "appearance": {
+    "head_shape": "blade"
+  },
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/cobra-3dp-mb-irons",
+      "title": "COBRA 3DP MB Irons – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:44:49Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.shaft_model",
+        "clubs.*.shaft_material",
+        "clubs.*.shaft_flex",
+        "clubs.*.shaft_weight_g",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:44:49Z",
+  "raw_dir": "raw/club-set-cobra-3dp-mb-2026",
+  "notes": "The product page heads the model COBRA 3DP MB Irons. It is irons only, so the stored model stays 3DP MB. The 3DP collection labels that product 2026 Irons. The product page prints no year and no retail day, so the sweep note's 9 January is not stored. Each spec row names one steel shaft, S - KBS $-TAPER, and the shaft table prints only S at 120g, stored as stiff and 120. The footnote offers custom steel and graphite, which are not that row. The shaft table prints tip .335 and the footnote says custom .355 taper tip; tip has no field. 60g is saved weight replaced with tungsten, not a head weight. Grip, swing weight and bounce are not printed. The table prints RH/LH. The compare block also names a second head; that column is not stored. The prose calls this head the smallest muscle back blade, so the shape is blade."
+}

@@ -5207,7 +5207,8 @@
       "type": "irons",
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/06/cobra-adds-to-3d-printed-iron-range-with-tour-inspired-3dp-mb-x-models-max-homa",
       "note": "retail Jan 9, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-3dp-mb-2026"
     },
     {
       "id": "club-set-cobra-3dp-x-2026",
@@ -5219,7 +5220,8 @@
       "type": "irons",
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/06/cobra-adds-to-3d-printed-iron-range-with-tour-inspired-3dp-mb-x-models-max-homa",
       "note": "retail Jan 9, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-3dp-x-2026"
     },
     {
       "id": "club-set-cobra-king-2026",
@@ -5231,7 +5233,8 @@
       "type": "irons",
       "source": "https://golf.com/gear/irons/cobras-king-max-irons-2026-3d-printing",
       "note": "game-improvement irons; retail Feb 6, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-king-2026"
     },
     {
       "id": "club-set-cobra-king-max-2026",
@@ -5243,7 +5246,8 @@
       "type": "irons",
       "source": "https://golf.com/gear/irons/cobras-king-max-irons-2026-3d-printing",
       "note": "super game-improvement; retail Feb 6, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-king-max-2026"
     },
     {
       "id": "club-set-cobra-king-wedges-2025",
