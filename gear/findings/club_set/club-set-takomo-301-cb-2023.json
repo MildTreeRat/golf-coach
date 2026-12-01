@@ -1,0 +1,143 @@
+{
+  "finding_id": "club-set-takomo-301-cb-2023",
+  "kind": "club_set",
+  "make": "Takomo",
+  "model": "301 CB",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 23.0,
+      "lie_deg": 61.0,
+      "offset_mm": 2.4,
+      "head_weight_g": 248.5,
+      "length_in": 38.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "5i",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 26.0,
+      "lie_deg": 61.5,
+      "offset_mm": 2.2,
+      "head_weight_g": 254.5,
+      "length_in": 38.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "6i",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 30.0,
+      "lie_deg": 62.0,
+      "offset_mm": 1.9,
+      "head_weight_g": 260.5,
+      "length_in": 37.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "7i",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 34.0,
+      "lie_deg": 62.5,
+      "offset_mm": 1.8,
+      "head_weight_g": 267.0,
+      "length_in": 37.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "8i",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 38.0,
+      "lie_deg": 63.0,
+      "offset_mm": 1.7,
+      "head_weight_g": 276.5,
+      "length_in": 36.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "9i",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 42.0,
+      "lie_deg": 63.5,
+      "offset_mm": 1.5,
+      "head_weight_g": 282.5,
+      "length_in": 36.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "pw",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 47.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.3,
+      "head_weight_g": 286.5,
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline"
+    }
+  ],
+  "appearance": {
+    "head_shape": "players_cavity"
+  },
+  "sources": [
+    {
+      "url": "https://takomogolf.com/products/iron-301-cb",
+      "title": "Takomo Iron 301 CB",
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T05:07:19Z",
+  "raw_dir": "raw/club-set-takomo-301-cb-2023",
+  "notes": "The page titles it Iron 301 CB. The stored model stays 301 CB. The set is 4-PW. Type is Players' cavity back, so the shape is a players cavity. Characteristics say one-piece forged cavity back, so the head type is one-piece forged. Body material is One Piece Forged S20C Carbon Steel. This page does not list the 301 Combo as a variant. Several shafts are named, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The product page prints no year. The about page's 2023 heading names the 301 Line. The 2026 Internet Invitational sentence and the delivery estimate are not the model year."
+}

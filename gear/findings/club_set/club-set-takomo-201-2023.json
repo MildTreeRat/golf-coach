@@ -1,0 +1,143 @@
+{
+  "finding_id": "club-set-takomo-201-2023",
+  "kind": "club_set",
+  "make": "Takomo",
+  "model": "201",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 22.0,
+      "lie_deg": 60.5,
+      "offset_mm": 2.5,
+      "head_weight_g": 248.5,
+      "length_in": 38.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "5i",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 25.0,
+      "lie_deg": 61.0,
+      "offset_mm": 2.5,
+      "head_weight_g": 254.5,
+      "length_in": 38.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "6i",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 28.0,
+      "lie_deg": 61.5,
+      "offset_mm": 2.0,
+      "head_weight_g": 260.5,
+      "length_in": 37.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "7i",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 32.0,
+      "lie_deg": 62.0,
+      "offset_mm": 2.0,
+      "head_weight_g": 267.0,
+      "length_in": 37.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "8i",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 36.0,
+      "lie_deg": 62.5,
+      "offset_mm": 2.0,
+      "head_weight_g": 276.5,
+      "length_in": 36.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "9i",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 41.0,
+      "lie_deg": 63.0,
+      "offset_mm": 2.0,
+      "head_weight_g": 282.5,
+      "length_in": 36.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "pw",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "head_type": "one-piece forged",
+      "set_composition": "4-PW",
+      "loft_deg": 46.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.0,
+      "head_weight_g": 286.5,
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline"
+    }
+  ],
+  "appearance": {
+    "head_shape": "players_cavity"
+  },
+  "sources": [
+    {
+      "url": "https://takomogolf.com/products/iron-201",
+      "title": "Takomo Iron 201",
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T05:07:19Z",
+  "raw_dir": "raw/club-set-takomo-201-2023",
+  "notes": "The page titles it Iron 201. The stored model stays 201. The set is 4-PW. Type is Players' cavity back, so the shape is a players cavity. Characteristics say one-piece forged, so that is the head type. Body material is Forged S20C Carbon Steel. The 5-iron offset cell prints 2,5, stored as 2.5 mm. The design line calls the package players' distance, and that line is not the shape. Several shafts are named, including two stock options, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The product page prints no year. The about page's 2023 heading, The 201 Irons Drop, dates it. A retailer table was not fetched."
+}

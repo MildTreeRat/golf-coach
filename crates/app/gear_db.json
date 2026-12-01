@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 59,
+  "revision": 60,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -27532,6 +27532,149 @@
       "notes": "The page title is ZXiU Utility Irons. The stored model stays ZXiU. The page says a blade-like design, which is not the blade head shape, so head shape is blank. Each row prints a steel length and a graphite length, so length is blank. The steel lengths are 39.75\", 39.25\" and 38.75\". The graphite lengths are 40.25\", 39.75\" and 39.25\". The page names two shafts, True Temper Dynamic Gold Mid 100 and Mitsubishi MMT Utility 90/80, so the shaft, flex, material and weight are blank. Every swing-weight cell prints D1. Offset is 3.6 mm on every row. The tungsten sentence prints no gram, so head weight is blank. Tour V.T. Sole mentions bounce angles and prints no bounce number. The grip weight of 52 g is the grip's. The compare cards name the other ZXi irons and print no loft table, so none of their numbers are stored. The previous-model page was not fetched. The estimated ship date of 12/7/2026 is not a spec field. These figures are this page's table."
     },
     {
+      "finding_id": "club-set-takomo-101-mkii-2026",
+      "kind": "club_set",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "5i",
+          "make": "Takomo",
+          "model": "101 MKII",
+          "model_year": 2026,
+          "head_type": "hollow-body",
+          "set_composition": "5-GW",
+          "loft_deg": 23.0,
+          "lie_deg": 61.5,
+          "offset_mm": 5.0,
+          "head_weight_g": 257.0,
+          "length_in": 38.375,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "6i",
+          "make": "Takomo",
+          "model": "101 MKII",
+          "model_year": 2026,
+          "head_type": "hollow-body",
+          "set_composition": "5-GW",
+          "loft_deg": 26.0,
+          "lie_deg": 62.0,
+          "offset_mm": 4.3,
+          "head_weight_g": 265.0,
+          "length_in": 37.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "7i",
+          "make": "Takomo",
+          "model": "101 MKII",
+          "model_year": 2026,
+          "head_type": "hollow-body",
+          "set_composition": "5-GW",
+          "loft_deg": 29.0,
+          "lie_deg": 62.5,
+          "offset_mm": 3.4,
+          "head_weight_g": 272.0,
+          "length_in": 37.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "8i",
+          "make": "Takomo",
+          "model": "101 MKII",
+          "model_year": 2026,
+          "head_type": "hollow-body",
+          "set_composition": "5-GW",
+          "loft_deg": 33.0,
+          "lie_deg": 63.0,
+          "offset_mm": 2.7,
+          "head_weight_g": 278.0,
+          "length_in": 36.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "9i",
+          "make": "Takomo",
+          "model": "101 MKII",
+          "model_year": 2026,
+          "head_type": "hollow-body",
+          "set_composition": "5-GW",
+          "loft_deg": 38.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.0,
+          "head_weight_g": 286.0,
+          "length_in": 36.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "pw",
+          "make": "Takomo",
+          "model": "101 MKII",
+          "model_year": 2026,
+          "head_type": "hollow-body",
+          "set_composition": "5-GW",
+          "loft_deg": 43.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.5,
+          "head_weight_g": 290.0,
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "gw",
+          "make": "Takomo",
+          "model": "101 MKII",
+          "model_year": 2026,
+          "head_type": "hollow-body",
+          "set_composition": "5-GW",
+          "loft_deg": 48.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.5,
+          "head_weight_g": 297.0,
+          "length_in": 35.5,
+          "grip": "Lamkin Crossline"
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://takomogolf.com/products/iron-101-mkii",
+          "title": "Takomo Iron 101 MKII",
+          "retrieved_at": "2026-12-01T05:07:19Z",
+          "fields": [
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.gw",
+            "clubs.*.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "raw_dir": "raw/club-set-takomo-101-mkii-2026",
+      "notes": "The page titles it Iron 101 MKII. The stored model stays 101 MKII. The set is 5-GW, seven clubs. G is the gap wedge. There is no 4-iron. The page calls it a game-improvement iron, so the shape is game improvement. The tech line says a hollow-body design, so the head type is hollow-body. Body material is a 431 cast body. Face thickness is not a field. Several shafts are named, and their swing weights differ, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The page calls it the Best Game-Improvement Iron of 2026. The about page's 2026 heading is The Next-Gen 101 & 201. The delivery estimate is not a spec field. A fitting-chart ladies length was not fetched."
+    },
+    {
       "finding_id": "club-set-takomo-101u-driving-iron-2023",
       "kind": "club_set",
       "make": "Takomo",
@@ -27665,6 +27808,149 @@
       "retrieved_at": "2026-12-01T05:04:02Z",
       "raw_dir": "raw/club-set-takomo-101u-driving-iron-2023",
       "notes": "The product page heads it Iron 101U Driving Iron. The stored model stays 101U Driving Iron. The clubs are the 2, the 3 and the 4, and they are slots, not loft variants of one club. Lofts are 18°, 20° and 22°. Lies are 60°, 60.5° and 61°. Lengths are 39.75\", 39.25\" and 38.75\", including the grip. Head weight is 240 g, 247 g and 254 g. Offset is printed 4 mm. The page calls it a hollow-body driving iron, so the head type is hollow-body. Utility driving iron is the type line and is not a head shape. Shiny and metallic is not a finish. The shaft heading is KBS Hybrid and the material cell is Graphite. Regular, Stiff and X-stiff are listed, at 75 g, 85 g and 85 g, so flex and shaft weight are blank. Standard swing weight is D2 on every flex row. The grip heading is Lamkin Crossline, one size. Hosel size .370\" is the tip diameter, and the page does not say the hosel is adjustable, so the hosel is blank. GolfLink's table prints the same lofts, lies, lengths and D2. It names the shaft KBS Tour Graphite Hybrid. The maker's heading is KBS Hybrid, so that is stored. The Iron 101 4-iron on that page is 20.5° and 38.5\" and is not this club. A reviewer's 80 g is not the table. Right-handed only is not a field. The product page prints no year. GolfLink says the iron was released in September of 2023, so the year stays 2023. That month and the article's 19 October 2023 are not spec fields. The shipping estimate is not the model year. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-takomo-201-2023",
+      "kind": "club_set",
+      "make": "Takomo",
+      "model": "201",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Takomo",
+          "model": "201",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 22.0,
+          "lie_deg": 60.5,
+          "offset_mm": 2.5,
+          "head_weight_g": 248.5,
+          "length_in": 38.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "5i",
+          "make": "Takomo",
+          "model": "201",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 25.0,
+          "lie_deg": 61.0,
+          "offset_mm": 2.5,
+          "head_weight_g": 254.5,
+          "length_in": 38.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "6i",
+          "make": "Takomo",
+          "model": "201",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 28.0,
+          "lie_deg": 61.5,
+          "offset_mm": 2.0,
+          "head_weight_g": 260.5,
+          "length_in": 37.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "7i",
+          "make": "Takomo",
+          "model": "201",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 32.0,
+          "lie_deg": 62.0,
+          "offset_mm": 2.0,
+          "head_weight_g": 267.0,
+          "length_in": 37.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "8i",
+          "make": "Takomo",
+          "model": "201",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 36.0,
+          "lie_deg": 62.5,
+          "offset_mm": 2.0,
+          "head_weight_g": 276.5,
+          "length_in": 36.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "9i",
+          "make": "Takomo",
+          "model": "201",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 41.0,
+          "lie_deg": 63.0,
+          "offset_mm": 2.0,
+          "head_weight_g": 282.5,
+          "length_in": 36.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "pw",
+          "make": "Takomo",
+          "model": "201",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 46.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.0,
+          "head_weight_g": 286.5,
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline"
+        }
+      ],
+      "appearance": {
+        "head_shape": "players_cavity"
+      },
+      "sources": [
+        {
+          "url": "https://takomogolf.com/products/iron-201",
+          "title": "Takomo Iron 201",
+          "retrieved_at": "2026-12-01T05:07:19Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "raw_dir": "raw/club-set-takomo-201-2023",
+      "notes": "The page titles it Iron 201. The stored model stays 201. The set is 4-PW. Type is Players' cavity back, so the shape is a players cavity. Characteristics say one-piece forged, so that is the head type. Body material is Forged S20C Carbon Steel. The 5-iron offset cell prints 2,5, stored as 2.5 mm. The design line calls the package players' distance, and that line is not the shape. Several shafts are named, including two stock options, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The product page prints no year. The about page's 2023 heading, The 201 Irons Drop, dates it. A retailer table was not fetched."
     },
     {
       "finding_id": "club-set-takomo-201-mkii-2026",
@@ -27849,6 +28135,292 @@
       "retrieved_at": "2026-11-18T22:51:28Z",
       "raw_dir": "raw/club-set-takomo-201-mkii-2026",
       "notes": "Takomo's own page (takomogolf.com/products/iron-201-mkii) answered HTTP 429 on every fetch and no archived copy could be read, so every value is a review site's. Lofts, lies and lengths are golfergeeks.com's table (printed under 'Set Tested', no source named); its 7 iron loft agrees with golfalot and Breaking Eighty. Year 2026 is golfalot's 'Launch Date: January 2026' (NCG: 'The 2026 model'); the item gave none. Shaft and grip are golfalot's 'as standard'; it also mentions 'a choice of different shaft profiles', and reviewers' test sets had KBS Tour 120G stiff and KBS Tour Lite stiff, so flex, shaft material and weight are blank. Offset, head weight, swing weight and finish are blank because no readable page printed them as values (golfalot: 'brushed chrome effect', not classed chrome or satin). golfreviewsguide.com's '5-iron (22 degrees) to gap wedge (46 degrees)' disagrees with the rest and is not used."
+    },
+    {
+      "finding_id": "club-set-takomo-301-cb-2023",
+      "kind": "club_set",
+      "make": "Takomo",
+      "model": "301 CB",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Takomo",
+          "model": "301 CB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 23.0,
+          "lie_deg": 61.0,
+          "offset_mm": 2.4,
+          "head_weight_g": 248.5,
+          "length_in": 38.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "5i",
+          "make": "Takomo",
+          "model": "301 CB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 26.0,
+          "lie_deg": 61.5,
+          "offset_mm": 2.2,
+          "head_weight_g": 254.5,
+          "length_in": 38.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "6i",
+          "make": "Takomo",
+          "model": "301 CB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 30.0,
+          "lie_deg": 62.0,
+          "offset_mm": 1.9,
+          "head_weight_g": 260.5,
+          "length_in": 37.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "7i",
+          "make": "Takomo",
+          "model": "301 CB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 34.0,
+          "lie_deg": 62.5,
+          "offset_mm": 1.8,
+          "head_weight_g": 267.0,
+          "length_in": 37.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "8i",
+          "make": "Takomo",
+          "model": "301 CB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 38.0,
+          "lie_deg": 63.0,
+          "offset_mm": 1.7,
+          "head_weight_g": 276.5,
+          "length_in": 36.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "9i",
+          "make": "Takomo",
+          "model": "301 CB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 42.0,
+          "lie_deg": 63.5,
+          "offset_mm": 1.5,
+          "head_weight_g": 282.5,
+          "length_in": 36.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "pw",
+          "make": "Takomo",
+          "model": "301 CB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 47.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.3,
+          "head_weight_g": 286.5,
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline"
+        }
+      ],
+      "appearance": {
+        "head_shape": "players_cavity"
+      },
+      "sources": [
+        {
+          "url": "https://takomogolf.com/products/iron-301-cb",
+          "title": "Takomo Iron 301 CB",
+          "retrieved_at": "2026-12-01T05:07:19Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "raw_dir": "raw/club-set-takomo-301-cb-2023",
+      "notes": "The page titles it Iron 301 CB. The stored model stays 301 CB. The set is 4-PW. Type is Players' cavity back, so the shape is a players cavity. Characteristics say one-piece forged cavity back, so the head type is one-piece forged. Body material is One Piece Forged S20C Carbon Steel. This page does not list the 301 Combo as a variant. Several shafts are named, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The product page prints no year. The about page's 2023 heading names the 301 Line. The 2026 Internet Invitational sentence and the delivery estimate are not the model year."
+    },
+    {
+      "finding_id": "club-set-takomo-301-mb-2023",
+      "kind": "club_set",
+      "make": "Takomo",
+      "model": "301 MB",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Takomo",
+          "model": "301 MB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 23.0,
+          "lie_deg": 61.0,
+          "offset_mm": 2.4,
+          "head_weight_g": 248.5,
+          "length_in": 38.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "5i",
+          "make": "Takomo",
+          "model": "301 MB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 26.0,
+          "lie_deg": 61.5,
+          "offset_mm": 2.2,
+          "head_weight_g": 254.5,
+          "length_in": 38.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "6i",
+          "make": "Takomo",
+          "model": "301 MB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 30.0,
+          "lie_deg": 62.0,
+          "offset_mm": 1.9,
+          "head_weight_g": 260.5,
+          "length_in": 37.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "7i",
+          "make": "Takomo",
+          "model": "301 MB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 34.0,
+          "lie_deg": 62.5,
+          "offset_mm": 1.8,
+          "head_weight_g": 267.0,
+          "length_in": 37.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "8i",
+          "make": "Takomo",
+          "model": "301 MB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 38.0,
+          "lie_deg": 63.0,
+          "offset_mm": 1.7,
+          "head_weight_g": 276.5,
+          "length_in": 36.75,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "9i",
+          "make": "Takomo",
+          "model": "301 MB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 42.0,
+          "lie_deg": 63.5,
+          "offset_mm": 1.5,
+          "head_weight_g": 282.5,
+          "length_in": 36.25,
+          "grip": "Lamkin Crossline"
+        },
+        {
+          "club": "pw",
+          "make": "Takomo",
+          "model": "301 MB",
+          "model_year": 2023,
+          "head_type": "one-piece forged",
+          "set_composition": "4-PW",
+          "loft_deg": 47.0,
+          "lie_deg": 64.0,
+          "offset_mm": 1.3,
+          "head_weight_g": 286.5,
+          "length_in": 36.0,
+          "grip": "Lamkin Crossline"
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade"
+      },
+      "sources": [
+        {
+          "url": "https://takomogolf.com/products/iron-301-mb",
+          "title": "Takomo Iron 301 MB",
+          "retrieved_at": "2026-12-01T05:07:19Z",
+          "fields": [
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "raw_dir": "raw/club-set-takomo-301-mb-2023",
+      "notes": "The page titles it Iron 301 MB. The stored model stays 301 MB. The set is 4-PW, seven clubs. Type is Players' muscle back, and the page calls it a blade, so the shape is a blade. Characteristics say one-piece forged muscle back blade, so the head type is one-piece forged. Body material is One Piece Forged S20C Carbon Steel. The spec table is this page's. This page does not list the 301 Combo as a variant. Several shafts are named, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The product page prints no year. The about page's 2023 heading names the 301 Line. The delivery estimate is not the model year."
     },
     {
       "finding_id": "club-set-taylormade-brnr-mini-2023",

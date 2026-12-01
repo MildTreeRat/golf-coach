@@ -8229,7 +8229,8 @@
       "type": "irons",
       "source": "https://takomogolf.com/pages/about-us",
       "note": "Maker timeline: 'The 201 Irons Drop' in 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-takomo-201-2023"
     },
     {
       "id": "club-set-takomo-301-cb-2023",
@@ -8241,7 +8242,8 @@
       "type": "irons",
       "source": "https://takomogolf.com/pages/about-us",
       "note": "Maker timeline: '301 Line' 2023; reviewed by MyGolfSpy in July 2023. 301 Combo is a variant",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-takomo-301-cb-2023"
     },
     {
       "id": "club-set-takomo-301-mb-2023",
@@ -8253,7 +8255,8 @@
       "type": "irons",
       "source": "https://takomogolf.com/pages/about-us",
       "note": "Maker timeline: '301 Line' 2023; the 301 Combo set is a variant",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-takomo-301-mb-2023"
     },
     {
       "id": "club-set-takomo-101-mkii-2026",
@@ -8265,7 +8268,8 @@
       "type": "irons",
       "source": "https://mygolfspy.com/news-opinion/these-three-new-irons-sets-show-takomo-is-growing-up/",
       "note": "Launched 7 Jan 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-takomo-101-mkii-2026"
     },
     {
       "id": "club-set-takomo-201-mkii-2026",

@@ -1,0 +1,143 @@
+{
+  "finding_id": "club-set-takomo-101-mkii-2026",
+  "kind": "club_set",
+  "make": "Takomo",
+  "model": "101 MKII",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "5i",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "5-GW",
+      "loft_deg": 23.0,
+      "lie_deg": 61.5,
+      "offset_mm": 5.0,
+      "head_weight_g": 257.0,
+      "length_in": 38.375,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "6i",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "5-GW",
+      "loft_deg": 26.0,
+      "lie_deg": 62.0,
+      "offset_mm": 4.3,
+      "head_weight_g": 265.0,
+      "length_in": 37.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "7i",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "5-GW",
+      "loft_deg": 29.0,
+      "lie_deg": 62.5,
+      "offset_mm": 3.4,
+      "head_weight_g": 272.0,
+      "length_in": 37.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "8i",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "5-GW",
+      "loft_deg": 33.0,
+      "lie_deg": 63.0,
+      "offset_mm": 2.7,
+      "head_weight_g": 278.0,
+      "length_in": 36.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "9i",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "5-GW",
+      "loft_deg": 38.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.0,
+      "head_weight_g": 286.0,
+      "length_in": 36.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "pw",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "5-GW",
+      "loft_deg": 43.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.5,
+      "head_weight_g": 290.0,
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "gw",
+      "make": "Takomo",
+      "model": "101 MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "5-GW",
+      "loft_deg": 48.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.5,
+      "head_weight_g": 297.0,
+      "length_in": 35.5,
+      "grip": "Lamkin Crossline"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://takomogolf.com/products/iron-101-mkii",
+      "title": "Takomo Iron 101 MKII",
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "fields": [
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.gw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T05:07:19Z",
+  "raw_dir": "raw/club-set-takomo-101-mkii-2026",
+  "notes": "The page titles it Iron 101 MKII. The stored model stays 101 MKII. The set is 5-GW, seven clubs. G is the gap wedge. There is no 4-iron. The page calls it a game-improvement iron, so the shape is game improvement. The tech line says a hollow-body design, so the head type is hollow-body. Body material is a 431 cast body. Face thickness is not a field. Several shafts are named, and their swing weights differ, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The page calls it the Best Game-Improvement Iron of 2026. The about page's 2026 heading is The Next-Gen 101 & 201. The delivery estimate is not a spec field. A fitting-chart ladies length was not fetched."
+}

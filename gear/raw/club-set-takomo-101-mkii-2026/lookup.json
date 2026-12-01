@@ -1,0 +1,66 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Takomo",
+    "model": "101 MKII",
+    "model_year": 2026,
+    "note": "Launched 7 Jan 2026",
+    "source": "https://mygolfspy.com/news-opinion/these-three-new-irons-sets-show-takomo-is-growing-up/"
+  },
+  "searches": [
+    {
+      "query": "Takomo Iron 101 MKII specs loft lie length site:takomogolf.com",
+      "results": [
+        {
+          "title": "Takomo Iron 101 MKII",
+          "url": "https://takomogolf.com/products/iron-101-mkii"
+        },
+        {
+          "title": "Takomo Iron Lofts by Model",
+          "url": "https://takomogolf.com/blogs/articles/takomo-iron-lofts"
+        },
+        {
+          "title": "Iron 101 MKII Customized",
+          "url": "https://takomogolf.com/products/iron-101-mkii-customized"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://takomogolf.com/products/iron-101-mkii",
+      "title": "Takomo Iron 101 MKII",
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "used": true,
+      "quoted": "Iron 101 MKII\n\nGame-Improvement Iron • 5-G Set (7 clubs)\n\n# Iron 101 MKII\n\nLaunch balls with confidence. Say hello to the Best Game-Improvement Iron of 2026, as named by MyGolfSpy.\n\nThis set includes 7 clubs, from a 5-iron to a gap wedge.\n\nIrons in set 5-GW\n\n- Tech in short: Hollow-body design and variable face thickness for maximum forgiveness and distance.\n- Design: Giving you all the benefits of a game-improvement iron without the clunky looks.\n\n### Iron 101 MKII - Clubs\n\nBody Material\n\n431 cast body in all lofts\n\nFace Material\n\nCast 17-4 VFT face plate in 5-8, Cast 17-4 flat face in 9-G\n\nHosel size\n\n.370\"\n\n| Loft | #5 | #6 | #7 | #8 | #9 | #P | #G |\n| Head weight (g) | 257 | 265 | 272 | 278 | 286 | 290 | 297 |\n| Length (\") incl. grip | 38.375 | 37.75 | 37.25 | 36.75 | 36.25 | 36 | 35.5 |\n| Lie (°) | 61.5 | 62 | 62.5 | 63 | 63.5 | 64 | 64 |\n| Loft (°) | 23 | 26 | 29 | 33 | 38 | 43 | 48 |\n| Offset (mm) | 5 | 4.3 | 3.4 | 2.7 | 2 | 1.5 | 1.5 |\n| Face thickness | Variable | Variable | Variable | Variable | Constant | Constant | Constant |\n\n### Iron 101 MKII - KBS Tour\nShaft Material Steel\nAvailability Stock option\nStandard swing weight D3\n\n### Iron 101 MKII - KBS Tour Lite\nShaft Material Steel\nAvailability Stock option\nStandard swing weight D2\n\n### Iron 101 MKII - True Temper Denali Silver\nShaft Material Graphite\nAvailability Custom option\n\n### Iron 101 MKII - Mitsubishi MMT\nShaft Material Graphite\nAvailability Custom option\n\n### Iron 101 MKII - Lamkin Crossline\nAvailability Regular/Midsize as stock options,Oversize as a custom option\n",
+      "read": {
+        "clubs": "5, 6, 7, 8, 9, P, G",
+        "loft": "23, 26, 29, 33, 38, 43, 48",
+        "lie": "61.5, 62, 62.5, 63, 63.5, 64, 64",
+        "length": "38.375, 37.75, 37.25, 36.75, 36.25, 36, 35.5",
+        "offset": "5, 4.3, 3.4, 2.7, 2, 1.5, 1.5",
+        "head_weight": "257, 265, 272, 278, 286, 290, 297",
+        "shape": "Game-Improvement Iron",
+        "head_type": "Hollow-body design",
+        "grip": "Lamkin Crossline",
+        "year_words": "Best Game-Improvement Iron of 2026"
+      }
+    },
+    {
+      "url": "https://takomogolf.com/pages/about-us",
+      "title": "About Takomo Golf",
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "used": true,
+      "quoted": "2026\n\n### The Next-Gen 101 & 201\n\nYears in the making, the next-generation of the popular iron sets arrives.\n\n### 101 MKII Takes the Top Spot\n\nNamed the Best Game-Improvement Iron of 2026 by MyGolfSpy.\n",
+      "read": {
+        "year": "2026 The Next-Gen 101 & 201"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://takomogolf.com/products/iron-101-mkii",
+    "words": "Best Game-Improvement Iron of 2026"
+  },
+  "answer": "FOUND club-set-takomo-101-mkii-2026: 7 slots, 5-GW, values from this product page; blank: shaft, flex, shaft weight, swing weight, hosel, finish. No 4-iron. G is the gap wedge."
+}

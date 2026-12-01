@@ -1,0 +1,99 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Takomo",
+    "model": "201",
+    "model_year": 2023,
+    "note": "Maker timeline: 'The 201 Irons Drop' in 2023",
+    "source": "https://takomogolf.com/pages/about-us"
+  },
+  "searches": [
+    {
+      "query": "Takomo 201 irons 2023 specifications loft lie length site:takomogolf.com",
+      "results": [
+        {
+          "title": "Takomo Iron 201",
+          "url": "https://takomogolf.com/products/iron-201"
+        },
+        {
+          "title": "Takomo Iron Lofts by Model",
+          "url": "https://takomogolf.com/blogs/articles/takomo-iron-lofts"
+        },
+        {
+          "title": "Iron 201 Customized",
+          "url": "https://takomogolf.com/products/iron-201-customized"
+        }
+      ]
+    },
+    {
+      "query": "Takomo Golf 201 irons specs loft lie offset 2023",
+      "results": [
+        {
+          "title": "Takomo Iron 201 Iron Set | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/iron-sets/takomo-iron-201-iron-set"
+        },
+        {
+          "title": "Takomo Iron 201",
+          "url": "https://takomogolf.com/products/iron-201"
+        }
+      ]
+    },
+    {
+      "query": "Takomo Iron 201 product page specs",
+      "results": [
+        {
+          "title": "Takomo Iron 201",
+          "url": "https://takomogolf.com/products/iron-201"
+        },
+        {
+          "title": "Iron 201 Customized",
+          "url": "https://takomogolf.com/products/iron-201-customized"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://takomogolf.com/products/iron-201",
+      "title": "Takomo Iron 201",
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "used": true,
+      "quoted": "# Iron 201\n\nAll iron sets come in a 4-PW configuration.\n\nIrons in set 4-PW\n\n- Type: Players’ cavity back iron.\n- Characteristics: One-piece forged with strong perimeter weighting for ample forgiveness.\n- Design: The same clean Scandinavian design of the 101 but put into a slimmer players’ distance package.\n\n### Iron 201 - Clubs\n\nBody Material\n\nForged S20C Carbon Steel\n\nHosel size\n\n.370\"\n\n| Loft | #4 | #5 | #6 | #7 | #8 | #9 | #P |\n| Head weight (g) | 248.5 | 254.5 | 260.5 | 267 | 276.5 | 282.5 | 286.5 |\n| Length (\") incl. grip | 38.75 | 38.25 | 37.75 | 37.25 | 36.75 | 36.25 | 36 |\n| Lie (°) | 60.5 | 61 | 61.5 | 62 | 62.5 | 63 | 63.5 |\n| Loft (°) | 22 | 25 | 28 | 32 | 36 | 41 | 46 |\n| Offset (mm) | 2.5 | 2,5 | 2 | 2 | 2 | 2 | 2 |\n\n### Iron 201 (old version) - KBS Tour\nShaft Material Steel\nAvailability Stock option\n\n### Iron 201 (old version) - KBS Tour Lite\nShaft Material Steel\nAvailability Stock option\n\n### Iron 201 (old version) - KBS C-Taper\nAvailability Custom option\n\n### Iron 201 (old version) - KBS C-Taper Lite\nAvailability Custom option\n\n### Iron 201 (old version) - Fujikura Atmos Red\nShaft Material Graphite\nAvailability Custom option\n\n### Iron 201 (old version) - Takomo Obsidian\nShaft Material Graphite\nAvailability Custom option\n\n### Iron 201 - Lamkin Crossline\nAvailability Regular/Midsize as stock options,Oversize as a custom option\n",
+      "read": {
+        "clubs": "4, 5, 6, 7, 8, 9, P",
+        "loft": "22, 25, 28, 32, 36, 41, 46",
+        "lie": "60.5, 61, 61.5, 62, 62.5, 63, 63.5",
+        "length": "38.75, 38.25, 37.75, 37.25, 36.75, 36.25, 36",
+        "offset": "2.5, 2,5, 2, 2, 2, 2, 2",
+        "head_weight": "248.5, 254.5, 260.5, 267, 276.5, 282.5, 286.5",
+        "type": "Players’ cavity back iron",
+        "head_type": "One-piece forged",
+        "grip": "Lamkin Crossline",
+        "hosel": ".370\""
+      }
+    },
+    {
+      "url": "https://takomogolf.com/pages/about-us",
+      "title": "About Takomo Golf",
+      "retrieved_at": "2026-12-01T05:07:19Z",
+      "used": true,
+      "quoted": "## Our timeline\n\n2023\n\n### The 201 Irons Drop\n\nMore feedback, more flex, zero fluff — for the ball-strikers who know what they want.\n",
+      "read": {
+        "year": "2023 The 201 Irons Drop"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": "2,5",
+      "value": 2.5,
+      "rule": "the comma is the decimal mark; the 4-iron cell prints 2.5"
+    }
+  ],
+  "dated_by": {
+    "url": "https://takomogolf.com/pages/about-us",
+    "words": "2023 The 201 Irons Drop"
+  },
+  "answer": "FOUND club-set-takomo-201-2023: 7 slots, values from 1 spec page; blank: shaft, flex, shaft weight, swing weight (more than one shaft), hosel (size only), finish"
+}
