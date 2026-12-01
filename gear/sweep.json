@@ -8294,7 +8294,8 @@
       "type": "irons",
       "source": "https://mygolfspy.com/news-opinion/these-three-new-irons-sets-show-takomo-is-growing-up/",
       "note": "Launched 7 Jan 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-takomo-201t-mkii-2026"
     },
     {
       "id": "club-set-takomo-101t",
@@ -8306,7 +8307,8 @@
       "type": "irons",
       "source": "https://web.archive.org/web/20230529063936/https://takomogolf.com/collections/irons",
       "note": "No page dates it; on sale by May 2023 (backordered). Its year is unconfirmed",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-takomo-101t"
     }
   ],
   "left_out": [

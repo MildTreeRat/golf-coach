@@ -1,0 +1,139 @@
+{
+  "finding_id": "club-set-takomo-201t-mkii-2026",
+  "kind": "club_set",
+  "make": "Takomo",
+  "model": "201T MKII",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Takomo",
+      "model": "201T MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 23.0,
+      "lie_deg": 61.0,
+      "offset_mm": 2.91,
+      "head_weight_g": 251.0,
+      "length_in": 38.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "5i",
+      "make": "Takomo",
+      "model": "201T MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 26.0,
+      "lie_deg": 61.5,
+      "offset_mm": 2.76,
+      "head_weight_g": 255.0,
+      "length_in": 38.375,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "6i",
+      "make": "Takomo",
+      "model": "201T MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 30.0,
+      "lie_deg": 62.0,
+      "offset_mm": 2.61,
+      "head_weight_g": 263.0,
+      "length_in": 37.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "7i",
+      "make": "Takomo",
+      "model": "201T MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 33.0,
+      "lie_deg": 62.5,
+      "offset_mm": 2.46,
+      "head_weight_g": 270.0,
+      "length_in": 37.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "8i",
+      "make": "Takomo",
+      "model": "201T MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 38.0,
+      "lie_deg": 63.0,
+      "offset_mm": 2.31,
+      "head_weight_g": 277.0,
+      "length_in": 36.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "9i",
+      "make": "Takomo",
+      "model": "201T MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 42.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.16,
+      "head_weight_g": 284.0,
+      "length_in": 36.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "pw",
+      "make": "Takomo",
+      "model": "201T MKII",
+      "model_year": 2026,
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 47.0,
+      "lie_deg": 64.0,
+      "offset_mm": 2.01,
+      "head_weight_g": 287.0,
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://takomogolf.com/products/iron-201t-mkii",
+      "title": "Takomo Iron 201T MKII",
+      "retrieved_at": "2026-12-01T05:15:40Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T05:15:40Z",
+  "raw_dir": "raw/club-set-takomo-201t-mkii-2026",
+  "notes": "The page titles it Iron 201T MKII. The stored model stays 201T MKII. The set is 4-PW. P is the pitching wedge. There is no gap wedge. The page says hollow-body forgiveness and a Players' Precision iron, and a blade-like look. Blade-like is not a blade. The lineup page calls it a cross between a players' cavity back and a players' distance iron, which is not a players cavity, so head shape is blank. The head type is hollow-body. Body material is a 17-4 cast body. Face thickness is not a field. The tungsten bar in 4-7 is not a head weight. Several shafts are named, and their swing weights differ, so shaft, flex, shaft weight and swing weight are blank. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. The lineup page is titled Takomo 2026 Irons and names this set. The about page's 2026 heading is The Next-Gen 101 & 201, which does not name the 201T. The delivery estimate is not a spec field. The loft article's 201 column was not stored."
+}

@@ -1,0 +1,89 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Takomo",
+    "model": "101T",
+    "model_year": null,
+    "note": "No page dates it; on sale by May 2023 (backordered). Its year is unconfirmed",
+    "source": "https://web.archive.org/web/20230529063936/https://takomogolf.com/collections/irons"
+  },
+  "searches": [
+    {
+      "query": "Takomo Iron 101T specs loft lie length site:takomogolf.com",
+      "results": [
+        {
+          "title": "Takomo Iron 101T",
+          "url": "https://takomogolf.com/products/iron-101t"
+        },
+        {
+          "title": "Most Forgiving Golf Irons 2023",
+          "url": "https://takomogolf.com/blogs/articles/most-forgiving-golf-irons-guide"
+        },
+        {
+          "title": "Original Takomo Irons",
+          "url": "https://takomogolf.com/pages/original-irons"
+        },
+        {
+          "title": "Archived irons collection, 29 May 2023",
+          "url": "https://web.archive.org/web/20230529063936/https://takomogolf.com/collections/irons"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://takomogolf.com/products/iron-101t",
+      "title": "Takomo Iron 101T",
+      "retrieved_at": "2026-12-01T05:15:40Z",
+      "used": true,
+      "quoted": "# Iron 101T\n\nThe 101T is a players' distance iron, packed with tech and engineered to keep balls on a rope.\n\nAll iron sets come in a 4-PW configuration.\n\nIrons in set 4-PW\n\nYour configuration\nIron 101T / Right / KBS Tour Lite Stiff\n\n## Speed and forgiveness in a sleek, players’ distance iron package.\n\nThis players' distance iron is designed to launch balls far and straight. Unlike the 101, it features a thinner top-line, shorter blade length, and less offset.\n\n431-stainless-steel body hides a weighting system that complements the hollow-body design.\n\n- Type: Players’ distance iron.\n- Characteristics: Hollow-body design. Long and forgiving in a sleek, subtle form factor.\n\n### Iron 101T - Clubs\n\nBody Material\n431 Stainless Steel\nFace Material\n450 Stainless Steel\nHosel size\n.370\"\n\n| Loft | #4 | #5 | #6 | #7 | #8 | #9 | #P |\n| Head weight (g) | 250 | 258 | 263 | 271 | 279 | 285 | 291 |\n| Length (\") incl. grip | 38.75 | 38.25 | 37.75 | 37.25 | 36.75 | 36.25 | 36 |\n| Lie (°) | 61 | 61.5 | 62 | 62.5 | 63 | 63.5 | 64 |\n| Loft (°) | 22 | 25 | 28 | 32 | 36 | 41 | 46 |\n| Offset (mm) | 3.3 | 3 | 2.7 | 2.4 | 2.2 | 1.9 | 1.6 |\n| Face thickness | Constant | Constant | Constant | Constant | Constant | Constant | Constant |\n\n### Iron 101T (old version) - KBS Tour\nShaft Material Steel\nAvailability Stock option\nRegular 120g D2; Stiff 130g D2; X-Stiff 133g D2\n\n### Iron 101T (old version) - KBS Tour Lite\nShaft Material Steel\nAvailability Stock option\nRegular 105g D1; Stiff 105g D1; X-Stiff 110g D1\n\n### Iron 101T - Lamkin Crossline\nAvailability Regular/Midsize as stock options, Oversize as a custom option\n\nEstimated delivery: 2026-12-04 – 2026-12-07",
+      "read": {
+        "clubs": "4, 5, 6, 7, 8, 9, P",
+        "loft": "22, 25, 28, 32, 36, 41, 46",
+        "lie": "61, 61.5, 62, 62.5, 63, 63.5, 64",
+        "length": "38.75, 38.25, 37.75, 37.25, 36.75, 36.25, 36",
+        "offset": "3.3, 3, 2.7, 2.4, 2.2, 1.9, 1.6",
+        "head_weight": "250, 258, 263, 271, 279, 285, 291",
+        "head_type": "Hollow-body design",
+        "type_line": "Players' distance iron",
+        "set": "4-PW",
+        "grip": "Lamkin Crossline"
+      }
+    },
+    {
+      "url": "https://takomogolf.com/blogs/articles/most-forgiving-golf-irons-guide",
+      "title": "Most Forgiving Golf Irons 2023",
+      "retrieved_at": "2026-12-01T05:15:40Z",
+      "used": false,
+      "quoted": "Most Forgiving Golf Irons 2023: Complete Guide\n\n## Takomo’s Picks for Most Forgiving Golf Irons In 2023\n\n### Advanced players keep the Iron 101T in their bag.\n\nIron 101T’s are a second generation hollow body that boasts loads of forgiveness and ample ball speed.\n\n101T\n- A players distance iron\n- Hollow body design, with classic blade looks",
+      "read": {
+        "not_a_model_year": "guide title 2023; does not say the 101T launched that year"
+      }
+    },
+    {
+      "url": "https://takomogolf.com/pages/original-irons",
+      "title": "Original Takomo Irons",
+      "retrieved_at": "2026-12-01T05:15:40Z",
+      "used": false,
+      "quoted": "### Iron 101T\nTour-quality Players Distance iron. Ideal for mid-to-scratch HCP.\n\n## Are the original Takomo irons still worth it in 2026?\nThe 2026 MKII models do have more refined design and modern tech, such as variable face thickness.",
+      "read": {
+        "not_a_model_year": "contrasts the original 101T with the 2026 MKII models and dates neither"
+      }
+    },
+    {
+      "url": "https://web.archive.org/web/20230529063936/https://takomogolf.com/collections/irons",
+      "title": "Takomo irons collection, archived 29 May 2023",
+      "retrieved_at": "2026-12-01T05:15:40Z",
+      "used": false,
+      "quoted": "{\"title\":\"Iron 101T\",\"handle\":\"iron-101t\",\"description\":\"The Iron 101T is a player's distance iron packed with tech and beautiful looks. This iron blends distance, workability, and style. Backorders are currently being shipped.\",\"published_at\":\"2022-06-07T07:02:59-04:00\",\"created_at\":\"2023-05-12T06:10:06-04:00\"}",
+      "read": {
+        "published_at": "2022-06-07T07:02:59-04:00",
+        "created_at": "2023-05-12T06:10:06-04:00",
+        "not_a_model_year": "the two store timestamps disagree"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": null,
+  "answer": "FOUND club-set-takomo-101t: 7 slots, 4-PW, values from the product page; year blank; blank: shaft, flex, shaft weight, swing weight, hosel, finish, head shape. P is the pitching wedge."
+}

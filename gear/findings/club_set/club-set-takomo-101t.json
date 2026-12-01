@@ -1,0 +1,132 @@
+{
+  "finding_id": "club-set-takomo-101t",
+  "kind": "club_set",
+  "make": "Takomo",
+  "model": "101T",
+  "model_year": null,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Takomo",
+      "model": "101T",
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 22.0,
+      "lie_deg": 61.0,
+      "offset_mm": 3.3,
+      "head_weight_g": 250.0,
+      "length_in": 38.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "5i",
+      "make": "Takomo",
+      "model": "101T",
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 25.0,
+      "lie_deg": 61.5,
+      "offset_mm": 3.0,
+      "head_weight_g": 258.0,
+      "length_in": 38.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "6i",
+      "make": "Takomo",
+      "model": "101T",
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 28.0,
+      "lie_deg": 62.0,
+      "offset_mm": 2.7,
+      "head_weight_g": 263.0,
+      "length_in": 37.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "7i",
+      "make": "Takomo",
+      "model": "101T",
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 32.0,
+      "lie_deg": 62.5,
+      "offset_mm": 2.4,
+      "head_weight_g": 271.0,
+      "length_in": 37.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "8i",
+      "make": "Takomo",
+      "model": "101T",
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 36.0,
+      "lie_deg": 63.0,
+      "offset_mm": 2.2,
+      "head_weight_g": 279.0,
+      "length_in": 36.75,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "9i",
+      "make": "Takomo",
+      "model": "101T",
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 41.0,
+      "lie_deg": 63.5,
+      "offset_mm": 1.9,
+      "head_weight_g": 285.0,
+      "length_in": 36.25,
+      "grip": "Lamkin Crossline"
+    },
+    {
+      "club": "pw",
+      "make": "Takomo",
+      "model": "101T",
+      "head_type": "hollow-body",
+      "set_composition": "4-PW",
+      "loft_deg": 46.0,
+      "lie_deg": 64.0,
+      "offset_mm": 1.6,
+      "head_weight_g": 291.0,
+      "length_in": 36.0,
+      "grip": "Lamkin Crossline"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://takomogolf.com/products/iron-101t",
+      "title": "Takomo Iron 101T",
+      "retrieved_at": "2026-12-01T05:15:40Z",
+      "fields": [
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T05:15:40Z",
+  "raw_dir": "raw/club-set-takomo-101t",
+  "notes": "The page titles it Iron 101T. The stored model stays 101T. The set is 4-PW. P is the pitching wedge. There is no gap wedge. The page calls it a players' distance iron and a hollow-body design. Players' distance is not a stored shape. The 2023 guide's classic blade looks is not a blade, so head shape is blank. The head type is hollow-body. Body material is 431 stainless steel. Face thickness is not a field. Several shafts are named, and their swing weights differ, so shaft, flex, shaft weight and swing weight are blank. The shaft headings say old version. Hosel size .370\" is not an adjustable hosel. The grip heading is Lamkin Crossline. Regular and Midsize are stock sizes. No page states a model year. The May 2023 archive prints published_at 2022-06-07 and created_at 2023-05-12, and those are store timestamps. The 2023 guide is a guide title. The original-irons page says these are not the 2026 MKII models and does not date the 101T. The delivery estimate is not a spec field. The year stays blank."
+}
