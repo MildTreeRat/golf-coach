@@ -1,0 +1,301 @@
+{
+  "finding_id": "club-set-pxg-lightning-driver-2025",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Lightning Driver",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "lightning-max-10k-9",
+      "name": "Lightning Max 10K+ 9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 9.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-max-10k-10-5",
+      "name": "Lightning Max 10K+ 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 10.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-max-10k-12",
+      "name": "Lightning Max 10K+ 12°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 12.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-tour-mid-8",
+      "name": "Lightning Tour Mid 8°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 8.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-tour-mid-9",
+      "name": "Lightning Tour Mid 9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 9.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-tour-mid-10-5",
+      "name": "Lightning Tour Mid 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 10.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-tour-8",
+      "name": "Lightning Tour 8°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 8.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-tour-9",
+      "name": "Lightning Tour 9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 9.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-tour-10-5",
+      "name": "Lightning Tour 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-max-lite-10-5",
+      "name": "Lightning Max Lite 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 10.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 189.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "lightning-max-lite-11-5",
+      "name": "Lightning Max Lite 11.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Lightning Driver",
+          "model_year": 2025,
+          "loft_deg": 11.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 189.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/lightning-drivers",
+      "title": "PXG Lightning Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "fields": [
+        "variants.lightning-max-10k-9",
+        "variants.lightning-max-10k-9.clubs.driver",
+        "variants.lightning-max-10k-9.clubs.driver.loft_deg",
+        "variants.lightning-max-10k-9.clubs.driver.lie_deg",
+        "variants.lightning-max-10k-9.clubs.driver.head_weight_g",
+        "variants.lightning-max-10k-9.clubs.driver.length_in",
+        "variants.lightning-max-10k-10-5",
+        "variants.lightning-max-10k-10-5.clubs.driver",
+        "variants.lightning-max-10k-10-5.clubs.driver.loft_deg",
+        "variants.lightning-max-10k-10-5.clubs.driver.lie_deg",
+        "variants.lightning-max-10k-10-5.clubs.driver.head_weight_g",
+        "variants.lightning-max-10k-10-5.clubs.driver.length_in",
+        "variants.lightning-max-10k-12",
+        "variants.lightning-max-10k-12.clubs.driver",
+        "variants.lightning-max-10k-12.clubs.driver.loft_deg",
+        "variants.lightning-max-10k-12.clubs.driver.lie_deg",
+        "variants.lightning-max-10k-12.clubs.driver.head_weight_g",
+        "variants.lightning-max-10k-12.clubs.driver.length_in",
+        "variants.lightning-tour-mid-8",
+        "variants.lightning-tour-mid-8.clubs.driver",
+        "variants.lightning-tour-mid-8.clubs.driver.loft_deg",
+        "variants.lightning-tour-mid-8.clubs.driver.lie_deg",
+        "variants.lightning-tour-mid-8.clubs.driver.head_weight_g",
+        "variants.lightning-tour-mid-8.clubs.driver.length_in",
+        "variants.lightning-tour-mid-9",
+        "variants.lightning-tour-mid-9.clubs.driver",
+        "variants.lightning-tour-mid-9.clubs.driver.loft_deg",
+        "variants.lightning-tour-mid-9.clubs.driver.lie_deg",
+        "variants.lightning-tour-mid-9.clubs.driver.head_weight_g",
+        "variants.lightning-tour-mid-9.clubs.driver.length_in",
+        "variants.lightning-tour-mid-10-5",
+        "variants.lightning-tour-mid-10-5.clubs.driver",
+        "variants.lightning-tour-mid-10-5.clubs.driver.loft_deg",
+        "variants.lightning-tour-mid-10-5.clubs.driver.lie_deg",
+        "variants.lightning-tour-mid-10-5.clubs.driver.head_weight_g",
+        "variants.lightning-tour-mid-10-5.clubs.driver.length_in",
+        "variants.lightning-tour-8",
+        "variants.lightning-tour-8.clubs.driver",
+        "variants.lightning-tour-8.clubs.driver.loft_deg",
+        "variants.lightning-tour-8.clubs.driver.lie_deg",
+        "variants.lightning-tour-8.clubs.driver.head_weight_g",
+        "variants.lightning-tour-8.clubs.driver.length_in",
+        "variants.lightning-tour-9",
+        "variants.lightning-tour-9.clubs.driver",
+        "variants.lightning-tour-9.clubs.driver.loft_deg",
+        "variants.lightning-tour-9.clubs.driver.lie_deg",
+        "variants.lightning-tour-9.clubs.driver.head_weight_g",
+        "variants.lightning-tour-9.clubs.driver.length_in",
+        "variants.lightning-tour-10-5",
+        "variants.lightning-tour-10-5.clubs.driver",
+        "variants.lightning-tour-10-5.clubs.driver.loft_deg",
+        "variants.lightning-tour-10-5.clubs.driver.lie_deg",
+        "variants.lightning-tour-10-5.clubs.driver.head_weight_g",
+        "variants.lightning-tour-10-5.clubs.driver.length_in",
+        "variants.lightning-max-lite-10-5",
+        "variants.lightning-max-lite-10-5.clubs.driver",
+        "variants.lightning-max-lite-10-5.clubs.driver.loft_deg",
+        "variants.lightning-max-lite-10-5.clubs.driver.lie_deg",
+        "variants.lightning-max-lite-10-5.clubs.driver.head_weight_g",
+        "variants.lightning-max-lite-10-5.clubs.driver.length_in",
+        "variants.lightning-max-lite-11-5",
+        "variants.lightning-max-lite-11-5.clubs.driver",
+        "variants.lightning-max-lite-11-5.clubs.driver.loft_deg",
+        "variants.lightning-max-lite-11-5.clubs.driver.lie_deg",
+        "variants.lightning-max-lite-11-5.clubs.driver.head_weight_g",
+        "variants.lightning-max-lite-11-5.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+      "title": "PXG Lightning metalwoods launch, 2 December 2025",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "fields": [
+        "variants.lightning-max-10k-9.clubs.driver.adjustable_hosel",
+        "variants.lightning-max-10k-10-5.clubs.driver.adjustable_hosel",
+        "variants.lightning-max-10k-12.clubs.driver.adjustable_hosel",
+        "variants.lightning-tour-mid-8.clubs.driver.adjustable_hosel",
+        "variants.lightning-tour-mid-9.clubs.driver.adjustable_hosel",
+        "variants.lightning-tour-mid-10-5.clubs.driver.adjustable_hosel",
+        "variants.lightning-tour-8.clubs.driver.adjustable_hosel",
+        "variants.lightning-tour-9.clubs.driver.adjustable_hosel",
+        "variants.lightning-tour-10-5.clubs.driver.adjustable_hosel",
+        "variants.lightning-max-lite-10-5.clubs.driver.adjustable_hosel",
+        "variants.lightning-max-lite-11-5.clubs.driver.adjustable_hosel"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:52:12Z",
+  "raw_dir": "raw/club-set-pxg-lightning-driver-2025",
+  "notes": "Eleven loft-and-head variants and no base club. The page heads the line Lightning Drivers and the stored model stays Lightning Driver. The specs table prints Lightning Max 10K+ at 9°, 10.5° and 12°, lie 60°, length 45.5\" and head weight 203g. Tour Mid is 8°, 9° and 10.5°, lie 60°, length 45.5\" and head weight 203g. Tour is 8°, 9° and 10.5°, lie 59°, length 45.5\" and head weight 203g. Max Lite is 10.5° and 11.5°, lie 60°, length 45.5\" and head weight 189g. The sweep note named Max-10K+, Tour Mid and Tour, and said the UK site also lists Max Lite. The US specs page lists all four, so Max Lite is stored. The launch post names the same four and spells the high-MOI head Max-10K+. Dexterity is not a field. The 2.5 g to 20 g weights and the 17.5 g maximum back weight are sole weights, not a head weight. Volume is 460cc and has no field. The page names no one shaft and no one grip. The launch post says the line uses an adjustable hosel and prints no loft range. The product banner says 2026 TOUR Winning Driver, which is not the model year. The post dates the line at 2 December 2025. That date is not a spec field. The price is not stored."
+}

@@ -1,0 +1,228 @@
+{
+  "finding_id": "club-set-pxg-black-ops-driver-2024",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Black Ops Driver",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "black-ops-0311-8",
+      "name": "Black Ops 0311 8°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 8.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-9",
+      "name": "Black Ops 0311 9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 9.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-10-5",
+      "name": "Black Ops 0311 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 10.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-12",
+      "name": "Black Ops 0311 12°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 12.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-tour-1-8",
+      "name": "Black Ops 0311 Tour-1 8°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 8.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 203.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-tour-1-9",
+      "name": "Black Ops 0311 Tour-1 9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 9.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 203.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-tour-1-10-5",
+      "name": "Black Ops 0311 Tour-1 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 10.5,
+          "lie_deg": 58.5,
+          "head_weight_g": 203.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-ultra-lite-10-5",
+      "name": "Black Ops 0311 Ultra-Lite 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 10.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 189.0,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "black-ops-0311-ultra-lite-11-5",
+      "name": "Black Ops 0311 Ultra-Lite 11.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Black Ops Driver",
+          "model_year": 2024,
+          "loft_deg": 11.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 189.0,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/black-ops-drivers",
+      "title": "PXG Black Ops Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "fields": [
+        "variants.black-ops-0311-8",
+        "variants.black-ops-0311-8.clubs.driver",
+        "variants.black-ops-0311-8.clubs.driver.loft_deg",
+        "variants.black-ops-0311-8.clubs.driver.lie_deg",
+        "variants.black-ops-0311-8.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-8.clubs.driver.length_in",
+        "variants.black-ops-0311-9",
+        "variants.black-ops-0311-9.clubs.driver",
+        "variants.black-ops-0311-9.clubs.driver.loft_deg",
+        "variants.black-ops-0311-9.clubs.driver.lie_deg",
+        "variants.black-ops-0311-9.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-9.clubs.driver.length_in",
+        "variants.black-ops-0311-10-5",
+        "variants.black-ops-0311-10-5.clubs.driver",
+        "variants.black-ops-0311-10-5.clubs.driver.loft_deg",
+        "variants.black-ops-0311-10-5.clubs.driver.lie_deg",
+        "variants.black-ops-0311-10-5.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-10-5.clubs.driver.length_in",
+        "variants.black-ops-0311-12",
+        "variants.black-ops-0311-12.clubs.driver",
+        "variants.black-ops-0311-12.clubs.driver.loft_deg",
+        "variants.black-ops-0311-12.clubs.driver.lie_deg",
+        "variants.black-ops-0311-12.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-12.clubs.driver.length_in",
+        "variants.black-ops-0311-tour-1-8",
+        "variants.black-ops-0311-tour-1-8.clubs.driver",
+        "variants.black-ops-0311-tour-1-8.clubs.driver.loft_deg",
+        "variants.black-ops-0311-tour-1-8.clubs.driver.lie_deg",
+        "variants.black-ops-0311-tour-1-8.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-tour-1-8.clubs.driver.length_in",
+        "variants.black-ops-0311-tour-1-9",
+        "variants.black-ops-0311-tour-1-9.clubs.driver",
+        "variants.black-ops-0311-tour-1-9.clubs.driver.loft_deg",
+        "variants.black-ops-0311-tour-1-9.clubs.driver.lie_deg",
+        "variants.black-ops-0311-tour-1-9.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-tour-1-9.clubs.driver.length_in",
+        "variants.black-ops-0311-tour-1-10-5",
+        "variants.black-ops-0311-tour-1-10-5.clubs.driver",
+        "variants.black-ops-0311-tour-1-10-5.clubs.driver.loft_deg",
+        "variants.black-ops-0311-tour-1-10-5.clubs.driver.lie_deg",
+        "variants.black-ops-0311-tour-1-10-5.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-tour-1-10-5.clubs.driver.length_in",
+        "variants.black-ops-0311-ultra-lite-10-5",
+        "variants.black-ops-0311-ultra-lite-10-5.clubs.driver",
+        "variants.black-ops-0311-ultra-lite-10-5.clubs.driver.loft_deg",
+        "variants.black-ops-0311-ultra-lite-10-5.clubs.driver.lie_deg",
+        "variants.black-ops-0311-ultra-lite-10-5.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-ultra-lite-10-5.clubs.driver.length_in",
+        "variants.black-ops-0311-ultra-lite-11-5",
+        "variants.black-ops-0311-ultra-lite-11-5.clubs.driver",
+        "variants.black-ops-0311-ultra-lite-11-5.clubs.driver.loft_deg",
+        "variants.black-ops-0311-ultra-lite-11-5.clubs.driver.lie_deg",
+        "variants.black-ops-0311-ultra-lite-11-5.clubs.driver.head_weight_g",
+        "variants.black-ops-0311-ultra-lite-11-5.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:52:12Z",
+  "raw_dir": "raw/club-set-pxg-black-ops-driver-2024",
+  "notes": "Nine loft-and-head variants and no base club. The page heads the line Black Ops Drivers and the stored model stays Black Ops Driver. The specs table prints Black Ops 0311 at 8°, 9°, 10.5° and 12°, lie 60°, length 45.5\" and head weight 203g. Tour-1 is 8°, 9° and 10.5°, lie 58.5°, length 45.5\" and head weight 203g. Ultra-Lite is 10.5° and 11.5°, lie 60°, length 45.5\" and head weight 189g. The sweep note named Standard and Tour-1. The current page also lists Ultra-Lite on the same table, so it is stored. Dexterity is not a field. The 2.5g and 12.5g figures are sole weights, and the 2.5g to 20g list is weight options, not a head weight. Volume is 460cc and has no field. The page names no one shaft and no one grip, and it does not say the hosel is adjustable, so those are blank. The banner says 2026 TOUR Winning Driver, which is not the model year. The release dates the drivers line at 11 January 2024. That date is not a spec field. The price is not stored."
+}

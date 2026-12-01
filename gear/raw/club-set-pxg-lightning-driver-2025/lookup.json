@@ -1,0 +1,68 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Lightning Driver",
+    "model_year": 2025,
+    "notes": "On sale 2025-12-02; heads Max-10K+, Tour Mid, Tour (UK site also Max Lite)",
+    "source": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do"
+  },
+  "searches": [
+    {
+      "query": "PXG Lightning Driver 2025 official specs loft lie length head weight",
+      "results": [
+        {
+          "title": "PXG Lightning Drivers",
+          "url": "https://www.pxg.com/products/lightning-drivers"
+        },
+        {
+          "title": "PXG Lightning Drivers UK",
+          "url": "https://uk.pxg.com/products/lightning-drivers"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/lightning-drivers",
+      "title": "PXG Lightning Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "# Lightning Drivers\n\n2026 TOUR Winning Driver\n\nFour distinct head models deliver personalized distance, forgiveness, and control, with Frequency Tuned Face Technology generating faster ball speed and adjustable weighting fine-tuning performance.\n\n### Adjustable Weights\n\nWith interchangeable weights from 2.5 g to 20 g, golfers can fine-tune feel and direction with precision.\n\n*Maximum back weight of 17.5g on Max 10K+\n\n## Lightning Comparison\n\n### Lightning Max 10K+\n### Lightning Tour Mid\n### Lightning Tour\n### Lightning Max Lite\n\n## Lightning Drivers Specs\n\n Lightning Max 10K+\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 9° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n| 10.5° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n| 12° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n\n Lightning Tour Mid\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 8° | RH only | 45.5\" | 60° | 203g | 460cc |\n| 9° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n| 10.5° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n\n Lightning Tour\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 8° | RH only | 45.5\" | 59° | 203g | 460cc |\n| 9° | RH / LH | 45.5\" | 59° | 203g | 460cc |\n| 10.5° | RH only | 45.5\" | 59° | 203g | 460cc |\n\n Lightning Max Lite\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 10.5° | RH / LH | 45.5\" | 60° | 189g | 460cc |\n| 11.5° | RH / LH | 45.5\" | 60° | 189g | 460cc |\n\nWhat shaft options are available for Lightning Drivers?\n\nA wide range of premium shafts from top manufacturers cover every weight, flex, and launch profile to match your swing.\n",
+      "read": {
+        "max-10k.lofts": "9°, 10.5°, 12°",
+        "max-10k.lie": "60°",
+        "max-10k.length": "45.5\"",
+        "max-10k.head_weight": "203g",
+        "tour-mid.lofts": "8°, 9°, 10.5°",
+        "tour-mid.lie": "60°",
+        "tour.lofts": "8°, 9°, 10.5°",
+        "tour.lie": "59°",
+        "max-lite.lofts": "10.5°, 11.5°",
+        "max-lite.lie": "60°",
+        "max-lite.head_weight": "189g",
+        "length": "45.5\"",
+        "volume": "460cc",
+        "weights": "2.5 g to 20 g; maximum back weight 17.5g on Max 10K+"
+      }
+    },
+    {
+      "url": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+      "title": "PXG Lightning metalwoods launch, 2 December 2025",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "# New PXG Lightning Metalwoods Arrive with Speed, Power, and Precision That Redefines What a Swing Can Do\n\nDecember 2, 2025\n\nScottsdale, AZ (Dec. 2, 2025) – PXG® today unveiled its all-new Lightning® Metalwoods family, a new generation of PXG drivers, fairway woods, and hybrids.\n\nThis frees mass for more aggressive perimeter weighting, resulting in an exceptionally high MOI in all four driver models – PXG Lightning Tour, PXG Lightning Tour Mid, PXG Lightning Max-10K+, and PXG Lightning Max Lite.\n\nAcross the driver, fairway, and hybrid offerings, the PXG Lightning line was engineered with fitting at the center of the product architecture. Mass-adjustability systems, tailored internal structures, and PXG’s adjustable hosel work together to give fitters broad control over launch dynamics, shot shape, and player-specific optimization.\n",
+      "read": {
+        "heads": "PXG Lightning Tour, PXG Lightning Tour Mid, PXG Lightning Max-10K+, PXG Lightning Max Lite",
+        "adjustable_hosel": "PXG’s adjustable hosel",
+        "date": "December 2, 2025"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+    "words": "December 2, 2025. Scottsdale, AZ (Dec. 2, 2025). PXG today unveiled its all-new Lightning Metalwoods family."
+  },
+  "answer": "FOUND club-set-pxg-lightning-driver-2025: 11 variants, loft lie length and head weight from the specs table, adjustable hosel from the launch post; blank: shaft, flex, grip, loft range, swing weight."
+}

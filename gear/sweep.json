@@ -7568,7 +7568,8 @@
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed",
       "note": "Standard and Tour-1 heads; released Jan 2024",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-black-ops-driver-2024"
     },
     {
       "id": "club-set-pxg-lightning-driver-2025",
@@ -7580,7 +7581,8 @@
       "type": "driver",
       "source": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
       "note": "On sale 2025-12-02; heads Max-10K+, Tour Mid, Tour (UK site also Max Lite)",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-lightning-driver-2025"
     },
     {
       "id": "club-set-pxg-secret-weapon-2025",
@@ -7592,7 +7594,8 @@
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-09/introducing-the-new-pxg-secret-weapon-engineered-to-unleash-your-game-with-power-precision",
       "note": "Mini driver, 13 degrees; released Jan 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-secret-weapon-2025"
     },
     {
       "id": "club-set-pxg-wildcat-driver-2025",
@@ -7604,7 +7607,8 @@
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
       "note": "Beginner line, 16 degrees",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-wildcat-driver-2025"
     },
     {
       "id": "club-set-pxg-secret-weapon-2026",

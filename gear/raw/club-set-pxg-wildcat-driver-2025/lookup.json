@@ -1,0 +1,87 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Wildcat Driver",
+    "model_year": 2025,
+    "notes": "Beginner line, 16 degrees",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers"
+  },
+  "searches": [
+    {
+      "query": "PXG Wildcat Driver 2025 official specs loft lie length site:pxg.com",
+      "results": [
+        {
+          "title": "PXG Wildcat Drivers",
+          "url": "https://www.pxg.com/products/wildcat-drivers"
+        },
+        {
+          "title": "PXG Wildcat launch, 28 January 2025",
+          "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers"
+        },
+        {
+          "title": "PXG Canada Wildcat Drivers",
+          "url": "https://ca.pxg.com/products/wildcat-drivers"
+        },
+        {
+          "title": "Women's Wildcat Drivers",
+          "url": "https://www.pxg.com/products/womens-wildcat-drivers"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-drivers",
+      "title": "PXG Wildcat Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "# Wildcat Drivers\n\nA fixed hosel design and internal perimeter weighting ensures a simple, reliable setup for every swing.\n\n## Wildcat Drivers Specs\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 16° | RH / LH | 44\" | 61.5° | 202g | 460cc |\n",
+      "read": {
+        "loft": "16°",
+        "length": "44\"",
+        "lie": "61.5°",
+        "head_weight": "202g",
+        "volume": "460cc",
+        "hosel": "fixed hosel"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+      "title": "PXG Wildcat launch, 28 January 2025",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "# PXG Introduces Exciting New Wildcat Golf Club Line & Black Hawk Putter for all the Game’s Adventurers\n\nJanuary 28, 2025\n\nNew PXG Super Game Improvement Golf Clubs Are Designed for Easy Playability & Maximum Enjoyment on the Course\n\nScottsdale, AZ (Jan. 28, 2025) – PXG is thrilled to announce the launch of its new Super Game Improvement club line, the PXG Wildcat and novel putter the PXG Black Hawk.\n\nThe PXG Wildcat driver features a titanium, Ti-811, construction and a thin, high-strength titanium face insert. With a generous 16 degrees of loft, a standard length of 44-inches, internal perimeter weighting, and a confidence-inspiring large face and head profile, the PXG Wildcat driver is engineered for easy impact, high launch, and maximum distance.\n\nThe same post describes the Wildcat fairway, the Wildcat hybrid, the Wildcat irons and the Black Hawk putter. Those paragraphs were not used for this driver. It also says the clubs are a nine-club set including a driver, a 5-fairway wood, a 6-hybrid, a 7-iron through sand wedge, and a putter.\n",
+      "read": {
+        "head_type": "Super Game Improvement",
+        "loft": "16 degrees",
+        "length": "44-inches",
+        "date": "January 28, 2025"
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/wildcat-drivers",
+      "title": "PXG Canada Wildcat Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "A fixed hosel design and internal perimeter weighting ensures a simple, reliable setup for every swing.\n\n## Wildcat Driver Model Specs\n\n| Offering | Club | Loft | Length | Lie | Stock SW | Shaft |\n| --- | --- | --- | --- | --- | --- | --- |\n| Women's Stock Club | 1 | 16° | 43.5” | 61.5° | C4 | Cypher 2.0 40 4.0 |\n| Men's Stock Club | 1 | 16° | 44” | 61.5° | C6 | Cypher 2.0 40 5.0 |\n",
+      "read": {
+        "mens.loft": "16°",
+        "mens.length": "44”",
+        "mens.lie": "61.5°",
+        "mens.swing_weight": "C6",
+        "mens.shaft": "Cypher 2.0 40 5.0",
+        "womens.length": "43.5”",
+        "womens.swing_weight": "C4",
+        "womens.shaft": "Cypher 2.0 40 4.0",
+        "hosel": "fixed hosel"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+    "words": "January 28, 2025. Scottsdale, AZ (Jan. 28, 2025). PXG is thrilled to announce the launch of its new Super Game Improvement club line, the PXG Wildcat."
+  },
+  "answer": "FOUND club-set-pxg-wildcat-driver-2025: 1 driver, loft length lie and head weight from the US table, stock shaft and swing weight from the Canada men's row; blank: flex, shaft weight, grip. Women's row not stored."
+}

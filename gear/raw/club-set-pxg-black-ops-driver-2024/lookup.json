@@ -1,0 +1,68 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Black Ops Driver",
+    "model_year": 2024,
+    "notes": "Standard and Tour-1 heads; released Jan 2024",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed"
+  },
+  "searches": [
+    {
+      "query": "PXG Black Ops Driver 2024 official specs Standard Tour-1 loft lie length",
+      "results": [
+        {
+          "title": "Black Ops Drivers | Breakthrough Technology | PXG",
+          "url": "https://www.pxg.com/products/black-ops-drivers"
+        },
+        {
+          "title": "2024 PXG Black Ops drivers, fairway woods, and hybrids – GolfWRX Launch Report",
+          "url": "https://golfwrx.com/730502/2024-pxg-black-ops-drivers-fairway-woods-and-hybrids-golfwrx-launch-report/"
+        },
+        {
+          "title": "PXG 0311 Black Ops Tour-1 Driver: Playable low-spin performance",
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/pxg/pxg-0311-black-ops-tour-1-driver/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/black-ops-drivers",
+      "title": "PXG Black Ops Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "# Black Ops Drivers\n\n2026 TOUR Winning Driver\n\nThree distinct head models deliver distance, forgiveness, and control.\n\n## Precision Weighting Technology\n\nThe default Black Ops Driver presents two light (2.5g) and one heavy (12.5g) sole weights that are interchangeable to support preferred spin and bias settings. The Ultra-Lite Driver presents a single adjustable weight. Driver weights are available in 2.5, 5, 7.5, 10, 12.5, 15, 17.5, and 20-gram options, so overall head weight and shot bias can be easily fine-tuned for each individual player.\n\n## Black Ops Comparison\n\n### Black Ops 0311\n### Black Ops 0311 Tour-1\n### Black Ops 0311 Ultra-Lite\n\n## Black Ops Drivers Specs\n\n Black Ops 0311\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 8° | RH only | 45.5\" | 60° | 203g | 460cc |\n| 9° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n| 10.5° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n| 12° | RH / LH | 45.5\" | 60° | 203g | 460cc |\n\n Black Ops 0311 Tour-1\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 8° | RH only | 45.5\" | 58.5° | 203g | 460cc |\n| 9° | RH / LH | 45.5\" | 58.5° | 203g | 460cc |\n| 10.5° | RH only | 45.5\" | 58.5° | 203g | 460cc |\n\n Black Ops 0311 Ultra-Lite\n\n| Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| --- | --- | --- | --- | --- | --- |\n| 10.5° | RH only | 45.5\" | 60° | 189g | 460cc |\n| 11.5° | RH only | 45.5\" | 60° | 189g | 460cc |\n",
+      "read": {
+        "0311.lofts": "8°, 9°, 10.5°, 12°",
+        "0311.lie": "60°",
+        "0311.length": "45.5\"",
+        "0311.head_weight": "203g",
+        "0311.volume": "460cc",
+        "tour-1.lofts": "8°, 9°, 10.5°",
+        "tour-1.lie": "58.5°",
+        "tour-1.length": "45.5\"",
+        "tour-1.head_weight": "203g",
+        "ultra-lite.lofts": "10.5°, 11.5°",
+        "ultra-lite.lie": "60°",
+        "ultra-lite.length": "45.5\"",
+        "ultra-lite.head_weight": "189g",
+        "sole_weights": "2.5g and 12.5g, and 2.5 to 20-gram options"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed",
+      "title": "PXG Black Ops release, 4 January 2024",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": false,
+      "quoted": "# Media Alert: Much anticipated Black Ops release from PXG confirmed\n\n Jan 04, 2024\n\nScottsdale, AZ (January 4, 2024) – PXG® has confirmed the upcoming launch of its highly anticipated PXG Black OpsTM collection. The new lineup is set to be deployed on January 11, 2024, and will include PXG Black Ops Drivers, PXG Black Ops Fairways, and PXG Black Ops Hybrids.\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed",
+    "words": "Jan 04, 2024. Scottsdale, AZ (January 4, 2024). The new lineup is set to be deployed on January 11, 2024, and will include PXG Black Ops Drivers."
+  },
+  "answer": "FOUND club-set-pxg-black-ops-driver-2024: 9 variants, loft lie length and head weight from the maker's specs table; blank: shaft, flex, grip, hosel, loft range, swing weight."
+}

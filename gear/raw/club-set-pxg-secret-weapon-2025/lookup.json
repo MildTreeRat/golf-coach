@@ -1,0 +1,103 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Secret Weapon",
+    "model_year": 2025,
+    "notes": "Mini driver, 13 degrees; released Jan 2025",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-09/introducing-the-new-pxg-secret-weapon-engineered-to-unleash-your-game-with-power-precision"
+  },
+  "searches": [
+    {
+      "query": "PXG Secret Weapon mini driver 2025 official specs loft lie length site:pxg.com",
+      "results": [
+        {
+          "title": "PXG Secret Weapon launch, 9 January 2025",
+          "url": "https://www.pxg.com/blogs/the-range/introducing-the-new-pxg-secret-weapon-engineered-to-unleash-your-game-with-power-precision"
+        },
+        {
+          "title": "PXG Secret Weapon Mini Driver shop, later model",
+          "url": "https://www.pxg.com/products/secret-weapon-mini-driver-2027"
+        },
+        {
+          "title": "GolfWRX Secret Weapon launch",
+          "url": "https://golfwrx.com/752326/secret-weapon-pxg-launches-new-mini-driver/"
+        },
+        {
+          "title": "Today's Golfer",
+          "url": "https://www.todays-golfer.com/news-and-events/equipment-news/pxg-secret-weapon-mini-driver-everything-you-need-to-know/"
+        },
+        {
+          "title": "Golf USA",
+          "url": "https://golfusa.com/product/pxg-secret-weapon-custom-fit-mini-driver/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/blogs/the-range/introducing-the-new-pxg-secret-weapon-engineered-to-unleash-your-game-with-power-precision",
+      "title": "PXG Secret Weapon launch, 9 January 2025",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "# Introducing the New PXG Secret Weapon, Engineered to Unleash Your Game with Power & Precision\n\nJanuary 9, 2025\n\nPXG Mini-driver Features Tour-winning Technology Engineered for Skilled Golfers\n\nScottsdale, AZ (Jan. 9, 2025) – PXG is pleased to unveil the PXG Secret Weapon, an innovative mini-driver.\n\n- Adjustable Hosel: Allows players to fine-tune loft and lie angles.\n\nWith an adjustable hosel, lofts ranging between 11.5 and 13.5 degrees enable golfers to achieve a high launch, low spin trajectory tailored to their unique swing style. Adjustable weights in the sole, standardized with two heavy weights (15g) and two light weights (2.5g), provide significant CG movement to dial in the ball flight.\n",
+      "read": {
+        "head_type": "mini-driver",
+        "adjustable_hosel": "Adjustable Hosel",
+        "loft_range": "11.5 and 13.5 degrees",
+        "sole_weights": "15g and 2.5g",
+        "date": "January 9, 2025"
+      }
+    },
+    {
+      "url": "https://golfwrx.com/752326/secret-weapon-pxg-launches-new-mini-driver/",
+      "title": "review: GolfWRX Secret Weapon launch",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "Jan 9, 2025\n\nPXG’s adjustable hosel is included to allow loft changes of 1.5 degrees up or down, while also having a flatter setting to promote more of a fade ball flight.\n\n## Specs, Pricing, Availability\n\nLoft: 13 degrees (+/- 1.5 degrees) Length: 43.75 inches Lie: 58 degrees Head Weight: 210g Size: 300cc\n\nPrice: $449.99 Available: Now\n",
+      "read": {
+        "loft": "13 degrees",
+        "plus_minus": "+/- 1.5 degrees",
+        "length": "43.75 inches",
+        "lie": "58 degrees",
+        "head_weight": "210g",
+        "volume": "300cc"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-secret-weapon-custom-fit-mini-driver/",
+      "title": "retailer: Golf USA PXG Secret Weapon Custom Fit Mini Driver",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "4-Weight Adjustability System: Includes two heavy (15g) and two light (2.5g) weights.\n\n| Loft | Lie | Length | Head Weight | Volume |\n| --- | --- | --- | --- | --- |\n| 13° | 58° | 43.75\" | 210g | 300cc |\n",
+      "read": {
+        "loft": "13°",
+        "lie": "58°",
+        "length": "43.75\"",
+        "head_weight": "210g",
+        "volume": "300cc"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/news-and-events/equipment-news/pxg-secret-weapon-mini-driver-everything-you-need-to-know/",
+      "title": "review: Today's Golfer PXG Secret Weapon",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "used": true,
+      "quoted": "Last updated: 06 February 2025\n\nThis 13-degree mass-market offering is a first for PXG.\n\nThe mini-driver also features an adjustable hosel with lofts ranging between 11.5 and 13.5 degrees.\n\nLoft: 13° | Lie: 58° | Length: 43.75″ | Head Weight: 210g | Adjustable Hosel: Yes\n",
+      "read": {
+        "loft": "13°",
+        "lie": "58°",
+        "length": "43.75″",
+        "head_weight": "210g",
+        "loft_range": "11.5 and 13.5 degrees",
+        "adjustable_hosel": "Yes"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/introducing-the-new-pxg-secret-weapon-engineered-to-unleash-your-game-with-power-precision",
+    "words": "January 9, 2025. Scottsdale, AZ (Jan. 9, 2025). PXG is pleased to unveil the PXG Secret Weapon, an innovative mini-driver."
+  },
+  "answer": "FOUND club-set-pxg-secret-weapon-2025: 1 driver slot, loft lie length and head weight from three 2025 pages, hosel and loft range from the maker; blank: shaft, grip, swing weight, head shape."
+}

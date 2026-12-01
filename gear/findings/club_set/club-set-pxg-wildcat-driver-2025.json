@@ -1,0 +1,76 @@
+{
+  "finding_id": "club-set-pxg-wildcat-driver-2025",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Wildcat Driver",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "driver",
+      "make": "PXG",
+      "model": "Wildcat Driver",
+      "model_year": 2025,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 16.0,
+      "lie_deg": 61.5,
+      "head_weight_g": 202.0,
+      "adjustable_hosel": false,
+      "shaft_model": "Cypher 2.0 40 5.0",
+      "length_in": 44.0,
+      "swing_weight": "C6"
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-drivers",
+      "title": "PXG Wildcat Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "fields": [
+        "clubs.driver",
+        "clubs.driver.loft_deg",
+        "clubs.driver.lie_deg",
+        "clubs.driver.head_weight_g",
+        "clubs.driver.adjustable_hosel",
+        "clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+      "title": "PXG Wildcat launch, 28 January 2025",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "fields": [
+        "clubs.driver",
+        "clubs.driver.head_type",
+        "clubs.driver.loft_deg",
+        "clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://ca.pxg.com/products/wildcat-drivers",
+      "title": "PXG Canada Wildcat Drivers",
+      "retrieved_at": "2026-12-01T02:52:12Z",
+      "fields": [
+        "clubs.driver",
+        "clubs.driver.loft_deg",
+        "clubs.driver.lie_deg",
+        "clubs.driver.adjustable_hosel",
+        "clubs.driver.shaft_model",
+        "clubs.driver.length_in",
+        "clubs.driver.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:52:12Z",
+  "raw_dir": "raw/club-set-pxg-wildcat-driver-2025",
+  "notes": "One club and no variant. The stored model stays Wildcat Driver. The US specs table prints one row, 16°, length 44\", lie 61.5° and head weight 202g. The launch prints 16 degrees and 44 inches for this driver. The Canada table's men's stock row prints the same loft, length and lie, swing weight C6, and one shaft, Cypher 2.0 40 5.0. The same table's women's stock row prints 43.5\", C4 and Cypher 2.0 40 4.0. Women's Wildcat Drivers is its own product, so that row is not stored. The US page says a fixed hosel, so the hosel is not adjustable, and it names no shaft. 40 and 5.0 are in the shaft name and no gram or flex is printed, so shaft weight and flex are blank. Volume is 460cc and has no field. Dexterity is not a field. The launch calls the line Super Game Improvement, which is the head type, and the product is a driver. The post also describes the fairway, the hybrid, the irons and the Black Hawk putter, and none of those are this finding. It says the collection includes a 6-hybrid, which is left out. The launch dates the line at 28 January 2025. That date is not a spec field. The price is not stored."
+}
