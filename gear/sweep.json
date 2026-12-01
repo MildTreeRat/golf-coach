@@ -6299,7 +6299,8 @@
       "type": "irons",
       "source": "https://golf.com/gear/irons/srixons-zxir-irons-game-improvement/",
       "note": "Announced 2025-11-19, stock sets 2026-01-06; ZXiR HL is its own item; model year 2026 by stock date",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-srixon-zxir-2026"
     },
     {
       "id": "club-set-srixon-zxir-hl-2026",
@@ -6311,7 +6312,8 @@
       "type": "irons",
       "source": "https://golf.com/gear/irons/srixons-zxir-irons-game-improvement/",
       "note": "High-launch version of the ZXiR with a women's version; stock sets 2026-01-06",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-srixon-zxir-hl-2026"
     },
     {
       "id": "bag-srixon-premium-cart-bag-2025",
@@ -6572,7 +6574,8 @@
       "model_year": 2026,
       "source": "https://www.newswire.com/view/content/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
       "note": "New generation, announced 2026-03-03",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-srixon-q-star-tour-2026"
     },
     {
       "id": "ball-srixon-q-star-tour-divide-2026",
@@ -6583,7 +6586,8 @@
       "model_year": 2026,
       "source": "https://www.newswire.com/view/content/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
       "note": "New generation (urethane cover like Q-Star Tour), announced 2026-03-03",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-srixon-q-star-tour-divide-2026"
     },
     {
       "id": "ball-srixon-q-star-ultispeed-with-trackline-2026",

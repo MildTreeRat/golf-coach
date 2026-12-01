@@ -1,0 +1,61 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Srixon",
+    "model": "Q-Star Tour",
+    "model_year": 2026,
+    "note": "New generation, announced 2026-03-03",
+    "source": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series"
+  },
+  "searches": [
+    {
+      "query": "Srixon Q-Star Tour 2026 golf ball compression dimples site:us.dunlopsports.com",
+      "results": [
+        {
+          "title": "Q-STAR TOUR Golf Balls",
+          "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour/q-star-tour-golf-balls/MQSTARTR6.html"
+        },
+        {
+          "title": "Q-STAR TOUR Golf Balls (Previous Model)",
+          "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour/q-star-tour-golf-balls-previous-model/MQSTARTR5.html"
+        },
+        {
+          "title": "Srixon press release: All-New Q-STAR TOUR Series",
+          "url": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour/q-star-tour-golf-balls/MQSTARTR6.html",
+      "title": "Q-STAR TOUR Golf Balls",
+      "retrieved_at": "2026-12-01T02:00:30Z",
+      "used": true,
+      "quoted": "# Q-STAR TOUR Golf Balls\n\nQ-STAR TOUR delivers tour-level performance in a reworked, 3-piece urethane design. Q-STAR TOUR features a lower compression rating for a satisfying, softer feel, long distance, and more greenside spin—with technology upgrades like a Thin, Premium Urethane Cover with Biomass plus Spin Skin+ Coating.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### THIN, PREMIUM URETHANE COVER WITH BIOMASS\nEvery Q-STAR TOUR golf ball features an extra thin, premium urethane cover\n\n###### 338 SPEED DIMPLE PATTERN\nThe 338 Speed Dimple Pattern on Q-STAR TOUR\n\n| CONSTRUCTION | 3PC Urethane |\n| COMPRESSION | 74 |\n| FEEL | Softer |\n| FLIGHT | Mid-High |\n",
+      "read": {
+        "ball.pieces": "3-piece / 3PC",
+        "ball.cover": "premium urethane cover / 3PC Urethane",
+        "ball.compression": "74",
+        "ball.dimples": "338"
+      }
+    },
+    {
+      "url": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
+      "title": "Srixon press release: All-New Q-STAR TOUR Series (3 March 2026)",
+      "retrieved_at": "2026-12-01T02:00:30Z",
+      "used": true,
+      "quoted": "Press Release • Mar 3, 2026\nHUNTINGTON BEACH, Calif., March 3, 2026 (Newswire.com) - SRIXON announces the launch of the new Q-STAR TOUR and Q-STAR TOUR DIVIDE Golf Balls.\n\nthis generation of the Q-STAR TOUR Series features a thin, premium urethane cover made with Biomass.\n\n338 Speed Dimple Pattern: Aerodynamic dimples optimize lift and reduce drag\n\nColors: Q-STAR TOUR: Pure White, Tour Yellow\nQ-STAR TOUR DIVIDE: White/Lime Green, White/Pink, Yellow/Red, Yellow/Orange\n\nSOURCE: Dunlop Sports Americas\n",
+      "read": {
+        "variants.pure-white": "Pure White",
+        "variants.tour-yellow": "Tour Yellow"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
+    "words": "March 3, 2026 (Newswire.com) - SRIXON announces the launch"
+  },
+  "answer": "FOUND ball-srixon-q-star-tour-2026: 2 variants, values from 2 pages; blank: print text"
+}

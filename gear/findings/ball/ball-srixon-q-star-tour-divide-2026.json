@@ -1,0 +1,63 @@
+{
+  "finding_id": "ball-srixon-q-star-tour-divide-2026",
+  "kind": "ball",
+  "make": "Srixon",
+  "model": "Q-Star Tour Divide",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white-lime-green",
+      "name": "White/Lime Green"
+    },
+    {
+      "id": "white-pink",
+      "name": "White/Pink"
+    },
+    {
+      "id": "yellow-red",
+      "name": "Yellow/Red"
+    },
+    {
+      "id": "yellow-orange",
+      "name": "Yellow/Orange"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "urethane",
+    "compression": 74,
+    "dimples": 338
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour-divide/q-star-tour-divide-golf-balls/MQSTARTRDVD6.html",
+      "title": "Q-STAR TOUR DIVIDE Golf Balls",
+      "retrieved_at": "2026-12-01T02:02:03Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.compression",
+        "ball.dimples"
+      ]
+    },
+    {
+      "url": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
+      "title": "Srixon press release: All-New Q-STAR TOUR Series (3 March 2026)",
+      "retrieved_at": "2026-12-01T02:02:03Z",
+      "fields": [
+        "variants.white-lime-green",
+        "variants.white-pink",
+        "variants.yellow-red",
+        "variants.yellow-orange"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:02:03Z",
+  "raw_dir": "raw/ball-srixon-q-star-tour-divide-2026",
+  "notes": "The page heads the ball Q-STAR TOUR DIVIDE. The stored model stays Q-Star Tour Divide. The intro says the same urethane cover as Q-STAR TOUR, and the spec table says 3PC Urethane, so the cover is urethane. The biomass paragraph on this page says every Q-STAR TOUR golf ball, and premium is not taken from that sentence. Compression is this table's 74. Feel is Softer, which is not a number. Dimples are the printed 338 on Q-STAR TOUR DIVIDE. The press release names White/Lime Green, White/Pink, Yellow/Red and Yellow/Orange for Q-STAR TOUR DIVIDE. Pure White and Tour Yellow on the line above are the classic ball and are not stored. The previous-model page lists Yellow/Blue and was not used. The price is not stored. The estimated ship date of 12/8/2026 is not a spec field. The release dates the launch at 3 March 2026."
+}

@@ -1,0 +1,51 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXiR HL",
+    "model_year": 2026,
+    "note": "High-launch version of the ZXiR with a women's version; stock sets 2026-01-06",
+    "source": "https://golf.com/gear/irons/srixons-zxir-irons-game-improvement/"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXiR HL irons specs loft site:us.dunlopsports.com",
+      "results": [
+        {
+          "title": "Srixon ZXiR HL Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxir-hl-irons/zxir-hl-irons/MZXIRHLIRN.html"
+        },
+        {
+          "title": "Srixon Women's ZXiR HL Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/womens-zxir-hl-irons/womens-zxir-hl-irons/MWZXIRHLIRN.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxir-hl-irons/zxir-hl-irons/MZXIRHLIRN.html",
+      "title": "ZXiR HL Irons",
+      "retrieved_at": "2026-12-01T01:58:17Z",
+      "used": true,
+      "quoted": "# ZXiR HL Irons\n\nOffer valid November 13–December 31, 2026.\n\n## MORE HEIGHT. MORE STOPPING POWER.\nSrixon’s first super game improvement model—made to give lower swing speed golfers a satisfying, high arcing ball flight path with increased spin—ZXiR HL (High Launch) Irons showcase signature Srixon design and pure feel, with the same cavity back benefits and forgiveness tech as ZXiR.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\nZXiR is for that grind toward better, redefining what a game-improvement Iron can be.\n\n#### HIGH LAUNCH DESIGN\nZXiR HL (High Launch) delivers premium Srixon performance and feel with specially tuned specs, lofts, and design to help lower swing speed golfers launch the ball higher, increase spin, and improve stopping power around the greens for optimal playability.\n\n#### SIGNATURE SRIXON SHAPING\nZXiR HL Irons advance Srixon's renowned design aesthetics into the super game improvement space\n\n#### TOUR V.T. SOLE\nOur Tour V.T. Sole's proprietary combination of sole widths, bounce angles, and notches ensure a smooth glide through fairway, rough, and sand without any loss of speed.\n\nSUPER GAME IMPROVEMENT\nA high launching premium Iron optimized for low to moderate swing speed players.\n\n| HEAD | LOFT | HAND | LIE | OFFSET | LENGTH † | STEEL S | STEEL R | GRAPHITE R | GRAPHITE A |\n| 5 | 24.5° | RH/LH | 61° | 5.3mm | 38.75\" | D0 | D0 | C8 | C8 |\n| 6 | 28.5° | RH/LH | 61.5° | 4.6mm | 38\" | D0 | D0 | C8 | C8 |\n| 7 | 32.5° | RH/LH | 62° | 4.2mm | 37.25\" | D0 | D0 | C8 | C8 |\n| 8 | 36.5° | RH/LH | 62.5° | 3.8mm | 36.75\" | D0 | D0 | C8 | C8 |\n| 9 | 41° | RH/LH | 63° | 3.5mm | 36.25\" | D0 | D0 | C8 | C8 |\n| PW | 45.5° | RH/LH | 63.5° | 2.9mm | 36\" | D0 | D0 | C8 | C8 |\n| AW | 50° | RH/LH | 63.5° | 2.5mm | 35.75\" | D1 | D1 | C9 | C9 |\n| SW | 55° | RH | 63.5° | 2.5mm | 35.5\" | D1 | D1 | C9 | C9 |\n\n## KBS 80HL\nSTEEL SHAFT\n| FLEX | WEIGHT* | TORQUE |\n| S | 87g | 2.3° |\n| R | 86g | 2.4° |\n\n## KBS MAX 55 / 50\nGRAPHITE SHAFT\n| FLEX | WEIGHT | TORQUE |\n| R | 55g | 5.9° |\n| A | 48g | 6.8° |\n\n## GOLF PRIDE TOUR VELVET 360\n| SIZE | CORE | WEIGHT |\n| STANDARD | .580\" | 52g |\n",
+      "read": {
+        "clubs.5i.loft_deg": "24.5°",
+        "clubs.7i.loft_deg": "32.5°",
+        "clubs.pw.loft_deg": "45.5°",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.sw.loft_deg": "55°",
+        "clubs.5i.offset_mm": "5.3mm",
+        "clubs.7i.length_in": "37.25\"",
+        "clubs.*.grip": "GOLF PRIDE TOUR VELVET 360",
+        "appearance.head_shape": "first super game improvement model"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxir-hl-irons/zxir-hl-irons/MZXIRHLIRN.html",
+    "words": "Available To Order Estimated Ship Date: 12/7/2026"
+  },
+  "answer": "FOUND club-set-srixon-zxir-hl-2026: 8 slots, values from 1 page; blank: shaft, flex, swing weight, bounce, head weight"
+}

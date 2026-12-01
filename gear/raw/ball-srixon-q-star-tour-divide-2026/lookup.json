@@ -1,0 +1,59 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Srixon",
+    "model": "Q-Star Tour Divide",
+    "model_year": 2026,
+    "note": "New generation (urethane cover like Q-Star Tour), announced 2026-03-03",
+    "source": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series"
+  },
+  "searches": [
+    {
+      "query": "Srixon Q-STAR TOUR DIVIDE golf balls site:us.dunlopsports.com MQSTAR specs",
+      "results": [
+        {
+          "title": "Q-STAR TOUR DIVIDE Golf Balls",
+          "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour-divide/q-star-tour-divide-golf-balls/MQSTARTRDVD6.html"
+        },
+        {
+          "title": "Q-STAR TOUR DIVIDE Golf Balls (Previous Model)",
+          "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour-divide/q-star-tour-divide-golf-balls-previous-model/MQSTARTRDVD2.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour-divide/q-star-tour-divide-golf-balls/MQSTARTRDVD6.html",
+      "title": "Q-STAR TOUR DIVIDE Golf Balls",
+      "retrieved_at": "2026-12-01T02:02:03Z",
+      "used": true,
+      "quoted": "# Q-STAR TOUR DIVIDE Golf Balls\n\nQ-STAR TOUR DIVIDE welcomes an all-new 50/50 gloss finish with Spin Skin+ Coating and all-new, vibrant colorways. This 3-piece design now features the same urethane cover as the classic Q-STAR TOUR ball, as well as the same performance tech.\n\nAvailable To Order Estimated Ship Date: 12/8/2026\n\n###### 50/50 URETHANE COVER WITH BIOMASS\nEvery Q-STAR TOUR golf ball features an extra thin, premium urethane cover\n\n###### 338 SPEED DIMPLE PATTERN\nThe 338 Speed Dimple Pattern on Q-STAR TOUR DIVIDE\n\n| CONSTRUCTION | 3PC Urethane |\n| COMPRESSION | 74 |\n| FEEL | Softer |\n| FLIGHT | Mid-High |\n",
+      "read": {
+        "ball.pieces": "3-piece / 3PC",
+        "ball.cover": "urethane cover / 3PC Urethane",
+        "ball.compression": "74",
+        "ball.dimples": "338"
+      }
+    },
+    {
+      "url": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
+      "title": "Srixon press release: All-New Q-STAR TOUR Series (3 March 2026)",
+      "retrieved_at": "2026-12-01T02:02:03Z",
+      "used": true,
+      "quoted": "Press Release • Mar 3, 2026\nHUNTINGTON BEACH, Calif., March 3, 2026 (Newswire.com) - SRIXON announces the launch of the new Q-STAR TOUR and Q-STAR TOUR DIVIDE Golf Balls.\n\nColors: Q-STAR TOUR: Pure White, Tour Yellow\nQ-STAR TOUR DIVIDE: White/Lime Green, White/Pink, Yellow/Red, Yellow/Orange\n\nSOURCE: Dunlop Sports Americas\n",
+      "read": {
+        "variants.white-lime-green": "White/Lime Green",
+        "variants.white-pink": "White/Pink",
+        "variants.yellow-red": "Yellow/Red",
+        "variants.yellow-orange": "Yellow/Orange"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
+    "words": "March 3, 2026 (Newswire.com) - SRIXON announces the launch of the new Q-STAR TOUR and Q-STAR TOUR DIVIDE"
+  },
+  "answer": "FOUND ball-srixon-q-star-tour-divide-2026: 4 variants, values from 2 pages; blank: print text"
+}

@@ -1,0 +1,133 @@
+{
+  "finding_id": "club-set-srixon-zxir-hl-2026",
+  "kind": "club_set",
+  "make": "Srixon",
+  "model": "ZXiR HL",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "5i",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 24.5,
+      "lie_deg": 61.0,
+      "offset_mm": 5.3,
+      "length_in": 38.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "6i",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 28.5,
+      "lie_deg": 61.5,
+      "offset_mm": 4.6,
+      "length_in": 38.0,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "7i",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 32.5,
+      "lie_deg": 62.0,
+      "offset_mm": 4.2,
+      "length_in": 37.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "8i",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 36.5,
+      "lie_deg": 62.5,
+      "offset_mm": 3.8,
+      "length_in": 36.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "9i",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 41.0,
+      "lie_deg": 63.0,
+      "offset_mm": 3.5,
+      "length_in": 36.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "pw",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 45.5,
+      "lie_deg": 63.5,
+      "offset_mm": 2.9,
+      "length_in": 36.0,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "gw",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 50.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.5,
+      "length_in": 35.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "sw",
+      "make": "Srixon",
+      "model": "ZXiR HL",
+      "model_year": 2026,
+      "head_type": "Super Game Improvement",
+      "loft_deg": 55.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.5,
+      "length_in": 35.5,
+      "grip": "Golf Pride Tour Velvet 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxir-hl-irons/zxir-hl-irons/MZXIRHLIRN.html",
+      "title": "ZXiR HL Irons",
+      "retrieved_at": "2026-12-01T01:58:17Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:58:17Z",
+  "raw_dir": "raw/club-set-srixon-zxir-hl-2026",
+  "notes": "The page calls ZXiR HL its first super game improvement model, so the shape is game improvement. The overview also repeats a ZXiR sentence about a game-improvement Iron, and that sentence is not this model's category. Cavity-back benefits are how the head is built. The spec table prints four swing weights on every row, so swing weight is blank. The page names KBS 80HL and KBS MAX 55/50, so the shaft, flex, weight and torque are blank. Tour V.T. Sole mentions bounce and prints no number. The 52 g figure is the grip's. The SW row is right hand only. Women's ZXiR HL is a separate product and its table was not read. The estimated ship date of 12/7/2026 is not a spec field. These figures are this page's table."
+}

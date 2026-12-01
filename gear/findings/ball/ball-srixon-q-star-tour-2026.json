@@ -1,0 +1,53 @@
+{
+  "finding_id": "ball-srixon-q-star-tour-2026",
+  "kind": "ball",
+  "make": "Srixon",
+  "model": "Q-Star Tour",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "pure-white",
+      "name": "Pure White"
+    },
+    {
+      "id": "tour-yellow",
+      "name": "Tour Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "premium urethane",
+    "compression": 74,
+    "dimples": 338
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-tour/q-star-tour-golf-balls/MQSTARTR6.html",
+      "title": "Q-STAR TOUR Golf Balls",
+      "retrieved_at": "2026-12-01T02:00:30Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.compression",
+        "ball.dimples"
+      ]
+    },
+    {
+      "url": "https://www.newswire.com/news/smarter-performance-softer-feel-srixon-launches-all-new-q-star-tour-series",
+      "title": "Srixon press release: All-New Q-STAR TOUR Series (3 March 2026)",
+      "retrieved_at": "2026-12-01T02:00:30Z",
+      "fields": [
+        "variants.pure-white",
+        "variants.tour-yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:00:30Z",
+  "raw_dir": "raw/ball-srixon-q-star-tour-2026",
+  "notes": "The page heads the ball Q-STAR TOUR. The stored model stays Q-Star Tour. Construction is 3PC Urethane and the technology line says a premium urethane cover, so the cover is premium urethane. Compression is the spec table's 74. Feel is Softer, which is not a number. Dimples are the printed 338. The press release names Pure White and Tour Yellow for Q-STAR TOUR. The same release names the Divide colours on the next line, and those are not this ball. The previous-model page was not used. The price is not stored. The product page's estimated ship date of 12/7/2026 is not a spec field. The release dates the launch at 3 March 2026."
+}

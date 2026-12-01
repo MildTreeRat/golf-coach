@@ -1,0 +1,51 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXiR",
+    "model_year": 2026,
+    "note": "Announced 2025-11-19, stock sets 2026-01-06; ZXiR HL is its own item; model year 2026 by stock date",
+    "source": "https://golf.com/gear/irons/srixons-zxir-irons-game-improvement/"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXiR irons loft lie offset length spec site:us.dunlopsports.com",
+      "results": [
+        {
+          "title": "Srixon ZXiR Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxir-irons/zxir-irons/MZXIRIRN.html"
+        },
+        {
+          "title": "Iron Selector Tool",
+          "url": "https://us.dunlopsports.com/srixon/srixon-irons.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxir-irons/zxir-irons/MZXIRIRN.html",
+      "title": "ZXiR Irons",
+      "retrieved_at": "2026-12-01T01:55:19Z",
+      "used": true,
+      "quoted": "# ZXiR Irons\n\nCrafted with obsessive detail to performance and style, ZXiR blends completely new materials and cavity back construction with signature Srixon aesthetics for a game improvement model that feels even better than it looks.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\nZXiR is for that grind toward better, redefining what a game-improvement Iron can be.\n\n#### TOUR V.T. SOLE\nOur Tour V.T. Sole's proprietary combination of sole widths, bounce angles, and notches ensure a smooth glide through fairway, rough, and sand without any loss of speed.\n\nGAME IMPROVEMENT\nDistance and forgiveness focused premium Iron, with unparalleled feel.\n\n| HEAD | LOFT | HAND | LIE | OFFSET | LENGTH † | STEEL S | STEEL R | GRAPHITE S | GRAPHITE R |\n| 4 | 19.5° | RH/LH | 60.5° | 5.0mm | 39.5\" | D2 | D2 | D0 | C9 |\n| 5 | 22° | RH/LH | 61° | 4.6mm | 38.75\" | D2 | D2 | D0 | C9 |\n| 6 | 25° | RH/LH | 61.5° | 4.1mm | 38\" | D2 | D2 | D0 | C9 |\n| 7 | 28.5° | RH/LH | 62° | 3.5mm | 37.25\" | D2 | D2 | D0 | C9 |\n| 8 | 33° | RH/LH | 62.5° | 3.4mm | 36.75\" | D2 | D2 | D0 | C9 |\n| 9 | 38° | RH/LH | 63° | 3.2mm | 36.25\" | D2 | D2 | D0 | C9 |\n| PW | 43° | RH/LH | 63.5° | 2.9mm | 36\" | D2 | D2 | D0 | C9 |\n| AW | 48° | RH/LH | 63.5° | 2.3mm | 35.75\" | D3 | D3 | D1 | D0 |\n| SW | 54° | RH | 63.5° | 2.1mm | 35.5\" | D3 | D3 | D1 | D0 |\n\n## KBS TOUR LITE\nSTEEL SHAFT\n| FLEX | WEIGHT* | TORQUE | BUTT DIAMETER | LAUNCH | SPIN |\n| S | 96g | 2.8° | 0.600\" | High | High |\n| R | 95g | 3.0° | 0.600\" | High | High |\n*Steel shaft weights listed are based on the trimmed length of a standard length 7 iron\n\n## KBS PGI 80/ 60\nGRAPHITE SHAFT\n| FLEX | WEIGHT | TORQUE | BUTT DIAMETER | LAUNCH | SPIN |\n| S | 80g | 3.5° | 0.600\" | High | High |\n| R | 60g | 4.5° | 0.600\" | High | High |\n\n## GOLF PRIDE TOUR VELVET 360\n| SIZE | CORE | WEIGHT |\n| STANDARD | .580\" | 52g |\n",
+      "read": {
+        "clubs.4i.loft_deg": "19.5°",
+        "clubs.7i.loft_deg": "28.5°",
+        "clubs.pw.loft_deg": "43°",
+        "clubs.gw.loft_deg": "48°",
+        "clubs.sw.loft_deg": "54°",
+        "clubs.4i.offset_mm": "5.0mm",
+        "clubs.4i.length_in": "39.5\"",
+        "clubs.*.grip": "GOLF PRIDE TOUR VELVET 360",
+        "appearance.head_shape": "a game improvement model"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxir-irons/zxir-irons/MZXIRIRN.html",
+    "words": "Available To Order Estimated Ship Date: 12/7/2026"
+  },
+  "answer": "FOUND club-set-srixon-zxir-2026: 9 slots, values from 1 page; blank: shaft, flex, swing weight, bounce, head weight"
+}
