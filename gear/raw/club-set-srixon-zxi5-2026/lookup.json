@@ -1,0 +1,70 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXi5",
+    "model_year": 2026,
+    "note": "Second generation (MainFrame iQ); launch 2026-10-16. ZXi5+ (Players Distance Iron, new, takes the ZXi4's place) folds to this id and is its variant",
+    "source": "https://www.newswire.com/view/content/feel-perfected-srixon-launches-second-generation-zxi-irons"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXi5 2026 irons site:us.dunlopsports.com specifications loft ZXi5+",
+      "results": [
+        {
+          "title": "ZXi5 Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5-irons/zxi5-irons/MZXI5IRN27.html"
+        },
+        {
+          "title": "ZXi5+ Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5%2B-irons/zxi5%2B-irons/MZXI5PLUSIRN27.html"
+        },
+        {
+          "title": "Iron Selector Tool",
+          "url": "https://us.dunlopsports.com/srixon/srixon-irons.html"
+        },
+        {
+          "title": "ZXi Irons",
+          "url": "https://us.dunlopsports.com/srixon/ZXi-irons.html"
+        },
+        {
+          "title": "ZXi Iron Shape Comparison",
+          "url": "https://us.dunlopsports.com/on/demandware.static/-/Sites-masterCatalog_DunlopSports/default/dw5f2a4ffd/pdf/zxi-irons/Iron_Shape_Comparison.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5-irons/zxi5-irons/MZXI5IRN27.html",
+      "title": "ZXi5 Irons",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "used": true,
+      "quoted": "# ZXi5 Irons\n\nFEEL. SPEED. PERFORMANCE. A players performance Iron that perfectly blends distance and forgiveness—featuring a wider sole than ZXi7, with a moderate blade length and offset.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### ZXi5\nPlayers Performance\n\n###### Progressive Grooves\nThe 3i–7i feature wider grooves, ideal for longer shots in all conditions. The 8i–AW have deeper, closer-set grooves which cut through grass and debris to enhance spin on approach shots.\n\n###### Tungsten Weight\na high-density tungsten weight in the toe of each long and mid iron\n\n###### Tour V.T. Sole\na proprietary combination of sole widths, bounce angles, and notches.\n\n| HEAD | LOFT | HAND | LIE | OFFSET | LENGTH | S FLEX | R FLEX | R/A FLEX |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 3* | 20° | RH | 60° | 4.2mm | 39.25\" | D3 | D2 | C9 |\n| 4 | 22° | RH/LH | 60.5° | 4.0mm | 38.75\" | D3 | D2 | C9 |\n| 5 | 24° | RH/LH | 61° | 3.8mm | 38.25\" | D3 | D2 | C9 |\n| 6 | 27° | RH/LH | 61.5° | 3.6mm | 37.75\" | D3 | D2 | C9 |\n| 7 | 31° | RH/LH | 62° | 3.2mm | 37.25\" | D3 | D2 | C9 |\n| 8 | 35° | RH/LH | 62.5° | 3.0mm | 36.75\" | D3 | D2 | C9 |\n| 9 | 39° | RH/LH | 63° | 2.7mm | 36.25\" | D3 | D2 | C9 |\n| PW | 44° | RH/LH | 63.5° | 2.2mm | 36.00\" | D3 | D2 | C9 |\n| AW | 50° | RH/LH | 63.5° | 1.9mm | 35.75\" | D4 | D3 | D0 |\n| SW* | 56° | RH | 63.5° | 1.5mm | 35.5\" | D4 | D3 | D0 |\n\n*ZXi5 3 Iron Offered Custom Only\n*ZXi5 3 & Z Xi5 SW Irons Offered Custom Only\n\nThe swing-weight header is STEEL SWING WEIGHT (S FLEX, R FLEX) and GRAPHITE SWING WEIGHT (R/A FLEX).\n\n#### True Temper Dynamic Gold Mid 115/100\nSTEEL SHAFT\nS (S300) 115g; R (R300) 105g 106g\n\n#### Mitsubishi MMT Iron 60 MCA MMT\nGRAPHITE SHAFT\nS 85.5g; R 64g; A 63g\n\n#### Golf Pride Tour Velvet 360\nSTANDARD .580\" 52g\n",
+      "read": {
+        "clubs.7i.loft_deg": "31°",
+        "clubs.pw.loft_deg": "44°",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.sw.loft_deg": "56°"
+      }
+    },
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5%2B-irons/zxi5%2B-irons/MZXI5PLUSIRN27.html",
+      "title": "ZXi5+ Irons",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "used": true,
+      "quoted": "# ZXi5+ Irons\n\nFEEL. DISTANCE. FORGIVENESS. Introducing ZXi5+ players distance irons, an all-new model uniting feel with a forgiving, compact shape. ZXi5+ features a confident player's topline with longer blade lengths, wider soles, and stronger lofts than ZXi5 for more distance and forgiveness in a player's chassis.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### ZXi5+\nPlayers Distance\n\n| HEAD | LOFT | HAND | LIE | OFFSET | LENGTH | S FLEX | R FLEX | R FLEX | A FLEX |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 3* | 19° | RH | 60° | 4.2mm | 39.25\" | D2 | D2 C9 | C9 | C9 |\n| 4 | 21° | RH/LH | 60.5° | 4.0mm | 38.75\" | D2 | D2 C9 | C9 | C9 |\n| 5 | 23° | RH/LH | 61° | 3.8mm | 38.25\" | D2 | D2 C9 | C9 | C9 |\n| 6 | 26° | RH/LH | 61.5° | 3.6mm | 37.75\" | D2 | D2 | C9 | C9 |\n| 7 | 29.5° | RH/LH | 62° | 3.2mm | 37.25\" | D2 | D2 C9 | C9 | C9 |\n| 8 | 33.5° | RH/LH | 62.5° | 3.0mm | 36.75\" | D2 | D2 C9 | C9 | C9 |\n| 9 | 38° | RH/LH | 63° | 2.7mm | 36.25\" | D2 | D2 | C9 | C9 |\n| PW | 43° | RH/LH | 63.5° | 2.2mm | 36.00\" | D2 | D2 C9 | C9 | C9 |\n| AW | 49° | RH/LH | 63.5° | 1.9mm | 35.75\" | D3 | D3 D0 | D0 | D0 |\n| SW | 56° | RH | 63.5° | 1.5mm | 35.50\" | D3 | D3 D0 | D0 | D0 |\n\n*ZXi5+ 3 Iron Offered Custom Only\n\nThe swing-weight header is STEEL SWING WEIGHT (S FLEX, R FLEX) and GRAPHITE SWING WEIGHT (R FLEX, A FLEX). Several cells print two codes together.\n\n#### True Temper Dynamic Gold Mid 100/90\nSTEEL SHAFT\nS (S300) 106g; R (R300) 99g 98g\n\n#### Mitsubishi MMT Iron 60 MCA MMT\nGRAPHITE SHAFT\nR 64g; A 62g, with torque printed 5.9° and 5.4°\n\n#### Golf Pride Tour Velvet 360\nSTANDARD .580\" 52g\n",
+      "read": {
+        "variants.zxi5.clubs.7i.loft_deg": "29.5°",
+        "variants.zxi5.clubs.pw.loft_deg": "43°",
+        "variants.zxi5.clubs.sw.loft_deg": "56°"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5-irons/zxi5-irons/MZXI5IRN27.html",
+    "words": "Available To Order Estimated Ship Date: 12/7/2026"
+  },
+  "answer": "FOUND club-set-srixon-zxi5-2026: 10 slots and 1 variant, values from 2 pages; blank: swing weight, shaft, head shape, bounce, head weight"
+}

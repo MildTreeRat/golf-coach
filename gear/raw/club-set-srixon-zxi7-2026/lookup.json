@@ -1,0 +1,67 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXi7",
+    "model_year": 2026,
+    "note": "Second generation (PureFrame iQ); launch 2026-10-16",
+    "source": "https://www.newswire.com/view/content/feel-perfected-srixon-launches-second-generation-zxi-irons"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXi7 2026 irons site:us.dunlopsports.com MZXI7 specifications loft",
+      "results": [
+        {
+          "title": "ZXi7 Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi7-irons/zxi7-irons/MZXI7IRN27.html"
+        },
+        {
+          "title": "ZXi7 Irons | Previous Model",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi7-irons/zxi7-irons-2025/MZXI7IRN.html"
+        },
+        {
+          "title": "Iron Combo Set Builder",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/iron-combo-set-builder/iron-combo-set-builder/iron-combo-set-builder.html"
+        },
+        {
+          "title": "ZXi5 + ZXi7 Combo Set",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5-%2B-zxi7-combo-set/zxi5-%2B-zxi7-combo-set/MZXI57CMBIRN27.html"
+        },
+        {
+          "title": "Iron Selector Tool",
+          "url": "https://us.dunlopsports.com/srixon/srixon-irons.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi7-irons/zxi7-irons/MZXI7IRN27.html",
+      "title": "ZXi7 Irons",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "used": true,
+      "quoted": "# ZXi7 Irons\n\nFEEL. CONTROL. WORKABILITY. A player's Iron with refined, tour-preferred looks, pro-level feel, and unmatched control—featuring newly refined toplines, narrow soles, shorter blade lengths, and minimal offset designed for precision workability.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### ZXi7\nPlayers\n\n###### PureFrame iQ\nusing less mass than the previous generation\n\n###### Tungsten Weight\na high-density tungsten weight in the toe of each long and mid iron\n\n###### Tour V.T. Sole\na proprietary combination of sole widths, bounce angles, and notches.\n\n###### Progressive Grooves\nThe 3i–7i feature wider grooves. The 8i–AW have deeper, closer-set grooves.\n\n| HEAD | LOFT | HAND | LIE | OFFSET | LENGTH | SWING WEIGHT |\n| --- | --- | --- | --- | --- | --- | --- |\n| 3* | 20° | RH | 60° | 3.7mm | 39.25\" | D3 |\n| 4 | 22° | RH/LH | 60.5° | 3.5mm | 38.75\" | D3 |\n| 5 | 25° | RH/LH | 61° | 3.3mm | 38.25\" | D3 |\n| 6 | 28° | RH/LH | 61.5° | 3.1mm | 37.75\" | D3 |\n| 7 | 32° | RH/LH | 62° | 2.8mm | 37.25\" | D3 |\n| 8 | 36° | RH/LH | 62.5° | 2.4mm | 36.75\" | D3 |\n| 9 | 41° | RH/LH | 63° | 2.0mm | 36.25\" | D3 |\n| PW | 46° | RH/LH | 63.5° | 1.7mm | 36.00\" | D3 |\n| AW | 51° | RH/LH | 63.5° | 1.4mm | 35.75\" | D4 |\n| SW* | 57° | RH | 63.5° | 0.8mm | 35.5\" | D4 |\n\n*ZXi7 3 Iron Offered Custom Only\n*ZXi7 3 & ZXi7 SW Irons Offered Custom Only\n\n#### True Temper Dynamic Gold Mid 115\nSTEEL SHAFT\n| FLEX | WEIGHT | TORQUE | BUTT DIAMETER | LAUNCH | SPIN |\n| S (S300) | 115g | Low 2.2° | .600\" | Mid | Mid |\n\n#### Golf Pride Tour Velvet 360\n| SIZE | CORE | WEIGHT |\n| STANDARD | .580\" | 52g |\n",
+      "read": {
+        "clubs.5i.loft_deg": "25°",
+        "clubs.7i.loft_deg": "32°",
+        "clubs.pw.loft_deg": "46°",
+        "clubs.gw.loft_deg": "51°",
+        "clubs.sw.loft_deg": "57°",
+        "clubs.3i.offset_mm": "3.7mm",
+        "clubs.7i.swing_weight": "D3",
+        "clubs.gw.swing_weight": "D4",
+        "clubs.*.shaft_model": "True Temper Dynamic Gold Mid 115",
+        "clubs.*.shaft_flex": "S (S300)",
+        "clubs.*.shaft_weight_g": "115g",
+        "clubs.*.shaft_torque_deg": "Low 2.2°",
+        "clubs.*.grip": "Golf Pride Tour Velvet 360"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi7-irons/zxi7-irons/MZXI7IRN27.html",
+    "words": "Available To Order Estimated Ship Date: 12/7/2026"
+  },
+  "answer": "FOUND club-set-srixon-zxi7-2026: 10 slots, values from 1 page; blank: head shape, bounce, head weight, kick point"
+}

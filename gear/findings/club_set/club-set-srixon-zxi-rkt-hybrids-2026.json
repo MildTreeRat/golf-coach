@@ -1,0 +1,100 @@
+{
+  "finding_id": "club-set-srixon-zxi-rkt-hybrids-2026",
+  "kind": "club_set",
+  "make": "Srixon",
+  "model": "ZXi RKT Hybrids",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "2h",
+      "make": "Srixon",
+      "model": "ZXi RKT Hybrids",
+      "model_year": 2026,
+      "head_type": "2",
+      "loft_deg": 17.0,
+      "lie_deg": 58.5,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi MMT HY 80/60",
+      "shaft_material": "graphite",
+      "length_in": 41.0,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "3h",
+      "make": "Srixon",
+      "model": "ZXi RKT Hybrids",
+      "model_year": 2026,
+      "head_type": "3",
+      "loft_deg": 19.0,
+      "lie_deg": 59.0,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi MMT HY 80/60",
+      "shaft_material": "graphite",
+      "length_in": 40.5,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "4h",
+      "make": "Srixon",
+      "model": "ZXi RKT Hybrids",
+      "model_year": 2026,
+      "head_type": "4",
+      "loft_deg": 22.0,
+      "lie_deg": 59.5,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi MMT HY 80/60",
+      "shaft_material": "graphite",
+      "length_in": 40.0,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "5h",
+      "make": "Srixon",
+      "model": "ZXi RKT Hybrids",
+      "model_year": 2026,
+      "head_type": "5",
+      "loft_deg": 25.0,
+      "lie_deg": 60.0,
+      "adjustable_hosel": true,
+      "shaft_model": "Mitsubishi MMT HY 80/60",
+      "shaft_material": "graphite",
+      "length_in": 39.5,
+      "swing_weight": "D2",
+      "grip": "Golf Pride Tour Velvet 360"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/hybrids/zxi-rkt-hybrid/zxi-rkt-hybrids/MZXIRKTHYB.html",
+      "title": "ZXi RKT Hybrids",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.shaft_model",
+        "clubs.*.shaft_material",
+        "clubs.*.length_in",
+        "clubs.*.swing_weight",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:42:56Z",
+  "raw_dir": "raw/club-set-srixon-zxi-rkt-hybrids-2026",
+  "notes": "The page heads the model ZXi RKT Hybrids. The sweep item says ZXi RKT Hybrid. The 6 is printed at 28°, lie 60.5°, 39\" and D2, and it is left out because there is no 6-hybrid slot. The shaft heading is Mitsubishi MMT HY 80/60 and the column is GRAPHITE. Flex is X, S, R and A, so flex is blank. Shaft weight is 88 g, 85 g, 65 g and 64 g, so weight is blank. Torque is 3.6°, 3.7° and 5.0°, so torque is blank. Club weight is printed per flex, so total weight is blank. The page says an adjustable sole weight and prints no hybrid gram, so head weight is blank. The driver weight grams on the same page are the drivers' and are not stored. Volume has no field. Dexterity has no field. The grip weight of 52 g is the grip's and is not a head weight. No loft range is printed. The estimated ship date of 12/7/2026 is not a spec field. Women's ZXi RKT Hybrids and the ZXi RKT Hybrids + ZXiR Irons combo were not fetched. The previous ZXi Hybrid listing on the category page was not fetched. These figures are this page's table."
+}

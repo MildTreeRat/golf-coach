@@ -1,0 +1,296 @@
+{
+  "finding_id": "club-set-srixon-zxi5-2026",
+  "kind": "club_set",
+  "make": "Srixon",
+  "model": "ZXi5",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "zxi5",
+      "name": "ZXi5+",
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 19.0,
+          "lie_deg": 60.0,
+          "offset_mm": 4.2,
+          "length_in": 39.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "4i",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 21.0,
+          "lie_deg": 60.5,
+          "offset_mm": 4.0,
+          "length_in": 38.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "5i",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 23.0,
+          "lie_deg": 61.0,
+          "offset_mm": 3.8,
+          "length_in": 38.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "6i",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 26.0,
+          "lie_deg": 61.5,
+          "offset_mm": 3.6,
+          "length_in": 37.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "7i",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 29.5,
+          "lie_deg": 62.0,
+          "offset_mm": 3.2,
+          "length_in": 37.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "8i",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 33.5,
+          "lie_deg": 62.5,
+          "offset_mm": 3.0,
+          "length_in": 36.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "9i",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 38.0,
+          "lie_deg": 63.0,
+          "offset_mm": 2.7,
+          "length_in": 36.25,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "pw",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 43.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.2,
+          "length_in": 36.0,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "gw",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 49.0,
+          "lie_deg": 63.5,
+          "offset_mm": 1.9,
+          "length_in": 35.75,
+          "grip": "Golf Pride Tour Velvet 360"
+        },
+        {
+          "club": "sw",
+          "make": "Srixon",
+          "model": "ZXi5",
+          "model_year": 2026,
+          "head_type": "Players Distance",
+          "loft_deg": 56.0,
+          "lie_deg": 63.5,
+          "offset_mm": 1.5,
+          "length_in": 35.5,
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    }
+  ],
+  "clubs": [
+    {
+      "club": "3i",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 20.0,
+      "lie_deg": 60.0,
+      "offset_mm": 4.2,
+      "length_in": 39.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "4i",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 22.0,
+      "lie_deg": 60.5,
+      "offset_mm": 4.0,
+      "length_in": 38.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "5i",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 24.0,
+      "lie_deg": 61.0,
+      "offset_mm": 3.8,
+      "length_in": 38.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "6i",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 27.0,
+      "lie_deg": 61.5,
+      "offset_mm": 3.6,
+      "length_in": 37.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "7i",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 31.0,
+      "lie_deg": 62.0,
+      "offset_mm": 3.2,
+      "length_in": 37.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "8i",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 35.0,
+      "lie_deg": 62.5,
+      "offset_mm": 3.0,
+      "length_in": 36.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "9i",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 39.0,
+      "lie_deg": 63.0,
+      "offset_mm": 2.7,
+      "length_in": 36.25,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "pw",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 44.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.2,
+      "length_in": 36.0,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "gw",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 50.0,
+      "lie_deg": 63.5,
+      "offset_mm": 1.9,
+      "length_in": 35.75,
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "sw",
+      "make": "Srixon",
+      "model": "ZXi5",
+      "model_year": 2026,
+      "head_type": "Players Performance",
+      "loft_deg": 56.0,
+      "lie_deg": 63.5,
+      "offset_mm": 1.5,
+      "length_in": 35.5,
+      "grip": "Golf Pride Tour Velvet 360"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5-irons/zxi5-irons/MZXI5IRN27.html",
+      "title": "ZXi5 Irons",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.grip"
+      ]
+    },
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxi5%2B-irons/zxi5%2B-irons/MZXI5PLUSIRN27.html",
+      "title": "ZXi5+ Irons",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "fields": [
+        "variants.zxi5",
+        "variants.zxi5.clubs.*",
+        "variants.zxi5.clubs.*.head_type",
+        "variants.zxi5.clubs.*.loft_deg",
+        "variants.zxi5.clubs.*.lie_deg",
+        "variants.zxi5.clubs.*.offset_mm",
+        "variants.zxi5.clubs.*.length_in",
+        "variants.zxi5.clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:42:56Z",
+  "raw_dir": "raw/club-set-srixon-zxi5-2026",
+  "notes": "ZXi5+ is its own product page. It is this finding's variant because ZXi5 and ZXi5+ slug to one id, which is what the sweep note said to confirm. The stored model stays ZXi5. Each page's loft table is stored on its own clubs. The plus page says stronger lofts than ZXi5, and that sentence is not turned into a loft. Players Performance and Players Distance are not head shapes, so head shape is blank. Each row prints more than one swing weight, so swing weight is blank. Each page names two shafts, so the shaft, flex and weight are blank. ZXi5's steel heading is True Temper Dynamic Gold Mid 115/100. ZXi5+'s is True Temper Dynamic Gold Mid 100/90. Both graphite headings are Mitsubishi MMT Iron 60. The 3 iron is custom only on both pages. The ZXi5 page also prints a second footnote that the 3 and the SW are custom only, and the SW row is still in the table and stored. AW is the gap wedge. The tungsten sentence prints no gram. Tour V.T. Sole mentions bounce and prints no number. The grip weight of 52 g is the grip's. The compare cards name the other ZXi irons and print no loft table. The iron selector and the shape PDF were not fetched. The estimated ship date of 12/7/2026 is not a spec field. These figures are each page's own table."
+}

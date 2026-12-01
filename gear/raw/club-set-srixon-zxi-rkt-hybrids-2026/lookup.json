@@ -1,0 +1,74 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXi RKT Hybrid",
+    "model_year": 2026,
+    "note": "US retail 2026-10-16",
+    "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXi RKT Hybrid 2026 site:us.dunlopsports.com specifications loft",
+      "results": [
+        {
+          "title": "ZXi RKT Hybrids",
+          "url": "https://us.dunlopsports.com/srixon/clubs/hybrids/zxi-rkt-hybrid/zxi-rkt-hybrids/MZXIRKTHYB.html"
+        },
+        {
+          "title": "ZXi Woods",
+          "url": "https://us.dunlopsports.com/srixon/ZXi-woods.html"
+        },
+        {
+          "title": "Women's ZXi RKT Hybrids",
+          "url": "https://us.dunlopsports.com/srixon/clubs/hybrids/womens-zxi-rkt-hybrid/womens-zxi-rkt-hybrids/MWZXIRKTHYB.html"
+        },
+        {
+          "title": "ZXi RKT Hybrids + ZXiR Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/hybrids/zxi-rkt-hybrid-%2B-zxir/zxi-rkt-hybrids-%2B-zxir-irons/MZXIHYBIRN27.html"
+        },
+        {
+          "title": "ZXi Hybrid",
+          "url": "https://us.dunlopsports.com/srixon/clubs/hybrids/zxi-rkt-hybrid"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/hybrids/zxi-rkt-hybrid/zxi-rkt-hybrids/MZXIRKTHYB.html",
+      "title": "ZXi RKT Hybrids",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "used": true,
+      "quoted": "# ZXi RKT Hybrids\n\nThe all-new ZXi RKT Hybrids are built on the same advanced ball speed platform as the Drivers, powered by the new RKT Face. For the first time, an Adjustable Sole Weight and Adjustable Hosel Sleeve work together as one system, allowing precise calibration of swing weight and distance gapping to fit your game. Validated on tour and shaped for control, the compact head design delivers stability through impact. Optimized loft promotes confident launch from tight lies, deep rough, or fairway bunkers.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### Player-Focused Adjustability\n\nZXi RKT Hybrids debut the use of an Adjustable Sole Weight to precisely control launch, swing weight, and distance gapping in concert with Adjustable Hosel Sleeve tuning.\n\n#### Specs\n\n| HEAD | LOFT | HAND | LIE | VOLUME | LENGTH | SWING WEIGHT | CLUB WEIGHT |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 2 | 17° | RH | 58.5° | 122cc | 41\" | D2 | 369g(X), 366g(S) |\n| 3 | 19° | RH/LH | 59° | 120cc | 40.5\" | D2 | 374g(X), 371g(S), 353g(R) |\n| 4 | 22° | RH/LH | 59.5° | 118cc | 40\" | D2 | 374g(S), 357g(R), 356g(A) |\n| 5 | 25° | RH | 60° | 115cc | 39.5\" | D2 | 378g(S), 362g(R), 361g(A) |\n| 6 | 28° | RH | 60.5° | 113cc | 39\" | D2 | 383g(S), 367g(R), 366g(A) |\n\n#### Mitsubishi MMT HY 80/60\n\nGRAPHITE SHAFT\n\n| FLEX | WEIGHT | TORQUE | TIP DIAMETER | BUTT DIAMETER | LAUNCH | SPIN |\n| --- | --- | --- | --- | --- | --- | --- |\n| X | 88g | 3.6° | 0.370\" | 0.604\" | Mid | Mid |\n| S | 85g | 3.7° | 0.370\" | 0.600\" | Mid | Mid |\n| R | 65g | 5.0° | 0.370\" | 0.594\" | Mid | Mid |\n| A | 64g | 5.0° | 0.370\" | 0.592\" | Mid | Mid |\n\n#### Golf Pride Tour Velvet 360\n\n| SIZE | CORE | WEIGHT |\n| --- | --- | --- |\n| STANDARD | .580\" | 52g |\n\n## WEIGHT ADJUSTABILITY\n\nThe same page prints driver weight tables for ZXi RKT LS, ZXi RKT and ZXi RKT MAX (10g, 4g, 14g, 16g, 2g and the 2g-to-16g kit). Those sections name the drivers, not the hybrid.\n\n### FAIRWAY WOODS & HYBRIDS\n\nZXi RKT Fairway Woods and ZXi RKT Hybrids feature a single Adjustable Sole Weight system, designed to deliver consistent performance with simplified tuning.\n\nEstimated Ship Date: 12/7/2026\n",
+      "read": {
+        "clubs.2h.loft_deg": "17°",
+        "clubs.3h.loft_deg": "19°",
+        "clubs.4h.loft_deg": "22°",
+        "clubs.5h.loft_deg": "25°",
+        "clubs.2h.lie_deg": "58.5°",
+        "clubs.3h.lie_deg": "59°",
+        "clubs.4h.lie_deg": "59.5°",
+        "clubs.5h.lie_deg": "60°",
+        "clubs.2h.length_in": "41\"",
+        "clubs.3h.length_in": "40.5\"",
+        "clubs.4h.length_in": "40\"",
+        "clubs.5h.length_in": "39.5\"",
+        "clubs.*.swing_weight": "D2",
+        "clubs.*.shaft_model": "Mitsubishi MMT HY 80/60",
+        "clubs.*.shaft_material": "GRAPHITE SHAFT",
+        "clubs.*.grip": "Golf Pride Tour Velvet 360",
+        "clubs.*.adjustable_hosel": "Adjustable Hosel Sleeve",
+        "clubs.*.head_type": "HEAD 2, 3, 4, 5",
+        "appearance.head_shape": "ZXi RKT Hybrids",
+        "left_out.6": "28°, 60.5°, 39\", D2 — no 6-hybrid slot"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://us.dunlopsports.com/srixon/clubs/hybrids/zxi-rkt-hybrid/zxi-rkt-hybrids/MZXIRKTHYB.html",
+    "words": "Available To Order Estimated Ship Date: 12/7/2026"
+  },
+  "answer": "FOUND club-set-srixon-zxi-rkt-hybrids-2026: 4 slots, values from 1 page; blank: flex, shaft weight, torque, total weight, head weight, loft range, the 6 hybrid"
+}

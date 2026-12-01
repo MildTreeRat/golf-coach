@@ -1,0 +1,66 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXiU",
+    "model_year": 2026,
+    "note": "Second-generation utility iron (MainFrame iQ); pre-sale 2026-09-08, launch 2026-10-16",
+    "source": "https://www.newswire.com/view/content/feel-perfected-srixon-launches-second-generation-zxi-irons"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXiU 2026 utility iron site:us.dunlopsports.com specifications loft",
+      "results": [
+        {
+          "title": "ZXiU Utility Irons",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxiu-utility-irons/zxiu-utility-irons/MZXIUIRN27.html"
+        },
+        {
+          "title": "Iron Combo Set Builder",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/iron-combo-set-builder/iron-combo-set-builder/iron-combo-set-builder.html"
+        },
+        {
+          "title": "Iron Selector Tool",
+          "url": "https://us.dunlopsports.com/srixon/srixon-irons.html"
+        },
+        {
+          "title": "ZXiU Utility Irons | Previous Model",
+          "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxiu-utility-irons/zxiu-utility-irons-2025/MZXIUTY.html"
+        },
+        {
+          "title": "Combo Iron Sets",
+          "url": "https://us.dunlopsports.com/iron-combo-set-builder/club-set-25.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxiu-utility-irons/zxiu-utility-irons/MZXIUIRN27.html",
+      "title": "ZXiU Utility Irons",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "used": true,
+      "quoted": "# ZXiU Utility Irons\n\nFEEL. SPEED. POWER. ZXiU Utility Irons are powerful long iron replacements—even among tour pros—featuring signature Srixon feel, higher launch, and excellent forgiveness in a blade-like design with moderate offset.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n## FEEL, PERFECTED\n\nNEW ZXi IRONS WITH i-FORGED\n\nIntroducing next generation ZXi Irons. Precision engineered and hand shaped to deliver the unmistakable feel of a pure strike.\n\n###### MainFrame iQ\n\nMainFrame iQ is a variable-thickness network of grooves, channels, and notches precision milled into the back of every ZXi5, ZXi5+, and ZXiU Utility Iron face.\n\n###### Tour V.T. Sole\n\nSrixon's Tour V.T. Sole takes turf interaction to a whole new level of detail with a proprietary combination of sole widths, bounce angles, and notches.\n\n###### Tungsten Weight\n\nA forged S20C steel body absorbs vibrations for an extremely soft feel, while a high-density tungsten weight in the sole of each ZXi Utility Iron helps keep speed and spin consistent on off-center strikes.\n\n###### ZXiU\n\nA powerful long iron replacement with excellent forgiveness and higher launch.\n\nThe compare section also names ZXi7, ZXi5, ZXi5+, ZXiR and ZXiR HL. Those cards print handicap and performance words and no loft, lie or length table.\n\n#### Specs\n\n| HEAD | LOFT | HAND | LIE | OFFSET | STEEL LENGTH | GRAPHITE LENGTH | S FLEX | X FLEX | S FLEX | R FLEX |\n| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |\n| 2 | 18° | RH/LH | 60° | 3.6mm | 39.75\" | 40.25\" | D1 | D1 | D1 | D1 |\n| 3 | 20° | RH/LH | 60° | 3.6mm | 39.25\" | 39.75\" | D1 | D1 | D1 | D1 |\n| 4 | 23° | RH/LH | 60.5° | 3.6mm | 38.75\" | 39.25\" | D1 | D1 | D1 | D1 |\n\nThe swing-weight header is STEEL SWING WEIGHT (S FLEX, X FLEX) and GRAPHITE SWING WEIGHT (S FLEX, R FLEX).\n\n#### True Temper Dynamic Gold Mid 100\n\nSTEEL SHAFT\n\n| FLEX | WEIGHT | TORQUE | BUTT DIAMETER | LAUNCH | SPIN |\n| --- | --- | --- | --- | --- | --- |\n| S (S300) | 106g | Low 2.2° | .600\" | Mid Mid-High | Mid |\n\n#### Mitsubishi MMT Utility 90/80 MCA MMT\n\nGRAPHITE SHAFT\n\n| FLEX | WEIGHT | TORQUE | BUTT DIAMETER | LAUNCH | SPIN |\n| --- | --- | --- | --- | --- | --- |\n| X | 98g | 3.3° | .600\" | Mid | Mid |\n| S | 84g | 3.7° | .588\" .600\" | Mid | Mid |\n| R | 82g | 3.8° | .586\" .600\" | Mid | Mid |\n\n#### Golf Pride Tour Velvet 360\n\n| SIZE | CORE | WEIGHT |\n| --- | --- | --- |\n| STANDARD | .580\" | 52g |\n\nEstimated Ship Date: 12/7/2026\n",
+      "read": {
+        "clubs.2i.loft_deg": "18°",
+        "clubs.3i.loft_deg": "20°",
+        "clubs.4i.loft_deg": "23°",
+        "clubs.2i.lie_deg": "60°",
+        "clubs.3i.lie_deg": "60°",
+        "clubs.4i.lie_deg": "60.5°",
+        "clubs.*.offset_mm": "3.6mm",
+        "clubs.*.swing_weight": "D1",
+        "clubs.*.grip": "Golf Pride Tour Velvet 360",
+        "clubs.*.head_type": "ZXiU Utility Iron",
+        "length_not_stored": "steel and graphite lengths both printed",
+        "shaft_not_stored": "True Temper Dynamic Gold Mid 100 and Mitsubishi MMT Utility 90/80"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxiu-utility-irons/zxiu-utility-irons/MZXIUIRN27.html",
+    "words": "Available To Order Estimated Ship Date: 12/7/2026"
+  },
+  "answer": "FOUND club-set-srixon-zxiu-2026: 3 slots, values from 1 page; blank: length, shaft, flex, head shape, head weight, bounce"
+}

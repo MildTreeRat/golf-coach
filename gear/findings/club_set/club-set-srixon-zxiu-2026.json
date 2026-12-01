@@ -1,0 +1,69 @@
+{
+  "finding_id": "club-set-srixon-zxiu-2026",
+  "kind": "club_set",
+  "make": "Srixon",
+  "model": "ZXiU",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "2i",
+      "make": "Srixon",
+      "model": "ZXiU",
+      "model_year": 2026,
+      "head_type": "Utility Iron",
+      "loft_deg": 18.0,
+      "lie_deg": 60.0,
+      "offset_mm": 3.6,
+      "swing_weight": "D1",
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "3i",
+      "make": "Srixon",
+      "model": "ZXiU",
+      "model_year": 2026,
+      "head_type": "Utility Iron",
+      "loft_deg": 20.0,
+      "lie_deg": 60.0,
+      "offset_mm": 3.6,
+      "swing_weight": "D1",
+      "grip": "Golf Pride Tour Velvet 360"
+    },
+    {
+      "club": "4i",
+      "make": "Srixon",
+      "model": "ZXiU",
+      "model_year": 2026,
+      "head_type": "Utility Iron",
+      "loft_deg": 23.0,
+      "lie_deg": 60.5,
+      "offset_mm": 3.6,
+      "swing_weight": "D1",
+      "grip": "Golf Pride Tour Velvet 360"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/irons/zxiu-utility-irons/zxiu-utility-irons/MZXIUIRN27.html",
+      "title": "ZXiU Utility Irons",
+      "retrieved_at": "2026-12-01T01:42:56Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.swing_weight",
+        "clubs.*.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:42:56Z",
+  "raw_dir": "raw/club-set-srixon-zxiu-2026",
+  "notes": "The page title is ZXiU Utility Irons. The stored model stays ZXiU. The page says a blade-like design, which is not the blade head shape, so head shape is blank. Each row prints a steel length and a graphite length, so length is blank. The steel lengths are 39.75\", 39.25\" and 38.75\". The graphite lengths are 40.25\", 39.75\" and 39.25\". The page names two shafts, True Temper Dynamic Gold Mid 100 and Mitsubishi MMT Utility 90/80, so the shaft, flex, material and weight are blank. Every swing-weight cell prints D1. Offset is 3.6 mm on every row. The tungsten sentence prints no gram, so head weight is blank. Tour V.T. Sole mentions bounce angles and prints no bounce number. The grip weight of 52 g is the grip's. The compare cards name the other ZXi irons and print no loft table, so none of their numbers are stored. The previous-model page was not fetched. The estimated ship date of 12/7/2026 is not a spec field. These figures are this page's table."
+}
