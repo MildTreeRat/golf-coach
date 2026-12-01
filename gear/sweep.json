@@ -8179,7 +8179,8 @@
       "model_year": 2023,
       "source": "https://www.aap.com.au/aapreleases/cision20230207ae05937/",
       "note": "PXG's first ball, release dated 2023-02-07",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-pxg-xtreme-2023"
     },
     {
       "id": "ball-pxg-xtreme-tour-2024",
@@ -8190,7 +8191,8 @@
       "model_year": 2024,
       "source": "https://www.firstcallgolf.com/industry-news/release/2024-09-08/pxg-deploys-two-new-premium-high-performance-golf-balls-pxg-xtreme-tour-pxg-xtreme-tour-x",
       "note": "Release dated 2024-09-08; yellow version is a variant",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-pxg-xtreme-tour-2024"
     },
     {
       "id": "ball-pxg-xtreme-tour-x-2024",
@@ -8201,7 +8203,8 @@
       "model_year": 2024,
       "source": "https://www.firstcallgolf.com/industry-news/release/2024-09-08/pxg-deploys-two-new-premium-high-performance-golf-balls-pxg-xtreme-tour-pxg-xtreme-tour-x",
       "note": "Release dated 2024-09-08; sold beside Xtreme Tour under its own name",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-pxg-xtreme-tour-x-2024"
     },
     {
       "id": "club-set-takomo-101u-driving-iron-2023",
@@ -8213,7 +8216,8 @@
       "type": "utility",
       "source": "https://web.archive.org/web/20231130205736/https://takomogolf.com/blogs/articles/driving-irons-complete-guide",
       "note": "Dated 2023 by the maker's timeline ('301 Line, Woods & Driving Irons Arrive', https://takomogolf.com/pages/about-us), which does not name the 101U; listed on the site by Nov 2023",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-takomo-101u-driving-iron-2023"
     },
     {
       "id": "club-set-takomo-201-2023",

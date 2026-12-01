@@ -1,0 +1,50 @@
+{
+  "finding_id": "ball-pxg-xtreme-tour-x-2024",
+  "kind": "ball",
+  "make": "PXG",
+  "model": "Xtreme Tour X",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "soft yet incredibly durable urethane",
+    "dimples": 338
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-deploys-two-new-premium-high-performance-golf-balls-pxg-xtreme-tour-pxg-xtreme-tour-x",
+      "title": "PXG Deploys Two New Premium, High-Performance Golf Balls",
+      "retrieved_at": "2026-12-01T05:01:52Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples",
+        "variants.white"
+      ]
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2024-09-08/pxg-deploys-two-new-premium-high-performance-golf-balls-pxg-xtreme-tour-pxg-xtreme-tour-x",
+      "title": "First Call Golf: PXG deploys Xtreme Tour and Xtreme Tour X",
+      "retrieved_at": "2026-12-01T05:01:52Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples",
+        "variants.white"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T05:01:52Z",
+  "raw_dir": "raw/ball-pxg-xtreme-tour-x-2024",
+  "notes": "The product page heads the ball Xtreme Tour X Golf Ball. The stored model stays Xtreme Tour X. The launch says both balls have a three-piece construction and a soft yet incredibly durable urethane outer cover, and a seamless 338 dimple pattern. The ionomer layer is the mantle, not the cover. The Tour sentence that says a thin, durable urethane cover is the other ball and is not stored. The product page says a thinner more durable urethane cover for Tour and Tour X together, which agrees the cover is urethane and is not a second material. These balls are available in an ultra-bright white. Yellow is named only for the Xtreme Tour, so it is not a variant. The product page prints no colour list. A review that says extremely bright white is not the colour list. The product page and the launch print no compression. High enough compression is not a number. The Xtreme Tour's cover phrase is not copied. September 8, 2024 and September 9, 2024 are not spec fields. The price is not stored."
+}

@@ -1,0 +1,72 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Takomo",
+    "model": "101U Driving Iron",
+    "model_year": 2023,
+    "note": "Dated 2023 by the maker's timeline, which does not name the 101U; listed on the site by Nov 2023",
+    "source": "https://web.archive.org/web/20231130205736/https://takomogolf.com/blogs/articles/driving-irons-complete-guide"
+  },
+  "searches": [
+    {
+      "query": "Takomo 101U driving iron loft lie length specs site:takomogolf.com",
+      "results": [
+        {
+          "title": "Takomo 101U Driving Iron",
+          "url": "https://takomogolf.com/products/iron-101u"
+        }
+      ]
+    },
+    {
+      "query": "Takomo 101U driving iron loft degrees 2023",
+      "results": [
+        {
+          "title": "Takomo Launches New 101U Utility Irons",
+          "url": "https://www.golflink.com/equipment/takomo-101u-utility-iron-2745789"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://takomogolf.com/products/iron-101u",
+      "title": "Takomo 101U Driving Iron",
+      "retrieved_at": "2026-12-01T05:04:02Z",
+      "used": true,
+      "quoted": "# Iron 101U Driving Iron\n\nThe Takomo 101U is a hollow-body driving iron designed for players looking for an explosive, forgiving alternative off the tee or in the fairway.\n\nCurrently available only in right-handed.\n\n- Type: Utility driving iron.\n- Characteristics: Hollow-body design with increased sole surface and elongated blade length for powerful, consistent, low-spin ball flights.\n- Design: Long and reliable, shiny and metallic.\n\nAvailable in 2, 3, and 4, the Takomo 101U offers undeniable power, low spin, and bullet-like ball flights.\n\nBody Material 455 Stainless Steel\nFace Material 17-4 Stainless Steel\nHosel size .370\"\n\n| Loft | #2 | #3 | #4 |\n| Head weight (g) | 240 | 247 | 254 |\n| Length (\") incl. grip | 39.75 | 39.25 | 38.75 |\n| Lie (°) | 60 | 60.5 | 61 |\n| Loft (°) | 18 | 20 | 22 |\n| Offset (mm) | 4 | 4 | 4 |\n\n### 101U - KBS Hybrid\nShaft Material Graphite\nAvailability Stiock shaft for UDI\n| Flex | Raw weight | Standard swing weight |\n| Regular | 75g | D2 |\n| Stiff | 85g | D2 |\n| X-stiff | 85g | D2 |\n\n### 101U - Lamkin Crossline\n| Size | Weight |\n| Regular | 50g |",
+      "read": {
+        "clubs": "2, 3, and 4",
+        "loft": "18, 20, 22",
+        "lie": "60, 60.5, 61",
+        "length_in": "39.75, 39.25, 38.75",
+        "head_weight_g": "240, 247, 254",
+        "offset_mm": "4",
+        "head_type": "hollow-body driving iron",
+        "shaft_model": "KBS Hybrid",
+        "shaft_material": "Graphite",
+        "flex_not_stored": "Regular, Stiff, X-stiff",
+        "swing_weight": "D2",
+        "grip": "Lamkin Crossline",
+        "hosel_not_adjustable": ".370 inch hosel size"
+      }
+    },
+    {
+      "url": "https://www.golflink.com/equipment/takomo-101u-utility-iron-2745789",
+      "title": "GolfLink: Takomo Launches New 101U Utility Irons",
+      "retrieved_at": "2026-12-01T05:04:02Z",
+      "used": true,
+      "quoted": "Published October 19, 2023\n\n| Utility Iron | Loft | Lie | Swing Weight | Length |\n| 2 | 18 | 60 | D2 | 39.75 |\n| 3 | 20 | 60.5 | D2 | 39.25 |\n| 4 | 22 | 61 | D2 | 38.75 |\n\nTakomo’s new utility iron is available in 2, 3, and 4-iron options, with lofts of 18, 20, and 22 degrees, respectively. Each is equipped with a KBS Tour Graphite hybrid shaft.\n\nThe Takomo 101U utility iron was released in September of 2023 and is currently only available as a complete club in right-handed heads.\n\n| Iron | Loft | Lie | Length | Stock Shaft |\n| 101U 4-Iron | 22 | 61 | 38.75 | Graphite (KBS Tour) |\n| 101 4-Iron | 20.5 | 61 | 38.5 | Steel (KBS Tour Light) |",
+      "read": {
+        "loft_lie_length_swing": "same four figures",
+        "shaft_name_not_stored": "KBS Tour Graphite Hybrid",
+        "not_this_club": "101 4-Iron 20.5 and 38.5"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golflink.com/equipment/takomo-101u-utility-iron-2745789",
+    "words": "The Takomo 101U utility iron was released in September of 2023. Published October 19, 2023."
+  },
+  "answer": "FOUND club-set-takomo-101u-driving-iron-2023: 2i 3i 4i, hollow-body, KBS Hybrid graphite, Lamkin Crossline, D2. Blank: flex, shaft weight, hosel, finish."
+}

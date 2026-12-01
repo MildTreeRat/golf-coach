@@ -1,0 +1,89 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "PXG",
+    "model": "Xtreme",
+    "model_year": 2023,
+    "note": "PXG's first ball, release dated 2023-02-07",
+    "source": "https://www.aap.com.au/aapreleases/cision20230207ae05937/"
+  },
+  "searches": [
+    {
+      "query": "PXG Xtreme golf ball 2023 first ball pieces cover compression dimples site:pxg.com",
+      "results": [
+        {
+          "title": "PXG Deploys Premium, High-Performance Golf Balls",
+          "url": "https://www.pxg.com/blogs/the-range/pxg-deploys-two-new-premium-high-performance-golf-balls-pxg-xtreme-tour-pxg-xtreme-tour-x"
+        },
+        {
+          "title": "Golf Balls | PXG Xtreme Tour and Xtreme Tour X",
+          "url": "https://www.pxg.com/collections/golf-balls"
+        }
+      ]
+    },
+    {
+      "query": "PXG Xtreme golf ball 2023 compression dimples urethane three-piece release February 7",
+      "results": [
+        {
+          "title": "PXG Breaks into the Golf Ball Market with the Release of PXG Xtreme Golf Balls",
+          "url": "https://www.prweb.com/releases/pxg-breaks-into-the-golf-ball-market-with-the-release-of-pxg-r-xtreme-golf-balls-839640517.html"
+        },
+        {
+          "title": "PXG Xtreme Golf Balls Review",
+          "url": "https://www.todays-golfer.com/equipment/balls/pxg/pxg-xtreme-golf-balls/"
+        },
+        {
+          "title": "AAP release",
+          "url": "https://www.aap.com.au/aapreleases/cision20230207ae05937/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.prweb.com/releases/pxg-breaks-into-the-golf-ball-market-with-the-release-of-pxg-r-xtreme-golf-balls-839640517.html",
+      "title": "PXG Breaks into the Golf Ball Market with the Release of PXG Xtreme Golf Balls",
+      "retrieved_at": "2026-12-01T04:58:41Z",
+      "used": true,
+      "quoted": "# PXG Breaks into the Golf Ball Market with the Release of PXG® Xtreme Golf Balls\n\nPXG - Parsons Xtreme Golf\n\nFeb 07, 2023, 02:30 ET\n\nSCOTTSDALE, Ariz., Feb. 7, 2023 /PRNewswire-PRWeb/ -- PXG, the golf equipment and apparel company founded by American entrepreneur and philanthropist Bob Parsons, has expanded its on-course offerings to include game-changing golf balls.\n\nAfter nearly a decade of research and development, PXG has released PXG Xtreme Golf Balls ahead of the 2023 golf season.\n\nPXG Xtreme Golf Balls feature an explosive three-piece construction colored red, white, and blue in honor of PXG's American roots and a seamless 338 dimple pattern. The high coefficient of restitution (C.O.R.) polybutadiene core is designed for high-speed performance. A firm ionomer mantle layer further increases speed for maximum distance off the tee. The soft urethane outer cover maximizes spin for green-grabbing control.\n\nThe dimple pattern is engineered to deliver aerodynamic characteristics that maximize distance with the driver while producing a high trajectory with optimal spin with irons and wedges.\n\nSOURCE PXG - Parsons Xtreme Golf",
+      "read": {
+        "ball.pieces": "three-piece construction",
+        "ball.cover": "The soft urethane outer cover",
+        "ball.dimples": "seamless 338 dimple pattern",
+        "layers_not_colours": "colored red, white, and blue in honor of PXG's American roots",
+        "mantle_not_cover": "A firm ionomer mantle layer"
+      }
+    },
+    {
+      "url": "https://www.aap.com.au/aapreleases/cision20230207ae05937/",
+      "title": "AAP: PXG Breaks into the Golf Ball Market",
+      "retrieved_at": "2026-12-01T04:58:41Z",
+      "used": true,
+      "quoted": "# PXG Breaks into the Golf Ball Market with the Release of PXG Xtreme Golf Balls\n\nnew product February 07, 2023\n\nSCOTTSDALE, Ariz., Feb. 7, 2023 /PRNewswire/ -- PXG, the golf equipment and apparel company founded by American entrepreneur Bob Parsons, has expanded its on-course offerings to include game-changing golf balls.\n\nPXG Xtreme Golf Balls feature an explosive three-piece construction and a seamless 338 dimple pattern. The high C.O.R. polybutadiene core is designed for high-speed performance. A firm ionomer mantle layer further increases speed for maximum distance off the tee. The soft urethane outer cover maximizes spin for green-grabbing control.\n\nSOURCE PXG - Parsons Xtreme Golf",
+      "read": {
+        "ball.pieces": "three-piece construction",
+        "ball.cover": "The soft urethane outer cover",
+        "ball.dimples": "seamless 338 dimple pattern"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/balls/pxg/pxg-xtreme-golf-balls/",
+      "title": "Today's Golfer: PXG Xtreme Golf Balls Review",
+      "retrieved_at": "2026-12-01T04:58:41Z",
+      "used": true,
+      "quoted": "# PXG Xtreme Golf Balls Review\n\nLast updated: 23 June 2023\n\nIn 2023, after almost a decade of R&D, PXG is expanding its range to include golf balls for the first time.\n\nPXG say the three-piece golf ball delivers quality, consistency, and performance with every shot, from every lie, for every golfer.\n\nThe PXG golf ball features a soft urethane bright white outer cover designed to maximize spin and control for your approach shots and around the green with exceptional durability.\n\nThe 338-dimple pattern is designed to maximize distance with the driver while producing a high trajectory with optimal spin when hit with irons and wedges.\n\nThe PXG golf ball’s firm ionomer mantle layer is engineered to increase speed and distance off the tee.\n\nContinuing PXG’s relationship with the US Marines (Parsons is a Marine Corps veteran), the PXG golf balls will also be available in a limited edition that features the official United States Marine Corps logo.\n\n## Product Information\n\nConstruction Three-piece ball\nCover Urethane\nCompression 108\nSwing Speeds 100+ MPH\nLaunch High\nColours White\nFirst released: February 2023",
+      "read": {
+        "ball.compression": "Compression 108",
+        "variants.white": "Colours White",
+        "cover_agrees": "soft urethane bright white outer cover",
+        "usmc_not_stored": "limited edition that features the official United States Marine Corps logo"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.prweb.com/releases/pxg-breaks-into-the-golf-ball-market-with-the-release-of-pxg-r-xtreme-golf-balls-839640517.html",
+    "words": "Feb. 7, 2023. PXG has released PXG Xtreme Golf Balls ahead of the 2023 golf season."
+  },
+  "answer": "FOUND ball-pxg-xtreme-2023: 1 colour variant, 3-piece soft urethane, compression 108 from Today's Golfer, 338 dimples. Blank: no hex. Yellow and the Marine Corps edition are not variants."
+}

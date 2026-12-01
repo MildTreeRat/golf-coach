@@ -1,0 +1,65 @@
+{
+  "finding_id": "ball-pxg-xtreme-tour-2024",
+  "kind": "ball",
+  "make": "PXG",
+  "model": "Xtreme Tour",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "thin, durable urethane",
+    "dimples": 338
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-deploys-two-new-premium-high-performance-golf-balls-pxg-xtreme-tour-pxg-xtreme-tour-x",
+      "title": "PXG Deploys Two New Premium, High-Performance Golf Balls",
+      "retrieved_at": "2026-12-01T05:00:52Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.yellow"
+      ]
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2024-09-08/pxg-deploys-two-new-premium-high-performance-golf-balls-pxg-xtreme-tour-pxg-xtreme-tour-x",
+      "title": "First Call Golf: PXG deploys Xtreme Tour and Xtreme Tour X",
+      "retrieved_at": "2026-12-01T05:00:52Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples",
+        "variants.white",
+        "variants.yellow"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/xtreme-tour-golf-ball",
+      "title": "Xtreme Tour Golf Ball",
+      "retrieved_at": "2026-12-01T05:00:52Z",
+      "fields": [
+        "variants.white",
+        "variants.yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T05:00:52Z",
+  "raw_dir": "raw/ball-pxg-xtreme-tour-2024",
+  "notes": "The product page heads the ball Xtreme Tour Golf Ball. The stored model stays Xtreme Tour. The launch sentence about this ball says a thin, durable urethane cover, so that is the cover. The same release says both balls have a three-piece construction and a soft yet incredibly durable urethane outer cover, and a seamless 338 dimple pattern. The ionomer layer is the mantle, not the cover. The product page says available in white and yellow. The launch says ultra-bright white, and that the Xtreme Tour is also available in yellow. The Xtreme Tour X sentences are not this ball. The product page and the launch print no compression. A customer line that says high enough compression is not a number. The 2023 Xtreme's 108 is not stored. September 8, 2024 and September 9, 2024 are not spec fields. The price is not stored."
+}

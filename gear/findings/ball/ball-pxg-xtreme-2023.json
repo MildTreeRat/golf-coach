@@ -1,0 +1,61 @@
+{
+  "finding_id": "ball-pxg-xtreme-2023",
+  "kind": "ball",
+  "make": "PXG",
+  "model": "Xtreme",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "soft urethane",
+    "compression": 108,
+    "dimples": 338
+  },
+  "sources": [
+    {
+      "url": "https://www.prweb.com/releases/pxg-breaks-into-the-golf-ball-market-with-the-release-of-pxg-r-xtreme-golf-balls-839640517.html",
+      "title": "PXG Breaks into the Golf Ball Market with the Release of PXG Xtreme Golf Balls",
+      "retrieved_at": "2026-12-01T04:58:41Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples"
+      ]
+    },
+    {
+      "url": "https://www.aap.com.au/aapreleases/cision20230207ae05937/",
+      "title": "AAP: PXG Breaks into the Golf Ball Market with the Release of PXG Xtreme Golf Balls",
+      "retrieved_at": "2026-12-01T04:58:41Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.dimples"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/balls/pxg/pxg-xtreme-golf-balls/",
+      "title": "Today's Golfer: PXG Xtreme Golf Balls Review",
+      "retrieved_at": "2026-12-01T04:58:41Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.compression",
+        "ball.dimples",
+        "variants.white"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:58:41Z",
+  "raw_dir": "raw/ball-pxg-xtreme-2023",
+  "notes": "The release heads the ball PXG Xtreme Golf Balls. The stored model stays Xtreme. The maker's release says an explosive three-piece construction and a soft urethane outer cover, and a seamless 338 dimple pattern. The firm ionomer mantle is the mantle, not the cover. Colored red, white, and blue is the construction layers, not cover colours. The maker prints no compression. Compression is Today's Golfer's product table, 108. That table says Colours White, and the review says a bright white outer cover, so White is the variant. The same review names a limited edition with the United States Marine Corps logo. The maker's release does not list it as a colour, so it is not a variant. Yellow is a later ball and is not stored. Feb 7, 2023 is the release date and is not a spec field. The price is not stored."
+}
