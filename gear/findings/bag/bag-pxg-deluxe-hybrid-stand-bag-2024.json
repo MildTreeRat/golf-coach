@@ -1,0 +1,89 @@
+{
+  "finding_id": "bag-pxg-deluxe-hybrid-stand-bag-2024",
+  "kind": "bag",
+  "make": "PXG",
+  "model": "Deluxe Hybrid Stand Bag",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "darkness-black",
+      "name": "Darkness Black"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 6,
+    "pockets": 14,
+    "straps": 1,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/deluxe-hybrid-stand-bag",
+      "title": "Deluxe Hybrid Stand Bag",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "fields": [
+        "variants.white",
+        "variants.black",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://ca.pxg.com/products/deluxe-hybrid-stand-bag",
+      "title": "Deluxe Hybrid Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "fields": [
+        "variants.white",
+        "variants.black",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://ca.pxg.com/products/darkness-deluxe-hybrid-stand-bag",
+      "title": "Darkness Deluxe Hybrid Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "fields": [
+        "variants.darkness-black",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+      "title": "PXG: Brand-new Deluxe and Xtreme golf bags (18 July 2024)",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.stand_legs"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:53:06Z",
+  "raw_dir": "raw/bag-pxg-deluxe-hybrid-stand-bag-2024",
+  "notes": "The page calls it a hybrid with the features of a cart bag and the versatility of a stand bag, and it prints carbon fiber stand legs, so the type is stand and stand legs are true. Dividers are the product details' 6-way top. The description says 6-way stop, which is the same count and is not a second figure. Pockets are 14. The 4 interior pockets are part of that count. Straps are the one 4-point single carry strap. Weight is not printed. A review asks why the weights are not listed. White and Black are the product page's colours. Darkness Black is the Canada page that calls itself this bag in Darkness Black, and its details match. The 18 July 2024 post names Blackout and Whiteout for the Deluxe hybrid, and those names are not stored as a second pair. The Carry and Xtreme sections of that post are not this bag. The Deluxe Carry Stand Bag's 4-way top and 13 pockets are not stored. The product page prints no year. 18 July 2024 and 27 July 2024 are not spec fields. The stored model stays Deluxe Hybrid Stand Bag."
+}

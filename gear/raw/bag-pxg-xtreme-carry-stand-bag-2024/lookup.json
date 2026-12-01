@@ -1,0 +1,89 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "PXG",
+    "model": "Xtreme Carry Stand Bag",
+    "model_year": 2024,
+    "note": "Press release dated 2024-07-18",
+    "source": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available"
+  },
+  "searches": [
+    {
+      "query": "PXG Xtreme Carry Stand Bag product details site:pxg.com",
+      "results": [
+        {
+          "title": "Xtreme Carry Stand Bag",
+          "url": "https://www.pxg.com/products/xtreme-carry-stand-bag"
+        },
+        {
+          "title": "Xtreme Carry Stand Bag, PXG Canada",
+          "url": "https://ca.pxg.com/products/xtreme-carry-stand-bag"
+        },
+        {
+          "title": "Freedom Collection Xtreme Carry Stand Bag",
+          "url": "https://www.pxg.com/products/xtreme-carry-stand-bag-freedom"
+        },
+        {
+          "title": "Desert Tan Fairway Camo Xtreme Carry Stand Bag",
+          "url": "https://www.pxg.com/products/desert-tan-fairway-camo-xtreme-carry-stand-bag"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/xtreme-carry-stand-bag",
+      "title": "Xtreme Carry Stand Bag",
+      "retrieved_at": "2026-12-01T04:54:12Z",
+      "used": true,
+      "quoted": "# Xtreme Carry Stand Bag\n\nRegular price $295.00\n\n Color Black \n\n Description \n\nEnjoy functional performance in lightweight style with the PXG Xtreme Carry Stand Bag. Ideal for walking the course but with the organization of a cart bag, it’s available in Navy/White, Green/Black, White, or Black. A 4-way top, 13 total pockets, padded back panel, and dual carry straps are just a few of its many features.\n\n Product Details \n\n- 4-way top\n- 13 total pockets (5 interior)\n- Height: 35\", Width:9\", Depth: 12\"\n- Weight: 5.14 LBS (without rain hood)\n- Backpack-style dual carry straps\n- Magnetic feet system\n- Carbon fiber stand legs\n- Padded back panel\n- External glove storage\n- Customizable ball pocket\n- Microfiber lined valuable pockets with combination lock\n- Insulated beverage pocket\n- Quick access flap pocket\n- External umbrella storage \n- Snap-on rain hood",
+      "read": {
+        "variants": "Navy/White, Green/Black, White, or Black",
+        "bag.bag_type": "Ideal for walking the course; Carbon fiber stand legs",
+        "bag.dividers": "4-way top",
+        "bag.pockets": "13 total pockets (5 interior)",
+        "bag.weight_kg": "5.14 LBS (without rain hood)",
+        "bag.straps": "dual carry straps; Backpack-style dual carry straps",
+        "bag.stand_legs": "Carbon fiber stand legs",
+        "dimensions_not_stored": "Height: 35\", Width:9\", Depth: 12\""
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/xtreme-carry-stand-bag",
+      "title": "Xtreme Carry Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:54:12Z",
+      "used": true,
+      "quoted": "# Xtreme Carry Stand Bag\n\nRegular price $450.00 CAD\n\n Description \n\nEnjoy functional performance in lightweight style with the PXG Xtreme Carry Stand Bag. Ideal for walking the course but with the organization of a cart bag, it’s available in Navy/White, Green/Black, White, or Black. A 4-way top, 13 total pockets, padded back panel, and dual carry straps are just a few of its many features.\n\n Product Details \n\n- 4-way top\n- 13 total pockets (5 interior)\n- Height: 35\", Width:9\", Depth: 12\"\n- Weight: 5.14 LBS (without rain hood)\n- Backpack-style dual carry straps\n- Magnetic feet system\n- Carbon fiber stand legs\n- Padded back panel\n- External glove storage\n- Customizable ball pocket\n- Microfiber lined valuable pockets with combination lock\n- Insulated beverage pocket\n- Quick access flap pocket\n- External umbrella storage \n- Snap-on rain hood",
+      "read": {
+        "same_as_us": "Navy/White, Green/Black, White, or Black; 4-way top; 13 pockets; 5.14 LBS; dual carry straps; carbon fiber stand legs"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+      "title": "PXG: Brand-new Deluxe and Xtreme golf bags (18 July 2024)",
+      "retrieved_at": "2026-12-01T04:54:12Z",
+      "used": true,
+      "quoted": "# Brand-new PXG Deluxe and Xtreme Golf Bags Now Available\n\nJuly 27, 2024\n\nScottsdale, AZ (July 18, 2024)— PXG, the global research and development company dedicated to creating the world’s finest golf equipment and apparel, has released a new lineup of Deluxe and Xtreme golf bags, tour-level products with premium materials and thoughtful features.\n\nPXG Carry Stand Bags, Select Features:\n\nXtreme:\n\n- Black/Gray and White/Black Colorways\n- Lightweight Poly\n- Mesh-wrapped 4-way top\n- Zippered Side Pocket\n- Insulated Water Bottle Pocket with Elastic Top\n- Zippered Ball Pocket with Removable Panel for Custom Embroidery and Two Internal Side Pockets\n- Padded Back Panel\n- Custom Leg Struts\n- Sewn-In Metal Plate for Magnetic Feet with Durable Exterior Surface\n- Loop Velcro Patch for Temporary Glove Storage",
+      "read": {
+        "bag.bag_type": "PXG Carry Stand Bags, Select Features: Xtreme",
+        "bag.dividers": "Mesh-wrapped 4-way top",
+        "bag.stand_legs": "Custom Leg Struts",
+        "colourways_not_stored": "Black/Gray and White/Black Colorways",
+        "dated": "July 27, 2024; Scottsdale, AZ (July 18, 2024)"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "5.14 LBS",
+      "value": 2.33,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+    "words": "July 27, 2024; Scottsdale, AZ (July 18, 2024)"
+  },
+  "answer": "FOUND bag-pxg-xtreme-carry-stand-bag-2024: 4 variants, stand, 4 dividers, 13 pockets, 2.33 kg, 2 straps, stand legs."
+}

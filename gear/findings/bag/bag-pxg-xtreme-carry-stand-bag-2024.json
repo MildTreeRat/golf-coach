@@ -1,0 +1,87 @@
+{
+  "finding_id": "bag-pxg-xtreme-carry-stand-bag-2024",
+  "kind": "bag",
+  "make": "PXG",
+  "model": "Xtreme Carry Stand Bag",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "navy-white",
+      "name": "Navy/White"
+    },
+    {
+      "id": "green-black",
+      "name": "Green/Black"
+    },
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 4,
+    "pockets": 13,
+    "weight_kg": 2.33,
+    "straps": 2,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/xtreme-carry-stand-bag",
+      "title": "Xtreme Carry Stand Bag",
+      "retrieved_at": "2026-12-01T04:54:12Z",
+      "fields": [
+        "variants.navy-white",
+        "variants.green-black",
+        "variants.white",
+        "variants.black",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://ca.pxg.com/products/xtreme-carry-stand-bag",
+      "title": "Xtreme Carry Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:54:12Z",
+      "fields": [
+        "variants.navy-white",
+        "variants.green-black",
+        "variants.white",
+        "variants.black",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+      "title": "PXG: Brand-new Deluxe and Xtreme golf bags (18 July 2024)",
+      "retrieved_at": "2026-12-01T04:54:12Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.stand_legs"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:54:12Z",
+  "raw_dir": "raw/bag-pxg-xtreme-carry-stand-bag-2024",
+  "notes": "The page says it is ideal for walking and has the organization of a cart bag, and it prints carbon fiber stand legs, so the type is stand and stand legs are true. Dividers are the 4-way top. Pockets are 13. The 5 interior pockets are part of that count. Straps are the backpack-style dual carry straps, so two. Weight is 5.14 lb without the rain hood, stored as 2.33 kg. Height, width and depth are not bag fields. The live page names Navy/White, Green/Black, White and Black, and it says New Colors. The 18 July 2024 post names Black/Gray and White/Black for this Xtreme carry bag, and those names are not stored. Freedom Collection and Desert Tan Fairway Camo are separate product titles and were not fetched, so they are not variants. The Deluxe Hybrid's 6-way top, 14 pockets and single strap are not stored. The product page prints no year. 18 July 2024 and 27 July 2024 are not spec fields. The stored model stays Xtreme Carry Stand Bag."
+}

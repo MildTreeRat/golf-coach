@@ -1,0 +1,89 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "PXG",
+    "model": "Xtreme Hybrid Stand Bag",
+    "model_year": 2024,
+    "note": "Press release dated 2024-07-18",
+    "source": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available"
+  },
+  "searches": [
+    {
+      "query": "PXG Xtreme Hybrid Stand Bag product details site:pxg.com",
+      "results": [
+        {
+          "title": "Xtreme Hybrid Stand Bag",
+          "url": "https://www.pxg.com/products/xtreme-hybrid-stand-bag"
+        },
+        {
+          "title": "Xtreme Hybrid Stand Bag, PXG Canada",
+          "url": "https://ca.pxg.com/products/xtreme-hybrid-stand-bag"
+        },
+        {
+          "title": "Fairway Camo Xtreme Hybrid Stand Bag",
+          "url": "https://www.pxg.com/products/fairway-camo-xtreme-hybrid-stand-bag"
+        },
+        {
+          "title": "Desert Tan Fairway Camo Xtreme Hybrid Stand Bag",
+          "url": "https://www.pxg.com/products/desert-tan-fairway-camo-xtreme-hybrid-stand-bag"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/xtreme-hybrid-stand-bag",
+      "title": "Xtreme Hybrid Stand Bag",
+      "retrieved_at": "2026-12-01T04:55:04Z",
+      "used": true,
+      "quoted": "# Xtreme Hybrid Stand Bag\n\nRegular price $395.00\n\n Description \n\nThe capacity of a cart bag meets the functionality of a stand bag in our PXG Xtreme Hybrid Stand Bag. Ideal for walking or riding, it’s available in Navy/White, Green/Black, Black, or White, and features a 6-way top with 14 total pockets, magnetic feet, magnetic putter attachment, padded back panel, and much more.\n\n Product Details \n\n- 6-way top\n- 14 total pockets (4 interior)\n- Height: 36\", Width:10.5\", Depth: 15\"\n- Weight: 7.5 LBS (without rain hood)\n- 4-point single carry strap with quick disconnects\n- Patented external magnetic putter attachment\n- Magnetic feet system\n- Carbon fiber stand legs\n- Moulded base with TPR rubber feet\n- Padded back panel\n- Microfiber lined valuable pockets with combination lock\n- Insulated beverage pocket\n- Quick access flap pocket\n- External umbrella storage \n- Snap-on rain hood",
+      "read": {
+        "variants": "Navy/White, Green/Black, Black, or White",
+        "bag.bag_type": "capacity of a cart bag meets the functionality of a stand bag; Carbon fiber stand legs",
+        "bag.dividers": "6-way top",
+        "bag.pockets": "14 total pockets (4 interior)",
+        "bag.weight_kg": "7.5 LBS (without rain hood)",
+        "bag.straps": "4-point single carry strap with quick disconnects",
+        "bag.stand_legs": "Carbon fiber stand legs",
+        "dimensions_not_stored": "Height: 36\", Width:10.5\", Depth: 15\""
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/xtreme-hybrid-stand-bag",
+      "title": "Xtreme Hybrid Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:55:04Z",
+      "used": true,
+      "quoted": "# Xtreme Hybrid Stand Bag\n\nRegular price $600.00 CAD\n\n Description \n\nThe capacity of a cart bag meets the functionality of a stand bag in our PXG Xtreme Hybrid Stand Bag. Ideal for walking or riding, it’s available in Navy/White, Green/Black, Black, or White, and features a 6-way top with 14 total pockets, magnetic feet, magnetic putter attachment, padded back panel, and much more.\n\n Product Details \n\n- 6-way top\n- 14 total pockets (4 interior)\n- Height: 36\", Width:10.5\", Depth: 15\"\n- Weight: 7.5 LBS (without rain hood)\n- 4-point single carry strap with quick disconnects\n- Patented external magnetic putter attachment\n- Magnetic feet system\n- Carbon fiber stand legs\n- Moulded base with TPR rubber feet\n- Padded back panel\n- Microfiber lined valuable pockets with combination lock\n- Insulated beverage pocket\n- Quick access flap pocket\n- External umbrella storage \n- Snap-on rain hood",
+      "read": {
+        "same_as_us": "Navy/White, Green/Black, Black, or White; 6-way top; 14 pockets; 7.5 LBS; single carry strap; carbon fiber stand legs"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+      "title": "PXG: Brand-new Deluxe and Xtreme golf bags (18 July 2024)",
+      "retrieved_at": "2026-12-01T04:55:04Z",
+      "used": true,
+      "quoted": "# Brand-new PXG Deluxe and Xtreme Golf Bags Now Available\n\nJuly 27, 2024\n\nScottsdale, AZ (July 18, 2024)— PXG, the global research and development company dedicated to creating the world’s finest golf equipment and apparel, has released a new lineup of Deluxe and Xtreme golf bags, tour-level products with premium materials and thoughtful features.\n\nPXG Hybrid Stand Bags, Select Features:\n\nXtreme:\n\n- Black/Gray and White/Black Colorways\n- Lightweight Poly\n- Mesh-wrapped 6-way top\n- Zippered Side Pocket\n- Magnetic Putter Attachment and Bottom Grip Pocket\n- Magnetic, Fold-away Insulated Water Bottle Pocket\n- Padded Back Panel\n- Custom Leg Struts\n- Sewn-In Metal Plate for Magnetic Feet with Durable Exterior Surface\n- Loop Velcro Patch for Temporary Glove Storage\n- Velour-Lined Internal Valuables Pocket with Combination Lock\n- Footprint Design to Lock into a Push Cart Base to Prevent Rotation During a Round",
+      "read": {
+        "bag.bag_type": "PXG Hybrid Stand Bags, Select Features: Xtreme",
+        "bag.dividers": "Mesh-wrapped 6-way top",
+        "bag.stand_legs": "Custom Leg Struts",
+        "colourways_not_stored": "Black/Gray and White/Black Colorways",
+        "dated": "July 27, 2024; Scottsdale, AZ (July 18, 2024)"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "7.5 LBS",
+      "value": 3.4,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+    "words": "July 27, 2024; Scottsdale, AZ (July 18, 2024)"
+  },
+  "answer": "FOUND bag-pxg-xtreme-hybrid-stand-bag-2024: 4 variants, stand, 6 dividers, 14 pockets, 3.40 kg, 1 strap, stand legs."
+}

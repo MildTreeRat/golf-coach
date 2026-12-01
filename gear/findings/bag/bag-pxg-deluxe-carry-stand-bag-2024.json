@@ -1,0 +1,72 @@
+{
+  "finding_id": "bag-pxg-deluxe-carry-stand-bag-2024",
+  "kind": "bag",
+  "make": "PXG",
+  "model": "Deluxe Carry Stand Bag",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "black",
+      "name": "Black"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 4,
+    "pockets": 13,
+    "straps": 1,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/deluxe-carry-stand-bag",
+      "title": "Deluxe Carry Stand Bag",
+      "retrieved_at": "2026-12-01T04:51:50Z",
+      "fields": [
+        "variants.white",
+        "variants.black",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://ca.pxg.com/products/deluxe-carry-stand-bag",
+      "title": "Deluxe Carry Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:51:50Z",
+      "fields": [
+        "variants.white",
+        "variants.black",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps",
+        "bag.stand_legs"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+      "title": "PXG: Brand-new Deluxe and Xtreme golf bags (18 July 2024)",
+      "retrieved_at": "2026-12-01T04:51:50Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.stand_legs"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:51:50Z",
+  "raw_dir": "raw/bag-pxg-deluxe-carry-stand-bag-2024",
+  "notes": "The product page names it a Carry Stand Bag and prints carbon fiber stand legs, so the type is stand and stand legs are true. Dividers are the 4-way top. Pockets are 13. The 5 interior pockets are part of that count. Straps are the one 4-point single carry strap. Weight is not printed. The product page names White and Black, with a SKU each. The 18 July 2024 post names Blackout and Whiteout for this Deluxe carry bag, and those names are not stored as a second pair. A review names a limited-edition Darkness, which is not a product-details colour. The post's Hybrid and Xtreme sections are the other bags and are not stored. The 6-way top in the Hybrid section is not this bag. The product page prints no year. 18 July 2024 and 27 July 2024 are not spec fields. The stored model stays Deluxe Carry Stand Bag."
+}

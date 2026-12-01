@@ -1,0 +1,97 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "PXG",
+    "model": "Deluxe Hybrid Stand Bag",
+    "model_year": 2024,
+    "note": "Press release dated 2024-07-18",
+    "source": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available"
+  },
+  "searches": [
+    {
+      "query": "PXG Deluxe Hybrid Stand Bag product details site:pxg.com",
+      "results": [
+        {
+          "title": "Deluxe Hybrid Stand Bag",
+          "url": "https://www.pxg.com/products/deluxe-hybrid-stand-bag"
+        },
+        {
+          "title": "Deluxe Hybrid Stand Bag, PXG Canada",
+          "url": "https://ca.pxg.com/products/deluxe-hybrid-stand-bag"
+        },
+        {
+          "title": "Darkness Deluxe Hybrid Stand Bag, PXG Canada",
+          "url": "https://ca.pxg.com/products/darkness-deluxe-hybrid-stand-bag"
+        },
+        {
+          "title": "PXG: Brand-new Deluxe and Xtreme golf bags",
+          "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/deluxe-hybrid-stand-bag",
+      "title": "Deluxe Hybrid Stand Bag",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "used": true,
+      "quoted": "# Deluxe Hybrid Stand Bag\n\nRegular price $425.00\n\n Description \n\nAll that and a little bit extra, our PXG Deluxe Hybrid Stand Bag makes a statement on any golf course. Available in sleek white or black, it has the features of a cart bag with the versatility of a stand bag. A 6-way stop, 14 total pockets, magnetic feet and magnetic putter attachment are just a few of its abundant details. Walk or ride in style with this game-elevating bag.\n\n Product Details \n\n- 6-way top\n- 14 total pockets (4 interior)\n- 4-point single carry strap with quick disconnects\n- Patented external magnetic putter attachment\n- Magnetic feet system\n- Carbon fiber stand legs\n- Moulded base with TPR rubber feet\n- Padded back panel\n- Microfiber lined valuable pockets with combination lock\n- Insulated beverage pocket\n- Quick access flap pocket\n- External umbrella storage \n- Snap-on rain hood",
+      "read": {
+        "variants.white": "Available in sleek white or black",
+        "variants.black": "Available in sleek white or black",
+        "bag.bag_type": "features of a cart bag with the versatility of a stand bag; Carbon fiber stand legs",
+        "bag.dividers": "6-way top",
+        "bag.pockets": "14 total pockets (4 interior)",
+        "bag.straps": "4-point single carry strap with quick disconnects",
+        "bag.stand_legs": "Carbon fiber stand legs",
+        "description_way_word": "A 6-way stop",
+        "weight": "not printed"
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/deluxe-hybrid-stand-bag",
+      "title": "Deluxe Hybrid Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "used": true,
+      "quoted": "# Deluxe Hybrid Stand Bag\n\nRegular price $650.00 CAD\n\n Description \n\nAll that and a little bit extra, our PXG Deluxe Hybrid Stand Bag makes a statement on any golf course. Available in sleek white or black, it has the features of a cart bag with the versatility of a stand bag. A 6-way stop, 14 total pockets, magnetic feet and magnetic putter attachment are just a few of its abundant details. Walk or ride in style with this game-elevating bag.\n\n Product Details \n\n- 6-way top\n- 14 total pockets (4 interior)\n- 4-point single carry strap with quick disconnects\n- Patented external magnetic putter attachment\n- Magnetic feet system\n- Carbon fiber stand legs\n- Moulded base with TPR rubber feet\n- Padded back panel\n- Microfiber lined valuable pockets with combination lock\n- Insulated beverage pocket\n- Quick access flap pocket\n- External umbrella storage \n- Snap-on rain hood",
+      "read": {
+        "same_as_us": "white or black, 6-way top, 14 total pockets, single carry strap, carbon fiber stand legs"
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/darkness-deluxe-hybrid-stand-bag",
+      "title": "Darkness Deluxe Hybrid Stand Bag, PXG Canada",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "used": true,
+      "quoted": "# Darkness Deluxe Hybrid Stand Bag\n\nRegular price $685.00 CAD\n\n Description \n\nOur Deluxe Hybrid Stand Bag in Darkness Black makes a statement on any golf course. This bag has custom all-over embroidered Darkness Skull insignias along with sophisticated leather logo details. Plus, it has the features of a cart bag with the versatility of a stand bag. A 6-way stop, 14 total pockets, magnetic feet and magnetic putter attachment are just a few of its abundant details. Walk or ride in style with this game-elevating bag.\n\n Product Details \n\n- 6-way top\n- 14 total pockets (4 interior)\n- 4-point single carry strap with quick disconnects\n- Patented external magnetic putter attachment\n- Magnetic feet system\n- Carbon fiber stand legs\n- Molded base with TPR rubber feet\n- Padded back panel\n- Microfiber lined valuable pockets with combination lock\n- Insulated beverage pocket\n- Quick access flap pocket\n- External umbrella storage\n- Snap-on rain hood",
+      "read": {
+        "variants.darkness-black": "Our Deluxe Hybrid Stand Bag in Darkness Black",
+        "bag.dividers": "6-way top",
+        "bag.pockets": "14 total pockets (4 interior)",
+        "bag.straps": "4-point single carry strap",
+        "bag.stand_legs": "Carbon fiber stand legs"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+      "title": "PXG: Brand-new Deluxe and Xtreme golf bags (18 July 2024)",
+      "retrieved_at": "2026-12-01T04:53:06Z",
+      "used": true,
+      "quoted": "# Brand-new PXG Deluxe and Xtreme Golf Bags Now Available\n\nJuly 27, 2024\n\nPXG Releases New Hybrid Stand Bags and Carry Stand Bags Engineered to Support a Golfer’s Preferred Playing Style\n\nScottsdale, AZ (July 18, 2024)— PXG, the global research and development company dedicated to creating the world’s finest golf equipment and apparel, has released a new lineup of Deluxe and Xtreme golf bags, tour-level products with premium materials and thoughtful features. These bags are uniquely engineered to align with a golfer’s playing preference - carrying, pushing, riding - and they are an important part of the PXG fitting experience to ensure maximum performance and enjoyment on the course.\n\nPXG Hybrid Stand Bags, Select Features:\n\nDeluxe:\n\n- Blackout and Whiteout Colorways\n- Leather Textured PU\n- Velour-wrapped 6-way top\n- Magnetic Side Pocket\n- Magnetic Putter Attachment and Bottom Grip Pocket\n- Magnetic, Fold-away Insulated Water Bottle Pocket\n- Padded Back Panel\n- Custom Leg Struts\n- Sewn-In Metal Plate for Magnetic Feet with Durable Exterior Surface\n- Loop Velcro Patch for Temporary Glove Storage\n- Velour-Lined Internal Valuables Pocket with Combination Lock\n- Footprint Design to Lock into a Push Cart Base to Prevent Rotation During a Round",
+      "read": {
+        "bag.bag_type": "PXG Hybrid Stand Bags, Select Features: Deluxe",
+        "bag.dividers": "Velour-wrapped 6-way top",
+        "bag.stand_legs": "Custom Leg Struts",
+        "colourways_not_stored": "Blackout and Whiteout Colorways",
+        "dated": "July 27, 2024; Scottsdale, AZ (July 18, 2024)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/brand-new-pxg-deluxe-and-xtreme-golf-bags-now-available",
+    "words": "July 27, 2024; Scottsdale, AZ (July 18, 2024)"
+  },
+  "answer": "FOUND bag-pxg-deluxe-hybrid-stand-bag-2024: 3 variants, stand, 6 dividers, 14 pockets, 1 strap, stand legs; blank: weight."
+}
