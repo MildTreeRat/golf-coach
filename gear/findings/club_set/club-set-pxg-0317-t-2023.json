@@ -1,0 +1,155 @@
+{
+  "finding_id": "club-set-pxg-0317-t-2023",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0317 T",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "3i",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 20.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 5.0,
+      "offset_mm": 3.81,
+      "length_in": 39.5
+    },
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 22.5,
+      "lie_deg": 61.0,
+      "bounce_deg": 6.0,
+      "offset_mm": 3.3,
+      "length_in": 38.875
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 25.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 7.0,
+      "offset_mm": 2.79,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 28.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 8.0,
+      "offset_mm": 2.29,
+      "length_in": 37.625
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 32.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 9.0,
+      "offset_mm": 1.9,
+      "length_in": 37.0
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 36.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 10.0,
+      "offset_mm": 1.52,
+      "length_in": 36.5
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 41.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.02,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "head_type": "Hollow-Bodied",
+      "loft_deg": 51.0,
+      "lie_deg": 64.0,
+      "bounce_deg": 14.0,
+      "offset_mm": 0.38,
+      "length_in": 35.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/0317-irons",
+      "title": "PXG 0317 Irons, the T table",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0317-t-milled-blade-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0317 T Players Milled Blade",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-t-iron-set",
+      "title": "retailer: 2nd Swing, PXG 0317 T Iron Set",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:08:31Z",
+  "raw_dir": "raw/club-set-pxg-0317-t-2023",
+  "notes": "3 through 9 and G, and no variant. The stored model stays 0317 T. G is the gap wedge. The maker's T table labels the 46° row W. Golf USA and 2nd Swing label that row W. The row is left out because the label is only W. It prints loft 46°, lie 64°, length 35.75\", offset .020\" and bounce 14°. Lofts, lies, lengths, offsets and bounce are the T table on the live US page. Golf USA and 2nd Swing print the same cells. The CB table and the ST table on the same page are not this finding. Offset is printed in inches and stored in millimetres. The comparison calls the construction hollow-bodied, so that is the head type. Hollow body is not a blade or a cavity back, so head shape is blank. A tour blade's playability is not the blade shape. 2nd Swing calls it a classic blade design and also a hollow body. The maker's hollow-bodied line is stored, and blade is not. Chrome is named on Golf USA. The release does not name a finish, so finish is blank. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. 2nd Swing's shop rows name several shafts, so none is stored. Grip sizes are named and no model, so the grip is blank. The 15-gram sentence is an internal tungsten weight in the toe, not a head weight. The large back weight names no gram. Head weight is blank. The hosel is not mentioned, so it is blank. The release is 19 September 2023. The old Range URL now opens the current blog index and does not show that post. The banner says 2026 TOUR Winning Irons, which is not the model year. The price is not stored."
+}

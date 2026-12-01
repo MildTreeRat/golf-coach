@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 53,
+  "revision": 54,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -16864,6 +16864,136 @@
       "notes": "4 through 9 and G, and no variant. The stored model stays 0311 P GEN6. G is the gap wedge. The maker's table labels the 44° row W. The row is left out because the label is only W. It prints loft 44°, lie 64°, length 35.75\", offset .050\" and bounce 12°. Lofts, lies, offsets and bounce are the Australia page and the Korea page. The Australia lengths all carry inch marks, including the 9 at 36\" and the G at 35.5\". The Korea length cells for the 9, the W and the G omit the inch mark, and the Australia figures are stored. Offset is printed in inches and stored in millimetres. The release calls the P an ideal balance of workability and forgiveness, with moderate offset and a mid-size head. That is not a cavity back or a players cavity, so head shape is blank. Chrome and Black Label Elite are both named, and the Korea page says chrome or Xtreme Dark, so finish is blank. 0.050 inch is face thickness. About five grams is mass saved from the face. Neither is a head weight. The release says the clubs are built to spec and names no one shaft, so the shaft is blank. The grip is not named. The hosel is not mentioned, so it is blank. The release heading is 22 March 2023 and the dateline says 23 March 2023. That date is not a spec field. The XP table on the one-sheet is the next model and is not stored. The price is not stored."
     },
     {
+      "finding_id": "club-set-pxg-0311-p-gen7-2024",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "PXG",
+          "model": "0311 P GEN7",
+          "model_year": 2024,
+          "head_type": "Players",
+          "loft_deg": 20.5,
+          "lie_deg": 61.0,
+          "bounce_deg": 6.0,
+          "offset_mm": 5.59,
+          "length_in": 38.875
+        },
+        {
+          "club": "5i",
+          "make": "PXG",
+          "model": "0311 P GEN7",
+          "model_year": 2024,
+          "head_type": "Players",
+          "loft_deg": 23.0,
+          "lie_deg": 61.5,
+          "bounce_deg": 7.0,
+          "offset_mm": 4.83,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "PXG",
+          "model": "0311 P GEN7",
+          "model_year": 2024,
+          "head_type": "Players",
+          "loft_deg": 26.0,
+          "lie_deg": 62.0,
+          "bounce_deg": 8.0,
+          "offset_mm": 4.06,
+          "length_in": 37.625
+        },
+        {
+          "club": "7i",
+          "make": "PXG",
+          "model": "0311 P GEN7",
+          "model_year": 2024,
+          "head_type": "Players",
+          "loft_deg": 30.0,
+          "lie_deg": 62.5,
+          "bounce_deg": 9.0,
+          "offset_mm": 3.3,
+          "length_in": 37.0
+        },
+        {
+          "club": "8i",
+          "make": "PXG",
+          "model": "0311 P GEN7",
+          "model_year": 2024,
+          "head_type": "Players",
+          "loft_deg": 34.0,
+          "lie_deg": 63.0,
+          "bounce_deg": 10.0,
+          "offset_mm": 2.54,
+          "length_in": 36.5
+        },
+        {
+          "club": "9i",
+          "make": "PXG",
+          "model": "0311 P GEN7",
+          "model_year": 2024,
+          "head_type": "Players",
+          "loft_deg": 39.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 11.0,
+          "offset_mm": 1.9,
+          "length_in": 36.0
+        },
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "0311 P GEN7",
+          "model_year": 2024,
+          "head_type": "Players",
+          "loft_deg": 49.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "offset_mm": 1.02,
+          "length_in": 35.5
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/gen7-irons",
+          "title": "PXG GEN7 Irons, the P table",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://golfusa.com/product/pxg-0311-p-gen7-chrome-custom-fit-irons/",
+          "title": "retailer: Golf USA, PXG 0311 P GEN7 Chrome",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "raw_dir": "raw/club-set-pxg-0311-p-gen7-2024",
+      "notes": "4 through 9 and G, and no variant. The stored model stays 0311 P GEN7. G is the gap wedge. The maker's P table labels the 44° row W. Golf USA labels that row W. The row is left out because the label is only W. It prints loft 44°, lie 64°, length 35.75\", offset .050\" and bounce 12°. The face-thickness sentence also prints 0.050\", and that sentence is not an offset. Lofts, lies, lengths, offsets and bounce are the P table. Golf USA prints the same cells. The XP table on the same page is not this finding, and it is the only table that prints S and L. Offset is printed in inches and stored in millimetres. The page calls this head Players, so that is the head type. Players is not a players cavity, and the page does not say cavity back or blade, so head shape is blank. The hollow-body sentence in the release is about the original 0311 irons, not this head's shape. Chrome and Xtreme Dark are both priced, so finish is blank. Golf USA names only Chrome, and the maker's two finishes win. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. Grip sizes are named and no model, so the grip is blank. 20 grams is the internal toe weight, not a head weight. The hosel is not mentioned, so it is blank. The release heading is 6 August 2024 and the dateline says 7 August 2024. The price is not stored."
+    },
+    {
       "finding_id": "club-set-pxg-0311-t-gen5-2022",
       "kind": "club_set",
       "make": "PXG",
@@ -18487,6 +18617,167 @@
       "notes": "Read from PXG's own product pages for this model, GEN7 0311 XP Irons - Chrome (IR-PXG40-CHR) and - Black (IR-PXG40-BLK, headed Xtreme Dark), through Wayback copies of 2024-12-02 and 2024-12-05 whose spec tables are identical: the live pxg.com pages answered HTTP 429 to every fetch and WebFetch cannot reach web.archive.org, so both copies were downloaded with curl and their text extracted with html.parser. Golf Online's two retailer pages print the same table row for row. The maker labels its wedges W, G, S, L; G, S and L are gw, sw and lw, and the W row (41 deg, 36.25 in) is pw only because Golf Online's table labels it PW and GolfPass says the XP's pitching wedge is 41 degrees; the maker's sources do not claim the pw slot. The year is GolfPass's (dated August 7, 2024: \"Available as of August 7\"); the maker's pages print none, and the item gave none. head_type is the maker's page title (\"Players Distance Irons\"), so head_shape is blank. Offsets are printed in inches and converted. The grip is Golf Online's one listed grip; the maker names none. Stock shaft, material and flex are blank: the maker names none, and Golf Online lists \"Shaft: Nippon Modus Pro 105 R/S\" beside a Shaft Options selector it did not show, with two flexes. Swing weight, head and total weights, COR as a number (the maker says only that C.O.R. is maxed to the USGA limit) and conformance were printed by no page read. Golf Online's chrome page carries a feature line, \"Moderate offset and mid-size head design\", that is the P's profile and contradicts the maker's XP profile (\"Larger size head with additional offset\"); nothing was taken from it. This is not the 0311 P GEN7 (IR-PXG39), sold 4-W, G with less offset."
     },
     {
+      "finding_id": "club-set-pxg-0317-cb-2023",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 21.0,
+          "lie_deg": 60.5,
+          "bounce_deg": 4.0,
+          "offset_mm": 3.43,
+          "length_in": 39.5
+        },
+        {
+          "club": "4i",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 24.0,
+          "lie_deg": 61.0,
+          "bounce_deg": 5.0,
+          "offset_mm": 3.05,
+          "length_in": 38.875
+        },
+        {
+          "club": "5i",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 27.0,
+          "lie_deg": 61.5,
+          "bounce_deg": 6.0,
+          "offset_mm": 2.67,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 30.0,
+          "lie_deg": 62.0,
+          "bounce_deg": 7.0,
+          "offset_mm": 2.29,
+          "length_in": 37.625
+        },
+        {
+          "club": "7i",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 33.0,
+          "lie_deg": 62.5,
+          "bounce_deg": 8.0,
+          "offset_mm": 1.9,
+          "length_in": 37.0
+        },
+        {
+          "club": "8i",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 37.0,
+          "lie_deg": 63.0,
+          "bounce_deg": 10.0,
+          "offset_mm": 1.52,
+          "length_in": 36.5
+        },
+        {
+          "club": "9i",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 42.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 12.0,
+          "offset_mm": 1.14,
+          "length_in": 36.0
+        },
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "0317 CB",
+          "model_year": 2023,
+          "head_type": "Solid-Bodied Cavity Back",
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 14.0,
+          "offset_mm": 0.51,
+          "length_in": 35.5
+        }
+      ],
+      "appearance": {
+        "head_shape": "cavity"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/0317-irons",
+          "title": "PXG 0317 Irons, the CB table",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://golfusa.com/product/pxg-0317-cb-milled-blade-custom-fit-irons/",
+          "title": "retailer: Golf USA, PXG 0317 CB Players Milled Blade",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-cb-iron-set",
+          "title": "retailer: 2nd Swing, PXG 0317 CB Iron Set",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "raw_dir": "raw/club-set-pxg-0317-cb-2023",
+      "notes": "3 through 9 and G, and no variant. The stored model stays 0317 CB. G is the gap wedge. The maker's CB table labels the 46° row W. Golf USA and 2nd Swing label that row W. The row is left out because the label is only W. It prints loft 46°, lie 64°, length 35.75\", offset .030\" and bounce 14°. Lofts, lies, lengths, offsets and bounce are the CB table on the live US page. Golf USA and 2nd Swing print the same cells. The same page's ST table prints the same figures and is not this finding. The T table is a different model and is not stored. Offset is printed in inches and stored in millimetres. The comparison calls the construction a solid-bodied cavity back, so the head type is that phrase and the shape is cavity. Players irons is not a players cavity. Chrome and Xtreme Dark are both named on the release, so finish is blank. Golf USA names only Chrome, and the maker's two finishes win. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. 2nd Swing's shop rows name Fujikura AXIOM and True Temper Dynamic Gold Mid 115, more than one, and the maker names none, so neither is stored. Grip sizes are named and no model, so the grip is blank. The large center weight names no gram. The 15-gram sentence is the T model. Head weight is blank. The hosel is not mentioned, so it is blank. The release heading is 13 April 2023 and the dateline says 14 April 2023. The banner says 2026 TOUR Winning Irons, which is not the model year. The price is not stored."
+    },
+    {
       "finding_id": "club-set-pxg-0317-st-2022",
       "kind": "club_set",
       "make": "PXG",
@@ -18631,6 +18922,161 @@
       "retrieved_at": "2026-12-01T04:03:33Z",
       "raw_dir": "raw/club-set-pxg-0317-st-2022",
       "notes": "3 through 9 and G, and no variant. The stored model stays 0317 ST. G is the gap wedge. The maker's ST table labels the 46° row W. 2nd Swing labels that row PW. The row is left out because the maker's label is only W. It prints loft 46°, lie 64°, length 35.75\", offset .030\" and bounce 14°. Lofts, lies, lengths, offsets and bounce are the live US page's 0317 ST table. Golf USA and 2nd Swing print the same cells. The same page's 0317 CB table prints the same figures and is not this finding. The T table is not stored. The Korea ST page prints a different table, including a 4 at 23° and a G at 52°, and it is not stored. Offset is printed in inches and stored in millimetres. The release calls the set pure blades and also says the 3 and the 4 are a cavity back and the remaining clubs are a solid-body design. The live page calls the ST a solid-bodied muscle back and a blade. The set is mixed, so head shape is blank. Chrome and Xtreme Dark are both named, so finish is blank. The live page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. 2nd Swing names True Temper Dynamic Gold Mid 115 and a PXG Z5 Black grip. The maker's page does not, so neither is stored. The large tungsten weight names no gram, and the 15-gram sentence is the T model. Head weight is blank. The hosel is not mentioned, so it is blank. The release is 28 September 2022. The banner says 2026 TOUR Winning Irons, which is not the model year. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-0317-t-2023",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0317 T",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 20.0,
+          "lie_deg": 60.5,
+          "bounce_deg": 5.0,
+          "offset_mm": 3.81,
+          "length_in": 39.5
+        },
+        {
+          "club": "4i",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 22.5,
+          "lie_deg": 61.0,
+          "bounce_deg": 6.0,
+          "offset_mm": 3.3,
+          "length_in": 38.875
+        },
+        {
+          "club": "5i",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 25.0,
+          "lie_deg": 61.5,
+          "bounce_deg": 7.0,
+          "offset_mm": 2.79,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 28.0,
+          "lie_deg": 62.0,
+          "bounce_deg": 8.0,
+          "offset_mm": 2.29,
+          "length_in": 37.625
+        },
+        {
+          "club": "7i",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 32.0,
+          "lie_deg": 62.5,
+          "bounce_deg": 9.0,
+          "offset_mm": 1.9,
+          "length_in": 37.0
+        },
+        {
+          "club": "8i",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 36.0,
+          "lie_deg": 63.0,
+          "bounce_deg": 10.0,
+          "offset_mm": 1.52,
+          "length_in": 36.5
+        },
+        {
+          "club": "9i",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 41.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 12.0,
+          "offset_mm": 1.02,
+          "length_in": 36.0
+        },
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "0317 T",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied",
+          "loft_deg": 51.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 14.0,
+          "offset_mm": 0.38,
+          "length_in": 35.5
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/0317-irons",
+          "title": "PXG 0317 Irons, the T table",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://golfusa.com/product/pxg-0317-t-milled-blade-custom-fit-irons/",
+          "title": "retailer: Golf USA, PXG 0317 T Players Milled Blade",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-t-iron-set",
+          "title": "retailer: 2nd Swing, PXG 0317 T Iron Set",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "raw_dir": "raw/club-set-pxg-0317-t-2023",
+      "notes": "3 through 9 and G, and no variant. The stored model stays 0317 T. G is the gap wedge. The maker's T table labels the 46° row W. Golf USA and 2nd Swing label that row W. The row is left out because the label is only W. It prints loft 46°, lie 64°, length 35.75\", offset .020\" and bounce 14°. Lofts, lies, lengths, offsets and bounce are the T table on the live US page. Golf USA and 2nd Swing print the same cells. The CB table and the ST table on the same page are not this finding. Offset is printed in inches and stored in millimetres. The comparison calls the construction hollow-bodied, so that is the head type. Hollow body is not a blade or a cavity back, so head shape is blank. A tour blade's playability is not the blade shape. 2nd Swing calls it a classic blade design and also a hollow body. The maker's hollow-bodied line is stored, and blade is not. Chrome is named on Golf USA. The release does not name a finish, so finish is blank. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. 2nd Swing's shop rows name several shafts, so none is stored. Grip sizes are named and no model, so the grip is blank. The 15-gram sentence is an internal tungsten weight in the toe, not a head weight. The large back weight names no gram. Head weight is blank. The hosel is not mentioned, so it is blank. The release is 19 September 2023. The old Range URL now opens the current blog index and does not show that post. The banner says 2026 TOUR Winning Irons, which is not the model year. The price is not stored."
     },
     {
       "finding_id": "club-set-pxg-0317-x-driving-iron-2024",
@@ -19183,6 +19629,164 @@
       "retrieved_at": "2026-12-01T03:36:28Z",
       "raw_dir": "raw/club-set-pxg-black-ops-hybrid-2024",
       "notes": "Four clubs and no variant. The stored model stays Black Ops Hybrid. These are the US, Canada and UK pages' figures. Lofts are 17°, 19°, 22° and 25°. Lies are 58°, 58.5°, 59° and 59.5°. Lengths are 40.75\", 40.25\", 39.75\" and 39.25\", and these cells are inch marks. Head weight is 230g, 235g, 240g and 245g. The 6 is printed at 28°, lie 60°, length 38.75\" and head weight 250g, and the 7 at 31°, lie 60.5°, length 38.25\" and head weight 255g. Both are left out because there is no 6-hybrid slot and no 7-hybrid slot. Today's Golfer's spec table prints 18° for the 3. Its product information prints 19°. The maker's three English pages print 19°, and that is stored. The French page's degree column is labeled ball position, so lie is taken from the English pages, which label the same numbers Standard Lie. The benefits line says Mid-spin Performance. That line is not the head type. The head design describes a squared face and a flat sole and does not name a type, so head type is blank. The hybrid is the shape. The fetched product pages do not say the hosel is adjustable, so the hosel is blank. Today's Golfer names many shafts, so the shaft is blank. It says the grip is PXG Z5 Black in four sizes, so the grip is blank. The 12.5 g and 2.5 g figures on that review are sole weights, not a head weight. The launch post's sole-weight grams are the driver's and are not stored. Dexterity is not a field. The launch heading is 10 January 2024 and the dateline says 11 January 2024. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-black-ops-irons-2024",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 19.0,
+          "lie_deg": 60.5,
+          "bounce_deg": 5.0,
+          "offset_mm": 6.48,
+          "length_in": 39.375
+        },
+        {
+          "club": "5i",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 21.0,
+          "lie_deg": 61.0,
+          "bounce_deg": 6.0,
+          "offset_mm": 5.71,
+          "length_in": 38.75
+        },
+        {
+          "club": "6i",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 24.0,
+          "lie_deg": 61.5,
+          "bounce_deg": 7.0,
+          "offset_mm": 4.95,
+          "length_in": 38.125
+        },
+        {
+          "club": "7i",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 28.0,
+          "lie_deg": 62.0,
+          "bounce_deg": 8.0,
+          "offset_mm": 4.19,
+          "length_in": 37.5
+        },
+        {
+          "club": "8i",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 32.0,
+          "lie_deg": 62.5,
+          "bounce_deg": 9.0,
+          "offset_mm": 3.43,
+          "length_in": 37.0
+        },
+        {
+          "club": "9i",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 37.0,
+          "lie_deg": 63.0,
+          "bounce_deg": 10.0,
+          "offset_mm": 2.79,
+          "length_in": 36.5
+        },
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 48.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 12.0,
+          "offset_mm": 1.9,
+          "length_in": 36.0
+        },
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 54.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 12.0,
+          "offset_mm": 1.65,
+          "length_in": 35.75
+        },
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Black Ops Irons",
+          "model_year": 2024,
+          "head_type": "Dual-Cavity",
+          "loft_deg": 60.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 13.0,
+          "offset_mm": 1.4,
+          "length_in": 35.5
+        }
+      ],
+      "appearance": {
+        "head_shape": "game_improvement"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/black-ops-irons",
+          "title": "PXG Black Ops Irons",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/news-and-events/equipment-news/pxg-black-ops-irons-everything-you-need-to-know/",
+          "title": "review: Today's Golfer, PXG Black Ops Irons",
+          "retrieved_at": "2026-12-01T04:08:31Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "raw_dir": "raw/club-set-pxg-black-ops-irons-2024",
+      "notes": "4 through 9, then G, S and L, and no variant. The stored model stays Black Ops Irons. G is the gap wedge, S the sand wedge and L the lob wedge. The maker's table labels the 42° row W. Today's Golfer labels that row W. The row is left out because the label is only W. It prints loft 42°, lie 63.5°, length 36.25\", offset .085\" and bounce 11°. Lofts, lies, lengths, offsets and bounce are this page's table. Today's Golfer prints the same cells. These are not the GEN7 tables. Offset is printed in inches and stored in millimetres. The page calls them Game Improvement Irons and the first Game Improvement Irons, so the shape is game improvement. The construction is dual-cavity, so that is the head type. Dual cavity is not a cavity back. 0.050\" is face thickness and is not an offset. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. Grip sizes are named and no model, so the grip is blank. No finish is named, so finish is blank. The hosel is not mentioned, so it is blank. The release heading is 6 August 2024 and the dateline says 7 August 2024. The Black Ops woods are not this finding. The price is not stored."
     },
     {
       "finding_id": "club-set-pxg-lightning-driver-2025",

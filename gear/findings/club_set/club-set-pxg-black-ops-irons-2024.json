@@ -1,0 +1,158 @@
+{
+  "finding_id": "club-set-pxg-black-ops-irons-2024",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Black Ops Irons",
+  "model_year": 2024,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 19.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 5.0,
+      "offset_mm": 6.48,
+      "length_in": 39.375
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 21.0,
+      "lie_deg": 61.0,
+      "bounce_deg": 6.0,
+      "offset_mm": 5.71,
+      "length_in": 38.75
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 24.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 7.0,
+      "offset_mm": 4.95,
+      "length_in": 38.125
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 28.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 8.0,
+      "offset_mm": 4.19,
+      "length_in": 37.5
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 32.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 9.0,
+      "offset_mm": 3.43,
+      "length_in": 37.0
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 37.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 10.0,
+      "offset_mm": 2.79,
+      "length_in": 36.5
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 48.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.9,
+      "length_in": 36.0
+    },
+    {
+      "club": "sw",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 54.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.65,
+      "length_in": 35.75
+    },
+    {
+      "club": "lw",
+      "make": "PXG",
+      "model": "Black Ops Irons",
+      "model_year": 2024,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 60.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 13.0,
+      "offset_mm": 1.4,
+      "length_in": 35.5
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/black-ops-irons",
+      "title": "PXG Black Ops Irons",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/news-and-events/equipment-news/pxg-black-ops-irons-everything-you-need-to-know/",
+      "title": "review: Today's Golfer, PXG Black Ops Irons",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:08:31Z",
+  "raw_dir": "raw/club-set-pxg-black-ops-irons-2024",
+  "notes": "4 through 9, then G, S and L, and no variant. The stored model stays Black Ops Irons. G is the gap wedge, S the sand wedge and L the lob wedge. The maker's table labels the 42° row W. Today's Golfer labels that row W. The row is left out because the label is only W. It prints loft 42°, lie 63.5°, length 36.25\", offset .085\" and bounce 11°. Lofts, lies, lengths, offsets and bounce are this page's table. Today's Golfer prints the same cells. These are not the GEN7 tables. Offset is printed in inches and stored in millimetres. The page calls them Game Improvement Irons and the first Game Improvement Irons, so the shape is game improvement. The construction is dual-cavity, so that is the head type. Dual cavity is not a cavity back. 0.050\" is face thickness and is not an offset. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. Grip sizes are named and no model, so the grip is blank. No finish is named, so finish is blank. The hosel is not mentioned, so it is blank. The release heading is 6 August 2024 and the dateline says 7 August 2024. The Black Ops woods are not this finding. The price is not stored."
+}

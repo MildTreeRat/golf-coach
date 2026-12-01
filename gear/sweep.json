@@ -7915,7 +7915,8 @@
       "model_year": 2023,
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2023-04-13/new-pxg-0317-cb-players-irons-deliver-total-control-and-a-gratifying-touch-of-forgiveness",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0317-cb-2023"
     },
     {
       "id": "club-set-pxg-0317-t-2023",
@@ -7927,7 +7928,8 @@
       "type": "irons",
       "source": "https://pxg.com/the-range/?p=5890",
       "note": "PXG post dated 2023-09-19",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0317-t-2023"
     },
     {
       "id": "club-set-pxg-0311-p-gen7-2024",
@@ -7939,7 +7941,8 @@
       "type": "irons",
       "source": "https://www.pxg.com/blogs/the-range/new-pxg-irons-deliver-the-greatest-leap-forward-in-technology-and-performance-in-pxgs-history",
       "note": "Released 2024-08-07",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-p-gen7-2024"
     },
     {
       "id": "club-set-pxg-0311-xp-gen7-2024",
@@ -7964,7 +7967,8 @@
       "type": "irons",
       "source": "https://www.pxg.com/blogs/the-range/new-pxg-irons-deliver-the-greatest-leap-forward-in-technology-and-performance-in-pxgs-history",
       "note": "Game-improvement irons, released 2024-08-07 (woods are 'Black Ops Driver' etc.)",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-black-ops-irons-2024"
     },
     {
       "id": "club-set-pxg-wildcat-irons-2025",

@@ -1,0 +1,264 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0317 CB",
+    "model_year": 2023,
+    "note": "source https://www.firstcallgolf.com/industry-news/release/2023-04-13/new-pxg-0317-cb-players-irons-deliver-total-control-and-a-gratifying-touch-of-forgiveness"
+  },
+  "searches": [
+    {
+      "query": "PXG 0317 CB irons 2023 specifications loft lie length offset bounce",
+      "results": [
+        {
+          "title": "PXG 0317 CB Players Milled Blade Custom Fit Irons | Golf USA",
+          "url": "https://golfusa.com/product/pxg-0317-cb-milled-blade-custom-fit-irons/"
+        },
+        {
+          "title": "PXG 0317 CB Irons (2023): specs",
+          "url": "https://shaftandclub.com/clubs/pxg/0317-cb-irons-2023/"
+        },
+        {
+          "title": "PXG 0317 Irons | Tour inspired Irons | PXG",
+          "url": "https://www.pxg.com/products/0317-irons"
+        },
+        {
+          "title": "PXG 0317 CB Iron Set | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-cb-iron-set"
+        }
+      ]
+    },
+    {
+      "query": "site:pxg.com 0317 CB irons specs 2023",
+      "results": [
+        {
+          "title": "PXG 0317 Irons | Tour inspired Irons | PXG",
+          "url": "https://www.pxg.com/products/0317-irons"
+        },
+        {
+          "title": "0317 Irons",
+          "url": "https://uk.pxg.com/products/0317-irons"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/0317-irons",
+      "title": "PXG 0317 Irons, the CB table",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "# 0317 Irons\n\n2026 TOUR Winning Irons\n\n## Preferred Shaft Flex\nLadies, Senior, Regular, Stiff, Extra Stiff.\n\n## Preferred Shaft Material\nGRAPHITE shafts are vibration-dampening, lightweight options.\nSTEEL shafts are designed to maximize consistency and provide a stable feel for stronger players.\n\n## Preferred Grip Size\nUndersize, Standard, Midsize, Oversize.\n\n## Tungsten Toe Weighting\nFeatured in the 0317 T model - A 15-gram internal tungsten weight helps to position the CG in the center of the clubface.\n\n## 0317 CB\nConstruction\n3X Forged · Solid-Bodied Cavity Back · Milled\nSet Make Up\n3–G\n\n## 0317 Irons Specs\n0317 CB\n\n| Club - Loft | Dexterity | Standard Length | Standard Lie | Offset | Bounce |\n| 3 - 21° | RH / LH | 39.5\" | 60.5° | .135\" | 4° |\n| 4 - 24° | RH / LH | 38.875\" | 61° | .120\" | 5° |\n| 5 - 27° | RH / LH | 38.25\" | 61.5° | .105\" | 6° |\n| 6 - 30° | RH / LH | 37.625\" | 62° | .090\" | 7° |\n| 7 - 33° | RH / LH | 37\" | 62.5° | .075\" | 8° |\n| 8 - 37° | RH / LH | 36.5\" | 63° | .060\" | 10° |\n| 9 - 42° | RH / LH | 36\" | 63.5° | .045\" | 12° |\n| W - 46° | RH / LH | 35.75\" | 64° | .030\" | 14° |\n| G - 50° | RH / LH | 35.5\" | 64° | .020\" | 14° |\n\n0317 T and 0317 ST tables are on the same page and are not this finding.",
+      "read": {
+        "clubs.3i.loft_deg": "21°",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.offset_mm": ".135\"",
+        "clubs.3i.bounce_deg": "4°",
+        "clubs.4i.loft_deg": "24°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.offset_mm": ".120\"",
+        "clubs.4i.bounce_deg": "5°",
+        "clubs.5i.loft_deg": "27°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.offset_mm": ".105\"",
+        "clubs.5i.bounce_deg": "6°",
+        "clubs.6i.loft_deg": "30°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "7°",
+        "clubs.7i.loft_deg": "33°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "8°",
+        "clubs.8i.loft_deg": "37°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.9i.loft_deg": "42°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.offset_mm": ".045\"",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.offset_mm": ".020\"",
+        "clubs.gw.bounce_deg": "14°",
+        "left_out.W": "46°, 35.75\", 64°, .030\", 14°",
+        "clubs.*.head_type": "Solid-Bodied Cavity Back",
+        "appearance.head_shape": "cavity back"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0317-cb-milled-blade-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0317 CB Players Milled Blade",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "# PXG 0317 CB Players Milled Blade Custom Fit Irons\n\nPXG 0317 CB irons combine a compact cavity-back shape with the control expected from a players iron.\n\n- Cavity-back construction adds forgiveness.\n- Chrome finish.\n\n## PXG 0317 CB IRON SPECS\n\n| Club | Loft | Standard Length (inches) | Standard Lie | Offset (inches) | Bounce |\n| 3 | 21° | 39.5\" | 60.5° | .135\" | 4° |\n| 4 | 24° | 38.875\" | 61° | .120\" | 5° |\n| 5 | 27° | 38.25\" | 61.5° | .105\" | 6° |\n| 6 | 30° | 37.625\" | 62° | .090\" | 7° |\n| 7 | 33° | 37\" | 62.5° | .075\" | 8° |\n| 8 | 37° | 36.5\" | 63° | .060\" | 10° |\n| 9 | 42° | 36\" | 63.5° | .045\" | 12° |\n| W | 46° | 35.75\" | 64° | .030\" | 14° |\n| G | 50° | 35.5\" | 64° | .020\" | 14° |",
+      "read": {
+        "clubs.3i.loft_deg": "21°",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.offset_mm": ".135\"",
+        "clubs.3i.bounce_deg": "4°",
+        "clubs.4i.loft_deg": "24°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.offset_mm": ".120\"",
+        "clubs.4i.bounce_deg": "5°",
+        "clubs.5i.loft_deg": "27°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.offset_mm": ".105\"",
+        "clubs.5i.bounce_deg": "6°",
+        "clubs.6i.loft_deg": "30°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "7°",
+        "clubs.7i.loft_deg": "33°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "8°",
+        "clubs.8i.loft_deg": "37°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.9i.loft_deg": "42°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.offset_mm": ".045\"",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.offset_mm": ".020\"",
+        "clubs.gw.bounce_deg": "14°",
+        "left_out.W": "46°, 35.75\", 64°, .030\", 14°",
+        "appearance.head_shape": "cavity-back"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-cb-iron-set",
+      "title": "retailer: 2nd Swing, PXG 0317 CB Iron Set",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "# PXG 0317 CB Iron Set\n\nShop rows name Fujikura AXIOM and True Temper Dynamic Gold Mid 115.\n\nThese forged cavity back irons deliver a gratifying blend of control and forgiveness.\n\n| Club | Loft | Length | Lie | Offset | Bounce | Hand |\n| 3 | 21° | 39.5\" | 60.5° | 0.135\" | 4° | RH/LH |\n| 4 | 24° | 38.875\" | 61° | 0.120\" | 5° | RH/LH |\n| 5 | 27° | 38.25\" | 61.5° | 0.105\" | 6° | RH/LH |\n| 6 | 30° | 37.625\" | 62° | 0.090\" | 7° | RH/LH |\n| 7 | 33° | 37\" | 62.5° | 0.075\" | 8° | RH/LH |\n| 8 | 37° | 36.5\" | 63° | 0.060\" | 10° | RH/LH |\n| 9 | 42° | 36\" | 63.5° | 0.045\" | 12° | RH/LH |\n| W | 46° | 35.75\" | 64° | 0.030\" | 14° | RH/LH |\n| G | 50° | 35.5\" | 64° | 0.020\" | 14° | RH/LH |",
+      "read": {
+        "clubs.3i.loft_deg": "21°",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.offset_mm": ".135\"",
+        "clubs.3i.bounce_deg": "4°",
+        "clubs.4i.loft_deg": "24°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.offset_mm": ".120\"",
+        "clubs.4i.bounce_deg": "5°",
+        "clubs.5i.loft_deg": "27°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.offset_mm": ".105\"",
+        "clubs.5i.bounce_deg": "6°",
+        "clubs.6i.loft_deg": "30°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "7°",
+        "clubs.7i.loft_deg": "33°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "8°",
+        "clubs.8i.loft_deg": "37°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.9i.loft_deg": "42°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.offset_mm": ".045\"",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.gw.loft_deg": "50°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.offset_mm": ".020\"",
+        "clubs.gw.bounce_deg": "14°",
+        "left_out.W": "46°, 35.75\", 64°, .030\", 14°",
+        "appearance.head_shape": "cavity back"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-04-13/new-pxg-0317-cb-players-irons-deliver-total-control-and-a-gratifying-touch-of-forgiveness",
+      "title": "PXG release, 13 April 2023",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "# New PXG 0317 CB™ Players Irons deliver total control and a gratifying touch of forgiveness\n\nApr 13, 2023\n\nSCOTTSDALE, Ariz. (April 14, 2023) – New PXG 0317 CB Players Irons offer total control with a gratifying touch of forgiveness.\n\nthese stunning, milled cavity back irons\n\nPXG 0317 CB Players Irons also incorporate PXG's Precision Weighting Technology to fine-tune performance. A large tungsten weight on the back of the clubhead positioned on the center-of-gravity is used to optimize the swing weight and head weight target.\n\nThe new milled PXG 0317 CB Players Irons are available in a Chrome or Xtreme Dark™ finish.",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": ".135\"",
+      "value": 3.43,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".120\"",
+      "value": 3.05,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".105\"",
+      "value": 2.67,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".090\"",
+      "value": 2.29,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".060\"",
+      "value": 1.52,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".045\"",
+      "value": 1.14,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".020\"",
+      "value": 0.51,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-04-13/new-pxg-0317-cb-players-irons-deliver-total-control-and-a-gratifying-touch-of-forgiveness",
+    "words": "Apr 13, 2023. SCOTTSDALE, Ariz. (April 14, 2023)."
+  },
+  "answer": "FOUND club-set-pxg-0317-cb-2023: 8 slots from the live CB table; the W row is left out; the ST and T tables on the same page are not this finding."
+}

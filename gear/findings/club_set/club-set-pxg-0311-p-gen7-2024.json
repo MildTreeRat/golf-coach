@@ -1,0 +1,130 @@
+{
+  "finding_id": "club-set-pxg-0311-p-gen7-2024",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 P GEN7",
+  "model_year": 2024,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "head_type": "Players",
+      "loft_deg": 20.5,
+      "lie_deg": 61.0,
+      "bounce_deg": 6.0,
+      "offset_mm": 5.59,
+      "length_in": 38.875
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "head_type": "Players",
+      "loft_deg": 23.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 7.0,
+      "offset_mm": 4.83,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "head_type": "Players",
+      "loft_deg": 26.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 8.0,
+      "offset_mm": 4.06,
+      "length_in": 37.625
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "head_type": "Players",
+      "loft_deg": 30.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 9.0,
+      "offset_mm": 3.3,
+      "length_in": 37.0
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "head_type": "Players",
+      "loft_deg": 34.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 10.0,
+      "offset_mm": 2.54,
+      "length_in": 36.5
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "head_type": "Players",
+      "loft_deg": 39.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 11.0,
+      "offset_mm": 1.9,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "0311 P GEN7",
+      "model_year": 2024,
+      "head_type": "Players",
+      "loft_deg": 49.0,
+      "lie_deg": 64.0,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.02,
+      "length_in": 35.5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/gen7-irons",
+      "title": "PXG GEN7 Irons, the P table",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-p-gen7-chrome-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0311 P GEN7 Chrome",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:08:31Z",
+  "raw_dir": "raw/club-set-pxg-0311-p-gen7-2024",
+  "notes": "4 through 9 and G, and no variant. The stored model stays 0311 P GEN7. G is the gap wedge. The maker's P table labels the 44° row W. Golf USA labels that row W. The row is left out because the label is only W. It prints loft 44°, lie 64°, length 35.75\", offset .050\" and bounce 12°. The face-thickness sentence also prints 0.050\", and that sentence is not an offset. Lofts, lies, lengths, offsets and bounce are the P table. Golf USA prints the same cells. The XP table on the same page is not this finding, and it is the only table that prints S and L. Offset is printed in inches and stored in millimetres. The page calls this head Players, so that is the head type. Players is not a players cavity, and the page does not say cavity back or blade, so head shape is blank. The hollow-body sentence in the release is about the original 0311 irons, not this head's shape. Chrome and Xtreme Dark are both priced, so finish is blank. Golf USA names only Chrome, and the maker's two finishes win. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. Grip sizes are named and no model, so the grip is blank. 20 grams is the internal toe weight, not a head weight. The hosel is not mentioned, so it is blank. The release heading is 6 August 2024 and the dateline says 7 August 2024. The price is not stored."
+}

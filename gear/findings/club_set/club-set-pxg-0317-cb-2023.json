@@ -1,0 +1,161 @@
+{
+  "finding_id": "club-set-pxg-0317-cb-2023",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0317 CB",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "3i",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 21.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 4.0,
+      "offset_mm": 3.43,
+      "length_in": 39.5
+    },
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 24.0,
+      "lie_deg": 61.0,
+      "bounce_deg": 5.0,
+      "offset_mm": 3.05,
+      "length_in": 38.875
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 27.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 6.0,
+      "offset_mm": 2.67,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 30.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 7.0,
+      "offset_mm": 2.29,
+      "length_in": 37.625
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 33.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 8.0,
+      "offset_mm": 1.9,
+      "length_in": 37.0
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 37.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 10.0,
+      "offset_mm": 1.52,
+      "length_in": 36.5
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 42.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 12.0,
+      "offset_mm": 1.14,
+      "length_in": 36.0
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "0317 CB",
+      "model_year": 2023,
+      "head_type": "Solid-Bodied Cavity Back",
+      "loft_deg": 50.0,
+      "lie_deg": 64.0,
+      "bounce_deg": 14.0,
+      "offset_mm": 0.51,
+      "length_in": 35.5
+    }
+  ],
+  "appearance": {
+    "head_shape": "cavity"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/0317-irons",
+      "title": "PXG 0317 Irons, the CB table",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0317-cb-milled-blade-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0317 CB Players Milled Blade",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-cb-iron-set",
+      "title": "retailer: 2nd Swing, PXG 0317 CB Iron Set",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:08:31Z",
+  "raw_dir": "raw/club-set-pxg-0317-cb-2023",
+  "notes": "3 through 9 and G, and no variant. The stored model stays 0317 CB. G is the gap wedge. The maker's CB table labels the 46° row W. Golf USA and 2nd Swing label that row W. The row is left out because the label is only W. It prints loft 46°, lie 64°, length 35.75\", offset .030\" and bounce 14°. Lofts, lies, lengths, offsets and bounce are the CB table on the live US page. Golf USA and 2nd Swing print the same cells. The same page's ST table prints the same figures and is not this finding. The T table is a different model and is not stored. Offset is printed in inches and stored in millimetres. The comparison calls the construction a solid-bodied cavity back, so the head type is that phrase and the shape is cavity. Players irons is not a players cavity. Chrome and Xtreme Dark are both named on the release, so finish is blank. Golf USA names only Chrome, and the maker's two finishes win. The page names steel and graphite and flex bands, and no one shaft model, so the shaft is blank. 2nd Swing's shop rows name Fujikura AXIOM and True Temper Dynamic Gold Mid 115, more than one, and the maker names none, so neither is stored. Grip sizes are named and no model, so the grip is blank. The large center weight names no gram. The 15-gram sentence is the T model. Head weight is blank. The hosel is not mentioned, so it is blank. The release heading is 13 April 2023 and the dateline says 14 April 2023. The banner says 2026 TOUR Winning Irons, which is not the model year. The price is not stored."
+}

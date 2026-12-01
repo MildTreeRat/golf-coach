@@ -1,0 +1,261 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0317 T",
+    "model_year": 2023,
+    "note": "PXG post dated 2023-09-19; source https://pxg.com/the-range/?p=5890"
+  },
+  "searches": [
+    {
+      "query": "PXG 0317 T irons 2023 specifications loft lie length offset",
+      "results": [
+        {
+          "title": "PXG 0317 Irons",
+          "url": "https://www.pxg.com/products/0317-irons"
+        },
+        {
+          "title": "Golf USA 0317 T",
+          "url": "https://golfusa.com/product/pxg-0317-t-milled-blade-custom-fit-irons/"
+        },
+        {
+          "title": "2nd Swing 0317 T",
+          "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-t-iron-set"
+        }
+      ]
+    },
+    {
+      "query": "0317 T PXG irons announced 2023 September",
+      "results": [
+        {
+          "title": "PRWeb, 19 September 2023",
+          "url": "https://www.prweb.com/releases/new-pxg-0317-t-irons-round-out-pxgs-iron-offerings-geared-to-the-specific-needs-of-elite-players-301931061.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/0317-irons",
+      "title": "PXG 0317 Irons, the T table",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "### 0317 T\nConstruction\n3X Forged · Hollow-Bodied · S COR Polymer\nSet Make Up\n3–G\n\n## Tungsten Toe Weighting\nFeatured in the 0317 T model - A 15-gram internal tungsten weight helps to position the CG in the center of the clubface.\n\n## Hollow Bodied Thin Face Design\nFeatured in the 0317 T model\n\n## 0317 Irons Specs\n0317 T\n\n| Club - Loft | Dexterity | Standard Length | Standard Lie | Offset | Bounce |\n| 3 - 20° | RH / LH | 39.5\" | 60.5° | .150\" | 5° |\n| 4 - 22.5° | RH / LH | 38.875\" | 61° | .130\" | 6° |\n| 5 - 25° | RH / LH | 38.25\" | 61.5° | .110\" | 7° |\n| 6 - 28° | RH / LH | 37.625\" | 62° | .090\" | 8° |\n| 7 - 32° | RH / LH | 37\" | 62.5° | .075\" | 9° |\n| 8 - 36° | RH / LH | 36.5\" | 63° | .060\" | 10° |\n| 9 - 41° | RH / LH | 36\" | 63.5° | .040\" | 12° |\n| W - 46° | RH / LH | 35.75\" | 64° | .020\" | 14° |\n| G - 51° | RH / LH | 35.5\" | 64° | .015\" | 14° |\n\nPreferred shaft material names GRAPHITE and STEEL. Preferred grip size names Undersize, Standard, Midsize and Oversize. The page banner says 2026 TOUR Winning Irons. The CB and ST tables are on the same page and are not this finding.",
+      "read": {
+        "clubs.3i.loft_deg": "20°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.offset_mm": ".150\"",
+        "clubs.3i.bounce_deg": "5°",
+        "clubs.4i.loft_deg": "22.5°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.offset_mm": ".130\"",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.5i.loft_deg": "25°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.offset_mm": ".110\"",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.6i.loft_deg": "28°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.7i.loft_deg": "32°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.8i.loft_deg": "36°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.9i.loft_deg": "41°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.offset_mm": ".040\"",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.gw.loft_deg": "51°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.offset_mm": ".015\"",
+        "clubs.gw.bounce_deg": "14°",
+        "left_out.W": "46°, 35.75\", 64°, .020\", 14°",
+        "clubs.*.head_type": "Hollow-Bodied"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0317-t-milled-blade-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG 0317 T Players Milled Blade",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "# PXG 0317 T Players Milled Blade Custom Fit Irons\n\n- Chrome finish.\n\n## PXG 0317 T IRON SPECS\n\n| Club | Loft | Standard Length (inches) | Standard Lie | Offset (inches) | Bounce |\n| 3 | 20° | 39.5\" | 60.5° | .150\" | 5° |\n| 4 | 22.5° | 38.875\" | 61° | .130\" | 6° |\n| 5 | 25° | 38.25\" | 61.5° | .110\" | 7° |\n| 6 | 28° | 37.625\" | 62° | .090\" | 8° |\n| 7 | 32° | 37\" | 62.5° | .075\" | 9° |\n| 8 | 36° | 36.5\" | 63° | .060\" | 10° |\n| 9 | 41° | 36\" | 63.5° | .040\" | 12° |\n| W | 46° | 35.75\" | 64° | .020\" | 14° |\n| G | 51° | 35.5\" | 64° | .015\" | 14° |",
+      "read": {
+        "clubs.3i.loft_deg": "20°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.offset_mm": ".150\"",
+        "clubs.3i.bounce_deg": "5°",
+        "clubs.4i.loft_deg": "22.5°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.offset_mm": ".130\"",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.5i.loft_deg": "25°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.offset_mm": ".110\"",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.6i.loft_deg": "28°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.7i.loft_deg": "32°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.8i.loft_deg": "36°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.9i.loft_deg": "41°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.offset_mm": ".040\"",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.gw.loft_deg": "51°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.offset_mm": ".015\"",
+        "clubs.gw.bounce_deg": "14°",
+        "left_out.W": "46°, 35.75\", 64°, .020\", 14°"
+      }
+    },
+    {
+      "url": "https://www.2ndswing.com/golf-clubs/iron-sets/pxg-0317-t-iron-set",
+      "title": "retailer: 2nd Swing, PXG 0317 T Iron Set",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "# PXG 0317 T Iron Set\n\nShop rows name Aerotech SteelFiber, Accra iSeries Steel, UST Mamiya Recoil Dart, Project X Cypher, FST KBS Tour, True Temper Dynamic Gold, True Temper Elevate and KBS Tour.\n\n- Hollow Body Design\n\n| Club | Length | Lie | Loft | Offset | Bounce | Hand |\n| 3 | 39.5\" | 60.5° | 20° | 0.150\" | 5° | RH/LH |\n| 4 | 38.875\" | 61° | 22.5° | 0.130\" | 6° | RH/LH |\n| 5 | 38.25\" | 61.5° | 25° | 0.110\" | 7° | RH/LH |\n| 6 | 37.625\" | 62° | 28° | 0.090\" | 8° | RH/LH |\n| 7 | 37\" | 62.5° | 32° | 0.075\" | 9° | RH/LH |\n| 8 | 36.5\" | 63° | 36° | 0.060\" | 10° | RH/LH |\n| 9 | 36\" | 63.5° | 41° | 0.040\" | 12° | RH/LH |\n| W | 35.75\" | 64° | 46° | 0.020\" | 14° | RH/LH |\n| G | 35.5\" | 64° | 51° | 0.015\" | 14° | RH/LH |",
+      "read": {
+        "clubs.3i.loft_deg": "20°",
+        "clubs.3i.length_in": "39.5\"",
+        "clubs.3i.lie_deg": "60.5°",
+        "clubs.3i.offset_mm": ".150\"",
+        "clubs.3i.bounce_deg": "5°",
+        "clubs.4i.loft_deg": "22.5°",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.offset_mm": ".130\"",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.5i.loft_deg": "25°",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.offset_mm": ".110\"",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.6i.loft_deg": "28°",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.offset_mm": ".090\"",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.7i.loft_deg": "32°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.offset_mm": ".075\"",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.8i.loft_deg": "36°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.offset_mm": ".060\"",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.9i.loft_deg": "41°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.offset_mm": ".040\"",
+        "clubs.9i.bounce_deg": "12°",
+        "clubs.gw.loft_deg": "51°",
+        "clubs.gw.length_in": "35.5\"",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.offset_mm": ".015\"",
+        "clubs.gw.bounce_deg": "14°",
+        "left_out.W": "46°, 35.75\", 64°, .020\", 14°"
+      }
+    },
+    {
+      "url": "https://www.prweb.com/releases/new-pxg-0317-t-irons-round-out-pxgs-iron-offerings-geared-to-the-specific-needs-of-elite-players-301931061.html",
+      "title": "PXG release, 19 September 2023",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": true,
+      "quoted": "Sep 19, 2023, 02:15 ET\n\nSCOTTSDALE, Ariz., Sept. 19, 2023 /PRNewswire-PRWeb/ -- New PXG 0317 T Irons bring PXG's proprietary hollow-body, injection-molded technology to the ranks of the elite player.\n\nA new internal tungsten weight (15 grams) is located in the toe area.\n\nThe large tungsten weight on the back of the clubhead is used to optimize the swing weight/head weight target. This adjustable weight is located on the CG so that changes in the head mass can be easily achieved without shifting the CG.",
+      "read": {}
+    },
+    {
+      "url": "https://pxg.com/the-range/?p=5890",
+      "title": "The Range, current index",
+      "retrieved_at": "2026-12-01T04:08:31Z",
+      "used": false,
+      "quoted": "The Range index. The newest posts are dated November 2026, October 2026 and September 2026. The 19 September 2023 post is not on this page.",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": ".150\"",
+      "value": 3.81,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".130\"",
+      "value": 3.3,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".110\"",
+      "value": 2.79,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".090\"",
+      "value": 2.29,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".060\"",
+      "value": 1.52,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".040\"",
+      "value": 1.02,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".015\"",
+      "value": 0.38,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.prweb.com/releases/new-pxg-0317-t-irons-round-out-pxgs-iron-offerings-geared-to-the-specific-needs-of-elite-players-301931061.html",
+    "words": "Sep 19, 2023. SCOTTSDALE, Ariz., Sept. 19, 2023."
+  },
+  "answer": "FOUND club-set-pxg-0317-t-2023: 8 slots from the live T table; the W row is left out."
+}
