@@ -1,0 +1,500 @@
+{
+  "finding_id": "club-set-pxg-sugar-daddy-ii-2022",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Sugar Daddy II",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "50-c-grind",
+      "name": "50° C-Grind",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "C-Grind",
+          "offset_mm": 1.27,
+          "length_in": 35.5
+        }
+      ]
+    },
+    {
+      "id": "50-bp-grind",
+      "name": "50° BP-Grind",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 13.0,
+          "grind": "BP-Grind",
+          "offset_mm": 1.27,
+          "length_in": 35.5
+        }
+      ]
+    },
+    {
+      "id": "52-c-grind",
+      "name": "52° C-Grind",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 52.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "C-Grind",
+          "offset_mm": 1.14,
+          "length_in": 35.5
+        }
+      ]
+    },
+    {
+      "id": "52-bp-grind",
+      "name": "52° BP-Grind",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 52.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 13.0,
+          "grind": "BP-Grind",
+          "offset_mm": 1.14,
+          "length_in": 35.5
+        }
+      ]
+    },
+    {
+      "id": "54-c-grind",
+      "name": "54° C-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "C-Grind",
+          "offset_mm": 1.02,
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "54-bp-grind",
+      "name": "54° BP-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 13.0,
+          "grind": "BP-Grind",
+          "offset_mm": 1.02,
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "56-c-grind",
+      "name": "56° C-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "C-Grind",
+          "offset_mm": 0.89,
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "56-bp-grind",
+      "name": "56° BP-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 13.0,
+          "grind": "BP-Grind",
+          "offset_mm": 0.89,
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "58-c-grind",
+      "name": "58° C-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "C-Grind",
+          "offset_mm": 0.76,
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "58-bp-grind",
+      "name": "58° BP-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 13.0,
+          "grind": "BP-Grind",
+          "offset_mm": 0.76,
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "60-c-grind",
+      "name": "60° C-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "C-Grind",
+          "offset_mm": 0.64,
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "60-bp-grind",
+      "name": "60° BP-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 13.0,
+          "grind": "BP-Grind",
+          "offset_mm": 0.64,
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "62-c-grind",
+      "name": "62° C-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 62.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "C-Grind",
+          "offset_mm": 0.51,
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "62-bp-grind",
+      "name": "62° BP-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy II",
+          "model_year": 2022,
+          "loft_deg": 62.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 13.0,
+          "grind": "BP-Grind",
+          "offset_mm": 0.51,
+          "length_in": 35.0
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "wedge"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/wedges/0311-sugar-daddy-ii-wedges/0311-sugar-daddy-ii-wedges.asp",
+      "title": "PXG 0311 Sugar Daddy II Wedges (Korea)",
+      "retrieved_at": "2026-12-01T04:29:04Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.50-c-grind",
+        "variants.50-c-grind.clubs.gw",
+        "variants.50-c-grind.clubs.gw.loft_deg",
+        "variants.50-c-grind.clubs.gw.lie_deg",
+        "variants.50-c-grind.clubs.gw.grind",
+        "variants.50-c-grind.clubs.gw.offset_mm",
+        "variants.50-c-grind.clubs.gw.length_in",
+        "variants.50-bp-grind",
+        "variants.50-bp-grind.clubs.gw",
+        "variants.50-bp-grind.clubs.gw.loft_deg",
+        "variants.50-bp-grind.clubs.gw.lie_deg",
+        "variants.50-bp-grind.clubs.gw.grind",
+        "variants.50-bp-grind.clubs.gw.offset_mm",
+        "variants.50-bp-grind.clubs.gw.length_in",
+        "variants.52-c-grind",
+        "variants.52-c-grind.clubs.gw",
+        "variants.52-c-grind.clubs.gw.loft_deg",
+        "variants.52-c-grind.clubs.gw.lie_deg",
+        "variants.52-c-grind.clubs.gw.grind",
+        "variants.52-c-grind.clubs.gw.offset_mm",
+        "variants.52-c-grind.clubs.gw.length_in",
+        "variants.52-bp-grind",
+        "variants.52-bp-grind.clubs.gw",
+        "variants.52-bp-grind.clubs.gw.loft_deg",
+        "variants.52-bp-grind.clubs.gw.lie_deg",
+        "variants.52-bp-grind.clubs.gw.grind",
+        "variants.52-bp-grind.clubs.gw.offset_mm",
+        "variants.52-bp-grind.clubs.gw.length_in",
+        "variants.54-c-grind",
+        "variants.54-c-grind.clubs.sw",
+        "variants.54-c-grind.clubs.sw.loft_deg",
+        "variants.54-c-grind.clubs.sw.lie_deg",
+        "variants.54-c-grind.clubs.sw.grind",
+        "variants.54-c-grind.clubs.sw.offset_mm",
+        "variants.54-c-grind.clubs.sw.length_in",
+        "variants.54-bp-grind",
+        "variants.54-bp-grind.clubs.sw",
+        "variants.54-bp-grind.clubs.sw.loft_deg",
+        "variants.54-bp-grind.clubs.sw.lie_deg",
+        "variants.54-bp-grind.clubs.sw.grind",
+        "variants.54-bp-grind.clubs.sw.offset_mm",
+        "variants.54-bp-grind.clubs.sw.length_in",
+        "variants.56-c-grind",
+        "variants.56-c-grind.clubs.sw",
+        "variants.56-c-grind.clubs.sw.loft_deg",
+        "variants.56-c-grind.clubs.sw.lie_deg",
+        "variants.56-c-grind.clubs.sw.grind",
+        "variants.56-c-grind.clubs.sw.offset_mm",
+        "variants.56-c-grind.clubs.sw.length_in",
+        "variants.56-bp-grind",
+        "variants.56-bp-grind.clubs.sw",
+        "variants.56-bp-grind.clubs.sw.loft_deg",
+        "variants.56-bp-grind.clubs.sw.lie_deg",
+        "variants.56-bp-grind.clubs.sw.grind",
+        "variants.56-bp-grind.clubs.sw.offset_mm",
+        "variants.56-bp-grind.clubs.sw.length_in",
+        "variants.58-c-grind",
+        "variants.58-c-grind.clubs.lw",
+        "variants.58-c-grind.clubs.lw.loft_deg",
+        "variants.58-c-grind.clubs.lw.lie_deg",
+        "variants.58-c-grind.clubs.lw.grind",
+        "variants.58-c-grind.clubs.lw.offset_mm",
+        "variants.58-c-grind.clubs.lw.length_in",
+        "variants.58-bp-grind",
+        "variants.58-bp-grind.clubs.lw",
+        "variants.58-bp-grind.clubs.lw.loft_deg",
+        "variants.58-bp-grind.clubs.lw.lie_deg",
+        "variants.58-bp-grind.clubs.lw.grind",
+        "variants.58-bp-grind.clubs.lw.offset_mm",
+        "variants.58-bp-grind.clubs.lw.length_in",
+        "variants.60-c-grind",
+        "variants.60-c-grind.clubs.lw",
+        "variants.60-c-grind.clubs.lw.loft_deg",
+        "variants.60-c-grind.clubs.lw.lie_deg",
+        "variants.60-c-grind.clubs.lw.grind",
+        "variants.60-c-grind.clubs.lw.offset_mm",
+        "variants.60-c-grind.clubs.lw.length_in",
+        "variants.60-bp-grind",
+        "variants.60-bp-grind.clubs.lw",
+        "variants.60-bp-grind.clubs.lw.loft_deg",
+        "variants.60-bp-grind.clubs.lw.lie_deg",
+        "variants.60-bp-grind.clubs.lw.grind",
+        "variants.60-bp-grind.clubs.lw.offset_mm",
+        "variants.60-bp-grind.clubs.lw.length_in",
+        "variants.62-c-grind",
+        "variants.62-c-grind.clubs.lw",
+        "variants.62-c-grind.clubs.lw.loft_deg",
+        "variants.62-c-grind.clubs.lw.lie_deg",
+        "variants.62-c-grind.clubs.lw.grind",
+        "variants.62-c-grind.clubs.lw.offset_mm",
+        "variants.62-c-grind.clubs.lw.length_in",
+        "variants.62-bp-grind",
+        "variants.62-bp-grind.clubs.lw",
+        "variants.62-bp-grind.clubs.lw.loft_deg",
+        "variants.62-bp-grind.clubs.lw.lie_deg",
+        "variants.62-bp-grind.clubs.lw.grind",
+        "variants.62-bp-grind.clubs.lw.offset_mm",
+        "variants.62-bp-grind.clubs.lw.length_in"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-sugar-daddy-ii-custom-fit-wedge/",
+      "title": "retailer: PXG 0311 Sugar Daddy II Custom Fit Wedge",
+      "retrieved_at": "2026-12-01T04:29:04Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.50-c-grind",
+        "variants.50-c-grind.clubs.gw",
+        "variants.50-c-grind.clubs.gw.loft_deg",
+        "variants.50-c-grind.clubs.gw.lie_deg",
+        "variants.50-c-grind.clubs.gw.bounce_deg",
+        "variants.50-c-grind.clubs.gw.grind",
+        "variants.50-c-grind.clubs.gw.offset_mm",
+        "variants.50-c-grind.clubs.gw.length_in",
+        "variants.50-bp-grind",
+        "variants.50-bp-grind.clubs.gw",
+        "variants.50-bp-grind.clubs.gw.loft_deg",
+        "variants.50-bp-grind.clubs.gw.lie_deg",
+        "variants.50-bp-grind.clubs.gw.bounce_deg",
+        "variants.50-bp-grind.clubs.gw.grind",
+        "variants.50-bp-grind.clubs.gw.offset_mm",
+        "variants.50-bp-grind.clubs.gw.length_in",
+        "variants.52-c-grind",
+        "variants.52-c-grind.clubs.gw",
+        "variants.52-c-grind.clubs.gw.loft_deg",
+        "variants.52-c-grind.clubs.gw.lie_deg",
+        "variants.52-c-grind.clubs.gw.bounce_deg",
+        "variants.52-c-grind.clubs.gw.grind",
+        "variants.52-c-grind.clubs.gw.offset_mm",
+        "variants.52-c-grind.clubs.gw.length_in",
+        "variants.52-bp-grind",
+        "variants.52-bp-grind.clubs.gw",
+        "variants.52-bp-grind.clubs.gw.loft_deg",
+        "variants.52-bp-grind.clubs.gw.lie_deg",
+        "variants.52-bp-grind.clubs.gw.bounce_deg",
+        "variants.52-bp-grind.clubs.gw.grind",
+        "variants.52-bp-grind.clubs.gw.offset_mm",
+        "variants.52-bp-grind.clubs.gw.length_in",
+        "variants.54-c-grind",
+        "variants.54-c-grind.clubs.sw",
+        "variants.54-c-grind.clubs.sw.loft_deg",
+        "variants.54-c-grind.clubs.sw.lie_deg",
+        "variants.54-c-grind.clubs.sw.bounce_deg",
+        "variants.54-c-grind.clubs.sw.grind",
+        "variants.54-c-grind.clubs.sw.offset_mm",
+        "variants.54-c-grind.clubs.sw.length_in",
+        "variants.54-bp-grind",
+        "variants.54-bp-grind.clubs.sw",
+        "variants.54-bp-grind.clubs.sw.loft_deg",
+        "variants.54-bp-grind.clubs.sw.lie_deg",
+        "variants.54-bp-grind.clubs.sw.bounce_deg",
+        "variants.54-bp-grind.clubs.sw.grind",
+        "variants.54-bp-grind.clubs.sw.offset_mm",
+        "variants.54-bp-grind.clubs.sw.length_in",
+        "variants.56-c-grind",
+        "variants.56-c-grind.clubs.sw",
+        "variants.56-c-grind.clubs.sw.loft_deg",
+        "variants.56-c-grind.clubs.sw.lie_deg",
+        "variants.56-c-grind.clubs.sw.bounce_deg",
+        "variants.56-c-grind.clubs.sw.grind",
+        "variants.56-c-grind.clubs.sw.offset_mm",
+        "variants.56-c-grind.clubs.sw.length_in",
+        "variants.56-bp-grind",
+        "variants.56-bp-grind.clubs.sw",
+        "variants.56-bp-grind.clubs.sw.loft_deg",
+        "variants.56-bp-grind.clubs.sw.lie_deg",
+        "variants.56-bp-grind.clubs.sw.bounce_deg",
+        "variants.56-bp-grind.clubs.sw.grind",
+        "variants.56-bp-grind.clubs.sw.offset_mm",
+        "variants.56-bp-grind.clubs.sw.length_in",
+        "variants.58-c-grind",
+        "variants.58-c-grind.clubs.lw",
+        "variants.58-c-grind.clubs.lw.loft_deg",
+        "variants.58-c-grind.clubs.lw.lie_deg",
+        "variants.58-c-grind.clubs.lw.bounce_deg",
+        "variants.58-c-grind.clubs.lw.grind",
+        "variants.58-c-grind.clubs.lw.offset_mm",
+        "variants.58-c-grind.clubs.lw.length_in",
+        "variants.58-bp-grind",
+        "variants.58-bp-grind.clubs.lw",
+        "variants.58-bp-grind.clubs.lw.loft_deg",
+        "variants.58-bp-grind.clubs.lw.lie_deg",
+        "variants.58-bp-grind.clubs.lw.bounce_deg",
+        "variants.58-bp-grind.clubs.lw.grind",
+        "variants.58-bp-grind.clubs.lw.offset_mm",
+        "variants.58-bp-grind.clubs.lw.length_in",
+        "variants.60-c-grind",
+        "variants.60-c-grind.clubs.lw",
+        "variants.60-c-grind.clubs.lw.loft_deg",
+        "variants.60-c-grind.clubs.lw.lie_deg",
+        "variants.60-c-grind.clubs.lw.bounce_deg",
+        "variants.60-c-grind.clubs.lw.grind",
+        "variants.60-c-grind.clubs.lw.offset_mm",
+        "variants.60-c-grind.clubs.lw.length_in",
+        "variants.60-bp-grind",
+        "variants.60-bp-grind.clubs.lw",
+        "variants.60-bp-grind.clubs.lw.loft_deg",
+        "variants.60-bp-grind.clubs.lw.lie_deg",
+        "variants.60-bp-grind.clubs.lw.bounce_deg",
+        "variants.60-bp-grind.clubs.lw.grind",
+        "variants.60-bp-grind.clubs.lw.offset_mm",
+        "variants.60-bp-grind.clubs.lw.length_in",
+        "variants.62-c-grind",
+        "variants.62-c-grind.clubs.lw",
+        "variants.62-c-grind.clubs.lw.loft_deg",
+        "variants.62-c-grind.clubs.lw.lie_deg",
+        "variants.62-c-grind.clubs.lw.bounce_deg",
+        "variants.62-c-grind.clubs.lw.grind",
+        "variants.62-c-grind.clubs.lw.offset_mm",
+        "variants.62-c-grind.clubs.lw.length_in",
+        "variants.62-bp-grind",
+        "variants.62-bp-grind.clubs.lw",
+        "variants.62-bp-grind.clubs.lw.loft_deg",
+        "variants.62-bp-grind.clubs.lw.lie_deg",
+        "variants.62-bp-grind.clubs.lw.bounce_deg",
+        "variants.62-bp-grind.clubs.lw.grind",
+        "variants.62-bp-grind.clubs.lw.offset_mm",
+        "variants.62-bp-grind.clubs.lw.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:29:04Z",
+  "raw_dir": "raw/club-set-pxg-sugar-daddy-ii-2022",
+  "notes": "The page heading is SUGAR DADDY II. The product name on the maker's page and on Golf USA is PXG 0311 Sugar Daddy II. The stored model stays Sugar Daddy II. Fourteen loft and grind variants and no base club. The pages print no pitching, gap, sand or lob headings. Slots follow the loft bands of a wedge line that prints only degrees: 50° and 52° gap, 54° and 56° sand, and 58° through 62° lob. The Korea table prints bounce as 10° / 13° and does not assign a grind. Golf USA prints 10° C-grind and 13° BP-grind on every row. The maker spells the grinds BP-Grind and C-Grind. Chrome and Xtreme Dark are both named, so finish is blank. The English heading is 100% milled. The Korean page also names triple-forged 8620, and that sentence is not stored as a head type. Shaft, grip, swing weight and hosel are not printed. Precision weighting in 2 g steps is not a head weight. The launch article dates the lineup at 31 January 2022 and says it is available starting 1 February. That date is not a spec field."
+}

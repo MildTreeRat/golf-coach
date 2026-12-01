@@ -1,0 +1,410 @@
+{
+  "finding_id": "club-set-pxg-sugar-daddy-iii-2024",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Sugar Daddy III",
+  "model_year": 2024,
+  "variants": [
+    {
+      "id": "50-s-grind",
+      "name": "50° S-Grind",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S-Grind",
+          "length_in": 35.5
+        }
+      ]
+    },
+    {
+      "id": "52-s-grind",
+      "name": "52° S-Grind",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 52.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S-Grind",
+          "length_in": 35.5
+        }
+      ]
+    },
+    {
+      "id": "54-s-grind",
+      "name": "54° S-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S-Grind",
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "54-bp-grind",
+      "name": "54° BP-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 54.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "BP-Grind",
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "56-s-grind",
+      "name": "56° S-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S-Grind",
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "56-bp-grind",
+      "name": "56° BP-Grind",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 56.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "BP-Grind",
+          "length_in": 35.25
+        }
+      ]
+    },
+    {
+      "id": "58-s-grind",
+      "name": "58° S-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S-Grind",
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "58-bp-grind",
+      "name": "58° BP-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "BP-Grind",
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "58-c-grind",
+      "name": "58° C-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 58.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 7.0,
+          "grind": "C-Grind",
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "60-s-grind",
+      "name": "60° S-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 10.0,
+          "grind": "S-Grind",
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "60-bp-grind",
+      "name": "60° BP-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "BP-Grind",
+          "length_in": 35.0
+        }
+      ]
+    },
+    {
+      "id": "60-c-grind",
+      "name": "60° C-Grind",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PXG",
+          "model": "Sugar Daddy III",
+          "model_year": 2024,
+          "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+          "loft_deg": 60.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 7.0,
+          "grind": "C-Grind",
+          "length_in": 35.0
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "wedge"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/sugar-daddy-iii-wedges",
+      "title": "Sugar Daddy III Wedges",
+      "retrieved_at": "2026-12-01T04:33:04Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.50-s-grind",
+        "variants.50-s-grind.clubs.gw",
+        "variants.50-s-grind.clubs.gw.head_type",
+        "variants.50-s-grind.clubs.gw.loft_deg",
+        "variants.50-s-grind.clubs.gw.lie_deg",
+        "variants.50-s-grind.clubs.gw.bounce_deg",
+        "variants.50-s-grind.clubs.gw.grind",
+        "variants.50-s-grind.clubs.gw.length_in",
+        "variants.52-s-grind",
+        "variants.52-s-grind.clubs.gw",
+        "variants.52-s-grind.clubs.gw.head_type",
+        "variants.52-s-grind.clubs.gw.loft_deg",
+        "variants.52-s-grind.clubs.gw.lie_deg",
+        "variants.52-s-grind.clubs.gw.bounce_deg",
+        "variants.52-s-grind.clubs.gw.grind",
+        "variants.52-s-grind.clubs.gw.length_in",
+        "variants.54-s-grind",
+        "variants.54-s-grind.clubs.sw",
+        "variants.54-s-grind.clubs.sw.head_type",
+        "variants.54-s-grind.clubs.sw.loft_deg",
+        "variants.54-s-grind.clubs.sw.lie_deg",
+        "variants.54-s-grind.clubs.sw.bounce_deg",
+        "variants.54-s-grind.clubs.sw.grind",
+        "variants.54-s-grind.clubs.sw.length_in",
+        "variants.54-bp-grind",
+        "variants.54-bp-grind.clubs.sw",
+        "variants.54-bp-grind.clubs.sw.head_type",
+        "variants.54-bp-grind.clubs.sw.loft_deg",
+        "variants.54-bp-grind.clubs.sw.lie_deg",
+        "variants.54-bp-grind.clubs.sw.bounce_deg",
+        "variants.54-bp-grind.clubs.sw.grind",
+        "variants.54-bp-grind.clubs.sw.length_in",
+        "variants.56-s-grind",
+        "variants.56-s-grind.clubs.sw",
+        "variants.56-s-grind.clubs.sw.head_type",
+        "variants.56-s-grind.clubs.sw.loft_deg",
+        "variants.56-s-grind.clubs.sw.lie_deg",
+        "variants.56-s-grind.clubs.sw.bounce_deg",
+        "variants.56-s-grind.clubs.sw.grind",
+        "variants.56-s-grind.clubs.sw.length_in",
+        "variants.56-bp-grind",
+        "variants.56-bp-grind.clubs.sw",
+        "variants.56-bp-grind.clubs.sw.head_type",
+        "variants.56-bp-grind.clubs.sw.loft_deg",
+        "variants.56-bp-grind.clubs.sw.lie_deg",
+        "variants.56-bp-grind.clubs.sw.bounce_deg",
+        "variants.56-bp-grind.clubs.sw.grind",
+        "variants.56-bp-grind.clubs.sw.length_in",
+        "variants.58-s-grind",
+        "variants.58-s-grind.clubs.lw",
+        "variants.58-s-grind.clubs.lw.head_type",
+        "variants.58-s-grind.clubs.lw.loft_deg",
+        "variants.58-s-grind.clubs.lw.lie_deg",
+        "variants.58-s-grind.clubs.lw.bounce_deg",
+        "variants.58-s-grind.clubs.lw.grind",
+        "variants.58-s-grind.clubs.lw.length_in",
+        "variants.58-bp-grind",
+        "variants.58-bp-grind.clubs.lw",
+        "variants.58-bp-grind.clubs.lw.head_type",
+        "variants.58-bp-grind.clubs.lw.loft_deg",
+        "variants.58-bp-grind.clubs.lw.lie_deg",
+        "variants.58-bp-grind.clubs.lw.bounce_deg",
+        "variants.58-bp-grind.clubs.lw.grind",
+        "variants.58-bp-grind.clubs.lw.length_in",
+        "variants.58-c-grind",
+        "variants.58-c-grind.clubs.lw",
+        "variants.58-c-grind.clubs.lw.head_type",
+        "variants.58-c-grind.clubs.lw.loft_deg",
+        "variants.58-c-grind.clubs.lw.lie_deg",
+        "variants.58-c-grind.clubs.lw.bounce_deg",
+        "variants.58-c-grind.clubs.lw.grind",
+        "variants.58-c-grind.clubs.lw.length_in",
+        "variants.60-s-grind",
+        "variants.60-s-grind.clubs.lw",
+        "variants.60-s-grind.clubs.lw.head_type",
+        "variants.60-s-grind.clubs.lw.loft_deg",
+        "variants.60-s-grind.clubs.lw.lie_deg",
+        "variants.60-s-grind.clubs.lw.bounce_deg",
+        "variants.60-s-grind.clubs.lw.grind",
+        "variants.60-s-grind.clubs.lw.length_in",
+        "variants.60-bp-grind",
+        "variants.60-bp-grind.clubs.lw",
+        "variants.60-bp-grind.clubs.lw.head_type",
+        "variants.60-bp-grind.clubs.lw.loft_deg",
+        "variants.60-bp-grind.clubs.lw.lie_deg",
+        "variants.60-bp-grind.clubs.lw.bounce_deg",
+        "variants.60-bp-grind.clubs.lw.grind",
+        "variants.60-bp-grind.clubs.lw.length_in",
+        "variants.60-c-grind",
+        "variants.60-c-grind.clubs.lw",
+        "variants.60-c-grind.clubs.lw.head_type",
+        "variants.60-c-grind.clubs.lw.loft_deg",
+        "variants.60-c-grind.clubs.lw.lie_deg",
+        "variants.60-c-grind.clubs.lw.bounce_deg",
+        "variants.60-c-grind.clubs.lw.grind",
+        "variants.60-c-grind.clubs.lw.length_in"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/artfully-engineered-100-milled-new-pxg-sugar-daddy-iii-wedges-are-a-beacon-of-quality-and-performance",
+      "title": "PXG: Artfully Engineered Sugar Daddy III Wedges (7 August 2024)",
+      "retrieved_at": "2026-12-01T04:33:04Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.50-s-grind",
+        "variants.50-s-grind.clubs.gw",
+        "variants.50-s-grind.clubs.gw.loft_deg",
+        "variants.50-s-grind.clubs.gw.bounce_deg",
+        "variants.50-s-grind.clubs.gw.grind",
+        "variants.52-s-grind",
+        "variants.52-s-grind.clubs.gw",
+        "variants.52-s-grind.clubs.gw.loft_deg",
+        "variants.52-s-grind.clubs.gw.bounce_deg",
+        "variants.52-s-grind.clubs.gw.grind",
+        "variants.54-s-grind",
+        "variants.54-s-grind.clubs.sw",
+        "variants.54-s-grind.clubs.sw.loft_deg",
+        "variants.54-s-grind.clubs.sw.bounce_deg",
+        "variants.54-s-grind.clubs.sw.grind",
+        "variants.54-bp-grind",
+        "variants.54-bp-grind.clubs.sw",
+        "variants.54-bp-grind.clubs.sw.loft_deg",
+        "variants.54-bp-grind.clubs.sw.bounce_deg",
+        "variants.54-bp-grind.clubs.sw.grind",
+        "variants.56-s-grind",
+        "variants.56-s-grind.clubs.sw",
+        "variants.56-s-grind.clubs.sw.loft_deg",
+        "variants.56-s-grind.clubs.sw.bounce_deg",
+        "variants.56-s-grind.clubs.sw.grind",
+        "variants.56-bp-grind",
+        "variants.56-bp-grind.clubs.sw",
+        "variants.56-bp-grind.clubs.sw.loft_deg",
+        "variants.56-bp-grind.clubs.sw.bounce_deg",
+        "variants.56-bp-grind.clubs.sw.grind",
+        "variants.58-s-grind",
+        "variants.58-s-grind.clubs.lw",
+        "variants.58-s-grind.clubs.lw.loft_deg",
+        "variants.58-s-grind.clubs.lw.bounce_deg",
+        "variants.58-s-grind.clubs.lw.grind",
+        "variants.58-bp-grind",
+        "variants.58-bp-grind.clubs.lw",
+        "variants.58-bp-grind.clubs.lw.loft_deg",
+        "variants.58-bp-grind.clubs.lw.bounce_deg",
+        "variants.58-bp-grind.clubs.lw.grind",
+        "variants.58-c-grind",
+        "variants.58-c-grind.clubs.lw",
+        "variants.58-c-grind.clubs.lw.loft_deg",
+        "variants.58-c-grind.clubs.lw.bounce_deg",
+        "variants.58-c-grind.clubs.lw.grind",
+        "variants.60-s-grind",
+        "variants.60-s-grind.clubs.lw",
+        "variants.60-s-grind.clubs.lw.loft_deg",
+        "variants.60-s-grind.clubs.lw.bounce_deg",
+        "variants.60-s-grind.clubs.lw.grind",
+        "variants.60-bp-grind",
+        "variants.60-bp-grind.clubs.lw",
+        "variants.60-bp-grind.clubs.lw.loft_deg",
+        "variants.60-bp-grind.clubs.lw.bounce_deg",
+        "variants.60-bp-grind.clubs.lw.grind",
+        "variants.60-c-grind",
+        "variants.60-c-grind.clubs.lw",
+        "variants.60-c-grind.clubs.lw.loft_deg",
+        "variants.60-c-grind.clubs.lw.bounce_deg",
+        "variants.60-c-grind.clubs.lw.grind"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:33:04Z",
+  "raw_dir": "raw/club-set-pxg-sugar-daddy-iii-2024",
+  "notes": "The product page heads the club Sugar Daddy III Wedges and also calls it PXG 0311 Sugar Daddy III. The stored model stays Sugar Daddy III. Twelve loft and grind rows and no base club. There is no 62°. The page prints no pitching, gap, sand or lob headings. Slots follow the loft bands of a wedge line that prints only degrees: 50° and 52° gap, 54° and 56° sand, and 58° and 60° lob. S-Grind is 10° at 50° through 60°. BP-Grind is 12° at 54° through 60°. C-Grind is 7° at 58° and 60°. These are this page's figures. Offset is not printed. Dexterity is not a field. Groove pattern is not a field. The shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. Precision weighting in 2-gram increments is not a head weight and is not an adjustable hosel. Chrome and Xtreme Dark are both priced, so finish is blank. The blog heading is 6 August 2024 and the dateline says 7 August 2024. That date is not a spec field. The price is not stored."
+}

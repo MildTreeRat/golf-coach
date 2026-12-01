@@ -1,0 +1,1191 @@
+{
+  "finding_id": "club-set-pxg-battle-ready-ii-2023",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Battle Ready II",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "brandon-double-bend",
+      "name": "Brandon Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 340.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "brandon-heel-shafted",
+      "name": "Brandon Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 350.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "brandon-plumber-s-neck",
+      "name": "Brandon Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "brandon-armlock",
+      "name": "Brandon Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 385.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "mustang-double-bend",
+      "name": "Mustang Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 350.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "mustang-heel-shafted",
+      "name": "Mustang Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "mustang-plumber-s-neck",
+      "name": "Mustang Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "mustang-armlock",
+      "name": "Mustang Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 395.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "dagger-heel-shafted",
+      "name": "Dagger+ Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "dagger-center-shafted",
+      "name": "Dagger+ Center Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "closer-double-bend",
+      "name": "Closer Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 350.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "closer-heel-shafted",
+      "name": "Closer Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "closer-plumber-s-neck",
+      "name": "Closer Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "closer-armlock",
+      "name": "Closer Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 395.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "blade_putter"
+      }
+    },
+    {
+      "id": "hercules-double-bend",
+      "name": "Hercules Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "hercules-heel-shafted",
+      "name": "Hercules Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "hercules-plumber-s-neck",
+      "name": "Hercules Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "hercules-armlock",
+      "name": "Hercules Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 405.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "apache-double-bend",
+      "name": "Apache Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 375.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "apache-heel-shafted",
+      "name": "Apache Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 385.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "apache-plumber-s-neck",
+      "name": "Apache Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 395.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "apache-armlock",
+      "name": "Apache Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 7.0,
+          "lie_deg": 77.0,
+          "head_weight_g": 420.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "bat-attack-center-shafted",
+      "name": "Bat Attack Center Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "bat-attack-double-bend",
+      "name": "Bat Attack Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "bat-attack-heel-shafted",
+      "name": "Bat Attack Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "bat-attack-plumber-s-neck",
+      "name": "Bat Attack Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "bat-attack-armlock",
+      "name": "Bat Attack Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "thin-walled hollow body construction",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 405.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "one-done-double-bend",
+      "name": "One & Done Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "one-done-heel-shafted",
+      "name": "One & Done Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "one-done-plumber-s-neck",
+      "name": "One & Done Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "one-done-armlock",
+      "name": "One & Done Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 405.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "blackjack-center-shafted",
+      "name": "Blackjack Center Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 365.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "blackjack-double-bend",
+      "name": "Blackjack Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "blackjack-heel-shafted",
+      "name": "Blackjack Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "blackjack-plumber-s-neck",
+      "name": "Blackjack Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 390.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "blackjack-armlock",
+      "name": "Blackjack Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "Hollow-Bodied + S-COR",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 415.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "torpedo-double-bend",
+      "name": "Torpedo Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "torpedo-heel-shafted",
+      "name": "Torpedo Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "torpedo-plumber-s-neck",
+      "name": "Torpedo Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 380.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "torpedo-armlock",
+      "name": "Torpedo Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Battle Ready II",
+          "model_year": 2023,
+          "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 405.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-brandon-putters",
+      "title": "Battle Ready II Brandon Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.brandon-double-bend",
+        "variants.brandon-double-bend.clubs.putter",
+        "variants.brandon-double-bend.clubs.putter.head_type",
+        "variants.brandon-double-bend.clubs.putter.loft_deg",
+        "variants.brandon-double-bend.clubs.putter.lie_deg",
+        "variants.brandon-double-bend.clubs.putter.head_weight_g",
+        "variants.brandon-double-bend.appearance.head_shape",
+        "variants.brandon-double-bend.clubs.putter.length_in",
+        "variants.brandon-heel-shafted",
+        "variants.brandon-heel-shafted.clubs.putter",
+        "variants.brandon-heel-shafted.clubs.putter.head_type",
+        "variants.brandon-heel-shafted.clubs.putter.loft_deg",
+        "variants.brandon-heel-shafted.clubs.putter.lie_deg",
+        "variants.brandon-heel-shafted.clubs.putter.head_weight_g",
+        "variants.brandon-heel-shafted.appearance.head_shape",
+        "variants.brandon-heel-shafted.clubs.putter.length_in",
+        "variants.brandon-plumber-s-neck",
+        "variants.brandon-plumber-s-neck.clubs.putter",
+        "variants.brandon-plumber-s-neck.clubs.putter.head_type",
+        "variants.brandon-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.brandon-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.brandon-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.brandon-plumber-s-neck.appearance.head_shape",
+        "variants.brandon-plumber-s-neck.clubs.putter.length_in",
+        "variants.brandon-armlock",
+        "variants.brandon-armlock.clubs.putter",
+        "variants.brandon-armlock.clubs.putter.head_type",
+        "variants.brandon-armlock.clubs.putter.loft_deg",
+        "variants.brandon-armlock.clubs.putter.lie_deg",
+        "variants.brandon-armlock.clubs.putter.head_weight_g",
+        "variants.brandon-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-mustang-putters",
+      "title": "Battle Ready II Mustang Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.mustang-double-bend",
+        "variants.mustang-double-bend.clubs.putter",
+        "variants.mustang-double-bend.clubs.putter.head_type",
+        "variants.mustang-double-bend.clubs.putter.loft_deg",
+        "variants.mustang-double-bend.clubs.putter.lie_deg",
+        "variants.mustang-double-bend.clubs.putter.head_weight_g",
+        "variants.mustang-double-bend.appearance.head_shape",
+        "variants.mustang-double-bend.clubs.putter.length_in",
+        "variants.mustang-heel-shafted",
+        "variants.mustang-heel-shafted.clubs.putter",
+        "variants.mustang-heel-shafted.clubs.putter.head_type",
+        "variants.mustang-heel-shafted.clubs.putter.loft_deg",
+        "variants.mustang-heel-shafted.clubs.putter.lie_deg",
+        "variants.mustang-heel-shafted.clubs.putter.head_weight_g",
+        "variants.mustang-heel-shafted.appearance.head_shape",
+        "variants.mustang-heel-shafted.clubs.putter.length_in",
+        "variants.mustang-plumber-s-neck",
+        "variants.mustang-plumber-s-neck.clubs.putter",
+        "variants.mustang-plumber-s-neck.clubs.putter.head_type",
+        "variants.mustang-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.mustang-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.mustang-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.mustang-plumber-s-neck.appearance.head_shape",
+        "variants.mustang-plumber-s-neck.clubs.putter.length_in",
+        "variants.mustang-armlock",
+        "variants.mustang-armlock.clubs.putter",
+        "variants.mustang-armlock.clubs.putter.head_type",
+        "variants.mustang-armlock.clubs.putter.loft_deg",
+        "variants.mustang-armlock.clubs.putter.lie_deg",
+        "variants.mustang-armlock.clubs.putter.head_weight_g",
+        "variants.mustang-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-dagger-putters",
+      "title": "Battle Ready II Dagger+ Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.dagger-heel-shafted",
+        "variants.dagger-heel-shafted.clubs.putter",
+        "variants.dagger-heel-shafted.clubs.putter.head_type",
+        "variants.dagger-heel-shafted.clubs.putter.loft_deg",
+        "variants.dagger-heel-shafted.clubs.putter.lie_deg",
+        "variants.dagger-heel-shafted.clubs.putter.head_weight_g",
+        "variants.dagger-heel-shafted.appearance.head_shape",
+        "variants.dagger-heel-shafted.clubs.putter.length_in",
+        "variants.dagger-center-shafted",
+        "variants.dagger-center-shafted.clubs.putter",
+        "variants.dagger-center-shafted.clubs.putter.head_type",
+        "variants.dagger-center-shafted.clubs.putter.loft_deg",
+        "variants.dagger-center-shafted.clubs.putter.lie_deg",
+        "variants.dagger-center-shafted.clubs.putter.head_weight_g",
+        "variants.dagger-center-shafted.appearance.head_shape",
+        "variants.dagger-center-shafted.clubs.putter.length_in"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-closer-putters",
+      "title": "Battle Ready II Closer Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.closer-double-bend",
+        "variants.closer-double-bend.clubs.putter",
+        "variants.closer-double-bend.clubs.putter.head_type",
+        "variants.closer-double-bend.clubs.putter.loft_deg",
+        "variants.closer-double-bend.clubs.putter.lie_deg",
+        "variants.closer-double-bend.clubs.putter.head_weight_g",
+        "variants.closer-double-bend.appearance.head_shape",
+        "variants.closer-double-bend.clubs.putter.length_in",
+        "variants.closer-heel-shafted",
+        "variants.closer-heel-shafted.clubs.putter",
+        "variants.closer-heel-shafted.clubs.putter.head_type",
+        "variants.closer-heel-shafted.clubs.putter.loft_deg",
+        "variants.closer-heel-shafted.clubs.putter.lie_deg",
+        "variants.closer-heel-shafted.clubs.putter.head_weight_g",
+        "variants.closer-heel-shafted.appearance.head_shape",
+        "variants.closer-heel-shafted.clubs.putter.length_in",
+        "variants.closer-plumber-s-neck",
+        "variants.closer-plumber-s-neck.clubs.putter",
+        "variants.closer-plumber-s-neck.clubs.putter.head_type",
+        "variants.closer-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.closer-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.closer-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.closer-plumber-s-neck.appearance.head_shape",
+        "variants.closer-plumber-s-neck.clubs.putter.length_in",
+        "variants.closer-armlock",
+        "variants.closer-armlock.clubs.putter",
+        "variants.closer-armlock.clubs.putter.head_type",
+        "variants.closer-armlock.clubs.putter.loft_deg",
+        "variants.closer-armlock.clubs.putter.lie_deg",
+        "variants.closer-armlock.clubs.putter.head_weight_g",
+        "variants.closer-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-hercules-putters",
+      "title": "Battle Ready II Hercules Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.hercules-double-bend",
+        "variants.hercules-double-bend.clubs.putter",
+        "variants.hercules-double-bend.clubs.putter.head_type",
+        "variants.hercules-double-bend.clubs.putter.loft_deg",
+        "variants.hercules-double-bend.clubs.putter.lie_deg",
+        "variants.hercules-double-bend.clubs.putter.head_weight_g",
+        "variants.hercules-double-bend.appearance.head_shape",
+        "variants.hercules-double-bend.clubs.putter.length_in",
+        "variants.hercules-heel-shafted",
+        "variants.hercules-heel-shafted.clubs.putter",
+        "variants.hercules-heel-shafted.clubs.putter.head_type",
+        "variants.hercules-heel-shafted.clubs.putter.loft_deg",
+        "variants.hercules-heel-shafted.clubs.putter.lie_deg",
+        "variants.hercules-heel-shafted.clubs.putter.head_weight_g",
+        "variants.hercules-heel-shafted.appearance.head_shape",
+        "variants.hercules-heel-shafted.clubs.putter.length_in",
+        "variants.hercules-plumber-s-neck",
+        "variants.hercules-plumber-s-neck.clubs.putter",
+        "variants.hercules-plumber-s-neck.clubs.putter.head_type",
+        "variants.hercules-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.hercules-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.hercules-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.hercules-plumber-s-neck.appearance.head_shape",
+        "variants.hercules-plumber-s-neck.clubs.putter.length_in",
+        "variants.hercules-armlock",
+        "variants.hercules-armlock.clubs.putter",
+        "variants.hercules-armlock.clubs.putter.head_type",
+        "variants.hercules-armlock.clubs.putter.loft_deg",
+        "variants.hercules-armlock.clubs.putter.lie_deg",
+        "variants.hercules-armlock.clubs.putter.head_weight_g",
+        "variants.hercules-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-apache-putters",
+      "title": "Battle Ready II Apache Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.apache-double-bend",
+        "variants.apache-double-bend.clubs.putter",
+        "variants.apache-double-bend.clubs.putter.head_type",
+        "variants.apache-double-bend.clubs.putter.loft_deg",
+        "variants.apache-double-bend.clubs.putter.lie_deg",
+        "variants.apache-double-bend.clubs.putter.head_weight_g",
+        "variants.apache-double-bend.appearance.head_shape",
+        "variants.apache-double-bend.clubs.putter.length_in",
+        "variants.apache-heel-shafted",
+        "variants.apache-heel-shafted.clubs.putter",
+        "variants.apache-heel-shafted.clubs.putter.head_type",
+        "variants.apache-heel-shafted.clubs.putter.loft_deg",
+        "variants.apache-heel-shafted.clubs.putter.lie_deg",
+        "variants.apache-heel-shafted.clubs.putter.head_weight_g",
+        "variants.apache-heel-shafted.appearance.head_shape",
+        "variants.apache-heel-shafted.clubs.putter.length_in",
+        "variants.apache-plumber-s-neck",
+        "variants.apache-plumber-s-neck.clubs.putter",
+        "variants.apache-plumber-s-neck.clubs.putter.head_type",
+        "variants.apache-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.apache-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.apache-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.apache-plumber-s-neck.appearance.head_shape",
+        "variants.apache-plumber-s-neck.clubs.putter.length_in",
+        "variants.apache-armlock",
+        "variants.apache-armlock.clubs.putter",
+        "variants.apache-armlock.clubs.putter.head_type",
+        "variants.apache-armlock.clubs.putter.loft_deg",
+        "variants.apache-armlock.clubs.putter.lie_deg",
+        "variants.apache-armlock.clubs.putter.head_weight_g",
+        "variants.apache-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-bat-attack-putters",
+      "title": "Battle Ready II Bat Attack Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.bat-attack-center-shafted",
+        "variants.bat-attack-center-shafted.clubs.putter",
+        "variants.bat-attack-center-shafted.clubs.putter.head_type",
+        "variants.bat-attack-center-shafted.clubs.putter.loft_deg",
+        "variants.bat-attack-center-shafted.clubs.putter.lie_deg",
+        "variants.bat-attack-center-shafted.clubs.putter.head_weight_g",
+        "variants.bat-attack-center-shafted.appearance.head_shape",
+        "variants.bat-attack-center-shafted.clubs.putter.length_in",
+        "variants.bat-attack-double-bend",
+        "variants.bat-attack-double-bend.clubs.putter",
+        "variants.bat-attack-double-bend.clubs.putter.head_type",
+        "variants.bat-attack-double-bend.clubs.putter.loft_deg",
+        "variants.bat-attack-double-bend.clubs.putter.lie_deg",
+        "variants.bat-attack-double-bend.clubs.putter.head_weight_g",
+        "variants.bat-attack-double-bend.appearance.head_shape",
+        "variants.bat-attack-double-bend.clubs.putter.length_in",
+        "variants.bat-attack-heel-shafted",
+        "variants.bat-attack-heel-shafted.clubs.putter",
+        "variants.bat-attack-heel-shafted.clubs.putter.head_type",
+        "variants.bat-attack-heel-shafted.clubs.putter.loft_deg",
+        "variants.bat-attack-heel-shafted.clubs.putter.lie_deg",
+        "variants.bat-attack-heel-shafted.clubs.putter.head_weight_g",
+        "variants.bat-attack-heel-shafted.appearance.head_shape",
+        "variants.bat-attack-heel-shafted.clubs.putter.length_in",
+        "variants.bat-attack-plumber-s-neck",
+        "variants.bat-attack-plumber-s-neck.clubs.putter",
+        "variants.bat-attack-plumber-s-neck.clubs.putter.head_type",
+        "variants.bat-attack-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.bat-attack-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.bat-attack-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.bat-attack-plumber-s-neck.appearance.head_shape",
+        "variants.bat-attack-plumber-s-neck.clubs.putter.length_in",
+        "variants.bat-attack-armlock",
+        "variants.bat-attack-armlock.clubs.putter",
+        "variants.bat-attack-armlock.clubs.putter.head_type",
+        "variants.bat-attack-armlock.clubs.putter.loft_deg",
+        "variants.bat-attack-armlock.clubs.putter.lie_deg",
+        "variants.bat-attack-armlock.clubs.putter.head_weight_g",
+        "variants.bat-attack-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-one-done-putters",
+      "title": "Battle Ready II One & Done Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.one-done-double-bend",
+        "variants.one-done-double-bend.clubs.putter",
+        "variants.one-done-double-bend.clubs.putter.head_type",
+        "variants.one-done-double-bend.clubs.putter.loft_deg",
+        "variants.one-done-double-bend.clubs.putter.lie_deg",
+        "variants.one-done-double-bend.clubs.putter.head_weight_g",
+        "variants.one-done-double-bend.appearance.head_shape",
+        "variants.one-done-double-bend.clubs.putter.length_in",
+        "variants.one-done-heel-shafted",
+        "variants.one-done-heel-shafted.clubs.putter",
+        "variants.one-done-heel-shafted.clubs.putter.head_type",
+        "variants.one-done-heel-shafted.clubs.putter.loft_deg",
+        "variants.one-done-heel-shafted.clubs.putter.lie_deg",
+        "variants.one-done-heel-shafted.clubs.putter.head_weight_g",
+        "variants.one-done-heel-shafted.appearance.head_shape",
+        "variants.one-done-heel-shafted.clubs.putter.length_in",
+        "variants.one-done-plumber-s-neck",
+        "variants.one-done-plumber-s-neck.clubs.putter",
+        "variants.one-done-plumber-s-neck.clubs.putter.head_type",
+        "variants.one-done-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.one-done-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.one-done-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.one-done-plumber-s-neck.appearance.head_shape",
+        "variants.one-done-plumber-s-neck.clubs.putter.length_in",
+        "variants.one-done-armlock",
+        "variants.one-done-armlock.clubs.putter",
+        "variants.one-done-armlock.clubs.putter.head_type",
+        "variants.one-done-armlock.clubs.putter.loft_deg",
+        "variants.one-done-armlock.clubs.putter.lie_deg",
+        "variants.one-done-armlock.clubs.putter.head_weight_g",
+        "variants.one-done-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-blackjack-putters",
+      "title": "Battle Ready II Blackjack Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.blackjack-center-shafted",
+        "variants.blackjack-center-shafted.clubs.putter",
+        "variants.blackjack-center-shafted.clubs.putter.head_type",
+        "variants.blackjack-center-shafted.clubs.putter.loft_deg",
+        "variants.blackjack-center-shafted.clubs.putter.lie_deg",
+        "variants.blackjack-center-shafted.clubs.putter.head_weight_g",
+        "variants.blackjack-center-shafted.appearance.head_shape",
+        "variants.blackjack-center-shafted.clubs.putter.length_in",
+        "variants.blackjack-double-bend",
+        "variants.blackjack-double-bend.clubs.putter",
+        "variants.blackjack-double-bend.clubs.putter.head_type",
+        "variants.blackjack-double-bend.clubs.putter.loft_deg",
+        "variants.blackjack-double-bend.clubs.putter.lie_deg",
+        "variants.blackjack-double-bend.clubs.putter.head_weight_g",
+        "variants.blackjack-double-bend.appearance.head_shape",
+        "variants.blackjack-double-bend.clubs.putter.length_in",
+        "variants.blackjack-heel-shafted",
+        "variants.blackjack-heel-shafted.clubs.putter",
+        "variants.blackjack-heel-shafted.clubs.putter.head_type",
+        "variants.blackjack-heel-shafted.clubs.putter.loft_deg",
+        "variants.blackjack-heel-shafted.clubs.putter.lie_deg",
+        "variants.blackjack-heel-shafted.clubs.putter.head_weight_g",
+        "variants.blackjack-heel-shafted.appearance.head_shape",
+        "variants.blackjack-heel-shafted.clubs.putter.length_in",
+        "variants.blackjack-plumber-s-neck",
+        "variants.blackjack-plumber-s-neck.clubs.putter",
+        "variants.blackjack-plumber-s-neck.clubs.putter.head_type",
+        "variants.blackjack-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.blackjack-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.blackjack-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.blackjack-plumber-s-neck.appearance.head_shape",
+        "variants.blackjack-plumber-s-neck.clubs.putter.length_in",
+        "variants.blackjack-armlock",
+        "variants.blackjack-armlock.clubs.putter",
+        "variants.blackjack-armlock.clubs.putter.head_type",
+        "variants.blackjack-armlock.clubs.putter.loft_deg",
+        "variants.blackjack-armlock.clubs.putter.lie_deg",
+        "variants.blackjack-armlock.clubs.putter.head_weight_g",
+        "variants.blackjack-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/products/battle-ready-ii-torpedo-putters",
+      "title": "Battle Ready II Torpedo Putters",
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "fields": [
+        "variants.torpedo-double-bend",
+        "variants.torpedo-double-bend.clubs.putter",
+        "variants.torpedo-double-bend.clubs.putter.head_type",
+        "variants.torpedo-double-bend.clubs.putter.loft_deg",
+        "variants.torpedo-double-bend.clubs.putter.lie_deg",
+        "variants.torpedo-double-bend.clubs.putter.head_weight_g",
+        "variants.torpedo-double-bend.appearance.head_shape",
+        "variants.torpedo-double-bend.clubs.putter.length_in",
+        "variants.torpedo-heel-shafted",
+        "variants.torpedo-heel-shafted.clubs.putter",
+        "variants.torpedo-heel-shafted.clubs.putter.head_type",
+        "variants.torpedo-heel-shafted.clubs.putter.loft_deg",
+        "variants.torpedo-heel-shafted.clubs.putter.lie_deg",
+        "variants.torpedo-heel-shafted.clubs.putter.head_weight_g",
+        "variants.torpedo-heel-shafted.appearance.head_shape",
+        "variants.torpedo-heel-shafted.clubs.putter.length_in",
+        "variants.torpedo-plumber-s-neck",
+        "variants.torpedo-plumber-s-neck.clubs.putter",
+        "variants.torpedo-plumber-s-neck.clubs.putter.head_type",
+        "variants.torpedo-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.torpedo-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.torpedo-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.torpedo-plumber-s-neck.appearance.head_shape",
+        "variants.torpedo-plumber-s-neck.clubs.putter.length_in",
+        "variants.torpedo-armlock",
+        "variants.torpedo-armlock.clubs.putter",
+        "variants.torpedo-armlock.clubs.putter.head_type",
+        "variants.torpedo-armlock.clubs.putter.loft_deg",
+        "variants.torpedo-armlock.clubs.putter.lie_deg",
+        "variants.torpedo-armlock.clubs.putter.head_weight_g",
+        "variants.torpedo-armlock.appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:35:54Z",
+  "raw_dir": "raw/club-set-pxg-battle-ready-ii-2023",
+  "notes": "Forty hosel rows and no base club. Each row is that head's own table. The collection lists ten heads: Torpedo, One & Done, Dagger+, Hercules, Closer, Mustang, Brandon, Bat Attack, Apache and Blackjack. GOLF.com of 11 July 2023 lists nine and calls Hercules a blade. The Hercules table prints Head Style Mallet, and the page calls it a mid-mallet, so the shape is a mallet. The Closer's table prints Wide Blade, and the fit heading calls it a blade, so the shape is a blade putter. Dagger+ prints two hosels only, heel shafted and center shafted. Apache's armlock lie is 77°. The other armlock rows print 73°. Armlock length is Custom, so length is blank. Offset cells print Half Shaft, Full Shaft or None. None of those is a millimetre, so offset is blank. Dagger+ says zero offset, and that is not stored as 0 mm. Min and max head weight are the adjustable range. Stock head weight is stored. 0.055 inch is face thickness. The wedge grind block on these pages is a site template and is not this putter. M16 is available and a traditional steel shaft is also named, so the shaft is blank. Seven grip profiles, so the grip is blank. Darkness is an all-black PVD edition of five designs the pages do not name. The article calls the standard finish platinum. Finish is blank. Torpedo is stored because its page is Battle Ready II Torpedo. That page does not date the addition. Torpedo ZT was not read. Dexterity and hang angle are not fields. 11 July 2023 is not a spec field."
+}

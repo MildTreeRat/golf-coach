@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 55,
+  "revision": 56,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -19553,6 +19553,1348 @@
       "notes": "One club, the 2, and no variant. The stored model stays 0317 X Driving Iron. The US page's table prints 2 - 18°. The set makeup is 2*. The UK table and Golf USA label the same row X, and the numbers match, so the slot is the US page's 2. The release says similar specs to a 2-iron, and that sentence is not the loft. The stored loft is the table's 18°. Lie is 60°. Length is 40.125\". Offset is printed .135\" and stored as 3.43 mm. Bounce is 2°. The release says a chrome finish, so the finish is chrome. Longer blade length is not the blade head shape, and a hollow cavity is not a cavity back, so head shape is blank. Low Spin and Low Launch are benefit lines. The comparison says Launch Mid and Spin Low, so neither word is stored. The 15-gram tungsten sentence is the 0317 T model and is not a head weight. 0.058\" is face thickness and has no field. The shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. The release says the loft can be adjusted stronger or weaker, and the product page does not say the hosel is adjustable, so the hosel is blank. The 0317 T, CB and ST tables are a different page and are not stored. The release is 30 January 2024. The price is not stored."
     },
     {
+      "finding_id": "club-set-pxg-battle-ready-ii-2023",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Battle Ready II",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "brandon-double-bend",
+          "name": "Brandon Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 340.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "brandon-heel-shafted",
+          "name": "Brandon Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 350.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "brandon-plumber-s-neck",
+          "name": "Brandon Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "brandon-armlock",
+          "name": "Brandon Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 385.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "mustang-double-bend",
+          "name": "Mustang Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 350.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "mustang-heel-shafted",
+          "name": "Mustang Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "mustang-plumber-s-neck",
+          "name": "Mustang Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "mustang-armlock",
+          "name": "Mustang Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 395.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "dagger-heel-shafted",
+          "name": "Dagger+ Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "dagger-center-shafted",
+          "name": "Dagger+ Center Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "closer-double-bend",
+          "name": "Closer Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 350.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "closer-heel-shafted",
+          "name": "Closer Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "closer-plumber-s-neck",
+          "name": "Closer Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "closer-armlock",
+          "name": "Closer Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 395.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "hercules-double-bend",
+          "name": "Hercules Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "hercules-heel-shafted",
+          "name": "Hercules Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "hercules-plumber-s-neck",
+          "name": "Hercules Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "hercules-armlock",
+          "name": "Hercules Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 405.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "apache-double-bend",
+          "name": "Apache Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 375.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "apache-heel-shafted",
+          "name": "Apache Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 385.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "apache-plumber-s-neck",
+          "name": "Apache Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 395.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "apache-armlock",
+          "name": "Apache Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 7.0,
+              "lie_deg": 77.0,
+              "head_weight_g": 420.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "bat-attack-center-shafted",
+          "name": "Bat Attack Center Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "bat-attack-double-bend",
+          "name": "Bat Attack Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "bat-attack-heel-shafted",
+          "name": "Bat Attack Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "bat-attack-plumber-s-neck",
+          "name": "Bat Attack Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "bat-attack-armlock",
+          "name": "Bat Attack Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "thin-walled hollow body construction",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 405.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "one-done-double-bend",
+          "name": "One & Done Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "one-done-heel-shafted",
+          "name": "One & Done Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "one-done-plumber-s-neck",
+          "name": "One & Done Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "one-done-armlock",
+          "name": "One & Done Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 405.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "blackjack-center-shafted",
+          "name": "Blackjack Center Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 365.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "blackjack-double-bend",
+          "name": "Blackjack Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "blackjack-heel-shafted",
+          "name": "Blackjack Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "blackjack-plumber-s-neck",
+          "name": "Blackjack Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 390.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "blackjack-armlock",
+          "name": "Blackjack Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "Hollow-Bodied + S-COR",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 415.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "torpedo-double-bend",
+          "name": "Torpedo Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "torpedo-heel-shafted",
+          "name": "Torpedo Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "torpedo-plumber-s-neck",
+          "name": "Torpedo Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "torpedo-armlock",
+          "name": "Torpedo Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Battle Ready II",
+              "model_year": 2023,
+              "head_type": "precision-milled from 303 stainless steel, hollow-bodied",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 405.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-brandon-putters",
+          "title": "Battle Ready II Brandon Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.brandon-double-bend",
+            "variants.brandon-double-bend.clubs.putter",
+            "variants.brandon-double-bend.clubs.putter.head_type",
+            "variants.brandon-double-bend.clubs.putter.loft_deg",
+            "variants.brandon-double-bend.clubs.putter.lie_deg",
+            "variants.brandon-double-bend.clubs.putter.head_weight_g",
+            "variants.brandon-double-bend.appearance.head_shape",
+            "variants.brandon-double-bend.clubs.putter.length_in",
+            "variants.brandon-heel-shafted",
+            "variants.brandon-heel-shafted.clubs.putter",
+            "variants.brandon-heel-shafted.clubs.putter.head_type",
+            "variants.brandon-heel-shafted.clubs.putter.loft_deg",
+            "variants.brandon-heel-shafted.clubs.putter.lie_deg",
+            "variants.brandon-heel-shafted.clubs.putter.head_weight_g",
+            "variants.brandon-heel-shafted.appearance.head_shape",
+            "variants.brandon-heel-shafted.clubs.putter.length_in",
+            "variants.brandon-plumber-s-neck",
+            "variants.brandon-plumber-s-neck.clubs.putter",
+            "variants.brandon-plumber-s-neck.clubs.putter.head_type",
+            "variants.brandon-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.brandon-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.brandon-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.brandon-plumber-s-neck.appearance.head_shape",
+            "variants.brandon-plumber-s-neck.clubs.putter.length_in",
+            "variants.brandon-armlock",
+            "variants.brandon-armlock.clubs.putter",
+            "variants.brandon-armlock.clubs.putter.head_type",
+            "variants.brandon-armlock.clubs.putter.loft_deg",
+            "variants.brandon-armlock.clubs.putter.lie_deg",
+            "variants.brandon-armlock.clubs.putter.head_weight_g",
+            "variants.brandon-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-mustang-putters",
+          "title": "Battle Ready II Mustang Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.mustang-double-bend",
+            "variants.mustang-double-bend.clubs.putter",
+            "variants.mustang-double-bend.clubs.putter.head_type",
+            "variants.mustang-double-bend.clubs.putter.loft_deg",
+            "variants.mustang-double-bend.clubs.putter.lie_deg",
+            "variants.mustang-double-bend.clubs.putter.head_weight_g",
+            "variants.mustang-double-bend.appearance.head_shape",
+            "variants.mustang-double-bend.clubs.putter.length_in",
+            "variants.mustang-heel-shafted",
+            "variants.mustang-heel-shafted.clubs.putter",
+            "variants.mustang-heel-shafted.clubs.putter.head_type",
+            "variants.mustang-heel-shafted.clubs.putter.loft_deg",
+            "variants.mustang-heel-shafted.clubs.putter.lie_deg",
+            "variants.mustang-heel-shafted.clubs.putter.head_weight_g",
+            "variants.mustang-heel-shafted.appearance.head_shape",
+            "variants.mustang-heel-shafted.clubs.putter.length_in",
+            "variants.mustang-plumber-s-neck",
+            "variants.mustang-plumber-s-neck.clubs.putter",
+            "variants.mustang-plumber-s-neck.clubs.putter.head_type",
+            "variants.mustang-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.mustang-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.mustang-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.mustang-plumber-s-neck.appearance.head_shape",
+            "variants.mustang-plumber-s-neck.clubs.putter.length_in",
+            "variants.mustang-armlock",
+            "variants.mustang-armlock.clubs.putter",
+            "variants.mustang-armlock.clubs.putter.head_type",
+            "variants.mustang-armlock.clubs.putter.loft_deg",
+            "variants.mustang-armlock.clubs.putter.lie_deg",
+            "variants.mustang-armlock.clubs.putter.head_weight_g",
+            "variants.mustang-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-dagger-putters",
+          "title": "Battle Ready II Dagger+ Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.dagger-heel-shafted",
+            "variants.dagger-heel-shafted.clubs.putter",
+            "variants.dagger-heel-shafted.clubs.putter.head_type",
+            "variants.dagger-heel-shafted.clubs.putter.loft_deg",
+            "variants.dagger-heel-shafted.clubs.putter.lie_deg",
+            "variants.dagger-heel-shafted.clubs.putter.head_weight_g",
+            "variants.dagger-heel-shafted.appearance.head_shape",
+            "variants.dagger-heel-shafted.clubs.putter.length_in",
+            "variants.dagger-center-shafted",
+            "variants.dagger-center-shafted.clubs.putter",
+            "variants.dagger-center-shafted.clubs.putter.head_type",
+            "variants.dagger-center-shafted.clubs.putter.loft_deg",
+            "variants.dagger-center-shafted.clubs.putter.lie_deg",
+            "variants.dagger-center-shafted.clubs.putter.head_weight_g",
+            "variants.dagger-center-shafted.appearance.head_shape",
+            "variants.dagger-center-shafted.clubs.putter.length_in"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-closer-putters",
+          "title": "Battle Ready II Closer Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.closer-double-bend",
+            "variants.closer-double-bend.clubs.putter",
+            "variants.closer-double-bend.clubs.putter.head_type",
+            "variants.closer-double-bend.clubs.putter.loft_deg",
+            "variants.closer-double-bend.clubs.putter.lie_deg",
+            "variants.closer-double-bend.clubs.putter.head_weight_g",
+            "variants.closer-double-bend.appearance.head_shape",
+            "variants.closer-double-bend.clubs.putter.length_in",
+            "variants.closer-heel-shafted",
+            "variants.closer-heel-shafted.clubs.putter",
+            "variants.closer-heel-shafted.clubs.putter.head_type",
+            "variants.closer-heel-shafted.clubs.putter.loft_deg",
+            "variants.closer-heel-shafted.clubs.putter.lie_deg",
+            "variants.closer-heel-shafted.clubs.putter.head_weight_g",
+            "variants.closer-heel-shafted.appearance.head_shape",
+            "variants.closer-heel-shafted.clubs.putter.length_in",
+            "variants.closer-plumber-s-neck",
+            "variants.closer-plumber-s-neck.clubs.putter",
+            "variants.closer-plumber-s-neck.clubs.putter.head_type",
+            "variants.closer-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.closer-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.closer-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.closer-plumber-s-neck.appearance.head_shape",
+            "variants.closer-plumber-s-neck.clubs.putter.length_in",
+            "variants.closer-armlock",
+            "variants.closer-armlock.clubs.putter",
+            "variants.closer-armlock.clubs.putter.head_type",
+            "variants.closer-armlock.clubs.putter.loft_deg",
+            "variants.closer-armlock.clubs.putter.lie_deg",
+            "variants.closer-armlock.clubs.putter.head_weight_g",
+            "variants.closer-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-hercules-putters",
+          "title": "Battle Ready II Hercules Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.hercules-double-bend",
+            "variants.hercules-double-bend.clubs.putter",
+            "variants.hercules-double-bend.clubs.putter.head_type",
+            "variants.hercules-double-bend.clubs.putter.loft_deg",
+            "variants.hercules-double-bend.clubs.putter.lie_deg",
+            "variants.hercules-double-bend.clubs.putter.head_weight_g",
+            "variants.hercules-double-bend.appearance.head_shape",
+            "variants.hercules-double-bend.clubs.putter.length_in",
+            "variants.hercules-heel-shafted",
+            "variants.hercules-heel-shafted.clubs.putter",
+            "variants.hercules-heel-shafted.clubs.putter.head_type",
+            "variants.hercules-heel-shafted.clubs.putter.loft_deg",
+            "variants.hercules-heel-shafted.clubs.putter.lie_deg",
+            "variants.hercules-heel-shafted.clubs.putter.head_weight_g",
+            "variants.hercules-heel-shafted.appearance.head_shape",
+            "variants.hercules-heel-shafted.clubs.putter.length_in",
+            "variants.hercules-plumber-s-neck",
+            "variants.hercules-plumber-s-neck.clubs.putter",
+            "variants.hercules-plumber-s-neck.clubs.putter.head_type",
+            "variants.hercules-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.hercules-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.hercules-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.hercules-plumber-s-neck.appearance.head_shape",
+            "variants.hercules-plumber-s-neck.clubs.putter.length_in",
+            "variants.hercules-armlock",
+            "variants.hercules-armlock.clubs.putter",
+            "variants.hercules-armlock.clubs.putter.head_type",
+            "variants.hercules-armlock.clubs.putter.loft_deg",
+            "variants.hercules-armlock.clubs.putter.lie_deg",
+            "variants.hercules-armlock.clubs.putter.head_weight_g",
+            "variants.hercules-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-apache-putters",
+          "title": "Battle Ready II Apache Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.apache-double-bend",
+            "variants.apache-double-bend.clubs.putter",
+            "variants.apache-double-bend.clubs.putter.head_type",
+            "variants.apache-double-bend.clubs.putter.loft_deg",
+            "variants.apache-double-bend.clubs.putter.lie_deg",
+            "variants.apache-double-bend.clubs.putter.head_weight_g",
+            "variants.apache-double-bend.appearance.head_shape",
+            "variants.apache-double-bend.clubs.putter.length_in",
+            "variants.apache-heel-shafted",
+            "variants.apache-heel-shafted.clubs.putter",
+            "variants.apache-heel-shafted.clubs.putter.head_type",
+            "variants.apache-heel-shafted.clubs.putter.loft_deg",
+            "variants.apache-heel-shafted.clubs.putter.lie_deg",
+            "variants.apache-heel-shafted.clubs.putter.head_weight_g",
+            "variants.apache-heel-shafted.appearance.head_shape",
+            "variants.apache-heel-shafted.clubs.putter.length_in",
+            "variants.apache-plumber-s-neck",
+            "variants.apache-plumber-s-neck.clubs.putter",
+            "variants.apache-plumber-s-neck.clubs.putter.head_type",
+            "variants.apache-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.apache-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.apache-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.apache-plumber-s-neck.appearance.head_shape",
+            "variants.apache-plumber-s-neck.clubs.putter.length_in",
+            "variants.apache-armlock",
+            "variants.apache-armlock.clubs.putter",
+            "variants.apache-armlock.clubs.putter.head_type",
+            "variants.apache-armlock.clubs.putter.loft_deg",
+            "variants.apache-armlock.clubs.putter.lie_deg",
+            "variants.apache-armlock.clubs.putter.head_weight_g",
+            "variants.apache-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-bat-attack-putters",
+          "title": "Battle Ready II Bat Attack Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.bat-attack-center-shafted",
+            "variants.bat-attack-center-shafted.clubs.putter",
+            "variants.bat-attack-center-shafted.clubs.putter.head_type",
+            "variants.bat-attack-center-shafted.clubs.putter.loft_deg",
+            "variants.bat-attack-center-shafted.clubs.putter.lie_deg",
+            "variants.bat-attack-center-shafted.clubs.putter.head_weight_g",
+            "variants.bat-attack-center-shafted.appearance.head_shape",
+            "variants.bat-attack-center-shafted.clubs.putter.length_in",
+            "variants.bat-attack-double-bend",
+            "variants.bat-attack-double-bend.clubs.putter",
+            "variants.bat-attack-double-bend.clubs.putter.head_type",
+            "variants.bat-attack-double-bend.clubs.putter.loft_deg",
+            "variants.bat-attack-double-bend.clubs.putter.lie_deg",
+            "variants.bat-attack-double-bend.clubs.putter.head_weight_g",
+            "variants.bat-attack-double-bend.appearance.head_shape",
+            "variants.bat-attack-double-bend.clubs.putter.length_in",
+            "variants.bat-attack-heel-shafted",
+            "variants.bat-attack-heel-shafted.clubs.putter",
+            "variants.bat-attack-heel-shafted.clubs.putter.head_type",
+            "variants.bat-attack-heel-shafted.clubs.putter.loft_deg",
+            "variants.bat-attack-heel-shafted.clubs.putter.lie_deg",
+            "variants.bat-attack-heel-shafted.clubs.putter.head_weight_g",
+            "variants.bat-attack-heel-shafted.appearance.head_shape",
+            "variants.bat-attack-heel-shafted.clubs.putter.length_in",
+            "variants.bat-attack-plumber-s-neck",
+            "variants.bat-attack-plumber-s-neck.clubs.putter",
+            "variants.bat-attack-plumber-s-neck.clubs.putter.head_type",
+            "variants.bat-attack-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.bat-attack-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.bat-attack-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.bat-attack-plumber-s-neck.appearance.head_shape",
+            "variants.bat-attack-plumber-s-neck.clubs.putter.length_in",
+            "variants.bat-attack-armlock",
+            "variants.bat-attack-armlock.clubs.putter",
+            "variants.bat-attack-armlock.clubs.putter.head_type",
+            "variants.bat-attack-armlock.clubs.putter.loft_deg",
+            "variants.bat-attack-armlock.clubs.putter.lie_deg",
+            "variants.bat-attack-armlock.clubs.putter.head_weight_g",
+            "variants.bat-attack-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-one-done-putters",
+          "title": "Battle Ready II One & Done Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.one-done-double-bend",
+            "variants.one-done-double-bend.clubs.putter",
+            "variants.one-done-double-bend.clubs.putter.head_type",
+            "variants.one-done-double-bend.clubs.putter.loft_deg",
+            "variants.one-done-double-bend.clubs.putter.lie_deg",
+            "variants.one-done-double-bend.clubs.putter.head_weight_g",
+            "variants.one-done-double-bend.appearance.head_shape",
+            "variants.one-done-double-bend.clubs.putter.length_in",
+            "variants.one-done-heel-shafted",
+            "variants.one-done-heel-shafted.clubs.putter",
+            "variants.one-done-heel-shafted.clubs.putter.head_type",
+            "variants.one-done-heel-shafted.clubs.putter.loft_deg",
+            "variants.one-done-heel-shafted.clubs.putter.lie_deg",
+            "variants.one-done-heel-shafted.clubs.putter.head_weight_g",
+            "variants.one-done-heel-shafted.appearance.head_shape",
+            "variants.one-done-heel-shafted.clubs.putter.length_in",
+            "variants.one-done-plumber-s-neck",
+            "variants.one-done-plumber-s-neck.clubs.putter",
+            "variants.one-done-plumber-s-neck.clubs.putter.head_type",
+            "variants.one-done-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.one-done-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.one-done-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.one-done-plumber-s-neck.appearance.head_shape",
+            "variants.one-done-plumber-s-neck.clubs.putter.length_in",
+            "variants.one-done-armlock",
+            "variants.one-done-armlock.clubs.putter",
+            "variants.one-done-armlock.clubs.putter.head_type",
+            "variants.one-done-armlock.clubs.putter.loft_deg",
+            "variants.one-done-armlock.clubs.putter.lie_deg",
+            "variants.one-done-armlock.clubs.putter.head_weight_g",
+            "variants.one-done-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-blackjack-putters",
+          "title": "Battle Ready II Blackjack Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.blackjack-center-shafted",
+            "variants.blackjack-center-shafted.clubs.putter",
+            "variants.blackjack-center-shafted.clubs.putter.head_type",
+            "variants.blackjack-center-shafted.clubs.putter.loft_deg",
+            "variants.blackjack-center-shafted.clubs.putter.lie_deg",
+            "variants.blackjack-center-shafted.clubs.putter.head_weight_g",
+            "variants.blackjack-center-shafted.appearance.head_shape",
+            "variants.blackjack-center-shafted.clubs.putter.length_in",
+            "variants.blackjack-double-bend",
+            "variants.blackjack-double-bend.clubs.putter",
+            "variants.blackjack-double-bend.clubs.putter.head_type",
+            "variants.blackjack-double-bend.clubs.putter.loft_deg",
+            "variants.blackjack-double-bend.clubs.putter.lie_deg",
+            "variants.blackjack-double-bend.clubs.putter.head_weight_g",
+            "variants.blackjack-double-bend.appearance.head_shape",
+            "variants.blackjack-double-bend.clubs.putter.length_in",
+            "variants.blackjack-heel-shafted",
+            "variants.blackjack-heel-shafted.clubs.putter",
+            "variants.blackjack-heel-shafted.clubs.putter.head_type",
+            "variants.blackjack-heel-shafted.clubs.putter.loft_deg",
+            "variants.blackjack-heel-shafted.clubs.putter.lie_deg",
+            "variants.blackjack-heel-shafted.clubs.putter.head_weight_g",
+            "variants.blackjack-heel-shafted.appearance.head_shape",
+            "variants.blackjack-heel-shafted.clubs.putter.length_in",
+            "variants.blackjack-plumber-s-neck",
+            "variants.blackjack-plumber-s-neck.clubs.putter",
+            "variants.blackjack-plumber-s-neck.clubs.putter.head_type",
+            "variants.blackjack-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.blackjack-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.blackjack-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.blackjack-plumber-s-neck.appearance.head_shape",
+            "variants.blackjack-plumber-s-neck.clubs.putter.length_in",
+            "variants.blackjack-armlock",
+            "variants.blackjack-armlock.clubs.putter",
+            "variants.blackjack-armlock.clubs.putter.head_type",
+            "variants.blackjack-armlock.clubs.putter.loft_deg",
+            "variants.blackjack-armlock.clubs.putter.lie_deg",
+            "variants.blackjack-armlock.clubs.putter.head_weight_g",
+            "variants.blackjack-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/products/battle-ready-ii-torpedo-putters",
+          "title": "Battle Ready II Torpedo Putters",
+          "retrieved_at": "2026-12-01T04:35:54Z",
+          "fields": [
+            "variants.torpedo-double-bend",
+            "variants.torpedo-double-bend.clubs.putter",
+            "variants.torpedo-double-bend.clubs.putter.head_type",
+            "variants.torpedo-double-bend.clubs.putter.loft_deg",
+            "variants.torpedo-double-bend.clubs.putter.lie_deg",
+            "variants.torpedo-double-bend.clubs.putter.head_weight_g",
+            "variants.torpedo-double-bend.appearance.head_shape",
+            "variants.torpedo-double-bend.clubs.putter.length_in",
+            "variants.torpedo-heel-shafted",
+            "variants.torpedo-heel-shafted.clubs.putter",
+            "variants.torpedo-heel-shafted.clubs.putter.head_type",
+            "variants.torpedo-heel-shafted.clubs.putter.loft_deg",
+            "variants.torpedo-heel-shafted.clubs.putter.lie_deg",
+            "variants.torpedo-heel-shafted.clubs.putter.head_weight_g",
+            "variants.torpedo-heel-shafted.appearance.head_shape",
+            "variants.torpedo-heel-shafted.clubs.putter.length_in",
+            "variants.torpedo-plumber-s-neck",
+            "variants.torpedo-plumber-s-neck.clubs.putter",
+            "variants.torpedo-plumber-s-neck.clubs.putter.head_type",
+            "variants.torpedo-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.torpedo-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.torpedo-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.torpedo-plumber-s-neck.appearance.head_shape",
+            "variants.torpedo-plumber-s-neck.clubs.putter.length_in",
+            "variants.torpedo-armlock",
+            "variants.torpedo-armlock.clubs.putter",
+            "variants.torpedo-armlock.clubs.putter.head_type",
+            "variants.torpedo-armlock.clubs.putter.loft_deg",
+            "variants.torpedo-armlock.clubs.putter.lie_deg",
+            "variants.torpedo-armlock.clubs.putter.head_weight_g",
+            "variants.torpedo-armlock.appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:35:54Z",
+      "raw_dir": "raw/club-set-pxg-battle-ready-ii-2023",
+      "notes": "Forty hosel rows and no base club. Each row is that head's own table. The collection lists ten heads: Torpedo, One & Done, Dagger+, Hercules, Closer, Mustang, Brandon, Bat Attack, Apache and Blackjack. GOLF.com of 11 July 2023 lists nine and calls Hercules a blade. The Hercules table prints Head Style Mallet, and the page calls it a mid-mallet, so the shape is a mallet. The Closer's table prints Wide Blade, and the fit heading calls it a blade, so the shape is a blade putter. Dagger+ prints two hosels only, heel shafted and center shafted. Apache's armlock lie is 77°. The other armlock rows print 73°. Armlock length is Custom, so length is blank. Offset cells print Half Shaft, Full Shaft or None. None of those is a millimetre, so offset is blank. Dagger+ says zero offset, and that is not stored as 0 mm. Min and max head weight are the adjustable range. Stock head weight is stored. 0.055 inch is face thickness. The wedge grind block on these pages is a site template and is not this putter. M16 is available and a traditional steel shaft is also named, so the shaft is blank. Seven grip profiles, so the grip is blank. Darkness is an all-black PVD edition of five designs the pages do not name. The article calls the standard finish platinum. Finish is blank. Torpedo is stored because its page is Battle Ready II Torpedo. That page does not date the addition. Torpedo ZT was not read. Dexterity and hang angle are not fields. 11 July 2023 is not a spec field."
+    },
+    {
+      "finding_id": "club-set-pxg-black-hawk-2025",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Black Hawk",
+      "model_year": 2025,
+      "variants": [
+        {
+          "id": "black-hawk-heel-shafted",
+          "name": "Black Hawk Heel Shafted",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Black Hawk",
+              "model_year": 2025,
+              "head_type": "100% milled aerospace grade 6061 aluminum body",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 360.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "black-hawk-plumber-s-neck",
+          "name": "Black Hawk Plumber's Neck",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Black Hawk",
+              "model_year": 2025,
+              "head_type": "100% milled aerospace grade 6061 aluminum body",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 370.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "black-hawk-double-bend",
+          "name": "Black Hawk Double Bend",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Black Hawk",
+              "model_year": 2025,
+              "head_type": "100% milled aerospace grade 6061 aluminum body",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 350.0,
+              "length_in": 34.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "black-hawk-armlock",
+          "name": "Black Hawk Armlock",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "PXG",
+              "model": "Black Hawk",
+              "model_year": 2025,
+              "head_type": "100% milled aerospace grade 6061 aluminum body",
+              "loft_deg": 7.0,
+              "lie_deg": 73.0,
+              "head_weight_g": 395.0
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/black-hawk-putters",
+          "title": "Black Hawk Putters",
+          "retrieved_at": "2026-12-01T04:37:17Z",
+          "fields": [
+            "variants.black-hawk-heel-shafted",
+            "variants.black-hawk-heel-shafted.clubs.putter",
+            "variants.black-hawk-heel-shafted.clubs.putter.loft_deg",
+            "variants.black-hawk-heel-shafted.clubs.putter.lie_deg",
+            "variants.black-hawk-heel-shafted.clubs.putter.head_weight_g",
+            "variants.black-hawk-heel-shafted.appearance.head_shape",
+            "variants.black-hawk-heel-shafted.clubs.putter.length_in",
+            "variants.black-hawk-plumber-s-neck",
+            "variants.black-hawk-plumber-s-neck.clubs.putter",
+            "variants.black-hawk-plumber-s-neck.clubs.putter.loft_deg",
+            "variants.black-hawk-plumber-s-neck.clubs.putter.lie_deg",
+            "variants.black-hawk-plumber-s-neck.clubs.putter.head_weight_g",
+            "variants.black-hawk-plumber-s-neck.appearance.head_shape",
+            "variants.black-hawk-plumber-s-neck.clubs.putter.length_in",
+            "variants.black-hawk-double-bend",
+            "variants.black-hawk-double-bend.clubs.putter",
+            "variants.black-hawk-double-bend.clubs.putter.loft_deg",
+            "variants.black-hawk-double-bend.clubs.putter.lie_deg",
+            "variants.black-hawk-double-bend.clubs.putter.head_weight_g",
+            "variants.black-hawk-double-bend.appearance.head_shape",
+            "variants.black-hawk-double-bend.clubs.putter.length_in",
+            "variants.black-hawk-armlock",
+            "variants.black-hawk-armlock.clubs.putter",
+            "variants.black-hawk-armlock.clubs.putter.loft_deg",
+            "variants.black-hawk-armlock.clubs.putter.lie_deg",
+            "variants.black-hawk-armlock.clubs.putter.head_weight_g",
+            "variants.black-hawk-armlock.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+          "title": "PXG: Wildcat line and Black Hawk putter (28 January 2025)",
+          "retrieved_at": "2026-12-01T04:37:17Z",
+          "fields": [
+            "variants.black-hawk-heel-shafted",
+            "variants.black-hawk-heel-shafted.clubs.putter.head_type",
+            "variants.black-hawk-heel-shafted.appearance.head_shape",
+            "variants.black-hawk-plumber-s-neck",
+            "variants.black-hawk-plumber-s-neck.clubs.putter.head_type",
+            "variants.black-hawk-plumber-s-neck.appearance.head_shape",
+            "variants.black-hawk-double-bend",
+            "variants.black-hawk-double-bend.clubs.putter.head_type",
+            "variants.black-hawk-double-bend.appearance.head_shape",
+            "variants.black-hawk-armlock",
+            "variants.black-hawk-armlock.clubs.putter.head_type",
+            "variants.black-hawk-armlock.appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:37:17Z",
+      "raw_dir": "raw/club-set-pxg-black-hawk-2025",
+      "notes": "Four hosel rows and no base club. These are this product page's figures. The table prints Head Style Mallet, so the shape is a mallet. The launch calls it a traditional mallet and says it can be fitted with four hosels. It names the body a 100% milled aerospace grade 6061 aluminum body. Heel shafted is 360 g, plumber's neck is 370 g, double bend is 350 g, and armlock is 395 g. Loft is 3° and lie is 70° on the first three. Armlock is 7° and 73°, and its length cell is Custom, so length is blank. The other three are 34\". Offset cells print Half Shaft or Full Shaft, which is not a millimetre, so offset is blank. Min and max head weight are the adjustable range. Stock head weight is stored. The wedge grind block on the product page is a site template and is not this putter. Shaft and grip are blank. The launch's driver, fairway, hybrid, irons and 6-hybrid are not this finding. The Wildcat complete set is a later item. The heading is 28 January 2025 and the dateline says Jan. 28, 2025. That date is not a spec field. The stored model stays Black Hawk."
+    },
+    {
       "finding_id": "club-set-pxg-black-ops-driver-2024",
       "kind": "club_set",
       "make": "PXG",
@@ -20955,6 +22297,916 @@
       "retrieved_at": "2026-12-01T03:02:50Z",
       "raw_dir": "raw/club-set-pxg-secret-weapon-2026",
       "notes": "One club and no variant. The stored model stays Secret Weapon. The maker calls it a mini driver, so that is the head type, and the driver slot is the one it fits. The product page prints loft 13°, lie 58.5°, length 43.25\" and head mass 215g. The launch prints 13 degrees and 43.25 inches and does not print lie or head mass. Both pages say an adjustable hosel and print no loft range, so the range is blank. The 7.5g and 2.5g figures are sole weights, not a head weight. Volume is 300cc and has no field. Dexterity is not a field. No page names one shaft or one grip. The launch dates it 22 October 2026. That date is not a spec field. The product URL slug says 2027 and the fetched page body does not print 2027, so the year stays 2026. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-sugar-daddy-ii-2022",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Sugar Daddy II",
+      "model_year": 2022,
+      "variants": [
+        {
+          "id": "50-c-grind",
+          "name": "50° C-Grind",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 50.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "C-Grind",
+              "offset_mm": 1.27,
+              "length_in": 35.5
+            }
+          ]
+        },
+        {
+          "id": "50-bp-grind",
+          "name": "50° BP-Grind",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 50.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 13.0,
+              "grind": "BP-Grind",
+              "offset_mm": 1.27,
+              "length_in": 35.5
+            }
+          ]
+        },
+        {
+          "id": "52-c-grind",
+          "name": "52° C-Grind",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 52.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "C-Grind",
+              "offset_mm": 1.14,
+              "length_in": 35.5
+            }
+          ]
+        },
+        {
+          "id": "52-bp-grind",
+          "name": "52° BP-Grind",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 52.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 13.0,
+              "grind": "BP-Grind",
+              "offset_mm": 1.14,
+              "length_in": 35.5
+            }
+          ]
+        },
+        {
+          "id": "54-c-grind",
+          "name": "54° C-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "C-Grind",
+              "offset_mm": 1.02,
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "54-bp-grind",
+          "name": "54° BP-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 13.0,
+              "grind": "BP-Grind",
+              "offset_mm": 1.02,
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "56-c-grind",
+          "name": "56° C-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "C-Grind",
+              "offset_mm": 0.89,
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "56-bp-grind",
+          "name": "56° BP-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 13.0,
+              "grind": "BP-Grind",
+              "offset_mm": 0.89,
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "58-c-grind",
+          "name": "58° C-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "C-Grind",
+              "offset_mm": 0.76,
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "58-bp-grind",
+          "name": "58° BP-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 13.0,
+              "grind": "BP-Grind",
+              "offset_mm": 0.76,
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "60-c-grind",
+          "name": "60° C-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "C-Grind",
+              "offset_mm": 0.64,
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "60-bp-grind",
+          "name": "60° BP-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 13.0,
+              "grind": "BP-Grind",
+              "offset_mm": 0.64,
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "62-c-grind",
+          "name": "62° C-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 62.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "C-Grind",
+              "offset_mm": 0.51,
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "62-bp-grind",
+          "name": "62° BP-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy II",
+              "model_year": 2022,
+              "loft_deg": 62.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 13.0,
+              "grind": "BP-Grind",
+              "offset_mm": 0.51,
+              "length_in": 35.0
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "wedge"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.co.kr/clubs/wedges/0311-sugar-daddy-ii-wedges/0311-sugar-daddy-ii-wedges.asp",
+          "title": "PXG 0311 Sugar Daddy II Wedges (Korea)",
+          "retrieved_at": "2026-12-01T04:29:04Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.50-c-grind",
+            "variants.50-c-grind.clubs.gw",
+            "variants.50-c-grind.clubs.gw.loft_deg",
+            "variants.50-c-grind.clubs.gw.lie_deg",
+            "variants.50-c-grind.clubs.gw.grind",
+            "variants.50-c-grind.clubs.gw.offset_mm",
+            "variants.50-c-grind.clubs.gw.length_in",
+            "variants.50-bp-grind",
+            "variants.50-bp-grind.clubs.gw",
+            "variants.50-bp-grind.clubs.gw.loft_deg",
+            "variants.50-bp-grind.clubs.gw.lie_deg",
+            "variants.50-bp-grind.clubs.gw.grind",
+            "variants.50-bp-grind.clubs.gw.offset_mm",
+            "variants.50-bp-grind.clubs.gw.length_in",
+            "variants.52-c-grind",
+            "variants.52-c-grind.clubs.gw",
+            "variants.52-c-grind.clubs.gw.loft_deg",
+            "variants.52-c-grind.clubs.gw.lie_deg",
+            "variants.52-c-grind.clubs.gw.grind",
+            "variants.52-c-grind.clubs.gw.offset_mm",
+            "variants.52-c-grind.clubs.gw.length_in",
+            "variants.52-bp-grind",
+            "variants.52-bp-grind.clubs.gw",
+            "variants.52-bp-grind.clubs.gw.loft_deg",
+            "variants.52-bp-grind.clubs.gw.lie_deg",
+            "variants.52-bp-grind.clubs.gw.grind",
+            "variants.52-bp-grind.clubs.gw.offset_mm",
+            "variants.52-bp-grind.clubs.gw.length_in",
+            "variants.54-c-grind",
+            "variants.54-c-grind.clubs.sw",
+            "variants.54-c-grind.clubs.sw.loft_deg",
+            "variants.54-c-grind.clubs.sw.lie_deg",
+            "variants.54-c-grind.clubs.sw.grind",
+            "variants.54-c-grind.clubs.sw.offset_mm",
+            "variants.54-c-grind.clubs.sw.length_in",
+            "variants.54-bp-grind",
+            "variants.54-bp-grind.clubs.sw",
+            "variants.54-bp-grind.clubs.sw.loft_deg",
+            "variants.54-bp-grind.clubs.sw.lie_deg",
+            "variants.54-bp-grind.clubs.sw.grind",
+            "variants.54-bp-grind.clubs.sw.offset_mm",
+            "variants.54-bp-grind.clubs.sw.length_in",
+            "variants.56-c-grind",
+            "variants.56-c-grind.clubs.sw",
+            "variants.56-c-grind.clubs.sw.loft_deg",
+            "variants.56-c-grind.clubs.sw.lie_deg",
+            "variants.56-c-grind.clubs.sw.grind",
+            "variants.56-c-grind.clubs.sw.offset_mm",
+            "variants.56-c-grind.clubs.sw.length_in",
+            "variants.56-bp-grind",
+            "variants.56-bp-grind.clubs.sw",
+            "variants.56-bp-grind.clubs.sw.loft_deg",
+            "variants.56-bp-grind.clubs.sw.lie_deg",
+            "variants.56-bp-grind.clubs.sw.grind",
+            "variants.56-bp-grind.clubs.sw.offset_mm",
+            "variants.56-bp-grind.clubs.sw.length_in",
+            "variants.58-c-grind",
+            "variants.58-c-grind.clubs.lw",
+            "variants.58-c-grind.clubs.lw.loft_deg",
+            "variants.58-c-grind.clubs.lw.lie_deg",
+            "variants.58-c-grind.clubs.lw.grind",
+            "variants.58-c-grind.clubs.lw.offset_mm",
+            "variants.58-c-grind.clubs.lw.length_in",
+            "variants.58-bp-grind",
+            "variants.58-bp-grind.clubs.lw",
+            "variants.58-bp-grind.clubs.lw.loft_deg",
+            "variants.58-bp-grind.clubs.lw.lie_deg",
+            "variants.58-bp-grind.clubs.lw.grind",
+            "variants.58-bp-grind.clubs.lw.offset_mm",
+            "variants.58-bp-grind.clubs.lw.length_in",
+            "variants.60-c-grind",
+            "variants.60-c-grind.clubs.lw",
+            "variants.60-c-grind.clubs.lw.loft_deg",
+            "variants.60-c-grind.clubs.lw.lie_deg",
+            "variants.60-c-grind.clubs.lw.grind",
+            "variants.60-c-grind.clubs.lw.offset_mm",
+            "variants.60-c-grind.clubs.lw.length_in",
+            "variants.60-bp-grind",
+            "variants.60-bp-grind.clubs.lw",
+            "variants.60-bp-grind.clubs.lw.loft_deg",
+            "variants.60-bp-grind.clubs.lw.lie_deg",
+            "variants.60-bp-grind.clubs.lw.grind",
+            "variants.60-bp-grind.clubs.lw.offset_mm",
+            "variants.60-bp-grind.clubs.lw.length_in",
+            "variants.62-c-grind",
+            "variants.62-c-grind.clubs.lw",
+            "variants.62-c-grind.clubs.lw.loft_deg",
+            "variants.62-c-grind.clubs.lw.lie_deg",
+            "variants.62-c-grind.clubs.lw.grind",
+            "variants.62-c-grind.clubs.lw.offset_mm",
+            "variants.62-c-grind.clubs.lw.length_in",
+            "variants.62-bp-grind",
+            "variants.62-bp-grind.clubs.lw",
+            "variants.62-bp-grind.clubs.lw.loft_deg",
+            "variants.62-bp-grind.clubs.lw.lie_deg",
+            "variants.62-bp-grind.clubs.lw.grind",
+            "variants.62-bp-grind.clubs.lw.offset_mm",
+            "variants.62-bp-grind.clubs.lw.length_in"
+          ]
+        },
+        {
+          "url": "https://golfusa.com/product/pxg-0311-sugar-daddy-ii-custom-fit-wedge/",
+          "title": "retailer: PXG 0311 Sugar Daddy II Custom Fit Wedge",
+          "retrieved_at": "2026-12-01T04:29:04Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.50-c-grind",
+            "variants.50-c-grind.clubs.gw",
+            "variants.50-c-grind.clubs.gw.loft_deg",
+            "variants.50-c-grind.clubs.gw.lie_deg",
+            "variants.50-c-grind.clubs.gw.bounce_deg",
+            "variants.50-c-grind.clubs.gw.grind",
+            "variants.50-c-grind.clubs.gw.offset_mm",
+            "variants.50-c-grind.clubs.gw.length_in",
+            "variants.50-bp-grind",
+            "variants.50-bp-grind.clubs.gw",
+            "variants.50-bp-grind.clubs.gw.loft_deg",
+            "variants.50-bp-grind.clubs.gw.lie_deg",
+            "variants.50-bp-grind.clubs.gw.bounce_deg",
+            "variants.50-bp-grind.clubs.gw.grind",
+            "variants.50-bp-grind.clubs.gw.offset_mm",
+            "variants.50-bp-grind.clubs.gw.length_in",
+            "variants.52-c-grind",
+            "variants.52-c-grind.clubs.gw",
+            "variants.52-c-grind.clubs.gw.loft_deg",
+            "variants.52-c-grind.clubs.gw.lie_deg",
+            "variants.52-c-grind.clubs.gw.bounce_deg",
+            "variants.52-c-grind.clubs.gw.grind",
+            "variants.52-c-grind.clubs.gw.offset_mm",
+            "variants.52-c-grind.clubs.gw.length_in",
+            "variants.52-bp-grind",
+            "variants.52-bp-grind.clubs.gw",
+            "variants.52-bp-grind.clubs.gw.loft_deg",
+            "variants.52-bp-grind.clubs.gw.lie_deg",
+            "variants.52-bp-grind.clubs.gw.bounce_deg",
+            "variants.52-bp-grind.clubs.gw.grind",
+            "variants.52-bp-grind.clubs.gw.offset_mm",
+            "variants.52-bp-grind.clubs.gw.length_in",
+            "variants.54-c-grind",
+            "variants.54-c-grind.clubs.sw",
+            "variants.54-c-grind.clubs.sw.loft_deg",
+            "variants.54-c-grind.clubs.sw.lie_deg",
+            "variants.54-c-grind.clubs.sw.bounce_deg",
+            "variants.54-c-grind.clubs.sw.grind",
+            "variants.54-c-grind.clubs.sw.offset_mm",
+            "variants.54-c-grind.clubs.sw.length_in",
+            "variants.54-bp-grind",
+            "variants.54-bp-grind.clubs.sw",
+            "variants.54-bp-grind.clubs.sw.loft_deg",
+            "variants.54-bp-grind.clubs.sw.lie_deg",
+            "variants.54-bp-grind.clubs.sw.bounce_deg",
+            "variants.54-bp-grind.clubs.sw.grind",
+            "variants.54-bp-grind.clubs.sw.offset_mm",
+            "variants.54-bp-grind.clubs.sw.length_in",
+            "variants.56-c-grind",
+            "variants.56-c-grind.clubs.sw",
+            "variants.56-c-grind.clubs.sw.loft_deg",
+            "variants.56-c-grind.clubs.sw.lie_deg",
+            "variants.56-c-grind.clubs.sw.bounce_deg",
+            "variants.56-c-grind.clubs.sw.grind",
+            "variants.56-c-grind.clubs.sw.offset_mm",
+            "variants.56-c-grind.clubs.sw.length_in",
+            "variants.56-bp-grind",
+            "variants.56-bp-grind.clubs.sw",
+            "variants.56-bp-grind.clubs.sw.loft_deg",
+            "variants.56-bp-grind.clubs.sw.lie_deg",
+            "variants.56-bp-grind.clubs.sw.bounce_deg",
+            "variants.56-bp-grind.clubs.sw.grind",
+            "variants.56-bp-grind.clubs.sw.offset_mm",
+            "variants.56-bp-grind.clubs.sw.length_in",
+            "variants.58-c-grind",
+            "variants.58-c-grind.clubs.lw",
+            "variants.58-c-grind.clubs.lw.loft_deg",
+            "variants.58-c-grind.clubs.lw.lie_deg",
+            "variants.58-c-grind.clubs.lw.bounce_deg",
+            "variants.58-c-grind.clubs.lw.grind",
+            "variants.58-c-grind.clubs.lw.offset_mm",
+            "variants.58-c-grind.clubs.lw.length_in",
+            "variants.58-bp-grind",
+            "variants.58-bp-grind.clubs.lw",
+            "variants.58-bp-grind.clubs.lw.loft_deg",
+            "variants.58-bp-grind.clubs.lw.lie_deg",
+            "variants.58-bp-grind.clubs.lw.bounce_deg",
+            "variants.58-bp-grind.clubs.lw.grind",
+            "variants.58-bp-grind.clubs.lw.offset_mm",
+            "variants.58-bp-grind.clubs.lw.length_in",
+            "variants.60-c-grind",
+            "variants.60-c-grind.clubs.lw",
+            "variants.60-c-grind.clubs.lw.loft_deg",
+            "variants.60-c-grind.clubs.lw.lie_deg",
+            "variants.60-c-grind.clubs.lw.bounce_deg",
+            "variants.60-c-grind.clubs.lw.grind",
+            "variants.60-c-grind.clubs.lw.offset_mm",
+            "variants.60-c-grind.clubs.lw.length_in",
+            "variants.60-bp-grind",
+            "variants.60-bp-grind.clubs.lw",
+            "variants.60-bp-grind.clubs.lw.loft_deg",
+            "variants.60-bp-grind.clubs.lw.lie_deg",
+            "variants.60-bp-grind.clubs.lw.bounce_deg",
+            "variants.60-bp-grind.clubs.lw.grind",
+            "variants.60-bp-grind.clubs.lw.offset_mm",
+            "variants.60-bp-grind.clubs.lw.length_in",
+            "variants.62-c-grind",
+            "variants.62-c-grind.clubs.lw",
+            "variants.62-c-grind.clubs.lw.loft_deg",
+            "variants.62-c-grind.clubs.lw.lie_deg",
+            "variants.62-c-grind.clubs.lw.bounce_deg",
+            "variants.62-c-grind.clubs.lw.grind",
+            "variants.62-c-grind.clubs.lw.offset_mm",
+            "variants.62-c-grind.clubs.lw.length_in",
+            "variants.62-bp-grind",
+            "variants.62-bp-grind.clubs.lw",
+            "variants.62-bp-grind.clubs.lw.loft_deg",
+            "variants.62-bp-grind.clubs.lw.lie_deg",
+            "variants.62-bp-grind.clubs.lw.bounce_deg",
+            "variants.62-bp-grind.clubs.lw.grind",
+            "variants.62-bp-grind.clubs.lw.offset_mm",
+            "variants.62-bp-grind.clubs.lw.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:29:04Z",
+      "raw_dir": "raw/club-set-pxg-sugar-daddy-ii-2022",
+      "notes": "The page heading is SUGAR DADDY II. The product name on the maker's page and on Golf USA is PXG 0311 Sugar Daddy II. The stored model stays Sugar Daddy II. Fourteen loft and grind variants and no base club. The pages print no pitching, gap, sand or lob headings. Slots follow the loft bands of a wedge line that prints only degrees: 50° and 52° gap, 54° and 56° sand, and 58° through 62° lob. The Korea table prints bounce as 10° / 13° and does not assign a grind. Golf USA prints 10° C-grind and 13° BP-grind on every row. The maker spells the grinds BP-Grind and C-Grind. Chrome and Xtreme Dark are both named, so finish is blank. The English heading is 100% milled. The Korean page also names triple-forged 8620, and that sentence is not stored as a head type. Shaft, grip, swing weight and hosel are not printed. Precision weighting in 2 g steps is not a head weight. The launch article dates the lineup at 31 January 2022 and says it is available starting 1 February. That date is not a spec field."
+    },
+    {
+      "finding_id": "club-set-pxg-sugar-daddy-iii-2024",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Sugar Daddy III",
+      "model_year": 2024,
+      "variants": [
+        {
+          "id": "50-s-grind",
+          "name": "50° S-Grind",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 50.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "S-Grind",
+              "length_in": 35.5
+            }
+          ]
+        },
+        {
+          "id": "52-s-grind",
+          "name": "52° S-Grind",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 52.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "S-Grind",
+              "length_in": 35.5
+            }
+          ]
+        },
+        {
+          "id": "54-s-grind",
+          "name": "54° S-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "S-Grind",
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "54-bp-grind",
+          "name": "54° BP-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "BP-Grind",
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "56-s-grind",
+          "name": "56° S-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "S-Grind",
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "56-bp-grind",
+          "name": "56° BP-Grind",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "BP-Grind",
+              "length_in": 35.25
+            }
+          ]
+        },
+        {
+          "id": "58-s-grind",
+          "name": "58° S-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "S-Grind",
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "58-bp-grind",
+          "name": "58° BP-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "BP-Grind",
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "58-c-grind",
+          "name": "58° C-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 7.0,
+              "grind": "C-Grind",
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "60-s-grind",
+          "name": "60° S-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "S-Grind",
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "60-bp-grind",
+          "name": "60° BP-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "BP-Grind",
+              "length_in": 35.0
+            }
+          ]
+        },
+        {
+          "id": "60-c-grind",
+          "name": "60° C-Grind",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "PXG",
+              "model": "Sugar Daddy III",
+              "model_year": 2024,
+              "head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 7.0,
+              "grind": "C-Grind",
+              "length_in": 35.0
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "wedge"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/sugar-daddy-iii-wedges",
+          "title": "Sugar Daddy III Wedges",
+          "retrieved_at": "2026-12-01T04:33:04Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.50-s-grind",
+            "variants.50-s-grind.clubs.gw",
+            "variants.50-s-grind.clubs.gw.head_type",
+            "variants.50-s-grind.clubs.gw.loft_deg",
+            "variants.50-s-grind.clubs.gw.lie_deg",
+            "variants.50-s-grind.clubs.gw.bounce_deg",
+            "variants.50-s-grind.clubs.gw.grind",
+            "variants.50-s-grind.clubs.gw.length_in",
+            "variants.52-s-grind",
+            "variants.52-s-grind.clubs.gw",
+            "variants.52-s-grind.clubs.gw.head_type",
+            "variants.52-s-grind.clubs.gw.loft_deg",
+            "variants.52-s-grind.clubs.gw.lie_deg",
+            "variants.52-s-grind.clubs.gw.bounce_deg",
+            "variants.52-s-grind.clubs.gw.grind",
+            "variants.52-s-grind.clubs.gw.length_in",
+            "variants.54-s-grind",
+            "variants.54-s-grind.clubs.sw",
+            "variants.54-s-grind.clubs.sw.head_type",
+            "variants.54-s-grind.clubs.sw.loft_deg",
+            "variants.54-s-grind.clubs.sw.lie_deg",
+            "variants.54-s-grind.clubs.sw.bounce_deg",
+            "variants.54-s-grind.clubs.sw.grind",
+            "variants.54-s-grind.clubs.sw.length_in",
+            "variants.54-bp-grind",
+            "variants.54-bp-grind.clubs.sw",
+            "variants.54-bp-grind.clubs.sw.head_type",
+            "variants.54-bp-grind.clubs.sw.loft_deg",
+            "variants.54-bp-grind.clubs.sw.lie_deg",
+            "variants.54-bp-grind.clubs.sw.bounce_deg",
+            "variants.54-bp-grind.clubs.sw.grind",
+            "variants.54-bp-grind.clubs.sw.length_in",
+            "variants.56-s-grind",
+            "variants.56-s-grind.clubs.sw",
+            "variants.56-s-grind.clubs.sw.head_type",
+            "variants.56-s-grind.clubs.sw.loft_deg",
+            "variants.56-s-grind.clubs.sw.lie_deg",
+            "variants.56-s-grind.clubs.sw.bounce_deg",
+            "variants.56-s-grind.clubs.sw.grind",
+            "variants.56-s-grind.clubs.sw.length_in",
+            "variants.56-bp-grind",
+            "variants.56-bp-grind.clubs.sw",
+            "variants.56-bp-grind.clubs.sw.head_type",
+            "variants.56-bp-grind.clubs.sw.loft_deg",
+            "variants.56-bp-grind.clubs.sw.lie_deg",
+            "variants.56-bp-grind.clubs.sw.bounce_deg",
+            "variants.56-bp-grind.clubs.sw.grind",
+            "variants.56-bp-grind.clubs.sw.length_in",
+            "variants.58-s-grind",
+            "variants.58-s-grind.clubs.lw",
+            "variants.58-s-grind.clubs.lw.head_type",
+            "variants.58-s-grind.clubs.lw.loft_deg",
+            "variants.58-s-grind.clubs.lw.lie_deg",
+            "variants.58-s-grind.clubs.lw.bounce_deg",
+            "variants.58-s-grind.clubs.lw.grind",
+            "variants.58-s-grind.clubs.lw.length_in",
+            "variants.58-bp-grind",
+            "variants.58-bp-grind.clubs.lw",
+            "variants.58-bp-grind.clubs.lw.head_type",
+            "variants.58-bp-grind.clubs.lw.loft_deg",
+            "variants.58-bp-grind.clubs.lw.lie_deg",
+            "variants.58-bp-grind.clubs.lw.bounce_deg",
+            "variants.58-bp-grind.clubs.lw.grind",
+            "variants.58-bp-grind.clubs.lw.length_in",
+            "variants.58-c-grind",
+            "variants.58-c-grind.clubs.lw",
+            "variants.58-c-grind.clubs.lw.head_type",
+            "variants.58-c-grind.clubs.lw.loft_deg",
+            "variants.58-c-grind.clubs.lw.lie_deg",
+            "variants.58-c-grind.clubs.lw.bounce_deg",
+            "variants.58-c-grind.clubs.lw.grind",
+            "variants.58-c-grind.clubs.lw.length_in",
+            "variants.60-s-grind",
+            "variants.60-s-grind.clubs.lw",
+            "variants.60-s-grind.clubs.lw.head_type",
+            "variants.60-s-grind.clubs.lw.loft_deg",
+            "variants.60-s-grind.clubs.lw.lie_deg",
+            "variants.60-s-grind.clubs.lw.bounce_deg",
+            "variants.60-s-grind.clubs.lw.grind",
+            "variants.60-s-grind.clubs.lw.length_in",
+            "variants.60-bp-grind",
+            "variants.60-bp-grind.clubs.lw",
+            "variants.60-bp-grind.clubs.lw.head_type",
+            "variants.60-bp-grind.clubs.lw.loft_deg",
+            "variants.60-bp-grind.clubs.lw.lie_deg",
+            "variants.60-bp-grind.clubs.lw.bounce_deg",
+            "variants.60-bp-grind.clubs.lw.grind",
+            "variants.60-bp-grind.clubs.lw.length_in",
+            "variants.60-c-grind",
+            "variants.60-c-grind.clubs.lw",
+            "variants.60-c-grind.clubs.lw.head_type",
+            "variants.60-c-grind.clubs.lw.loft_deg",
+            "variants.60-c-grind.clubs.lw.lie_deg",
+            "variants.60-c-grind.clubs.lw.bounce_deg",
+            "variants.60-c-grind.clubs.lw.grind",
+            "variants.60-c-grind.clubs.lw.length_in"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/blogs/the-range/artfully-engineered-100-milled-new-pxg-sugar-daddy-iii-wedges-are-a-beacon-of-quality-and-performance",
+          "title": "PXG: Artfully Engineered Sugar Daddy III Wedges (7 August 2024)",
+          "retrieved_at": "2026-12-01T04:33:04Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.50-s-grind",
+            "variants.50-s-grind.clubs.gw",
+            "variants.50-s-grind.clubs.gw.loft_deg",
+            "variants.50-s-grind.clubs.gw.bounce_deg",
+            "variants.50-s-grind.clubs.gw.grind",
+            "variants.52-s-grind",
+            "variants.52-s-grind.clubs.gw",
+            "variants.52-s-grind.clubs.gw.loft_deg",
+            "variants.52-s-grind.clubs.gw.bounce_deg",
+            "variants.52-s-grind.clubs.gw.grind",
+            "variants.54-s-grind",
+            "variants.54-s-grind.clubs.sw",
+            "variants.54-s-grind.clubs.sw.loft_deg",
+            "variants.54-s-grind.clubs.sw.bounce_deg",
+            "variants.54-s-grind.clubs.sw.grind",
+            "variants.54-bp-grind",
+            "variants.54-bp-grind.clubs.sw",
+            "variants.54-bp-grind.clubs.sw.loft_deg",
+            "variants.54-bp-grind.clubs.sw.bounce_deg",
+            "variants.54-bp-grind.clubs.sw.grind",
+            "variants.56-s-grind",
+            "variants.56-s-grind.clubs.sw",
+            "variants.56-s-grind.clubs.sw.loft_deg",
+            "variants.56-s-grind.clubs.sw.bounce_deg",
+            "variants.56-s-grind.clubs.sw.grind",
+            "variants.56-bp-grind",
+            "variants.56-bp-grind.clubs.sw",
+            "variants.56-bp-grind.clubs.sw.loft_deg",
+            "variants.56-bp-grind.clubs.sw.bounce_deg",
+            "variants.56-bp-grind.clubs.sw.grind",
+            "variants.58-s-grind",
+            "variants.58-s-grind.clubs.lw",
+            "variants.58-s-grind.clubs.lw.loft_deg",
+            "variants.58-s-grind.clubs.lw.bounce_deg",
+            "variants.58-s-grind.clubs.lw.grind",
+            "variants.58-bp-grind",
+            "variants.58-bp-grind.clubs.lw",
+            "variants.58-bp-grind.clubs.lw.loft_deg",
+            "variants.58-bp-grind.clubs.lw.bounce_deg",
+            "variants.58-bp-grind.clubs.lw.grind",
+            "variants.58-c-grind",
+            "variants.58-c-grind.clubs.lw",
+            "variants.58-c-grind.clubs.lw.loft_deg",
+            "variants.58-c-grind.clubs.lw.bounce_deg",
+            "variants.58-c-grind.clubs.lw.grind",
+            "variants.60-s-grind",
+            "variants.60-s-grind.clubs.lw",
+            "variants.60-s-grind.clubs.lw.loft_deg",
+            "variants.60-s-grind.clubs.lw.bounce_deg",
+            "variants.60-s-grind.clubs.lw.grind",
+            "variants.60-bp-grind",
+            "variants.60-bp-grind.clubs.lw",
+            "variants.60-bp-grind.clubs.lw.loft_deg",
+            "variants.60-bp-grind.clubs.lw.bounce_deg",
+            "variants.60-bp-grind.clubs.lw.grind",
+            "variants.60-c-grind",
+            "variants.60-c-grind.clubs.lw",
+            "variants.60-c-grind.clubs.lw.loft_deg",
+            "variants.60-c-grind.clubs.lw.bounce_deg",
+            "variants.60-c-grind.clubs.lw.grind"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:33:04Z",
+      "raw_dir": "raw/club-set-pxg-sugar-daddy-iii-2024",
+      "notes": "The product page heads the club Sugar Daddy III Wedges and also calls it PXG 0311 Sugar Daddy III. The stored model stays Sugar Daddy III. Twelve loft and grind rows and no base club. There is no 62°. The page prints no pitching, gap, sand or lob headings. Slots follow the loft bands of a wedge line that prints only degrees: 50° and 52° gap, 54° and 56° sand, and 58° and 60° lob. S-Grind is 10° at 50° through 60°. BP-Grind is 12° at 54° through 60°. C-Grind is 7° at 58° and 60°. These are this page's figures. Offset is not printed. Dexterity is not a field. Groove pattern is not a field. The shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. Precision weighting in 2-gram increments is not a head weight and is not an adjustable hosel. Chrome and Xtreme Dark are both priced, so finish is blank. The blog heading is 6 August 2024 and the dateline says 7 August 2024. That date is not a spec field. The price is not stored."
     },
     {
       "finding_id": "club-set-pxg-wildcat-driver-2025",

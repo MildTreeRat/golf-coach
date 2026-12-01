@@ -1,0 +1,130 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Sugar Daddy III",
+    "model_year": 2024,
+    "note": "Released 2024-08-07",
+    "source": "https://www.pxg.com/blogs/the-range/artfully-engineered-100-milled-new-pxg-sugar-daddy-iii-wedges-are-a-beacon-of-quality-and-performance"
+  },
+  "searches": [
+    {
+      "query": "PXG Sugar Daddy III wedges specs",
+      "results": [
+        {
+          "title": "Sugar Daddy III Wedges | PXG",
+          "url": "https://www.pxg.com/products/sugar-daddy-iii-wedges"
+        },
+        {
+          "title": "Artfully Engineered Sugar Daddy III | PXG",
+          "url": "https://www.pxg.com/blogs/the-range/artfully-engineered-100-milled-new-pxg-sugar-daddy-iii-wedges-are-a-beacon-of-quality-and-performance"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/sugar-daddy-iii-wedges",
+      "title": "Sugar Daddy III Wedges",
+      "retrieved_at": "2026-12-01T04:33:04Z",
+      "used": true,
+      "quoted": "# Sugar Daddy III Wedges\n\nPXG 0311 Sugar Daddy III Wedges are 3X forged, 100% CNC milled, and feature three innovative sole designs.\n\n## Precision Weighting Technology\n\nThe large weight, located near the CG on the back of the clubhead, can be adjusted in 2-gram increments during a fitting. Weighting is not intended to be adjusted after purchase.\n\n## Full Face Grooves\n\nFull Face Grooves, available in the BP12 grind on the 54/56/58/60* offerings.\n\n### S-Grind\nLofts\n50°, 52°, 54°, 56°, 58°, 60°\nBounce\n10°\nConstruction\n3X Forged 8620 Soft Carbon Steel, 100% CNC Milled\n\n### BP-Grind\nLofts\n54°, 56°, 58°, 60°\nBounce\n12°\nConstruction\n3X Forged 8620 Soft Carbon Steel, 100% CNC Milled\n\n### C-Grind\nLofts\n58°, 60°\nBounce\n7°\nConstruction\n3X Forged 8620 Soft Carbon Steel, 100% CNC Milled\n\n## Sugar Daddy III Wedges Specs\n\n| Loft | Dexterity | Grind | Bounce | Groove Pattern | Standard Length | Standard Lie |\n| --- | --- | --- | --- | --- | --- | --- |\n| 50° | RH / LH | S-Grind | 10° | Traditional | 35.5\" | 64° |\n| 52° | RH / LH | S-Grind | 10° | Traditional | 35.5\" | 64° |\n| 54° | RH / LH | S-Grind | 10° | Traditional | 35.25\" | 64° |\n| 54° | RH / LH | BP-Grind | 12° | Full Face | 35.25\" | 64° |\n| 56° | RH / LH | S-Grind | 10° | Traditional | 35.25\" | 64° |\n| 56° | RH / LH | BP-Grind | 12° | Full Face | 35.25\" | 64° |\n| 58° | RH / LH | S-Grind | 10° | Traditional | 35\" | 64° |\n| 58° | RH / LH | BP-Grind | 12° | Full Face | 35\" | 64° |\n| 58° | RH / LH | C-Grind | 7° | Traditional | 35\" | 64° |\n| 60° | RH / LH | S-Grind | 10° | Traditional | 35\" | 64° |\n| 60° | RH / LH | BP-Grind | 12° | Full Face | 35\" | 64° |\n| 60° | RH / LH | C-Grind | 7° | Traditional | 35\" | 64° |\n\n## Preferred Shaft Flex\nLadies, Senior, Regular, Stiff, Extra Stiff.\n## Preferred Shaft Material\nGRAPHITE and STEEL.\n## Preferred Grip Size\nUndersize, Standard, Midsize, Oversize.\n",
+      "read": {
+        "variants.50-s-grind.clubs.gw.loft_deg": "50°",
+        "variants.50-s-grind.clubs.gw.grind": "S-Grind",
+        "variants.50-s-grind.clubs.gw.bounce_deg": "10°",
+        "variants.50-s-grind.clubs.gw.length_in": "35.5\"",
+        "variants.50-s-grind.clubs.gw.lie_deg": "64°",
+        "variants.50-s-grind.clubs.gw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.52-s-grind.clubs.gw.loft_deg": "52°",
+        "variants.52-s-grind.clubs.gw.grind": "S-Grind",
+        "variants.52-s-grind.clubs.gw.bounce_deg": "10°",
+        "variants.52-s-grind.clubs.gw.length_in": "35.5\"",
+        "variants.52-s-grind.clubs.gw.lie_deg": "64°",
+        "variants.52-s-grind.clubs.gw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.54-s-grind.clubs.sw.loft_deg": "54°",
+        "variants.54-s-grind.clubs.sw.grind": "S-Grind",
+        "variants.54-s-grind.clubs.sw.bounce_deg": "10°",
+        "variants.54-s-grind.clubs.sw.length_in": "35.25\"",
+        "variants.54-s-grind.clubs.sw.lie_deg": "64°",
+        "variants.54-s-grind.clubs.sw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.54-bp-grind.clubs.sw.loft_deg": "54°",
+        "variants.54-bp-grind.clubs.sw.grind": "BP-Grind",
+        "variants.54-bp-grind.clubs.sw.bounce_deg": "12°",
+        "variants.54-bp-grind.clubs.sw.length_in": "35.25\"",
+        "variants.54-bp-grind.clubs.sw.lie_deg": "64°",
+        "variants.54-bp-grind.clubs.sw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.56-s-grind.clubs.sw.loft_deg": "56°",
+        "variants.56-s-grind.clubs.sw.grind": "S-Grind",
+        "variants.56-s-grind.clubs.sw.bounce_deg": "10°",
+        "variants.56-s-grind.clubs.sw.length_in": "35.25\"",
+        "variants.56-s-grind.clubs.sw.lie_deg": "64°",
+        "variants.56-s-grind.clubs.sw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.56-bp-grind.clubs.sw.loft_deg": "56°",
+        "variants.56-bp-grind.clubs.sw.grind": "BP-Grind",
+        "variants.56-bp-grind.clubs.sw.bounce_deg": "12°",
+        "variants.56-bp-grind.clubs.sw.length_in": "35.25\"",
+        "variants.56-bp-grind.clubs.sw.lie_deg": "64°",
+        "variants.56-bp-grind.clubs.sw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.58-s-grind.clubs.lw.loft_deg": "58°",
+        "variants.58-s-grind.clubs.lw.grind": "S-Grind",
+        "variants.58-s-grind.clubs.lw.bounce_deg": "10°",
+        "variants.58-s-grind.clubs.lw.length_in": "35\"",
+        "variants.58-s-grind.clubs.lw.lie_deg": "64°",
+        "variants.58-s-grind.clubs.lw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.58-bp-grind.clubs.lw.loft_deg": "58°",
+        "variants.58-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.58-bp-grind.clubs.lw.bounce_deg": "12°",
+        "variants.58-bp-grind.clubs.lw.length_in": "35\"",
+        "variants.58-bp-grind.clubs.lw.lie_deg": "64°",
+        "variants.58-bp-grind.clubs.lw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.58-c-grind.clubs.lw.loft_deg": "58°",
+        "variants.58-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.58-c-grind.clubs.lw.bounce_deg": "7°",
+        "variants.58-c-grind.clubs.lw.length_in": "35\"",
+        "variants.58-c-grind.clubs.lw.lie_deg": "64°",
+        "variants.58-c-grind.clubs.lw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.60-s-grind.clubs.lw.loft_deg": "60°",
+        "variants.60-s-grind.clubs.lw.grind": "S-Grind",
+        "variants.60-s-grind.clubs.lw.bounce_deg": "10°",
+        "variants.60-s-grind.clubs.lw.length_in": "35\"",
+        "variants.60-s-grind.clubs.lw.lie_deg": "64°",
+        "variants.60-s-grind.clubs.lw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.60-bp-grind.clubs.lw.loft_deg": "60°",
+        "variants.60-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.60-bp-grind.clubs.lw.bounce_deg": "12°",
+        "variants.60-bp-grind.clubs.lw.length_in": "35\"",
+        "variants.60-bp-grind.clubs.lw.lie_deg": "64°",
+        "variants.60-bp-grind.clubs.lw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled",
+        "variants.60-c-grind.clubs.lw.loft_deg": "60°",
+        "variants.60-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.60-c-grind.clubs.lw.bounce_deg": "7°",
+        "variants.60-c-grind.clubs.lw.length_in": "35\"",
+        "variants.60-c-grind.clubs.lw.lie_deg": "64°",
+        "variants.60-c-grind.clubs.lw.head_type": "3X Forged 8620 Soft Carbon Steel, 100% CNC Milled"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/artfully-engineered-100-milled-new-pxg-sugar-daddy-iii-wedges-are-a-beacon-of-quality-and-performance",
+      "title": "PXG: Artfully Engineered Sugar Daddy III Wedges (7 August 2024)",
+      "retrieved_at": "2026-12-01T04:33:04Z",
+      "used": true,
+      "quoted": "# Artfully Engineered & 100% Milled, New PXG Sugar Daddy III Wedges Are a Beacon of Quality and Performance\n\nAugust 6, 2024\n\nScottsdale, AZ (August 7, 2024) — PXG has introduced all-new PXG Sugar Daddy III Wedges.\n\nMade from a high-strength 8620 soft carbon steel, PXG Sugar Daddy III Wedges are triple forged.\n\nThe BP-Grind (12) has a high toe design with full face grooves. A wider sole with a 12-degree bounce angle.\n\nThe new S-Grind (10) features a classic head shape and grooves with a traditional sole with a 10-degree bounce angle.\n\nThe C-Grind (07) features a classic head shape and grooves, a narrow sole with a 7-degree bounce angle.\n\nPXG Sugar Daddy III S Grind Lofts – 50, 52, 54, 56, 58, 60\nPXG Sugar Daddy III BP Grind Lofts – 54, 56, 58, 60\nPXG Sugar Daddy III C Grind Lofts – 58, 60\nPrice Chrome: $299.99 USD\nPrice Xtreme Dark: $349.99 USD\n",
+      "read": {
+        "s_lofts": "50, 52, 54, 56, 58, 60",
+        "bp_lofts": "54, 56, 58, 60",
+        "c_lofts": "58, 60",
+        "s_bounce": "10-degree",
+        "bp_bounce": "12-degree",
+        "c_bounce": "7-degree",
+        "dated": "August 6, 2024; Scottsdale, AZ (August 7, 2024)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/artfully-engineered-100-milled-new-pxg-sugar-daddy-iii-wedges-are-a-beacon-of-quality-and-performance",
+    "words": "August 6, 2024; Scottsdale, AZ (August 7, 2024)"
+  },
+  "answer": "FOUND club-set-pxg-sugar-daddy-iii-2024: 12 variants, values from 2 pages; blank: offset, finish, shaft, grip, hosel, head weight. No 62°. Chrome and Xtreme Dark together."
+}

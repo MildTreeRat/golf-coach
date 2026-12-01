@@ -1,0 +1,75 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Black Hawk",
+    "model_year": 2025,
+    "note": "Sold with the Wildcat set, launched Jan 2025",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers"
+  },
+  "searches": [
+    {
+      "query": "PXG Black Hawk putter specs loft lie length head weight site:pxg.com",
+      "results": [
+        {
+          "title": "Black Hawk Putters",
+          "url": "https://www.pxg.com/products/black-hawk-putters"
+        },
+        {
+          "title": "PXG Wildcat line and Black Hawk putter",
+          "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/black-hawk-putters",
+      "title": "Black Hawk Putters",
+      "retrieved_at": "2026-12-01T04:37:17Z",
+      "used": true,
+      "quoted": "Black Hawk Putters Specs\n| Head Style | Hosel Type | Dexterity | Standard Length | Stock Head Weight | Loft | Lie |\n| Mallet | Heel Shafted | RH / LH | 34\" | 360g | 3° | 70° |\n| Mallet | Plumber's Neck | RH / LH | 34\" | 370g | 3° | 70° |\n| Mallet | Double Bend | RH / LH | 34\" | 350g | 3° | 70° |\n| Mallet | Armlock | RH / LH | Custom | 395g | 7° | 73° |",
+      "read": {
+        "variants.black-hawk-heel-shafted.clubs.putter.loft_deg": "3°",
+        "variants.black-hawk-heel-shafted.clubs.putter.lie_deg": "70°",
+        "variants.black-hawk-heel-shafted.clubs.putter.head_weight_g": "360g",
+        "variants.black-hawk-heel-shafted.clubs.putter.length_in": "34\"",
+        "variants.black-hawk-heel-shafted.appearance.head_shape": "Mallet",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.loft_deg": "3°",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.lie_deg": "70°",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.head_weight_g": "370g",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.length_in": "34\"",
+        "variants.black-hawk-plumber-s-neck.appearance.head_shape": "Mallet",
+        "variants.black-hawk-double-bend.clubs.putter.loft_deg": "3°",
+        "variants.black-hawk-double-bend.clubs.putter.lie_deg": "70°",
+        "variants.black-hawk-double-bend.clubs.putter.head_weight_g": "350g",
+        "variants.black-hawk-double-bend.clubs.putter.length_in": "34\"",
+        "variants.black-hawk-double-bend.appearance.head_shape": "Mallet",
+        "variants.black-hawk-armlock.clubs.putter.loft_deg": "7°",
+        "variants.black-hawk-armlock.clubs.putter.lie_deg": "73°",
+        "variants.black-hawk-armlock.clubs.putter.head_weight_g": "395g",
+        "variants.black-hawk-armlock.clubs.putter.length_in": "Custom",
+        "variants.black-hawk-armlock.appearance.head_shape": "Mallet"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+      "title": "PXG: Wildcat line and Black Hawk putter (28 January 2025)",
+      "retrieved_at": "2026-12-01T04:37:17Z",
+      "used": true,
+      "quoted": "January 28, 2025\nScottsdale, AZ (Jan. 28, 2025)\nThe Black Hawk putter combines the optics of a traditional mallet putter with innovative design features, including the option to be fitted with four different hosels. Constructed from multi-material components, this bold, high MOI putter features a 100% milled aerospace grade 6061 aluminum body, a 303 stainless steel rear weight plate, and a front cavity injected with PXG’s proprietary SCOR technology.\nThe collection includes a driver, a 5-fairway wood, a 6-hybrid, a 7-iron through sand wedge, and a putter.",
+      "read": {
+        "head": "traditional mallet putter",
+        "hosels": "four different hosels",
+        "body": "100% milled aerospace grade 6061 aluminum body",
+        "dated": "January 28, 2025; Scottsdale, AZ (Jan. 28, 2025)"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+    "words": "January 28, 2025; Scottsdale, AZ (Jan. 28, 2025)"
+  },
+  "answer": "FOUND club-set-pxg-black-hawk-2025: 4 hosel variants, values from the product table and the launch; blank: offset, armlock length, shaft, grip, finish. The Wildcat clubs in the same post are not this finding."
+}

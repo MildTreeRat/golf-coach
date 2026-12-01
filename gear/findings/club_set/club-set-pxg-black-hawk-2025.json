@@ -1,0 +1,151 @@
+{
+  "finding_id": "club-set-pxg-black-hawk-2025",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Black Hawk",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "black-hawk-heel-shafted",
+      "name": "Black Hawk Heel Shafted",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Black Hawk",
+          "model_year": 2025,
+          "head_type": "100% milled aerospace grade 6061 aluminum body",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 360.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "black-hawk-plumber-s-neck",
+      "name": "Black Hawk Plumber's Neck",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Black Hawk",
+          "model_year": 2025,
+          "head_type": "100% milled aerospace grade 6061 aluminum body",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "black-hawk-double-bend",
+      "name": "Black Hawk Double Bend",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Black Hawk",
+          "model_year": 2025,
+          "head_type": "100% milled aerospace grade 6061 aluminum body",
+          "loft_deg": 3.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 350.0,
+          "length_in": 34.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "black-hawk-armlock",
+      "name": "Black Hawk Armlock",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Black Hawk",
+          "model_year": 2025,
+          "head_type": "100% milled aerospace grade 6061 aluminum body",
+          "loft_deg": 7.0,
+          "lie_deg": 73.0,
+          "head_weight_g": 395.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/black-hawk-putters",
+      "title": "Black Hawk Putters",
+      "retrieved_at": "2026-12-01T04:37:17Z",
+      "fields": [
+        "variants.black-hawk-heel-shafted",
+        "variants.black-hawk-heel-shafted.clubs.putter",
+        "variants.black-hawk-heel-shafted.clubs.putter.loft_deg",
+        "variants.black-hawk-heel-shafted.clubs.putter.lie_deg",
+        "variants.black-hawk-heel-shafted.clubs.putter.head_weight_g",
+        "variants.black-hawk-heel-shafted.appearance.head_shape",
+        "variants.black-hawk-heel-shafted.clubs.putter.length_in",
+        "variants.black-hawk-plumber-s-neck",
+        "variants.black-hawk-plumber-s-neck.clubs.putter",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.loft_deg",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.lie_deg",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.head_weight_g",
+        "variants.black-hawk-plumber-s-neck.appearance.head_shape",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.length_in",
+        "variants.black-hawk-double-bend",
+        "variants.black-hawk-double-bend.clubs.putter",
+        "variants.black-hawk-double-bend.clubs.putter.loft_deg",
+        "variants.black-hawk-double-bend.clubs.putter.lie_deg",
+        "variants.black-hawk-double-bend.clubs.putter.head_weight_g",
+        "variants.black-hawk-double-bend.appearance.head_shape",
+        "variants.black-hawk-double-bend.clubs.putter.length_in",
+        "variants.black-hawk-armlock",
+        "variants.black-hawk-armlock.clubs.putter",
+        "variants.black-hawk-armlock.clubs.putter.loft_deg",
+        "variants.black-hawk-armlock.clubs.putter.lie_deg",
+        "variants.black-hawk-armlock.clubs.putter.head_weight_g",
+        "variants.black-hawk-armlock.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+      "title": "PXG: Wildcat line and Black Hawk putter (28 January 2025)",
+      "retrieved_at": "2026-12-01T04:37:17Z",
+      "fields": [
+        "variants.black-hawk-heel-shafted",
+        "variants.black-hawk-heel-shafted.clubs.putter.head_type",
+        "variants.black-hawk-heel-shafted.appearance.head_shape",
+        "variants.black-hawk-plumber-s-neck",
+        "variants.black-hawk-plumber-s-neck.clubs.putter.head_type",
+        "variants.black-hawk-plumber-s-neck.appearance.head_shape",
+        "variants.black-hawk-double-bend",
+        "variants.black-hawk-double-bend.clubs.putter.head_type",
+        "variants.black-hawk-double-bend.appearance.head_shape",
+        "variants.black-hawk-armlock",
+        "variants.black-hawk-armlock.clubs.putter.head_type",
+        "variants.black-hawk-armlock.appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:37:17Z",
+  "raw_dir": "raw/club-set-pxg-black-hawk-2025",
+  "notes": "Four hosel rows and no base club. These are this product page's figures. The table prints Head Style Mallet, so the shape is a mallet. The launch calls it a traditional mallet and says it can be fitted with four hosels. It names the body a 100% milled aerospace grade 6061 aluminum body. Heel shafted is 360 g, plumber's neck is 370 g, double bend is 350 g, and armlock is 395 g. Loft is 3° and lie is 70° on the first three. Armlock is 7° and 73°, and its length cell is Custom, so length is blank. The other three are 34\". Offset cells print Half Shaft or Full Shaft, which is not a millimetre, so offset is blank. Min and max head weight are the adjustable range. Stock head weight is stored. The wedge grind block on the product page is a site template and is not this putter. Shaft and grip are blank. The launch's driver, fairway, hybrid, irons and 6-hybrid are not this finding. The Wildcat complete set is a later item. The heading is 28 January 2025 and the dateline says Jan. 28, 2025. That date is not a spec field. The stored model stays Black Hawk."
+}

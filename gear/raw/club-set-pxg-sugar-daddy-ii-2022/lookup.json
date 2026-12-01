@@ -1,0 +1,363 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Sugar Daddy II",
+    "model_year": 2022,
+    "note": "On sale 2022-02-01; maker name '0311 Sugar Daddy II'",
+    "source": "https://thegolfnewsnet.com/ryan_ballengee/2022/01/31/pxg-0311-sugar-daddy-ii-wedges-look-to-deliver-versatility-forgiveness-and-plenty-of-spin-125156"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 Sugar Daddy II wedges official specs loft bounce grind site:pxg.com",
+      "results": [
+        {
+          "title": "Sugar Daddy III Wedges | PXG",
+          "url": "https://www.pxg.com/products/sugar-daddy-iii-wedges"
+        },
+        {
+          "title": "Intellectual Property Notice | PXG",
+          "url": "https://www.pxg.com/pages/intellectual-property"
+        }
+      ]
+    },
+    {
+      "query": "PXG Sugar Daddy II wedges loft bounce lie length specs 50 52 54 56",
+      "results": [
+        {
+          "title": "PXG official Korea store",
+          "url": "https://www.pxg.co.kr/clubs/wedges/0311-sugar-daddy-ii-wedges/0311-sugar-daddy-ii-wedges.asp"
+        },
+        {
+          "title": "PXG 0311 Sugar Daddy II Custom Fit Wedge | Golf USA",
+          "url": "https://golfusa.com/product/pxg-0311-sugar-daddy-ii-custom-fit-wedge/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/wedges/0311-sugar-daddy-ii-wedges/0311-sugar-daddy-ii-wedges.asp",
+      "title": "PXG 0311 Sugar Daddy II Wedges (Korea)",
+      "retrieved_at": "2026-12-01T04:29:04Z",
+      "used": true,
+      "quoted": "## SUGAR DADDY II\n\nPXG 0311 MILLED WEDGES\n\n## 2 WAYS TO PLAY\n\nPXG 0311 Sugar Daddy II Wedges are available in two versatile sole options across the set.\n\nBP-GRIND 360°\n\nC-GRIND 360°\n\nBP-Grind\n\nC-Grind\n\nFINISH 크롬 및 익스트림 다크 피니쉬\n\n## PXG 0311 SUGAR DADDY II WEDGE SPECS\n\n| Loft | Length (inches) | Lie | Bounce | Offset |\n| --- | --- | --- | --- | --- |\n| 50° | 35½ | 64 | 10° / 13 ° | 0.050\" |\n| 52° | 35½ | 64 | 10° / 13 ° | 0.045\" |\n| 54° | 35¼ | 64 | 10° / 13 ° | 0.040\" |\n| 56° | 35¼ | 64 | 10° / 13 ° | 0.035\" |\n| 58° | 35 | 64 | 10° / 13 ° | 0.030\" |\n| 60° | 35 | 64 | 10° / 13 ° | 0.025\" |\n| 62° | 35 | 64 | 10° / 13 ° | 0.020\" |\n",
+      "read": {
+        "variants.50-c-grind.clubs.gw.loft_deg": "50°",
+        "variants.50-c-grind.clubs.gw.length_in": "35½",
+        "variants.50-c-grind.clubs.gw.lie_deg": "64",
+        "variants.50-c-grind.clubs.gw.grind": "C-Grind",
+        "variants.50-c-grind.clubs.gw.offset_mm": "0.050\"",
+        "variants.50-bp-grind.clubs.gw.loft_deg": "50°",
+        "variants.50-bp-grind.clubs.gw.length_in": "35½",
+        "variants.50-bp-grind.clubs.gw.lie_deg": "64",
+        "variants.50-bp-grind.clubs.gw.grind": "BP-Grind",
+        "variants.50-bp-grind.clubs.gw.offset_mm": "0.050\"",
+        "variants.52-c-grind.clubs.gw.loft_deg": "52°",
+        "variants.52-c-grind.clubs.gw.length_in": "35½",
+        "variants.52-c-grind.clubs.gw.lie_deg": "64",
+        "variants.52-c-grind.clubs.gw.grind": "C-Grind",
+        "variants.52-c-grind.clubs.gw.offset_mm": "0.045\"",
+        "variants.52-bp-grind.clubs.gw.loft_deg": "52°",
+        "variants.52-bp-grind.clubs.gw.length_in": "35½",
+        "variants.52-bp-grind.clubs.gw.lie_deg": "64",
+        "variants.52-bp-grind.clubs.gw.grind": "BP-Grind",
+        "variants.52-bp-grind.clubs.gw.offset_mm": "0.045\"",
+        "variants.54-c-grind.clubs.sw.loft_deg": "54°",
+        "variants.54-c-grind.clubs.sw.length_in": "35¼",
+        "variants.54-c-grind.clubs.sw.lie_deg": "64",
+        "variants.54-c-grind.clubs.sw.grind": "C-Grind",
+        "variants.54-c-grind.clubs.sw.offset_mm": "0.040\"",
+        "variants.54-bp-grind.clubs.sw.loft_deg": "54°",
+        "variants.54-bp-grind.clubs.sw.length_in": "35¼",
+        "variants.54-bp-grind.clubs.sw.lie_deg": "64",
+        "variants.54-bp-grind.clubs.sw.grind": "BP-Grind",
+        "variants.54-bp-grind.clubs.sw.offset_mm": "0.040\"",
+        "variants.56-c-grind.clubs.sw.loft_deg": "56°",
+        "variants.56-c-grind.clubs.sw.length_in": "35¼",
+        "variants.56-c-grind.clubs.sw.lie_deg": "64",
+        "variants.56-c-grind.clubs.sw.grind": "C-Grind",
+        "variants.56-c-grind.clubs.sw.offset_mm": "0.035\"",
+        "variants.56-bp-grind.clubs.sw.loft_deg": "56°",
+        "variants.56-bp-grind.clubs.sw.length_in": "35¼",
+        "variants.56-bp-grind.clubs.sw.lie_deg": "64",
+        "variants.56-bp-grind.clubs.sw.grind": "BP-Grind",
+        "variants.56-bp-grind.clubs.sw.offset_mm": "0.035\"",
+        "variants.58-c-grind.clubs.lw.loft_deg": "58°",
+        "variants.58-c-grind.clubs.lw.length_in": "35",
+        "variants.58-c-grind.clubs.lw.lie_deg": "64",
+        "variants.58-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.58-c-grind.clubs.lw.offset_mm": "0.030\"",
+        "variants.58-bp-grind.clubs.lw.loft_deg": "58°",
+        "variants.58-bp-grind.clubs.lw.length_in": "35",
+        "variants.58-bp-grind.clubs.lw.lie_deg": "64",
+        "variants.58-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.58-bp-grind.clubs.lw.offset_mm": "0.030\"",
+        "variants.60-c-grind.clubs.lw.loft_deg": "60°",
+        "variants.60-c-grind.clubs.lw.length_in": "35",
+        "variants.60-c-grind.clubs.lw.lie_deg": "64",
+        "variants.60-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.60-c-grind.clubs.lw.offset_mm": "0.025\"",
+        "variants.60-bp-grind.clubs.lw.loft_deg": "60°",
+        "variants.60-bp-grind.clubs.lw.length_in": "35",
+        "variants.60-bp-grind.clubs.lw.lie_deg": "64",
+        "variants.60-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.60-bp-grind.clubs.lw.offset_mm": "0.025\"",
+        "variants.62-c-grind.clubs.lw.loft_deg": "62°",
+        "variants.62-c-grind.clubs.lw.length_in": "35",
+        "variants.62-c-grind.clubs.lw.lie_deg": "64",
+        "variants.62-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.62-c-grind.clubs.lw.offset_mm": "0.020\"",
+        "variants.62-bp-grind.clubs.lw.loft_deg": "62°",
+        "variants.62-bp-grind.clubs.lw.length_in": "35",
+        "variants.62-bp-grind.clubs.lw.lie_deg": "64",
+        "variants.62-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.62-bp-grind.clubs.lw.offset_mm": "0.020\""
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-sugar-daddy-ii-custom-fit-wedge/",
+      "title": "retailer: PXG 0311 Sugar Daddy II Custom Fit Wedge",
+      "retrieved_at": "2026-12-01T04:29:04Z",
+      "used": true,
+      "quoted": "# PXG 0311 Sugar Daddy II Custom Fit Wedge\n\nAvailable in two innovative sole designs in every loft – the BP-Grind and C-Grind.\n\n### FINISH\n\nAvailable in Chrome and Xtreme Dark\n\n## PXG 0311 SUGAR DADDY II WEDGE SPECS\n\n| Loft | Length (inches) | Lie | Bounce | Offset |\n| --- | --- | --- | --- | --- |\n| 50° | 35½ | 64 | 10° C-grind / 13° BP-grind | 0.050\" |\n| 52° | 35½ | 64 | 10° C-grind / 13° BP-grind | 0.045\" |\n| 54° | 35¼ | 64 | 10° C-grind / 13° BP-grind | 0.040\" |\n| 56° | 35¼ | 64 | 10° C-grind / 13° BP-grind | 0.035\" |\n| 58° | 35 | 64 | 10° C-grind / 13° BP-grind | 0.030\" |\n| 60° | 35 | 64 | 10° C-grind / 13° BP-grind | 0.025\" |\n| 62° | 35 | 64 | 10° C-grind / 13° BP-grind | 0.020\" |\n",
+      "read": {
+        "variants.50-c-grind.clubs.gw.loft_deg": "50°",
+        "variants.50-c-grind.clubs.gw.length_in": "35½",
+        "variants.50-c-grind.clubs.gw.lie_deg": "64",
+        "variants.50-c-grind.clubs.gw.bounce_deg": "10° C-Grind",
+        "variants.50-c-grind.clubs.gw.grind": "C-Grind",
+        "variants.50-c-grind.clubs.gw.offset_mm": "0.050\"",
+        "variants.50-bp-grind.clubs.gw.loft_deg": "50°",
+        "variants.50-bp-grind.clubs.gw.length_in": "35½",
+        "variants.50-bp-grind.clubs.gw.lie_deg": "64",
+        "variants.50-bp-grind.clubs.gw.bounce_deg": "13° BP-Grind",
+        "variants.50-bp-grind.clubs.gw.grind": "BP-Grind",
+        "variants.50-bp-grind.clubs.gw.offset_mm": "0.050\"",
+        "variants.52-c-grind.clubs.gw.loft_deg": "52°",
+        "variants.52-c-grind.clubs.gw.length_in": "35½",
+        "variants.52-c-grind.clubs.gw.lie_deg": "64",
+        "variants.52-c-grind.clubs.gw.bounce_deg": "10° C-Grind",
+        "variants.52-c-grind.clubs.gw.grind": "C-Grind",
+        "variants.52-c-grind.clubs.gw.offset_mm": "0.045\"",
+        "variants.52-bp-grind.clubs.gw.loft_deg": "52°",
+        "variants.52-bp-grind.clubs.gw.length_in": "35½",
+        "variants.52-bp-grind.clubs.gw.lie_deg": "64",
+        "variants.52-bp-grind.clubs.gw.bounce_deg": "13° BP-Grind",
+        "variants.52-bp-grind.clubs.gw.grind": "BP-Grind",
+        "variants.52-bp-grind.clubs.gw.offset_mm": "0.045\"",
+        "variants.54-c-grind.clubs.sw.loft_deg": "54°",
+        "variants.54-c-grind.clubs.sw.length_in": "35¼",
+        "variants.54-c-grind.clubs.sw.lie_deg": "64",
+        "variants.54-c-grind.clubs.sw.bounce_deg": "10° C-Grind",
+        "variants.54-c-grind.clubs.sw.grind": "C-Grind",
+        "variants.54-c-grind.clubs.sw.offset_mm": "0.040\"",
+        "variants.54-bp-grind.clubs.sw.loft_deg": "54°",
+        "variants.54-bp-grind.clubs.sw.length_in": "35¼",
+        "variants.54-bp-grind.clubs.sw.lie_deg": "64",
+        "variants.54-bp-grind.clubs.sw.bounce_deg": "13° BP-Grind",
+        "variants.54-bp-grind.clubs.sw.grind": "BP-Grind",
+        "variants.54-bp-grind.clubs.sw.offset_mm": "0.040\"",
+        "variants.56-c-grind.clubs.sw.loft_deg": "56°",
+        "variants.56-c-grind.clubs.sw.length_in": "35¼",
+        "variants.56-c-grind.clubs.sw.lie_deg": "64",
+        "variants.56-c-grind.clubs.sw.bounce_deg": "10° C-Grind",
+        "variants.56-c-grind.clubs.sw.grind": "C-Grind",
+        "variants.56-c-grind.clubs.sw.offset_mm": "0.035\"",
+        "variants.56-bp-grind.clubs.sw.loft_deg": "56°",
+        "variants.56-bp-grind.clubs.sw.length_in": "35¼",
+        "variants.56-bp-grind.clubs.sw.lie_deg": "64",
+        "variants.56-bp-grind.clubs.sw.bounce_deg": "13° BP-Grind",
+        "variants.56-bp-grind.clubs.sw.grind": "BP-Grind",
+        "variants.56-bp-grind.clubs.sw.offset_mm": "0.035\"",
+        "variants.58-c-grind.clubs.lw.loft_deg": "58°",
+        "variants.58-c-grind.clubs.lw.length_in": "35",
+        "variants.58-c-grind.clubs.lw.lie_deg": "64",
+        "variants.58-c-grind.clubs.lw.bounce_deg": "10° C-Grind",
+        "variants.58-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.58-c-grind.clubs.lw.offset_mm": "0.030\"",
+        "variants.58-bp-grind.clubs.lw.loft_deg": "58°",
+        "variants.58-bp-grind.clubs.lw.length_in": "35",
+        "variants.58-bp-grind.clubs.lw.lie_deg": "64",
+        "variants.58-bp-grind.clubs.lw.bounce_deg": "13° BP-Grind",
+        "variants.58-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.58-bp-grind.clubs.lw.offset_mm": "0.030\"",
+        "variants.60-c-grind.clubs.lw.loft_deg": "60°",
+        "variants.60-c-grind.clubs.lw.length_in": "35",
+        "variants.60-c-grind.clubs.lw.lie_deg": "64",
+        "variants.60-c-grind.clubs.lw.bounce_deg": "10° C-Grind",
+        "variants.60-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.60-c-grind.clubs.lw.offset_mm": "0.025\"",
+        "variants.60-bp-grind.clubs.lw.loft_deg": "60°",
+        "variants.60-bp-grind.clubs.lw.length_in": "35",
+        "variants.60-bp-grind.clubs.lw.lie_deg": "64",
+        "variants.60-bp-grind.clubs.lw.bounce_deg": "13° BP-Grind",
+        "variants.60-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.60-bp-grind.clubs.lw.offset_mm": "0.025\"",
+        "variants.62-c-grind.clubs.lw.loft_deg": "62°",
+        "variants.62-c-grind.clubs.lw.length_in": "35",
+        "variants.62-c-grind.clubs.lw.lie_deg": "64",
+        "variants.62-c-grind.clubs.lw.bounce_deg": "10° C-Grind",
+        "variants.62-c-grind.clubs.lw.grind": "C-Grind",
+        "variants.62-c-grind.clubs.lw.offset_mm": "0.020\"",
+        "variants.62-bp-grind.clubs.lw.loft_deg": "62°",
+        "variants.62-bp-grind.clubs.lw.length_in": "35",
+        "variants.62-bp-grind.clubs.lw.lie_deg": "64",
+        "variants.62-bp-grind.clubs.lw.bounce_deg": "13° BP-Grind",
+        "variants.62-bp-grind.clubs.lw.grind": "BP-Grind",
+        "variants.62-bp-grind.clubs.lw.offset_mm": "0.020\""
+      }
+    },
+    {
+      "url": "https://thegolfnewsnet.com/ryan_ballengee/2022/01/31/pxg-0311-sugar-daddy-ii-wedges-look-to-deliver-versatility-forgiveness-and-plenty-of-spin-125156",
+      "title": "Golf News Net: PXG 0311 Sugar Daddy II wedges (31 January 2022)",
+      "retrieved_at": "2026-12-01T04:29:04Z",
+      "used": true,
+      "quoted": "# PXG 0311 Sugar Daddy II wedges look to deliver versatility, forgiveness and plenty of spin\n\nJanuary 31, 2022 Ryan Ballengee\n\nThere are two grinds available in the Sugar Daddy IIs: the BP Grind, which has 13 degrees of bounce, and the C Grind, which has 10 degrees of bounce. The great news is both grinds are available in every wedge loft from 50-62 degrees.\n\nThe PXG Sugar Daddy II wedges are $499 each, with the Xtreme Dark finish available for $100 more per club. The whole lineup is available starting Feb. 1.\n",
+      "read": {
+        "year": "January 31, 2022; available starting Feb. 1",
+        "bp_bounce": "13 degrees",
+        "c_bounce": "10 degrees"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "variants.50-c-grind.clubs.gw.offset_mm",
+      "printed": "0.050\"",
+      "value": 1.27,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.50-c-grind.clubs.gw.length_in",
+      "printed": "35½",
+      "value": 35.5,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.50-bp-grind.clubs.gw.offset_mm",
+      "printed": "0.050\"",
+      "value": 1.27,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.50-bp-grind.clubs.gw.length_in",
+      "printed": "35½",
+      "value": 35.5,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.52-c-grind.clubs.gw.offset_mm",
+      "printed": "0.045\"",
+      "value": 1.14,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.52-c-grind.clubs.gw.length_in",
+      "printed": "35½",
+      "value": 35.5,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.52-bp-grind.clubs.gw.offset_mm",
+      "printed": "0.045\"",
+      "value": 1.14,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.52-bp-grind.clubs.gw.length_in",
+      "printed": "35½",
+      "value": 35.5,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.54-c-grind.clubs.sw.offset_mm",
+      "printed": "0.040\"",
+      "value": 1.02,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.54-c-grind.clubs.sw.length_in",
+      "printed": "35¼",
+      "value": 35.25,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.54-bp-grind.clubs.sw.offset_mm",
+      "printed": "0.040\"",
+      "value": 1.02,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.54-bp-grind.clubs.sw.length_in",
+      "printed": "35¼",
+      "value": 35.25,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.56-c-grind.clubs.sw.offset_mm",
+      "printed": "0.035\"",
+      "value": 0.89,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.56-c-grind.clubs.sw.length_in",
+      "printed": "35¼",
+      "value": 35.25,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.56-bp-grind.clubs.sw.offset_mm",
+      "printed": "0.035\"",
+      "value": 0.89,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.56-bp-grind.clubs.sw.length_in",
+      "printed": "35¼",
+      "value": 35.25,
+      "rule": "a printed fraction written as a decimal"
+    },
+    {
+      "path": "variants.58-c-grind.clubs.lw.offset_mm",
+      "printed": "0.030\"",
+      "value": 0.76,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.58-bp-grind.clubs.lw.offset_mm",
+      "printed": "0.030\"",
+      "value": 0.76,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.60-c-grind.clubs.lw.offset_mm",
+      "printed": "0.025\"",
+      "value": 0.64,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.60-bp-grind.clubs.lw.offset_mm",
+      "printed": "0.025\"",
+      "value": 0.64,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.62-c-grind.clubs.lw.offset_mm",
+      "printed": "0.020\"",
+      "value": 0.51,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "variants.62-bp-grind.clubs.lw.offset_mm",
+      "printed": "0.020\"",
+      "value": 0.51,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://thegolfnewsnet.com/ryan_ballengee/2022/01/31/pxg-0311-sugar-daddy-ii-wedges-look-to-deliver-versatility-forgiveness-and-plenty-of-spin-125156",
+    "words": "January 31, 2022; available starting Feb. 1"
+  },
+  "answer": "FOUND club-set-pxg-sugar-daddy-ii-2022: 14 variants, values from 2 pages; blank: finish, shaft, grip, swing weight, hosel, head weight. Chrome and Xtreme Dark together. The Korea bounce cell does not assign a grind."
+}

@@ -8030,7 +8030,8 @@
       "type": "wedge",
       "source": "https://thegolfnewsnet.com/ryan_ballengee/2022/01/31/pxg-0311-sugar-daddy-ii-wedges-look-to-deliver-versatility-forgiveness-and-plenty-of-spin-125156",
       "note": "On sale 2022-02-01; maker name '0311 Sugar Daddy II'",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-sugar-daddy-ii-2022"
     },
     {
       "id": "club-set-pxg-sugar-daddy-iii-2024",
@@ -8042,7 +8043,8 @@
       "type": "wedge",
       "source": "https://www.pxg.com/blogs/the-range/artfully-engineered-100-milled-new-pxg-sugar-daddy-iii-wedges-are-a-beacon-of-quality-and-performance",
       "note": "Released 2024-08-07",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-sugar-daddy-iii-2024"
     },
     {
       "id": "club-set-pxg-battle-ready-ii-2023",
@@ -8054,7 +8056,8 @@
       "type": "putter",
       "source": "https://golf.com/gear/putters/pxg-irons-technology-new-battle-ready-ii-putters/",
       "note": "Launched 2023-07-12. Heads: Dagger+, Brandon, Mustang, Closer, Hercules (blades); Bat Attack, One & Done, Blackjack, Apache (mallets); Darkness black finish added 2024 and Torpedo head added 2025 as variants",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-battle-ready-ii-2023"
     },
     {
       "id": "club-set-pxg-black-hawk-2025",
@@ -8066,7 +8069,8 @@
       "type": "putter",
       "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
       "note": "Sold with the Wildcat set, launched Jan 2025",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-black-hawk-2025"
     },
     {
       "id": "club-set-pxg-torpedo-zt-2026",
