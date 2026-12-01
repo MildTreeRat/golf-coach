@@ -1,0 +1,74 @@
+{
+  "finding_id": "club-set-mizuno-jpx-one-hybrid-2026",
+  "kind": "club_set",
+  "make": "Mizuno",
+  "model": "JPX One Hybrid",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "Mizuno",
+      "model": "JPX One Hybrid",
+      "model_year": 2026,
+      "head_type": "hybrid",
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        17.0,
+        21.0
+      ],
+      "length_in": 40.75
+    },
+    {
+      "club": "4h",
+      "make": "Mizuno",
+      "model": "JPX One Hybrid",
+      "model_year": 2026,
+      "head_type": "hybrid",
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        20.0,
+        24.0
+      ],
+      "length_in": 40.25
+    },
+    {
+      "club": "5h",
+      "make": "Mizuno",
+      "model": "JPX One Hybrid",
+      "model_year": 2026,
+      "head_type": "hybrid",
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        23.0,
+        27.0
+      ],
+      "length_in": 39.75
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-hybrid/",
+      "title": "JPX ONE Hybrid - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.loft_range_deg",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:06:38Z",
+  "raw_dir": "raw/club-set-mizuno-jpx-one-hybrid-2026",
+  "notes": "The US page spells it JPX ONE Hybrid. The stored model stays JPX One Hybrid. The 6HY is printed at loft range 26-30, lie range 60.0–63.0 and 39.25\", and it is left out because there is no 6-hybrid slot. The table prints a loft range and no standard loft, so loft is blank. It prints a lie range and no standard lie, so lie is blank. Length is the one figure on each stored row. The Quick Switch adaptor is 4 degrees of loft adjustability. Custom Shafts and Custom Grips name more than one of each, so shaft, flex, weight and grip are blank. Dexterity is printed and has no field. The Japan release dates the utility 6 March 2026. The finish line there is black IP and mirror, more than one finish, so finish is blank. The US page prints no retail day, so the sweep note's 22 January is not stored. These figures are this page's table. Retailer tables that print one loft and one lie were not stored, because the maker's table names no standard."
+}

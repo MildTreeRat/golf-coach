@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 37,
+  "revision": 38,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -9432,6 +9432,80 @@
       "notes": "The US page spells it JPX ONE Fairways. The stored model stays JPX One Fairway. 3T is a 3-wood variant. The 9 is printed at loft range 22-26, lie range 59.5–62.5 and 41.75\", and it is left out because there is no 9-wood slot. The table prints a loft range and no standard loft, so loft is blank. It prints a lie range and no standard lie, so lie is blank. Length is the one figure on each stored row. The Quick Switch adaptor is 4 degrees of loft adjustability. Custom Shafts and Custom Grips name more than one of each, so shaft, flex, weight and grip are blank. The table lists 3T, 3, 5, 7 and 9, and it does not list a 3TW. Dexterity is printed and has no field. The Japan release dates the fairway 6 March 2026. The US page prints no retail day, so the sweep note's 22 January is not stored. These figures are this page's table, not the driver's."
     },
     {
+      "finding_id": "club-set-mizuno-jpx-one-hybrid-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "JPX One Hybrid",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "3h",
+          "make": "Mizuno",
+          "model": "JPX One Hybrid",
+          "model_year": 2026,
+          "head_type": "hybrid",
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            17.0,
+            21.0
+          ],
+          "length_in": 40.75
+        },
+        {
+          "club": "4h",
+          "make": "Mizuno",
+          "model": "JPX One Hybrid",
+          "model_year": 2026,
+          "head_type": "hybrid",
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            20.0,
+            24.0
+          ],
+          "length_in": 40.25
+        },
+        {
+          "club": "5h",
+          "make": "Mizuno",
+          "model": "JPX One Hybrid",
+          "model_year": 2026,
+          "head_type": "hybrid",
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            23.0,
+            27.0
+          ],
+          "length_in": 39.75
+        }
+      ],
+      "appearance": {
+        "head_shape": "hybrid"
+      },
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/jpx-one-series/jpx-one-hybrid/",
+          "title": "JPX ONE Hybrid - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:06:38Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.adjustable_hosel",
+            "clubs.*.loft_range_deg",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "raw_dir": "raw/club-set-mizuno-jpx-one-hybrid-2026",
+      "notes": "The US page spells it JPX ONE Hybrid. The stored model stays JPX One Hybrid. The 6HY is printed at loft range 26-30, lie range 60.0–63.0 and 39.25\", and it is left out because there is no 6-hybrid slot. The table prints a loft range and no standard loft, so loft is blank. It prints a lie range and no standard lie, so lie is blank. Length is the one figure on each stored row. The Quick Switch adaptor is 4 degrees of loft adjustability. Custom Shafts and Custom Grips name more than one of each, so shaft, flex, weight and grip are blank. Dexterity is printed and has no field. The Japan release dates the utility 6 March 2026. The finish line there is black IP and mirror, more than one finish, so finish is blank. The US page prints no retail day, so the sweep note's 22 January is not stored. These figures are this page's table. Retailer tables that print one loft and one lie were not stored, because the maker's table names no standard."
+    },
+    {
       "finding_id": "club-set-mizuno-jpx925-forged-2025",
       "kind": "club_set",
       "make": "Mizuno",
@@ -9779,6 +9853,366 @@
       "retrieved_at": "2026-11-18T23:11:13Z",
       "raw_dir": "raw/club-set-mizuno-jpx925-forged-2025",
       "notes": "Make, model and year as asked; Mizuno spells it JPX925 Forged (mizunogolf.com) and JPX 925 Forged (its EMEA and press pages). Year 2025 is the US and European launch (golf.com: pre-order Jan. 24, retail Feb. 6; Mizuno's UK release: available from 3 February 2025); it was sold in Japan from autumn 2024 (golf.com; tourspecgolf.com: 'Release Date: Mid-late September 2024'). Loft, lie, offset (printed in inches, converted) and length are Mizuno's own table, 4 to GW; the Forged Black's table is identical, so its variant holds no clubs (Mizuno: RH only). Bounce is retailers': tourspecgolf.com prints 5 to GW and Carl's Golfland 4 to GW, agreeing on 5 to GW, so the 4 iron's 2 deg is Carl's alone; Mizuno prints none. Carl's also prints lies 0.5 deg flatter (60 to 63) and larger offsets (0.155 to 0.094 in) than Mizuno, whose figures are kept. Stock shaft, flex and shaft material are blank: Mizuno's regional listings each name a different one (EMEA N.S. Pro Modus Tour 115 S and MMT 85 R; Mizuno USA MMT 85 Stiff, C Taper Lite Reg/Stiff; the Black set Dynamic Gold Mid 115 Tour Issue S400 Black), and mizunogolf.com lists custom options without a stock one. The grip MCC Teams Black/Grey is the EMEA 5-PW set's (both EMEA listings print it); the 4 iron and GW grips are blank (Carl's: 'Golf Pride MCC Black/Grey'). head_shape is cavity from Mizuno's 'Type: MIDSIZE CAVITY'. Swing weight, head weight, total weight and hex colours were not printed by any page read; tourspecgolf.com's balance (D0 to D3) and 7 iron club weights are per Japanese-market shaft and kept in raw only."
+    },
+    {
+      "finding_id": "club-set-mizuno-pro-fli-hi-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "Pro Fli-Hi",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "2i",
+          "make": "Mizuno",
+          "model": "Pro Fli-Hi",
+          "model_year": 2026,
+          "head_type": "Tour Long Iron",
+          "set_composition": "2 Iron, 3 Iron, 4 Iron",
+          "loft_deg": 16.5,
+          "lie_deg": 59.5,
+          "bounce_deg": 0.0,
+          "offset_mm": 4.5,
+          "length_in": 40.0
+        },
+        {
+          "club": "3i",
+          "make": "Mizuno",
+          "model": "Pro Fli-Hi",
+          "model_year": 2026,
+          "head_type": "Tour Long Iron",
+          "set_composition": "2 Iron, 3 Iron, 4 Iron",
+          "loft_deg": 19.0,
+          "lie_deg": 60.0,
+          "bounce_deg": 0.0,
+          "offset_mm": 4.39,
+          "length_in": 39.5
+        },
+        {
+          "club": "4i",
+          "make": "Mizuno",
+          "model": "Pro Fli-Hi",
+          "model_year": 2026,
+          "head_type": "Tour Long Iron",
+          "set_composition": "2 Iron, 3 Iron, 4 Iron",
+          "loft_deg": 21.5,
+          "lie_deg": 60.5,
+          "bounce_deg": 1.0,
+          "offset_mm": 4.29,
+          "length_in": 39.0
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-fli-hi/",
+          "title": "Mizuno Pro Fli-Hi - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:06:38Z",
+          "fields": [
+            "clubs.*",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://usa.mizuno.com/golf-mizuno-pro-26-fli-hi",
+          "title": "Mizuno Pro 26 FLI HI Golf Iron, Right Hand",
+          "retrieved_at": "2026-12-01T01:06:38Z",
+          "fields": [
+            "clubs.*.set_composition"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "raw_dir": "raw/club-set-mizuno-pro-fli-hi-2026",
+      "notes": "The golf site spells it MIZUNO PRO FLI-HI and the shop spells it Mizuno Pro 26 FLI HI. The stored model stays Pro Fli-Hi. The shop's Pro 26 names the year. The hero image sits under 2026/01. The sweep note's January is not stored as a day. The clubs are the 2, 3 and 4 irons. Offset is printed in inches and stored in millimetres. Bounce 0 on the 2 and the 3 is the table's printed figure. The sentence that bounce increased by a degree is not a bounce. Custom Shafts name more than one, so shaft, flex, weight and grip are blank. The shop lists only Tensei 1K Black Hybrid 85 in Stiff and X-Stiff, and the spec page lists more, so that shaft is not stored. The spec page says 26 grams of internal tungsten and a gunmetal finish. The shop says 23 grams and a black ion finish. They disagree, so neither figure is stored, and neither gram figure is a head weight. Hollow body leaves the head shape blank. The head type is the page's Tour Long Iron. These figures are this page's table."
+    },
+    {
+      "finding_id": "club-set-mizuno-pro-m-13-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "Pocket Cavity Grain Flow Forged",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 22.0,
+          "lie_deg": 60.5,
+          "bounce_deg": 2.0,
+          "length_in": 38.75
+        },
+        {
+          "club": "5i",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "Pocket Cavity Grain Flow Forged",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 25.0,
+          "lie_deg": 61.0,
+          "bounce_deg": 3.0,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "Micro-Slot Grain Flow Forged",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 28.0,
+          "lie_deg": 61.5,
+          "bounce_deg": 4.0,
+          "length_in": 37.75
+        },
+        {
+          "club": "7i",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "Micro-Slot Grain Flow Forged",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 32.0,
+          "lie_deg": 62.0,
+          "bounce_deg": 5.0,
+          "length_in": 37.25
+        },
+        {
+          "club": "8i",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "Micro-Slot Grain Flow Forged",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 36.0,
+          "lie_deg": 62.5,
+          "bounce_deg": 6.0,
+          "length_in": 36.75
+        },
+        {
+          "club": "9i",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "One-Piece 1025 Elite Forging",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 40.0,
+          "lie_deg": 63.0,
+          "bounce_deg": 7.0,
+          "length_in": 36.25
+        },
+        {
+          "club": "pw",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "One-Piece 1025 Elite Forging",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 44.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 8.0,
+          "length_in": 35.75
+        },
+        {
+          "club": "gw",
+          "make": "Mizuno",
+          "model": "Pro M-13",
+          "model_year": 2026,
+          "head_type": "One-Piece 1025 Elite Forging",
+          "set_composition": "4-iron to wedge",
+          "loft_deg": 48.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 9.0,
+          "length_in": 35.5
+        }
+      ],
+      "appearance": {
+        "finish": "satin"
+      },
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m13/",
+          "title": "Mizuno Pro M-13 - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:06:38Z",
+          "fields": [
+            "clubs.*",
+            "clubs.4i.head_type",
+            "clubs.5i.head_type",
+            "clubs.6i.head_type",
+            "clubs.7i.head_type",
+            "clubs.8i.head_type",
+            "clubs.9i.head_type",
+            "clubs.pw.head_type",
+            "clubs.gw.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.length_in",
+            "appearance.finish"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "raw_dir": "raw/club-set-mizuno-pro-m-13-2026",
+      "notes": "The page spells it MIZUNO PRO M-13 IRONS. The stored model stays Pro M-13. The hero image sits under 2026/01. The page prints no retail day, so the sweep note's 5 January is not stored. The set is 4 through GW. There is no sand wedge or lob wedge on the table. Length is the column headed 60 Deg Length. Offset is not on the table. Head type is the construction the page names for that part of the set: pocket cavity on the 4 and 5, micro-slot on the 6, 7 and 8, one-piece on the 9, PW and GW. The set is not called a cavity back, a players cavity, a blade or a game improvement, so head shape is blank. The finish is Nickel Chrome Satin Brush, stored as satin. The shafts and grips are a long custom list, more than one of each, so shaft, flex, weight and grip are blank. 0.3 mm and 1.37 mm are face thickness and have no field. Loft/Lie Adjustments is the fitting section, and the page does not say the hosel is adjustable."
+    },
+    {
+      "finding_id": "club-set-mizuno-pro-m-15-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "Pro M-15",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "4i",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Multi-Material Hollow Construction",
+          "set_composition": "4–GW",
+          "loft_deg": 20.0,
+          "lie_deg": 60.5,
+          "bounce_deg": 2.0,
+          "length_in": 38.75
+        },
+        {
+          "club": "5i",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Multi-Material Hollow Construction",
+          "set_composition": "4–GW",
+          "loft_deg": 23.0,
+          "lie_deg": 61.0,
+          "bounce_deg": 3.0,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Multi-Material Hollow Construction",
+          "set_composition": "4–GW",
+          "loft_deg": 26.0,
+          "lie_deg": 61.5,
+          "bounce_deg": 4.0,
+          "length_in": 37.75
+        },
+        {
+          "club": "7i",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Multi-Material Hollow Construction",
+          "set_composition": "4–GW",
+          "loft_deg": 29.0,
+          "lie_deg": 62.0,
+          "bounce_deg": 5.0,
+          "length_in": 37.25
+        },
+        {
+          "club": "8i",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Multi-Material Hollow Construction",
+          "set_composition": "4–GW",
+          "loft_deg": 33.0,
+          "lie_deg": 62.5,
+          "bounce_deg": 6.0,
+          "length_in": 36.75
+        },
+        {
+          "club": "9i",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Partial Hollow 1025E Forging",
+          "set_composition": "4–GW",
+          "loft_deg": 38.0,
+          "lie_deg": 63.0,
+          "bounce_deg": 7.0,
+          "length_in": 36.25
+        },
+        {
+          "club": "pw",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Partial Hollow 1025E Forging",
+          "set_composition": "4–GW",
+          "loft_deg": 43.0,
+          "lie_deg": 63.5,
+          "bounce_deg": 8.0,
+          "length_in": 35.75
+        },
+        {
+          "club": "gw",
+          "make": "Mizuno",
+          "model": "Pro M-15",
+          "model_year": 2026,
+          "head_type": "Partial Hollow 1025E Forging",
+          "set_composition": "4–GW",
+          "loft_deg": 48.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 9.0,
+          "length_in": 35.5
+        }
+      ],
+      "appearance": {
+        "finish": "satin"
+      },
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m15/",
+          "title": "Mizuno Pro M-15 - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:06:38Z",
+          "fields": [
+            "clubs.*",
+            "clubs.4i.head_type",
+            "clubs.5i.head_type",
+            "clubs.6i.head_type",
+            "clubs.7i.head_type",
+            "clubs.8i.head_type",
+            "clubs.9i.head_type",
+            "clubs.pw.head_type",
+            "clubs.gw.head_type",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.bounce_deg",
+            "clubs.*.length_in",
+            "appearance.finish"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "raw_dir": "raw/club-set-mizuno-pro-m-15-2026",
+      "notes": "The page spells it MIZUNO PRO M-15 IRONS. The stored model stays Pro M-15. The hero image sits under 2026/01. The page prints no retail day, so the sweep note's 5 January is not stored. The set is 4 through GW, and the page says RH only. Dexterity has no field. There is no sand wedge or lob wedge on the table. Length is the column headed 60 Deg Length. Offset is not on the table. Head type is the construction the page names for that part of the set: multi-material hollow on the 4 through 8, partial hollow 1025E on the 9, PW and GW. Hollow construction leaves the head shape blank. The finish is Nickel Chrome Satin, stored as satin. 51 g and 50.3 g are suspended tungsten in the long irons and the mid irons, two figures, and neither is a head weight. The shafts and grips are a long custom list, more than one of each, so shaft, flex, weight and grip are blank. Loft/Lie Adjustments is the fitting section, and the page does not say the hosel is adjustable. These figures are this page's table."
     },
     {
       "finding_id": "club-set-odyssey-ai-dual-2026",

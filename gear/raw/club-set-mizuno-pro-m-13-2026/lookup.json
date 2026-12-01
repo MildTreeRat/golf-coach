@@ -1,0 +1,90 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Mizuno",
+    "model": "Pro M-13",
+    "model_year": 2026,
+    "notes": "unveiled Jan 5 2026. Start: https://www.golfmonthly.com/news/wow-mizuno-adds-to-iron-family-with-stunning-new-options-for-2026"
+  },
+  "searches": [
+    {
+      "query": "Mizuno Pro M-13 2026 iron specifications site:mizunogolf.com",
+      "results": [
+        {
+          "title": "club-specification - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m13/club-specification/"
+        },
+        {
+          "title": "Mizuno Pro M-13 - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m13/"
+        },
+        {
+          "title": "Notice Regarding Mizuno Pro M-13 Irons",
+          "url": "https://mizunogolf.com/us/notice-regarding-mizuno-pro-m-13-irons/"
+        },
+        {
+          "title": "club-specification Canada",
+          "url": "https://mizunogolf.com/ca/golf-clubs/mp-series/mizuno-pro-m13/club-specification/"
+        },
+        {
+          "title": "club-specification Australia",
+          "url": "https://mizunogolf.com/au/golf-clubs/mp-series/mizuno-pro-m13/club-specification/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m13/",
+      "title": "Mizuno Pro M-13 - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "used": true,
+      "quoted": "Page image: https://mizunogolf.com/us/wp-content/uploads/sites/5/2026/01/202601mizuno-pro-m13-hero-desktop-1.webp\n\n# MIZUNO PRO M-13 IRONS\n\n## Legacy Redefined\n\nThe M-13, successor to the Mizuno Pro 243, combines traditional head shaping with modern construction to create a set that offers more speed through the long irons and greater precision in the scoring clubs. Its three-part forging story adapts performance across the bag while preserving a consistent feel and look from 4-iron to wedge.\n\n### Pocket Cavity Grain Flow Forged (4–5 Iron)\n\nThe 4 and 5 irons utilise a Pocket Cavity Grain Flow Forged construction, combining Chromoly 4120 with 431 stainless steel to deliver increased strength and higher ball speed potential in the long irons.\n\n### Micro-Slot Grain Flow Forged (6–8 Iron)\n\nThe 6, 7 and 8 irons feature a Micro-Slot Grain Flow Forged construction with a face 0.3mm thinner than the previous generation, increasing face flex to deliver controlled ball speed with mid-to-high COR performance\n\n### One-Piece 1025 Elite Forging (9-GW)\n\nFrom 9-iron through to gap wedge, a one-piece Grain Flow Forged 1025 Elite construction prioritises precision, trajectory control and the soft, stable impact feel synonymous with Mizuno's scoring irons.\n\n### Contour Ellipse Face\n\nThis multi-material construction enables Mizuno's thinnest-ever Contour Ellipse Face at 1.37mm, approximately 35% thinner than the Mizuno Pro 243.\n\n## Nickel Chrome Satin Brush Finish\n\nA Nickel Chrome Satin Brush finish reduces glare at address while reinforcing the refined, premium appearance expected of the Mizuno Pro line.\n\n#### Mizuno Pro M-13 Irons Specification\n\n| Club # | Loft ° | Lie Angle | 60 Deg Length (inch) | Bounce ° |\n| --- | --- | --- | --- | --- |\n| 4 | 22 | 60.5 | 38.75 | 2 |\n| 5 | 25 | 61 | 38.25 | 3 |\n| 6 | 28 | 61.5 | 37.75 | 4 |\n| 7 | 32 | 62 | 37.25 | 5 |\n| 8 | 36 | 62.5 | 36.75 | 6 |\n| 9 | 40 | 63 | 36.25 | 7 |\n| PW | 44 | 63.5 | 35.75 | 8 |\n| GW | 48 | 64 | 35.5 | 9 |\n\nDexterity: RH & LH: 4–GW\n\nShaft headings on the same page include Aerotech Steelfiber i110, i70 and i95; KBS $-Taper Chrome, C-Taper Lite, C-Taper, PGI, Tour Black PVD, Tour Lite Black PVD, Tour Lite, Tour, and Tour V; Mitsubishi Chemical MMT 105, 55, 65 and 85; Nippon N.S. Pro 950GH NEO, Modus Tour 105, 115, 120 and 125, and Zelos7; True Temper AMT Black, AMT Silver, Dynamic Gold 105, 120, 95, Mid 100, Mid 115, Dynamic Gold, Tour Issue and X7, Project X LZ, Project X LZ Blackout, Project X Red and Project X; UST Mamiya Recoil Dart and Recoil SW. Several are marked Up Charge Shaft. Grips listed include Golf Pride Tour Velvet Full Cord, Tour Velvet 360, Tour Velvet, Tour Velvet Plus 4, Z Grip ALIGN, MCC Plus 4 ALIGN, and more.\n",
+      "read": {
+        "clubs.4i.loft_deg": "22",
+        "clubs.4i.lie_deg": "60.5",
+        "clubs.4i.length_in": "38.75",
+        "clubs.4i.bounce_deg": "2",
+        "clubs.5i.loft_deg": "25",
+        "clubs.5i.lie_deg": "61",
+        "clubs.5i.length_in": "38.25",
+        "clubs.5i.bounce_deg": "3",
+        "clubs.6i.loft_deg": "28",
+        "clubs.6i.lie_deg": "61.5",
+        "clubs.6i.length_in": "37.75",
+        "clubs.6i.bounce_deg": "4",
+        "clubs.7i.loft_deg": "32",
+        "clubs.7i.lie_deg": "62",
+        "clubs.7i.length_in": "37.25",
+        "clubs.7i.bounce_deg": "5",
+        "clubs.8i.loft_deg": "36",
+        "clubs.8i.lie_deg": "62.5",
+        "clubs.8i.length_in": "36.75",
+        "clubs.8i.bounce_deg": "6",
+        "clubs.9i.loft_deg": "40",
+        "clubs.9i.lie_deg": "63",
+        "clubs.9i.length_in": "36.25",
+        "clubs.9i.bounce_deg": "7",
+        "clubs.pw.loft_deg": "44",
+        "clubs.pw.lie_deg": "63.5",
+        "clubs.pw.length_in": "35.75",
+        "clubs.pw.bounce_deg": "8",
+        "clubs.gw.loft_deg": "48",
+        "clubs.gw.lie_deg": "64",
+        "clubs.gw.length_in": "35.5",
+        "clubs.gw.bounce_deg": "9",
+        "clubs.4i.head_type": "Pocket Cavity Grain Flow Forged (4–5 Iron)",
+        "clubs.6i.head_type": "Micro-Slot Grain Flow Forged (6–8 Iron)",
+        "clubs.9i.head_type": "One-Piece 1025 Elite Forging (9-GW)",
+        "clubs.*.set_composition": "from 4-iron to wedge",
+        "appearance.finish": "Nickel Chrome Satin Brush Finish"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m13/",
+    "words": "hero image path 2026/01/202601mizuno-pro-m13-hero-desktop-1.webp"
+  },
+  "answer": "FOUND club-set-mizuno-pro-m-13-2026: 8 slots, loft, lie, bounce and length from the US page; blank: offset, shaft, grip, head shape. Finish is satin."
+}

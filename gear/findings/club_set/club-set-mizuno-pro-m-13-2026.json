@@ -1,0 +1,140 @@
+{
+  "finding_id": "club-set-mizuno-pro-m-13-2026",
+  "kind": "club_set",
+  "make": "Mizuno",
+  "model": "Pro M-13",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "Pocket Cavity Grain Flow Forged",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 22.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 2.0,
+      "length_in": 38.75
+    },
+    {
+      "club": "5i",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "Pocket Cavity Grain Flow Forged",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 25.0,
+      "lie_deg": 61.0,
+      "bounce_deg": 3.0,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "Micro-Slot Grain Flow Forged",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 28.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 4.0,
+      "length_in": 37.75
+    },
+    {
+      "club": "7i",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "Micro-Slot Grain Flow Forged",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 32.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 5.0,
+      "length_in": 37.25
+    },
+    {
+      "club": "8i",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "Micro-Slot Grain Flow Forged",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 36.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 6.0,
+      "length_in": 36.75
+    },
+    {
+      "club": "9i",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "One-Piece 1025 Elite Forging",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 40.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 7.0,
+      "length_in": 36.25
+    },
+    {
+      "club": "pw",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "One-Piece 1025 Elite Forging",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 44.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 8.0,
+      "length_in": 35.75
+    },
+    {
+      "club": "gw",
+      "make": "Mizuno",
+      "model": "Pro M-13",
+      "model_year": 2026,
+      "head_type": "One-Piece 1025 Elite Forging",
+      "set_composition": "4-iron to wedge",
+      "loft_deg": 48.0,
+      "lie_deg": 64.0,
+      "bounce_deg": 9.0,
+      "length_in": 35.5
+    }
+  ],
+  "appearance": {
+    "finish": "satin"
+  },
+  "sources": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m13/",
+      "title": "Mizuno Pro M-13 - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "fields": [
+        "clubs.*",
+        "clubs.4i.head_type",
+        "clubs.5i.head_type",
+        "clubs.6i.head_type",
+        "clubs.7i.head_type",
+        "clubs.8i.head_type",
+        "clubs.9i.head_type",
+        "clubs.pw.head_type",
+        "clubs.gw.head_type",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.length_in",
+        "appearance.finish"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:06:38Z",
+  "raw_dir": "raw/club-set-mizuno-pro-m-13-2026",
+  "notes": "The page spells it MIZUNO PRO M-13 IRONS. The stored model stays Pro M-13. The hero image sits under 2026/01. The page prints no retail day, so the sweep note's 5 January is not stored. The set is 4 through GW. There is no sand wedge or lob wedge on the table. Length is the column headed 60 Deg Length. Offset is not on the table. Head type is the construction the page names for that part of the set: pocket cavity on the 4 and 5, micro-slot on the 6, 7 and 8, one-piece on the 9, PW and GW. The set is not called a cavity back, a players cavity, a blade or a game improvement, so head shape is blank. The finish is Nickel Chrome Satin Brush, stored as satin. The shafts and grips are a long custom list, more than one of each, so shaft, flex, weight and grip are blank. 0.3 mm and 1.37 mm are face thickness and have no field. Loft/Lie Adjustments is the fitting section, and the page does not say the hosel is adjustable."
+}

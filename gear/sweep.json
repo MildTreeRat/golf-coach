@@ -5534,7 +5534,8 @@
       "type": "hybrid",
       "source": "https://golf.com/gear/drivers/mizuno-launches-jpx-one-woods-nanoalloy-driver",
       "note": "retail Jan 22 2026; the name is sold as more than one club type that year, so the type word is in the model",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-mizuno-jpx-one-hybrid-2026"
     },
     {
       "id": "club-set-mizuno-pro-fli-hi-2022",
@@ -5582,7 +5583,8 @@
       "type": "utility",
       "source": "https://www.golfmagic.com/equipment/news/mizuno-gives-easy-power-facelift-new-pro-fli-hi-driving-iron",
       "note": "launched Jan 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-mizuno-pro-fli-hi-2026"
     },
     {
       "id": "club-set-mizuno-jpx923-hot-metal-2022",
@@ -5775,7 +5777,8 @@
       "type": "irons",
       "source": "https://www.golfmonthly.com/news/wow-mizuno-adds-to-iron-family-with-stunning-new-options-for-2026",
       "note": "unveiled Jan 5 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-mizuno-pro-m-13-2026"
     },
     {
       "id": "club-set-mizuno-pro-m-15-2026",
@@ -5787,7 +5790,8 @@
       "type": "irons",
       "source": "https://www.golfmonthly.com/news/wow-mizuno-adds-to-iron-family-with-stunning-new-options-for-2026",
       "note": "unveiled Jan 5 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-mizuno-pro-m-15-2026"
     },
     {
       "id": "club-set-mizuno-pro-s-4-2026",

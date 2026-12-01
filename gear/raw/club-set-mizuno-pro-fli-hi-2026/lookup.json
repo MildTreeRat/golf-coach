@@ -1,0 +1,122 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Mizuno",
+    "model": "Pro Fli-Hi",
+    "model_year": 2026,
+    "notes": "launched Jan 2026. Start: https://www.golfmagic.com/equipment/news/mizuno-gives-easy-power-facelift-new-pro-fli-hi-driving-iron"
+  },
+  "searches": [
+    {
+      "query": "Mizuno Pro Fli-Hi 2026 specifications site:mizunogolf.com OR site:mizuno.com",
+      "results": [
+        {
+          "title": "Mizuno Pro 26 FLI HI Golf Iron, Right Hand",
+          "url": "https://usa.mizuno.com/golf-mizuno-pro-26-fli-hi"
+        },
+        {
+          "title": "club-specification - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-fli-hi/club-specification/"
+        },
+        {
+          "title": "Mizuno Pro 26 FLI HI Golf Iron, Left Hand - Mizuno USA",
+          "url": "https://usa.mizuno.com/golf-mizuno-pro-26-fli-hi-left-hand"
+        },
+        {
+          "title": "MIZUNO PRO FLI-HI Korea",
+          "url": "https://kor.mizuno.com/product/%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B9%99%EC%95%84%EC%9D%B4%EC%96%B826-mizuno-pro-fli-hi/11041/"
+        },
+        {
+          "title": "MIZUNO INTRODUCES THE NEW MIZUNO PRO IRONS (2023, earlier generation)",
+          "url": "https://usa.mizuno.com/blog/theinsider/2023/10/16/mizuno-introduces-new-mizuno-pro-irons-new-era-forging/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-fli-hi/",
+      "title": "Mizuno Pro Fli-Hi - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "used": true,
+      "quoted": "# MIZUNO PRO FLI-HI\n\n## Tour Long Iron\n\nThe Mizuno Pro Fli-Hi has become a fixture with the majority of Mizuno's tour players. An easy launching, powerful long iron replacement that flows seamlessly into either the Mizuno Pro M13, M15 or full iron set. With a chassis now fully upgraded to 4335+ Nickel Chromoly for elevated ball speeds.\n\n### INTERNAL TUNGSTEN WEIGHTING\n\n26 grams of weight low in the head for elevated launch compared to traditional long irons.\n\n### NICKEL CHROMOLY 4335+ HOLLOW BODY CONSTRUCTION:\n\nUtilizing a heat-treated ultra high strength Chromolly for elevated average ball speeds, with a more pliable body and bendable hosel.\n\n### INCREASED BOUNCE ANGLE\n\nIncreased by a degree for improved turf interaction.\n\n## Gunmetal Finish\n\nFrames the ball perfectly at address and provides a slimmer, more compact look.\n\n#### Mizuno Pro Fli-Hi Specification\n\n| Club # | Length (inch) | Loft ° | Lie Angle | Bounce | Offset (inch) |\n| --- | --- | --- | --- | --- | --- |\n| Mizuno Pro Fli-Hi 2 | 40 | 16.5 | 59.5 | 0 | 0.177 |\n| Mizuno Pro Fli-Hi 3 | 39.5 | 19 | 60 | 0 | 0.173 |\n| Mizuno Pro Fli-Hi 4 | 39 | 21.5 | 60.5 | 1 | 0.169 |\n\nDexterity: RH 2-4 LH 2-3 #4 is available as custom only for LH\n\n#### Aerotech Steelfibre HLS880 Steel/Graphite\nF3 90g, F4 90g, F5 90g\n\n#### Mitsubishi Chemical Tensei 1K Black 85 Hybrid Graphite\nS 87g, X 91g\n\n#### Mitsubishi Chemical Tensei 1K Blue 75 Hybrid Graphite\nR 75.5g, S 78.5g\n\n#### Nippon N.S. Pro Modus 3 Hybrid Graphite (Up Charge Shaft)\nS 91g, X 101g\n\n#### True Temper Denali Frost Blue 40/50 Graphite\nL 53g\n\n#### True Temper Denali Frost Blue 60/70 Graphite\nR 72g, A 64g, R 65g\n\n#### UST HeLIUM NanoCore 50\nF1 - Ladies 53g\n\n#### Ventus Velocore+ Black Graphite (Up Charge Shaft)\nX 94g\n\n#### Ventus Velocore+ Blue Graphite (Up Charge Shaft)\nS 75g\n\nGrips listed include Golf Pride Z Grip ALIGN, MCC Plus 4 ALIGN, Tour Velvet ALIGN, MCC ALIGN, Z Grip Cord, CP2 Wrap, MCC Plus 4 Blue, M-31 360, Lamkin UTX+, Lamkin UT+, Winn Dri-Tac Wrap, and several more.\n\nHero image path: /2026/01/202601mp-fli-hi-hero-desktop-scaled-1.webp\n",
+      "read": {
+        "clubs.2i.length_in": "40",
+        "clubs.2i.loft_deg": "16.5",
+        "clubs.2i.lie_deg": "59.5",
+        "clubs.2i.bounce_deg": "0",
+        "clubs.2i.offset_mm": "0.177 inch",
+        "clubs.3i.length_in": "39.5",
+        "clubs.3i.loft_deg": "19",
+        "clubs.3i.lie_deg": "60",
+        "clubs.3i.bounce_deg": "0",
+        "clubs.3i.offset_mm": "0.173 inch",
+        "clubs.4i.length_in": "39",
+        "clubs.4i.loft_deg": "21.5",
+        "clubs.4i.lie_deg": "60.5",
+        "clubs.4i.bounce_deg": "1",
+        "clubs.4i.offset_mm": "0.169 inch",
+        "clubs.*.head_type": "Tour Long Iron"
+      }
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-fli-hi/club-specification/",
+      "title": "club-specification - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "used": true,
+      "quoted": "#### Mizuno Pro Fli-Hi Specification\n\n| Club # | Length (inch) | Loft ° | Lie Angle | Bounce | Offset (inch) |\n| --- | --- | --- | --- | --- | --- |\n| Mizuno Pro Fli-Hi 2 | 40 | 16.5 | 59.5 | 0 | 0.177 |\n| Mizuno Pro Fli-Hi 3 | 39.5 | 19 | 60 | 0 | 0.173 |\n| Mizuno Pro Fli-Hi 4 | 39 | 21.5 | 60.5 | 1 | 0.169 |\n\nDexterity: RH 2-4 LH 2-3 #4 is available as custom only for LH\n",
+      "read": {
+        "clubs.2i.length_in": "40",
+        "clubs.2i.loft_deg": "16.5",
+        "clubs.2i.lie_deg": "59.5",
+        "clubs.2i.bounce_deg": "0",
+        "clubs.2i.offset_mm": "0.177 inch",
+        "clubs.3i.length_in": "39.5",
+        "clubs.3i.loft_deg": "19",
+        "clubs.3i.lie_deg": "60",
+        "clubs.3i.bounce_deg": "0",
+        "clubs.3i.offset_mm": "0.173 inch",
+        "clubs.4i.length_in": "39",
+        "clubs.4i.loft_deg": "21.5",
+        "clubs.4i.lie_deg": "60.5",
+        "clubs.4i.bounce_deg": "1",
+        "clubs.4i.offset_mm": "0.169 inch"
+      }
+    },
+    {
+      "url": "https://usa.mizuno.com/golf-mizuno-pro-26-fli-hi",
+      "title": "Mizuno Pro 26 FLI HI Golf Iron, Right Hand",
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "used": true,
+      "quoted": "# Mizuno Pro 26 FLI HI Golf Iron, Right Hand\n\nShaft Material: Graphite\n\nShaft Option:\nTensei 1K Black Hybrid 85 Stiff\nTensei 1K Black Hybrid 85 X-Stiff\n\nSet Makeup:\n2 Iron\n3 Iron\n4 Iron\n\n- Internal Tungsten Weighting: 23 grams of weight low in the head for elevated launch compared to traditional long irons.\n- Black Ion Finish: Fully blacked-out plating creates the illusion of a more compact profile.\n- Increased Bounce Angle: Increased by a degree for improved turf interaction and tour confirmed.\n- Hybrid Muscle Back: A high performance hollow body hybrid structure is formed by utilizing a Grain Flow Forged Chromoly Face and neck part, fused to multi-material body\n- Hollow Body Construction: Achieves optimized weighting through multi-piece construction\n",
+      "read": {
+        "clubs.*.set_composition": "2 Iron, 3 Iron, 4 Iron"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.2i.offset_mm",
+      "printed": "0.177 inch",
+      "value": 4.5,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": "0.173 inch",
+      "value": 4.39,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": "0.169 inch",
+      "value": 4.29,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://usa.mizuno.com/golf-mizuno-pro-26-fli-hi",
+    "words": "Mizuno Pro 26 FLI HI"
+  },
+  "answer": "FOUND club-set-mizuno-pro-fli-hi-2026: 3 slots, loft, lie, bounce, offset and length from the US golf page; blank: shaft, grip, finish, head shape, head weight."
+}

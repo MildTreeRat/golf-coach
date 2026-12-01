@@ -1,0 +1,89 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Mizuno",
+    "model": "Pro M-15",
+    "model_year": 2026,
+    "notes": "unveiled Jan 5 2026. Start: https://www.golfmonthly.com/news/wow-mizuno-adds-to-iron-family-with-stunning-new-options-for-2026"
+  },
+  "searches": [
+    {
+      "query": "Mizuno Pro M-15 2026 iron specifications site:mizunogolf.com",
+      "results": [
+        {
+          "title": "club-specification - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m15/club-specification/"
+        },
+        {
+          "title": "Mizuno Pro M-15 - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m15/"
+        },
+        {
+          "title": "Mizuno Pro M-15 UK",
+          "url": "https://mizunogolf.com/uk/golf-clubs/mp-series/mizuno-pro-m15/"
+        },
+        {
+          "title": "club-specification UK",
+          "url": "https://mizunogolf.com/uk/golf-clubs/mp-series/mizuno-pro-m15/club-specification/"
+        },
+        {
+          "title": "club-specification Canada",
+          "url": "https://mizunogolf.com/ca/golf-clubs/mp-series/mizuno-pro-m15/club-specification/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m15/",
+      "title": "Mizuno Pro M-15 - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:06:38Z",
+      "used": true,
+      "quoted": "Page image: https://mizunogolf.com/us/wp-content/uploads/sites/5/2026/01/202601mizuno-pro-m15-hero-desktop.webp\n\n# MIZUNO PRO M-15 IRONS\n\n## Legacy Redefined\n\nThe M-15, successor to the Mizuno Pro 245, offers a fully integrated progression of performance from long iron to wedge.\n\n### Suspended Tungsten Weighting\n\nTo enhance launch and stability, 51g of tungsten in the long irons and 50.3g in the mid irons is strategically suspended within the head.\n\n### Multi-Material Hollow Construction (4–8 Iron)\n\nLong and mid irons combine a Grain Flow Forged 4135+ Chromoly face and neck with a stainless steel back piece, increasing rebound efficiency and supporting higher ball speeds across the hollow construction.\n\n### Partial Hollow 1025E Forging (9–GW)\n\nFrom 9-iron to gap wedge, the M-15 transitions into a partial hollow Grain Flow Forged 1025E HD body with a stainless steel back.\n\n## Nickel Chrome Satin Finish\n\nA Premium Nickel Chrome Satin finish completes the design, reducing glare while reinforcing the contemporary, tour-informed shaping of the Mizuno Pro M-15.\n\n#### Mizuno Pro M-15 Irons Specification\n\n| Club # | Loft ° | Lie Angle | 60 Deg Length (inch) | Bounce ° |\n| --- | --- | --- | --- | --- |\n| 4 | 20 | 60.5 | 38.75 | 2 |\n| 5 | 23 | 61 | 38.25 | 3 |\n| 6 | 26 | 61.5 | 37.75 | 4 |\n| 7 | 29 | 62 | 37.25 | 5 |\n| 8 | 33 | 62.5 | 36.75 | 6 |\n| 9 | 38 | 63 | 36.25 | 7 |\n| PW | 43 | 63.5 | 35.75 | 8 |\n| GW | 48 | 64 | 35.5 | 9 |\n\nDexterity: RH only: 4–GW\n\nThe same page lists many shafts, including Aerotech Steelfiber i110, i70 and i95, several KBS steel and graphite shafts, Mitsubishi Chemical MMT, Nippon N.S. Pro and Modus, True Temper Dynamic Gold, AMT and Project X, and UST Mamiya Recoil, plus more than one Golf Pride grip.\n",
+      "read": {
+        "clubs.4i.loft_deg": "20",
+        "clubs.4i.lie_deg": "60.5",
+        "clubs.4i.length_in": "38.75",
+        "clubs.4i.bounce_deg": "2",
+        "clubs.5i.loft_deg": "23",
+        "clubs.5i.lie_deg": "61",
+        "clubs.5i.length_in": "38.25",
+        "clubs.5i.bounce_deg": "3",
+        "clubs.6i.loft_deg": "26",
+        "clubs.6i.lie_deg": "61.5",
+        "clubs.6i.length_in": "37.75",
+        "clubs.6i.bounce_deg": "4",
+        "clubs.7i.loft_deg": "29",
+        "clubs.7i.lie_deg": "62",
+        "clubs.7i.length_in": "37.25",
+        "clubs.7i.bounce_deg": "5",
+        "clubs.8i.loft_deg": "33",
+        "clubs.8i.lie_deg": "62.5",
+        "clubs.8i.length_in": "36.75",
+        "clubs.8i.bounce_deg": "6",
+        "clubs.9i.loft_deg": "38",
+        "clubs.9i.lie_deg": "63",
+        "clubs.9i.length_in": "36.25",
+        "clubs.9i.bounce_deg": "7",
+        "clubs.pw.loft_deg": "43",
+        "clubs.pw.lie_deg": "63.5",
+        "clubs.pw.length_in": "35.75",
+        "clubs.pw.bounce_deg": "8",
+        "clubs.gw.loft_deg": "48",
+        "clubs.gw.lie_deg": "64",
+        "clubs.gw.length_in": "35.5",
+        "clubs.gw.bounce_deg": "9",
+        "clubs.4i.head_type": "Multi-Material Hollow Construction (4–8 Iron)",
+        "clubs.9i.head_type": "Partial Hollow 1025E Forging (9–GW)",
+        "clubs.*.set_composition": "RH only: 4–GW",
+        "appearance.finish": "Nickel Chrome Satin Finish"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-m15/",
+    "words": "hero image path 2026/01/202601mizuno-pro-m15-hero-desktop.webp"
+  },
+  "answer": "FOUND club-set-mizuno-pro-m-15-2026: 8 slots, loft, lie, bounce and length from the US page; blank: offset, shaft, grip, head shape. Finish is satin. RH only."
+}
