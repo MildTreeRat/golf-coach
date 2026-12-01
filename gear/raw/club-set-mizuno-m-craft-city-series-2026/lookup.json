@@ -1,0 +1,72 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Mizuno",
+    "model": "M.Craft City Series",
+    "year": 2026,
+    "notes": "heads Kyoto, Osaka, Nagoya, Tokyo; start https://golf.com/gear/putters/mizuno-m-craft-city-series-putters"
+  },
+  "searches": [
+    {
+      "query": "Mizuno M.Craft City Series putter 2026 Kyoto Osaka Nagoya Tokyo official specs",
+      "results": [
+        {
+          "title": "club-specification - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/m-craft-putters/club-specification/"
+        },
+        {
+          "title": "M.Craft Putters - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/m-craft-putters/"
+        },
+        {
+          "title": "Mizuno celebrates Japanese heritage with M.Craft City Series putters",
+          "url": "https://golf.com/gear/putters/mizuno-m-craft-city-series-putters/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/m-craft-putters/club-specification/",
+      "title": "club-specification - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:25:56Z",
+      "used": true,
+      "quoted": "#### M.CRAFT City Specification\n\n| Model | Loft ° | Lie Angle ° | Length (inch) | Toe Hang ° | Head Weight |\n| --- | --- | --- | --- | --- | --- |\n| Kyoto.P | 3.0 | 70 | 34/35 | 35 | 365g |\n| Kyoto.S | 3.0 | 70 | 34/35 | 50 | 365g |\n| Osaka.P | 3.0 | 70 | 34/35 | 26 | 365g |\n| Osaka.S | 3.0 | 70 | 34/35 | 43 | 365g |\n| Nagoya.S | 3.0 | 70 | 34/35 | 36 | 380g |\n| Nagoya.B | 3.0 | 70 | 34/35 | FB | 380g |\n| Tokyo.S | 3.0 | 70 | 34/35 | 40 | 380g |\n| Tokyo.B | 3.0 | 70 | 34/35 | FB | 380g |\n\nStandard Shaft: KBS CT Tour Standard Grip: Lamkin Deep Etched Grey Cord Dexterity: Kyoto.P & Nagoya.S RH & LH, Kyoto.S, Osaka.P, Osaka.S, Nagoya.B, Tokyo.S & Tokyo.B RH Only",
+      "read": {
+        "table": "eight models, loft 3.0, lie 70, length 34/35, head weight 365g or 380g",
+        "shaft": "KBS CT Tour",
+        "grip": "Lamkin Deep Etched Grey Cord"
+      }
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/m-craft-putters/",
+      "title": "M.Craft Putters - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:25:56Z",
+      "used": true,
+      "quoted": "M.CRAFT City Series is a collection of precision-forged putters inspired by the spirit and character of Japan’s most iconic cities.\n\nThe M.CRAFT KYOTO model, named for Japan’s ancient capital, reflects the city’s heritage of craftsmanship and timeless elegance. Its classic blade shape, available with either a plumber’s neck or slant neck, delivers a tour-inspired profile with balanced performance.\n\n| Neck Type | Loft | Lie | Length | Toe Hang | Head Weight |\n| Kyoto | 3° | 70° | 34”/35” | 50° | 365g |\n| Kyoto | 3° | 70° | 34”/35” | 35° | 365g |\n\nShaft: KBS CT Tour. Straight & Double Bend, Chrome for Nickel, Black PVD for Grey Ion.\nGrip: Lamkin Deep Etched. Grey Cord.\n\nThe M.CRAFT OSAKA model channels the energy of Japan’s vibrant cultural and commercial hub, combining a modern square-back design with contemporary performance. With a short heel-toe length and wide blade profile, it is offered with plumber’s neck or slant neck options for enhanced stability and alignment.\n\n| Osaka | 3° | 70° | 34”/35” | 43° | 365g |\n| Osaka | 3° | 70° | 34”/35” | 26° | 365g |\n\nThe M.CRAFT NAGOYA model, situated between Japan’s historical and modern centers, presents a mid-mallet shape that subtly blends classic and progressive elements. Available with a slant neck or double bend neck, it provides a confident, balanced look alongside exceptional feel and forgiveness.\n\n| Nagoya | 3° | 70° | 34”/35” | 36° | 380g |\n| Nagoya | 3° | 70° | 34”/35” | FB | 380g |\n\nThe M.CRAFT TOKYO model embodies Japan’s reputation for innovation and technology, featuring a high-MOI wing mallet design that maximizes forgiveness and alignment. Offered with slant neck or double bend neck options, it harmonizes cutting-edge engineering with traditional craftsmanship.\n\n| Tokyo | 3° | 70° | 34”/35” | 40° | 380g |\n| Tokyo | 3° | 70° | 34”/35” | FB | 380g |\n\nThe specification block on this page repeats the eight-row table. Below it the page lists many upcharge shafts, beginning with Aerotech Steelfiber i110 Graphite and continuing through steel and graphite models.",
+      "read": {
+        "Kyoto": "classic blade shape",
+        "Osaka": "wide blade profile",
+        "Nagoya": "mid-mallet shape",
+        "Tokyo": "wing mallet design"
+      }
+    },
+    {
+      "url": "https://golf.com/gear/putters/mizuno-m-craft-city-series-putters/",
+      "title": "Mizuno celebrates Japanese heritage with M.Craft City Series putters | GOLF.com",
+      "retrieved_at": "2026-12-01T01:25:56Z",
+      "used": true,
+      "quoted": "By: Jack Hirsh January 6, 2026\n\nThe four different models, two blades and two mallets, each come with two different neck configurations and two different finishes: grey ion or nickel.\n\nMizuno M.Craft City Series putters are available for pre-orders starting Jan. 26 and will arrive at retail locations on Feb. 12.\n\nEach putter will cost $299.99.\n\nAll putters come stock at either 34″ or 35″ lengths, 3˚ of loft and 70˚ lie angles. Each model has the option of either a nickel or a grey ion finish and two neck configurations.",
+      "read": {
+        "dated_by": "January 6, 2026; retail Feb. 12",
+        "not_stored": "price, and the article's shape words where the maker's page already names the shape"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golf.com/gear/putters/mizuno-m-craft-city-series-putters/",
+    "words": "By: Jack Hirsh January 6, 2026. Mizuno M.Craft City Series putters are available for pre-orders starting Jan. 26 and will arrive at retail locations on Feb. 12."
+  },
+  "answer": "FOUND club-set-mizuno-m-craft-city-series-2026: 8 variants, loft lie head weight and grip from the maker's table; blank: length, shaft, finish"
+}

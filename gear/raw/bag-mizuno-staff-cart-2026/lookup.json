@@ -1,0 +1,74 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "Mizuno",
+    "model": "Staff Cart",
+    "year": 2026,
+    "notes": "retailer label 2026, no press date; start https://www.golfbox.com.au/bags/mizuno-2026-staff-cart-bag/"
+  },
+  "searches": [
+    {
+      "query": "Mizuno 2026 Staff Cart bag official specifications dividers weight",
+      "results": [
+        {
+          "title": "Mizuno 2026 Staff Cart Bag",
+          "url": "https://www.golfbox.com.au/bags/mizuno-2026-staff-cart-bag/"
+        },
+        {
+          "title": "Mizuno Staff Cart Bag - White/Navy/Blue",
+          "url": "https://www.golfgeardirect.co.uk/mizuno-staff-cart-bag-white-navy-blue-1763974.html"
+        },
+        {
+          "title": "Tour Staff Cart Bag - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/fr/apparel/bags/tour-staff-cart-bag-25/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/fr/apparel/bags/tour-staff-cart-bag-25/",
+      "title": "Tour Staff Cart Bag - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:27:51Z",
+      "used": true,
+      "quoted": "# Tour Staff Cart Bag\n\nThe Staff Cart Bag combines a streamlined, tour-inspired design with practical organisation for trolley and cart use. Its 14-way top divider keeps clubs neatly separated and easily accessible, while generous storage space provides room for everything you need on the course.\n\n## Technologies:\n\n14-way top design Cart- and trolley-compatible design Generous storage capacity Multiple versatile pockets Zip-off panel for custom embroidery and personalisation\n\n| Colours: |\n| Staff |\n| Cuff: |\n| 14 way top cuff |",
+      "read": {
+        "bag.bag_type": "trolley and cart use",
+        "bag.dividers": "14-way top",
+        "colour": "Staff"
+      }
+    },
+    {
+      "url": "https://www.golfbox.com.au/bags/mizuno-2026-staff-cart-bag/",
+      "title": "retailer: Golfbox — Mizuno 2026 Staff Cart Bag",
+      "retrieved_at": "2026-12-01T01:27:51Z",
+      "used": true,
+      "quoted": "# Mizuno 2026 Staff Cart Bag\n\nBAG-CART MIZ26 STAFF WHI-BLUE\n\nThe Mizuno 2026 Staff Cart Bag is inspired by their 2022 Tour Cart Bag with an updated design to match the 2025 Tour Staff design.\n\n- 14-way top cuff\n- Single shoulder strap\n- Ride or push\nPush cart notch moulded into bottom cuff\n\n## Specifications:\n\n- 8.6 lbs/3.9 kg\n- 13 pockets\n\nColour: White\nType: Cart\nDividers: 14 Way Dividers\nMPN: BTSTAFFCRTN25/01\nClass: cart bags",
+      "read": {
+        "bag.pockets": "13",
+        "bag.weight_kg": "3.9 kg",
+        "bag.straps": "Single shoulder strap",
+        "year": "2026"
+      }
+    },
+    {
+      "url": "https://www.golfgeardirect.co.uk/mizuno-staff-cart-bag-white-navy-blue-1763974.html",
+      "title": "retailer: Golf Gear Direct — Mizuno Staff Cart Bag",
+      "retrieved_at": "2026-12-01T01:27:51Z",
+      "used": true,
+      "quoted": "# Mizuno Staff Cart Bag - White/Navy/Blue\n\nthis golf cart bag combines a 14-way top with 13 practical pockets and a selection of useful features for both riding and push cart use.\n\n### SINGLE SHOULDER STRAP\n\nThe adjustable single shoulder strap provides a convenient carrying option when transporting the bag between the car, clubhouse and course.\n\n### RIDE OR PUSH CART COMPATIBILITY\n\nDesigned for versatile use, the bottom cuff incorporates a moulded push cart notch, allowing the bag to work effectively with both riding and push carts.\n\n| Specification | Details |\n| Weight | 8.6 lbs / 3.9 kg |\n| Top | 14-Way |\n| Pockets | 13 |\n| Cooler Capacity | 7 Litres |",
+      "read": {
+        "bag.pockets": "13",
+        "bag.weight_kg": "3.9 kg",
+        "bag.straps": "single shoulder strap",
+        "bag.dividers": "14-way"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.golfbox.com.au/bags/mizuno-2026-staff-cart-bag/",
+    "words": "Mizuno 2026 Staff Cart Bag. SKU: BAG-CART MIZ26 STAFF WHI-BLUE."
+  },
+  "answer": "FOUND bag-mizuno-staff-cart-2026: cart, 14 dividers, 13 pockets, 3.9 kg, 1 strap; blank: stand legs, colourway"
+}

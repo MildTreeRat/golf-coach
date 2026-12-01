@@ -1,0 +1,156 @@
+{
+  "finding_id": "club-set-mizuno-pro-s-4-2026",
+  "kind": "club_set",
+  "make": "Mizuno",
+  "model": "Pro S-4",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "3i",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 21.0,
+      "lie_deg": 60.0,
+      "offset_mm": 4.39,
+      "length_in": 39.25
+    },
+    {
+      "club": "4i",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 24.0,
+      "lie_deg": 60.5,
+      "offset_mm": 4.19,
+      "length_in": 38.75
+    },
+    {
+      "club": "5i",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 27.0,
+      "lie_deg": 61.0,
+      "offset_mm": 3.99,
+      "length_in": 38.25
+    },
+    {
+      "club": "6i",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 30.0,
+      "lie_deg": 61.5,
+      "offset_mm": 3.81,
+      "length_in": 37.75
+    },
+    {
+      "club": "7i",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 34.0,
+      "lie_deg": 62.0,
+      "offset_mm": 3.51,
+      "length_in": 37.25
+    },
+    {
+      "club": "8i",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 38.0,
+      "lie_deg": 62.5,
+      "offset_mm": 3.2,
+      "length_in": 36.75
+    },
+    {
+      "club": "9i",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 42.0,
+      "lie_deg": 63.0,
+      "offset_mm": 2.9,
+      "length_in": 36.25
+    },
+    {
+      "club": "pw",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "head_type": "player's cavity back",
+      "set_composition": "3-PW",
+      "loft_deg": 46.0,
+      "lie_deg": 63.5,
+      "offset_mm": 2.59,
+      "length_in": 35.75
+    }
+  ],
+  "appearance": {
+    "head_shape": "players_cavity",
+    "finish": "satin"
+  },
+  "sources": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-s4/club-specification/",
+      "title": "club-specification - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "fields": [
+        "clubs.3i",
+        "clubs.4i",
+        "clubs.5i",
+        "clubs.6i",
+        "clubs.7i",
+        "clubs.8i",
+        "clubs.9i",
+        "clubs.pw",
+        "clubs.*.set_composition",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://usa.mizuno.com/blog/theinsider/2026/09/11/mizuno-pro-s-4-expands-signature-series-forgivingtour-inspired-iron-yet-legacy-reborn/",
+      "title": "Mizuno Pro S-4 Expands Signature Series with Its Most Forgiving Tour-Inspired Iron Yet: Legacy Reborn - Mizuno USA",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "fields": [
+        "appearance.head_shape",
+        "clubs.*.head_type"
+      ]
+    },
+    {
+      "url": "https://usa.mizuno.com/golf-mizuno-pro-s-4-irons-8-piece-set/",
+      "title": "Mizuno Pro S-4 Irons, Right Hand - 8 Piece Set",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "fields": [
+        "appearance.finish"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:23:06Z",
+  "raw_dir": "raw/club-set-mizuno-pro-s-4-2026",
+  "notes": "The pages spell it Mizuno Pro S-4. The stored model stays Pro S-4. The maker's blog dates retail at 17 September 2026. The set is 3 through PW. Offset is printed in inches and stored in millimetres. The product page prints the same loft, lie, offset and length table as the specification page. Shaft and grip are blank because that page names many of each. The shop's one Dynamic Gold Mid 115 S300 is one of those shafts and is not stored. Bounce, head weight and swing weight are not printed. Head shape is the blog's player's cavity back. Finish is the shop's White Satin Brush, stored as satin, and white is not a colour. Dexterity has no field. $215 is the price. The sweep note's 17 September is the retail date and is not a spec field."
+}

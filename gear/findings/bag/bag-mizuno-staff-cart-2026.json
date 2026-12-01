@@ -1,0 +1,54 @@
+{
+  "finding_id": "bag-mizuno-staff-cart-2026",
+  "kind": "bag",
+  "make": "Mizuno",
+  "model": "Staff Cart",
+  "model_year": 2026,
+  "bag": {
+    "bag_type": "cart",
+    "dividers": 14,
+    "pockets": 13,
+    "weight_kg": 3.9,
+    "straps": 1
+  },
+  "sources": [
+    {
+      "url": "https://mizunogolf.com/fr/apparel/bags/tour-staff-cart-bag-25/",
+      "title": "Tour Staff Cart Bag - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:27:51Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers"
+      ]
+    },
+    {
+      "url": "https://www.golfbox.com.au/bags/mizuno-2026-staff-cart-bag/",
+      "title": "retailer: Golfbox — Mizuno 2026 Staff Cart Bag",
+      "retrieved_at": "2026-12-01T01:27:51Z",
+      "fields": [
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps"
+      ]
+    },
+    {
+      "url": "https://www.golfgeardirect.co.uk/mizuno-staff-cart-bag-white-navy-blue-1763974.html",
+      "title": "retailer: Golf Gear Direct — Mizuno Staff Cart Bag",
+      "retrieved_at": "2026-12-01T01:27:51Z",
+      "fields": [
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps",
+        "bag.dividers"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:27:51Z",
+  "raw_dir": "raw/bag-mizuno-staff-cart-2026",
+  "notes": "The retailer titles it the Mizuno 2026 Staff Cart Bag. The maker's heading is Tour Staff Cart Bag and the prose calls it the Staff Cart Bag. The stored model stays Staff Cart. The maker says it is for trolley and cart use, so the type is cart. The name is not what sets the type. No page says the bag has legs or has none, so stand legs are blank. Dividers are the 14-way top. Pockets are 13, the weight is the printed 3.9 kg beside 8.6 lbs, and the strap is the single shoulder strap. The maker's page prints none of those three. 7 litres is the cooler and has no field. The French page lists the colour as Staff, Golfbox lists White, and Golf Gear Direct lists White/Navy/Blue, so no colourway is stored. The maker's prose prints no year. The retailer title and the SKU MIZ26 date it 2026. The maker's URL is tour-staff-cart-bag-25 and the MPN is BTSTAFFCRTN25/01. The price is not stored."
+}

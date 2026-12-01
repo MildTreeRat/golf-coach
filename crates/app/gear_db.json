@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 38,
+  "revision": 39,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -248,6 +248,60 @@
       "retrieved_at": "2026-11-30T23:42:42Z",
       "raw_dir": "raw/bag-callaway-org-14-2026",
       "notes": "The heading is Quantum ORG 14 Cart Bag. The prose calls it the ORG 14, and the model stays ORG 14. It is a cart bag. Weight is blank: the maker prints none, and Dick's prints ~6 lb. Straps and stand legs are blank. The maker page names no colour. Austad's lists seven colourways and Bubba names Silver. Dick's image path says Gray_Baja_Palms and the body does not, so that name is not a variant. A Dick's review says the dividers are not full length. The count stored is the spec line's 14. The page title is 2026 ORG 14 Cart Bag. The ORG 14 HD page was not fetched."
+    },
+    {
+      "finding_id": "bag-mizuno-staff-cart-2026",
+      "kind": "bag",
+      "make": "Mizuno",
+      "model": "Staff Cart",
+      "model_year": 2026,
+      "bag": {
+        "bag_type": "cart",
+        "dividers": 14,
+        "pockets": 13,
+        "weight_kg": 3.9,
+        "straps": 1
+      },
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/fr/apparel/bags/tour-staff-cart-bag-25/",
+          "title": "Tour Staff Cart Bag - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:27:51Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers"
+          ]
+        },
+        {
+          "url": "https://www.golfbox.com.au/bags/mizuno-2026-staff-cart-bag/",
+          "title": "retailer: Golfbox — Mizuno 2026 Staff Cart Bag",
+          "retrieved_at": "2026-12-01T01:27:51Z",
+          "fields": [
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.straps"
+          ]
+        },
+        {
+          "url": "https://www.golfgeardirect.co.uk/mizuno-staff-cart-bag-white-navy-blue-1763974.html",
+          "title": "retailer: Golf Gear Direct — Mizuno Staff Cart Bag",
+          "retrieved_at": "2026-12-01T01:27:51Z",
+          "fields": [
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.straps",
+            "bag.dividers"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T01:27:51Z",
+      "raw_dir": "raw/bag-mizuno-staff-cart-2026",
+      "notes": "The retailer titles it the Mizuno 2026 Staff Cart Bag. The maker's heading is Tour Staff Cart Bag and the prose calls it the Staff Cart Bag. The stored model stays Staff Cart. The maker says it is for trolley and cart use, so the type is cart. The name is not what sets the type. No page says the bag has legs or has none, so stand legs are blank. Dividers are the 14-way top. Pockets are 13, the weight is the printed 3.9 kg beside 8.6 lbs, and the strap is the single shoulder strap. The maker's page prints none of those three. 7 litres is the cooler and has no field. The French page lists the colour as Staff, Golfbox lists White, and Golf Gear Direct lists White/Navy/Blue, so no colourway is stored. The maker's prose prints no year. The retailer title and the SKU MIZ26 date it 2026. The maker's URL is tour-staff-cart-bag-25 and the MPN is BTSTAFFCRTN25/01. The price is not stored."
     },
     {
       "finding_id": "bag-ping-hoofer-14",
@@ -9855,6 +9909,263 @@
       "notes": "Make, model and year as asked; Mizuno spells it JPX925 Forged (mizunogolf.com) and JPX 925 Forged (its EMEA and press pages). Year 2025 is the US and European launch (golf.com: pre-order Jan. 24, retail Feb. 6; Mizuno's UK release: available from 3 February 2025); it was sold in Japan from autumn 2024 (golf.com; tourspecgolf.com: 'Release Date: Mid-late September 2024'). Loft, lie, offset (printed in inches, converted) and length are Mizuno's own table, 4 to GW; the Forged Black's table is identical, so its variant holds no clubs (Mizuno: RH only). Bounce is retailers': tourspecgolf.com prints 5 to GW and Carl's Golfland 4 to GW, agreeing on 5 to GW, so the 4 iron's 2 deg is Carl's alone; Mizuno prints none. Carl's also prints lies 0.5 deg flatter (60 to 63) and larger offsets (0.155 to 0.094 in) than Mizuno, whose figures are kept. Stock shaft, flex and shaft material are blank: Mizuno's regional listings each name a different one (EMEA N.S. Pro Modus Tour 115 S and MMT 85 R; Mizuno USA MMT 85 Stiff, C Taper Lite Reg/Stiff; the Black set Dynamic Gold Mid 115 Tour Issue S400 Black), and mizunogolf.com lists custom options without a stock one. The grip MCC Teams Black/Grey is the EMEA 5-PW set's (both EMEA listings print it); the 4 iron and GW grips are blank (Carl's: 'Golf Pride MCC Black/Grey'). head_shape is cavity from Mizuno's 'Type: MIDSIZE CAVITY'. Swing weight, head weight, total weight and hex colours were not printed by any page read; tourspecgolf.com's balance (D0 to D3) and 7 iron club weights are per Japanese-market shaft and kept in raw only."
     },
     {
+      "finding_id": "club-set-mizuno-m-craft-city-series-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "M.Craft City Series",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "kyoto-p",
+          "name": "Kyoto.P",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "classic blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 365.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "kyoto-s",
+          "name": "Kyoto.S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "classic blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 365.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "osaka-p",
+          "name": "Osaka.P",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "wide blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 365.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "osaka-s",
+          "name": "Osaka.S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "wide blade",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 365.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "blade_putter"
+          }
+        },
+        {
+          "id": "nagoya-s",
+          "name": "Nagoya.S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "mid-mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "nagoya-b",
+          "name": "Nagoya.B",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "mid-mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "tokyo-s",
+          "name": "Tokyo.S",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "wing mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "tokyo-b",
+          "name": "Tokyo.B",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Mizuno",
+              "model": "M.Craft City Series",
+              "model_year": 2026,
+              "head_type": "wing mallet",
+              "loft_deg": 3.0,
+              "lie_deg": 70.0,
+              "head_weight_g": 380.0,
+              "grip": "Lamkin Deep Etched Grey Cord"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/m-craft-putters/club-specification/",
+          "title": "club-specification - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:25:56Z",
+          "fields": [
+            "variants.kyoto-p",
+            "variants.kyoto-p.clubs.putter",
+            "variants.kyoto-p.clubs.putter.loft_deg",
+            "variants.kyoto-p.clubs.putter.lie_deg",
+            "variants.kyoto-p.clubs.putter.head_weight_g",
+            "variants.kyoto-p.clubs.putter.grip",
+            "variants.kyoto-s",
+            "variants.kyoto-s.clubs.putter",
+            "variants.kyoto-s.clubs.putter.loft_deg",
+            "variants.kyoto-s.clubs.putter.lie_deg",
+            "variants.kyoto-s.clubs.putter.head_weight_g",
+            "variants.kyoto-s.clubs.putter.grip",
+            "variants.osaka-p",
+            "variants.osaka-p.clubs.putter",
+            "variants.osaka-p.clubs.putter.loft_deg",
+            "variants.osaka-p.clubs.putter.lie_deg",
+            "variants.osaka-p.clubs.putter.head_weight_g",
+            "variants.osaka-p.clubs.putter.grip",
+            "variants.osaka-s",
+            "variants.osaka-s.clubs.putter",
+            "variants.osaka-s.clubs.putter.loft_deg",
+            "variants.osaka-s.clubs.putter.lie_deg",
+            "variants.osaka-s.clubs.putter.head_weight_g",
+            "variants.osaka-s.clubs.putter.grip",
+            "variants.nagoya-s",
+            "variants.nagoya-s.clubs.putter",
+            "variants.nagoya-s.clubs.putter.loft_deg",
+            "variants.nagoya-s.clubs.putter.lie_deg",
+            "variants.nagoya-s.clubs.putter.head_weight_g",
+            "variants.nagoya-s.clubs.putter.grip",
+            "variants.nagoya-b",
+            "variants.nagoya-b.clubs.putter",
+            "variants.nagoya-b.clubs.putter.loft_deg",
+            "variants.nagoya-b.clubs.putter.lie_deg",
+            "variants.nagoya-b.clubs.putter.head_weight_g",
+            "variants.nagoya-b.clubs.putter.grip",
+            "variants.tokyo-s",
+            "variants.tokyo-s.clubs.putter",
+            "variants.tokyo-s.clubs.putter.loft_deg",
+            "variants.tokyo-s.clubs.putter.lie_deg",
+            "variants.tokyo-s.clubs.putter.head_weight_g",
+            "variants.tokyo-s.clubs.putter.grip",
+            "variants.tokyo-b",
+            "variants.tokyo-b.clubs.putter",
+            "variants.tokyo-b.clubs.putter.loft_deg",
+            "variants.tokyo-b.clubs.putter.lie_deg",
+            "variants.tokyo-b.clubs.putter.head_weight_g",
+            "variants.tokyo-b.clubs.putter.grip"
+          ]
+        },
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/m-craft-putters/",
+          "title": "M.Craft Putters - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:25:56Z",
+          "fields": [
+            "variants.kyoto-p.clubs.putter.head_type",
+            "variants.kyoto-p.appearance.head_shape",
+            "variants.kyoto-s.clubs.putter.head_type",
+            "variants.kyoto-s.appearance.head_shape",
+            "variants.osaka-p.clubs.putter.head_type",
+            "variants.osaka-p.appearance.head_shape",
+            "variants.osaka-s.clubs.putter.head_type",
+            "variants.osaka-s.appearance.head_shape",
+            "variants.nagoya-s.clubs.putter.head_type",
+            "variants.nagoya-s.appearance.head_shape",
+            "variants.nagoya-b.clubs.putter.head_type",
+            "variants.nagoya-b.appearance.head_shape",
+            "variants.tokyo-s.clubs.putter.head_type",
+            "variants.tokyo-s.appearance.head_shape",
+            "variants.tokyo-b.clubs.putter.head_type",
+            "variants.tokyo-b.appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T01:25:56Z",
+      "raw_dir": "raw/club-set-mizuno-m-craft-city-series-2026",
+      "notes": "The page spells it M.CRAFT City Series. The stored model stays M.Craft City Series. Eight variants and no base club. Length is 34/35 on every row, so length is blank. Toe hang is printed and has no field. Kyoto is the page's classic blade. Osaka is the page's wide blade. Nagoya is a mid-mallet. Tokyo is a wing mallet. The page does not say which letter is the plumber, the slant or the double bend, so the neck stays the table's code. Grey ion and nickel are named and neither is a stored finish. The specification line names KBS CT Tour, and the same page lists many upcharge shafts, so the shaft is blank. The grip is that line's one grip. Head weight and lie are this table's figures. Dexterity has no field. The maker's page prints no retail day. GOLF.com dates retail at 12 February 2026, which confirms the year and is not a spec field."
+    },
+    {
       "finding_id": "club-set-mizuno-pro-fli-hi-2026",
       "kind": "club_set",
       "make": "Mizuno",
@@ -10213,6 +10524,162 @@
       "retrieved_at": "2026-12-01T01:06:38Z",
       "raw_dir": "raw/club-set-mizuno-pro-m-15-2026",
       "notes": "The page spells it MIZUNO PRO M-15 IRONS. The stored model stays Pro M-15. The hero image sits under 2026/01. The page prints no retail day, so the sweep note's 5 January is not stored. The set is 4 through GW, and the page says RH only. Dexterity has no field. There is no sand wedge or lob wedge on the table. Length is the column headed 60 Deg Length. Offset is not on the table. Head type is the construction the page names for that part of the set: multi-material hollow on the 4 through 8, partial hollow 1025E on the 9, PW and GW. Hollow construction leaves the head shape blank. The finish is Nickel Chrome Satin, stored as satin. 51 g and 50.3 g are suspended tungsten in the long irons and the mid irons, two figures, and neither is a head weight. The shafts and grips are a long custom list, more than one of each, so shaft, flex, weight and grip are blank. Loft/Lie Adjustments is the fitting section, and the page does not say the hosel is adjustable. These figures are this page's table."
+    },
+    {
+      "finding_id": "club-set-mizuno-pro-s-4-2026",
+      "kind": "club_set",
+      "make": "Mizuno",
+      "model": "Pro S-4",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "3i",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 21.0,
+          "lie_deg": 60.0,
+          "offset_mm": 4.39,
+          "length_in": 39.25
+        },
+        {
+          "club": "4i",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 24.0,
+          "lie_deg": 60.5,
+          "offset_mm": 4.19,
+          "length_in": 38.75
+        },
+        {
+          "club": "5i",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 27.0,
+          "lie_deg": 61.0,
+          "offset_mm": 3.99,
+          "length_in": 38.25
+        },
+        {
+          "club": "6i",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 30.0,
+          "lie_deg": 61.5,
+          "offset_mm": 3.81,
+          "length_in": 37.75
+        },
+        {
+          "club": "7i",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 34.0,
+          "lie_deg": 62.0,
+          "offset_mm": 3.51,
+          "length_in": 37.25
+        },
+        {
+          "club": "8i",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 38.0,
+          "lie_deg": 62.5,
+          "offset_mm": 3.2,
+          "length_in": 36.75
+        },
+        {
+          "club": "9i",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 42.0,
+          "lie_deg": 63.0,
+          "offset_mm": 2.9,
+          "length_in": 36.25
+        },
+        {
+          "club": "pw",
+          "make": "Mizuno",
+          "model": "Pro S-4",
+          "model_year": 2026,
+          "head_type": "player's cavity back",
+          "set_composition": "3-PW",
+          "loft_deg": 46.0,
+          "lie_deg": 63.5,
+          "offset_mm": 2.59,
+          "length_in": 35.75
+        }
+      ],
+      "appearance": {
+        "head_shape": "players_cavity",
+        "finish": "satin"
+      },
+      "sources": [
+        {
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-s4/club-specification/",
+          "title": "club-specification - Mizuno Golf Official Website",
+          "retrieved_at": "2026-12-01T01:23:06Z",
+          "fields": [
+            "clubs.3i",
+            "clubs.4i",
+            "clubs.5i",
+            "clubs.6i",
+            "clubs.7i",
+            "clubs.8i",
+            "clubs.9i",
+            "clubs.pw",
+            "clubs.*.set_composition",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.offset_mm",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://usa.mizuno.com/blog/theinsider/2026/09/11/mizuno-pro-s-4-expands-signature-series-forgivingtour-inspired-iron-yet-legacy-reborn/",
+          "title": "Mizuno Pro S-4 Expands Signature Series with Its Most Forgiving Tour-Inspired Iron Yet: Legacy Reborn - Mizuno USA",
+          "retrieved_at": "2026-12-01T01:23:06Z",
+          "fields": [
+            "appearance.head_shape",
+            "clubs.*.head_type"
+          ]
+        },
+        {
+          "url": "https://usa.mizuno.com/golf-mizuno-pro-s-4-irons-8-piece-set/",
+          "title": "Mizuno Pro S-4 Irons, Right Hand - 8 Piece Set",
+          "retrieved_at": "2026-12-01T01:23:06Z",
+          "fields": [
+            "appearance.finish"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "raw_dir": "raw/club-set-mizuno-pro-s-4-2026",
+      "notes": "The pages spell it Mizuno Pro S-4. The stored model stays Pro S-4. The maker's blog dates retail at 17 September 2026. The set is 3 through PW. Offset is printed in inches and stored in millimetres. The product page prints the same loft, lie, offset and length table as the specification page. Shaft and grip are blank because that page names many of each. The shop's one Dynamic Gold Mid 115 S300 is one of those shafts and is not stored. Bounce, head weight and swing weight are not printed. Head shape is the blog's player's cavity back. Finish is the shop's White Satin Brush, stored as satin, and white is not a colour. Dexterity has no field. $215 is the price. The sweep note's 17 September is the retail date and is not a spec field."
     },
     {
       "finding_id": "club-set-odyssey-ai-dual-2026",

@@ -1,0 +1,177 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Mizuno",
+    "model": "Pro S-4",
+    "year": 2026,
+    "notes": "retail Sept 17 2026; start https://usa.mizuno.com/blog/theinsider/2026/09/11/mizuno-pro-s-4-expands-signature-series-forgivingtour-inspired-iron-yet-legacy-reborn/"
+  },
+  "searches": [
+    {
+      "query": "Mizuno Pro S-4 2026 iron specs loft lie length official",
+      "results": [
+        {
+          "title": "club-specification - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-s4/club-specification/"
+        },
+        {
+          "title": "Mizuno Pro S-4 - Mizuno Golf Official Website",
+          "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-s4/"
+        },
+        {
+          "title": "MIZUNO ADDS S-4 IRONS - Golf Retailing",
+          "url": "https://www.golfretailing.com/news/mizuno-adds-s-4-irons/"
+        },
+        {
+          "title": "Mizuno Pro S-4 Irons, Right Hand - 8 Piece Set",
+          "url": "https://usa.mizuno.com/golf-mizuno-pro-s-4-irons-8-piece-set/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-s4/club-specification/",
+      "title": "club-specification - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "used": true,
+      "quoted": "#### Mizuno Pro S-4 Irons Specification\n\n| Club # | Loft ° | Lie Angle | Offset (inch) | Length (inch) |\n| --- | --- | --- | --- | --- |\n| 3 | 21 | 60 | 0.173 | 39.25 |\n| 4 | 24 | 60.5 | 0.165 | 38.75 |\n| 5 | 27 | 61 | 0.157 | 38.25 |\n| 6 | 30 | 61.5 | 0.150 | 37.75 |\n| 7 | 34 | 62 | 0.138 | 37.25 |\n| 8 | 38 | 62.5 | 0.126 | 36.75 |\n| 9 | 42 | 63 | 0.114 | 36.25 |\n| PW | 46 | 63.5 | 0.102 | 35.75 |\n\nDexterity: RH & LH: 3-PW",
+      "read": {
+        "clubs.3i.loft_deg": "21",
+        "clubs.3i.lie_deg": "60",
+        "clubs.3i.offset": "0.173 inch",
+        "clubs.3i.length_in": "39.25",
+        "clubs.4i.loft_deg": "24",
+        "clubs.4i.lie_deg": "60.5",
+        "clubs.4i.offset": "0.165 inch",
+        "clubs.4i.length_in": "38.75",
+        "clubs.5i.loft_deg": "27",
+        "clubs.5i.lie_deg": "61",
+        "clubs.5i.offset": "0.157 inch",
+        "clubs.5i.length_in": "38.25",
+        "clubs.6i.loft_deg": "30",
+        "clubs.6i.lie_deg": "61.5",
+        "clubs.6i.offset": "0.150 inch",
+        "clubs.6i.length_in": "37.75",
+        "clubs.7i.loft_deg": "34",
+        "clubs.7i.lie_deg": "62",
+        "clubs.7i.offset": "0.138 inch",
+        "clubs.7i.length_in": "37.25",
+        "clubs.8i.loft_deg": "38",
+        "clubs.8i.lie_deg": "62.5",
+        "clubs.8i.offset": "0.126 inch",
+        "clubs.8i.length_in": "36.75",
+        "clubs.9i.loft_deg": "42",
+        "clubs.9i.lie_deg": "63",
+        "clubs.9i.offset": "0.114 inch",
+        "clubs.9i.length_in": "36.25",
+        "clubs.pw.loft_deg": "46",
+        "clubs.pw.lie_deg": "63.5",
+        "clubs.pw.offset": "0.102 inch",
+        "clubs.pw.length_in": "35.75",
+        "set": "3-PW"
+      }
+    },
+    {
+      "url": "https://mizunogolf.com/us/golf-clubs/mp-series/mizuno-pro-s4/",
+      "title": "Mizuno Pro S-4 - Mizuno Golf Official Website",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "used": true,
+      "quoted": "# MIZUNO PRO S-4 IRONS\n\n## Legacy Reborn\n\nThe Mizuno Pro S-4 has been engineered for accomplished golfers seeking the unmistakable feel of a forged iron with greater forgiveness and confidence throughout the set.\n\nForged from a single billet of 1025E Mild Carbon Steel using Mizuno’s patented Grain Flow Forged HD process, the S-4 delivers the exceptional feel, feedback and workability synonymous with Mizuno’s forged heritage.\n\n#### Mizuno Pro S-4 Irons Specification\n\n| Club # | Loft ° | Lie Angle | Offset (inch) | Length (inch) |\n| --- | --- | --- | --- | --- |\n| 3 | 21 | 60 | 0.173 | 39.25 |\n| 4 | 24 | 60.5 | 0.165 | 38.75 |\n| 5 | 27 | 61 | 0.157 | 38.25 |\n| 6 | 30 | 61.5 | 0.150 | 37.75 |\n| 7 | 34 | 62 | 0.138 | 37.25 |\n| 8 | 38 | 62.5 | 0.126 | 36.75 |\n| 9 | 42 | 63 | 0.114 | 36.25 |\n| PW | 46 | 63.5 | 0.102 | 35.75 |\n\nDexterity: RH & LH: 3-PW\n\nLoft/Lie Adjustments\n\nShaft headings on the same page, each with its own flex rows: Aerotech Steelfiber i110 Graphite, Aerotech Steelfiber i70 Graphite, Aerotech Steelfiber i95 Graphite, KBS $-Taper Chrome Steel, KBS C-Taper Lite Steel, KBS C-Taper Steel, KBS PGI Graphite, KBS Tour Black PVD Steel, KBS Tour Lite Black PVD Steel, KBS Tour Lite Steel, KBS Tour Steel, KBS Tour V Steel, Mitsubishi Chemical MMT 105 Graphite, Mitsubishi Chemical MMT 55 Graphite, Mitsubishi Chemical MMT 65 Graphite, Mitsubishi Chemical MMT 85 Graphite, Nippon N.S. Pro 950GH NEO Steel, Nippon N.S. Pro Modus Tour 105 Steel, Nippon N.S. Pro Modus Tour 115 Steel, Nippon N.S. Pro Modus Tour 120 Steel, Nippon N.S. Pro Modus Tour 125 Steel, Nippon Zelos7 Steel, True Temper AMT Black R Steel, True Temper AMT Black S Steel, True Temper AMT Silver S Steel, True Temper AMT Silver X Steel, True Temper Dynamic Gold 105 Steel, True Temper Dynamic Gold 120 Steel, True Temper Dynamic Gold 95 Steel, True Temper Dynamic Gold Mid 100 Steel, True Temper Dynamic Gold Mid 115 Steel, True Temper Dynamic Gold Mid Tour Issue Black Onyx, True Temper Dynamic Gold Steel, True Temper Dynamic Gold Tour Issue Steel, True Temper Dynamic Gold X7, True Temper Project X LZ Blackout Steel, True Temper Project X LZ Steel, True Temper Project X Red Steel, True Temper Project X Steel, UST Mamiya Recoil Dart 90 F3 Graphite, UST Mamiya Recoil Dart 90 F4 Graphite, UST Mamiya Recoil Dart ESX 440 F0 Graphite, UST Mamiya Recoil Dart ESX 450 F1 Graphite, UST Mamiya Recoil Dart ESX 460 F2 Graphite, UST Mamiya Recoil Dart ESX 460 F3 Graphite, UST Mamiya Recoil SW 780 Graphite.\n\nGrip headings on the same page include Golf Pride Tour Velvet, Golf Pride Tour Velvet 360, Lamkin UTX+, Winn Dri-Tac Wrap, and SuperStroke REVL Player White, among others.",
+      "read": {
+        "same_table": "the specification table matches the club-specification page",
+        "shaft": "many steel and graphite shafts",
+        "grip": "many grips"
+      }
+    },
+    {
+      "url": "https://usa.mizuno.com/blog/theinsider/2026/09/11/mizuno-pro-s-4-expands-signature-series-forgivingtour-inspired-iron-yet-legacy-reborn/",
+      "title": "Mizuno Pro S-4 Expands Signature Series - Mizuno USA",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "used": true,
+      "quoted": "Mizuno is proud to announce the launch of the Mizuno Pro S-4, the newest addition to its growing Signature Series iron lineup and the most forgiving model in the series to date. Developed for players who demand the refined look, precision, and forged feel of a Mizuno Pro iron, the S-4 introduces a higher launching, more forgiving player’s cavity back profile built to expand the performance possibilities within the Signature Series.\n\nDesigned as the most forgiving iron in the lineup, the S-4 was developed for golfers who want the look and control of a player’s iron with added launch, stability, and confidence throughout the set. Its refined cavity back construction helps deliver a more playable profile while preserving the compact, premium appearance expected from Mizuno Pro.\n\nAt the heart of the S-4 is a higher launching, more forgiving player’s cavity back design achieved through increased offset, a wider sole, a lower sweet spot height, and a deeper center of gravity.\n\nIt is a player’s cavity back made to look precise, feel pure, and perform with added help where golfers need it most.\n\nAvailable at Mizuno Golf retailers and online at MizunoGolf.com September 17 th, 2026. MSRP: $215 USD /Club",
+      "read": {
+        "appearance.head_shape": "player's cavity back",
+        "clubs.*.head_type": "player's cavity back",
+        "retail": "September 17 th, 2026"
+      }
+    },
+    {
+      "url": "https://usa.mizuno.com/golf-mizuno-pro-s-4-irons-8-piece-set/",
+      "title": "Mizuno Pro S-4 Irons, Right Hand - 8 Piece Set",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "used": true,
+      "quoted": "# Mizuno Pro S-4 Irons, Right Hand - 8 Piece Set\n\nShaft Material: Steel\nShaft Option: Dynamic Gold Mid 115 S300\nSet Makeup: 3-PW\n\n- White Satin Brush Finish: A modern elegant, yet durable non-glare finish",
+      "read": {
+        "appearance.finish": "White Satin Brush Finish",
+        "set_makeup": "3-PW",
+        "shaft_option": "Dynamic Gold Mid 115 S300"
+      }
+    },
+    {
+      "url": "https://www.golfretailing.com/news/mizuno-adds-s-4-irons/",
+      "title": "MIZUNO ADDS S-4 IRONS - Golf Retailing",
+      "retrieved_at": "2026-12-01T01:23:06Z",
+      "used": false,
+      "quoted": "September 4, 2026\n\nMizuno has expanded its Pro Signature Series with the launch of the new S-4, a tour-inspired cavity back designed to deliver the highest level of forgiveness in the range to date.\n\nThe Mizuno Pro S-4 is available from 3-iron through to pitching wedge in both right- and left-handed configurations, priced at £215 per iron.",
+      "read": {
+        "why_unused": "the maker's pages print the same table and name the shape; this page was not used as a source"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.3i.offset_mm",
+      "printed": "0.173 inch",
+      "value": 4.39,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": "0.165 inch",
+      "value": 4.19,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": "0.157 inch",
+      "value": 3.99,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": "0.15 inch",
+      "value": 3.81,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": "0.138 inch",
+      "value": 3.51,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": "0.126 inch",
+      "value": 3.2,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": "0.114 inch",
+      "value": 2.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.pw.offset_mm",
+      "printed": "0.102 inch",
+      "value": 2.59,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://usa.mizuno.com/blog/theinsider/2026/09/11/mizuno-pro-s-4-expands-signature-series-forgivingtour-inspired-iron-yet-legacy-reborn/",
+    "words": "Available at Mizuno Golf retailers and online at MizunoGolf.com September 17 th, 2026."
+  },
+  "answer": "FOUND club-set-mizuno-pro-s-4-2026: 8 slots, loft lie offset and length from the maker's specification page; blank: shaft, flex, grip, bounce, head weight and swing weight"
+}
