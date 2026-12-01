@@ -6598,7 +6598,8 @@
       "model_year": 2026,
       "source": "https://www.newswire.com/news/see-the-difference-srixon-introduces-q-star-ultispeed-with-trackline-alignment",
       "note": "Alignment version, announced 2026-03-03; sold under its own title, listed apart from Q-Star Ultispeed",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-srixon-q-star-ultispeed-with-trackline-2026"
     },
     {
       "id": "club-set-cleveland-hibore-xl-2024",
@@ -6790,7 +6791,8 @@
       "type": "wedge",
       "source": "https://www.newswire.com/news/cleveland-golf-introduces-rtz-2-wedges",
       "note": "Release 4 Aug 2026, launch 4 Sep 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cleveland-rtz-2-2026"
     },
     {
       "id": "club-set-cleveland-hb-soft-milled-2022",

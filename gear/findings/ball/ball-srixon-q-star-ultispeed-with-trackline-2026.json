@@ -1,0 +1,55 @@
+{
+  "finding_id": "ball-srixon-q-star-ultispeed-with-trackline-2026",
+  "kind": "ball",
+  "make": "Srixon",
+  "model": "Q-Star Ultispeed with Trackline",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "pure-white",
+      "name": "Pure White"
+    },
+    {
+      "id": "tour-yellow",
+      "name": "Tour Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 3,
+    "cover": "ionomer",
+    "compression": 85,
+    "dimples": 338
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-ultispeed/q-star-ultispeed-golf-balls-trackline/MQSTARULTT.html",
+      "title": "Q-STAR ULTISPEED Golf Balls Trackline",
+      "retrieved_at": "2026-12-01T02:05:57Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "ball.compression",
+        "ball.dimples"
+      ]
+    },
+    {
+      "url": "https://www.newswire.com/news/see-the-difference-srixon-introduces-q-star-ultispeed-with-trackline-alignment",
+      "title": "Srixon press release: Q-STAR ULTISPEED with TRACKLINE (3 March 2026)",
+      "retrieved_at": "2026-12-01T02:05:57Z",
+      "fields": [
+        "ball.compression",
+        "ball.dimples",
+        "variants.pure-white",
+        "variants.tour-yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:05:57Z",
+  "raw_dir": "raw/ball-srixon-q-star-ultispeed-with-trackline-2026",
+  "notes": "The page heads the ball Q-STAR ULTISPEED Golf Balls Trackline and Q-STAR ULTISPEED with TRACKLINE. The stored model stays Q-Star Ultispeed with Trackline. Construction is 3PC Ionomer, so the cover is ionomer. The technology heading Soft Thin Cover says the cover is thin and soft, which is not a second material and is not stored. Compression is the spec table's 85. Feel is Soft, which is not a number. Dimples are the 338 in 338 Speed Dimple Pattern. The distance, driver-spin, iron-spin and greenside-spin cells are empty. The press release names Pure White and Tour Yellow. The price is not stored. The product page's estimated ship date of 12/8/2026 is not a spec field. The release dates the launch at 3 March 2026."
+}

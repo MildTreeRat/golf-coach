@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 42,
+  "revision": 43,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -1415,6 +1415,61 @@
       "retrieved_at": "2026-12-01T02:02:03Z",
       "raw_dir": "raw/ball-srixon-q-star-tour-divide-2026",
       "notes": "The page heads the ball Q-STAR TOUR DIVIDE. The stored model stays Q-Star Tour Divide. The intro says the same urethane cover as Q-STAR TOUR, and the spec table says 3PC Urethane, so the cover is urethane. The biomass paragraph on this page says every Q-STAR TOUR golf ball, and premium is not taken from that sentence. Compression is this table's 74. Feel is Softer, which is not a number. Dimples are the printed 338 on Q-STAR TOUR DIVIDE. The press release names White/Lime Green, White/Pink, Yellow/Red and Yellow/Orange for Q-STAR TOUR DIVIDE. Pure White and Tour Yellow on the line above are the classic ball and are not stored. The previous-model page lists Yellow/Blue and was not used. The price is not stored. The estimated ship date of 12/8/2026 is not a spec field. The release dates the launch at 3 March 2026."
+    },
+    {
+      "finding_id": "ball-srixon-q-star-ultispeed-with-trackline-2026",
+      "kind": "ball",
+      "make": "Srixon",
+      "model": "Q-Star Ultispeed with Trackline",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "pure-white",
+          "name": "Pure White"
+        },
+        {
+          "id": "tour-yellow",
+          "name": "Tour Yellow"
+        }
+      ],
+      "ball": {
+        "pieces": 3,
+        "cover": "ionomer",
+        "compression": 85,
+        "dimples": 338
+      },
+      "sources": [
+        {
+          "url": "https://us.dunlopsports.com/srixon/balls/q-star-series/q-star-ultispeed/q-star-ultispeed-golf-balls-trackline/MQSTARULTT.html",
+          "title": "Q-STAR ULTISPEED Golf Balls Trackline",
+          "retrieved_at": "2026-12-01T02:05:57Z",
+          "fields": [
+            "ball.pieces",
+            "ball.cover",
+            "ball.compression",
+            "ball.dimples"
+          ]
+        },
+        {
+          "url": "https://www.newswire.com/news/see-the-difference-srixon-introduces-q-star-ultispeed-with-trackline-alignment",
+          "title": "Srixon press release: Q-STAR ULTISPEED with TRACKLINE (3 March 2026)",
+          "retrieved_at": "2026-12-01T02:05:57Z",
+          "fields": [
+            "ball.compression",
+            "ball.dimples",
+            "variants.pure-white",
+            "variants.tour-yellow"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T02:05:57Z",
+      "raw_dir": "raw/ball-srixon-q-star-ultispeed-with-trackline-2026",
+      "notes": "The page heads the ball Q-STAR ULTISPEED Golf Balls Trackline and Q-STAR ULTISPEED with TRACKLINE. The stored model stays Q-Star Ultispeed with Trackline. Construction is 3PC Ionomer, so the cover is ionomer. The technology heading Soft Thin Cover says the cover is thin and soft, which is not a second material and is not stored. Compression is the spec table's 85. Feel is Soft, which is not a number. Dimples are the 338 in 338 Speed Dimple Pattern. The distance, driver-spin, iron-spin and greenside-spin cells are empty. The press release names Pure White and Tour Yellow. The price is not stored. The product page's estimated ship date of 12/8/2026 is not a spec field. The release dates the launch at 3 March 2026."
     },
     {
       "finding_id": "ball-taylormade-tour-response-2026",
@@ -6954,6 +7009,756 @@
       "retrieved_at": "2026-11-19T21:56:03Z",
       "raw_dir": "raw/club-set-cleveland-launcher-xl-halo-irons-2021",
       "notes": "Model is \"Launcher XL Halo Irons\", not the item's \"Launcher XL Halo\": in 2021 Cleveland sold Launcher XL Halo hybrids, Hy-Woods and fairway woods under the same name (the maker's own pages link them), so the irons are their own finding; the women's Launcher XL Halo irons are a separate product too. Year 2021 is the launch reviews' (MyGolfSpy 2021-08-18, The Golf News Net 2021-08-24); the maker's pages print none. Read from the maker's US product page through its Wayback copy of 2021-10-27 (the 2022-05-22 copy prints the same table), because clevelandgolf.com now redirects to us.dunlopsports.com, which answers 404 for this model. Eight slots, 4 to PW and SW; the DW (Dual Wedge: 49.5, 65.0, 1.25 mm, 35.75 in) is left out because it is labelled only DW (MyGolfSpy calls D Cleveland's gap; the maker does not), and SW is right-handed only. The Accuracy Build variant is the maker's preconfigured option: same head, shaft and grip, 0.5 in shorter, no 8 g grip weight. Blank on purpose: shaft_model, shaft_material, shaft_flex, shaft_weight_g and swing_weight, because the maker prints two stock shafts (True Temper XP 90 steel, R/S, 98 g; Project X Cypher Irons graphite, A/R/S, 59-62 g) with a swing weight per shaft (D1 steel, D0 graphite; D2/D1 on the wedges); finish, which no page states; bounce, face angle, head and total weight, COR and conformance, which no page printed. head_shape is the reviews' (\"Super Game Improvement\"); the maker says \"Hybrid-Iron\". golfonline.co.uk agrees with the maker's table but names the stock steel shaft Dynamic Gold DST 98, not the maker's True Temper XP 90; the maker stands."
+    },
+    {
+      "finding_id": "club-set-cleveland-rtz-2-2026",
+      "kind": "club_set",
+      "make": "Cleveland",
+      "model": "RTZ 2",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "46-mid",
+          "name": "46° MID",
+          "clubs": [
+            {
+              "club": "pw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 46.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 36.0,
+              "swing_weight": "D3",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "48-mid",
+          "name": "48° MID",
+          "clubs": [
+            {
+              "club": "pw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 48.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 36.0,
+              "swing_weight": "D3",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "50-mid",
+          "name": "50° MID",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 50.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 35.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "52-mid",
+          "name": "52° MID",
+          "clubs": [
+            {
+              "club": "gw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 52.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 35.75,
+              "swing_weight": "D4",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "54-adapt",
+          "name": "54° ADAPT",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "ADAPT",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "54-588",
+          "name": "54° 588",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "588",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "54-mid",
+          "name": "54° MID",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "54-full",
+          "name": "54° FULL",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 54.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "FULL",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "56-adapt",
+          "name": "56° ADAPT",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "ADAPT",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "56-588",
+          "name": "56° 588",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "588",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "56-mid",
+          "name": "56° MID",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "56-full",
+          "name": "56° FULL",
+          "clubs": [
+            {
+              "club": "sw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "FULL",
+              "length_in": 35.5,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "58-low",
+          "name": "58° LOW",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 6.0,
+              "grind": "LOW",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "58-adapt",
+          "name": "58° ADAPT",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "ADAPT",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "58-588",
+          "name": "58° 588",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "588",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "58-mid",
+          "name": "58° MID",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "58-full",
+          "name": "58° FULL",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 58.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "FULL",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "60-low",
+          "name": "60° LOW",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 6.0,
+              "grind": "LOW",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "60-adapt",
+          "name": "60° ADAPT",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "ADAPT",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "60-588",
+          "name": "60° 588",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "588",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "60-mid",
+          "name": "60° MID",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 10.0,
+              "grind": "MID",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "60-full",
+          "name": "60° FULL",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 60.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 12.0,
+              "grind": "FULL",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "62-low",
+          "name": "62° LOW",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 62.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 6.0,
+              "grind": "LOW",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        },
+        {
+          "id": "64-adapt",
+          "name": "64° ADAPT",
+          "clubs": [
+            {
+              "club": "lw",
+              "make": "Cleveland",
+              "model": "RTZ 2",
+              "model_year": 2026,
+              "head_type": "Z-Alloy",
+              "loft_deg": 64.0,
+              "lie_deg": 64.0,
+              "bounce_deg": 8.0,
+              "grind": "ADAPT",
+              "length_in": 35.25,
+              "swing_weight": "D5",
+              "grip": "Golf Pride Tour Velvet 360"
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "wedge"
+      },
+      "sources": [
+        {
+          "url": "https://us.dunlopsports.com/cleveland-golf/clubs/wedges/rtz-2/rtz-2-tour-satin-wedge/MRTZ2TS.html",
+          "title": "RTZ 2 Tour Satin Wedge",
+          "retrieved_at": "2026-12-01T02:11:42Z",
+          "fields": [
+            "appearance.head_shape",
+            "variants.46-mid",
+            "variants.46-mid.clubs.*",
+            "variants.46-mid.clubs.*.head_type",
+            "variants.46-mid.clubs.*.loft_deg",
+            "variants.46-mid.clubs.*.lie_deg",
+            "variants.46-mid.clubs.*.bounce_deg",
+            "variants.46-mid.clubs.*.grind",
+            "variants.46-mid.clubs.*.length_in",
+            "variants.46-mid.clubs.*.swing_weight",
+            "variants.46-mid.clubs.*.grip",
+            "variants.48-mid",
+            "variants.48-mid.clubs.*",
+            "variants.48-mid.clubs.*.head_type",
+            "variants.48-mid.clubs.*.loft_deg",
+            "variants.48-mid.clubs.*.lie_deg",
+            "variants.48-mid.clubs.*.bounce_deg",
+            "variants.48-mid.clubs.*.grind",
+            "variants.48-mid.clubs.*.length_in",
+            "variants.48-mid.clubs.*.swing_weight",
+            "variants.48-mid.clubs.*.grip",
+            "variants.50-mid",
+            "variants.50-mid.clubs.*",
+            "variants.50-mid.clubs.*.head_type",
+            "variants.50-mid.clubs.*.loft_deg",
+            "variants.50-mid.clubs.*.lie_deg",
+            "variants.50-mid.clubs.*.bounce_deg",
+            "variants.50-mid.clubs.*.grind",
+            "variants.50-mid.clubs.*.length_in",
+            "variants.50-mid.clubs.*.swing_weight",
+            "variants.50-mid.clubs.*.grip",
+            "variants.52-mid",
+            "variants.52-mid.clubs.*",
+            "variants.52-mid.clubs.*.head_type",
+            "variants.52-mid.clubs.*.loft_deg",
+            "variants.52-mid.clubs.*.lie_deg",
+            "variants.52-mid.clubs.*.bounce_deg",
+            "variants.52-mid.clubs.*.grind",
+            "variants.52-mid.clubs.*.length_in",
+            "variants.52-mid.clubs.*.swing_weight",
+            "variants.52-mid.clubs.*.grip",
+            "variants.54-adapt",
+            "variants.54-adapt.clubs.*",
+            "variants.54-adapt.clubs.*.head_type",
+            "variants.54-adapt.clubs.*.loft_deg",
+            "variants.54-adapt.clubs.*.lie_deg",
+            "variants.54-adapt.clubs.*.bounce_deg",
+            "variants.54-adapt.clubs.*.grind",
+            "variants.54-adapt.clubs.*.length_in",
+            "variants.54-adapt.clubs.*.swing_weight",
+            "variants.54-adapt.clubs.*.grip",
+            "variants.54-588",
+            "variants.54-588.clubs.*",
+            "variants.54-588.clubs.*.head_type",
+            "variants.54-588.clubs.*.loft_deg",
+            "variants.54-588.clubs.*.lie_deg",
+            "variants.54-588.clubs.*.bounce_deg",
+            "variants.54-588.clubs.*.grind",
+            "variants.54-588.clubs.*.length_in",
+            "variants.54-588.clubs.*.swing_weight",
+            "variants.54-588.clubs.*.grip",
+            "variants.54-mid",
+            "variants.54-mid.clubs.*",
+            "variants.54-mid.clubs.*.head_type",
+            "variants.54-mid.clubs.*.loft_deg",
+            "variants.54-mid.clubs.*.lie_deg",
+            "variants.54-mid.clubs.*.bounce_deg",
+            "variants.54-mid.clubs.*.grind",
+            "variants.54-mid.clubs.*.length_in",
+            "variants.54-mid.clubs.*.swing_weight",
+            "variants.54-mid.clubs.*.grip",
+            "variants.54-full",
+            "variants.54-full.clubs.*",
+            "variants.54-full.clubs.*.head_type",
+            "variants.54-full.clubs.*.loft_deg",
+            "variants.54-full.clubs.*.lie_deg",
+            "variants.54-full.clubs.*.bounce_deg",
+            "variants.54-full.clubs.*.grind",
+            "variants.54-full.clubs.*.length_in",
+            "variants.54-full.clubs.*.swing_weight",
+            "variants.54-full.clubs.*.grip",
+            "variants.56-adapt",
+            "variants.56-adapt.clubs.*",
+            "variants.56-adapt.clubs.*.head_type",
+            "variants.56-adapt.clubs.*.loft_deg",
+            "variants.56-adapt.clubs.*.lie_deg",
+            "variants.56-adapt.clubs.*.bounce_deg",
+            "variants.56-adapt.clubs.*.grind",
+            "variants.56-adapt.clubs.*.length_in",
+            "variants.56-adapt.clubs.*.swing_weight",
+            "variants.56-adapt.clubs.*.grip",
+            "variants.56-588",
+            "variants.56-588.clubs.*",
+            "variants.56-588.clubs.*.head_type",
+            "variants.56-588.clubs.*.loft_deg",
+            "variants.56-588.clubs.*.lie_deg",
+            "variants.56-588.clubs.*.bounce_deg",
+            "variants.56-588.clubs.*.grind",
+            "variants.56-588.clubs.*.length_in",
+            "variants.56-588.clubs.*.swing_weight",
+            "variants.56-588.clubs.*.grip",
+            "variants.56-mid",
+            "variants.56-mid.clubs.*",
+            "variants.56-mid.clubs.*.head_type",
+            "variants.56-mid.clubs.*.loft_deg",
+            "variants.56-mid.clubs.*.lie_deg",
+            "variants.56-mid.clubs.*.bounce_deg",
+            "variants.56-mid.clubs.*.grind",
+            "variants.56-mid.clubs.*.length_in",
+            "variants.56-mid.clubs.*.swing_weight",
+            "variants.56-mid.clubs.*.grip",
+            "variants.56-full",
+            "variants.56-full.clubs.*",
+            "variants.56-full.clubs.*.head_type",
+            "variants.56-full.clubs.*.loft_deg",
+            "variants.56-full.clubs.*.lie_deg",
+            "variants.56-full.clubs.*.bounce_deg",
+            "variants.56-full.clubs.*.grind",
+            "variants.56-full.clubs.*.length_in",
+            "variants.56-full.clubs.*.swing_weight",
+            "variants.56-full.clubs.*.grip",
+            "variants.58-low",
+            "variants.58-low.clubs.*",
+            "variants.58-low.clubs.*.head_type",
+            "variants.58-low.clubs.*.loft_deg",
+            "variants.58-low.clubs.*.lie_deg",
+            "variants.58-low.clubs.*.bounce_deg",
+            "variants.58-low.clubs.*.grind",
+            "variants.58-low.clubs.*.length_in",
+            "variants.58-low.clubs.*.swing_weight",
+            "variants.58-low.clubs.*.grip",
+            "variants.58-adapt",
+            "variants.58-adapt.clubs.*",
+            "variants.58-adapt.clubs.*.head_type",
+            "variants.58-adapt.clubs.*.loft_deg",
+            "variants.58-adapt.clubs.*.lie_deg",
+            "variants.58-adapt.clubs.*.bounce_deg",
+            "variants.58-adapt.clubs.*.grind",
+            "variants.58-adapt.clubs.*.length_in",
+            "variants.58-adapt.clubs.*.swing_weight",
+            "variants.58-adapt.clubs.*.grip",
+            "variants.58-588",
+            "variants.58-588.clubs.*",
+            "variants.58-588.clubs.*.head_type",
+            "variants.58-588.clubs.*.loft_deg",
+            "variants.58-588.clubs.*.lie_deg",
+            "variants.58-588.clubs.*.bounce_deg",
+            "variants.58-588.clubs.*.grind",
+            "variants.58-588.clubs.*.length_in",
+            "variants.58-588.clubs.*.swing_weight",
+            "variants.58-588.clubs.*.grip",
+            "variants.58-mid",
+            "variants.58-mid.clubs.*",
+            "variants.58-mid.clubs.*.head_type",
+            "variants.58-mid.clubs.*.loft_deg",
+            "variants.58-mid.clubs.*.lie_deg",
+            "variants.58-mid.clubs.*.bounce_deg",
+            "variants.58-mid.clubs.*.grind",
+            "variants.58-mid.clubs.*.length_in",
+            "variants.58-mid.clubs.*.swing_weight",
+            "variants.58-mid.clubs.*.grip",
+            "variants.58-full",
+            "variants.58-full.clubs.*",
+            "variants.58-full.clubs.*.head_type",
+            "variants.58-full.clubs.*.loft_deg",
+            "variants.58-full.clubs.*.lie_deg",
+            "variants.58-full.clubs.*.bounce_deg",
+            "variants.58-full.clubs.*.grind",
+            "variants.58-full.clubs.*.length_in",
+            "variants.58-full.clubs.*.swing_weight",
+            "variants.58-full.clubs.*.grip",
+            "variants.60-low",
+            "variants.60-low.clubs.*",
+            "variants.60-low.clubs.*.head_type",
+            "variants.60-low.clubs.*.loft_deg",
+            "variants.60-low.clubs.*.lie_deg",
+            "variants.60-low.clubs.*.bounce_deg",
+            "variants.60-low.clubs.*.grind",
+            "variants.60-low.clubs.*.length_in",
+            "variants.60-low.clubs.*.swing_weight",
+            "variants.60-low.clubs.*.grip",
+            "variants.60-adapt",
+            "variants.60-adapt.clubs.*",
+            "variants.60-adapt.clubs.*.head_type",
+            "variants.60-adapt.clubs.*.loft_deg",
+            "variants.60-adapt.clubs.*.lie_deg",
+            "variants.60-adapt.clubs.*.bounce_deg",
+            "variants.60-adapt.clubs.*.grind",
+            "variants.60-adapt.clubs.*.length_in",
+            "variants.60-adapt.clubs.*.swing_weight",
+            "variants.60-adapt.clubs.*.grip",
+            "variants.60-588",
+            "variants.60-588.clubs.*",
+            "variants.60-588.clubs.*.head_type",
+            "variants.60-588.clubs.*.loft_deg",
+            "variants.60-588.clubs.*.lie_deg",
+            "variants.60-588.clubs.*.bounce_deg",
+            "variants.60-588.clubs.*.grind",
+            "variants.60-588.clubs.*.length_in",
+            "variants.60-588.clubs.*.swing_weight",
+            "variants.60-588.clubs.*.grip",
+            "variants.60-mid",
+            "variants.60-mid.clubs.*",
+            "variants.60-mid.clubs.*.head_type",
+            "variants.60-mid.clubs.*.loft_deg",
+            "variants.60-mid.clubs.*.lie_deg",
+            "variants.60-mid.clubs.*.bounce_deg",
+            "variants.60-mid.clubs.*.grind",
+            "variants.60-mid.clubs.*.length_in",
+            "variants.60-mid.clubs.*.swing_weight",
+            "variants.60-mid.clubs.*.grip",
+            "variants.60-full",
+            "variants.60-full.clubs.*",
+            "variants.60-full.clubs.*.head_type",
+            "variants.60-full.clubs.*.loft_deg",
+            "variants.60-full.clubs.*.lie_deg",
+            "variants.60-full.clubs.*.bounce_deg",
+            "variants.60-full.clubs.*.grind",
+            "variants.60-full.clubs.*.length_in",
+            "variants.60-full.clubs.*.swing_weight",
+            "variants.60-full.clubs.*.grip",
+            "variants.62-low",
+            "variants.62-low.clubs.*",
+            "variants.62-low.clubs.*.head_type",
+            "variants.62-low.clubs.*.loft_deg",
+            "variants.62-low.clubs.*.lie_deg",
+            "variants.62-low.clubs.*.bounce_deg",
+            "variants.62-low.clubs.*.grind",
+            "variants.62-low.clubs.*.length_in",
+            "variants.62-low.clubs.*.swing_weight",
+            "variants.62-low.clubs.*.grip",
+            "variants.64-adapt",
+            "variants.64-adapt.clubs.*",
+            "variants.64-adapt.clubs.*.head_type",
+            "variants.64-adapt.clubs.*.loft_deg",
+            "variants.64-adapt.clubs.*.lie_deg",
+            "variants.64-adapt.clubs.*.bounce_deg",
+            "variants.64-adapt.clubs.*.grind",
+            "variants.64-adapt.clubs.*.length_in",
+            "variants.64-adapt.clubs.*.swing_weight",
+            "variants.64-adapt.clubs.*.grip"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T02:11:42Z",
+      "raw_dir": "raw/club-set-cleveland-rtz-2-2026",
+      "notes": "The Tour Satin page heads the club RTZ 2 Tour Satin Wedge. The stored model stays RTZ 2. Twenty-four loft and grind rows, and no base club. The page prints no pitching, gap, sand or lob loft headings. Slots follow the loft bands of a wedge line that prints only degrees: 46° and 48° pitching, 50° and 52° gap, 54° and 56° sand, and 58° through 64° lob. The LOW section's Lob Wedge sentence is the grind, and it does not set the slot. Lie is 64° on every row of this table. Length is 36\" on the 46° and 48°, 35.75\" on the 50° and 52°, 35.5\" on every 54° and 56°, and 35.25\" on the 58° through 64°. Swing weight is D3, D4 and D5 on those same groups. The Black Satin and Tour Rack tables print fewer rows, and where a loft and grind are on both, the loft, bounce, lie, length and swing weight match. Hand is not a field. ADAPT rows print Full-Face grooves and the others Traditional, and grooves are not a field. The head is Z-Alloy. The technology line says blade Wedges, and the shape stored is wedge because that is the product's category. Tour Satin and Black Satin each name one shaft, True Temper Dynamic Gold Spinner Tour Issue. Tour Rack also names True Temper Dynamic Gold Tour Issue S400, so the shaft is blank. The Spinner flex cell prints Wedge, which is not a stored flex. 128 g and 132 g are those shafts' weights and are not stored. The grip on each product page is Golf Pride Tour Velvet 360. 52 g is the grip's. ZipCore's lightweight cores print no gram, so head weight is blank. Three finishes are sold, Tour Satin, Black Satin and Tour Rack, and the Tour Rack page calls that one a raw wedge, so finish is blank. Tour Rack's crafted grinds name no loft row and are not variants. The price is not stored. The product pages' estimated ship date of 12/7/2026 is not a spec field. The release dates the announcement at 4 August 2026 and the launch at 4 September 2026."
     },
     {
       "finding_id": "club-set-cobra-3dp-mb-2026",
