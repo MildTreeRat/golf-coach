@@ -1,0 +1,79 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Wildcat",
+    "model_year": 2025,
+    "type": "complete_set",
+    "note": "Nine-club set: driver, 5 wood, 6 hybrid, 7 iron to SW, Black Hawk putter",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers"
+  },
+  "searches": [
+    {
+      "query": "PXG Wildcat complete set 9 clubs specs site:pxg.com",
+      "results": [
+        {
+          "title": "Wildcat Golf Club Set",
+          "url": "https://www.pxg.com/products/wildcat-full-bag-bundle"
+        },
+        {
+          "title": "Wildcat Drivers",
+          "url": "https://www.pxg.com/products/wildcat-drivers"
+        },
+        {
+          "title": "Wildcat Fairways",
+          "url": "https://www.pxg.com/products/wildcat-fairways"
+        },
+        {
+          "title": "Wildcat Hybrids",
+          "url": "https://www.pxg.com/products/wildcat-hybrids"
+        },
+        {
+          "title": "Wildcat Irons",
+          "url": "https://www.pxg.com/products/wildcat-irons"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-full-bag-bundle",
+      "title": "Wildcat Full Bag Bundle",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "used": true,
+      "quoted": "# Wildcat Full Bag Bundle\nRegular price $1,500.00\nDexterity: Right-Handed Left-Handed\nLadies Senior Regular\n\nThe PXG Wildcat Golf Club Set comes with everything you need to hit the course with confidence and have more fun. Designed for beginners and casual golfers, this complete set includes a high-launching driver, forgiving fairway wood, versatile hybrid, easy-to-hit irons (7-W, SW), and a precision-engineered putter. Plus, you get a premium PXG golf bag, hat, and a dozen high-performance golf balls.\n\nWhat's included in the PXG wildcat golf club set?\n- Driver\n- 5-Fairway Wood\n- 6-Hybrid\n- Irons\n7, 8, 9, W, S\n- Hellcat ZT Putter\n- Golf Bag\n- Golf Hat\n- Golf Balls\n\nHow to choose your shaft flex\nSmooth, moderate swings? Choose Regular (R) for a balanced feel. Slower, easier swings? Pick Senior (A) or Ladies (L)* flex for more height and distance. * Ladies (L) flex will come stock at 1/2 inch shorter in full swing clubs, and 1 inch shorter in the putter length than the Regular (R) or Senior (A) Flexes.",
+      "read": {
+        "clubs.driver.set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter",
+        "clubs.5w.set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter",
+        "clubs.7i.set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter",
+        "clubs.8i.set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter",
+        "clubs.9i.set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter",
+        "clubs.sw.set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter",
+        "clubs.putter.set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter",
+        "left_out": "6-Hybrid has no slot; W is labelled only W",
+        "putter_name": "Hellcat ZT Putter",
+        "shaft_options": "Ladies, Senior, Regular",
+        "ladies_length": "1/2 inch shorter in full swing clubs, and 1 inch shorter in the putter",
+        "year": "not printed"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+      "title": "PXG: Wildcat line and Black Hawk putter (28 January 2025)",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "used": true,
+      "quoted": "January 28, 2025\nScottsdale, AZ (Jan. 28, 2025)\nThe collection includes a driver, a 5-fairway wood, a 6-hybrid, a 7-iron through sand wedge, and a putter.",
+      "read": {
+        "dated": "January 28, 2025; Scottsdale, AZ (Jan. 28, 2025)",
+        "putter_on_launch": "a putter; the same post's Black Hawk is a different finding",
+        "not_copied": "driver, fairway, iron and putter spec tables were not read for this finding"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-game-s-adventurers",
+    "words": "January 28, 2025; Scottsdale, AZ (Jan. 28, 2025)"
+  },
+  "answer": "FOUND club-set-pxg-wildcat-2025: 7 slots named on the bundle page, no loft, lie or length printed there. 6-hybrid and the club labelled W are left out. The page names the putter Hellcat ZT. The driver, fairway, iron and Black Hawk tables were not copied."
+}

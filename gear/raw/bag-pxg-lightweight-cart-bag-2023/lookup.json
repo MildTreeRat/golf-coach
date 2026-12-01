@@ -1,0 +1,82 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "PXG",
+    "model": "Lightweight Cart Bag",
+    "model_year": 2023,
+    "note": "Announced 2023-07-25",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags"
+  },
+  "searches": [
+    {
+      "query": "PXG Lightweight Cart Bag 14-way weight lbs site:pxg.com",
+      "results": [
+        {
+          "title": "Lightweight Cart Bag, PXG UK",
+          "url": "https://uk.pxg.com/products/lightweight-cart-bag"
+        },
+        {
+          "title": "US cart bags collection",
+          "url": "https://www.pxg.com/products/lightweight-cart-bag"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://uk.pxg.com/products/lightweight-cart-bag",
+      "title": "Lightweight Cart Bag, PXG UK",
+      "retrieved_at": "2026-12-01T04:46:37Z",
+      "used": true,
+      "quoted": "# Lightweight Cart Bag\nHit the course with confidence with our stylish Lightweight Cart Bag. This striking black-and-white bag features elevated details and unmatched craftsmanship. The 14-way top keeps your clubs ultra-organized, while 17 pockets tuck away your golf essentials — from dual valuables pockets with combination locks to a water bottle holder, pen slot, umbrella storage, customizable ball pocket and external magnetic putter attachment.\nProduct Details\n- 14-way top with 3 full-length dividers\n- 17 total pockets\n- Cart strap passthrough\n- Tour-style padded carry strap\n- Weight: 6.90lbs (without rain hood)\n- Dimensions: 35\" H x 11.5\" W x 15\" D",
+      "read": {
+        "bag.bag_type": "Lightweight Cart Bag; cart strap passthrough",
+        "bag.dividers": "14-way top",
+        "bag.pockets": "17 total pockets",
+        "bag.weight_kg": "6.90lbs (without rain hood)",
+        "bag.straps": "Tour-style padded carry strap",
+        "variants.black-and-white": "striking black-and-white bag",
+        "full_length_dividers": "3 full-length dividers",
+        "stand_legs": "not said"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+      "title": "The First Call: PXG all-new cart bags (25 July 2023)",
+      "retrieved_at": "2026-12-01T04:46:37Z",
+      "used": true,
+      "quoted": "Jul 25, 2023\nScottsdale, AZ (July 25, 2023) – PXG has officially dropped two all-new cart bags.\nPXG's stylish Lightweight Cart Bag delivers elevated detailing and unmatched craftsmanship. The black-and-white bags are equipped with a 14-way top to keep clubs ultra-organized and 17 total pockets for storing all on-course essentials. Features include a dual valuables pocket with combination locks, a water bottle holder, a pen slot, umbrella storage, a customizable ball pocket, and a patented external magnetic putter attachment.",
+      "read": {
+        "bag.bag_type": "Lightweight Cart Bag; two all-new cart bags",
+        "bag.dividers": "14-way top",
+        "bag.pockets": "17 total pockets",
+        "variants.black-and-white": "The black-and-white bags",
+        "dated": "Jul 25, 2023; Scottsdale, AZ (July 25, 2023)",
+        "deluxe_not_stored": "the Deluxe paragraph is the previous finding"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/products/lightweight-cart-bag",
+      "title": "US URL now opens the cart-bag collection",
+      "retrieved_at": "2026-12-01T04:46:37Z",
+      "used": false,
+      "quoted": "The US product URL opened the cart-bag collection. It lists Darkness Deluxe, Xtreme, Deluxe 2.0 and Deluxe. It does not list a Lightweight Cart Bag.",
+      "read": {
+        "live_us": "no Lightweight product table"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "6.90lbs",
+      "value": 3.13,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+    "words": "Jul 25, 2023; Scottsdale, AZ (July 25, 2023)"
+  },
+  "answer": "FOUND bag-pxg-lightweight-cart-bag-2023: cart, 14-way, 17 pockets, one carry strap, 6.90 lb, one black-and-white colourway. The US product URL no longer holds the table. The Deluxe 6-way and 7.87 lb are not this bag."
+}

@@ -1,0 +1,89 @@
+{
+  "finding_id": "club-set-pxg-wildcat-2025",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Wildcat",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "driver",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+    },
+    {
+      "club": "5w",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+    },
+    {
+      "club": "sw",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+    },
+    {
+      "club": "putter",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-full-bag-bundle",
+      "title": "Wildcat Full Bag Bundle",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "fields": [
+        "clubs.driver",
+        "clubs.driver.set_composition",
+        "clubs.5w",
+        "clubs.5w.set_composition",
+        "clubs.7i",
+        "clubs.7i.set_composition",
+        "clubs.8i",
+        "clubs.8i.set_composition",
+        "clubs.9i",
+        "clubs.9i.set_composition",
+        "clubs.sw",
+        "clubs.sw.set_composition",
+        "clubs.putter",
+        "clubs.putter.set_composition"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:41:47Z",
+  "raw_dir": "raw/club-set-pxg-wildcat-2025",
+  "notes": "The product page titles it the Wildcat Golf Club Set and the Wildcat Full Bag Bundle. The stored model stays Wildcat. The included list names a driver, a 5-fairway wood, a 6-hybrid, irons 7, 8, 9, W and S, and a Hellcat ZT putter. The 6-hybrid is left out because there is no 6-hybrid slot. The club labelled only W is left out. S is the sand wedge because the description says SW. The page prints no loft, lie, length or head weight, and the driver, fairway, iron and Black Hawk tables were not copied. The page names the putter Hellcat ZT. The launch names a putter and the Black Hawk, and those numbers are not this finding. Ladies, Senior and Regular are shaft options, so the shaft is blank. The ladies length is a half inch shorter, and that is not a stored length. The bag, hat and balls are not clubs. The bundle page prints no year. The line's launch is 28 January 2025. That date is not a spec field."
+}

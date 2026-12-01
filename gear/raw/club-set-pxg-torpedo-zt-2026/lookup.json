@@ -1,0 +1,84 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Torpedo ZT",
+    "model_year": 2026,
+    "note": "Zero Torque version of the Torpedo mallet, announced 2026-10-08",
+    "source": "https://www.financialcontent.com/article/newmediawire-2026-10-8-pxg-brings-zero-torque-technology-to-popular-torpedo-putter-design"
+  },
+  "searches": [
+    {
+      "query": "PXG Torpedo ZT putter specs loft lie length site:pxg.com",
+      "results": [
+        {
+          "title": "Torpedo ZT Putters",
+          "url": "https://www.pxg.com/products/torpedo-zt-putters"
+        },
+        {
+          "title": "PXG Brings Zero Torque Technology to Popular Torpedo Putter Design",
+          "url": "https://www.pxg.com/blogs/the-range/pxg-brings-zero-torque-technology-to-popular-torpedo-putter-design"
+        },
+        {
+          "title": "PXG Torpedo ZT Putter | PXG Canada",
+          "url": "https://ca.pxg.com/products/torpedo-zt-putters"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/torpedo-zt-putters",
+      "title": "Torpedo ZT Putters",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "used": true,
+      "quoted": "Torpedo ZT Putters\nHigh-MOI mallet design for improved stability and consistent roll, with a Zero Torque Onset Hosel keeping the face square to your path and multi-material construction enhancing forgiveness.\n\n## Wedge Loft & Bounce Selection\nBP-GRIND (High Bounce & Max Forgiveness)\nS-GRIND (Moderate Bounce & Versatility)\nC-GRIND (Low Bounce & Shotmaking Control)\n\nThe Torpedo ZT's multi-material construction pairs a precision-milled 303 stainless steel face with a lightweight 6061 aluminum body. That combination moves mass where it counts, boosts forgiveness (MOI), sharpens your look at address, and gives the Torpedo ZT its tour-inspired mallet shape.\n\n## Features & Benefits\n- High MOI Mallet with Multi-Material Construction for forgiveness with soft, responsive feel\n\n## Torpedo ZT Putters Specs\n| Club | Stock Weight | Min Weight | Max Weight | Loft | Lie |\n| Torpedo ZT | 370g | 357g | 392g | 4° | 70° |\n\nThe Torpedo ZT is designed with a 4° measured loft but plays like a traditional 3° putter thanks to its integrated 1° forward press.\n\n## PXG Slant Putter Grips\nSlant Pistol\nSlant Pistol Mid\nSlant 1.5\n\nEngineered for precision and control, the PXG Torpedo Zero Torque Putter delivers unmatched face stability in a mallet design. A custom fitting will fine-tune length, loft, lie angle, grip, and adjustable weighting to your stroke.\n\nWhat loft does the PXG Torpedo ZT putter play?\nThe Torpedo ZT has a measured loft of 4°, but its integrated 1° forward press sets your hands into position at address so it plays like a traditional 3° putter.\n\nIs the Torpedo ZT putter adjustable?\nYes. The Torpedo ZT ships standard with two 9-gram sole weights, and total head weight can be adjusted from 357g to 392g (370g stock) to fine-tune feel and swing weight.\n\nWhat is the Torpedo ZT putter made of?\nIt's built from a multi-material two-piece design: a precision-milled 303 stainless steel face for feel and feedback, paired with a lightweight 6061 aluminum rear body for forgiveness and precise weighting.",
+      "read": {
+        "clubs.putter.loft_deg": "4°",
+        "clubs.putter.lie_deg": "70°",
+        "clubs.putter.head_weight_g": "370g",
+        "clubs.putter.head_type": "precision-milled 303 stainless steel face with a lightweight 6061 aluminum body",
+        "appearance.head_shape": "tour-inspired mallet shape; High MOI Mallet; mallet design",
+        "min_weight": "357g",
+        "max_weight": "392g",
+        "sole_weights": "two 9-gram sole weights",
+        "plays_like": "plays like a traditional 3° putter",
+        "forward_press": "integrated 1° forward press",
+        "grips": "Slant Pistol; Slant Pistol Mid; Slant 1.5",
+        "length": "not printed; fitting fine-tunes length"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-brings-zero-torque-technology-to-popular-torpedo-putter-design",
+      "title": "PXG Brings Zero Torque Technology to Popular Torpedo Putter Design",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "used": true,
+      "quoted": "October 8, 2026\nNew PXG Torpedo ZT Putter pairs a familiar mallet profile with face-stabilizing technology, precision weighting, and a fan-favorite Pick-Up Pocket\nSCOTTSDALE, AZ – PXG has announced the launch of the new PXG Torpedo ZT Putter, bringing the popular Torpedo design from its Battle Ready II Putter lineup into a Zero Torque configuration. Building on the success of the original, the new high-stability mallet combines the familiar head shape with technology engineered to help golfers keep the putter face square to the path throughout the stroke.\nThe Onset Hosel also incorporates an integrated 1-degree forward press, positioning the hands naturally at address. While the Torpedo ZT Putter has 4 degrees of measured loft, this configuration allows it to play like a traditional 3-degree putter, supporting consistent face delivery.\nThe Torpedo ZT's two-piece construction pairs a precision-milled 303 stainless steel front section with a lightweight 6061 aluminum rear body.\nThrough PXG's Precision Weighting Technology, the Torpedo ZT Putter offers an adjustable head weight range of 357g to 392g, with a stock head weight of 370g.\nThe Torpedo ZT Putter is available in both right- and left-handed models for $449.99.",
+      "read": {
+        "clubs.putter.loft_deg": "4 degrees of measured loft",
+        "clubs.putter.head_weight_g": "stock head weight of 370g",
+        "appearance.head_shape": "familiar mallet profile; high-stability mallet",
+        "dated": "October 8, 2026",
+        "forward_press": "integrated 1-degree forward press",
+        "plays_like": "play like a traditional 3-degree putter",
+        "range": "357g to 392g"
+      }
+    },
+    {
+      "url": "https://ca.pxg.com/products/torpedo-zt-putters",
+      "title": "Torpedo ZT Putters, PXG Canada",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "used": false,
+      "quoted": "Torpedo ZT Putters Specs | Club | Stock Weight | Min Weight | Max Weight | Loft | Lie | Torpedo ZT | 370g | 357g | 392g | 4° | 70° | The Torpedo ZT is designed with a 4° measured loft but plays like a traditional 3° putter thanks to its integrated 1° forward press.",
+      "read": {
+        "same_table": "370g, 4°, 70°"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/pxg-brings-zero-torque-technology-to-popular-torpedo-putter-design",
+    "words": "October 8, 2026"
+  },
+  "answer": "FOUND club-set-pxg-torpedo-zt-2026: 1 putter, values from the US specs table and the 8 October 2026 launch; blank: length, offset, shaft, grip. Min and max are the adjustable range. The 1° forward press and the plays-like 3° are not the loft. The Battle Ready II Torpedo is not this finding."
+}

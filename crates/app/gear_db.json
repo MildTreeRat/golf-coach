@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 56,
+  "revision": 57,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -522,6 +522,107 @@
       "retrieved_at": "2026-12-01T00:15:23Z",
       "raw_dir": "raw/bag-ping-reserve-2026",
       "notes": "The heading is PING RESERVE and the title calls it a Carry Bag. The model stays Reserve. It has legs, so it is a stand bag. The maker page does not mention the legs. Straps are blank: the pages print single and double, and the bag converts between them. Weight converted from 6.6 lbs. NCG's prose and Golf Monthly print 3kg, which is not stored. Dividers are the 4-way top. The review's two full-length dividers are not the count. No colour is named on the maker page. Golf Monthly names Navy Blue and Black. NCG names Navy as one of two and does not name the second. The image file says acorn, which is not stored. The maker page does not print a year. The reviews are dated 3 April and 21 April 2026."
+    },
+    {
+      "finding_id": "bag-pxg-deluxe-cart-bag-2023",
+      "kind": "bag",
+      "make": "PXG",
+      "model": "Deluxe Cart Bag",
+      "model_year": 2023,
+      "bag": {
+        "bag_type": "cart",
+        "dividers": 6,
+        "pockets": 17,
+        "weight_kg": 3.57,
+        "straps": 1
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/deluxe-cart-bag",
+          "title": "Deluxe Cart Bag",
+          "retrieved_at": "2026-12-01T04:45:43Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.straps"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+          "title": "The First Call: PXG all-new cart bags (25 July 2023)",
+          "retrieved_at": "2026-12-01T04:45:43Z",
+          "fields": [
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.straps"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:45:43Z",
+      "raw_dir": "raw/bag-pxg-deluxe-cart-bag-2023",
+      "notes": "The product page and the 25 July 2023 release both call it a cart bag. It has a cart strap passthrough, a stable base and one tour-style carry strap. The page does not say it has no legs, so stand legs are blank. Dividers are the 6-way top. The 3 full-length dividers are not that count. Weight is 7.87 lb without the rain hood, stored as 3.57 kg. The release prints no weight. The Lightweight Cart Bag is the next item and is not stored. Deluxe 2.0 is a different page, 14-way and 7.8 lb, and is not stored. No colour is named on the maker's pages. The product page prints no year. 25 July 2023 is not a spec field. The stored model stays Deluxe Cart Bag."
+    },
+    {
+      "finding_id": "bag-pxg-lightweight-cart-bag-2023",
+      "kind": "bag",
+      "make": "PXG",
+      "model": "Lightweight Cart Bag",
+      "model_year": 2023,
+      "variants": [
+        {
+          "id": "black-and-white",
+          "name": "black-and-white"
+        }
+      ],
+      "bag": {
+        "bag_type": "cart",
+        "dividers": 14,
+        "pockets": 17,
+        "weight_kg": 3.13,
+        "straps": 1
+      },
+      "sources": [
+        {
+          "url": "https://uk.pxg.com/products/lightweight-cart-bag",
+          "title": "Lightweight Cart Bag, PXG UK",
+          "retrieved_at": "2026-12-01T04:46:37Z",
+          "fields": [
+            "variants.black-and-white",
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets",
+            "bag.weight_kg",
+            "bag.straps"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+          "title": "The First Call: PXG all-new cart bags (25 July 2023)",
+          "retrieved_at": "2026-12-01T04:46:37Z",
+          "fields": [
+            "variants.black-and-white",
+            "bag.bag_type",
+            "bag.dividers",
+            "bag.pockets"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:46:37Z",
+      "raw_dir": "raw/bag-pxg-lightweight-cart-bag-2023",
+      "notes": "The UK page and the 25 July 2023 release both call it a cart bag. It has a cart strap passthrough and one tour-style padded carry strap. The page does not say it has no legs, so stand legs are blank. Dividers are the 14-way top. The 3 full-length dividers are not that count. Pockets are 17. Weight is 6.90 lb without the rain hood, stored as 3.13 kg. The release prints no weight. The colour is the page's black-and-white, and no hex is printed. The US product URL now opens the cart-bag collection and does not list this bag. The Deluxe Cart Bag's 6-way top and 7.87 lb are not stored. The product page prints no year. 25 July 2023 is not a spec field. The stored model stays Lightweight Cart Bag."
     },
     {
       "finding_id": "bag-taylormade-signature-l5-stand-bag-2026",
@@ -23207,6 +23308,151 @@
       "retrieved_at": "2026-12-01T04:33:04Z",
       "raw_dir": "raw/club-set-pxg-sugar-daddy-iii-2024",
       "notes": "The product page heads the club Sugar Daddy III Wedges and also calls it PXG 0311 Sugar Daddy III. The stored model stays Sugar Daddy III. Twelve loft and grind rows and no base club. There is no 62°. The page prints no pitching, gap, sand or lob headings. Slots follow the loft bands of a wedge line that prints only degrees: 50° and 52° gap, 54° and 56° sand, and 58° and 60° lob. S-Grind is 10° at 50° through 60°. BP-Grind is 12° at 54° through 60°. C-Grind is 7° at 58° and 60°. These are this page's figures. Offset is not printed. Dexterity is not a field. Groove pattern is not a field. The shaft section names flex bands and both graphite and steel, so the shaft is blank. The grip section names sizes and no model, so the grip is blank. Precision weighting in 2-gram increments is not a head weight and is not an adjustable hosel. Chrome and Xtreme Dark are both priced, so finish is blank. The blog heading is 6 August 2024 and the dateline says 7 August 2024. That date is not a spec field. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-torpedo-zt-2026",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Torpedo ZT",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Torpedo ZT",
+          "model_year": 2026,
+          "head_type": "precision-milled 303 stainless steel face with a lightweight 6061 aluminum body",
+          "loft_deg": 4.0,
+          "lie_deg": 70.0,
+          "head_weight_g": 370.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/torpedo-zt-putters",
+          "title": "Torpedo ZT Putters",
+          "retrieved_at": "2026-12-01T04:41:47Z",
+          "fields": [
+            "clubs.putter",
+            "clubs.putter.head_type",
+            "clubs.putter.loft_deg",
+            "clubs.putter.lie_deg",
+            "clubs.putter.head_weight_g",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/blogs/the-range/pxg-brings-zero-torque-technology-to-popular-torpedo-putter-design",
+          "title": "PXG: Torpedo ZT putter (8 October 2026)",
+          "retrieved_at": "2026-12-01T04:41:47Z",
+          "fields": [
+            "clubs.putter",
+            "clubs.putter.loft_deg",
+            "clubs.putter.head_weight_g",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "raw_dir": "raw/club-set-pxg-torpedo-zt-2026",
+      "notes": "One putter and no variant. The specs table prints stock weight 370g, loft 4° and lie 70°. Min 357g and max 392g are the adjustable range. The two 9-gram sole weights are not a head weight. The measured loft is 4°. The 1° forward press and the plays-like 3° are not stored. Length is not printed. Three slant grips are named, so the grip is blank. The shaft-flex block and the wedge grind block are site templates. The Canada page prints the same table and was not used. The launch of 8 October 2026 calls it a high-stability mallet and prints the same 4 degrees and 370g. The Battle Ready II Torpedo is a different finding. The stored model stays Torpedo ZT."
+    },
+    {
+      "finding_id": "club-set-pxg-wildcat-2025",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Wildcat",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Wildcat",
+          "model_year": 2025,
+          "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "Wildcat",
+          "model_year": 2025,
+          "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+        },
+        {
+          "club": "7i",
+          "make": "PXG",
+          "model": "Wildcat",
+          "model_year": 2025,
+          "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+        },
+        {
+          "club": "8i",
+          "make": "PXG",
+          "model": "Wildcat",
+          "model_year": 2025,
+          "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+        },
+        {
+          "club": "9i",
+          "make": "PXG",
+          "model": "Wildcat",
+          "model_year": 2025,
+          "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+        },
+        {
+          "club": "sw",
+          "make": "PXG",
+          "model": "Wildcat",
+          "model_year": 2025,
+          "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+        },
+        {
+          "club": "putter",
+          "make": "PXG",
+          "model": "Wildcat",
+          "model_year": 2025,
+          "set_composition": "Driver, 5-Fairway Wood, 6-Hybrid, Irons 7, 8, 9, W, S, Hellcat ZT Putter"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/wildcat-full-bag-bundle",
+          "title": "Wildcat Full Bag Bundle",
+          "retrieved_at": "2026-12-01T04:41:47Z",
+          "fields": [
+            "clubs.driver",
+            "clubs.driver.set_composition",
+            "clubs.5w",
+            "clubs.5w.set_composition",
+            "clubs.7i",
+            "clubs.7i.set_composition",
+            "clubs.8i",
+            "clubs.8i.set_composition",
+            "clubs.9i",
+            "clubs.9i.set_composition",
+            "clubs.sw",
+            "clubs.sw.set_composition",
+            "clubs.putter",
+            "clubs.putter.set_composition"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "raw_dir": "raw/club-set-pxg-wildcat-2025",
+      "notes": "The product page titles it the Wildcat Golf Club Set and the Wildcat Full Bag Bundle. The stored model stays Wildcat. The included list names a driver, a 5-fairway wood, a 6-hybrid, irons 7, 8, 9, W and S, and a Hellcat ZT putter. The 6-hybrid is left out because there is no 6-hybrid slot. The club labelled only W is left out. S is the sand wedge because the description says SW. The page prints no loft, lie, length or head weight, and the driver, fairway, iron and Black Hawk tables were not copied. The page names the putter Hellcat ZT. The launch names a putter and the Black Hawk, and those numbers are not this finding. Ladies, Senior and Regular are shaft options, so the shaft is blank. The ladies length is a half inch shorter, and that is not a stored length. The bag, hat and balls are not clubs. The bundle page prints no year. The line's launch is 28 January 2025. That date is not a spec field."
     },
     {
       "finding_id": "club-set-pxg-wildcat-driver-2025",

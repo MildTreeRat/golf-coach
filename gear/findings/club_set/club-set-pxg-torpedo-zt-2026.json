@@ -1,0 +1,56 @@
+{
+  "finding_id": "club-set-pxg-torpedo-zt-2026",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Torpedo ZT",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "putter",
+      "make": "PXG",
+      "model": "Torpedo ZT",
+      "model_year": 2026,
+      "head_type": "precision-milled 303 stainless steel face with a lightweight 6061 aluminum body",
+      "loft_deg": 4.0,
+      "lie_deg": 70.0,
+      "head_weight_g": 370.0
+    }
+  ],
+  "appearance": {
+    "head_shape": "mallet_putter"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/torpedo-zt-putters",
+      "title": "Torpedo ZT Putters",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "fields": [
+        "clubs.putter",
+        "clubs.putter.head_type",
+        "clubs.putter.loft_deg",
+        "clubs.putter.lie_deg",
+        "clubs.putter.head_weight_g",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-brings-zero-torque-technology-to-popular-torpedo-putter-design",
+      "title": "PXG: Torpedo ZT putter (8 October 2026)",
+      "retrieved_at": "2026-12-01T04:41:47Z",
+      "fields": [
+        "clubs.putter",
+        "clubs.putter.loft_deg",
+        "clubs.putter.head_weight_g",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:41:47Z",
+  "raw_dir": "raw/club-set-pxg-torpedo-zt-2026",
+  "notes": "One putter and no variant. The specs table prints stock weight 370g, loft 4° and lie 70°. Min 357g and max 392g are the adjustable range. The two 9-gram sole weights are not a head weight. The measured loft is 4°. The 1° forward press and the plays-like 3° are not stored. Length is not printed. Three slant grips are named, so the grip is blank. The shaft-flex block and the wedge grind block are site templates. The Canada page prints the same table and was not used. The launch of 8 October 2026 calls it a high-stability mallet and prints the same 4 degrees and 370g. The Battle Ready II Torpedo is a different finding. The stored model stays Torpedo ZT."
+}

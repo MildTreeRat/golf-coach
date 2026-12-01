@@ -1,0 +1,47 @@
+{
+  "finding_id": "bag-pxg-deluxe-cart-bag-2023",
+  "kind": "bag",
+  "make": "PXG",
+  "model": "Deluxe Cart Bag",
+  "model_year": 2023,
+  "bag": {
+    "bag_type": "cart",
+    "dividers": 6,
+    "pockets": 17,
+    "weight_kg": 3.57,
+    "straps": 1
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/deluxe-cart-bag",
+      "title": "Deluxe Cart Bag",
+      "retrieved_at": "2026-12-01T04:45:43Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps"
+      ]
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+      "title": "The First Call: PXG all-new cart bags (25 July 2023)",
+      "retrieved_at": "2026-12-01T04:45:43Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.straps"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:45:43Z",
+  "raw_dir": "raw/bag-pxg-deluxe-cart-bag-2023",
+  "notes": "The product page and the 25 July 2023 release both call it a cart bag. It has a cart strap passthrough, a stable base and one tour-style carry strap. The page does not say it has no legs, so stand legs are blank. Dividers are the 6-way top. The 3 full-length dividers are not that count. Weight is 7.87 lb without the rain hood, stored as 3.57 kg. The release prints no weight. The Lightweight Cart Bag is the next item and is not stored. Deluxe 2.0 is a different page, 14-way and 7.8 lb, and is not stored. No colour is named on the maker's pages. The product page prints no year. 25 July 2023 is not a spec field. The stored model stays Deluxe Cart Bag."
+}

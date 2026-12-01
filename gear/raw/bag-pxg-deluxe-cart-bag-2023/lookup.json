@@ -1,0 +1,94 @@
+{
+  "asked": {
+    "kind": "bag",
+    "make": "PXG",
+    "model": "Deluxe Cart Bag",
+    "model_year": 2023,
+    "note": "Announced 2023-07-25",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags"
+  },
+  "searches": [
+    {
+      "query": "PXG Deluxe Cart Bag 2023 specs weight dividers pockets site:pxg.com",
+      "results": [
+        {
+          "title": "Deluxe Cart Bag",
+          "url": "https://www.pxg.com/products/deluxe-cart-bag"
+        },
+        {
+          "title": "Deluxe 2.0 Cart Bag",
+          "url": "https://www.pxg.com/products/deluxe-2-cart-bag"
+        }
+      ]
+    },
+    {
+      "query": "Play the Course with Confidence PXG cart bags July 25 2023",
+      "results": [
+        {
+          "title": "The First Call: PXG all-new cart bags",
+          "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags"
+        },
+        {
+          "title": "PRWeb: PXG all-new cart bags",
+          "url": "https://www.prweb.com/releases/play-the-course-with-confidence-with-pxg-s-all-new-cart-bags-842892236.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/deluxe-cart-bag",
+      "title": "Deluxe Cart Bag",
+      "retrieved_at": "2026-12-01T04:45:43Z",
+      "used": true,
+      "quoted": "# Deluxe Cart Bag\nOur Deluxe Cart Bag has all the style, space, and organization you need for a great day on the course. Beautifully crafted with tour-grade details, it features a 6-way top and 17 total pockets for the ultimate in functionality — glove storage, a customizable ball pocket, valuables pocket with combination lock, and even an external magnetic putter attachment.\nProduct Details\n- 6-way top with 3 full-length dividers\n- 17 total pockets\n- Cart strap passthrough\n- Tour-style carry strap\n- Patented stable base with sound dampening\n- Weight: 7.87lbs (without rain hood)\n- Dimensions: 35.5\" H x 12.5\" W x 16\" D",
+      "read": {
+        "bag.bag_type": "Deluxe Cart Bag; cart strap passthrough; patented stable base",
+        "bag.dividers": "6-way top",
+        "bag.pockets": "17 total pockets",
+        "bag.weight_kg": "7.87lbs (without rain hood)",
+        "bag.straps": "Tour-style carry strap",
+        "full_length_dividers": "3 full-length dividers",
+        "stand_legs": "not said"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+      "title": "The First Call: PXG all-new cart bags (25 July 2023)",
+      "retrieved_at": "2026-12-01T04:45:43Z",
+      "used": true,
+      "quoted": "Jul 25, 2023\nScottsdale, AZ (July 25, 2023) – PXG has officially dropped two all-new cart bags.\nThe all-new Deluxe Cart Bag has all the style, space, and organization that golfers need. Extremely durable and versatile, these bags feature a 6-way top and 17 total pockets to deliver ultimate functionality - including glove storage, a customizable ball pocket, a valuables pocket with a combination lock, an insulated water bottle pocket, and even a patented external magnetic putter attachment. Additional features include a Tour-style carry strap for added comfort and a snap-on rain hood to keep clubs protected in any condition.\nPXG currently offers a wide range of golf bag styles, including Stand Bags, Tour Bags, Den Caddy Bags, and Travel Bags.",
+      "read": {
+        "bag.bag_type": "all-new cart bags; Deluxe Cart Bag",
+        "bag.dividers": "6-way top",
+        "bag.pockets": "17 total pockets",
+        "bag.straps": "Tour-style carry strap",
+        "dated": "Jul 25, 2023; Scottsdale, AZ (July 25, 2023)",
+        "lightweight_not_stored": "the Lightweight paragraph is the next item"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/products/deluxe-2-cart-bag",
+      "title": "Deluxe 2.0 Cart Bag",
+      "retrieved_at": "2026-12-01T04:45:43Z",
+      "used": false,
+      "quoted": "Deluxe 2.0 Cart Bag. 14-way top with 3 full-length dividers. Weight: 7.8lbs (without rain hood).",
+      "read": {
+        "not_this_bag": "14-way and 7.8lbs are the 2.0"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "bag.weight_kg",
+      "printed": "7.87lbs",
+      "value": 3.57,
+      "rule": "pounds to kg x 0.45359237, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+    "words": "Jul 25, 2023; Scottsdale, AZ (July 25, 2023)"
+  },
+  "answer": "FOUND bag-pxg-deluxe-cart-bag-2023: cart, 6-way, 17 pockets, one carry strap, 7.87 lb. Stand legs not stated. The Lightweight paragraph and the Deluxe 2.0 page are not this bag."
+}

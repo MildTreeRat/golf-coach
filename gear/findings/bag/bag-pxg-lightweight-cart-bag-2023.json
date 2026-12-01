@@ -1,0 +1,54 @@
+{
+  "finding_id": "bag-pxg-lightweight-cart-bag-2023",
+  "kind": "bag",
+  "make": "PXG",
+  "model": "Lightweight Cart Bag",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "black-and-white",
+      "name": "black-and-white"
+    }
+  ],
+  "bag": {
+    "bag_type": "cart",
+    "dividers": 14,
+    "pockets": 17,
+    "weight_kg": 3.13,
+    "straps": 1
+  },
+  "sources": [
+    {
+      "url": "https://uk.pxg.com/products/lightweight-cart-bag",
+      "title": "Lightweight Cart Bag, PXG UK",
+      "retrieved_at": "2026-12-01T04:46:37Z",
+      "fields": [
+        "variants.black-and-white",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets",
+        "bag.weight_kg",
+        "bag.straps"
+      ]
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-07-25/play-the-course-with-confidence-with-pxgs-all-new-cart-bags",
+      "title": "The First Call: PXG all-new cart bags (25 July 2023)",
+      "retrieved_at": "2026-12-01T04:46:37Z",
+      "fields": [
+        "variants.black-and-white",
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.pockets"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:46:37Z",
+  "raw_dir": "raw/bag-pxg-lightweight-cart-bag-2023",
+  "notes": "The UK page and the 25 July 2023 release both call it a cart bag. It has a cart strap passthrough and one tour-style padded carry strap. The page does not say it has no legs, so stand legs are blank. Dividers are the 14-way top. The 3 full-length dividers are not that count. Pockets are 17. Weight is 6.90 lb without the rain hood, stored as 3.13 kg. The release prints no weight. The colour is the page's black-and-white, and no hex is printed. The US product URL now opens the cart-bag collection and does not list this bag. The Deluxe Cart Bag's 6-way top and 7.87 lb are not stored. The product page prints no year. 25 July 2023 is not a spec field. The stored model stays Lightweight Cart Bag."
+}
