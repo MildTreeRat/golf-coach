@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 47,
+  "revision": 48,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -15686,6 +15686,106 @@
       "notes": "Three loft rows, so three variants and no base club. The stored model stays 0311 GEN5 Driver, because the same 0311 GEN5 name is also a fairway, a hybrid and an iron. The Korean comparison table prints Lofts 7.5, 9, 10.5, Lie 59, Lenght 45.5\" and Head Mass 203g for 0311 GEN5. The product page prints the same lofts, lie 59º and Head Mass 203g. Its Length cell came back as 45°, so that cell is not stored. The product page says the adjustable hosel changes loft by +/- 1½˚ and prints no loft range. The 2.5 g and 7.5 g figures are sole weights, not a head weight. No page names one shaft or one grip, so both are blank. The release of 14 April 2022 names this driver and dates the lineup. The XF row on the comparison page is the next model and is not stored. The price is not stored."
     },
     {
+      "finding_id": "club-set-pxg-0311-gen5-fairway-2022",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0311 GEN5 Fairway",
+      "model_year": 2022,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "PXG",
+          "model": "0311 GEN5 Fairway",
+          "model_year": 2022,
+          "head_type": "low-spin",
+          "loft_deg": 15.0,
+          "lie_deg": 58.0,
+          "head_weight_g": 215.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "0311 GEN5 Fairway",
+          "model_year": 2022,
+          "head_type": "low-spin",
+          "loft_deg": 18.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 219.0,
+          "adjustable_hosel": true,
+          "length_in": 42.5
+        },
+        {
+          "club": "7w",
+          "make": "PXG",
+          "model": "0311 GEN5 Fairway",
+          "model_year": 2022,
+          "head_type": "low-spin",
+          "loft_deg": 21.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 224.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/gen5-comparison/gen5-comparison.asp",
+          "title": "PXG GEN5 fairway comparison",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/0311-gen5/0311-gen5.asp",
+          "title": "PXG 0311 GEN5 Fairways product page",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.adjustable_hosel",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+          "title": "PXG GEN5 lineup release, 14 April 2022",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "raw_dir": "raw/club-set-pxg-0311-gen5-fairway-2022",
+      "notes": "Three clubs and no variant. The stored model stays 0311 GEN5 Fairway. The 2-wood is printed at 13°, lie 57.5°, length 43.5\" and head mass 212g, and it is left out because there is no 2-wood slot. The product page's length cells came back as 43.5°, 43°, 42.5° and 42°, so those cells are not stored. Length is the comparison table's inch marks. The release calls the standard head low-spin, so that is the head type, and the fairway is the shape. The product page says an adjustable hosel changes loft by +/- 1½°, and no loft range is stored. The 2.5g and 10g figures are sole weights, not a head weight. No page names one shaft or one grip. The XF table on the comparison page is the next model and is not stored. The release dates the lineup 14 April 2022. That date is not a spec field."
+    },
+    {
       "finding_id": "club-set-pxg-0311-gen6-driver-2023",
       "kind": "club_set",
       "make": "PXG",
@@ -15813,6 +15913,109 @@
       "notes": "Three loft rows, so three variants and no base club. The stored model stays 0311 GEN6 Driver. The one-sheet's 0311 row prints 7.5°, 9°, 10.5°, lie 59°, length 45.5\" and head mass 203g. A retailer table prints the same four figures for this head. The one-sheet lists Adjustable Hosel as a feature and prints no loft range. The 2.5 g and 7.5 g figures are sole weights, not a head weight. No page names one shaft or one grip, so both are blank. The release heading is Mar 22, 2023 and the dateline says March 23, 2023. Its X loft line is 7.5°, 9° and 10.5°, and that date is not a spec field. The one-sheet's 0311 XF row is the next model and is not stored. The live UK drivers page no longer holds this table. The price is not stored."
     },
     {
+      "finding_id": "club-set-pxg-0311-gen6-fairway-2023",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0311 GEN6 Fairway",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "PXG",
+          "model": "0311 GEN6 Fairway",
+          "model_year": 2023,
+          "head_type": "low profile",
+          "loft_deg": 15.0,
+          "lie_deg": 58.0,
+          "head_weight_g": 215.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "0311 GEN6 Fairway",
+          "model_year": 2023,
+          "head_type": "low profile",
+          "loft_deg": 18.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 219.0,
+          "adjustable_hosel": true,
+          "length_in": 42.5
+        },
+        {
+          "club": "7w",
+          "make": "PXG",
+          "model": "0311 GEN6 Fairway",
+          "model_year": 2023,
+          "head_type": "low profile",
+          "loft_deg": 21.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 224.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://img1.wsimg.com/blobby/go/1a33acc3-d0d0-44aa-8a23-e2f11d9577cf/PXGM-9004-0311-GEN6-Fairways-One-Sheet-Redesig.pdf",
+          "title": "PXG 0311 GEN6 Fairways one-sheet",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://golfusa.com/product/pxg-0311-gen6-custom-fit-fairway-wood/",
+          "title": "retailer: Golf USA PXG 0311 GEN6 Custom Fit Fairway Wood",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+          "title": "PXG GEN6 lineup release, 22 March 2023",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "raw_dir": "raw/club-set-pxg-0311-gen6-fairway-2023",
+      "notes": "Three clubs and no variant. The stored model stays 0311 GEN6 Fairway. The 2-wood is printed at 13°, lie 57.5°, length 43.5\" and head mass 212g, and it is left out because there is no 2-wood slot. The one-sheet and Golf USA print the same four rows, and the lengths are inch marks. The page calls the head a low profile with a flat sole, so that is the head type, and the fairway is the shape. It does not say low-spin. The one-sheet lists an adjustable hosel and prints no loft range, so the range is blank. The 2.5g and 10g figures are sole weights, not a head weight. No page names one shaft or one grip. The release names an XF fairway with lofts 3, 4, 5 and 7 and that model is not stored. The release heading is 22 March 2023 and the dateline says 23 March 2023. Neither date is a spec field. The price is not stored."
+    },
+    {
       "finding_id": "club-set-pxg-0311-xf-gen5-driver-2022",
       "kind": "club_set",
       "make": "PXG",
@@ -15935,6 +16138,107 @@
       "retrieved_at": "2026-12-01T02:42:45Z",
       "raw_dir": "raw/club-set-pxg-0311-xf-gen5-driver-2022",
       "notes": "Three loft rows, so three variants and no base club. The stored model stays 0311 XF GEN5 Driver. The Korean comparison table's XF row prints Lofts 9, 10.5, 12, Lie 59, Lenght 45.5\" and Head Mass 203g. The product page prints the same lofts, lie 59º and Head Mass 203g. Its Length cell came back as 45°, so that cell is not stored. The product page says the adjustable hosel changes loft by +/- 1½˚ and prints no loft range. The 2.5 g and 7.5 g figures are sole weights, not a head weight. No page names one shaft or one grip, so both are blank. The release of 14 April 2022 names this driver. The standard 0311 GEN5 row on the comparison page is the other model and is not stored. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-0311-xf-gen5-fairway-2022",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0311 XF GEN5 Fairway",
+      "model_year": 2022,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "PXG",
+          "model": "0311 XF GEN5 Fairway",
+          "model_year": 2022,
+          "head_type": "mid-spin",
+          "loft_deg": 16.0,
+          "lie_deg": 58.0,
+          "head_weight_g": 215.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "0311 XF GEN5 Fairway",
+          "model_year": 2022,
+          "head_type": "mid-spin",
+          "loft_deg": 19.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 219.0,
+          "adjustable_hosel": true,
+          "length_in": 42.5
+        },
+        {
+          "club": "7w",
+          "make": "PXG",
+          "model": "0311 XF GEN5 Fairway",
+          "model_year": 2022,
+          "head_type": "mid-spin",
+          "loft_deg": 22.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 224.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/gen5-comparison/gen5-comparison.asp",
+          "title": "PXG GEN5 fairway comparison",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in"
+          ]
+        },
+        {
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/0311-xf-gen5/0311-xf-gen5.asp",
+          "title": "PXG 0311 XF GEN5 Fairways product page",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.adjustable_hosel",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+          "title": "PXG GEN5 lineup release, 14 April 2022",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "raw_dir": "raw/club-set-pxg-0311-xf-gen5-fairway-2022",
+      "notes": "Three clubs and no variant. The stored model stays 0311 XF GEN5 Fairway. The 4-wood is printed at 17°, lie 58°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. The product page's length cells came back as 43°, 43°, 42.5° and 42°, so those cells are not stored. Length is the comparison page's second table, the one whose lofts match this page. The first table is the standard GEN5 and is not stored. The page calls this head mid-spin, so that is the head type, and the fairway is the shape. The product page says an adjustable hosel changes loft by +/- 1½°, and no loft range is stored. The 2.5g and 10g figures are sole weights, not a head weight. No page names one shaft or one grip. The release dates the lineup 14 April 2022. That date is not a spec field."
     },
     {
       "finding_id": "club-set-pxg-0311-xf-gen6-driver-2023",
@@ -17065,6 +17369,63 @@
       "retrieved_at": "2026-12-01T02:52:12Z",
       "raw_dir": "raw/club-set-pxg-secret-weapon-2025",
       "notes": "One club and no variant. The stored model stays Secret Weapon. The maker calls it a mini-driver, so that is the head type, and the driver slot is the one it fits. The launch prints an adjustable hosel and lofts ranging between 11.5 and 13.5 degrees, and it prints no standard loft, lie, length or head weight. GolfWRX, Today's Golfer and Golf USA each print loft 13°, lie 58°, length 43.75\" and head weight 210g. GolfWRX also prints +/- 1.5 degrees. That is not the stored range, because the maker prints 11.5 to 13.5. The 15g and 2.5g figures are sole weights, not a head weight. Volume is 300cc and has no field. No page names one shaft or one grip. The launch dates it 9 January 2025. That date is not a spec field. The live shop page is a later model and was not fetched. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-secret-weapon-2026",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Secret Weapon",
+      "model_year": 2026,
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "Secret Weapon",
+          "model_year": 2026,
+          "head_type": "mini driver",
+          "loft_deg": 13.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 215.0,
+          "adjustable_hosel": true,
+          "length_in": 43.25
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/secret-weapon-mini-driver-2027",
+          "title": "PXG Secret Weapon Mini Driver product page",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.driver",
+            "clubs.driver.head_type",
+            "clubs.driver.loft_deg",
+            "clubs.driver.lie_deg",
+            "clubs.driver.head_weight_g",
+            "clubs.driver.adjustable_hosel",
+            "clubs.driver.length_in"
+          ]
+        },
+        {
+          "url": "https://www.pxg.com/blogs/the-range/pxg-unveils-the-next-evolution-of-its-secret-weapon-mini-driver",
+          "title": "PXG Secret Weapon launch, 22 October 2026",
+          "retrieved_at": "2026-12-01T03:02:50Z",
+          "fields": [
+            "clubs.driver",
+            "clubs.driver.head_type",
+            "clubs.driver.loft_deg",
+            "clubs.driver.adjustable_hosel",
+            "clubs.driver.length_in"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "raw_dir": "raw/club-set-pxg-secret-weapon-2026",
+      "notes": "One club and no variant. The stored model stays Secret Weapon. The maker calls it a mini driver, so that is the head type, and the driver slot is the one it fits. The product page prints loft 13°, lie 58.5°, length 43.25\" and head mass 215g. The launch prints 13 degrees and 43.25 inches and does not print lie or head mass. Both pages say an adjustable hosel and print no loft range, so the range is blank. The 7.5g and 2.5g figures are sole weights, not a head weight. Volume is 300cc and has no field. Dexterity is not a field. No page names one shaft or one grip. The launch dates it 22 October 2026. That date is not a spec field. The product URL slug says 2027 and the fetched page body does not print 2027, so the year stays 2026. The price is not stored."
     },
     {
       "finding_id": "club-set-pxg-wildcat-driver-2025",

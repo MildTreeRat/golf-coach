@@ -1,0 +1,84 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Secret Weapon",
+    "model_year": 2026,
+    "notes": "Mini driver, next generation announced 2026-10-22, on sale; golflink titles it 'Secret Weapon 2027' - doubt whether PXG labels it 2027",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2026-10-22/pxg-unveils-the-next-evolution-of-its-secret-weapon-mini-driver"
+  },
+  "searches": [
+    {
+      "query": "PXG Secret Weapon mini driver 2026 October unveils next evolution",
+      "results": [
+        {
+          "title": "PXG Unveils the Next Evolution of Its Secret Weapon Mini Driver",
+          "url": "https://www.pxg.com/blogs/the-range/pxg-unveils-the-next-evolution-of-its-secret-weapon-mini-driver"
+        },
+        {
+          "title": "PXG Secret Weapon Mini Driver | Distance Meets Control",
+          "url": "https://www.pxg.com/products/secret-weapon-mini-driver-2027"
+        },
+        {
+          "title": "PXG releases next generation Secret Weapon Mini Driver – GolfWRX",
+          "url": "https://golfwrx.com/788385/pxg-releases-next-generation-secret-weapon-mini-driver-with-thinner-face-and-optimized-weighting/"
+        },
+        {
+          "title": "PXG launch Secret Weapon Mini Driver – Today's Golfer",
+          "url": "https://www.todays-golfer.com/news-and-events/equipment-news/pxg-reveal-2027-secret-weapon-mini-driver/"
+        },
+        {
+          "title": "PXG's Secret Weapon Gets A Thinner Face – MyGolfSpy",
+          "url": "https://mygolfspy.com/news-opinion/pxgs-secret-weapon-gets-a-thinner-face-and-a-tour-requested-spin-bump/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-unveils-the-next-evolution-of-its-secret-weapon-mini-driver",
+      "title": "PXG Secret Weapon launch, 22 October 2026",
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "used": true,
+      "quoted": "# PXG Unveils the Next Evolution of Its Secret Weapon Mini Driver\n\nOctober 22, 2026\n\n## A thinner face and optimized weighting advance speed, forgiveness, and control off the tee or turf\n\nSCOTTSDALE, Ariz. (Oct. 22, 2026) – PXG® today introduced the next evolution of its Secret Weapon® Mini Driver, designed to deliver driver distance with fairway wood control. Drawing on technologies also featured in PXG’s celebrated Lightning® lineup, the new model combines a thinner face, refined internal sole structure, and optimized weighting in a compact, 300cc clubhead to generate faster ball speeds and tighter dispersion.\n\nPXG’s Precision Weighting Technology features four adjustable weight locations in the sole at the heel, toe, front, and back. Initially equipped with two 7.5-gram weights and two 2.5-gram weights, the technology enables golfers to fine-tune shot shape, spin, and swing weight. An adjustable hosel provides additional control over launch and trajectory.\n\nThe PXG Secret Weapon Mini Driver is offered in right- and left-handed configurations with 13 degrees of loft and a standard length of 43.25 inches.\n",
+      "read": {
+        "date": "October 22, 2026",
+        "dateline": "Oct. 22, 2026",
+        "head_type": "Mini Driver",
+        "volume": "300cc",
+        "sole_weights": "two 7.5-gram weights and two 2.5-gram weights",
+        "adjustable_hosel": "An adjustable hosel",
+        "loft": "13 degrees of loft",
+        "length": "43.25 inches",
+        "year_in_body": "the post does not print 2027"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/products/secret-weapon-mini-driver-2027",
+      "title": "PXG Secret Weapon Mini Driver product page",
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "used": true,
+      "quoted": "# Secret Weapon Mini Driver\n\nRegular price Starting at $499.00\n\n- Precision Weighting Technology (4 adjustable weights)\n- Adjustable Hosel System\n- Dial in launch and trajectory\n- Fine-tune spin and shot shape with two heavy (7.5g) and two light (2.5g) weights\n\n### Adjustable Hosel System\n\nFine-tune your loft and lie with PXG's adjustable hosel to dial in the exact ball flight you want — higher or lower, a hint of draw or fade.\n\n## Secret Weapon Mini Driver Specs\n\n| Loft | Standard Lie | Standard Length | Head Mass | Head Volume | Dexterity |\n| --- | --- | --- | --- | --- | --- |\n| 13° | 58.5° | 43.25\" | 215g | 300cc | RH / LH |\n\nThe PXG Secret Weapon Mini Driver is a compact 300cc club that bridges the gap between a driver and a fairway wood. With a 13° loft and a 43.25\" length, it delivers driver-like distance with fairway-wood control and versatility — off the tee or off the turf.\n\nWhat loft does the Secret Weapon Mini Driver come in?\n\nThe Secret Weapon Mini Driver is offered in a 13° loft. An adjustable hosel lets you fine-tune loft and lie to dial in your ideal launch and trajectory.\n\nIs the Secret Weapon Mini Driver adjustable?\n\nYes, in two ways. An adjustable hosel fine-tunes loft and lie, while four interchangeable weights — two heavy (7.5g) and two light (2.5g) — let you influence shot shape, launch, and swing weight. Additional weights are available from 2.5g up to 20g for players who like to tinker.\n",
+      "read": {
+        "loft": "13°",
+        "lie": "58.5°",
+        "length": "43.25\"",
+        "head_mass": "215g",
+        "volume": "300cc",
+        "dexterity": "RH / LH",
+        "adjustable_hosel": "Adjustable Hosel System",
+        "sole_weights": "7.5g and 2.5g",
+        "optional_weights": "2.5g up to 20g",
+        "price": "Starting at $499.00",
+        "url_slug": "secret-weapon-mini-driver-2027",
+        "year_in_body": "the page body does not print 2027"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/pxg-unveils-the-next-evolution-of-its-secret-weapon-mini-driver",
+    "words": "October 22, 2026. SCOTTSDALE, Ariz. (Oct. 22, 2026) – PXG today introduced the next evolution of its Secret Weapon Mini Driver. The product URL slug is secret-weapon-mini-driver-2027. The fetched page body does not print 2027, so the year stays the announcement year the item asked."
+  },
+  "answer": "FOUND club-set-pxg-secret-weapon-2026: 1 slot, loft lie length head weight and adjustable hosel from 2 pages; blank: shaft, grip, loft range, swing weight. 7.5g and 2.5g are sole weights. 300cc has no field. URL slug says 2027; the announcement is 22 October 2026 and the page body does not print 2027."
+}

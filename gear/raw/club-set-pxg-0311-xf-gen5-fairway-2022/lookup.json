@@ -1,0 +1,85 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 XF GEN5 Fairway",
+    "model_year": 2022,
+    "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 XF GEN5 fairway wood specs loft lie length site:pxg.co.kr",
+      "results": [
+        {
+          "title": "PXG 0311 XF GEN5 Fairways",
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/0311-xf-gen5/0311-xf-gen5.asp"
+        },
+        {
+          "title": "PXG GEN5 fairway comparison",
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/gen5-comparison/gen5-comparison.asp"
+        },
+        {
+          "title": "PXG 0311 GEN5 Fairways",
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/0311-gen5/0311-gen5.asp"
+        },
+        {
+          "title": "PXG fairway index",
+          "url": "https://www.pxg.co.kr/clubs/fairwaywoods/fairwaywoods.asp"
+        },
+        {
+          "title": "PXG 0311 XF GEN5 Drivers",
+          "url": "https://www.pxg.co.kr/clubs/drivers/0311-xf-gen5/0311-xf-gen5.asp"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/fairwaywoods/0311-xf-gen5/0311-xf-gen5.asp",
+      "title": "PXG 0311 XF GEN5 Fairways product page",
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "used": true,
+      "quoted": "## PXG 0311 XF GEN5 FAIRWAYS\n\n## LOCKED-IN FORGIVENESS\n\nPXG 0311 XF GEN5 페어웨이 우드는 우리의 가장 진보된 기술력을 바탕으로 미드 스핀 옵션을 원하는 골퍼들을 위해 설계되었습니다.\n\nPRECISION WEIGHTING TECHNOLOGY 가벼운 하나의 무게추(2.5g) 그리고 두 개의 무거운 무게추(10g)의 솔 웨이트\n\nADJUSTABLE HOSEL PXG의 조정 가능한 호젤은 로프트(+/-)1½˚를 변경하여 궤적을 최적화할 수 있습니다.\n\n## PERFORMANCE BENEFITS\n\n- Great Distance\n- High MOI\n- Unbelievable Forgiveness\n- Incredible Sound & Feel\n- Mid-Spin\n- Fast Ball Speeds\n\n## PXG 0311 XF GEN5 FAIRWAY SPECS\n\n| Club | Lofts | Lie | Length (Inches) | Head Mass |\n| --- | --- | --- | --- | --- |\n| 3 | 16° | 58º | 43° | 215g |\n| 4 | 17° | 58º | 43° | 215g |\n| 5 | 19° | 58.5º | 42.5° | 219g |\n| 7 | 22° | 59º | 42° | 224g |\n",
+      "read": {
+        "lofts": "16°, 17°, 19°, 22°",
+        "lies": "58º, 58º, 58.5º, 59º",
+        "length_cells": "43°, 43°, 42.5°, 42° — degree signs, not stored",
+        "head_mass": "215g, 215g, 219g, 224g",
+        "spin": "Mid-Spin",
+        "hosel": "ADJUSTABLE HOSEL, loft (+/-) 1½˚",
+        "sole_weights": "2.5g and 10g"
+      }
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/fairwaywoods/gen5-comparison/gen5-comparison.asp",
+      "title": "PXG GEN5 fairway comparison",
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "used": true,
+      "quoted": ": 0311 XF GEN5 FAIRWAYS\n: LOCKED-IN FORGIVENESS\n\n: MID-SPIN DESIGN\n\n: RAILED SOLE GEOMETRY\n\n## GEN5 FAIRWAYS SPECS\n\n0311 GEN5 0311 XF GEN5\n\nThe first table is headed with 0311 GEN5. It was not read into this finding.\n\n| CLUB | LOFT | LIE | LENGTH | HEAD MASS |\n| --- | --- | --- | --- | --- |\n| 3 | 16 | 58 | 43\" | 215g |\n| 4 | 17 | 58 | 43\" | 215g |\n| 5 | 19 | 58.5 | 42.5\" | 219g |\n| 7 | 22 | 59 | 42\" | 224g |\n",
+      "read": {
+        "table": "second table, lofts 16, 17, 19, 22, matching the XF product page",
+        "lengths": "43\", 43\", 42.5\", 42\"",
+        "design": "MID-SPIN DESIGN",
+        "standard_table": "present, not read into this finding"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+      "title": "PXG GEN5 lineup release, 14 April 2022",
+      "retrieved_at": "2026-12-01T03:02:50Z",
+      "used": true,
+      "quoted": "Apr 14, 2022\n\nSCOTTSDALE, Ariz. (April 14, 2022)\n\nBoth the GEN5 Fairways and GEN5 Hybrids are available in two distinct models.\n\nGenerating an incredibly high MOI, PXG 0311 XF GEN5 Fairways, and PXG 0311 XF GEN5 Hybrids offer mid-spin options to deliver a confidence-inspiring head shape.\n",
+      "read": {
+        "date": "April 14, 2022",
+        "head": "mid-spin options",
+        "model": "PXG 0311 XF GEN5 Fairways"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+    "words": "Apr 14, 2022. The release names PXG 0311 XF GEN5 Fairways."
+  },
+  "answer": "FOUND club-set-pxg-0311-xf-gen5-fairway-2022: 3w, 5w and 7w. The 4-wood is printed and left out. Length is the comparison table's inch marks. The product page's length cells use degree signs and are not stored. The standard GEN5 table is not this finding."
+}

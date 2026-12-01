@@ -7620,7 +7620,8 @@
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2026-10-22/pxg-unveils-the-next-evolution-of-its-secret-weapon-mini-driver",
       "note": "Mini driver, next generation announced 2026-10-22, on sale; golflink titles it 'Secret Weapon 2027' - doubt whether PXG labels it 2027",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-secret-weapon-2026"
     },
     {
       "id": "club-set-pxg-0311-gen5-fairway-2022",
@@ -7631,7 +7632,8 @@
       "model_year": 2022,
       "type": "fairway",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-gen5-fairway-2022"
     },
     {
       "id": "club-set-pxg-0311-xf-gen5-fairway-2022",
@@ -7642,7 +7644,8 @@
       "model_year": 2022,
       "type": "fairway",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-xf-gen5-fairway-2022"
     },
     {
       "id": "club-set-pxg-0311-gen6-fairway-2023",
@@ -7653,7 +7656,8 @@
       "model_year": 2023,
       "type": "fairway",
       "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-gen6-fairway-2023"
     },
     {
       "id": "club-set-pxg-0311-xf-gen6-fairway-2023",
