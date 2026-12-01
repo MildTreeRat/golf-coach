@@ -7980,7 +7980,8 @@
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
       "note": "7-iron to sand wedge, sold singly and in the Wildcat set",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-wildcat-irons-2025"
     },
     {
       "id": "club-set-pxg-0311-p-gen8-2026",
@@ -7991,7 +7992,8 @@
       "model_year": 2026,
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2026-01-15/new-pxg-0311-gen8-irons-engineered-to-be-dialed-in-built-to-be-unstoppable",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-p-gen8-2026"
     },
     {
       "id": "club-set-pxg-0311-t-gen8-2026",
@@ -8003,7 +8005,8 @@
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2026-01-15/new-pxg-0311-gen8-irons-engineered-to-be-dialed-in-built-to-be-unstoppable",
       "note": "Released 2026-01-15",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-t-gen8-2026"
     },
     {
       "id": "club-set-pxg-0311-xp-gen8-2026",
@@ -8014,7 +8017,8 @@
       "model_year": 2026,
       "type": "irons",
       "source": "https://www.firstcallgolf.com/industry-news/release/2026-01-15/new-pxg-0311-gen8-irons-engineered-to-be-dialed-in-built-to-be-unstoppable",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-xp-gen8-2026"
     },
     {
       "id": "club-set-pxg-sugar-daddy-ii-2022",

@@ -1,0 +1,152 @@
+{
+  "finding_id": "club-set-pxg-0311-xp-gen8-2026",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 XP GEN8",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "4i",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 18.0,
+      "lie_deg": 60.5,
+      "bounce_deg": 6.0,
+      "offset_mm": 6.48,
+      "length_in": 39.375
+    },
+    {
+      "club": "5i",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 20.0,
+      "lie_deg": 61.0,
+      "bounce_deg": 7.0,
+      "offset_mm": 5.71,
+      "length_in": 38.75
+    },
+    {
+      "club": "6i",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 23.0,
+      "lie_deg": 61.5,
+      "bounce_deg": 8.0,
+      "offset_mm": 4.95,
+      "length_in": 38.125
+    },
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 27.0,
+      "lie_deg": 62.0,
+      "bounce_deg": 9.0,
+      "offset_mm": 4.19,
+      "length_in": 37.5
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 31.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 10.0,
+      "offset_mm": 3.43,
+      "length_in": 37.0
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 36.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 11.0,
+      "offset_mm": 2.79,
+      "length_in": 36.5
+    },
+    {
+      "club": "gw",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 47.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 13.0,
+      "offset_mm": 1.9,
+      "length_in": 36.0
+    },
+    {
+      "club": "sw",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 54.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 14.0,
+      "offset_mm": 1.65,
+      "length_in": 35.75
+    },
+    {
+      "club": "lw",
+      "make": "PXG",
+      "model": "0311 XP GEN8",
+      "model_year": 2026,
+      "head_type": "Game Improvement",
+      "loft_deg": 60.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 14.5,
+      "offset_mm": 1.4,
+      "length_in": 35.5
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/gen8-irons",
+      "title": "PXG 0311 GEN8 Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-0311-gen8-irons-find-your-perfect-match",
+      "title": "PXG 0311 GEN8 Irons: Find Your Perfect Match",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "fields": [
+        "clubs.*.head_type",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:18:14Z",
+  "raw_dir": "raw/club-set-pxg-0311-xp-gen8-2026",
+  "notes": "4 through 9, then G, S and L, and no variant. The stored model stays 0311 XP GEN8. G is the gap wedge, S the sand wedge and L the lob wedge. The XP table labels the 41° row W. The row is left out because the label is only W. It prints loft 41°, lie 63.5°, length 36.25\", offset .085\" and bounce 12°. Lofts, lies, lengths, offsets and bounce are the XP table on this page. The same page prints a P table and a T table, and neither is this finding. The XP set makeup is 4–G, S, L. Offset is printed in inches and stored in millimetres. The blog calls this head Game Improvement, so the shape is game improvement. The P heading says Players and the T heading says Tour, and those headings are not this finding. .050\" is face thickness and is not an offset. 2g to 12g are the heel and toe weights, not a head weight. The page calls the irons the most adjustable and describes the weighting system. It says that system does not alter lie or loft, and it does not say the hosel is adjustable, so the hosel is blank. The FAQ names Chrome and Xtreme Dark, so finish is blank. The shaft section names flex bands and both graphite and steel, and no one shaft model, so the shaft is blank. Grip sizes are named and no model, so the grip is blank. The product page prints no year. The blog is dated January 14, 2026. The price is not stored."
+}

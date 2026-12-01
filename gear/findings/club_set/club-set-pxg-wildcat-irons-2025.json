@@ -1,0 +1,116 @@
+{
+  "finding_id": "club-set-pxg-wildcat-irons-2025",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Wildcat Irons",
+  "model_year": 2025,
+  "clubs": [
+    {
+      "club": "7i",
+      "make": "PXG",
+      "model": "Wildcat Irons",
+      "model_year": 2025,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 32.0,
+      "lie_deg": 62.5,
+      "bounce_deg": 7.0,
+      "offset_mm": 4.57,
+      "length_in": 37.0,
+      "swing_weight": "C6"
+    },
+    {
+      "club": "8i",
+      "make": "PXG",
+      "model": "Wildcat Irons",
+      "model_year": 2025,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 37.0,
+      "lie_deg": 63.0,
+      "bounce_deg": 8.0,
+      "offset_mm": 3.81,
+      "length_in": 36.5,
+      "swing_weight": "C6"
+    },
+    {
+      "club": "9i",
+      "make": "PXG",
+      "model": "Wildcat Irons",
+      "model_year": 2025,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 42.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 9.0,
+      "offset_mm": 3.17,
+      "length_in": 36.0,
+      "swing_weight": "C6"
+    },
+    {
+      "club": "sw",
+      "make": "PXG",
+      "model": "Wildcat Irons",
+      "model_year": 2025,
+      "head_type": "Dual-Cavity",
+      "loft_deg": 54.0,
+      "lie_deg": 63.5,
+      "bounce_deg": 11.0,
+      "offset_mm": 2.03,
+      "length_in": 35.0,
+      "swing_weight": "C8"
+    }
+  ],
+  "appearance": {
+    "head_shape": "game_improvement"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-irons",
+      "title": "PXG Wildcat Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.fairwaygolfusa.com/category/select/pid/830760",
+      "title": "retailer: Fairway Golf USA, PXG Wildcat Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.offset_mm",
+        "clubs.*.length_in",
+        "clubs.*.swing_weight"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-wildcat-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG Wildcat Custom Fit Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "fields": [
+        "clubs.*",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.bounce_deg",
+        "clubs.*.length_in",
+        "clubs.*.swing_weight"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T04:18:14Z",
+  "raw_dir": "raw/club-set-pxg-wildcat-irons-2025",
+  "notes": "7, 8, 9 and S, and no variant. The stored model stays Wildcat Irons. S is the sand wedge. The maker's table labels the 48° row W. Golf USA's set line says PW and its table says W. The row is left out because the label is only W. It prints loft 48°, lie 63.5°, length 35.75\", offset .100\" and bounce 10°. Lofts, lies, lengths, offsets and bounce are this page's table. Fairway Golf USA prints the same cells. Golf USA prints .1080\" for the S offset. The maker and Fairway print .080\", and the maker's figure is stored. Offset is printed in inches and stored in millimetres. The page calls them super game improvement irons, so the shape is game improvement. The construction is Dual-Cavity, so that is the head type. Dual cavity is not a cavity back. The shaft section names flex bands and both graphite and steel, and no one shaft model, so the shaft is blank. Grip sizes are named and no model, so the grip is blank. The maker's table has no swing-weight column. Golf USA and Fairway Golf USA print the same stock swing weights, and those are stored. The hosel is not mentioned, so it is blank. No finish is named, so finish is blank. The launch dates the line 28 January 2025 and says the set is a 7-iron through sand wedge. It prints no iron degrees. The driver, the fairway, the hybrid and the Black Hawk putter are not this finding. A 6-hybrid is named in the set and left out. The price is not stored."
+}

@@ -1,0 +1,146 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Wildcat Irons",
+    "model_year": 2025,
+    "note": "7-iron to sand wedge, sold singly and in the Wildcat set",
+    "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers"
+  },
+  "searches": [
+    {
+      "query": "PXG Wildcat Irons specs loft lie length official",
+      "results": [
+        {
+          "title": "PXG Wildcat Custom Fit Irons | Golf USA",
+          "url": "https://golfusa.com/product/pxg-wildcat-custom-fit-irons/"
+        },
+        {
+          "title": "PXG Wildcat Irons - Fairway Golf USA",
+          "url": "https://www.fairwaygolfusa.com/category/select/pid/830760"
+        },
+        {
+          "title": "PXG Wildcat irons review 2026",
+          "url": "https://forgiving.golf/clubs/pxg-wildcat-irons"
+        },
+        {
+          "title": "PXG official Korea store",
+          "url": "https://www.pxg.co.kr/product/view.asp?pno=11469"
+        },
+        {
+          "title": "Wildcat Irons",
+          "url": "https://www.pxg.com/products/wildcat-irons"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-irons",
+      "title": "PXG Wildcat Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "# Wildcat Irons\n\nFor new golfers building confidence, these super game improvement irons deliver easier launch and forgiving distance through a wide sole, deep center of gravity, and XCOR2 Technology.\n\n## Preferred Shaft Flex\n\nRecommendations for players who CONSISTENTLY hit their 7-iron:\n\n- Ladies: Less than 120 yards.\n- Senior: 120-135 yards.\n- Regular: 135-155 yards. Most common flex.\n- Stiff: 155-175 yards.\n- Extra Stiff: 175 yards or more.\n\nBeginning golfers who are not in the Ladies or Senior shaft flex category should select Regular Flex Shafts.\n\n## Preferred Shaft Material\n\nGRAPHITE shafts are vibration-dampening, lightweight options. They produce a softer feel, a higher launch, and more speed for improved distance.\n\nSTEEL shafts are designed to maximize consistency and provide a stable feel for stronger players. Steel shafts are generally heavier than graphite and are available in a variety of weights and stiffness profiles to help optimize your launch conditions.\n\n## Preferred Grip Size\n\nMeasure your hand, crease to finger tip.\n\n- Undersize: less than 6.5\"\n- Standard: 6.5\" to 8\"\n- Midsize: 8\" to 9\"\n- Oversize: more than 9\"\n\nPXG’s Wildcat Irons are easy to hit and very forgiving. Designed to boost confidence and maximize consistency, these super game improvement irons are perfect for golfers just starting out, or for those who just need a little extra help!\n\n## Wildcat Irons Comparison\n\n### Wildcat Irons\n\nSet Make Up\n\n7–S\n\nConstruction\n\nDual-Cavity · XCOR2 · Maraging Steel Face\n\n## Wildcat Irons Specs\n\n| Club - Loft | Dexterity | Standard Length | Standard Lie | Offset | Bounce |\n| --- | --- | --- | --- | --- | --- |\n| 7 - 32° | RH / LH | 37\" | 62.5° | .180\" | 7° |\n| 8 - 37° | RH / LH | 36.5\" | 63° | .150\" | 8° |\n| 9 - 42° | RH / LH | 36\" | 63.5° | .125\" | 9° |\n| W - 48° | RH / LH | 35.75\" | 63.5° | .100\" | 10° |\n| S - 54° | RH / LH | 35\" | 63.5° | .080\" | 11° |\n",
+      "read": {
+        "clubs.7i.loft_deg": "32°",
+        "clubs.7i.length_in": "37\"",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.offset_mm": ".180\"",
+        "clubs.7i.bounce_deg": "7°",
+        "clubs.8i.loft_deg": "37°",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.offset_mm": ".150\"",
+        "clubs.8i.bounce_deg": "8°",
+        "clubs.9i.loft_deg": "42°",
+        "clubs.9i.length_in": "36\"",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.offset_mm": ".125\"",
+        "clubs.9i.bounce_deg": "9°",
+        "left_out.W": "48°, 35.75\", 63.5°, .100\", 10°",
+        "clubs.sw.loft_deg": "54°",
+        "clubs.sw.length_in": "35\"",
+        "clubs.sw.lie_deg": "63.5°",
+        "clubs.sw.offset_mm": ".080\"",
+        "clubs.sw.bounce_deg": "11°",
+        "appearance.head_shape": "super game improvement irons",
+        "clubs.*.head_type": "Dual-Cavity",
+        "set_make_up": "7–S"
+      }
+    },
+    {
+      "url": "https://www.fairwaygolfusa.com/category/select/pid/830760",
+      "title": "retailer: Fairway Golf USA, PXG Wildcat Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "# PXG Wildcat Irons\n\n| CLUB | LOFT | LENGTH | LIE | OFFSET | BOUMCE | STOCK SW |\n| --- | --- | --- | --- | --- | --- | --- |\n| 7 | 32° | 37\" | 62.5° | .180\" | 7° | C6 |\n| 8 | 37° | 36.5\" | 63.0° | .150\" | 8° | C6 |\n| 9 | 42° | 36\" | 63.5° | .125\" | 9° | C6 |\n| W | 48° | 35.75\" | 63.5° | .100\" | 10° | C7 |\n| S | 54° | 35\" | 63.5° | .080\" | 11° | C8 |\n",
+      "read": {
+        "clubs.7i.swing_weight": "C6",
+        "clubs.8i.swing_weight": "C6",
+        "clubs.9i.swing_weight": "C6",
+        "left_out.W.swing_weight": "C7",
+        "clubs.sw.swing_weight": "C8",
+        "clubs.sw.offset_mm": ".080\""
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-wildcat-custom-fit-irons/",
+      "title": "retailer: Golf USA, PXG Wildcat Custom Fit Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "# PXG Wildcat Custom Fit Irons\n\n$ 749.95\n\n5-club set (7, 8, 9, PW, SW)\n\nPXG’s Wildcat Irons are the ultimate game-improvement clubs, designed for golfers seeking forgiveness, distance, and ease of play.\n\n| CLUB | LOFT | LENGTH | LIE | OFFSET | BOUNCE | STOCK SW |\n| --- | --- | --- | --- | --- | --- | --- |\n| 7 | 32° | 37\" | 62.5° | .180\" | 7° | C6 |\n| 8 | 37° | 36.5\" | 63.0° | .150\" | 8° | C6 |\n| 9 | 42° | 36\" | 63.5° | .125\" | 9° | C6 |\n| W | 48° | 35.75\" | 63.5° | .100\" | 10° | C7 |\n| S | 54° | 35\" | 63.5° | .1080\" | 11° | C8 |\n",
+      "read": {
+        "clubs.7i.swing_weight": "C6",
+        "clubs.8i.swing_weight": "C6",
+        "clubs.9i.swing_weight": "C6",
+        "left_out.W.swing_weight": "C7",
+        "clubs.sw.swing_weight": "C8",
+        "clubs.sw.offset_mm": ".1080\"",
+        "set_line": "5-club set (7, 8, 9, PW, SW)"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
+      "title": "PXG introduces the Wildcat line and the Black Hawk putter",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "# PXG introduces exciting new Wildcat golf club line & Black Hawk putter for all the game's adventurers\n\n## New PXG super game improvement golf clubs are designed for easy playability & maximum enjoyment on the course\n\n Jan 28, 2025\n\nScottsdale, AZ (Jan. 28, 2025) – PXG, the golf equipment brand known for its innovation and high-performance products, is thrilled to announce the launch of its new Super Game Improvement club line, the PXG® Wildcat TM and novel putter the PXG Black Hawk TM.\n\nThe PXG Wildcat driver features a titanium, Ti-811, construction and a thin, high-strength titanium face insert. With a generous 16 degrees of loft, a standard length of 44-inches, internal perimeter weighting, and a confidence-inspiring large face and head profile, the PXG Wildcat driver is engineered for easy impact, high launch, and maximum distance.\n\nComplementing the PXG Wildcat driver are the PXG Wildcat fairway wood and PXG Wildcat hybrid.\n\nThe PXG Wildcat irons are impressive, featuring a body made of 431 stainless steel and PXG's proprietary XCOR2® polymer core system. Their high-strength, ultra-thin face is crafted from maraging steel and incorporates PXG’s Power Channel TM technology, which helps increase launch and maximize forgiveness. The dual cavity design includes a weight-saving insert in the outer cavity and a polymer-filled inner cavity.\n\nThe PXG Wildcat golf clubs are designed as a convenient nine-club set, which includes a driver, a 5-fairway wood, a 6-hybrid, a 7-iron through sand wedge (SW), and a putter. These clubs can be purchased either as a complete set or individually.\n",
+      "read": {
+        "year": "Jan 28, 2025",
+        "dateline": "Scottsdale, AZ (Jan. 28, 2025)",
+        "set": "a 7-iron through sand wedge (SW)"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".180\"",
+      "value": 4.57,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".150\"",
+      "value": 3.81,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".125\"",
+      "value": 3.17,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.sw.offset_mm",
+      "printed": ".080\"",
+      "value": 2.03,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
+    "words": "Jan 28, 2025; Scottsdale, AZ (Jan. 28, 2025)"
+  },
+  "answer": "FOUND club-set-pxg-wildcat-irons-2025: 4 slots, values from 3 pages; blank: shaft, grip, hosel, finish, head weight. The W row is left out. The launch dated the year and printed no iron degrees."
+}

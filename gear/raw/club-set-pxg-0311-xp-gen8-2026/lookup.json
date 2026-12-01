@@ -1,0 +1,157 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 XP GEN8",
+    "model_year": 2026,
+    "source": "https://www.firstcallgolf.com/industry-news/release/2026-01-15/new-pxg-0311-gen8-irons-engineered-to-be-dialed-in-built-to-be-unstoppable"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 XP GEN8 irons specs loft lie",
+      "results": [
+        {
+          "title": "PXG 0311 GEN8 Irons",
+          "url": "https://www.pxg.com/products/gen8-irons"
+        },
+        {
+          "title": "PXG 0311 GEN8 Irons: Find Your Perfect Match",
+          "url": "https://www.pxg.com/blogs/the-range/pxg-0311-gen8-irons-find-your-perfect-match"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/gen8-irons",
+      "title": "PXG 0311 GEN8 Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "### 0311 XP GEN8\n\nSet Make Up\n\n4–G, S, L\n\nConstruction\n\n5X Forged · QuantumCOR · Ultra-Thin Face\n\n0311 XP GEN8\n\n| Club - Loft | Dexterity | Standard Length | Standard Lie | Offset | Bounce |\n| --- | --- | --- | --- | --- | --- |\n| 4 - 18° | RH / LH | 39.375\" | 60.5° | .255\" | 6° |\n| 5 - 20° | RH / LH | 38.75\" | 61° | .225\" | 7° |\n| 6 - 23° | RH / LH | 38.125\" | 61.5° | .195\" | 8° |\n| 7 - 27° | RH / LH | 37.5\" | 62° | .165\" | 9° |\n| 8 - 31° | RH / LH | 37\" | 62.5° | .135\" | 10° |\n| 9 - 36° | RH / LH | 36.5\" | 63° | .110\" | 11° |\n| W - 41° | RH / LH | 36.25\" | 63.5° | .085\" | 12° |\n| G - 47° | RH / LH | 36\" | 63.5° | .075\" | 13° |\n| S - 54° | RH / LH | 35.75\" | 63.5° | .065\" | 14° |\n| L - 60° | RH / LH | 35.5\" | 63.5° | .055\" | 14.5° |\n\nAt just .050\", PXG’s thinnest face ever delivers maximum flex and ball speed.\n\nOur revolutionary Dual Perimeter Weighting System allows PXG fitters to independently adjust heel and toe weights from 2g to 12g in 1g increments, making measurable shot-shape changes, without altering lie or loft.\n\nGEN8 Irons are offered in Chrome and Xtreme Dark finishes.\n\nThe same page also prints an 0311 P GEN8 specs table and an 0311 T GEN8 specs table. Those tables are not read into this finding.\n",
+      "read": {
+        "set_make_up": "4–G, S, L",
+        "left_out.W": "41°, 36.25\", 63.5°, .085\", 12°",
+        "appearance.head_shape": "Game Improvement",
+        "clubs.*.head_type": "Game Improvement",
+        "clubs.4i.loft_deg": "18°",
+        "clubs.4i.lie_deg": "60.5°",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.4i.offset_mm": ".255\"",
+        "clubs.4i.length_in": "39.375\"",
+        "clubs.5i.loft_deg": "20°",
+        "clubs.5i.lie_deg": "61°",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.5i.offset_mm": ".225\"",
+        "clubs.5i.length_in": "38.75\"",
+        "clubs.6i.loft_deg": "23°",
+        "clubs.6i.lie_deg": "61.5°",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.6i.offset_mm": ".195\"",
+        "clubs.6i.length_in": "38.125\"",
+        "clubs.7i.loft_deg": "27°",
+        "clubs.7i.lie_deg": "62°",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.7i.offset_mm": ".165\"",
+        "clubs.7i.length_in": "37.5\"",
+        "clubs.8i.loft_deg": "31°",
+        "clubs.8i.lie_deg": "62.5°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.offset_mm": ".135\"",
+        "clubs.8i.length_in": "37\"",
+        "clubs.9i.loft_deg": "36°",
+        "clubs.9i.lie_deg": "63°",
+        "clubs.9i.bounce_deg": "11°",
+        "clubs.9i.offset_mm": ".110\"",
+        "clubs.9i.length_in": "36.5\"",
+        "clubs.gw.loft_deg": "47°",
+        "clubs.gw.lie_deg": "63.5°",
+        "clubs.gw.bounce_deg": "13°",
+        "clubs.gw.offset_mm": ".075\"",
+        "clubs.gw.length_in": "36\"",
+        "clubs.sw.loft_deg": "54°",
+        "clubs.sw.lie_deg": "63.5°",
+        "clubs.sw.bounce_deg": "14°",
+        "clubs.sw.offset_mm": ".065\"",
+        "clubs.sw.length_in": "35.75\"",
+        "clubs.lw.loft_deg": "60°",
+        "clubs.lw.lie_deg": "63.5°",
+        "clubs.lw.bounce_deg": "14.5°",
+        "clubs.lw.offset_mm": ".055\"",
+        "clubs.lw.length_in": "35.5\""
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-0311-gen8-irons-find-your-perfect-match",
+      "title": "PXG 0311 GEN8 Irons: Find Your Perfect Match",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "# PXG 0311 GEN8 Irons: Find Your Perfect Match\n\nJanuary 14, 2026\n\n- 0311 XP GEN8 (Game Improvement): Maximum launch, distance, and forgiveness with easy speed and a high, consistent ball flight\n\n### 0311 XP GEN8 Irons: Maximum Forgiveness & Distance.\n\nOur 0311 XP GEN8 Iron is engineered for golfers who want maximum distance, forgiveness and easy launch without giving up premium feel.\n",
+      "read": {
+        "clubs.*.head_type": "0311 XP GEN8 (Game Improvement)",
+        "appearance.head_shape": "Game Improvement",
+        "year": "January 14, 2026"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".255\"",
+      "value": 6.48,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".225\"",
+      "value": 5.71,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".195\"",
+      "value": 4.95,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".165\"",
+      "value": 4.19,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".135\"",
+      "value": 3.43,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".110\"",
+      "value": 2.79,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".075\"",
+      "value": 1.9,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.sw.offset_mm",
+      "printed": ".065\"",
+      "value": 1.65,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.lw.offset_mm",
+      "printed": ".055\"",
+      "value": 1.4,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/pxg-0311-gen8-irons-find-your-perfect-match",
+    "words": "January 14, 2026"
+  },
+  "answer": "FOUND club-set-pxg-0311-xp-gen8-2026: 9 slots, values from 2 pages; blank: shaft, grip, hosel, finish, head weight. The W row is left out. The P and T tables are not stored."
+}

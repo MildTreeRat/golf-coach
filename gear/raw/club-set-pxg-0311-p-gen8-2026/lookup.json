@@ -1,0 +1,141 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 P GEN8",
+    "model_year": 2026,
+    "source": "https://www.firstcallgolf.com/industry-news/release/2026-01-15/new-pxg-0311-gen8-irons-engineered-to-be-dialed-in-built-to-be-unstoppable"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 P GEN8 irons specs loft lie site:pxg.com",
+      "results": [
+        {
+          "title": "PXG 0311 GEN8 Irons",
+          "url": "https://www.pxg.com/products/gen8-irons"
+        },
+        {
+          "title": "PXG 0311 GEN8 Irons UK",
+          "url": "https://uk.pxg.com/products/gen8-irons"
+        },
+        {
+          "title": "PXG 0311 GEN8 Irons Canada",
+          "url": "https://ca.pxg.com/products/gen8-irons"
+        },
+        {
+          "title": "PXG 0311 GEN8 Irons: Find Your Perfect Match",
+          "url": "https://www.pxg.com/blogs/the-range/pxg-0311-gen8-irons-find-your-perfect-match"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/gen8-irons",
+      "title": "PXG 0311 GEN8 Irons",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "### 0311 P GEN8\n\nSet Make Up\n\n4–G\n\nConstruction\n\n5X Forged · QuantumCOR · Ultra-Thin Face\n\nBest For\n\nPlayers looking for a balanced blend of distance, forgiveness, control, and workability\n\n## GEN8 Irons Specs\n\n0311 P GEN8\n\n| Club - Loft | Dexterity | Standard Length | Standard Lie | Offset | Bounce |\n| --- | --- | --- | --- | --- | --- |\n| 4 - 20.5° | RH / LH | 38.875\" | 61° | .215\" | 6° |\n| 5 - 23° | RH / LH | 38.25\" | 61.5° | .185\" | 7° |\n| 6 - 26° | RH / LH | 37.625\" | 62° | .155\" | 8° |\n| 7 - 30° | RH / LH | 37\" | 62.5° | .125\" | 9° |\n| 8 - 34° | RH / LH | 36.5\" | 63° | .095\" | 10° |\n| 9 - 39° | RH / LH | 36\" | 63.5° | .070\" | 11° |\n| W - 44° | RH / LH | 35.75\" | 64° | .045\" | 12° |\n| G - 49° | RH / LH | 35.5\" | 64° | .030\" | 12° |\n\n### Dual Perimeter Weighting System\n\nOur revolutionary Dual Perimeter Weighting System allows PXG fitters to independently adjust heel and toe weights from 2g to 12g in 1g increments, making measurable shot-shape changes, without altering lie or loft.\n\n### Ultra-Thin Maraging Steel Face\n\nAt just .050\", PXG’s thinnest face ever delivers maximum flex and ball speed.\n\n## Preferred Shaft Flex\n\n- Ladies: Less than 120 yards.\n- Senior: 120-135 yards.\n- Regular: 135-155 yards. Most common flex.\n- Stiff: 155-175 yards.\n- Extra Stiff: 175 yards or more.\n\n## Preferred Shaft Material\n\nGRAPHITE shafts are vibration-dampening, lightweight options.\n\nSTEEL shafts are designed to maximize consistency and provide a stable feel for stronger players.\n\n## Preferred Grip Size\n\n- Undersize: less than 6.5\"\n- Standard: 6.5\" to 8\"\n- Midsize: 8\" to 9\"\n- Oversize: more than 9\"\n\nWhat finishes are available for PXG GEN8 Irons?\n\nGEN8 Irons are offered in Chrome and Xtreme Dark finishes — both precision-forged, CNC milled and robotically polished for premium consistency and durability.\n\nPXG 0311 GEN8 Irons are the most adjustable irons we’ve ever built. During your fitting, PXG Fitters use the Dual Perimeter Weighting System to fine-tune your ball flight, shape, and start line in real time, all without changing lie angle.\n\nThe same page also prints an 0311 XP GEN8 specs table and an 0311 T GEN8 specs table. Those tables are not read into this finding.\n",
+      "read": {
+        "clubs.4i.loft_deg": "20.5°",
+        "clubs.4i.lie_deg": "61°",
+        "clubs.4i.bounce_deg": "6°",
+        "clubs.4i.offset_mm": ".215\"",
+        "clubs.4i.length_in": "38.875\"",
+        "clubs.5i.loft_deg": "23°",
+        "clubs.5i.lie_deg": "61.5°",
+        "clubs.5i.bounce_deg": "7°",
+        "clubs.5i.offset_mm": ".185\"",
+        "clubs.5i.length_in": "38.25\"",
+        "clubs.6i.loft_deg": "26°",
+        "clubs.6i.lie_deg": "62°",
+        "clubs.6i.bounce_deg": "8°",
+        "clubs.6i.offset_mm": ".155\"",
+        "clubs.6i.length_in": "37.625\"",
+        "clubs.7i.loft_deg": "30°",
+        "clubs.7i.lie_deg": "62.5°",
+        "clubs.7i.bounce_deg": "9°",
+        "clubs.7i.offset_mm": ".125\"",
+        "clubs.7i.length_in": "37\"",
+        "clubs.8i.loft_deg": "34°",
+        "clubs.8i.lie_deg": "63°",
+        "clubs.8i.bounce_deg": "10°",
+        "clubs.8i.offset_mm": ".095\"",
+        "clubs.8i.length_in": "36.5\"",
+        "clubs.9i.loft_deg": "39°",
+        "clubs.9i.lie_deg": "63.5°",
+        "clubs.9i.bounce_deg": "11°",
+        "clubs.9i.offset_mm": ".070\"",
+        "clubs.9i.length_in": "36\"",
+        "clubs.gw.loft_deg": "49°",
+        "clubs.gw.lie_deg": "64°",
+        "clubs.gw.bounce_deg": "12°",
+        "clubs.gw.offset_mm": ".030\"",
+        "clubs.gw.length_in": "35.5\"",
+        "left_out.W": "44°, 35.75\", 64°, .045\", 12°",
+        "set_make_up": "4–G",
+        "clubs.*.head_type": "0311 P GEN8 (Players)"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/pxg-0311-gen8-irons-find-your-perfect-match",
+      "title": "PXG 0311 GEN8 Irons: Find Your Perfect Match",
+      "retrieved_at": "2026-12-01T04:18:14Z",
+      "used": true,
+      "quoted": "# PXG 0311 GEN8 Irons: Find Your Perfect Match\n\nJanuary 14, 2026\n\n## Introducing PXG’s three 0311 GEN8 Iron head models\n\n- 0311 T GEN8 (Tour): Compact, workability-focused design delivering precision and controlled flight\n- 0311 P GEN8 (Players): A balanced blend of distance, control, and feel for the widest range of players\n- 0311 XP GEN8 (Game Improvement): Maximum launch, distance, and forgiveness with easy speed and a high, consistent ball flight\n\n### 0311 P GEN8 Irons: Our Most Versatile Iron\n\nPlayer's Look. Game-Improvement Performance: Our 0311 P Iron is the versatile choice combining a clean, confidence-inspiring profile with added forgiveness and speed. It's built for golfers who want distance and consistency without sacrificing the look and feel of a player's iron.\n",
+      "read": {
+        "clubs.*.head_type": "0311 P GEN8 (Players)",
+        "year": "January 14, 2026"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "clubs.4i.offset_mm",
+      "printed": ".215\"",
+      "value": 5.46,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.5i.offset_mm",
+      "printed": ".185\"",
+      "value": 4.7,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.6i.offset_mm",
+      "printed": ".155\"",
+      "value": 3.94,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.7i.offset_mm",
+      "printed": ".125\"",
+      "value": 3.17,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.8i.offset_mm",
+      "printed": ".095\"",
+      "value": 2.41,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.9i.offset_mm",
+      "printed": ".070\"",
+      "value": 1.78,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "clubs.gw.offset_mm",
+      "printed": ".030\"",
+      "value": 0.76,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.pxg.com/blogs/the-range/pxg-0311-gen8-irons-find-your-perfect-match",
+    "words": "January 14, 2026"
+  },
+  "answer": "FOUND club-set-pxg-0311-p-gen8-2026: 7 slots, values from 2 pages; blank: head shape, shaft, grip, hosel, finish, head weight. The W row is left out. The XP and T tables on the same page are not stored."
+}
