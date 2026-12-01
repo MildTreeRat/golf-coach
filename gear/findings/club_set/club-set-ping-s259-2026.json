@@ -1,0 +1,837 @@
+{
+  "finding_id": "club-set-ping-s259-2026",
+  "kind": "club_set",
+  "make": "PING",
+  "model": "s259",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "46-s-12",
+      "name": "46/S-12",
+      "clubs": [
+        {
+          "club": "pw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 46.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.5,
+          "swing_weight": "D2",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "48-s-12",
+      "name": "48/S-12",
+      "clubs": [
+        {
+          "club": "pw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 48.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.5,
+          "swing_weight": "D2",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "50-s-12",
+      "name": "50/S-12",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.5,
+          "swing_weight": "D2",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "50-w-14",
+      "name": "50/W-14",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 50.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 14.0,
+          "grind": "W",
+          "offset_mm": 0.51,
+          "length_in": 35.5,
+          "swing_weight": "D2",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "52-s-12",
+      "name": "52/S-12",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 52.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 12.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.5,
+          "swing_weight": "D2",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "52-w-14",
+      "name": "52/W-14",
+      "clubs": [
+        {
+          "club": "gw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 52.0,
+          "lie_deg": 64.0,
+          "bounce_deg": 14.0,
+          "grind": "W",
+          "offset_mm": 0.51,
+          "length_in": 35.5,
+          "swing_weight": "D2",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "54-s-12",
+      "name": "54/S-12",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 54.0,
+          "lie_deg": 64.3,
+          "bounce_deg": 12.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.25,
+          "swing_weight": "D3",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "54-w-14",
+      "name": "54/W-14",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 54.0,
+          "lie_deg": 64.3,
+          "bounce_deg": 14.0,
+          "grind": "W",
+          "offset_mm": 0.51,
+          "length_in": 35.25,
+          "swing_weight": "D3",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "54-h-10",
+      "name": "54/H-10",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 54.0,
+          "lie_deg": 64.3,
+          "bounce_deg": 10.0,
+          "grind": "H",
+          "offset_mm": 0.51,
+          "length_in": 35.25,
+          "swing_weight": "D3",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "56-s-12",
+      "name": "56/S-12",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 56.0,
+          "lie_deg": 64.3,
+          "bounce_deg": 12.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.25,
+          "swing_weight": "D3",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "56-w-14",
+      "name": "56/W-14",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 56.0,
+          "lie_deg": 64.3,
+          "bounce_deg": 14.0,
+          "grind": "W",
+          "offset_mm": 0.51,
+          "length_in": 35.25,
+          "swing_weight": "D3",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "56-h-10",
+      "name": "56/H-10",
+      "clubs": [
+        {
+          "club": "sw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 56.0,
+          "lie_deg": 64.3,
+          "bounce_deg": 10.0,
+          "grind": "H",
+          "offset_mm": 0.51,
+          "length_in": 35.25,
+          "swing_weight": "D3",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "58-s-10",
+      "name": "58/S-10",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 58.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 10.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "58-w-14",
+      "name": "58/W-14",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 58.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 14.0,
+          "grind": "W",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "58-e-8",
+      "name": "58/E-8",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 58.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 8.0,
+          "grind": "E",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "58-t-6",
+      "name": "58/T-6",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 58.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 6.0,
+          "grind": "T",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "58-h-8",
+      "name": "58/H-8",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 58.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 8.0,
+          "grind": "H",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "58-b-8",
+      "name": "58/B-8",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 58.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 8.0,
+          "grind": "B",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "60-s-10",
+      "name": "60/S-10",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 60.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 10.0,
+          "grind": "S",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "60-w-14",
+      "name": "60/W-14",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 60.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 14.0,
+          "grind": "W",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "60-e-8",
+      "name": "60/E-8",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 60.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 8.0,
+          "grind": "E",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "60-t-6",
+      "name": "60/T-6",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 60.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 6.0,
+          "grind": "T",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "60-h-8",
+      "name": "60/H-8",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 60.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 8.0,
+          "grind": "H",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "60-b-8",
+      "name": "60/B-8",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 60.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 8.0,
+          "grind": "B",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    },
+    {
+      "id": "62-t-6",
+      "name": "62/T-6",
+      "clubs": [
+        {
+          "club": "lw",
+          "make": "PING",
+          "model": "s259",
+          "model_year": 2026,
+          "head_type": "specialty wedge",
+          "loft_deg": 62.0,
+          "lie_deg": 64.5,
+          "bounce_deg": 6.0,
+          "grind": "T",
+          "offset_mm": 0.51,
+          "length_in": 35.0,
+          "swing_weight": "D4",
+          "grip": "PING Dyla-Grip"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "wedge"
+  },
+  "sources": [
+    {
+      "url": "https://ping.com/en-us/golf-clubs/wedges/s259-wedge",
+      "title": "S259 Wedges | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.46-s-12",
+        "variants.46-s-12.clubs.pw",
+        "variants.46-s-12.clubs.pw.loft_deg",
+        "variants.46-s-12.clubs.pw.lie_deg",
+        "variants.46-s-12.clubs.pw.bounce_deg",
+        "variants.46-s-12.clubs.pw.grind",
+        "variants.46-s-12.clubs.pw.offset_mm",
+        "variants.46-s-12.clubs.pw.length_in",
+        "variants.46-s-12.clubs.pw.swing_weight",
+        "variants.48-s-12",
+        "variants.48-s-12.clubs.pw",
+        "variants.48-s-12.clubs.pw.loft_deg",
+        "variants.48-s-12.clubs.pw.lie_deg",
+        "variants.48-s-12.clubs.pw.bounce_deg",
+        "variants.48-s-12.clubs.pw.grind",
+        "variants.48-s-12.clubs.pw.offset_mm",
+        "variants.48-s-12.clubs.pw.length_in",
+        "variants.48-s-12.clubs.pw.swing_weight",
+        "variants.50-s-12",
+        "variants.50-s-12.clubs.gw",
+        "variants.50-s-12.clubs.gw.loft_deg",
+        "variants.50-s-12.clubs.gw.lie_deg",
+        "variants.50-s-12.clubs.gw.bounce_deg",
+        "variants.50-s-12.clubs.gw.grind",
+        "variants.50-s-12.clubs.gw.offset_mm",
+        "variants.50-s-12.clubs.gw.length_in",
+        "variants.50-s-12.clubs.gw.swing_weight",
+        "variants.50-w-14",
+        "variants.50-w-14.clubs.gw",
+        "variants.50-w-14.clubs.gw.loft_deg",
+        "variants.50-w-14.clubs.gw.lie_deg",
+        "variants.50-w-14.clubs.gw.bounce_deg",
+        "variants.50-w-14.clubs.gw.grind",
+        "variants.50-w-14.clubs.gw.offset_mm",
+        "variants.50-w-14.clubs.gw.length_in",
+        "variants.50-w-14.clubs.gw.swing_weight",
+        "variants.52-s-12",
+        "variants.52-s-12.clubs.gw",
+        "variants.52-s-12.clubs.gw.loft_deg",
+        "variants.52-s-12.clubs.gw.lie_deg",
+        "variants.52-s-12.clubs.gw.bounce_deg",
+        "variants.52-s-12.clubs.gw.grind",
+        "variants.52-s-12.clubs.gw.offset_mm",
+        "variants.52-s-12.clubs.gw.length_in",
+        "variants.52-s-12.clubs.gw.swing_weight",
+        "variants.52-w-14",
+        "variants.52-w-14.clubs.gw",
+        "variants.52-w-14.clubs.gw.loft_deg",
+        "variants.52-w-14.clubs.gw.lie_deg",
+        "variants.52-w-14.clubs.gw.bounce_deg",
+        "variants.52-w-14.clubs.gw.grind",
+        "variants.52-w-14.clubs.gw.offset_mm",
+        "variants.52-w-14.clubs.gw.length_in",
+        "variants.52-w-14.clubs.gw.swing_weight",
+        "variants.54-s-12",
+        "variants.54-s-12.clubs.sw",
+        "variants.54-s-12.clubs.sw.loft_deg",
+        "variants.54-s-12.clubs.sw.lie_deg",
+        "variants.54-s-12.clubs.sw.bounce_deg",
+        "variants.54-s-12.clubs.sw.grind",
+        "variants.54-s-12.clubs.sw.offset_mm",
+        "variants.54-s-12.clubs.sw.length_in",
+        "variants.54-s-12.clubs.sw.swing_weight",
+        "variants.54-w-14",
+        "variants.54-w-14.clubs.sw",
+        "variants.54-w-14.clubs.sw.loft_deg",
+        "variants.54-w-14.clubs.sw.lie_deg",
+        "variants.54-w-14.clubs.sw.bounce_deg",
+        "variants.54-w-14.clubs.sw.grind",
+        "variants.54-w-14.clubs.sw.offset_mm",
+        "variants.54-w-14.clubs.sw.length_in",
+        "variants.54-w-14.clubs.sw.swing_weight",
+        "variants.54-h-10",
+        "variants.54-h-10.clubs.sw",
+        "variants.54-h-10.clubs.sw.loft_deg",
+        "variants.54-h-10.clubs.sw.lie_deg",
+        "variants.54-h-10.clubs.sw.bounce_deg",
+        "variants.54-h-10.clubs.sw.grind",
+        "variants.54-h-10.clubs.sw.offset_mm",
+        "variants.54-h-10.clubs.sw.length_in",
+        "variants.54-h-10.clubs.sw.swing_weight",
+        "variants.56-s-12",
+        "variants.56-s-12.clubs.sw",
+        "variants.56-s-12.clubs.sw.loft_deg",
+        "variants.56-s-12.clubs.sw.lie_deg",
+        "variants.56-s-12.clubs.sw.bounce_deg",
+        "variants.56-s-12.clubs.sw.grind",
+        "variants.56-s-12.clubs.sw.offset_mm",
+        "variants.56-s-12.clubs.sw.length_in",
+        "variants.56-s-12.clubs.sw.swing_weight",
+        "variants.56-w-14",
+        "variants.56-w-14.clubs.sw",
+        "variants.56-w-14.clubs.sw.loft_deg",
+        "variants.56-w-14.clubs.sw.lie_deg",
+        "variants.56-w-14.clubs.sw.bounce_deg",
+        "variants.56-w-14.clubs.sw.grind",
+        "variants.56-w-14.clubs.sw.offset_mm",
+        "variants.56-w-14.clubs.sw.length_in",
+        "variants.56-w-14.clubs.sw.swing_weight",
+        "variants.56-h-10",
+        "variants.56-h-10.clubs.sw",
+        "variants.56-h-10.clubs.sw.loft_deg",
+        "variants.56-h-10.clubs.sw.lie_deg",
+        "variants.56-h-10.clubs.sw.bounce_deg",
+        "variants.56-h-10.clubs.sw.grind",
+        "variants.56-h-10.clubs.sw.offset_mm",
+        "variants.56-h-10.clubs.sw.length_in",
+        "variants.56-h-10.clubs.sw.swing_weight",
+        "variants.58-s-10",
+        "variants.58-s-10.clubs.lw",
+        "variants.58-s-10.clubs.lw.loft_deg",
+        "variants.58-s-10.clubs.lw.lie_deg",
+        "variants.58-s-10.clubs.lw.bounce_deg",
+        "variants.58-s-10.clubs.lw.grind",
+        "variants.58-s-10.clubs.lw.offset_mm",
+        "variants.58-s-10.clubs.lw.length_in",
+        "variants.58-s-10.clubs.lw.swing_weight",
+        "variants.58-w-14",
+        "variants.58-w-14.clubs.lw",
+        "variants.58-w-14.clubs.lw.loft_deg",
+        "variants.58-w-14.clubs.lw.lie_deg",
+        "variants.58-w-14.clubs.lw.bounce_deg",
+        "variants.58-w-14.clubs.lw.grind",
+        "variants.58-w-14.clubs.lw.offset_mm",
+        "variants.58-w-14.clubs.lw.length_in",
+        "variants.58-w-14.clubs.lw.swing_weight",
+        "variants.58-e-8",
+        "variants.58-e-8.clubs.lw",
+        "variants.58-e-8.clubs.lw.loft_deg",
+        "variants.58-e-8.clubs.lw.lie_deg",
+        "variants.58-e-8.clubs.lw.bounce_deg",
+        "variants.58-e-8.clubs.lw.grind",
+        "variants.58-e-8.clubs.lw.offset_mm",
+        "variants.58-e-8.clubs.lw.length_in",
+        "variants.58-e-8.clubs.lw.swing_weight",
+        "variants.58-t-6",
+        "variants.58-t-6.clubs.lw",
+        "variants.58-t-6.clubs.lw.loft_deg",
+        "variants.58-t-6.clubs.lw.lie_deg",
+        "variants.58-t-6.clubs.lw.bounce_deg",
+        "variants.58-t-6.clubs.lw.grind",
+        "variants.58-t-6.clubs.lw.offset_mm",
+        "variants.58-t-6.clubs.lw.length_in",
+        "variants.58-t-6.clubs.lw.swing_weight",
+        "variants.58-h-8",
+        "variants.58-h-8.clubs.lw",
+        "variants.58-h-8.clubs.lw.loft_deg",
+        "variants.58-h-8.clubs.lw.lie_deg",
+        "variants.58-h-8.clubs.lw.bounce_deg",
+        "variants.58-h-8.clubs.lw.grind",
+        "variants.58-h-8.clubs.lw.offset_mm",
+        "variants.58-h-8.clubs.lw.length_in",
+        "variants.58-h-8.clubs.lw.swing_weight",
+        "variants.58-b-8",
+        "variants.58-b-8.clubs.lw",
+        "variants.58-b-8.clubs.lw.loft_deg",
+        "variants.58-b-8.clubs.lw.lie_deg",
+        "variants.58-b-8.clubs.lw.bounce_deg",
+        "variants.58-b-8.clubs.lw.grind",
+        "variants.58-b-8.clubs.lw.offset_mm",
+        "variants.58-b-8.clubs.lw.length_in",
+        "variants.58-b-8.clubs.lw.swing_weight",
+        "variants.60-s-10",
+        "variants.60-s-10.clubs.lw",
+        "variants.60-s-10.clubs.lw.loft_deg",
+        "variants.60-s-10.clubs.lw.lie_deg",
+        "variants.60-s-10.clubs.lw.bounce_deg",
+        "variants.60-s-10.clubs.lw.grind",
+        "variants.60-s-10.clubs.lw.offset_mm",
+        "variants.60-s-10.clubs.lw.length_in",
+        "variants.60-s-10.clubs.lw.swing_weight",
+        "variants.60-w-14",
+        "variants.60-w-14.clubs.lw",
+        "variants.60-w-14.clubs.lw.loft_deg",
+        "variants.60-w-14.clubs.lw.lie_deg",
+        "variants.60-w-14.clubs.lw.bounce_deg",
+        "variants.60-w-14.clubs.lw.grind",
+        "variants.60-w-14.clubs.lw.offset_mm",
+        "variants.60-w-14.clubs.lw.length_in",
+        "variants.60-w-14.clubs.lw.swing_weight",
+        "variants.60-e-8",
+        "variants.60-e-8.clubs.lw",
+        "variants.60-e-8.clubs.lw.loft_deg",
+        "variants.60-e-8.clubs.lw.lie_deg",
+        "variants.60-e-8.clubs.lw.bounce_deg",
+        "variants.60-e-8.clubs.lw.grind",
+        "variants.60-e-8.clubs.lw.offset_mm",
+        "variants.60-e-8.clubs.lw.length_in",
+        "variants.60-e-8.clubs.lw.swing_weight",
+        "variants.60-t-6",
+        "variants.60-t-6.clubs.lw",
+        "variants.60-t-6.clubs.lw.loft_deg",
+        "variants.60-t-6.clubs.lw.lie_deg",
+        "variants.60-t-6.clubs.lw.bounce_deg",
+        "variants.60-t-6.clubs.lw.grind",
+        "variants.60-t-6.clubs.lw.offset_mm",
+        "variants.60-t-6.clubs.lw.length_in",
+        "variants.60-t-6.clubs.lw.swing_weight",
+        "variants.60-h-8",
+        "variants.60-h-8.clubs.lw",
+        "variants.60-h-8.clubs.lw.loft_deg",
+        "variants.60-h-8.clubs.lw.lie_deg",
+        "variants.60-h-8.clubs.lw.bounce_deg",
+        "variants.60-h-8.clubs.lw.grind",
+        "variants.60-h-8.clubs.lw.offset_mm",
+        "variants.60-h-8.clubs.lw.length_in",
+        "variants.60-h-8.clubs.lw.swing_weight",
+        "variants.60-b-8",
+        "variants.60-b-8.clubs.lw",
+        "variants.60-b-8.clubs.lw.loft_deg",
+        "variants.60-b-8.clubs.lw.lie_deg",
+        "variants.60-b-8.clubs.lw.bounce_deg",
+        "variants.60-b-8.clubs.lw.grind",
+        "variants.60-b-8.clubs.lw.offset_mm",
+        "variants.60-b-8.clubs.lw.length_in",
+        "variants.60-b-8.clubs.lw.swing_weight",
+        "variants.62-t-6",
+        "variants.62-t-6.clubs.lw",
+        "variants.62-t-6.clubs.lw.loft_deg",
+        "variants.62-t-6.clubs.lw.lie_deg",
+        "variants.62-t-6.clubs.lw.bounce_deg",
+        "variants.62-t-6.clubs.lw.grind",
+        "variants.62-t-6.clubs.lw.offset_mm",
+        "variants.62-t-6.clubs.lw.length_in",
+        "variants.62-t-6.clubs.lw.swing_weight"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/discover-ping/news/tour-winning-s259-wedges-deliver-more-spin-and-control",
+      "title": "s259 Wedges Deliver More Spin & Control | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "fields": [
+        "variants.46-s-12.clubs.pw.head_type",
+        "variants.46-s-12.clubs.pw.grip",
+        "variants.48-s-12.clubs.pw.head_type",
+        "variants.48-s-12.clubs.pw.grip",
+        "variants.50-s-12.clubs.gw.head_type",
+        "variants.50-s-12.clubs.gw.grip",
+        "variants.50-w-14.clubs.gw.head_type",
+        "variants.50-w-14.clubs.gw.grip",
+        "variants.52-s-12.clubs.gw.head_type",
+        "variants.52-s-12.clubs.gw.grip",
+        "variants.52-w-14.clubs.gw.head_type",
+        "variants.52-w-14.clubs.gw.grip",
+        "variants.54-s-12.clubs.sw.head_type",
+        "variants.54-s-12.clubs.sw.grip",
+        "variants.54-w-14.clubs.sw.head_type",
+        "variants.54-w-14.clubs.sw.grip",
+        "variants.54-h-10.clubs.sw.head_type",
+        "variants.54-h-10.clubs.sw.grip",
+        "variants.56-s-12.clubs.sw.head_type",
+        "variants.56-s-12.clubs.sw.grip",
+        "variants.56-w-14.clubs.sw.head_type",
+        "variants.56-w-14.clubs.sw.grip",
+        "variants.56-h-10.clubs.sw.head_type",
+        "variants.56-h-10.clubs.sw.grip",
+        "variants.58-s-10.clubs.lw.head_type",
+        "variants.58-s-10.clubs.lw.grip",
+        "variants.58-w-14.clubs.lw.head_type",
+        "variants.58-w-14.clubs.lw.grip",
+        "variants.58-e-8.clubs.lw.head_type",
+        "variants.58-e-8.clubs.lw.grip",
+        "variants.58-t-6.clubs.lw.head_type",
+        "variants.58-t-6.clubs.lw.grip",
+        "variants.58-h-8.clubs.lw.head_type",
+        "variants.58-h-8.clubs.lw.grip",
+        "variants.58-b-8.clubs.lw.head_type",
+        "variants.58-b-8.clubs.lw.grip",
+        "variants.60-s-10.clubs.lw.head_type",
+        "variants.60-s-10.clubs.lw.grip",
+        "variants.60-w-14.clubs.lw.head_type",
+        "variants.60-w-14.clubs.lw.grip",
+        "variants.60-e-8.clubs.lw.head_type",
+        "variants.60-e-8.clubs.lw.grip",
+        "variants.60-t-6.clubs.lw.head_type",
+        "variants.60-t-6.clubs.lw.grip",
+        "variants.60-h-8.clubs.lw.head_type",
+        "variants.60-h-8.clubs.lw.grip",
+        "variants.60-b-8.clubs.lw.head_type",
+        "variants.60-b-8.clubs.lw.grip",
+        "variants.62-t-6.clubs.lw.head_type",
+        "variants.62-t-6.clubs.lw.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:59:43Z",
+  "raw_dir": "raw/club-set-ping-s259-2026",
+  "notes": "Twenty-five loft and grind variants, so the base clubs are empty. The page does not name a pitching, gap, sand or lob wedge. Slots follow the loft bands of the Vokey SM11 finding: 46 and 48 are pw, 50 and 52 are gw, 54 and 56 are sw, and 58, 60 and 62 are lw. The grind letter is the page's grind, and the number after it is the effective bounce. Two stock shafts are printed, so the shaft, flex and weight are blank. Swing weight is the figure shown with the PING Z-Z115 steel shaft. Graphite is printed as 2 to 3 points lighter and is not stored. The grip is PING Dyla-Grip, in three sizes. Hydropearl 2.0 Chrome and Midnight are both offered on every combination, so finish is blank. The year is the 13 January 2026 news page. The product heading spells the model s259."
+}

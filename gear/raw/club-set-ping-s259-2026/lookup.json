@@ -1,0 +1,81 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PING",
+    "model": "S259",
+    "model_year": 2026,
+    "notes": "Preorder Jan 13, retail Jan 29 2026. Start: https://golf.com/gear/wedges/ping-s259-wedges-reshaped"
+  },
+  "searches": [
+    {
+      "query": "PING S259 wedge 2026 specifications site:ping.com",
+      "results": [
+        {
+          "title": "s259 Wedges Deliver More Spin & Control | PING",
+          "url": "https://ping.com/en-us/discover-ping/news/tour-winning-s259-wedges-deliver-more-spin-and-control"
+        },
+        {
+          "title": "S259 Wedges | PING",
+          "url": "https://ping.com/en-us/golf-clubs/wedges/s259-wedge"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://ping.com/en-us/golf-clubs/wedges/s259-wedge",
+      "title": "S259 Wedges | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "used": true,
+      "quoted": "# s259 WEDGE\n\nThe Tour-winning s259 wedges build on the higher spin and control attributes of the s159 family.\n\n| CLUB | 46/S-12 | LOFT | 46.0° | LENGTH | 35 1/2\" | LIE ANGLE | 64.0° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 12.0° | SWINGWEIGHT | D2 |\n| CLUB | 48/S-12 | LOFT | 48.0° | LENGTH | 35 1/2\" | LIE ANGLE | 64.0° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 12.0° | SWINGWEIGHT | D2 |\n| CLUB | 50/S-12 | LOFT | 50.0° | LENGTH | 35 1/2\" | LIE ANGLE | 64.0° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 12.0° | SWINGWEIGHT | D2 |\n| CLUB | 50/W-14 | LOFT | 50.0° | LENGTH | 35 1/2\" | LIE ANGLE | 64.0° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 14.0° | SWINGWEIGHT | D2 |\n| CLUB | 52/S-12 | LOFT | 52.0° | LENGTH | 35 1/2\" | LIE ANGLE | 64.0° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 12.0° | SWINGWEIGHT | D2 |\n| CLUB | 52/W-14 | LOFT | 52.0° | LENGTH | 35 1/2\" | LIE ANGLE | 64.0° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 14.0° | SWINGWEIGHT | D2 |\n| CLUB | 54/S-12 | LOFT | 54.0° | LENGTH | 35 1/4\" | LIE ANGLE | 64.3° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 12.0° | SWINGWEIGHT | D3 |\n| CLUB | 54/W-14 | LOFT | 54.0° | LENGTH | 35 1/4\" | LIE ANGLE | 64.3° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 14.0° | SWINGWEIGHT | D3 |\n| CLUB | 54/H-10 | LOFT | 54.0° | LENGTH | 35 1/4\" | LIE ANGLE | 64.3° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 10.0° | SWINGWEIGHT | D3 |\n| CLUB | 56/S-12 | LOFT | 56.0° | LENGTH | 35 1/4\" | LIE ANGLE | 64.3° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 12.0° | SWINGWEIGHT | D3 |\n| CLUB | 56/W-14 | LOFT | 56.0° | LENGTH | 35 1/4\" | LIE ANGLE | 64.3° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 14.0° | SWINGWEIGHT | D3 |\n| CLUB | 56/H-10 | LOFT | 56.0° | LENGTH | 35 1/4\" | LIE ANGLE | 64.3° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 10.0° | SWINGWEIGHT | D3 |\n| CLUB | 58/S-10 | LOFT | 58.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 10.0° | SWINGWEIGHT | D4 |\n| CLUB | 58/W-14 | LOFT | 58.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 14.0° | SWINGWEIGHT | D4 |\n| CLUB | 58/E-8 | LOFT | 58.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 8.0° | SWINGWEIGHT | D4 |\n| CLUB | 58/T-6 | LOFT | 58.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 6.0° | SWINGWEIGHT | D4 |\n| CLUB | 58/H-8 | LOFT | 58.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 8.0° | SWINGWEIGHT | D4 |\n| CLUB | 58/B-8 | LOFT | 58.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 8.0° | SWINGWEIGHT | D4 |\n| CLUB | 60/S-10 | LOFT | 60.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 10.0° | SWINGWEIGHT | D4 |\n| CLUB | 60/W-14 | LOFT | 60.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 14.0° | SWINGWEIGHT | D4 |\n| CLUB | 60/E-8 | LOFT | 60.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 8.0° | SWINGWEIGHT | D4 |\n| CLUB | 60/T-6 | LOFT | 60.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 6.0° | SWINGWEIGHT | D4 |\n| CLUB | 60/H-8 | LOFT | 60.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 8.0° | SWINGWEIGHT | D4 |\n| CLUB | 60/B-8 | LOFT | 60.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 8.0° | SWINGWEIGHT | D4 |\n| CLUB | 62/T-6 | LOFT | 62.0° | LENGTH | 35\" | LIE ANGLE | 64.5° | OFFSET | 0.02\" | EFFECTIVE BOUNCE | 6.0° | SWINGWEIGHT | D4 |\n\n- Lie angle is based on Black Color Code at standard length.\n- The standard swing weights shown are with the PING Z-Z115 steel shaft.\n- Standard swingweights for graphite-shafted clubs are 2 to 3 points lighter than shown, depending on shaft flex.\n- Available in left- and right-handed models.\n\n| SHAFT | PING Z-Z115 |\n| FLEX | Wedge |\n| WEIGHT | 111.0g |\n\n| SHAFT | Ping ALTA CB Blue |\n| FLEX | Soft Regular Regular Stiff |\n| WEIGHT | 65.0g 72.0g 82.0g |\n",
+      "read": {
+        "count": "25 club rows",
+        "heading": "s259 WEDGE"
+      }
+    },
+    {
+      "url": "https://ping.com/en-us/discover-ping/news/tour-winning-s259-wedges-deliver-more-spin-and-control",
+      "title": "s259 Wedges Deliver More Spin & Control | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "used": true,
+      "quoted": "# TOUR-WINNING S259 WEDGES DELIVER MORE SPIN AND CONTROL\n\nJAN 13, 2026\n\nThe Tour-proven s259 wedges are offered in 25 loft/grind combinations in two finishes (Chrome and Midnight) and are available for custom fitting and pre-sell beginning today at authorized PING golf shops around the world.\n\nAll loft/grind combinations are available in two performance-enhancing finishes. The proven Hydropearl 2.0 Chrome is hydrophobic, helping repel moisture for control and consistency. The darker Midnight finish provides an attractive, anti-glare appearance.\n\nits next generation of custom- fit and custom-built specialty wedges.\n\n- Stock Grip: PING Dyla-Grip in three sizes (Aqua -1/64″, White-Std, Gold +1/32″)\n- Stock Shafts: PING Z-Z115 wedge; PING Alta CB Blue (SR, R, S)\n",
+      "read": {
+        "date": "JAN 13, 2026",
+        "grip": "PING Dyla-Grip",
+        "finishes": "Chrome and Midnight",
+        "head_type": "specialty wedges"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "offset_mm",
+      "printed": "0.02\"",
+      "value": 0.51,
+      "rule": "inches to mm x 25.4, rounded to two decimals"
+    },
+    {
+      "path": "length_in",
+      "printed": "35 1/2\"",
+      "value": 35.5,
+      "rule": "fraction written out"
+    },
+    {
+      "path": "length_in",
+      "printed": "35 1/4\"",
+      "value": 35.25,
+      "rule": "fraction written out"
+    },
+    {
+      "path": "length_in",
+      "printed": "35\"",
+      "value": 35.0,
+      "rule": "fraction written out"
+    }
+  ],
+  "dated_by": {
+    "url": "https://ping.com/en-us/discover-ping/news/tour-winning-s259-wedges-deliver-more-spin-and-control",
+    "words": "JAN 13, 2026"
+  },
+  "answer": "FOUND club-set-ping-s259-2026: 25 loft/grind variants; blank: shaft (two stock shafts), finish (Chrome and Midnight)."
+}

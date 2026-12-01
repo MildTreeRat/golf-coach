@@ -1,0 +1,123 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PING",
+    "model": "G440 K",
+    "model_year": 2026,
+    "notes": "Launched Jan 13 2026 per PING news page as reported; page itself carries only Feb 2026 publication date. Start: https://www.australiangolfdigest.com.au/2026-equipment-guide-ping/"
+  },
+  "searches": [
+    {
+      "query": "PING G440 K driver 2026 official specifications site:ping.com",
+      "results": [
+        {
+          "title": "G440 K Driver | PING",
+          "url": "https://ping.com/en-us/golf-clubs/drivers/g440-k-driver"
+        },
+        {
+          "title": "G440 K Driver Sets PING MOI Record | PING",
+          "url": "https://ping.com/en-us/discover-ping/news/g440-k-driver-sets-ping-moi-record-advances-forgiveness-and-speed-to-new-highs"
+        },
+        {
+          "title": "G440 K HL Driver | PING",
+          "url": "https://ping.com/en-us/golf-clubs/drivers/g440-k-hl-driver"
+        },
+        {
+          "title": "Episode 85: G440 K Driver",
+          "url": "https://ping.com/en-us/discover-ping/proving-grounds/episode-85-g440-k-driver"
+        },
+        {
+          "title": "G440 K Driver | PING",
+          "url": "https://ca.ping.com/en-ca/golf-clubs/drivers/g440-k-driver"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://ping.com/en-us/golf-clubs/drivers/g440-k-driver",
+      "title": "G440 K Driver | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "used": true,
+      "quoted": "# G440 K DRIVER\n\nA record-setting MOI for a PING driver makes the G440 K our straightest and most forgiving model while delivering faster ball speeds and CG-shifting adjustability for more distance. A lower and deeper CG position is achieved through weight savings from its carbon crown and sole, delivering ball-speed gains and the record-setting MOI that leads to longer and straighter results.\n\n## KEY SPECIFICATIONS\n\n| LOFT | 9.0° |\n| --- | --- |\n| LOFT ADJUSTABILITY | ±1.5° |\n| LENGTH | 46\" |\n| AVERAGE LIE ANGLE | 58.5° |\n| HEAD WEIGHT | 203.0g |\n| HEAD SIZE | 460cc |\n| SWINGWEIGHT | D3 |\n\n| LOFT | 10.5° |\n| --- | --- |\n| LOFT ADJUSTABILITY | ±1.5° |\n| LENGTH | 46\" |\n| AVERAGE LIE ANGLE | 58.5° |\n| HEAD WEIGHT | 203.0g |\n| HEAD SIZE | 460cc |\n| SWINGWEIGHT | D3 |\n\n| LOFT | 12.0° |\n| --- | --- |\n| LOFT ADJUSTABILITY | ±1.5° |\n| LENGTH | 46\" |\n| AVERAGE LIE ANGLE | 58.5° |\n| HEAD WEIGHT | 203.0g |\n| HEAD SIZE | 460cc |\n| SWINGWEIGHT | D3 |\n\nDETAILS\n\n- These are design specifications that may vary due to manufacturing tolerances.\n- Standard length is based on the ALTA CB Blue 50 shaft.\n- Standard length with PING Tour 2.0 Chrome or Black, Mitsubishi Tensei 1K and Project X Denali Red shafts is 45 1/2\".\n- Standard swingweight with the Project X Denali Red 60 is 1 point higher than standard.\n- Standard swingweight with the Mitsubishi Tensei 1K Black 65 is 2 points higher than standard.\n- Standard swingweight for the HL (High-Launch) build with ALTA Quick shaft is D2 in the 35 flex and D3 in the 45 flex.\n- Standard length for the HL (High-Launch) build is 46\".\n- Lie angle is an average of the five adjustable loft positions indicated on the hosel.\n- Available in left- and right-handed models.\n\nSHAFTS\n\n| SHAFT | PING ALTA CB Blue 50 |\n| --- | --- |\n| FLEX | Soft Regular Regular Stiff |\n| WEIGHT | 49.0g 51.0g 55.0g |\n| LAUNCH ANGLE | High Mid High Mid High |\n\nSHAFTS\n\n| SHAFT | PING Tour 2.0 Chrome 65 |\n| --- | --- |\n| FLEX | Regular Stiff X-Stiff |\n| WEIGHT | 56.0g 61.0g 66.0g |\n| LAUNCH ANGLE | Mid Mid Low Mid |\n\nSHAFTS\n\n| SHAFT | PING Tour 2.0 Black 65 |\n| --- | --- |\n| FLEX | Stiff X-Stiff |\n| WEIGHT | 60.0g 66.0g |\n| LAUNCH ANGLE | Low Low |\n\nSHAFTS\n\n| SHAFT | Mitsubishi Tensei 1K Black 65 |\n| --- | --- |\n| FLEX | Stiff X-Stiff |\n| WEIGHT | 65.0g 67.0g |\n| LAUNCH ANGLE | Low Mid Low Mid |\n\nSHAFTS\n\n| SHAFT | Project X Denali Red 50 |\n| --- | --- |\n| FLEX | 5.5 6.0 |\n| WEIGHT | 49.0g 49.0g |\n| LAUNCH ANGLE | High High |\n\nSHAFTS\n\n| SHAFT | Project X Denali Red 60 |\n| --- | --- |\n| FLEX | 5.5 6.0 6.5 |\n| WEIGHT | 56.0g 56.0g 58.0g |\n| LAUNCH ANGLE | Mid High Mid High Mid |\n\nSHAFTS\n\n| SHAFT | PING ALTA Quick |\n| --- | --- |\n| FLEX | 35 45 |\n| WEIGHT | 38.0g 45.0g |\n| LAUNCH ANGLE | High High |\n",
+      "read": {
+        "loft_deg": "9.0° / 10.5° / 12.0°",
+        "lie_deg": "AVERAGE LIE ANGLE 58.5°",
+        "head_weight_g": "203.0g",
+        "length_in": "46\"",
+        "swing_weight": "D3",
+        "loft adjustability": "±1.5°",
+        "hosel": "five adjustable loft positions indicated on the hosel",
+        "head size": "460cc"
+      }
+    },
+    {
+      "url": "https://ping.com/en-us/discover-ping/news/g440-k-driver-sets-ping-moi-record-advances-forgiveness-and-speed-to-new-highs",
+      "title": "G440 K Driver Sets PING MOI Record | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "used": true,
+      "quoted": "# G440 K DRIVER SETS PING MOI RECORD; ADVANCES FORGIVENESS AND SPEED TO NEW HIGHS\n\nJAN 13, 2026\n\n### G440 K HL (High Launch)\n\nThe lighter overall weight of the G440 K HL driver is an ideal build for slower-swing-speed golfers who don’t generate sufficient clubhead speed and ball velocity from traditionally weighted clubs. Custom engineered and custom built at 46\" with a lighter back weight (28g), ultra-light shafts (PING Alta Quick 35/45) and grip (Lamkin UTx Lite, 41g), the result is a lower overall system weight so golfers can swing faster and generate more ball speed for higher-launching, longer-carrying and straighter tee shots. Available in 9°, 10.5°, and 12° lofts.\n\n### G440 K Driver Specifications\n\n- Head volume: 460cc\n- Head Weight: 203g\n- Lofts: 9°, 10.5°, 12° (adjustable ±1.5°)\n- Standaed Swingweight: D3\n- Standard Length: 46\" (ALTA CB Blue); 45 1/2\" (PING our 2.0 Chrome/Black and optional stock)\n- Stock shafts: PING Alta CB (counter-balanced) Blue 50 (SR, R, S), PING Alta Quick 35/45 (HL build)\n- Optional stock shafts: PING Tour 2.0 Chrome 65 (R, S, X), PING Tour 2.0 Black 65 (S, X), Mitsubishi Tensei 1K Black 65/75 (S, X), PRJX Denali Red 50 (5.5, 6.0), PRJX Denali Red 60 (5.5, 6.0, 6.5) Stock grip: Golf Pride 360 Tour Velvet in six sizes (Blue -1/16″, Red -1/32″, Aqua -1/64″, White-Std, Gold +1/32″, Orange +1/16″)\n",
+      "read": {
+        "date": "JAN 13, 2026",
+        "grip": "Stock grip: Golf Pride 360 Tour Velvet in six sizes",
+        "lofts": "9°, 10.5°, 12° (adjustable ±1.5°)",
+        "swing_weight": "Standaed Swingweight: D3",
+        "hl grip": "grip (Lamkin UTx Lite, 41g)",
+        "hl back weight": "lighter back weight (28g)"
+      }
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/drivers/g440-k-hl-driver",
+      "title": "G440 K HL Driver | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "used": true,
+      "quoted": "# G440 K HL DRIVER\n\nThe G440 K HL model utilizes a lighter back weight, the PING ALTA Quick shaft and a Lamkin UTx Lite grip to deliver more ball speed with extreme forgiveness. The shaft length is 46\" to promote maximum distance.\n\n## KEY SPECIFICATIONS\n\n| LOFT | 9.0° |\n| --- | --- |\n| LOFT ADJUSTABILITY | ±1.5° |\n| LENGTH | 46\" |\n| AVERAGE LIE ANGLE | 58.5° |\n| HEAD WEIGHT | 198.0g |\n| HEAD SIZE | 460cc |\n| SWINGWEIGHT | D3 |\n\n| LOFT | 10.5° |\n| --- | --- |\n| LOFT ADJUSTABILITY | ±1.5° |\n| LENGTH | 46\" |\n| AVERAGE LIE ANGLE | 58.5° |\n| HEAD WEIGHT | 198.0g |\n| HEAD SIZE | 460cc |\n| SWINGWEIGHT | D3 |\n\n| LOFT | 12.0° |\n| --- | --- |\n| LOFT ADJUSTABILITY | ±1.5° |\n| LENGTH | 46\" |\n| AVERAGE LIE ANGLE | 58.5° |\n| HEAD WEIGHT | 198.0g |\n| HEAD SIZE | 460cc |\n| SWINGWEIGHT | D3 |\n\nDETAILS\n\n- These are design specifications that may vary due to manufacturing tolerances.\n- Standard swingweight for the HL (High-Launch) build with ALTA Quick shaft is D2 in the 35 flex and D3 in the 45 flex.\n- Standard length for the HL (High-Launch) build is 46\".\n- Lie angle is an average of the five adjustable loft positions indicated on the hosel.\n- Available in left- and right-handed models.\n\nSHAFTS\n\n| SHAFT | PING ALTA Quick |\n| --- | --- |\n| FLEX | 35 45 |\n| WEIGHT | 38.0g 45.0g |\n| LAUNCH ANGLE | High High |\n",
+      "read": {
+        "loft_deg": "9.0° / 10.5° / 12.0°",
+        "lie_deg": "AVERAGE LIE ANGLE 58.5°",
+        "head_weight_g": "198.0g",
+        "length_in": "46\"",
+        "shaft": "PING ALTA Quick",
+        "flex": "35 45",
+        "weight": "38.0g 45.0g",
+        "grip": "Lamkin UTx Lite grip",
+        "swingweight table": "D3",
+        "swingweight details": "D2 in the 35 flex and D3 in the 45 flex"
+      }
+    }
+  ],
+  "conversions": [
+    {
+      "path": "loft 9.0 loft_range_deg",
+      "printed": "LOFT ADJUSTABILITY ±1.5°",
+      "value": [
+        7.5,
+        10.5
+      ],
+      "rule": "standard loft minus 1.5 and plus 1.5"
+    },
+    {
+      "path": "loft 10.5 loft_range_deg",
+      "printed": "LOFT ADJUSTABILITY ±1.5°",
+      "value": [
+        9.0,
+        12.0
+      ],
+      "rule": "standard loft minus 1.5 and plus 1.5"
+    },
+    {
+      "path": "loft 12.0 loft_range_deg",
+      "printed": "LOFT ADJUSTABILITY ±1.5°",
+      "value": [
+        10.5,
+        13.5
+      ],
+      "rule": "standard loft minus 1.5 and plus 1.5"
+    }
+  ],
+  "dated_by": {
+    "url": "https://ping.com/en-us/discover-ping/news/g440-k-driver-sets-ping-moi-record-advances-forgiveness-and-speed-to-new-highs",
+    "words": "JAN 13, 2026"
+  },
+  "answer": "FOUND club-set-ping-g440-k-2026: 6 variants, values from 3 pages; blank: standard shaft (several), HL flex and weight (two each), HL swing weight (D2 and D3)."
+}

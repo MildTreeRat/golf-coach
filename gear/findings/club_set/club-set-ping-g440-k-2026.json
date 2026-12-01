@@ -1,0 +1,242 @@
+{
+  "finding_id": "club-set-ping-g440-k-2026",
+  "kind": "club_set",
+  "make": "PING",
+  "model": "G440 K",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PING",
+          "model": "G440 K",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            7.5,
+            10.5
+          ],
+          "length_in": 46.0,
+          "swing_weight": "D3",
+          "grip": "Golf Pride 360 Tour Velvet"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PING",
+          "model": "G440 K",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 58.5,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            9.0,
+            12.0
+          ],
+          "length_in": 46.0,
+          "swing_weight": "D3",
+          "grip": "Golf Pride 360 Tour Velvet"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PING",
+          "model": "G440 K",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            10.5,
+            13.5
+          ],
+          "length_in": 46.0,
+          "swing_weight": "D3",
+          "grip": "Golf Pride 360 Tour Velvet"
+        }
+      ]
+    },
+    {
+      "id": "9-0-hl",
+      "name": "9.0° HL",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PING",
+          "model": "G440 K",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 198.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            7.5,
+            10.5
+          ],
+          "shaft_model": "PING ALTA Quick",
+          "length_in": 46.0,
+          "grip": "Lamkin UTx Lite"
+        }
+      ]
+    },
+    {
+      "id": "10-5-hl",
+      "name": "10.5° HL",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PING",
+          "model": "G440 K",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 58.5,
+          "head_weight_g": 198.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            9.0,
+            12.0
+          ],
+          "shaft_model": "PING ALTA Quick",
+          "length_in": 46.0,
+          "grip": "Lamkin UTx Lite"
+        }
+      ]
+    },
+    {
+      "id": "12-0-hl",
+      "name": "12.0° HL",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PING",
+          "model": "G440 K",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 198.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            10.5,
+            13.5
+          ],
+          "shaft_model": "PING ALTA Quick",
+          "length_in": 46.0,
+          "grip": "Lamkin UTx Lite"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://ping.com/en-us/golf-clubs/drivers/g440-k-driver",
+      "title": "G440 K Driver | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "fields": [
+        "appearance.head_shape",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.head_weight_g",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.loft_range_deg",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.loft_range_deg",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.lie_deg",
+        "variants.12-0.clubs.driver.head_weight_g",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.loft_range_deg",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/discover-ping/news/g440-k-driver-sets-ping-moi-record-advances-forgiveness-and-speed-to-new-highs",
+      "title": "G440 K Driver Sets PING MOI Record | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "fields": [
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0.clubs.driver.grip"
+      ]
+    },
+    {
+      "url": "https://ping.com/en-us/golf-clubs/drivers/g440-k-hl-driver",
+      "title": "G440 K HL Driver | PING",
+      "retrieved_at": "2026-11-30T23:59:43Z",
+      "fields": [
+        "variants.9-0-hl",
+        "variants.9-0-hl.clubs.driver",
+        "variants.9-0-hl.clubs.driver.loft_deg",
+        "variants.9-0-hl.clubs.driver.lie_deg",
+        "variants.9-0-hl.clubs.driver.head_weight_g",
+        "variants.9-0-hl.clubs.driver.adjustable_hosel",
+        "variants.9-0-hl.clubs.driver.loft_range_deg",
+        "variants.9-0-hl.clubs.driver.shaft_model",
+        "variants.9-0-hl.clubs.driver.length_in",
+        "variants.9-0-hl.clubs.driver.grip",
+        "variants.10-5-hl",
+        "variants.10-5-hl.clubs.driver",
+        "variants.10-5-hl.clubs.driver.loft_deg",
+        "variants.10-5-hl.clubs.driver.lie_deg",
+        "variants.10-5-hl.clubs.driver.head_weight_g",
+        "variants.10-5-hl.clubs.driver.adjustable_hosel",
+        "variants.10-5-hl.clubs.driver.loft_range_deg",
+        "variants.10-5-hl.clubs.driver.shaft_model",
+        "variants.10-5-hl.clubs.driver.length_in",
+        "variants.10-5-hl.clubs.driver.grip",
+        "variants.12-0-hl",
+        "variants.12-0-hl.clubs.driver",
+        "variants.12-0-hl.clubs.driver.loft_deg",
+        "variants.12-0-hl.clubs.driver.lie_deg",
+        "variants.12-0-hl.clubs.driver.head_weight_g",
+        "variants.12-0-hl.clubs.driver.adjustable_hosel",
+        "variants.12-0-hl.clubs.driver.loft_range_deg",
+        "variants.12-0-hl.clubs.driver.shaft_model",
+        "variants.12-0-hl.clubs.driver.length_in",
+        "variants.12-0-hl.clubs.driver.grip"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-11-30T23:59:43Z",
+  "raw_dir": "raw/club-set-ping-g440-k-2026",
+  "notes": "Six variants, so the base clubs are empty: 9.0°, 10.5° and 12.0°, and the same three lofts as the HL build. Lie is the page's average of the five hosel positions, not a black-dot code. Several stock shafts are printed, so the standard shaft, flex and weight are blank. Standard length is the ALTA CB Blue 50; the page prints 45 1/2\" for the other listed shafts, which is not stored. Swing weight D3 is the key-spec standard. The page prints a higher swing weight for the Project X Denali Red 60 and the Mitsubishi Tensei 1K Black 65, which is not stored. The HL key table prints D3 and the details print D2 in the 35 flex and D3 in the 45 flex, so the HL swing weight is blank. The HL shaft is PING ALTA Quick, with flexes 35 and 45 and weights 38.0g and 45.0g, so flex and weight are blank. The standard grip is Golf Pride 360 Tour Velvet, in six sizes. The HL grip is Lamkin UTx Lite. The news page's 41g and 28g back weight are not a shaft weight. Loft range is the printed ±1.5° about each loft. Head size 460cc has no field. Left- and right-handed models are printed and there is no hand field. The year is the 13 January 2026 news page."
+}

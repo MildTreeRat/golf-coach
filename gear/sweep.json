@@ -4346,7 +4346,8 @@
       "type": "driver",
       "source": "https://www.australiangolfdigest.com.au/2026-equipment-guide-ping/",
       "note": "Launched Jan 13 2026 per PING news page as reported; page itself carries only Feb 2026 publication date.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-ping-g440-k-2026"
     },
     {
       "id": "club-set-ping-g-le3-fairway-2023",
@@ -4623,7 +4624,8 @@
       "type": "irons",
       "source": "https://golf.com/gear/irons/ping-new-i540-g740-irons-tackle-similar-issue",
       "note": "Preorder Mar 10, retail Mar 26 2026.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-ping-g740-2026"
     },
     {
       "id": "club-set-ping-i540-2026",
@@ -4635,7 +4637,8 @@
       "type": "irons",
       "source": "https://golf.com/gear/irons/ping-new-i540-g740-irons-tackle-similar-issue",
       "note": "Preorder Mar 10, retail Mar 26 2026.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-ping-i540-2026"
     },
     {
       "id": "club-set-ping-glide-4-0-2022",
@@ -4671,7 +4674,8 @@
       "type": "wedge",
       "source": "https://golf.com/gear/wedges/ping-s259-wedges-reshaped",
       "note": "Preorder Jan 13, retail Jan 29 2026.",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-ping-s259-2026"
     },
     {
       "id": "club-set-ping-pld-milled-2022",
