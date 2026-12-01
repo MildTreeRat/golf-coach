@@ -7668,7 +7668,8 @@
       "model_year": 2023,
       "type": "fairway",
       "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-xf-gen6-fairway-2023"
     },
     {
       "id": "club-set-pxg-black-ops-fairway-2024",
@@ -7679,7 +7680,8 @@
       "model_year": 2024,
       "type": "fairway",
       "source": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-black-ops-fairway-2024"
     },
     {
       "id": "club-set-pxg-lightning-fairway-2025",
@@ -7691,7 +7693,8 @@
       "type": "fairway",
       "source": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
       "note": "On sale 2025-12-02; two fairway models under the Lightning name",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-lightning-fairway-2025"
     },
     {
       "id": "club-set-pxg-wildcat-fairway-2025",
@@ -7702,7 +7705,8 @@
       "model_year": 2025,
       "type": "fairway",
       "source": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-wildcat-fairway-2025"
     },
     {
       "id": "club-set-pxg-0311-gen5-hybrid-2022",

@@ -1,0 +1,87 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "Wildcat Fairway",
+    "model_year": 2025
+  },
+  "searches": [
+    {
+      "query": "PXG Wildcat Fairway specs loft lie length 2025",
+      "results": [
+        {
+          "title": "Wildcat Fairway Woods | Beginner Golf Clubs | PXG",
+          "url": "https://www.pxg.com/products/wildcat-fairways"
+        },
+        {
+          "title": "PXG Wildcat Fairway (2025): used value and specs",
+          "url": "https://shaftandclub.com/clubs/pxg/wildcat-fairway-2025/"
+        },
+        {
+          "title": "PXG Wildcat Custom Fit Fairway Wood | Golf USA",
+          "url": "https://golfusa.com/product/pxg-wildcat-custom-fit-fairway-wood/"
+        },
+        {
+          "title": "PXG Wildcat Custom Fairway Wood - 26",
+          "url": "https://www.golfio.com/products/pxg-wildcat-custom-fairway-wood-26"
+        },
+        {
+          "title": "PXG Mens Wildcat 11-Piece Complete Golf Club Set",
+          "url": "https://www.golfonline.co.uk/pxg-mens-wildcat-11-piece-complete-golf-club-set"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.com/products/wildcat-fairways",
+      "title": "PXG Wildcat Fairways",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": true,
+      "quoted": "# Wildcat Fairways\n## PXG’s Wildcat 5-Fairway Wood makes getting the ball in the air a breeze\n## Built For Consistency\nA fixed hosel keeps things simple for repeatable, reliable shots.\n## Effortless Alignment\nA larger head and squared face help you line up with ease.\n## Wildcat Fairways Specs\n| Club - Loft | Dexterity | Standard Length | Standard Lie | Head Weight | Head Volume |\n| 5 – 19° | RH / LH | 42\" | 59.5° | 214g | |",
+      "read": {
+        "5w": "19° 42\" 59.5° 214g",
+        "hosel": "fixed",
+        "volume": "empty"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-wildcat-custom-fit-fairway-wood/",
+      "title": "retailer: Golf USA PXG Wildcat Custom Fit Fairway Wood",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": true,
+      "quoted": "# PXG Wildcat Custom Fit Fairway Wood\nPXG Wildcat 5-Fairway Wood – Effortless Launch, Maximum Distance\nA fixed hosel ensures a simple, repeatable setup, making it easier to hit consistent, accurate shots.\n| OFFERING | CLUB | LOFT | LENGTH | LIE | STOCK SW | SHAFT |\n| WOMEN'S STOCK OFFERING | 5W | 19° | 41.5\" | 59.5° | C4 | CYPHER 2.0 40 4.0 |\n| MEN'S STOCK OFFERING | 5W | 19° | 42\" | 59.5° | C6 | CYPHER 2.0 40 5.0 |",
+      "read": {
+        "mens": "19° 42\" 59.5° C6 CYPHER 2.0 40 5.0",
+        "womens": "19° 41.5\" 59.5° C4 CYPHER 2.0 40 4.0"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
+      "title": "PXG Wildcat line release, 28 January 2025",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": true,
+      "quoted": "# PXG introduces exciting new Wildcat golf club line & Black Hawk putter for all the game's adventurers\n## New PXG super game improvement golf clubs are designed for easy playability & maximum enjoyment on the course\n Jan 28, 2025\nScottsdale, AZ (Jan. 28, 2025) – PXG ... is thrilled to announce the launch of its new Super Game Improvement club line, the PXG® Wildcat TM and novel putter the PXG Black Hawk TM.\nThe PXG Wildcat driver features ... a generous 16 degrees of loft, a standard length of 44-inches ...\nComplementing the PXG Wildcat driver are the PXG Wildcat fairway wood and PXG Wildcat hybrid. Both are designed with an AM355 high-strength body material ... They also incorporate an HT1770 thin-face design ... these clubs feature a larger top profile and a squared face design with increased offset.\nThe PXG Wildcat golf clubs are designed as a convenient nine-club set, which includes a driver, a 5-fairway wood, a 6-hybrid, a 7-iron through sand wedge (SW), and a putter.",
+      "read": {
+        "dated_by": "Jan 28, 2025",
+        "head_type": "Super Game Improvement",
+        "set": "5-fairway wood; 6-hybrid left out",
+        "driver_not_stored": "16 degrees, 44-inches"
+      }
+    },
+    {
+      "url": "https://www.golfio.com/products/pxg-wildcat-custom-fairway-wood-26",
+      "title": "retailer: Golfio PXG Wildcat Custom Fairway Wood",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": false,
+      "quoted": "Search snippet only. Not fetched. A title that says 26 does not set the year.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
+    "words": "Jan 28, 2025. Scottsdale, AZ (Jan. 28, 2025) – launch of the PXG Wildcat line, including the PXG Wildcat fairway wood."
+  },
+  "answer": "FOUND club-set-pxg-wildcat-fairway-2025: 1 slot, values from 3 pages; blank: shaft (two named), swing weight (C4 and C6), grip, loft range. Fixed hosel stored as not adjustable. Women's 41.5\" is not the maker's standard length."
+}

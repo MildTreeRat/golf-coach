@@ -1,0 +1,188 @@
+{
+  "finding_id": "club-set-pxg-lightning-fairway-2025",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Lightning Fairway",
+  "model_year": 2025,
+  "variants": [
+    {
+      "id": "lightning-fairways",
+      "name": "Lightning Fairways",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "PXG",
+          "model": "Lightning Fairway",
+          "model_year": 2025,
+          "head_type": "larger head profile",
+          "loft_deg": 15.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 215.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "Lightning Fairway",
+          "model_year": 2025,
+          "head_type": "larger head profile",
+          "loft_deg": 18.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 220.0,
+          "adjustable_hosel": true,
+          "length_in": 42.5
+        },
+        {
+          "club": "7w",
+          "make": "PXG",
+          "model": "Lightning Fairway",
+          "model_year": 2025,
+          "head_type": "larger head profile",
+          "loft_deg": 21.0,
+          "lie_deg": 59.5,
+          "head_weight_g": 225.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0
+        }
+      ]
+    },
+    {
+      "id": "lightning-tour-fairways",
+      "name": "Lightning Tour Fairways",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "PXG",
+          "model": "Lightning Fairway",
+          "model_year": 2025,
+          "head_type": "compact",
+          "loft_deg": 15.0,
+          "lie_deg": 58.0,
+          "head_weight_g": 215.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "Lightning Fairway",
+          "model_year": 2025,
+          "head_type": "compact",
+          "loft_deg": 18.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 220.0,
+          "adjustable_hosel": true,
+          "length_in": 42.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/lightning-fairways",
+      "title": "PXG Lightning Fairways",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "variants.lightning-fairways",
+        "variants.lightning-fairways.clubs.3w",
+        "variants.lightning-fairways.clubs.3w.head_type",
+        "variants.lightning-fairways.clubs.3w.loft_deg",
+        "variants.lightning-fairways.clubs.3w.lie_deg",
+        "variants.lightning-fairways.clubs.3w.head_weight_g",
+        "variants.lightning-fairways.clubs.3w.adjustable_hosel",
+        "variants.lightning-fairways.clubs.3w.length_in",
+        "variants.lightning-fairways.clubs.5w",
+        "variants.lightning-fairways.clubs.5w.head_type",
+        "variants.lightning-fairways.clubs.5w.loft_deg",
+        "variants.lightning-fairways.clubs.5w.lie_deg",
+        "variants.lightning-fairways.clubs.5w.head_weight_g",
+        "variants.lightning-fairways.clubs.5w.adjustable_hosel",
+        "variants.lightning-fairways.clubs.5w.length_in",
+        "variants.lightning-fairways.clubs.7w",
+        "variants.lightning-fairways.clubs.7w.head_type",
+        "variants.lightning-fairways.clubs.7w.loft_deg",
+        "variants.lightning-fairways.clubs.7w.lie_deg",
+        "variants.lightning-fairways.clubs.7w.head_weight_g",
+        "variants.lightning-fairways.clubs.7w.adjustable_hosel",
+        "variants.lightning-fairways.clubs.7w.length_in",
+        "variants.lightning-tour-fairways",
+        "variants.lightning-tour-fairways.clubs.3w",
+        "variants.lightning-tour-fairways.clubs.3w.head_type",
+        "variants.lightning-tour-fairways.clubs.3w.loft_deg",
+        "variants.lightning-tour-fairways.clubs.3w.lie_deg",
+        "variants.lightning-tour-fairways.clubs.3w.head_weight_g",
+        "variants.lightning-tour-fairways.clubs.3w.adjustable_hosel",
+        "variants.lightning-tour-fairways.clubs.3w.length_in",
+        "variants.lightning-tour-fairways.clubs.5w",
+        "variants.lightning-tour-fairways.clubs.5w.head_type",
+        "variants.lightning-tour-fairways.clubs.5w.loft_deg",
+        "variants.lightning-tour-fairways.clubs.5w.lie_deg",
+        "variants.lightning-tour-fairways.clubs.5w.head_weight_g",
+        "variants.lightning-tour-fairways.clubs.5w.adjustable_hosel",
+        "variants.lightning-tour-fairways.clubs.5w.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+      "title": "PXG Lightning metalwoods launch, 2 December 2025",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "variants.lightning-fairways",
+        "variants.lightning-tour-fairways",
+        "appearance.head_shape",
+        "variants.lightning-fairways.clubs.3w.adjustable_hosel",
+        "variants.lightning-fairways.clubs.5w.adjustable_hosel",
+        "variants.lightning-fairways.clubs.7w.adjustable_hosel",
+        "variants.lightning-tour-fairways.clubs.3w.adjustable_hosel",
+        "variants.lightning-tour-fairways.clubs.5w.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/news-and-events/equipment-news/everything-you-need-to-know-pxg-lightning-woods/",
+      "title": "review: Today's Golfer PXG Lightning woods",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "variants.lightning-fairways",
+        "variants.lightning-fairways.clubs.3w",
+        "variants.lightning-fairways.clubs.3w.loft_deg",
+        "variants.lightning-fairways.clubs.3w.lie_deg",
+        "variants.lightning-fairways.clubs.3w.head_weight_g",
+        "variants.lightning-fairways.clubs.3w.length_in",
+        "variants.lightning-fairways.clubs.5w",
+        "variants.lightning-fairways.clubs.5w.loft_deg",
+        "variants.lightning-fairways.clubs.5w.lie_deg",
+        "variants.lightning-fairways.clubs.5w.head_weight_g",
+        "variants.lightning-fairways.clubs.5w.length_in",
+        "variants.lightning-fairways.clubs.7w",
+        "variants.lightning-fairways.clubs.7w.lie_deg",
+        "variants.lightning-fairways.clubs.7w.head_weight_g",
+        "variants.lightning-fairways.clubs.7w.length_in",
+        "variants.lightning-tour-fairways",
+        "variants.lightning-tour-fairways.clubs.3w",
+        "variants.lightning-tour-fairways.clubs.3w.loft_deg",
+        "variants.lightning-tour-fairways.clubs.3w.lie_deg",
+        "variants.lightning-tour-fairways.clubs.3w.head_weight_g",
+        "variants.lightning-tour-fairways.clubs.3w.length_in",
+        "variants.lightning-tour-fairways.clubs.5w",
+        "variants.lightning-tour-fairways.clubs.5w.loft_deg",
+        "variants.lightning-tour-fairways.clubs.5w.lie_deg",
+        "variants.lightning-tour-fairways.clubs.5w.head_weight_g",
+        "variants.lightning-tour-fairways.clubs.5w.length_in",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:12:58Z",
+  "raw_dir": "raw/club-set-pxg-lightning-fairway-2025",
+  "notes": "Two variants and no base club. The stored model stays Lightning Fairway. Lightning Fairways is the standard head and Lightning Tour Fairways is the second. The standard 4-wood is printed at 17°, lie 58.5°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. The 9-wood is printed at 24°, lie 60°, length 41.5\" and head mass 230g, and the 11-wood at 27°, lie 60.5°, length 41\" and head mass 235g. Both are left out because there is no 9-wood slot and no 11-wood slot. The Tour table prints only the 3 and the 5. The standard 7-wood loft is the maker's 21°. Today's Golfer prints 22° for that row. The maker's page wins. The Tour 3-wood lie is 58° and the Tour 5-wood lie is 58.5°. Those are this table's lies. The FAQ calls the standard head a larger head profile and the Tour head compact, so those are the head types. The fairway is the shape. The page says an adjustable hosel and prints no loft range. Head volume is printed and has no field. Up to 20 grams is movable mass, not a head weight. 12.5% is the face compared with Black Ops, not a weight. No page names one shaft or one grip. Today's Golfer says the Tour 5-wood is right hand only. The maker's table prints RH / LH. Dexterity is not a field. The hybrid table on that review is not this finding. The launch is 2 December 2025 and is not a spec field. The price is not stored."
+}

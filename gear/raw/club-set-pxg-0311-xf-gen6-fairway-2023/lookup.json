@@ -1,0 +1,140 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 XF GEN6 Fairway",
+    "model_year": 2023,
+    "note": "The release names it and lists clubs 3, 4, 5 and 7, and it prints no degrees. Confirm the lofts, lies, lengths and head mass on the XF's own page."
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 XF GEN6 Fairway specs loft lie length head weight",
+      "results": [
+        {
+          "title": "PXG 0311 XF GEN6 Fairways",
+          "url": "https://img1.wsimg.com/blobby/go/1a33acc3-d0d0-44aa-8a23-e2f11d9577cf/PXGM-9489-0311-XF-GEN6-Fairways-One-Sheet-Rede.pdf"
+        },
+        {
+          "title": "PXG 0311 XF GEN6 Custom Fit Fairway Wood | Golf USA",
+          "url": "https://golfusa.com/product/pxg-0311-xf-gen6-custom-fit-fairway-wood/"
+        },
+        {
+          "title": "PXG 0311 XF GEN6 Fairway Wood (2023 US page): Specs & Model Reference",
+          "url": "https://golfclubreference.com/clubs/pxg-0311-xf-gen6-fairway"
+        },
+        {
+          "title": "PXG 0311 XF GEN6 Fairway Wood | 2nd Swing Golf",
+          "url": "https://www.2ndswing.com/golf-clubs/fairway-woods/pxg-0311-xf-gen6-fairway-wood"
+        },
+        {
+          "title": "PXG 0311 XF Gen6 Fairway – Asia Golf Store",
+          "url": "https://asiagolf.id/pxg-0311-xf-gen6-fairway/"
+        }
+      ]
+    },
+    {
+      "query": "site:pxg.com 0311 XF GEN6 fairway adjustable hosel",
+      "results": [
+        {
+          "title": "Blazing fast and beyond forgiving",
+          "url": "https://www.pxg.com/en-gb/clubs/drivers/gen6-drivers/"
+        },
+        {
+          "title": "Black Ops Fairways",
+          "url": "https://uk.pxg.com/products/black-ops-fairways"
+        },
+        {
+          "title": "Black Ops Fairways | Fairway Woods | PXG",
+          "url": "https://www.pxg.com/products/black-ops-fairways"
+        },
+        {
+          "title": "Fairway Woods | Power, Precision & Forgiveness - PXG UK",
+          "url": "https://uk.pxg.com/pages/golf-fairway-woods"
+        },
+        {
+          "title": "Intellectual Property – PXG UK",
+          "url": "https://uk.pxg.com/pages/intellectual-property"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://img1.wsimg.com/blobby/go/1a33acc3-d0d0-44aa-8a23-e2f11d9577cf/PXGM-9489-0311-XF-GEN6-Fairways-One-Sheet-Rede.pdf",
+      "title": "PXG 0311 XF GEN6 Fairways one-sheet",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": true,
+      "quoted": "PXG 0311 XF GEN6 Fairways PXG 0311 XF GEN6 Fairways feature our most-advanced technology and are engineered for golfers seeking maximum forgiveness. The large, squared face expands the hitting zone to provide off-center hit forgiveness leading to faster ball speeds with greater distance. The Railed Sole helps the club move effortlessly through the turf, giving you the ability to get it up in their air and down the fairway for incredible distance.\n\nF E AT U R E S\nHigh-Strength AM355 Body\nLarger Squared Face\nRailed Sole Geometry\nHigh-Strength Carbon Fiber Crown\nSupported Weight Structure\n2-Weight Precision Weighting Technology\nRobotic Polishing\nAdjustable Hosel\nB E N E F I T S\nMid-Spin Performance\nFast Ball Speeds\nGreat Distance\nHigh MOI\nUnbelievable Forgiveness\nHigh Trajectory\nImpeccable Sound and Feel\n\n## PXG 0311 XF GEN6 FAIRWAYS SPECIFICATIONS\n\nP R E C I S I O N W E I G H T I N G T E C H N O LO G Y\nPXG 0311 XF GEN6 Fairways present one light (2.5g) and one heavy (12.5g) sole weights that\nare interchangeable to support preferred spin and bias settings.\nWeights are available in 2.5, 5, 7.5, 10, 12.5, 15, 17.5, and 20 gram options and can also be\nused to adjust the overall head mass.\n\nCLUB LOFT LIE LENGTH HEAD MASS 3 16° 58° 43\" 215g 4 17° 58° 43\" 215g 5 19° 58.5° 42.5\" 219g 7 22° 59° 42\" 224g\n\n## HEAD DESIGN\n\nMade from a high-strength AM355 steel, the 0311 XF GEN6 Fairway has a larger head profile shape, optimized to deliver maximum forgiveness. The clubhead body features a squared face design and Railed Sole geometry that extends down to help create a low friction interaction with the turf.",
+      "read": {
+        "clubs.3w.loft_deg": "16°",
+        "clubs.3w.lie_deg": "58°",
+        "clubs.3w.length_in": "43\"",
+        "clubs.3w.head_weight_g": "215g",
+        "clubs.5w.loft_deg": "19°",
+        "clubs.5w.lie_deg": "58.5°",
+        "clubs.5w.length_in": "42.5\"",
+        "clubs.5w.head_weight_g": "219g",
+        "clubs.7w.loft_deg": "22°",
+        "clubs.7w.lie_deg": "59°",
+        "clubs.7w.length_in": "42\"",
+        "clubs.7w.head_weight_g": "224g",
+        "clubs.*.head_type": "Mid-Spin Performance",
+        "clubs.*.adjustable_hosel": "Adjustable Hosel",
+        "appearance.head_shape": "Fairways",
+        "left_out.4w": "17° 58° 43\" 215g",
+        "sole_weights": "one light (2.5g) and one heavy (12.5g)"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-xf-gen6-custom-fit-fairway-wood/",
+      "title": "retailer: Golf USA PXG 0311 XF GEN6 Custom Fit Fairway Wood",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": true,
+      "quoted": "# PXG 0311 XF GEN6 Custom Fit Fairway Wood\n\n- · Mid-spin Performance\n- · Fast Ball Speeds\n- · Great Distance\n- · High MOI\n- · Unbelievable Forgiveness\n- · High Trajectory\n- · Impeccable Sound and Feel\n\n## PXG 0311 GEN6 XF FAIRWAY SPECS\n\n| Club | Lofts | Standard Length (inches) | Standard Lie | Head Mass |\n| --- | --- | --- | --- | --- |\n| 3 | 16° | 43\" | 58° | 215g |\n| 4 | 17° | 43\" | 58° | 215g |\n| 5 | 19° | 42.5\" | 58.5° | 219g |\n| 7 | 22° | 42\" | 59° | 224g |",
+      "read": {
+        "clubs.3w.loft_deg": "16°",
+        "clubs.3w.lie_deg": "58°",
+        "clubs.3w.length_in": "43\"",
+        "clubs.3w.head_weight_g": "215g",
+        "clubs.5w.loft_deg": "19°",
+        "clubs.5w.lie_deg": "58.5°",
+        "clubs.5w.length_in": "42.5\"",
+        "clubs.5w.head_weight_g": "219g",
+        "clubs.7w.loft_deg": "22°",
+        "clubs.7w.lie_deg": "59°",
+        "clubs.7w.length_in": "42\"",
+        "clubs.7w.head_weight_g": "224g",
+        "clubs.*.head_type": "Mid-Spin Performance",
+        "appearance.head_shape": "Fairways",
+        "left_out.4w": "17° 58° 43\" 215g"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+      "title": "PXG GEN6 lineup release, 22 March 2023",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": true,
+      "quoted": "# Blazing fast, beyond forgiving, absolutely stunning: All-new PXG 0311 Gen6 golf clubs flat-out perform\n\n## PXG 0311 Gen6 drivers, fairway woods, hybrids, and irons are engineered to elevate every golfer’s game from tee to green\n\n Mar 22, 2023\n\nScottsdale, AZ (March 23, 2023) – PXG goes from strength to strength with the introduction of new PXG® 0311® GEN6 Golf Clubs.\n\nPXG 0311 GEN6 Fairways have an innovative low profile with a flat sole suitable for players of all abilities. These easy-to-launch fairways provide maximum distance, tight dispersion off the tee or turf, and a fantastic sound and feel. PXG 0311 XF GEN6 Fairways are engineered for golfers seeking maximum forgiveness. The large, squared face expands the hitting zone to provide off-center hit forgiveness leading to faster ball speeds with greater distance. The Railed Sole helps the club move effortlessly through the turf so golfers can get the ball up in the air and down the fairway.\n\nThe standard GEN6 Fairways and Hybrids present one light (2.5g) and two heavy (10g) adjustable sole weights, while the XF models present one light (2.5g) and one heavy (15g) weight for fine-tuning.\n\nFairways Price: $299.99 XF Available Lofts: 3, 4, 5, 7 X Available Lofts: 2, 3, 5, 7",
+      "read": {
+        "clubs": "XF Available Lofts: 3, 4, 5, 7",
+        "appearance.head_shape": "PXG 0311 XF GEN6 Fairways",
+        "sole_weights_xf_models": "one light (2.5g) and one heavy (15g)",
+        "dated_by": "Mar 22, 2023; Scottsdale, AZ (March 23, 2023)"
+      }
+    },
+    {
+      "url": "https://www.pxg.com/en-gb/clubs/drivers/gen6-drivers/",
+      "title": "PXG GEN6 Drivers UK page",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "used": false,
+      "quoted": "Search result was a drivers page. Its hosel paragraph and spec table are the drivers, not this fairway. The page was not fetched.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+    "words": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023) – introduction of new PXG 0311 GEN6 Golf Clubs, including PXG 0311 XF GEN6 Fairways."
+  },
+  "answer": "FOUND club-set-pxg-0311-xf-gen6-fairway-2023: 3 slots, values from 3 pages; blank: loft range (hosel listed, no range printed), shaft, grip, flex, the 4-wood (no slot). Sole weights disagree between the one-sheet (12.5g heavy) and the release (15g heavy) and are not a head weight."
+}

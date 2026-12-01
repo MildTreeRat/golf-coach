@@ -1,0 +1,114 @@
+{
+  "finding_id": "club-set-pxg-black-ops-fairway-2024",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "Black Ops Fairway",
+  "model_year": 2024,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "PXG",
+      "model": "Black Ops Fairway",
+      "model_year": 2024,
+      "head_type": "low profile",
+      "loft_deg": 15.0,
+      "lie_deg": 58.5,
+      "head_weight_g": 215.0,
+      "length_in": 43.0,
+      "grip": "PXG Z5 Black"
+    },
+    {
+      "club": "5w",
+      "make": "PXG",
+      "model": "Black Ops Fairway",
+      "model_year": 2024,
+      "head_type": "low profile",
+      "loft_deg": 18.0,
+      "lie_deg": 59.0,
+      "head_weight_g": 220.0,
+      "length_in": 42.5,
+      "grip": "PXG Z5 Black"
+    },
+    {
+      "club": "7w",
+      "make": "PXG",
+      "model": "Black Ops Fairway",
+      "model_year": 2024,
+      "head_type": "low profile",
+      "loft_deg": 21.0,
+      "lie_deg": 59.5,
+      "head_weight_g": 225.0,
+      "length_in": 42.0,
+      "grip": "PXG Z5 Black"
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.com/products/black-ops-fairways",
+      "title": "PXG Black Ops Fairways",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://uk.pxg.com/products/black-ops-fairways",
+      "title": "PXG UK Black Ops Fairways",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/fairway-woods/pxg/pxg-0311-black-ops-fairway-woods/",
+      "title": "review: Today's Golfer PXG 0311 Black Ops Fairway Woods",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.length_in",
+        "clubs.3w.head_weight_g",
+        "clubs.*.grip",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed",
+      "title": "PXG Black Ops media alert, 4 January 2024",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:12:58Z",
+  "raw_dir": "raw/club-set-pxg-black-ops-fairway-2024",
+  "notes": "Three clubs and no variant. The stored model stays Black Ops Fairway. The 4-wood is printed at 17°, lie 58.5°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. The 9-wood is printed at 24°, lie 60°, length 41.5\" and head mass 230g, and it is left out because there is no 9-wood slot. Head volume is printed and has no field. The US and UK pages print the 5-wood at 220g and the 7-wood at 225g. Today's Golfer, updated 25 April 2024, prints 219 g and 224 g and does not list a 9-wood. The maker's pages win. The head design calls it a low profile head shape, so that is the head type. Mid-spin Performance is a benefit line and is not stored as a second type. The fairway is the shape. Neither maker page says the hosel is adjustable, so the hosel is blank. The review names many shafts, so the shaft is blank. The review says the clubs come with PXG Z5 Black grips as standard. The 12.5 g and 2.5 g figures are sole weights, not a head weight. Dexterity is not a field. The media alert dates the lineup at 4 January 2024 and deployment at 11 January 2024. Neither date is a spec field. The live pages print no year. The price is not stored."
+}

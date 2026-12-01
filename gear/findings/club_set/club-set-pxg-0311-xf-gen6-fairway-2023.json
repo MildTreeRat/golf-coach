@@ -1,0 +1,102 @@
+{
+  "finding_id": "club-set-pxg-0311-xf-gen6-fairway-2023",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 XF GEN6 Fairway",
+  "model_year": 2023,
+  "clubs": [
+    {
+      "club": "3w",
+      "make": "PXG",
+      "model": "0311 XF GEN6 Fairway",
+      "model_year": 2023,
+      "head_type": "mid-spin",
+      "loft_deg": 16.0,
+      "lie_deg": 58.0,
+      "head_weight_g": 215.0,
+      "adjustable_hosel": true,
+      "length_in": 43.0
+    },
+    {
+      "club": "5w",
+      "make": "PXG",
+      "model": "0311 XF GEN6 Fairway",
+      "model_year": 2023,
+      "head_type": "mid-spin",
+      "loft_deg": 19.0,
+      "lie_deg": 58.5,
+      "head_weight_g": 219.0,
+      "adjustable_hosel": true,
+      "length_in": 42.5
+    },
+    {
+      "club": "7w",
+      "make": "PXG",
+      "model": "0311 XF GEN6 Fairway",
+      "model_year": 2023,
+      "head_type": "mid-spin",
+      "loft_deg": 22.0,
+      "lie_deg": 59.0,
+      "head_weight_g": 224.0,
+      "adjustable_hosel": true,
+      "length_in": 42.0
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://img1.wsimg.com/blobby/go/1a33acc3-d0d0-44aa-8a23-e2f11d9577cf/PXGM-9489-0311-XF-GEN6-Fairways-One-Sheet-Rede.pdf",
+      "title": "PXG 0311 XF GEN6 Fairways one-sheet",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "appearance.head_shape",
+        "clubs.*.adjustable_hosel"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-xf-gen6-custom-fit-fairway-wood/",
+      "title": "retailer: Golf USA PXG 0311 XF GEN6 Custom Fit Fairway Wood",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+      "title": "PXG GEN6 lineup release, 22 March 2023",
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "fields": [
+        "clubs.3w",
+        "clubs.5w",
+        "clubs.7w",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:12:58Z",
+  "raw_dir": "raw/club-set-pxg-0311-xf-gen6-fairway-2023",
+  "notes": "Three clubs and no variant. The stored model stays 0311 XF GEN6 Fairway. The 4-wood is printed at 17°, lie 58°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. These lofts, lies, lengths and head masses are the XF one-sheet's table. The standard GEN6 fairway table is not stored. The benefits line says Mid-Spin Performance, so that is the head type, and the fairway is the shape. The one-sheet lists an adjustable hosel and prints no loft range, so the range is blank. The one-sheet's sole weights are one light 2.5g and one heavy 12.5g. The release says the XF models present one light 2.5g and one heavy 15g. They disagree, so neither is a head weight. No page names one shaft or one grip. The release lists XF fairway clubs 3, 4, 5 and 7 and prints no degrees. The release heading is 22 March 2023 and the dateline says 23 March 2023. Neither date is a spec field. The price is not stored."
+}

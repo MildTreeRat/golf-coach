@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 48,
+  "revision": 49,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -16395,6 +16395,108 @@
       "notes": "Three loft rows, so three variants and no base club. The stored model stays 0311 XF GEN6 Driver. The one-sheet's 0311 XF row prints 9°, 10.5°, 12°, lie 60°, length 45.5\" and head mass 203g. A retailer table and the review print the same four figures for this head. Lie is 60° on this row. The one-sheet lists Adjustable Hosel as a feature and prints no loft range. The review says the hosel dials loft by +/- 1.5°, and that is not stored as a range. The 2.5 g and 7.5 g figures are sole weights, not a head weight. The review names six stock shafts, so the shaft is blank. It calls the crown a matt black murdered-out finish, stored as black. The release of 22 March 2023 names this driver and lists the XF lofts. The standard 0311 row is the other model and is not stored. The price is not stored."
     },
     {
+      "finding_id": "club-set-pxg-0311-xf-gen6-fairway-2023",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "0311 XF GEN6 Fairway",
+      "model_year": 2023,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "PXG",
+          "model": "0311 XF GEN6 Fairway",
+          "model_year": 2023,
+          "head_type": "mid-spin",
+          "loft_deg": 16.0,
+          "lie_deg": 58.0,
+          "head_weight_g": 215.0,
+          "adjustable_hosel": true,
+          "length_in": 43.0
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "0311 XF GEN6 Fairway",
+          "model_year": 2023,
+          "head_type": "mid-spin",
+          "loft_deg": 19.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 219.0,
+          "adjustable_hosel": true,
+          "length_in": 42.5
+        },
+        {
+          "club": "7w",
+          "make": "PXG",
+          "model": "0311 XF GEN6 Fairway",
+          "model_year": 2023,
+          "head_type": "mid-spin",
+          "loft_deg": 22.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 224.0,
+          "adjustable_hosel": true,
+          "length_in": 42.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://img1.wsimg.com/blobby/go/1a33acc3-d0d0-44aa-8a23-e2f11d9577cf/PXGM-9489-0311-XF-GEN6-Fairways-One-Sheet-Rede.pdf",
+          "title": "PXG 0311 XF GEN6 Fairways one-sheet",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape",
+            "clubs.*.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://golfusa.com/product/pxg-0311-xf-gen6-custom-fit-fairway-wood/",
+          "title": "retailer: Golf USA PXG 0311 XF GEN6 Custom Fit Fairway Wood",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+          "title": "PXG GEN6 lineup release, 22 March 2023",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "raw_dir": "raw/club-set-pxg-0311-xf-gen6-fairway-2023",
+      "notes": "Three clubs and no variant. The stored model stays 0311 XF GEN6 Fairway. The 4-wood is printed at 17°, lie 58°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. These lofts, lies, lengths and head masses are the XF one-sheet's table. The standard GEN6 fairway table is not stored. The benefits line says Mid-Spin Performance, so that is the head type, and the fairway is the shape. The one-sheet lists an adjustable hosel and prints no loft range, so the range is blank. The one-sheet's sole weights are one light 2.5g and one heavy 12.5g. The release says the XF models present one light 2.5g and one heavy 15g. They disagree, so neither is a head weight. No page names one shaft or one grip. The release lists XF fairway clubs 3, 4, 5 and 7 and prints no degrees. The release heading is 22 March 2023 and the dateline says 23 March 2023. Neither date is a spec field. The price is not stored."
+    },
+    {
       "finding_id": "club-set-pxg-0311-xp-gen7-2024",
       "kind": "club_set",
       "make": "PXG",
@@ -16986,6 +17088,120 @@
       "notes": "Nine loft-and-head variants and no base club. The page heads the line Black Ops Drivers and the stored model stays Black Ops Driver. The specs table prints Black Ops 0311 at 8°, 9°, 10.5° and 12°, lie 60°, length 45.5\" and head weight 203g. Tour-1 is 8°, 9° and 10.5°, lie 58.5°, length 45.5\" and head weight 203g. Ultra-Lite is 10.5° and 11.5°, lie 60°, length 45.5\" and head weight 189g. The sweep note named Standard and Tour-1. The current page also lists Ultra-Lite on the same table, so it is stored. Dexterity is not a field. The 2.5g and 12.5g figures are sole weights, and the 2.5g to 20g list is weight options, not a head weight. Volume is 460cc and has no field. The page names no one shaft and no one grip, and it does not say the hosel is adjustable, so those are blank. The banner says 2026 TOUR Winning Driver, which is not the model year. The release dates the drivers line at 11 January 2024. That date is not a spec field. The price is not stored."
     },
     {
+      "finding_id": "club-set-pxg-black-ops-fairway-2024",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Black Ops Fairway",
+      "model_year": 2024,
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "PXG",
+          "model": "Black Ops Fairway",
+          "model_year": 2024,
+          "head_type": "low profile",
+          "loft_deg": 15.0,
+          "lie_deg": 58.5,
+          "head_weight_g": 215.0,
+          "length_in": 43.0,
+          "grip": "PXG Z5 Black"
+        },
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "Black Ops Fairway",
+          "model_year": 2024,
+          "head_type": "low profile",
+          "loft_deg": 18.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 220.0,
+          "length_in": 42.5,
+          "grip": "PXG Z5 Black"
+        },
+        {
+          "club": "7w",
+          "make": "PXG",
+          "model": "Black Ops Fairway",
+          "model_year": 2024,
+          "head_type": "low profile",
+          "loft_deg": 21.0,
+          "lie_deg": 59.5,
+          "head_weight_g": 225.0,
+          "length_in": 42.0,
+          "grip": "PXG Z5 Black"
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/black-ops-fairways",
+          "title": "PXG Black Ops Fairways",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://uk.pxg.com/products/black-ops-fairways",
+          "title": "PXG UK Black Ops Fairways",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.head_type",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.head_weight_g",
+            "clubs.*.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/fairway-woods/pxg/pxg-0311-black-ops-fairway-woods/",
+          "title": "review: Today's Golfer PXG 0311 Black Ops Fairway Woods",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.3w",
+            "clubs.5w",
+            "clubs.7w",
+            "clubs.*.loft_deg",
+            "clubs.*.lie_deg",
+            "clubs.*.length_in",
+            "clubs.3w.head_weight_g",
+            "clubs.*.grip",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2024-01-04/media-alert-much-anticipated-black-ops-release-from-pxg-confirmed",
+          "title": "PXG Black Ops media alert, 4 January 2024",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "raw_dir": "raw/club-set-pxg-black-ops-fairway-2024",
+      "notes": "Three clubs and no variant. The stored model stays Black Ops Fairway. The 4-wood is printed at 17°, lie 58.5°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. The 9-wood is printed at 24°, lie 60°, length 41.5\" and head mass 230g, and it is left out because there is no 9-wood slot. Head volume is printed and has no field. The US and UK pages print the 5-wood at 220g and the 7-wood at 225g. Today's Golfer, updated 25 April 2024, prints 219 g and 224 g and does not list a 9-wood. The maker's pages win. The head design calls it a low profile head shape, so that is the head type. Mid-spin Performance is a benefit line and is not stored as a second type. The fairway is the shape. Neither maker page says the hosel is adjustable, so the hosel is blank. The review names many shafts, so the shaft is blank. The review says the clubs come with PXG Z5 Black grips as standard. The 12.5 g and 2.5 g figures are sole weights, not a head weight. Dexterity is not a field. The media alert dates the lineup at 4 January 2024 and deployment at 11 January 2024. Neither date is a spec field. The live pages print no year. The price is not stored."
+    },
+    {
       "finding_id": "club-set-pxg-lightning-driver-2025",
       "kind": "club_set",
       "make": "PXG",
@@ -17287,6 +17503,194 @@
       "notes": "Eleven loft-and-head variants and no base club. The page heads the line Lightning Drivers and the stored model stays Lightning Driver. The specs table prints Lightning Max 10K+ at 9°, 10.5° and 12°, lie 60°, length 45.5\" and head weight 203g. Tour Mid is 8°, 9° and 10.5°, lie 60°, length 45.5\" and head weight 203g. Tour is 8°, 9° and 10.5°, lie 59°, length 45.5\" and head weight 203g. Max Lite is 10.5° and 11.5°, lie 60°, length 45.5\" and head weight 189g. The sweep note named Max-10K+, Tour Mid and Tour, and said the UK site also lists Max Lite. The US specs page lists all four, so Max Lite is stored. The launch post names the same four and spells the high-MOI head Max-10K+. Dexterity is not a field. The 2.5 g to 20 g weights and the 17.5 g maximum back weight are sole weights, not a head weight. Volume is 460cc and has no field. The page names no one shaft and no one grip. The launch post says the line uses an adjustable hosel and prints no loft range. The product banner says 2026 TOUR Winning Driver, which is not the model year. The post dates the line at 2 December 2025. That date is not a spec field. The price is not stored."
     },
     {
+      "finding_id": "club-set-pxg-lightning-fairway-2025",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Lightning Fairway",
+      "model_year": 2025,
+      "variants": [
+        {
+          "id": "lightning-fairways",
+          "name": "Lightning Fairways",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "PXG",
+              "model": "Lightning Fairway",
+              "model_year": 2025,
+              "head_type": "larger head profile",
+              "loft_deg": 15.0,
+              "lie_deg": 58.5,
+              "head_weight_g": 215.0,
+              "adjustable_hosel": true,
+              "length_in": 43.0
+            },
+            {
+              "club": "5w",
+              "make": "PXG",
+              "model": "Lightning Fairway",
+              "model_year": 2025,
+              "head_type": "larger head profile",
+              "loft_deg": 18.0,
+              "lie_deg": 59.0,
+              "head_weight_g": 220.0,
+              "adjustable_hosel": true,
+              "length_in": 42.5
+            },
+            {
+              "club": "7w",
+              "make": "PXG",
+              "model": "Lightning Fairway",
+              "model_year": 2025,
+              "head_type": "larger head profile",
+              "loft_deg": 21.0,
+              "lie_deg": 59.5,
+              "head_weight_g": 225.0,
+              "adjustable_hosel": true,
+              "length_in": 42.0
+            }
+          ]
+        },
+        {
+          "id": "lightning-tour-fairways",
+          "name": "Lightning Tour Fairways",
+          "clubs": [
+            {
+              "club": "3w",
+              "make": "PXG",
+              "model": "Lightning Fairway",
+              "model_year": 2025,
+              "head_type": "compact",
+              "loft_deg": 15.0,
+              "lie_deg": 58.0,
+              "head_weight_g": 215.0,
+              "adjustable_hosel": true,
+              "length_in": 43.0
+            },
+            {
+              "club": "5w",
+              "make": "PXG",
+              "model": "Lightning Fairway",
+              "model_year": 2025,
+              "head_type": "compact",
+              "loft_deg": 18.0,
+              "lie_deg": 58.5,
+              "head_weight_g": 220.0,
+              "adjustable_hosel": true,
+              "length_in": 42.5
+            }
+          ]
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/lightning-fairways",
+          "title": "PXG Lightning Fairways",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "variants.lightning-fairways",
+            "variants.lightning-fairways.clubs.3w",
+            "variants.lightning-fairways.clubs.3w.head_type",
+            "variants.lightning-fairways.clubs.3w.loft_deg",
+            "variants.lightning-fairways.clubs.3w.lie_deg",
+            "variants.lightning-fairways.clubs.3w.head_weight_g",
+            "variants.lightning-fairways.clubs.3w.adjustable_hosel",
+            "variants.lightning-fairways.clubs.3w.length_in",
+            "variants.lightning-fairways.clubs.5w",
+            "variants.lightning-fairways.clubs.5w.head_type",
+            "variants.lightning-fairways.clubs.5w.loft_deg",
+            "variants.lightning-fairways.clubs.5w.lie_deg",
+            "variants.lightning-fairways.clubs.5w.head_weight_g",
+            "variants.lightning-fairways.clubs.5w.adjustable_hosel",
+            "variants.lightning-fairways.clubs.5w.length_in",
+            "variants.lightning-fairways.clubs.7w",
+            "variants.lightning-fairways.clubs.7w.head_type",
+            "variants.lightning-fairways.clubs.7w.loft_deg",
+            "variants.lightning-fairways.clubs.7w.lie_deg",
+            "variants.lightning-fairways.clubs.7w.head_weight_g",
+            "variants.lightning-fairways.clubs.7w.adjustable_hosel",
+            "variants.lightning-fairways.clubs.7w.length_in",
+            "variants.lightning-tour-fairways",
+            "variants.lightning-tour-fairways.clubs.3w",
+            "variants.lightning-tour-fairways.clubs.3w.head_type",
+            "variants.lightning-tour-fairways.clubs.3w.loft_deg",
+            "variants.lightning-tour-fairways.clubs.3w.lie_deg",
+            "variants.lightning-tour-fairways.clubs.3w.head_weight_g",
+            "variants.lightning-tour-fairways.clubs.3w.adjustable_hosel",
+            "variants.lightning-tour-fairways.clubs.3w.length_in",
+            "variants.lightning-tour-fairways.clubs.5w",
+            "variants.lightning-tour-fairways.clubs.5w.head_type",
+            "variants.lightning-tour-fairways.clubs.5w.loft_deg",
+            "variants.lightning-tour-fairways.clubs.5w.lie_deg",
+            "variants.lightning-tour-fairways.clubs.5w.head_weight_g",
+            "variants.lightning-tour-fairways.clubs.5w.adjustable_hosel",
+            "variants.lightning-tour-fairways.clubs.5w.length_in",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://pxg.com/blogs/the-range/new-pxg-lightning-metalwoods-arrive-with-speed-power-and-precision-that-redefines-what-a-swing-can-do",
+          "title": "PXG Lightning metalwoods launch, 2 December 2025",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "variants.lightning-fairways",
+            "variants.lightning-tour-fairways",
+            "appearance.head_shape",
+            "variants.lightning-fairways.clubs.3w.adjustable_hosel",
+            "variants.lightning-fairways.clubs.5w.adjustable_hosel",
+            "variants.lightning-fairways.clubs.7w.adjustable_hosel",
+            "variants.lightning-tour-fairways.clubs.3w.adjustable_hosel",
+            "variants.lightning-tour-fairways.clubs.5w.adjustable_hosel"
+          ]
+        },
+        {
+          "url": "https://www.todays-golfer.com/news-and-events/equipment-news/everything-you-need-to-know-pxg-lightning-woods/",
+          "title": "review: Today's Golfer PXG Lightning woods",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "variants.lightning-fairways",
+            "variants.lightning-fairways.clubs.3w",
+            "variants.lightning-fairways.clubs.3w.loft_deg",
+            "variants.lightning-fairways.clubs.3w.lie_deg",
+            "variants.lightning-fairways.clubs.3w.head_weight_g",
+            "variants.lightning-fairways.clubs.3w.length_in",
+            "variants.lightning-fairways.clubs.5w",
+            "variants.lightning-fairways.clubs.5w.loft_deg",
+            "variants.lightning-fairways.clubs.5w.lie_deg",
+            "variants.lightning-fairways.clubs.5w.head_weight_g",
+            "variants.lightning-fairways.clubs.5w.length_in",
+            "variants.lightning-fairways.clubs.7w",
+            "variants.lightning-fairways.clubs.7w.lie_deg",
+            "variants.lightning-fairways.clubs.7w.head_weight_g",
+            "variants.lightning-fairways.clubs.7w.length_in",
+            "variants.lightning-tour-fairways",
+            "variants.lightning-tour-fairways.clubs.3w",
+            "variants.lightning-tour-fairways.clubs.3w.loft_deg",
+            "variants.lightning-tour-fairways.clubs.3w.lie_deg",
+            "variants.lightning-tour-fairways.clubs.3w.head_weight_g",
+            "variants.lightning-tour-fairways.clubs.3w.length_in",
+            "variants.lightning-tour-fairways.clubs.5w",
+            "variants.lightning-tour-fairways.clubs.5w.loft_deg",
+            "variants.lightning-tour-fairways.clubs.5w.lie_deg",
+            "variants.lightning-tour-fairways.clubs.5w.head_weight_g",
+            "variants.lightning-tour-fairways.clubs.5w.length_in",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "raw_dir": "raw/club-set-pxg-lightning-fairway-2025",
+      "notes": "Two variants and no base club. The stored model stays Lightning Fairway. Lightning Fairways is the standard head and Lightning Tour Fairways is the second. The standard 4-wood is printed at 17°, lie 58.5°, length 43\" and head mass 215g, and it is left out because there is no 4-wood slot. The 9-wood is printed at 24°, lie 60°, length 41.5\" and head mass 230g, and the 11-wood at 27°, lie 60.5°, length 41\" and head mass 235g. Both are left out because there is no 9-wood slot and no 11-wood slot. The Tour table prints only the 3 and the 5. The standard 7-wood loft is the maker's 21°. Today's Golfer prints 22° for that row. The maker's page wins. The Tour 3-wood lie is 58° and the Tour 5-wood lie is 58.5°. Those are this table's lies. The FAQ calls the standard head a larger head profile and the Tour head compact, so those are the head types. The fairway is the shape. The page says an adjustable hosel and prints no loft range. Head volume is printed and has no field. Up to 20 grams is movable mass, not a head weight. 12.5% is the face compared with Black Ops, not a weight. No page names one shaft or one grip. Today's Golfer says the Tour 5-wood is right hand only. The maker's table prints RH / LH. Dexterity is not a field. The hybrid table on that review is not this finding. The launch is 2 December 2025 and is not a spec field. The price is not stored."
+    },
+    {
       "finding_id": "club-set-pxg-secret-weapon-2025",
       "kind": "club_set",
       "make": "PXG",
@@ -17502,6 +17906,77 @@
       "retrieved_at": "2026-12-01T02:52:12Z",
       "raw_dir": "raw/club-set-pxg-wildcat-driver-2025",
       "notes": "One club and no variant. The stored model stays Wildcat Driver. The US specs table prints one row, 16°, length 44\", lie 61.5° and head weight 202g. The launch prints 16 degrees and 44 inches for this driver. The Canada table's men's stock row prints the same loft, length and lie, swing weight C6, and one shaft, Cypher 2.0 40 5.0. The same table's women's stock row prints 43.5\", C4 and Cypher 2.0 40 4.0. Women's Wildcat Drivers is its own product, so that row is not stored. The US page says a fixed hosel, so the hosel is not adjustable, and it names no shaft. 40 and 5.0 are in the shaft name and no gram or flex is printed, so shaft weight and flex are blank. Volume is 460cc and has no field. Dexterity is not a field. The launch calls the line Super Game Improvement, which is the head type, and the product is a driver. The post also describes the fairway, the hybrid, the irons and the Black Hawk putter, and none of those are this finding. It says the collection includes a 6-hybrid, which is left out. The launch dates the line at 28 January 2025. That date is not a spec field. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-pxg-wildcat-fairway-2025",
+      "kind": "club_set",
+      "make": "PXG",
+      "model": "Wildcat Fairway",
+      "model_year": 2025,
+      "clubs": [
+        {
+          "club": "5w",
+          "make": "PXG",
+          "model": "Wildcat Fairway",
+          "model_year": 2025,
+          "head_type": "Super Game Improvement",
+          "loft_deg": 19.0,
+          "lie_deg": 59.5,
+          "head_weight_g": 214.0,
+          "adjustable_hosel": false,
+          "length_in": 42.0
+        }
+      ],
+      "appearance": {
+        "head_shape": "fairway"
+      },
+      "sources": [
+        {
+          "url": "https://www.pxg.com/products/wildcat-fairways",
+          "title": "PXG Wildcat Fairways",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.head_weight_g",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://golfusa.com/product/pxg-wildcat-custom-fit-fairway-wood/",
+          "title": "retailer: Golf USA PXG Wildcat Custom Fit Fairway Wood",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.5w",
+            "clubs.5w.loft_deg",
+            "clubs.5w.lie_deg",
+            "clubs.5w.length_in",
+            "clubs.5w.adjustable_hosel",
+            "appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.firstcallgolf.com/industry-news/release/2025-01-28/pxg-introduces-exciting-new-wildcat-golf-club-line-black-hawk-putter-for-all-the-games-adventurers",
+          "title": "PXG Wildcat line release, 28 January 2025",
+          "retrieved_at": "2026-12-01T03:12:58Z",
+          "fields": [
+            "clubs.5w",
+            "clubs.5w.head_type",
+            "appearance.head_shape"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T03:12:58Z",
+      "raw_dir": "raw/club-set-pxg-wildcat-fairway-2025",
+      "notes": "One 5-wood and no variant. The stored model stays Wildcat Fairway. Loft is 19°, lie is 59.5°, length is 42\" and head mass is 214g. These are the maker's table. The volume cell is empty. The page says a fixed hosel, so the hosel is not adjustable. The launch calls the Wildcat line Super Game Improvement, so that is the head type, and the fairway is the shape. The launch's driver figures and the hybrid are not this finding. The set names a 6-hybrid, which is left out. Golf USA prints a women's stock row at 41.5\", C4 and CYPHER 2.0 40 4.0, and a men's stock row at 42\", C6 and CYPHER 2.0 40 5.0. The maker's length is 42\", which matches the men's row. The women's length is not stored. Two shafts are named, so the shaft is blank. Swing weight is C4 on one row and C6 on the other, and the maker prints none, so swing weight is blank. 40 and 5.0 are in a shaft name. A customer names a Denali shaft and a Golf Pride grip, which are not the stock. Offset is described and no millimetre is printed. The launch is 28 January 2025 and is not a spec field. The price is not stored."
     },
     {
       "finding_id": "club-set-scotty-cameron-oc-2025",
