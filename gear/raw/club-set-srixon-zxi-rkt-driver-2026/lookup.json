@@ -1,0 +1,79 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXi RKT Driver",
+    "model_year": 2026,
+    "note": "US retail 2026-10-16",
+    "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXi RKT Driver 2026 official specs loft lie length",
+      "results": [
+        {
+          "title": "ZXi RKT Driver",
+          "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-driver/zxi-rkt-driver/MZXIRKTDRV.html"
+        },
+        {
+          "title": "Online Driver Fitting Tool | Official Srixon",
+          "url": "https://us.dunlopsports.com/srixon/srixon-golf-driver-selector-fitting.html"
+        },
+        {
+          "title": "Srixon ZXi RKT - All-round drivers",
+          "url": "https://www.dormy.com/en/brands/srixon/zxi-rkt-02026a0a0"
+        },
+        {
+          "title": "Srixon ZXi RKT men's driver | Golf Brothers",
+          "url": "https://www.golfbrothers.eu/srixon-zxi-rkt-mens-driver"
+        },
+        {
+          "title": "Srixon ZXi RKT driver review: Great, but one annoying problem",
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/srixon-zxi-rkt-driver-review/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-driver/zxi-rkt-driver/MZXIRKTDRV.html",
+      "title": "ZXi RKT Driver",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "used": true,
+      "quoted": "# ZXi RKT Driver\n\nALL-AROUND PERFORMANCE\n\nThe ZXi RKT Driver combines fast, forgiveness, and feel with high ball speed and high MOI while keeping spin relatively low. Adjustable Sole Weights in the heel and toe can be calibrated to promote your preferred trajectory.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### Player-Focused Adjustability\n\nDifferent weighting designs on each model plus adjustable hosels allow for fine-tuning launch and spin performance for every player.\n\n###### Carbon Crown\n\nAll drivers use a strong, lightweight carbon crown, positioning mass low and maximizing COR.\n\n###### ZXi RKT Driver\n\nAll-Around Performance\n\nThe ZXi RKT Driver combines fast, forgiveness, and feel with high ball speed and high MOI, while keeping spin relatively low. Adjustable Sole Weights in the heel and toe can be calibrated to promote your preferred trajectory.\n\n| Spin | Low-Mid |\n| Launch | Mid-High |\n| Flight Bias | Straight (Adjustable) |\n| Forgiveness | Mid-High |\n| Swing Speed | Mid-High |\n| Weight Adjustment | Flight (Heel-Toe) |\n\n#### Specs\n\n| LOFT | HAND | LIE | VOLUME | LENGTH | SWING WEIGHT | CLUB WEIGHT |\n| 9.0° | RH/LH | 59° | 460cc | 45.75\" | D3.5 | 320g(X), 318g(S), 316g(R) |\n| 10.5° | RH/LH | 59° | 460cc | 45.75\" | D3.5 | 318g(S), 316g(R) |\n\n#### Mitsubishi Kai'li Dark Waves Blue 60\n\nGRAPHITE SHAFT\n\n| FLEX | WEIGHT | TORQUE | TIP DIAMETER | BUTT DIAMETER | LAUNCH | SPIN |\n| X | 68g | 4.2° | 0.335\" | 0.636\" | Mid | Mid |\n| S | 66g | 4.2° | 0.335\" | 0.634\" | Mid | Mid |\n| R | 64g | 4.3° | 0.335\" | 0.630\" | Mid | Mid |\n\n#### Golf Pride Tour Velvet 360\n\n| SIZE | CORE | WEIGHT |\n| STANDARD | .580\" | 52g |\n\n#### ZXi RKT\n\nThe ZXi RKT Driver is engineered to provide both directional control and spin optimization through adjustable heel, toe, and sole weight configurations.\n\n- STANDARD CONFIGURATION: 10g HEEL AND 4g WEIGHT IN THE TOE PROMOTES A NEUTRAL-TO-SLIGHT DRAW BIAS\n- HEAVIER HEEL WEIGHT PROMOTES DRAW BIAS\n- HEAVIER TOE WEIGHT PROMOTES FADE BIAS\n- ADDITIONAL RIGHT TO LEFT ADJUSTMENTS ALLOW FOR UP TO 15 YARDS OF DIRECTIONAL INFLUENCE DEPENDING ON CONFIGURATION\n\n10g 4g Straight\n",
+      "read": {
+        "variants.9-0.clubs.driver.loft_deg": "9.0°",
+        "variants.10-5.clubs.driver.loft_deg": "10.5°",
+        "variants.9-0.clubs.driver.lie_deg": "59°",
+        "variants.10-5.clubs.driver.lie_deg": "59°",
+        "variants.9-0.clubs.driver.length_in": "45.75\"",
+        "variants.10-5.clubs.driver.length_in": "45.75\"",
+        "variants.9-0.clubs.driver.swing_weight": "D3.5",
+        "variants.10-5.clubs.driver.swing_weight": "D3.5",
+        "variants.9-0.clubs.driver.shaft_model": "Mitsubishi Kai'li Dark Waves Blue 60",
+        "variants.10-5.clubs.driver.shaft_model": "Mitsubishi Kai'li Dark Waves Blue 60",
+        "variants.9-0.clubs.driver.shaft_material": "GRAPHITE SHAFT",
+        "variants.10-5.clubs.driver.shaft_material": "GRAPHITE SHAFT",
+        "variants.9-0.clubs.driver.grip": "Golf Pride Tour Velvet 360",
+        "variants.10-5.clubs.driver.grip": "Golf Pride Tour Velvet 360",
+        "variants.9-0.clubs.driver.adjustable_hosel": "adjustable hosels",
+        "variants.10-5.clubs.driver.adjustable_hosel": "adjustable hosels",
+        "appearance.head_shape": "ZXi RKT Driver"
+      }
+    },
+    {
+      "url": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
+      "title": "Raw Power, Pure Sound: Srixon Introduces All-New ZXi RKT Woods",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "used": false,
+      "quoted": "# Raw Power, Pure Sound: Srixon Introduces All-New ZXi RKT Woods\n\nPress Release • Sep 22, 2026\n\nHUNTINGTON BEACH, Calif., September 22, 2026 (Newswire.com) - SRIXON® announces the launch of its all-new ZXi RKT Woods family, a complete reimagination of brand's metalwood lineup engineered to deliver explosive ball speed, refined acoustics, and tour-validated performance for golfers of every skill level.\n\nThe new lineup, including ZXi RKT LS, ZXi RKT, and ZXi RKT MAX Drivers, along with ZXi RKT Fairway Woods and Hybrids, represents years of research, prototyping, and collaboration between Srixon's engineers and Tour staff.\n\nThe ZXi RKT Driver family offers three distinct performance profiles:\n\n- ZXi RKT LS: Built for aggressive players seeking maximum distance and reduced spin through a low-spin profile and adjustable front-to-back weighting.\n- ZXi RKT: Combines speed, forgiveness, and workability with adjustable heel-toe weighting for customized shot shape and trajectory control.\n- ZXi RKT MAX: Srixon's highest MOI driver ever, built to provide exceptional stability, confidence, and forgiveness while maintaining a powerful, athletic profile.\n\nThe innovation goes beyond the driver category. New ZXi RKT Fairway Woods and Hybrids feature the same RKT Face architecture while introducing Srixon's most comprehensive adjustability system yet. For the first time, Adjustable Sole Weights and Adjustable Hosel Sleeves work together, allowing golfers to precisely dial in launch conditions, swing weight, and distance gapping to fit their game.\n\nPricing & Availability\n\nZXi RKT, ZXi RKT LS, ZXi RKT MAX Drivers: $649.99\nZXi RKT Fairway Woods: $379.99\nZXi RKT Hybrids: $329.99\n\nLaunch Date: October 16, 2026\n\nSOURCE: Dunlop Sports Americas\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
+    "words": "Launch Date: October 16, 2026"
+  },
+  "answer": "FOUND club-set-srixon-zxi-rkt-driver-2026: 2 variants, values from 1 page; blank: flex, shaft weight, torque, total weight, head weight, loft range, volume"
+}

@@ -1,0 +1,120 @@
+{
+  "finding_id": "club-set-srixon-zxi-rkt-max-driver-2026",
+  "kind": "club_set",
+  "make": "Srixon",
+  "model": "ZXi RKT MAX Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT MAX Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves Red CB 50",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT MAX Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves Red CB 50",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "12-0",
+      "name": "12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT MAX Driver",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves Red CB 50",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-max-driver/zxi-rkt-max-driver/MZXIRKTMAXDRV.html",
+      "title": "ZXi RKT MAX Driver",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "fields": [
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.shaft_model",
+        "variants.9-0.clubs.driver.shaft_material",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.shaft_model",
+        "variants.10-5.clubs.driver.shaft_material",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "variants.12-0",
+        "variants.12-0.clubs.driver",
+        "variants.12-0.clubs.driver.loft_deg",
+        "variants.12-0.clubs.driver.lie_deg",
+        "variants.12-0.clubs.driver.adjustable_hosel",
+        "variants.12-0.clubs.driver.shaft_model",
+        "variants.12-0.clubs.driver.shaft_material",
+        "variants.12-0.clubs.driver.length_in",
+        "variants.12-0.clubs.driver.swing_weight",
+        "variants.12-0.clubs.driver.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:30:47Z",
+  "raw_dir": "raw/club-set-srixon-zxi-rkt-max-driver-2026",
+  "notes": "Three lofts, so three variants and no base club. The product page's spec table is this head: 9.0°, 10.5° and 12.0°, lie 59°, length 45.75\", swing weight D3. Flex is S, R and R2, so flex is blank. Shaft weight is 54.5 g, 53 g and 52 g, so weight is blank. Torque is 5.4° and 5.5°, so torque is blank. Club weight is printed per flex, so total weight is blank. The 14 g figure is the standard rear sole weight, and the 2 g to 16 g kit is a swing-weight adjustment, not a head weight. Volume is 460 cc and has no field. The technology section says adjustable hosels, and no loft range is printed. One shaft is named, Mitsubishi Kai'li Dark Waves Red CB 50, and the column is GRAPHITE. One grip is named, Golf Pride Tour Velvet 360. The press release dates the woods lineup's launch at 16 October 2026. That date is not a spec field. The product page's estimated ship date of 12/7/2026 is not stored. Women's ZXi RKT MAX Driver is a separate product and its table was not read. These figures are this page's table."
+}

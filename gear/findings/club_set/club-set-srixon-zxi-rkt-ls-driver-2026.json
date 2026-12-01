@@ -1,0 +1,120 @@
+{
+  "finding_id": "club-set-srixon-zxi-rkt-ls-driver-2026",
+  "kind": "club_set",
+  "make": "Srixon",
+  "model": "ZXi RKT LS Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "8-0",
+      "name": "8.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT LS Driver",
+          "model_year": 2026,
+          "loft_deg": 8.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves White 60",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT LS Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves White 60",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT LS Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves White 60",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D4",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-ls-driver/zxi-rkt-ls-driver/MZXIRKTLSDRV.html",
+      "title": "ZXi RKT LS Driver",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "fields": [
+        "variants.8-0",
+        "variants.8-0.clubs.driver",
+        "variants.8-0.clubs.driver.loft_deg",
+        "variants.8-0.clubs.driver.lie_deg",
+        "variants.8-0.clubs.driver.adjustable_hosel",
+        "variants.8-0.clubs.driver.shaft_model",
+        "variants.8-0.clubs.driver.shaft_material",
+        "variants.8-0.clubs.driver.length_in",
+        "variants.8-0.clubs.driver.swing_weight",
+        "variants.8-0.clubs.driver.grip",
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.shaft_model",
+        "variants.9-0.clubs.driver.shaft_material",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.shaft_model",
+        "variants.10-5.clubs.driver.shaft_material",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:30:47Z",
+  "raw_dir": "raw/club-set-srixon-zxi-rkt-ls-driver-2026",
+  "notes": "Three lofts, so three variants and no base club. The product page's spec table is this head: 8.0°, 9.0° and 10.5°, lie 59°, length 45.75\", swing weight D4. Flex is X, S and R, so flex is blank. Shaft weight is 69 g, 68 g and 65 g, so weight is blank. Torque is 4.1° and 4.2°, so torque is blank. Club weight is printed per flex, so total weight is blank. The 10 g forward and 4 g rear are the standard sole-weight configuration, not a head weight. Volume is 460 cc and has no field. The technology section says adjustable hosels, and no loft range is printed. One shaft is named, Mitsubishi Kai'li Dark Waves White 60, and the column is GRAPHITE. One grip is named, Golf Pride Tour Velvet 360. The press release dates the woods lineup's launch at 16 October 2026. That date is not a spec field. The product page's estimated ship date of 12/7/2026 is not stored. These figures are this page's table. A search result for the previous ZXi LS (MZXILSDRV) was not fetched."
+}

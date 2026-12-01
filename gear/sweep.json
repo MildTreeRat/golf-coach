@@ -6038,7 +6038,8 @@
       "type": "driver",
       "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
       "note": "US retail 2026-10-16",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-srixon-zxi-rkt-driver-2026"
     },
     {
       "id": "club-set-srixon-zxi-rkt-ls-driver-2026",
@@ -6050,7 +6051,8 @@
       "type": "driver",
       "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
       "note": "US retail 2026-10-16",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-srixon-zxi-rkt-ls-driver-2026"
     },
     {
       "id": "club-set-srixon-zxi-rkt-max-driver-2026",
@@ -6062,7 +6064,8 @@
       "type": "driver",
       "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
       "note": "US retail 2026-10-16",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-srixon-zxi-rkt-max-driver-2026"
     },
     {
       "id": "club-set-srixon-zx-mk-ii-fairway-2023",
@@ -6098,7 +6101,8 @@
       "type": "fairway",
       "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
       "note": "US retail 2026-10-16",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-srixon-zxi-rkt-fairway-woods-2026"
     },
     {
       "id": "club-set-srixon-zx-mk-ii-hybrid-2023",

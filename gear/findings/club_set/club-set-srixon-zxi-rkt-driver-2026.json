@@ -1,0 +1,90 @@
+{
+  "finding_id": "club-set-srixon-zxi-rkt-driver-2026",
+  "kind": "club_set",
+  "make": "Srixon",
+  "model": "ZXi RKT Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "9-0",
+      "name": "9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves Blue 60",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3.5",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Srixon",
+          "model": "ZXi RKT Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "shaft_model": "Mitsubishi Kai'li Dark Waves Blue 60",
+          "shaft_material": "graphite",
+          "length_in": 45.75,
+          "swing_weight": "D3.5",
+          "grip": "Golf Pride Tour Velvet 360"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-driver/zxi-rkt-driver/MZXIRKTDRV.html",
+      "title": "ZXi RKT Driver",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "fields": [
+        "variants.9-0",
+        "variants.9-0.clubs.driver",
+        "variants.9-0.clubs.driver.loft_deg",
+        "variants.9-0.clubs.driver.lie_deg",
+        "variants.9-0.clubs.driver.adjustable_hosel",
+        "variants.9-0.clubs.driver.shaft_model",
+        "variants.9-0.clubs.driver.shaft_material",
+        "variants.9-0.clubs.driver.length_in",
+        "variants.9-0.clubs.driver.swing_weight",
+        "variants.9-0.clubs.driver.grip",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.10-5.clubs.driver.shaft_model",
+        "variants.10-5.clubs.driver.shaft_material",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.swing_weight",
+        "variants.10-5.clubs.driver.grip",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T01:30:47Z",
+  "raw_dir": "raw/club-set-srixon-zxi-rkt-driver-2026",
+  "notes": "Two lofts, so two variants and no base club. The product page's spec table is this head: 9.0° and 10.5°, lie 59°, length 45.75\", swing weight D3.5. Flex is X, S and R, so flex is blank. Shaft weight is 68 g, 66 g and 64 g, so weight is blank. Torque is 4.2° and 4.3°, so torque is blank. Club weight is printed per flex, so total weight is blank. The 10 g heel and 4 g toe are the standard sole-weight configuration, not a head weight. Volume is 460 cc and has no field. The technology section says adjustable hosels, and no loft range is printed. One shaft is named, Mitsubishi Kai'li Dark Waves Blue 60, and the column is GRAPHITE. One grip is named, Golf Pride Tour Velvet 360. The press release dates the woods lineup's launch at 16 October 2026. That date is not a spec field. The product page's estimated ship date of 12/7/2026 is not stored. The same page's LS and MAX cards are other findings."
+}

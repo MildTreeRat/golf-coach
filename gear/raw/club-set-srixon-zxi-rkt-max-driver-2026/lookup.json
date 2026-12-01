@@ -1,0 +1,87 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXi RKT MAX Driver",
+    "model_year": 2026,
+    "note": "US retail 2026-10-16",
+    "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXi RKT MAX Driver site:us.dunlopsports.com MZXIRKTMAXDRV specs",
+      "results": [
+        {
+          "title": "ZXi RKT MAX Driver",
+          "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-max-driver/zxi-rkt-max-driver/MZXIRKTMAXDRV.html"
+        },
+        {
+          "title": "Online Driver Fitting Tool | Official Srixon",
+          "url": "https://us.dunlopsports.com/srixon/srixon-golf-driver-selector-fitting.html"
+        },
+        {
+          "title": "ZXi Woods",
+          "url": "https://us.dunlopsports.com/srixon/ZXi-woods.html"
+        },
+        {
+          "title": "ZXi MAX Driver",
+          "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-max-driver"
+        },
+        {
+          "title": "Women's ZXi RKT MAX Driver",
+          "url": "https://us.dunlopsports.com/srixon/clubs/drivers/womens-zxi-rkt-max-driver/womens-zxi-rkt-max-driver/MWZXIRKTMAXDRV.html"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/drivers/zxi-rkt-max-driver/zxi-rkt-max-driver/MZXIRKTMAXDRV.html",
+      "title": "ZXi RKT MAX Driver",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "used": true,
+      "quoted": "# ZXi RKT MAX Driver\n\nMAX FORGIVENESS\n\nThe ZXi RKT MAX Driver is Srixon’s highest MOI Driver to date, featuring an easy swing feel and heightened forgiveness in a sharp, high-performance profile. An Adjustable Sole Weight placed exclusively low in the rear allows you to choose your preferred swing weight and maximize MOI benefits for total confidence on the tee box.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### Player-Focused Adjustability\n\nDifferent weighting designs on each model plus adjustable hosels allow for fine-tuning launch and spin performance for every player.\n\n###### Carbon Crown\n\nAll drivers use a strong, lightweight carbon crown, positioning mass low and maximizing COR.\n\n###### ZXi RKT MAX Driver\n\nMax Forgiveness\n\n| Spin | Mid |\n| Launch | High |\n| Flight Bias | Straight (Slight Draw) |\n| Forgiveness | Highest |\n| Swing Speed | Low-Mid |\n| Weight Adjustment | SW (Rear Weight) |\n\n#### Specs\n\n| LOFT | HAND | LIE | VOLUME | LENGTH | SWING WEIGHT | CLUB WEIGHT |\n| 9.0° | RH | 59° | 460cc | 45.75\" | D3 | 309g (S),308g (R) |\n| 10.5° | RH/LH | 59° | 460cc | 45.75\" | D3 | 309g(S), 308g(R), 307g(R2) |\n| 12.0° | RH | 59° | 460cc | 45.75\" | D3 | 308g(R), 307g(R2) |\n\n#### Mitsubishi Kai'li Dark Waves Red CB 50\n\nGRAPHITE SHAFT\n\n| FLEX | WEIGHT | TORQUE | TIP DIAMETER | BUTT DIAMETER | LAUNCH | SPIN |\n| S | 54.5g | 5.4° | 0.335\" | 0.610\" | Mid-High | Mid |\n| R | 53g | 5.5° | 0.335\" | 0.608\" | Mid-High | Mid |\n| R2 | 52g | 5.5° | 0.335\" | 0.608\" | Mid-High | Mid |\n\n#### Golf Pride Tour Velvet 360\n\n| SIZE | CORE | WEIGHT |\n| STANDARD | .580\" | 52g |\n\n#### ZXi RKT MAX\n\nThe ZXi RKT MAX Driver is optimized for maximum forgiveness and stability, featuring a low and deep center of gravity.\n\n- EQUIPPED WITH A SINGLE 14g SOLE WEIGHT EXCLUSIVELY IN A LOW/REAR POSITION\n- PROMOTES HIGHER LAUNCH, INCREASED MOI, AND GREATER STABILITY ON OFF-CENTER STRIKES\n- WEIGHT ADJUSTMENTS PRIMARILY INFLUENCE MOI AND SWING WEIGHT, PRIORITIZING FORGIVENESS OVER WORKABILITY\n\n2g 4g 6g 8g 10g 12g 14g 16g\n",
+      "read": {
+        "variants.9-0.clubs.driver.loft_deg": "9.0°",
+        "variants.10-5.clubs.driver.loft_deg": "10.5°",
+        "variants.12-0.clubs.driver.loft_deg": "12.0°",
+        "variants.9-0.clubs.driver.lie_deg": "59°",
+        "variants.10-5.clubs.driver.lie_deg": "59°",
+        "variants.12-0.clubs.driver.lie_deg": "59°",
+        "variants.9-0.clubs.driver.length_in": "45.75\"",
+        "variants.10-5.clubs.driver.length_in": "45.75\"",
+        "variants.12-0.clubs.driver.length_in": "45.75\"",
+        "variants.9-0.clubs.driver.swing_weight": "D3",
+        "variants.10-5.clubs.driver.swing_weight": "D3",
+        "variants.12-0.clubs.driver.swing_weight": "D3",
+        "variants.9-0.clubs.driver.shaft_model": "Mitsubishi Kai'li Dark Waves Red CB 50",
+        "variants.10-5.clubs.driver.shaft_model": "Mitsubishi Kai'li Dark Waves Red CB 50",
+        "variants.12-0.clubs.driver.shaft_model": "Mitsubishi Kai'li Dark Waves Red CB 50",
+        "variants.9-0.clubs.driver.shaft_material": "GRAPHITE SHAFT",
+        "variants.10-5.clubs.driver.shaft_material": "GRAPHITE SHAFT",
+        "variants.12-0.clubs.driver.shaft_material": "GRAPHITE SHAFT",
+        "variants.9-0.clubs.driver.grip": "Golf Pride Tour Velvet 360",
+        "variants.10-5.clubs.driver.grip": "Golf Pride Tour Velvet 360",
+        "variants.12-0.clubs.driver.grip": "Golf Pride Tour Velvet 360",
+        "variants.9-0.clubs.driver.adjustable_hosel": "adjustable hosels",
+        "variants.10-5.clubs.driver.adjustable_hosel": "adjustable hosels",
+        "variants.12-0.clubs.driver.adjustable_hosel": "adjustable hosels",
+        "appearance.head_shape": "ZXi RKT MAX Driver"
+      }
+    },
+    {
+      "url": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
+      "title": "Raw Power, Pure Sound: Srixon Introduces All-New ZXi RKT Woods",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "used": false,
+      "quoted": "The new lineup, including ZXi RKT LS, ZXi RKT, and ZXi RKT MAX Drivers, along with ZXi RKT Fairway Woods and Hybrids\n\nZXi RKT, ZXi RKT LS, ZXi RKT MAX Drivers: $649.99\n\nLaunch Date: October 16, 2026\n\nSOURCE: Dunlop Sports Americas\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
+    "words": "Launch Date: October 16, 2026"
+  },
+  "answer": "FOUND club-set-srixon-zxi-rkt-max-driver-2026: 3 variants, values from 1 page; blank: flex, shaft weight, torque, total weight, head weight, loft range"
+}

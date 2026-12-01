@@ -1,0 +1,82 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Srixon",
+    "model": "ZXi RKT Fairway",
+    "model_year": 2026,
+    "note": "US retail 2026-10-16. The page spells the model ZXi RKT Fairway Woods.",
+    "source": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods"
+  },
+  "searches": [
+    {
+      "query": "Srixon ZXi RKT Fairway site:us.dunlopsports.com specs loft lie",
+      "results": [
+        {
+          "title": "ZXi RKT Fairway Woods",
+          "url": "https://us.dunlopsports.com/srixon/clubs/fairway-woods/zxi-rkt-fairway/zxi-rkt-fairway-woods/MZXIRKTFWY.html"
+        },
+        {
+          "title": "ZXi Woods",
+          "url": "https://us.dunlopsports.com/srixon/ZXi-woods.html"
+        },
+        {
+          "title": "ZXi Fairway Woods | Golf Clubs",
+          "url": "https://us.dunlopsports.com/srixon/clubs/fairway-woods/zxi-rkt-fairway/zxi-fairway-woods/MZXIFWY.html"
+        },
+        {
+          "title": "Women's ZXi RKT Fairway Woods",
+          "url": "https://us.dunlopsports.com/srixon/clubs/fairway-woods/womens-zxi-rkt-fairway/womens-zxi-rkt-fairway-woods/MWZXIRKTFWY.html"
+        },
+        {
+          "title": "ZXi Fairway Woods",
+          "url": "https://us.dunlopsports.com/srixon/clubs/fairway-woods/zxi-rkt-fairway"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://us.dunlopsports.com/srixon/clubs/fairway-woods/zxi-rkt-fairway/zxi-rkt-fairway-woods/MZXIRKTFWY.html",
+      "title": "ZXi RKT Fairway Woods",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "used": true,
+      "quoted": "# ZXi RKT Fairway Woods\n\nZXi RKT Fairway Woods share the same advanced ball speed architecture as the Drivers, anchored by the new RKT Face. For the first time, an Adjustable Sole Weight and Adjustable Hosel Sleeve work together as one system, allowing precise calibration of launch, swing weight, and distance gapping.\n\nAvailable To Order Estimated Ship Date: 12/7/2026\n\n###### Player-Focused Adjustability\n\nZXi RKT Fairway Woods debut the use of an Adjustable Sole Weight to precisely control launch, swing weight, and distance gapping in concert with Adjustable Hosel Sleeve tuning.\n\n###### Carbon Crown\n\nThe 3W and 3+W use a strong, lightweight carbon crown, positioning mass low and maximizing COR.\n\n#### Specs\n\n| HEAD | LOFT | HAND | LIE | VOLUME | LENGTH | SWING WEIGHT | CLUB WEIGHT |\n| 3+ | 13.5° | RH | 58° | 181cc | 43.25\" | D3 | 333g(X), 331g(S) |\n| 3 | 15° | RH/LH | 58° | 181cc | 43.25\" | D3(X,S), D1(R,R2) | 333g(X), 331g(S), 317g(R), 316g(R2) |\n| 5 | 18° | RH/LH | 58.5° | 154cc | 42.75\" | D3(X,S), D1(R,R2) | 337g(X), 335g(S), 321g(R), 320g(R2) |\n| 7 | 21° | RH | 59° | 142cc | 42.25\" | D3(X,S), D1(R,R2) | 341g(S), 325g(R), 324g(R2) |\n\n#### Mitsubishi Kai'li Dark Waves Blue 60\n\nGRAPHITE SHAFT\n\n| FLEX | WEIGHT | TORQUE |\n| X | 68g | 4.2° |\n| S | 66g | 4.2° |\n\n#### Mitsubishi Kai'li Dark Waves Red CB 50\n\nGRAPHITE SHAFT\n\n| FLEX | WEIGHT | TORQUE |\n| R | 53g | 5.5° |\n| R2 | 52g | 5.5° |\n\n#### Golf Pride Tour Velvet 360\n\n| SIZE | CORE | WEIGHT |\n| STANDARD | .580\" | 52g |\n\n### FAIRWAY WOODS & HYBRIDS\n\nZXi RKT Fairway Woods and ZXi RKT Hybrids feature a single Adjustable Sole Weight system, designed to deliver consistent performance with simplified tuning.\n",
+      "read": {
+        "clubs.3w.loft_deg": "15°",
+        "clubs.3w.lie_deg": "58°",
+        "clubs.3w.length_in": "43.25\"",
+        "clubs.3w.head_type": "3",
+        "clubs.5w.loft_deg": "18°",
+        "clubs.5w.lie_deg": "58.5°",
+        "clubs.5w.length_in": "42.75\"",
+        "clubs.5w.head_type": "5",
+        "clubs.7w.loft_deg": "21°",
+        "clubs.7w.lie_deg": "59°",
+        "clubs.7w.length_in": "42.25\"",
+        "clubs.7w.head_type": "7",
+        "variants.3.clubs.3w.loft_deg": "13.5°",
+        "variants.3.clubs.3w.lie_deg": "58°",
+        "variants.3.clubs.3w.length_in": "43.25\"",
+        "variants.3.clubs.3w.swing_weight": "D3",
+        "variants.3.clubs.3w.head_type": "3+",
+        "grip": "Golf Pride Tour Velvet 360",
+        "adjustable_hosel": "Adjustable Hosel Sleeve",
+        "appearance.head_shape": "ZXi RKT Fairway Woods"
+      }
+    },
+    {
+      "url": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
+      "title": "Raw Power, Pure Sound: Srixon Introduces All-New ZXi RKT Woods",
+      "retrieved_at": "2026-12-01T01:30:47Z",
+      "used": false,
+      "quoted": "The new lineup, including ZXi RKT LS, ZXi RKT, and ZXi RKT MAX Drivers, along with ZXi RKT Fairway Woods and Hybrids\n\nZXi RKT Fairway Woods: $379.99\n\nLaunch Date: October 16, 2026\n\nSOURCE: Dunlop Sports Americas\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.newswire.com/news/raw-power-pure-sound-srixon-introduces-all-new-zxi-rkt-woods",
+    "words": "Launch Date: October 16, 2026"
+  },
+  "answer": "FOUND club-set-srixon-zxi-rkt-fairway-woods-2026: 3 base slots and 1 variant; blank: shaft (two named), swing weight on 3/5/7, total weight, loft range"
+}
