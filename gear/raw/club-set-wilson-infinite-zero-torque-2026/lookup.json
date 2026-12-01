@@ -1,0 +1,101 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Wilson",
+    "model": "Infinite Zero Torque",
+    "model_year": 2026,
+    "note": "released 10 Mar 2026; heads: The 606, Lakeview (33-inch women's versions are variants)",
+    "source": "https://www.golfshake.com/news/view/22569/Wilson_launches_new_INFINITE_Zero_Torque_putters.html"
+  },
+  "searches": [
+    {
+      "query": "Wilson INFINITE Zero Torque putter 2026 official site specs The 606 Lakeview",
+      "results": [
+        {
+          "title": "Wilson Infinite Zero Torque The 606 | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-the-606-wg1p0391"
+        },
+        {
+          "title": "Wilson Infinite Zero Torque Lakeview | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-lakeview-wg1p0392"
+        },
+        {
+          "title": "Wilson announces Zero Torque Infinite putters – GolfWRX",
+          "url": "https://golfwrx.com/774441/wilson-announces-zero-torque-infinite-putters/"
+        },
+        {
+          "title": "Wilson Infinite Women ZT Lakeview | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/infinite-women-zt-lakeview-wgc00004"
+        },
+        {
+          "title": "Wilson Infinite Women ZT 606 | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/infinite-women-zt-606-wgc00003"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-the-606-wg1p0391",
+      "title": "Infinite Zero Torque The 606",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "used": true,
+      "quoted": "# Infinite Zero Torque The 606\n\nThe 606 mid-mallet putter design features Zero Torque technology that keeps the putter face square to the target longer, reducing unwanted rotation for pure, consistent rolls with every stroke.\n\nFinished in premium black PVD, the 606 delivers a sleek, anti-glare aesthetic from head to shaft, enhancing focus and confidence over every putt.\n\nPvd Anti-Glare Finish Two tone PVD anti-glare finish reduces distraction, allowing the player to focus solely on the ball as it falls into the hole.\n\nShaft Lean Engineered with 1° of forward shaft lean to promote proper hand positioning, ensuring a square face through impact while maintaining a natural feel for golfers.\n\n| Composition | 100% Steel |\n| Gender | Unisex |\n| Grip Model | Midsize |\n| Grip Model Manufacturer | Infinite |\n| Head Shape | Large Mallet |\n| Length | 35 in |\n| Neck Type | Center Shaft |\n| Putter Type | Mallet |\n| Series Franchise | Infinite Putter |\n| Shaft Manufacturer | Infinite Black Pvd Black Pvd |\n| Shaft Material | Steel |\n| Shaft Model | Black Pvd |\n| Toe Hang | Zero Torque |\n| Model Number | WG1P0391 |\n\n| Infinite Zero Torque The 606 RH / 34\" | WG1P03910134 |\n| Infinite Zero Torque The 606 RH / 35\" | WG1P03910135 |\n| Infinite Zero Torque The 606 LH / 34\" | WG1P03910234 |\n| Infinite Zero Torque The 606 LH / 35\" | WG1P03910235 |\n",
+      "read": {
+        "variants.the-606.clubs.putter.head_type": "mid-mallet",
+        "variants.the-606.clubs.putter.shaft_model": "Black Pvd",
+        "variants.the-606.clubs.putter.shaft_material": "Steel",
+        "variants.the-606.clubs.putter.grip": "Midsize",
+        "variants.the-606.appearance.head_shape": "Putter Type Mallet",
+        "length_not_stored": "35 in and SKUs 34\" and 35\"",
+        "finish_not_stored": "premium black PVD and Two tone PVD"
+      }
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-lakeview-wg1p0392",
+      "title": "Infinite Zero Torque Lakeview",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "used": true,
+      "quoted": "# Infinite Zero Torque Lakeview\n\nThe Lakeview half-moon putter design features Zero Torque technology that keeps the putter face square to the target longer, reducing unwanted rotation for pure, consistent rolls with every stroke.\n\nFinished in premium black PVD, the Lakeview features a sleek, anti-glare aesthetic from head to shaft, enhancing focus and confidence over every putt.\n\nPvd Anti-Glare Finish Two tone PVD anti-glare finish reduces distraction, allowing the player to focus solely on the ball as it falls into the hole.\n\nShaft Lean Engineered with 1° of forward shaft lean to promote proper hand positioning, ensuring a square face through impact while maintaining a natural feel for golfers.\n\n| Composition | 100% Steel |\n| Gender | Unisex |\n| Grip Model | Midsize |\n| Grip Model Manufacturer | Infinite |\n| Length | 35 in |\n| Neck Type | Center Shaft |\n| Putter Type | Mallet |\n| Series Franchise | Infinite Putter |\n| Shaft Manufacturer | Infinite Black Pvd Black Pvd |\n| Shaft Material | Steel |\n| Shaft Model | Black Pvd |\n| Toe Hang | Zero Torque |\n| Model Number | WG1P0392 |\n\n| Infinite Zero Torque Lakeview RH / 34\" | WG1P03920134 |\n| Infinite Zero Torque Lakeview RH / 35\" | WG1P03920135 |\n| Infinite Zero Torque Lakeview LH / 34\" | WG1P03920234 |\n| Infinite Zero Torque Lakeview LH / 35\" | WG1P03920235 |\n",
+      "read": {
+        "variants.lakeview.clubs.putter.head_type": "half-moon",
+        "variants.lakeview.clubs.putter.shaft_model": "Black Pvd",
+        "variants.lakeview.clubs.putter.shaft_material": "Steel",
+        "variants.lakeview.clubs.putter.grip": "Midsize",
+        "variants.lakeview.appearance.head_shape": "Putter Type Mallet",
+        "length_not_stored": "35 in and SKUs 34\" and 35\""
+      }
+    },
+    {
+      "url": "https://golfwrx.com/774441/wilson-announces-zero-torque-infinite-putters/",
+      "title": "GolfWRX: Wilson announces Zero Torque Infinite putters",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "used": true,
+      "quoted": "# Wilson announces Zero Torque Infinite putters\n\nPublished on Mar 10, 2026\n\nWilson Golf today announced it is expanding its Infinite putter lineup with the launch of two new zero-torque mallet models.\n\nThe new models—The 606 and Lakeview—are engineered to keep the putter face square to the target for longer throughout the stroke.\n\nVisually, the putters feature a two-tone PVD anti-glare finish designed to reduce reflections at address and improve focus over the ball.\n\n606: The 606 features a compact winged-mallet design with two alignment lines framing the ball and a central alignment dot to aid setup.\n\nLakeview: The Lakeview uses a refined half-moon mallet shape with a single alignment line for a cleaner, more minimalist look.\n\nBoth putters are available beginning March 10 in 34-inch and 35-inch lengths, fitted with a Wilson Premium Midsize grip. Retail price is $199.99.\n",
+      "read": {
+        "variants.the-606": "The 606",
+        "variants.lakeview": "Lakeview",
+        "grip_not_stored": "Wilson Premium Midsize",
+        "length_not_stored": "34-inch and 35-inch"
+      }
+    },
+    {
+      "url": "https://www.golfshake.com/news/view/22569/Wilson_launches_new_INFINITE_Zero_Torque_putters.html",
+      "title": "Golfshake: Wilson launches new INFINITE Zero Torque putters",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "used": true,
+      "quoted": "# Wilson launches new INFINITE Zero Torque putters\n\nBy Golfshake Editor Published Tue 10 Mar 2026 Updated Thu 26 Mar 2026\n\nWilson Golf has launched a pair of new INFINITE Zero Torque mallet putters.\n\nBrand new to the market, 'The 606' and 'Lakeview' are designed to keep the putter face square to the target for longer throughout the stroke.\n\nBoth models are finished with a two tone PVD anti glare finish that enhances focus and confidence at address.\n\n'The 606' features a compact winged-mallet profile designed to inspire confidence at address.\n\nThe 'Lakeview' presents a refined half-moon mallet design with a clean, single alignment line for visual simplicity.\n\nBoth models are available March 10th in 34\" and 35\" with a Wilson Premium Midsize grip and are set to be offered at and RRP of £229.\n",
+      "read": {
+        "variants.the-606": "The 606",
+        "variants.lakeview": "Lakeview",
+        "grip_not_stored": "Wilson Premium Midsize"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golfwrx.com/774441/wilson-announces-zero-torque-infinite-putters/",
+    "words": "Published on Mar 10, 2026. Both putters are available beginning March 10."
+  },
+  "answer": "FOUND club-set-wilson-infinite-zero-torque-2026: 2 variants, values from 4 pages; blank: loft, lie, length (34 and 35), head weight, offset, finish (black PVD and two-tone PVD), flex. Women's Infinite Women ZT heads are separate products and were not read."
+}

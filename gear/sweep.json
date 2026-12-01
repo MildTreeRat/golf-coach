@@ -7235,7 +7235,8 @@
       "type": "putter",
       "source": "https://www.golfshake.com/news/view/22569/Wilson_launches_new_INFINITE_Zero_Torque_putters.html",
       "note": "released 10 Mar 2026; heads: The 606, Lakeview (33-inch women's versions are variants)",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-wilson-infinite-zero-torque-2026"
     },
     {
       "id": "club-set-wilson-profile-2025",
@@ -7259,7 +7260,8 @@
       "type": "complete_set",
       "source": "https://golfbusinessnews.com/news/new-products/wilson-launches-premium-package-set-for-women/",
       "note": "women's premium set, launched 3 March 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-wilson-aurora-2026"
     },
     {
       "id": "club-set-wilson-deep-red-tour",
@@ -7493,7 +7495,8 @@
       "model_year": 2026,
       "source": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x",
       "note": "new four-piece, January 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-wilson-staff-model-2026"
     },
     {
       "id": "ball-wilson-staff-model-x-2026",
@@ -7504,7 +7507,8 @@
       "model_year": 2026,
       "source": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x",
       "note": "new four-piece, January 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "ball-wilson-staff-model-x-2026"
     },
     {
       "id": "club-set-pxg-0311-gen5-driver-2022",

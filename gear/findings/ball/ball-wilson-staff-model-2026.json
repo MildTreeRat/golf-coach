@@ -1,0 +1,56 @@
+{
+  "finding_id": "ball-wilson-staff-model-2026",
+  "kind": "ball",
+  "make": "Wilson",
+  "model": "Staff Model",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "white",
+      "name": "White"
+    },
+    {
+      "id": "yellow",
+      "name": "Yellow"
+    }
+  ],
+  "ball": {
+    "pieces": 4,
+    "cover": "thin cast urethane",
+    "compression": 90,
+    "dimples": 362
+  },
+  "sources": [
+    {
+      "url": "https://www.wilson.com/en-us/products/staff-model-golf-balls-wg20097",
+      "title": "Staff Model Golf Balls",
+      "retrieved_at": "2026-12-01T02:38:05Z",
+      "fields": [
+        "ball.pieces",
+        "ball.cover",
+        "variants.white",
+        "variants.yellow"
+      ]
+    },
+    {
+      "url": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x",
+      "title": "Irish Golfer: Wilson launch two new four-piece Tour balls (27 January 2026)",
+      "retrieved_at": "2026-12-01T02:38:05Z",
+      "fields": [
+        "ball.pieces",
+        "ball.compression",
+        "ball.dimples",
+        "variants.white",
+        "variants.yellow"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:38:05Z",
+  "raw_dir": "raw/ball-wilson-staff-model-2026",
+  "notes": "The page heads the ball Staff Model Golf Balls. The stored model stays Staff Model. Construction is four-piece and the technology line says a thin cast urethane cover, so the cover is thin cast urethane. The product page says a medium-compression core and Mid Compression, which are not numbers, so they are not stored. Compression is the launch article's 90. The same sentence says 10 points softer than Staff Model X, and that difference is not a second compression. Dimples are the article's 362 in a modified hexahedral pattern. The product page names a seamless dimple design and prints no count. Feel Firm and trajectory Mid are not numbers. The SKUs are White and Yellow, and the article says the ball is available in white and yellow. The article says this ball is also offered with TRK360. That design has its own product page, which was not read, so TRK360 is not a variant. The same article has a Staff Model X section. Those sentences are not this ball. The ionomer sentence is the outer mantle, not the cover. The price is not stored. The article dates the launch 27 January 2026 and says the balls are for 2026. That date is not a spec field."
+}

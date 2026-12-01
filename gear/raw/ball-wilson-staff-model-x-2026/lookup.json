@@ -1,0 +1,58 @@
+{
+  "asked": {
+    "kind": "ball",
+    "make": "Wilson",
+    "model": "Staff Model X",
+    "model_year": 2026,
+    "note": "new four-piece, January 2026",
+    "source": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x"
+  },
+  "searches": [
+    {
+      "query": "Wilson Staff Model X golf balls 2026 site:wilson.com/en-us/products four-piece",
+      "results": [
+        {
+          "title": "Wilson Staff Model X Golf Balls | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/staff-model-x-golf-balls-wg20096"
+        },
+        {
+          "title": "Wilson Staff Model X TRK360 Golf Balls | Wilson Sporting Goods",
+          "url": "https://www.wilson.com/en-us/products/staff-model-x-trk360-golf-balls-wg20098"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.wilson.com/en-us/products/staff-model-x-golf-balls-wg20096",
+      "title": "Staff Model X Golf Balls",
+      "retrieved_at": "2026-12-01T02:39:14Z",
+      "used": true,
+      "quoted": "# Staff Model X Golf Balls\n\nFour-piece urethane golf ball designed for high ball flight and maximum greenside spin while maintaining low spin off the tee.\n\nThe Staff Model X golf ball is a tour-caliber, four-piece urethane golf ball that combines high ball velocity with stable and consistent ball flight. Made for players who want a firm, fast ball, the Staff Model X goes longer and has low spin off the tee.\n\nFour Piece Urethane Golf Ball Thin cast urethane cover around a hard outer mantle results in high ball velocity and exceptional performance on approach shots.\n\nSeamless Dimple Design Produces stable and consistent ball flight and maximizes distance performance.\n\nFirmer Compression Core Delivers high ball flight and maximum greenside spin while maintaining low spin off the tee.\n\n| Series Franchise | Staff Model X |\n| Model Number | WG20096 |\n\n| Staff Model X Golf Balls Yellow | WG2009602 |\n| Staff Model X Golf Balls White | WG2009601 |\n",
+      "read": {
+        "ball.pieces": "Four-piece",
+        "ball.cover": "Thin cast urethane cover",
+        "variants": "Yellow and White",
+        "compression_not_stored": "Firmer Compression Core"
+      }
+    },
+    {
+      "url": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x",
+      "title": "Irish Golfer: Wilson launch two new four-piece Tour balls",
+      "retrieved_at": "2026-12-01T02:39:14Z",
+      "used": true,
+      "quoted": "# Wilson launch two new four-piece Tour balls with Staff Model and Staff Model X\n\n27th January 2026\n\nwell for 2026, Wilson has unveiled two new Staff Model balls that they feel will change that. The Staff Model and Staff Model X. The latest four-piece urethane constructions deliver enhanced speed, control, durability and feel for elite players.\n\nStaff Model X The new Staff Model X remains the World's Fastest Urethane golf ball but now offers a softer feel and sound to address feedback from Wilson Tour professionals. This was achieved with a construction comprising a small, mid-compression core, a soft, fatty-acid-modified terpolymer inner mantle layer, an extra-stiff ionomer outer cover layer, and an ultra-thin cast urethane cover. The softer compression core, compared to the previous Staff Model X, reduces driver spin rate, the soft inner mantle layer provides a combination of velocity and feel/sound, the stiff outer mantle layer provides ball velocity, and a thin, soft cast urethane cover combines with the outer mantle layer to provide exceptional spin on approach shots. The dimple pattern of the Staff Model X is a 362 hexagonal seamless dimple pattern designed to produce the optimum flight trajectory to maximise distance performance.\n\nPrice/Availability: The Staff Model and Staff Model X are available in white and yellow. Each model can also feature TRK360, a 360-degree alignment aid stamped onto the ball. €60 per dozen.\n",
+      "read": {
+        "ball.dimples": "362",
+        "compression_not_stored": "mid-compression, no number",
+        "variants": "white and yellow"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x",
+    "words": "27th January 2026. for 2026, Wilson has unveiled two new Staff Model balls."
+  },
+  "answer": "FOUND ball-wilson-staff-model-x-2026: 2 colour variants, 4-piece thin cast urethane, 362 dimples. Blank: compression, no number printed. TRK360 not a variant."
+}

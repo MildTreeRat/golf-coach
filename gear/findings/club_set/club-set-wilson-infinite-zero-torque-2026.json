@@ -1,0 +1,103 @@
+{
+  "finding_id": "club-set-wilson-infinite-zero-torque-2026",
+  "kind": "club_set",
+  "make": "Wilson",
+  "model": "Infinite Zero Torque",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "the-606",
+      "name": "The 606",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Wilson",
+          "model": "Infinite Zero Torque",
+          "model_year": 2026,
+          "head_type": "mid-mallet",
+          "shaft_model": "Black Pvd",
+          "shaft_material": "steel",
+          "grip": "Midsize"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    },
+    {
+      "id": "lakeview",
+      "name": "Lakeview",
+      "clubs": [
+        {
+          "club": "putter",
+          "make": "Wilson",
+          "model": "Infinite Zero Torque",
+          "model_year": 2026,
+          "head_type": "half-moon",
+          "shaft_model": "Black Pvd",
+          "shaft_material": "steel",
+          "grip": "Midsize"
+        }
+      ],
+      "appearance": {
+        "head_shape": "mallet_putter"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-the-606-wg1p0391",
+      "title": "Infinite Zero Torque The 606",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "fields": [
+        "variants.the-606",
+        "variants.the-606.clubs.putter",
+        "variants.the-606.clubs.putter.head_type",
+        "variants.the-606.clubs.putter.shaft_model",
+        "variants.the-606.clubs.putter.shaft_material",
+        "variants.the-606.clubs.putter.grip",
+        "variants.the-606.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-lakeview-wg1p0392",
+      "title": "Infinite Zero Torque Lakeview",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "fields": [
+        "variants.lakeview",
+        "variants.lakeview.clubs.putter",
+        "variants.lakeview.clubs.putter.head_type",
+        "variants.lakeview.clubs.putter.shaft_model",
+        "variants.lakeview.clubs.putter.shaft_material",
+        "variants.lakeview.clubs.putter.grip",
+        "variants.lakeview.appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://golfwrx.com/774441/wilson-announces-zero-torque-infinite-putters/",
+      "title": "GolfWRX: Wilson announces Zero Torque Infinite putters (10 March 2026)",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "fields": [
+        "variants.the-606",
+        "variants.lakeview"
+      ]
+    },
+    {
+      "url": "https://www.golfshake.com/news/view/22569/Wilson_launches_new_INFINITE_Zero_Torque_putters.html",
+      "title": "Golfshake: Wilson launches new INFINITE Zero Torque putters (10 March 2026)",
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "fields": [
+        "variants.the-606",
+        "variants.lakeview"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:29:53Z",
+  "raw_dir": "raw/club-set-wilson-infinite-zero-torque-2026",
+  "notes": "The product pages title the heads Infinite Zero Torque The 606 and Infinite Zero Torque Lakeview. The stored model stays Infinite Zero Torque. The 606 page calls it a mid-mallet and its table says Putter Type Mallet, so the shape is a mallet. The same table says Head Shape Large Mallet, which is the same shape and is not a second type. Lakeview's page calls it a half-moon and its table says Putter Type Mallet, so the shape is a mallet. GolfWRX calls the 606 a compact winged-mallet, and that phrase is not the stored head type. Each page names one shaft, Black Pvd, and the material cell is Steel. The manufacturer cell repeats Black Pvd and is not a second shaft. The grip model cell is Midsize and the manufacturer cell is Infinite. GolfWRX and Golfshake say Wilson Premium Midsize, which is not the table's words, so that name is not stored. Each page's length cell is 35 in and the SKU table also lists 34 in, so length is blank. Loft, lie, head weight and offset are not printed. One degree of forward shaft lean is not a loft. Toe Hang Zero Torque is not a degree. The overview says premium black PVD and the technology line says a two tone PVD anti-glare finish, so finish is blank. Composition 100% Steel is not a head weight. The price is not stored. The product pages print no year. GolfWRX and Golfshake date the launch 10 March 2026. That date is not a spec field. Search listed Infinite Women ZT 606 and Infinite Women ZT Lakeview under their own names. Those pages were not read, so they are not variants. The news pages print 34 and 35 only."
+}

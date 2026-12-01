@@ -1,0 +1,94 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Wilson",
+    "model": "Aurora",
+    "model_year": 2026,
+    "note": "women's premium set, launched 3 March 2026",
+    "source": "https://golfbusinessnews.com/news/new-products/wilson-launches-premium-package-set-for-women/"
+  },
+  "searches": [
+    {
+      "query": "Wilson Aurora 2026 women's premium package set specifications wilson.com",
+      "results": [
+        {
+          "title": "Women's Aurora Complete Set With Cart Bag",
+          "url": "https://www.wilson.com/en-us/products/womens-aurora-complete-set-with-cart-bag-wg1r0422"
+        },
+        {
+          "title": "Women's Aurora Complete Set With Stand Bag",
+          "url": "https://www.wilson.com/en-us/products/womens-aurora-complete-set-with-stand-bag-wg1r0421"
+        },
+        {
+          "title": "Wilson Women's Aurora Stand Bag Complete Set – Golf Discount",
+          "url": "https://www.golfdiscount.com/products/wilson-womens-aurora-stand-bag-complete-set-2026"
+        },
+        {
+          "title": "Women's Aurora Complete Set With Cart Bag (Wilson NZ)",
+          "url": "https://nz.wilson.com/products/womens-aurora-complete-set-with-cart-bag"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.golfdiscount.com/products/wilson-womens-aurora-stand-bag-complete-set-2026",
+      "title": "retailer: Golf Discount, Wilson Women's Aurora Stand Bag Complete Set",
+      "retrieved_at": "2026-12-01T02:35:36Z",
+      "used": true,
+      "quoted": "# Wilson Women's Aurora Stand Bag Complete Set\n\nComplete Set Configuration\nDriver, 5 Fairway Wood, 5 Hybrid, 6 Hybrid, 7-PW, Sand Wedge, Putter, Bag, and Matching Headcovers.\n\n| Club | Loft | Lie | Standard Length | Petite Length | Swing Weight |\n| Driver | 13° | 58° | 44\" | 42.25\" | D0 |\n| 5 FW | 19.5° | 58.5° | 41.5\" | 40.75\" | D0 |\n| 5 HYB | 25° | 59.5° | 38.75\" | 38.5\" | C9 |\n| 6 HYB | 30° | 60° | 38.25\" | 38\" | C9 |\n| 7I | 32.5° | 62.5° | 36.5\" | 36\" | C6 |\n| 8I | 37.5° | 63° | 36\" | 35.5\" | C6 |\n| 9I | 42.5° | 63.5° | 35.5\" | 35\" | C6 |\n| PW | 48° | 64° | 35\" | 34.5\" | C6 |\n| SW | 56° | 64° | 34.5\" | 34\" | C6 |\n| Putter | 3° | 71° | 33\" | 33\" | N/A |\n\nThe same table is printed a second time with the same figures.\n",
+      "read": {
+        "table": "loft lie standard length petite length swing weight, 6 HYB left out"
+      }
+    },
+    {
+      "url": "https://nz.wilson.com/products/womens-aurora-complete-set-with-cart-bag",
+      "title": "Women's Aurora Complete Set With Cart Bag (Wilson NZ)",
+      "retrieved_at": "2026-12-01T02:35:36Z",
+      "used": true,
+      "quoted": "# Women's Aurora Complete Set With Cart Bag\n\nHand: Right Hand Set Configuration: DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS\n",
+      "read": {
+        "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS"
+      }
+    },
+    {
+      "url": "https://golfbusinessnews.com/news/new-products/wilson-launches-premium-package-set-for-women/",
+      "title": "Golf Business News: Wilson launches premium package set for women",
+      "retrieved_at": "2026-12-01T02:35:36Z",
+      "used": true,
+      "quoted": "# Wilson launches premium package set for women\n\nPublished 15:48 3rd March 2026\n\nThe Aurora package set for women is offered with a cart bag or a stand bag\n\nThe 10-piece set includes a driver, 5-wood, two hybrids (5-6), 7-SW irons, and a putter, along with a lightweight cart or stand bag.\n\nThe driver comes with 13* of loft and features a titanium construction paired with a forged face, delivering ultimate forgiveness and explosive distance, while maintaining a premium, responsive feel at impact. The hybrids (5,6) offer inspiring confidence at address and offering high launch, while the over-sized deep cavity-back irons (7-SW) provide maximum forgiveness and stability on mishits, promoting straighter ball flight and consistent performance across the set.\n\nThe INFINITE Aurora putter features a double-milled face pattern to ensure a consistent feel and ball roll.\n\nThe Cart Bag boasts a 14-way top, secure cart strap pass-through channel, large cooler pocket, and premium, YKK zippers, while the Stand Bag has a a 5-way top, DryTech-lined valuables pocket, umbrella holder, and YKK zippers. Each bag is offered in a sandrift/snow colourway.\n\nThe Aurora Women's package retails at £1,099/€1,200 for either the cart or stand bag.\n",
+      "read": {
+        "driver.loft_deg": "13*",
+        "driver.head_type": "titanium construction paired with a forged face",
+        "irons.head_type": "over-sized deep cavity-back"
+      }
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/womens-aurora-complete-set-with-cart-bag-wg1r0422",
+      "title": "Women's Aurora Complete Set With Cart Bag",
+      "retrieved_at": "2026-12-01T02:35:36Z",
+      "used": true,
+      "quoted": "# Women's Aurora Complete Set With Cart Bag\n\n| Gender | Women |\n| Golf Bag Type | Cart |\n| Series Franchise | Aurora |\n| Model Number | WG1R0422 |\n\n| Women's Aurora Complete Set With Cart Bag RH / Sandrift / PETITE | WG1R042201PTT |\n| Women's Aurora Complete Set With Cart Bag RH / Sandrift / Standard | WG1R0422011 |\n",
+      "read": {
+        "variants": "PETITE and Standard"
+      }
+    },
+    {
+      "url": "https://www.wilson.com/en-us/products/womens-aurora-complete-set-with-stand-bag-wg1r0421",
+      "title": "Women's Aurora Complete Set With Stand Bag",
+      "retrieved_at": "2026-12-01T02:35:36Z",
+      "used": true,
+      "quoted": "# Women's Aurora Complete Set With Stand Bag\n\n| Gender | Women |\n| Golf Bag Type | Carry |\n| Series Franchise | Aurora |\n| Model Number | WG1R0421 |\n\n| Women's Aurora Complete Set With Stand Bag RH / Sandrift / Standard | WG1R0421011 |\n",
+      "read": {
+        "variants.standard": "Standard",
+        "bag_type_not_stored": "Carry"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://golfbusinessnews.com/news/new-products/wilson-launches-premium-package-set-for-women/",
+    "words": "Published 15:48 3rd March 2026"
+  },
+  "answer": "FOUND club-set-wilson-aurora-2026: 2 variants, 9 slots each; 6-hybrid left out; blank: shaft, grip, head shape, putter swing weight, finish."
+}

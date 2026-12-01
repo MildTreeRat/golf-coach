@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "revision": 44,
+  "revision": 45,
   "findings": [
     {
       "finding_id": "bag-callaway-cargo-cart-2026",
@@ -2289,6 +2289,116 @@
       "retrieved_at": "2026-11-30T14:35:04Z",
       "raw_dir": "raw/ball-titleist-velocity-2026",
       "notes": "Pieces is blank. Compression is not a number. Dimples are the printed 350. Colours are white, green and orange. In shops 21 January 2026."
+    },
+    {
+      "finding_id": "ball-wilson-staff-model-2026",
+      "kind": "ball",
+      "make": "Wilson",
+      "model": "Staff Model",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        }
+      ],
+      "ball": {
+        "pieces": 4,
+        "cover": "thin cast urethane",
+        "compression": 90,
+        "dimples": 362
+      },
+      "sources": [
+        {
+          "url": "https://www.wilson.com/en-us/products/staff-model-golf-balls-wg20097",
+          "title": "Staff Model Golf Balls",
+          "retrieved_at": "2026-12-01T02:38:05Z",
+          "fields": [
+            "ball.pieces",
+            "ball.cover",
+            "variants.white",
+            "variants.yellow"
+          ]
+        },
+        {
+          "url": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x",
+          "title": "Irish Golfer: Wilson launch two new four-piece Tour balls (27 January 2026)",
+          "retrieved_at": "2026-12-01T02:38:05Z",
+          "fields": [
+            "ball.pieces",
+            "ball.compression",
+            "ball.dimples",
+            "variants.white",
+            "variants.yellow"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T02:38:05Z",
+      "raw_dir": "raw/ball-wilson-staff-model-2026",
+      "notes": "The page heads the ball Staff Model Golf Balls. The stored model stays Staff Model. Construction is four-piece and the technology line says a thin cast urethane cover, so the cover is thin cast urethane. The product page says a medium-compression core and Mid Compression, which are not numbers, so they are not stored. Compression is the launch article's 90. The same sentence says 10 points softer than Staff Model X, and that difference is not a second compression. Dimples are the article's 362 in a modified hexahedral pattern. The product page names a seamless dimple design and prints no count. Feel Firm and trajectory Mid are not numbers. The SKUs are White and Yellow, and the article says the ball is available in white and yellow. The article says this ball is also offered with TRK360. That design has its own product page, which was not read, so TRK360 is not a variant. The same article has a Staff Model X section. Those sentences are not this ball. The ionomer sentence is the outer mantle, not the cover. The price is not stored. The article dates the launch 27 January 2026 and says the balls are for 2026. That date is not a spec field."
+    },
+    {
+      "finding_id": "ball-wilson-staff-model-x-2026",
+      "kind": "ball",
+      "make": "Wilson",
+      "model": "Staff Model X",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "white",
+          "name": "White"
+        },
+        {
+          "id": "yellow",
+          "name": "Yellow"
+        }
+      ],
+      "ball": {
+        "pieces": 4,
+        "cover": "thin cast urethane",
+        "dimples": 362
+      },
+      "sources": [
+        {
+          "url": "https://www.wilson.com/en-us/products/staff-model-x-golf-balls-wg20096",
+          "title": "Staff Model X Golf Balls",
+          "retrieved_at": "2026-12-01T02:39:14Z",
+          "fields": [
+            "ball.pieces",
+            "ball.cover",
+            "variants.white",
+            "variants.yellow"
+          ]
+        },
+        {
+          "url": "https://irishgolfer.ie/equipment-apparel/2026/01/27/wilson-launch-two-new-four-piece-tour-balls-with-staff-model-and-staff-model-x",
+          "title": "Irish Golfer: Wilson launch two new four-piece Tour balls (27 January 2026)",
+          "retrieved_at": "2026-12-01T02:39:14Z",
+          "fields": [
+            "ball.pieces",
+            "ball.dimples",
+            "variants.white",
+            "variants.yellow"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T02:39:14Z",
+      "raw_dir": "raw/ball-wilson-staff-model-x-2026",
+      "notes": "The page heads the ball Staff Model X Golf Balls. The series cell is Staff Model X, so the stored model stays Staff Model X. Construction is four-piece and the technology line says a thin cast urethane cover around a hard outer mantle, so the cover is thin cast urethane. The launch article calls the cover ultra-thin cast urethane and also calls an ionomer layer an outer cover. The product page's cover is the one stored, and ionomer is not the cover. Compression is blank. The product page says a firmer compression core and the article says a small mid-compression core, and neither prints a number. The article's 90 and its 10-point difference belong to the Staff Model paragraph and are not this ball. Dimples are this ball's own sentence, 362 in a hexagonal seamless pattern. The product page names a seamless dimple design and prints no count. The SKUs are White and Yellow, and the article says the ball is available in white and yellow. The article says this ball is also offered with TRK360. That design has its own product page, which was not read, so TRK360 is not a variant. The previous Staff Model X page was not fetched. The price is not stored. The article dates the launch 27 January 2026 and says the balls are for 2026. That date is not a spec field."
     },
     {
       "finding_id": "club-set-callaway-apex-dcb-2021",
@@ -33808,6 +33918,423 @@
       "notes": "Twenty-five loft, bounce and grind models from the product page's specification table, each a variant. Pitching is pw (46° and 48°), gap is gw (50° and 52°), sand is sw (54° and 56°) and lob is lw (58°, 60° and 62°). Lie is the page's standard 64° for every model. The January 2022 release named six grinds and 23 models; the product page now includes the T grind (58.04 and 60.04) and says it is part of the SM9 family. Four shafts are listed, so shaft, flex and grip are blank: the release names True Temper Dynamic Gold S200 and Tour Velvet 360 White as stock. Finishes on the release are Tour Chrome, Brushed Steel and Jet Black, with Raw custom only, so finish is blank. No swing weight on the maker's page."
     },
     {
+      "finding_id": "club-set-wilson-aurora-2026",
+      "kind": "club_set",
+      "make": "Wilson",
+      "model": "Aurora",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "standard",
+          "name": "Standard",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "titanium construction paired with a forged face",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 13.0,
+              "lie_deg": 58.0,
+              "length_in": 44.0,
+              "swing_weight": "D0"
+            },
+            {
+              "club": "5w",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 19.5,
+              "lie_deg": 58.5,
+              "length_in": 41.5,
+              "swing_weight": "D0"
+            },
+            {
+              "club": "5h",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 25.0,
+              "lie_deg": 59.5,
+              "length_in": 38.75,
+              "swing_weight": "C9"
+            },
+            {
+              "club": "7i",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 32.5,
+              "lie_deg": 62.5,
+              "length_in": 36.5,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "8i",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 37.5,
+              "lie_deg": 63.0,
+              "length_in": 36.0,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "9i",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 42.5,
+              "lie_deg": 63.5,
+              "length_in": 35.5,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "pw",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 48.0,
+              "lie_deg": 64.0,
+              "length_in": 35.0,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "sw",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "length_in": 34.5,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "putter",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 3.0,
+              "lie_deg": 71.0,
+              "length_in": 33.0
+            }
+          ]
+        },
+        {
+          "id": "petite",
+          "name": "Petite",
+          "clubs": [
+            {
+              "club": "driver",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "titanium construction paired with a forged face",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 13.0,
+              "lie_deg": 58.0,
+              "length_in": 42.25,
+              "swing_weight": "D0"
+            },
+            {
+              "club": "5w",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 19.5,
+              "lie_deg": 58.5,
+              "length_in": 40.75,
+              "swing_weight": "D0"
+            },
+            {
+              "club": "5h",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 25.0,
+              "lie_deg": 59.5,
+              "length_in": 38.5,
+              "swing_weight": "C9"
+            },
+            {
+              "club": "7i",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 32.5,
+              "lie_deg": 62.5,
+              "length_in": 36.0,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "8i",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 37.5,
+              "lie_deg": 63.0,
+              "length_in": 35.5,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "9i",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 42.5,
+              "lie_deg": 63.5,
+              "length_in": 35.0,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "pw",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 48.0,
+              "lie_deg": 64.0,
+              "length_in": 34.5,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "sw",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "head_type": "over-sized deep cavity-back",
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 56.0,
+              "lie_deg": 64.0,
+              "length_in": 34.0,
+              "swing_weight": "C6"
+            },
+            {
+              "club": "putter",
+              "make": "Wilson",
+              "model": "Aurora",
+              "model_year": 2026,
+              "set_composition": "DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER, BAG, HEAD COVERS",
+              "loft_deg": 3.0,
+              "lie_deg": 71.0,
+              "length_in": 33.0
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.golfdiscount.com/products/wilson-womens-aurora-stand-bag-complete-set-2026",
+          "title": "retailer: Golf Discount, Wilson Women's Aurora Stand Bag Complete Set",
+          "retrieved_at": "2026-12-01T02:35:36Z",
+          "fields": [
+            "variants.standard",
+            "variants.petite",
+            "variants.standard.clubs.driver",
+            "variants.standard.clubs.driver.loft_deg",
+            "variants.standard.clubs.driver.lie_deg",
+            "variants.standard.clubs.driver.length_in",
+            "variants.standard.clubs.driver.swing_weight",
+            "variants.standard.clubs.5w",
+            "variants.standard.clubs.5w.loft_deg",
+            "variants.standard.clubs.5w.lie_deg",
+            "variants.standard.clubs.5w.length_in",
+            "variants.standard.clubs.5w.swing_weight",
+            "variants.standard.clubs.5h",
+            "variants.standard.clubs.5h.loft_deg",
+            "variants.standard.clubs.5h.lie_deg",
+            "variants.standard.clubs.5h.length_in",
+            "variants.standard.clubs.5h.swing_weight",
+            "variants.standard.clubs.7i",
+            "variants.standard.clubs.7i.loft_deg",
+            "variants.standard.clubs.7i.lie_deg",
+            "variants.standard.clubs.7i.length_in",
+            "variants.standard.clubs.7i.swing_weight",
+            "variants.standard.clubs.8i",
+            "variants.standard.clubs.8i.loft_deg",
+            "variants.standard.clubs.8i.lie_deg",
+            "variants.standard.clubs.8i.length_in",
+            "variants.standard.clubs.8i.swing_weight",
+            "variants.standard.clubs.9i",
+            "variants.standard.clubs.9i.loft_deg",
+            "variants.standard.clubs.9i.lie_deg",
+            "variants.standard.clubs.9i.length_in",
+            "variants.standard.clubs.9i.swing_weight",
+            "variants.standard.clubs.pw",
+            "variants.standard.clubs.pw.loft_deg",
+            "variants.standard.clubs.pw.lie_deg",
+            "variants.standard.clubs.pw.length_in",
+            "variants.standard.clubs.pw.swing_weight",
+            "variants.standard.clubs.sw",
+            "variants.standard.clubs.sw.loft_deg",
+            "variants.standard.clubs.sw.lie_deg",
+            "variants.standard.clubs.sw.length_in",
+            "variants.standard.clubs.sw.swing_weight",
+            "variants.standard.clubs.putter",
+            "variants.standard.clubs.putter.loft_deg",
+            "variants.standard.clubs.putter.lie_deg",
+            "variants.standard.clubs.putter.length_in",
+            "variants.petite.clubs.driver",
+            "variants.petite.clubs.driver.loft_deg",
+            "variants.petite.clubs.driver.lie_deg",
+            "variants.petite.clubs.driver.length_in",
+            "variants.petite.clubs.driver.swing_weight",
+            "variants.petite.clubs.5w",
+            "variants.petite.clubs.5w.loft_deg",
+            "variants.petite.clubs.5w.lie_deg",
+            "variants.petite.clubs.5w.length_in",
+            "variants.petite.clubs.5w.swing_weight",
+            "variants.petite.clubs.5h",
+            "variants.petite.clubs.5h.loft_deg",
+            "variants.petite.clubs.5h.lie_deg",
+            "variants.petite.clubs.5h.length_in",
+            "variants.petite.clubs.5h.swing_weight",
+            "variants.petite.clubs.7i",
+            "variants.petite.clubs.7i.loft_deg",
+            "variants.petite.clubs.7i.lie_deg",
+            "variants.petite.clubs.7i.length_in",
+            "variants.petite.clubs.7i.swing_weight",
+            "variants.petite.clubs.8i",
+            "variants.petite.clubs.8i.loft_deg",
+            "variants.petite.clubs.8i.lie_deg",
+            "variants.petite.clubs.8i.length_in",
+            "variants.petite.clubs.8i.swing_weight",
+            "variants.petite.clubs.9i",
+            "variants.petite.clubs.9i.loft_deg",
+            "variants.petite.clubs.9i.lie_deg",
+            "variants.petite.clubs.9i.length_in",
+            "variants.petite.clubs.9i.swing_weight",
+            "variants.petite.clubs.pw",
+            "variants.petite.clubs.pw.loft_deg",
+            "variants.petite.clubs.pw.lie_deg",
+            "variants.petite.clubs.pw.length_in",
+            "variants.petite.clubs.pw.swing_weight",
+            "variants.petite.clubs.sw",
+            "variants.petite.clubs.sw.loft_deg",
+            "variants.petite.clubs.sw.lie_deg",
+            "variants.petite.clubs.sw.length_in",
+            "variants.petite.clubs.sw.swing_weight",
+            "variants.petite.clubs.putter",
+            "variants.petite.clubs.putter.loft_deg",
+            "variants.petite.clubs.putter.lie_deg",
+            "variants.petite.clubs.putter.length_in"
+          ]
+        },
+        {
+          "url": "https://nz.wilson.com/products/womens-aurora-complete-set-with-cart-bag",
+          "title": "Women's Aurora Complete Set With Cart Bag (Wilson NZ)",
+          "retrieved_at": "2026-12-01T02:35:36Z",
+          "fields": [
+            "variants.standard.clubs.driver",
+            "variants.standard.clubs.driver.set_composition",
+            "variants.standard.clubs.5w",
+            "variants.standard.clubs.5w.set_composition",
+            "variants.standard.clubs.5h",
+            "variants.standard.clubs.5h.set_composition",
+            "variants.standard.clubs.7i",
+            "variants.standard.clubs.7i.set_composition",
+            "variants.standard.clubs.8i",
+            "variants.standard.clubs.8i.set_composition",
+            "variants.standard.clubs.9i",
+            "variants.standard.clubs.9i.set_composition",
+            "variants.standard.clubs.pw",
+            "variants.standard.clubs.pw.set_composition",
+            "variants.standard.clubs.sw",
+            "variants.standard.clubs.sw.set_composition",
+            "variants.standard.clubs.putter",
+            "variants.standard.clubs.putter.set_composition",
+            "variants.petite.clubs.driver",
+            "variants.petite.clubs.driver.set_composition",
+            "variants.petite.clubs.5w",
+            "variants.petite.clubs.5w.set_composition",
+            "variants.petite.clubs.5h",
+            "variants.petite.clubs.5h.set_composition",
+            "variants.petite.clubs.7i",
+            "variants.petite.clubs.7i.set_composition",
+            "variants.petite.clubs.8i",
+            "variants.petite.clubs.8i.set_composition",
+            "variants.petite.clubs.9i",
+            "variants.petite.clubs.9i.set_composition",
+            "variants.petite.clubs.pw",
+            "variants.petite.clubs.pw.set_composition",
+            "variants.petite.clubs.sw",
+            "variants.petite.clubs.sw.set_composition",
+            "variants.petite.clubs.putter",
+            "variants.petite.clubs.putter.set_composition"
+          ]
+        },
+        {
+          "url": "https://golfbusinessnews.com/news/new-products/wilson-launches-premium-package-set-for-women/",
+          "title": "Golf Business News: Wilson launches premium package set for women (3 March 2026)",
+          "retrieved_at": "2026-12-01T02:35:36Z",
+          "fields": [
+            "variants.standard.clubs.driver.loft_deg",
+            "variants.standard.clubs.driver.head_type",
+            "variants.standard.clubs.7i.head_type",
+            "variants.standard.clubs.8i.head_type",
+            "variants.standard.clubs.9i.head_type",
+            "variants.standard.clubs.pw.head_type",
+            "variants.standard.clubs.sw.head_type",
+            "variants.petite.clubs.driver.loft_deg",
+            "variants.petite.clubs.driver.head_type",
+            "variants.petite.clubs.7i.head_type",
+            "variants.petite.clubs.8i.head_type",
+            "variants.petite.clubs.9i.head_type",
+            "variants.petite.clubs.pw.head_type",
+            "variants.petite.clubs.sw.head_type"
+          ]
+        },
+        {
+          "url": "https://www.wilson.com/en-us/products/womens-aurora-complete-set-with-cart-bag-wg1r0422",
+          "title": "Women's Aurora Complete Set With Cart Bag",
+          "retrieved_at": "2026-12-01T02:35:36Z",
+          "fields": [
+            "variants.standard",
+            "variants.petite"
+          ]
+        },
+        {
+          "url": "https://www.wilson.com/en-us/products/womens-aurora-complete-set-with-stand-bag-wg1r0421",
+          "title": "Women's Aurora Complete Set With Stand Bag",
+          "retrieved_at": "2026-12-01T02:35:36Z",
+          "fields": [
+            "variants.standard"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T02:35:36Z",
+      "raw_dir": "raw/club-set-wilson-aurora-2026",
+      "notes": "The product pages title it Women's Aurora Complete Set. The series cell is Aurora, so the stored model stays Aurora. Wilson NZ lists the configuration DRIVER, 5FW, 5HY, 6HY, 7-PW, SW, PUTTER. The 6-hybrid is printed and left out, because there is no 6-hybrid slot. Its retailer row is 30°, lie 60°, standard 38.25\", petite 38\", C9, and those figures are not stored. There is no gap wedge between PW and SW. Standard and Petite are variants because the cart-bag SKUs name both and the retailer prints a length for each. Lofts, lies and swing weights are the same on both and are this table's figures. The putter's swing-weight cell is N/A, so it is blank. The news page prints the driver loft as 13*, which matches the table's 13°. The news calls the driver a titanium construction paired with a forged face, and the irons over-sized deep cavity-back. Those words are the head types. The set also holds a wood, hybrids and a putter, so the set's head shape is blank. No page names one shaft or one grip. The news names the putter INFINITE Aurora. Its loft and lie are this table's 3° and 71°, and they are not another putter's. The cart page's bag type cell is Cart and the stand page's is Carry. The news calls the second bag a stand bag. Bag type is not this finding. Sandrift is a colour name and no hex is printed. The price is not stored. The news dates the launch 3 March 2026. That date is not a spec field."
+    },
+    {
       "finding_id": "club-set-wilson-dynapwr-forged-2026",
       "kind": "club_set",
       "make": "Wilson",
@@ -34365,6 +34892,109 @@
       "retrieved_at": "2026-12-01T02:16:34Z",
       "raw_dir": "raw/club-set-wilson-dynapwr-max-2026",
       "notes": "Four loft rows, so four variants and no base club. The stored model is the page's DYNAPWR Max+. The sweep item said Dynapwr Max+. The standard product (WG1P0389) names one shaft, True Temper Lin-Q Power-Core Blue, and the Shaft Model cell is Lin-Q Power-Core Blue. Its SKUs are S, R and A, so flex is blank. The 12.0° LITE is its own product (WG1P0390) and names one shaft, UST Mamiya Helium NCT 4. Its only SKU is L, and a review calls that flex Lite, which is not a stored flex. Both pages name one grip, Lamkin Crossline 360 Black. Lie is 57.0° on every row. Length is 45.75\" on the 9.0°, 10.5° and 12.0°, and 44.75\" on the 12.0° LITE. Swing weight is D3.5 on the first three and D0 on the LITE. Each product page says a 6-way adjustable hosel and prints no loft range. The 26 g figure is the flippable rear weight, not a head weight. Volume is 460 and has no field. Shaft weight is not printed. Today's Golfer dates the launch at Jan 29, 2026, and calls the standard shaft UST LIN-Q. The maker's page says True Temper, so the maker's name is stored. That date is not a spec field. The price is not stored."
+    },
+    {
+      "finding_id": "club-set-wilson-infinite-zero-torque-2026",
+      "kind": "club_set",
+      "make": "Wilson",
+      "model": "Infinite Zero Torque",
+      "model_year": 2026,
+      "variants": [
+        {
+          "id": "the-606",
+          "name": "The 606",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Wilson",
+              "model": "Infinite Zero Torque",
+              "model_year": 2026,
+              "head_type": "mid-mallet",
+              "shaft_model": "Black Pvd",
+              "shaft_material": "steel",
+              "grip": "Midsize"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        },
+        {
+          "id": "lakeview",
+          "name": "Lakeview",
+          "clubs": [
+            {
+              "club": "putter",
+              "make": "Wilson",
+              "model": "Infinite Zero Torque",
+              "model_year": 2026,
+              "head_type": "half-moon",
+              "shaft_model": "Black Pvd",
+              "shaft_material": "steel",
+              "grip": "Midsize"
+            }
+          ],
+          "appearance": {
+            "head_shape": "mallet_putter"
+          }
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-the-606-wg1p0391",
+          "title": "Infinite Zero Torque The 606",
+          "retrieved_at": "2026-12-01T02:29:53Z",
+          "fields": [
+            "variants.the-606",
+            "variants.the-606.clubs.putter",
+            "variants.the-606.clubs.putter.head_type",
+            "variants.the-606.clubs.putter.shaft_model",
+            "variants.the-606.clubs.putter.shaft_material",
+            "variants.the-606.clubs.putter.grip",
+            "variants.the-606.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://www.wilson.com/en-us/products/infinite-zero-torque-lakeview-wg1p0392",
+          "title": "Infinite Zero Torque Lakeview",
+          "retrieved_at": "2026-12-01T02:29:53Z",
+          "fields": [
+            "variants.lakeview",
+            "variants.lakeview.clubs.putter",
+            "variants.lakeview.clubs.putter.head_type",
+            "variants.lakeview.clubs.putter.shaft_model",
+            "variants.lakeview.clubs.putter.shaft_material",
+            "variants.lakeview.clubs.putter.grip",
+            "variants.lakeview.appearance.head_shape"
+          ]
+        },
+        {
+          "url": "https://golfwrx.com/774441/wilson-announces-zero-torque-infinite-putters/",
+          "title": "GolfWRX: Wilson announces Zero Torque Infinite putters (10 March 2026)",
+          "retrieved_at": "2026-12-01T02:29:53Z",
+          "fields": [
+            "variants.the-606",
+            "variants.lakeview"
+          ]
+        },
+        {
+          "url": "https://www.golfshake.com/news/view/22569/Wilson_launches_new_INFINITE_Zero_Torque_putters.html",
+          "title": "Golfshake: Wilson launches new INFINITE Zero Torque putters (10 March 2026)",
+          "retrieved_at": "2026-12-01T02:29:53Z",
+          "fields": [
+            "variants.the-606",
+            "variants.lakeview"
+          ]
+        }
+      ],
+      "method": {
+        "kind": "agent",
+        "tool": "claude-code",
+        "model": "grok-4.7"
+      },
+      "retrieved_at": "2026-12-01T02:29:53Z",
+      "raw_dir": "raw/club-set-wilson-infinite-zero-torque-2026",
+      "notes": "The product pages title the heads Infinite Zero Torque The 606 and Infinite Zero Torque Lakeview. The stored model stays Infinite Zero Torque. The 606 page calls it a mid-mallet and its table says Putter Type Mallet, so the shape is a mallet. The same table says Head Shape Large Mallet, which is the same shape and is not a second type. Lakeview's page calls it a half-moon and its table says Putter Type Mallet, so the shape is a mallet. GolfWRX calls the 606 a compact winged-mallet, and that phrase is not the stored head type. Each page names one shaft, Black Pvd, and the material cell is Steel. The manufacturer cell repeats Black Pvd and is not a second shaft. The grip model cell is Midsize and the manufacturer cell is Infinite. GolfWRX and Golfshake say Wilson Premium Midsize, which is not the table's words, so that name is not stored. Each page's length cell is 35 in and the SKU table also lists 34 in, so length is blank. Loft, lie, head weight and offset are not printed. One degree of forward shaft lean is not a loft. Toe Hang Zero Torque is not a degree. The overview says premium black PVD and the technology line says a two tone PVD anti-glare finish, so finish is blank. Composition 100% Steel is not a head weight. The price is not stored. The product pages print no year. GolfWRX and Golfshake date the launch 10 March 2026. That date is not a spec field. Search listed Infinite Women ZT 606 and Infinite Women ZT Lakeview under their own names. Those pages were not read, so they are not variants. The news pages print 34 and 35 only."
     },
     {
       "finding_id": "club-set-wilson-staff-model-blade-2026",
