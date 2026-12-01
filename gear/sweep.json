@@ -4854,7 +4854,8 @@
       "type": "driver",
       "source": "https://golf.com/gear/drivers/cobras-king-tec-mini-driver-months-tour-testing",
       "note": "mini driver; search reports pre-order Jan 12 and retail Jan 16, 2026; page not fetched (403)",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-king-tec-mini-driver-2026"
     },
     {
       "id": "club-set-cobra-optm-driver-2026",
@@ -4866,7 +4867,8 @@
       "type": "driver",
       "source": "https://www.pgatour.com/article/news/equipment-report/2026/01/13/cobra-launches-new-optm-drivers-metalwoods-with-switch-in-industry-focus-product-inertia-rickie-fowler",
       "note": "LS, X, MAX-K, MAX-D; retail Jan 20, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-optm-driver-2026"
     },
     {
       "id": "club-set-cobra-air-x-fairway-2022",
@@ -4950,7 +4952,8 @@
       "type": "fairway",
       "source": "https://golf.com/gear/drivers/cobra-optm-drivers-fairway-woods-hybrids",
       "note": "retail Jan 20, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-optm-fairway-2026"
     },
     {
       "id": "club-set-cobra-air-x-hybrid-2022",
@@ -5059,7 +5062,8 @@
       "type": "hybrid",
       "source": "https://golf.com/gear/drivers/cobra-optm-drivers-fairway-woods-hybrids",
       "note": "retail Jan 20, 2026",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-cobra-optm-hybrid-2026"
     },
     {
       "id": "club-set-cobra-king-tec-utility-2023",

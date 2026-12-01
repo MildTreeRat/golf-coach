@@ -1,0 +1,79 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Cobra",
+    "model": "OPTM Fairway",
+    "model_year": 2026,
+    "notes": "retail Jan 20, 2026. Start: https://golf.com/gear/drivers/cobra-optm-drivers-fairway-woods-hybrids"
+  },
+  "searches": [
+    {
+      "query": "Cobra OPTM fairway wood 2026 specifications loft lie length site:cobragolf.com",
+      "results": [
+        {
+          "title": "OPTM LS Titanium Fairway – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/optm-ls-titanium-fairway"
+        },
+        {
+          "title": "OPTM X Fairway – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/optm-x-fairway"
+        },
+        {
+          "title": "OPTM MAX Fairway – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/optm-max-fairway"
+        },
+        {
+          "title": "OPTM Fairways – COBRA Golf",
+          "url": "https://www.cobragolf.com/collections/optm-fairways"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.cobragolf.com/products/optm-ls-titanium-fairway",
+      "title": "OPTM LS Titanium Fairway – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "OPTM LS Titanium Fairway – COBRA Golf\n\nThe OPTM LS fairway features an adjustable weighting system with three discrete weights (14g, 11g, 3g).\n\nTitanium Construction with Tungsten produces dangerous levels of distance and forgiveness. Strategic placement of 37.5g of Tungsten in the heel and toe.\n\nFutureFit33™ offers 33 loft & lie settings. Adjust by ±2 degrees in any direction.\n\nLoft Options\n3 (14.5), 3HF (16.0), 5 (17.0)\n\n| CLUB | LOFT | LOFT RANGE (FF33) ±2° | STD LIE | LIE RANGE (FF33) ±2° | VOLUME | LENGTH | SWING WEIGHT | RH/LH | GRAPHITE FLEX/SHAFT |\n| 3 | 14.5° | 12.5° - 16.5° | 56.0° | 54.0° - 58.0° | 184.0 cc | 43.25\" | D3.5 | RH/LH* | X, S - MCA Kai'li Dark Waves White 60 |\n| 3 HF | 16.0° | 14.0° - 18.0° | 56.0° | 54.0° - 58.0° | 183.0 cc | 43.25\" | D3.5 | RH/LH* | X, S - MCA Kai'li Dark Waves White 60 |\n| 5 | 17.5° | 15.0° - 19.0° | 56.5° | 54.5° - 58.5° | 171.0 cc | 42.50\" | D3.5 | RH/LH* | S - MCA Kai'li Dark Waves White 60 |\n\n| FLEX | WEIGHT |\n| X | 69g |\n| S | 68g |\n",
+      "read": {}
+    },
+    {
+      "url": "https://www.cobragolf.com/products/optm-x-fairway",
+      "title": "OPTM X Fairway – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "OPTM X Fairway – COBRA Golf\n\nThe OPTM X fairway features an adjustable weighting system with 2 adjustable weights (11g, 3g).\n\nFutureFit33™ offers 33 loft & lie settings. Adjust by ±2 degrees in any direction.\n\n| CLUB | LOFT | LOFT RANGE (FF33) ±2° | STD LIE | LIE RANGE | VOLUME | LENGTH | SWING WEIGHT | RH/LH | GRAPHITE FLEX/SHAFT |\n| 3 | 15.0° | 13.0° - 17.0° | 58.0° | 56.0° - 60.0° | 180.0 cc | 43.25\" | D2.5 | RH/LH | X, S, R - MCA Kai'li Dark Waves Blue 60 |\n| 3 HF | 16.5° | 14.5° - 18.5° | 58.0° | 56.0° - 60.0° | 182.0 cc | 43.25\" | D2 | RH/LH | S, R - MCA Kai'li Dark Waves Blue 60 |\n| 5 | 18.0° | 16.0° - 20.0° | 58.8° | 56.8° - 60.8° | 169.0 cc | 42.50\" | D3 | RH/LH* | S, R - MCA Kai'li Dark Waves Blue 60 |\n| 7 | 21.0° | 19.0° - 23.0° | 58.8° | 56.8° - 60.8° | 163.0 cc | 42.00\" | D4 | RH/LH* | S, R - MCA Kai'li Dark Waves Blue 60 |\n| 9 | 24.0° | 22.0° - 26.0° | 58.8° | 56.8° - 60.8° | 159.0 cc | 41.50\" | D4 | RH | S, R - MCA Kai'li Dark Waves Blue 60 |\n",
+      "read": {}
+    },
+    {
+      "url": "https://www.cobragolf.com/products/optm-max-fairway",
+      "title": "OPTM MAX Fairway – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "OPTM MAX Fairway – COBRA Golf\n\nThe OPTM MAX fairway features an adjustable weighting system with 2 adjustable weights (14g, 3g).\n\nFutureFit33™ offers 33 loft & lie settings. Adjust by ±2 degrees in any direction.\n\n| CLUB | LOFT | LOFT RANGE (FF33) ±2° | STD LIE | LIE RANGE | VOLUME | LENGTH | SWING WEIGHT | RH/LH | GRAPHITE FLEX/SHAFT |\n| 3 | 15.5° | 13.5° - 17.5° | 58.5° | 56.5° - 60.5° | 182.0 cc | 43.25\" | D1 | RH/LH | S, R, A - MCA Kai'li Dark Waves Red 50 |\n| 5 | 18.5° | 16.5° - 20.5° | 60.3° | 58.3° - 62.3° | 167.0 cc | 42.50\" | D0 | RH/LH* | S, R, A - MCA Kai'li Dark Waves Red 50 |\n| 7 | 21.5° | 19.5° - 23.5° | 61.0° | 59.0° - 63.0° | 164.0 cc | 42.00\" | D1 | RH/LH* | R, A - MCA Kai'li Dark Waves Red 50 |\n| 9 | 24.5° | 22.5° - 26.5° | 61.8° | 59.8° - 63.8° | 163.0 cc | 41.50\" | D1 | RH | R, A - MCA Kai'li Dark Waves Red 50 |\n",
+      "read": {}
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/optm-fairways",
+      "title": "OPTM Fairways – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "OPTM Fairways – COBRA Golf\n\n### OPTM LS Titanium Fairway\nOPTM LS Titanium Fairway\n2026 Fairway\n\n### OPTM X Fairway\nOPTM X Fairway\n2026 Fairway\n\n### OPTM MAX Fairway\nOPTM MAX Fairway\n2026 Fairway\n\n### Women's OPTM MAX Fairway\nWomen's OPTM MAX Fairway\n2026 Fairway\n",
+      "read": {}
+    }
+  ],
+  "conversions": [
+    {
+      "path": "variants.ls-5.clubs.5w.shaft_weight_g",
+      "printed": "68g",
+      "value": 68.0,
+      "rule": "grams as printed"
+    }
+  ],
+  "dated_by": {
+    "url": "https://www.cobragolf.com/collections/optm-fairways",
+    "words": "OPTM LS Titanium Fairway / 2026 Fairway, and the same label under X and MAX"
+  },
+  "answer": "FOUND club-set-cobra-optm-fairway-2026: 10 variants. 9-wood left out. Women's table not read."
+}

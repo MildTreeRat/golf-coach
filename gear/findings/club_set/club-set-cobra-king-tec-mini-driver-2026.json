@@ -1,0 +1,81 @@
+{
+  "finding_id": "club-set-cobra-king-tec-mini-driver-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "KING TEC Mini Driver",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "driver",
+      "make": "Cobra",
+      "model": "KING TEC Mini Driver",
+      "model_year": 2026,
+      "head_type": "mini driver",
+      "loft_deg": 13.5,
+      "lie_deg": 58.5,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        11.5,
+        15.5
+      ],
+      "shaft_model": "MCA Kai'li Dark Waves Blue 60",
+      "shaft_material": "graphite",
+      "length_in": 43.75
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/king-tec-mini-driver",
+      "title": "KING TEC Mini Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "clubs.driver",
+        "clubs.driver.head_type",
+        "clubs.driver.loft_deg",
+        "clubs.driver.lie_deg",
+        "clubs.driver.adjustable_hosel",
+        "clubs.driver.loft_range_deg",
+        "clubs.driver.shaft_model",
+        "clubs.driver.shaft_material",
+        "clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/en-eu/products/king-tec-mini-driver",
+      "title": "KING TEC Mini Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "clubs.driver",
+        "clubs.driver.head_type",
+        "clubs.driver.loft_deg",
+        "clubs.driver.lie_deg",
+        "clubs.driver.adjustable_hosel",
+        "clubs.driver.loft_range_deg",
+        "clubs.driver.shaft_model",
+        "clubs.driver.shaft_material",
+        "clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/golf-clubs-drivers",
+      "title": "Golf Clubs - Drivers – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:27:05Z",
+  "raw_dir": "raw/club-set-cobra-king-tec-mini-driver-2026",
+  "notes": "One driver at 13.5°, so there is no variant. The sweep item is King Tec-MD. The product page heads the model KING TEC Mini Driver, which is the name stored. The drivers collection labels that product 2026 Driver. The product page prints no year and no retail day, so the sweep note's 12 January and 16 January are not stored. Flex is X, S and R, so flex is blank. Shaft weight is 66.5g on X and S and 64.5g on R, so weight is blank. The table prints RH only. The 12g and 2g weights are movable and are not a head weight. The prose says 303cc and the table says 300.0 cc, and volume has no field. The grip and the swing weight are not printed. FutureFit33 is 33 settings; the stored loft range is the printed 11.5° to 15.5°. The EU product page prints the same specification table."
+}

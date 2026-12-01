@@ -1,0 +1,52 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Cobra",
+    "model": "OPTM Hybrid",
+    "model_year": 2026,
+    "notes": "retail Jan 20, 2026. Start: https://golf.com/gear/drivers/cobra-optm-drivers-fairway-woods-hybrids"
+  },
+  "searches": [
+    {
+      "query": "Cobra OPTM hybrid 2026 specifications loft lie length site:cobragolf.com",
+      "results": [
+        {
+          "title": "OPTM Hybrid – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/optm-hybrid"
+        },
+        {
+          "title": "OPTM Hybrids – COBRA Golf",
+          "url": "https://www.cobragolf.com/collections/optm-hybrids"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.cobragolf.com/products/optm-hybrid",
+      "title": "OPTM Hybrid – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "OPTM Hybrid – COBRA Golf\n\n# OPTM Hybrid\n\nFutureFit33™ offers 33 loft & lie settings for optimized ball flight, tighter dispersion, and more distance. Adjust by ±2 degrees in any direction, with SMARTPAD® keeping the face square at every setting.\n\nThe OPTM hybrid features a fixed back weight that positions the CG low and back to maximize MOI, increase launch, and provide a steeper landing angle into greens.\n\n| CLUB | LOFT | LOFT RANGE (FF33) ±2° | STD LIE | LIE RANGE (FF33) ±2° | VOLUME | LENGTH | SWING WEIGHT | RH/LH | GRAPHITE FLEX/SHAFT |\n| 3H | 18.0° | 16.0° - 20.0° | 58.0° | 56.0° - 60.0° | 124.0 cc | 40.88\" | D1.5 | RH/LH | S - KBS PGH 85 R - KBS PGH 75 |\n| 4H | 21.0° | 19.0° - 23.0° | 58.5° | 56.5° - 60.5° | 123.0 cc | 40.25\" | D1.5 | RH/LH | S - KBS PGH 85 R - KBS PGH 75 A - KBS PGH 65 |\n| 4H | 21.0° | 19.0° - 23.0° | 58.5° | 56.5° - 60.5° | 123.0 cc | 40.25\" | D1.5 | LH | S - KBS PGH 85 R - KBS PGH 75 |\n| 5H | 24.0° | 22.0° - 26.0° | 59.0° | 57.0° - 61.0° | 123.0 cc | 39.63\" | D1.5 | RH | S - KBS PGH 85 R - KBS PGH 75 A - KBS PGH 65 |\n| 5H | 24.0° | 22.0° - 26.0° | 59.0° | 57.0° - 61.0° | 123.0 cc | 39.63\" | D1.5 | LH | R - KBS PGH 75 |\n| 6H | 28.0° | 26.0° - 30.0° | 59.5° | 57.5° - 61.5° | 122.0 cc | 39.00\" | D1.5 | RH | R - KBS PGH 75 A - KBS PGH 65 |\n\n#### KBS PGH\nThe KBS Players Graphite Hybrid PGH ... enabling playability beyond the universal standard for graphite hybrid shafts.\n| FLEX | WEIGHT |\n| S | 85g |\n| R | 75g |\n| A | 65g |\n",
+      "read": {
+        "clubs.3h.length_in": "40.88\""
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/optm-hybrids",
+      "title": "OPTM Hybrids – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "# OPTM Hybrids\n\n### OPTM Hybrid\n\nOPTM Hybrid\n\n2026 Hybrid\n\n### Women's OPTM Hybrid\n\nWomen's OPTM Hybrid\n\n2026 Hybrid\n",
+      "read": {
+        "year": "2026 Hybrid"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.cobragolf.com/collections/optm-hybrids",
+    "words": "OPTM Hybrid / 2026 Hybrid"
+  },
+  "answer": "FOUND club-set-cobra-optm-hybrid-2026: 3 slots. 6H left out. Shaft blank. Swing weight D1.5."
+}

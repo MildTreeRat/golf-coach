@@ -1,0 +1,115 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "Cobra",
+    "model": "King Tec-MD",
+    "model_year": 2026,
+    "notes": "mini driver; search reports pre-order Jan 12 and retail Jan 16, 2026; page not fetched (403). Start: https://golf.com/gear/drivers/cobras-king-tec-mini-driver-months-tour-testing"
+  },
+  "searches": [
+    {
+      "query": "Cobra KING TEC-MD mini driver 2026 official specs loft lie length",
+      "results": [
+        {
+          "title": "KING TEC Mini Driver – COBRA Golf",
+          "url": "https://www.cobragolf.com/en-eu/products/king-tec-mini-driver"
+        },
+        {
+          "title": "Cobra KING TEC MD - Mini Driver - Customclubs.eu",
+          "url": "https://www.customclubs.eu/en/golf-clubs/drivers/cobra-king-tec-md-mini-driver/"
+        },
+        {
+          "title": "Cobra KING TEC Mini Driver",
+          "url": "https://www.golfbox.com.au/clubs/cobra-king-tec-mini-driver/"
+        },
+        {
+          "title": "Cobra KING TEC Custom Fit Mini Driver | Golf USA",
+          "url": "https://golfusa.com/product/cobra-king-tec-custom-fit-mini-driver/"
+        },
+        {
+          "title": "Cobra King Tec Mini Driver",
+          "url": "https://austads.com/products/cobra-king-tec-mini-driver"
+        }
+      ]
+    },
+    {
+      "query": "Cobra KING TEC Mini Driver 2026 launch retail January site:cobragolf.com",
+      "results": [
+        {
+          "title": "2026 Golf Expo Products – COBRA Golf",
+          "url": "https://www.cobragolf.com/collections/2026-golf-expo-products"
+        },
+        {
+          "title": "Golf Clubs - Drivers – COBRA Golf",
+          "url": "https://www.cobragolf.com/collections/golf-clubs-drivers"
+        },
+        {
+          "title": "KING TEC Mini Driver – COBRA Golf",
+          "url": "https://www.cobragolf.com/products/king-tec-mini-driver"
+        },
+        {
+          "title": "Trade In Bonus Promotion Terms – COBRA Golf",
+          "url": "https://www.cobragolf.com/pages/trade-in-bonus-promotion-terms"
+        },
+        {
+          "title": "KING TEC – COBRA Golf",
+          "url": "https://www.cobragolf.com/collections/king-tec"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.cobragolf.com/products/king-tec-mini-driver",
+      "title": "KING TEC Mini Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "KING TEC Mini Driver – COBRA Golf\n\n \n\n# KING TEC Mini Driver\n\n $479.00 \n\nLoft\n\nFutureFit33™ Setting ? \n\nFutureFit33™\n\n 33 unique loft & lie settings to optimize your ball flight, minimize your miss, and maximize your distance. \n\n Model KING TEC Mini Driver Hand - FutureFit33 - \n\n Shaft Flex - Shaft - Length - \n\n Grip Type - Grip - Grip Options - Grip Orientation - \n\nCustom club builds ship in 3-5 business days.\n\nDescription\n\nThe KING TEC Mini Driver offers modern golfers more options off the tee. With its compact 303cc design, the TEC Mini provides versatility for a wide range of players who seek not only distance but also enhanced accuracy and confidence with their driver. Whether you are replacing an ineffective fairway wood or your current driver, the TEC Mini delivers exceptional playability, combining forgiveness and control in a small yet powerful package.\n\nTrade-In Your Old Clubs\n\nGet an instant estimate for your used clubs, add them to your cart, and put the value toward new clubs.\n\nTrade-In Program\n\n Customers say \n\n## Control Is KING\n\nThe 303cc mini driver delivers precise control and unmatched versatility, giving you more confidence to shape shots, hit fairways, and tackle any course with ease. A compact design that gives you a straighter and safer option off the tee.\n\n## Shaped to Square\n\nA smaller footprint is easier to square at impact and inspires more confidence from the tee or from the fairway.\n\n \n\n### Built for Control\n\nA short build (43.75) is easier to control and make centered contact. It is conveniently compatable with any 3-wood (FutureFit33) shaft so you can optimize your driver for tighter dispersion off the tee, and is versatile enough to use from the fairway as well.\n\n \n\n### Peak Flight\n\nA low, back CG is achieved using internal weighting and two exterior 12g and 2g weights. This forgiving design promotes high launch and added carry distance without adding spin. The two external weights are interchangeable in the front or back positions to fine tune launch and spin to the desired performance.\n\n \n\n### Stability + Forgiveness\n\nA multi-material construction features a Titanium body & PWRSHELL H.O.T Face, and carbon crown designed for maximum stability and forgiveness on off-center hits. This results in straighter ball flights and tighter dispersion from the tee or from the fairway for next level accuracy.\n\n## Fine-Tuned Fitting With FutureFit33\n\nFutureFit33™ features 33 unique loft & lie settings to optimize your ball flight, minimize your miss, and maximize your distance. Loft & lie can be adjusted by +/- 2 degrees in any direction, allowing for the ultimate fine-tuned fitting customization, while the innovative SMARTPAD® design enables the face angle to remain square regardless of the setting.\n\n### Product Specifications\n\n| LOFT | LOFT RANGE (FF33) ±2° | STD LIE | LIE RANGE (FF33) ±2° | VOLUME | LENGTH | RH/LH | GRAPHITE FLEX/SHAFT |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 13.5° | 11.5° - 15.5° | 58.5° | 56.5° - 60.5° | 300.0 cc | 43.75\" | RH | X, S, R - MCA Kai'li Dark Waves Blue 60 |\n\n *Select head/shaft/flex offerings are custom only (see product options in drop down selection) \n\n#### MCA Kai'li Dark Waves Blue 60\n\nA modern, mid launching mid spinning shaft built to provide the stability demanded by stronger swings and heavier head weights.\n\n| FLEX | WEIGHT | LAUNCH | SPIN | TIP |\n| --- | --- | --- | --- | --- |\n| X | 66.5g | MID | MID | 0.335 |\n| S | 66.5g | MID | MID | 0.335 |\n| R | 64.5g | MID | MID | 0.335 |\n",
+      "read": {
+        "clubs.driver.head_type": "mini driver",
+        "clubs.driver.loft_deg": "13.5°",
+        "clubs.driver.lie_deg": "58.5°",
+        "clubs.driver.adjustable_hosel": "Loft & lie can be adjusted by +/- 2 degrees",
+        "clubs.driver.loft_range_deg": "11.5° - 15.5°",
+        "clubs.driver.shaft_model": "MCA Kai'li Dark Waves Blue 60",
+        "clubs.driver.shaft_material": "GRAPHITE FLEX/SHAFT",
+        "clubs.driver.length_in": "43.75\"",
+        "appearance.head_shape": "KING TEC Mini Driver"
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/en-eu/products/king-tec-mini-driver",
+      "title": "KING TEC Mini Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "KING TEC Mini Driver – COBRA Golf\n\n \n\n# KING TEC Mini Driver\n\nThe KING TEC Mini Driver offers modern golfers more options off the tee. With its compact 303cc design, the TEC Mini provides versatility for a wide range of players who seek not only distance but also enhanced accuracy and confidence with their driver. Whether you are replacing an ineffective fairway wood or your current driver, the TEC Mini delivers exceptional playability, combining forgiveness and control in a small yet powerful package.\n\n Customers say \n\n## Control Is KING\n\nThe 303cc mini driver delivers precise control and unmatched versatility, giving you more confidence to shape shots, hit fairways, and tackle any course with ease. A compact design that gives you a straighter and safer option off the tee.\n\n## Shaped to Square\n\nA smaller footprint is easier to square at impact and inspires more confidence from the tee or from the fairway.\n\n \n\n### Built for Control\n\nA short build (43.75) is easier to control and make centered contact. It is conveniently compatable with any 3-wood (FutureFit33) shaft so you can optimize your driver for tighter dispersion off the tee, and is versatile enough to use from the fairway as well.\n\n \n\n### Peak Flight\n\nA low, back CG is achieved using internal weighting and two exterior 12g and 2g weights. This forgiving design promotes high launch and added carry distance without adding spin. The two external weights are interchangeable in the front or back positions to fine tune launch and spin to the desired performance.\n\n \n\n### Stability + Forgiveness\n\nA multi-material construction features a Titanium body & PWRSHELL H.O.T Face, and carbon crown designed for maximum stability and forgiveness on off-center hits. This results in straighter ball flights and tighter dispersion from the tee or from the fairway for next level accuracy.\n\n## Fine-Tuned Fitting With FutureFit33\n\nFutureFit33™ features 33 unique loft & lie settings to optimize your ball flight, minimize your miss, and maximize your distance. Loft & lie can be adjusted by +/- 2 degrees in any direction, allowing for the ultimate fine-tuned fitting customization, while the innovative SMARTPAD® design enables the face angle to remain square regardless of the setting.\n\n### Product Specifications\n\n| LOFT | LOFT RANGE (FF33) ±2° | STD LIE | LIE RANGE (FF33) ±2° | VOLUME | LENGTH | RH/LH | GRAPHITE FLEX/SHAFT |\n| --- | --- | --- | --- | --- | --- | --- | --- |\n| 13.5° | 11.5° - 15.5° | 58.5° | 56.5° - 60.5° | 300.0 cc | 43.75\" | RH | X, S, R - MCA Kai'li Dark Waves Blue 60 |\n\n *Select head/shaft/flex offerings are custom only (see product options in drop down selection) \n\n#### MCA Kai'li Dark Waves Blue 60\n\nA modern, mid launching mid spinning shaft built to provide the stability demanded by stronger swings and heavier head weights.\n\n| FLEX | WEIGHT | LAUNCH | SPIN | TIP |\n| --- | --- | --- | --- | --- |\n| X | 66.5g | MID | MID | 0.335 |\n| S | 66.5g | MID | MID | 0.335 |\n| R | 64.5g | MID | MID | 0.335 |\n",
+      "read": {
+        "clubs.driver.head_type": "mini driver",
+        "clubs.driver.loft_deg": "13.5°",
+        "clubs.driver.lie_deg": "58.5°",
+        "clubs.driver.adjustable_hosel": "Loft & lie can be adjusted by +/- 2 degrees",
+        "clubs.driver.loft_range_deg": "11.5° - 15.5°",
+        "clubs.driver.shaft_model": "MCA Kai'li Dark Waves Blue 60",
+        "clubs.driver.shaft_material": "GRAPHITE FLEX/SHAFT",
+        "clubs.driver.length_in": "43.75\"",
+        "appearance.head_shape": "KING TEC Mini Driver"
+      }
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/golf-clubs-drivers",
+      "title": "Golf Clubs - Drivers – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "used": true,
+      "quoted": "Golf Clubs - Drivers – COBRA Golf\n\n# Golf Clubs - Drivers\n\n- KING TEC Mini Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n New \n\n Add \n\n### KING TEC Mini Driver\n\nKING TEC Mini Driver\n\n2026 Driver\n\n $479.00 \n- OPTM LS Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM LS Driver\n\nOPTM LS Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- OPTM X Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM X Driver\n\nOPTM X Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- OPTM MAX-K Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM MAX-K Driver\n\nOPTM MAX-K Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- OPTM MAX-D Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM MAX-D Driver\n\nOPTM MAX-D Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- OPTM LS Tour Length Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM LS Tour Length Driver\n\nOPTM LS Tour Length Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- OPTM X Tour Length Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM X Tour Length Driver\n\nOPTM X Tour Length Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- Women's OPTM MAX-K Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### Women's OPTM MAX-K Driver\n\nWomen's OPTM MAX-K Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- Women's OPTM MAX-D Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### Women's OPTM MAX-D Driver\n\nWomen's OPTM MAX-D Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- Junior OPTM MAX-K Driver \n\n \n\nSale \n\n Add \n\n### Junior OPTM MAX-K Driver\n\nJunior OPTM MAX-K Driver\n\n2026 Driver\n\n Sale price $399.00 Regular price $599.00 \n- OPTM X Volition Driver - Limited Edition \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM X Volition Driver - Limited Edition\n\nOPTM X Volition Driver - Limited Edition\n\n2026 Driver\n\n Sale price $499.00 Regular price $699.00 \n- OPTM X Arnold Palmer Driver - Limited Edition \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM X Arnold Palmer Driver - Limited Edition\n\nOPTM X Arnold Palmer Driver - Limited Edition\n\n2026 Driver\n\n Sale price $499.00 Regular price $699.00 \n- OPTM X Palm Tree Crew Driver - Limited Edition \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM X Palm Tree Crew Driver - Limited Edition\n\nOPTM X Palm Tree Crew Driver - Limited Edition\n\n2026 Driver\n\n Sale price $499.00 Regular price $699.00 \n- OPTM X Realtree® Driver - Limited Edition \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### OPTM X Realtree® Driver - Limited Edition\n\nOPTM X Realtree® Driver - Limited Edition\n\n2026 Driver\n\n Sale price $499.00 Regular price $699.00 \n- DS-ADAPT X Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### DS-ADAPT X Driver\n\nDS-ADAPT X Driver\n\n2025 Driver\n\n Sale price $299.00 Regular price $549.00 \n- DS-ADAPT MAX-K Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### DS-ADAPT MAX-K Driver\n\nDS-ADAPT MAX-K Driver\n\n2025 Driver\n\n Sale price $299.00 Regular price $549.00 \n- DS-ADAPT LS Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### DS-ADAPT LS Driver\n\nDS-ADAPT LS Driver\n\n2025 Driver\n\n Sale price $299.00 Regular price $549.00 \n- DARKSPEED LS Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### DARKSPEED LS Driver\n\nDARKSPEED LS Driver\n\n2024 Driver\n\n Sale price $299.00 Regular price $549.00 \n- DARKSPEED X Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### DARKSPEED X Driver\n\nDARKSPEED X Driver\n\n2024 Driver\n\n Sale price $299.00 Regular price $549.00 \n- DS-ADAPT MAX-D Driver \n\nPrevious slide Next slide \n\n \n\n \n\n \n\n \n\n \n\nSale \n\n Add \n\n### DS-ADAPT MAX-D Driver\n\nDS-ADAPT MAX-D Driver\n\n2025 Driver\n\n Sale price $299.00 Regular price $549.00 \n",
+      "read": {
+        "appearance.head_shape": "2026 Driver"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.cobragolf.com/collections/golf-clubs-drivers",
+    "words": "KING TEC Mini Driver / 2026 Driver"
+  },
+  "answer": "FOUND club-set-cobra-king-tec-mini-driver-2026: 1 slot, loft 13.5 lie 58.5 length 43.75 shaft MCA Kai'li Dark Waves Blue 60 graphite, loft range 11.5-15.5, from the US and EU product pages; year from the drivers collection. Blank: flex (X, S, R), shaft weight (66.5g and 64.5g), grip, swing weight, head weight."
+}

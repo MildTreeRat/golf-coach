@@ -1,0 +1,96 @@
+{
+  "finding_id": "club-set-cobra-optm-hybrid-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "OPTM Hybrid",
+  "model_year": 2026,
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "Cobra",
+      "model": "OPTM Hybrid",
+      "model_year": 2026,
+      "loft_deg": 18.0,
+      "lie_deg": 58.0,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        16.0,
+        20.0
+      ],
+      "shaft_material": "graphite",
+      "length_in": 40.88,
+      "swing_weight": "D1.5"
+    },
+    {
+      "club": "4h",
+      "make": "Cobra",
+      "model": "OPTM Hybrid",
+      "model_year": 2026,
+      "loft_deg": 21.0,
+      "lie_deg": 58.5,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        19.0,
+        23.0
+      ],
+      "shaft_material": "graphite",
+      "length_in": 40.25,
+      "swing_weight": "D1.5"
+    },
+    {
+      "club": "5h",
+      "make": "Cobra",
+      "model": "OPTM Hybrid",
+      "model_year": 2026,
+      "loft_deg": 24.0,
+      "lie_deg": 59.0,
+      "adjustable_hosel": true,
+      "loft_range_deg": [
+        22.0,
+        26.0
+      ],
+      "shaft_material": "graphite",
+      "length_in": 39.63,
+      "swing_weight": "D1.5"
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/optm-hybrid",
+      "title": "OPTM Hybrid – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.adjustable_hosel",
+        "clubs.*.loft_range_deg",
+        "clubs.*.shaft_material",
+        "clubs.*.length_in",
+        "clubs.*.swing_weight",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/optm-hybrids",
+      "title": "OPTM Hybrids – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:27:05Z",
+  "raw_dir": "raw/club-set-cobra-optm-hybrid-2026",
+  "notes": "Three slots, 3H, 4H and 5H. The 6H is printed at 28.0°, lie 59.5°, length 39.00\" and swing weight D1.5, and it is left out because there is no 6-hybrid slot. Each stored row names more than one shaft, so the shaft, flex and weight are blank. The 5H left-hand row names only KBS PGH 75, and that is not stored as the shaft. Swing weight D1.5 is on every row. The column header is GRAPHITE, and the shaft section calls the KBS PGH a graphite hybrid shaft. The fixed back weight is printed with no gram figure. Women's OPTM Hybrid is a separate product on the collection and its table was not read. The product page prints no year. The collection labels OPTM Hybrid 2026 Hybrid. Length is 40.88\", 40.25\" and 39.63\" as printed."
+}

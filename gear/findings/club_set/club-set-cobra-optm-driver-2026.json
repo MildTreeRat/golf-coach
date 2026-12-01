@@ -1,0 +1,387 @@
+{
+  "finding_id": "club-set-cobra-optm-driver-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "OPTM Driver",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "ls-9-0",
+      "name": "LS 9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            7.0,
+            11.0
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "ls-10-5",
+      "name": "LS 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "x-9-0",
+      "name": "X 9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 57.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            7.0,
+            11.0
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "x-10-5",
+      "name": "X 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "max-k-9-0",
+      "name": "MAX-K 9.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 9.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            7.0,
+            11.0
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "max-k-10-5",
+      "name": "MAX-K 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "max-k-12-0",
+      "name": "MAX-K 12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 59.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            10.0,
+            14.0
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "max-d-10-5",
+      "name": "MAX-D 10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 61.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Red 50",
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "max-d-12-0",
+      "name": "MAX-D 12.0°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 61.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            10.0,
+            14.0
+          ],
+          "shaft_model": "MCA Vanquish 40",
+          "shaft_material": "graphite",
+          "length_in": 45.5,
+          "swing_weight": "D0"
+        }
+      ]
+    },
+    {
+      "id": "max-d-10-5-lite",
+      "name": "MAX-D 10.5° LITE",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 10.5,
+          "lie_deg": 61.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "max-d-12-0-lite",
+      "name": "MAX-D 12.0° LITE",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "Cobra",
+          "model": "OPTM Driver",
+          "model_year": 2026,
+          "loft_deg": 12.0,
+          "lie_deg": 61.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            8.5,
+            12.5
+          ],
+          "shaft_material": "graphite",
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/optm-ls-driver",
+      "title": "OPTM LS Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "variants.ls-9-0",
+        "variants.ls-9-0.clubs.driver",
+        "variants.ls-9-0.clubs.driver.loft_deg",
+        "variants.ls-9-0.clubs.driver.lie_deg",
+        "variants.ls-9-0.clubs.driver.adjustable_hosel",
+        "variants.ls-9-0.clubs.driver.loft_range_deg",
+        "variants.ls-9-0.clubs.driver.shaft_material",
+        "variants.ls-9-0.clubs.driver.length_in",
+        "variants.ls-10-5",
+        "variants.ls-10-5.clubs.driver",
+        "variants.ls-10-5.clubs.driver.loft_deg",
+        "variants.ls-10-5.clubs.driver.lie_deg",
+        "variants.ls-10-5.clubs.driver.adjustable_hosel",
+        "variants.ls-10-5.clubs.driver.loft_range_deg",
+        "variants.ls-10-5.clubs.driver.shaft_material",
+        "variants.ls-10-5.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/optm-x-driver",
+      "title": "OPTM X Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "variants.x-9-0",
+        "variants.x-9-0.clubs.driver",
+        "variants.x-9-0.clubs.driver.loft_deg",
+        "variants.x-9-0.clubs.driver.lie_deg",
+        "variants.x-9-0.clubs.driver.adjustable_hosel",
+        "variants.x-9-0.clubs.driver.loft_range_deg",
+        "variants.x-9-0.clubs.driver.shaft_material",
+        "variants.x-9-0.clubs.driver.length_in",
+        "variants.x-10-5",
+        "variants.x-10-5.clubs.driver",
+        "variants.x-10-5.clubs.driver.loft_deg",
+        "variants.x-10-5.clubs.driver.lie_deg",
+        "variants.x-10-5.clubs.driver.adjustable_hosel",
+        "variants.x-10-5.clubs.driver.loft_range_deg",
+        "variants.x-10-5.clubs.driver.shaft_material",
+        "variants.x-10-5.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/optm-max-k-driver",
+      "title": "OPTM MAX-K Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "variants.max-k-9-0",
+        "variants.max-k-9-0.clubs.driver",
+        "variants.max-k-9-0.clubs.driver.loft_deg",
+        "variants.max-k-9-0.clubs.driver.lie_deg",
+        "variants.max-k-9-0.clubs.driver.adjustable_hosel",
+        "variants.max-k-9-0.clubs.driver.loft_range_deg",
+        "variants.max-k-9-0.clubs.driver.shaft_material",
+        "variants.max-k-9-0.clubs.driver.length_in",
+        "variants.max-k-10-5",
+        "variants.max-k-10-5.clubs.driver",
+        "variants.max-k-10-5.clubs.driver.loft_deg",
+        "variants.max-k-10-5.clubs.driver.lie_deg",
+        "variants.max-k-10-5.clubs.driver.adjustable_hosel",
+        "variants.max-k-10-5.clubs.driver.loft_range_deg",
+        "variants.max-k-10-5.clubs.driver.shaft_material",
+        "variants.max-k-10-5.clubs.driver.length_in",
+        "variants.max-k-12-0",
+        "variants.max-k-12-0.clubs.driver",
+        "variants.max-k-12-0.clubs.driver.loft_deg",
+        "variants.max-k-12-0.clubs.driver.lie_deg",
+        "variants.max-k-12-0.clubs.driver.adjustable_hosel",
+        "variants.max-k-12-0.clubs.driver.loft_range_deg",
+        "variants.max-k-12-0.clubs.driver.shaft_material",
+        "variants.max-k-12-0.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/optm-max-d-driver",
+      "title": "OPTM MAX-D Driver – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "variants.max-d-10-5",
+        "variants.max-d-10-5.clubs.driver",
+        "variants.max-d-10-5.clubs.driver.loft_deg",
+        "variants.max-d-10-5.clubs.driver.lie_deg",
+        "variants.max-d-10-5.clubs.driver.adjustable_hosel",
+        "variants.max-d-10-5.clubs.driver.loft_range_deg",
+        "variants.max-d-10-5.clubs.driver.shaft_model",
+        "variants.max-d-10-5.clubs.driver.shaft_material",
+        "variants.max-d-10-5.clubs.driver.length_in",
+        "variants.max-d-12-0",
+        "variants.max-d-12-0.clubs.driver",
+        "variants.max-d-12-0.clubs.driver.loft_deg",
+        "variants.max-d-12-0.clubs.driver.lie_deg",
+        "variants.max-d-12-0.clubs.driver.adjustable_hosel",
+        "variants.max-d-12-0.clubs.driver.loft_range_deg",
+        "variants.max-d-12-0.clubs.driver.shaft_model",
+        "variants.max-d-12-0.clubs.driver.shaft_material",
+        "variants.max-d-12-0.clubs.driver.length_in",
+        "variants.max-d-12-0.clubs.driver.swing_weight",
+        "variants.max-d-10-5-lite",
+        "variants.max-d-10-5-lite.clubs.driver",
+        "variants.max-d-10-5-lite.clubs.driver.loft_deg",
+        "variants.max-d-10-5-lite.clubs.driver.lie_deg",
+        "variants.max-d-10-5-lite.clubs.driver.adjustable_hosel",
+        "variants.max-d-10-5-lite.clubs.driver.loft_range_deg",
+        "variants.max-d-10-5-lite.clubs.driver.shaft_material",
+        "variants.max-d-10-5-lite.clubs.driver.length_in",
+        "variants.max-d-12-0-lite",
+        "variants.max-d-12-0-lite.clubs.driver",
+        "variants.max-d-12-0-lite.clubs.driver.loft_deg",
+        "variants.max-d-12-0-lite.clubs.driver.lie_deg",
+        "variants.max-d-12-0-lite.clubs.driver.adjustable_hosel",
+        "variants.max-d-12-0-lite.clubs.driver.loft_range_deg",
+        "variants.max-d-12-0-lite.clubs.driver.shaft_material",
+        "variants.max-d-12-0-lite.clubs.driver.length_in",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/optm-drivers",
+      "title": "OPTM Drivers – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:27:05Z",
+  "raw_dir": "raw/club-set-cobra-optm-driver-2026",
+  "notes": "Eleven variants and no base club: LS at 9.0° and 10.5°, X at 9.0° and 10.5°, MAX-K at 9.0°, 10.5° and 12.0°, and MAX-D at 10.5°, 12.0° and the two LITE rows. The sweep item keeps those heads together. Left-hand rows print the same loft, lie and length, so they are not separate variants. Every stock row names more than one shaft, flex or swing weight, except the MAX-D 10.5° shaft (MCA Kai'li Dark Waves Red 50; flexes S, R and A, so flex is blank) and the MAX-D 12.0° shaft (MCA Vanquish 40) with swing weight D0. The MAX-D 10.5° swing-weight cell also names Vanquish, so that swing weight is blank and Vanquish is not that row's shaft. The 12.0° LITE loft-range cell prints 8.5° - 12.5°, and that is what is stored. The 11g, 7g and 3g weights are movable or fixed and are not a head weight. Tour Length is a separate product at 44.50\" in the prose, with no specification row, so it is not a variant and 44.50 is not stored on these heads. Women's, Junior and the limited editions are separate products on the collection, and their tables were not read. The product pages print no year. The OPTM Drivers collection labels each of these four heads 2026 Driver. Length is 45.50\" on every stored row. The column header is GRAPHITE."
+}

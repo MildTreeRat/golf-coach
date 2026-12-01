@@ -1,0 +1,388 @@
+{
+  "finding_id": "club-set-cobra-optm-fairway-2026",
+  "kind": "club_set",
+  "make": "Cobra",
+  "model": "OPTM Fairway",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "ls-3",
+      "name": "LS 3",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 14.5,
+          "lie_deg": 56.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            12.5,
+            16.5
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves White 60",
+          "shaft_material": "graphite",
+          "length_in": 43.25,
+          "swing_weight": "D3.5"
+        }
+      ]
+    },
+    {
+      "id": "ls-3-hf",
+      "name": "LS 3 HF",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 16.0,
+          "lie_deg": 56.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            14.0,
+            18.0
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves White 60",
+          "shaft_material": "graphite",
+          "length_in": 43.25,
+          "swing_weight": "D3.5"
+        }
+      ]
+    },
+    {
+      "id": "ls-5",
+      "name": "LS 5",
+      "clubs": [
+        {
+          "club": "5w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 17.5,
+          "lie_deg": 56.5,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            15.0,
+            19.0
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves White 60",
+          "shaft_material": "graphite",
+          "shaft_flex": "stiff",
+          "shaft_weight_g": 68.0,
+          "length_in": 42.5,
+          "swing_weight": "D3.5"
+        }
+      ]
+    },
+    {
+      "id": "x-3",
+      "name": "X 3",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 15.0,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            13.0,
+            17.0
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Blue 60",
+          "shaft_material": "graphite",
+          "length_in": 43.25,
+          "swing_weight": "D2.5"
+        }
+      ]
+    },
+    {
+      "id": "x-3-hf",
+      "name": "X 3 HF",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 16.5,
+          "lie_deg": 58.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            14.5,
+            18.5
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Blue 60",
+          "shaft_material": "graphite",
+          "length_in": 43.25,
+          "swing_weight": "D2"
+        }
+      ]
+    },
+    {
+      "id": "x-5",
+      "name": "X 5",
+      "clubs": [
+        {
+          "club": "5w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 18.0,
+          "lie_deg": 58.8,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            16.0,
+            20.0
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Blue 60",
+          "shaft_material": "graphite",
+          "length_in": 42.5,
+          "swing_weight": "D3"
+        }
+      ]
+    },
+    {
+      "id": "x-7",
+      "name": "X 7",
+      "clubs": [
+        {
+          "club": "7w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 21.0,
+          "lie_deg": 58.8,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            19.0,
+            23.0
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Blue 60",
+          "shaft_material": "graphite",
+          "length_in": 42.0,
+          "swing_weight": "D4"
+        }
+      ]
+    },
+    {
+      "id": "max-3",
+      "name": "MAX 3",
+      "clubs": [
+        {
+          "club": "3w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 15.5,
+          "lie_deg": 58.5,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            13.5,
+            17.5
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Red 50",
+          "shaft_material": "graphite",
+          "length_in": 43.25,
+          "swing_weight": "D1"
+        }
+      ]
+    },
+    {
+      "id": "max-5",
+      "name": "MAX 5",
+      "clubs": [
+        {
+          "club": "5w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 18.5,
+          "lie_deg": 60.3,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            16.5,
+            20.5
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Red 50",
+          "shaft_material": "graphite",
+          "length_in": 42.5,
+          "swing_weight": "D0"
+        }
+      ]
+    },
+    {
+      "id": "max-7",
+      "name": "MAX 7",
+      "clubs": [
+        {
+          "club": "7w",
+          "make": "Cobra",
+          "model": "OPTM Fairway",
+          "model_year": 2026,
+          "loft_deg": 21.5,
+          "lie_deg": 61.0,
+          "adjustable_hosel": true,
+          "loft_range_deg": [
+            19.5,
+            23.5
+          ],
+          "shaft_model": "MCA Kai'li Dark Waves Red 50",
+          "shaft_material": "graphite",
+          "length_in": 42.0,
+          "swing_weight": "D1"
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "fairway"
+  },
+  "sources": [
+    {
+      "url": "https://www.cobragolf.com/products/optm-ls-titanium-fairway",
+      "title": "OPTM LS Titanium Fairway – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "variants.ls-3",
+        "variants.ls-3.clubs.3w",
+        "variants.ls-3.clubs.3w.loft_deg",
+        "variants.ls-3.clubs.3w.lie_deg",
+        "variants.ls-3.clubs.3w.adjustable_hosel",
+        "variants.ls-3.clubs.3w.loft_range_deg",
+        "variants.ls-3.clubs.3w.shaft_model",
+        "variants.ls-3.clubs.3w.shaft_material",
+        "variants.ls-3.clubs.3w.length_in",
+        "variants.ls-3.clubs.3w.swing_weight",
+        "variants.ls-3-hf",
+        "variants.ls-3-hf.clubs.3w",
+        "variants.ls-3-hf.clubs.3w.loft_deg",
+        "variants.ls-3-hf.clubs.3w.lie_deg",
+        "variants.ls-3-hf.clubs.3w.adjustable_hosel",
+        "variants.ls-3-hf.clubs.3w.loft_range_deg",
+        "variants.ls-3-hf.clubs.3w.shaft_model",
+        "variants.ls-3-hf.clubs.3w.shaft_material",
+        "variants.ls-3-hf.clubs.3w.length_in",
+        "variants.ls-3-hf.clubs.3w.swing_weight",
+        "variants.ls-5",
+        "variants.ls-5.clubs.5w",
+        "variants.ls-5.clubs.5w.loft_deg",
+        "variants.ls-5.clubs.5w.lie_deg",
+        "variants.ls-5.clubs.5w.adjustable_hosel",
+        "variants.ls-5.clubs.5w.loft_range_deg",
+        "variants.ls-5.clubs.5w.shaft_model",
+        "variants.ls-5.clubs.5w.shaft_material",
+        "variants.ls-5.clubs.5w.shaft_flex",
+        "variants.ls-5.clubs.5w.shaft_weight_g",
+        "variants.ls-5.clubs.5w.length_in",
+        "variants.ls-5.clubs.5w.swing_weight",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/optm-x-fairway",
+      "title": "OPTM X Fairway – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "variants.x-3",
+        "variants.x-3.clubs.3w",
+        "variants.x-3.clubs.3w.loft_deg",
+        "variants.x-3.clubs.3w.lie_deg",
+        "variants.x-3.clubs.3w.adjustable_hosel",
+        "variants.x-3.clubs.3w.loft_range_deg",
+        "variants.x-3.clubs.3w.shaft_model",
+        "variants.x-3.clubs.3w.shaft_material",
+        "variants.x-3.clubs.3w.length_in",
+        "variants.x-3.clubs.3w.swing_weight",
+        "variants.x-3-hf",
+        "variants.x-3-hf.clubs.3w",
+        "variants.x-3-hf.clubs.3w.loft_deg",
+        "variants.x-3-hf.clubs.3w.lie_deg",
+        "variants.x-3-hf.clubs.3w.adjustable_hosel",
+        "variants.x-3-hf.clubs.3w.loft_range_deg",
+        "variants.x-3-hf.clubs.3w.shaft_model",
+        "variants.x-3-hf.clubs.3w.shaft_material",
+        "variants.x-3-hf.clubs.3w.length_in",
+        "variants.x-3-hf.clubs.3w.swing_weight",
+        "variants.x-5",
+        "variants.x-5.clubs.5w",
+        "variants.x-5.clubs.5w.loft_deg",
+        "variants.x-5.clubs.5w.lie_deg",
+        "variants.x-5.clubs.5w.adjustable_hosel",
+        "variants.x-5.clubs.5w.loft_range_deg",
+        "variants.x-5.clubs.5w.shaft_model",
+        "variants.x-5.clubs.5w.shaft_material",
+        "variants.x-5.clubs.5w.length_in",
+        "variants.x-5.clubs.5w.swing_weight",
+        "variants.x-7",
+        "variants.x-7.clubs.7w",
+        "variants.x-7.clubs.7w.loft_deg",
+        "variants.x-7.clubs.7w.lie_deg",
+        "variants.x-7.clubs.7w.adjustable_hosel",
+        "variants.x-7.clubs.7w.loft_range_deg",
+        "variants.x-7.clubs.7w.shaft_model",
+        "variants.x-7.clubs.7w.shaft_material",
+        "variants.x-7.clubs.7w.length_in",
+        "variants.x-7.clubs.7w.swing_weight",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/products/optm-max-fairway",
+      "title": "OPTM MAX Fairway – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "variants.max-3",
+        "variants.max-3.clubs.3w",
+        "variants.max-3.clubs.3w.loft_deg",
+        "variants.max-3.clubs.3w.lie_deg",
+        "variants.max-3.clubs.3w.adjustable_hosel",
+        "variants.max-3.clubs.3w.loft_range_deg",
+        "variants.max-3.clubs.3w.shaft_model",
+        "variants.max-3.clubs.3w.shaft_material",
+        "variants.max-3.clubs.3w.length_in",
+        "variants.max-3.clubs.3w.swing_weight",
+        "variants.max-5",
+        "variants.max-5.clubs.5w",
+        "variants.max-5.clubs.5w.loft_deg",
+        "variants.max-5.clubs.5w.lie_deg",
+        "variants.max-5.clubs.5w.adjustable_hosel",
+        "variants.max-5.clubs.5w.loft_range_deg",
+        "variants.max-5.clubs.5w.shaft_model",
+        "variants.max-5.clubs.5w.shaft_material",
+        "variants.max-5.clubs.5w.length_in",
+        "variants.max-5.clubs.5w.swing_weight",
+        "variants.max-7",
+        "variants.max-7.clubs.7w",
+        "variants.max-7.clubs.7w.loft_deg",
+        "variants.max-7.clubs.7w.lie_deg",
+        "variants.max-7.clubs.7w.adjustable_hosel",
+        "variants.max-7.clubs.7w.loft_range_deg",
+        "variants.max-7.clubs.7w.shaft_model",
+        "variants.max-7.clubs.7w.shaft_material",
+        "variants.max-7.clubs.7w.length_in",
+        "variants.max-7.clubs.7w.swing_weight",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.cobragolf.com/collections/optm-fairways",
+      "title": "OPTM Fairways – COBRA Golf",
+      "retrieved_at": "2026-12-01T00:27:05Z",
+      "fields": [
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T00:27:05Z",
+  "raw_dir": "raw/club-set-cobra-optm-fairway-2026",
+  "notes": "Ten variants and no base club. The heads are LS Titanium, X and MAX, kept together as the sweep item. 3 HF is a 3-wood variant. The 9-wood is printed on the X page at 24.0°, lie 58.8°, length 41.50\" and swing weight D4, and on the MAX page at 24.5°, lie 61.8°, length 41.50\" and swing weight D1, and it is left out because there is no 9-wood slot. The LS compare line says 5 (17.0). The specification table says 17.5°, which is stored. Each stored row names one shaft and one swing weight. Flex is blank except the LS 5-wood, whose row prints only S, stored as stiff, at the shaft table's 68g. The 14g, 11g, 3g and 37.5g figures are weights in the head, not a head weight. Women's OPTM MAX Fairway is a separate product on the collection and its table was not read. The product pages print no year. The collection labels each head 2026 Fairway. Do not copy an LS lie onto the X or the MAX: the 3-wood is 56.0° on the LS, 58.0° on the X and 58.5° on the MAX."
+}
