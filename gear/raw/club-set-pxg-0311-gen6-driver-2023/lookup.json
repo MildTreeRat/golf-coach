@@ -1,0 +1,89 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 GEN6 Driver",
+    "model_year": 2023,
+    "notes": null,
+    "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 GEN6 Driver specs loft lie length head mass",
+      "results": [
+        {
+          "title": "PXG GEN6 drivers UK",
+          "url": "https://www.pxg.com/en-gb/clubs/drivers/gen6-drivers/"
+        },
+        {
+          "title": "PXG 0311 GEN6 Drivers one-sheet",
+          "url": "https://assets2.brandfolder.io/bf-boulder-prod/5p98b47s53njkk2gscqwrm/v/1086712410/original/PXGM-9004-0311-GEN6-Drivers-One-Sheet-Redesign-v5.pdf"
+        },
+        {
+          "title": "retailer: Golf USA",
+          "url": "https://golfusa.com/product/pxg-0311-gen6-custom-fit-driver/"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://assets2.brandfolder.io/bf-boulder-prod/5p98b47s53njkk2gscqwrm/v/1086712410/original/PXGM-9004-0311-GEN6-Drivers-One-Sheet-Redesign-v5.pdf",
+      "title": "PXG 0311 GEN6 Drivers one-sheet",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "## PXG 0311 GEN6 DRIVERS SPECIFICATIONS\n\nCLUB LOFT LIE LENGTH HEAD MASS\n\n| 0311 | 7.5°, 9°, 10.5° | 59° | 45.5\" | 203g |\n| 0311 XF | 9°, 10.5°, 12° | 60° | 45.5\" | 203g |\n\nFEATURES: Adjustable Hosel\n\nThe PXG 0311 GEN6 Drivers present one light (2.5g) and two heavy (7.5g) sole weights that are interchangeable to support preferred spin and bias settings.\n\nThe 0311 GEN6 Driver presents a traditional tear drop profile and curved crown at address. This driver is a mid-spin option.\n",
+      "read": {
+        "row": "0311",
+        "lofts": "7.5°, 9°, 10.5°",
+        "lie": "59°",
+        "length": "45.5\"",
+        "head_mass": "203g",
+        "adjustable_hosel": "Adjustable Hosel"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-gen6-custom-fit-driver/",
+      "title": "retailer: Golf USA PXG 0311 GEN6 Custom Fit Driver",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "## PXG 0311 GEN6 DRIVER SPECS\n\n| Club | Lofts | Standard Length (inches) | Standard Lie | Head Mass |\n| --- | --- | --- | --- | --- |\n| 0311 | 7.5°, 9°, 10.5° | 45.5\" | 59° | 203g |\n",
+      "read": {
+        "lofts": "7.5°, 9°, 10.5°",
+        "length": "45.5\"",
+        "lie": "59°",
+        "head_mass": "203g"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+      "title": "PXG 0311 Gen6 release",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "# Blazing fast, beyond forgiving, absolutely stunning: All-new PXG 0311 Gen6 golf clubs flat-out perform\n\n Mar 22, 2023\n\nScottsdale, AZ (March 23, 2023) – PXG goes from strength to strength with the introduction of new PXG 0311 GEN6 Golf Clubs.\n\nThe 0311 GEN6 Driver features a traditional teardrop head shape.\n\nBoth Drivers present one light (2.5 grams (g)) and two heavy (7.5g) adjustable sole weights.\n\nDriver Price: $499.99 XF Available Lofts: 9°, 10.5°, 12° X Available Lofts: 7.5°, 9°, 10.5°\n",
+      "read": {}
+    },
+    {
+      "url": "https://www.pxg.com/en-gb/clubs/drivers/gen6-drivers/",
+      "title": "PXG UK drivers page, current",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "The live page is a current shop homepage and does not print the GEN6 specification table.",
+      "read": {}
+    },
+    {
+      "url": "https://web.archive.org/web/20231204170934/https://www.pxg.com/en-gb/clubs/drivers/gen6-drivers/",
+      "title": "archived PXG UK GEN6 drivers collection",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "The 4 December 2023 archive is a collection filter. It lists New 0311 GEN6 Driver and loft filters 7.5°, 9°, 10.5° and 12°, and it does not print lie, length or head mass.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+    "words": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023). X Available Lofts: 7.5°, 9°, 10.5°."
+  },
+  "answer": "FOUND club-set-pxg-0311-gen6-driver-2023: 3 variants, lie length head mass and adjustable hosel from the one-sheet, the same four figures on a retailer; blank: shaft, flex, grip, loft range, swing weight."
+}

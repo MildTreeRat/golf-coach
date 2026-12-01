@@ -1,0 +1,127 @@
+{
+  "finding_id": "club-set-pxg-0311-gen6-driver-2023",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 GEN6 Driver",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "7-5",
+      "name": "7.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 GEN6 Driver",
+          "model_year": 2023,
+          "loft_deg": 7.5,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 GEN6 Driver",
+          "model_year": 2023,
+          "loft_deg": 9.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 GEN6 Driver",
+          "model_year": 2023,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://assets2.brandfolder.io/bf-boulder-prod/5p98b47s53njkk2gscqwrm/v/1086712410/original/PXGM-9004-0311-GEN6-Drivers-One-Sheet-Redesign-v5.pdf",
+      "title": "PXG 0311 GEN6 Drivers one-sheet",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "fields": [
+        "variants.7-5",
+        "variants.7-5.clubs.driver",
+        "variants.7-5.clubs.driver.loft_deg",
+        "variants.7-5.clubs.driver.lie_deg",
+        "variants.7-5.clubs.driver.head_weight_g",
+        "variants.7-5.clubs.driver.length_in",
+        "variants.7-5.clubs.driver.adjustable_hosel",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.head_weight_g",
+        "variants.9.clubs.driver.length_in",
+        "variants.9.clubs.driver.adjustable_hosel",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-gen6-custom-fit-driver/",
+      "title": "retailer: Golf USA PXG 0311 GEN6 Custom Fit Driver",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "fields": [
+        "variants.7-5",
+        "variants.7-5.clubs.driver",
+        "variants.7-5.clubs.driver.loft_deg",
+        "variants.7-5.clubs.driver.lie_deg",
+        "variants.7-5.clubs.driver.head_weight_g",
+        "variants.7-5.clubs.driver.length_in",
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.head_weight_g",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.length_in"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:42:45Z",
+  "raw_dir": "raw/club-set-pxg-0311-gen6-driver-2023",
+  "notes": "Three loft rows, so three variants and no base club. The stored model stays 0311 GEN6 Driver. The one-sheet's 0311 row prints 7.5°, 9°, 10.5°, lie 59°, length 45.5\" and head mass 203g. A retailer table prints the same four figures for this head. The one-sheet lists Adjustable Hosel as a feature and prints no loft range. The 2.5 g and 7.5 g figures are sole weights, not a head weight. No page names one shaft or one grip, so both are blank. The release heading is Mar 22, 2023 and the dateline says March 23, 2023. Its X loft line is 7.5°, 9° and 10.5°, and that date is not a spec field. The one-sheet's 0311 XF row is the next model and is not stored. The live UK drivers page no longer holds this table. The price is not stored."
+}

@@ -1,0 +1,111 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 GEN5 Driver",
+    "model_year": 2022,
+    "notes": null,
+    "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 GEN5 Driver official specs loft lie length site:pxg.com",
+      "results": [
+        {
+          "title": "How to Fit Yourself for a PXG Driver Using Our Online Tool | PXG",
+          "url": "https://www.pxg.com/blogs/the-range/custom-fit-yourself-for-a-new-driver"
+        },
+        {
+          "title": "How to Adjust Your PXG GEN5 Driver Hosel Settings | PXG",
+          "url": "https://www.pxg.com/blogs/the-range/how-to-adjust-gen5-driver"
+        }
+      ]
+    },
+    {
+      "query": "\"0311 GEN5\" driver \"standard length\" OR \"head weight\" OR \"lie\" PXG specs",
+      "results": [
+        {
+          "title": "PXG GEN5 Drivers comparison",
+          "url": "https://www.pxg.co.kr/clubs/drivers/gen5-comparison/gen5-comparison.asp"
+        },
+        {
+          "title": "PXG 0311 GEN5 Drivers",
+          "url": "https://www.pxg.co.kr/clubs/drivers/0311-gen5/0311-gen5.asp"
+        },
+        {
+          "title": "PXG 0311 GEN5 Drivers Review",
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/pxg/pxg-0311-gen5-driver/"
+        }
+      ]
+    },
+    {
+      "query": "PXG GEN5 lineup release April 2022 0311 driver firstcallgolf",
+      "results": [
+        {
+          "title": "PXG launches Gen5 lineup of drivers, fairways, hybrids and irons",
+          "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/drivers/gen5-comparison/gen5-comparison.asp",
+      "title": "PXG GEN5 Drivers comparison, official Korean store",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "## GEN5 DRIVERS SPECS\n\n| Model | Lofts | Lie | Lenght | Head Mass |\n| --- | --- | --- | --- | --- |\n| 0311 GEN5 | 7.5, 9, 10.5 | 59 | 45.5\" | 203g |\n| 0311 XF GEN5 | 9, 10.5, 12 | 59 | 45.5\" | 203g |\n",
+      "read": {
+        "variants": "0311 GEN5 lofts 7.5, 9, 10.5",
+        "lie_deg": "59",
+        "length_in": "45.5\"",
+        "head_weight_g": "203g"
+      }
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/drivers/0311-gen5/0311-gen5.asp",
+      "title": "PXG 0311 GEN5 Drivers, official Korean store",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "## PXG 0311 GEN5 DRIVERS\n\n## JAW-DROPPING DISTANCE\n\nADJUSTABLE HOSEL PXG의 조정 가능한 호젤은 로프트(+/-)1½˚를 변경하여 궤적을 최적화할 수 있습니다.\n\n0311 GEN5 드라이버는 선호하는 스핀량 및 구질 설정을 지원할 수 있도록 교체 가능한 1 개의 경량(2.5g) 및 2 개의 중량(7.5g) 무게추를 제공합니다. 무게는 2.5, 5, 7.5, 10, 12.5, 15, 17.5 및 20 그램 옵션으로 전체 헤드 중량을 조정하는 데도 사용할 수 있습니다.\n\n## PXG 0311 GEN5 DRIVER SPECS\n\n| Club | Lofts | Lie | Length (Inches) | Head Mass |\n| --- | --- | --- | --- | --- |\n| 0311 | 7.5° , 9° , 10.5° | 59º | 45° | 203g |\n",
+      "read": {
+        "lofts": "7.5°, 9°, 10.5°",
+        "lie_deg": "59º",
+        "length_cell": "45°",
+        "head_weight_g": "203g",
+        "adjustable_hosel": "+/- 1½˚",
+        "sole_weights": "2.5g and 7.5g"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+      "title": "New PXG GEN5 lineup",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "# New PXG GEN5 lineup of drivers, fairways, hybrids, and irons raze par\n\n## All-new PXG GEN5 golf clubs are clean, mean, and ready to ship\n\n Apr 14, 2022\n\nSCOTTSDALE, Ariz. (April 14, 2022) – Today, PXG has unveiled a new original – a full line of PXG 0311 GEN5 Golf Clubs.\n\nGEN5 Drivers are available in two impressive models. The standard PXG 0311 GEN5 Driver presents a comfortable, traditional head shape, tall, deep face, and low-spin design to deliver maximum ball speed and distance. The PXG 0311 XF® GEN5 Driver offers a confidence-inspiring head shape, a larger face that expands the hitting zone, and a mid-spin design for added forgiveness.\n",
+      "read": {}
+    },
+    {
+      "url": "https://www.pxg.com/blogs/the-range/custom-fit-yourself-for-a-new-driver",
+      "title": "How to Fit Yourself for a PXG Driver",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "| Driver | Lofts |\n| --- | --- |\n| 0311 GEN5 | 7.5°, 9°, 10.5° |\n| 0311 XF GEN5 | 9°, 10.5° 12° |\n\nAs standard, a PXG Driver shaft is measured at 45 ½ inches.\n",
+      "read": {}
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/pxg/pxg-0311-gen5-driver/",
+      "title": "Today's Golfer PXG 0311 GEN5 Drivers Review",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "PXG 0311 Driver\n\nLofts: 7.5° / 9° / 10.5° Lie: 59° Length: 45.5” Head mass: 203g\n\nStock shafts:\n\nRegular Flex\n\nProject X Evenflow Riptide CB 50g / 60g, Aldila NV Orange NXT 55g / 65g, Mitsubishi Diamana S+ 60g\n\nStiff Flex\n\nAldila NV Green NXT 65G / 75G, Project X Evenflow Riptide 50g / 60g, HZRDUS Smoke Yellow 60g / 70g, Mitsubishi Diamana S+ 60g / 70g\n\nAdjustable hosel: Yes (+/- 1.5° of loft adjustment with three lie angle settings)\n",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+    "words": "Apr 14, 2022. SCOTTSDALE, Ariz. (April 14, 2022). The standard PXG 0311 GEN5 Driver."
+  },
+  "answer": "FOUND club-set-pxg-0311-gen5-driver-2022: 3 variants, lofts lie length head weight and adjustable hosel from 2 pages; blank: shaft, flex, grip, loft range, swing weight. The product page length cell rendered as 45° and was not stored."
+}

@@ -1,0 +1,154 @@
+{
+  "finding_id": "club-set-pxg-0311-xf-gen6-driver-2023",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 XF GEN6 Driver",
+  "model_year": 2023,
+  "variants": [
+    {
+      "id": "9",
+      "name": "9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 XF GEN6 Driver",
+          "model_year": 2023,
+          "loft_deg": 9.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 XF GEN6 Driver",
+          "model_year": 2023,
+          "loft_deg": 10.5,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 XF GEN6 Driver",
+          "model_year": 2023,
+          "loft_deg": 12.0,
+          "lie_deg": 60.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver",
+    "finish": "black"
+  },
+  "sources": [
+    {
+      "url": "https://assets2.brandfolder.io/bf-boulder-prod/5p98b47s53njkk2gscqwrm/v/1086712410/original/PXGM-9004-0311-GEN6-Drivers-One-Sheet-Redesign-v5.pdf",
+      "title": "PXG 0311 GEN6 Drivers one-sheet",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "fields": [
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.head_weight_g",
+        "variants.9.clubs.driver.length_in",
+        "variants.9.clubs.driver.adjustable_hosel",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.12",
+        "variants.12.clubs.driver",
+        "variants.12.clubs.driver.loft_deg",
+        "variants.12.clubs.driver.lie_deg",
+        "variants.12.clubs.driver.head_weight_g",
+        "variants.12.clubs.driver.length_in",
+        "variants.12.clubs.driver.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-xf-gen6-custom-fit-driver/",
+      "title": "retailer: Golf USA PXG 0311 XF GEN6 Custom Fit Driver",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "fields": [
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.head_weight_g",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.12",
+        "variants.12.clubs.driver",
+        "variants.12.clubs.driver.loft_deg",
+        "variants.12.clubs.driver.lie_deg",
+        "variants.12.clubs.driver.head_weight_g",
+        "variants.12.clubs.driver.length_in"
+      ]
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/pxg/pxg-0311-gen6-drivers/",
+      "title": "review: Today's Golfer PXG 0311 GEN6 Drivers",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "fields": [
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.head_weight_g",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.12",
+        "variants.12.clubs.driver",
+        "variants.12.clubs.driver.loft_deg",
+        "variants.12.clubs.driver.lie_deg",
+        "variants.12.clubs.driver.head_weight_g",
+        "variants.12.clubs.driver.length_in",
+        "appearance.finish"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:42:45Z",
+  "raw_dir": "raw/club-set-pxg-0311-xf-gen6-driver-2023",
+  "notes": "Three loft rows, so three variants and no base club. The stored model stays 0311 XF GEN6 Driver. The one-sheet's 0311 XF row prints 9°, 10.5°, 12°, lie 60°, length 45.5\" and head mass 203g. A retailer table and the review print the same four figures for this head. Lie is 60° on this row. The one-sheet lists Adjustable Hosel as a feature and prints no loft range. The review says the hosel dials loft by +/- 1.5°, and that is not stored as a range. The 2.5 g and 7.5 g figures are sole weights, not a head weight. The review names six stock shafts, so the shaft is blank. It calls the crown a matt black murdered-out finish, stored as black. The release of 22 March 2023 names this driver and lists the XF lofts. The standard 0311 row is the other model and is not stored. The price is not stored."
+}

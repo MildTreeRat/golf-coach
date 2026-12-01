@@ -7519,7 +7519,8 @@
       "model_year": 2022,
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-gen5-driver-2022"
     },
     {
       "id": "club-set-pxg-0311-xf-gen5-driver-2022",
@@ -7530,7 +7531,8 @@
       "model_year": 2022,
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-xf-gen5-driver-2022"
     },
     {
       "id": "club-set-pxg-0311-gen6-driver-2023",
@@ -7541,7 +7543,8 @@
       "model_year": 2023,
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-gen6-driver-2023"
     },
     {
       "id": "club-set-pxg-0311-xf-gen6-driver-2023",
@@ -7552,7 +7555,8 @@
       "model_year": 2023,
       "type": "driver",
       "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
-      "state": "todo"
+      "state": "found",
+      "finding_id": "club-set-pxg-0311-xf-gen6-driver-2023"
     },
     {
       "id": "club-set-pxg-black-ops-driver-2024",

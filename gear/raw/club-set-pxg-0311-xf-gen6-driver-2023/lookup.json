@@ -1,0 +1,86 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 XF GEN6 Driver",
+    "model_year": 2023,
+    "notes": null,
+    "source": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform"
+  },
+  "searches": [
+    {
+      "query": "\"0311 XF\" GEN6 driver \"60\" loft length head mass PXG",
+      "results": [
+        {
+          "title": "retailer: Golf USA PXG 0311 XF GEN6",
+          "url": "https://golfusa.com/product/pxg-0311-xf-gen6-custom-fit-driver/"
+        },
+        {
+          "title": "Today's Golfer PXG 0311 GEN6 Drivers Review",
+          "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/pxg/pxg-0311-gen6-drivers/"
+        },
+        {
+          "title": "PXG 0311 GEN6 Drivers one-sheet",
+          "url": "https://assets2.brandfolder.io/bf-boulder-prod/5p98b47s53njkk2gscqwrm/v/1086712410/original/PXGM-9004-0311-GEN6-Drivers-One-Sheet-Redesign-v5.pdf"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://assets2.brandfolder.io/bf-boulder-prod/5p98b47s53njkk2gscqwrm/v/1086712410/original/PXGM-9004-0311-GEN6-Drivers-One-Sheet-Redesign-v5.pdf",
+      "title": "PXG 0311 GEN6 Drivers one-sheet",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "| 0311 XF | 9°, 10.5°, 12° | 60° | 45.5\" | 203g |\n\nFEATURES: Adjustable Hosel\n\nThe PXG 0311 GEN6 Drivers present one light (2.5g) and two heavy (7.5g) sole weights.\n\nThe larger-profile head design of the 0311 XF GEN6 Driver.",
+      "read": {
+        "row": "0311 XF",
+        "lofts": "9°, 10.5°, 12°",
+        "lie": "60°",
+        "length": "45.5\"",
+        "head_mass": "203g"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-xf-gen6-custom-fit-driver/",
+      "title": "retailer: Golf USA PXG 0311 XF GEN6 Custom Fit Driver",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "| Club | Lofts | Standard Length (inches) | Standard Lie | Head Mass |\n| 0311 XF | 9°, 10.5°, 12° | 45.5\" | 60° | 203g |",
+      "read": {
+        "lofts": "9°, 10.5°, 12°",
+        "length": "45.5\"",
+        "lie": "60°",
+        "head_mass": "203g"
+      }
+    },
+    {
+      "url": "https://www.todays-golfer.com/equipment/golf-clubs/drivers/pxg/pxg-0311-gen6-drivers/",
+      "title": "review: Today's Golfer PXG 0311 GEN6 Drivers",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "PXG 0311 XF driver\n\nLofts: 9° / 10.5° / 12°\n\nLie: 60°\n\nHeadweight: 203g\n\nStandard shaft length: 45.5”\n\nStock shafts: Mitsubishi Tensei AV Raw Blue, Mitsubishi Diamana S+, Aldila Rogue Elite Blue, Project X Cypher, Project X Smoke Blue RDX, EvenFlow Riptide.\n\nThe crown coloring has reverted back to a matt black murdered-out finish.\n\nPXG’s adjustable hosel, which comes as standard on all the brand’s premium woods and hybrids, allows golfers to dial in +/- 1.5° of loft adjustment.",
+      "read": {
+        "lofts": "9° / 10.5° / 12°",
+        "lie": "60°",
+        "headweight": "203g",
+        "length": "45.5”",
+        "finish": "matt black murdered-out"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+      "title": "PXG 0311 Gen6 release",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023). The 0311 XF GEN6 Driver has a larger head profile. XF Available Lofts: 9°, 10.5°, 12°.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+    "words": "Mar 22, 2023. The 0311 XF GEN6 Driver. XF Available Lofts: 9°, 10.5°, 12°."
+  },
+  "answer": "FOUND club-set-pxg-0311-xf-gen6-driver-2023: 3 variants, lie 60, length 45.5, head mass 203 from the XF row; blank: shaft, flex, grip, loft range, swing weight."
+}

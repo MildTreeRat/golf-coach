@@ -1,0 +1,124 @@
+{
+  "finding_id": "club-set-pxg-0311-xf-gen5-driver-2022",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 XF GEN5 Driver",
+  "model_year": 2022,
+  "variants": [
+    {
+      "id": "9",
+      "name": "9°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 XF GEN5 Driver",
+          "model_year": 2022,
+          "loft_deg": 9.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "10-5",
+      "name": "10.5°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 XF GEN5 Driver",
+          "model_year": 2022,
+          "loft_deg": 10.5,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "12°",
+      "clubs": [
+        {
+          "club": "driver",
+          "make": "PXG",
+          "model": "0311 XF GEN5 Driver",
+          "model_year": 2022,
+          "loft_deg": 12.0,
+          "lie_deg": 59.0,
+          "head_weight_g": 203.0,
+          "adjustable_hosel": true,
+          "length_in": 45.5
+        }
+      ]
+    }
+  ],
+  "appearance": {
+    "head_shape": "driver"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/drivers/gen5-comparison/gen5-comparison.asp",
+      "title": "PXG GEN5 Drivers comparison, official Korean store",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "fields": [
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.head_weight_g",
+        "variants.9.clubs.driver.length_in",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.length_in",
+        "variants.12",
+        "variants.12.clubs.driver",
+        "variants.12.clubs.driver.loft_deg",
+        "variants.12.clubs.driver.lie_deg",
+        "variants.12.clubs.driver.head_weight_g",
+        "variants.12.clubs.driver.length_in"
+      ]
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/drivers/0311-xf-gen5/0311-xf-gen5.asp",
+      "title": "PXG 0311 XF GEN5 Drivers, official Korean store",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "fields": [
+        "variants.9",
+        "variants.9.clubs.driver",
+        "variants.9.clubs.driver.loft_deg",
+        "variants.9.clubs.driver.lie_deg",
+        "variants.9.clubs.driver.head_weight_g",
+        "variants.9.clubs.driver.adjustable_hosel",
+        "variants.10-5",
+        "variants.10-5.clubs.driver",
+        "variants.10-5.clubs.driver.loft_deg",
+        "variants.10-5.clubs.driver.lie_deg",
+        "variants.10-5.clubs.driver.head_weight_g",
+        "variants.10-5.clubs.driver.adjustable_hosel",
+        "variants.12",
+        "variants.12.clubs.driver",
+        "variants.12.clubs.driver.loft_deg",
+        "variants.12.clubs.driver.lie_deg",
+        "variants.12.clubs.driver.head_weight_g",
+        "variants.12.clubs.driver.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T02:42:45Z",
+  "raw_dir": "raw/club-set-pxg-0311-xf-gen5-driver-2022",
+  "notes": "Three loft rows, so three variants and no base club. The stored model stays 0311 XF GEN5 Driver. The Korean comparison table's XF row prints Lofts 9, 10.5, 12, Lie 59, Lenght 45.5\" and Head Mass 203g. The product page prints the same lofts, lie 59º and Head Mass 203g. Its Length cell came back as 45°, so that cell is not stored. The product page says the adjustable hosel changes loft by +/- 1½˚ and prints no loft range. The 2.5 g and 7.5 g figures are sole weights, not a head weight. No page names one shaft or one grip, so both are blank. The release of 14 April 2022 names this driver. The standard 0311 GEN5 row on the comparison page is the other model and is not stored. The price is not stored."
+}

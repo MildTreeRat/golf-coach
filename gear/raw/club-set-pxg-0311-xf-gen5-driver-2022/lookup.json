@@ -1,0 +1,69 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 XF GEN5 Driver",
+    "model_year": 2022,
+    "notes": null,
+    "source": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 XF GEN5 Driver specs loft lie site:pxg.co.kr OR site:pxg.com",
+      "results": [
+        {
+          "title": "PXG 0311 XF GEN5 Drivers",
+          "url": "https://www.pxg.co.kr/clubs/drivers/0311-xf-gen5/0311-xf-gen5.asp"
+        },
+        {
+          "title": "PXG GEN5 Drivers comparison",
+          "url": "https://www.pxg.co.kr/clubs/drivers/gen5-comparison/gen5-comparison.asp"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/drivers/gen5-comparison/gen5-comparison.asp",
+      "title": "PXG GEN5 Drivers comparison, official Korean store",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "| Model | Lofts | Lie | Lenght | Head Mass |\n| --- | --- | --- | --- | --- |\n| 0311 GEN5 | 7.5, 9, 10.5 | 59 | 45.5\" | 203g |\n| 0311 XF GEN5 | 9, 10.5, 12 | 59 | 45.5\" | 203g |",
+      "read": {
+        "row": "0311 XF GEN5",
+        "lofts": "9, 10.5, 12",
+        "lie": "59",
+        "length": "45.5\"",
+        "head_mass": "203g"
+      }
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/drivers/0311-xf-gen5/0311-xf-gen5.asp",
+      "title": "PXG 0311 XF GEN5 Drivers, official Korean store",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": true,
+      "quoted": "## PXG 0311 XF GEN5 DRIVERS\n\n## ULTIMATE FORGIVENESS\n\nADJUSTABLE HOSEL PXG의 조정 가능한 호젤은 로프트(+/-)1½˚를 변경하여 궤적을 최적화할 수 있습니다.\n\n0311 XF GEN5 드라이버는 교체 가능한 1 개의 경량(2.5g) 및 2 개의 중량(7.5g) 무게추를 제공합니다.\n\n## PXG 0311 XF GEN5 DRIVER SPECS\n\n| Club | Lofts | Lie | Length (Inches) | Head Mass |\n| --- | --- | --- | --- | --- |\n| 0311 XF | 9° , 10.5° , 12° | 59º | 45° | 203g |",
+      "read": {
+        "lofts": "9°, 10.5°, 12°",
+        "lie": "59º",
+        "length_cell": "45°",
+        "head_mass": "203g",
+        "adjustable": "+/- 1½˚"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+      "title": "New PXG GEN5 lineup",
+      "retrieved_at": "2026-12-01T02:42:45Z",
+      "used": false,
+      "quoted": "Apr 14, 2022. The PXG 0311 XF® GEN5 Driver offers a confidence-inspiring head shape, a larger face that expands the hitting zone, and a mid-spin design for added forgiveness.",
+      "read": {}
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+    "words": "Apr 14, 2022. The PXG 0311 XF GEN5 Driver."
+  },
+  "answer": "FOUND club-set-pxg-0311-xf-gen5-driver-2022: 3 variants from the XF row and the XF product page; blank: shaft, flex, grip, loft range, swing weight. The product page length cell rendered as 45° and was not stored."
+}
