@@ -1,0 +1,76 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 GEN6 Hybrid",
+    "model_year": 2023,
+    "note": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 GEN6 Hybrid specs loft lie length head mass 2023",
+      "results": [
+        {
+          "title": "PXG 0311 GEN6 Hybrids one-sheet",
+          "url": "https://img1.wsimg.com/blobby/go/1a33acc3-d0d0-44aa-8a23-e2f11d9577cf/PXGM-9004-0311-GEN6-Hybrids-One-Sheet-Redesign.pdf"
+        },
+        {
+          "title": "PXG 0311 GEN6 Custom Fit Hybrid | Golf USA",
+          "url": "https://golfusa.com/product/pxg-0311-gen6-custom-fit-hybrid/"
+        },
+        {
+          "title": "PXG GEN6 lineup release",
+          "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://img1.wsimg.com/blobby/go/1a33acc3-d0d0-44aa-8a23-e2f11d9577cf/PXGM-9004-0311-GEN6-Hybrids-One-Sheet-Redesign.pdf",
+      "title": "PXG 0311 GEN6 Hybrids one-sheet",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "PXG 0311 GEN6 Hybrids are an easy to hit, low-spin option for golfers at any skill level. FEATURES: Adjustable Hosel. BENEFITS: Low Spin. PXG 0311 GEN6 Hybrids present one light (2.5g) and two heavy (10g) sole weights. Weights are available in 2.5, 5, 7.5, 10, 12.5, 15, 17.5, and 20 gram options and can also be used to adjust the overall head mass. CLUB LOFT LIE LENGTH HEAD MASS 2 17° 58° 40.75\" 230g 3 19° 58.5° 40.25\" 235g 4 22° 59° 39.75\" 240g 5 25° 59.5° 39.25\" 245g *Club number represents the intended replacement iron.",
+      "read": {
+        "clubs": "2, 3, 4, 5",
+        "lengths": "inch marks",
+        "spin": "low-spin option",
+        "hosel": "Adjustable Hosel, no range printed",
+        "sole_weights": "2.5g and 10g"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-gen6-custom-fit-hybrid/",
+      "title": "retailer: Golf USA PXG 0311 GEN6 Custom Fit Hybrid",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "PXG 0311 GEN6 Custom Fit Hybrid. PXG 0311 GEN6 Hybrids are an easy to hit, low-spin option for golfers at any skill level. Low Spin. PXG 0311 GEN6 HYBRID SPECS | Club | Lofts | Standard Length (inches) | Standard Lie | Head Mass | 2 | 17° | 40.75\" | 58° | 230g | 3 | 19° | 40.25\" | 58.5° | 235g | 4 | 22° | 39.75\" | 59° | 240g | 5 | 25° | 39.25\" | 59.5° | 245g",
+      "read": {
+        "lengths": "inch marks",
+        "spin": "low-spin option",
+        "hosel": "not printed"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+      "title": "PXG GEN6 lineup release, 22 March 2023",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023). PXG 0311 GEN6 Hybrids are an easy-to-hit, low-spin option for golfers at any skill level. The standard GEN6 Fairways and Hybrids present one light (2.5g) and two heavy (10g) adjustable sole weights, while the XF models present one light (2.5g) and one heavy (15g) weight for fine-tuning. Hybrids Price: $289.99 XF Available Lofts: 19°, 22°, 25°, 28°, 31° X Available Lofts: 17°, 19°, 22°, 25°.",
+      "read": {
+        "date": "heading 22 March 2023, dateline 23 March 2023",
+        "spin": "low-spin option",
+        "x_lofts": "17, 19, 22, 25",
+        "xf": "named with lofts only, not stored",
+        "sole_weights": "2.5g and 10g on the standard"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2023-03-22/blazing-fast-beyond-forgiving-absolutely-stunning-all-new-pxg-0311-gen6-golf-clubs-flat-out-perform",
+    "words": "Mar 22, 2023. Scottsdale, AZ (March 23, 2023). PXG 0311 GEN6 Hybrids."
+  },
+  "answer": "FOUND club-set-pxg-0311-gen6-hybrid-2023: 4 slots; blank: shaft, grip, loft range. XF lofts on the release are not this model."
+}

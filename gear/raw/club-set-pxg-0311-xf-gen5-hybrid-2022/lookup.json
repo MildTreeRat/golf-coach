@@ -1,0 +1,87 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 XF GEN5 Hybrid",
+    "model_year": 2022,
+    "note": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 XF GEN5 Hybrid specs Golf USA loft lie length",
+      "results": [
+        {
+          "title": "PXG 0311 XF GEN5 Hybrids",
+          "url": "https://www.pxg.co.kr/clubs/hybrids/0311-xf-gen5/0311-xf-gen5.asp"
+        },
+        {
+          "title": "PXG 0311 XF GEN5 Custom Fit Hybrid | Golf USA",
+          "url": "https://golfusa.com/product/pxg-0311-xf-gen5-custom-fit-hybrid/"
+        },
+        {
+          "title": "PXG GEN5 hybrid comparison",
+          "url": "https://www.pxg.co.kr/clubs/hybrids/gen5-comparison/gen5-comparison.asp"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/hybrids/0311-xf-gen5/0311-xf-gen5.asp",
+      "title": "PXG 0311 XF GEN5 Hybrids product page",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "PXG 0311 XF GEN5 HYBRIDS. WICKED FORGIVENESS. 레일드 솔 구조와 큰 스퀘어 페이스 디자인은 미드 스핀 옵션. PRECISION WEIGHTING TECHNOLOGY 가벼운 하나의 무게추(2.5g) 그리고 두 개의 무거운 무게추(10g). ADJUSTABLE HOSEL 로프트(+/-)1½˚. PERFORMANCE BENEFITS: Mid Spin. SPECS | Club | Lofts | Lie | Length (Inches) | Head Mass | 3 | 19° | 58.5º | 40.25° | 235g | 4 | 22° | 59º | 39.75° | 240g | 5 | 25° | 59.5º | 39.25° | 245g | 6 | 28° | 60º | 38.75° | 250g | 7 | 31° | 60.5º | 38.25° | 255g",
+      "read": {
+        "clubs": "3, 4, 5, 6, 7",
+        "length_cells": "degree signs, not stored",
+        "spin": "미드 스핀; Mid Spin",
+        "hosel": "+/- 1½˚",
+        "sole_weights": "2.5g and 10g"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-xf-gen5-custom-fit-hybrid/",
+      "title": "retailer: Golf USA PXG 0311 XF GEN5 Custom Fit Hybrid",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "PXG 0311 XF GEN5 Custom Fit Hybrid. Railed Sole Geometry and a large, squared face support enhanced accuracy on off-center hits, great distance, and silky sound in a mid spin option. One (2.5g) light and two heavy (10g) sole weights. PXG’s adjustable hosel can change the loft (+/−) 1½ degrees. The specs heading on this page reads PXG 0311 GEN5 HYBRIDS SPECS. | Club* | Loft | Lie | Length (Inches) | Head Mass | 3 | 19° | 58.5° | 40.25\" | 235g | 4 | 22° | 59° | 39.75\" | 240g | 5 | 25° | 59.5° | 39.25\" | 245g | 6 | 28° | 60° | 38.75\" | 250g | 7 | 31° | 60.5° | 38.25\" | 255g | *Club number represents the intended replacement iron",
+      "read": {
+        "lengths": "inch marks",
+        "clubs": "3 through 7, matching the XF product page",
+        "heading": "GEN5 HYBRIDS SPECS on the XF page",
+        "spin": "mid spin option"
+      }
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/hybrids/gen5-comparison/gen5-comparison.asp",
+      "title": "PXG GEN5 hybrid comparison",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "0311 XF GEN5 HYBRIDS: WICKED FORGIVENESS. HEAD SHAPE: MID-SPIN DESIGN. Second specs table: | CLUB | LOFT | LIE | LENGTH | HEAD MASS | 3 | 19° | 58.5° | 40.25\" | 235g | 4 | 22° | 59° | 39.75\" | 240g | 5 | 25° | 59.5° | 39.25\" | 245g | 6 | 28° | 60° | 38.75\" | 250g | 5 | 31° | 60.5° | 38.25\" | 255g. The first table is 0311 GEN5 and is not used. The last row's club cell reads 5; the product page and Golf USA print 7 for 31°.",
+      "read": {
+        "design": "MID-SPIN DESIGN",
+        "lengths": "inch marks",
+        "last_row": "club cell 5 at 31°, not used",
+        "first_table": "standard GEN5, not stored"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+      "title": "PXG GEN5 lineup release, 14 April 2022",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "Apr 14, 2022. Generating an incredibly high MOI, PXG 0311 XF GEN5 Fairways, and PXG 0311 XF GEN5 Hybrids offer mid-spin options to deliver a confidence-inspiring head shape.",
+      "read": {
+        "date": "April 14, 2022",
+        "head": "mid-spin options"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+    "words": "Apr 14, 2022. PXG 0311 XF GEN5 Hybrids."
+  },
+  "answer": "FOUND club-set-pxg-0311-xf-gen5-hybrid-2022: 3 slots, 6 and 7 left out; blank: shaft, grip, loft range."
+}

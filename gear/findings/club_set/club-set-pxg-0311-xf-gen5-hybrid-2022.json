@@ -1,0 +1,118 @@
+{
+  "finding_id": "club-set-pxg-0311-xf-gen5-hybrid-2022",
+  "kind": "club_set",
+  "make": "PXG",
+  "model": "0311 XF GEN5 Hybrid",
+  "model_year": 2022,
+  "clubs": [
+    {
+      "club": "3h",
+      "make": "PXG",
+      "model": "0311 XF GEN5 Hybrid",
+      "model_year": 2022,
+      "head_type": "mid-spin",
+      "loft_deg": 19.0,
+      "lie_deg": 58.5,
+      "head_weight_g": 235.0,
+      "adjustable_hosel": true,
+      "length_in": 40.25
+    },
+    {
+      "club": "4h",
+      "make": "PXG",
+      "model": "0311 XF GEN5 Hybrid",
+      "model_year": 2022,
+      "head_type": "mid-spin",
+      "loft_deg": 22.0,
+      "lie_deg": 59.0,
+      "head_weight_g": 240.0,
+      "adjustable_hosel": true,
+      "length_in": 39.75
+    },
+    {
+      "club": "5h",
+      "make": "PXG",
+      "model": "0311 XF GEN5 Hybrid",
+      "model_year": 2022,
+      "head_type": "mid-spin",
+      "loft_deg": 25.0,
+      "lie_deg": 59.5,
+      "head_weight_g": 245.0,
+      "adjustable_hosel": true,
+      "length_in": 39.25
+    }
+  ],
+  "appearance": {
+    "head_shape": "hybrid"
+  },
+  "sources": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/hybrids/0311-xf-gen5/0311-xf-gen5.asp",
+      "title": "PXG 0311 XF GEN5 Hybrids product page",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.head_type",
+        "clubs.*.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-xf-gen5-custom-fit-hybrid/",
+      "title": "retailer: Golf USA PXG 0311 XF GEN5 Custom Fit Hybrid",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in",
+        "clubs.*.adjustable_hosel",
+        "appearance.head_shape"
+      ]
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/hybrids/gen5-comparison/gen5-comparison.asp",
+      "title": "PXG GEN5 hybrid comparison",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "clubs.*.loft_deg",
+        "clubs.*.lie_deg",
+        "clubs.*.head_weight_g",
+        "clubs.*.length_in"
+      ]
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+      "title": "PXG GEN5 lineup release, 14 April 2022",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "fields": [
+        "clubs.3h",
+        "clubs.4h",
+        "clubs.5h",
+        "clubs.*.head_type",
+        "appearance.head_shape"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-01T03:25:33Z",
+  "raw_dir": "raw/club-set-pxg-0311-xf-gen5-hybrid-2022",
+  "notes": "Three clubs and no variant. The stored model stays 0311 XF GEN5 Hybrid. The 6 is printed at 28°, lie 60°, length 38.75\" and head mass 250g, and the 7 at 31°, lie 60.5°, length 38.25\" and head mass 255g. Both are left out because there is no 6-hybrid slot and no 7-hybrid slot. The product page's length cells came back as degree signs, so those cells are not stored. Length is Golf USA's inch marks, and the comparison page's second table prints the same inch marks for the 3, the 4 and the 5. The comparison page's last row labels 31° as club 5. The product page and Golf USA print 7, and that row is left out either way. The first table on the comparison page is the standard GEN5 and is not stored. The page calls this head a mid-spin option, the comparison says MID-SPIN DESIGN, and the release says mid-spin options, so the head type is mid-spin and the hybrid is the shape. The hosel changes loft by +/- 1½°, and no loft range is stored. The 2.5g and 10g figures are sole weights, not a head weight. No page names one shaft or one grip. Golf USA's specs heading on this page reads GEN5 HYBRIDS SPECS, and the rows are this XF page's. The release dates the lineup 14 April 2022. That date is not a spec field."
+}

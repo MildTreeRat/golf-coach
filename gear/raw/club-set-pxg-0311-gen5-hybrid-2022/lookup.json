@@ -1,0 +1,96 @@
+{
+  "asked": {
+    "kind": "club_set",
+    "make": "PXG",
+    "model": "0311 GEN5 Hybrid",
+    "model_year": 2022,
+    "note": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+  },
+  "searches": [
+    {
+      "query": "PXG 0311 GEN5 Hybrid specs loft lie length head weight 2022",
+      "results": [
+        {
+          "title": "PXG 0311 GEN5 Hybrids",
+          "url": "https://www.pxg.co.kr/clubs/hybrids/0311-gen5/0311-gen5.asp"
+        },
+        {
+          "title": "PXG 0311 GEN5 Custom Fit Hybrid | Golf USA",
+          "url": "https://golfusa.com/product/pxg-0311-gen5-custom-fit-hybrid/"
+        },
+        {
+          "title": "PXG GEN5 hybrid comparison",
+          "url": "https://www.pxg.co.kr/clubs/hybrids/gen5-comparison/gen5-comparison.asp"
+        },
+        {
+          "title": "PXG GEN5 lineup release",
+          "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par"
+        }
+      ]
+    }
+  ],
+  "pages": [
+    {
+      "url": "https://www.pxg.co.kr/clubs/hybrids/0311-gen5/0311-gen5.asp",
+      "title": "PXG 0311 GEN5 Hybrids product page",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "PXG 0311 GEN5 HYBRIDS. 0311 GEN5 하이브리드는 클린한 공기역학적 설계를 바탕으로 모든 스킬 레벨의 골퍼를 위한 낮은 스핀 옵션이 포함되어있습니다. PRECISION WEIGHTING TECHNOLOGY 가벼운 하나의 무게추(2.5g) 그리고 두 개의 무거운 무게추(10g). ADJUSTABLE HOSEL PXG의 조정 가능한 호젤은 로프트(+/-)1½˚를 변경하여 궤적을 최적화할 수 있습니다. PERFORMANCE BENEFITS: Low Spin. PXG 0311 GEN5 HYBRIDS SPECS | Club | Lofts | Lie | Length (Inches) | Head Mass | 2 | 17° | 58º | 40.75° | 230g | 3 | 19° | 58.5º | 40.25° | 235g | 4 | 22° | 59º | 39.75° | 240g | 5 | 25° | 59.5º | 39.25° | 245g",
+      "read": {
+        "lofts": "17, 19, 22, 25",
+        "lies": "58, 58.5, 59, 59.5",
+        "length_cells": "40.75°, 40.25°, 39.75°, 39.25° — degree signs, not stored",
+        "head_mass": "230g, 235g, 240g, 245g",
+        "hosel": "+/- 1½˚",
+        "sole_weights": "2.5g and 10g",
+        "spin": "낮은 스핀 옵션; Low Spin"
+      }
+    },
+    {
+      "url": "https://golfusa.com/product/pxg-0311-gen5-custom-fit-hybrid/",
+      "title": "retailer: Golf USA PXG 0311 GEN5 Custom Fit Hybrid",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "PXG 0311 GEN5 Custom Fit Hybrid. Presented in a clean, aerodynamic aesthetic, 0311 GEN5 Hybrids are a low spin option for golfers at any skill level. One (2.5g) light and two heavy (10g) sole weights. PXG’s adjustable hosel can change the loft (+/−) 1½ degrees to optimize the trajectory. PXG 0311 GEN5 HYBRIDS SPECS | Club* | Loft | Lie | Length (Inches) | Head Mass | 2 | 17° | 58° | 40.75\" | 230g | 3 | 19° | 58.5° | 40.25\" | 235g | 4 | 22° | 59° | 39.75\" | 240g | 5 | 25° | 59.5° | 39.25\" | 245g | *Club number represents the intended replacement iron",
+      "read": {
+        "lofts": "17, 19, 22, 25",
+        "lies": "58, 58.5, 59, 59.5",
+        "lengths": "40.75\", 40.25\", 39.75\", 39.25\"",
+        "head_mass": "230g, 235g, 240g, 245g",
+        "hosel": "+/− 1½ degrees",
+        "head": "low spin option"
+      }
+    },
+    {
+      "url": "https://www.pxg.co.kr/clubs/hybrids/gen5-comparison/gen5-comparison.asp",
+      "title": "PXG GEN5 hybrid comparison",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "GEN5 HYBRIDS. 0311 GEN5 HYBRIDS: SUPREME HANDLING. HEAD SHAPE: LOW-SPIN DESIGN. GEN5 HYBRIDS SPECS, 0311 GEN5 table: | CLUB | LOFT | LIE | LENGTH | HEAD MASS | 2 | 17° | 58° | 40.75\" | 230g | 3 | 19° | 58.5° | 40.25\" | 235g | 4 | 22° | 59° | 39.75\" | 240g | 5 | 25° | 59.5° | 39.25\" | 245g. The second table on this page is 0311 XF GEN5 and is not used.",
+      "read": {
+        "table": "0311 GEN5, clubs 2 3 4 5",
+        "lengths": "inch marks",
+        "design": "LOW-SPIN DESIGN",
+        "xf_table": "present, not stored"
+      }
+    },
+    {
+      "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+      "title": "PXG GEN5 lineup release, 14 April 2022",
+      "retrieved_at": "2026-12-01T03:25:33Z",
+      "used": true,
+      "quoted": "Apr 14, 2022. SCOTTSDALE, Ariz. (April 14, 2022). PXG 0311 GEN5 Drivers, Fairways, Hybrids, and Irons. Both the GEN5 Fairways and GEN5 Hybrids are available in two distinct models. Standard PXG 0311 GEN5 Fairways and PXG 0311 GEN5 Hybrids feature a low-spin head with a comfortable shape at address.",
+      "read": {
+        "date": "April 14, 2022",
+        "head": "low-spin head",
+        "models": "0311 GEN5 Hybrids and 0311 XF GEN5 Hybrids named; XF not stored"
+      }
+    }
+  ],
+  "conversions": [],
+  "dated_by": {
+    "url": "https://www.firstcallgolf.com/industry-news/release/2022-04-14/new-pxg-gen5-lineup-of-drivers-fairways-hybrids-and-irons-raze-par",
+    "words": "Apr 14, 2022. PXG 0311 GEN5 Hybrids."
+  },
+  "answer": "FOUND club-set-pxg-0311-gen5-hybrid-2022: 4 slots, values from 4 pages; blank: shaft, grip, loft range. Product-page lengths were degree signs and were not stored."
+}
