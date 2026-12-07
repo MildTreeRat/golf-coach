@@ -26,7 +26,10 @@
 //! **A club is built at address** (P13, `shaft.rs`'s doc): the ground is `y = 0`, the shaft's axis
 //! rises at the lie from the ground point at the origin, leaning toward `+x`, and the face looks
 //! along `+z`. For a right-handed club, `+x` runs toe to heel toward the golfer and `+z` is the
-//! target. A club's length runs from the origin up the axis to the grip cap's top, and every head
+//! target. A left-handed player gets that same mesh reflected `z` to `-z`, winding reversed
+//! ([`mirror_left_handed`]), not a second club: the hand is the player's. `x` and the UVs stay, so
+//! a strike toward the toe still paints on the toe. A club's length runs from the origin up the
+//! axis to the grip cap's top, and every head
 //! is built in this frame so that it fits the shaft with no transform between them.
 //!
 //! **Triangles wind counter-clockwise seen from outside, and every normal points out.** That is
@@ -198,7 +201,8 @@ pub use scene::{
     FAN_GAP_MM,
 };
 pub use shaft::{
-    address_frame, Hosel, ShaftAssembly, GRIP_CAP_MM, GRIP_LENGTH_MM, SHAFT_ASSEMBLY_TRIANGLES,
+    address_frame, mirror_left_handed, Hosel, ShaftAssembly, GRIP_CAP_MM, GRIP_LENGTH_MM,
+    SHAFT_ASSEMBLY_TRIANGLES,
 };
 pub use shelf::{
     Shelf, ShelfBall, ShelfBallInput, ShelfClub, ShelfClubInput, ShelfInput, ShelfNode, ShelfPart,

@@ -49,6 +49,8 @@ GearNodeView node(
 /// retired 7 iron and a ball on the shelf, every word the test's.
 BagSceneView scene({bool bagDrawn = true}) => BagSceneView(
   playerId: 'aaron',
+  handedness: Handedness.right,
+  handLine: 'Clubs drawn right-handed',
   nodes: [
     if (bagDrawn) node('bag', inBag: at(0), fanned: at(0)),
     node('ball', inBag: at(1), fanned: at(1)),
@@ -215,10 +217,10 @@ void main() {
   }
 
   /// The bag screen over [core], opened as Settings opens it, on a phone's portrait screen tall enough
-  /// that the shelf is built.
+  /// that the shelf is built, the hand control included.
   Future<AppModel> pumpBag(WidgetTester tester, FakeCore core) async {
     tester.view
-      ..physicalSize = const Size(1170, 7500)
+      ..physicalSize = const Size(1170, 9000)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
     final model = AppModel(
@@ -769,4 +771,21 @@ void main() {
       );
     },
   );
+
+  testWidgets('the hand control sets which hand the clubs are drawn for', (
+    tester,
+  ) async {
+    mockViews();
+    final core = coreWith(scene());
+    await pumpBag(tester, core);
+
+    expect(find.text('Clubs drawn right-handed'), findsOneWidget);
+    expect(find.text('Left'), findsOneWidget);
+
+    await tester.tap(find.text('Left'));
+    await tester.pumpAndSettle();
+
+    expect(core.calls, contains('setClubHand left'));
+    expect(core.nows, isNotEmpty);
+  });
 }

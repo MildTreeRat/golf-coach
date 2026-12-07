@@ -947,6 +947,17 @@ class FakeCore implements GolfCore {
   }
 
   @override
+  Future<void> setClubHand({
+    required String root,
+    required String playerId,
+    required Handedness handedness,
+    required String now,
+  }) async {
+    calls.add('setClubHand ${handedness.name}');
+    nows.add(now);
+  }
+
+  @override
   Future<BagSceneView> bagScene({
     required String root,
     required String playerId,
@@ -1368,6 +1379,8 @@ class FakeCore implements GolfCore {
 /// fake's, so a test of Rust's words gives its own [BagSceneView]. [M45 P31]
 BagSceneView plainScene(String playerId, List<BagSlot> bag) => BagSceneView(
   playerId: playerId,
+  handedness: Handedness.right,
+  handLine: 'Clubs drawn right-handed',
   nodes: const [],
   bag: const SceneGearView(
     title: 'No bag chosen',

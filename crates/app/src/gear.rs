@@ -387,6 +387,22 @@ pub(crate) fn choices_now(root: &str, player_id: &str) -> Result<GearChoices, St
     Ok(choices(root, player_id, &database, Vec::new()))
 }
 
+/// Which hand the clubs are drawn for (M45 P45b). The store writes the gear file, and only when
+/// the hand changes.
+pub(crate) fn set_handedness(
+    root: &str,
+    player_id: &str,
+    handedness: crate::api::setup::Handedness,
+    now: &str,
+) -> Result<(), String> {
+    let now = crate::parse_now(now)?;
+    stores(root)
+        .1
+        .set_handedness(player_id, handedness.into(), now)
+        .map(|_| ())
+        .map_err(|refused| refused.to_string())
+}
+
 pub(crate) fn choose_bag(
     root: &str,
     player_id: &str,

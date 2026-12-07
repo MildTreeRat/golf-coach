@@ -66,6 +66,7 @@
 //! Every sentence and title here is Rust's (rule 8), and every id and time crosses as text Dart
 //! passes back unparsed (rule 9).
 
+use super::setup::Handedness;
 use crate::api::drill::ProgressView;
 use crate::api::powder::PowderProgressView;
 use crate::api::profile::{BlendView, FindingView, NumberRow, TopicView};
@@ -458,6 +459,10 @@ pub struct SceneGearView {
 #[derive(Debug, Clone, PartialEq)]
 pub struct BagSceneView {
     pub player_id: String,
+    /// Which hand the clubs are drawn for. Right when the gear file does not say (M45 P45b).
+    pub handedness: Handedness,
+    /// `Clubs drawn right-handed` or `Clubs drawn left-handed`, the bag screen's control.
+    pub hand_line: String,
     /// The bag, the ball, each club's head and shaft in bag order, then the shelf's clubs and balls.
     pub nodes: Vec<GearNodeView>,
     pub bag: SceneGearView,
@@ -477,6 +482,18 @@ pub struct BagSceneView {
 /// writes nothing else.
 pub fn bag_scene(root: String, player_id: String) -> Result<BagSceneView, String> {
     scene::view(&root, &player_id)
+}
+
+/// Draw this golfer's clubs for `handedness` (M45 P45b). Right is the mesh as built, left is that
+/// mesh mirrored, and the next [`bag_scene`] draws it. A file that does not exist yet is written
+/// only when the hand is left, since right is what a missing file already means.
+pub fn set_club_hand(
+    root: String,
+    player_id: String,
+    handedness: Handedness,
+    now: String,
+) -> Result<(), String> {
+    gear::set_handedness(&root, &player_id, handedness, &now)
 }
 
 /// One value a club's specification or look states, as the left drawer shows it.

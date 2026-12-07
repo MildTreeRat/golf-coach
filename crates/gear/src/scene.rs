@@ -66,16 +66,17 @@ use std::path::{Path, PathBuf};
 use contracts::club::ClubId;
 use contracts::club_spec::ClubSpec;
 use contracts::gear::{Appearance, BagSpec, BallSpec, Colour, Finding, Finish};
+use contracts::golfer::Handedness;
 
 use crate::bag::{GolfBag, MOST_CLUBS, TYPICAL_BAG_TYPE};
 use crate::ball::{GolfBall, BALL_DIAMETER_MM};
 use crate::cache::{cache_path, ContentHash};
-use crate::club::{ClubDrawing, ClubHead};
+use crate::club::{ClubDrawing, ClubHead, DrawnClub};
 use crate::geom::{Transform, V3};
 use crate::head::{FaceFrame, Lettering, LetteringRole};
 use crate::iron::IronHead;
 use crate::mesh::{input, Mesh, MeshError};
-use crate::shaft::ShaftAssembly;
+use crate::shaft::{mirror_left_handed, ShaftAssembly};
 use crate::wood::WoodHead;
 
 /// The least room between two clubs side by side in the row, measured between their reaches:
@@ -260,12 +261,26 @@ impl Scene {
             .sum()
     }
 
+    /// The scene `given` describes, drawn for a right-handed player. [`Scene::build_for`] is the
+    /// same scene for either hand.
+    pub fn build(given: &SceneInput, data_root: &Path) -> Result<Scene, MeshError> {
+        Self::build_for(given, data_root, Handedness::Right)
+    }
+
     /// The scene `given` describes, every mesh built and named by its cache path under
     /// `data_root` (nothing is written: the facade writes what its cache lacks, P24). Refused:
     /// two clubs in one slot, and a drawn bag whose mouth cannot seat its clubs, which
     /// [`GolfBag::mouth_slots`]'s pins hold never happens (P18). A part the shapes refuse is named
     /// in [`Scene::undrawn`] instead, and the scene is drawn without it.
-    pub fn build(given: &SceneInput, data_root: &Path) -> Result<Scene, MeshError> {
+    ///
+    /// **A left-handed player gets each club mirrored** (`z` to `-z`, M45 P45b), head and shaft,
+    /// and a cache key of its own so the file is never the right-handed mesh. The bag and the ball
+    /// are not clubs and are drawn as they are. Right-handed is [`Scene::build`].
+    pub fn build_for(
+        given: &SceneInput,
+        data_root: &Path,
+        hand: Handedness,
+    ) -> Result<Scene, MeshError> {
         let mut seen = BTreeSet::new();
         if let Some(twice) = given.clubs.iter().find(|c| !seen.insert(c.spec.club)) {
             return Err(input(format!(
@@ -313,7 +328,7 @@ impl Scene {
         for club in by_slot {
             let drawing = ClubDrawing::new(&club.spec, &club.appearance);
             match drawing.drawn() {
-                Ok(drawn) => clubs.push((club, drawing, drawn)),
+                Ok(drawn) => clubs.push((club, drawing, hand_club(drawn, hand))),
                 Err(error) => undrawn.push(Undrawn {
                     part: UndrawnPart::Club(club.spec.club),
                     why: error.to_string(),
@@ -432,7 +447,7 @@ impl Scene {
             );
             let look = &club.appearance;
             let head_words = head_words(&drawn.head.lettering, club, &drawing.head);
-            let hash = hashed(drawing.head.content_hash(), "a head")?;
+            let hash = key_for(hashed(drawing.head.content_hash(), "a head")?, hand)?;
             nodes.push(SceneNode {
                 name: head_node.clone(),
                 hash,
@@ -443,7 +458,7 @@ impl Scene {
                 in_bag,
                 fanned,
             });
-            let hash = hashed(drawing.shaft.content_hash(), "a shaft")?;
+            let hash = key_for(hashed(drawing.shaft.content_hash(), "a shaft")?, hand)?;
             nodes.push(SceneNode {
                 name: shaft_node.clone(),
                 hash,
@@ -487,6 +502,27 @@ pub(crate) fn hashed(
     what: &str,
 ) -> Result<ContentHash, MeshError> {
     hash.map_err(|error| input(format!("{what} cannot be hashed: {error}")))
+}
+
+/// A club as `hand` draws it. Right is the mesh the shapes built. Left is that mesh mirrored,
+/// head and shaft and the face frame with them, so a strike toward the toe stays toward the toe
+/// (M45 P45b).
+pub(crate) fn hand_club(mut drawn: DrawnClub, hand: Handedness) -> DrawnClub {
+    if hand == Handedness::Left {
+        drawn.head.mesh = mirror_left_handed(&drawn.head.mesh);
+        drawn.shaft = mirror_left_handed(&drawn.shaft);
+        drawn.head.face = drawn.head.face.for_player(hand);
+    }
+    drawn
+}
+
+/// The cache key of a mesh drawn for `hand`. Right keeps the key the shape named, so a cache
+/// written before the mirror is still that mesh. Left names a different file.
+pub(crate) fn key_for(hash: ContentHash, hand: Handedness) -> Result<ContentHash, MeshError> {
+    match hand {
+        Handedness::Right => Ok(hash),
+        Handedness::Left => hashed(hash.mirrored(), "a left-handed club"),
+    }
 }
 
 /// A head's words: the badge's text and the slot's mark, each where the head has a region for it

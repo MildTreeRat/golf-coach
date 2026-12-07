@@ -58,6 +58,7 @@ use ::gear::{
 use analysis::gear::{past_clubs, stints, Stint};
 use contracts::bag::{Bag, BagEntry};
 use contracts::gear::{Appearance, BallStint, Colour, EntryKey, Finish, PlayerGear};
+use contracts::golfer::Handedness;
 use storage::findings::GearDatabase;
 
 use crate::api::gear::{
@@ -71,6 +72,14 @@ use crate::scan;
 /// The line under a ball chosen from a finding the database read does not hold, or a variant it
 /// does not sell: the scene draws a plain one. The ball view says it too (M45 P27).
 pub(crate) const PLAIN_BALL: &str = "A plain ball is drawn in its place";
+
+/// The bag screen's line for the control that sets which hand the clubs are drawn for (M45 P45b).
+fn hand_line(hand: Handedness) -> String {
+    match hand {
+        Handedness::Right => "Clubs drawn right-handed".to_string(),
+        Handedness::Left => "Clubs drawn left-handed".to_string(),
+    }
+}
 
 /// One cache write at a time in this process (the module doc's *The cache*).
 static CACHING: Mutex<()> = Mutex::new(());
@@ -112,7 +121,12 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
         .filter(|ball| ball.to.is_some_and(|to| ball.from < to))
         .collect();
 
-    let scene = Scene::build(
+    // The player's hand, right when the gear file does not say (M45 P45b). Every club is drawn
+    // for it; the bag and the ball are not.
+    let hand = gear
+        .map(|gear| gear.handedness)
+        .unwrap_or(Handedness::Right);
+    let scene = Scene::build_for(
         &SceneInput {
             bag: bag_input.clone(),
             clubs: in_bag
@@ -122,9 +136,10 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
             ball: in_play.and_then(|ball| ball_input(&database, ball)),
         },
         Path::new(root),
+        hand,
     )
     .map_err(|refused| refused.to_string())?;
-    let shelf = Shelf::build(
+    let shelf = Shelf::build_for(
         &ShelfInput {
             clubs: shelved
                 .iter()
@@ -142,6 +157,7 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
                 .collect(),
         },
         Path::new(root),
+        hand,
     )
     .map_err(|refused| refused.to_string())?;
 
@@ -302,6 +318,8 @@ pub(crate) fn view(root: &str, player_id: &str) -> Result<BagSceneView, String> 
 
     Ok(BagSceneView {
         player_id: player_id.to_string(),
+        handedness: hand.into(),
+        hand_line: hand_line(hand),
         nodes,
         bag: carried,
         ball: played,

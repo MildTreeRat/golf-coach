@@ -79,7 +79,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 1187844725;
+  int get rustContentHash => 1763851790;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -429,6 +429,13 @@ abstract class RustLibApi extends BaseApi {
     required String playerId,
     required String club,
     double? loftDeg,
+    required String now,
+  });
+
+  Future<void> appApiGearSetClubHand({
+    required String root,
+    required String playerId,
+    required Handedness handedness,
     required String now,
   });
 
@@ -2602,6 +2609,44 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<void> appApiGearSetClubHand({
+    required String root,
+    required String playerId,
+    required Handedness handedness,
+    required String now,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_handedness(handedness, serializer);
+          sse_encode_String(now, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 59,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_unit,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiGearSetClubHandConstMeta,
+        argValues: [root, playerId, handedness, now],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiGearSetClubHandConstMeta => const TaskConstMeta(
+    debugName: "set_club_hand",
+    argNames: ["root", "playerId", "handedness", "now"],
+  );
+
+  @override
   Future<ShotDetail> appApiHistorySetShotClub({
     required String root,
     required String sessionId,
@@ -2621,7 +2666,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 59,
+            funcId: 60,
             port: port_,
           );
         },
@@ -2663,7 +2708,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 60,
+            funcId: 61,
             port: port_,
           );
         },
@@ -2703,7 +2748,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 61,
+            funcId: 62,
             port: port_,
           );
         },
@@ -2743,7 +2788,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 62,
+            funcId: 63,
             port: port_,
           );
         },
@@ -2777,7 +2822,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 63,
+            funcId: 64,
             port: port_,
           );
         },
@@ -2811,7 +2856,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 64,
+            funcId: 65,
             port: port_,
           );
         },
@@ -2849,7 +2894,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 65,
+            funcId: 66,
             port: port_,
           );
         },
@@ -2887,7 +2932,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 66,
+            funcId: 67,
             port: port_,
           );
         },
@@ -2923,7 +2968,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 67,
+            funcId: 68,
             port: port_,
           );
         },
@@ -3007,16 +3052,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   BagSceneView dco_decode_bag_scene_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 7)
-      throw Exception('unexpected arr length: expect 7 but see ${arr.length}');
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
     return BagSceneView(
       playerId: dco_decode_String(arr[0]),
-      nodes: dco_decode_list_gear_node_view(arr[1]),
-      bag: dco_decode_scene_gear_view(arr[2]),
-      ball: dco_decode_scene_gear_view(arr[3]),
-      clubs: dco_decode_list_scene_club_view(arr[4]),
-      shelfClubs: dco_decode_list_scene_club_view(arr[5]),
-      shelfBalls: dco_decode_list_scene_gear_view(arr[6]),
+      handedness: dco_decode_handedness(arr[1]),
+      handLine: dco_decode_String(arr[2]),
+      nodes: dco_decode_list_gear_node_view(arr[3]),
+      bag: dco_decode_scene_gear_view(arr[4]),
+      ball: dco_decode_scene_gear_view(arr[5]),
+      clubs: dco_decode_list_scene_club_view(arr[6]),
+      shelfClubs: dco_decode_list_scene_club_view(arr[7]),
+      shelfBalls: dco_decode_list_scene_gear_view(arr[8]),
     );
   }
 
@@ -5346,6 +5393,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   BagSceneView sse_decode_bag_scene_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_playerId = sse_decode_String(deserializer);
+    var var_handedness = sse_decode_handedness(deserializer);
+    var var_handLine = sse_decode_String(deserializer);
     var var_nodes = sse_decode_list_gear_node_view(deserializer);
     var var_bag = sse_decode_scene_gear_view(deserializer);
     var var_ball = sse_decode_scene_gear_view(deserializer);
@@ -5354,6 +5403,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     var var_shelfBalls = sse_decode_list_scene_gear_view(deserializer);
     return BagSceneView(
       playerId: var_playerId,
+      handedness: var_handedness,
+      handLine: var_handLine,
       nodes: var_nodes,
       bag: var_bag,
       ball: var_ball,
@@ -8450,6 +8501,8 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_bag_scene_view(BagSceneView self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.playerId, serializer);
+    sse_encode_handedness(self.handedness, serializer);
+    sse_encode_String(self.handLine, serializer);
     sse_encode_list_gear_node_view(self.nodes, serializer);
     sse_encode_scene_gear_view(self.bag, serializer);
     sse_encode_scene_gear_view(self.ball, serializer);

@@ -10,6 +10,8 @@
 
 use std::f64::consts::{FRAC_PI_2, PI};
 
+use contracts::golfer::Handedness;
+
 use crate::geom::{Transform, P2, V3};
 use crate::mesh::{Mesh, MeshError};
 use crate::surface::{extrude, triangulate, Outline, Surface};
@@ -105,6 +107,35 @@ impl FaceFrame {
     pub fn strike(&self, offset_h_mm: f64, offset_v_mm: f64) -> V3 {
         self.placement
             .point(V3::new(-offset_h_mm, offset_v_mm, 0.0))
+    }
+
+    /// The face a player of `hand` draws this club with. Right is this frame. Left is the frame of
+    /// the mesh [`mirror_left_handed`](crate::mirror_left_handed) reflects through `z = 0`: the
+    /// centre and the face's `x` and `y` are reflected, and `z` is their cross product, because a
+    /// [`Transform`] cannot hold the reflection itself. A strike's `offset_h_mm` still lands toward
+    /// the toe, at that reflection, and [`FaceFrame::strike_uv`] is unchanged because the UV box is.
+    pub fn for_player(self, hand: Handedness) -> FaceFrame {
+        match hand {
+            Handedness::Right => self,
+            Handedness::Left => self.mirrored_z(),
+        }
+    }
+
+    /// The face plane reflected through `z = 0`, kept right-handed. `z` then points opposite the
+    /// reflected geometric normal: that is the price of a frame [`Transform`] can store.
+    fn mirrored_z(self) -> FaceFrame {
+        let flip = |v: V3| V3::new(v.x, v.y, -v.z);
+        let x = flip(self.toe_to_heel());
+        let y = flip(self.low_to_high());
+        FaceFrame::new(
+            flip(self.centre()),
+            x,
+            y,
+            x.cross(y),
+            self.uv_origin_mm,
+            self.uv_size_mm,
+        )
+        .expect("reflecting the face plane keeps a right-handed frame")
     }
 
     /// The face group's UV at that strike: outside `[0, 1]` when the strike is off the face's UV

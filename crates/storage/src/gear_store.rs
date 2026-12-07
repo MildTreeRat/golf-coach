@@ -56,6 +56,7 @@ use contracts::club::ClubId;
 use contracts::gear::{
     BagChoice, BallStint, EntryKey, Finding, Fit, GearKind, PlayerGear, Scan, SlotLink,
 };
+use contracts::golfer::Handedness;
 use contracts::{Timestamp, Validate};
 
 use crate::bag_store::BagStore;
@@ -123,6 +124,20 @@ impl GearStore {
     pub fn put(&self, gear: &PlayerGear) -> Result<(), StoreError> {
         let _one = one_at_a_time();
         self.save(gear)
+    }
+
+    /// Which hand the player plays, so the clubs are drawn for that hand (M45 P45b). A file with
+    /// none reads as right, and setting right again on a right-handed file writes nothing.
+    pub fn set_handedness(
+        &self,
+        player_id: &str,
+        handedness: Handedness,
+        now: Timestamp,
+    ) -> Result<PlayerGear, StoreError> {
+        self.update(player_id, now, |gear| {
+            gear.handedness = handedness;
+            Ok(())
+        })
     }
 
     /// Choose the bag carried (D1): a bag finding, and a colourway it sells or `None` for its base

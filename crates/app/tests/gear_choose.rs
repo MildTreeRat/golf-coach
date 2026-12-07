@@ -160,8 +160,17 @@ fn a_search_finds_every_word_in_any_case_and_keeps_to_its_kind() {
     let (_dir, root) = scratch();
     let t150 = search(&root, GearKind::ClubSet, "TITLEIST t150");
     assert!(t150.contains(&T150.to_string()), "{t150:?}");
+    assert!(
+        t150.contains(&"club-set-titleist-t150-2025".to_string()),
+        "{t150:?}"
+    );
     assert!(!t150.contains(&T250.to_string()), "{t150:?}");
-    assert_eq!(search(&root, GearKind::ClubSet, "t-150 2023"), t150);
+    // The year keeps the hyphenated query on that year's finding. The 2025 T150 is a second hit of
+    // the unyear'd query, so the two searches are not the same list.
+    assert_eq!(
+        search(&root, GearKind::ClubSet, "t-150 2023"),
+        vec![T150.to_string()]
+    );
 
     let balls = search(&root, GearKind::Ball, "titleist");
     assert!(balls.contains(&PRO_V1.to_string()), "{balls:?}");

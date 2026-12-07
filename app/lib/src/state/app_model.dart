@@ -180,6 +180,15 @@ class AppModel extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Draw the clubs for [handedness]. The bag screen reads its scene again after, since the meshes
+  /// change and the bag itself does not (M45 P45b). Throws [Refusal] with Rust's sentence.
+  Future<void> setClubHand(Handedness handedness) => core.setClubHand(
+    root: root,
+    playerId: _golfer!.playerId,
+    handedness: handedness,
+    now: _now(),
+  );
+
   /// Carry the bag [findingId] in its colourway [variant] (`null` for the base look). Throws
   /// [Refusal] with Rust's sentence, having changed nothing. [M45 P32]
   ///

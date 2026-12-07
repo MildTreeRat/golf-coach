@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1187844725;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = 1763851790;
 
 // Section: executor
 
@@ -2250,6 +2250,47 @@ fn wire__app__api__setup__set_bag_slot_impl(
         },
     )
 }
+fn wire__app__api__gear__set_club_hand_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "set_club_hand",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_handedness = <app::api::setup::Handedness>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::gear::set_club_hand(
+                        api_root,
+                        api_player_id,
+                        api_handedness,
+                        api_now,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__history__set_shot_club_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2641,6 +2682,8 @@ const _: fn() = || {
     {
         let BagSceneView = None::<app::api::gear::BagSceneView>.unwrap();
         let _: String = BagSceneView.player_id;
+        let _: app::api::setup::Handedness = BagSceneView.handedness;
+        let _: String = BagSceneView.hand_line;
         let _: Vec<app::api::gear::GearNodeView> = BagSceneView.nodes;
         let _: app::api::gear::SceneGearView = BagSceneView.bag;
         let _: app::api::gear::SceneGearView = BagSceneView.ball;
@@ -3502,6 +3545,8 @@ impl SseDecode for app::api::gear::BagSceneView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         let mut var_playerId = <String>::sse_decode(deserializer);
+        let mut var_handedness = <app::api::setup::Handedness>::sse_decode(deserializer);
+        let mut var_handLine = <String>::sse_decode(deserializer);
         let mut var_nodes = <Vec<app::api::gear::GearNodeView>>::sse_decode(deserializer);
         let mut var_bag = <app::api::gear::SceneGearView>::sse_decode(deserializer);
         let mut var_ball = <app::api::gear::SceneGearView>::sse_decode(deserializer);
@@ -3510,6 +3555,8 @@ impl SseDecode for app::api::gear::BagSceneView {
         let mut var_shelfBalls = <Vec<app::api::gear::SceneGearView>>::sse_decode(deserializer);
         return app::api::gear::BagSceneView {
             player_id: var_playerId,
+            handedness: var_handedness,
+            hand_line: var_handLine,
             nodes: var_nodes,
             bag: var_bag,
             ball: var_ball,
@@ -6559,15 +6606,16 @@ fn pde_ffi_dispatcher_primary_impl(
         56 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
         57 => wire__app__api__gear__scan_fit_impl(port, ptr, rust_vec_len, data_len),
         58 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__app__api__gear__set_club_hand_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -6688,6 +6736,8 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::gear::BagSceneView> 
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
             self.0.player_id.into_into_dart().into_dart(),
+            self.0.handedness.into_into_dart().into_dart(),
+            self.0.hand_line.into_into_dart().into_dart(),
             self.0.nodes.into_into_dart().into_dart(),
             self.0.bag.into_into_dart().into_dart(),
             self.0.ball.into_into_dart().into_dart(),
@@ -9365,6 +9415,8 @@ impl SseEncode for app::api::gear::BagSceneView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
         <String>::sse_encode(self.player_id, serializer);
+        <app::api::setup::Handedness>::sse_encode(self.handedness, serializer);
+        <String>::sse_encode(self.hand_line, serializer);
         <Vec<app::api::gear::GearNodeView>>::sse_encode(self.nodes, serializer);
         <app::api::gear::SceneGearView>::sse_encode(self.bag, serializer);
         <app::api::gear::SceneGearView>::sse_encode(self.ball, serializer);

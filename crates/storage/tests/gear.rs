@@ -30,6 +30,7 @@ use contracts::gear::{
     Appearance, BagChoice, BagSpec, BagType, BallSpec, Colour, EntryKey, Finding, Fit, GearKind,
     LookupMethod, MethodKind, PlayerGear, Source, Variant,
 };
+use contracts::golfer::Handedness;
 use contracts::Timestamp;
 use serde_json::{json, Value};
 use storage::bag_store::BagStore;
@@ -513,6 +514,32 @@ fn fitted() -> Fit {
         rotation: [0.0, 0.0, 0.0, 1.0],
         translation_mm: [0.0, 1.5, -2.0],
     }
+}
+
+/// A gear file written before handedness reads as right, and setting right again writes nothing.
+/// Left is stored, because that is what the clubs are then drawn for (M45 P45b).
+#[test]
+fn handedness_defaults_to_right_and_left_is_what_gets_written() {
+    let (_dir, _bags, gear) = stores();
+    let path = gear.path_for("aaron");
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    fs::write(
+        &path,
+        r#"{"player_id":"aaron","updated_at":"2026-11-18T12:00:00Z"}"#,
+    )
+    .unwrap();
+    let read = gear.get("aaron").unwrap();
+    assert_eq!(read.handedness, Handedness::Right);
+    let same = gear
+        .set_handedness("aaron", Handedness::Right, minute(2))
+        .unwrap();
+    assert_eq!(same.updated_at, read.updated_at);
+    let left = gear
+        .set_handedness("aaron", Handedness::Left, minute(3))
+        .unwrap();
+    assert_eq!(left.handedness, Handedness::Left);
+    assert_eq!(left.updated_at, minute(3));
+    assert!(fs::read_to_string(&path).unwrap().contains("left"));
 }
 
 #[test]

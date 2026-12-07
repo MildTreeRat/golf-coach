@@ -154,7 +154,7 @@ use serde_json::Value;
 
 use crate::club::ClubId;
 use crate::club_spec::ClubSpec;
-use crate::golfer::check_player_id;
+use crate::golfer::{check_player_id, Handedness};
 use crate::{each, ge, gt, le, nested, ContractError, Timestamp, Validate};
 
 /// What a finding is about: which of [`Finding`]'s `clubs`, `bag` and `ball` it fills.
@@ -1160,6 +1160,16 @@ impl Validate for Scan {
     }
 }
 
+/// `PlayerGear.handedness` when a file does not name one: right, so a gear file written before
+/// the field still parses, and a player who has not chosen is drawn right-handed (M45 P45b).
+fn right_handed() -> Handedness {
+    Handedness::Right
+}
+
+fn is_right_handed(hand: &Handedness) -> bool {
+    *hand == Handedness::Right
+}
+
 /// One golfer's gear file, `golfers/<player>.gear.json` (ADR-039 clause 4). The module doc says
 /// what it holds and why.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1167,6 +1177,11 @@ impl Validate for Scan {
 pub struct PlayerGear {
     /// The golfer's `player_id`, which names the file.
     pub player_id: String,
+    /// Which hand this player plays. The clubs are drawn for that hand, the same finding mirrored
+    /// rather than a second one (M45 P45b): handedness is the player's, not the club's. Absent on
+    /// a file written before the field, which reads as right.
+    #[serde(default = "right_handed", skip_serializing_if = "is_right_handed")]
+    pub handedness: Handedness,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub bag: Option<BagChoice>,
     /// Oldest first, none overlapping, only the last open.
@@ -1195,6 +1210,7 @@ impl PlayerGear {
     pub fn new(player_id: &str, now: Timestamp) -> PlayerGear {
         PlayerGear {
             player_id: player_id.to_string(),
+            handedness: Handedness::Right,
             bag: None,
             balls: Vec::new(),
             slots: Vec::new(),

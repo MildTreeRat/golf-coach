@@ -48,6 +48,7 @@ use std::collections::BTreeSet;
 use std::path::{Path, PathBuf};
 
 use contracts::club::ClubId;
+use contracts::golfer::Handedness;
 use contracts::Timestamp;
 
 use crate::ball::{GolfBall, BALL_DIAMETER_MM};
@@ -57,8 +58,8 @@ use crate::geom::{Transform, V3};
 use crate::head::FaceFrame;
 use crate::mesh::{input, Mesh, MeshError};
 use crate::scene::{
-    ball_paints, ball_words, hashed, head_paints, head_up, head_words, shaft_paints, BallInput,
-    Bounds, ClubInput, Paint, Words, FAN_BUTT_Y_MM, FAN_GAP_MM,
+    ball_paints, ball_words, hand_club, hashed, head_paints, head_up, head_words, key_for,
+    shaft_paints, BallInput, Bounds, ClubInput, Paint, Words, FAN_BUTT_Y_MM, FAN_GAP_MM,
 };
 
 /// A club on the shelf: the `recorded_at` of the bag entry that stands for it, which with its
@@ -175,11 +176,22 @@ impl Shelf {
             .sum()
     }
 
-    /// The shelf `given` describes, every mesh built and named by its cache path under
-    /// `data_root`, with nothing written, as [`crate::Scene::build`]. Refused: two clubs of one slot
-    /// and one `recorded_at`, or two balls of one `from`. A part the shapes refuse is named in
-    /// [`Shelf::undrawn`] instead.
+    /// The shelf `given` describes, drawn for a right-handed player. [`Shelf::build_for`] is the
+    /// same shelf for either hand.
     pub fn build(given: &ShelfInput, data_root: &Path) -> Result<Shelf, MeshError> {
+        Self::build_for(given, data_root, Handedness::Right)
+    }
+
+    /// The shelf `given` describes, every mesh built and named by its cache path under
+    /// `data_root`, with nothing written, as [`crate::Scene::build_for`]. Refused: two clubs of one
+    /// slot and one `recorded_at`, or two balls of one `from`. A part the shapes refuse is named in
+    /// [`Shelf::undrawn`] instead. A left-handed player gets each club mirrored, as the scene does,
+    /// and a ball is not a club (M45 P45b).
+    pub fn build_for(
+        given: &ShelfInput,
+        data_root: &Path,
+        hand: Handedness,
+    ) -> Result<Shelf, MeshError> {
         let mut seen = BTreeSet::new();
         if let Some(twice) = given
             .clubs
@@ -208,6 +220,7 @@ impl Shelf {
             let drawing = ClubDrawing::new(&shelved.club.spec, &shelved.club.appearance);
             match drawing.drawn() {
                 Ok(drawn) => {
+                    let drawn = hand_club(drawn, hand);
                     let turned = head_up(drawing.head.lie_deg())?;
                     let reach = Bounds::of(&drawn.head.mesh, &turned)
                         .union(Bounds::of(&drawn.shaft, &turned));
@@ -216,8 +229,9 @@ impl Shelf {
                         FAN_BUTT_Y_MM + drawing.shaft.length_mm(),
                         0.0,
                     )));
-                    let head_hash = hashed(drawing.head.content_hash(), "a head")?;
-                    let shaft_hash = hashed(drawing.shaft.content_hash(), "a shaft")?;
+                    let head_hash = key_for(hashed(drawing.head.content_hash(), "a head")?, hand)?;
+                    let shaft_hash =
+                        key_for(hashed(drawing.shaft.content_hash(), "a shaft")?, hand)?;
                     let club_nodes = vec![
                         Body {
                             name: Self::head_node(club, at),

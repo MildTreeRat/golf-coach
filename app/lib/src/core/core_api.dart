@@ -525,6 +525,15 @@ abstract class GolfCore {
     required String playerId,
   });
 
+  /// Draw this golfer's clubs for [handedness]. Right is the mesh as built, left is that mesh
+  /// mirrored, and the next [bagScene] draws it. [M45 P45b]
+  Future<void> setClubHand({
+    required String root,
+    required String playerId,
+    required Handedness handedness,
+    required String now,
+  });
+
   /// Which copy of the gear database the phone reads, the one pushed from the lab if it is newer and
   /// reads, else the one built in, with one line saying which (C6). A [Refusal] is a built-in copy
   /// that will not read. [M45 P32]
@@ -1194,6 +1203,21 @@ class RustCore implements GolfCore {
     required String root,
     required String playerId,
   }) => _refusing(() => rust_gear.bagScene(root: root, playerId: playerId));
+
+  @override
+  Future<void> setClubHand({
+    required String root,
+    required String playerId,
+    required Handedness handedness,
+    required String now,
+  }) => _refusing(
+    () => rust_gear.setClubHand(
+      root: root,
+      playerId: playerId,
+      handedness: handedness,
+      now: now,
+    ),
+  );
 
   @override
   Future<GearDatabaseView> gearDatabase({required String root}) =>

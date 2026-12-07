@@ -1062,8 +1062,14 @@ void main() {
       await tester.tap(find.text('Balls'));
       await tester.pumpAndSettle();
       final row = byKey(('gear-request', requestId));
-      await pumpUntil(tester, find.text(database.summary));
-      await tester.scrollUntilVisible(row, 200, scrollable: pickList());
+      // The database line is the list's last child. A long ball list does not build it until the
+      // list is scrolled, so waiting for it in place never sees it.
+      await tester.scrollUntilVisible(
+        find.text(database.summary),
+        400,
+        scrollable: pickList(),
+      );
+      await tester.scrollUntilVisible(row, -400, scrollable: pickList());
       final status = subtitleOf(tester, row);
       expect(status, startsWith('In the gear database now: '));
       expect(status, isNot(contains('waiting')));

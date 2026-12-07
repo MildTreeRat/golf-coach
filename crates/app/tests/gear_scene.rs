@@ -21,8 +21,9 @@ use std::time::SystemTime;
 
 use app::api::gear::{
     bag_scene, choose_bag, choose_ball, choose_club, choose_set, confirm_same_club, gear_database,
-    BagSceneView, GearFinish, GearNodeView,
+    set_club_hand, BagSceneView, GearFinish, GearNodeView,
 };
+use app::api::setup::Handedness;
 use app::api::setup::{all_clubs, set_bag_slot};
 use contracts::club::ClubId;
 use contracts::gear::{Colour, Finding, Finish};
@@ -102,6 +103,32 @@ fn typed(root: &str, club: &str, loft: Option<f64>, now: &str) {
         now.to_string(),
     )
     .unwrap();
+}
+
+/// The player's hand is the gear file's, right when it does not say, and a left-handed player
+/// gets a different club mesh with the same bag (M45 P45b).
+#[test]
+fn a_left_handed_player_draws_the_clubs_mirrored_and_the_bag_as_it_was() {
+    let (_dir, root) = scratch();
+    typed(&root, "7i", Some(34.0), NOW);
+    let right = scene(&root);
+    assert_eq!(right.handedness, Handedness::Right);
+    assert_eq!(right.hand_line, "Clubs drawn right-handed");
+    set_club_hand(
+        root.clone(),
+        "aaron".to_string(),
+        Handedness::Left,
+        LATER.to_string(),
+    )
+    .unwrap();
+    let left = scene(&root);
+    assert_eq!(left.handedness, Handedness::Left);
+    assert_eq!(left.hand_line, "Clubs drawn left-handed");
+    assert_ne!(
+        node(&right, "club.7i.head").gmesh,
+        node(&left, "club.7i.head").gmesh
+    );
+    assert_eq!(node(&right, "bag").gmesh, node(&left, "bag").gmesh);
 }
 
 /// A bag, the T150's seven irons, a driver typed in by hand, and a ball.

@@ -177,6 +177,24 @@ class _BagScreenState extends State<BagScreen> {
     }
   }
 
+  /// The clubs drawn for [hand], then the scene again: the meshes change and the bag does not, so
+  /// nothing else on the screen is asked to reload (M45 P45b).
+  Future<void> _setHand(Handedness hand) async {
+    if (_scene?.handedness == hand) {
+      return;
+    }
+    try {
+      await widget.model.setClubHand(hand);
+      await _read();
+    } on Refusal catch (refusal) {
+      widget.model.logProblem('bag', refusal.message);
+      if (!mounted) {
+        return;
+      }
+      setState(() => _problem = refusal.message);
+    }
+  }
+
   /// Where [node] stands with the clubs [fanned] out or in the bag: Rust's placement, `null` for a
   /// state it is hidden in.
   static List<double>? _placement(GearNodeView node, bool fanned) =>
@@ -465,6 +483,31 @@ class _BagScreenState extends State<BagScreen> {
                                 : handednessWord(golfer.handedness),
                           ),
                         ),
+                        if (scene != null)
+                          Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                            child: Row(
+                              children: [
+                                Expanded(child: Text(scene.handLine)),
+                                SegmentedButton<Handedness>(
+                                  key: const ValueKey(('gear', 'hand')),
+                                  segments: const [
+                                    ButtonSegment(
+                                      value: Handedness.right,
+                                      label: Text('Right'),
+                                    ),
+                                    ButtonSegment(
+                                      value: Handedness.left,
+                                      label: Text('Left'),
+                                    ),
+                                  ],
+                                  selected: {scene.handedness},
+                                  onSelectionChanged: (picked) =>
+                                      _setHand(picked.single),
+                                ),
+                              ],
+                            ),
+                          ),
                         // Only the clubs the bag holds: a scene a step behind the ticks says
                         // nothing of one just taken out.
                         for (final club in model.clubs)

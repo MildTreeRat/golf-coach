@@ -10,6 +10,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
 import 'powder.dart';
 import 'profile.dart';
+import 'setup.dart';
 
 // These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
@@ -150,6 +151,21 @@ Future<BagSceneView> bagScene({
   required String root,
   required String playerId,
 }) => RustLib.instance.api.appApiGearBagScene(root: root, playerId: playerId);
+
+/// Draw this golfer's clubs for `handedness` (M45 P45b). Right is the mesh as built, left is that
+/// mesh mirrored, and the next [`bag_scene`] draws it. A file that does not exist yet is written
+/// only when the hand is left, since right is what a missing file already means.
+Future<void> setClubHand({
+  required String root,
+  required String playerId,
+  required Handedness handedness,
+  required String now,
+}) => RustLib.instance.api.appApiGearSetClubHand(
+  root: root,
+  playerId: playerId,
+  handedness: handedness,
+  now: now,
+);
 
 /// One club's left drawer, opened with the [`SceneClubView`]'s `club` and `recorded_at` the bag
 /// screen handed out, in the bag or on the shelf. Refused when the golfer's bag holds no such
@@ -370,6 +386,12 @@ Future<ClubScansView> drawScan({
 class BagSceneView {
   final String playerId;
 
+  /// Which hand the clubs are drawn for. Right when the gear file does not say (M45 P45b).
+  final Handedness handedness;
+
+  /// `Clubs drawn right-handed` or `Clubs drawn left-handed`, the bag screen's control.
+  final String handLine;
+
   /// The bag, the ball, each club's head and shaft in bag order, then the shelf's clubs and balls.
   final List<GearNodeView> nodes;
   final SceneGearView bag;
@@ -389,6 +411,8 @@ class BagSceneView {
 
   const BagSceneView({
     required this.playerId,
+    required this.handedness,
+    required this.handLine,
     required this.nodes,
     required this.bag,
     required this.ball,
@@ -400,6 +424,8 @@ class BagSceneView {
   @override
   int get hashCode =>
       playerId.hashCode ^
+      handedness.hashCode ^
+      handLine.hashCode ^
       nodes.hashCode ^
       bag.hashCode ^
       ball.hashCode ^
@@ -413,6 +439,8 @@ class BagSceneView {
       other is BagSceneView &&
           runtimeType == other.runtimeType &&
           playerId == other.playerId &&
+          handedness == other.handedness &&
+          handLine == other.handLine &&
           nodes == other.nodes &&
           bag == other.bag &&
           ball == other.ball &&

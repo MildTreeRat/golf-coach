@@ -30,6 +30,13 @@ impl ContentHash {
     pub fn hex(&self) -> String {
         format!("{:032x}", self.0)
     }
+
+    /// The cache key of this mesh reflected for a left-handed player (M45 P45b). A different file
+    /// from the right-handed mesh, derived from this key, so the two never share one and a
+    /// right-handed key is left exactly as it was named.
+    pub fn mirrored(self) -> Result<ContentHash, serde_json::Error> {
+        content_hash("left-handed", &self.hex())
+    }
 }
 
 impl fmt::Display for ContentHash {

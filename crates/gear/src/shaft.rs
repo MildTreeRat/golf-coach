@@ -458,6 +458,28 @@ impl ShaftAssembly {
     }
 }
 
+/// The right-handed mesh reflected through the address frame's plane `z = 0`: each position and
+/// normal takes `-z`, and each triangle's winding is reversed so it still faces out.
+///
+/// A left-handed player gets this mesh, not a second finding (M45 P45b). The mirror is `z` to
+/// `-z` because that is the reflection P13's finding 3 named, and [`Transform`] is a rotation and
+/// a translation, which cannot hold one. `x` is left alone, so the toe stays at `-x`, and the UVs
+/// are left on their vertices, so a strike painted toward the toe by the face's UVs still lands
+/// on the toe.
+pub fn mirror_left_handed(mesh: &Mesh) -> Mesh {
+    Mesh {
+        positions: mesh.positions.iter().map(|p| [p[0], p[1], -p[2]]).collect(),
+        normals: mesh.normals.iter().map(|n| [n[0], n[1], -n[2]]).collect(),
+        uvs: mesh.uvs.clone(),
+        indices: mesh
+            .indices
+            .chunks_exact(3)
+            .flat_map(|t| [t[1], t[0], t[2]])
+            .collect(),
+        groups: mesh.groups.clone(),
+    }
+}
+
 /// The placement from a shaft's own frame to the address frame at `lie_deg`. In the shaft's frame,
 /// the axis runs up `+y` from the ground point at the origin. The placement is a turn about `+z`
 /// that leans `+y` toward `+x` until it stands `lie_deg` above the ground. A head builds its hosel

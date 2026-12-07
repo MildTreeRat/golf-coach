@@ -20,6 +20,7 @@ use contracts::gear::{
     EntryKey, Finding, Finish, Fit, GearKind, GearRequest, HeadShape, LookupMethod, MethodKind,
     PlayerGear, Scan, SlotLink, Source, Variant,
 };
+use contracts::golfer::Handedness;
 use contracts::{Timestamp, Validate};
 use serde::de::DeserializeOwned;
 use serde::Serialize;
@@ -1029,6 +1030,7 @@ fn scan(id: &str, club: ClubId, at: u32, fit: Option<Fit>) -> Scan {
 fn gear() -> PlayerGear {
     PlayerGear {
         player_id: "aaron".into(),
+        handedness: Handedness::Right,
         bag: Some(BagChoice {
             finding_id: STADRY.into(),
             variant: Some("black-red".into()),
@@ -1114,6 +1116,21 @@ fn a_new_gear_file_is_a_player_and_a_time() {
         fresh
     );
     assert_eq!(fresh.ball_in_play(), None);
+}
+
+/// A file from before the field has no handedness, and reads as right. Left is written, because
+/// omitting it would be the same file as a right-handed player's (M45 P45b).
+#[test]
+fn a_gear_file_with_no_handedness_reads_as_right_and_left_is_written() {
+    let without = json!({"player_id": "aaron", "updated_at": "2026-11-18T12:00:00Z"});
+    let read = serde_json::from_value::<PlayerGear>(without).unwrap();
+    assert_eq!(read.handedness, Handedness::Right);
+    let left = PlayerGear {
+        handedness: Handedness::Left,
+        ..read
+    };
+    round_trips(&left);
+    assert_eq!(serde_json::to_value(&left).unwrap()["handedness"], "left");
 }
 
 /// The retired 7 iron and the one that replaced it are one slot and two entries, each with its own.
