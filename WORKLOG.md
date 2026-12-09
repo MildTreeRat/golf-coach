@@ -5,6 +5,54 @@ This is your "pick up where I left off" document.
 
 ---
 
+## 2026-12-08 — M45 P0–P48: the player's gear
+
+**Duration**: 2026-11-18 to 2026-12-08, on the Mac, one commit per phase. P10, P46 and the sweep ran
+attended or on the subscription. **M45 is closed, 50/50 phases, with exit item 3 held only in part.**
+Nothing is pushed.
+
+**To pick up where this left off**: a real scan on the iPhone. That is D17, and it is outside this
+milestone. Read the plan's P46 findings and P45b finding 5, not this entry, and not the plan end to end
+(`grep -n '^### P[0-9]*b\? (' docs/plans/m45-players-gear.md` maps the findings).
+
+**What was built.** A findings database in `gear/`, written by two methods with one contract and checked
+by `golf-lab gear-check`. The sweep that landed is model year 2026 for the major makers, plus every year
+already on the list for PXG and Takomo. Older rows stay `todo`. `crates/gear` draws the bag, the clubs
+and the ball from the specification. The phone's bag screen shows them, fans them out, and opens a club
+with a left drawer of sourced fields and a right drawer that leaves an incomplete section out. A scan
+needs a LiDAR iPhone; the Simulator imports a fixture USDZ, fits it, and can switch back to the drawn
+head. A left-handed player gets the same mesh mirrored. ADR-039 is the decision.
+
+**How it is known to work.** The close ran the workspace (3,197 passed, 30 ignored, none failed), fmt,
+`gear-check` (282 files, none refused), the bundle pin, `ort_reach`, `golf-mcp`'s `edges`, `flutter
+analyze`, `flutter test` (340), doc-truth, `powder_flow.sh` and `gear_flow.sh`. On the Simulator, Aaron
+chose the Takomo 201 MKII in 4, 5, 7, 8, 9 and the pitching wedge, shelved the seeded Titleist T250, and
+chose the TaylorMade R9 460 (2009) at 10.5°. No bag and no ball were named. `drill_flow.sh` fails at its
+fixture check, as the user left it on 2026-11-26; M47's P11 re-pins it.
+
+**What moved from the plan.**
+- **Exit item 3, in part.** The named clubs were chosen and the bag turned, zoomed and fanned. No bag,
+  colourway or ball was named, so none was chosen, and no request rode an export. The right drawer and
+  the face toggle were absent: that root holds no shots and no tape strikes. `gear_flow.sh` still walks
+  a synthetic bag, ball and request, and it passed at the close.
+- **The gate between the two methods was waived** (P10, in writing). No paid prod call was made.
+- **The sweep is 2026 only**, except PXG and Takomo (the user, 2026-11-30). 405 older rows stay `todo`.
+- Two pre-M45 assertions now name `gear/` in the export's tree list (P23). That is the whole of the
+  edits to existing assertions.
+
+**Left open.**
+- **A real scan on the iPhone** (D17). The fixture path is checked. The scan button on the Simulator
+  says it needs LiDAR and cannot be tapped.
+- **The user's bag and ball**, whenever they are named. The phone's stored bag is still the blank import.
+- **The left-handed club view's camera** (P45b finding 5). The picture did not settle whether that camera
+  sees the back. Leave it until it can be seen.
+- **`drill_flow.sh`**, at photo 0's fixture check (`drill_flow_test.dart:250`). M47's P11 owns the re-pin.
+- The 2022–2025 rows, and a prod lookup, which has never been run. P10's finding 4 lists what that first
+  run measures.
+- The `--device` push is built and untested (D17).
+
+---
+
 ## 2026-11-18 — M44 P0–P31: the low-point drill, foot powder first
 
 **Duration**: 2026-11-14 to 2026-11-18, on the Mac, one commit per phase. P23 and P29 ran attended.

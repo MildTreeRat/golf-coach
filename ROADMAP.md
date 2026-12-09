@@ -1,6 +1,6 @@
 # Roadmap: AI Golf Swing Trainer
 
-## Last Updated: 2026-11-18
+## Last Updated: 2026-12-08
 
 Grouped by **state**, not by number, because the numbers no longer run in order: the pose-only
 slices (M4-PoC, M4-PoC+, M4-REF, M5-FB) delivered the mechanics half of M4 and the ranking half
@@ -65,7 +65,7 @@ wording; only the grouping and the M4 checklist have been corrected.
 | **M48** Peely — the app's icon, its launch screen and its welcome | ✅ Done *(2026-11-15)*, **7/7 phases** — the phases and what each found are in [m48-peely.md](docs/plans/m48-peely.md). **Raised 2026-11-14** by the user, with a picture of Peely, Fortnite's banana in the *Peelosopher* outfit, on the Desktop. That picture becomes the app's icon as it is, a full-length Peelosopher goes on the launch screen over the app's dark surface, and Peely waves above "Who is swinging?" on setup. The repo is public, so no Peely image enters git: a committed manifest pins each one by hash and a fetch tool writes them into ignored places, and a clone without them still builds and passes. For the user's own phone only, and any distribution replaces all three first (§M40). The user looked on their iPhone 15 Pro Max and said yes to all four checks: the icon, the launch screen, the welcome, and every shot and strike still there. The welcome is 48 points tall, not the planned 160, so that the keyboard leaves Continue clear | The Mac and its Simulator, then the iPhone for one look (P5). No range, no launch monitor | [§M48](#m48-peely--the-apps-icon-its-launch-screen-and-its-welcome) |
 | **M49** The tape, seen better — before and after, and a reader that learns | ⬜ Not started, a TODO. **Raised 2026-11-14** by the user, for **much later**. Two parts. **A**: when the drill asks for a tap, show the label as it was before this strike and as it is now, as a before/after the golfer flips between or side by side, whichever they choose. **B**: the reader sees what the golfer sees, above all a strike landed on old ink, which it now asks about; "if it's obvious to me it should be obvious to the app". B waits for data, and every tap the golfer makes is a labelled example of it | A: the Mac and the phone. B: many sessions of kept strikes first | [§M49](#m49-the-tape-seen-better--before-and-after-and-a-reader-that-learns) |
 | **M44** Low-point and angle-of-attack drill — foot powder first | ✅ Done *(2026-11-18)*, **35/35 phases**, **its range session deferred** (the plan's D22) — the phases and what each found are in [the plan](docs/plans/m44-low-point-drill.md). **Raised 2026-11-09** by the user. On range grass, one foot-powder line across the target line with many balls hit off it: after each swing the next ball goes on the line and a photo is taken from address. Built: `impact::powder`, which finds the line, scales by the ball, takes the target's side from the photo and finds the newest divot against the line's last photo, its start and end in guesstimated inches from the line with an estimated low point at its middle (`POWDER_READER_VERSION` 3); the 10-strike baseline and the blocks of 10 that move the club's window in or out; the two-tap pick and "No divot"; the progress view; the export with `golf-lab import-export`'s merge; and `golf-lab read-powder`. M46's drill framework is a shared core under both drills, the tape drill unchanged, and powder is the first **method** behind a low-point interface (ADR-038). The user's 12 photos of 2026-11-14 are the reader's gate, and their by-eye check flagged nothing. **Exit item 2 holds in part**: P29 ran those photos through the iPhone rather than a range session, so PW's baseline has 5 of its 10 strikes, no block is judged and no second category has a baseline. That, the camera and P28b's bare-turf count wait for a range session | — | [§M44](#m44-low-point-and-angle-of-attack-drill--foot-powder-first) |
-| **M45** The player's gear — find each club, and keep everything about it | 🔄 Built, close is P48 *(2026-12-08)* — [the plan](docs/plans/m45-players-gear.md) holds the phases. The findings database, the spec-built 3D bag and club view, and the scan fallback are in. The sweep that landed is 2026 for the major makers, plus every year already on the list for PXG and Takomo; older rows stay `todo`. On the Simulator, Aaron's named clubs were chosen and no bag or ball was named. Raised 2026-11-09 to keep every fact a source gives, and re-scoped 2026-11-18 to add the visuals | M38. The desk and a Mac, with the Simulator as the exit's only device (the plan's D17) | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
+| **M45** The player's gear — find each club, and keep everything about it | ✅ Done *(2026-12-08)*, **50/50 phases** — [the plan](docs/plans/m45-players-gear.md) holds the phases. The findings database, the spec-built 3D bag and club view, and the scan fallback are in. The sweep that landed is 2026 for the major makers, plus every year already on the list for PXG and Takomo; older rows stay `todo`. On the Simulator, Aaron's named clubs were chosen. **Exit item 3 holds in part**: no bag, colourway or ball was named, and no request rode an export. A real scan on the iPhone is next (D17). `drill_flow.sh` still fails at its fixture check; M47's P11 re-pins it. Raised 2026-11-09 to keep every fact a source gives, and re-scoped 2026-11-18 to add the visuals | — | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
 | **M29** The lab port | ✅ Done *(2026-10-29)*, **37/37 phases** — the phases and what each found are in [m29-lab-port.md](docs/plans/m29-lab-port.md). The lab is Rust, in three new crates: `crates/ocr` (the screen's recognizer through `ort`, the only crate that reaches it), `crates/mcp` (`golf-mcp`, the `rmcp` server, carrying M37's `get_strike_profile`) and `crates/lab` (`golf-lab`, the lab CLI over `crates/trigger`, ffmpeg, `crates/pose`, the reader and the engine). The OCR gate passed 12 of the 13 bay photos exactly, and the thirteenth's one value is declared. Two families, `mcp/` and `selection/`, were recorded once from frozen Python and pass. `data/` was backed up and rewritten once: the 13 shots stamped, the 15 bundles re-run at engine 17, and the frozen server reads every artifact. The LLM reaches its tools through `golf-mcp` over stdio, the frozen server's eight write routes answer 410 naming their verbs, the research record is in `archive/`, and the lab scripts, `detection/` and `frontend/` are deleted. [ADR-035's M29 addendum](docs/decisions/035-rust-everywhere-python-where-required.md) answers its four deferred questions. No engine, stage, shot, screen, audio, format, storage, career or profile vector moved, and no version key | — (desk work; done) | [§M29](#m29-the-lab-port--a-rust-lab-cli-the-rmcp-server-and-the-archive-move) |
 | **M5** Feedback UI | ⬜ Not started, **superseded in shape by [M38](#m38-the-iphone-app)** (no web UI). It was M25 until 2026-09-29, when [ADR-034](docs/decisions/034-shot-first-phone-first.md#consequences) made the phone app the first shell | — (its screens are M38's, in the app's shape) | [§M5](#milestone-5-feedback-ui) |
 | **M2** Club & ball detection | 🔒 Gated, **and M1.5 said no-go** | Bay lighting for a ~1/2000 s exposure — *not* a global-shutter camera | [§M2](#milestone-2-club--ball-detection) |
@@ -2457,9 +2457,9 @@ part, and the rest is deferred to a range session (the plan's D22 and P29 findin
 
 ## M45: The player's gear — find each club, and keep everything about it
 
-**Status**: 🔄 Built, close is P48 *(2026-12-08)*. [The plan](docs/plans/m45-players-gear.md) holds the
+**Status**: ✅ Done *(2026-12-08)*, 50/50 phases (P0–P48, with P45b). [The plan](docs/plans/m45-players-gear.md) holds the
 phases, the exit and the decisions, and where it and this section disagree, the plan wins. **Governing
-decision**: [ADR-039](docs/decisions/039-the-players-gear.md). P48 runs the gates and writes the WORKLOG.
+decision**: [ADR-039](docs/decisions/039-the-players-gear.md). The close ran the gates and wrote the WORKLOG.
 This section is what was built.
 
 **The ask, as it landed.** The phone's bag was slots and an optional loft. M45 finds the clubs, the
@@ -2512,11 +2512,14 @@ no tape strikes.
 **Depends on**: M38 (the app's bag and setup). **Where it ran**: the desk and a Mac. The exit is the
 Simulator (ADR-039's D17). A real scan on the iPhone is the first thing after this milestone.
 
-**Exit**: the plan's five items. P48 checks them. What this section already records: the database and
-the in-scope sweep are in, the two methods share `gear-check`, the gate was waived in writing, the
-named clubs were chosen on the Simulator, scanning is built and checked with a fixture, and no version
-key or committed vector moved. The bag, the ball and a request that rides an export were not part of
-the P46 walk.
+**Exit**: the plan's five items. Items 1, 2, 4 and 5 hold. Item 2 holds by the user's written waiver
+at P10: no paid prod call was made. Item 3 holds in part: the named clubs were chosen, the bag turned,
+zoomed and fanned, and a club, the shelf and the left drawer were opened; no bag, colourway or ball was
+named, no request rode an export, and the right drawer and the face toggle were absent because that
+root holds no shots and no tape strikes. Item 5 holds with the two assertion lines P23 records, which
+name `gear/` in the export's tree list. `app/tool/drill_flow.sh` still fails at its fixture check; the
+user left that re-pin with M47's P11 on 2026-11-26. `app/tool/gear_flow.sh` and `powder_flow.sh` passed
+at the close.
 
 ---
 

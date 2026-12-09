@@ -99,7 +99,7 @@ done:
 | **P45b** | 🪟 A left-handed club is the right-handed mesh mirrored | ✅ Done *(2026-12-06)* — resumed; the first session was cut off while the mirror was landing |
 | **P46** | 🧍 You, on the Simulator: your gear, end to end | ✅ Done *(2026-12-08)* — resumed; the named clubs were chosen, and no bag or ball was named |
 | **P47** | 🪟 The docs say what M45 built | ✅ Done *(2026-12-08)* — the docs name the build; three pointer addenda |
-| **P48** | 🪟 Close: the gates, the ROADMAP, the WORKLOG | ⬜ |
+| **P48** | 🪟 Close: the gates, the ROADMAP, the WORKLOG | ✅ Done *(2026-12-08)* — exit item 3 in part; `drill_flow.sh` still the known fixture failure |
 
 ---
 
@@ -4407,3 +4407,10 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 3. **P13's rustdoc warning was left.** `ShaftAssembly::mesh`'s public doc still links the private `LEAST_VISIBLE_SHAFT_MM`. This phase touched no Rust, so the warning count is unchanged.
 4. **For P48**: the glance row and §M45 already describe the build, and they leave the close to you. Exit item 3's bag, colourway and ball were not picked, and no request rode an export (P46 finding 5). The Verify table's gates, the workspace included, are still yours. The Profile tab's second entry for one metric is `weakness-<metric>-2`, named in ARCHITECTURE §2.
 5. **Gates.** `pytest tests/test_docs_truth.py` passes, 91. No crate and no `gear/` file changed, so the cargo and gear-check gates were not run.
+
+### P48 (2026-12-08)
+
+1. **M45 is closed, 50/50.** Exit items 1, 2, 4 and 5 hold. Item 2 holds by P10's written waiver: no paid prod call was made, and `pytest tests/clubs tests/evals` passes. Item 3 holds in part, as P46 finding 5 said it would. The named clubs were chosen. No bag, colourway or ball was named, so none was chosen, and no request rode that export. The right drawer and the face toggle still need a root that holds shots or tape strikes. Item 5 holds with the two assertion lines P23 records, which name `gear/` in the export's tree list. This phase edited no assertion. `gear-check gear/` passes 282 files. The sweep is 683 items: 405 `todo`, 274 `found`, 2 `not_found`, 2 `seeded`. Every in-scope item is `found` or `not_found`, and both `not_found` rows carry a why. The bundle pin passes. The committed revision is 61. No version key moved (`ANALYSIS_VERSION` 17, `SCREEN_PARSER_VERSION` 1, `CAREER_VERSION` 3, `TAPE_READER_VERSION` 2, `POWDER_READER_VERSION` 3, `MESH_VERSION` 1) and `spec/` did not.
+2. **The gates.** `cargo test --workspace --no-fail-fast` is 196 binaries, 3,197 passed, 30 ignored, none failed. `cargo fmt --check` is clean. `ort_reach` and `golf-mcp`'s `edges` pass. `flutter analyze` is clean, `dart format` is clean, and `flutter test` passes 340. `powder_flow.sh` and `gear_flow.sh` pass. The gear flow answered its scratch request and pushed revision 62 of a scratch bundle; the committed bundle is unchanged. `drill_flow.sh` fails where the user left it on 2026-11-26: photo 0 as rendered is not P23's fixture (`drill_flow_test.dart:250`). This phase did not edit that test. M47's P11 re-pins it. Clippy was not re-run. No Rust file differs from P45b, whose counts were contracts 5, gear 0, storage 3 and app 19. P13's rustdoc warning is still there (P47 finding 3).
+3. **The records.** The glance row and §M45 are ✅. ADR-039 gains a close addendum, and the map's addenda total is 133. The WORKLOG entry names what is next.
+4. **Next.** A real scan on the iPhone (D17). The user's bag and ball, whenever they are named. The phone's stored bag is still the blank import. The left-handed club view's camera (P45b finding 5), which the P46 picture did not settle. The 405 older `todo` rows. A prod lookup, still unrun (P10 finding 4). The `--device` push, built and untested.

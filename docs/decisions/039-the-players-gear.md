@@ -439,3 +439,12 @@ places the build is not the clause as first written, and the walk on the Simulat
 **Still deferred**, as the clause lists them: a real scan on the iPhone, the `--device` push, a
 photo-of-the-club method, logos, a prod sweep, and judging anything from gear. P48 checks the
 exit. The P46 walk did not pick a bag, a ball, or a request that rides an export.
+
+## Addendum (2026-12-08, M45 P48): the exit, checked
+
+The close ran the gates. Items 1, 2, 4 and 5 hold. Item 2 holds by the written waiver at P10,
+and item 5 holds with the two assertion lines P23 records. Item 3 holds in part: the named clubs
+were chosen on the Simulator, and no bag, colourway or ball was named, and no request rode an
+export. A real scan on the iPhone remains the first thing after this milestone (D17).
+`drill_flow.sh` still fails at its fixture check; M47's P11 re-pins it, by the user's decision
+of 2026-11-26. No version key moved, and `spec/` did not.
