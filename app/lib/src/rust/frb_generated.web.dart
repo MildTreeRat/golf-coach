@@ -15,6 +15,7 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated_web.dart';
 
 import 'third_party/app/api/about.dart';
 import 'third_party/app/api/bay.dart';
+import 'third_party/app/api/capture.dart';
 import 'third_party/app/api/drill.dart';
 import 'third_party/app/api/export.dart';
 import 'third_party/app/api/gear.dart';
@@ -175,6 +176,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TargetShape dco_decode_box_autoadd_target_shape(dynamic raw);
 
   @protected
+  CaptureView dco_decode_capture_view(dynamic raw);
+
+  @protected
   CardRow dco_decode_card_row(dynamic raw);
 
   @protected
@@ -317,6 +321,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   List<BallClubView> dco_decode_list_ball_club_view(dynamic raw);
+
+  @protected
+  List<CaptureView> dco_decode_list_capture_view(dynamic raw);
 
   @protected
   List<CardRow> dco_decode_list_card_row(dynamic raw);
@@ -915,6 +922,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TargetShape sse_decode_box_autoadd_target_shape(SseDeserializer deserializer);
 
   @protected
+  CaptureView sse_decode_capture_view(SseDeserializer deserializer);
+
+  @protected
   CardRow sse_decode_card_row(SseDeserializer deserializer);
 
   @protected
@@ -1059,6 +1069,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<BallClubView> sse_decode_list_ball_club_view(
     SseDeserializer deserializer,
   );
+
+  @protected
+  List<CaptureView> sse_decode_list_capture_view(SseDeserializer deserializer);
 
   @protected
   List<CardRow> sse_decode_list_card_row(SseDeserializer deserializer);
@@ -1820,6 +1833,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_capture_view(CaptureView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_card_row(CardRow self, SseSerializer serializer);
 
   @protected
@@ -1981,6 +1997,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_list_ball_club_view(
     List<BallClubView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_list_capture_view(
+    List<CaptureView> self,
     SseSerializer serializer,
   );
 

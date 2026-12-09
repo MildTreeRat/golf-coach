@@ -87,6 +87,10 @@
 //! file [`gear::PlayerGear`] beside the bag, and what they asked the lab to find,
 //! [`gear::GearRequest`] (ADR-039 clause 4). Gear is not a shot (ADR-034), so nothing here reaches
 //! the corpus.
+//! **[`capture`] is the tenth** (M50 P1): the three photos a session can ask for, in the order it
+//! asks — launch monitor, then impact tape, then foot powder — each with the switch's label and
+//! the sentence the camera shows. Its own table, because the monitor is not a
+//! [`drill::DrillTopic`].
 //!
 //! **M29 P20 brought [`audio`]**, `contracts/audio.py`: the strike cache `{role}.audio.json`, which
 //! the lab writes once it stops being Python's (`crates/lab`). No vector family holds it, because no
@@ -141,6 +145,7 @@ pub mod audio;
 pub mod bag;
 pub mod baseline;
 pub mod capability;
+pub mod capture;
 pub mod career;
 pub mod catalogue;
 pub mod checkpoints;
