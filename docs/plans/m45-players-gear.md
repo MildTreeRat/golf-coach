@@ -98,7 +98,7 @@ done:
 | **P45** | 🔎 Sweep: Wilson 2026, plus PXG and Takomo (every year on the list) | ✅ Done *(2026-11-30)* — resumed; every in-scope item found, 46 older Wilson rows left todo |
 | **P45b** | 🪟 A left-handed club is the right-handed mesh mirrored | ✅ Done *(2026-12-06)* — resumed; the first session was cut off while the mirror was landing |
 | **P46** | 🧍 You, on the Simulator: your gear, end to end | ✅ Done *(2026-12-08)* — resumed; the named clubs were chosen, and no bag or ball was named |
-| **P47** | 🪟 The docs say what M45 built | ⬜ |
+| **P47** | 🪟 The docs say what M45 built | ✅ Done *(2026-12-08)* — the docs name the build; three pointer addenda |
 | **P48** | 🪟 Close: the gates, the ROADMAP, the WORKLOG | ⬜ |
 
 ---
@@ -4399,3 +4399,11 @@ WORKLOG entry. Name what is next: a real scan on the iPhone, and anything P46 fo
 4. **For P47**: the docs name these as the clubs chosen on the Simulator, and they say that no bag and no ball were chosen because none was named. The R9 stays the 2009 finding. The phone's stored bag is still the blank import; this pass did not write it.
 5. **For P48**: Exit item 3's bag, colourway and ball were not picked, and no request rode an export. The rest of that item is what finding 2 records. The right drawer and the face toggle still need a root that holds shots or tape strikes. A real finger, the photo library and a USDZ import were not tried. `gear_flow.sh` was not re-run; it already walks a synthetic bag, ball and request.
 6. **Gates.** `app/tool/p46_walk.sh` passed on the iPhone 17 Simulator. `flutter analyze` is clean, `dart format` is clean, and `flutter test` passes 340. Docs truth passes, 91. No Rust and no `gear/` file changed, so the cargo and gear-check gates were not run.
+
+### P47 (2026-12-08)
+
+1. **The docs now say what was built.** CLAUDE.md counts sixteen crates and names `crates/gear`, the five `golf-lab` gear verbs, `.claude/skills/gear-lookup/SKILL.md`, `gear/`, route `gear_lookup` and `--findings`. ARCHITECTURE §1 lists those verbs, `import-export --gear-dir` and the clubs chosen on the Simulator. §2 lists the mesh modules, the address frame and the face frame, `analysis::gear` and `blocks_of`, the facade and its calls, the screens, the widgets, `GearView.swift` and `GearLook.swift`, and `gear_flow.sh` beside `gear_push.sh`. §4 and `data/README.md` name `golfers/<player_id>.gear.json`, `data/processed/gear/requests/` and `scans/`, the bundle and the mesh cache. The map's ADR-039 row no longer says nothing is built. ROADMAP §M45 is rewritten to the build. The glance row says the build is in and the close is P48.
+2. **Pointer addenda, decided yes.** ADR-024's deferred versioning points at derived stints. ADR-026's deferred catalogue points at the findings tree, and `club_catalogue.json` stays as it is. ADR-036 gains `gear_lookup` and `--findings`. ADR-039's own addendum records the waived gate, the narrowed sweep, the left-handed mirror, the recalled grinds, and the Simulator clubs: the Takomo 201 MKII in 4, 5, 7, 8, 9 and the pitching wedge, the shelved Titleist T250, and the TaylorMade R9 460 (2009) at 10.5°. No bag and no ball were named. The map's addenda total is 132. No new markdown file, so the document count stays 105.
+3. **P13's rustdoc warning was left.** `ShaftAssembly::mesh`'s public doc still links the private `LEAST_VISIBLE_SHAFT_MM`. This phase touched no Rust, so the warning count is unchanged.
+4. **For P48**: the glance row and §M45 already describe the build, and they leave the close to you. Exit item 3's bag, colourway and ball were not picked, and no request rode an export (P46 finding 5). The Verify table's gates, the workspace included, are still yours. The Profile tab's second entry for one metric is `weakness-<metric>-2`, named in ARCHITECTURE §2.
+5. **Gates.** `pytest tests/test_docs_truth.py` passes, 91. No crate and no `gear/` file changed, so the cargo and gear-check gates were not run.

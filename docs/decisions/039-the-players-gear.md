@@ -6,7 +6,7 @@ decisions (D1 to D17) and calls (C1 to C22), which the user approved as written 
 seven-round interview. The plan's phase findings are the as-built record, and where the build corrects a
 clause below, an addendum here says so.
 
-**Nothing here is built.** M45 P2 to P48 build it. **It amends no ADR's decision.** It applies
+**Built in M45** (P2–P46; the addendum of 2026-12-08). P48 closes the gates. **It amends no ADR's decision.** It applies
 [ADR-026](026-club-specification-lookup.md)'s rules as they stand (a lookup is a proposal, a blank beats a
 guess, and the maker's loft is the loft), and it fills in
 [ADR-037](037-impact-location-by-method-and-drills.md)'s section *For M45*. It takes up three things earlier
@@ -409,3 +409,33 @@ attempt to resolve it."*
   gear chooses what is shown, and analysis reads the typed specification as it did. For gear this is M6.5's
   *measure now, judge later* (ROADMAP §M45). ADR-026's *Deferred* stands on gapping, swing efficiency, club
   fitting and a measured loft beside the published one.
+
+## Addendum (2026-12-08, M45 P47): what the build changed
+
+M45 P2 through P46 built the clauses. ARCHITECTURE §1 and §2 name the verbs, the modules, the
+screens and the native view, and `crates/gear/src/lib.rs` names the shapes. This addendum is the
+places the build is not the clause as first written, and the walk on the Simulator.
+
+- **The gate between the two methods was waived** (P10, the user, in writing). No paid prod call
+  was made. Dev wrote the sweep. Both methods still pass `gear-check`, and `--findings` grades a
+  tree with no request (ADR-036's addendum of this date).
+- **The sweep is narrower than D15.** On 2026-11-30 the user kept 2026 for every maker except PXG
+  and Takomo, which keep every year already on the list. An older `todo` stays `todo`. It is a
+  later fill, and the exit does not wait on it.
+- **A left-handed club is the right-handed mesh mirrored** (the user, 2026-11-30). Clause 7 did
+  not say so. `z` goes to `-z`, the winding reverses, and the hand is the player's, default
+  right. A strike toward the toe still paints toward the toe.
+- **On the Simulator (P46).** Aaron, right-handed, chose the Takomo 201 MKII in the 4, 5, 7, 8, 9
+  and pitching wedge, and no 6 iron. The 7 iron that left the bag is the seeded Titleist T250.
+  The driver is the TaylorMade R9 460 (2009) at the 10.5° variant. No bag and no ball were named,
+  so neither was chosen. The phone's stored bag is still the blank import.
+- **Wedge grinds are recalled**, from makers' names, not read off a page. An unknown grind draws
+  the standard sole. A wood's volume comes from the finding's raw folder or the shape's typical
+  figure, because `ClubSpec` has no field for it.
+- **Three older ADRs gain a pointer, not a changed decision.** ADR-024's deferred versioning is
+  clause 5. ADR-026's deferred catalogue is clause 3, and `club_catalogue.json` is unchanged.
+  ADR-036 §2's three routes gain `gear_lookup`.
+
+**Still deferred**, as the clause lists them: a real scan on the iPhone, the `--device` push, a
+photo-of-the-club method, logos, a prod sweep, and judging anything from gear. P48 checks the
+exit. The P46 walk did not pick a bag, a ball, or a request that rides an export.

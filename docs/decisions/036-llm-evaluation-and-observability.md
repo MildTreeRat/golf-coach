@@ -441,3 +441,15 @@ above).
 - **More real sets would narrow the club-spec comparison**, and more reps would not.
 - **A prompt hill-climb** against either eval starts from these baselines, with
   `/claude-api hillclimb`.
+
+## Addendum (2026-12-08, M45): a fourth route, and a findings grade that makes no request
+
+§2 listed three routes. M45 added a fourth, `gear_lookup`, written by `find_gear` in
+`clubs/lookup.py` at the one place it makes the request, the same line shape and the same rule
+that logging never changes the outcome. The 2026-11-11 addendum's "three routes" was true of M43
+and stays the record of that run. The judge still writes no line.
+
+`python -m golf_coach.evals.runner --flow club_spec --findings DIR` grades a tree of finding files
+by the same grader and the same five fields, and makes no request. It is how the dev method is
+graded. Only `club_spec` accepts it. A paid run is still the user's, and `--approve-harness` is
+still the user's flag.

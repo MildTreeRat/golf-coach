@@ -26,7 +26,11 @@ data/
 │   │                  #   session.json holding two cursors, golfer and club (ADR-024), and a
 │   │                  #   third, intent, that only Rust writes (M35)
 │   ├── shots/         # parsed launch-monitor shots, content-addressed
-│   ├── golfers/       # per golfer: the registry record, and the declared bag beside it
+│   ├── golfers/       # per golfer: the registry record, the declared bag, and since M45
+│   │                  #   the gear file, <player_id>.gear.json, beside the bag
+│   ├── gear/          # the lab's copy of what a phone asked and scanned (M45): requests/
+│   │                  #   and scans/, merged by golf-lab import-export. Gitignored. The
+│   │                  #   findings database itself is gear/ at the repo root, not here
 │   ├── drills/        # per golfer, topic and method: the drill history a phone's export
 │   │                  #   carries, merged by golf-lab import-export: impact/strike_tape/ (M46,
 │   │                  #   ADR-037) and low_point/foot_powder/ (M44, ADR-038)
@@ -84,10 +88,18 @@ drill, ten iPhone camera JPEGs a club, unchanged: what `crates/lab/tests/strike_
 held to its sha256 there (the M47 plan's P1 has the inventory). They are Display P3; the phone reads
 them in sRGB, and the reader reads both alike (M47 P8).
 
-`golfers/` holds two record kinds per player, kept apart by suffix: `<player_id>.golfer.json`
-(name and handedness) and `<player_id>.bag.json` (the declared bag — ADR-024). A bag is the one
-thing here that is typed in rather than recomputed from the clips, so deleting one loses lofts
-that cannot be recovered from anything else on disk.
+`golfers/` holds three record kinds per player, kept apart by suffix: `<player_id>.golfer.json`
+(name and handedness), `<player_id>.bag.json` (the declared bag — ADR-024) and, since M45,
+`<player_id>.gear.json` (the finding, the ball, the slot links and the scans — ADR-039). A bag is
+typed in rather than recomputed from the clips, so deleting one loses lofts that cannot be
+recovered from anything else on disk. The gear file is the same kind of record: the export
+carries it, and `golf-lab import-export` merges it with the bag.
+
+`processed/gear/` is the lab's copy of a phone's requests and scans (`--gear-dir`, else
+`GOLF_GEAR_DIR`, else `data/processed/gear`). The findings database is not here. It is `gear/`
+at the repo root, committed, and `gear/README.md` says what each folder holds. A mesh cache lives
+on the phone at `<data root>/.app/meshes/<MESH_VERSION>/`, written when the bag is drawn, and
+tests use a scratch root.
 
 `conversations/` holds the model's own content blocks verbatim — thinking blocks included —
 because they are replayed to the API on the next turn rather than merely displayed. Treat one as

@@ -91,6 +91,20 @@ One deliberate boundary remains: the shot is **attached and displayed, never sco
 checkpoints need per-club benchmark bands `ranges.json` does not have (ADR-009). SQLite is not
 in the running path at all, and `detection/`, the YOLOv8 stub, was deleted at M29 P34.
 
+**The player's gear (M45, ADR-039) is not a shot.** Nothing in it writes `sessions/`, `shots/`,
+`drills/`, the corpus or the profile. The findings database is the committed `gear/` tree
+(`gear/README.md`), bundled as `crates/app/gear_db.json` by `golf-lab gear-bundle` and pushed to
+`gear/findings.json` under the phone's data root (`storage::findings::PUSHED_FILE`); the phone
+reads whichever revision is newer. The player's choices live in `golfers/<player_id>.gear.json`
+beside the bag. Which club hit which shot is derived by `analysis::gear` from the bag entry whose
+dates hold it, and `SlotLink.continues` joins two entries that are one physical club
+(`GearStore::set_continues`). The meshes are `crates/gear` (§2). **On the Simulator (P46)**, Aaron,
+right-handed, chose the Takomo 201 MKII in the 4, 5, 7, 8, 9 and pitching wedge, and no 6 iron.
+The 7 iron that left the bag is the seeded Titleist T250. The driver is the TaylorMade R9 460
+(2009) at the 10.5° variant, the finding `club-set-taylormade-r9-460-2009`. No bag and no ball
+were named, so neither was chosen. The phone's stored bag is still the blank import; that pass
+did not write it.
+
 ### The commands, precisely
 
 ```bash
@@ -195,7 +209,7 @@ cargo run --release --bin golf-ocr -- read <photo> [--json | --boxes] [--device 
 # sessions/, shots/ and golfers/ exactly as crates/storage writes them (the M29 plan's D16), and
 # since M46 drills/
 cargo run --release --bin golf-lab -- import-export EXPORT [--sessions-dir D] [--shots-dir D]
-                     [--golfers-dir D] [--drills-dir D] [--dry-run]
+                     [--golfers-dir D] [--drills-dir D] [--gear-dir D] [--dry-run]
 #   new files copied, identical ones skipped, a shot or photo entry whose photo is stored left
 #   as stored; one file that differs refuses the whole import, naming each (the plan's C11).
 #   A drill it knows, the tape's and since M44 foot powder's, is merged rather than copied:
@@ -203,7 +217,30 @@ cargo run --release --bin golf-lab -- import-export EXPORT [--sessions-dir D] [-
 #   the phone's reference for its next photo, never imported. Every .app/ entry is ignored and
 #   counted, the drill photos' kept originals among them
 #   exit 0 imported (or importable) · 1 refused on a conflict · 2 not a stored layout this
-#   reads, or a write failed part way
+#   reads, or a write failed part way. Since M45, --gear-dir (else GOLF_GEAR_DIR, else
+#   data/processed/gear) is where requests/ and scans/ from the export are merged
+
+# The findings database (M45, ADR-039; no script). gear-check holds a finding file or a tree
+# (the folder holding findings/; the committed one is gear/) to the contract, its place and its
+# raw folder, and a tree's sweep.json to the sweep's rules. gear-bundle writes the phone's copy
+# (crates/app/gear_db.json by default), raw folders left out, revision raised only when the
+# findings changed. gear-lookup --method api is the prod method, a paid call and the user's;
+# the dev method is .claude/skills/gear-lookup/SKILL.md. gear-requests lists what golfers asked
+# (the lab's copy, where import-export merged them) and --answer records a finding that already
+# passed gear-check. gear-push copies the bundle to gear/findings.json in the app container
+# (--simulator or --device) or under --root; --device is built and has not been run
+cargo run --release --bin golf-lab -- gear-check PATH...
+cargo run --release --bin golf-lab -- gear-bundle [TREE] [--out FILE] [--dry-run]
+cargo run --release --bin golf-lab -- gear-lookup --method api (--request ID | --item ID | --kind K --make M --model X [--year Y] [--notes TEXT]) [--tree DIR] [--requests-dir DIR] [--llm-model M] [--two-pass] [--dry-run]
+cargo run --release --bin golf-lab -- gear-requests [--all] [--requests-dir DIR] [--tree DIR]
+cargo run --release --bin golf-lab -- gear-requests --answer REQUEST_ID FINDING_ID [--requests-dir DIR] [--tree DIR]
+cargo run --release --bin golf-lab -- gear-push (--simulator [UDID] | --device ID | --root DIR) [--bundle FILE] [--dry-run]
+#   gear-check: 0 every file passed · 1 any refused · 2 usage or not a file and not a tree
+#   gear-bundle: 0 written or already the tree · 1 refused · 2 usage or no such tree
+#   gear-lookup: 0 a finding written, or a dry run · 1 no finding · 2 usage. --dry-run sends nothing
+#   gear-requests: 0 listed or answered · 1 an answer refused · 2 usage
+#   gear-push: 0 pushed, already there, or a dry run · 1 refused · 2 usage or --root not a folder.
+#   Flags, the request directory and what a sweep line is held to are crates/lab/src/bin/golf_lab.rs
 
 # The whole use case, offline (scripts/analyze_bundle.py's flags): pose per view, the shot, the
 # ball strike heard through ffmpeg (GOLF_FFMPEG, else PATH), selection, the engine, coaching
@@ -333,9 +370,10 @@ python -m golf_coach.feedback.coach --session <S> --swing <W> [--golf-mcp PATH]
 
 # What each Claude request cost and did: the call log's summary (M43, ADR-036 §2–§4)
 python -m golf_coach.llm_log summary [--since DATE] [--origin app|eval|all]
-#   reads data/processed/llm_calls.jsonl, which the three Claude routes append to, one line per
+#   reads data/processed/llm_calls.jsonl, which the four Claude routes append to, one line per
 #   API request, at the one place each makes it (clubs/lookup.py::_look_up,
-#   feedback/coach.py::_write, feedback/conversation.py::_mirror): metadata only, priced from
+#   feedback/coach.py::_write, feedback/conversation.py::_mirror, and since M45
+#   clubs/lookup.py's find_gear as route gear_lookup): metadata only, priced from
 #   measured usage with llm_prices.json. Per origin, route and requested model, and `app` unless
 #   asked, so an eval never bills real use. What each number counts is llm_log's module
 #   docstring. The coach eval's judge writes no line: its spend is on the eval's rows
@@ -357,6 +395,10 @@ python -m golf_coach.evals.runner --flow club_spec|coach_feedback --model M
 #   coach flow reads each case through golf-mcp, so build it first
 #   exit 0 every attempt scored · 1 an attempt failed · 2 refused before any request (the
 #   harness gate among the reasons) · 3 stopped on a zero
+python -m golf_coach.evals.runner --flow club_spec --findings DIR [--limit K]
+#   grades that tree's finding files with no request (M45), club_spec only, in place of --model.
+#   Exit 0 the tree graded · 1 a case the tree did not grade · 2 the flow grades no findings,
+#   or DIR is not a tree
 python -m golf_coach.evals.judge_sanity [--reps N] [--dry-run] [--golf-mcp PATH]
 #   the coach judge's three must-fail paragraphs (empty, "I don't know", another swing's
 #   coaching), into .claude/hillclimb/coach_feedback/_judge_sanity/. Rerun it after any change
@@ -779,6 +821,86 @@ its reader was at, and the readers' gates are real photos judged by eye (§5). *
 (ADR-034 §3): nothing in either reaches the corpus, the baselines or the graded profile, and no divot
 is written into `ShotData.low_point`.
 
+**M45 added `crates/gear`, and no new edge reaches `ort` or `golf-mcp`** (ADR-039). The workspace
+holds sixteen crates: `crates/app` was the fifteenth and `gear` is the sixteenth. `crates/gear`
+depends on `contracts`, `serde` and `serde_json` only, and only `crates/app` depends on it.
+`MESH_VERSION` is the cache directory `<data root>/.app/meshes/<MESH_VERSION>/<hash>.gmesh` and
+not a sixth version key. There is no Python twin and no vector family. The crate doc
+(`crates/gear/src/lib.rs`) is the list of shapes; what a reader of this section needs named:
+
+- **The address frame** (`shaft::address_frame`): millimetres, `+y` up, the ground at `y = 0`, the
+  shaft rising at the lie from the origin toward `+x`, the face along `+z`. For a right-handed
+  club `+x` runs toe to heel. A left-handed player gets that mesh mirrored (`mirror_left_handed`:
+  `z` to `-z`, winding reversed). `x` and the UVs stay, so a strike toward the toe still paints
+  on the toe. The hand is the player's (`PlayerGear.handedness`, default right).
+- **The face frame** (`head::FaceFrame`): origin at the face's centre, heel to toe and low to
+  high, millimetres. `FaceFrame::strike` is where a strike's offsets land. `Lettering` is a named
+  group, a UV rectangle and a size; Swift draws the words.
+- **Heads and the rest of the mesh.** `shaft::ShaftAssembly` (shaft, ferrule, grip) from length,
+  lie, material and the head's `Hosel` (`Hosel::PUTTER` on a putter, `Hosel::WOOD` the driver's
+  top). `iron::IronHead` / `IronShape` (blade, cavity, players cavity, game improvement).
+  `head::DrawnHead` is the mesh with its face frame and lettering. `wedge::WedgeHead` is an iron's
+  blade at a wedge's proportions; `GRINDS` is recalled from makers' names rather than read off a
+  page, and an unknown grind draws the standard sole. `putter::PutterHead` is a blade or a mallet.
+  `wood::WoodHead` / `WoodShape` (`WoodShape::hosel`); a wood's volume comes from the finding's
+  raw folder or the shape's typical figure. `bag::GolfBag` / `DrawnBag`: four shapes, whose
+  definitions are `BagType`'s doc; `GolfBag::mouth_slots` is where each club stands;
+  `DrawnBag::rest` is upright or leant onto the stand's legs. `ball::GolfBall` / `DrawnBall`,
+  `BALL_DIAMETER_MM`, `DIMPLE_RANGE`, `TYPICAL_DIMPLES`. The print is `LetteringRole::Print`, a
+  group of the cover's own triangles, and the ball view says when the dimple count is the typical
+  one. A bag's typical opening counts are not said that way.
+- **One club, the scene, the shelf, a scan.** `club::ClubDrawing` picks the finding's head shape
+  or the slot's, and loft, lie and length from the spec or from `typical.json`
+  (`typical::typical_table`, each value with its source). `scene::Scene` places the clubs in the
+  bag and fanned out, and names a part the shapes refuse in `undrawn`. `Transform::matrix` is the
+  placement that crosses the bridge. `shelf::Shelf` is the past clubs and balls, in its own frame,
+  each named by the instant that names it. `fit::automatic_fit`, `nudged`, `fit_matrix`, `Nudge`
+  and `ScanBox` fit a scanned head onto the drawn one. `budget.rs` holds the triangle budgets.
+  `scan_fixture_obj` is the crate's first example mesh, the fixture a Simulator imports.
+
+**Stints are `analysis::gear`, not the mesh crate.** `blocks_of` cuts a slot's history into the
+blocks a drawer section is complete or absent on. A shot belongs to the bag entry, current or
+retired, whose dates hold it; `CareerCorpus::retained` is that shelf. `SlotLink.continues` joins
+two entries that are one physical club, and the shelf leaves the earlier one out.
+`storage::gear_store::GearStore::set_continues` writes the link. `storage::findings::PUSHED_FILE`
+is `gear/findings.json`, the copy `gear-push` writes and the phone prefers when its revision is
+newer. `contracts::gear::Finding::sources_for` is the per-field provenance the left drawer shows,
+and a field with no source is absent.
+
+**The phone's gear is `crates/app`, and Dart holds no golf.** `app` depends on `gear`. The facade
+is `api::gear`; the bodies are `gear` (search and choose), `bag_scene` (the scene, and the mesh
+cache above), `club_specs` (`club_view_specs`, `Finding::sources_for`, and `ball_sections`),
+`club_stats` (`club_view_stats`, `impact_of`), `face_map` and `ball_view`. `request_gear` and
+`gear_requests` are the ask and the lab's list. The drills' `stint_progress` and `stint_placed`
+filter a drill to the club's stint. Scanning is `crate::scan` with four facade calls, and fitting
+is four more, `crate::scan`'s fit among them. The kept database read is the pushed file beside
+the bundle. A metric the Profile tab lists twice, a bias and its scatter, is keyed
+`weakness-<metric>-2` on the second entry, so the first keeps the key it had.
+
+**Screens, widgets, native.** `screens/bag_screen.dart` draws the 3D bag, the fan, the shelf and
+the ball, and the Right/Left control for the mirror. `screens/club_screen.dart` is the club alone,
+the two drawers and the Actual / Impact toggle. `screens/gear_pick_screen.dart` is
+`GearPickScreen`, `GearFindingScreen` and `AskLabScreen`. `screens/ball_screen.dart` is the ball,
+opened from the bag screen's ball row. `screens/scan_screen.dart` is the scan, opened from the
+club view's prompt, and `screens/scan_fit_screen.dart` is opened from a kept scan's row.
+`widgets/gear_view.dart` is `GearView`: rotate, pinch, two-finger pan, double-tap reset, and the
+tap that picks (`GearPick`). `GearViewController.place`, `paint` and `frame`, and
+`GearViewNode.hidden`, are what the bag and the club send. `widgets/club_drawers.dart` holds the
+club drawers and `BallSpecsDrawer`, `BallStatsDrawer`, `GearDrawerBar` and `gearDrawerWidth`.
+`widgets/number_tile.dart` is the number row, moved out of `profile_screen.dart`. `GolfCore`'s
+gear calls are the search and the writes `AppModel` keeps (five writes), the three club-view
+calls, `ballView`, the four scan calls and the four fit calls. The phone channel's `pickPhotos`
+takes a `limit`, and `Phone.pickPhoto` is the one-photo path.
+
+**Swift draws and does not decide.** `GearView.swift` is the `gear-view` platform view, channel
+`golf/gear-view/<id>`. Its methods are `hit` (the tap's node), `place` (a node's `hidden` included),
+`paint` and `frame` (the report's `painted`, `framed` and `paintErrors`), and `measure` and `fit`
+(a node's `scan`). `GearLook.swift` beside it is materials, lettering and light, and `Overlay` /
+`overlaid` for the strike paint. `ScanSource.swift` and `PhoneChannel`'s `scanSupport`,
+`captureScan` and `pickScan` are the LiDAR check, the capture and the USDZ import. `app/tool/`
+holds `gear_flow.sh` beside `gear_push.sh`, and `scan_fixture.sh` with `scan_fixture.swift`.
+`app/integration_test/gear_flow_test.dart` is the scripted flow, in two stages.
+
 **`pose/` gained a fourth entry point, and it is a shell rather than a module** (M23, ADR-033).
 `pose/worker.py` is what `crates/pose` spawns — `python -m golf_coach.pose.worker`, a handshake
 then one job line per clip — and it *orchestrates*: `capture.file.FileVideoSource` decodes,
@@ -813,14 +935,17 @@ raising. ADR-008 forbids the shared copy, so what is duplicated is prose and the
 differently-worded sentence rather than a wrong number. `tests/api/test_pipeline_imports.py` holds
 a pin for it beside the others.
 
-**Nothing in `clubs/` writes.** A lookup returns a proposal; `api/app.py` composes it with
+**Nothing in `clubs/` writes the catalogue.** A lookup returns a proposal; `api/app.py` composes it with
 `BagStore`, the golfer confirms it, and *that* is the write — which is also what teaches the
 catalogue, so the second lookup of a confirmed club is a dictionary read and not an API call
-(ADR-026 §5, §7).
+(ADR-026 §5, §7). Since M45, `find_gear` in the same file is the prod gear lookup (route
+`gear_lookup`). It writes no catalogue row. `golf-lab gear-lookup` writes the finding, and only
+after `gear-check`. `look_up_club` and `look_up_set` are unchanged.
 
 **`llm_log` and `evals/` are M43's, and they sit inside ADR-035 §1's LLM exception** (ADR-036, named
 in clause 1 by ADR-035's M43 addendum). `llm_log.py` is the call log the three Claude routes write
-(`clubs/lookup.py`, `feedback/coach.py`, `feedback/conversation.py`), one line per API request at the
+(`clubs/lookup.py`, `feedback/coach.py`, `feedback/conversation.py`, and since M45 `find_gear` as
+route `gear_lookup`), one line per API request at the
 one place each route makes it. It imports `config.py` and the standard library and nothing from
 `anthropic`, because `feedback/coach.py` imports it at module scope and must still import clean
 without the `llm` extra (`tests/api/test_pipeline_imports.py`). A failed write is one line on
@@ -1269,7 +1394,11 @@ gitignored and never created. Everything persists as files:
 | ↳ *analysis state* | `analysis.state.json` in the same directory | ✅ `AnalysisState` — queued/running/done/failed, the role→sha256 map the result was computed from (so a re-upload invalidates it), and a denormalised score/headline so the 5 s status poll never parses `analysis.json`. The terminal status is written by `pipeline.record_state` as part of writing `analysis.json`, because a denormalised copy must be written by whatever writes the original; the worker owns only `queued`/`running`/crash |
 | ↳ *session cursor* | `session.json` in the **session** directory | ✅ `storage/session_meta.py` — **two** cursors, `player_id` and `club` (M9 P4): who the *next* swing belongs to and what it will be hit with. Both are pointers, never records — what actually happened lives on each manifest, so a buddy taking a few swings mid-session rewrites nobody's history and changing clubs mid-bucket rewrites no swing's tag. The club moves far more often, which is why the upload page keeps its picker open and the per-swing repair collapses behind a control. **M35 added a third, `intent`, in Rust alone** (`crates/storage::session_meta`, written only when set, by `golf-core set-intent --default`): what each swing created after it was practised as. Frozen Python drops it on its next cursor update |
 | Golfer registry | `data/processed/golfers/<player_id>.golfer.json` | ✅ `storage/golfer_store.py` — one file per golfer, name + handedness. Beside `sessions/`, not inside: a golfer outlives any one session, and that outliving is the point |
-| ↳ *their bag* | `data/processed/golfers/<player_id>.bag.json` | ✅ `storage/bag_store.py` (M9 P3, ADR-024) — the declared bag: which physical club fills each slot, carrying the whole `ClubSpec` since M12 P2 — loft, lie, length, head, shaft and grip, not the five free-text fields M9 shipped. Shares the directory with the golfer record and is kept apart by the suffix, since `list_all` globs `*.golfer.json`. Declared rather than derived, because "clubs used" is derivable from shot history and "clubs owned" is not. **Nothing deletes a club**: a replaced or removed one moves to an append-only `retired` shelf, so a loft measured once is never measured twice |
+| ↳ *their bag* | `data/processed/golfers/<player_id>.bag.json` | ✅ `storage/bag_store.py` (M9 P3, ADR-024) — the declared bag: which physical club fills each slot, carrying the whole `ClubSpec` since M12 P2 — loft, lie, length, head, shaft and grip, not the five free-text fields M9 shipped. Shares the directory with the golfer record and is kept apart by the suffix, since `list_all` globs `*.golfer.json`. Declared rather than derived, because "clubs used" is derivable from shot history and "clubs owned" is not. **Nothing deletes a club**: a replaced or removed one moves to an append-only `retired` shelf, so a loft measured once is never measured twice. Since M45 a shot is credited to the entry whose dates hold it, derived by `analysis::gear` and never stored on the shot (ADR-039 clause 5) |
+| ↳ *their gear* | `data/processed/golfers/<player_id>.gear.json` | ✅ `storage::gear_store` (M45, ADR-039 clause 4) — what `ClubSpec` has no field for: the chosen finding, appearance, the ball timeline, slot links (`SlotLink.continues`) and scans. Beside the bag, kept apart by the suffix. Choosing a finding still writes the typed `ClubSpec` through `BagStore`. The phone's copy rides the export under `golfers/`, which `import-export` already walks |
+| Gear findings | `gear/` at the repo root (`findings/`, `raw/`, `sweep.json`, `requests/`, `README.md`), and the phone's bundle `crates/app/gear_db.json` | ✅ committed (M45, ADR-039 clause 3). `golf-lab gear-bundle` writes the bundle from the tree, raw folders left out, and a test pins that the bundle is that tree. The phone also reads `gear/findings.json` under its data root (`storage::findings::PUSHED_FILE`) when that copy's revision is newer. Not under `data/` |
+| Gear requests and scans, at the lab | `data/processed/gear/requests/` and `data/processed/gear/scans/` | ✅ gitignored. `golf-lab import-export` merges a phone's `gear/requests/` and `gear/scans/` here (`--gear-dir`, else `GOLF_GEAR_DIR`, else this directory). An answered request is copied back into `gear/requests/` to be committed with its finding. A scan's images stay under the phone's `.app/scans/` and ride the export as the drill originals do |
+| Mesh cache | `<data root>/.app/meshes/<MESH_VERSION>/<hash>.gmesh` | ✅ written on the phone by `bag_scene` (M45, ADR-039's C18). `MESH_VERSION` is the directory, not a stored fact. Tests use a scratch root |
 | Drill history | `data/processed/drills/<player_id>/<topic>/<method>/`: the impact drill's `impact/strike_tape/` with `strikes.jsonl` (one `TapeStrike` a line, every strike kept, read or not), `state.json` (each club's stage, level and history), `crops/<strike_id>.jpg` and `last/<club>.rgb` (the club's reference crop) | ✅ written on the phone by `crates/app::drill` (M46, ADR-037), and at the lab by `golf-lab import-export`, which merges an export by `strike_id`. **Untracked**: no drill strike reaches the corpus, the baselines or the graded profile (ADR-034 §3). Each strike carries `reader_version`, `TAPE_READER_VERSION` when it was read (2 since M47, the reader that finds a label by its print). **Beside it since M44, the low-point drill's `low_point/foot_powder/`** (ADR-038 clause 9): `strikes.jsonl` (one `PowderStrike` a line, read, picked, declared "No divot" or not read, each with its divot's start and end in inches from the line and never a verdict, which is derived), `state.json` (the strike and line counters, the current line, and each club's stage, level, block and history), `crops/<strike_id>.jpg` (the 24 in strip the golfer sees and picks on, for every strike whose photo cut one) and `last/line.rgb`, **one per drill and not per club**, since every club is hit off one line: the last photo's whole line as raw RGB, the reference the next photo registers to, stamped by `POWDER_READER_VERSION` (3 since P28b). Both drills are written through one store, `storage::drill_store`. On the phone every drill photo's original is kept under `.app/`, in `tape_originals/`, `powder_originals/` and `powder_collect/` (collect mode's), which ride the export and which the lab counts ignored and copies nowhere; a strike waiting for the golfer, in `powder_pending/` as in the tape's, stays home |
 | Conversations | `data/processed/conversations/<conversation-id>.json` | ✅ `storage/transcript_store.py` (ADR-020) — one follow-up conversation per file, holding the model's own content blocks **verbatim**, thinking blocks included. Not a rendering: they are replayed to the API on the next turn, and thinking blocks are only legal replayed unchanged and only into the model that produced them, which is why `model` is recorded beside them. Beside `sessions/` for `golfers/`'s reason — a conversation seeded from one swing is asking about another by its second turn |
 | LLM call log | `data/processed/llm_calls.jsonl` (from `settings.processed_dir`) | ✅ appended by `llm_log.record` (M43, ADR-036 §2), one JSON line per Claude API request from the club lookup, the coach and the follow-up conversation, at the one place each route makes its request. **Metadata only**: the models requested and served, `usage`, `cost_usd`, `latency_s`, the stop reason, the outcome (`ok` or the route's note kind) and the ids, and never a prompt, a response's text or a key. Priced from measured `usage` by `src/golf_coach/llm_prices.json` (committed, with its source and the date it was checked); a model the table lacks is `cost_usd: null`, never a zero. Each line's `origin` is `app` or `eval:<flow>/<variant>`. Gitignored because it records the user's own use, and read back by `llm_log summary`. The coach eval's judge writes no line: its spend is on the eval's rows |

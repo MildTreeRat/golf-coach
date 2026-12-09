@@ -65,7 +65,7 @@ wording; only the grouping and the M4 checklist have been corrected.
 | **M48** Peely — the app's icon, its launch screen and its welcome | ✅ Done *(2026-11-15)*, **7/7 phases** — the phases and what each found are in [m48-peely.md](docs/plans/m48-peely.md). **Raised 2026-11-14** by the user, with a picture of Peely, Fortnite's banana in the *Peelosopher* outfit, on the Desktop. That picture becomes the app's icon as it is, a full-length Peelosopher goes on the launch screen over the app's dark surface, and Peely waves above "Who is swinging?" on setup. The repo is public, so no Peely image enters git: a committed manifest pins each one by hash and a fetch tool writes them into ignored places, and a clone without them still builds and passes. For the user's own phone only, and any distribution replaces all three first (§M40). The user looked on their iPhone 15 Pro Max and said yes to all four checks: the icon, the launch screen, the welcome, and every shot and strike still there. The welcome is 48 points tall, not the planned 160, so that the keyboard leaves Continue clear | The Mac and its Simulator, then the iPhone for one look (P5). No range, no launch monitor | [§M48](#m48-peely--the-apps-icon-its-launch-screen-and-its-welcome) |
 | **M49** The tape, seen better — before and after, and a reader that learns | ⬜ Not started, a TODO. **Raised 2026-11-14** by the user, for **much later**. Two parts. **A**: when the drill asks for a tap, show the label as it was before this strike and as it is now, as a before/after the golfer flips between or side by side, whichever they choose. **B**: the reader sees what the golfer sees, above all a strike landed on old ink, which it now asks about; "if it's obvious to me it should be obvious to the app". B waits for data, and every tap the golfer makes is a labelled example of it | A: the Mac and the phone. B: many sessions of kept strikes first | [§M49](#m49-the-tape-seen-better--before-and-after-and-a-reader-that-learns) |
 | **M44** Low-point and angle-of-attack drill — foot powder first | ✅ Done *(2026-11-18)*, **35/35 phases**, **its range session deferred** (the plan's D22) — the phases and what each found are in [the plan](docs/plans/m44-low-point-drill.md). **Raised 2026-11-09** by the user. On range grass, one foot-powder line across the target line with many balls hit off it: after each swing the next ball goes on the line and a photo is taken from address. Built: `impact::powder`, which finds the line, scales by the ball, takes the target's side from the photo and finds the newest divot against the line's last photo, its start and end in guesstimated inches from the line with an estimated low point at its middle (`POWDER_READER_VERSION` 3); the 10-strike baseline and the blocks of 10 that move the club's window in or out; the two-tap pick and "No divot"; the progress view; the export with `golf-lab import-export`'s merge; and `golf-lab read-powder`. M46's drill framework is a shared core under both drills, the tape drill unchanged, and powder is the first **method** behind a low-point interface (ADR-038). The user's 12 photos of 2026-11-14 are the reader's gate, and their by-eye check flagged nothing. **Exit item 2 holds in part**: P29 ran those photos through the iPhone rather than a range session, so PW's baseline has 5 of its 10 strikes, no block is judged and no second category has a baseline. That, the camera and P28b's bare-turf count wait for a range session | — | [§M44](#m44-low-point-and-angle-of-attack-drill--foot-powder-first) |
-| **M45** The player's gear — find each club, and keep everything about it | 🔄 Planned *(2026-11-18)*, **1/49 phases** — [the plan](docs/plans/m45-players-gear.md) holds the phases and their state. **Raised 2026-11-09** by the user to find the real clubs and **keep every fact any source gives** (*we can never have too much data*), and **re-scoped 2026-11-18** by the user to add the visuals: the physical bag and its clubs in 3D, spec-built and rotatable, a club view with its specification on the left and the golfer's own numbers on the right, and a scanned head as the fallback. A findings database built at the lab by two lookup methods with one contract (prod on the API with web search, dev on Claude Code), pre-filled by a sweep of eleven makers' 2022–2026 models, and cached on the phone. The ball is gear, and each club keeps its own history | M38. The desk and a Mac, with the Simulator as the exit's only device (the plan's D17) | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
+| **M45** The player's gear — find each club, and keep everything about it | 🔄 Built, close is P48 *(2026-12-08)* — [the plan](docs/plans/m45-players-gear.md) holds the phases. The findings database, the spec-built 3D bag and club view, and the scan fallback are in. The sweep that landed is 2026 for the major makers, plus every year already on the list for PXG and Takomo; older rows stay `todo`. On the Simulator, Aaron's named clubs were chosen and no bag or ball was named. Raised 2026-11-09 to keep every fact a source gives, and re-scoped 2026-11-18 to add the visuals | M38. The desk and a Mac, with the Simulator as the exit's only device (the plan's D17) | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
 | **M29** The lab port | ✅ Done *(2026-10-29)*, **37/37 phases** — the phases and what each found are in [m29-lab-port.md](docs/plans/m29-lab-port.md). The lab is Rust, in three new crates: `crates/ocr` (the screen's recognizer through `ort`, the only crate that reaches it), `crates/mcp` (`golf-mcp`, the `rmcp` server, carrying M37's `get_strike_profile`) and `crates/lab` (`golf-lab`, the lab CLI over `crates/trigger`, ffmpeg, `crates/pose`, the reader and the engine). The OCR gate passed 12 of the 13 bay photos exactly, and the thirteenth's one value is declared. Two families, `mcp/` and `selection/`, were recorded once from frozen Python and pass. `data/` was backed up and rewritten once: the 13 shots stamped, the 15 bundles re-run at engine 17, and the frozen server reads every artifact. The LLM reaches its tools through `golf-mcp` over stdio, the frozen server's eight write routes answer 410 naming their verbs, the research record is in `archive/`, and the lab scripts, `detection/` and `frontend/` are deleted. [ADR-035's M29 addendum](docs/decisions/035-rust-everywhere-python-where-required.md) answers its four deferred questions. No engine, stage, shot, screen, audio, format, storage, career or profile vector moved, and no version key | — (desk work; done) | [§M29](#m29-the-lab-port--a-rust-lab-cli-the-rmcp-server-and-the-archive-move) |
 | **M5** Feedback UI | ⬜ Not started, **superseded in shape by [M38](#m38-the-iphone-app)** (no web UI). It was M25 until 2026-09-29, when [ADR-034](docs/decisions/034-shot-first-phone-first.md#consequences) made the phone app the first shell | — (its screens are M38's, in the app's shape) | [§M5](#milestone-5-feedback-ui) |
 | **M2** Club & ball detection | 🔒 Gated, **and M1.5 said no-go** | Bay lighting for a ~1/2000 s exposure — *not* a global-shutter camera | [§M2](#milestone-2-club--ball-detection) |
@@ -2457,60 +2457,66 @@ part, and the rest is deferred to a range session (the plan's D22 and P29 findin
 
 ## M45: The player's gear — find each club, and keep everything about it
 
-**Status**: 🔄 Planned *(2026-11-18)*, 1/49 phases. [The plan](docs/plans/m45-players-gear.md) holds the
-phases, the exit and the decisions, and where it and this section disagree, the plan wins. Its D16 makes
-the user's ask of 2026-11-18 part of this milestone: the bag and its clubs drawn in 3D from their
-specifications, a club view with the golfer's own numbers, and a scanned head as the fallback. Every
-question this section names below is answered there (D4 to D5 and C5 to C13 for where the facts go and how a
-club is found, D12 and C8 for which club hit which shot, D13 for the ball). **Governing decision**:
-[ADR-039](docs/decisions/039-the-players-gear.md), written at P1 from the plan's decisions and calls. P47
-rewrites this section to what was built.
+**Status**: 🔄 Built, close is P48 *(2026-12-08)*. [The plan](docs/plans/m45-players-gear.md) holds the
+phases, the exit and the decisions, and where it and this section disagree, the plan wins. **Governing
+decision**: [ADR-039](docs/decisions/039-the-players-gear.md). P48 runs the gates and writes the WORKLOG.
+This section is what was built.
 
-**The ask.** The app has clubs but knows nothing about them. On the phone a bag is club slots and an
-optional loft (M38's D7, `crates/app/src/api/setup.rs`), so every other field of the club's
-specification stays blank. This milestone finds the clubs the player actually uses, make, model and
-the rest, and keeps them. **And it keeps all of it**: every fact any source gives about a club is
-stored, whether or not anything reads it yet. What to do with it is decided later.
+**The ask, as it landed.** The phone's bag was slots and an optional loft. M45 finds the clubs, the
+physical bag and the ball, keeps every sourced fact, and draws them. A fact nobody published is absent.
+Nothing here grades a specification. ADR-010 §2 still governs what does get judged, and gear judges
+nothing.
 
-**The theme (the user's, 2026-11-09): we can never have too much data.** For gear this is M6.5's
-*measure now, judge later*. Store everything and judge nothing from it until a later milestone
-decides to. ADR-010 §2 still governs what does get judged.
+**Where the facts live.** A finding is one club set, bag or ball, in `gear/findings/`, with the raw
+answer and the cited pages under `gear/raw/` (`gear/README.md`). Two methods write that one contract.
+Prod is `find_gear` in `clubs/lookup.py`, route `gear_lookup`, run by `golf-lab gear-lookup --method api`,
+and each run is the user's. Dev is `.claude/skills/gear-lookup/SKILL.md`. Both are held by
+`golf-lab gear-check`. The club-spec eval grades a tree with `--findings` and no request. The user
+waived the gate that compared the two methods, and no paid prod call was made. The sweep that landed
+is model year 2026 for Titleist, TaylorMade, Callaway (with Odyssey), Ping, Cobra, Mizuno, Srixon,
+Cleveland and Wilson, and every year already on the list for PXG and Takomo. Older `todo` rows stay
+`todo`. `golf-lab gear-bundle` writes `crates/app/gear_db.json`, and `golf-lab gear-push` copies it to
+the phone. Choosing a finding writes its `ClubSpec` through `BagStore`. Everything the typed spec has
+no field for lives in `golfers/<player_id>.gear.json`. `club_catalogue.json` is unchanged.
 
-**What exists already, to reuse rather than copy.** M12 ([ADR-026](docs/decisions/026-club-specification-lookup.md))
-built this once, for the frozen web page:
-- `ClubSpec` and `SpecProvenance` (`crates/contracts/src/club_spec.rs`), the club's full
-  specification and where it came from, and `BagEntry` inheriting it (`crates/contracts/src/bag.rs`).
-- The committed catalogue, keyed so that "T150", "T-150" and "t 150" are one club. Its rows are
-  `src/golf_coach/clubs/club_catalogue.json`, which Rust reads through `contracts::catalogue`
-  (by `include_str!`) and `storage::catalogue`.
-- The lookup itself, `src/golf_coach/clubs/lookup.py`. It is a model call, so it is frozen Python
-  and one of the LLM's surviving files (ADR-035 §1).
-- ADR-026's rules stand. Looking up and saving are two acts, because a lookup is a proposal and
-  confirming it makes it a declaration. A lookup that refuses is worth more than one that guesses.
-  The bag already shelves a club that leaves it rather than losing it (`Bag.retired`).
+**Which club hit which shot.** Derived, never stored (`analysis::gear`). A shot or drill strike
+belongs to the bag entry whose dates hold it. When a choice replaces the club already in the slot, or
+a club comes back from the shelf, the phone asks, and on yes `SlotLink.continues` joins the two
+entries. The shelf leaves the earlier entry out. This is the bag-entry versioning ADR-024 and ADR-026
+had deferred, taken up as a derivation rather than a stored version.
 
-**Things the plan has to decide, named now:**
-- **Where "everything" goes.** `ClubSpec` is a fixed field list, so a fact outside it has nowhere to
-  live today. The theme says to keep each source's raw answer beside the typed spec, with its
-  provenance: the lookup's whole response, a photo of the head or the shaft band, a spec sheet.
-  A later milestone can then lift a new field out of it without asking again. The typed fields stay
-  what analysis reads.
-- **How a club is found. This is another method interface**, the pattern M46 and M44 set: typed by
-  hand, the committed catalogue offline, a model's lookup, or a photo of the club read through the
-  app's Vision path. Each method proposes a spec with its provenance, and the golfer confirms it.
-- **The phone has no network** (M38's rule 10), and the lookup lives in Python on the laptop.
-  The phone could call a model, ask the laptop, or work from the catalogue and photos alone, and
-  choosing among those is this milestone's decision. ADR-026 also deferred scraping manufacturer
-  sites and shipping a pre-filled catalogue, and this theme may re-open both.
-- **Which club hit which shot, over time.** Bag-entry versioning (crediting a shot to the club
-  that was in the slot when it was hit) has been deferred by ADR-024 and again by ADR-026.
-  Keeping everything about the gear argues for doing it now.
-- **Whether the ball is gear too.** The ball model changes spin, and the user's word was *gear*.
+**What is drawn.** `crates/gear` builds the meshes. The address frame is millimetres, `+y` up, the
+shaft at address, the face along `+z`. The face frame is heel to toe and low to high. A left-handed
+player gets that mesh mirrored, `z` to `-z` and the winding reversed, chosen on the bag screen; the
+default is right-handed. Heads cover blade, cavity, players cavity and game improvement, wedges and
+putters, and driver, fairway and hybrid. The bag has four shapes. The ball is dimpled, and its print
+is a group of the cover's own triangles. A loft, lie or length nobody published is drawn from
+`typical.json`, and the club view says so while the drawer row stays absent. `MESH_VERSION` is the
+cache directory under `.app/meshes/`, not a sixth version key. ARCHITECTURE §2 names the modules.
 
-**Depends on**: M38 (the app's bag and setup). **Where it runs**: the desk and a Mac, with the
-clubs to hand for a photo method. No bay is needed.
+**On the phone.** The bag screen draws the bag, fans the clubs, and keeps a past-clubs shelf and the
+ball. The club screen is the club alone, a left drawer of sourced fields and a right drawer of the
+golfer's own numbers, a section absent when its data is incomplete, and a toggle that paints strikes
+when impact data exists. Search, a finding, and "Ask the lab" are the pick screens. The ball has its
+own view. A scan needs a LiDAR iPhone; the Simulator imports a fixture USDZ, fits it, and can switch
+back to the drawn head. RealityKit draws inside the `gear-view` platform view. Gestures are Flutter's.
+The scripted walk is `app/tool/gear_flow.sh`.
 
-**Exit**: none yet. Its plan sets one.
+**On the Simulator (P46).** Aaron, right-handed, chose the Takomo 201 MKII in the 4, 5, 7, 8, 9 and
+pitching wedge, and no 6 iron. The 7 iron that left the bag is the seeded Titleist T250, shelved by
+answering that it was a different club. The driver is the TaylorMade R9 460 (2009) at the 10.5°
+variant. No bag and no ball were named, so neither was chosen. The phone's stored bag is still the
+blank import. The right drawer and the face toggle were absent, because that root holds no shots and
+no tape strikes.
+
+**Depends on**: M38 (the app's bag and setup). **Where it ran**: the desk and a Mac. The exit is the
+Simulator (ADR-039's D17). A real scan on the iPhone is the first thing after this milestone.
+
+**Exit**: the plan's five items. P48 checks them. What this section already records: the database and
+the in-scope sweep are in, the two methods share `gear-check`, the gate was waived in writing, the
+named clubs were chosen on the Simulator, scanning is built and checked with a fixture, and no version
+key or committed vector moved. The bag, the ball and a request that rides an export were not part of
+the P46 walk.
 
 ---
 

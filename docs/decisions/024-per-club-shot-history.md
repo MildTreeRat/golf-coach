@@ -708,3 +708,14 @@ reach a model:
   line, not from the installed engine (P14).
 
 **Not changed**: the bag, the shelf, the per-swing tag and "loft is the manufacturer's number".
+
+## Addendum (2026-12-08, M45): bag-entry versioning is taken up as derived stints
+
+The *Deferred* line, and the 2026-08-21 addendum that said keeping a retired club is retention and
+not versioning, left one question open: which physical club hit a shot after the bag has changed.
+[ADR-039](039-the-players-gear.md) clause 5 answers it. A shot or drill strike belongs to the bag
+entry, current or on `Bag.retired`, whose dates hold its time. The join is derived
+(`analysis::gear`) and stored nowhere, so no version key moves. Two entries that are one club are
+joined by `SlotLink.continues` in the gear file, and the shelf leaves the earlier entry out. The
+2026-08-21 addendum's stale test, a reader of the shelf, is that join. The bag file, `BagStore`'s
+retire-on-change rule and "loft is the manufacturer's number" are unchanged.

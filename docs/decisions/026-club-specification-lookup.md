@@ -297,3 +297,17 @@ not compile until someone says whether it is part of a club's identity.
 
 **Not changed**: §1–§7, and the catalogue's place in `src/golf_coach/clubs/`. The file stays where
 `clubs/lookup.py` writes it, and moves only with that writer, whose caller ADR-035 leaves to M40.
+
+## Addendum (2026-12-08, M45): the pre-filled database is a findings tree, and the catalogue is unchanged
+
+Two lines in *Deferred* are taken up, and neither lands in `club_catalogue.json`.
+
+- **A pre-filled database, and searching the makers' pages.** [ADR-039](039-the-players-gear.md)
+  clause 3 is that database: committed findings under `gear/`, built by two methods with this ADR's
+  rules (a lookup is a proposal, a blank beats a guess, the maker's loft is the loft). Prod searches
+  with the API's web tools (`find_gear`, beside `look_up_club` and `look_up_set`, which are
+  unchanged). Dev is a session on the subscription. `club_catalogue.json` still holds only what a
+  golfer confirmed on the frozen page.
+- **Bag entry versioning.** Still not a field on the shot. ADR-039 clause 5 derives the stint. The
+  deferral in this file's *Deferred* list stands as the decision this ADR made, and the pointer is
+  the other file.
