@@ -5,6 +5,32 @@ This is your "pick up where I left off" document.
 
 ---
 
+## 2026-12-10 — M47 closed, 12/12
+
+**To pick up where this left off**: not M47. The phone already held the tape sessions, and nothing
+is waiting on a tap. `app/tool/drill_flow.sh` still fails at photo 0's fixture check and was left
+there. M38, M44 and M45 stay archived.
+
+The user's iPhone `Documents/` were pulled to `target/m47/device-close-20261210-170100/` (git-ignored).
+`.app/drill_pending/` is empty. The tape history holds 142 strikes, 2026-11-14 through 2026-11-29,
+on the PW, the 4 through 9 irons and the driver. The taps were made in the app. The close ran no
+verify sweep.
+
+---
+
+## 2026-12-10 — M38, M44, M45 and M47 archived
+
+**To pick up where this left off**: not those four. Each stays in `ROADMAP.md` and in its plan, with
+the work it left unfinished, and none of them is next. Reopen one only when asked to finish it.
+M50 is closed. Perform (on-course play compared with practice) is the later iteration M50 named and
+did not plan.
+
+The user asked to archive them so a "what's next" question does not offer their leftovers: M38's bay
+close (P31–P36), M44's deferred range session (D22), M45's LiDAR scan and unnamed bag and ball, and
+M47's iPhone import (P9) and close (P11).
+
+---
+
 ## 2026-12-08 — M45 P0–P48: the player's gear
 
 **Duration**: 2026-11-18 to 2026-12-08, on the Mac, one commit per phase. P10, P46 and the sweep ran

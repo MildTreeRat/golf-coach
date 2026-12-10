@@ -446,5 +446,5 @@ The close ran the gates. Items 1, 2, 4 and 5 hold. Item 2 holds by the written w
 and item 5 holds with the two assertion lines P23 records. Item 3 holds in part: the named clubs
 were chosen on the Simulator, and no bag, colourway or ball was named, and no request rode an
 export. A real scan on the iPhone remains the first thing after this milestone (D17).
-`drill_flow.sh` still fails at its fixture check; M47's P11 re-pins it, by the user's decision
-of 2026-11-26. No version key moved, and `spec/` did not.
+`drill_flow.sh` still fails at its fixture check. The user had left the re-pin with M47's P11
+(2026-11-26); M47 closed on 2026-12-10 without it. No version key moved, and `spec/` did not.

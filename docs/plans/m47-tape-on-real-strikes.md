@@ -29,6 +29,8 @@ test, so the phases run back to back in one sitting where they can, each still c
 
 ## Status checklist
 
+**Closed *(2026-12-10)*, 12/12.** The phone already held the sessions. Nothing is waiting on a tap. `drill_flow.sh` was left failing at its fixture check.
+
 | Phase | What | State |
 |---|---|---|
 | **P0** | 🪟 This plan, M46's range session recorded and M46 closed, the ROADMAP | ✅ Done *(2026-11-14)* |
@@ -40,9 +42,9 @@ test, so the phases run back to back in one sitting where they can, each still c
 | **P6** | 🪟 Facade: the miss asked for, the camera roll's order, and the numbered strikes | ✅ Done *(2026-11-14)* |
 | **P7** | 🍎 Codegen, and the drill's "From library", the batch, the miss question and the strike list in Dart | ✅ Done *(2026-11-14)* |
 | **P8** | 🍎 The 30 real photos through the library seam on the Simulator, end to end | ✅ Done *(2026-11-14)* |
-| **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | 🔄 The build is on the iPhone *(2026-11-14)*; the import is the user's |
+| **P9** | 🧍 The test: the 30 photos imported on the iPhone from the camera roll, and checked by eye | ✅ Done *(2026-12-10)*: the phone holds the sessions, and the user had already tapped in the app |
 | **P10** | 🪟 Docs, M46's P30 folded in | ✅ Done *(2026-11-14)* |
-| **P11** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ⬜ |
+| **P11** | 🪟 Close: verify, WORKLOG, ROADMAP, memory, and the close commit | ✅ Done *(2026-12-10)* — no verify sweep; `drill_flow.sh` left as it stood |
 
 ---
 
@@ -628,3 +630,20 @@ the fixture check and the table here; M44's P28 finding 6 has the detail, and M4
    this plan. The doc-truth test passes (91).
 2. **The Drills page itself is in ARCHITECTURE only by the drill store**: the app's pages are M38's plan's, and
    `docs/ARCHITECTURE.md` describes the lab and the store, not the app's screens.
+
+### P9 (2026-12-10)
+
+1. **The taps were already made in the app.** The phone's `Documents/` pulled to
+   `target/m47/device-close-20261210-170100/`. `.app/drill_pending/` is empty, and so is
+   `.app/powder_pending/`. Nothing is waiting on a tap.
+2. **The tape history is the session, and the ones after it.** 142 strikes, from 2026-11-14 through
+   2026-11-29, on the PW, 4, 5, 6, 7, 8 and 9 irons and the driver. The PW and the 6 iron took their
+   baselines the evening of the range day. Nine stored strikes have no position: six `no_label`, and
+   one each of `not_picked`, `no_new_mark` and `mark_clipped`. Those are stored outcomes, not an open card.
+
+### P11 (2026-12-10)
+
+1. **Closed on the phone's history and the user's word**, with no verify sweep. The checklist, the
+   ROADMAP row and section, and the work log say so.
+2. **`drill_flow.sh` was not re-pinned.** It still fails at photo 0's fixture check, as M44 left it.
+   The close does not send that back to a reopened M47.
