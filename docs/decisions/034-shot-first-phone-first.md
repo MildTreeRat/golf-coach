@@ -933,3 +933,34 @@ on any arm `needs_review` had nothing to catch.
   and clauses 1–10 stand;
 - every crate and committed vector, and `ANALYSIS_VERSION`, `SCREEN_PARSER_VERSION` and `CAREER_VERSION`;
 - `data/`, which M33 only read, and the stored shots.
+
+## Addendum (2026-12-09, M50): tape offsets feed strike location, and nothing else
+
+**M50 P22**, in [the session-captures plan](../plans/m50-session-captures.md). Clause 3 says a drill
+shot is stored, shown and analysed on its own, and reaches no aggregate. The M35 addendum repeats
+that for the corpus: a `DRILL` shot is `untracked` and in no swing list. That still holds.
+`PracticeMode::Drill` is still untracked, and a monitor shot stamped as a drill still feeds no
+carry, no dispersion and no grade.
+
+**The exception is a tape offset, and it is not a drill shot.** Impact tape is its own store
+(`TapeStrike`), not a `ShotData` and not a corpus swing (D12). A strike that has a position — read
+or picked, both offsets — is judged on that club's strike-location grade, and pooled into the
+player's, whether or not it counted toward the ladder (D17). A strike with no position is not
+judged and is not a miss. The same offsets do not feed carry or dispersion, which stay the monitor
+shots (D18). A club with only those offsets is a club of the profile, graded on strike location
+alone. `CAREER_VERSION` 4 records the rule. No vector holds a tape strike, so the recorded grades
+did not move.
+
+## Addendum (2026-12-09, M50): powder positions feed low point, and nothing else
+
+**M50 P23**, in [the session-captures plan](../plans/m50-session-captures.md). The same exception,
+for the other store. Foot powder is its own store (`PowderStrike`), not a `ShotData` and not a
+corpus swing (D12). A strike that has a divot — read or picked, start and end — is judged on that
+club's low-point grade by the divot's estimated middle, `(start + end) / 2`, and pooled into the
+player's, whether or not it counted toward the ladder (D17). Ahead is strictly after the ball, the
+edge a printed `low_point` is already judged on. A strike with no divot, including one declared
+with none, is not judged and is not a miss. The same positions do not feed carry or dispersion,
+which stay the monitor shots (D18). A club with only those positions is a club of the profile,
+graded on low point alone, except a driver, a wood and a putter, which low point still refuses. A
+`DRILL` shot stays untracked. `CAREER_VERSION` 5 records the rule. No vector holds a powder
+strike, so the recorded grades did not move.
