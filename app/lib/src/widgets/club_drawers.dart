@@ -9,8 +9,10 @@ import 'progress_parts.dart';
 import 'strip_painter.dart';
 import 'topic_tile.dart';
 
-/// The club view's two drawers (the M45 plan's D8 and D9): what the club is on the left, and what the
-/// golfer did with it on the right. [M45 P33]
+/// The club view's drawers (the M45 plan's D8 and D9): what the club is on the left. The right
+/// drawer, what the golfer did with it, is still built here and the ball still opens its own. The
+/// club screen no longer opens it (M52 D9): the grade body's tape and powder buttons are that
+/// record. [M45 P33, M52 P6]
 ///
 /// **Every word and number is Rust's** (rule 8): `club_view_specs` names each row, its value and its
 /// source, and `club_view_stats` builds each section with the builder its own tab uses, cut to the one

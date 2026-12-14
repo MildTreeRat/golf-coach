@@ -24,17 +24,17 @@ import 'setup_test.dart' show pumpUntil;
 // A shot's three repairs through the detail screen, the real bridge and real Rust. [M38 P25]
 //
 // The widget tests say what each action calls. This says what it stores, and that the two readers of
-// the stores then agree: three captures recorded, then from History one shot's club changed, one's
-// mishit confirmed and one deleted, each through its detail screen. Afterwards the History tab on screen,
-// `list_sessions`' answer, the manifests on disk and the corpus as `graded_profile` counts it all say
-// the same. The captures are recorded through the facade with M33's committed boxes, which P17 held to
+// the stores then agree: three captures recorded, then from the club's list one shot's club changed,
+// one's mishit confirmed and one deleted, each through its detail screen. Afterwards that list on
+// screen, `list_sessions`' answer, the manifests on disk and the corpus as `graded_profile` counts it
+// all say the same. The captures are recorded through the facade with M33's committed boxes, which P17 held to
 // the app's own reader, so the Record tab's Vision is not what this tests, and everything read off them
 // is `provisional: pasted copies` (rule 12).
 
 const repo = String.fromEnvironment('GOLF_REPO');
 
 /// Each capture and when it is said to have been taken, a few minutes apart in one session, so
-/// History lists them newest first as 3, 2, 1.
+/// The 7i lists them in Rust's order, 1 then 2 then 3, until a club change moves shot 1.
 const captures = [
   ('IMG_2889', '10:00'),
   ('IMG_2891', '10:05'),
@@ -55,14 +55,14 @@ Future<void> tapShown(WidgetTester tester, Finder finder) async {
   await tester.tap(finder);
 }
 
-/// Open [swing]'s detail from its History row, and wait for its card.
+/// Open [swing]'s detail from its row, and wait for its card.
 Future<void> openShot(WidgetTester tester, String swing) async {
   await tapShown(tester, rowFor(swing));
   await pumpUntil(tester, find.byKey(ValueKey('card-$session-$swing')));
 }
 
-/// Back from the detail to History, and wait for History to have read again.
-Future<void> backToHistory(WidgetTester tester, bool Function() read) async {
+/// Back from the detail to the club's list, and wait for that list to have read again.
+Future<void> backToList(WidgetTester tester, bool Function() read) async {
   await tapShown(tester, find.byType(BackButton));
   await pumpWhile(
     tester,
@@ -70,13 +70,36 @@ Future<void> backToHistory(WidgetTester tester, bool Function() read) async {
   );
 }
 
+/// The profile builds its shot rows as they scroll in, so bring [target] on screen first.
+Future<void> scrollToRow(WidgetTester tester, Finder target) async {
+  await tester.pumpAndSettle();
+  await tester.scrollUntilVisible(
+    target,
+    100,
+    scrollable: find.descendant(
+      of: find.byKey(const ValueKey('profile-list')),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+Future<void> pickClub(WidgetTester tester, String club) async {
+  final finder = find.byKey(ValueKey('pick-club-$club'));
+  await tester.pumpAndSettle();
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
   setUpAll(() async => RustLib.init());
 
-  testWidgets('a club changed, a mishit confirmed and a shot deleted from their detail screens leave History, the '
-      'manifests and the corpus agreeing', (tester) async {
+  testWidgets('a club changed, a mishit confirmed and a shot deleted from their detail screens leave the '
+      'club\'s list, the manifests and the corpus agreeing', (tester) async {
     expect(repo, isNotEmpty, reason: 'run this through app/tool/sim_test.sh');
     final scratch = await Directory.systemTemp.createTemp('m38-actions-');
     addTearDown(() => scratch.delete(recursive: true));
@@ -131,11 +154,12 @@ void main() {
     await tester.pumpWidget(GolfApp(model: model));
     await pumpUntil(tester, find.text('Aaron · 7i · Fundamentals'));
     await tester.pumpAndSettle();
-    await goTo(tester, 'History', settle: false);
-    await pumpUntil(tester, rowFor('1'));
+    await goTo(tester, 'Profile', settle: false);
+    await pumpUntil(tester, find.byKey(const ValueKey('profile-heading')));
+    await scrollToRow(tester, rowFor('1'));
     expect(find.byType(HistoryRow), findsNWidgets(3));
 
-    // Shot 1: hit with the pitching wedge, not the 7i.
+    // Shot 1: hit with the pitching wedge, not the 7i. It leaves this club's list.
     await openShot(tester, '1');
     await tapShown(tester, find.byKey(const ValueKey('detail-club-pw')));
     await pumpUntil(
@@ -146,10 +170,12 @@ void main() {
       ),
     );
     expect(find.byKey(const ValueKey('detail-problem')), findsNothing);
-    await backToHistory(
-      tester,
-      () => inRow('1', find.text('Shot 1 · 10:00 · pw')).evaluate().isNotEmpty,
-    );
+    await backToList(tester, () => rowFor('1').evaluate().isEmpty);
+    await pickClub(tester, 'pw');
+    await scrollToRow(tester, rowFor('1'));
+    expect(inRow('1', find.text('Shot 1 · 10:00 · pw')), findsOneWidget);
+    await pickClub(tester, '7i');
+    await scrollToRow(tester, rowFor('2'));
 
     // Shot 2: a mishit, whatever the automatic rule says.
     await openShot(tester, '2');
@@ -159,7 +185,7 @@ void main() {
       find.text('Your call: a mishit, held out of the distance averages.'),
     );
     expect(find.byKey(const ValueKey('detail-problem')), findsNothing);
-    await backToHistory(
+    await backToList(
       tester,
       () => inRow(
         '2',
@@ -167,7 +193,7 @@ void main() {
       ).evaluate().isNotEmpty,
     );
 
-    // Shot 3: a stray, deleted. Delete goes back to History by itself.
+    // Shot 3: a stray, deleted. Delete goes back to the list by itself.
     await openShot(tester, '3');
     await tapShown(tester, find.byKey(const ValueKey('detail-delete')));
     await tapShown(tester, find.byKey(const ValueKey('delete-confirm')));
@@ -179,15 +205,18 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    // History, on screen.
-    expect(find.byType(HistoryRow), findsNWidgets(2));
-    expect(inRow('1', find.text('Shot 1 · 10:00 · pw')), findsOneWidget);
+    // The 7i, on screen: shot 2 alone, marked a mishit. Shot 1 is the wedge's.
+    expect(find.byType(HistoryRow), findsNWidgets(1));
+    expect(rowFor('1'), findsNothing);
     expect(inRow('2', find.text('Shot 2 · 10:05 · 7i')), findsOneWidget);
-    expect(inRow('1', find.byKey(const ValueKey('mark-mishit'))), findsNothing);
     expect(
       inRow('2', find.byKey(const ValueKey('mark-mishit'))),
       findsOneWidget,
     );
+    await pickClub(tester, 'pw');
+    await scrollToRow(tester, rowFor('1'));
+    expect(inRow('1', find.text('Shot 1 · 10:00 · pw')), findsOneWidget);
+    expect(inRow('1', find.byKey(const ValueKey('mark-mishit'))), findsNothing);
 
     // `list_sessions`, whose mishit is the corpus's own answer (`CorpusSwing::is_mishit`).
     final sessions = await core.listSessions(root: root, playerId: 'aaron');
@@ -232,7 +261,7 @@ void main() {
         'verdict ${byId['2']!.mishitVerdict?.name}',
       )
       ..writeln('- shot 3: deleted, entry gone, ${shots.length} shots stored')
-      ..writeln('- History rows: ${rows.map((row) => row.swingId).join(', ')}')
+      ..writeln('- session rows: ${rows.map((row) => row.swingId).join(', ')}')
       ..writeln(
         '- graded profile shots by club: before '
         '${before.clubs.map((club) => '${club.club} ${club.nShots}').join(', ')}, '

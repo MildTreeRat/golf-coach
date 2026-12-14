@@ -286,7 +286,7 @@ Future<void> waitFor(
 
 /// The drill is idle: its shutter is on the page and takes a tap.
 bool idle(WidgetTester tester) {
-  final shutter = byKey('powder-shutter');
+  final shutter = byKey('shutter');
   return shutter.evaluate().isNotEmpty &&
       tester.widget<ButtonStyleButton>(shutter).onPressed != null;
 }
@@ -395,26 +395,15 @@ void main() {
       await tester.pumpAndSettle();
       final shots = <String>[];
 
-      // The ball to the Drills page, then Low point, Foot powder and the club.
-      await goTo(tester, 'Drills', settle: false);
+      // The ball to Improve, then foot powder for the current club.
+      await goTo(tester, 'Improve', settle: false);
       await waitFor(
         tester,
-        () => byKey('drill-topic-low-point').evaluate().isNotEmpty,
+        () => byKey('capture-switch-foot_powder').evaluate().isNotEmpty,
       );
       await tester.pumpAndSettle();
-      await tester.tap(byKey('drill-topic-low-point'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('drill-method-powder'));
-      final seven = byKey('powder-club-$club');
-      await waitFor(tester, () => seven.evaluate().isNotEmpty);
-      await tester.pumpAndSettle();
-      expect(
-        tester.widget<ListTile>(seven).enabled,
-        isTrue,
-        reason: 'an iron is a club off the ground (D9)',
-      );
-      await tester.tap(seven);
-      await waitFor(tester, () => idle(tester));
+      await tester.tap(byKey('capture-switch-foot_powder'));
+      await waitFor(tester, () => byKey('powder-block').evaluate().isNotEmpty);
       expect(textOf(tester, 'powder-block'), endsWith('Baseline: 0 of 10'));
 
       final report = StringBuffer()
@@ -436,7 +425,7 @@ void main() {
       Future<void> strike(String pass, Drawn drawn) async {
         phone.photos.add(path(drawn.photo));
         final started = DateTime.now();
-        await tester.tap(byKey('powder-shutter'));
+        await tester.tap(byKey('shutter'));
         await tester.pump();
         await waitFor(tester, () => idle(tester), what: drawn.photo);
         final first = shownOutcome(tester);

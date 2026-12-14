@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "results": [
       {
@@ -271,6 +271,26 @@
     "kind": "mcp",
     "note": "Two shots no recorded case reaches, each carrying M32's fields, and the session whose two swings embed them. hand-1 (12:05) holds all seven of M32's fields and three warnings: the layout line no tile found for 'Bounce & Roll', a tie line and a blank-tile line. hand-2 (12:00) holds three of M32's fields and only the layout line. Worked: get_recent_shots is hand-1 then hand-2, newest first; each view's metrics are the shot's readings that are not null, frozen Python's fifteen in its order with M32's six numbers after apex_height and impact_position_v after impact_position; the layout line is dropped and the other two kept in order, so hand-2's warnings are empty; get_shot_by_id finds hand-2, and misses photo-1, which is a photo hash and not a shot id; get_swing 2 embeds hand-1's view, status done because an analysis is stored and no state file is; get_session_summary averages each numeric metric over the shots that carry it (mean of 78 and 82 is 80.0; attack_angle (-4 + -3) / 2 = -3.5, dynamic_loft 24.5, carry_offline -6.0, ball_speed 124.0, carry 148.0, club_head_speed 89.0, and hand-1's alone for the rest), each exact before rounding to 1 place. No shot needs review and neither swing is a mishit, so both are averaged.",
     "oracle": "hand",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "worked by hand in M29 P11, against the program plan's M29 items 'the new ShotData fields join a metric list here' and 'the shot view goes through M34's golfer-facing filter'. The views' shapes and the summary's rules are frozen Python's, which the recorded cases hold golf-mcp to (M29 P10); every value here is the hand's, and none was produced by frozen Python, which never sees M32's fields, or by golf-mcp"
   }
 }

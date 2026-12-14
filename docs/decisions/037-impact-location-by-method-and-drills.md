@@ -414,3 +414,27 @@ rebuilt the middle of the reader on those photos. What moved in this decision, a
 Still deferred: the measured error (P50, P95), which needs a truth finer than the eye; a perspective
 refinement from the label's outline, which a reading near a label's end may want; and everything in the
 list above.
+
+## Addendum — M49: the comparison of two found labels (2026-12-13)
+
+M47 finds the label. [M49](../plans/m49-tape-comparison.md) does not. The comparison runs only after both
+crops exist (the plan's D6). What moved in this decision, as built:
+
+- **A visible new patch on old ink is read at that patch.** `impact::tape` diffs the two crops and places
+  the centre of the new ink. At version 2 the difference was opened by the mark finder's disc, which is
+  wider than the crescent a strike leaves on an old mark, so a visible patch came back `no_new_mark`. A
+  photo with no detectable new ink stays an ask (the plan's D2). No model was trained on the taps. The
+  before/after card was not built. Stored strikes keep the position and the `reader_version` they have.
+- **The reader's version is 6** (`TAPE_READER_VERSION`). The ledger on the const is the record. 3 reads
+  a new patch of ink lying on an old mark. 4 reads a clipped mark whose elongation sits between the
+  one-mark cap (2.0) and an outline streak, at its centre, when it is the only new ink and at least
+  60 mm². 5 reads a ball the edge cuts, larger than the interior mark beside it; a speck beside a much
+  larger mark is not a second strike. 6 reads two balls that touch across a neck under 0.8 mm as two
+  strikes.
+- **The label finder is unchanged.** A `no_label` is still a `no_label`, including every range HEIC.
+- **The range-photo gate did not yield to a tap.** `crates/lab/tests/strike_tape.rs` still holds M47's eye
+  table. That table was not moved, and the gate stays red. The check that moved is the phone pull's picked
+  strikes: six of the 59 land within 5 mm of the tap, and the rest stay asks (`no_label`, `no_new_mark`,
+  `mark_clipped`, `needs_pick`, and one tap that sits on a tail of a ball rather than at its centre).
+
+Still deferred: the same list as the M47 addendum.

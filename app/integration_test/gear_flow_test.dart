@@ -14,20 +14,23 @@ import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/phone/phone.dart';
 import 'package:golf_app/src/rust/frb_generated.dart';
+import 'package:golf_app/src/screens/bag_column.dart';
+import 'package:golf_app/src/screens/ball_screen.dart';
 import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/club_screen.dart';
 import 'package:golf_app/src/screens/gear_pick_screen.dart';
+import 'package:golf_app/src/screens/profile_screen.dart';
 import 'package:golf_app/src/screens/record_screen.dart';
 import 'package:golf_app/src/screens/review_screen.dart';
 import 'package:golf_app/src/screens/scan_fit_screen.dart';
 import 'package:golf_app/src/screens/scan_screen.dart';
-import 'package:golf_app/src/screens/settings_screen.dart';
 import 'package:golf_app/src/screens/setup_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/ui/shell.dart';
 import 'package:golf_app/src/widgets/change_sheet.dart';
 import 'package:golf_app/src/widgets/gear_view.dart';
 import 'package:golf_app/src/widgets/suggestion_sheet.dart';
+import 'package:golf_app/src/widgets/tape_card.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../test/fakes.dart' show goTo;
@@ -55,7 +58,7 @@ import 'drill_flow_test.dart'
         waitFor;
 import 'export_test.dart' show zipEntries;
 import 'gear_pick_test.dart' show greyPhoto, pumpGone;
-import 'record_test.dart' show libraryReady, storedShots;
+import 'record_test.dart' show storedShots;
 import 'scan_fit_test.dart' show headIn, keyed;
 import 'scan_test.dart' show fixture;
 import 'setup_test.dart' show clubRow;
@@ -71,10 +74,11 @@ import 'test_host.dart';
 //     read by the Simulator's Vision, so a spread is shown (ten shots), then photos of P13's iron
 //     label struck with it on the Drills page until ten marks are placed, both **after**
 //     the ball and the set were chosen, so the club's stint and the ball's window hold them (C8,
-//     P34's finding 8); the bag opened from Settings and fanned out by a real tap, the 7 iron
-//     opened from the row by another, both its drawers, the Actual / Impact toggle on its real
-//     face map (P33's finding 9), a fixture scan imported, fitted and drawn and the drawn head put
-//     back, the ball's view and its right drawer, a request to the lab for a ball the database
+//     P34's finding 8); the bag opened from Settings, which is Profile's, and fanned out by a real
+//     tap, the 7 iron opened from the scene by another, its specs drawer and its grade body, no
+//     stats drawer, the Actual / Impact toggle on its real face map (P33's finding 9), a fixture
+//     scan imported, fitted and drawn and the drawn head put back, the ball's view and its right
+//     drawer, a request to the lab for a ball the database
 //     lacks, with its photo, and Settings' Export, copied to `target/m45/gear-flow.zip`. The app
 //     is left installed (`--no-uninstall`);
 //   - the script then imports the zip at the lab into scratch directories, answers the request
@@ -92,6 +96,12 @@ import 'test_host.dart';
 // composes and nothing of a reader's error.
 
 const _stage = String.fromEnvironment('GEAR_FLOW_STAGE');
+
+/// The registry's two prompts this flow is asked. The monitor's is From library.
+/// The tape's is one photo from [GearFlowPhone.takePhoto].
+const _monitorPrompt = 'Fill the frame with the tiles';
+const _tapePrompt =
+    'Fill the frame with the club head. Keep the hosel in view, shaft up.';
 
 /// What the request asks for, in the golfer's words, and the finding the lab answers it with: the
 /// committed Pro V1's sources under a model name no maker sells (the script's), so no real bundle
@@ -119,9 +129,11 @@ const bagId = 'bag-ping-hoofer-14';
 const ballId = 'ball-titleist-pro-v1-2025';
 
 /// The real channel and the app's own data root, with every native picker and the share stood in
-/// for, since none can be driven from a test: the library hands over the six captures, the tape's
-/// camera P13's photos in turn, the photo picker one grey PNG, the document picker the fixture
-/// scan, and the share copies the zip out for the script. **Swift's decode is the real channel's.**
+/// for, since none can be driven from a test: the launch-monitor camera's From library hands over
+/// the captures, the tape's camera P13's photos in turn, the photo picker one grey PNG, the
+/// document picker the fixture scan, and the share copies the zip out for the script. **Swift's
+/// decode is the real channel's.** Record has no library button, so the shutter is how the
+/// captures come in.
 class GearFlowPhone extends ChannelPhone {
   GearFlowPhone(this.scratch);
 
@@ -158,10 +170,25 @@ class GearFlowPhone extends ChannelPhone {
     return Photo(path: copy.path, capturedAt: at, source: source);
   }
 
+  /// The shutter is the way in. A false answer hides it, and From library is the camera's.
   @override
-  Future<bool> cameraAvailable() async => false;
+  Future<bool> cameraAvailable() async => true;
 
-  /// One time for the whole batch, so the six land in one session (`whole_flow_test.dart`'s C8).
+  /// The launch monitor's From library, or one tape photo. Improve's shutter asks
+  /// [capture] for both. [takePhoto] stays the tape camera.
+  @override
+  Future<CameraAnswer> capture({required String prompt}) async {
+    if (prompt == _monitorPrompt) {
+      return CameraLibrary(await pickPhotos());
+    }
+    if (prompt == _tapePrompt) {
+      final photo = await takePhoto(overlay: CameraOverlay.tape);
+      return photo == null ? const CameraCancel() : CameraPhoto(photo);
+    }
+    throw StateError('this flow is not asked "$prompt"');
+  }
+
+  /// One time for the whole batch, so the captures land in one session (`whole_flow_test.dart`'s C8).
   @override
   Future<PhotoPick> pickPhotos() async {
     final at = stamp();
@@ -205,6 +232,39 @@ class GearFlowPhone extends ChannelPhone {
 /// A key's finder by the key's own static type, since a `ValueKey` compares its type too: a record
 /// key built as `ValueKey<Object>` finds nothing (the plan's P32 finding 3).
 Finder byKey<T extends Object>(T key) => find.byKey(ValueKey<T>(key));
+
+/// The shutter can take another photo. False while the captures are being read.
+bool shutterIdle(WidgetTester tester) =>
+    tester.widget<ButtonStyleButton>(byKey('shutter')).onPressed != null;
+
+/// Profile's bag, which Settings' row selects. [BagScreen] is setup's, and a direct pump's.
+///
+/// A pop leaves the screen it leaves until the slide is over, and that screen's view would pass for
+/// the bag's. Wait until those routes are gone, then the column's own view.
+Future<void> profileBag(WidgetTester tester) async {
+  final until = DateTime.now().add(const Duration(seconds: 60));
+  while (find.byType(BallScreen).evaluate().isNotEmpty ||
+      find.byType(ClubGradeScreen).evaluate().isNotEmpty ||
+      find.byType(GearPickScreen).evaluate().isNotEmpty ||
+      find.byType(ScanScreen).evaluate().isNotEmpty ||
+      find.byType(ScanFitScreen).evaluate().isNotEmpty) {
+    if (DateTime.now().isAfter(until)) {
+      fail('a route still covers Profile');
+    }
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  await pumpUntil(tester, find.byType(BagColumn));
+  await pumpUntil(tester, byKey('profile-you'));
+  await pumpUntil(
+    tester,
+    find.descendant(
+      of: find.byType(BagColumn),
+      matching: find.byType(GearView),
+    ),
+  );
+  expect(find.text('Your bag'), findsNothing);
+  expect(find.byType(BagScreen), findsNothing);
+}
 
 String textIn(WidgetTester tester, Finder finder) => tester
     .widget<Text>(
@@ -355,7 +415,7 @@ void main() {
   if (_stage == 'before') {
     testWidgets(
       'setup with a set, a bag and a ball picked, shots and a drill with the 7 iron, the bag fanned '
-      'out, the club\'s drawers, its face map and a scan, the ball\'s numbers, a request and an export',
+      'out, the club\'s specs and grades, its face map and a scan, the ball\'s numbers, a request and an export',
       (tester) async {
         final report = StringBuffer()
           ..writeln(
@@ -503,8 +563,12 @@ void main() {
         await tester.tap(find.text('Done'));
         await pumpUntil(tester, find.byType(Shell));
 
-        // The six captures, hit with the 7 iron once the ball was in play.
+        // The captures, hit with the 7 iron once the ball was in play. From library
+        // stays off this page. The launch-monitor switch makes the shutter ask the
+        // camera, which answers with these copies.
         await pumpUntil(tester, find.byType(RecordScreen));
+        await pumpUntil(tester, byKey('shutter'));
+        expect(byKey('library'), findsNothing);
         await tester.tap(byKey('change'));
         await pumpUntil(tester, find.byType(ChangeSheet));
         await tester.pumpAndSettle();
@@ -520,56 +584,82 @@ void main() {
         await tester.tap(find.text('Done'));
         await pumpUntil(tester, find.text('$name · $club · Fundamentals'));
         await tester.pumpAndSettle();
+        await tester.tap(byKey('capture-switch-launch_monitor'));
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<SwitchListTile>(byKey('capture-switch-launch_monitor'))
+              .value,
+          isTrue,
+        );
+        final capturedOn = DateTime.now();
         phone.library.addAll(captures);
-        await tester.tap(byKey('library'));
-        await pumpUntil(tester, byKey('batch'));
+        await tester.tap(byKey('shutter'));
         final reviewed = <String>{};
         final deadline = DateTime.now().add(const Duration(seconds: 240));
-        while (find.byType(ReviewScreen).evaluate().isNotEmpty ||
-            !libraryReady(tester)) {
+        var started = false;
+        // A review covers the Record tab, so it is saved before the shutter, which
+        // is then offstage. The shutter stays disabled from the tap until the
+        // copies are in. There is no batch key.
+        while (true) {
           if (DateTime.now().isAfter(deadline)) {
             fail('the batch had not finished after 240 s');
           }
           final review = find.byType(ReviewScreen);
           if (review.evaluate().isNotEmpty) {
+            started = true;
             final screen = tester.widget<ReviewScreen>(review);
             if (reviewed.add(screen.card.swingId)) {
               await tester.pump(const Duration(milliseconds: 600));
               await tester.tap(byKey('review-save'));
             }
+          } else if (!shutterIdle(tester)) {
+            started = true;
+          } else if (started) {
+            break;
           }
           await tester.pump(const Duration(milliseconds: 50));
         }
+        String two(int n) => n.toString().padLeft(2, '0');
+        final session =
+            '${capturedOn.year.toString().padLeft(4, '0')}-'
+            '${two(capturedOn.month)}-${two(capturedOn.day)}-phone-'
+            '${model.state.installId!}';
+        expect(byKey('library'), findsNothing);
+        expect(byKey('batch'), findsNothing);
+        expect(byKey('landed-$session-${captures.length}'), findsOneWidget);
         final shots = storedShots(root);
         expect(shots, hasLength(captures.length));
         report.writeln(
           '- shots: ${shots.length} with the $club, ${reviewed.length} reviewed',
         );
+        // The shell keeps one capture session. Left on, the monitor is asked
+        // again after the first tape photo, and the tape camera is not.
+        await tester.tap(byKey('capture-switch-launch_monitor'));
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<SwitchListTile>(byKey('capture-switch-launch_monitor'))
+              .value,
+          isFalse,
+        );
 
         // P13's photos of the iron label struck with the 7 iron, in turn and round again, until ten
         // marks are placed: a pattern needs ten (`analysis::drill`'s `PATTERN_MINIMUM`), and the
-        // impact section and the face map wait for one (C9). **Whatever the reader answers is
+        // face map waits for one (C9). **Whatever the reader answers is
         // answered as a golfer would**, never held to `drill_flow_test.dart`'s `drawn` table: since
         // M47 P3+P4 the reader answers photo 4 where that table expects a pick, and M47's P11 is
         // where the table is re-pinned (the M47 plan's P11). A pick taps where the scene drew the
         // photo's one new mark, or the label's centre when it drew none or two.
         await tester.pumpAndSettle();
-        await goTo(tester, 'Drills', settle: false);
+        await goTo(tester, 'Improve', settle: false);
         await waitFor(
           tester,
-          () => byKey('drill-topic-impact').evaluate().isNotEmpty,
+          () => byKey('capture-switch-impact_tape').evaluate().isNotEmpty,
         );
         await tester.pumpAndSettle();
-        await tester.tap(byKey('drill-topic-impact'));
-        await tester.pumpAndSettle();
-        await tester.tap(byKey('drill-method-tape'));
-        await waitFor(
-          tester,
-          () => byKey('drill-club-$club').evaluate().isNotEmpty,
-        );
-        await tester.pumpAndSettle();
-        await tester.tap(byKey('drill-club-$club'));
-        await waitFor(tester, () => idle(tester));
+        await tester.tap(byKey('capture-switch-impact_tape'));
+        await waitFor(tester, () => byKey('drill-block').evaluate().isNotEmpty);
         // No strikes file until the drill's first strike is stored.
         final strikesFile = File(
           '$root/drills/$playerId/impact/strike_tape/strikes.jsonl',
@@ -584,43 +674,75 @@ void main() {
           expect(taken, lessThan(3 * drawn.length), reason: 'ten marks placed');
           final n = taken++ % drawn.length;
           phone.camera.add(tape[n]);
-          await tester.tap(byKey('drill-shutter'));
+          final before = placedSoFar();
+          await tester.tap(byKey('shutter'));
           await tester.pump();
-          await waitFor(tester, () => idle(tester), what: 'photo $n');
-          final first = shownOutcome(tester)!;
-          report.writeln('  - tape photo $n: ${first.status.name}');
-          if (first.status == TapeStatus.needsPick) {
-            final label = byKey('tape-label');
-            await tester.ensureVisible(label);
-            await tester.pump();
-            final box = tester.getRect(label);
-            final (h, v) = drawn[n].marks.length == 1
-                ? drawn[n].marks.single
-                : (0.0, 0.0);
-            final cross = first.label.cross;
-            await tester.tapAt(
-              box.topLeft +
-                  Offset(
-                    box.width * (cross.x - h / ironWidthMm),
-                    box.height * (cross.y - v / ironHeightMm),
-                  ),
-            );
-            await tester.pump();
-            await waitFor(tester, () => idle(tester), what: 'the pick');
-          } else if (first.status == TapeStatus.noNewMark) {
-            final missed = byKey('missed-tape');
-            await tester.ensureVisible(missed);
-            await tester.pump();
-            await tester.tap(missed);
-            await tester.pump();
-            await waitFor(tester, () => idle(tester), what: 'the miss');
+          // A pick or a miss keeps its card up and the shutter off. A read that
+          // stored itself leaves the shutter idle and no card.
+          var reading = false;
+          await waitFor(tester, () {
+            if (find.byType(TapeCardView).evaluate().isNotEmpty) return true;
+            if (placedSoFar() > before) return true;
+            if (!idle(tester)) {
+              reading = true;
+              return false;
+            }
+            return reading;
+          }, what: 'photo $n');
+          final first = shownOutcome(tester);
+          if (first == null) {
+            report.writeln('  - tape photo $n: stored');
+          } else {
+            report.writeln('  - tape photo $n: ${first.status.name}');
+            if (first.status == TapeStatus.needsPick) {
+              final label = byKey('tape-label');
+              await tester.ensureVisible(label);
+              await tester.pump();
+              final box = tester.getRect(label);
+              final (h, v) = drawn[n].marks.length == 1
+                  ? drawn[n].marks.single
+                  : (0.0, 0.0);
+              final cross = first.label.cross;
+              await tester.tapAt(
+                box.topLeft +
+                    Offset(
+                      box.width * (cross.x - h / ironWidthMm),
+                      box.height * (cross.y - v / ironHeightMm),
+                    ),
+              );
+              await tester.pump();
+              await waitFor(
+                tester,
+                () =>
+                    find.byType(TapeCardView).evaluate().isEmpty &&
+                    idle(tester),
+                what: 'the pick',
+              );
+            } else if (first.status == TapeStatus.noNewMark) {
+              final missed = byKey('missed-tape');
+              await tester.ensureVisible(missed);
+              await tester.pump();
+              await tester.tap(missed);
+              await tester.pump();
+              await waitFor(
+                tester,
+                () =>
+                    find.byType(TapeCardView).evaluate().isEmpty &&
+                    idle(tester),
+                what: 'the miss',
+              );
+            } else {
+              fail('photo $n left ${first.status.name} on the card');
+            }
           }
-          if (shownOutcome(tester)!.blockResult != null) {
-            await waitFor(
-              tester,
-              () => find.byType(BlockEndSheet).evaluate().isNotEmpty,
-              what: 'the baseline\'s sheet',
-            );
+          // The sheet is posted once the walk is idle and the ladder has been
+          // read again. Most photos judge nothing.
+          final sheetBy = DateTime.now().add(const Duration(seconds: 2));
+          while (find.byType(BlockEndSheet).evaluate().isEmpty) {
+            if (DateTime.now().isAfter(sheetBy)) break;
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+          if (find.byType(BlockEndSheet).evaluate().isNotEmpty) {
             await tester.pumpAndSettle();
             final decline = byKey('block-decline');
             await tester.tap(
@@ -655,8 +777,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         await tester.tap(byKey('bag-row'));
-        await opened(tester, BagScreen);
-        await pumpUntil(tester, find.byType(GearView));
+        await profileBag(tester);
         final bagView = find.byType(GearView).first;
         var view = await controllerOf(tester, bagView);
         final size = tester.getSize(bagView);
@@ -673,7 +794,7 @@ void main() {
         await tester.tapAt(tester.getTopLeft(bagView) + onBag);
         await wait(tester, const Duration(milliseconds: 400));
         final fanned = await settled(tester, view);
-        expect(fanned.camera, BagScreen.fanCamera);
+        expect(fanned.camera, BagColumn.fanCamera);
         expect(shown(fanned), {for (final node in inBag.nodes) node.name});
         expect(find.text('Back in the bag'), findsOneWidget);
         await screenshot(tester, binding, 'gear_flow_fanned');
@@ -683,10 +804,10 @@ void main() {
           (node) => node == head || node == seven.shaftNode,
         );
         await tester.tapAt(tester.getTopLeft(bagView) + onSeven);
-        await opened(tester, ClubScreen);
+        await opened(tester, ClubGradeScreen);
         expect(find.text(seven.title), findsOneWidget);
         final clubView = find.descendant(
-          of: find.byType(ClubScreen),
+          of: find.byType(ClubGradeScreen),
           matching: find.byType(GearView),
         );
         await pumpUntil(tester, clubView);
@@ -739,52 +860,47 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        // The right drawer: impact and the numbers, and no low point, since the 7 iron has done no
-        // powder drill (D9's own example).
-        await tester.tap(byKey(('club', 'open-stats')));
-        await tester.pumpAndSettle();
-        final statsDrawer = byKey(('club', 'stats-drawer'));
-        await pumpUntil(tester, statsDrawer);
-        Finder section(String name) => find.descendant(
-          of: statsDrawer,
-          matching: byKey(('club-stats', name)),
+        // The grade body under the drawing. There is no stats drawer: impact is the
+        // face toggle, and a low point is not a section of this list.
+        expect(byKey(('club', 'open-stats')), findsNothing);
+        expect(byKey(('club', 'stats-drawer')), findsNothing);
+        final gradeList = byKey('profile-grade-list');
+        await pumpUntil(tester, gradeList);
+        final heading = textIn(tester, byKey('profile-heading'));
+        final shotsLine = textIn(tester, byKey('profile-shots'));
+        expect(heading, club);
+        final numbers = find.descendant(
+          of: gradeList,
+          matching: find.text(ProfileScreen.numbersTitle),
         );
-        final statsList = find
-            .descendant(of: statsDrawer, matching: find.byType(Scrollable))
-            .first;
-        final stats = await core.clubViewStats(
-          root: root,
-          playerId: playerId,
-          club: club,
-          recordedAt: seven.recordedAt,
-        );
-        expect(stats.impact, isNotNull);
-        expect(stats.numbers, isNotNull);
-        expect(stats.lowPoint, isNull);
-        await pumpUntil(tester, section('impact'));
         await tester.scrollUntilVisible(
-          section('numbers'),
+          numbers,
           150,
-          scrollable: statsList,
+          scrollable: find
+              .descendant(of: gradeList, matching: find.byType(Scrollable))
+              .first,
         );
         await tester.pumpAndSettle();
-        // In D9's order the low point stands just above the numbers, so it would be built here.
-        expect(section('low-point'), findsNothing);
-        if (stats.grades != null) {
-          await tester.scrollUntilVisible(
-            section('grades'),
-            150,
-            scrollable: statsList,
-          );
-        }
+        final grades = find.descendant(
+          of: gradeList,
+          matching: find.text(ProfileScreen.gradesTitle),
+        );
+        await tester.scrollUntilVisible(
+          grades,
+          150,
+          scrollable: find
+              .descendant(of: gradeList, matching: find.byType(Scrollable))
+              .first,
+        );
+        await tester.pumpAndSettle();
+        expect(grades, findsOneWidget);
         report.writeln(
-          '- right drawer: impact, numbers${stats.grades == null ? '' : ', grades'}; no low point',
+          '- grade body: $heading, $shotsLine; no stats drawer',
         );
-        await screenshot(tester, binding, 'gear_flow_stats');
-        await tester.tapAt(const Offset(10, 300));
-        await tester.pumpAndSettle();
+        await screenshot(tester, binding, 'gear_flow_grades');
 
         // Impact: Rust's face map of the ten placed strikes, laid on the drawn face.
+        await pumpUntil(tester, byKey(('club', 'face-toggle')));
         final face = (await core.faceMap(
           root: root,
           playerId: playerId,
@@ -891,7 +1007,7 @@ void main() {
         await tester.pageBack();
         await opened(tester, ScanScreen);
         await tester.pageBack();
-        await opened(tester, ClubScreen);
+        await opened(tester, ClubGradeScreen);
         final (_, scanned) = await headIn(tester, head);
         expect(scanned.scan?.placed, isTrue);
         expect(scanned.scan?.error, isNull);
@@ -903,7 +1019,7 @@ void main() {
         await tester.tap(keyed('scan', 'use-drawn'));
         await tester.pumpAndSettle();
         await tester.pageBack();
-        await opened(tester, ClubScreen);
+        await opened(tester, ClubGradeScreen);
         final (_, restored) = await headIn(tester, head);
         expect(restored.scan, isNull);
         await pumpUntil(tester, byKey(('club', 'face-toggle')));
@@ -911,9 +1027,19 @@ void main() {
 
         // The ball's view, whose right drawer holds the 7 iron's numbers with it.
         await tester.pageBack();
-        await opened(tester, BagScreen);
+        await profileBag(tester);
         final ballRow = byKey(('gear', 'ball'));
-        await tester.scrollUntilVisible(ballRow, 200);
+        // The shell keeps every tab mounted, so the page has more than one list.
+        await tester.scrollUntilVisible(
+          ballRow,
+          200,
+          scrollable: find
+              .descendant(
+                of: find.byType(BagColumn),
+                matching: find.byType(Scrollable),
+              )
+              .first,
+        );
         await tester.pumpAndSettle();
         await tester.tap(ballRow);
         await ballShown(tester);
@@ -928,7 +1054,7 @@ void main() {
         await tester.tapAt(const Offset(10, 300));
         await tester.pumpAndSettle();
         await tester.pageBack();
-        await opened(tester, BagScreen);
+        await profileBag(tester);
 
         // A ball the database lacks, asked of the lab with a photo, and waiting.
         await searchFor(
@@ -959,9 +1085,13 @@ void main() {
           '- request ${request.requestId}: ${request.title}, "${request.status}"',
         );
         await tester.pageBack();
-        await opened(tester, BagScreen);
-        await tester.pageBack();
-        await opened(tester, SettingsScreen);
+        await profileBag(tester);
+        await goTo(tester, 'Settings', settle: false);
+        await waitFor(
+          tester,
+          () => byKey('settings-list').evaluate().isNotEmpty,
+        );
+        await tester.pumpAndSettle();
 
         // Settings' Export, which carries the gear file, the request with its photo and the scan.
         await tester.scrollUntilVisible(

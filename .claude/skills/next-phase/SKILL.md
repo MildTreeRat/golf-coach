@@ -9,20 +9,60 @@ disable-model-invocation: true
 Plan (optional): $ARGUMENTS
 
 1. Open the plan in `docs/plans/` (the one named above, or the one with unfinished phases; ask if
-   several) — **by its map, not end to end** (*Reading the plan*, below).
+   several) — **by its map, not end to end** (*Reading the plan*, below). A plan whose status
+   checklist says **Archived** is not unfinished work. Skip it unless the user named that plan.
 2. Find the first unchecked phase: any State that is not ✅. **Mark it started before any other
    work** — set its State cell to `🔄 Started <YYYY-MM-DD HH:MM>`, the time from
    `date '+%Y-%m-%d %H:%M'` (batch that with the map). If the row already reads 🔄, a previous
    attempt was cut off: leave the marker as it is and follow *Resuming*, below.
+   When the phase is **P0**, the started marker comes first, then the Obsidian board
+   (*Obsidian board*, below): create the card if this milestone has none, then move it to
+   In progress. A resumed P0 does the same when the card is not already there.
 3. Read only the context that phase needs. Complete that one phase. Verify it against its done
    criteria.
 4. Check it off in the plan doc (✅ replaces the 🔄) and append what the phase found to the plan's
    findings. Address anything a later phase must know **to that phase by number** — "**For P12**:
    …" — because that is how the later phase finds it without reading every finding.
+   If the plan says this phase commits partial work and leaves its row 🔄, look up about four
+   items, commit, and leave the row. That stop is a checkpoint, not done. An orchestrator launches
+   the next batch; a hand-run `/next-phase` stops here.
+   When the row you just set to ✅ is the last phase and every checklist row is ✅, move
+   that milestone's card to Done (*Obsidian board*). A 🔄 checkpoint does not move it.
 5. **Stop.** Do not start the next phase. Reply briefly: what was done, what's next, and suggest
    `/clear` then `/next-phase`.
 
 If something in the plan turns out wrong, stop and ask instead of improvising.
+
+## Obsidian board
+
+The Golf coach board lives in the Aaron Vault on **this machine**. The golf-coach repo does not
+store that path. Resolve the vault, then edit the markdown. Do not commit the vault unless the
+phase's plan says to.
+
+- **macOS:** `/Users/aaron/Documents/Aaron Vault`
+- **Windows:** `$env:USERPROFILE\Documents\Aaron Vault`
+
+If that folder is not there, read Obsidian's vault list and use the vault named `Aaron Vault`:
+
+- **macOS:** `~/Library/Application Support/obsidian/obsidian.json` (`vaults`, each entry's `path`)
+- **Windows:** `$env:APPDATA\obsidian\obsidian.json`
+
+Board: `<vault>/projects/Golf coach/Task Board.md`. Card notes:
+`<vault>/projects/Golf coach/cards/`. The card standard is
+`<vault>/projects/Golf coach/Card standard.md`. Read it before creating a card.
+
+The milestone id is the `m<digits>` in the plan filename, written `M<digits>` (`m38-iphone-app.md`
+→ `M38`). A plan with no milestone number uses its short title and no M prefix. A card exists
+when a board line contains `M<digits> -` or `[[M<digits> -`. Match the number, not the blurb.
+
+**Create, when none exists.** The blurb is a few words from the plan title (`M38 - iPhone app`).
+Write `cards/<title>.md` with a `# <title>` and a `## Details` list, one line per checklist
+phase (`- P0 <what>`). Add `- [ ] [[<title>]]` under `## To-do`. Leave the `%% kanban:settings`
+block alone. If the note already exists, do not rewrite it.
+
+**Move.** Cut that one checkbox line from whichever column holds it and place it at the bottom
+of the target column. `## In progress` at P0. `## Done` when the last phase is ticked ✅.
+Already in the target column: leave it. Never add a second line for the same milestone.
 
 ## Reading the plan
 

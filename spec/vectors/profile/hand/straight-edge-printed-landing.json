@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "profile": {
       "clubs": [
@@ -107,7 +107,7 @@
                   "name": "face_to_path_deg",
                   "offset": 0.3,
                   "pattern": "nothing_established",
-                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                   "scatter": "not_established",
                   "sd": 1.6552945357246849,
                   "sd_ci": {
@@ -137,7 +137,7 @@
                   "name": "start_line_deg",
                   "offset": 0.125,
                   "pattern": "nothing_established",
-                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                   "scatter": "not_established",
                   "sd": 1.4000811664783126,
                   "sd_ci": {
@@ -245,7 +245,7 @@
                 "name": "face_to_path_deg",
                 "offset": 0.3,
                 "pattern": "nothing_established",
-                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                 "scatter": "not_established",
                 "sd": 1.6552945357246849,
                 "sd_ci": {
@@ -275,7 +275,7 @@
                 "name": "start_line_deg",
                 "offset": 0.125,
                 "pattern": "nothing_established",
-                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                 "scatter": "not_established",
                 "sd": 1.4000811664783126,
                 "sd_ci": {
@@ -1641,6 +1641,26 @@
     "kind": "profile",
     "note": "One right-handed golfer, 12 tracked 7i shots on the synthetic device, which prints every reading and so a landing offline (carry_offline, printed), all declared shot_shaping/straight, over three sessions. The shape is face minus path (shot_measure), and each edge shot has path 0.0, so the difference is exact: 1.9, 2.0 and -2.0 are straight (call 5, inclusive), 2.1 is a fade and -2.1 a draw, so the straight edge is crossed from both sides. The landings cross the on-line edge the same way: -9.0 is on line (inclusive) and 9.1 is not. No shot holds an impact offset or a low point, and an unstamped shot prints only what it holds, so strike location and low point are absent; carry and launch direction are printed, so consistency exists. No mishit, no bag. Working. 7i consistency: 12 judged; typical carry 150.0 yd and start-line offline 0.0 yd, the medians of the 12 non-mishit judged shots; window 15.0 yd; consistent 11, missed 2026-09-03/2 (carry 168.0, offline 8.792). 7i straight: 12 judged; hit the shape 9, missed it 2026-09-01/3 (2.1: fade), 2026-09-02/1 (-2.1: draw), 2026-09-03/2 (2.5: fade); landings 12 printed and 0 projected; hit and on line 7 of 12, the shape hit and off line 2026-09-01/4 (printed 9.1), 2026-09-02/4 (printed 12.0). 7i consistency grade 11/12 = 0.9166666666666666, Wilson [0.6461, 0.9851]. 7i straight grade 7/12 = 0.5833333333333334, Wilson [0.3195, 0.8067]. 7i straight hit the shape 9/12 = 0.75, Wilson [0.4677, 0.9111]. 7i blend 0.75, averaging ['consistency', 'straight'] and excluding []. player consistency: pooled over 7i, 12 judged, grade 11/12 = 0.9166666666666666, Wilson [0.6461, 0.9851]. player straight: pooled over 7i, 12 judged, grade 7/12 = 0.5833333333333334, Wilson [0.3195, 0.8067], hit the shape 9/12 = 0.75, Wilson [0.4677, 0.9111]. player blend 0.75, averaging ['consistency', 'straight'] and excluding []. 7i list: strength on start_line_offline_yds at 0.7230. player list: empty, nothing established either way.",
     "oracle": "hand",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "worked by hand in M37 P5, against the M37 plan's decisions 1-8 and calls 2-12 and its P1-P4 findings, before P6-P9 build the code that must meet it. The grades, shares, Wilson intervals (z = 1.959963984540054, each bound clamped to the share and to [0, 1]), the medians, the grid, heel/toe's counts, the blends and the list's kinds, order and ratios are the hand's. Three kinds of number are carried rather than worked, each from the Rust function the plan says P6-P9 read it from, and gated elsewhere: strike.ball_speed and strike.dispersion, and the dispersion each list is ranked from, are analysis::club_profile::build_bag_profile's per club and analysis::dispersion::build_dispersion's over the whole corpus for the player (the career family gates both); heel/toe's mean_offset_mm and its interval are analysis::stats' mean_and_sd and mean_ci over the listed offsets. The corpus is hand-built as crates/storage::read_corpus writes one: each shot a whole ShotData, each launch_monitor row shot_measure's over the analysed view, and each flight or pose row a hand stand-in (detail 'hand'). The rules as worked: a club's topic exists when its every input is printed on one of the club's shots (capability::printed_on), low point only for an iron, wedge or hybrid, and a shape only when one of the club's shots declared it (call 7); its judged shots count toward metrics, are not shot_needs_review, and hold the inputs in the analysed view, and one whose input is printed on it and blank is unscored under its shot_unscored reason, else printed_blank (call 8); the player pools each topic over the clubs it exists for, and over the untagged shots for strike location and the shapes (call 9); a blend is the left-to-right sum of its graded shares in topic order over their count (call 11). The list (call 12) reads each club's ClubProfile.dispersion, and for the player the whole corpus' kept to club-independent metrics, over launch_monitor rows only: a weakness is an established bias, ratio |offset| / tolerance, or scatter, ratio sd / tolerance, largest first, ties in METRIC_TARGETS order and bias before scatter; a strength is a metric with a target whose center_ci lies inside target +/- tolerance (inclusive) and whose sd_ci.high is below the tolerance (strict), ratio max(|center_ci end - target|, sd_ci.high) / tolerance, smallest first, after every weakness"
   }
 }

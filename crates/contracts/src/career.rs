@@ -103,7 +103,23 @@ use crate::{each, nested, ContractError, Timestamp, Validate};
 ///   `shot_unscored` (the reader's own tests hold that lift), and nothing pooled, no aggregate and
 ///   no report moved: none of them reads either field. M37's profile family is born at 3 (the M37
 ///   plan's call 1).
-pub const CAREER_VERSION: i64 = 3;
+///
+/// 4 (M50 P22): **a club's strike location reads its stored tape offsets.** The offsets are not
+///   corpus swings and no recorded vector holds one, so nothing pooled, no aggregate, no report
+///   and no grade in `spec/vectors/` moves. `spec/declarations/career-v4.json` moves
+///   `career_version` and nothing else. A profile built with no tape is the profile 3 recorded.
+///   What changed is the rule, which the phone, `golf-core profile` and `get_strike_profile`
+///   apply when the drill store holds a position: it feeds strike location and does not feed
+///   carry or dispersion (ADR-034's M50 addendum).
+///
+/// 5 (M50 P23): **a club's low point reads its stored powder positions.** The same terms as 4.
+///   A position is the divot's estimated middle, and a strike with no divot is not one. No
+///   recorded vector holds a powder strike, so `spec/declarations/career-v5.json` moves
+///   `career_version` and nothing else. A profile built with no powder is the profile 4 recorded.
+///   A driver, a wood and a putter stay ungraded on low point. The phone, `golf-core profile`
+///   and `get_strike_profile` apply the rule when the powder store holds a position: it feeds
+///   low point and does not feed carry or dispersion (ADR-034's second M50 addendum).
+pub const CAREER_VERSION: i64 = 5;
 
 /// `Measurement.source` for anything read off the pose stream: it keys on the face-on clip.
 pub const POSE_SOURCE_PREFIX: &str = "pose:";

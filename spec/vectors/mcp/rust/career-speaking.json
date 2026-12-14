@@ -1,11 +1,11 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "results": [
       {
         "content": [
           {
-            "text": "{\n  \"display_name\": \"Aaron\",\n  \"profile\": {\n    \"player_id\": \"aaron\",\n    \"clubs\": [],\n    \"player\": {\n      \"grades\": {\n        \"n_shots\": 18,\n        \"untagged_shots\": 18,\n        \"strike\": {\n          \"dispersion\": {\n            \"face_to_path_deg\": {\n              \"name\": \"face_to_path_deg\",\n              \"unit\": \"degrees\",\n              \"source\": \"launch_monitor:hd_golf\",\n              \"n\": 18,\n              \"n_sessions\": 3,\n              \"target\": 0.0,\n              \"tolerance\": 2.0,\n              \"bias\": \"established\",\n              \"center\": 8.6,\n              \"center_ci\": {\n                \"low\": 8.088249831173338,\n                \"high\": 9.111750168826662,\n                \"confidence\": 0.95\n              },\n              \"offset\": 8.6,\n              \"scatter\": \"not_established\",\n              \"sd\": 1.0289915108550531,\n              \"sd_ci\": {\n                \"low\": 0.7721425819139086,\n                \"high\": 1.542625451617058,\n                \"confidence\": 0.95\n              },\n              \"within_session_sd\": 1.095445115010332,\n              \"pattern\": \"biased\",\n              \"points_at\": \"A miss that repeats at about the same size every swing. Whatever produces it is the same every time, which points at something already set before the swing starts rather than at something that happens during it. None of that is visible here, so the test is empirical: change one thing at setup, hit another set, and see whether the center moves.\",\n              \"caveats\": [],\n              \"withheld\": [],\n              \"unavailable\": []\n            },\n            \"start_line_deg\": {\n              \"name\": \"start_line_deg\",\n              \"unit\": \"degrees\",\n              \"source\": \"launch_monitor:hd_golf\",\n              \"n\": 18,\n              \"n_sessions\": 3,\n              \"target\": 0.0,\n              \"tolerance\": 2.0,\n              \"bias\": \"not_established\",\n              \"center\": 0.40000000000000036,\n              \"center_ci\": {\n                \"low\": -3.1822511817866377,\n                \"high\": 3.9822511817866384,\n                \"confidence\": 0.95\n              },\n              \"offset\": 0.40000000000000036,\n              \"scatter\": \"established\",\n              \"sd\": 7.202940575985371,\n              \"sd_ci\": {\n                \"low\": 5.404998073397359,\n                \"high\": 10.798378161319405,\n                \"confidence\": 0.95\n              },\n              \"within_session_sd\": 7.6681158050723255,\n              \"pattern\": \"scattered\",\n              \"points_at\": \"The miss moves shot to shot, which is not what a setup error looks like \u2014 anything fixed before the swing would produce the same error each time. Points at timing and release rather than at something checkable at address.\",\n              \"caveats\": [],\n              \"withheld\": [],\n              \"unavailable\": []\n            }\n          }\n        },\n        \"topics\": []\n      },\n      \"list\": [\n        {\n          \"metric\": \"face_to_path_deg\",\n          \"kind\": \"bias\",\n          \"ratio\": 4.3\n        },\n        {\n          \"metric\": \"start_line_deg\",\n          \"kind\": \"scatter\",\n          \"ratio\": 3.6014702879926856\n        }\n      ]\n    }\n  }\n}",
+            "text": "{\n  \"display_name\": \"Aaron\",\n  \"profile\": {\n    \"player_id\": \"aaron\",\n    \"clubs\": [],\n    \"player\": {\n      \"grades\": {\n        \"n_shots\": 18,\n        \"untagged_shots\": 18,\n        \"strike\": {\n          \"dispersion\": {\n            \"face_to_path_deg\": {\n              \"name\": \"face_to_path_deg\",\n              \"unit\": \"degrees\",\n              \"source\": \"launch_monitor:hd_golf\",\n              \"n\": 18,\n              \"n_sessions\": 3,\n              \"target\": 0.0,\n              \"tolerance\": 2.0,\n              \"bias\": \"established\",\n              \"center\": 8.6,\n              \"center_ci\": {\n                \"low\": 8.088249831173338,\n                \"high\": 9.111750168826662,\n                \"confidence\": 0.95\n              },\n              \"offset\": 8.6,\n              \"scatter\": \"not_established\",\n              \"sd\": 1.0289915108550531,\n              \"sd_ci\": {\n                \"low\": 0.7721425819139086,\n                \"high\": 1.542625451617058,\n                \"confidence\": 0.95\n              },\n              \"within_session_sd\": 1.095445115010332,\n              \"pattern\": \"biased\",\n              \"points_at\": \"A miss that repeats at about the same size every swing. Whatever produces it is the same every time, which points at something already set before the swing starts rather than at something that happens during it. None of that is visible here, so the test is empirical: change one thing at setup, hit another set, and see whether the center moves.\",\n              \"caveats\": [],\n              \"withheld\": [],\n              \"unavailable\": []\n            },\n            \"start_line_deg\": {\n              \"name\": \"start_line_deg\",\n              \"unit\": \"degrees\",\n              \"source\": \"launch_monitor:hd_golf\",\n              \"n\": 18,\n              \"n_sessions\": 3,\n              \"target\": 0.0,\n              \"tolerance\": 2.0,\n              \"bias\": \"not_established\",\n              \"center\": 0.40000000000000036,\n              \"center_ci\": {\n                \"low\": -3.1822511817866377,\n                \"high\": 3.9822511817866384,\n                \"confidence\": 0.95\n              },\n              \"offset\": 0.40000000000000036,\n              \"scatter\": \"established\",\n              \"sd\": 7.202940575985371,\n              \"sd_ci\": {\n                \"low\": 5.404998073397359,\n                \"high\": 10.798378161319405,\n                \"confidence\": 0.95\n              },\n              \"within_session_sd\": 7.6681158050723255,\n              \"pattern\": \"scattered\",\n              \"points_at\": \"The miss moves shot to shot, which is not what a setup error looks like — anything fixed before the swing would produce the same error each time. Points at timing and release rather than at something checkable at address.\",\n              \"caveats\": [],\n              \"withheld\": [],\n              \"unavailable\": []\n            }\n          }\n        },\n        \"topics\": []\n      },\n      \"list\": [\n        {\n          \"metric\": \"face_to_path_deg\",\n          \"kind\": \"bias\",\n          \"ratio\": 4.3\n        },\n        {\n          \"metric\": \"start_line_deg\",\n          \"kind\": \"scatter\",\n          \"ratio\": 3.6014702879926856\n        }\n      ]\n    }\n  }\n}",
             "type": "text"
           }
         ],
@@ -64,7 +64,7 @@
                         "name": "start_line_deg",
                         "offset": 0.40000000000000036,
                         "pattern": "scattered",
-                        "points_at": "The miss moves shot to shot, which is not what a setup error looks like \u2014 anything fixed before the swing would produce the same error each time. Points at timing and release rather than at something checkable at address.",
+                        "points_at": "The miss moves shot to shot, which is not what a setup error looks like — anything fixed before the swing would produce the same error each time. Points at timing and release rather than at something checkable at address.",
                         "scatter": "established",
                         "sd": 7.202940575985371,
                         "sd_ci": {
@@ -183,6 +183,26 @@
     "kind": "mcp",
     "note": "A synthetic history of 18 swings, every one untagged, each with a shot photo on its manifest and launch-monitor measurements in its analysis but no shot record. No club is graded, and no topic exists for the player: consistency and low point need a club, and with no shot record no device says which readings were printed. The player's list names what the whole corpus's measurements establish. Recorded by Rust, not worked: no hand and no Python stands behind this case (oracle rust, the M29 plan's D9), so what it pins is stability, the tool's answer over a tree frozen Python answered every other tool over.",
     "oracle": "rust",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "spec/vectors/mcp/tools/career-speaking.json, input.roots and input.files, copied whole (tests/tools.rs holds them equal). expected is `golf-mcp answer-case`'s answer, written once by M29 P15."
   }
 }

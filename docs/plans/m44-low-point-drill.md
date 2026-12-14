@@ -38,6 +38,8 @@ precondition.
 
 ## Status checklist
 
+**Archived *(2026-12-10)*.** Not the next milestone. Do not start a phase unless asked to finish this one. The deferred range session (D22) stays the leftover.
+
 **Stop after every phase. Every time.** A phase is one session. When it is done:
 1. tick its row here, in the same change as the phase;
 2. append what it *found* under "Phase findings" at the foot, and address anything a later phase must

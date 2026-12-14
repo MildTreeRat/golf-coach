@@ -104,9 +104,10 @@
 //! is `crates/storage`'s, and this crate does not depend on that one, which is ADR-008's rule as a
 //! cargo edge pointing the same way as `feedback`'s.
 //!
-//! Only [`comparison`] reaches [`benchmarks`], and that is the design rather than an accident of the
-//! port: a personal statistic that read tour data could quietly become a change to how a swing is
-//! scored (ADR-010 §2), so the join is one module out and its tests hold the other two to it.
+//! Only [`comparison`] of this half reaches [`benchmarks`], and that is the design rather than an
+//! accident of the port: a personal statistic that read tour data could quietly become a change to
+//! how a swing is scored (ADR-010 §2), so the join is one module out and its tests hold the other
+//! two to it. [`tempo`] reads the distributions too, and never a band: a metronome is not a score.
 //!
 //! # M37 judges shots, with no Python behind it
 //!
@@ -136,6 +137,12 @@
 //! club, and cuts a corpus, a drill's strikes or (since P26) its judged blocks to one of them. It
 //! judges nothing and reads no band: gear chooses which numbers the club view shows, and every
 //! number in it comes from the builders that already made it (ADR-039's *Deferred*).
+//!
+//! # M51 plays a metronome, and scores nothing
+//!
+//! [`tempo`] is the three-beep cycle Record plays while its toggle is on: tour medians from
+//! [`benchmarks::distributions`], then a pace. No golfer, no disk, no band. A missing row is no
+//! schedule (ADR-010 §2). The phone's Yours pattern and the button are later phases.
 //!
 //! # What this crate may not reach for
 //!
@@ -168,6 +175,7 @@ pub mod smoothing;
 pub mod spin_solve;
 pub mod stats;
 pub mod strike;
+pub mod tempo;
 pub mod trajectory;
 
 #[cfg(test)]

@@ -86,6 +86,8 @@
 //! [`profile::run_profile`] is a golfer's strike profile, topic grades and strengths and weaknesses
 //! in one call (M37 P9), here for the shell's reason: the grades are `analysis::strike`'s and the
 //! list is `feedback::profile_rules`', and neither crate may reach the other. **No Python twin.**
+//! [`profile::run_profile_for_span`] is that read inside a closed window on `captured_at` (M50 P19);
+//! no window is this call, which is the profile the vectors record.
 //! [`profile_family::run_profile_case`] answers one case of `spec/vectors/profile/` through it, with
 //! the report's text beside it for a case recorded from a career case's corpus (M37 P11).
 //! `tests/profile.rs` holds every case to it, and `golf-core rerecord` re-records the family with

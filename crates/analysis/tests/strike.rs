@@ -31,14 +31,14 @@ use analysis::stats::{mean_and_sd, mean_ci};
 use analysis::strike::{
     build_club_grades, build_grades, build_player_grades, carry_and_offline, impact_cell,
     is_centered, is_consistent, low_point_ahead, offline_basis, on_line, shape_of, AnalysedShot,
-    CarryAndOffline, Landing, FLIGHT_REFUSAL_ROW, IMPACT_OFFSET_H, PRINTED_LANDING_FIELD,
-    PROJECTED_LANDING_ROW,
+    CarryAndOffline, Landing, PowderPosition, TapeOffset, FLIGHT_REFUSAL_ROW, IMPACT_OFFSET_H,
+    PRINTED_LANDING_FIELD, PROJECTED_LANDING_ROW,
 };
 use contracts::bag::Bag;
 use contracts::capability::{devices, FieldUse};
 use contracts::career::CareerCorpus;
 use contracts::club::ClubId;
-use contracts::intent::{ClubCategory, TargetShape};
+use contracts::intent::{ClubCategory, PracticeMode, TargetShape};
 use contracts::shot::ShotData;
 use contracts::strike::{
     is_club_independent, low_point_graded_for, ClubGrades, FaceColumn, FaceRow, GradedProfile,
@@ -46,6 +46,7 @@ use contracts::strike::{
 };
 use contracts::swing::Measurement;
 use contracts::unscored::{UnscoredCheckpoint, UnscoredReason};
+use contracts::Timestamp;
 use contracts::Validate;
 use serde_json::{json, Value};
 
@@ -614,9 +615,22 @@ fn corpus(swings: Vec<Value>) -> CareerCorpus {
 /// `club`'s grades from `corpus`, beside the `ClubProfile` `build_bag_profile` makes of it, and
 /// held to every rule `ClubGrades` checks.
 fn grades_of(corpus: &CareerCorpus, club: ClubId) -> ClubGrades {
+    grades_with(corpus, club, &[])
+}
+
+fn grades_with(corpus: &CareerCorpus, club: ClubId, tape: &[TapeOffset]) -> ClubGrades {
+    graded_on(corpus, club, tape, &[])
+}
+
+fn graded_on(
+    corpus: &CareerCorpus,
+    club: ClubId,
+    tape: &[TapeOffset],
+    powder: &[PowderPosition],
+) -> ClubGrades {
     let bag = build_bag_profile(corpus, None);
     let profile = bag.profile_for(club).expect("the club was hit");
-    let grades = build_club_grades(corpus, profile);
+    let grades = build_club_grades(corpus, profile, tape, powder);
     grades
         .validate()
         .unwrap_or_else(|e| panic!("{club}: {e:?}"));
@@ -1037,7 +1051,7 @@ fn the_grid_and_the_lean() {
 
 /// The player's grades from `corpus`, held to every rule `PlayerGrades` checks.
 fn player_of(corpus: &CareerCorpus) -> PlayerGrades {
-    let player = build_player_grades(corpus);
+    let player = build_player_grades(corpus, &[], &[]);
     player.validate().unwrap_or_else(|e| panic!("{e:?}"));
     player
 }
@@ -1252,7 +1266,12 @@ fn the_players_raw_numbers_are_club_independent() {
     assert_eq!(keys, ["face_to_path_deg", "start_line_deg"]);
     assert!(keys.iter().all(|metric| is_club_independent(metric)));
     // The club keeps its carry spread and its ball speed, copied from its `ClubProfile`.
-    let club = build_club_grades(&corpus, bag.profile_for(ClubId::SevenIron).expect("hit"));
+    let club = build_club_grades(
+        &corpus,
+        bag.profile_for(ClubId::SevenIron).expect("hit"),
+        &[],
+        &[],
+    );
     assert!(club.strike.ball_speed.is_some());
     assert!(club.strike.dispersion.contains_key("carry_distance_yds"));
 }
@@ -1297,11 +1316,379 @@ fn build_grades_lists_only_the_clubs_with_a_photo() {
             ClubId::PitchingWedge
         ]
     );
-    let grades = build_grades(&corpus, &bag_profile);
+    let grades = build_grades(&corpus, &bag_profile, &[], &[]);
     let graded_clubs: Vec<ClubId> = grades.clubs.iter().map(|club| club.club).collect();
     assert_eq!(graded_clubs, [ClubId::Driver, ClubId::SevenIron]);
-    assert_eq!(grades.player, build_player_grades(&corpus));
+    assert_eq!(grades.player, build_player_grades(&corpus, &[], &[]));
     assert_eq!(grades.player.n_shots, 6);
+}
+
+fn tape_at(club: ClubId, horizontal: f64, vertical: f64, at: &str) -> TapeOffset {
+    TapeOffset {
+        club,
+        offset_h_mm: horizontal,
+        offset_v_mm: vertical,
+        captured_at: Timestamp::parse(at).expect("an instant"),
+    }
+}
+
+/// A tape offset is another judged strike on that club, and on no other (M50 P22, D18). It does
+/// not move carry or dispersion, and a shot hit as a drill stays untracked: its printed offset is
+/// not judged beside the tape.
+#[test]
+fn a_tape_offset_moves_strike_location_and_leaves_carry_and_dispersion() {
+    let held = json!({"carry_distance": 150.0, "launch_direction": 0.0});
+    let shots = corpus(
+        (1..=3)
+            .map(|i| swing(i, "hd_golf", held.clone(), json!({})))
+            .collect(),
+    );
+    let before = grades_of(&shots, ClubId::SevenIron);
+    assert!(topic_of(&before, Topic::StrikeLocation).is_none());
+
+    let marked = grades_with(
+        &shots,
+        ClubId::SevenIron,
+        &[
+            tape_at(ClubId::SevenIron, 0.0, 0.0, "2026-09-01T18:00:00Z"),
+            tape_at(ClubId::SevenIron, 20.0, 0.0, "2026-09-01T18:01:00Z"),
+        ],
+    );
+    let strike = topic_of(&marked, Topic::StrikeLocation).expect("the tape feeds it");
+    assert_eq!(strike.judged, 2);
+    assert_eq!(marked.tape_strikes, 2);
+    assert_eq!(marked.n_shots, before.n_shots);
+    assert_eq!(marked.strike.dispersion, before.strike.dispersion);
+    assert_eq!(marked.strike.ball_speed, before.strike.ball_speed);
+    assert!(
+        strike.grade.graded().is_none(),
+        "two strikes stay under the floor"
+    );
+    let map = marked
+        .strike
+        .impacts
+        .as_ref()
+        .expect("the map comes with the topic");
+    assert_eq!(
+        (map.heel_toe.n, map.heel_toe.toe, map.heel_toe.heel),
+        (2, 1, 0)
+    );
+    let consistency = topic_of(&marked, Topic::Consistency).expect("the shots still carry");
+    assert_eq!(
+        consistency.judged,
+        topic_of(&before, Topic::Consistency)
+            .expect("before")
+            .judged
+    );
+
+    let elsewhere = grades_with(
+        &shots,
+        ClubId::SevenIron,
+        &[tape_at(ClubId::Driver, 0.0, 0.0, "2026-09-01T18:00:00Z")],
+    );
+    assert!(topic_of(&elsewhere, Topic::StrikeLocation).is_none());
+
+    let printed = corpus(
+        (1..=10)
+            .map(|i| {
+                swing(
+                    i,
+                    "synthetic",
+                    json!({"impact_offset_h": 0.0, "impact_offset_v": 0.0}),
+                    json!({}),
+                )
+            })
+            .collect(),
+    );
+    let centered = grades_of(&printed, ClubId::SevenIron);
+    let share = topic_of(&centered, Topic::StrikeLocation).expect("printed");
+    assert_eq!(graded(&share.grade), (10, 10));
+    let moved = grades_with(
+        &printed,
+        ClubId::SevenIron,
+        &[tape_at(
+            ClubId::SevenIron,
+            20.0,
+            0.0,
+            "2026-09-01T18:02:00Z",
+        )],
+    );
+    let share = topic_of(&moved, Topic::StrikeLocation).expect("printed plus tape");
+    assert_eq!(graded(&share.grade), (10, 11));
+    assert_eq!(moved.strike.dispersion, centered.strike.dispersion);
+    assert_eq!(moved.n_shots, centered.n_shots);
+
+    assert!(!PracticeMode::Drill.is_tracked());
+    let drill = corpus(vec![swing(
+        1,
+        "synthetic",
+        json!({
+            "impact_offset_h": 0.0, "impact_offset_v": 0.0,
+            "carry_distance": 150.0, "launch_direction": 0.0,
+        }),
+        json!({"intent": {"mode": "drill"}}),
+    )]);
+    let bare = grades_of(&drill, ClubId::SevenIron);
+    let with_tape = grades_with(
+        &drill,
+        ClubId::SevenIron,
+        &[tape_at(
+            ClubId::SevenIron,
+            30.0,
+            0.0,
+            "2026-09-01T18:00:00Z",
+        )],
+    );
+    assert_eq!(
+        topic_of(&with_tape, Topic::StrikeLocation)
+            .expect("tape")
+            .judged,
+        1,
+        "the drill shot stays untracked"
+    );
+    assert_eq!(with_tape.n_shots, bare.n_shots);
+    assert_eq!(with_tape.strike.dispersion, bare.strike.dispersion);
+    assert_eq!(with_tape.strike.ball_speed, bare.strike.ball_speed);
+}
+
+/// A club with no monitor shot still appears, graded on its tape alone, with no carry.
+#[test]
+fn a_tape_only_club_is_graded_on_strike_location_alone() {
+    let corpus = corpus(Vec::new());
+    let bag = build_bag_profile(&corpus, None);
+    let grades = build_grades(
+        &corpus,
+        &bag,
+        &[tape_at(
+            ClubId::PitchingWedge,
+            0.0,
+            0.0,
+            "2026-09-01T18:00:00Z",
+        )],
+        &[],
+    );
+    assert_eq!(
+        grades
+            .clubs
+            .iter()
+            .map(|club| club.club)
+            .collect::<Vec<_>>(),
+        [ClubId::PitchingWedge]
+    );
+    let club = &grades.clubs[0];
+    assert_eq!(club.n_shots, 0);
+    assert_eq!(club.tape_strikes, 1);
+    assert!(club.strike.dispersion.is_empty());
+    assert!(club.strike.ball_speed.is_none());
+    assert_eq!(
+        topic_of(club, Topic::StrikeLocation)
+            .expect("the tape")
+            .judged,
+        1
+    );
+    assert_eq!(grades.player.n_shots, 0);
+    assert_eq!(grades.player.tape_strikes, 1);
+    assert_eq!(
+        player_topic(&grades.player, Topic::StrikeLocation)
+            .expect("pooled")
+            .judged,
+        1
+    );
+    grades.player.validate().expect("the player validates");
+}
+
+fn powder_at(club: ClubId, low_point_in: f64, at: &str) -> PowderPosition {
+    PowderPosition {
+        club,
+        low_point_in,
+        captured_at: Timestamp::parse(at).expect("an instant"),
+    }
+}
+
+/// A powder position is another judged low point on that club, and on no other (M50 P23, D18).
+/// It does not move carry or dispersion. A shot hit as a drill stays untracked. A low point at
+/// the ball is a miss, the same edge a printed `low_point` is judged on.
+#[test]
+fn a_powder_position_moves_low_point_and_leaves_carry_and_dispersion() {
+    let held = json!({"carry_distance": 150.0, "launch_direction": 0.0});
+    let shots = corpus(
+        (1..=3)
+            .map(|i| swing(i, "hd_golf", held.clone(), json!({})))
+            .collect(),
+    );
+    let before = grades_of(&shots, ClubId::SevenIron);
+    assert!(topic_of(&before, Topic::LowPoint).is_none());
+
+    let marked = graded_on(
+        &shots,
+        ClubId::SevenIron,
+        &[],
+        &[
+            powder_at(ClubId::SevenIron, 2.0, "2026-09-01T18:00:00Z"),
+            powder_at(ClubId::SevenIron, 0.0, "2026-09-01T18:01:00Z"),
+        ],
+    );
+    let low_point = topic_of(&marked, Topic::LowPoint).expect("the powder feeds it");
+    assert_eq!(low_point.judged, 2);
+    assert_eq!(marked.powder_strikes, 2);
+    assert_eq!(marked.n_shots, before.n_shots);
+    assert_eq!(marked.strike.dispersion, before.strike.dispersion);
+    assert_eq!(marked.strike.ball_speed, before.strike.ball_speed);
+    assert!(
+        low_point.grade.graded().is_none(),
+        "two strikes stay under the floor"
+    );
+    let consistency = topic_of(&marked, Topic::Consistency).expect("the shots still carry");
+    assert_eq!(
+        consistency.judged,
+        topic_of(&before, Topic::Consistency)
+            .expect("before")
+            .judged
+    );
+
+    let elsewhere = graded_on(
+        &shots,
+        ClubId::SevenIron,
+        &[],
+        &[powder_at(ClubId::EightIron, 2.0, "2026-09-01T18:00:00Z")],
+    );
+    assert!(topic_of(&elsewhere, Topic::LowPoint).is_none());
+
+    let printed = corpus(
+        (1..=10)
+            .map(|i| swing(i, "synthetic", json!({"low_point": 2.0}), json!({})))
+            .collect(),
+    );
+    let ahead = grades_of(&printed, ClubId::SevenIron);
+    let share = topic_of(&ahead, Topic::LowPoint).expect("printed");
+    assert_eq!(graded(&share.grade), (10, 10));
+    let moved = graded_on(
+        &printed,
+        ClubId::SevenIron,
+        &[],
+        &[powder_at(ClubId::SevenIron, -1.5, "2026-09-01T18:02:00Z")],
+    );
+    let share = topic_of(&moved, Topic::LowPoint).expect("printed plus powder");
+    assert_eq!(graded(&share.grade), (10, 11));
+    assert_eq!(moved.strike.dispersion, ahead.strike.dispersion);
+    assert_eq!(moved.n_shots, ahead.n_shots);
+    let also_ahead = graded_on(
+        &printed,
+        ClubId::SevenIron,
+        &[],
+        &[powder_at(ClubId::SevenIron, 1.0, "2026-09-01T18:04:00Z")],
+    );
+    assert_eq!(
+        graded(
+            &topic_of(&also_ahead, Topic::LowPoint)
+                .expect("printed plus a position ahead")
+                .grade
+        ),
+        (11, 11)
+    );
+
+    let on_the_ball = graded_on(
+        &printed,
+        ClubId::SevenIron,
+        &[],
+        &[powder_at(ClubId::SevenIron, 0.0, "2026-09-01T18:03:00Z")],
+    );
+    assert_eq!(
+        graded(
+            &topic_of(&on_the_ball, Topic::LowPoint)
+                .expect("printed plus a position at the ball")
+                .grade
+        ),
+        (10, 11),
+        "a low point at the ball is not ahead of it"
+    );
+
+    assert!(!PracticeMode::Drill.is_tracked());
+    let drill = corpus(vec![swing(
+        1,
+        "synthetic",
+        json!({"low_point": 2.0, "carry_distance": 150.0, "launch_direction": 0.0}),
+        json!({"intent": {"mode": "drill"}}),
+    )]);
+    let bare = grades_of(&drill, ClubId::SevenIron);
+    let with_powder = graded_on(
+        &drill,
+        ClubId::SevenIron,
+        &[],
+        &[powder_at(ClubId::SevenIron, 2.0, "2026-09-01T18:00:00Z")],
+    );
+    assert_eq!(
+        topic_of(&with_powder, Topic::LowPoint)
+            .expect("powder")
+            .judged,
+        1,
+        "the drill shot stays untracked"
+    );
+    assert_eq!(with_powder.n_shots, bare.n_shots);
+    assert_eq!(with_powder.strike.dispersion, bare.strike.dispersion);
+    assert_eq!(with_powder.strike.ball_speed, bare.strike.ball_speed);
+}
+
+/// A driver, a wood and a putter stay ungraded on low point, powder or not. A club with no
+/// monitor shot still appears when its powder is graded, with no carry.
+#[test]
+fn powder_is_refused_for_a_driver_a_wood_and_a_putter() {
+    let empty = corpus(Vec::new());
+    let bag = build_bag_profile(&empty, None);
+    let grades = build_grades(
+        &empty,
+        &bag,
+        &[],
+        &[
+            powder_at(ClubId::Driver, 2.0, "2026-09-01T18:00:00Z"),
+            powder_at(ClubId::ThreeWood, 2.0, "2026-09-01T18:01:00Z"),
+            powder_at(ClubId::Putter, 2.0, "2026-09-01T18:02:00Z"),
+            powder_at(ClubId::SevenIron, 2.0, "2026-09-01T18:03:00Z"),
+        ],
+    );
+    assert_eq!(
+        grades
+            .clubs
+            .iter()
+            .map(|club| club.club)
+            .collect::<Vec<_>>(),
+        [ClubId::SevenIron]
+    );
+    let club = &grades.clubs[0];
+    assert_eq!(club.n_shots, 0);
+    assert_eq!(club.powder_strikes, 1);
+    assert!(club.strike.dispersion.is_empty());
+    assert!(club.strike.ball_speed.is_none());
+    assert_eq!(
+        topic_of(club, Topic::LowPoint).expect("the powder").judged,
+        1
+    );
+    assert!(topic_of(club, Topic::StrikeLocation).is_none());
+    assert_eq!(grades.player.n_shots, 0);
+    assert_eq!(grades.player.powder_strikes, 1);
+    assert_eq!(
+        player_topic(&grades.player, Topic::LowPoint)
+            .expect("pooled")
+            .judged,
+        1
+    );
+    grades.player.validate().expect("the player validates");
+
+    let printed = corpus(vec![swing(
+        1,
+        "synthetic",
+        json!({"low_point": 2.0, "carry_distance": 200.0, "launch_direction": 0.0}),
+        json!({"club": "driver"}),
+    )]);
+    let driver = graded_on(
+        &printed,
+        ClubId::Driver,
+        &[],
+        &[powder_at(ClubId::Driver, 2.0, "2026-09-01T18:04:00Z")],
+    );
+    assert!(topic_of(&driver, Topic::LowPoint).is_none());
+    assert_eq!(driver.powder_strikes, 0);
+    assert_eq!(driver.n_shots, 1);
 }
 
 // --- The hand cases, as a preview of P9's gate ----------------------------------------------------
@@ -1342,7 +1729,7 @@ fn every_hand_cases_grades_are_built_as_worked() {
             serde_json::from_value(vector["input"]["bag"].clone()).expect("input.bag");
         let expected: GradedProfile =
             serde_json::from_value(vector["expected"]["profile"].clone()).expect("expected");
-        let grades = build_grades(&corpus, &build_bag_profile(&corpus, bag.as_ref()));
+        let grades = build_grades(&corpus, &build_bag_profile(&corpus, bag.as_ref()), &[], &[]);
         let listed: Vec<ClubId> = grades.clubs.iter().map(|club| club.club).collect();
         let wanted: Vec<ClubId> = expected.clubs.iter().map(|club| club.grades.club).collect();
         assert_eq!(listed, wanted, "{id}: the clubs graded");

@@ -12,6 +12,7 @@ import 'package:golf_app/src/ui/theme.dart';
 // colour, so its components are a copy, and this test is what keeps the copy honest: if the seed or
 // the scheme ever moves, it fails here rather than the launch screen flashing a stale green on the
 // phone. The components were computed from `golfTheme`, never picked by eye (the plan's D3).
+// Since M50 P12 that surface is `nearBlack`, and the seed no longer decides it.
 
 /// `flutter test` runs in `app/`, so this is the tracked storyboard, not a built copy.
 const _storyboard = 'ios/Runner/Base.lproj/LaunchScreen.storyboard';

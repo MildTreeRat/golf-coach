@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "profile": {
       "clubs": [],
@@ -249,6 +249,26 @@
     "kind": "profile",
     "note": "career/synthetic/storage-one-photo-two-clips's corpus: two untagged clips of one photo, shot-a, each carrying a shot that prints nothing. One photo is one shot, so the profile holds 1 shot, untagged, and no topic exists. Recorded by Rust, not worked: no hand and no Python stands behind this case (oracle rust, the M37 plan's call 18), so its correctness rests on the hand cases under profile/hand/, and what it pins is stability, a recorded corpus through every builder and the profile report's text, which no hand case carries.",
     "oracle": "rust",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "spec/vectors/career/synthetic/storage-one-photo-two-clips.json, input.bag, input.corpus and input.display_name, adopted whole (golf-core rerecord derives them from that career case as it writes it). expected is golf_core::profile_family::run_profile_case's answer, written once by M37 P11."
   }
 }

@@ -56,7 +56,20 @@ use crate::{ContractError, Validate};
 /// 2 (M47): the label found by its red circle and cross and turned by its logo's target, at any
 ///   turn and with the club held any way, and oriented by the golfer's hand alone (the M47 plan's
 ///   P3). A strike stored at 1 was placed through M46's region finder and shaft orientation.
-pub const TAPE_READER_VERSION: i64 = 2;
+/// 3 (M49): a new patch of ink lying on an old mark is read at that patch. At 2 the difference was
+///   opened by the mark finder's disc, which is wider than the crescent a strike leaves on an old
+///   mark, so a visible patch came back `no_new_mark`.
+/// 4 (M49 P6): a clipped new mark whose elongation sits between the one-mark cap (2.0) and an
+///   outline streak (2.12, under the 2.14 P1 measured) is read at its centre when it is the only
+///   new ink. At 3 that mark was left out with the streaks, so a visible ball came back
+///   `no_new_mark`.
+/// 5 (M49 P6): a ball the edge cuts, larger than the interior mark beside it, is read at its
+///   centre even when its elongation sits in the outline-streak band. A speck beside a much
+///   larger mark is not a second strike. At 4 the cut ball was left out and the speck was read
+///   with the ball, so the strike landed off the tap.
+/// 6 (M49 P6): two balls that touch across a neck under 0.8 mm are read as two strikes. At 5
+///   they shared one centre, so the second ball landed off its tap.
+pub const TAPE_READER_VERSION: i64 = 6;
 
 /// How a reading of where the face met the ball was made.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]

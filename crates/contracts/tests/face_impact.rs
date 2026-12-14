@@ -163,9 +163,9 @@ fn an_unknown_method_is_refused() {
 }
 
 /// The ledger starts at 1, and 0 is no entry (the constant's doc). Bumping it is a deliberate act
-/// with a ledger line beside it, so this line moves with that line, in the same change: 2 since M47,
-/// the reader that finds a label by its print and reads a strike as ink (the M47 plan's P3 and P4).
+/// with a ledger line beside it, so this line moves with that line, in the same change: 6 since M49
+/// P6, two balls that touch across a thin neck read as two strikes.
 #[test]
 fn the_tape_reader_version_is_the_last_entry_on_its_ledger() {
-    assert_eq!(TAPE_READER_VERSION, 2);
+    assert_eq!(TAPE_READER_VERSION, 6);
 }

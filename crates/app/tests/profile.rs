@@ -33,9 +33,16 @@ use app::api::setup::{
 use app::{engine_versions, profile_view, Dirs};
 use contracts::bag::Bag;
 use contracts::career::CareerCorpus;
-use contracts::club::parse_club;
+use contracts::club::{category_of, parse_club, ClubId};
 use contracts::club_profile::BagProfile;
+use contracts::drill::{
+    crop_file, label_id, strike_id, DrillStage, StrikeSource, TapeNotRead, TapeStrike,
+};
+use contracts::face_impact::TAPE_READER_VERSION;
+use contracts::low_point::POWDER_READER_VERSION;
+use contracts::powder::{line_id, PowderNotRead, PowderSource, PowderStage, PowderStrike};
 use contracts::strike::{Topic, RATE_MINIMUM_N};
+use contracts::Timestamp;
 use golf_core::profile::{run_profile, run_profile_and_bag_profile};
 use golf_core::reports::club_profile::club_profile as club_report;
 use golf_core::reports::profile::{criterion, profile as report, NOTHING_LISTED};
@@ -43,6 +50,7 @@ use golf_core::reports::{answer, DataDirs, Request, Verb};
 use serde_json::{json, Value};
 use storage::bag_store::BagStore;
 use storage::corpus::read_corpus;
+use storage::drill_store::{DrillStore, PowderStore};
 use tempfile::TempDir;
 
 const CAPTURES: [&str; 6] = [
@@ -1305,4 +1313,149 @@ fn a_profile_taken_during_a_save_still_counts_every_shot() {
         );
     }
     saver.join().expect("the saver");
+}
+
+/// A tape strike stored with no ladder state — the way Record stores one, off the block (D17) —
+/// moves that club's strike location. A strike with no position does not, and there is no carry.
+#[test]
+fn a_record_stored_tape_strike_enters_strike_location() {
+    let phone = Phone::new();
+    assert!(phone.profile().clubs.is_empty());
+    let store = DrillStore::open(&phone.root, "aaron").expect("the tape store");
+    store
+        .append_strike(&stored_strike(1, Some((0.0, 0.0))))
+        .expect("a position stored");
+    store
+        .append_strike(&stored_strike(2, None))
+        .expect("a strike with no position stored");
+    assert!(
+        store.state().expect("state reads").is_none(),
+        "the ladder was not written"
+    );
+
+    let view = phone.profile();
+    assert_eq!(view.clubs.len(), 1);
+    let club = &view.clubs[0];
+    assert_eq!(club.club, "7i");
+    assert_eq!(club.n_shots, 0);
+    assert!(club.numbers.is_empty(), "tape is not a carry: {club:?}");
+    let strike = club
+        .topics
+        .iter()
+        .find(|topic| topic.name == "strike location")
+        .expect("the offset is the grade");
+    assert!(strike.grade.percent.is_none());
+    assert!(
+        strike.grade.text.contains("1 of the"),
+        "the position counts and the one with none does not: {}",
+        strike.grade.text
+    );
+}
+
+/// A powder strike stored with no ladder state — the way Record stores one, off the block (D17) —
+/// moves that club's low point. A strike with no divot does not. A driver is still refused, and
+/// there is no carry.
+#[test]
+fn a_record_stored_powder_strike_enters_low_point() {
+    let phone = Phone::new();
+    assert!(phone.profile().clubs.is_empty());
+    let store = PowderStore::open_powder(&phone.root, "aaron").expect("the powder store");
+    store
+        .append_strike(&stored_powder(1, ClubId::SevenIron, Some((1.0, 3.0))))
+        .expect("a position stored");
+    store
+        .append_strike(&stored_powder(2, ClubId::SevenIron, None))
+        .expect("a strike with no divot stored");
+    store
+        .append_strike(&stored_powder(3, ClubId::Driver, Some((1.0, 3.0))))
+        .expect("a driver position stored");
+    assert!(
+        store.state().expect("state reads").is_none(),
+        "the ladder was not written"
+    );
+
+    let view = phone.profile();
+    assert_eq!(view.clubs.len(), 1, "the driver stays ungraded: {view:#?}");
+    let club = &view.clubs[0];
+    assert_eq!(club.club, "7i");
+    assert_eq!(club.n_shots, 0);
+    assert!(club.numbers.is_empty(), "powder is not a carry: {club:?}");
+    let low_point = club
+        .topics
+        .iter()
+        .find(|topic| topic.name == "low point")
+        .expect("the divot is the grade");
+    assert!(low_point.grade.percent.is_none());
+    assert!(
+        low_point.grade.text.contains("1 of the"),
+        "the position counts and the one with none does not: {}",
+        low_point.grade.text
+    );
+}
+
+/// A baseline powder strike. `divot` is the start and the end, or neither for a strike the reader
+/// did not place. The estimated low point is their middle, derived when the profile is read.
+fn stored_powder(n: i64, club: ClubId, divot: Option<(f64, f64)>) -> PowderStrike {
+    let id = strike_id("a1b2", n);
+    let (divot_start_in, divot_end_in, source, not_read, crop) = match divot {
+        Some((start, end)) => (
+            Some(start),
+            Some(end),
+            Some(PowderSource::Read),
+            None,
+            Some(crop_file(&id)),
+        ),
+        None => (None, None, None, Some(PowderNotRead::NoLine), None),
+    };
+    PowderStrike {
+        strike_id: id,
+        player_id: "aaron".into(),
+        club,
+        category: category_of(club),
+        line_id: line_id("a1b2", 1),
+        n_on_line: n,
+        captured_at: Timestamp::parse("2026-09-01T18:00:00Z").expect("an instant"),
+        stage: PowderStage::Baseline,
+        window_in: None,
+        divot_start_in,
+        divot_end_in,
+        source,
+        not_read,
+        reader_version: POWDER_READER_VERSION,
+        crop,
+    }
+}
+
+/// A baseline strike. `position` is both offsets, or neither for a strike the reader did not place.
+fn stored_strike(n: i64, position: Option<(f64, f64)>) -> TapeStrike {
+    let id = strike_id("a1b2", n);
+    let (offset_h_mm, offset_v_mm, source, not_read, crop) = match position {
+        Some((horizontal, vertical)) => (
+            Some(horizontal),
+            Some(vertical),
+            Some(StrikeSource::Read),
+            None,
+            Some(crop_file(&id)),
+        ),
+        None => (None, None, None, Some(TapeNotRead::NoLabel), None),
+    };
+    TapeStrike {
+        strike_id: id,
+        player_id: "aaron".into(),
+        club: ClubId::SevenIron,
+        category: category_of(ClubId::SevenIron),
+        label_type: "strikepro_iron".into(),
+        label_id: label_id("a1b2", 1),
+        n_on_label: n,
+        captured_at: Timestamp::parse("2026-09-01T18:00:00Z").expect("an instant"),
+        stage: DrillStage::Baseline,
+        level_radius_mm: None,
+        call: None,
+        offset_h_mm,
+        offset_v_mm,
+        source,
+        not_read,
+        reader_version: TAPE_READER_VERSION,
+        crop,
+    }
 }

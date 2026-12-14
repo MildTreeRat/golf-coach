@@ -76,7 +76,7 @@ use contracts::strike::{
 };
 use contracts::swing::Measurement;
 use contracts::unscored::{UnscoredCheckpoint, UnscoredReason};
-use contracts::ContractError;
+use contracts::{ContractError, Timestamp};
 
 use crate::dispersion::build_dispersion;
 use crate::shot_measure::{
@@ -136,11 +136,7 @@ impl AnalysedShot {
 /// bit for a recorded answer, and there is no recorded answer here.
 pub fn is_centered(shot: &AnalysedShot) -> Option<bool> {
     let horizontal = shot.0.impact_offset_h?;
-    let from_center = match shot.0.impact_offset_v {
-        Some(vertical) => horizontal.hypot(vertical),
-        None => horizontal.abs(),
-    };
-    Some(from_center <= CENTERED_RADIUS_MM)
+    Some(within_radius(horizontal, shot.0.impact_offset_v))
 }
 
 /// Which cell of the impact grid the strike landed in (the M37 plan's call 10): the column by the
@@ -154,17 +150,33 @@ pub fn is_centered(shot: &AnalysedShot) -> Option<bool> {
 ///
 /// `None` without a horizontal offset, for [`is_centered`]'s reason.
 pub fn impact_cell(shot: &AnalysedShot) -> Option<(FaceColumn, Option<FaceRow>)> {
-    let column = match bin(shot.0.impact_offset_h?) {
+    let horizontal = shot.0.impact_offset_h?;
+    Some(cell_at(horizontal, shot.0.impact_offset_v))
+}
+
+/// `hypot(h, v) ≤ 10` where the vertical holds a value, `|h| ≤ 10` where it does not. The same
+/// radius [`is_centered`] uses, so a tape offset and a printed offset are centered by one rule.
+fn within_radius(horizontal: f64, vertical: Option<f64>) -> bool {
+    let from_center = match vertical {
+        Some(vertical) => horizontal.hypot(vertical),
+        None => horizontal.abs(),
+    };
+    from_center <= CENTERED_RADIUS_MM
+}
+
+/// The grid cell [`impact_cell`] names, for a printed offset or a tape offset.
+fn cell_at(horizontal: f64, vertical: Option<f64>) -> (FaceColumn, Option<FaceRow>) {
+    let column = match bin(horizontal) {
         Ordering::Less => FaceColumn::Heel,
         Ordering::Equal => FaceColumn::Center,
         Ordering::Greater => FaceColumn::Toe,
     };
-    let row = shot.0.impact_offset_v.map(|vertical| match bin(vertical) {
+    let row = vertical.map(|vertical| match bin(vertical) {
         Ordering::Less => FaceRow::Low,
         Ordering::Equal => FaceRow::Center,
         Ordering::Greater => FaceRow::High,
     });
-    Some((column, row))
+    (column, row)
 }
 
 /// An offset against the grid's one binning rule: beyond the radius below it, within it (inclusive),
@@ -194,7 +206,14 @@ pub fn low_point_ahead(shot: &AnalysedShot, category: ClubCategory) -> Option<bo
     if !low_point_graded_for(category) {
         return None;
     }
-    Some(shot.0.low_point? > 0.0)
+    Some(ahead_of_the_ball(shot.0.low_point?))
+}
+
+/// The one edge low point is graded on: strictly after the ball. A low point at 0 is at the ball,
+/// which is a miss (decision 7). A powder position is judged by this same comparison, so a stored
+/// divot and a printed `low_point` cannot disagree about which side of the ball is ahead.
+fn ahead_of_the_ball(low_point_in: f64) -> bool {
+    low_point_in > 0.0
 }
 
 // --- Shape --------------------------------------------------------------------------------------
@@ -344,6 +363,38 @@ pub fn is_consistent(shot: CarryAndOffline, typical: CarryAndOffline, mishit: bo
 /// lean at. `Topic::StrikeLocation.inputs()` names the same one, and a test holds the two equal.
 pub const IMPACT_OFFSET_H: &str = "impact_offset_h";
 
+/// One measured face strike that is not a tracked shot: a tape mark's position (M50 P22, D18).
+///
+/// Both offsets, because the tape shows both axes and a strike with one has no use
+/// (`TapeStrike::position`). Heel to toe and high to low, millimetres from the label's centre,
+/// the same signs as `ShotData`'s impact offsets. `captured_at` is how a profile span keeps the
+/// mark that falls inside it. The grade reads this and nothing else of the drill: the ladder, the
+/// stage and whether the strike counted toward a block are the drill's, and a position stored off
+/// the ladder is the same position (D17).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TapeOffset {
+    pub club: ClubId,
+    pub offset_h_mm: f64,
+    pub offset_v_mm: f64,
+    pub captured_at: Timestamp,
+}
+
+/// One estimated low point that is not a tracked shot: a powder divot's middle (M50 P23, D18).
+///
+/// Inches from the line, `+` after it toward the target, the same sign as `ShotData`'s `low_point`.
+/// The middle is [`crate::powder::low_point_estimate`], derived when the strike is read and not
+/// stored on it. A strike with no divot — not read, or declared with none — has no position and is
+/// not a miss (ADR-010 §2). `captured_at` is how a profile span keeps the divot that falls inside
+/// it. The grade reads this and nothing else of the drill: the ladder, the window and whether the
+/// strike counted toward a block are the drill's, and a position stored off the ladder is the same
+/// position (D17). A driver, a wood and a putter stay ungraded ([`low_point_graded_for`]).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct PowderPosition {
+    pub club: ClubId,
+    pub low_point_in: f64,
+    pub captured_at: Timestamp,
+}
+
 /// One club's strike profile, the grades of every topic that exists for it, and their blend.
 /// [M37 P6]
 ///
@@ -362,8 +413,10 @@ pub const IMPACT_OFFSET_H: &str = "impact_offset_h";
 ///   grade's `judged` and the baseline's `n` count the same photos.
 /// - **A topic exists** when every one of its inputs is analysed on at least one candidate, the union
 ///   `capability::printed_fields` takes; low point only for a club it is graded for; a shape only
-///   when a candidate was declared `shot_shaping` with that shape (call 7). A topic that does not
-///   exist is not in `topics` at all.
+///   when a candidate was declared `shot_shaping` with that shape (call 7). Strike location also
+///   exists when `tape` holds an offset for the club, which is a measured face position the screen
+///   did not print (M50 P22). Low point also exists when `powder` holds a position for a club it is
+///   graded for (M50 P23). A topic that does not exist is not in `topics` at all.
 /// - **Where it exists, each candidate is judged, unscored, or not seen.** An input not analysed on
 ///   this shot (another layout's screen, or a tile the parse never located) is not seen: neither a
 ///   judgment nor a refusal. Every input analysed and the judgment answering is a judged shot. Every
@@ -394,14 +447,33 @@ pub const IMPACT_OFFSET_H: &str = "impact_offset_h";
 /// A shot from a device `devices.json` does not declare is not a candidate, since nothing about it may
 /// be graded ([`AnalysedShot::of`]), and it still counts in `n_shots`, which is evidence and not a
 /// judgment.
-pub fn build_club_grades(corpus: &CareerCorpus, profile: &ClubProfile) -> ClubGrades {
-    let club = profile.club;
+pub fn build_club_grades(
+    corpus: &CareerCorpus,
+    profile: &ClubProfile,
+    tape: &[TapeOffset],
+    powder: &[PowderPosition],
+) -> ClubGrades {
+    grade_club(corpus, profile.club, Some(profile), tape, powder)
+}
+
+/// [`build_club_grades`] for a club the bag profile may not hold. A tape-only or powder-only club
+/// has no `ClubProfile` to copy a carry from, and inventing one would put a dispersion where no
+/// monitor shot exists (D18).
+fn grade_club(
+    corpus: &CareerCorpus,
+    club: ClubId,
+    profile: Option<&ClubProfile>,
+    tape: &[TapeOffset],
+    powder: &[PowderPosition],
+) -> ClubGrades {
     let narrowed = corpus.narrowed_to(&Narrowing {
         club: Some(club),
         ..Narrowing::default()
     });
     let shots = candidates(&narrowed.swings);
-    let owner = Criteria::of(&shots, Some(club));
+    let mine = offsets_for(tape, Some(club));
+    let ground = positions_for(powder, Some(club));
+    let owner = Criteria::of(&shots, Some(club), !mine.is_empty(), !ground.is_empty());
     let owned: Vec<Owned> = shots
         .iter()
         .map(|shot| Owned {
@@ -409,15 +481,17 @@ pub fn build_club_grades(corpus: &CareerCorpus, profile: &ClubProfile) -> ClubGr
             owner: &owner,
         })
         .collect();
-    let tally = PoolTally::of(owner.topics.iter().copied(), &owned);
+    let tally = PoolTally::of(owner.topics.iter().copied(), &owned, &mine, &ground);
     let topics: Vec<TopicGrade> = tally.topics.iter().map(Tally::grade).collect();
     ClubGrades {
         club,
         n_shots: count(narrowed.distinct_shots()),
+        tape_strikes: count(mine.len()),
+        powder_strikes: count(ground.len()),
         strike: StrikeProfile {
             impacts: tally.impact_map(),
-            ball_speed: profile.metrics.get(BALL_SPEED_METRIC).cloned(),
-            dispersion: carried_dispersion(profile),
+            ball_speed: profile.and_then(|profile| profile.metrics.get(BALL_SPEED_METRIC).cloned()),
+            dispersion: profile.map(carried_dispersion).unwrap_or_default(),
         },
         blend: blend_of(&topics),
         topics,
@@ -459,16 +533,32 @@ pub fn build_club_grades(corpus: &CareerCorpus, profile: &ClubProfile) -> ClubGr
 ///
 /// The player's blend is the club's rule over the player's own topics, never an average of the
 /// clubs' blends. Like a club's grades, nothing here reads a pose measurement or a handedness.
-pub fn build_player_grades(corpus: &CareerCorpus) -> PlayerGrades {
-    let owners: BTreeMap<Option<ClubId>, Criteria> = corpus
-        .swings
-        .iter()
-        .map(|swing| swing.club)
-        .collect::<BTreeSet<Option<ClubId>>>()
+pub fn build_player_grades(
+    corpus: &CareerCorpus,
+    tape: &[TapeOffset],
+    powder: &[PowderPosition],
+) -> PlayerGrades {
+    let tape = offsets_for(tape, None);
+    let powder = positions_for(powder, None);
+    let mut owner_ids: BTreeSet<Option<ClubId>> =
+        corpus.swings.iter().map(|swing| swing.club).collect();
+    for offset in &tape {
+        owner_ids.insert(Some(offset.club));
+    }
+    for position in &powder {
+        owner_ids.insert(Some(position.club));
+    }
+    let owners: BTreeMap<Option<ClubId>, Criteria> = owner_ids
         .into_iter()
         .map(|club| {
             let own = corpus.swings.iter().filter(|swing| swing.club == club);
-            (club, Criteria::of(&candidates(own), club))
+            let has_tape = club.is_some_and(|club| tape.iter().any(|offset| offset.club == club));
+            let has_powder =
+                club.is_some_and(|club| powder.iter().any(|position| position.club == club));
+            (
+                club,
+                Criteria::of(&candidates(own), club, has_tape, has_powder),
+            )
         })
         .collect();
     let shots = candidates(&corpus.swings);
@@ -482,7 +572,7 @@ pub fn build_player_grades(corpus: &CareerCorpus) -> PlayerGrades {
     let topics = Topic::ALL
         .into_iter()
         .filter(|topic| owners.values().any(|owner| owner.has(*topic)));
-    let tally = PoolTally::of(topics, &owned);
+    let tally = PoolTally::of(topics, &owned, &tape, &powder);
     let topics: Vec<TopicGrade> = tally.topics.iter().map(Tally::grade).collect();
     let untagged_shots = corpus
         .swings
@@ -493,6 +583,8 @@ pub fn build_player_grades(corpus: &CareerCorpus) -> PlayerGrades {
         .len();
     PlayerGrades {
         n_shots: count(corpus.distinct_shots()),
+        tape_strikes: count(tape.len()),
+        powder_strikes: count(powder.len()),
         untagged_shots: count(untagged_shots),
         strike: StrikeProfile {
             impacts: tally.impact_map(),
@@ -512,7 +604,7 @@ pub fn build_player_grades(corpus: &CareerCorpus) -> PlayerGrades {
 /// spelling of the same grades would be a second thing for the phone to read.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ProfileGrades {
-    /// One per club with a shot photo, in bag order.
+    /// One per club with a shot photo, a tape offset, or a graded powder position, in bag order.
     pub clubs: Vec<ClubGrades>,
     pub player: PlayerGrades,
 }
@@ -520,25 +612,82 @@ pub struct ProfileGrades {
 /// Each club's grades and the player's, from one corpus and the `BagProfile` built from it.
 /// [M37 P7]
 ///
-/// **Only a club with a shot photo is graded** (the M37 plan's P5 finding 5): `build_bag_profile`
-/// also profiles a club the bag declares and the golfer never hit, which has a loft worth showing
-/// and nothing to grade, so it is not a club of the profile at all rather than a club of absent
-/// topics. A club hit only on clips with no photo is left out the same way, since every grade is a
-/// share of photos. The order is the `BagProfile`'s, which is bag order.
+/// **A club with a shot photo is graded, and so is a club with a tape offset or a powder
+/// position** (the M37 plan's P5 finding 5, and M50 D18): `build_bag_profile` also profiles a club
+/// the bag declares and the golfer never hit, which has a loft worth showing and nothing to grade,
+/// so it is not a club of the profile unless tape gives it a strike location or powder gives it a
+/// low point on a category low point is graded for. A club hit only on clips with no photo is left
+/// out the same way, since every other grade is a share of photos. The order is [`ClubId::ALL`],
+/// which is bag order, the order `BagProfile` already uses.
 ///
 /// `bag` must be built from this `corpus`: each club's ball speed and dispersions are copied from
 /// it ([`build_club_grades`]), so a profile of another corpus would pair one golfer's spread with
-/// another's grades.
-pub fn build_grades(corpus: &CareerCorpus, bag: &BagProfile) -> ProfileGrades {
+/// another's grades. Tape and powder supply neither.
+pub fn build_grades(
+    corpus: &CareerCorpus,
+    bag: &BagProfile,
+    tape: &[TapeOffset],
+    powder: &[PowderPosition],
+) -> ProfileGrades {
+    let clubs = ClubId::ALL
+        .into_iter()
+        .filter(|club| {
+            bag.profile_for(*club)
+                .is_some_and(|profile| profile.n_shots > 0)
+                || !offsets_for(tape, Some(*club)).is_empty()
+                || !positions_for(powder, Some(*club)).is_empty()
+        })
+        .map(|club| grade_club(corpus, club, bag.profile_for(club), tape, powder))
+        .collect();
     ProfileGrades {
-        clubs: bag
-            .clubs
-            .iter()
-            .filter(|profile| profile.n_shots > 0)
-            .map(|profile| build_club_grades(corpus, profile))
-            .collect(),
-        player: build_player_grades(corpus),
+        clubs,
+        player: build_player_grades(corpus, tape, powder),
     }
+}
+
+/// The finite powder positions for `club`, or every club low point is graded for when `club` is
+/// `None`, in `captured_at` order.
+///
+/// A driver, a wood and a putter are dropped here, so a position on one cannot open the topic the
+/// category refuses (decision 7). A non-finite estimate is not a position. The order is the order
+/// the positions are judged in, after the corpus's own strikes.
+fn positions_for(powder: &[PowderPosition], club: Option<ClubId>) -> Vec<PowderPosition> {
+    let mut kept: Vec<PowderPosition> = powder
+        .iter()
+        .copied()
+        .filter(|position| position.low_point_in.is_finite())
+        .filter(|position| low_point_graded_for(category_of(position.club)))
+        .filter(|position| club.is_none_or(|club| position.club == club))
+        .collect();
+    kept.sort_by(|a, b| {
+        a.captured_at
+            .cmp(&b.captured_at)
+            .then(a.club.cmp(&b.club))
+            .then(a.low_point_in.total_cmp(&b.low_point_in))
+    });
+    kept
+}
+
+/// The finite offsets for `club`, or every club when `club` is `None`, in `captured_at` order.
+///
+/// A non-finite offset is not a position. The store already refuses one; dropping it here means a
+/// caller that built a slice by hand cannot turn a NaN into a miss. The order is the order the
+/// heel/toe mean's compensated sum is defined over, after the corpus's own strikes.
+fn offsets_for(tape: &[TapeOffset], club: Option<ClubId>) -> Vec<TapeOffset> {
+    let mut kept: Vec<TapeOffset> = tape
+        .iter()
+        .copied()
+        .filter(|offset| offset.offset_h_mm.is_finite() && offset.offset_v_mm.is_finite())
+        .filter(|offset| club.is_none_or(|club| offset.club == club))
+        .collect();
+    kept.sort_by(|a, b| {
+        a.captured_at
+            .cmp(&b.captured_at)
+            .then(a.club.cmp(&b.club))
+            .then(a.offset_h_mm.total_cmp(&b.offset_h_mm))
+            .then(a.offset_v_mm.total_cmp(&b.offset_v_mm))
+    });
+    kept
 }
 
 /// The club's dispersion of [`STRIKE_DISPERSION_METRICS`], copied whole from its `ClubProfile`, for
@@ -785,11 +934,11 @@ struct Criteria {
 }
 
 impl Criteria {
-    fn of(shots: &[Candidate], club: Option<ClubId>) -> Self {
+    fn of(shots: &[Candidate], club: Option<ClubId>, has_tape: bool, has_powder: bool) -> Self {
         let category = club.map(category_of);
         let topics: Vec<Topic> = Topic::ALL
             .into_iter()
-            .filter(|topic| exists(*topic, shots, category))
+            .filter(|topic| exists(*topic, shots, category, has_tape, has_powder))
             .collect();
         // The shots consistency judges: those that see it and hold both numbers. A mishit among them
         // is judged and missed, and kept out of the median (call 4).
@@ -834,8 +983,15 @@ struct PoolTally {
 
 impl PoolTally {
     /// `topics` are those that exist for the pool, in topic order; `shots` the pool in corpus order.
-    /// Each topic sees only the shots whose owner it exists for.
-    fn of(topics: impl IntoIterator<Item = Topic>, shots: &[Owned]) -> Self {
+    /// Each topic sees only the shots whose owner it exists for. `tape` is judged on strike
+    /// location after those shots, and `powder` on low point after those shots. Each is ignored
+    /// by every other topic.
+    fn of(
+        topics: impl IntoIterator<Item = Topic>,
+        shots: &[Owned],
+        tape: &[TapeOffset],
+        powder: &[PowderPosition],
+    ) -> Self {
         let mut tally = PoolTally {
             topics: Vec::new(),
             strikes: None,
@@ -848,12 +1004,12 @@ impl PoolTally {
                 .collect();
             let counted = match topic {
                 Topic::StrikeLocation => {
-                    let (counted, strikes) = tally_strikes(&shots);
+                    let (counted, strikes) = tally_strikes(&shots, tape);
                     tally.strikes = Some(strikes);
                     counted
                 }
                 Topic::Consistency => tally_consistency(&shots),
-                Topic::LowPoint => tally_low_point(&shots),
+                Topic::LowPoint => tally_low_point(&shots, powder),
                 Topic::Fade | Topic::Draw | Topic::Straight => tally_shape(topic, &shots),
             };
             tally.topics.push(counted);
@@ -868,12 +1024,20 @@ impl PoolTally {
 }
 
 /// Does `topic` exist for an owner whose candidates are `shots` (the M37 plan's call 7)?
-fn exists(topic: Topic, shots: &[Candidate], category: Option<ClubCategory>) -> bool {
+fn exists(
+    topic: Topic,
+    shots: &[Candidate],
+    category: Option<ClubCategory>,
+    has_tape: bool,
+    has_powder: bool,
+) -> bool {
     let analysed: BTreeSet<&str> = shots
         .iter()
         .flat_map(|shot| shot.analysed.iter().copied())
         .collect();
-    let printed = topic.inputs().iter().all(|input| analysed.contains(input));
+    let printed = topic.inputs().iter().all(|input| analysed.contains(input))
+        || (topic == Topic::StrikeLocation && has_tape)
+        || (topic == Topic::LowPoint && has_powder);
     let owner_can = match (topic, category) {
         (_, None) if topic.needs_a_club() => false,
         (Topic::LowPoint, Some(category)) => low_point_graded_for(category),
@@ -906,8 +1070,10 @@ fn judge_each<'c, 'a, T>(
     judged
 }
 
-/// Low point ahead of the ball, each shot by its own club's category (decision 7).
-fn tally_low_point(shots: &[Owned]) -> Tally {
+/// Low point ahead of the ball, each shot by its own club's category (decision 7), then each
+/// powder position by the same edge. A position is an estimate, so it is judged, never unscored:
+/// there is no blank tile to name.
+fn tally_low_point(shots: &[Owned], powder: &[PowderPosition]) -> Tally {
     let mut tally = Tally::new(Topic::LowPoint);
     let judged = judge_each(&mut tally, shots.iter().copied(), |owned| {
         let category = owned
@@ -917,13 +1083,19 @@ fn tally_low_point(shots: &[Owned]) -> Tally {
         low_point_ahead(&owned.shot.view, category)
     });
     tally.successes = judged.iter().filter(|(_, ahead)| *ahead).count();
+    for position in powder {
+        if ahead_of_the_ball(position.low_point_in) {
+            tally.successes += 1;
+        }
+    }
+    tally.judged += powder.len();
     tally
 }
 
 /// Strike location (decision 4) and the strikes the impact map is drawn from (call 10).
-fn tally_strikes(shots: &[Owned]) -> (Tally, Vec<Strike>) {
+fn tally_strikes(shots: &[Owned], tape: &[TapeOffset]) -> (Tally, Vec<Strike>) {
     let mut tally = Tally::new(Topic::StrikeLocation);
-    let strikes: Vec<Strike> = judge_each(&mut tally, shots.iter().copied(), |owned| {
+    let mut strikes: Vec<Strike> = judge_each(&mut tally, shots.iter().copied(), |owned| {
         let view = &owned.shot.view;
         Some(Strike {
             centered: is_centered(view)?,
@@ -934,7 +1106,17 @@ fn tally_strikes(shots: &[Owned]) -> (Tally, Vec<Strike>) {
     .into_iter()
     .map(|(_, strike)| strike)
     .collect();
+    // After the corpus, in `offsets_for`'s order. A tape mark is a position, so it is judged,
+    // never unscored: there is no blank tile to name.
+    for offset in tape {
+        strikes.push(Strike {
+            centered: within_radius(offset.offset_h_mm, Some(offset.offset_v_mm)),
+            cell: cell_at(offset.offset_h_mm, Some(offset.offset_v_mm)),
+            offset_h_mm: offset.offset_h_mm,
+        });
+    }
     tally.successes = strikes.iter().filter(|strike| strike.centered).count();
+    tally.judged = strikes.len();
     (tally, strikes)
 }
 

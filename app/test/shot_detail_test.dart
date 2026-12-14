@@ -3,14 +3,22 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
-import 'package:golf_app/src/screens/history_screen.dart';
+import 'package:golf_app/src/screens/profile_screen.dart';
 import 'package:golf_app/src/screens/review_screen.dart';
 import 'package:golf_app/src/screens/shot_detail_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 
 import 'fakes.dart';
 import 'history_test.dart'
-    show enterHistory, pumpApp, reads, rowFor, sessionOf, shotRow, today;
+    show
+        armProfile,
+        pumpApp,
+        reads,
+        rowFor,
+        scrollToCard,
+        sessionOf,
+        shotRow,
+        today;
 import 'record_test.dart' show recordCore, shotCard;
 import 'review_test.dart' show tapIn;
 import 'setup_test.dart' show rfc3339Shape;
@@ -20,8 +28,8 @@ import 'setup_test.dart' show rfc3339Shape;
 // Every row, sentence and refusal here is one the test gave the fake, so a screen showing it is showing
 // the facade's words. What these pin is what Dart does with them: each action calls the one facade
 // function it names, with this shot and a `now`, the answer replaces what is shown, a refusal is shown
-// in Rust's words with nothing moved, and the screen goes back to History when the shot is gone. The
-// real bridge, on disk and in the corpus, is `integration_test/shot_actions_test.dart`'s.
+// in Rust's words with nothing moved, and the screen goes back to the club's list when the shot is
+// gone. The real bridge, on disk and in the corpus, is `integration_test/shot_actions_test.dart`'s.
 
 const measured = MeasurementRow(
   name: 'start_line_offline_yds',
@@ -64,26 +72,51 @@ ShotDetail detailFor(
   notes: noCard == null ? const [note] : const [],
 );
 
-/// The golfer's bag of 7i and pw, one session holding [details], and History listing them.
+/// The golfer's bag of 7i and pw, one session holding [details], and Profile listing each shot under
+/// its club.
 FakeCore detailCore(List<ShotDetail> details) {
   final core = recordCore();
   core.sessions['aaron'] = [
     sessionOf(today, [for (final detail in details) detail.row]),
   ];
+  final clubs = <String>[];
   for (final detail in details) {
     core.details['$today/${detail.row.swingId}'] = detail;
+    final club = detail.row.club;
+    if (club != null && !clubs.contains(club)) {
+      clubs.add(club);
+    }
   }
+  armProfile(core, clubs: clubs);
   return core;
 }
 
-/// The app, on History, with [swing]'s detail opened from its row.
+/// The app, on that shot's club, with [swing]'s detail opened from its row.
 Future<AppModel> openDetail(
   WidgetTester tester,
   FakeCore core, [
   String swing = '1',
 ]) async {
   final model = await pumpApp(tester, core);
-  await enterHistory(tester);
+  await goTo(tester, 'Profile');
+  final sessions = core.sessions['aaron']! as List<SessionView>;
+  final club = [
+    for (final session in sessions)
+      for (final row in session.rows)
+        if (row.swingId == swing) row.club,
+  ].single;
+  await scrollToCard(tester, club!);
+  await tester.tap(find.byKey(ValueKey('profile-card-$club')));
+  await tester.pumpAndSettle();
+  await tester.scrollUntilVisible(
+    rowFor(swing),
+    100,
+    scrollable: find.descendant(
+      of: find.byKey(const ValueKey('profile-grade-list')),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  await tester.pumpAndSettle();
   await tester.tap(rowFor(swing));
   await tester.pumpAndSettle();
   expect(find.byType(ShotDetailScreen), findsOneWidget);
@@ -155,6 +188,9 @@ class HeldClubCore extends FakeCore {
     : super(state: base.stored, golfers: base.golfers, bags: base.bags) {
     sessions.addAll(base.sessions);
     details.addAll(base.details);
+    profiles.addAll(base.profiles);
+    drillClubLists.addAll(base.drillClubLists);
+    powderClubLists.addAll(base.powderClubLists);
   }
 
   final gate = Completer<void>();
@@ -236,12 +272,12 @@ void main() {
       // Nothing is flagged, so nothing says to review it.
       expect(find.byKey(const ValueKey('detail-flagged')), findsNothing);
 
-      // Back on History, which reads the stores again.
+      // Back on the club's list, which reads the stores again.
       final before = reads(core);
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.byType(ShotDetailScreen), findsNothing);
-      expect(find.byType(HistoryScreen), findsOneWidget);
+      expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
       expect(reads(core), before + 1);
     },
   );
@@ -402,8 +438,8 @@ void main() {
     );
   });
 
-  testWidgets('delete asks first, a keep calls nothing, and a delete calls delete_shot and goes back to a History '
-      'that reads again', (tester) async {
+  testWidgets('delete asks first, a keep calls nothing, and a delete calls delete_shot and goes back to the '
+      'club\'s list, which reads again', (tester) async {
     final core = detailCore([detailFor('1'), detailFor('2')]);
     final model = await openDetail(tester, core);
 
@@ -435,7 +471,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(callsOf(core, 'deleteShot'), ['deleteShot $today/1']);
     expect(find.byType(ShotDetailScreen), findsNothing);
-    expect(find.byType(HistoryScreen), findsOneWidget);
+    expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
     expect(reads(core), greaterThan(before));
     expect(model.shotsVersion, greaterThan(version));
     expect(rowFor('1'), findsNothing);
@@ -480,7 +516,7 @@ void main() {
     }
     await tester.tap(find.byType(BackButton));
     await tester.pumpAndSettle();
-    expect(find.byType(HistoryScreen), findsOneWidget);
+    expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
   });
 
   testWidgets(
@@ -538,7 +574,7 @@ void main() {
   );
 
   testWidgets(
-    'a review that deletes the shot ends the detail too, back on History',
+    'a review that deletes the shot ends the detail too, back on the club\'s list',
     (tester) async {
       final core = detailCore([detailFor('1')]);
       await openDetail(tester, core);
@@ -552,7 +588,7 @@ void main() {
       expect(callsOf(core, 'deleteShot'), ['deleteShot $today/1']);
       expect(find.byType(ReviewScreen), findsNothing);
       expect(find.byType(ShotDetailScreen), findsNothing);
-      expect(find.byType(HistoryScreen), findsOneWidget);
+      expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
     },
   );
 

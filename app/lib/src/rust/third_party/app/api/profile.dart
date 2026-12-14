@@ -20,6 +20,24 @@ Future<ProfileView> gradedProfile({
   playerId: playerId,
 );
 
+/// [`graded_profile`] for the shots captured from `start` through `end`, both included.
+///
+/// The session strip's read (M50 P20): `start` is the session clock and `end` is now. The sentences
+/// are still the report's, including each mean, because the window is applied once before the bag
+/// profile and the grades. [`graded_profile`] stays the all-time profile. A time that is not RFC 3339
+/// with an offset is the refusal, as every other `now` is.
+Future<ProfileView> gradedProfileForSpan({
+  required String root,
+  required String playerId,
+  required String start,
+  required String end,
+}) => RustLib.instance.api.appApiProfileGradedProfileForSpan(
+  root: root,
+  playerId: playerId,
+  start: start,
+  end: end,
+);
+
 /// A blend of a club's or the player's graded topics. No interval, because none has been derived.
 class BlendView {
   /// `58%`.

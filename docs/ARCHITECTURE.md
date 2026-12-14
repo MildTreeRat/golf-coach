@@ -165,13 +165,15 @@ cargo run --release --bin golf-lab -- read-impact CLIP... [--json] [--review DIR
 #   decode_frames at 960 wide, with -fps_mode passthrough and -enc_time_base demux so two clips
 #   claiming 600 fps decode to their own frame count, with no duplicates and a clean stderr
 
-# The STRIKEPRO tape reader, on photos of the label on the club, nothing stored (M46 P8, M47)
+# The STRIKEPRO tape reader, on photos of the label on the club, nothing stored (M46 P8, M47, M49)
 cargo run --release --bin golf-lab -- read-tape PHOTO... --label T --hand right|left [--sequence] [--review DIR]
 #   one JSON line a photo: the label found (its corners and crop), then read (each new mark's
 #   offset_h_mm, + toe, and offset_v_mm, + high), needs_pick, or not_read with reason, sentence and
 #   retake_helps. --label is strikepro_driver, strikepro_iron or strikepro_hybrid; --hand says which
 #   end is the toe, since M47 orients a label by the golfer's hand alone (the label is found by its red
-#   circle and cross and turned by its logo's target, any way up). --sequence reads each photo against
+#   circle and cross and turned by its logo's target, any way up). Since M49 the diff of two found
+#   labels places a visible new patch on old ink, and a photo with no new ink stays an ask
+#   (`TAPE_READER_VERSION` 6). The label finder is M47's. --sequence reads each photo against
 #   the crop of the last whose new marks were accounted for (a read, a pick, mark_clipped, or since
 #   M47 no_new_mark, which the app asks of the golfer). --review DIR writes DIR/<stem>/photo.png and
 #   crop.png. exit 0 every photo read · 1 any not · 2 usage. The real-photo gate is
@@ -821,6 +823,8 @@ its reader was at, and the readers' gates are real photos judged by eye (§5). *
 (ADR-034 §3): nothing in either reaches the corpus, the baselines or the graded profile, and no divot
 is written into `ShotData.low_point`.
 
+**Record's tempo is `analysis::tempo`, and it is not a drill and not the trainer** (M51). The phone plays one cycle while Record is the page shown: a beep at the start, one at the top, one at contact, then the pause the schedule returns, then the same three again. Generic reads the `all/all/all` `p50` of `backswing_ms` and `downswing_ms` through `load_distribution`. Yours takes this golfer's `downswing_ms` samples — not stale, not outdated, inside `phases::POSSIBLE_DOWNSWING_S` — and the floor is `minimum_n("tempo_ratio", Center)`, read on the call. Below it the downswing is the latest measurement; at the floor and above it, the mean; the backswing is that downswing times the tour ratio. Pace is `PACE_PER_STEP` raised to the session's tap count, and a step that would leave the downswing window is refused rather than clamped. A missing distribution is no schedule (ADR-010 §2). Nothing is stored and no version key moves. `crates/app::tempo::pattern` reads that golfer's corpus, and `api::tempo::tempo_pattern` is the one call Dart makes: `TempoPattern` carries the four times, or none, and whether Yours exists. `TempoClock` (`app/lib/src/state/tempo_clock.dart`) schedules those numbers and does not format a duration. The toggle is `_TempoBar` on `app/lib/src/screens/record_screen.dart`, fixed between the scrolling cap and the capture frame and outside that frame: Tempo, and while it is on Generic, Yours when the schedule says it exists, and Slower and Faster. The shell passes `active` for whether Record is the page shown; leaving the tab pauses the cycle and leaves the toggle on, and opening the camera does not. Each beep is `Phone.playClick`, one buffer replayed by `TempoClick` in `PhoneChannel.swift`, and `Phone.setTempoPlayback` holds the audio session at playback while the toggle is on. `analysis/tempo_trainer.py` is a different module: it fits a plan to a swing that already happened, and the phone does not call it.
+
 **M45 added `crates/gear`, and no new edge reaches `ort` or `golf-mcp`** (ADR-039). The workspace
 holds sixteen crates: `crates/app` was the fifteenth and `gear` is the sixteenth. `crates/gear`
 depends on `contracts`, `serde` and `serde_json` only, and only `crates/app` depends on it.
@@ -877,16 +881,21 @@ is four more, `crate::scan`'s fit among them. The kept database read is the push
 the bundle. A metric the Profile tab lists twice, a bias and its scatter, is keyed
 `weakness-<metric>-2` on the second entry, so the first keeps the key it had.
 
-**Screens, widgets, native.** `screens/bag_screen.dart` draws the 3D bag, the fan, the shelf and
-the ball, and the Right/Left control for the mirror. `screens/club_screen.dart` is the club alone,
-the two drawers and the Actual / Impact toggle. `screens/gear_pick_screen.dart` is
-`GearPickScreen`, `GearFindingScreen` and `AskLabScreen`. `screens/ball_screen.dart` is the ball,
-opened from the bag screen's ball row. `screens/scan_screen.dart` is the scan, opened from the
-club view's prompt, and `screens/scan_fit_screen.dart` is opened from a kept scan's row.
-`widgets/gear_view.dart` is `GearView`: rotate, pinch, two-finger pan, double-tap reset, and the
-tap that picks (`GearPick`). `GearViewController.place`, `paint` and `frame`, and
-`GearViewNode.hidden`, are what the bag and the club send. `widgets/club_drawers.dart` holds the
-club drawers and `BallSpecsDrawer`, `BallStatsDrawer`, `GearDrawerBar` and `gearDrawerWidth`.
+**Screens, widgets, native.** Profile (`screens/profile_screen.dart`) hosts the bag and the cards
+(M52): the golfer, then `BagColumn` (`screens/bag_column.dart`, the scene, the fan, the shelf, the
+ball, the ticks and the hand control), then one card per club. Setup is the remaining `BagScreen`
+(`screens/bag_screen.dart`): the same column, with Done. The club opened from Profile is the drawn
+club (`ClubDrawing` in `screens/club_screen.dart`) over the grade body, with one drawer, the specs
+drawer, and the Actual / Impact toggle. Setup's `ClubScreen` is that drawing filling the screen,
+the same drawer. `screens/gear_pick_screen.dart` is `GearPickScreen`, `GearFindingScreen` and
+`AskLabScreen`. `screens/ball_screen.dart` is the ball, opened from the bag's ball row.
+`screens/scan_screen.dart` is the scan, opened from the club view's prompt, and
+`screens/scan_fit_screen.dart` is opened from a kept scan's row. `widgets/gear_view.dart` is
+`GearView`: rotate, pinch, two-finger pan, double-tap reset, and the tap that picks (`GearPick`).
+`GearViewController.place`, `paint` and `frame`, and `GearViewNode.hidden`, are what the bag and
+the club send. `widgets/club_drawers.dart` holds `ClubSpecsDrawer`, `ClubStatsDrawer`,
+`BallSpecsDrawer`, `BallStatsDrawer`, `GearDrawerBar` and `gearDrawerWidth`. The club screen opens
+the specs drawer. The ball's stats drawer stays.
 `widgets/number_tile.dart` is the number row, moved out of `profile_screen.dart`. `GolfCore`'s
 gear calls are the search and the writes `AppModel` keeps (five writes), the three club-view
 calls, `ballView`, the four scan calls and the four fit calls. The phone channel's `pickPhotos`
@@ -1144,7 +1153,7 @@ detection (M2); face angle and ball flight need the launch monitor. See ADR-011 
 Everything above judges a swing that already happened. `analysis/tempo_trainer.py` is the
 exception: `build_tempo_plan(phases)` turns the tour's own durations into a beat sequence a
 golfer swings *to*, because "Tempo too quick" is the one verdict on the panel with no next move
-attached to it ([ADR-023](decisions/023-tempo-training-and-absolute-swing-durations.md)).
+attached to it ([ADR-023](decisions/023-tempo-training-and-absolute-swing-durations.md)). The phone does not play this plan. Record's cycle is `analysis::tempo` (M51, §2), and this trainer stays as it is.
 
 It is **derived at read time, not stored**. `api/state.py::resolve_tempo_plan` builds it from the
 stored `phases` and `api/app.py::swing_detail` sends it beside the result — so it works on swings
@@ -1399,7 +1408,7 @@ gitignored and never created. Everything persists as files:
 | Gear findings | `gear/` at the repo root (`findings/`, `raw/`, `sweep.json`, `requests/`, `README.md`), and the phone's bundle `crates/app/gear_db.json` | ✅ committed (M45, ADR-039 clause 3). `golf-lab gear-bundle` writes the bundle from the tree, raw folders left out, and a test pins that the bundle is that tree. The phone also reads `gear/findings.json` under its data root (`storage::findings::PUSHED_FILE`) when that copy's revision is newer. Not under `data/` |
 | Gear requests and scans, at the lab | `data/processed/gear/requests/` and `data/processed/gear/scans/` | ✅ gitignored. `golf-lab import-export` merges a phone's `gear/requests/` and `gear/scans/` here (`--gear-dir`, else `GOLF_GEAR_DIR`, else this directory). An answered request is copied back into `gear/requests/` to be committed with its finding. A scan's images stay under the phone's `.app/scans/` and ride the export as the drill originals do |
 | Mesh cache | `<data root>/.app/meshes/<MESH_VERSION>/<hash>.gmesh` | ✅ written on the phone by `bag_scene` (M45, ADR-039's C18). `MESH_VERSION` is the directory, not a stored fact. Tests use a scratch root |
-| Drill history | `data/processed/drills/<player_id>/<topic>/<method>/`: the impact drill's `impact/strike_tape/` with `strikes.jsonl` (one `TapeStrike` a line, every strike kept, read or not), `state.json` (each club's stage, level and history), `crops/<strike_id>.jpg` and `last/<club>.rgb` (the club's reference crop) | ✅ written on the phone by `crates/app::drill` (M46, ADR-037), and at the lab by `golf-lab import-export`, which merges an export by `strike_id`. **Untracked**: no drill strike reaches the corpus, the baselines or the graded profile (ADR-034 §3). Each strike carries `reader_version`, `TAPE_READER_VERSION` when it was read (2 since M47, the reader that finds a label by its print). **Beside it since M44, the low-point drill's `low_point/foot_powder/`** (ADR-038 clause 9): `strikes.jsonl` (one `PowderStrike` a line, read, picked, declared "No divot" or not read, each with its divot's start and end in inches from the line and never a verdict, which is derived), `state.json` (the strike and line counters, the current line, and each club's stage, level, block and history), `crops/<strike_id>.jpg` (the 24 in strip the golfer sees and picks on, for every strike whose photo cut one) and `last/line.rgb`, **one per drill and not per club**, since every club is hit off one line: the last photo's whole line as raw RGB, the reference the next photo registers to, stamped by `POWDER_READER_VERSION` (3 since P28b). Both drills are written through one store, `storage::drill_store`. On the phone every drill photo's original is kept under `.app/`, in `tape_originals/`, `powder_originals/` and `powder_collect/` (collect mode's), which ride the export and which the lab counts ignored and copies nowhere; a strike waiting for the golfer, in `powder_pending/` as in the tape's, stays home |
+| Drill history | `data/processed/drills/<player_id>/<topic>/<method>/`: the impact drill's `impact/strike_tape/` with `strikes.jsonl` (one `TapeStrike` a line, every strike kept, read or not), `state.json` (each club's stage, level and history), `crops/<strike_id>.jpg` and `last/<club>.rgb` (the club's reference crop) | ✅ written on the phone by `crates/app::drill` (M46, ADR-037), and at the lab by `golf-lab import-export`, which merges an export by `strike_id`. **Untracked**: no drill strike reaches the corpus, the baselines or the graded profile (ADR-034 §3). Each strike carries `reader_version`, `TAPE_READER_VERSION` when it was read (6 since M49, the comparison of two found labels; the label is still found by its print, as at 2 in M47). **Beside it since M44, the low-point drill's `low_point/foot_powder/`** (ADR-038 clause 9): `strikes.jsonl` (one `PowderStrike` a line, read, picked, declared "No divot" or not read, each with its divot's start and end in inches from the line and never a verdict, which is derived), `state.json` (the strike and line counters, the current line, and each club's stage, level, block and history), `crops/<strike_id>.jpg` (the 24 in strip the golfer sees and picks on, for every strike whose photo cut one) and `last/line.rgb`, **one per drill and not per club**, since every club is hit off one line: the last photo's whole line as raw RGB, the reference the next photo registers to, stamped by `POWDER_READER_VERSION` (3 since P28b). Both drills are written through one store, `storage::drill_store`. On the phone every drill photo's original is kept under `.app/`, in `tape_originals/`, `powder_originals/` and `powder_collect/` (collect mode's), which ride the export and which the lab counts ignored and copies nowhere; a strike waiting for the golfer, in `powder_pending/` as in the tape's, stays home |
 | Conversations | `data/processed/conversations/<conversation-id>.json` | ✅ `storage/transcript_store.py` (ADR-020) — one follow-up conversation per file, holding the model's own content blocks **verbatim**, thinking blocks included. Not a rendering: they are replayed to the API on the next turn, and thinking blocks are only legal replayed unchanged and only into the model that produced them, which is why `model` is recorded beside them. Beside `sessions/` for `golfers/`'s reason — a conversation seeded from one swing is asking about another by its second turn |
 | LLM call log | `data/processed/llm_calls.jsonl` (from `settings.processed_dir`) | ✅ appended by `llm_log.record` (M43, ADR-036 §2), one JSON line per Claude API request from the club lookup, the coach and the follow-up conversation, at the one place each route makes its request. **Metadata only**: the models requested and served, `usage`, `cost_usd`, `latency_s`, the stop reason, the outcome (`ok` or the route's note kind) and the ids, and never a prompt, a response's text or a key. Priced from measured `usage` by `src/golf_coach/llm_prices.json` (committed, with its source and the date it was checked); a model the table lacks is `cost_usd: null`, never a zero. Each line's `origin` is `app` or `eval:<flow>/<variant>`. Gitignored because it records the user's own use, and read back by `llm_log summary`. The coach eval's judge writes no line: its spend is on the eval's rows |
 | Eval inputs | `evals/club_spec/` (`cases.json`, `cases.md`) and `evals/coach_feedback/` (`cases.json`, `cases.md`, `sessions/`) | ✅ committed whole (M43, ADR-036 §7, §9). The club-spec answer key comes from manufacturer spec pages, each value with its URL and the date it was read, and the user verified every set; `club_catalogue.json` is never its source, because that file is Claude's own past lookups. The coach cases are synthetic swings, laid out as stored swings so `golf-mcp` serves them, and written by `golf_coach.evals.coach_cases` from `cases.json`; `cases.md` is each brief as served, which the user approved and the coach flow refuses to run without |

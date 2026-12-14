@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
-import 'package:golf_app/src/phone/phone.dart';
 import 'package:golf_app/src/state/app_model.dart';
 
 import 'fakes.dart';
@@ -189,43 +188,12 @@ void main() {
     },
   );
 
-  testWidgets(
-    'library_picked: how many came back and how many did not, and a cancel as none',
-    (tester) async {
-      final core = recordCore()
-        ..recordAnswers.addAll([
-          outcome(RecordStatus.read, card: shotCard('1')),
-          outcome(RecordStatus.read, card: shotCard('2')),
-        ]);
-      final skipped = 'IMG_9.HEIC could not be copied, in the fake\'s words.';
-      final phone = FakePhone(
-        picks: [
-          PhotoPick(
-            photos: [
-              photo('lib-1.jpg', source: ReadSource.library_),
-              photo('lib-2.jpg', source: ReadSource.library_),
-            ],
-            skipped: [skipped],
-          ),
-          PhotoPick.none,
-        ],
-        reads: [screenRead(), screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
-
-      await tester.tap(library());
-      await tester.pumpAndSettle();
-      await tester.tap(library());
-      await tester.pumpAndSettle();
-
-      expect(core.eventsOf(EventKind.libraryPicked), [
-        '2 photos, 1 skipped, 7i',
-        '0 photos, 7i',
-      ]);
-      // A photo the picker would not hand over is in no count of the bay's, so it is an error too.
-      expect(core.eventsOf(EventKind.error), ['library: $skipped']);
-    },
-  );
+  testWidgets('Record has no library control; that pick is the camera\'s', (
+    tester,
+  ) async {
+    await pumpRecord(tester, recordCore(), FakePhone());
+    expect(library(), findsNothing);
+  });
 
   group('a review', () {
     testWidgets(
@@ -555,7 +523,7 @@ void main() {
       await tester.pumpAndSettle();
       await model.eventsWritten;
 
-      expect(cardOf('1'), findsOneWidget);
+      expect(cardOf('1'), findsNothing);
       expect(core.logged.single.status, RecordStatus.read);
       expect(find.byKey(const ValueKey('problem')), findsNothing);
       expect(core.events, isEmpty);

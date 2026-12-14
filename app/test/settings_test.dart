@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
+import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/settings_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/ui/shell.dart';
@@ -156,6 +157,21 @@ int statusReads(FakeCore core) =>
 List<String> exportCalls(FakeCore core) {
   final names = [for (final call in core.calls) call.split(' ').first];
   return names.sublist(names.indexOf('exportSessions'));
+}
+
+/// An empty profile for each golfer, so the bag row can open the home. The fake
+/// throws when a golfer has none, and the ticks live on that home. [M52 P5]
+void armProfileHome(FakeCore core) {
+  for (final golfer in core.golfers) {
+    final id = golfer.playerId;
+    core.profiles[id] = ProfileView(
+      playerId: id,
+      preamble: '',
+      clubs: const [],
+    );
+    core.drillClubLists[id] = const <DrillClubView>[];
+    core.powderClubLists[id] = const <PowderClubView>[];
+  }
 }
 
 /// Two golfers: Aaron with the 7i, current and holding it, and Beth with a wedge alone.
@@ -351,9 +367,10 @@ void main() {
     );
 
     testWidgets(
-      'a known name is that golfer, whose hand stands, and the bag screen says so',
+      'a known name is that golfer, whose hand stands, and the profile home says so',
       (tester) async {
         final core = twoGolfers();
+        armProfileHome(core);
         await pumpSettings(tester, core);
 
         await tester.tap(byKey('golfer-add'));
@@ -404,21 +421,25 @@ void main() {
   });
 
   testWidgets(
-    'the bag row opens the bag screen with no Done, and a change shows back on the row',
+    'the bag row selects Profile, and a tick there shows back on the row',
     (tester) async {
       final core = setUpCore();
+      armProfileHome(core);
       await pumpSettings(tester, core);
 
       await tester.tap(byKey('bag-row'));
       await tester.pumpAndSettle();
-      expect(find.text('Your bag'), findsOneWidget);
+      expect(find.byType(BagScreen), findsNothing);
+      expect(find.text('Your bag'), findsNothing);
       expect(find.text('Done'), findsNothing);
-      await tester.tap(find.byKey(const ValueKey('club-pw')));
+      expect(byKey('profile-you'), findsOneWidget);
+
+      await tester.scrollUntilVisible(byKey('club-pw'), 200);
+      await tester.tap(byKey('club-pw'));
       await tester.pumpAndSettle();
       expect(core.calls, contains('setBagSlot pw null'));
 
-      await tester.pageBack();
-      await tester.pumpAndSettle();
+      await goTo(tester, 'Settings');
       expect(inside('bag-row', find.text('7i, pw')), findsOneWidget);
     },
   );

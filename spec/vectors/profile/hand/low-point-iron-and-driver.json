@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "profile": {
       "clubs": [
@@ -61,7 +61,7 @@
                     "have_sessions": 2,
                     "need_n": 12,
                     "need_sessions": 3,
-                    "reason": "a claim that this has moved needs 12 samples (there are 10) and 3 sessions (there are 2) \u2014 repeated swings in one bay hour are one occasion, not several"
+                    "reason": "a claim that this has moved needs 12 samples (there are 10) and 3 sessions (there are 2) — repeated swings in one bay hour are one occasion, not several"
                   }
                 ]
               },
@@ -108,7 +108,7 @@
                   "name": "start_line_deg",
                   "offset": 0.1,
                   "pattern": "nothing_established",
-                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                   "scatter": "not_established",
                   "sd": 0.6146362971528592,
                   "sd_ci": {
@@ -223,7 +223,7 @@
                     "have_sessions": 2,
                     "need_n": 12,
                     "need_sessions": 3,
-                    "reason": "a claim that this has moved needs 12 samples (there are 11) and 3 sessions (there are 2) \u2014 repeated swings in one bay hour are one occasion, not several"
+                    "reason": "a claim that this has moved needs 12 samples (there are 11) and 3 sessions (there are 2) — repeated swings in one bay hour are one occasion, not several"
                   }
                 ]
               },
@@ -270,7 +270,7 @@
                   "name": "start_line_deg",
                   "offset": 0.045454545454545456,
                   "pattern": "nothing_established",
-                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                  "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                   "scatter": "not_established",
                   "sd": 0.5222329678670935,
                   "sd_ci": {
@@ -366,7 +366,7 @@
                 "name": "start_line_deg",
                 "offset": 0.07142857142857142,
                 "pattern": "nothing_established",
-                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                 "scatter": "not_established",
                 "sd": 0.554204706893452,
                 "sd_ci": {
@@ -2392,6 +2392,26 @@
     "kind": "profile",
     "note": "21 tracked shots on the synthetic device, fundamentals: 11 with a 7i and 10 with a driver, every one printing low point (inches, + ahead of the ball). Low point is graded for the iron and absent for the driver though the driver prints it, because hitting up is right there (decision 7). The 7i's 0.0 is at the ball and so not ahead (strictly > 0); 0.1 is ahead. The player's low point pools the 7i alone, and the player's consistency pools both clubs, each shot against its own club's median: the driver's is 250.0, its window 25.0 yd, and the 222 yd drive misses it. Working. driver consistency: 10 judged; typical carry 250.0 yd and start-line offline 0.0 yd, the medians of the 10 non-mishit judged shots; window 25.0 yd; consistent 9, missed 2026-09-02/7 (carry 222.0, offline 0.000). driver consistency grade 9/10 = 0.9, Wilson [0.5958, 0.9821]. driver blend 0.9, averaging ['consistency'] and excluding []. 7i consistency: 11 judged; typical carry 150.0 yd and start-line offline 0.0 yd, the medians of the 11 non-mishit judged shots; window 15.0 yd; consistent 11, missed none. 7i low_point: 11 judged; ahead 8, not ahead 2026-09-01/1 (0.0), 2026-09-01/5 (-0.5), 2026-09-02/2 (-1.2). 7i consistency grade 11/11 = 1.0, Wilson [0.7412, 1.0000]. 7i low_point grade 8/11 = 0.7272727272727273, Wilson [0.4344, 0.9025]. 7i blend 0.8636363636363636, averaging ['consistency', 'low_point'] and excluding []. player consistency: pooled over driver + 7i, 21 judged, grade 20/21 = 0.9523809523809523, Wilson [0.7733, 0.9915]. player low_point: pooled over 7i, 11 judged, grade 8/11 = 0.7272727272727273, Wilson [0.4344, 0.9025]. player blend 0.8398268398268398, averaging ['consistency', 'low_point'] and excluding []. driver list: scatter on carry_distance_yds at 1.8744; strength on start_line_offline_yds at 0.5451; strength on start_line_deg at 0.5611. 7i list: strength on start_line_offline_yds at 0.2655; strength on start_line_deg at 0.4582. player list: strength on start_line_deg at 0.4002.",
     "oracle": "hand",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "worked by hand in M37 P5, against the M37 plan's decisions 1-8 and calls 2-12 and its P1-P4 findings, before P6-P9 build the code that must meet it. The grades, shares, Wilson intervals (z = 1.959963984540054, each bound clamped to the share and to [0, 1]), the medians, the grid, heel/toe's counts, the blends and the list's kinds, order and ratios are the hand's. Three kinds of number are carried rather than worked, each from the Rust function the plan says P6-P9 read it from, and gated elsewhere: strike.ball_speed and strike.dispersion, and the dispersion each list is ranked from, are analysis::club_profile::build_bag_profile's per club and analysis::dispersion::build_dispersion's over the whole corpus for the player (the career family gates both); heel/toe's mean_offset_mm and its interval are analysis::stats' mean_and_sd and mean_ci over the listed offsets. The corpus is hand-built as crates/storage::read_corpus writes one: each shot a whole ShotData, each launch_monitor row shot_measure's over the analysed view, and each flight or pose row a hand stand-in (detail 'hand'). The rules as worked: a club's topic exists when its every input is printed on one of the club's shots (capability::printed_on), low point only for an iron, wedge or hybrid, and a shape only when one of the club's shots declared it (call 7); its judged shots count toward metrics, are not shot_needs_review, and hold the inputs in the analysed view, and one whose input is printed on it and blank is unscored under its shot_unscored reason, else printed_blank (call 8); the player pools each topic over the clubs it exists for, and over the untagged shots for strike location and the shapes (call 9); a blend is the left-to-right sum of its graded shares in topic order over their count (call 11). The list (call 12) reads each club's ClubProfile.dispersion, and for the player the whole corpus' kept to club-independent metrics, over launch_monitor rows only: a weakness is an established bias, ratio |offset| / tolerance, or scatter, ratio sd / tolerance, largest first, ties in METRIC_TARGETS order and bias before scatter; a strength is a metric with a target whose center_ci lies inside target +/- tolerance (inclusive) and whose sd_ci.high is below the tolerance (strict), ratio max(|center_ci end - target|, sd_ci.high) / tolerance, smallest first, after every weakness"
   }
 }

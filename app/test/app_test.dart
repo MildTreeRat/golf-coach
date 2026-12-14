@@ -35,14 +35,14 @@ ThemeData themeOf(WidgetTester tester) =>
 
 void main() {
   testWidgets(
-    'the pages are Record, Drills, History, Profile and Settings, under the ball with no tab bar, and Record opens first',
+    'the pages are Record, Improve, Profile and Settings, under the ball with no tab bar, and Record opens first',
     (tester) async {
       await pumpReady(tester);
 
       expect(find.byType(NavigationBar), findsNothing);
       expect(navBall, findsOneWidget);
       final nav = tester.widget<GolfNav>(find.byType(GolfNav));
-      expect(nav.pages, ['Record', 'Drills', 'History', 'Profile', 'Settings']);
+      expect(nav.pages, ['Record', 'Improve', 'Profile', 'Settings']);
       expect(nav.current, 0);
       expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 0);
     },
@@ -55,10 +55,10 @@ void main() {
 
       await goTo(tester, 'Settings');
 
-      expect(tester.widget<GolfNav>(find.byType(GolfNav)).current, 4);
+      expect(tester.widget<GolfNav>(find.byType(GolfNav)).current, 3);
       final stack = tester.widget<IndexedStack>(find.byType(IndexedStack));
       expect(stack.index, ShellTab.settings.index);
-      expect(stack.children, hasLength(5));
+      expect(stack.children, hasLength(4));
       expect(find.byType(SettingsScreen), findsOneWidget);
 
       await goTo(tester, 'Record');
@@ -106,13 +106,13 @@ void main() {
     (tester) async {
       await pumpReady(tester);
       // The tree itself, as the widget's own test reads it (M46 P26 finding 4).
-      final onPage = find.semantics.byLabel('From library');
+      final onPage = find.semantics.byLabel('Change');
       expect(onPage, findsOne);
 
       await tester.tap(navBall);
       await tester.pumpAndSettle();
       expect(onPage, findsNothing);
-      expect(find.semantics.byLabel('History'), findsOne);
+      expect(find.semantics.byLabel('Profile'), findsOne);
 
       await tester.tap(navBall);
       await tester.pumpAndSettle();
@@ -138,6 +138,63 @@ void main() {
       expect(model.state.appearance, Appearance.dark);
     },
   );
+
+  test('dark is a neutral near-black, the reading type is 20, and light and system still build', () {
+    final dark = golfTheme(Brightness.dark);
+    final scheme = dark.colorScheme;
+    expect(dark.brightness, Brightness.dark);
+    expect(scheme.surface, nearBlack);
+    expect(dark.scaffoldBackgroundColor, scheme.surface);
+    // Elevation must not paint the seed back over the page.
+    expect(scheme.surfaceTint, nearBlack);
+    for (final color in <Color>[
+      scheme.surface,
+      scheme.surfaceDim,
+      scheme.surfaceBright,
+      scheme.surfaceContainerLowest,
+      scheme.surfaceContainerLow,
+      scheme.surfaceContainer,
+      scheme.surfaceContainerHigh,
+      scheme.surfaceContainerHighest,
+      scheme.onSurface,
+      scheme.onSurfaceVariant,
+      scheme.outline,
+      scheme.outlineVariant,
+      scheme.inverseSurface,
+      scheme.onInverseSurface,
+    ]) {
+      expect(color.r, color.g, reason: '$color');
+      expect(color.g, color.b, reason: '$color');
+    }
+    expect(scheme.onSurface.computeLuminance(), greaterThan(0.8));
+    expect(
+      scheme.primary,
+      ColorScheme.fromSeed(
+        seedColor: seed,
+        brightness: Brightness.dark,
+      ).primary,
+    );
+
+    final light = golfTheme(Brightness.light);
+    expect(light.brightness, Brightness.light);
+    expect(light.colorScheme.surface, isNot(nearBlack));
+
+    expect(captureType.fontSize, captureTypeSize);
+    expect(
+      captureType.fontFeatures,
+      contains(const FontFeature.tabularFigures()),
+    );
+    for (final brightness in Brightness.values) {
+      final text = golfTheme(brightness).textTheme;
+      // List roles stay Material's size. Capture screens apply [captureType].
+      expect(text.bodyLarge!.fontSize, isNot(captureTypeSize));
+      expect(text.titleMedium!.fontSize, isNot(captureTypeSize));
+    }
+
+    expect(themeModeOf(Appearance.dark), ThemeMode.dark);
+    expect(themeModeOf(Appearance.system), ThemeMode.system);
+    expect(themeModeOf(Appearance.light), ThemeMode.light);
+  });
 
   test('every theme sets numbers in tabular figures', () {
     for (final brightness in Brightness.values) {

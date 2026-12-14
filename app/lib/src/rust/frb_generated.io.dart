@@ -23,6 +23,7 @@ import 'third_party/app/api/profile.dart';
 import 'third_party/app/api/record.dart';
 import 'third_party/app/api/review.dart';
 import 'third_party/app/api/setup.dart';
+import 'third_party/app/api/tempo.dart';
 
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
@@ -73,6 +74,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BlendView dco_decode_box_autoadd_blend_view(dynamic raw);
+
+  @protected
+  CapturePhoto dco_decode_box_autoadd_capture_photo(dynamic raw);
+
+  @protected
+  CaptureStepView dco_decode_box_autoadd_capture_step_view(dynamic raw);
 
   @protected
   ChosenView dco_decode_box_autoadd_chosen_view(dynamic raw);
@@ -138,6 +145,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PowderIn dco_decode_box_autoadd_powder_in(dynamic raw);
 
   @protected
+  PowderOutcome dco_decode_box_autoadd_powder_outcome(dynamic raw);
+
+  @protected
   PowderProgressView dco_decode_box_autoadd_powder_progress_view(dynamic raw);
 
   @protected
@@ -148,6 +158,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ReadLog dco_decode_box_autoadd_read_log(dynamic raw);
+
+  @protected
+  RecordOutcome dco_decode_box_autoadd_record_outcome(dynamic raw);
 
   @protected
   (String, String) dco_decode_box_autoadd_record_string_string(dynamic raw);
@@ -171,7 +184,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TapeIn dco_decode_box_autoadd_tape_in(dynamic raw);
 
   @protected
+  TapeOutcome dco_decode_box_autoadd_tape_outcome(dynamic raw);
+
+  @protected
   TargetShape dco_decode_box_autoadd_target_shape(dynamic raw);
+
+  @protected
+  TempoBeeps dco_decode_box_autoadd_tempo_beeps(dynamic raw);
+
+  @protected
+  CaptureLadder dco_decode_capture_ladder(dynamic raw);
+
+  @protected
+  CapturePhoto dco_decode_capture_photo(dynamic raw);
+
+  @protected
+  CaptureRecord dco_decode_capture_record(dynamic raw);
+
+  @protected
+  CaptureStepView dco_decode_capture_step_view(dynamic raw);
 
   @protected
   CaptureView dco_decode_capture_view(dynamic raw);
@@ -486,6 +517,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   BlendView? dco_decode_opt_box_autoadd_blend_view(dynamic raw);
 
   @protected
+  CaptureStepView? dco_decode_opt_box_autoadd_capture_step_view(dynamic raw);
+
+  @protected
   ChosenView? dco_decode_opt_box_autoadd_chosen_view(dynamic raw);
 
   @protected
@@ -534,10 +568,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PatternView? dco_decode_opt_box_autoadd_pattern_view(dynamic raw);
 
   @protected
+  PhotoIn? dco_decode_opt_box_autoadd_photo_in(dynamic raw);
+
+  @protected
   PhotoTap? dco_decode_opt_box_autoadd_photo_tap(dynamic raw);
 
   @protected
   PlayerView? dco_decode_opt_box_autoadd_player_view(dynamic raw);
+
+  @protected
+  PowderIn? dco_decode_opt_box_autoadd_powder_in(dynamic raw);
+
+  @protected
+  PowderOutcome? dco_decode_opt_box_autoadd_powder_outcome(dynamic raw);
 
   @protected
   PowderProgressView? dco_decode_opt_box_autoadd_powder_progress_view(
@@ -549,6 +592,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ProgressView? dco_decode_opt_box_autoadd_progress_view(dynamic raw);
+
+  @protected
+  RecordOutcome? dco_decode_opt_box_autoadd_record_outcome(dynamic raw);
 
   @protected
   (String, String)? dco_decode_opt_box_autoadd_record_string_string(
@@ -568,7 +614,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   StripView? dco_decode_opt_box_autoadd_strip_view(dynamic raw);
 
   @protected
+  TapeIn? dco_decode_opt_box_autoadd_tape_in(dynamic raw);
+
+  @protected
+  TapeOutcome? dco_decode_opt_box_autoadd_tape_outcome(dynamic raw);
+
+  @protected
   TargetShape? dco_decode_opt_box_autoadd_target_shape(dynamic raw);
+
+  @protected
+  TempoBeeps? dco_decode_opt_box_autoadd_tempo_beeps(dynamic raw);
 
   @protected
   Float64List? dco_decode_opt_list_prim_f_64_strict(dynamic raw);
@@ -727,6 +782,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TargetShape dco_decode_target_shape(dynamic raw);
 
   @protected
+  TempoBeeps dco_decode_tempo_beeps(dynamic raw);
+
+  @protected
+  TempoPattern dco_decode_tempo_pattern(dynamic raw);
+
+  @protected
+  TempoSource dco_decode_tempo_source(dynamic raw);
+
+  @protected
   TopicView dco_decode_topic_view(dynamic raw);
 
   @protected
@@ -797,6 +861,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   BlendView sse_decode_box_autoadd_blend_view(SseDeserializer deserializer);
+
+  @protected
+  CapturePhoto sse_decode_box_autoadd_capture_photo(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  CaptureStepView sse_decode_box_autoadd_capture_step_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ChosenView sse_decode_box_autoadd_chosen_view(SseDeserializer deserializer);
@@ -876,6 +950,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PowderIn sse_decode_box_autoadd_powder_in(SseDeserializer deserializer);
 
   @protected
+  PowderOutcome sse_decode_box_autoadd_powder_outcome(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   PowderProgressView sse_decode_box_autoadd_powder_progress_view(
     SseDeserializer deserializer,
   );
@@ -890,6 +969,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ReadLog sse_decode_box_autoadd_read_log(SseDeserializer deserializer);
+
+  @protected
+  RecordOutcome sse_decode_box_autoadd_record_outcome(
+    SseDeserializer deserializer,
+  );
 
   @protected
   (String, String) sse_decode_box_autoadd_record_string_string(
@@ -917,7 +1001,25 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TapeIn sse_decode_box_autoadd_tape_in(SseDeserializer deserializer);
 
   @protected
+  TapeOutcome sse_decode_box_autoadd_tape_outcome(SseDeserializer deserializer);
+
+  @protected
   TargetShape sse_decode_box_autoadd_target_shape(SseDeserializer deserializer);
+
+  @protected
+  TempoBeeps sse_decode_box_autoadd_tempo_beeps(SseDeserializer deserializer);
+
+  @protected
+  CaptureLadder sse_decode_capture_ladder(SseDeserializer deserializer);
+
+  @protected
+  CapturePhoto sse_decode_capture_photo(SseDeserializer deserializer);
+
+  @protected
+  CaptureRecord sse_decode_capture_record(SseDeserializer deserializer);
+
+  @protected
+  CaptureStepView sse_decode_capture_step_view(SseDeserializer deserializer);
 
   @protected
   CaptureView sse_decode_capture_view(SseDeserializer deserializer);
@@ -1278,6 +1380,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  CaptureStepView? sse_decode_opt_box_autoadd_capture_step_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   ChosenView? sse_decode_opt_box_autoadd_chosen_view(
     SseDeserializer deserializer,
   );
@@ -1354,10 +1461,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  PhotoIn? sse_decode_opt_box_autoadd_photo_in(SseDeserializer deserializer);
+
+  @protected
   PhotoTap? sse_decode_opt_box_autoadd_photo_tap(SseDeserializer deserializer);
 
   @protected
   PlayerView? sse_decode_opt_box_autoadd_player_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  PowderIn? sse_decode_opt_box_autoadd_powder_in(SseDeserializer deserializer);
+
+  @protected
+  PowderOutcome? sse_decode_opt_box_autoadd_powder_outcome(
     SseDeserializer deserializer,
   );
 
@@ -1373,6 +1491,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   ProgressView? sse_decode_opt_box_autoadd_progress_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  RecordOutcome? sse_decode_opt_box_autoadd_record_outcome(
     SseDeserializer deserializer,
   );
 
@@ -1400,7 +1523,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  TapeIn? sse_decode_opt_box_autoadd_tape_in(SseDeserializer deserializer);
+
+  @protected
+  TapeOutcome? sse_decode_opt_box_autoadd_tape_outcome(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   TargetShape? sse_decode_opt_box_autoadd_target_shape(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TempoBeeps? sse_decode_opt_box_autoadd_tempo_beeps(
     SseDeserializer deserializer,
   );
 
@@ -1567,6 +1703,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   TargetShape sse_decode_target_shape(SseDeserializer deserializer);
 
   @protected
+  TempoBeeps sse_decode_tempo_beeps(SseDeserializer deserializer);
+
+  @protected
+  TempoPattern sse_decode_tempo_pattern(SseDeserializer deserializer);
+
+  @protected
+  TempoSource sse_decode_tempo_source(SseDeserializer deserializer);
+
+  @protected
   TopicView sse_decode_topic_view(SseDeserializer deserializer);
 
   @protected
@@ -1644,6 +1789,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_blend_view(
     BlendView self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_capture_photo(
+    CapturePhoto self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_capture_step_view(
+    CaptureStepView self,
     SseSerializer serializer,
   );
 
@@ -1765,6 +1922,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_box_autoadd_powder_outcome(
+    PowderOutcome self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_powder_progress_view(
     PowderProgressView self,
     SseSerializer serializer,
@@ -1784,6 +1947,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_box_autoadd_read_log(ReadLog self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_box_autoadd_record_outcome(
+    RecordOutcome self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_box_autoadd_record_string_string(
@@ -1825,8 +1994,35 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_box_autoadd_tape_in(TapeIn self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_tape_outcome(
+    TapeOutcome self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_box_autoadd_target_shape(
     TargetShape self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_tempo_beeps(
+    TempoBeeps self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_capture_ladder(CaptureLadder self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_capture_photo(CapturePhoto self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_capture_record(CaptureRecord self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_capture_step_view(
+    CaptureStepView self,
     SseSerializer serializer,
   );
 
@@ -2305,6 +2501,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_capture_step_view(
+    CaptureStepView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_chosen_view(
     ChosenView? self,
     SseSerializer serializer,
@@ -2398,6 +2600,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_photo_in(
+    PhotoIn? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_photo_tap(
     PhotoTap? self,
     SseSerializer serializer,
@@ -2406,6 +2614,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_player_view(
     PlayerView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_powder_in(
+    PowderIn? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_powder_outcome(
+    PowderOutcome? self,
     SseSerializer serializer,
   );
 
@@ -2424,6 +2644,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_progress_view(
     ProgressView? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_record_outcome(
+    RecordOutcome? self,
     SseSerializer serializer,
   );
 
@@ -2458,8 +2684,26 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_opt_box_autoadd_tape_in(
+    TapeIn? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_tape_outcome(
+    TapeOutcome? self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_opt_box_autoadd_target_shape(
     TargetShape? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_tempo_beeps(
+    TempoBeeps? self,
     SseSerializer serializer,
   );
 
@@ -2651,6 +2895,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_target_shape(TargetShape self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tempo_beeps(TempoBeeps self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tempo_pattern(TempoPattern self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tempo_source(TempoSource self, SseSerializer serializer);
 
   @protected
   void sse_encode_topic_view(TopicView self, SseSerializer serializer);

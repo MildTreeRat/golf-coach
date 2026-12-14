@@ -363,6 +363,10 @@ class AppModel extends ChangeNotifier {
   /// the model (P21's `RecordFlow`), so that a test's clock is the one clock.
   String now() => _now();
 
+  /// The clock [now] reads. A session built on this model stamps its first stored photo from it, so
+  /// the span's start and its end are one clock. [M50 P20]
+  DateTime Function() get clock => _clock;
+
   String _now() => rfc3339(_clock());
 
   /// Every event logged so far, each written after the one before.

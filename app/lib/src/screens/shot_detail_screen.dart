@@ -5,8 +5,8 @@ import '../state/app_model.dart';
 import '../widgets/shot_card.dart';
 import 'review_screen.dart';
 
-/// Push one shot's detail over History, completing once the golfer is back on the list, which History
-/// then reads again (P24 finding 5). [M38 P25]
+/// Push one shot's detail over the club's list, completing once the golfer is back on it, which
+/// Profile then reads again (P24 finding 5). [M38 P25]
 Future<void> showShotDetail(
   BuildContext context,
   AppModel model,
@@ -30,7 +30,8 @@ Future<void> showShotDetail(
 /// sheet's picks are, and the answer replaces what is shown. Each can be said again, which moves no
 /// byte but re-runs the analysis, so a tap on the club already chosen is also the repair of a lost
 /// analysis. A refusal shows as Rust's sentence and changes nothing. One action at a time: every control
-/// is disabled while one is out. Delete asks first, since nothing undoes it, and then goes back to History.
+/// is disabled while one is out. Delete asks first, since nothing undoes it, and then goes back to the
+/// club's list.
 ///
 /// **Editing values is the review, opened not forced**, even on a flagged shot. A flagged shot found here
 /// is one whose forced review was cut off by the app closing (P22 finding 6). Forcing it again here
@@ -156,7 +157,7 @@ class _ShotDetailScreenState extends State<ShotDetailScreen> {
       if (mounted) {
         setState(() => _detail = detail);
       }
-      // History reads again on the way back anyway. This is for whatever else shows the stores.
+      // Profile reads again on the way back anyway. This is for whatever else shows the stores.
       _model.shotsChanged();
     } on Refusal catch (refusal) {
       _model.logProblem('shot detail', refusal.message);

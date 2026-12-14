@@ -1,0 +1,8 @@
+{
+  "career_version": 5,
+  "note": "M50 P23: a club's low point reads its stored powder positions. The positions are not corpus swings, and no recorded vector holds a powder strike, so nothing pooled, no aggregate, no report and no grade moves. A profile built with no powder is the profile career_version 4 recorded. career_version moves 4 -> 5 on every storage, career, profile and mcp vector. Every value not listed here stays the one it was.",
+  "added": [],
+  "moved": [
+    "career_version"
+  ]
+}

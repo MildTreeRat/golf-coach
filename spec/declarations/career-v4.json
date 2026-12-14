@@ -1,0 +1,8 @@
+{
+  "career_version": 4,
+  "note": "M50 P22: a club's strike location reads its stored tape offsets. The offsets are not corpus swings, and no recorded vector holds a tape strike, so nothing pooled, no aggregate, no report and no grade moves. A profile built with no tape is the profile career_version 3 recorded. career_version moves 3 -> 4 on every storage, career, profile and mcp vector. Every value not listed here stays the one it was.",
+  "added": [],
+  "moved": [
+    "career_version"
+  ]
+}

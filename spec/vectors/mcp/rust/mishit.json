@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "results": [
       {
@@ -198,6 +198,26 @@
     "kind": "mcp",
     "note": "One 7 iron: five shots near 150 and a 22-yard top, which the automatic mishit rule holds out of the carry, so the club's carry dispersion counts 5 of its 6 shots while its ball-speed baseline counts all 6. No topic exists, for club-mixed-bag's reason. Recorded by Rust, not worked: no hand and no Python stands behind this case (oracle rust, the M29 plan's D9), so what it pins is stability, the tool's answer over a tree frozen Python answered every other tool over.",
     "oracle": "rust",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "spec/vectors/mcp/tools/mishit.json, input.roots and input.files, copied whole (tests/tools.rs holds them equal). expected is `golf-mcp answer-case`'s answer, written once by M29 P15."
   }
 }

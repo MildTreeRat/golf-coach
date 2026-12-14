@@ -8,16 +8,13 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/screens/club_screen.dart';
+import 'package:golf_app/src/screens/profile_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/club_drawers.dart';
-import 'package:golf_app/src/widgets/finding_list.dart';
 import 'package:golf_app/src/widgets/gear_view.dart';
-import 'package:golf_app/src/widgets/label_painter.dart';
-import 'package:golf_app/src/widgets/strip_painter.dart';
 
-import 'drill_progress_test.dart' as tape show clubView;
+import 'bag_screen_test.dart' show scene;
 import 'fakes.dart';
-import 'powder_progress_test.dart' as powder show clubView;
 import 'profile_test.dart' as profile show clubView;
 
 // The club view over the fake, with Swift's half mocked (the M45 plan's D8 to D10). [M45 P33]
@@ -105,40 +102,8 @@ final specs = ClubSpecsView(
   ],
 );
 
-/// The Profile tab's 7 iron, as the right drawer's two shot sections carry it.
+/// The Profile tab's 7 iron, the grade body under the drawn club.
 final shotClub = profile.clubView('7i');
-
-final numbers = ClubNumbersView(
-  nShots: shotClub.nShots,
-  shots: shotClub.shots,
-  numbers: shotClub.numbers,
-);
-
-final grades = ClubGradesView(
-  preamble: 'What a grade is, in Rust\'s words.',
-  nShots: shotClub.nShots,
-  shots: shotClub.shots,
-  topics: shotClub.topics,
-  noTopics: shotClub.noTopics,
-  blend: shotClub.blend,
-  strengths: shotClub.strengths,
-  weaknesses: shotClub.weaknesses,
-  nothingListed: shotClub.nothingListed,
-);
-
-ClubStatsView statsWith({
-  ProgressView? impact,
-  PowderProgressView? lowPoint,
-  ClubNumbersView? numbers,
-  ClubGradesView? grades,
-}) => ClubStatsView(
-  club: '7i',
-  recordedAt: recordedAt,
-  impact: impact,
-  lowPoint: lowPoint,
-  numbers: numbers,
-  grades: grades,
-);
 
 /// An image of [width] by [height] whose bytes say which it is, as Rust's would, which no Dart code
 /// reads.
@@ -292,26 +257,13 @@ void main() {
     matching: finder,
   );
 
-  Finder inStats(Finder finder) => find.descendant(
-    of: find.byKey(const ValueKey(('club', 'stats-drawer'))),
-    matching: finder,
-  );
-
   Future<void> openSpecs(WidgetTester tester) async {
     await tester.tap(find.byKey(const ValueKey(('club', 'open-specs'))));
     await tester.pumpAndSettle();
   }
 
-  Future<void> openStats(WidgetTester tester) async {
-    await tester.tap(find.byKey(const ValueKey(('club', 'open-stats'))));
-    await tester.pumpAndSettle();
-  }
-
-  bool hasStatsDrawer(WidgetTester tester) =>
-      tester.firstState<ScaffoldState>(find.byType(Scaffold)).hasEndDrawer;
-
   testWidgets(
-    'the screen asks Rust for both drawers and the face map with the club\'s own key, none of it in calls, and its back arrow goes back',
+    'the screen asks Rust for the specs and the face map with the club\'s own key, none of it in calls, and its back arrow goes back',
     (tester) async {
       final views = mockViews();
       final core = coreWith(specs: specs);
@@ -321,7 +273,6 @@ void main() {
         core.clubViewsRead,
         unorderedEquals([
           'clubViewSpecs 7i $recordedAt',
-          'clubViewStats 7i $recordedAt',
           'faceMap 7i $recordedAt',
         ]),
       );
@@ -469,168 +420,61 @@ void main() {
   );
 
   testWidgets(
-    'with no section from Rust the right drawer is not offered, by button or by edge, and neither is the toggle',
+    'there is no stats drawer, and with no face map there is no toggle',
     (tester) async {
       mockViews();
-      await pumpClub(tester, coreWith(specs: specs));
+      final core = coreWith(
+        specs: specs,
+        stats: 'A drill record on this phone cannot be read',
+      );
+      await pumpClub(tester, core);
       expect(find.byKey(const ValueKey(('club', 'open-stats'))), findsNothing);
-      expect(hasStatsDrawer(tester), isFalse);
+      expect(
+        find.byKey(const ValueKey(('club', 'stats-drawer'))),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey(('club-stats', 'impact'))),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey(('club-stats', 'low-point'))),
+        findsNothing,
+      );
+      expect(
+        core.clubViewsRead.where((call) => call.startsWith('clubViewStats')),
+        isEmpty,
+      );
       expect(find.byKey(const ValueKey(('club', 'face-toggle'))), findsNothing);
       expect(
         find.byKey(const ValueKey(('club', 'open-specs'))),
         findsOneWidget,
       );
+      expect(
+        tester.firstState<ScaffoldState>(find.byType(Scaffold)).hasEndDrawer,
+        isFalse,
+      );
     },
   );
 
-  testWidgets(
-    'a club with only a tape pattern draws only the impact section, its aimed strikes as dots and its practice ones as rings',
-    (tester) async {
-      mockViews();
-      await pumpClub(
-        tester,
-        coreWith(stats: statsWith(impact: tape.clubView())),
-      );
-      expect(hasStatsDrawer(tester), isTrue);
-      await openStats(tester);
-
-      expect(
-        inStats(find.byKey(const ValueKey(('club-stats', 'impact')))),
-        findsOneWidget,
-      );
-      for (final absent in ['low-point', 'numbers', 'grades']) {
-        expect(
-          inStats(find.byKey(ValueKey(('club-stats', absent)))),
-          findsNothing,
-          reason: absent,
-        );
-      }
-      for (final heading in [
-        ClubDrawerWords.lowPointTitle,
-        ClubDrawerWords.numbersTitle,
-        ClubDrawerWords.gradesTitle,
-      ]) {
-        expect(inStats(find.text(heading)), findsNothing, reason: heading);
-      }
-      final view = tape.clubView();
-      final label = tester.widget<LabelView>(
-        inStats(find.byKey(const ValueKey(('club-stats', 'label')))),
-      );
-      expect(label.dotNumbers, [1, 2, 4]);
-      expect(label.hollowDots, hasLength(2));
-      expect(label.centre, view.pattern!.centre);
-      expect(
-        label.heat,
-        isNull,
-        reason: 'the heat map is the face\'s, under the toggle',
-      );
-      for (final line in [
-        view.levelLine!,
-        view.pattern!.centreLine,
-        view.pattern!.spreadLine,
-        view.pattern!.r50Line,
-        view.leftSide,
-        view.rightSide,
-      ]) {
-        expect(inStats(find.text(line)), findsOneWidget, reason: line);
-      }
-    },
-  );
-
-  testWidgets(
-    'all four sections are drawn in D9\'s order, each from the parts its own tab draws with',
-    (tester) async {
-      mockViews();
-      await pumpClub(
-        tester,
-        coreWith(
-          stats: statsWith(
-            impact: tape.clubView(),
-            lowPoint: powder.clubView(),
-            numbers: numbers,
-            grades: grades,
-          ),
-        ),
-      );
-      await openStats(tester);
-      final scrollable = inStats(find.byType(Scrollable)).first;
-      // Each found by scrolling only down from the one before, and below it where both are on
-      // screen: so the four stand in this order and no other.
-      Finder? before;
-      for (final section in ['impact', 'low-point', 'numbers', 'grades']) {
-        final found = inStats(find.byKey(ValueKey(('club-stats', section))));
-        await tester.scrollUntilVisible(found, 120, scrollable: scrollable);
-        expect(found, findsOneWidget, reason: section);
-        if (before != null && before.evaluate().isNotEmpty) {
-          expect(
-            tester.getTopLeft(before).dy,
-            lessThan(tester.getTopLeft(found).dy),
-            reason: section,
-          );
-        }
-        before = found;
-        // Each drawn with its own tab's parts, read while it is on screen.
-        Finder part(Finder finder) =>
-            find.descendant(of: found, matching: finder);
-        switch (section) {
-          case 'low-point':
-            final strip = part(find.byType(StripDiagram));
-            await tester.scrollUntilVisible(strip, 120, scrollable: scrollable);
-            expect(
-              tester.widget<StripDiagram>(strip).bars,
-              hasLength(powder.clubView().bars.length),
-            );
-          case 'numbers':
-            final number = part(
-              find.byKey(ValueKey('number-${numbers.numbers.single.name}')),
-            );
-            await tester.scrollUntilVisible(
-              number,
-              120,
-              scrollable: scrollable,
-            );
-            expect(number, findsOneWidget);
-          case 'grades':
-            final list = part(find.byType(FindingList));
-            await tester.scrollUntilVisible(list, 120, scrollable: scrollable);
-            expect(list, findsOneWidget);
-        }
-      }
-    },
-  );
-
-  testWidgets(
-    'a refused drawer shows Rust\'s sentence in its place, and a refused right drawer is still offered',
-    (tester) async {
-      mockViews();
-      await pumpClub(
-        tester,
-        coreWith(
-          specs: '"aaron"\'s bag holds no 7i declared at $recordedAt',
-          stats: 'A drill record on this phone cannot be read',
-        ),
-      );
-      expect(hasStatsDrawer(tester), isTrue);
-      await openStats(tester);
-      expect(
-        inStats(find.text('A drill record on this phone cannot be read')),
-        findsOneWidget,
-      );
-      Navigator.of(tester.element(inStats(find.byType(ListView)))).pop();
-      await tester.pumpAndSettle();
-      await openSpecs(tester);
-      expect(
-        inSpecs(
-          find.text('"aaron"\'s bag holds no 7i declared at $recordedAt'),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        inSpecs(find.byKey(const ValueKey(('club-specs', 'scan')))),
-        findsOneWidget,
-      );
-    },
-  );
+  testWidgets('a refused specs drawer shows Rust\'s sentence in its place', (
+    tester,
+  ) async {
+    mockViews();
+    await pumpClub(
+      tester,
+      coreWith(specs: '"aaron"\'s bag holds no 7i declared at $recordedAt'),
+    );
+    await openSpecs(tester);
+    expect(
+      inSpecs(find.text('"aaron"\'s bag holds no 7i declared at $recordedAt')),
+      findsOneWidget,
+    );
+    expect(
+      inSpecs(find.byKey(const ValueKey(('club-specs', 'scan')))),
+      findsOneWidget,
+    );
+  });
 
   testWidgets(
     'Impact lays Rust\'s dots over the head\'s face and frames the head from in front, Heat map lays the heat, and Actual takes it off and frames the club again',
@@ -639,13 +483,7 @@ void main() {
       final face = faceMap(
         offFace: '1 strike landed off the drawn face and is not painted',
       );
-      await pumpClub(
-        tester,
-        coreWith(
-          stats: statsWith(impact: tape.clubView()),
-          face: face,
-        ),
-      );
+      await pumpClub(tester, coreWith(face: face));
       final view = views.single;
       expect(
         view.paints,
@@ -704,13 +542,7 @@ void main() {
     (tester) async {
       final views = mockViews();
       final face = faceMap(heat: false);
-      await pumpClub(
-        tester,
-        coreWith(
-          stats: statsWith(impact: tape.clubView()),
-          face: face,
-        ),
-      );
+      await pumpClub(tester, coreWith(face: face));
       await tester.tap(find.text(ClubScreen.impactLabel));
       await tester.pumpAndSettle();
       expect(find.byKey(const ValueKey(('club', 'face-shows'))), findsNothing);
@@ -732,13 +564,7 @@ void main() {
     'a double tap goes back to the start of what the face shows: the club\'s eye, or the face\'s once the strikes are on it',
     (tester) async {
       final views = mockViews();
-      await pumpClub(
-        tester,
-        coreWith(
-          stats: statsWith(impact: tape.clubView()),
-          face: faceMap(),
-        ),
-      );
+      await pumpClub(tester, coreWith(face: faceMap()));
       Future<void> doubleTap() async {
         final view = find.byType(GearView);
         await tester.tap(view);
@@ -761,15 +587,12 @@ void main() {
   );
 
   testWidgets(
-    'a club Rust did not draw has no view and no toggle, and both drawers still open',
+    'a club Rust did not draw has no view and no toggle, and the specs drawer still opens',
     (tester) async {
       final views = mockViews();
       await pumpClub(
         tester,
-        coreWith(
-          stats: statsWith(impact: tape.clubView()),
-          face: faceMap(),
-        ),
+        coreWith(face: faceMap()),
         shown: const SceneClubView(
           club: '7i',
           recordedAt: recordedAt,
@@ -781,11 +604,263 @@ void main() {
       );
       expect(views, isEmpty);
       expect(find.byKey(const ValueKey(('club', 'face-toggle'))), findsNothing);
-      await openStats(tester);
+      expect(find.byKey(const ValueKey(('club', 'open-stats'))), findsNothing);
       expect(
-        inStats(find.byKey(const ValueKey(('club-stats', 'impact')))),
+        find.byKey(const ValueKey(('club-stats', 'impact'))),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey(('club-stats', 'low-point'))),
+        findsNothing,
+      );
+      expect(
+        find.textContaining('Not drawn: a 99° iron is not one the shapes make'),
         findsOneWidget,
       );
+      await openSpecs(tester);
+      expect(
+        inSpecs(find.byKey(const ValueKey(('club-specs', 'scan')))),
+        findsOneWidget,
+      );
+    },
+  );
+
+  const tape = DrillClubView(
+    club: '7i',
+    category: 'mid_iron',
+    categoryName: 'Mid irons',
+    labelType: 'strikepro_iron',
+    canStart: true,
+    stage: DrillStage.ladder,
+    stageName: 'Ladder',
+    line: 'Level 3 of 7: 10 mm',
+  );
+  const powder = PowderClubView(
+    club: '7i',
+    category: 'mid_iron',
+    categoryName: 'Mid irons',
+    canStart: true,
+    stage: PowderStage.ladder,
+    stageName: 'Ladder',
+    line: 'Level 2 of 6: 1.0 in',
+  );
+
+  /// The grade route over [core], as a card, the strip or a scene tap opens it.
+  Future<void> pumpGrades(
+    WidgetTester tester,
+    FakeCore core, {
+    String clubId = '7i',
+    SceneClubView? focus,
+    ClubView? grade,
+    Future<ClubView?> Function()? spanGrades,
+    void Function(GlobalKey<NavigatorState> navigator)? onTape,
+  }) async {
+    tester.view
+      ..physicalSize = const Size(1206, 2622)
+      ..devicePixelRatio = 3;
+    addTearDown(tester.view.reset);
+    final model = AppModel(
+      core: core,
+      phone: FakePhone(camera: false),
+      random: Random(1),
+    );
+    await model.start();
+    final navigator = GlobalKey<NavigatorState>();
+    await tester.pumpWidget(
+      MaterialApp(navigatorKey: navigator, home: const SizedBox()),
+    );
+    navigator.currentState!.push(
+      MaterialPageRoute<void>(
+        builder: (_) => ClubGradeScreen(
+          model: model,
+          club: clubId,
+          focus: focus,
+          revision: ValueNotifier<int>(0),
+          look: () => ClubGradeLook(
+            club: clubId,
+            view: grade,
+            tape: tape,
+            powder: powder,
+          ),
+          onOpenShot: (_) async {},
+          onOpenTape: (_) => onTape?.call(navigator),
+          onOpenPowder: (_) {},
+          spanGrades: spanGrades,
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+  }
+
+  Finder gradeList() => find.byKey(const ValueKey('profile-grade-list'));
+
+  testWidgets(
+    'a club the scene holds is pinned over its grade body, with the specs drawer and the face toggle, and no stats drawer',
+    (tester) async {
+      final views = mockViews();
+      final face = faceMap();
+      final core = coreWith(specs: specs, face: face);
+      core.scenes['aaron'] = scene();
+      await pumpGrades(tester, core, grade: shotClub, focus: club);
+
+      expect(find.byType(ClubScreen), findsNothing);
+      expect(find.byType(GearView), findsOneWidget);
+      expect(
+        find.descendant(of: gradeList(), matching: find.byType(GearView)),
+        findsNothing,
+        reason: 'the drawn club stays out of the grade scroll',
+      );
+      expect(
+        tester.getBottomLeft(find.byType(GearView)).dy,
+        lessThanOrEqualTo(tester.getTopLeft(gradeList()).dy),
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('profile-heading'))).data,
+        '7i',
+      );
+      expect(
+        find.descendant(
+          of: gradeList(),
+          matching: find.byKey(const ValueKey('drill-progress')),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: gradeList(),
+          matching: find.byKey(const ValueKey('powder-progress')),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey(('club', 'open-specs'))),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(const ValueKey(('club', 'face-toggle'))),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey(('club', 'open-stats'))), findsNothing);
+      expect(
+        find.byKey(const ValueKey(('club', 'stats-drawer'))),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey(('club-stats', 'impact'))),
+        findsNothing,
+      );
+      expect(
+        find.byKey(const ValueKey(('club-stats', 'low-point'))),
+        findsNothing,
+      );
+      expect(
+        core.clubViewsRead.where((call) => call.startsWith('clubViewStats')),
+        isEmpty,
+      );
+
+      final pinned = tester.getTopLeft(find.byType(GearView)).dy;
+      await tester.drag(gradeList(), const Offset(0, -240));
+      await tester.pumpAndSettle();
+      expect(tester.getTopLeft(find.byType(GearView)).dy, pinned);
+
+      await tester.tap(find.text(ClubScreen.impactLabel));
+      await tester.pumpAndSettle();
+      expect(views.last.cameras.single, ClubScreen.faceCamera);
+
+      await openSpecs(tester);
+      expect(inSpecs(find.text('Loft')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'the strip keeps the span grades under the drawn club, and a window with no row has no view',
+    (tester) async {
+      mockViews();
+      final core = coreWith(face: faceMap());
+      core.scenes['aaron'] = scene();
+      final spanned = profile.clubView('7i', shots: 2);
+      await pumpGrades(
+        tester,
+        core,
+        focus: club,
+        spanGrades: () async => spanned,
+      );
+      expect(find.byType(GearView), findsOneWidget);
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('profile-shots'))).data,
+        spanned.shots,
+      );
+      expect(find.text(shotClub.shots), findsNothing);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await pumpGrades(tester, core, focus: club, spanGrades: () async => null);
+      expect(find.byType(GearView, skipOffstage: false), findsNothing);
+      expect(find.byKey(const ValueKey('profile-heading')), findsNothing);
+      expect(find.byKey(const ValueKey('profile-grade-list')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a club the scene does not hold is the grade body with no drawn club',
+    (tester) async {
+      mockViews();
+      final core = coreWith();
+      core.scenes['aaron'] = scene();
+      await pumpGrades(
+        tester,
+        core,
+        clubId: '3w',
+        grade: profile.clubView('3w'),
+      );
+      expect(find.byType(GearView, skipOffstage: false), findsNothing);
+      expect(find.byKey(const ValueKey(('club', 'open-specs'))), findsNothing);
+      expect(find.byKey(const ValueKey(('club', 'face-toggle'))), findsNothing);
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('profile-heading'))).data,
+        '3w',
+      );
+      expect(
+        find.descendant(
+          of: gradeList(),
+          matching: find.byKey(const ValueKey('drill-progress')),
+        ),
+        findsOneWidget,
+      );
+    },
+  );
+
+  testWidgets(
+    'the club view is let go while a route covers it, and comes back when that route goes',
+    (tester) async {
+      mockViews();
+      final core = coreWith(face: faceMap());
+      core.scenes['aaron'] = scene();
+      await pumpGrades(
+        tester,
+        core,
+        grade: shotClub,
+        focus: club,
+        onTape: (navigator) {
+          navigator.currentState!.push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  Scaffold(appBar: AppBar(), body: const Text('tape screen')),
+            ),
+          );
+        },
+      );
+      expect(find.byType(GearView), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('drill-progress')));
+      await tester.pumpAndSettle();
+      expect(find.text('tape screen'), findsOneWidget);
+      expect(find.byType(GearView, skipOffstage: false), findsNothing);
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      expect(find.text('tape screen'), findsNothing);
+      expect(find.byType(GearView), findsOneWidget);
     },
   );
 }

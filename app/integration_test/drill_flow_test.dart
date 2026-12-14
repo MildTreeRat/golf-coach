@@ -181,7 +181,7 @@ Future<void> waitFor(
 
 /// The drill is idle: its shutter is on the page and takes a tap.
 bool idle(WidgetTester tester) {
-  final shutter = byKey('drill-shutter');
+  final shutter = byKey('shutter');
   return shutter.evaluate().isNotEmpty &&
       tester.widget<ButtonStyleButton>(shutter).onPressed != null;
 }
@@ -306,7 +306,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(GolfNav),
-          matching: find.bySemanticsLabel('Drills'),
+          matching: find.bySemanticsLabel('Improve'),
         ),
       );
       await tester.pump();
@@ -315,23 +315,11 @@ void main() {
       await tester.pump(GolfNav.rollDuration ~/ 2 + frame);
       await waitFor(
         tester,
-        () => byKey('drill-topic-impact').evaluate().isNotEmpty,
+        () => byKey('capture-switch-impact_tape').evaluate().isNotEmpty,
       );
       await tester.pumpAndSettle();
-
-      await tester.tap(byKey('drill-topic-impact'));
-      await tester.pumpAndSettle();
-      await tester.tap(byKey('drill-method-tape'));
-      final seven = byKey('drill-club-$club');
-      await waitFor(tester, () => seven.evaluate().isNotEmpty);
-      await tester.pumpAndSettle();
-      expect(
-        tester.widget<ListTile>(seven).enabled,
-        isTrue,
-        reason: 'a mid iron takes the iron label',
-      );
-      await tester.tap(seven);
-      await waitFor(tester, () => idle(tester));
+      await tester.tap(byKey('capture-switch-impact_tape'));
+      await waitFor(tester, () => byKey('drill-block').evaluate().isNotEmpty);
       expect(textOf(tester, 'drill-block'), endsWith('Baseline: 0 of 10'));
 
       final report = StringBuffer()
@@ -354,7 +342,7 @@ void main() {
         final scene = drawn[n];
         phone.photos.add(photos[n]);
         final started = DateTime.now();
-        await tester.tap(byKey('drill-shutter'));
+        await tester.tap(byKey('shutter'));
         await tester.pump();
         await waitFor(tester, () => idle(tester), what: 'photo $n');
         final first = shownOutcome(tester);

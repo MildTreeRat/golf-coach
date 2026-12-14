@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
+import 'package:golf_app/src/phone/phone.dart' show CameraAnswer, CameraLibrary;
 import 'package:golf_app/src/rust/frb_generated.dart';
 import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/profile_screen.dart';
@@ -24,8 +25,9 @@ import 'package:integration_test/integration_test.dart';
 
 import '../test/fakes.dart' show goTo;
 import 'export_test.dart' show zipEntries, sameBytes;
-import 'record_test.dart'
-    show TestPhone, capturedAt, libraryReady, pumpWhile, storedShots;
+import 'profile_test.dart'
+    show bagScroll, gradeScroll, liftClear, scrollTo, waitFor;
+import 'record_test.dart' show TestPhone, capturedAt, pumpWhile, storedShots;
 import 'setup_test.dart' show clubRow, pumpUntil, setLoft;
 import 'shot_actions_test.dart' show tapShown;
 import 'test_host.dart';
@@ -34,9 +36,10 @@ import 'test_host.dart';
 //
 // Each earlier integration test starts from a root it built through the facade and drives one tab. This
 // one starts from nothing and goes the way a golfer does, through the widgets alone: first-run setup, the
-// club, the six captures as one library batch read by the Simulator's iOS Vision, a review of anything
-// flagged, one value corrected from History's detail screen, History, Profile, and Settings' Export. So it
-// is the first run to reach the detail screen and the Profile tab from Vision reads (P25 finding 7, P26
+// club, the six captures through the launch-monitor camera's From library, read by the Simulator's iOS
+// Vision, a review of anything flagged, one value corrected from the club's shot on Profile, and
+// Settings' Export. So it is
+// the first run to reach the detail screen and the Profile tab from Vision reads (P25 finding 7, P26
 // finding 7), and the first to export a `.app/reads.jsonl` the bay report can count (P27 finding 2).
 //
 // The zip the share is handed is copied to `target/m38/whole-flow.zip`, and `app/tool/whole_flow.sh`
@@ -60,12 +63,22 @@ const zipOut = 'target/m38/whole-flow.zip';
 
 /// [TestPhone] with Documents one level down, so the scratch stands where the app's container does and
 /// the `tmp/export/` beside Documents is the scratch's own (P27 finding 5), and a share that copies the
-/// zip out and says it went. The library still hands over copies, under the scratch's `tmp/library/`.
+/// zip out and says it went. From library on the session camera hands over copies, under the
+/// scratch's `tmp/library/`.
 class WholeFlowPhone extends TestPhone {
   WholeFlowPhone(super.scratch);
 
   /// Every path [share] was handed, in order.
   final List<String> shared = [];
+
+  /// The shutter is the way in. [TestPhone] reports no camera, which hides it.
+  @override
+  Future<bool> cameraAvailable() async => true;
+
+  /// The launch-monitor camera's From library: the copies [picks] names, oldest as queued.
+  @override
+  Future<CameraAnswer> capture({required String prompt}) async =>
+      CameraLibrary(await pickPhotos());
 
   @override
   Future<String> documentsDir() async => '$scratch/Documents';
@@ -79,6 +92,10 @@ class WholeFlowPhone extends TestPhone {
 }
 
 Finder byKey(String key) => find.byKey(ValueKey(key));
+
+/// The shutter can take another photo. False while the six are being read.
+bool shutterIdle(WidgetTester tester) =>
+    tester.widget<ButtonStyleButton>(byKey('shutter')).onPressed != null;
 
 String textOf(WidgetTester tester, Finder finder) => tester
     .widget<Text>(
@@ -112,7 +129,7 @@ void main() {
   setUpAll(() async => RustLib.init());
 
   testWidgets(
-    'from a fresh root: setup, a club, the six captures, a correction, History, Profile and an export',
+    'from a fresh root: setup, a club, the six captures, a correction from the club\'s shot, Profile and an export',
     (tester) async {
       expect(
         repo,
@@ -171,7 +188,9 @@ void main() {
       // The club, through the change sheet. Setup sets none (P19 finding 10).
       await pumpUntil(tester, find.byType(RecordScreen));
       await pumpUntil(tester, find.text('$name · No club · Fundamentals'));
-      expect(byKey('shutter'), findsNothing);
+      // A camera, so the shutter shows. From library stays off this page.
+      await pumpUntil(tester, byKey('shutter'));
+      expect(byKey('library'), findsNothing);
       await tester.tap(byKey('change'));
       await pumpUntil(tester, find.byType(ChangeSheet));
       await tester.pumpAndSettle();
@@ -188,36 +207,50 @@ void main() {
       await pumpUntil(tester, find.text('$name · 7i · Fundamentals'));
       await tester.pumpAndSettle();
 
-      // The six as one library batch, with no challenge on (P23 finding 6). Anything flagged is a forced
-      // review once the batch's last photo is in (C14), and it is saved as it stands: what a golfer does
-      // when the card agrees with the screen. None of the six read flagged on the Simulator (P21 finding
-      // 2), so this branch is expected to do nothing, and the count is held to the log either way.
+      // The six through the launch-monitor camera's From library, with no challenge on (P23 finding
+      // 6). The switch is what makes the shutter ask the camera; the phone answers with these copies.
+      // Anything flagged is a forced review once the batch's last photo is in, and it is saved as it
+      // stands. None of the six read flagged on the Simulator (P21 finding 2), so that branch is
+      // expected to do nothing, and the count is held to the log either way.
+      await tester.tap(byKey('capture-switch-launch_monitor'));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SwitchListTile>(byKey('capture-switch-launch_monitor'))
+            .value,
+        isTrue,
+      );
       phone.picks.add(captures);
-      await tester.tap(byKey('library'));
-      await pumpUntil(tester, byKey('batch'));
+      await tester.tap(byKey('shutter'));
       final reviewed = <String>{};
       final deadline = DateTime.now().add(const Duration(seconds: 120));
-      // A review covers the Record tab, whose library button is then offstage, so it is asked first.
-      while (find.byType(ReviewScreen).evaluate().isNotEmpty ||
-          !libraryReady(tester)) {
+      var started = false;
+      // A review covers the Record tab, so it is asked before the shutter, which is then offstage.
+      // The shutter stays disabled from the tap until the six are in.
+      while (true) {
         if (DateTime.now().isAfter(deadline)) {
           fail('the batch had not finished after 120 s');
         }
         final review = find.byType(ReviewScreen);
         if (review.evaluate().isNotEmpty) {
+          started = true;
           final screen = tester.widget<ReviewScreen>(review);
           expect(screen.forced, isTrue, reason: 'only a flag opens one here');
           if (reviewed.add(screen.card.swingId)) {
-            // Past the route's slide, and not with `pumpAndSettle`, which the busy bar beneath keeps
-            // from returning (P24 finding 7).
+            // Past the route's slide, and not with `pumpAndSettle`, which a read still in flight
+            // keeps from returning (P24 finding 7).
             await tester.pump(const Duration(milliseconds: 600));
             await tester.tap(byKey('review-save'));
           }
+        } else if (!shutterIdle(tester)) {
+          started = true;
+        } else if (started) {
+          break;
         }
         await tester.pump(const Duration(milliseconds: 50));
       }
-      expect(byKey('batch'), findsNothing);
-      expect(cardOf('${captures.length}'), findsOneWidget);
+      expect(byKey('library'), findsNothing);
+      expect(byKey('landed-$session-${captures.length}'), findsOneWidget);
 
       final lines = [
         for (final line in File(
@@ -249,14 +282,33 @@ void main() {
       final readCarry = asRead['$session-1']!['carry_distance'] as double?;
       expect(readCarry, isNotNull, reason: 'IMG_2889 reads its carry');
 
-      // History, then one value corrected from shot 1's detail screen: run sheet step 8's path.
+      // The card opens the grade route. The shot row is in that list; the home is the
+      // header and the cards. The scene has to pin before the card is where a tap lands.
+      Future<void> openSevenIron() async {
+        await scrollTo(tester, byKey('profile-card-7i'), bagScroll());
+        await liftClear(tester, byKey('profile-card-7i'), bagScroll());
+        await tester.tap(byKey('profile-card-7i'));
+        await waitFor(tester, byKey('profile-heading'));
+        await waitFor(
+          tester,
+          find.byKey(const ValueKey(('club', 'open-specs'))),
+        );
+        await tester.pumpAndSettle();
+      }
+
       await tester.pumpAndSettle();
-      await goTo(tester, 'History', settle: false);
-      await pumpUntil(tester, byKey('session-$session'));
+      await goTo(tester, 'Profile', settle: false);
+      await waitFor(tester, byKey('profile-you'));
+      await waitFor(
+        tester,
+        find.byKey(const ValueKey(('gear', 'hand')), skipOffstage: false),
+      );
+      await tester.pumpAndSettle();
       final listed = await core.listSessions(root: root, playerId: playerId);
       expect(listed.map((each) => each.sessionId), [session]);
       expect(listed.single.rows, hasLength(captures.length));
-      await scrollIn(tester, 'history-list', rowFor('1'));
+      await openSevenIron();
+      await scrollTo(tester, rowFor('1'), gradeScroll());
       await tapShown(tester, rowFor('1'));
       await pumpUntil(tester, find.byType(ShotDetailScreen));
       await pumpUntil(tester, cardOf('1'));
@@ -296,7 +348,14 @@ void main() {
         find.descendant(of: carryRow, matching: find.text('corrected')),
         findsOneWidget,
       );
-      await tapShown(tester, find.byType(BackButton));
+      // The club route under this detail has its own back button.
+      await tapShown(
+        tester,
+        find.descendant(
+          of: find.byType(ShotDetailScreen),
+          matching: find.byType(BackButton),
+        ),
+      );
       await pumpWhile(
         tester,
         () =>
@@ -314,7 +373,7 @@ void main() {
       expect(corrections.keys, ['carry_distance']);
       expect(double.parse(corrections['carry_distance']! as String), readCarry);
 
-      // History agrees with `list_sessions` after the edit: shot 1 alone is marked corrected, and its
+      // The club's row agrees with `list_sessions` after the edit: shot 1 alone is marked corrected, and its
       // carry on screen is the typed one.
       final after = await core.listSessions(root: root, playerId: playerId);
       final rows = {for (final row in after.single.rows) row.swingId: row};
@@ -334,26 +393,29 @@ void main() {
       );
       expect(rows['1']!.carryDisplay, contains('123'));
 
-      // Profile: the 7i and the player, as real Rust grades the six Vision reads.
+      // The home, then that same grade list, then the player. Six Vision reads, so
+      // neither the header nor the card has a blend mean. Player's heading is on the
+      // body the header pushes; the route covers the ball, so it closes before Settings.
       final profile = await core.gradedProfile(root: root, playerId: playerId);
       expect(profile.clubs.map((club) => club.club), ['7i']);
       final club = profile.clubs.single;
       expect(club.nShots, captures.length);
+      await tester.pageBack();
       await tester.pumpAndSettle();
-      await goTo(tester, 'Profile', settle: false);
-      await pumpUntil(tester, byKey('profile-heading'));
-      await tester.pumpAndSettle();
-      expect(textOf(tester, byKey('profile-heading')), '7i');
-      expect(textOf(tester, byKey('profile-shots')), club.shots);
-      expect(byKey('pick-player'), findsOneWidget);
+      expect(textOf(tester, byKey('profile-you')), name);
+      expect(byKey('profile-you-blend'), findsNothing);
+      expect(byKey('profile-heading'), findsNothing);
+      expect(byKey('pick-player'), findsNothing);
+      await scrollTo(tester, byKey('profile-card-7i'), bagScroll());
+      expect(byKey('profile-card-7i'), findsOneWidget);
+      expect(byKey('profile-card-7i-blend'), findsNothing);
       final carryNumber = club.numbers.singleWhere(
         (row) => row.name == 'carry_distance_yds',
       );
-      await scrollIn(
-        tester,
-        'profile-list',
-        byKey('number-carry_distance_yds'),
-      );
+      await openSevenIron();
+      expect(textOf(tester, byKey('profile-heading')), '7i');
+      expect(textOf(tester, byKey('profile-shots')), club.shots);
+      await scrollTo(tester, byKey('number-carry_distance_yds'), gradeScroll());
       expect(
         textOf(
           tester,
@@ -365,11 +427,15 @@ void main() {
         carryNumber.center,
         reason: 'a mean clears at 5, and there are 6, the corrected carry among them',
       );
-      await scrollIn(tester, 'profile-list', byKey('pick-player'), up: true);
-      await tester.tap(byKey('pick-player'));
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('profile-you'));
+      await waitFor(tester, byKey('profile-heading'));
       await tester.pumpAndSettle();
       expect(textOf(tester, byKey('profile-heading')), ProfileScreen.player);
       expect(textOf(tester, byKey('profile-shots')), profile.player!.shots);
+      await tester.pageBack();
+      await tester.pumpAndSettle();
 
       // Settings' Export, through the phone's share, which copies the zip out for the script.
       final zipFile = File('$repo/$zipOut');

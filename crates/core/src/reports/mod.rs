@@ -62,7 +62,9 @@ use storage::bag_store::BagStore;
 use storage::corpus::{read_corpus, EngineVersions};
 use storage::golfer_store::{slugify, GolferStore};
 
-use crate::profile::run_profile;
+use crate::profile::{
+    run_profile_and_bag_profile_for_span_with_tape, stored_powder_positions, stored_tape_offsets,
+};
 
 /// What a report prints, as Python's `print` writes it into a `StringIO`: one line per call, each
 /// with its `"\n"`.
@@ -475,16 +477,35 @@ pub fn answer(verb: Verb, request: &Request, versions: EngineVersions) -> Answer
                     stdout += &club_profile::club_profile(&built, display_name, verbose, club);
                 }
             }
-            Verb::Profile => match run_profile(&corpus, bags.get(player_id).as_ref()) {
-                Ok(built) if request.json => {
-                    documents.push(json!({"display_name": display_name, "profile": built}));
+            Verb::Profile => {
+                let (tape, powder) = request
+                    .dirs
+                    .sessions
+                    .parent()
+                    .map(|root| {
+                        (
+                            stored_tape_offsets(root, player_id),
+                            stored_powder_positions(root, player_id),
+                        )
+                    })
+                    .unwrap_or_default();
+                match run_profile_and_bag_profile_for_span_with_tape(
+                    &corpus,
+                    bags.get(player_id).as_ref(),
+                    None,
+                    &tape,
+                    &powder,
+                ) {
+                    Ok((built, _)) if request.json => {
+                        documents.push(json!({"display_name": display_name, "profile": built}));
+                    }
+                    Ok((built, _)) => stdout += &profile::profile(&built, display_name, club),
+                    Err(refused) => {
+                        stderr += &refused_profile(display_name, player_id, &refused);
+                        code = 1;
+                    }
                 }
-                Ok(built) => stdout += &profile::profile(&built, display_name, club),
-                Err(refused) => {
-                    stderr += &refused_profile(display_name, player_id, &refused);
-                    code = 1;
-                }
-            },
+            }
         }
     }
     if request.json {

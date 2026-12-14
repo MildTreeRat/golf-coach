@@ -58,15 +58,20 @@
 //! - **The same label**: no new spot is `no_new_mark`. One or two new spots are read, each in its own
 //!   right (C10: two are a photo missed). A new spot cut by the label's edge makes the photo
 //!   `mark_clipped`, even beside a whole one, since a reading of the whole one alone would leave a
-//!   strike uncounted and unrecorded. A new spot too long to be one mark, or more than two, needs
-//!   a pick.
+//!   strike uncounted and unrecorded. A streak on that edge longer than [`FRINGE_ELONGATION`] is
+//!   the outline's fringe, not a strike, and is left out (M49). One only a little longer than a
+//!   single mark, and the only new ink, is read at its centre (P6). Two balls that touch across a
+//!   neck thinner than [`SPLIT_NECK_MM`] are read as two strikes. A new spot too long to be one
+//!   mark, or more than two, needs a pick.
 //!
 //! # What it cannot tell
 //!
-//! - **A strike landing nearly on an old mark.** Only the crescent it adds is newly dark, and under
-//!   [`PART_MIN_AREA_MM2`] the spot holds an old mark alone. For two marks 5 mm in radius that is a
-//!   strike within about 1.2 mm of the old one's centre, which comes out `no_new_mark`. A pending
-//!   `no_new_mark` can still be picked (C15).
+//! - **A strike landing on an old mark and adding only a sliver.** The new ink is the crescent
+//!   outside the old mark. Since M49 that crescent is read when it holds [`DIFF_OPEN_RADIUS_MM`]'s
+//!   disc and covers at least a mark's area ([`MARK_MIN_AREA_MM2`](super::MARK_MIN_AREA_MM2)): two
+//!   marks 5 mm in radius with centres 4.5 mm apart leave a patch about 4.5 mm thick, and it is read
+//!   at that patch. A crescent under a mark's area is still `no_new_mark`. A pending `no_new_mark`
+//!   can still be picked (C15).
 //! - **A strike over an old mark that darkens it.** The renderer lays a mark over a mark as the same
 //!   colour, so the synthetic tests never see this. A real strike may darken an old mark, and the
 //!   change would then show it as new there, holding both: an overlap, and a pick.
@@ -89,9 +94,9 @@
 
 use super::mark::{
     darkening, on_a_fresh_label, spot_pixels, wide_dark, Fresh, Interior, White,
-    MARK_MAX_ELONGATION, MARK_MIN_CONTRAST, MARK_OPEN_RADIUS_MM,
+    MARK_MAX_ELONGATION, MARK_MIN_AREA_MM2, MARK_MIN_CONTRAST,
 };
-use super::orient::opening;
+use super::orient::{opening, squared_distance};
 #[cfg(doc)]
 use super::{find_marks, CROP_PX_PER_MM};
 use super::{Crop, CropGrid, LabelType, Spot};
@@ -110,6 +115,18 @@ use crate::frame::Frame;
 /// shift found there was 0. A real fit's error is unknown, and a shift beyond the search is refused
 /// rather than taken at its edge. P29 brackets it at `[1, 4]`.
 pub const DIFF_SEARCH_MM: f64 = 2.0;
+
+/// The radius of the disc the difference is opened by, millimetres. [M49 P1]
+///
+/// Not the mark finder's [`MARK_OPEN_RADIUS_MM`](super::MARK_OPEN_RADIUS_MM). That disc strips the
+/// logo from one photo, and it is wider than the crescent a strike leaves on an old mark: two marks
+/// 5 mm in radius with centres 4.5 mm apart leave a patch about 4.5 mm thick, and a 6 mm disc cannot
+/// sit in it, so the patch came back with no new mark. The logo has already cancelled in the
+/// difference. What remains to eat is the fringe an old mark shows when it is photographed twice,
+/// at most 0.06 mm² round its edge (P12). A disc of this radius takes a sliver under a millimetre
+/// wide and still sits inside that crescent. Above about 2 mm the crescent loses its inscribed disc
+/// and the miss returns.
+pub const DIFF_OPEN_RADIUS_MM: f64 = 0.5;
 
 /// The least area, square millimetres, of a spot's newly dark part for the spot to hold something
 /// new, and of its part on a previous mark for it to hold an old one.
@@ -143,6 +160,43 @@ pub const ALIGN_MAX_SHARE: f64 = 0.7;
 /// here. Half, because a mark that stayed is all of it there, give or take its edge, and one on a
 /// label that was peeled off is none of it, unless a new mark happens to land on its place.
 const OLD_PRESENT_SHARE: f64 = 0.5;
+
+/// A clipped new mark longer than this is the outline's fringe, not a strike. [M49 P6]
+///
+/// P1 left out the tilted-driver streaks it measured, elongation 2.14 and longer, by comparing
+/// with [`MARK_MAX_ELONGATION`] (2.0). A strike the edge cuts can sit between the two: the
+/// comparison then said `no_new_mark` of a patch that is there. `ba90-45` is that patch, 73 mm²,
+/// elongation 2.05, its centre 3.25 mm from the tap. This floor stays under the shortest streak
+/// P1 measured and over that strike. A shorter clipped mark is still the edge's question.
+const FRINGE_ELONGATION: f64 = 2.12;
+
+/// The least area, square millimetres, of that in-between mark before it is read. [M49 P6]
+///
+/// A drawn mark 5 mm in radius, centred 1 mm inside the edge, leaves 41.8 mm² on the iron and
+/// must stay an ask: half of it is off the label. A whole patch is larger. `ba90-45` is 73 mm².
+/// Below this the in-between mark is left out with the fringe, which is what that drawn mark was.
+const EDGE_STRIKE_MIN_AREA_MM2: f64 = 60.0;
+
+/// How long a clipped ball may be before it is the outline, not the strike. [M49 P6]
+///
+/// `ba90-57` and `ba90-131` are balls the edge cuts: 89 mm² at elongation 3.20 and 78 mm² at
+/// 3.01, each larger than the interior mark beside it and each centre inside 5 mm of the tap.
+/// The fringe floor (2.12) left them out with the streaks, and the smaller mark was read instead.
+/// This stays under the long outline streaks P1 measured (up to 5.6) and under `ba90-142`'s
+/// streak at 7.58. A clipped mark in the band is read only when it is larger than every mark the
+/// fringe rule would have kept, so a streak that is not the largest ink is still left out.
+const CUT_BALL_ELONGATION: f64 = 3.40;
+
+/// The most area, square millimetres, of a second mark that is a speck beside a much larger one.
+/// [M49 P6]
+///
+/// `ba90-96` reads a 170 mm² ball 3 mm from the tap and a 34 mm² mark on the other side of the
+/// label. The small one is just over a mark's minimum (30) and about a fifth of the ball. Two
+/// strikes are still read when the smaller one is a ball of its own.
+const SPECK_MAX_MM2: f64 = 36.0;
+
+/// How many times the ball a speck must sit under before it is left out. `ba90-96` is about five.
+const SPECK_RATIO: f64 = 4.0;
 
 /// A shift is scored only where this share of this crop's aligning pixels have a partner in the
 /// previous crop. Every shift in reach leaves most of a label to compare.
@@ -253,16 +307,86 @@ impl Change {
             let spots: Vec<Spot> = self.spots.iter().map(|(spot, _)| *spot).collect();
             return fresh(&spots);
         }
-        let new = &self.new_marks;
+        // A streak along the outline is cut by the edge and longer than [`FRINGE_ELONGATION`].
+        // The mark finder's disc used to eat it; the smaller disc that keeps a crescent on an old
+        // mark keeps the streak too, and treating it as `mark_clipped` would hide the strike
+        // beside it (M49). A mark the edge cuts that is only a little over
+        // [`MARK_MAX_ELONGATION`] is that strike when it is the only new ink, and is read at its
+        // centre (P6). A shorter clipped mark is still the edge's question. A gap mark beside
+        // another is left out, so it does not hide the other.
+        let in_between = |spot: &Spot| {
+            spot.clipped
+                && spot.elongation > MARK_MAX_ELONGATION
+                && spot.elongation <= FRINGE_ELONGATION
+        };
+        // A half-off mark sits in that gap and is smaller than a whole patch. It stays out, so
+        // the drawn edge is still an ask. A whole patch is the strike.
+        let edge_strike =
+            |spot: &Spot| in_between(spot) && spot.area_mm2 >= EDGE_STRIKE_MIN_AREA_MM2;
+        let fringe = |spot: &Spot| {
+            (spot.clipped && spot.elongation > FRINGE_ELONGATION)
+                || (in_between(spot) && !edge_strike(spot))
+        };
+        let others = self
+            .new_marks
+            .iter()
+            .filter(|spot| !fringe(spot) && !edge_strike(spot))
+            .count();
+        let mut new: Vec<Spot> = self
+            .new_marks
+            .iter()
+            .copied()
+            .filter(|spot| !fringe(spot) && !(edge_strike(spot) && others > 0))
+            .collect();
+        // A ball the edge cuts sits past the fringe floor and was dropped, so the smaller mark
+        // beside it was read. It is the strike when it is the largest new ink (P6). A lone one,
+        // or one no larger than the mark already kept, stays with the streaks.
+        let cut_ball = |spot: &Spot| {
+            spot.clipped
+                && spot.area_mm2 >= EDGE_STRIKE_MIN_AREA_MM2
+                && spot.elongation > FRINGE_ELONGATION
+                && spot.elongation <= CUT_BALL_ELONGATION
+        };
+        if let Some(ball) = self
+            .new_marks
+            .iter()
+            .copied()
+            .filter(cut_ball)
+            .max_by(|left, right| left.area_mm2.total_cmp(&right.area_mm2))
+        {
+            let smaller_noise =
+                !new.is_empty() && new.iter().all(|spot| spot.area_mm2 < ball.area_mm2);
+            if smaller_noise {
+                new = vec![ball];
+            }
+        }
+        // A speck on the other side of a much larger ball is not a second strike (P6). Two
+        // ball-sized marks are still both read.
+        if new.len() == 2 {
+            let big = usize::from(new[1].area_mm2 > new[0].area_mm2);
+            let small = 1 - big;
+            if new[small].area_mm2 <= SPECK_MAX_MM2
+                && new[big].area_mm2 >= SPECK_RATIO * new[small].area_mm2
+            {
+                new = vec![new[big]];
+            }
+        }
         if new.is_empty() {
             Newest::Unmarked
+        } else if new.len() == 1 && (edge_strike(&new[0]) || cut_ball(&new[0])) {
+            // The cut ball is clipped, and longer than the one-mark cap. It is still the strike:
+            // returning `Clipped` here would hide the centre the rule just chose.
+            Newest::Marks {
+                spots: new,
+                new_label: false,
+            }
         } else if new.iter().any(|spot| spot.clipped) {
             Newest::Clipped
         } else if new.len() > 2 || new.iter().any(|s| s.elongation > MARK_MAX_ELONGATION) {
             Newest::Pick
         } else {
             Newest::Marks {
-                spots: new.clone(),
+                spots: new,
                 new_label: false,
             }
         }
@@ -315,6 +439,433 @@ pub fn diff_marks(crop: &Crop, previous: &Frame, label: &LabelType) -> Result<Ch
     diff_measured(crop, &Measured::of(crop, label)?, previous, label)
 }
 
+/// Pixels darkened by [`MARK_MIN_CONTRAST`] against the aligned previous crop, before and after
+/// [`DIFF_OPEN_RADIUS_MM`]'s opening. The same two steps [`diff_marks`] builds a new mark from.
+/// A count, not a reading: no constant moves. [M49 P5]
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct NewInk {
+    /// The crop, before the opening, square millimetres.
+    pub crop_before_mm2: f64,
+    /// The crop, after the opening.
+    pub crop_after_mm2: f64,
+    /// Pixels inside the disc about `at`, before the opening.
+    pub at_tap_before_mm2: f64,
+    /// Those the opening keeps.
+    pub at_tap_after_mm2: f64,
+    /// The largest pre-opening component that meets the disc, its whole area. 0 when none does.
+    pub patch_before_mm2: f64,
+    /// How much of that component the opening keeps.
+    pub patch_after_mm2: f64,
+    /// The largest opened component that meets that patch. What the area floor would see of it.
+    pub patch_opened_mm2: f64,
+    /// Distance from `at` to the nearest pre-opening darkened pixel. Infinite when the crop has none.
+    pub nearest_mm: f64,
+    /// The pre-opening component that holds that nearest pixel, its whole area. 0 when the crop
+    /// has no new ink.
+    pub nearest_patch_mm2: f64,
+    /// How much of that component the opening keeps.
+    pub nearest_patch_after_mm2: f64,
+    /// Its centroid in the printed frame. `None` when the crop has no new ink.
+    pub nearest_centre_mm: Option<[f64; 2]>,
+}
+
+/// Count the new ink [`diff_marks`] would see, over the crop and inside a disc.
+///
+/// `at_printed_mm` is a point in the printed frame (a tap, once the hand's flips are undone) and
+/// `radius_mm` is the disc about it. The darkening is [`MARK_MIN_CONTRAST`] against the aligned
+/// previous crop, not raw luminance, and the opening is [`DIFF_OPEN_RADIUS_MM`]. Read-only.
+/// [M49 P5]
+///
+/// # Panics
+///
+/// When `radius_mm` is negative or not finite. The caller names the disc; a bad radius is a
+/// wiring bug (`docs/CODE_STANDARDS.md` R8).
+pub fn count_new_ink(
+    crop: &Crop,
+    previous: &Frame,
+    label: &LabelType,
+    at_printed_mm: [f64; 2],
+    radius_mm: f64,
+) -> Result<NewInk, DiffMiss> {
+    assert!(
+        radius_mm.is_finite() && radius_mm >= 0.0,
+        "the disc about a tap must be a finite radius that is not negative, not {radius_mm}"
+    );
+    same_grid(crop, previous)?;
+    let now = Measured::of(crop, label)?;
+    let compared = compare(crop, &now, previous, label)?;
+    Ok(ink_near(&compared, at_printed_mm, radius_mm))
+}
+
+/// One opened new-ink component: its centroid, and where it is thickest. [M49 P6]
+///
+/// The centroid is what a mark is read at. A tail pulls it off the ball, and two balls that touch
+/// share one centroid. The peak is the pixel farthest from the component's edge. `others` are
+/// further thickness peaks at least a ball apart, strongest first, each with the thinnest point
+/// on the widest path back to the strongest peak. Printed frame, as
+/// [`NewInk::nearest_centre_mm`]. A count of shape, not a reading.
+#[derive(Debug, Clone, PartialEq)]
+struct InkPeak {
+    /// The component's centroid.
+    pub centre_mm: [f64; 2],
+    /// The thickest pixel.
+    pub peak_mm: [f64; 2],
+    /// The component, square millimetres.
+    pub area_mm2: f64,
+    /// How far the thickest pixel is from the edge, millimetres.
+    pub radius_mm: f64,
+    /// Other peaks at least [`PEAK_APART_MM`] from each one already kept.
+    pub others: Vec<SidePeak>,
+}
+
+/// A lesser thickness peak of one component, and the neck back to the strongest. [M49 P6]
+#[derive(Debug, Clone, PartialEq)]
+struct SidePeak {
+    /// The peak, printed frame.
+    pub at_mm: [f64; 2],
+    /// How far it is from the component's edge, millimetres.
+    pub radius_mm: f64,
+    /// The thinnest point on the widest path to the strongest peak, millimetres.
+    pub saddle_mm: f64,
+}
+
+/// Two balls in one component are at least this far apart before both peaks are kept.
+const PEAK_APART_MM: f64 = 8.0;
+
+/// How thick a lesser peak must be before a thin neck makes it a second ball. [M49 P6]
+///
+/// `ba90-111` is two stored strikes in one patch: the smaller is 2.27 mm thick.
+/// `ba90-142`'s tail is 0.72 mm and is not a ball. A lump on `ba90-57`'s ball is 1.90 mm.
+const SPLIT_MIN_RADIUS_MM: f64 = 2.0;
+
+/// The thickest neck at which that peak is read as its own strike. [M49 P6]
+///
+/// `ba90-111` joins across 0.54 mm. `ba90-96` is one strike: its lump joins across 1.20 mm,
+/// and lowering this to meet that lump would cut a ball that already lands within 5 mm.
+const SPLIT_NECK_MM: f64 = 0.8;
+
+/// The thickness peaks of the new ink [`diff_marks`] would read. The same opened mask. Read-only.
+fn ink_peaks(crop: &Crop, previous: &Frame, label: &LabelType) -> Result<Vec<InkPeak>, DiffMiss> {
+    same_grid(crop, previous)?;
+    let now = Measured::of(crop, label)?;
+    let compared = compare(crop, &now, previous, label)?;
+    let grid = compared.grid;
+    let (width, height) = (grid.width, grid.height);
+    let outside: Vec<bool> = compared.after.iter().map(|pixel| !pixel).collect();
+    let distance = squared_distance(&outside, width, height);
+    let min_area = (MARK_MIN_AREA_MM2 * grid.px_per_mm * grid.px_per_mm).ceil() as usize;
+    let mut seen = vec![false; width * height];
+    let mut peaks = Vec::new();
+    for start in 0..width * height {
+        if !compared.after[start] || seen[start] {
+            continue;
+        }
+        let pixels = flood(&compared.after, width, height, start, &mut seen);
+        if pixels.len() < min_area {
+            continue;
+        }
+        let (mut sx, mut sy) = (0.0, 0.0);
+        let mut thickest = pixels[0];
+        for &pixel in &pixels {
+            let [x, y] = [(pixel % width) as f64 + 0.5, (pixel / width) as f64 + 0.5];
+            sx += x;
+            sy += y;
+            if distance[pixel] > distance[thickest] {
+                thickest = pixel;
+            }
+        }
+        let count = pixels.len() as f64;
+        let kept = kept_peaks(
+            &distance,
+            &compared.after,
+            &pixels,
+            width,
+            height,
+            PEAK_APART_MM * grid.px_per_mm,
+        );
+        let to_mm = |pixel: usize| {
+            grid.to_label_mm([(pixel % width) as f64 + 0.5, (pixel / width) as f64 + 0.5])
+        };
+        let radius_of = |pixel: usize| distance[pixel].sqrt() / grid.px_per_mm;
+        let radii: Vec<f64> = kept.iter().copied().map(radius_of).collect();
+        let (necks, _) = necks_and_lobes(
+            &distance,
+            width,
+            height,
+            &pixels,
+            &kept,
+            &radii,
+            grid.px_per_mm,
+        );
+        let others = kept
+            .iter()
+            .copied()
+            .enumerate()
+            .filter(|&(_, pixel)| pixel != thickest)
+            .map(|(index, pixel)| SidePeak {
+                at_mm: to_mm(pixel),
+                radius_mm: radius_of(pixel),
+                saddle_mm: necks[index] / grid.px_per_mm,
+            })
+            .collect();
+        peaks.push(InkPeak {
+            centre_mm: grid.to_label_mm([sx / count, sy / count]),
+            peak_mm: to_mm(thickest),
+            area_mm2: count / (grid.px_per_mm * grid.px_per_mm),
+            radius_mm: radius_of(thickest),
+            others,
+        });
+    }
+    Ok(peaks)
+}
+
+/// Necks back to the thickest peak, in pixels, and the pixels of each lobe the split rule
+/// takes off that peak. The transform stores squared distance. Peaks are added from thick to
+/// thin and joined as 4-connected pixels, the same neighbourhood [`flood`] uses, so a curved
+/// bridge counts. A lobe is a lesser peak at least [`SPLIT_MIN_RADIUS_MM`] thick whose neck is
+/// at most [`SPLIT_NECK_MM`].
+fn necks_and_lobes(
+    distance: &[f64],
+    width: usize,
+    height: usize,
+    pixels: &[usize],
+    kept: &[usize],
+    radius_mm: &[f64],
+    px_per_mm: f64,
+) -> (Vec<f64>, Vec<Vec<usize>>) {
+    let mut order = pixels.to_vec();
+    order.sort_by(|&left, &right| distance[right].total_cmp(&distance[left]));
+    #[derive(Default)]
+    struct Group {
+        peaks: Vec<usize>,
+        pixels: Vec<usize>,
+    }
+    let n = width * height;
+    let mut parent: Vec<usize> = (0..n).collect();
+    let mut added = vec![false; n];
+    let mut groups: Vec<Group> = (0..n)
+        .map(|_| Group {
+            peaks: Vec::new(),
+            pixels: Vec::new(),
+        })
+        .collect();
+    for (index, &pixel) in kept.iter().enumerate() {
+        groups[pixel].peaks.push(index);
+    }
+    let mut neck = vec![0.0; kept.len()];
+    let mut joined = vec![false; kept.len()];
+    let mut lobes = Vec::new();
+    for pixel in order {
+        added[pixel] = true;
+        parent[pixel] = pixel;
+        groups[pixel].pixels.push(pixel);
+        let x = pixel % width;
+        let y = pixel / width;
+        let mut neighbours = Vec::with_capacity(4);
+        if x > 0 {
+            neighbours.push(pixel - 1);
+        }
+        if x + 1 < width {
+            neighbours.push(pixel + 1);
+        }
+        if y > 0 {
+            neighbours.push(pixel - width);
+        }
+        if y + 1 < height {
+            neighbours.push(pixel + width);
+        }
+        for next in neighbours {
+            if !added[next] {
+                continue;
+            }
+            let left = compress(&mut parent, pixel);
+            let right = compress(&mut parent, next);
+            if left == right {
+                continue;
+            }
+            parent[right] = left;
+            let incoming = std::mem::take(&mut groups[right]);
+            let left_thickest = groups[left].peaks.contains(&0);
+            let right_thickest = incoming.peaks.contains(&0);
+            if left_thickest != right_thickest {
+                let side_is_incoming = left_thickest;
+                let side_peaks: Vec<usize> = if side_is_incoming {
+                    incoming.peaks.clone()
+                } else {
+                    groups[left].peaks.clone()
+                };
+                let here_mm = distance[pixel].sqrt() / px_per_mm;
+                let mut split = false;
+                for &index in &side_peaks {
+                    if index != 0 && !joined[index] {
+                        neck[index] = distance[pixel].sqrt();
+                        joined[index] = true;
+                        if radius_mm[index] >= SPLIT_MIN_RADIUS_MM && here_mm <= SPLIT_NECK_MM {
+                            split = true;
+                        }
+                    }
+                }
+                if split {
+                    lobes.push(if side_is_incoming {
+                        incoming.pixels.clone()
+                    } else {
+                        groups[left].pixels.clone()
+                    });
+                }
+            }
+            groups[left].peaks.extend(incoming.peaks);
+            groups[left].pixels.extend(incoming.pixels);
+        }
+    }
+    (neck, lobes)
+}
+
+fn kept_peaks(
+    distance: &[f64],
+    mask: &[bool],
+    pixels: &[usize],
+    width: usize,
+    height: usize,
+    apart_px: f64,
+) -> Vec<usize> {
+    let mut local: Vec<usize> = pixels
+        .iter()
+        .copied()
+        .filter(|&pixel| {
+            let x = pixel % width;
+            let y = pixel / width;
+            let here = distance[pixel];
+            (x.saturating_sub(1)..=(x + 1).min(width - 1)).all(|nx| {
+                (y.saturating_sub(1)..=(y + 1).min(height - 1)).all(|ny| {
+                    let next = ny * width + nx;
+                    !mask[next] || distance[next] <= here
+                })
+            })
+        })
+        .collect();
+    local.sort_by(|&left, &right| distance[right].total_cmp(&distance[left]));
+    let mut kept = Vec::new();
+    for pixel in local {
+        let [x, y] = [(pixel % width) as f64 + 0.5, (pixel / width) as f64 + 0.5];
+        let clear = kept.iter().all(|&other: &usize| {
+            let [ox, oy] = [(other % width) as f64 + 0.5, (other / width) as f64 + 0.5];
+            (x - ox).hypot(y - oy) >= apart_px
+        });
+        if clear {
+            kept.push(pixel);
+        }
+    }
+    kept
+}
+
+/// One spot per ball. A lobe [`necks_and_lobes`] splits off is its own spot when it still
+/// covers a mark's area; the pixels it leaves keep the rest. A patch with no such lobe is
+/// unchanged.
+fn separate_joined_balls(
+    field: &[f64],
+    mask: &[bool],
+    interior: &Interior,
+    grid: CropGrid,
+    parts: Vec<(Spot, Vec<usize>)>,
+) -> Vec<Spot> {
+    let (width, height) = (grid.width, grid.height);
+    let outside: Vec<bool> = mask.iter().copied().map(|pixel| !pixel).collect();
+    let distance = squared_distance(&outside, width, height);
+    let mut marks = Vec::new();
+    for (spot, pixels) in parts {
+        let kept = kept_peaks(
+            &distance,
+            mask,
+            &pixels,
+            width,
+            height,
+            PEAK_APART_MM * grid.px_per_mm,
+        );
+        let radii: Vec<f64> = kept
+            .iter()
+            .map(|&pixel| distance[pixel].sqrt() / grid.px_per_mm)
+            .collect();
+        let (_, lobes) = necks_and_lobes(
+            &distance,
+            width,
+            height,
+            &pixels,
+            &kept,
+            &radii,
+            grid.px_per_mm,
+        );
+        if lobes.is_empty() {
+            marks.push(spot);
+            continue;
+        }
+        let mut claimed = vec![false; width * height];
+        for lobe in &lobes {
+            for &pixel in lobe {
+                claimed[pixel] = true;
+            }
+        }
+        let main: Vec<usize> = pixels
+            .into_iter()
+            .filter(|&pixel| !claimed[pixel])
+            .collect();
+        for (lobe, part) in
+            std::iter::once((false, main)).chain(lobes.into_iter().map(|lobe| (true, lobe)))
+        {
+            let mut piece = vec![false; width * height];
+            for pixel in part {
+                piece[pixel] = true;
+            }
+            marks.extend(spot_pixels(field, &piece, interior, grid).into_iter().map(
+                |(mut piece, _)| {
+                    // [`Change::newest`] sends a mark longer than one ball to a pick. The neck
+                    // already decided this lobe is one ball: `ba90-111`'s is 37 mm² at
+                    // elongation 2.83, and its centre is on the tap. The cap is that decision's
+                    // threshold, not this piece's shape.
+                    if lobe && piece.elongation > MARK_MAX_ELONGATION {
+                        piece.elongation = MARK_MAX_ELONGATION;
+                    }
+                    piece
+                },
+            ));
+        }
+    }
+    marks
+}
+
+/// Whether a ball is centred within `radius_mm` of `at_printed_mm` on both axes.
+///
+/// A ball is the thickest peak of a new patch, at least [`SPLIT_MIN_RADIUS_MM`] thick, or a
+/// lesser peak the split rule would read on its own. A tail thinner than that is not a ball,
+/// so a tap on it is not a place the comparison has to land. Printed frame, as [`count_new_ink`].
+pub fn ball_within(
+    crop: &Crop,
+    previous: &Frame,
+    label: &LabelType,
+    at_printed_mm: [f64; 2],
+    radius_mm: f64,
+) -> Result<bool, DiffMiss> {
+    let near = |at: [f64; 2]| {
+        (at[0] - at_printed_mm[0]).abs() <= radius_mm
+            && (at[1] - at_printed_mm[1]).abs() <= radius_mm
+    };
+    Ok(ink_peaks(crop, previous, label)?.iter().any(|peak| {
+        (peak.radius_mm >= SPLIT_MIN_RADIUS_MM && near(peak.peak_mm))
+            || peak.others.iter().any(|side| {
+                side.radius_mm >= SPLIT_MIN_RADIUS_MM
+                    && side.saddle_mm <= SPLIT_NECK_MM
+                    && near(side.at_mm)
+            })
+    }))
+}
+
+fn compress(parent: &mut [usize], mut at: usize) -> usize {
+    while parent[at] != at {
+        parent[at] = parent[parent[at]];
+        at = parent[at];
+    }
+    at
+}
+
 fn same_grid(crop: &Crop, previous: &Frame) -> Result<(), DiffMiss> {
     let grid = crop.grid;
     let same = previous.width == grid.width && previous.height == grid.height;
@@ -332,6 +883,24 @@ pub(super) fn diff_measured(
     previous: &Frame,
     label: &LabelType,
 ) -> Result<Change, DiffMiss> {
+    Ok(compare(crop, now, previous, label)?.change)
+}
+
+/// The diff and the new-ink masks it was read from, so the counter and the reading share one
+/// darkening.
+struct Compared {
+    change: Change,
+    before: Vec<bool>,
+    after: Vec<bool>,
+    grid: CropGrid,
+}
+
+fn compare(
+    crop: &Crop,
+    now: &Measured,
+    previous: &Frame,
+    label: &LabelType,
+) -> Result<Compared, DiffMiss> {
     same_grid(crop, previous)?;
     let grid = crop.grid;
     let before = Crop {
@@ -408,7 +977,10 @@ pub(super) fn diff_measured(
         })
         .collect();
     // What is newly inked: inked here by a mark's step more than at the aligned place before, on
-    // both labels' interiors, opened as a mark is, and taken in components. [M47 P4]
+    // both labels' interiors, opened by [`DIFF_OPEN_RADIUS_MM`] rather than the mark finder's disc
+    // (that disc is wider than a crescent on an old mark, M49), and taken in components. A smaller
+    // disc also keeps a thin fringe at the label's edge; [`MARK_MIN_AREA_MM2`] still drops it.
+    // [M47 P4; M49 P1]
     let newly: Vec<bool> = (0..grid.width * grid.height)
         .map(|at| {
             now.interior.holds(at)
@@ -422,20 +994,179 @@ pub(super) fn diff_measured(
         &newly,
         grid.width,
         grid.height,
-        MARK_OPEN_RADIUS_MM * grid.px_per_mm,
+        DIFF_OPEN_RADIUS_MM * grid.px_per_mm,
     );
-    let new_marks = spot_pixels(&now.darkening, &wide_new, &now.interior, grid)
-        .into_iter()
-        .map(|(spot, _)| spot)
-        .collect();
-    Ok(Change {
-        shift_px: shift,
-        residual: aligned.residual,
-        match_share: aligned.match_share,
-        old,
-        spots,
-        new_marks,
+    let new_marks = separate_joined_balls(
+        &now.darkening,
+        &wide_new,
+        &now.interior,
+        grid,
+        spot_pixels(&now.darkening, &wide_new, &now.interior, grid),
+    );
+    Ok(Compared {
+        change: Change {
+            shift_px: shift,
+            residual: aligned.residual,
+            match_share: aligned.match_share,
+            old,
+            spots,
+            new_marks,
+        },
+        before: newly,
+        after: wide_new,
+        grid,
     })
+}
+
+/// The areas [`NewInk`] names, from the masks [`compare`] already opened.
+fn ink_near(compared: &Compared, at_printed_mm: [f64; 2], radius_mm: f64) -> NewInk {
+    let grid = compared.grid;
+    let (width, height) = (grid.width, grid.height);
+    let n = width * height;
+    let at = grid.to_crop_px(at_printed_mm);
+    let radius_px = radius_mm * grid.px_per_mm;
+    let radius_sq = radius_px * radius_px;
+    let centre =
+        |index: usize| -> [f64; 2] { [(index % width) as f64 + 0.5, (index / width) as f64 + 0.5] };
+    let in_disc = |index: usize| {
+        let [x, y] = centre(index);
+        let (dx, dy) = (x - at[0], y - at[1]);
+        dx * dx + dy * dy <= radius_sq
+    };
+    let mut crop_before = 0usize;
+    let mut crop_after = 0usize;
+    let mut at_tap_before = 0usize;
+    let mut at_tap_after = 0usize;
+    let mut nearest = f64::INFINITY;
+    let mut nearest_at = None;
+    let mut disc = vec![false; n];
+    for index in 0..n {
+        let darkened = compared.before[index];
+        let kept = compared.after[index];
+        crop_before += usize::from(darkened);
+        crop_after += usize::from(kept);
+        if !darkened {
+            continue;
+        }
+        let [x, y] = centre(index);
+        let distance = (x - at[0]).hypot(y - at[1]) / grid.px_per_mm;
+        if distance < nearest {
+            nearest = distance;
+            nearest_at = Some(index);
+        }
+        if in_disc(index) {
+            disc[index] = true;
+            at_tap_before += 1;
+            at_tap_after += usize::from(kept);
+        }
+    }
+    let (nearest_patch, nearest_patch_after, nearest_centre) = match nearest_at {
+        None => (0, 0, None),
+        Some(start) => {
+            let mut seen = vec![false; n];
+            let pixels = flood(&compared.before, width, height, start, &mut seen);
+            let kept = pixels
+                .iter()
+                .filter(|&&pixel| compared.after[pixel])
+                .count();
+            let (mut sx, mut sy) = (0.0, 0.0);
+            for &pixel in &pixels {
+                let [x, y] = centre(pixel);
+                sx += x;
+                sy += y;
+            }
+            let count = pixels.len() as f64;
+            (
+                pixels.len(),
+                kept,
+                Some(grid.to_label_mm([sx / count, sy / count])),
+            )
+        }
+    };
+    let mut seen = vec![false; n];
+    let mut patch = vec![false; n];
+    let mut patch_count = 0usize;
+    for start in 0..n {
+        if !compared.before[start] || seen[start] {
+            continue;
+        }
+        let pixels = flood(&compared.before, width, height, start, &mut seen);
+        let meets = pixels.iter().any(|&pixel| disc[pixel]);
+        if meets && pixels.len() > patch_count {
+            patch.fill(false);
+            for &pixel in &pixels {
+                patch[pixel] = true;
+            }
+            patch_count = pixels.len();
+        }
+    }
+    let patch_after = patch
+        .iter()
+        .zip(&compared.after)
+        .filter(|(&in_patch, &kept)| in_patch && kept)
+        .count();
+    let mut seen = vec![false; n];
+    let mut patch_opened = 0usize;
+    for start in 0..n {
+        if !compared.after[start] || seen[start] {
+            continue;
+        }
+        let pixels = flood(&compared.after, width, height, start, &mut seen);
+        if patch_count > 0 && pixels.iter().any(|&pixel| patch[pixel]) {
+            patch_opened = patch_opened.max(pixels.len());
+        }
+    }
+    let mm2 = |count: usize| count as f64 / (grid.px_per_mm * grid.px_per_mm);
+    NewInk {
+        crop_before_mm2: mm2(crop_before),
+        crop_after_mm2: mm2(crop_after),
+        at_tap_before_mm2: mm2(at_tap_before),
+        at_tap_after_mm2: mm2(at_tap_after),
+        patch_before_mm2: mm2(patch_count),
+        patch_after_mm2: mm2(patch_after),
+        patch_opened_mm2: mm2(patch_opened),
+        nearest_mm: nearest,
+        nearest_patch_mm2: mm2(nearest_patch),
+        nearest_patch_after_mm2: mm2(nearest_patch_after),
+        nearest_centre_mm: nearest_centre,
+    }
+}
+
+/// One 4-connected component of `mask`, starting at `start`, which the caller has not yet seen.
+fn flood(
+    mask: &[bool],
+    width: usize,
+    height: usize,
+    start: usize,
+    seen: &mut [bool],
+) -> Vec<usize> {
+    let mut stack = vec![start];
+    let mut pixels = Vec::new();
+    seen[start] = true;
+    while let Some(at) = stack.pop() {
+        pixels.push(at);
+        let x = at % width;
+        let y = at / width;
+        let mut push = |next: usize| {
+            if mask[next] && !seen[next] {
+                seen[next] = true;
+                stack.push(next);
+            }
+        };
+        if x > 0 {
+            push(at - 1);
+        }
+        if x + 1 < width {
+            push(at + 1);
+        }
+        if y > 0 {
+            push(at - width);
+        }
+        if y + 1 < height {
+            push(at + width);
+        }
+    }
+    pixels
 }
 
 /// One level of the alignment's pyramid: a darkening, `NaN` where a pixel does not align, so that
@@ -698,6 +1429,115 @@ mod tests {
             Newest::Clipped
         );
         assert_eq!(change(&[true], &[old], &[long]).newest(), Newest::Pick);
+        // Alone, a clipped mark only a little over the one-mark cap is the strike (P6). A
+        // shorter one is still the edge's question. A longer one is the outline and is left out,
+        // including when a whole mark sits beside it.
+        let gap = Spot {
+            clipped: true,
+            elongation: (MARK_MAX_ELONGATION + FRINGE_ELONGATION) / 2.0,
+            area_mm2: EDGE_STRIKE_MIN_AREA_MM2,
+            ..spot([4.0, -10.0])
+        };
+        let half_off = Spot {
+            area_mm2: EDGE_STRIKE_MIN_AREA_MM2 - 1.0,
+            ..gap
+        };
+        assert_eq!(
+            change(&[true], &[old], &[half_off]).newest(),
+            Newest::Unmarked
+        );
+        assert!(matches!(
+            change(&[true], &[old], &[gap]).newest(),
+            Newest::Marks {
+                new_label: false,
+                ..
+            }
+        ));
+        assert_eq!(
+            change(&[true], &[old], &[clipped]).newest(),
+            Newest::Clipped
+        );
+        let streak = Spot {
+            clipped: true,
+            elongation: FRINGE_ELONGATION + 0.5,
+            ..spot([0.0, -14.0])
+        };
+        let beside = spot([1.0, 2.0]);
+        assert_eq!(
+            change(&[true], &[old], &[streak]).newest(),
+            Newest::Unmarked
+        );
+        assert_eq!(
+            change(&[true], &[old], &[beside, streak]).newest(),
+            Newest::Marks {
+                spots: vec![beside],
+                new_label: false
+            }
+        );
+        assert_eq!(
+            change(&[true], &[old], &[beside, gap]).newest(),
+            Newest::Marks {
+                spots: vec![beside],
+                new_label: false
+            }
+        );
+        // A ball the edge cuts, larger than the interior mark, is the strike (ba90-57, ba90-131).
+        // One no larger than the mark already kept stays out, so a streak does not hide it.
+        let cut = Spot {
+            clipped: true,
+            elongation: 3.20,
+            area_mm2: 89.0,
+            ..spot([5.9, -11.1])
+        };
+        let noise = Spot {
+            area_mm2: 33.0,
+            ..spot([-2.2, -5.3])
+        };
+        assert_eq!(
+            change(&[true], &[old], &[noise, cut]).newest(),
+            Newest::Marks {
+                spots: vec![cut],
+                new_label: false
+            }
+        );
+        let bigger = Spot {
+            area_mm2: 120.0,
+            ..spot([1.0, 2.0])
+        };
+        assert_eq!(
+            change(&[true], &[old], &[bigger, cut]).newest(),
+            Newest::Marks {
+                spots: vec![bigger],
+                new_label: false
+            }
+        );
+        let past = Spot {
+            elongation: CUT_BALL_ELONGATION + 0.1,
+            ..cut
+        };
+        assert_eq!(
+            change(&[true], &[old], &[noise, past]).newest(),
+            Newest::Marks {
+                spots: vec![noise],
+                new_label: false
+            }
+        );
+        // A speck beside a much larger ball is not a second strike (ba90-96). Two balls are.
+        let ball = Spot {
+            area_mm2: 170.0,
+            ..spot([-18.5, 1.9])
+        };
+        let speck = Spot {
+            area_mm2: 34.0,
+            ..spot([21.7, 8.8])
+        };
+        assert_eq!(
+            change(&[true], &[old], &[ball, speck]).newest(),
+            Newest::Marks {
+                spots: vec![ball],
+                new_label: false
+            }
+        );
     }
 
     fn level(width: usize, height: usize, f: impl Fn(i64, i64) -> f64) -> Level {

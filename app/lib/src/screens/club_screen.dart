@@ -12,45 +12,12 @@ enum FaceShows { actual, dots, heat }
 /// A club as the bag scene draws it: Rust's words for it, and its head and shaft nodes. [M45 P37]
 typedef DrawnClub = ({SceneClubView club, List<GearNodeView> nodes});
 
-/// One club alone, as the bag screen opens it from the fanned row, its row in the list, or the
-/// past-clubs shelf (the M45 plan's D7 and D14). [M45 P31]
+/// One club alone, as setup's bag screen opens it, and as the ball's drawer opens it. [M45 P31]
 ///
-/// **The club fills the screen** (D8): Rust's words for it at the top, its head and shaft drawn where
-/// they were made, in the club's own address frame (`GearViewNode.matrix` `null`), so it stands as at
-/// address with its face toward the eye, and the controls at the foot. **Since P33 two drawers slide
-/// in from the edges** (D8): the left is what the club is (`club_view_specs`, with the scan prompt at
-/// its foot, D3), the right what the golfer did with it (`club_view_stats`, D9), both opened with
-/// [club]'s `club` and `recorded_at`, and each opened by its button or by a drag in from its edge. And
-/// **the Actual / Impact toggle** (D10) paints the club's tape strikes on its face, Rust's own images
-/// laid over the head's `face` group (`face_map`, C10).
-///
-/// What is offered follows Rust's answers alone: **the right drawer is offered when it has a section
-/// to show** (C9's last rule), or a refusal, which is never shown as no data; **the toggle when the
-/// face map is there**, which Rust answers exactly when the right drawer's impact section is (P26's
-/// finding 8), so the two cannot disagree. **The left drawer is offered for every club**, which goes
-/// past C9's rule as P25's finding 9 left it to: a club whose spec states nothing still has its title,
-/// the line saying it was drawn from typical values, and the scan prompt, and that club is the one
-/// most likely to be drawn wrong.
-///
-/// With the strikes shown, the framing is held to the head and the eye goes straight in front of the
-/// face (`faceCamera`), since the club framed whole leaves its face a few points across. A double tap
-/// goes back to that state's start, as the bag screen's does.
-///
-/// A club Rust did not draw has no node, and the screen shows its words alone: its row's line says
-/// why it is not drawn, and its left drawer the same line.
-///
-/// **While another screen covers this one, its view is let go** [M45 P36], from when that screen has
-/// slid in until it starts to slide away, by this route's own `secondaryAnimation`, as the ball's
-/// view does (P34's finding 4), so only the screen on top draws (P31's finding). The scan screen is
-/// the first pushed over it. The view made again starts as [_send] leaves it: the face painted and
-/// framed as [_shows] says, the eye at that state's start.
-///
-/// **And since P37 it is drawn again from a fresh scene once uncovered** ([readAgain]), since the
-/// screen that covered it may have fitted a scan, or drawn one in the head's place, or put the drawn
-/// head back. A head drawn from the golfer's scan has Rust's line for it under the title, and **no
-/// Actual / Impact toggle**: the strikes are painted on the drawn head's `face` group, which a scan
-/// has none of (P33's finding 7), so the toggle comes back with the drawn head.
-class ClubScreen extends StatefulWidget {
+/// The drawing itself is [ClubDrawing]. This page is that drawing filling the screen: no grade
+/// body under it. The profile's club is the same drawing pinned over the grade body, and it does
+/// not use this page. [M52 P6]
+class ClubScreen extends StatelessWidget {
   const ClubScreen({
     super.key,
     required this.model,
@@ -72,7 +39,7 @@ class ClubScreen extends StatefulWidget {
   /// Its head and shaft as the bag scene made them, none when it is not drawn.
   final List<GearNodeView> nodes;
 
-  /// What the scan prompt at the foot of the left drawer does (D3): the bag screen opens the scan
+  /// What the scan prompt at the foot of the specs drawer does (D3): the bag screen opens the scan
   /// screen over this one (P36), once the drawer has closed. With none the prompt is shown and
   /// cannot be tapped.
   final VoidCallback? onScan;
@@ -102,17 +69,104 @@ class ClubScreen extends StatefulWidget {
   static const heatLabel = 'Heat map';
 
   @override
-  State<ClubScreen> createState() => _ClubScreenState();
+  Widget build(BuildContext context) => ClubDrawing(
+    model: model,
+    playerId: playerId,
+    club: club,
+    nodes: nodes,
+    onScan: onScan,
+    readAgain: readAgain,
+  );
 }
 
-class _ClubScreenState extends State<ClubScreen> {
+/// The drawn club: Rust's words for it, its head and shaft, the specs drawer and the Actual /
+/// Impact toggle. [M45 P31, M52 P6]
+///
+/// **The club fills the screen** when [below] is null (D8): the words at the top, the head and shaft
+/// drawn where they were made, in the club's own address frame (`GearViewNode.matrix` `null`), so it
+/// stands as at address with its face toward the eye, and the controls at the foot. **With [below]
+/// set, the view is pinned** at [viewShare] of the body and [below] scrolls under it. That share is
+/// the bag's, passed in so this file does not import the column.
+///
+/// **The specs drawer stays** (`club_view_specs`, with the scan prompt at its foot, D3), opened by
+/// its button or by a drag in from the edge. **The stats drawer is gone** (M52 D9): nothing here
+/// reads `club_view_stats`, and the impact and low-point sections are not drawn. The grade body's
+/// tape and powder buttons open those screens. **The Actual / Impact toggle** (D10) stays, and
+/// paints the club's tape strikes on its face, Rust's own images laid over the head's `face` group
+/// (`face_map`, C10).
+///
+/// What is offered follows Rust's answers alone: **the toggle when the face map is there**, and
+/// only on a drawn head. A head drawn from a scan has none of that group (P33's finding 7), so the
+/// toggle comes back with the drawn head. **The specs drawer is offered for every club**, which goes
+/// past C9's rule as P25's finding 9 left it to: a club whose spec states nothing still has its
+/// title, the line saying it was drawn from typical values, and the scan prompt, and that club is
+/// the one most likely to be drawn wrong.
+///
+/// With the strikes shown, the framing is held to the head and the eye goes straight in front of the
+/// face (`faceCamera`), since the club framed whole leaves its face a few points across. A double tap
+/// goes back to that state's start, as the bag screen's does.
+///
+/// A club Rust did not draw has no node, and the screen shows its words alone: its row's line says
+/// why it is not drawn, and its specs drawer the same line. There is no [GearView].
+///
+/// **While another screen covers this one, its view is let go** [M45 P36], from when that screen has
+/// slid in until it starts to slide away, by this route's own `secondaryAnimation`, as the ball's
+/// view does (P34's finding 4), so only the screen on top draws (P31's finding). The scan screen is
+/// the first pushed over the full-page club; a shot, the tape or the powder is the one pushed over
+/// the grade route. The view made again starts as [_ClubDrawingState._send] leaves it: the face
+/// painted and framed as [_shows] says, the eye at that state's start.
+///
+/// **And since P37 it is drawn again from a fresh scene once uncovered** ([readAgain]), since the
+/// screen that covered it may have fitted a scan, or drawn one in the head's place, or put the drawn
+/// head back.
+class ClubDrawing extends StatefulWidget {
+  const ClubDrawing({
+    super.key,
+    required this.model,
+    required this.playerId,
+    required this.club,
+    required this.nodes,
+    this.onScan,
+    this.readAgain,
+    this.below,
+    this.viewShare,
+  }) : assert(below == null || viewShare != null);
+
+  final AppModel model;
+
+  /// The golfer whose bag the scene was read for.
+  final String playerId;
+
+  /// The club as the bag scene named it, in the bag or on the shelf.
+  final SceneClubView club;
+
+  /// Its head and shaft as the bag scene made them, none when it is not drawn.
+  final List<GearNodeView> nodes;
+
+  /// What the scan prompt at the foot of the specs drawer does (D3). With none the prompt is shown
+  /// and cannot be tapped.
+  final VoidCallback? onScan;
+
+  /// The club drawn again, from a scene read afresh, each time a screen that covered this one has
+  /// gone (P37). `null`, or an answer of `null`, keeps the club as it was.
+  final Future<DrawnClub?> Function()? readAgain;
+
+  /// What scrolls under the pinned view. Null when the club fills the screen.
+  final Widget? below;
+
+  /// The pinned view's share of the body, the bag's. Required with [below].
+  final double? viewShare;
+
+  @override
+  State<ClubDrawing> createState() => _ClubDrawingState();
+}
+
+class _ClubDrawingState extends State<ClubDrawing> {
   final _scaffold = GlobalKey<ScaffoldState>();
 
-  /// Each of Rust's three answers, and its refusal, once in.
+  /// Rust's spec, and its refusal, once in. The stats are not read: that drawer is gone.
   ClubSpecsView? _specs;
   String? _specsProblem;
-  ClubStatsView? _stats;
-  String? _statsProblem;
   FaceMapView? _face;
 
   FaceShows _shows = FaceShows.actual;
@@ -126,14 +180,14 @@ class _ClubScreenState extends State<ClubScreen> {
   /// True while another screen covers this one, which then draws no view of its own.
   bool _covered = false;
 
-  /// The club and its nodes as last drawn: the widget's, until [ClubScreen.readAgain] answers.
+  /// The club and its nodes as last drawn: the widget's, until [ClubDrawing.readAgain] answers.
   late SceneClubView _club = widget.club;
   late List<GearNodeView> _nodes = widget.nodes;
 
   /// One per drawing, keying the view, so a club drawn again is a new view.
   int _drawings = 0;
 
-  /// True from being uncovered until [ClubScreen.readAgain] has answered: no view is made until the
+  /// True from being uncovered until [ClubDrawing.readAgain] has answered: no view is made until the
   /// club is drawn as it now is.
   bool _readingAgain = false;
 
@@ -141,7 +195,6 @@ class _ClubScreenState extends State<ClubScreen> {
   void initState() {
     super.initState();
     _readSpecs();
-    _readStats();
     _readFace();
   }
 
@@ -196,7 +249,7 @@ class _ClubScreenState extends State<ClubScreen> {
     });
   }
 
-  /// The scan prompt's tap: the drawer closed, then [ClubScreen.onScan].
+  /// The scan prompt's tap: the drawer closed, then [ClubDrawing.onScan].
   VoidCallback? get _onScan {
     final onScan = widget.onScan;
     if (onScan == null) {
@@ -208,8 +261,8 @@ class _ClubScreenState extends State<ClubScreen> {
     };
   }
 
-  /// Each drawer and the face map read on their own, since each can refuse alone and each shows as
-  /// soon as it is in. None writes anything.
+  /// The specs and the face map read on their own, since each can refuse alone and each shows as
+  /// soon as it is in. Neither writes anything.
   Future<void> _readSpecs() async {
     final model = widget.model;
     try {
@@ -230,27 +283,7 @@ class _ClubScreenState extends State<ClubScreen> {
     }
   }
 
-  Future<void> _readStats() async {
-    final model = widget.model;
-    try {
-      final stats = await model.core.clubViewStats(
-        root: model.root,
-        playerId: widget.playerId,
-        club: widget.club.club,
-        recordedAt: widget.club.recordedAt,
-      );
-      if (mounted) {
-        setState(() => _stats = stats);
-      }
-    } on Refusal catch (refusal) {
-      model.logProblem('club stats', refusal.message);
-      if (mounted) {
-        setState(() => _statsProblem = refusal.message);
-      }
-    }
-  }
-
-  /// A refusal here is the right drawer's too, which shows it, so the face map's is only logged.
+  /// A refusal here is only logged. The toggle stays absent, which is the same as no map.
   Future<void> _readFace() async {
     final model = widget.model;
     try {
@@ -268,20 +301,12 @@ class _ClubScreenState extends State<ClubScreen> {
     }
   }
 
-  /// The right drawer has something to show: a section, or why it has none.
-  bool get _statsOffered {
-    final stats = _stats;
-    return _statsProblem != null ||
-        (stats != null &&
-            (stats.impact != null ||
-                stats.lowPoint != null ||
-                stats.numbers != null ||
-                stats.grades != null));
-  }
-
   /// The face map, where there is a drawn head to paint it on: none for a head drawn from a scan.
   FaceMapView? get _faceShown =>
       _club.headNode == null || _club.scan != null ? null : _face;
+
+  /// A view is built only while the club has nodes and nothing covers it.
+  bool get _showView => _nodes.isNotEmpty && !_covered && !_readingAgain;
 
   void _show(FaceShows shows) {
     final was = _shows;
@@ -321,18 +346,34 @@ class _ClubScreenState extends State<ClubScreen> {
     }
   }
 
+  Widget _title(SceneClubView club) => ListTile(
+    title: Text(club.title),
+    subtitle: Text([club.dates, ?club.note, ?club.scan].join('\n')),
+  );
+
+  Widget _gear(Color background) => GearView(
+    key: ValueKey(('club-view', _drawings)),
+    nodes: [for (final node in _nodes) GearViewNode.of(node)],
+    background: background,
+    camera: _shows == FaceShows.actual
+        ? ClubScreen.camera
+        : ClubScreen.faceCamera,
+    onCreated: _created,
+  );
+
   @override
   Widget build(BuildContext context) {
     final club = _club;
     final background = Theme.of(context).colorScheme.surfaceContainer;
-    final statsOffered = _statsOffered;
     final face = _faceShown;
+    final below = widget.below;
+    final gear = _showView ? _gear(background) : null;
     return Scaffold(
       key: _scaffold,
       appBar: AppBar(
         title: Text(club.club),
-        // A drawer would put its own button where the back arrow is, and the end drawer one at
-        // the bar's end; the drawers open from the foot's buttons and the edges instead.
+        // A drawer would put its own button where the back arrow is; the specs drawer opens from
+        // the foot's button and the edge instead.
         leading: Navigator.of(context).canPop() ? const BackButton() : null,
         automaticallyImplyActions: false,
       ),
@@ -347,49 +388,44 @@ class _ClubScreenState extends State<ClubScreen> {
           ),
         ),
       ),
-      endDrawer: statsOffered
-          ? Drawer(
-              key: const ValueKey(('club', 'stats-drawer')),
-              width: gearDrawerWidth(context),
-              child: SafeArea(
-                child: ClubStatsDrawer(stats: _stats, problem: _statsProblem),
-              ),
-            )
-          : null,
       body: SafeArea(
-        child: Column(
-          children: [
-            ListTile(
-              title: Text(club.title),
-              subtitle: Text([club.dates, ?club.note, ?club.scan].join('\n')),
-            ),
-            Expanded(
-              child: _nodes.isEmpty || _covered || _readingAgain
-                  ? const SizedBox.shrink()
-                  : GearView(
-                      key: ValueKey(('club-view', _drawings)),
-                      nodes: [for (final node in _nodes) GearViewNode.of(node)],
-                      background: background,
-                      camera: _shows == FaceShows.actual
-                          ? ClubScreen.camera
-                          : ClubScreen.faceCamera,
-                      onCreated: _created,
-                    ),
-            ),
-            if (face != null)
-              _FaceBar(face: face, shows: _shows, onShow: _show),
-            GearDrawerBar(
-              screen: 'club',
-              onSpecs: () => _scaffold.currentState?.openDrawer(),
-              onStats: statsOffered
-                  ? () => _scaffold.currentState?.openEndDrawer()
-                  : null,
-            ),
-          ],
-        ),
+        child: below == null
+            ? Column(
+                children: [
+                  _title(club),
+                  Expanded(child: gear ?? const SizedBox.shrink()),
+                  if (face != null)
+                    _FaceBar(face: face, shows: _shows, onShow: _show),
+                  _specsBar(),
+                ],
+              )
+            : LayoutBuilder(
+                builder: (context, constraints) => Column(
+                  children: [
+                    _title(club),
+                    // The pin's box stays while a route covers the club, so the grade body does
+                    // not jump. An undrawn club has no box and no view.
+                    if (_nodes.isNotEmpty)
+                      SizedBox(
+                        height: constraints.maxHeight * widget.viewShare!,
+                        child: gear,
+                      ),
+                    if (face != null)
+                      _FaceBar(face: face, shows: _shows, onShow: _show),
+                    _specsBar(),
+                    Expanded(child: below),
+                  ],
+                ),
+              ),
       ),
     );
   }
+
+  Widget _specsBar() => GearDrawerBar(
+    screen: 'club',
+    onSpecs: () => _scaffold.currentState?.openDrawer(),
+    onStats: null,
+  );
 }
 
 /// The toggle (D10), and under it, with the strikes shown, how they are shown and Rust's lines about

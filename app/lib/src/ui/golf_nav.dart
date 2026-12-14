@@ -45,7 +45,7 @@ class GolfNav extends StatefulWidget {
   });
 
   /// Each page's name, in the arc's order from left to right. Each green's flag shows it, and it is
-  /// the green's semantics label (C18). The layout is measured for five; more are not checked to fit.
+  /// the green's semantics label (C18). The layout is measured for four; more are not checked to fit.
   final List<String> pages;
 
   /// The index into [pages] of the page shown, whose flag is marked.

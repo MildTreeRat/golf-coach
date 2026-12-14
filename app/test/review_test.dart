@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
-import 'package:golf_app/src/phone/phone.dart';
+import 'package:golf_app/src/screens/record_screen.dart';
 import 'package:golf_app/src/screens/review_screen.dart';
 import 'package:golf_app/src/widgets/shot_card.dart';
 
@@ -11,7 +11,6 @@ import 'record_test.dart'
         buttonAt,
         carry,
         direction,
-        library,
         outcome,
         photo,
         pumpRecord,
@@ -116,9 +115,16 @@ Future<void> typeIn(WidgetTester tester, String name, String text) async {
   await tester.pumpAndSettle();
 }
 
-/// A control on the tab beneath the review, found offstage, since the review covers it.
-ButtonStyleButton offstage(WidgetTester tester, String key) => tester
-    .widget<ButtonStyleButton>(find.byKey(ValueKey(key), skipOffstage: false));
+/// A control on Record, the tab beneath the review, found offstage, since the
+/// review covers it. Improve has the same shutter key and is also offstage
+/// (P17), so the finder stays inside Record.
+ButtonStyleButton offstage(WidgetTester tester, String key) =>
+    tester.widget<ButtonStyleButton>(
+      find.descendant(
+        of: find.byType(RecordScreen, skipOffstage: false),
+        matching: find.byKey(ValueKey(key), skipOffstage: false),
+      ),
+    );
 
 void main() {
   testWidgets(
@@ -149,7 +155,6 @@ void main() {
       expect(review(), findsOneWidget);
       // And the tab beneath is held, so no photo can be taken past it.
       expect(offstage(tester, 'shutter').onPressed, isNull);
-      expect(offstage(tester, 'library').onPressed, isNull);
       expect(core.corrections, isEmpty);
     },
   );
@@ -175,8 +180,8 @@ void main() {
         core.calls.where((call) => call.startsWith('setShotIntent')),
         isEmpty,
       );
-      // The card held is replaced by Rust's answer, which no longer carries the flag.
-      expect(cardShown('1'), findsOneWidget);
+      // The read's card is not on Record. The review has gone, and the shutter is free.
+      expect(cardShown('1'), findsNothing);
       expect(find.byKey(const ValueKey('flagged')), findsNothing);
       expect(buttonAt(tester, shutter()).onPressed, isNotNull);
     },
@@ -338,100 +343,19 @@ void main() {
   );
 
   testWidgets(
-    'a batch reviews its flagged shots after its last photo, in the order read, one at a time',
-    (tester) async {
-      final core = coreFor([
-        outcome(RecordStatus.flagged, card: flaggedCard('1'), sha: '1'),
-        outcome(RecordStatus.read, card: shotCard('2'), sha: '2'),
-        outcome(RecordStatus.flagged, card: flaggedCard('3'), sha: '3'),
-      ])..correctAnswers.addAll([shotCard('1'), shotCard('3')]);
-      final phone = FakePhone(
-        picks: [
-          PhotoPick(
-            photos: [
-              for (final name in ['IMG_1.HEIC', 'IMG_2.HEIC', 'IMG_3.HEIC'])
-                photo(name, source: ReadSource.library_),
-            ],
-            skipped: const [],
-          ),
-        ],
-        reads: [screenRead(), screenRead(), screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
-      await tester.tap(library());
-      await tester.pumpAndSettle();
-
-      // Every photo read and logged before the first review opens (C14).
-      expect(
-        core.calls.where(
-          (call) =>
-              call.startsWith('recordPhoto') ||
-              call.startsWith('logRead') ||
-              call.startsWith('shotDetail'),
-        ),
-        [
-          'recordPhoto /fake/tmp/IMG_1.HEIC',
-          'logRead flagged',
-          'recordPhoto /fake/tmp/IMG_2.HEIC',
-          'logRead read',
-          'recordPhoto /fake/tmp/IMG_3.HEIC',
-          'logRead flagged',
-          'shotDetail $session/1',
-        ],
-      );
-      expect(find.text('Shot 1'), findsOneWidget);
-      expect(find.text('Review 1 of 2'), findsOneWidget);
-      expect(offstage(tester, 'library').onPressed, isNull);
-
-      await tester.tap(save());
-      await tester.pumpAndSettle();
-      expect(find.text('Shot 3'), findsOneWidget);
-      expect(find.text('Review 2 of 2'), findsOneWidget);
-      expect(offstage(tester, 'library').onPressed, isNull);
-
-      await tester.tap(save());
-      await tester.pumpAndSettle();
-      expect(review(), findsNothing);
-      expect(core.corrections.map((saved) => saved.swing), ['1', '3']);
-      expect(buttonAt(tester, library()).onPressed, isNotNull);
-      // The last photo read is the one shown, and it is Rust's answer to its review.
-      expect(cardShown('3'), findsOneWidget);
-      expect(find.byKey(const ValueKey('flagged')), findsNothing);
-    },
-  );
-
-  testWidgets(
-    'an unflagged read is not forced, and its card opens the review on a tap, which can be left with nothing written',
+    'an unflagged read is not forced, and Record does not show its card',
     (tester) async {
       final core = await shoot(
         tester,
         outcome(RecordStatus.read, card: shotCard('1', rows: rows)),
       );
       expect(review(), findsNothing);
+      expect(cardShown('1'), findsNothing);
       expect(
         core.calls.where((call) => call.startsWith('shotDetail')),
         isEmpty,
       );
-
-      await tester.tap(cardShown('1'));
-      await tester.pumpAndSettle();
-      expect(review(), findsOneWidget);
-      expect(find.byType(CloseButton), findsOneWidget);
-
-      await typeIn(tester, 'carry_distance', '151');
-      await tester.tap(find.byType(CloseButton));
-      await tester.pumpAndSettle();
-      expect(review(), findsNothing);
-      expect(core.corrections, isEmpty);
       expect(buttonAt(tester, shutter()).onPressed, isNotNull);
-
-      // The system's back leaves it too.
-      await tester.tap(cardShown('1'));
-      await tester.pumpAndSettle();
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(review(), findsNothing);
-      expect(core.corrections, isEmpty);
     },
   );
 

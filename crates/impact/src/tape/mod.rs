@@ -82,7 +82,8 @@ use crate::frame::Frame;
 use diff::{diff_measured, fresh, Measured, Newest};
 
 pub use diff::{
-    diff_marks, Change, DiffMiss, Holds, ALIGN_MAX_SHARE, DIFF_SEARCH_MM, PART_MIN_AREA_MM2,
+    ball_within, count_new_ink, diff_marks, Change, DiffMiss, Holds, NewInk, ALIGN_MAX_SHARE,
+    DIFF_SEARCH_MM, PART_MIN_AREA_MM2,
 };
 pub use geometry::{rectify, Crop, CropGrid, Degenerate, Homography, CROP_PX_PER_MM};
 pub use label::{

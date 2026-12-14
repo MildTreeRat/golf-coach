@@ -143,6 +143,14 @@
 //! next with the second, as the tape's does: the divots are stamped one at a time, so the second
 //! carries the stage and the window the judgment left.
 //!
+//! **Off the ladder** ([`crate::Ladder::Leave`], M50 D17) stores that same strike and leaves the
+//! stage, the block and the history where they were. A full block is not judged, and two divots on
+//! one photo both stay outside it. The line's place and the reference still advance, because those
+//! are how the next photo is read, not the ladder. A strike that waits carries the flag, so the two
+//! taps or "No divot" that stores it leaves the block where the photo did.
+//! [`crate::Ladder::Count`] is the paragraph above, and it is what [`record_powder_photo_with`]
+//! passes, so every current caller keeps today's path.
+//!
 //! # The order things are written in
 //!
 //! As the tape's (`crate::drill`'s doc says why each step is where it is): the counters first, alone;
@@ -241,7 +249,7 @@ use crate::drill::{
     UNREADABLE_PROGRESS,
 };
 use crate::record::one_writer;
-use crate::{club_id, parse_now, state, Dirs};
+use crate::{club_id, parse_now, state, Dirs, Ladder};
 
 /// The pending strikes' directory, under `Dirs::app` (the module doc), apart from the tape's.
 pub const PENDING_DIR: &str = "powder_pending";
@@ -448,9 +456,24 @@ fn tap_on(tap: PhotoTap, width: i64, height: i64) -> Result<[f64; 2], String> {
 
 /// `record_powder_photo` with the reader given (the module doc, top to bottom). Outside `api`, so
 /// the codegen never binds it.
+///
+/// Counts toward the block ([`Ladder::Count`]), which is the path every current caller had.
 pub fn record_powder_photo_with(
     photo: PowderIn,
     read: &mut Reader<'_>,
+) -> Result<PowderOutcome, String> {
+    record_powder_photo_with_ladder(photo, read, Ladder::Count)
+}
+
+/// [`record_powder_photo_with`] with the ladder named.
+///
+/// [`Ladder::Leave`] stores the strike and leaves the stage and the block. A strike that waits
+/// carries `ladder`, so [`pick`] and [`declare`] store it the same way. The phone's drill does not
+/// call this: [`record`] keeps [`Ladder::Count`].
+pub fn record_powder_photo_with_ladder(
+    photo: PowderIn,
+    read: &mut Reader<'_>,
+    ladder: Ladder,
 ) -> Result<PowderOutcome, String> {
     let _one_at_a_time = one_writer();
     let root = PathBuf::from(&photo.root);
@@ -507,6 +530,7 @@ pub fn record_powder_photo_with(
                     strike,
                     Some(crop.clone()),
                     now,
+                    ladder,
                 )?;
             }
             plan.across = Across::of(&strip);
@@ -526,6 +550,7 @@ pub fn record_powder_photo_with(
                     kind: PendingKind::NeedsPick,
                     across: plan.across,
                     strike,
+                    ladder,
                 },
                 crop,
             ));
@@ -558,13 +583,22 @@ pub fn record_powder_photo_with(
                             kind: PendingKind::NoNewDivot,
                             across: plan.across,
                             strike,
+                            ladder,
                         },
                         crop,
                     ));
                     PowderStatus::NoNewDivot
                 }
                 (_, crop) => {
-                    drill.land(&mut next, &mut club_strikes, &mut plan, strike, crop, now)?;
+                    drill.land(
+                        &mut next,
+                        &mut club_strikes,
+                        &mut plan,
+                        strike,
+                        crop,
+                        now,
+                        ladder,
+                    )?;
                     PowderStatus::NotRead
                 }
             }
@@ -607,8 +641,9 @@ enum Declared {
     NoDivot,
 }
 
-/// A waiting strike resolved by the golfer's declaration (the module doc), stored, counted and, at
-/// a block's tenth, judged.
+/// A waiting strike resolved by the golfer's declaration (the module doc). It is stored as the
+/// photo was asked: counted, and judged at a block's tenth, when the pending record's ladder is
+/// [`Ladder::Count`], and left outside the block when it is [`Ladder::Leave`].
 fn resolve(
     root: &str,
     pending_id: &str,
@@ -674,7 +709,15 @@ fn resolve(
         across: pending.across.filter(|_| crop.is_some()),
         ..Plan::default()
     };
-    drill.land(&mut next, &mut club_strikes, &mut plan, strike, crop, now)?;
+    drill.land(
+        &mut next,
+        &mut club_strikes,
+        &mut plan,
+        strike,
+        crop,
+        now,
+        pending.ladder,
+    )?;
     drill.commit(&mut next, now, &plan)?;
     drill.answer(&next, &club_strikes, &plan, status)
 }
@@ -807,8 +850,9 @@ impl Drill {
         }
     }
 
-    /// A strike to store: into the plan, and, when it counts, into the club's block, which is judged
-    /// at its tenth (the module doc's blocks).
+    /// A strike to store: into the plan, and, when it counts and `ladder` is [`Ladder::Count`],
+    /// into the club's block, which is judged at its tenth (the module doc's blocks).
+    /// [`Ladder::Leave`] stores it and leaves the block, so a full block is not judged.
     fn land(
         &self,
         next: &mut PowderState,
@@ -817,8 +861,11 @@ impl Drill {
         strike: PowderStrike,
         crop: Option<Vec<u8>>,
         now: Timestamp,
+        ladder: Ladder,
     ) -> Result<(), String> {
-        let counts = strike.counts();
+        // Leave stores the strike and does not judge. The stage and the block stay where they
+        // were (M50 D17). Count is the path this function had.
+        let counts = strike.counts() && ladder == Ladder::Count;
         let id = strike.strike_id.clone();
         club_strikes.push(strike.clone());
         plan.strikes.push((strike, crop));
@@ -1518,6 +1565,10 @@ struct Pending {
     across: Option<Across>,
     /// The strike as it is stored if nobody resolves it: not read, with its reason and its strip.
     strike: PowderStrike,
+    /// Whether resolving this strike joins the block. Absent on a record written before the flag,
+    /// which counted, so the default is [`Ladder::Count`].
+    #[serde(default)]
+    ladder: Ladder,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

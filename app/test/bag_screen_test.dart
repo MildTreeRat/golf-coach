@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
+import 'package:golf_app/src/screens/bag_column.dart';
 import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/ball_screen.dart';
 import 'package:golf_app/src/screens/club_screen.dart';
@@ -254,6 +255,7 @@ void main() {
     final views = mockViews();
     await pumpBag(tester, coreWith(scene()));
 
+    expect(find.byType(BagColumn), findsOneWidget);
     expect(views, hasLength(2));
     final (bag, shelf) = (views[0], views[1]);
     expect(bag.names, [

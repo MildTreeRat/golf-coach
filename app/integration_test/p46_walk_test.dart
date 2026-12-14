@@ -10,15 +10,19 @@ import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/phone/phone.dart';
 import 'package:golf_app/src/rust/frb_generated.dart';
+import 'package:golf_app/src/screens/bag_column.dart';
 import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/club_screen.dart';
 import 'package:golf_app/src/screens/gear_pick_screen.dart';
+import 'package:golf_app/src/screens/profile_screen.dart';
 import 'package:golf_app/src/screens/scan_screen.dart';
 import 'package:golf_app/src/screens/setup_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
+import 'package:golf_app/src/ui/shell.dart';
 import 'package:golf_app/src/widgets/gear_view.dart';
 import 'package:integration_test/integration_test.dart';
 
+import '../test/fakes.dart' show goTo;
 import 'bag_screen_test.dart'
     show
         controllerOf,
@@ -84,8 +88,71 @@ Future<void> _tick(WidgetTester tester, String club) async {
   }
 }
 
+/// The bag column's list. The shell keeps every tab's list mounted, so a scroll
+/// that does not name this one lands on another page.
+Finder _bagList() => find
+    .descendant(of: find.byType(BagColumn), matching: find.byType(Scrollable))
+    .first;
+
+/// Profile's bag, once a pick has left it.
+///
+/// The column is already in the tree while the picker is sliding off, and the
+/// bag's view is made again as that slide starts, so a [GearView] during the
+/// pop is not yet the bag's. Wait until the picker is gone, then the column's
+/// own view.
+Future<void> _profileBag(WidgetTester tester) async {
+  final until = DateTime.now().add(const Duration(seconds: 60));
+  while (find.byType(GearPickScreen).evaluate().isNotEmpty ||
+      find.byType(GearFindingScreen).evaluate().isNotEmpty) {
+    if (DateTime.now().isAfter(until)) {
+      fail('the gear picker still covers Profile');
+    }
+    await tester.pump(const Duration(milliseconds: 50));
+  }
+  await pumpUntil(tester, find.byType(BagColumn));
+  await pumpUntil(tester, byKey('profile-you'));
+  await pumpUntil(
+    tester,
+    find.descendant(
+      of: find.byType(BagColumn),
+      matching: find.byType(GearView),
+    ),
+  );
+  expect(find.text('Your bag'), findsNothing);
+  expect(find.byType(BagScreen), findsNothing);
+}
+
+/// Taps [row] at a point inside the bag list.
+///
+/// [scrollUntilVisible] stops when the first pixel is hittable, which on this
+/// list is the bottom edge, under the shell's ball. The row's centre is then
+/// below the list. Drag it up until the centre sits in the list, clear of the
+/// ball, and tap that.
+Future<void> _tapInList(WidgetTester tester, Finder row) async {
+  final list = tester.getRect(_bagList());
+  final screen = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  final high = min(list.bottom - 24, screen - 180);
+  final low = min(list.top + 24, high);
+  var rect = tester.getRect(row);
+  if (rect.center.dy < low || rect.center.dy > high) {
+    final target = (low + high) / 2;
+    await tester.drag(_bagList(), Offset(0, -(rect.center.dy - target)));
+    await tester.pumpAndSettle();
+    rect = tester.getRect(row);
+  }
+  final y = rect.center.dy.clamp(low, high).toDouble();
+  await tester.tapAt(Offset(rect.center.dx, y));
+}
+
 /// Put the ticked clubs in the bag. A same-club question, when one is asked, is answered [yes].
-Future<void> _putInBag(WidgetTester tester, {required bool yes}) async {
+///
+/// A pick that started on setup comes back to [BagScreen]. [onProfile] is a pick
+/// from Profile's search, which comes back to Profile's bag.
+Future<void> _putInBag(
+  WidgetTester tester, {
+  required bool yes,
+  bool onProfile = false,
+}) async {
   await tester.tap(byKey(('gear-choose',)));
   final deadline = DateTime.now().add(const Duration(seconds: 30));
   while (DateTime.now().isBefore(deadline)) {
@@ -96,10 +163,18 @@ Future<void> _putInBag(WidgetTester tester, {required bool yes}) async {
       );
       break;
     }
-    if (find.byType(GearPickScreen).evaluate().isEmpty &&
-        find.byType(BagScreen).evaluate().isNotEmpty) {
+    final pickerGone = find.byType(GearPickScreen).evaluate().isEmpty;
+    if (onProfile) {
+      if (pickerGone && find.byType(GearFindingScreen).evaluate().isEmpty) {
+        break;
+      }
+    } else if (pickerGone && find.byType(BagScreen).evaluate().isNotEmpty) {
       break;
     }
+  }
+  if (onProfile) {
+    await _profileBag(tester);
+    return;
   }
   await opened(tester, BagScreen);
   await pumpGone(tester, find.byType(GearPickScreen));
@@ -338,6 +413,12 @@ void main() {
       );
       await pumpUntil(tester, find.text('Clubs drawn right-handed'));
 
+      // Setup's picks returned to this screen. The driver is chosen from Profile.
+      await tester.tap(find.text('Done'));
+      await pumpUntil(tester, find.byType(Shell));
+      await goTo(tester, 'Profile', settle: false);
+      await _profileBag(tester);
+
       // The driver is already a finding, year 2009, with the 10.5° as a variant.
       const driverId = 'club-set-taylormade-r9-460-2009';
       await _search(tester, 'r9 460', byKey(('gear-hit', driverId)));
@@ -359,20 +440,29 @@ void main() {
       await tester.tap(loft);
       await tester.pumpAndSettle();
       await _tick(tester, 'driver');
-      await _putInBag(tester, yes: false);
+      await _putInBag(tester, yes: false, onProfile: true);
       expect(model.bag.map((slot) => slot.club), contains('driver'));
-      await tester.scrollUntilVisible(byKey(('in-bag', 'driver')), 300);
+      final driverRow = byKey(('in-bag', 'driver'));
+      await tester.scrollUntilVisible(driverRow, 200, scrollable: _bagList());
+      await tester.pumpAndSettle();
       expect(find.textContaining('R9 460'), findsWidgets);
       expect(find.textContaining('10.5'), findsWidgets);
-      await tester.tap(byKey(('in-bag', 'driver')));
-      await opened(tester, ClubScreen);
-      await firstPicture(tester, binding, 'p46_driver', find.byType(GearView));
+      await _tapInList(tester, driverRow);
+      await opened(tester, ClubGradeScreen);
+      final driverView = find.descendant(
+        of: find.byType(ClubGradeScreen),
+        matching: find.byType(GearView),
+      );
+      await pumpUntil(tester, driverView);
+      await firstPicture(tester, binding, 'p46_driver', driverView);
       await tester.tap(byKey(('club', 'open-specs')));
       await tester.pumpAndSettle();
       expect(find.text('10.5°'), findsWidgets);
       expect(find.text('45.75 in'), findsWidgets);
       await screenshot(tester, binding, 'p46_driver_specs');
-      report.writeln('- driver: TaylorMade R9 460 (2009), 10.5°, in the bag');
+      report.writeln(
+        '- driver: TaylorMade R9 460 (2009), 10.5°, in the bag, chosen from Profile',
+      );
 
       File('$repo/$reportOut').writeAsStringSync('$report');
       printReport(report);

@@ -21,12 +21,13 @@ use app::api::drill::{
     declare_off_tape, pick_mark, record_tape_photo, DrillCall, TapeIn, TapeOutcome, TapeStatus,
 };
 use app::api::setup::{create_golfer, init_state, Handedness};
-use app::drill::{record_tape_photo_with, Reading, PENDING_DIR};
+use app::drill::{record_tape_photo_with, record_tape_photo_with_ladder, Reading, PENDING_DIR};
 use app::Dirs;
+use app::Ladder;
 use contracts::club::ClubId;
 use contracts::drill::{
-    ClubDrillState, DrillStage, DrillState, StrikeCall, StrikeSource, Suggestion, TapeNotRead,
-    TapeStrike,
+    ClubDrillState, DrillStage, DrillState, LevelEntry, StrikeCall, StrikeSource, Suggestion,
+    TapeNotRead, TapeStrike,
 };
 use contracts::Timestamp;
 use feedback::drill_rules::{baseline_tip, differential_result, ladder_result, NO_LABEL_FITS};
@@ -141,6 +142,17 @@ impl Phone {
                                             _| {
             reading.clone()
         })
+    }
+
+    /// One stood-in photo on a named ladder. [`Ladder::Count`] is [`Self::stand_in`].
+    fn stand_in_on(&self, club: &str, ladder: Ladder, reading: Reading) -> TapeOutcome {
+        let input = self.input(&tiny(), club, None);
+        record_tape_photo_with_ladder(
+            input,
+            &mut |_: &Frame, _: Option<&Frame>, _: &LabelType, _| reading.clone(),
+            ladder,
+        )
+        .unwrap_or_else(|refused| panic!("{refused}"))
     }
 
     fn store(&self) -> DrillStore {
@@ -938,4 +950,138 @@ fn an_unreadable_drill_record_refuses_the_photo_and_is_left_alone() {
 #[test]
 fn the_stood_in_sides_are_the_drawn_scenes() {
     assert_eq!(truth(&iron(&[], [0.0, 0.0, 0.0])), SIDES);
+}
+
+/// The stage, the level, the block in progress, the waiting suggestion and the judged blocks.
+/// The label's place is not among them: it advances with the reference, so the next photo is read
+/// against this one (M50 D17).
+fn ladder_held(
+    club: &ClubDrillState,
+) -> (
+    DrillStage,
+    Option<usize>,
+    Vec<String>,
+    Option<Suggestion>,
+    Vec<LevelEntry>,
+) {
+    (
+        club.stage,
+        club.level,
+        club.block.clone(),
+        club.suggestion,
+        club.history.clone(),
+    )
+}
+
+/// [`Ladder::Count`] is the path the drill had: the strike joins the block.
+#[test]
+fn tape_counts_count_is_todays_path() {
+    let phone = Phone::new();
+    let outcome = phone.stand_in_on("7i", Ladder::Count, read(&[(1.0, 0.0)]));
+    assert_eq!(outcome.status, TapeStatus::Read);
+    assert_eq!(outcome.block_line, "Baseline: 1 of 10");
+    assert_eq!(outcome.block_result, None);
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!(club.block, ["a1b2-1"]);
+    assert_eq!(club.stage, DrillStage::Baseline);
+    assert_eq!(phone.strike("a1b2-1").source, Some(StrikeSource::Read));
+}
+
+/// [`Ladder::Leave`] stores the strike and leaves a waiting suggestion, the block and the stage.
+#[test]
+fn tape_counts_leave_stores_the_strike_and_leaves_the_ladder() {
+    let phone = Phone::new();
+    phone.seed(
+        ClubDrillState {
+            stage: DrillStage::Ladder,
+            level: Some(2),
+            block: vec!["a1b2-2".into(), "a1b2-3".into()],
+            suggestion: Some(Suggestion::Recentre),
+            history: vec![LevelEntry {
+                at: Timestamp::parse(NOW).unwrap(),
+                from: None,
+                to: Some(2),
+                block: vec!["a1b2-1".into()],
+            }],
+            label: None,
+        },
+        3,
+    );
+    let before = ladder_held(&phone.club(ClubId::SevenIron));
+    let outcome = phone.stand_in_on("7i", Ladder::Leave, read(&[(4.0, 1.0)]));
+    assert_eq!(outcome.status, TapeStatus::Read);
+    assert_eq!(outcome.block_result, None);
+    assert_eq!(
+        outcome.suggestion, None,
+        "the card names a suggestion only when this call finished a block"
+    );
+    assert_eq!(ladder_held(&phone.club(ClubId::SevenIron)), before);
+    assert_eq!(phone.strike("a1b2-4").source, Some(StrikeSource::Read));
+    // The next photo is read against this one. That is the reference, not the ladder.
+    assert!(phone.last().is_some());
+    assert!(phone.club(ClubId::SevenIron).label.is_some());
+}
+
+/// A tenth strike, and a second mark on the same photo, would close the block on today's path.
+/// Off the ladder both are stored and the block stays at nine, so the next counted strike is the
+/// one that is judged, without either of them.
+#[test]
+fn tape_counts_leave_does_not_judge_a_full_block() {
+    let phone = Phone::new();
+    for h in &BASELINE[..9] {
+        phone.stand_in_on("7i", Ladder::Count, read(&[(*h, 0.0)]));
+    }
+    assert_eq!(phone.club(ClubId::SevenIron).block.len(), 9);
+    let before = ladder_held(&phone.club(ClubId::SevenIron));
+    let outcome = phone.stand_in_on("7i", Ladder::Leave, read(&[(1.0, 0.0), (2.0, 0.0)]));
+    assert_eq!(outcome.status, TapeStatus::Read);
+    assert_eq!(outcome.strikes.len(), 2);
+    assert_eq!(outcome.block_result, None);
+    assert_eq!(outcome.block_line, "Baseline: 9 of 10");
+    assert_eq!(ladder_held(&phone.club(ClubId::SevenIron)), before);
+    assert_eq!(phone.strikes().len(), 11);
+
+    phone.stand_in_on("7i", Ladder::Count, read(&[(BASELINE[9], 0.0)]));
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!(club.stage, DrillStage::Ladder);
+    let judged = &club.history[0].block;
+    assert_eq!(judged.len(), 10);
+    assert_eq!(judged.last().map(String::as_str), Some("a1b2-12"));
+    assert!(!judged.iter().any(|id| id == "a1b2-10" || id == "a1b2-11"));
+}
+
+/// A tap and "missed the tape" store the strike the photo was asked as. Off the ladder, neither
+/// joins the block. The calls that resolve a waiting strike take no flag of their own.
+#[test]
+fn tape_counts_leave_a_tap_and_a_miss_stay_off_the_block() {
+    let phone = Phone::new();
+    let asked = phone.stand_in_on("7i", Ladder::Leave, needs_pick());
+    assert_eq!(asked.status, TapeStatus::NeedsPick);
+    let pending = asked.pending_id.expect("a strike waiting for a tap");
+    let picked = pick_mark(phone.root.clone(), pending, 0.5, 0.5, NOW.into()).unwrap();
+    assert_eq!(picked.status, TapeStatus::Picked);
+    assert_eq!(picked.block_line, "Baseline: 0 of 10");
+    assert!(phone.club(ClubId::SevenIron).block.is_empty());
+    assert_eq!(
+        phone.strikes()[0].source,
+        Some(StrikeSource::Picked),
+        "the tap stored the strike"
+    );
+
+    let asked = phone.stand_in_on("7i", Ladder::Leave, refused(TapeRefusal::NoNewMark));
+    assert_eq!(asked.status, TapeStatus::NoNewMark);
+    let pending = asked.pending_id.expect("a strike waiting on no new mark");
+    let missed = declare_off_tape(phone.root.clone(), pending, NOW.into()).unwrap();
+    assert_eq!(missed.status, TapeStatus::OffTape);
+    assert_eq!(missed.block_line, "Baseline: 0 of 10");
+    let club = phone.club(ClubId::SevenIron);
+    assert!(club.block.is_empty());
+    assert_eq!(club.stage, DrillStage::Baseline);
+    assert_eq!(club.suggestion, None);
+    assert!(club.history.is_empty());
+    assert_eq!(phone.strikes().len(), 2);
+    assert_eq!(
+        phone.strikes()[1].source,
+        Some(StrikeSource::DeclaredOffTape)
+    );
 }

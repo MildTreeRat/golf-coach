@@ -4,6 +4,9 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
 
 import '../rust/third_party/app/api/about.dart' as rust_about;
 import '../rust/third_party/app/api/about.dart' show AboutView;
+import '../rust/third_party/app/api/capture.dart' as rust_capture;
+import '../rust/third_party/app/api/capture.dart'
+    show CaptureLadder, CapturePhoto, CaptureRecord, CaptureView;
 import '../rust/third_party/app/api/drill.dart' as rust_drill;
 import '../rust/third_party/app/api/drill.dart'
     show
@@ -63,6 +66,9 @@ import '../rust/third_party/app/api/setup.dart'
         Handedness,
         PracticeMode,
         TargetShape;
+import '../rust/third_party/app/api/tempo.dart' as rust_tempo;
+import '../rust/third_party/app/api/tempo.dart'
+    show TempoBeeps, TempoPattern, TempoSource;
 
 export '../rust/third_party/app/api/setup.dart'
     show
@@ -85,6 +91,13 @@ export '../rust/third_party/app/api/record.dart'
         RecordStatus,
         RowState,
         ShotCard;
+export '../rust/third_party/app/api/capture.dart'
+    show
+        CaptureLadder,
+        CapturePhoto,
+        CaptureRecord,
+        CaptureStepView,
+        CaptureView;
 export '../rust/third_party/app/api/review.dart' show FieldEdit;
 export '../rust/third_party/app/api/history.dart'
     show
@@ -191,6 +204,8 @@ export '../rust/third_party/app/api/profile.dart'
         ShapeView,
         ShareView,
         TopicView;
+export '../rust/third_party/app/api/tempo.dart'
+    show TempoBeeps, TempoPattern, TempoSource;
 
 /// The facade as the app's Dart sees it, behind one interface so that a widget test runs with no Rust
 /// (the plan's C22). [M38 P19]
@@ -203,7 +218,8 @@ export '../rust/third_party/app/api/profile.dart'
 /// loop needs, P24 the drill's two actions, and P25 adds the progress views. M44 P15 added the powder
 /// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views. M45 P31
 /// added the bag screen's scene, P32 the gear picker's eleven, P33 the club view's three, P34 the ball
-/// view, and P36 the scan's four.
+/// view, and P36 the scan's four. M51 P5 added `tempoPattern`, the cycle Record's
+/// toggle asks for.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -244,6 +260,25 @@ abstract class GolfCore {
     required String playerId,
     required String club,
     required String now,
+  });
+
+  /// The registered captures, in ask order (D8, D10). [M50 P14]
+  ///
+  /// Labels and prompts are the rows'. Record lists a switch per row and does
+  /// not keep a second copy of the names. This call does not refuse.
+  Future<List<CaptureView>> listCaptures();
+
+  /// One photo of the capture [id] names, through that row's reader. [M50 P15]
+  ///
+  /// [id] is [CaptureView.id]. One slot of [photo] is set. [ladder] is
+  /// [CaptureLadder.leave] on Record, so a tape or powder strike stays off the
+  /// block, and [CaptureLadder.count] on Improve (D17). The monitor ignores
+  /// it. Ask again only when the answer's `retries` is set. A [Refusal] stored
+  /// nothing: an unknown id, a missing photo, or the reader's own refusal.
+  Future<CaptureRecord> recordCapture({
+    required String id,
+    required CapturePhoto photo,
+    required CaptureLadder ladder,
   });
 
   /// One photo and its boxes to a stored, analysed shot and its card. [M38 P21]
@@ -331,6 +366,18 @@ abstract class GolfCore {
   Future<ProfileView> gradedProfile({
     required String root,
     required String playerId,
+  });
+
+  /// [gradedProfile] for the shots captured from [start] through [end], both included.
+  ///
+  /// The session strip's read. [start] is the session clock and [end] is now, each RFC 3339 with
+  /// an offset. The sentences are the report's. [gradedProfile] stays the all-time profile. A
+  /// [Refusal] is a time the facade cannot read, or a profile that fails its own check. [M50 P20]
+  Future<ProfileView> gradedProfileForSpan({
+    required String root,
+    required String playerId,
+    required String start,
+    required String end,
   });
 
   /// Everything C16 names, in one cumulative zip at [outPath], which it replaces. **It changes nothing
@@ -758,6 +805,19 @@ abstract class GolfCore {
     String? scanId,
     required String now,
   });
+
+  /// One cycle for this golfer at [steps] of pace. Positive [steps] is Slower.
+  ///
+  /// The answer's beeps are null to play nothing, and `yoursExists` is whether
+  /// the choice is offered. A refused step leaves `yoursExists` set. Never
+  /// refuses and writes nothing, so turning Tempo on does not start the
+  /// session clock (D9). [M51 P5]
+  Future<TempoPattern> tempoPattern({
+    required String root,
+    required String playerId,
+    required TempoSource source,
+    required PlatformInt64 steps,
+  });
 }
 
 /// A facade refusal: Rust's `Err(String)`, in Rust's words.
@@ -850,6 +910,18 @@ class RustCore implements GolfCore {
       club: club,
       now: now,
     ),
+  );
+
+  @override
+  Future<List<CaptureView>> listCaptures() => rust_capture.listCaptures();
+
+  @override
+  Future<CaptureRecord> recordCapture({
+    required String id,
+    required CapturePhoto photo,
+    required CaptureLadder ladder,
+  }) => _refusing(
+    () => rust_capture.recordCapture(id: id, photo: photo, ladder: ladder),
   );
 
   @override
@@ -974,6 +1046,21 @@ class RustCore implements GolfCore {
     required String playerId,
   }) => _refusing(
     () => rust_profile.gradedProfile(root: root, playerId: playerId),
+  );
+
+  @override
+  Future<ProfileView> gradedProfileForSpan({
+    required String root,
+    required String playerId,
+    required String start,
+    required String end,
+  }) => _refusing(
+    () => rust_profile.gradedProfileForSpan(
+      root: root,
+      playerId: playerId,
+      start: start,
+      end: end,
+    ),
   );
 
   @override
@@ -1546,6 +1633,19 @@ class RustCore implements GolfCore {
       scanId: scanId,
       now: now,
     ),
+  );
+
+  @override
+  Future<TempoPattern> tempoPattern({
+    required String root,
+    required String playerId,
+    required TempoSource source,
+    required PlatformInt64 steps,
+  }) => rust_tempo.tempoPattern(
+    root: root,
+    playerId: playerId,
+    source: source,
+    steps: steps,
   );
 }
 

@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "corpus": {
       "analyzed_without_measurements": 0,
@@ -402,6 +402,24 @@
         "by": "golf-core rerecord",
         "career_version": 3,
         "declaration": "spec/declarations/career-v3.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
         "moved": [
           "career_version"
         ]

@@ -5,9 +5,10 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="12089"/>
     </dependencies>
     <!--
-        M48 P3 (the plan's D3). The background is golfTheme(Brightness.dark).colorScheme.surface, the
-        colour the Stage.loading scaffold paints first, so the launch screen hands over with no flash.
-        test/launch_screen_test.dart pins it: if the seed moves, that test fails. Do not retype it.
+        M48 P3 (the plan's D3). The background is golfTheme(Brightness.dark).colorScheme.surface,
+        which since M50 P12 is nearBlack. The Stage.loading scaffold paints
+        that same surface first, so the launch screen hands over with no flash.
+        test/launch_screen_test.dart pins it: if the surface moves, that test fails. Do not retype it.
         PeelyLaunch is git-ignored and written by app/tool/peely_fetch.sh. ibtool names images without
         resolving them, so with it missing the build prints nothing and the screen is the surface
         alone (D6). Interface Builder may drop XML comments when it saves: put this one back if so.
@@ -30,7 +31,7 @@
                                 </constraints>
                             </imageView>
                         </subviews>
-                        <color key="backgroundColor" red="0.062745098039215685" green="0.078431372549019607" blue="0.058823529411764705" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="0.054901960784313725" green="0.054901960784313725" blue="0.054901960784313725" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="YRO-k0-Ey4" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="1a2-6s-vTC"/>
                             <constraint firstItem="YRO-k0-Ey4" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="4X2-HB-R7a"/>

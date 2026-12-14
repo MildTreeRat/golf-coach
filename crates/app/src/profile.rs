@@ -22,10 +22,9 @@
 //!
 //! # What the report prints and the view leaves out, each on purpose
 //!
-//! - **The impact map and its lean.** Only a measured face-impact offset fills one (ADR-034's M37 and
-//!   M42 addenda), which comes off a clip's replay, and the phone keeps stills only (D4). So nothing the
-//!   phone stores can fill it, and the strike-location topic it goes with cannot exist here either.
-//!   That topic still maps if a future build meets one, as every topic does.
+//! - **The impact map and its lean.** The view still does not draw the grid. Strike location itself
+//!   is drawn, and since M50 a stored tape offset fills it (ADR-034's M50 addendum). A monitor that
+//!   printed no offset used to leave the topic absent; the tape is why it can be present.
 //! - **The player's raw numbers**, by the plan's Do line. What the player's strike profile holds is
 //!   club-independent, and the player's list already names what is established in it.
 //! - **The sentence for a missing blend.** A missing blend is no card at all (rule 8), and the report's
@@ -33,10 +32,13 @@
 //!
 //! # The bag is read and moves nothing today
 //!
-//! `run_profile` takes it, `golf-core profile` passes it, and so this does: a grade that came to read it
-//! would otherwise differ between the phone and the lab with nothing to say so. Nothing in
-//! `analysis::strike` or `feedback::profile_rules` reads a declared entry today, so a club in the bag with
-//! no shots is simply no club of this profile, and dropping the bag here fails no test (M38 P11's finding).
+//! `run_profile` takes it, `golf-core profile` passes it, and so does [`profile_view`]: a grade that
+//! came to read the bag would otherwise differ between the phone and the lab with nothing to say so.
+//! A club in the bag with no shots, no tape and no powder is no club of this profile (M38 P11's
+//! finding). A club with tape and no shots is one, graded on strike location alone (M50 P22). A
+//! club with powder and no shots is one, graded on low point alone, unless low point refuses its
+//! category (M50 P23). [`graded`] reads both stores; [`profile_view`] does not, because its caller
+//! is a corpus vector with no store.
 //!
 //! # One moment
 //!
@@ -49,11 +51,17 @@
 //! stores on this phone under one rule. It is let go before the grading, which reads no file. **A writer
 //! must not call [`graded`] while it holds that lock**, for the reason `crate::history` gives.
 
+use std::path::Path;
+
 use contracts::bag::Bag;
 use contracts::career::CareerCorpus;
-use contracts::club_profile::ClubProfile;
-use contracts::strike::{Blend, ProfileFinding, Share, TopicGrade};
-use golf_core::profile::run_profile_and_bag_profile;
+use contracts::club_profile::{BagProfile, ClubProfile};
+use contracts::strike::{Blend, GradedProfile, ProfileFinding, Share, TopicGrade};
+use contracts::ContractError;
+use golf_core::profile::{
+    run_profile_and_bag_profile, run_profile_and_bag_profile_for_span_with_tape,
+    stored_powder_positions, stored_tape_offsets, ProfileSpan,
+};
 use golf_core::reports::club_profile::center_text;
 use golf_core::reports::profile::{
     blend_text, club_shots, criterion, finding_text, landings_text, no_clubs_note, no_landing,
@@ -70,24 +78,89 @@ use crate::api::profile::{
 use crate::record::one_writer;
 use crate::{engine_versions, Dirs};
 
-/// `graded_profile`'s body: the module doc's one moment, then the view.
+/// `graded_profile`'s body: the module doc's one moment, then the all-time view.
 pub(crate) fn graded(root: &str, player_id: &str) -> Result<ProfileView, String> {
-    let dirs = Dirs::of(root);
-    let (corpus, bag) = {
-        let _one_moment = one_writer();
-        (
-            read_corpus(&dirs.sessions, player_id, engine_versions()),
-            BagStore::new(&dirs.golfers).get(player_id),
-        )
+    let (corpus, bag, tape, powder) = load(root, player_id);
+    view_of(run_profile_and_bag_profile_for_span_with_tape(
+        &corpus,
+        bag.as_ref(),
+        None,
+        &tape,
+        &powder,
+    ))
+}
+
+/// [`graded`] inside a closed window on `captured_at`. The sentences are the same report's.
+/// A shot stamped on either end is inside. [M50 P20]
+pub(crate) fn graded_for_span(
+    root: &str,
+    player_id: &str,
+    start: &str,
+    end: &str,
+) -> Result<ProfileView, String> {
+    let span = ProfileSpan {
+        start: crate::parse_now(start)?,
+        end: crate::parse_now(end)?,
     };
-    profile_view(&corpus, bag.as_ref())
+    let (corpus, bag, tape, powder) = load(root, player_id);
+    profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder)
+}
+
+/// The stores, under the one moment the module doc names. Tape and powder are read inside it,
+/// after the corpus: a writer holds this lock and then the drill store's, so the same order
+/// cannot deadlock.
+fn load(
+    root: &str,
+    player_id: &str,
+) -> (
+    CareerCorpus,
+    Option<Bag>,
+    Vec<analysis::strike::TapeOffset>,
+    Vec<analysis::strike::PowderPosition>,
+) {
+    let dirs = Dirs::of(root);
+    let _one_moment = one_writer();
+    (
+        read_corpus(&dirs.sessions, player_id, engine_versions()),
+        BagStore::new(&dirs.golfers).get(player_id),
+        stored_tape_offsets(Path::new(root), player_id),
+        stored_powder_positions(Path::new(root), player_id),
+    )
 }
 
 /// One corpus and bag as the view, through `run_profile`. Not a screen's to call: see the module doc.
 ///
+/// This is the all-time profile. [`profile_for_span`] is the same view inside a window, and a caller
+/// that shows a mean uses the bag profile from that same build.
+///
 /// `Err` is `run_profile`'s, a profile that fails its own check.
 pub fn profile_view(corpus: &CareerCorpus, bag: Option<&Bag>) -> Result<ProfileView, String> {
-    let (profile, bag_profile) = run_profile_and_bag_profile(corpus, bag).map_err(|refused| {
+    view_of(run_profile_and_bag_profile(corpus, bag))
+}
+
+/// [`profile_view`] over the swings captured inside `span`. The bag profile and the grades are that
+/// one build, so a mean beside a grade still comes from the shots the grade read. [M50 P19, M50 P20]
+fn profile_for_span(
+    corpus: &CareerCorpus,
+    bag: Option<&Bag>,
+    span: ProfileSpan,
+    tape: &[analysis::strike::TapeOffset],
+    powder: &[analysis::strike::PowderPosition],
+) -> Result<ProfileView, String> {
+    view_of(run_profile_and_bag_profile_for_span_with_tape(
+        corpus,
+        bag,
+        Some(span),
+        tape,
+        powder,
+    ))
+}
+
+/// The report's view of one build. `Err` names the field the builder broke.
+fn view_of(
+    built: Result<(GradedProfile, BagProfile), ContractError>,
+) -> Result<ProfileView, String> {
+    let (profile, bag_profile) = built.map_err(|refused| {
         format!(
             "the graded profile failed its own check, {refused}. That is a bug in a builder, not a \
              fact about the golfer."
@@ -100,10 +173,10 @@ pub fn profile_view(corpus: &CareerCorpus, bag: Option<&Bag>) -> Result<ProfileV
         .map(|graded| {
             let grades = &graded.grades;
             let (strengths, weaknesses, nothing_listed) = list_of(&graded.list);
-            // `run_profile` grades only its `BagProfile`'s own clubs, so the lookup cannot miss.
-            let club_profile = bag_profile
-                .profile_for(grades.club)
-                .expect("run_profile grades only the clubs its BagProfile holds");
+            // A tape-only or powder-only club the bag never declared has no `ClubProfile`. Its
+            // strike profile carries no dispersion, so the rows below are empty and the mean is
+            // never asked.
+            let club_profile = bag_profile.profile_for(grades.club);
             ClubView {
                 club: grades.club.as_str().to_string(),
                 n_shots: grades.n_shots,
@@ -111,7 +184,7 @@ pub fn profile_view(corpus: &CareerCorpus, bag: Option<&Bag>) -> Result<ProfileV
                 numbers: spread_rows(&grades.strike)
                     .into_iter()
                     .map(|spread| NumberRow {
-                        center: center_of(club_profile, &spread.name),
+                        center: club_profile.and_then(|club| center_of(club, &spread.name)),
                         name: spread.name,
                         n: spread.n,
                         spread: spread.text,

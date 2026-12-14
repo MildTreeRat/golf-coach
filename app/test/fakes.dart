@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart'
+    show PlatformInt64;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/phone/phone.dart';
@@ -34,6 +36,32 @@ class FakeCore implements GolfCore {
   final Map<String, List<BagSlot>> bags;
   final List<String> clubs;
 
+  /// What `list_captures` answers, in ask order. The three rows are the
+  /// registry's labels and prompts. A test that wants another row replaces
+  /// the list. The screen shows these words and keeps no copy of its own.
+  List<CaptureView> captures = const [
+    CaptureView(
+      id: 'launch_monitor',
+      label: 'Launch monitor',
+      prompt: 'Fill the frame with the tiles',
+      rank: 0,
+    ),
+    CaptureView(
+      id: 'impact_tape',
+      label: 'Impact tape',
+      prompt: 'Fill the frame with the club head. Keep the hosel in view, shaft up.',
+      rank: 1,
+    ),
+    CaptureView(
+      id: 'foot_powder',
+      label: 'Foot powder',
+      prompt:
+          'Stand where you address the ball, phone top away from you. '
+          'Keep the line, the new divot and your next ball in frame.',
+      rank: 2,
+    ),
+  ];
+
   /// A name to the refusal `create_golfer` answers for it.
   final Map<String, String> refusedNames = {};
 
@@ -56,6 +84,29 @@ class FakeCore implements GolfCore {
   /// What each `record_photo` answers, in order: a [RecordOutcome], or a `String` it refuses with. A
   /// call with nothing queued fails the test, since the test did not say what Rust answered. [M38 P21]
   final List<Object> recordAnswers = [];
+
+  /// What each `record_capture` answers, in order: a [CaptureRecord], or a
+  /// `String` it refuses with. A call with nothing queued fails the test. [M50 P15]
+  final List<Object> captureAnswers = [];
+
+  /// What `tempo_pattern` answers when [tempoAnswers] is empty. Beeps are a
+  /// cycle, and Yours is absent until a test says this golfer has one. [M51 P5]
+  TempoPattern tempoPatternAnswer = const TempoPattern(
+    yoursExists: false,
+    beeps: TempoBeeps(startMs: 0, topMs: 800, contactMs: 1100, pauseMs: 3000),
+  );
+
+  /// Each call takes the next, instead of [tempoPatternAnswer]. A pattern with
+  /// no beeps is a refused step, and `yoursExists` on it still stands (D6).
+  final List<TempoPattern> tempoAnswers = [];
+
+  /// Every `tempo_pattern`, in order. [M51 P5]
+  final List<({String playerId, TempoSource source, int steps})> tempoAsked =
+      [];
+
+  /// Every photo `record_capture` was given, with the id and the ladder flag.
+  final List<({String id, CapturePhoto photo, CaptureLadder ladder})> captured =
+      [];
 
   /// Every photo `record_photo` was given, in order.
   final List<PhotoIn> recorded = [];
@@ -112,6 +163,19 @@ class FakeCore implements GolfCore {
   /// golfer with nothing here fails the test, since even an empty profile carries Rust's sentences,
   /// which the test has to say. [M38 P26]
   final Map<String, Object> profiles = {};
+
+  /// What `graded_profile_for_span` answers, in call order. A [String] is the
+  /// refusal. Empty falls through to [spanProfile], and with neither set the
+  /// answer is an empty profile, so a photo on Record can ask without a test
+  /// having queued one. [M50 P20]
+  final List<Object> spanAnswers = [];
+
+  /// The span answer when [spanAnswers] is empty. A [String] is the refusal.
+  Object? spanProfile;
+
+  /// The window each span read asked for, oldest first.
+  final List<String> spanStarts = [];
+  final List<String> spanEnds = [];
 
   /// What each `export_sessions` answers, in order: an [ExportSummary], or a `String` it refuses with. A
   /// call with nothing queued fails the test. [M38 P27]
@@ -429,6 +493,44 @@ class FakeCore implements GolfCore {
   }
 
   @override
+  Future<List<CaptureView>> listCaptures() async {
+    calls.add('listCaptures');
+    return List.of(captures);
+  }
+
+  @override
+  Future<TempoPattern> tempoPattern({
+    required String root,
+    required String playerId,
+    required TempoSource source,
+    required PlatformInt64 steps,
+  }) async {
+    calls.add('tempoPattern ${source.name} $steps');
+    tempoAsked.add((playerId: playerId, source: source, steps: steps));
+    if (tempoAnswers.isNotEmpty) return tempoAnswers.removeAt(0);
+    return tempoPatternAnswer;
+  }
+
+  /// Logged as `recordCapture <id> <ladder>`.
+  @override
+  Future<CaptureRecord> recordCapture({
+    required String id,
+    required CapturePhoto photo,
+    required CaptureLadder ladder,
+  }) async {
+    calls.add('recordCapture $id ${ladder.name}');
+    captured.add((id: id, photo: photo, ladder: ladder));
+    if (captureAnswers.isEmpty) {
+      throw StateError('recordCapture with no answer queued');
+    }
+    final answer = captureAnswers.removeAt(0);
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as CaptureRecord;
+  }
+
+  @override
   Future<RecordOutcome> recordPhoto({required PhotoIn photo}) async {
     calls.add('recordPhoto ${photo.path}');
     nows.add(photo.now);
@@ -634,6 +736,28 @@ class FakeCore implements GolfCore {
       throw Refusal(answer);
     }
     return answer as ProfileView;
+  }
+
+  @override
+  Future<ProfileView> gradedProfileForSpan({
+    required String root,
+    required String playerId,
+    required String start,
+    required String end,
+  }) async {
+    calls.add('gradedProfileForSpan $playerId');
+    spanStarts.add(start);
+    spanEnds.add(end);
+    final answer = spanAnswers.isNotEmpty
+        ? spanAnswers.removeAt(0)
+        : spanProfile;
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    if (answer is ProfileView) {
+      return answer;
+    }
+    return ProfileView(playerId: playerId, preamble: '', clubs: const []);
   }
 
   @override
@@ -1491,17 +1615,21 @@ String? rustDisplay(double? loft) {
 /// The phone with no Swift behind it.
 ///
 /// The camera, the library and the reader answer what a test queues, in order: each [takePhoto] the
-/// next of [taken] (`null` is a cancel), each [pickPhotos] and [pickPhoto] the next of [picks], each [readScreen]
+/// next of [taken] (`null` is a cancel), each [capture] the next of [cameraAnswers], each [pickPhotos] and [pickPhoto] the next of [picks], each [readScreen]
 /// the next of [reads], and each [decodePhoto] the next of [decodes]. A call with nothing queued
-/// fails the test, since the test did not say what the golfer did. [calls] logs every call in order.
+/// fails the test, since the test did not say what the golfer did. [calls] logs every call in order,
+/// except [playClick] and [setTempoPlayback]: Record is shown when Tempo comes on, so a settle
+/// elapses the start beep, and a logged click fails that assertion (M51 P6). Neither rebuilds.
 class FakePhone implements Phone {
   FakePhone({
     this.camera = true,
     List<Photo?>? taken,
+    List<Object>? cameraAnswers,
     List<PhotoPick>? picks,
     List<Object>? reads,
     List<Object>? decodes,
   }) : taken = taken ?? [],
+       cameraAnswers = cameraAnswers ?? [],
        picks = picks ?? [],
        reads = reads ?? [],
        decodes = decodes ?? [];
@@ -1510,6 +1638,11 @@ class FakePhone implements Phone {
 
   bool camera;
   final List<Photo?> taken;
+
+  /// What each [capture] answers, in order: a [CameraAnswer], or a [PlatformException] it throws.
+  /// A call with nothing queued fails the test. Not [captures], which is the scan's queue. [M50 P9]
+  final List<Object> cameraAnswers;
+
   final List<PhotoPick> picks;
 
   /// What each [readScreen] answers, in order: a [ScreenRead], or a [PlatformException] it throws, as
@@ -1562,6 +1695,20 @@ class FakePhone implements Phone {
       throw StateError('takePhoto with no photo queued');
     }
     return taken.removeAt(0);
+  }
+
+  /// Logged as `capture <prompt>`, so a test can say the sentence that was passed.
+  @override
+  Future<CameraAnswer> capture({required String prompt}) async {
+    calls.add('capture $prompt');
+    if (cameraAnswers.isEmpty) {
+      throw StateError('capture with no answer queued');
+    }
+    final answer = cameraAnswers.removeAt(0);
+    if (answer is PlatformException) {
+      throw answer;
+    }
+    return answer as CameraAnswer;
   }
 
   /// Logged as `decodePhoto <path> <root>`.
@@ -1648,6 +1795,12 @@ class FakePhone implements Phone {
     }
     return answer as CapturedScan?;
   }
+
+  @override
+  void playClick() {}
+
+  @override
+  void setTempoPlayback(bool on) {}
 
   @override
   Future<String?> pickScan() async {

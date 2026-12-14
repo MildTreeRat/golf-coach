@@ -12,14 +12,12 @@ import 'package:golf_app/src/rust/frb_generated.dart';
 import 'package:golf_app/src/rust/third_party/app/api/drill.dart'
     show HistoryRow;
 import 'package:golf_app/src/screens/drill_progress_screen.dart';
-import 'package:golf_app/src/screens/drills_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/heat_painter.dart';
 import 'package:golf_app/src/widgets/label_painter.dart';
 
 import 'challenge_test.dart' show ScratchFakePhone, hostBridge;
-import 'drills_test.dart'
-    show drillCore, enabled, iron, openClub, pumpDrills, pumpUntil;
+import 'drills_test.dart' show drillCore, enabled, iron, pumpUntil;
 import 'fakes.dart';
 
 // The drill's progress view over fakes, with no Rust (the M38 plan's C22), and once through real Rust
@@ -184,10 +182,19 @@ ProgressView midIrons() => ProgressView(
   ],
 );
 
-/// The Drills page open on the 7i, then its progress.
+/// Improve, with the tape switch on for the current club, then its progress.
 Future<void> openProgress(WidgetTester tester, FakeCore core) async {
-  await pumpDrills(tester, core, FakePhone());
-  await openClub(tester, '7i');
+  core.stored = core.stored.copyWith(club: () => '7i');
+  tester.view
+    ..physicalSize = const Size(1170, 2532)
+    ..devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  final model = AppModel(core: core, phone: FakePhone(), random: Random(1));
+  await tester.pumpWidget(GolfApp(model: model));
+  await tester.pumpAndSettle();
+  await goTo(tester, 'Improve');
+  await tester.tap(find.byKey(const ValueKey('capture-switch-impact_tape')));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('drill-progress')));
   await tester.pumpAndSettle();
   expect(find.byType(DrillProgressScreen), findsOneWidget);
@@ -257,7 +264,7 @@ Map<Symbol, int> callsOf(CustomPainter painter) {
 
 void main() {
   testWidgets(
-    'the club\'s header opens its progress over the Drills page, and Back returns to the drill',
+    'the club\'s header opens its progress over Improve, and Back returns to it',
     (tester) async {
       final core = drillCore();
       core.drillProgresses['7i'] = emptyClub;
@@ -275,7 +282,7 @@ void main() {
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.byType(DrillProgressScreen), findsNothing);
-      expect(find.byKey(const ValueKey('drill-shutter')), findsOneWidget);
+      expect(find.byKey(const ValueKey('shutter')), findsOneWidget);
     },
   );
 
@@ -668,15 +675,13 @@ void main() {
         );
         await tester.pumpWidget(GolfApp(model: model));
         await pumpUntil(tester, () => navBall.evaluate().isNotEmpty);
-        await goTo(tester, 'Drills', settle: false);
-        expect(find.byType(DrillsScreen), findsOneWidget);
-        await tester.tap(find.byKey(const ValueKey('drill-topic-impact')));
-        await tester.pump();
-        await tester.tap(find.byKey(const ValueKey('drill-method-tape')));
-        final seven = find.byKey(const ValueKey('drill-club-7i'));
-        await pumpUntil(tester, () => seven.evaluate().isNotEmpty);
-        await tester.tap(seven);
-        await pumpUntil(tester, () => enabled(tester, 'drill-shutter'));
+        await goTo(tester, 'Improve', settle: false);
+        final tapeSwitch = find.byKey(
+          const ValueKey('capture-switch-impact_tape'),
+        );
+        await pumpUntil(tester, () => tapeSwitch.evaluate().isNotEmpty);
+        await tester.tap(tapeSwitch);
+        await pumpUntil(tester, () => enabled(tester, 'drill-progress'));
         await tester.tap(find.byKey(const ValueKey('drill-progress')));
         final title = find.byKey(const ValueKey('progress-title'));
         await pumpUntil(tester, () => title.evaluate().isNotEmpty);

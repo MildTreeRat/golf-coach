@@ -255,10 +255,11 @@ fn a_photo_missed_reads_both_new_marks_and_three_new_need_a_pick() {
 
 #[test]
 fn a_new_mark_over_or_against_an_old_one_is_read_from_its_new_ink_or_left_to_the_golfer() {
-    // M46 sent every overlap to a pick. Since M47 the new ink is read where it is: a mark half over
-    // an old one leaves a crescent of new ink, read near the new mark, or too little of one, which is
-    // `no_new_mark` and asked of the golfer (the M47 plan's D2), who taps it. It is never read as
-    // the old mark.
+    // A mark half over an old one leaves a crescent of new ink. M47 opened that crescent with the
+    // mark finder's disc, which is wider than it, and allowed `no_new_mark`. Since M49 the crescent
+    // is read, nearer the new mark than the old one (the M49 plan's D3). Just touching is a whole
+    // patch and is read the same way. It is never read as the old mark. A strike that adds no new
+    // ink stays `no_new_mark` (the next test, D2).
     for (label, _, _) in labels() {
         let places = run(label);
         let (_, first) = read(
@@ -275,25 +276,23 @@ fn a_new_mark_over_or_against_an_old_one_is_read_from_its_new_ink_or_left_to_the
             let name = format!("overlap {} at {at:?}", label.id).replace(['[', ']', ','], "");
             let now = scene(label, pose, &marks);
             let (_, outcome) = read(&now, Some(&reference), &name);
-            match &outcome {
-                TapeOutcome::Read(reading) => {
-                    let [h, v] = truth(&now).to_reading_mm(at);
-                    let [oh, ov] = truth(&now).to_reading_mm(old);
-                    for mark in &reading.marks {
-                        let to_new = (mark.offset_h_mm - h).hypot(mark.offset_v_mm - v);
-                        let to_old = (mark.offset_h_mm - oh).hypot(mark.offset_v_mm - ov);
-                        assert!(
-                            to_new < to_old,
-                            "{name}: read nearer the old mark: {mark:?}"
-                        );
-                    }
-                }
-                TapeOutcome::NotRead {
-                    reason: TapeRefusal::NoNewMark,
-                    ..
-                }
-                | TapeOutcome::NeedsPick(_) => {}
-                other => panic!("{name}: {}", brief(other)),
+            let TapeOutcome::Read(reading) = &outcome else {
+                panic!("{name}: {}", brief(&outcome));
+            };
+            assert!(
+                !reading.new_label && reading.marks.len() == 1,
+                "{name}: {}",
+                brief(&outcome)
+            );
+            let [h, v] = truth(&now).to_reading_mm(at);
+            let [oh, ov] = truth(&now).to_reading_mm(old);
+            for mark in &reading.marks {
+                let to_new = (mark.offset_h_mm - h).hypot(mark.offset_v_mm - v);
+                let to_old = (mark.offset_h_mm - oh).hypot(mark.offset_v_mm - ov);
+                assert!(
+                    to_new < to_old,
+                    "{name}: read nearer the old mark: {mark:?}"
+                );
             }
         }
     }

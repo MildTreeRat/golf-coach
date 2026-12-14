@@ -23,7 +23,6 @@ import 'record_test.dart'
         buttonAt,
         cardOf,
         header,
-        library,
         outcome,
         photo,
         recordCore,
@@ -318,7 +317,7 @@ void main() {
         await tester.tap(shutter());
         await tester.pumpAndSettle();
         expect(core.recorded.single.challengeCall, TargetShape.draw);
-        expect(cardOf('1'), findsOneWidget);
+        expect(cardOf('1'), findsNothing);
         expect(shownCall(tester), 'Fade');
 
         // The same shape twice is a draw like any other.
@@ -426,53 +425,6 @@ void main() {
 
         expect(shownCall(tester), 'Fade');
         expect(draws.over, [1, 1]);
-      },
-    );
-
-    testWidgets(
-      'a library batch of more than one records none under a challenge, and one photo takes the call',
-      (tester) async {
-        final core = challengeCore()
-          ..recordAnswers.add(outcome(RecordStatus.read, card: shotCard('1')));
-        final phone = FakePhone(
-          picks: [
-            PhotoPick(
-              photos: [
-                for (final name in ['IMG_1.HEIC', 'IMG_2.HEIC'])
-                  photo(name, source: ReadSource.library_),
-              ],
-              skipped: const [],
-            ),
-            PhotoPick(
-              photos: [photo('IMG_3.HEIC', source: ReadSource.library_)],
-              skipped: const [],
-            ),
-          ],
-          reads: [screenRead()],
-        );
-        final draws = Draws([TargetShape.fade, TargetShape.draw]);
-        await pumpChallenge(tester, core, phone, draws);
-
-        await tester.tap(library());
-        await tester.pumpAndSettle();
-        expect(
-          find.text(
-            'A challenge calls one shot at a time, so import one photo for '
-            'each call. None of the 2 photos was recorded.',
-          ),
-          findsOneWidget,
-        );
-        expect(
-          phone.calls.where((call) => call.startsWith('readScreen')),
-          isEmpty,
-        );
-        expect(core.recorded, isEmpty);
-        expect(shownCall(tester), 'Fade');
-
-        await tester.tap(library());
-        await tester.pumpAndSettle();
-        expect(core.recorded.single.challengeCall, TargetShape.fade);
-        expect(shownCall(tester), 'Draw');
       },
     );
 
@@ -720,9 +672,11 @@ void main() {
   });
 }
 
-/// The flow has finished a tap and its card for [entry] is up.
+/// The flow has finished a tap that stored [entry]. Record does not show the
+/// card (M50 P14); the layout's key is that the read landed, and the shutter
+/// being enabled is the tap having finished.
 bool idleWith(WidgetTester tester, String entry) =>
-    find.byKey(ValueKey('card-$entry')).evaluate().isNotEmpty &&
+    find.byKey(ValueKey('landed-$entry')).evaluate().isNotEmpty &&
     buttonAt(tester, shutter()).onPressed != null;
 
 /// Pumps frames while real time passes, until [done], for a test whose calls cross the real bridge:

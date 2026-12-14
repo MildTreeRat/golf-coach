@@ -67,11 +67,12 @@ typedef PresentReview = Future<ReviewEnd?> Function(
 /// screen goes at the next tap. Through [AppModel.logEvent], which neither throws nor waits, so a log
 /// that cannot be written costs nothing a photo needs.
 class RecordFlow extends ChangeNotifier {
-  RecordFlow({required this.model}) : challenge = Challenge(model: model);
+  RecordFlow({required this.model}) : challenge = Challenge.of(model);
 
   final AppModel model;
 
-  /// The challenge's call, which the Record tab shows large and each photo is recorded under.
+  /// The model's one challenge call. Record shows it, and a photo on Record or
+  /// Improve is stamped with it (P17).
   final Challenge challenge;
 
   bool? _camera;
@@ -112,7 +113,7 @@ class RecordFlow extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
-    challenge.dispose();
+    // The call belongs to the model, shared with the other page's flow.
     super.dispose();
   }
 

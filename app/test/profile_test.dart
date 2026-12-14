@@ -1,13 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/core/core_api.dart';
+import 'package:golf_app/src/screens/drill_progress_screen.dart';
+import 'package:golf_app/src/screens/history_screen.dart';
+import 'package:golf_app/src/screens/powder_progress_screen.dart';
 import 'package:golf_app/src/screens/profile_screen.dart';
+import 'package:golf_app/src/screens/shot_detail_screen.dart';
+import 'package:golf_app/src/ui/theme.dart';
 import 'package:golf_app/src/widgets/blend_card.dart';
 import 'package:golf_app/src/widgets/finding_list.dart';
 import 'package:golf_app/src/widgets/topic_tile.dart';
 
 import 'fakes.dart';
-import 'history_test.dart' show enterHistory, pumpApp;
+import 'history_test.dart'
+    show pumpApp, rowFor, sessionOf, shotRow, today, yesterday;
+import 'shot_detail_test.dart' show detailFor;
 
 // The Profile tab over `ProfileView` fixtures, with no Rust and no Swift (C22). [M38 P26]
 //
@@ -15,8 +22,13 @@ import 'history_test.dart' show enterHistory, pumpApp;
 // answered for the hand cases (`crates/app/tests/profile.rs` holds those to the reports), so a screen
 // showing it is showing the facade's words. What these pin is what Dart does with them: a share's number
 // only where Rust gave one, both shares on a shape topic, a projected landing marked, no blend card for
-// no blend, an empty list in Rust's sentence and never a strength, and the selector built from the
-// profile and the bag with no golf of its own.
+// no blend, an empty list in Rust's sentence and never a strength, and the home listing every bag
+// club then a graded one the bag lacks, a graded card opening that club's body and an ungraded one an
+// empty body, and a graded club's shots in the order History was handed, with another club's left out
+// and a row opening the same detail.
+// A club `drill_clubs` lists with a stage offers that drill's progress screen, and one with no
+// stage does not. A club `powder_clubs` lists with a stage offers the powder progress screen,
+// and one with no stage does not.
 
 const preamble =
     'Each grade is the share of tracked shots that met its topic, with a 95% '
@@ -168,12 +180,17 @@ FakeCore profileCore(Object profile, {List<String> bag = const ['7i']}) {
   final core = setUpCore();
   core.bags['aaron'] = [for (final club in bag) BagSlot(club: club)];
   core.profiles['aaron'] = profile;
+  // No tape or powder unless a test says so. The fake refuses a golfer with nothing set.
+  core.drillClubLists['aaron'] = const <DrillClubView>[];
+  core.powderClubLists['aaron'] = const <PowderClubView>[];
   return core;
 }
 
 Future<void> enterProfile(WidgetTester tester) => goTo(tester, 'Profile');
 
-Finder byKey(String key) => find.byKey(ValueKey(key));
+/// Offstage included: a card under the shelf is built with the list and still
+/// outside the phone's viewport, which the default finder skips.
+Finder byKey(String key) => find.byKey(ValueKey(key), skipOffstage: false);
 
 Finder inside(String key, Finder matching) =>
     find.descendant(of: byKey(key), matching: matching);
@@ -181,15 +198,56 @@ Finder inside(String key, Finder matching) =>
 /// The text [finder] shows: its own, or the one [Text] inside it.
 String textAt(WidgetTester tester, Finder finder) => tester
     .widget<Text>(
-      find.descendant(of: finder, matching: find.byType(Text), matchRoot: true),
+      find.descendant(
+        of: finder,
+        matching: find.byType(Text, skipOffstage: false),
+        matchRoot: true,
+        skipOffstage: false,
+      ),
     )
     .data!;
 
-/// Scrolls the profile until [target] is built and on screen: the list builds only what is near the
-/// screen, so a section further down is not there to find until then.
+/// Scrolls the open grade body until [target] is built and on screen: the list builds only what is
+/// near the screen, so a section further down is not there to find until then.
 Future<void> scrollTo(WidgetTester tester, Finder target) async {
   await tester.scrollUntilVisible(
     target,
+    100,
+    scrollable: find.descendant(
+      of: byKey('profile-grade-list'),
+      matching: find.byType(Scrollable),
+    ),
+  );
+  await tester.pumpAndSettle();
+}
+
+/// Opens [club]'s card, or the player when [key] is `pick-player`. A grade route already up is
+/// popped first: it covers the home, and the ball with it.
+Future<void> pick(WidgetTester tester, String key) async {
+  if (find.byType(ClubGradeScreen).evaluate().isNotEmpty ||
+      find.byType(PlayerGradeScreen).evaluate().isNotEmpty) {
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+  }
+  if (key == 'pick-player') {
+    await tester.scrollUntilVisible(
+      byKey('profile-you'),
+      -200,
+      scrollable: find.descendant(
+        of: byKey('profile-list'),
+        matching: find.byType(Scrollable),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(byKey('profile-you'));
+    await tester.pumpAndSettle();
+    await tester.tap(byKey('profile-you'));
+    await tester.pumpAndSettle();
+    return;
+  }
+  final club = key.substring('pick-club-'.length);
+  await tester.scrollUntilVisible(
+    byKey('profile-card-$club'),
     100,
     scrollable: find.descendant(
       of: byKey('profile-list'),
@@ -197,20 +255,9 @@ Future<void> scrollTo(WidgetTester tester, Finder target) async {
     ),
   );
   await tester.pumpAndSettle();
-}
-
-/// Scrolls back up to the selector and taps [key] in it.
-Future<void> pick(WidgetTester tester, String key) async {
-  await tester.scrollUntilVisible(
-    byKey(key),
-    -100,
-    scrollable: find.descendant(
-      of: byKey('profile-list'),
-      matching: find.byType(Scrollable),
-    ),
-  );
+  await tester.ensureVisible(byKey('profile-card-$club'));
   await tester.pumpAndSettle();
-  await tester.tap(byKey(key));
+  await tester.tap(byKey('profile-card-$club'));
   await tester.pumpAndSettle();
 }
 
@@ -223,45 +270,97 @@ List<String> inReadingOrder(WidgetTester tester, List<String> keys) {
   });
 }
 
-/// A pick shown as chosen, which is a check beside its label.
-bool picked(WidgetTester tester, String key) =>
-    inside(key, find.byIcon(Icons.check)).evaluate().isNotEmpty;
-
 int reads(FakeCore core) =>
     core.calls.where((call) => call.startsWith('gradedProfile')).length;
 
 void main() {
-  group('the selector', () {
+  group('the home', () {
     testWidgets(
-      'lists each graded club in Rust\'s order, then Player, and names the bag\'s clubs with no tracked shot',
+      'lists the golfer, then every bag club, then a graded club the bag lacks',
       (tester) async {
         final core = profileCore(
-          profileOf([clubView('driver'), clubView('7i')]),
+          profileOf([
+            clubView('driver'),
+            clubView('7i'),
+            clubView('4i'),
+          ], player: playerView(blend: blendWithDrawLeftOut)),
           bag: const ['driver', '3w', '7i', 'pw'],
         );
         await pumpApp(tester, core);
         await enterProfile(tester);
 
-        final picks = ['pick-club-driver', 'pick-club-7i', 'pick-player'];
-        for (final key in picks) {
+        final cards = [
+          'profile-card-driver',
+          'profile-card-3w',
+          'profile-card-7i',
+          'profile-card-pw',
+          'profile-card-4i',
+        ];
+        for (final key in cards) {
           expect(byKey(key), findsOneWidget, reason: key);
         }
-        expect(inReadingOrder(tester, picks), picks);
-        expect(byKey('pick-club-3w'), findsNothing);
-        expect(byKey('pick-club-pw'), findsNothing);
+        expect(inReadingOrder(tester, cards), cards);
+        expect(byKey('pick-club-driver'), findsNothing);
+        expect(byKey('pick-player'), findsNothing);
+        expect(byKey('profile-unhit'), findsNothing);
+        expect(textAt(tester, byKey('profile-you')), 'Aaron');
         expect(
-          textAt(tester, byKey('profile-unhit')),
-          ProfileScreen.unhit(['3w', 'pw']),
+          textAt(tester, byKey('profile-you-shots')),
+          '13 tracked shot photos across the bag',
         );
-        expect(picked(tester, 'pick-club-driver'), isTrue);
-        expect(textAt(tester, byKey('profile-heading')), 'driver');
+        expect(textAt(tester, byKey('profile-you-blend')), '100%');
+        expect(byKey('blend-card'), findsNothing);
+        expect(find.text(blendWithDrawLeftOut.text), findsNothing);
+        expect(byKey('profile-heading'), findsNothing);
+        expect(
+          tester.getTopLeft(byKey('profile-preamble')).dy,
+          lessThan(tester.getTopLeft(byKey('profile-you')).dy),
+        );
+        expect(
+          tester.getTopLeft(byKey('profile-you')).dy,
+          lessThan(tester.getTopLeft(byKey('profile-card-driver')).dy),
+        );
         expect(textAt(tester, byKey('profile-preamble')), preamble);
         expect(find.text("Aaron's profile"), findsOneWidget);
+        expect(
+          tester.getSize(byKey('profile-card-3w')).height,
+          greaterThanOrEqualTo(touchTarget),
+        );
+
+        // A bag club with no grade is the name only, and its body is empty.
+        expect(
+          find.descendant(
+            of: byKey('profile-card-3w'),
+            matching: find.byType(Text, skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsOneWidget,
+        );
+        await pick(tester, 'pick-club-3w');
+        expect(find.byType(ClubGradeScreen), findsOneWidget);
+        expect(byKey('profile-heading'), findsNothing);
+        expect(byKey('profile-shots'), findsNothing);
+        expect(byKey('topic-consistency'), findsNothing);
+        expect(find.text(ProfileScreen.gradesTitle), findsNothing);
+        expect(find.text(ProfileScreen.numbersTitle), findsNothing);
+        expect(find.text(ProfileScreen.listTitle), findsNothing);
+
+        await pick(tester, 'pick-club-7i');
+        expect(textAt(tester, byKey('profile-heading')), '7i');
+        expect(byKey('topic-consistency'), findsOneWidget);
+        expect(
+          textAt(tester, byKey('profile-shots')),
+          '13 tracked shot photos',
+        );
+
+        await pick(tester, 'pick-club-4i');
+        expect(textAt(tester, byKey('profile-heading')), '4i');
+        expect(byKey('topic-consistency'), findsOneWidget);
       },
     );
 
     testWidgets(
-      'a pick shows that club\'s section, and Player the player\'s, which has no numbers',
+      'a card opens that club\'s grades, and the header opens the player, who has no numbers',
       (tester) async {
         final core = profileCore(
           profileOf([
@@ -273,6 +372,15 @@ void main() {
         await pumpApp(tester, core);
         await enterProfile(tester);
         expect(byKey('profile-unhit'), findsNothing);
+        expect(
+          find.descendant(
+            of: byKey('profile-card-driver'),
+            matching: find.text('6 tracked shot photos', skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsOneWidget,
+        );
+        expect(byKey('profile-card-driver-blend'), findsNothing);
 
         await pick(tester, 'pick-club-7i');
         expect(textAt(tester, byKey('profile-heading')), '7i');
@@ -285,10 +393,9 @@ void main() {
           '58%',
         );
         expect(byKey('number-carry_distance_yds'), findsOneWidget);
-        expect(picked(tester, 'pick-club-7i'), isTrue);
-        expect(picked(tester, 'pick-club-driver'), isFalse);
 
         await pick(tester, 'pick-player');
+        expect(find.byType(PlayerGradeScreen), findsOneWidget);
         expect(textAt(tester, byKey('profile-heading')), ProfileScreen.player);
         expect(
           textAt(tester, byKey('profile-shots')),
@@ -299,12 +406,11 @@ void main() {
           'each shot judged by its own club\'s criterion',
         );
         expect(byKey('number-carry_distance_yds'), findsNothing);
-        expect(picked(tester, 'pick-player'), isTrue);
       },
     );
 
     testWidgets(
-      'with no tracked shot there is no Player, and Rust\'s note says why',
+      'with no tracked shot the header is the name only, and it does not push',
       (tester) async {
         const note =
             'nothing to grade yet: no tracked shot photo is on record for this '
@@ -316,18 +422,25 @@ void main() {
         await enterProfile(tester);
 
         expect(textAt(tester, byKey('profile-no-clubs')), note);
+        expect(textAt(tester, byKey('profile-you')), 'Aaron');
+        expect(byKey('profile-you-shots'), findsNothing);
+        expect(byKey('profile-you-blend'), findsNothing);
         expect(byKey('pick-player'), findsNothing);
+        expect(byKey('profile-card-7i'), findsOneWidget);
         expect(byKey('profile-heading'), findsNothing);
+        expect(byKey('topic-consistency'), findsNothing);
         expect(byKey('blend-card'), findsNothing);
-        expect(
-          textAt(tester, byKey('profile-unhit')),
-          ProfileScreen.unhit(['7i']),
-        );
+        expect(byKey('profile-unhit'), findsNothing);
+
+        await tester.tap(byKey('profile-you'));
+        await tester.pumpAndSettle();
+        expect(find.byType(PlayerGradeScreen), findsNothing);
+        expect(find.byType(ClubGradeScreen), findsNothing);
       },
     );
 
     testWidgets(
-      'shots that name no club: Rust\'s note sits above the player\'s grades, shown at once',
+      'shots that name no club: Rust\'s note sits above the header, and the header opens the player',
       (tester) async {
         const note =
             'no shot names a club, so no club is listed: only the player\'s '
@@ -339,14 +452,66 @@ void main() {
         await enterProfile(tester);
 
         expect(textAt(tester, byKey('profile-no-clubs')), note);
-        expect(picked(tester, 'pick-player'), isTrue);
-        expect(textAt(tester, byKey('profile-heading')), ProfileScreen.player);
+        expect(byKey('profile-card-7i'), findsOneWidget);
+        expect(byKey('profile-heading'), findsNothing);
+        expect(
+          tester.getTopLeft(byKey('profile-preamble')).dy,
+          lessThan(tester.getTopLeft(byKey('profile-no-clubs')).dy),
+        );
         expect(
           tester.getTopLeft(byKey('profile-no-clubs')).dy,
-          lessThan(tester.getTopLeft(byKey('profile-heading')).dy),
+          lessThan(tester.getTopLeft(byKey('profile-you')).dy),
         );
+        expect(
+          textAt(tester, byKey('profile-you-shots')),
+          '4 tracked shot photos across the bag',
+        );
+
+        await pick(tester, 'pick-player');
+        expect(textAt(tester, byKey('profile-heading')), ProfileScreen.player);
       },
     );
+
+    testWidgets('a span handed to the home is not what it reads', (
+      tester,
+    ) async {
+      final core = profileCore(
+        profileOf([clubView('7i')]),
+        bag: const ['7i', 'pw'],
+      );
+      core.spanProfile = profileOf([
+        clubView('pw', shots: 4),
+      ], player: playerView(shots: 4));
+      final model = await pumpApp(tester, core);
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: ProfileScreen(
+              model: model,
+              active: true,
+              span: ProfileSpanOpen(
+                club: 'pw',
+                start: DateTime.utc(2026, 12, 13, 18),
+                id: 1,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        core.calls.where((call) => call.startsWith('gradedProfileForSpan')),
+        isEmpty,
+      );
+      expect(core.calls.where((call) => call == 'gradedProfile aaron'), [
+        'gradedProfile aaron',
+      ]);
+      expect(byKey('profile-card-7i'), findsOneWidget);
+      expect(byKey('profile-card-pw'), findsOneWidget);
+      expect(find.text('4 tracked shot photos'), findsNothing);
+      expect(byKey('profile-heading'), findsNothing);
+    });
   });
 
   group('a topic', () {
@@ -356,6 +521,7 @@ void main() {
         final core = profileCore(profileOf([clubView('7i')]));
         await pumpApp(tester, core);
         await enterProfile(tester);
+        await pick(tester, 'pick-club-7i');
 
         expect(
           inside('topic-consistency', byKey('grade-percent')),
@@ -408,6 +574,7 @@ void main() {
         );
         await pumpApp(tester, core);
         await enterProfile(tester);
+        await pick(tester, 'pick-club-7i');
 
         // The draw: its on-line share withheld, its hit share graded.
         expect(inside('topic-draw', byKey('grade-percent')), findsNothing);
@@ -465,6 +632,7 @@ void main() {
         );
         await pumpApp(tester, core);
         await enterProfile(tester);
+        await pick(tester, 'pick-club-7i');
 
         expect(
           textAt(tester, inside('topic-draw', byKey('landings'))),
@@ -499,6 +667,7 @@ void main() {
       );
       await pumpApp(tester, core);
       await enterProfile(tester);
+      await pick(tester, 'pick-club-7i');
 
       await scrollTo(tester, byKey('no-topics'));
       expect(textAt(tester, byKey('no-topics')), said);
@@ -526,6 +695,9 @@ void main() {
         );
         await pumpApp(tester, core);
         await enterProfile(tester);
+        expect(textAt(tester, byKey('profile-card-7i-blend')), '100%');
+        expect(find.text(blendWithDrawLeftOut.text), findsNothing);
+        await pick(tester, 'pick-club-7i');
 
         expect(
           textAt(tester, inside('blend-card', byKey('blend-mean'))),
@@ -574,6 +746,7 @@ void main() {
         );
         await pumpApp(tester, core);
         await enterProfile(tester);
+        await pick(tester, 'pick-club-7i');
 
         expect(
           textAt(tester, inside('number-carry_distance_yds', byKey('center'))),
@@ -618,6 +791,7 @@ void main() {
         );
         await pumpApp(tester, core);
         await enterProfile(tester);
+        await pick(tester, 'pick-club-7i');
 
         await scrollTo(tester, byKey('finding-list'));
         expect(textAt(tester, byKey('nothing-listed')), nothingListed);
@@ -665,7 +839,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(reads(core), 2, reason: 'a setting reads nothing');
 
-        await enterHistory(tester);
+        await goTo(tester, 'Record');
         model.shotsChanged();
         await tester.pumpAndSettle();
         expect(reads(core), 2, reason: 'Profile is not the tab shown');
@@ -676,7 +850,7 @@ void main() {
     );
 
     testWidgets(
-      'a new answer replaces the screen, and a pick whose club is gone falls back to the first',
+      'a new answer replaces the open club, and a club that loses its grade keeps a name-only card',
       (tester) async {
         final core = profileCore(
           profileOf([clubView('driver'), clubView('7i')]),
@@ -687,7 +861,7 @@ void main() {
         await pick(tester, 'pick-club-7i');
         expect(textAt(tester, byKey('profile-heading')), '7i');
 
-        // Kept across a read that still holds it.
+        // Kept across a read that still holds it. The open route draws the new sentence.
         core.profiles['aaron'] = profileOf([
           clubView('driver'),
           clubView('7i', shots: 14),
@@ -700,15 +874,32 @@ void main() {
           '14 tracked shot photos',
         );
 
-        // Its last shot retagged away: the first club stands in.
+        // Its last shot retagged away. The club is still in the bag, so the card stays and the
+        // body is empty: no grade is invented for it.
         core.profiles['aaron'] = profileOf([clubView('driver')]);
         model.shotsChanged();
         await tester.pumpAndSettle();
-        expect(textAt(tester, byKey('profile-heading')), 'driver');
+        expect(byKey('profile-heading'), findsNothing);
+        expect(byKey('topic-consistency'), findsNothing);
+        expect(byKey('profile-unhit'), findsNothing);
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(byKey('profile-card-7i'), findsOneWidget);
         expect(
-          textAt(tester, byKey('profile-unhit')),
-          ProfileScreen.unhit(['7i']),
+          find.descendant(
+            of: byKey('profile-card-7i'),
+            matching: find.byType(Text, skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsOneWidget,
         );
+
+        // Gone from the bag as well: the card leaves, and the home does not open another club.
+        await model.removeSlot('7i');
+        await tester.pumpAndSettle();
+        expect(byKey('profile-card-7i'), findsNothing);
+        expect(byKey('profile-card-driver'), findsOneWidget);
+        expect(find.byType(ClubGradeScreen), findsNothing);
       },
     );
 
@@ -726,16 +917,40 @@ void main() {
       core.profiles['bea'] = profileOf([
         clubView('driver', shots: 3),
       ], playerId: 'bea');
+      core.drillClubLists['bea'] = const <DrillClubView>[];
+      core.powderClubLists['bea'] = const <PowderClubView>[];
       final model = await pumpApp(tester, core);
       await enterProfile(tester);
-      expect(textAt(tester, byKey('profile-heading')), '7i');
+      expect(textAt(tester, byKey('profile-you')), 'Aaron');
+      expect(
+        find.descendant(
+          of: byKey('profile-card-7i'),
+          matching: find.text('13 tracked shot photos', skipOffstage: false),
+          skipOffstage: false,
+        ),
+        findsOneWidget,
+      );
 
       await model.chooseGolfer('bea');
       await tester.pumpAndSettle();
       expect(find.text("Bea's profile"), findsOneWidget);
-      expect(textAt(tester, byKey('profile-heading')), 'driver');
-      expect(textAt(tester, byKey('profile-shots')), '3 tracked shot photos');
-      expect(core.calls.last, 'gradedProfile bea');
+      expect(textAt(tester, byKey('profile-you')), 'Bea');
+      expect(
+        find.descendant(
+          of: byKey('profile-card-driver'),
+          matching: find.text('3 tracked shot photos', skipOffstage: false),
+          skipOffstage: false,
+        ),
+        findsOneWidget,
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('gradedProfile')).last,
+        'gradedProfile bea',
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('listSessions')).last,
+        'listSessions bea',
+      );
     });
 
     testWidgets('a refusal shows in Rust\'s words', (tester) async {
@@ -749,5 +964,333 @@ void main() {
       expect(textAt(tester, byKey('profile-problem')), refused);
       expect(byKey('profile-heading'), findsNothing);
     });
+  });
+
+  group('a club\'s shots', () {
+    ShotRow tagged(
+      String swing,
+      String? club, {
+      String session = today,
+      bool untracked = false,
+    }) => rowWith(
+      shotRow(swing, session: session, untracked: untracked),
+      club: () => club,
+    );
+
+    /// The row keys on the profile, top to bottom.
+    List<String> shotKeys(WidgetTester tester) {
+      final rows = find.byType(HistoryRow).evaluate().toList()
+        ..sort(
+          (a, b) => tester
+              .getTopLeft(find.byWidget(a.widget))
+              .dy
+              .compareTo(tester.getTopLeft(find.byWidget(b.widget)).dy),
+        );
+      return [
+        for (final row in rows) (row.widget.key! as ValueKey<String>).value,
+      ];
+    }
+
+    testWidgets(
+      'lists that club\'s shots in History\'s order, and a row opens the same detail',
+      (tester) async {
+        final core = profileCore(
+          profileOf([clubView('7i'), clubView('pw')]),
+          bag: const ['7i', 'pw', '3w'],
+        );
+        core.sessions['aaron'] = [
+          sessionOf(today, [
+            tagged('3', '7i'),
+            tagged('2', 'pw'),
+            tagged('6', '7i', untracked: true),
+            tagged('1', '7i'),
+            tagged('4', null),
+          ]),
+          sessionOf(yesterday, [
+            tagged('9', '7i', session: yesterday),
+            tagged('5', '3w', session: yesterday),
+          ]),
+        ];
+        core.details['$today/3'] = detailFor('3');
+        await pumpApp(tester, core);
+        await enterProfile(tester);
+        await pick(tester, 'pick-club-7i');
+
+        await scrollTo(tester, byKey('profile-shot-list'));
+        expect(shotKeys(tester), [
+          'shot-$today-3',
+          'shot-$today-6',
+          'shot-$today-1',
+          'shot-$yesterday-9',
+        ]);
+        expect(rowFor('2'), findsNothing);
+        expect(rowFor('4'), findsNothing);
+        expect(rowFor('5', session: yesterday), findsNothing);
+        expect(
+          find.descendant(
+            of: rowFor('6'),
+            matching: find.text(HistoryRow.drill),
+          ),
+          findsOneWidget,
+        );
+
+        final listed = core.calls
+            .where((call) => call.startsWith('listSessions'))
+            .length;
+        await tester.tap(rowFor('3'));
+        await tester.pumpAndSettle();
+        expect(find.byType(ShotDetailScreen), findsOneWidget);
+        expect(find.byKey(ValueKey('card-$today-3')), findsOneWidget);
+        expect(textAt(tester, byKey('detail-heading')), '10:00 · 7i');
+        expect(
+          core.calls.where((call) => call.startsWith('listSessions')).length,
+          listed,
+          reason: 'not while the detail is up',
+        );
+
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(rowFor('3'), findsOneWidget);
+        expect(
+          core.calls.where((call) => call.startsWith('listSessions')).length,
+          listed + 1,
+          reason: 'the list is read again on the way back',
+        );
+
+        await pick(tester, 'pick-club-pw');
+        await scrollTo(tester, byKey('profile-shot-list'));
+        expect(shotKeys(tester), ['shot-$today-2']);
+
+        await pick(tester, 'pick-player');
+        expect(byKey('profile-shot-list'), findsNothing);
+        expect(find.byType(HistoryRow), findsNothing);
+
+        await pick(tester, 'pick-club-3w');
+        expect(byKey('profile-heading'), findsNothing);
+        expect(byKey('profile-shot-list'), findsNothing);
+        expect(find.byType(HistoryRow), findsNothing);
+      },
+    );
+  });
+
+  group('a club\'s tape progress', () {
+    const started = DrillClubView(
+      club: '7i',
+      category: 'mid_iron',
+      categoryName: 'Mid irons',
+      labelType: 'strikepro_iron',
+      canStart: true,
+      stage: DrillStage.ladder,
+      stageName: 'Ladder',
+      line: 'Level 3 of 7: 10 mm',
+    );
+    const quiet = DrillClubView(
+      club: 'pw',
+      category: 'wedge',
+      categoryName: 'Wedges',
+      labelType: 'strikepro_wedge',
+      canStart: true,
+      line: 'No level yet: the baseline sets it',
+    );
+    const ungraded = DrillClubView(
+      club: '3w',
+      category: 'wood',
+      categoryName: 'Woods',
+      labelType: 'strikepro_wood',
+      canStart: true,
+      stage: DrillStage.baseline,
+      stageName: 'Baseline',
+      line: 'No level yet: the baseline sets it',
+    );
+    const label = LabelShape(
+      labelType: 'strikepro_iron',
+      aspect: 1.2,
+      outline: [
+        LabelPoint(x: 0.2, y: 0.1),
+        LabelPoint(x: 0.8, y: 0.1),
+        LabelPoint(x: 0.5, y: 0.9),
+      ],
+      cross: LabelPoint(x: 0.5, y: 0.5),
+    );
+    const progress = ProgressView(
+      title: '7i',
+      label: label,
+      leftSide: 'Toe',
+      rightSide: 'Heel',
+      dots: [],
+      patternNeeds: 'The pattern needs 10 more strikes placed on the label.',
+      heatMapNeeds: 'The heat map needs 10 more strikes placed on the label.',
+      history: [],
+      strikes: [],
+      clubs: [],
+    );
+
+    testWidgets(
+      'a club with a stored strike opens the drill progress, and one with none does not',
+      (tester) async {
+        final core = profileCore(
+          profileOf([clubView('7i'), clubView('pw')]),
+          bag: const ['7i', 'pw', '3w'],
+        );
+        core.drillClubLists['aaron'] = const [started, quiet, ungraded];
+        core.drillProgresses['7i'] = progress;
+        await pumpApp(tester, core);
+        await enterProfile(tester);
+
+        expect(
+          core.calls.where((call) => call.startsWith('drillClubs')).last,
+          'drillClubs aaron',
+        );
+        await pick(tester, 'pick-club-7i');
+        expect(byKey('drill-progress'), findsOneWidget);
+        expect(
+          tester.getSize(byKey('drill-progress')).height,
+          greaterThanOrEqualTo(touchTarget),
+        );
+        expect(
+          tester.getSize(byKey('drill-progress')).width,
+          greaterThanOrEqualTo(touchTarget),
+        );
+
+        await tester.tap(byKey('drill-progress'));
+        await tester.pumpAndSettle();
+        final screen = tester.widget<DrillProgressScreen>(
+          find.byType(DrillProgressScreen),
+        );
+        expect(screen.club, started);
+        expect(screen.playerId, 'aaron');
+        expect(
+          core.calls.where((call) => call.startsWith('drillProgress')).last,
+          'drillProgress aaron 7i',
+        );
+
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(find.byType(DrillProgressScreen), findsNothing);
+        expect(find.byType(ClubGradeScreen), findsOneWidget);
+        expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
+
+        await pick(tester, 'pick-club-pw');
+        expect(byKey('drill-progress'), findsNothing);
+
+        await pick(tester, 'pick-player');
+        expect(byKey('drill-progress'), findsNothing);
+
+        await pick(tester, 'pick-club-3w');
+        expect(byKey('profile-heading'), findsNothing);
+        expect(byKey('drill-progress'), findsNothing);
+      },
+    );
+  });
+
+  group('a club\'s powder progress', () {
+    const started = PowderClubView(
+      club: '7i',
+      category: 'mid_iron',
+      categoryName: 'Mid irons',
+      canStart: true,
+      stage: PowderStage.ladder,
+      stageName: 'Ladder',
+      line: 'Level 3 of 6: 2.0 in',
+    );
+    const quiet = PowderClubView(
+      club: 'pw',
+      category: 'wedge',
+      categoryName: 'Wedges',
+      canStart: true,
+      line: 'No level yet: the baseline sets it',
+    );
+    const ungraded = PowderClubView(
+      club: '3w',
+      category: 'wood',
+      categoryName: 'Woods',
+      canStart: true,
+      stage: PowderStage.baseline,
+      stageName: 'Baseline',
+      line: 'No level yet: the baseline sets it',
+    );
+    const strip = StripView(
+      lineAt: 0.25,
+      lineLabel: 'Line',
+      targetSide: 'Target',
+    );
+    const progress = PowderProgressView(
+      title: '7i',
+      strip: strip,
+      bars: [],
+      history: [],
+      clubs: [],
+    );
+
+    testWidgets(
+      'a club with a stored strike opens the powder progress, and one with none does not',
+      (tester) async {
+        final core = profileCore(
+          profileOf([clubView('7i'), clubView('pw')]),
+          bag: const ['7i', 'pw', '3w'],
+        );
+        core.powderClubLists['aaron'] = const [started, quiet, ungraded];
+        core.powderProgresses['7i'] = progress;
+        await pumpApp(tester, core);
+        await enterProfile(tester);
+        await pick(tester, 'pick-club-7i');
+
+        final calls = core.calls;
+        final drillAt = calls.lastIndexWhere(
+          (call) => call.startsWith('drillClubs'),
+        );
+        final powderAt = calls.lastIndexWhere(
+          (call) => call.startsWith('powderClubs'),
+        );
+        final profileAt = calls.lastIndexWhere(
+          (call) => call.startsWith('gradedProfile'),
+        );
+        expect(calls[powderAt], 'powderClubs aaron');
+        expect(drillAt, lessThan(powderAt));
+        expect(powderAt, lessThan(profileAt));
+        expect(byKey('powder-progress'), findsOneWidget);
+        expect(byKey('drill-progress'), findsNothing);
+        expect(
+          tester.getSize(byKey('powder-progress')).height,
+          greaterThanOrEqualTo(touchTarget),
+        );
+        expect(
+          tester.getSize(byKey('powder-progress')).width,
+          greaterThanOrEqualTo(touchTarget),
+        );
+        expect(
+          tester.getTopLeft(byKey('profile-heading')).dy,
+          lessThan(tester.getTopLeft(byKey('powder-progress')).dy),
+        );
+
+        await tester.tap(byKey('powder-progress'));
+        await tester.pumpAndSettle();
+        final screen = tester.widget<PowderProgressScreen>(
+          find.byType(PowderProgressScreen),
+        );
+        expect(screen.club, started);
+        expect(screen.playerId, 'aaron');
+        expect(
+          core.calls.where((call) => call.startsWith('powderProgress')).last,
+          'powderProgress aaron 7i',
+        );
+
+        await tester.pageBack();
+        await tester.pumpAndSettle();
+        expect(find.byType(PowderProgressScreen), findsNothing);
+        expect(find.byType(ClubGradeScreen), findsOneWidget);
+        expect(find.byType(ProfileScreen, skipOffstage: false), findsOneWidget);
+
+        await pick(tester, 'pick-club-pw');
+        expect(byKey('powder-progress'), findsNothing);
+
+        await pick(tester, 'pick-player');
+        expect(byKey('powder-progress'), findsNothing);
+
+        await pick(tester, 'pick-club-3w');
+        expect(byKey('profile-heading'), findsNothing);
+        expect(byKey('powder-progress'), findsNothing);
+      },
+    );
   });
 }

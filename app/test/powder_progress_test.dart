@@ -1,21 +1,23 @@
 import 'dart:io';
+import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/rust/frb_generated.dart';
 import 'package:golf_app/src/screens/drill_progress_screen.dart';
 import 'package:golf_app/src/screens/powder_progress_screen.dart';
+import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/strip_painter.dart';
 
 import 'challenge_test.dart' show ScratchFakePhone, hostBridge;
 import 'drill_progress_test.dart' show callsOf, textOf, textsUnder;
 import 'drills_test.dart' show enabled, pumpUntil;
 import 'fakes.dart';
-import 'powder_test.dart'
-    show loopCore, openFootPowder, openPowderClub, pumpPowder, shown;
+import 'powder_test.dart' show loopCore;
 
 // The low-point drill's progress view over fakes, with no Rust (the M38 plan's C22), and once through
 // real Rust over a baseline stored by the facade. [M44 P27]
@@ -133,10 +135,19 @@ const midIrons = PowderProgressView(
   ],
 );
 
-/// The Drills page open on the 7i's powder loop, then its progress.
+/// Improve, with the powder switch on for the current club, then its progress.
 Future<void> openProgress(WidgetTester tester, FakeCore core) async {
-  await pumpPowder(tester, core, FakePhone());
-  await openPowderClub(tester);
+  core.stored = core.stored.copyWith(club: () => '7i');
+  tester.view
+    ..physicalSize = const Size(1170, 2532)
+    ..devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+  final model = AppModel(core: core, phone: FakePhone(), random: Random(1));
+  await tester.pumpWidget(GolfApp(model: model));
+  await tester.pumpAndSettle();
+  await goTo(tester, 'Improve');
+  await tester.tap(find.byKey(const ValueKey('capture-switch-foot_powder')));
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('powder-progress')));
   await tester.pumpAndSettle();
   expect(find.byType(PowderProgressScreen), findsOneWidget);
@@ -163,18 +174,23 @@ double top(WidgetTester tester, String key) =>
 
 void main() {
   testWidgets(
-    'the progress button is on a club\'s loop alone, opens the club\'s progress over the Drills page, and Back returns to the loop',
+    'the progress button is on while foot powder is on, opens the club\'s progress over Improve, and Back returns',
     (tester) async {
       final core = loopCore([])..powderProgresses['7i'] = emptyClub;
-      await pumpPowder(tester, core, FakePhone());
-      await openFootPowder(tester);
-      expect(
-        shown('powder-progress'),
-        isFalse,
-        reason: 'the method\'s page has no club to show',
+      core.stored = core.stored.copyWith(club: () => '7i');
+      tester.view
+        ..physicalSize = const Size(1170, 2532)
+        ..devicePixelRatio = 3;
+      addTearDown(tester.view.reset);
+      final model = AppModel(core: core, phone: FakePhone(), random: Random(1));
+      await tester.pumpWidget(GolfApp(model: model));
+      await tester.pumpAndSettle();
+      await goTo(tester, 'Improve');
+      expect(find.byKey(const ValueKey('powder-progress')), findsNothing);
+      await tester.tap(
+        find.byKey(const ValueKey('capture-switch-foot_powder')),
       );
-      await tester.tap(find.byKey(const ValueKey('powder-club-7i')));
-      await pumpUntil(tester, () => enabled(tester, 'powder-shutter'));
+      await tester.pumpAndSettle();
       expect(
         tester.getTopLeft(find.byKey(const ValueKey('powder-progress'))).dx,
         lessThan(
@@ -204,7 +220,7 @@ void main() {
       await tester.tap(find.byType(BackButton));
       await tester.pumpAndSettle();
       expect(find.byType(PowderProgressScreen), findsNothing);
-      expect(enabled(tester, 'powder-shutter'), isTrue);
+      expect(enabled(tester, 'shutter'), isTrue);
       expect(
         core.calls.where((c) => c.contains('Progress')),
         hasLength(1),
@@ -545,15 +561,24 @@ void main() {
         });
         addTearDown(() => scratch.deleteSync(recursive: true));
 
-        await pumpPowder(
-          tester,
-          const RustCore(),
-          ScratchFakePhone(scratch.path),
+        tester.view
+          ..physicalSize = const Size(1170, 2532)
+          ..devicePixelRatio = 3;
+        addTearDown(tester.view.reset);
+        final model = AppModel(
+          core: const RustCore(),
+          phone: ScratchFakePhone(scratch.path),
+          random: Random(1),
         );
-        await openFootPowder(tester);
-        await pumpUntil(tester, () => shown('powder-club-7i'));
-        await tester.tap(find.byKey(const ValueKey('powder-club-7i')));
-        await pumpUntil(tester, () => enabled(tester, 'powder-shutter'));
+        await tester.pumpWidget(GolfApp(model: model));
+        await pumpUntil(tester, () => navBall.evaluate().isNotEmpty);
+        await goTo(tester, 'Improve', settle: false);
+        final powderSwitch = find.byKey(
+          const ValueKey('capture-switch-foot_powder'),
+        );
+        await pumpUntil(tester, () => powderSwitch.evaluate().isNotEmpty);
+        await tester.tap(powderSwitch);
+        await pumpUntil(tester, () => enabled(tester, 'powder-progress'));
         await tester.tap(find.byKey(const ValueKey('powder-progress')));
         final title = find.byKey(const ValueKey('progress-title'));
         await pumpUntil(tester, () => title.evaluate().isNotEmpty);

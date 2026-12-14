@@ -510,13 +510,13 @@ def test_the_map_and_each_phase_doc_agree_on_the_phase_count(doc: Path) -> None:
 def test_the_documentation_map_counts_the_documents_correctly() -> None:
     """`docs/README.md:8` writes out the command that checks this. It was asking to be a test.
 
-    `.claude/` is excluded on both sides. The agent and slash-command definitions there are
-    markdown, but they are harness configuration rather than documentation: the map's job is to
-    route a *reader*, and it routes to none of them. Counting them would make the number answer a
-    different question than the sentence above it asks.
+    `.claude/` and `.cursor/` are excluded on both sides. The agent and slash-command
+    definitions there are markdown, but they are harness configuration rather than documentation:
+    the map's job is to route a *reader*, and it routes to none of them. Counting them would make
+    the number answer a different question than the sentence above it asks.
     """
     listed = subprocess.run(
-        ["git", "ls-files", "*.md", ":!.claude"],
+        ["git", "ls-files", "*.md", ":!.claude", ":!.cursor"],
         cwd=REPO,
         capture_output=True,
         text=True,

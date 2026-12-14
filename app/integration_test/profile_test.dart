@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/main.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/rust/frb_generated.dart';
+import 'package:golf_app/src/screens/bag_column.dart';
 import 'package:golf_app/src/screens/profile_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/topic_tile.dart';
@@ -21,7 +22,8 @@ import 'setup_test.dart' show pumpUntil;
 // The six captures' graded profile on the Profile tab, through the real bridge and real Rust. [M38 P26]
 //
 // The widget tests say what the tab does with each state of a `ProfileView`. This says that the view
-// real Rust answers for real stores is what the tab draws: six shots of one club, recorded through the
+// real Rust answers for real stores is what the home draws: the header, that club's card, and the
+// grade body the card opens. Six shots of one club, recorded through the
 // facade with M33's committed boxes, which P17 held to the app's own reader, so the Record tab's Vision
 // is not what this tests. **With six shots of one club most grades are withheld, and that is the right
 // answer on them** (P11 finding 11): every topic waits for its 10 judged shots, no blend exists, nothing
@@ -51,22 +53,52 @@ String textAt(WidgetTester tester, Finder finder) => tester
     )
     .data!;
 
-/// Scrolls the profile until [target] is built and on screen, down or, with [up], back up.
+/// The bag column's list: the shelf, the ticks and the cards. `profile-list` is the column above it.
+Finder bagScroll() => find.descendant(
+  of: find.byType(BagColumn),
+  matching: find.byType(Scrollable),
+);
+
+/// The opened grade body. The home's bag list is a different scrollable, still mounted underneath.
+Finder gradeScroll() => find.descendant(
+  of: byKey('profile-grade-list'),
+  matching: find.byType(Scrollable),
+);
+
+/// Scrolls [scrollable] until [target] is on screen.
 Future<void> scrollTo(
   WidgetTester tester,
-  Finder target, {
-  bool up = false,
-}) async {
+  Finder target,
+  Finder scrollable,
+) async {
+  await tester.scrollUntilVisible(target, 250, scrollable: scrollable);
   await tester.pumpAndSettle();
-  await tester.scrollUntilVisible(
-    target,
-    up ? -100 : 100,
-    scrollable: find.descendant(
-      of: byKey('profile-list'),
-      matching: find.byType(Scrollable),
-    ),
-  );
-  await tester.pumpAndSettle();
+}
+
+/// A card that has only just entered the list sits under the nav ball, which takes the tap.
+Future<void> liftClear(
+  WidgetTester tester,
+  Finder target,
+  Finder scrollable,
+) async {
+  final screen = tester.view.physicalSize.height / tester.view.devicePixelRatio;
+  final overflow = tester.getRect(target).bottom - (screen - 160);
+  if (overflow > 0) {
+    await tester.drag(scrollable, Offset(0, -(overflow + 8)));
+    await tester.pumpAndSettle();
+  }
+}
+
+/// Frames until [finder] hits. A scene read answers on the real clock, and mesh
+/// writes can outlast the 20 s [pumpUntil] the record tab uses.
+Future<void> waitFor(WidgetTester tester, Finder finder) async {
+  final deadline = DateTime.now().add(const Duration(seconds: 60));
+  while (finder.evaluate().isEmpty) {
+    if (DateTime.now().isAfter(deadline)) {
+      fail('nothing found by $finder in 60 s');
+    }
+    await tester.pump(const Duration(milliseconds: 50));
+  }
 }
 
 void main() {
@@ -90,7 +122,7 @@ void main() {
         handedness: Handedness.right,
         now: now(),
       );
-      // The pitching wedge is in the bag and never hit, so the selector has a club to say is missing.
+      // The pitching wedge is in the bag and never hit, so the home lists it as a card, the name only.
       for (final (club, loft) in [('7i', 34.0), ('pw', 46.0)]) {
         await core.setBagSlot(
           root: root,
@@ -131,30 +163,86 @@ void main() {
       await pumpUntil(tester, find.text('Aaron · 7i · Fundamentals'));
       await tester.pumpAndSettle();
       await goTo(tester, 'Profile', settle: false);
-      await pumpUntil(tester, byKey('profile-heading'));
+      await pumpUntil(tester, byKey('profile-you'));
+      // The scene pins under the header once it answers. The cards are below that list.
+      await waitFor(
+        tester,
+        find.byKey(const ValueKey(('gear', 'hand')), skipOffstage: false),
+      );
       await tester.pumpAndSettle();
 
-      // The selector: the one club hit, then Player, and the wedge named as not in the profile.
-      expect(byKey('pick-club-7i'), findsOneWidget);
-      expect(byKey('pick-player'), findsOneWidget);
+      // The home: the golfer, then the 7 iron, then the unhit wedge. No chips, and no blend.
+      final player = view.player!;
+      expect(byKey('pick-club-7i'), findsNothing);
       expect(byKey('pick-club-pw'), findsNothing);
-      expect(
-        textAt(tester, byKey('profile-unhit')),
-        ProfileScreen.unhit(['pw']),
-      );
+      expect(byKey('pick-player'), findsNothing);
+      expect(byKey('profile-heading'), findsNothing);
+      expect(byKey('profile-unhit'), findsNothing);
       expect(textAt(tester, byKey('profile-preamble')), view.preamble);
+      expect(textAt(tester, byKey('profile-you')), 'Aaron');
+      expect(textAt(tester, byKey('profile-you-shots')), player.shots);
+      expect(byKey('profile-you-blend'), findsNothing);
+      expect(player.blend, isNull);
 
-      // The 7 iron, as Rust answered it.
       final club = view.clubs.single;
+      expect(club.nShots, 6);
+      expect(club.blend, isNull);
+      await scrollTo(tester, byKey('profile-card-7i'), bagScroll());
+      expect(
+        find.descendant(
+          of: byKey('profile-card-7i'),
+          matching: find.text('7i'),
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: byKey('profile-card-7i'),
+          matching: find.text(club.shots),
+        ),
+        findsOneWidget,
+      );
+      expect(byKey('profile-card-7i-blend'), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(
+            const ValueKey('profile-card-pw'),
+            skipOffstage: false,
+          ),
+          matching: find.text('pw', skipOffstage: false),
+          skipOffstage: false,
+        ),
+        findsOneWidget,
+      );
+      expect(
+        find.byKey(
+          const ValueKey('profile-card-pw-blend'),
+          skipOffstage: false,
+        ),
+        findsNothing,
+      );
+
+      // The card opens the grade body: the club id, then the numbers Rust answered.
+      await liftClear(tester, byKey('profile-card-7i'), bagScroll());
+      await tester.tap(byKey('profile-card-7i'));
+      await waitFor(tester, byKey('profile-heading'));
+      await waitFor(tester, find.byKey(const ValueKey(('club', 'open-specs'))));
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: byKey('profile-grade-list'),
+          matching: byKey('profile-heading'),
+        ),
+        findsOneWidget,
+      );
       expect(textAt(tester, byKey('profile-heading')), '7i');
       expect(textAt(tester, byKey('profile-shots')), club.shots);
-      expect(club.nShots, 6);
       expect(byKey('blend-card'), findsNothing);
-      expect(club.blend, isNull);
+      expect(find.byKey(const ValueKey(('club', 'open-stats'))), findsNothing);
       final shown = <String>[];
       for (final row in club.numbers) {
         final key = 'number-${row.name}';
-        await scrollTo(tester, byKey(key));
+        await scrollTo(tester, byKey(key), gradeScroll());
         final center = row.center;
         expect(
           center,
@@ -173,7 +261,7 @@ void main() {
       expect(club.topics, isNotEmpty);
       for (final topic in club.topics) {
         final key = 'topic-${topic.name}';
-        await scrollTo(tester, byKey(key));
+        await scrollTo(tester, byKey(key), gradeScroll());
         expect(topic.grade.percent, isNull, reason: topic.name);
         expect(inside(key, byKey('grade-percent')), findsNothing);
         expect(
@@ -182,14 +270,15 @@ void main() {
         );
         shown.add('${topic.name}: ${topic.grade.text}');
       }
-      await scrollTo(tester, byKey('nothing-listed'));
+      await scrollTo(tester, byKey('nothing-listed'), gradeScroll());
       expect(club.nothingListed, isNotNull);
       expect(textAt(tester, byKey('nothing-listed')), club.nothingListed);
 
-      // The player: the same six, and no numbers.
-      final player = view.player!;
-      await scrollTo(tester, byKey('pick-player'), up: true);
-      await tester.tap(byKey('pick-player'));
+      // The header opens the player: the same six, and no numbers.
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('profile-you'));
+      await waitFor(tester, byKey('profile-heading'));
       await tester.pumpAndSettle();
       expect(textAt(tester, byKey('profile-heading')), ProfileScreen.player);
       expect(textAt(tester, byKey('profile-shots')), player.shots);
@@ -197,7 +286,6 @@ void main() {
       expect(find.byType(TopicTile), findsWidgets);
       expect(byKey('number-carry_distance_yds'), findsNothing);
       expect(byKey('blend-card'), findsNothing);
-      expect(player.blend, isNull);
 
       final report = StringBuffer()
         ..writeln('# M38 P26: the six captures on the Profile tab')

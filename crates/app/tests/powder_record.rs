@@ -26,8 +26,12 @@ use app::api::powder::{
     PowderStatus, StripSpan,
 };
 use app::api::setup::{create_golfer, init_state, Handedness as Hand};
-use app::powder::{record_powder_photo_with, Reading, SeenDivot, Strip, PENDING_DIR};
+use app::powder::{
+    record_powder_photo_with, record_powder_photo_with_ladder, Reading, SeenDivot, Strip,
+    PENDING_DIR,
+};
 use app::Dirs;
+use app::Ladder;
 use contracts::club::ClubId;
 use contracts::drill::{crop_file, LevelEntry};
 use contracts::intent::ClubCategory;
@@ -143,6 +147,16 @@ impl Phone {
     fn stand_in(&self, club: &str, reading: Reading) -> PowderOutcome {
         self.try_stand_in(club, reading)
             .unwrap_or_else(|refused| panic!("{refused}"))
+    }
+
+    /// One stood-in photo on a named ladder. [`Ladder::Count`] is [`Self::stand_in`].
+    fn stand_in_on(&self, club: &str, ladder: Ladder, reading: Reading) -> PowderOutcome {
+        record_powder_photo_with_ladder(
+            self.input(club),
+            &mut |_: &Frame, _: Option<&[u8]>, _: Option<[f64; 2]>| reading.clone(),
+            ladder,
+        )
+        .unwrap_or_else(|refused| panic!("{refused}"))
     }
 
     fn try_stand_in(&self, club: &str, reading: Reading) -> Result<PowderOutcome, String> {
@@ -1610,4 +1624,156 @@ fn a_pick_needs_its_strip_and_its_scale_and_no_divot_goes_without_the_strip() {
     assert_eq!(phone.strike("a1b2-1").crop, None);
     assert_eq!((outcome.strip_path, outcome.strip), (None, None));
     assert_eq!(phone.club(ClubId::SevenIron).block, ["a1b2-1"]);
+}
+
+// --- Off the ladder (M50 P5) -----------------------------------------------------------------------
+
+fn ladder_held(
+    club: &PowderClubState,
+) -> (PowderStage, Option<usize>, Vec<String>, Vec<LevelEntry>) {
+    (
+        club.stage,
+        club.level,
+        club.block.clone(),
+        club.history.clone(),
+    )
+}
+
+/// [`Ladder::Count`] is the path the drill had: the strike joins the block.
+#[test]
+fn powder_counts_count_is_todays_path() {
+    let phone = Phone::new();
+    let outcome = phone.stand_in_on("7i", Ladder::Count, divot(1.0));
+    assert_eq!(outcome.status, PowderStatus::Read);
+    assert_eq!(outcome.block_line, "Baseline: 1 of 10");
+    assert_eq!(outcome.block_result, None);
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!(club.block, ["a1b2-1"]);
+    assert_eq!(club.stage, PowderStage::Baseline);
+    assert_eq!(phone.strike("a1b2-1").source, Some(PowderSource::Read));
+}
+
+/// [`Ladder::Leave`] stores the strike and leaves the stage, the block and the history. The line's
+/// place and the reference still move, because the next photo is read against them.
+#[test]
+fn powder_counts_leave_stores_the_strike_and_leaves_the_ladder() {
+    let phone = Phone::new();
+    phone.seed(
+        PowderClubState {
+            stage: PowderStage::Ladder,
+            level: Some(4),
+            block: vec!["a1b2-2".into(), "a1b2-3".into()],
+            history: vec![LevelEntry {
+                at: Timestamp::parse(NOW).unwrap(),
+                from: None,
+                to: Some(4),
+                block: vec!["a1b2-1".into()],
+            }],
+        },
+        3,
+    );
+    let before = ladder_held(&phone.club(ClubId::SevenIron));
+    let line_before = phone.state().line.expect("the seeded line");
+    let outcome = phone.stand_in_on("7i", Ladder::Leave, read(10, false, &[(1.0, 3.0)]));
+    assert_eq!(outcome.status, PowderStatus::Read);
+    assert_eq!(outcome.block_result, None);
+    assert_eq!(ladder_held(&phone.club(ClubId::SevenIron)), before);
+    assert_eq!(phone.strike("a1b2-4").source, Some(PowderSource::Read));
+    let line = phone.state().line.expect("the line");
+    assert_eq!(line.line_id, line_before.line_id);
+    assert_eq!(line.n_on_line, line_before.n_on_line + 1);
+    assert_eq!(phone.last_line(), Some(strip(10).reference));
+}
+
+/// A tenth strike, and a second divot on the same photo, would close the block on today's path.
+/// Off the ladder both are stored and the block stays at nine, so the next counted strike is the
+/// one that is judged, without either of them.
+#[test]
+fn powder_counts_leave_does_not_judge_a_full_block() {
+    let phone = Phone::new();
+    for start in &BASELINE[..9] {
+        phone.stand_in_on("7i", Ladder::Count, divot(*start));
+    }
+    assert_eq!(phone.club(ClubId::SevenIron).block.len(), 9);
+    let before = ladder_held(&phone.club(ClubId::SevenIron));
+    let places = phone.state().line.expect("a line").n_on_line;
+    let outcome = phone.stand_in_on(
+        "7i",
+        Ladder::Leave,
+        read(10, false, &[(1.0, 3.0), (2.0, 4.0)]),
+    );
+    assert_eq!(outcome.status, PowderStatus::Read);
+    assert_eq!(outcome.strikes.len(), 2);
+    assert_eq!(outcome.block_result, None);
+    assert_eq!(outcome.block_line, "Baseline: 9 of 10");
+    assert_eq!(ladder_held(&phone.club(ClubId::SevenIron)), before);
+    assert_eq!(phone.strikes().len(), 11);
+    assert_eq!(phone.state().line.expect("a line").n_on_line, places + 2);
+    assert_eq!(phone.last_line(), Some(strip(10).reference));
+
+    phone.stand_in_on("7i", Ladder::Count, divot(BASELINE[9]));
+    let club = phone.club(ClubId::SevenIron);
+    assert_eq!(club.stage, PowderStage::Ladder);
+    let judged = &club.history[0].block;
+    assert_eq!(judged.len(), 10);
+    assert_eq!(judged.last().map(String::as_str), Some("a1b2-12"));
+    assert!(!judged.iter().any(|id| id == "a1b2-10" || id == "a1b2-11"));
+}
+
+/// Two taps and "No divot" store the strike the photo was asked as. Off the ladder, neither joins
+/// the block. The calls that resolve a waiting strike take no flag of their own.
+#[test]
+fn powder_counts_leave_two_taps_and_no_divot_stay_off_the_block() {
+    let phone = Phone::new();
+    let asked = phone.stand_in_on("7i", Ladder::Leave, needs_pick(40));
+    assert_eq!(asked.status, PowderStatus::NeedsPick);
+    assert_eq!(phone.last_line(), Some(strip(40).reference));
+    let pending = asked.pending_id.expect("a strike waiting for two taps");
+    let picked = phone.pick(&pending, 0.4, 0.8).unwrap();
+    assert_eq!(picked.status, PowderStatus::Picked);
+    assert_eq!(picked.block_line, "Baseline: 0 of 10");
+    assert!(phone.club(ClubId::SevenIron).block.is_empty());
+    assert_eq!(
+        phone.strikes()[0].source,
+        Some(PowderSource::Picked),
+        "the two taps stored the strike"
+    );
+
+    let asked = phone.stand_in_on("7i", Ladder::Leave, refused(PowderNotRead::NoNewDivot));
+    assert_eq!(asked.status, PowderStatus::NoNewDivot);
+    assert_eq!(
+        phone.last_line(),
+        Some(strip(40).reference),
+        "nothing new leaves the reference, on either value of the flag"
+    );
+    let pending = asked.pending_id.expect("a strike waiting on no new divot");
+    let none = phone.declare(&pending).unwrap();
+    assert_eq!(none.status, PowderStatus::NoDivot);
+    assert_eq!(none.block_line, "Baseline: 0 of 10");
+    let club = phone.club(ClubId::SevenIron);
+    assert!(club.block.is_empty());
+    assert_eq!(club.stage, PowderStage::Baseline);
+    assert!(club.level.is_none());
+    assert!(club.history.is_empty());
+    assert_eq!(phone.strikes().len(), 2);
+    assert_eq!(
+        phone.strikes()[1].source,
+        Some(PowderSource::DeclaredNoDivot)
+    );
+    assert_eq!(phone.state().line.expect("the line").n_on_line, 2);
+}
+
+/// A pending record written before the flag has no `ladder` field. Resolving it still counts.
+#[test]
+fn powder_counts_an_absent_flag_still_joins_the_block() {
+    let phone = Phone::new();
+    let asked = phone.stand_in("7i", needs_pick(40));
+    let id = asked.pending_id.expect("a strike waiting");
+    let [record, _] = phone.pending(&id);
+    let mut held: serde_json::Value = serde_json::from_slice(&fs::read(&record).unwrap()).unwrap();
+    held.as_object_mut().expect("a record").remove("ladder");
+    fs::write(&record, serde_json::to_vec(&held).unwrap()).unwrap();
+    let picked = phone.pick(&id, 0.4, 0.8).unwrap();
+    assert_eq!(picked.status, PowderStatus::Picked);
+    assert_eq!(phone.club(ClubId::SevenIron).block, [id]);
 }

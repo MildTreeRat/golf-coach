@@ -82,6 +82,14 @@
 //! here). The marks are stamped one at a time, so the second carries the stage and the circle the
 //! judgment left, and a judged block never holds strikes of two stages.
 //!
+//! **Off the ladder** ([`crate::Ladder::Leave`], M50 D17) stores that same strike and leaves the
+//! stage, the block and any waiting suggestion where they were. A full block is not judged, and
+//! two marks on one photo both stay outside it. The label's place and the reference still advance,
+//! because those are how the next photo is read, not the ladder. A strike that waits carries the
+//! flag, so the tap or the miss that stores it leaves the block where the photo did.
+//! [`crate::Ladder::Count`] is the paragraph above, and it is what [`record_tape_photo_with`] passes,
+//! so every current caller keeps today's path.
+//!
 //! **The baseline's R50** (C11, P16 finding 3) is the median distance of its ten strikes from the
 //! label's centre, worked here. A strike declared off the tape has no distance, but it lies past the
 //! label's inscribed radius, so the median is still known when every distance it reads is inside that
@@ -166,6 +174,7 @@ use std::fs;
 use std::io;
 use std::path::{Path, PathBuf};
 
+use crate::Ladder;
 use analysis::drill::{
     call_made, in_pattern, inside, judge_block, judge_differential, judge_recentre,
     level_or_widest, off_centre, pattern, start_level, suggestion,
@@ -289,7 +298,22 @@ pub(crate) fn record(photo: TapeIn) -> Result<TapeOutcome, String> {
 
 /// `record_tape_photo` with the reader given (the module doc, top to bottom). Outside `api`, so the
 /// codegen never binds it.
+///
+/// Counts toward the block ([`Ladder::Count`]), which is the path every current caller had.
 pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<TapeOutcome, String> {
+    record_tape_photo_with_ladder(photo, read, Ladder::Count)
+}
+
+/// [`record_tape_photo_with`] with the ladder named.
+///
+/// [`Ladder::Leave`] stores the strike and leaves the stage, the block and any waiting suggestion.
+/// A strike that waits carries `ladder`, so [`pick`] and [`declare`] store it the same way. The
+/// phone's drill does not call this: [`record`] keeps [`Ladder::Count`].
+pub fn record_tape_photo_with_ladder(
+    photo: TapeIn,
+    read: &mut Reader<'_>,
+    ladder: Ladder,
+) -> Result<TapeOutcome, String> {
     let _one_at_a_time = one_writer();
     let root = PathBuf::from(&photo.root);
     let taken = TakenPhoto::of(&root, &photo.raw_path)?;
@@ -337,6 +361,7 @@ pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<Ta
                     strike,
                     Some(crop.clone()),
                     now,
+                    ladder,
                 )?;
             }
             plan.reference = Some(seen.found.crop.frame.rgb);
@@ -354,6 +379,7 @@ pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<Ta
                     kind: PendingKind::NeedsPick,
                     sides: Some(Sides::of(pick.orientation)),
                     strike,
+                    ladder,
                 },
                 crop,
             ));
@@ -384,6 +410,7 @@ pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<Ta
                             kind: PendingKind::NoNewMark,
                             sides: reading.sides.map(Sides::of),
                             strike,
+                            ladder,
                         },
                         crop,
                     ));
@@ -398,6 +425,7 @@ pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<Ta
                             kind: PendingKind::Clipped,
                             sides: reading.sides.map(Sides::of),
                             strike,
+                            ladder,
                         },
                         crop,
                     ));
@@ -415,7 +443,15 @@ pub fn record_tape_photo_with(photo: TapeIn, read: &mut Reader<'_>) -> Result<Ta
                             ));
                         }
                     }
-                    drill.land(&mut next, &mut club_strikes, &mut plan, strike, crop, now)?;
+                    drill.land(
+                        &mut next,
+                        &mut club_strikes,
+                        &mut plan,
+                        strike,
+                        crop,
+                        now,
+                        ladder,
+                    )?;
                     TapeStatus::NotRead
                 }
             }
@@ -543,7 +579,15 @@ fn resolve(
         reference: plan_reference,
         ..Plan::default()
     };
-    drill.land(&mut next, &mut club_strikes, &mut plan, strike, crop, now)?;
+    drill.land(
+        &mut next,
+        &mut club_strikes,
+        &mut plan,
+        strike,
+        crop,
+        now,
+        pending.ladder,
+    )?;
     drill.commit(&mut next, now, &plan)?;
     drill.answer(&next, &club_strikes, &plan, status)
 }
@@ -726,8 +770,10 @@ impl Drill {
         }
     }
 
-    /// A strike to store: into the plan, and, when it counts, into the club's block, which is judged
-    /// at its tenth (the module doc's blocks).
+    /// A strike to store: into the plan, and, when it counts and `ladder` is [`Ladder::Count`],
+    /// into the club's block, which is judged at its tenth (the module doc's blocks).
+    /// [`Ladder::Leave`] stores it and leaves the block, so a full block is not judged and a
+    /// waiting suggestion is not replaced.
     fn land(
         &self,
         next: &mut DrillState,
@@ -736,8 +782,11 @@ impl Drill {
         strike: TapeStrike,
         crop: Option<Vec<u8>>,
         now: Timestamp,
+        ladder: Ladder,
     ) -> Result<(), String> {
-        let counts = strike.counts();
+        // Leave stores the strike and does not judge. The stage, the block and a waiting
+        // suggestion stay where they were (M50 D17). Count is the path this function had.
+        let counts = strike.counts() && ladder == Ladder::Count;
         let id = strike.strike_id.clone();
         club_strikes.push(strike.clone());
         plan.strikes.push((strike, crop));
@@ -1932,6 +1981,10 @@ struct Pending {
     sides: Option<Sides>,
     /// The strike as it is stored if nobody resolves it: not read, with its reason and its crop.
     strike: TapeStrike,
+    /// Whether resolving this strike joins the block. Absent on a record written before the flag,
+    /// which counted, so the default is [`Ladder::Count`].
+    #[serde(default)]
+    ladder: Ladder,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]

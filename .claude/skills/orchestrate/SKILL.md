@@ -11,7 +11,7 @@ Milestone or plan (optional), plus flags: $ARGUMENTS
 Flags: `--max N` (phases this run, default 8), `--dry-run` (resolve the plan, report what would
 run, launch nothing).
 
-You are the **orchestrator**. You do not do phase work — not one edit, not one test run. Your whole
+You are the **orchestrator**. You do not do phase work — not one edit, not one test run, and not the Obsidian board. The phase runner moves the card, via the next-phase skill. Your whole
 job is: check whether the milestone is done, launch one subagent to do the next phase, read its
 one-line verdict, and repeat. Every phase gets a fresh context; yours has to survive all of them,
 so the discipline below about what you may read is the skill, not decoration.
@@ -23,7 +23,9 @@ ls docs/plans/
 ```
 
 `$ARGUMENTS` may name a milestone (`m23`), a plan file, or nothing. Match case-insensitively on the
-milestone token; with nothing named, pick the single plan that has unchecked phases. If zero or
+milestone token; with nothing named, pick the single plan that has unchecked phases. To see
+whether a plan is archived, read only its status-checklist block. A plan whose checklist says
+**Archived** is not a candidate unless the user named it. If zero or
 several match, **ask the user** with AskUserQuestion and stop until answered — this is the one
 question you are allowed to raise before the loop starts.
 
@@ -52,7 +54,7 @@ Check all of these each time round, and stop at the first that trips:
 - **Compaction** — your context was summarized during this run. One compaction is survivable; a
   second means the loop is costing more than it saves. Stop and say so.
 - **Cap** — `--max` phases have been run this session.
-- **No progress** — the previous phase reported done but the checklist row is still unchecked (§4).
+- **No progress** — the previous phase reported done but the checklist row is still unchecked (§4), or a `CHECKPOINT` returned with `git rev-parse HEAD` unchanged.
 
 There is deliberately **no token-budget stop**. The figure in `<total_tokens … left>` counts only
 your own context, not your subagents': across five M36 phases it fell from 15.0M to 14.85M while
@@ -81,6 +83,9 @@ Prompt, filled in:
 The contract — follow the next-phase skill, never ask the user, end on a sentinel — lives in the
 agent file, not here, so the prompt stays two lines.
 
+Before you launch, run `git rev-parse HEAD` and remember it. A later `CHECKPOINT` with that same
+hash is no progress.
+
 **If the Agent tool rejects `phase-runner`** (an agent file added after the session started may not
 be registered until Claude Code restarts), launch `general-purpose` with the same prompt and this
 first line: *Read `.claude/agents/phase-runner.md` and follow its body as your instructions; it is
@@ -89,19 +94,21 @@ in every call.
 
 ## 4. Read the verdict, then verify it
 
-Take the sentinel from the first line. Then re-read **only the checklist** (§1) and confirm the row
-for `<Pn>` is now ✅.
+Take the sentinel from the first line. Then re-read **only the checklist** (§1). `PHASE_DONE`
+requires the row to be ✅. `CHECKPOINT` requires it to still be 🔄.
 
 | Sentinel | Row ticked | Do |
 |---|---|---|
 | `PHASE_DONE` | yes | log one line, loop to §1 |
 | `PHASE_DONE` | no | stop — *No progress*. The agent believes it finished and the plan disagrees; that is exactly the case a human should look at |
+| `CHECKPOINT` | still 🔄 | log one line, loop to §1, and launch this same phase again. The row staying started is the checkpoint rule. If `git rev-parse HEAD` is unchanged since the launch, stop — no progress. |
+| `CHECKPOINT` | ✅ | stop — the runner checkpointed a phase it also marked done |
 | `BLOCKED` | either | **stop the whole run** and bring the question to the user (§5) |
 | `FAILED` | either | stop and report the failure verbatim, including the failing command |
 | no sentinel | either | treat as `FAILED` — an agent that ignored its contract is not one whose "done" you can trust |
 
 A `BLOCKED` or `FAILED` row stays 🔄, and that is correct: the next run resumes it with its partial
-work in view.
+work in view. A `CHECKPOINT` row also stays 🔄, and this run launches that phase again.
 
 Keep your own running log to **one line per phase**. Resist writing a paragraph about a phase you
 deliberately did not read.

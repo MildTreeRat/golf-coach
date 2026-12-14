@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "profile": {
       "clubs": [
@@ -51,7 +51,7 @@
                     "have_sessions": 1,
                     "need_n": 12,
                     "need_sessions": 3,
-                    "reason": "a claim that this has moved needs 12 samples (there are 6) and 3 sessions (there are 1) \u2014 repeated swings in one bay hour are one occasion, not several"
+                    "reason": "a claim that this has moved needs 12 samples (there are 6) and 3 sessions (there are 1) — repeated swings in one bay hour are one occasion, not several"
                   }
                 ]
               },
@@ -283,7 +283,7 @@
                     "have_sessions": 1,
                     "need_n": 12,
                     "need_sessions": 3,
-                    "reason": "a claim that this has moved needs 12 samples (there are 6) and 3 sessions (there are 1) \u2014 repeated swings in one bay hour are one occasion, not several"
+                    "reason": "a claim that this has moved needs 12 samples (there are 6) and 3 sessions (there are 1) — repeated swings in one bay hour are one occasion, not several"
                   }
                 ]
               },
@@ -501,7 +501,7 @@
                 "name": "face_to_path_deg",
                 "offset": 1.35625,
                 "pattern": "nothing_established",
-                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                 "scatter": "not_established",
                 "sd": 1.8825403935462668,
                 "sd_ci": {
@@ -531,7 +531,7 @@
                 "name": "start_line_deg",
                 "offset": 0.0,
                 "pattern": "nothing_established",
-                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill \u2014 it is that nothing here can be distinguished from noise at this sample size.",
+                "points_at": "Neither a repeatable miss nor scatter beyond what this instrument's own error explains. That is not a clean bill — it is that nothing here can be distinguished from noise at this sample size.",
                 "scatter": "not_established",
                 "sd": 0.5477225575051661,
                 "sd_ci": {
@@ -713,7 +713,7 @@
           "lie_deg": null,
           "loft_deg": 24.0,
           "loft_range_deg": null,
-          "make": "Mizuno\u00a0Pro",
+          "make": "Mizuno Pro",
           "model": "245",
           "model_year": null,
           "moi_g_cm2": null,
@@ -725,7 +725,7 @@
           "shaft_flex": null,
           "shaft_kick_point": "",
           "shaft_material": null,
-          "shaft_model": "Nippon\u2003Modus 105",
+          "shaft_model": "Nippon Modus 105",
           "shaft_torque_deg": null,
           "shaft_weight_g": null,
           "swing_weight": "",
@@ -2576,6 +2576,26 @@
     "kind": "profile",
     "note": "The player grades what no club can: 6 tracked 7i shots, 6 driver and 4 with no club, on the synthetic device, beside a declared bag (career/synthetic/bag-declared's, which also holds 3w, 5i, 9i and pw, never hit and so not clubs of the profile). Each club has 6 judged shots per topic, below the floor, so every club topic is withheld and both club blends are absent. The player's consistency pools the two clubs' 12 shots, each judged by its own club's median: the 230 yd drive is consistent against the driver's 249.0 (window 24.9) and would fail against the 7i's 150.5. The 4 untagged shots enter strike location and fade only (call 9), and the player names them as untagged_shots. Fade is declared on 3 7i shots, 3 drives and all 4 untagged shots; every landing is printed. Working. driver strike_location: 6 judged; centered 3, not centered 2026-09-02/1 (8.0, 8.0), 2026-09-02/3 (13.0, -2.0), 2026-09-02/6 (9.0, -5.0). driver consistency: 6 judged; typical carry 249.0 yd and start-line offline 0.0 yd, the medians of the 6 non-mishit judged shots; window 24.900000000000002 yd; consistent 6, missed none. driver fade: 3 judged; hit the shape 2, missed it 2026-09-02/3 (-2.5: draw); landings 3 printed and 0 projected; hit and on line 2 of 3, the shape hit and off line none. driver strike_location grade withheld (6 of the 10 it needs). driver consistency grade withheld (6 of the 10 it needs). driver fade grade withheld (3 of the 10 it needs). driver fade hit the shape withheld (3 of the 10 it needs). driver blend absent (nothing graded). 7i strike_location: 6 judged; centered 4, not centered 2026-09-01/3 (-12.0, 0.0), 2026-09-01/5 (11.0, 2.0). 7i consistency: 6 judged; typical carry 150.5 yd and start-line offline 0.0 yd, the medians of the 6 non-mishit judged shots; window 15.05 yd; consistent 5, missed 2026-09-01/6 (carry 170.0, offline 0.000). 7i fade: 3 judged; hit the shape 2, missed it 2026-09-01/2 (2.0: straight); landings 3 printed and 0 projected; hit and on line 1 of 3, the shape hit and off line 2026-09-01/3 (printed 11.0). 7i strike_location grade withheld (6 of the 10 it needs). 7i consistency grade withheld (6 of the 10 it needs). 7i fade grade withheld (3 of the 10 it needs). 7i fade hit the shape withheld (3 of the 10 it needs). 7i blend absent (nothing graded). untagged strike_location: 4 judged; centered 3, not centered 2026-09-03/2 (-15.0, 3.0). untagged fade: 4 judged; hit the shape 3, missed it 2026-09-03/3 (0.5: straight); landings 4 printed and 0 projected; hit and on line 2 of 4, the shape hit and off line 2026-09-03/4 (printed 20.0). player strike_location: pooled over driver + 7i + untagged, 16 judged, grade 10/16 = 0.625, Wilson [0.3864, 0.8152]. player consistency: pooled over driver + 7i, 12 judged, grade 11/12 = 0.9166666666666666, Wilson [0.6461, 0.9851]. player fade: pooled over driver + 7i + untagged, 10 judged, grade 5/10 = 0.5, Wilson [0.2366, 0.7634], hit the shape 7/10 = 0.7, Wilson [0.3968, 0.8922]. player blend 0.6805555555555555, averaging ['strike_location', 'consistency', 'fade'] and excluding []. driver list: empty, nothing established either way. 7i list: empty, nothing established either way. player list: strength on start_line_deg at 0.4239.",
     "oracle": "hand",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "worked by hand in M37 P5, against the M37 plan's decisions 1-8 and calls 2-12 and its P1-P4 findings, before P6-P9 build the code that must meet it. The grades, shares, Wilson intervals (z = 1.959963984540054, each bound clamped to the share and to [0, 1]), the medians, the grid, heel/toe's counts, the blends and the list's kinds, order and ratios are the hand's. Three kinds of number are carried rather than worked, each from the Rust function the plan says P6-P9 read it from, and gated elsewhere: strike.ball_speed and strike.dispersion, and the dispersion each list is ranked from, are analysis::club_profile::build_bag_profile's per club and analysis::dispersion::build_dispersion's over the whole corpus for the player (the career family gates both); heel/toe's mean_offset_mm and its interval are analysis::stats' mean_and_sd and mean_ci over the listed offsets. The corpus is hand-built as crates/storage::read_corpus writes one: each shot a whole ShotData, each launch_monitor row shot_measure's over the analysed view, and each flight or pose row a hand stand-in (detail 'hand'). The rules as worked: a club's topic exists when its every input is printed on one of the club's shots (capability::printed_on), low point only for an iron, wedge or hybrid, and a shape only when one of the club's shots declared it (call 7); its judged shots count toward metrics, are not shot_needs_review, and hold the inputs in the analysed view, and one whose input is printed on it and blank is unscored under its shot_unscored reason, else printed_blank (call 8); the player pools each topic over the clubs it exists for, and over the untagged shots for strike location and the shapes (call 9); a blend is the left-to-right sum of its graded shares in topic order over their count (call 11). The list (call 12) reads each club's ClubProfile.dispersion, and for the player the whole corpus' kept to club-independent metrics, over launch_monitor rows only: a weakness is an established bias, ratio |offset| / tolerance, or scatter, ratio sd / tolerance, largest first, ties in METRIC_TARGETS order and bias before scatter; a strength is a metric with a target whose center_ci lies inside target +/- tolerance (inclusive) and whose sd_ci.high is below the tolerance (strict), ratio max(|center_ci end - target|, sd_ci.high) / tolerance, smallest first, after every weakness"
   }
 }

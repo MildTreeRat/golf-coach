@@ -10,10 +10,16 @@
 // `takePicture()`, so one tap goes straight to a read with no "Use Photo" step between swings. The
 // impact drill's camera is the same camera with other words (`Overlay.tape`, the M46 plan's P22), and
 // so is the low-point drill's (`Overlay.powder`, the M44 plan's C17), so each drill's photo is stored
-// and timed exactly as the screen's is, and `PhotoDecode` takes it from there. The
-// image is stored as a JPEG at quality 0.95 with its Orientation tag kept, and not turned, so that the
-// reader turns it once as it turns every photo (`ScreenReader.decode`), and a landscape photo of a wide
-// monitor reads upright with the app's UI held portrait.
+// and timed exactly as the screen's is, and `PhotoDecode` takes it from there. The image is stored as a
+// JPEG at quality 0.95 with its Orientation tag kept, and not turned, so that the reader turns it once
+// as it turns every photo (`ScreenReader.decode`), and a landscape photo of a wide monitor reads
+// upright with the app's UI held portrait.
+//
+// **The session's camera is that camera, told a sentence** (`capture`, M50 P10). The plate shows the
+// sentence the call passed, not `Overlay.hint`, and Skip is beside the shutter when the overlay is
+// presented. From library is on that same overlay (M50 P11), above the shutter, and it answers by
+// `pickPhotos` once the camera has gone: a pick, not a photo, a skip or a cancel. `takePhoto` is not
+// that path: Record and the drills keep their own words and have no Skip and no From library.
 //
 // **The library is `PHPickerViewController`**, any number of images, `.current` and
 // `loadFileRepresentation`, so an original HEIC stays a HEIC and its bytes are what is stored and
@@ -43,6 +49,16 @@ enum PhotoSource {
     struct Failure: Error {
         let code: String
         let message: String
+    }
+
+    /// What the session's camera answered (M50 P9). The overlay answers all three (M50 P10):
+    /// the shutter is a photo, Skip is a skip, and Cancel is a cancel. From library is not
+    /// one of those three (M50 P11): it is the pick `pickPhotos` copied, still one answer.
+    enum CaptureShot {
+        case photo(Photo)
+        case skip
+        case cancel
+        case library(Pick)
     }
 
     /// A photo as a file the app owns, under `tmp/`, and when it was taken (C9).
@@ -126,6 +142,48 @@ enum PhotoSource {
         }
     }
 
+    /// The session's camera, told [prompt]. The overlay shows that sentence, with one shutter,
+    /// Cancel, Skip and From library. Skip and From library are in the overlay when it is
+    /// presented, before a shutter tap.
+    /// An empty sentence is the caller's mistake, refused before the camera is asked for.
+    ///
+    /// This does not call [takePhoto]. That path's words are `Overlay.hint`, and a cancel there
+    /// is `nil`, so Skip would have nowhere to go. A missing camera or a denial names no subject
+    /// and does not offer the library: that control belongs on this overlay, which is not
+    /// presented when the camera cannot open. From library reuses [pickPhotos] after the camera
+    /// has gone, so it is not a second picker.
+    static func capture(prompt: String, _ done: @escaping (Result<CaptureShot, Failure>) -> Void) {
+        guard !prompt.isEmpty else {
+            done(.failure(Failure(code: "bad_arguments", message: "takePhoto takes {prompt: a sentence}")))
+            return
+        }
+        let denied = Failure(
+            code: "camera_denied",
+            message: "Golf Coach may not use the camera. Allow it in Settings, Privacy & Security, Camera.")
+        guard cameraAvailable else {
+            done(
+                .failure(
+                    Failure(
+                        code: "no_camera",
+                        message: "This device has no camera to take this photo with.")))
+            return
+        }
+        guard active == nil else { return done(.failure(busy)) }
+        switch AVCaptureDevice.authorizationStatus(for: .video) {
+        case .authorized:
+            presentPrompt(prompt, done)
+        case .notDetermined:
+            // The prompt answers on a queue of its own, and the picker has to be made on the main one.
+            AVCaptureDevice.requestAccess(for: .video) { granted in
+                DispatchQueue.main.async {
+                    granted ? presentPrompt(prompt, done) : done(.failure(denied))
+                }
+            }
+        default:
+            done(.failure(denied))
+        }
+    }
+
     /// The camera, behind C10's overlay with `overlay`'s words. Answers `nil` if the golfer cancels.
     static func takePhoto(
         overlay: Overlay = .screen, _ done: @escaping (Result<Photo?, Failure>) -> Void
@@ -160,7 +218,32 @@ enum PhotoSource {
     ) {
         guard active == nil else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
-        let session = CameraSession(overlay: overlay, reply: done, closed: { active = nil })
+        let session = CameraSession(sentence: overlay.hint, reply: done, closed: { active = nil })
+        active = session
+        session.present(from: top)
+    }
+
+    /// The session camera. [prompt] is the plate's sentence. Skip answers `.skip` and does not
+    /// go through the photo reply: that reply is a photo or a cancel, as `takePhoto`'s is.
+    private static func presentPrompt(
+        _ prompt: String, _ done: @escaping (Result<CaptureShot, Failure>) -> Void
+    ) {
+        guard active == nil else { return done(.failure(busy)) }
+        guard let top = topController() else { return done(.failure(noWindow)) }
+        let session = CameraSession(
+            sentence: prompt,
+            reply: { result in
+                done(result.map { photo in photo.map(CaptureShot.photo) ?? .cancel })
+            },
+            skipped: { done(.success(.skip)) },
+            // The camera has been dismissed and `active` cleared before this runs, so this is
+            // the picker Record and the drills already call.
+            library: {
+                pickPhotos { picked in
+                    done(picked.map(CaptureShot.library))
+                }
+            },
+            closed: { active = nil })
         active = session
         session.present(from: top)
     }
@@ -260,22 +343,36 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
     UINavigationControllerDelegate
 {
     private let picker = UIImagePickerController()
-    private let overlayWords: PhotoSource.Overlay
+    /// The plate's words. Record and the drills pass `Overlay.hint`. The session camera passes
+    /// the prompt it was told.
+    private let sentence: String
     private let reply: (Result<PhotoSource.Photo?, PhotoSource.Failure>) -> Void
+    /// The session camera's Skip. Not [reply]: that is a photo or a cancel, and `takePhoto` has
+    /// no skip. Nil on Record and the drills, and then the overlay has no Skip control.
+    private let skipped: (() -> Void)?
+    /// From library on the session camera. Not [reply] and not [skipped]: the camera is dismissed
+    /// and this calls `pickPhotos`. Nil on Record and the drills.
+    private let library: (() -> Void)?
     private let closed: () -> Void
     private var answered = false
     /// When the shutter was tapped: the camera's photo is "now" (C9), and now is the tap, not the
     /// moment the picker had finished processing the image.
     private var shutterAt: Date?
     private weak var shutter: UIButton?
+    private weak var skipButton: UIButton?
+    private weak var libraryButton: UIButton?
 
     init(
-        overlay: PhotoSource.Overlay,
+        sentence: String,
         reply: @escaping (Result<PhotoSource.Photo?, PhotoSource.Failure>) -> Void,
+        skipped: (() -> Void)? = nil,
+        library: (() -> Void)? = nil,
         closed: @escaping () -> Void
     ) {
-        self.overlayWords = overlay
+        self.sentence = sentence
         self.reply = reply
+        self.skipped = skipped
+        self.library = library
         self.closed = closed
     }
 
@@ -293,16 +390,22 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
         presenter.present(picker, animated: true)
     }
 
-    /// C10's overlay: the words at the top, the shutter at the foot, and cancel beside it, each at
-    /// least 56 points high, as the app's own touch targets are. The words wrap, since the tape's
-    /// are two sentences and wider than a phone held portrait.
+    /// C10's overlay: the words at the top, the shutter at the foot, and cancel beside it, each
+    /// control at least 56 points high, as the app's own touch targets are. The words wrap, since
+    /// the tape's are two sentences and wider than a phone held portrait.
+    ///
+    /// The session camera also puts Skip on the other side of the shutter, the same size as
+    /// Cancel, in this view — not after a shutter tap. From library sits above the shutter, so
+    /// Skip stays trailing and the shutter stays centered at 76 points. Record and the drills
+    /// pass neither, and the constraints on the sentence, the shutter and Cancel are the ones
+    /// they already had.
     private func overlay(frame: CGRect) -> UIView {
         let view = UIView(frame: frame)
         view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
         view.backgroundColor = .clear
 
         let hint = PaddedLabel()
-        hint.text = overlayWords.hint
+        hint.text = sentence
         hint.numberOfLines = 0
         hint.font = .preferredFont(forTextStyle: .headline)
         hint.textColor = .white
@@ -345,19 +448,88 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
             cancel.heightAnchor.constraint(greaterThanOrEqualToConstant: 56),
             cancel.widthAnchor.constraint(greaterThanOrEqualToConstant: 56),
         ])
+        // Skip is the session camera's. Record and the drills leave [skipped] nil, and this block
+        // does not run, so their overlay is the three controls above.
+        if skipped != nil {
+            let skip = UIButton(type: .system)
+            skip.setTitle("Skip", for: .normal)
+            skip.titleLabel?.font = .preferredFont(forTextStyle: .title3)
+            skip.tintColor = .white
+            skip.addTarget(self, action: #selector(skipTapped), for: .touchUpInside)
+            skip.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(skip)
+            self.skipButton = skip
+            NSLayoutConstraint.activate([
+                skip.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -24),
+                skip.centerYAnchor.constraint(equalTo: shutter.centerYAnchor),
+                skip.heightAnchor.constraint(greaterThanOrEqualToConstant: 56),
+                skip.widthAnchor.constraint(greaterThanOrEqualToConstant: 56),
+            ])
+        }
+        // From library is the session camera's, above the shutter. The row already holds Cancel
+        // and Skip, and neither the shutter nor Skip moves to make room. Record and the drills
+        // leave [library] nil, and this block does not run.
+        if library != nil {
+            let fromLibrary = UIButton(type: .system)
+            fromLibrary.setTitle("From library", for: .normal)
+            fromLibrary.titleLabel?.font = .preferredFont(forTextStyle: .title3)
+            fromLibrary.tintColor = .white
+            fromLibrary.addTarget(self, action: #selector(libraryTapped), for: .touchUpInside)
+            fromLibrary.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(fromLibrary)
+            self.libraryButton = fromLibrary
+            NSLayoutConstraint.activate([
+                fromLibrary.bottomAnchor.constraint(equalTo: shutter.topAnchor, constant: -16),
+                fromLibrary.centerXAnchor.constraint(equalTo: shutter.centerXAnchor),
+                fromLibrary.leadingAnchor.constraint(
+                    greaterThanOrEqualTo: guide.leadingAnchor, constant: 24),
+                fromLibrary.trailingAnchor.constraint(
+                    lessThanOrEqualTo: guide.trailingAnchor, constant: -24),
+                fromLibrary.heightAnchor.constraint(greaterThanOrEqualToConstant: 56),
+                fromLibrary.widthAnchor.constraint(greaterThanOrEqualToConstant: 56),
+            ])
+        }
         return view
     }
 
     @objc private func shoot() {
         // A second tap while the first is processing would be ignored by the picker with a warning, or
-        // worse, answered twice.
+        // worse, answered twice. Skip and From library are disabled with it: the shutter tap has
+        // already chosen a photo. A library tap that already answered does not also take one.
+        guard !answered else { return }
         shutter?.isEnabled = false
+        skipButton?.isEnabled = false
+        libraryButton?.isEnabled = false
         shutterAt = Date()
         picker.takePicture()
     }
 
     @objc private func cancelTapped() {
         finish(.success(nil))
+    }
+
+    @objc private func skipTapped() {
+        // Same order as finish: answer, then dismiss, so the loop moves on while the camera slides
+        // away. A shutter tap disables this button first, so Skip cannot also answer that photo.
+        guard let skipped, !answered else { return }
+        answered = true
+        skipped()
+        picker.dismiss(animated: true, completion: closed)
+    }
+
+    @objc private func libraryTapped() {
+        // Not [reply] and not [skipped]. The camera has to be gone, and `active` cleared, before
+        // `pickPhotos` will present: it refuses a second presentation. A shutter tap disables this
+        // button first, so the photo is the only answer.
+        guard let library, !answered else { return }
+        answered = true
+        shutter?.isEnabled = false
+        skipButton?.isEnabled = false
+        libraryButton?.isEnabled = false
+        picker.dismiss(animated: true) {
+            self.closed()
+            library()
+        }
     }
 
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {

@@ -17,7 +17,8 @@ export '../rust/third_party/app/api/record.dart' show ReadSource;
 /// share sheet, the scan's capture and its picker cannot be driven by a test**, on
 /// the Simulator or anywhere, since each waits for a finger: even the camera's permission prompt,
 /// which the iOS 26.2 Simulator raises, since it reports a camera. So what each does once presented is
-/// unproven until P30, on the iPhone.
+/// unproven until P30, on the iPhone. M51 P7 landed the tempo click, [playClick], and
+/// [setTempoPlayback], which holds the session in playback while the toggle is on.
 abstract class Phone {
   /// The app's Documents directory. The data root is `processed/` under it (C7), and this names only
   /// the container, which a reinstall moves.
@@ -44,6 +45,19 @@ abstract class Phone {
   /// (the golfer said no to the camera, and Settings is where that changes), `busy` (the camera, the
   /// library or the share sheet is already up), `no_window`, `no_image` or `unwritable`.
   Future<Photo?> takePhoto({CameraOverlay overlay = CameraOverlay.screen});
+
+  /// The session's camera: [prompt] is the registry sentence shown over the
+  /// preview (M50 P9, D7, D19). A photo, a skip, a cancel, or the photos From
+  /// library handed over for this capture (M50 P11, D21).
+  ///
+  /// [takePhoto] stays the call Record and the drills already make, which
+  /// answers a photo or a cancel and is not told a sentence. Skip is not a
+  /// cancel: it drops this capture for this ball. A photo is not yet stored.
+  /// From library is not one of those three: it is the pick, oldest first.
+  ///
+  /// Throws as [takePhoto] does. A library photo whose time will not parse
+  /// throws a [StateError] instead, and the order is not guessed.
+  Future<CameraAnswer> capture({required String prompt});
 
   /// The photo at [path] decoded as [readScreen] decodes it, upright and in sRGB, and its pixels
   /// written as raw RGBA directly under `<root>/.app/tmp/`, which is the one place
@@ -100,6 +114,19 @@ abstract class Phone {
   ///
   /// Throws a [PlatformException] coded `busy`, `no_window` or `unreadable`.
   Future<String?> pickScan();
+
+  /// One click. The same sound at the start, the top and contact (D3).
+  ///
+  /// The clock calls this and does not wait. It does not rebuild the page: a
+  /// frame from the sink would keep a settle running for as long as the cycle
+  /// repeats. There is no beat argument — three calls, one sound.
+  void playClick();
+
+  /// Playback while Tempo is on, and the session released when it is off (D10).
+  ///
+  /// Playback is what ignores the ringer switch. The pause between cycles is
+  /// still on, so the category stays for that silence too. Off deactivates.
+  void setTempoPlayback(bool on);
 }
 
 /// Whether the phone can scan, and why not when it cannot, in Swift's sentence. [M45 P36]
@@ -242,6 +269,71 @@ class Photo {
   }
 }
 
+/// What the session's camera answered (M50 P9, P11).
+///
+/// A photo the loop has not accepted, a skip, or a cancel. Skip is not a
+/// cancel (D19, D7). From library is not one of those three: it is the pick
+/// for this capture, oldest first (D21).
+sealed class CameraAnswer {
+  const CameraAnswer();
+}
+
+/// A photo was taken. The loop does not treat this as stored.
+class CameraPhoto extends CameraAnswer {
+  const CameraPhoto(this.photo);
+
+  final Photo photo;
+}
+
+/// Skip was chosen. This capture is dropped for this ball.
+class CameraSkip extends CameraAnswer {
+  const CameraSkip();
+}
+
+/// The camera was closed. The same capture is asked again.
+class CameraCancel extends CameraAnswer {
+  const CameraCancel();
+}
+
+/// From library was chosen on the session camera (M50 P11, D21).
+///
+/// Not a photo, a skip or a cancel. [pick]'s photos are oldest first, ties
+/// kept in the order the picker gave. An empty pick is the picker cancelled.
+class CameraLibrary extends CameraAnswer {
+  CameraLibrary(PhotoPick pick) : pick = _oldestFirst(pick);
+
+  final PhotoPick pick;
+}
+
+/// [pick]'s photos oldest first by the instant each was taken.
+///
+/// Ties keep the order given, as `photo_order` does. A time that will not
+/// parse refuses the order rather than sorting the text. One photo, or none,
+/// is already in order.
+PhotoPick _oldestFirst(PhotoPick pick) {
+  final times = [for (final photo in pick.photos) _takenAt(photo)];
+  if (pick.photos.length < 2) return pick;
+  final order = [for (var at = 0; at < pick.photos.length; at++) at];
+  order.sort((a, b) {
+    final byTime = times[a].compareTo(times[b]);
+    return byTime != 0 ? byTime : a.compareTo(b);
+  });
+  return PhotoPick(
+    photos: [for (final at in order) pick.photos[at]],
+    skipped: pick.skipped,
+  );
+}
+
+DateTime _takenAt(Photo photo) {
+  try {
+    return DateTime.parse(photo.capturedAt);
+  } on FormatException {
+    throw StateError(
+      'a library photo was taken at no time: ${photo.capturedAt}',
+    );
+  }
+}
+
 /// What a library pick answered.
 class PhotoPick {
   const PhotoPick({required this.photos, required this.skipped});
@@ -308,6 +400,45 @@ class ChannelPhone implements Phone {
       'overlay': overlay.name,
     });
     return answer == null ? null : photoFrom(answer, ReadSource.camera);
+  }
+
+  /// `{prompt}` on the same `takePhoto` call. Swift answers `{outcome}` of
+  /// `photo` (with the path and time [photoFrom] reads), `skip`, `cancel`, or
+  /// `library` (the picker's photos and skipped sentences, in the order
+  /// picked). A library pick is put oldest first here. An outcome that is
+  /// none of those is not taken for a cancel.
+  @override
+  Future<CameraAnswer> capture({required String prompt}) async {
+    final answer = await channel.invokeMapMethod<String, Object?>('takePhoto', {
+      'prompt': prompt,
+    });
+    return switch (answer?['outcome']) {
+      'photo' => CameraPhoto(photoFrom(answer!, ReadSource.camera)),
+      'skip' => const CameraSkip(),
+      'cancel' => const CameraCancel(),
+      'library' => CameraLibrary(_libraryPick(answer!)),
+      final outcome => throw StateError('the camera answered "$outcome"'),
+    };
+  }
+
+  /// `library`'s `{photos, skipped}`, the shape [pickPhotos] already answers.
+  /// A missing list is not an empty pick: the picker says so with empty lists.
+  PhotoPick _libraryPick(Map<String, Object?> answer) {
+    final photos = answer['photos'];
+    final skipped = answer['skipped'];
+    if (photos is! List<Object?> || skipped is! List<Object?>) {
+      throw StateError('the camera answered a library pick with no photos');
+    }
+    return PhotoPick(
+      photos: [
+        for (final photo in photos)
+          photoFrom(
+            (photo! as Map<Object?, Object?>).cast<String, Object?>(),
+            ReadSource.library_,
+          ),
+      ],
+      skipped: skipped.cast<String>(),
+    );
   }
 
   @override
@@ -384,6 +515,18 @@ class ChannelPhone implements Phone {
 
   @override
   Future<String?> pickScan() => channel.invokeMethod<String>('pickScan');
+
+  /// The clock does not wait, and a missed click is not a page error.
+  @override
+  void playClick() {
+    channel.invokeMethod<void>('playClick').ignore();
+  }
+
+  /// Same as [playClick]: the toggle does not wait on the session.
+  @override
+  void setTempoPlayback(bool on) {
+    channel.invokeMethod<void>('setTempoPlayback', {'on': on}).ignore();
+  }
 
   /// `{path, capturedAt}` as Swift's `PhoneChannel.photo` writes it.
   static Photo photoFrom(Map<String, Object?> answer, ReadSource source) =>

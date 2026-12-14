@@ -40,6 +40,16 @@ class Challenge extends ChangeNotifier {
     _follow();
   }
 
+  /// The one call for [model]. Record and Improve each build a [RecordFlow],
+  /// and a second one takes this call rather than drawing another: the call
+  /// Record shows is the one a photo on either page is stamped with (P17).
+  /// It stays for the model. Disposing a flow does not drop it, because the
+  /// other page still records under it.
+  factory Challenge.of(AppModel model) =>
+      _forModel[model] ??= Challenge(model: model);
+
+  static final Expando<Challenge> _forModel = Expando('challenge');
+
   final AppModel model;
   TargetShape? _call;
 

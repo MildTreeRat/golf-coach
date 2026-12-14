@@ -41,6 +41,8 @@ platform view (the app's first), and the app's bag rebuilt around it. **No exist
 
 ## Status checklist
 
+**Archived *(2026-12-10)*.** Not the next milestone. Do not start a phase unless asked to finish this one. The leftover is the LiDAR scan (D17), the unnamed bag and ball, and the older `todo` rows.
+
 **Stop after every phase. Every time.** A phase is one session, except a 🔎 sweep phase (rule 1). When it is
 done:
 1. tick its row here, in the same change as the phase;

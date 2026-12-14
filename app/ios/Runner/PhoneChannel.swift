@@ -7,12 +7,18 @@
 // `PhotoSource` answers: `cameraAvailable`, `takePhoto`, `pickPhotos` and `share`. M46 P22 landed
 // `decodePhoto`, which `PhotoDecode` answers, and `takePhoto`'s `overlay`, which M44 P14 gave the
 // powder line's words. M45 P32 gave `pickPhotos` a `limit`, for a gear request's one photo. M45 P36
-// landed the three `ScanSource` answers: `scanSupport`, `captureScan` and `pickScan`.
+// landed the three `ScanSource` answers: `scanSupport`, `captureScan` and `pickScan`. M50 P9 gave
+// `takePhoto` a `prompt`: the session's camera answers a photo, a skip or a cancel, and the overlay
+// shows the sentence it was told, with Skip beside the shutter (M50 P10). From library on that
+// overlay answers `library` with the pick (M50 P11). M51 P7 landed `playClick` and
+// `setTempoPlayback`: one click, replayed at each beat, with the session in playback while Tempo
+// is on so the ringer switch does not mute it.
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
 // Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
 // photo crosses as a path and its size, and its pixels never reach Dart (the M46 plan's C16).
 
+import AVFoundation
 import Flutter
 import Foundation
 
@@ -36,25 +42,21 @@ enum PhoneChannel {
             case "cameraAvailable":
                 result(PhotoSource.cameraAvailable)
             case "takePhoto":
-                // Refused before the camera is asked for, so a call Dart got wrong says so on any
-                // host, the Simulator included, whose camera waits on a prompt.
-                guard let overlay = overlay(call.arguments) else {
+                // A `prompt` is the session's camera (M50 P9). Without one, the call is the
+                // overlay Record and the drills already make, and a cancel is still null.
+                switch capturePrompt(call.arguments) {
+                case .sentence(let prompt):
+                    PhotoSource.capture(prompt: prompt) { shot in
+                        answer(result, shot.map(captureAnswer))
+                    }
+                case .invalid:
                     result(
                         FlutterError(
                             code: "bad_arguments",
-                            message: "takePhoto takes {overlay: one of "
-                                + PhotoSource.Overlay.allCases.map { "\"\($0.rawValue)\"" }
-                                    .joined(separator: ", ")
-                                + "}, or nothing",
+                            message: "takePhoto takes {prompt: a sentence}",
                             details: nil))
-                    return
-                }
-                PhotoSource.takePhoto(overlay: overlay) { taken in
-                    // A cancel is `null`, and not an error: the golfer chose it.
-                    answer(result, taken.map { taken -> Any in
-                        guard let taken else { return NSNull() }
-                        return photo(taken)
-                    })
+                case .absent:
+                    takePhoto(call.arguments, result)
                 }
             case "pickPhotos":
                 // Refused before the picker is shown, as `takePhoto`'s overlay is.
@@ -86,6 +88,21 @@ enum PhoneChannel {
                 // not marked so, though Flutter calls it on the main thread: the hop is one turn of
                 // the run loop.
                 Task { @MainActor in scan(call, result) }
+            case "playClick":
+                // No arguments and no answer. The same buffer, three times a cycle (D3).
+                TempoClick.play()
+                result(nil)
+            case "setTempoPlayback":
+                guard let on = playbackFlag(call.arguments) else {
+                    result(
+                        FlutterError(
+                            code: "bad_arguments",
+                            message: "setTempoPlayback takes {on: Bool}",
+                            details: nil))
+                    return
+                }
+                TempoClick.setPlayback(on)
+                result(nil)
             default:
                 result(FlutterMethodNotImplemented)
             }
@@ -121,6 +138,68 @@ enum PhoneChannel {
             ScanSource.pickScan { picked in
                 answer(result, picked.map { picked -> Any in picked ?? NSNull() })
             }
+        }
+    }
+
+    /// The overlay camera, as Record and the drills call it. Refused before the camera is asked
+    /// for, so a call Dart got wrong says so on any host, the Simulator included, whose camera
+    /// waits on a prompt. A cancel is `null`, and not an error: the golfer chose it.
+    private static func takePhoto(_ arguments: Any?, _ result: @escaping FlutterResult) {
+        guard let overlay = overlay(arguments) else {
+            result(
+                FlutterError(
+                    code: "bad_arguments",
+                    message: "takePhoto takes {overlay: one of "
+                        + PhotoSource.Overlay.allCases.map { "\"\($0.rawValue)\"" }
+                            .joined(separator: ", ")
+                        + "}, or nothing",
+                    details: nil))
+            return
+        }
+        PhotoSource.takePhoto(overlay: overlay) { taken in
+            answer(result, taken.map { taken -> Any in
+                guard let taken else { return NSNull() }
+                return photo(taken)
+            })
+        }
+    }
+
+    /// `takePhoto`'s prompt, when the session's camera is the caller. Absent when the key is not
+    /// there, which is how Record and the drills call it. Invalid when the key is there and is
+    /// not a sentence, so a mistyped call is not shown as a bad overlay.
+    private enum PromptRead {
+        case absent
+        case sentence(String)
+        case invalid
+    }
+
+    private static func capturePrompt(_ arguments: Any?) -> PromptRead {
+        guard let arguments = arguments as? [String: Any] else { return .absent }
+        guard let value = arguments["prompt"] else { return .absent }
+        guard let prompt = value as? String, !prompt.isEmpty else { return .invalid }
+        return .sentence(prompt)
+    }
+
+    /// The session camera's answer: `photo` carries the path and time [photo] writes, and `skip`
+    /// and `cancel` carry nothing else. Skip is the overlay's Skip (M50 P10). `library` is From
+    /// library (M50 P11): the photos and skipped sentences in the order [pickPhotos] answered.
+    /// Dart puts the photos oldest first. It is not a photo, a skip or a cancel.
+    private static func captureAnswer(_ shot: PhotoSource.CaptureShot) -> [String: Any] {
+        switch shot {
+        case .photo(let taken):
+            var body = photo(taken)
+            body["outcome"] = "photo"
+            return body
+        case .skip:
+            return ["outcome": "skip"]
+        case .cancel:
+            return ["outcome": "cancel"]
+        case .library(let pick):
+            return [
+                "outcome": "library",
+                "photos": pick.photos.map(photo),
+                "skipped": pick.skipped,
+            ]
         }
     }
 
@@ -234,5 +313,113 @@ enum PhoneChannel {
             }
             DispatchQueue.main.async { result(answer) }
         }
+    }
+
+    /// `setTempoPlayback`'s `{on}`. `nil` when it is not a bool, so a mistyped call is not taken
+    /// for off and does not drop the session.
+    private static func playbackFlag(_ arguments: Any?) -> Bool? {
+        guard let arguments = arguments as? [String: Any] else { return nil }
+        return arguments["on"] as? Bool
+    }
+}
+
+/// One click, and the session it plays in. [M51 P7]
+///
+/// The buffer is built once and replayed. Three pitches would be a different trainer; this one
+/// sound is the start, the top and contact (D3). It decays inside a few dozen milliseconds so a
+/// fast downswing's top and contact stay two clicks.
+///
+/// The category is `.playback` while the toggle is on, which is what ignores the ringer switch
+/// (D10). `.ambient` would mix with other audio and would also go silent with that switch.
+/// `.mixWithOthers` is on so the click does not take the golfer's music: playback alone would.
+/// Off stops the click and deactivates, and only if this type activated the session, so a toggle
+/// that was never on does not take the camera's session down.
+private enum TempoClick {
+    private static var player: AVAudioPlayer?
+    private static var engaged = false
+
+    static func setPlayback(_ on: Bool) {
+        if on {
+            engage()
+        } else {
+            player?.stop()
+            guard engaged else { return }
+            try? AVAudioSession.sharedInstance().setActive(
+                false, options: [.notifyOthersOnDeactivation])
+            engaged = false
+        }
+    }
+
+    /// Playback first, then the buffer from the start. A click that is still sounding is cut:
+    /// the next beat is a new click, not the tail of the last one.
+    static func play() {
+        engage()
+        let click = player ?? makePlayer()
+        player = click
+        guard let click else { return }
+        click.stop()
+        click.currentTime = 0
+        click.play()
+    }
+
+    private static func engage() {
+        let session = AVAudioSession.sharedInstance()
+        try? session.setCategory(.playback, mode: .default, options: [.mixWithOthers])
+        try? session.setActive(true)
+        engaged = true
+    }
+
+    private static func makePlayer() -> AVAudioPlayer? {
+        guard let click = try? AVAudioPlayer(data: tone) else { return nil }
+        click.prepareToPlay()
+        return click
+    }
+
+    /// 20 ms at 44.1 kHz. One decaying tone, not a chime.
+    private static let tone: Data = {
+        let sampleRate = 44_100
+        let count = sampleRate / 50
+        var samples = [Int16](repeating: 0, count: count)
+        let frequency = 1_320.0
+        for index in 0..<count {
+            let time = Double(index) / Double(sampleRate)
+            let envelope = exp(-time * 140)
+            let wave = sin(2 * Double.pi * frequency * time) * envelope
+            samples[index] = Int16((wave * 20_000).rounded())
+        }
+        return wav(samples, sampleRate: sampleRate)
+    }()
+
+    private static func wav(_ samples: [Int16], sampleRate: Int) -> Data {
+        let dataBytes = samples.count * MemoryLayout<Int16>.size
+        var data = Data()
+        data.reserveCapacity(44 + dataBytes)
+        data.append(contentsOf: [0x52, 0x49, 0x46, 0x46]) // RIFF
+        append(UInt32(36 + dataBytes), to: &data)
+        data.append(contentsOf: [0x57, 0x41, 0x56, 0x45]) // WAVE
+        data.append(contentsOf: [0x66, 0x6D, 0x74, 0x20]) // "fmt "
+        append(UInt32(16), to: &data)
+        append(UInt16(1), to: &data) // PCM
+        append(UInt16(1), to: &data) // mono
+        append(UInt32(sampleRate), to: &data)
+        append(UInt32(sampleRate * 2), to: &data)
+        append(UInt16(2), to: &data) // block align
+        append(UInt16(16), to: &data)
+        data.append(contentsOf: [0x64, 0x61, 0x74, 0x61]) // data
+        append(UInt32(dataBytes), to: &data)
+        for sample in samples {
+            append(UInt16(bitPattern: sample), to: &data)
+        }
+        return data
+    }
+
+    private static func append(_ value: UInt16, to data: inout Data) {
+        var little = value.littleEndian
+        withUnsafeBytes(of: &little) { data.append(contentsOf: $0) }
+    }
+
+    private static func append(_ value: UInt32, to data: inout Data) {
+        var little = value.littleEndian
+        withUnsafeBytes(of: &little) { data.append(contentsOf: $0) }
     }
 }

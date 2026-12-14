@@ -4,16 +4,155 @@
 // ignore_for_file: invalid_use_of_internal_member, unused_import, unnecessary_import
 
 import '../../../frb_generated.dart';
+import 'drill.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `eq`, `fmt`
+import 'powder.dart';
+import 'record.dart';
+import 'setup.dart';
+
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// P1's table, in ask order.
 ///
 /// A walker reads the slice and does not sort (D10). The registry is the order.
 Future<List<CaptureView>> listCaptures() =>
     RustLib.instance.api.appApiCaptureListCaptures();
+
+/// Store one photo of the capture `id` names, through that capture's reader.
+///
+/// `id` is [`CaptureView::id`]. `ladder` reaches the tape and the powder. The monitor has no
+/// ladder, so the flag is ignored there. An unknown id refuses with a sentence and stores
+/// nothing. The answer is the loop's: ask again only on a refusal, and keep the capture's own
+/// outcome beside it.
+Future<CaptureRecord> recordCapture({
+  required String id,
+  required CapturePhoto photo,
+  required CaptureLadder ladder,
+}) => RustLib.instance.api.appApiCaptureRecordCapture(
+  id: id,
+  photo: photo,
+  ladder: ladder,
+);
+
+/// Whether a tape or powder strike joins the block, as [`crate::Ladder`] spells it.
+///
+/// The monitor has no ladder. The flag is still taken, and ignored there, so one call serves
+/// all three (D17). [`CaptureLadder::Count`] is the path the drills had.
+enum CaptureLadder {
+  /// Joins the block.
+  count,
+
+  /// Stored on the club, off the ladder.
+  leave,
+}
+
+/// The photo the id names. The other slots are not read.
+///
+/// One slot is set: the monitor's, the tape's or the powder's. An enum would carry the photo,
+/// and a bridge enum carries no fields (the crate doc), so the unset slots are `None`.
+class CapturePhoto {
+  /// Set when the id is `launch_monitor`.
+  final PhotoIn? monitor;
+
+  /// Set when the id is `impact_tape`.
+  final TapeIn? tape;
+
+  /// Set when the id is `foot_powder`.
+  final PowderIn? powder;
+
+  const CapturePhoto({this.monitor, this.tape, this.powder});
+
+  @override
+  int get hashCode => monitor.hashCode ^ tape.hashCode ^ powder.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CapturePhoto &&
+          runtimeType == other.runtimeType &&
+          monitor == other.monitor &&
+          tape == other.tape &&
+          powder == other.powder;
+}
+
+/// What the loop does with this photo, beside the capture's own outcome.
+///
+/// `retries` and `sentence` are a refusal. `step` is the capture's own step. Neither is an
+/// accept. The outcome that capture already returns is the one of `monitor`, `tape` and `powder`
+/// that is set. A record call's `Err`, an unknown id and a missing photo set none of them.
+class CaptureRecord {
+  /// The loop asks for this photo again (D19). True only for a refusal.
+  final bool retries;
+
+  /// The refusal's sentence. Set only when [`CaptureRecord::retries`] is set.
+  final String? sentence;
+
+  /// The step this capture already shows. Set when the reader took the photo and that step remains.
+  final CaptureStepView? step;
+
+  /// `record_photo`'s answer, when the id was the launch monitor and the call answered.
+  final RecordOutcome? monitor;
+
+  /// `record_tape_photo`'s answer, when the id was the impact tape and the call answered.
+  final TapeOutcome? tape;
+
+  /// `record_powder_photo`'s answer, when the id was the foot powder and the call answered.
+  final PowderOutcome? powder;
+
+  const CaptureRecord({
+    required this.retries,
+    this.sentence,
+    this.step,
+    this.monitor,
+    this.tape,
+    this.powder,
+  });
+
+  @override
+  int get hashCode =>
+      retries.hashCode ^
+      sentence.hashCode ^
+      step.hashCode ^
+      monitor.hashCode ^
+      tape.hashCode ^
+      powder.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CaptureRecord &&
+          runtimeType == other.runtimeType &&
+          retries == other.retries &&
+          sentence == other.sentence &&
+          step == other.step &&
+          monitor == other.monitor &&
+          tape == other.tape &&
+          powder == other.powder;
+}
+
+/// [`contracts::capture::CaptureStep`], declared here because the bridge binds only what
+/// `app::api` holds.
+enum CaptureStepView {
+  /// The monitor's review.
+  review,
+
+  /// One tap on the tape's mark.
+  tap,
+
+  /// "Missed the tape?".
+  missedTheTape,
+
+  /// Two taps on the powder strip.
+  twoTaps,
+
+  /// "No divot".
+  noDivot,
+
+  /// Which way the golfer was hitting.
+  direction,
+}
 
 /// One capture, as the phone lists it.
 ///

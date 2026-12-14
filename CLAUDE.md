@@ -250,7 +250,7 @@ Break one of these and something breaks a long way from your edit.
   together (M36; the third since M37). **The drill tape reader has a fourth key,
   `TAPE_READER_VERSION`** (`crates/contracts/src/face_impact.rs`, M46), with no vector family: every
   stored drill strike carries the version it was read at, and a change to what `impact::tape` answers,
-  after a version has reached a phone, moves it in the same change (2 since M47). **The foot-powder
+  after a version has reached a phone, moves it in the same change (6 since M49). **The foot-powder
   reader has a fifth, `POWDER_READER_VERSION`** (`crates/contracts/src/low_point.rs`, M44), on the
   same terms for `impact::powder`, and `crates/lab/tests/powder_real.rs` holds every real photo's
   outcome exactly, so a change that moves one moves the key with it (3 since M44 P28b).
@@ -354,4 +354,7 @@ than a fresh argument.
 
 `.claude/agents/` holds three review agents, all **manual only** — `/doc-check`, `/refactor-review`
 and `/design` — and `phase-runner`, which only `/orchestrate` launches. Do not reach for any of
-them mid-task; the user invokes them.
+them mid-task; the user invokes them. Cursor reads the same four agents from `.cursor/agents/`
+(those win on a name clash) and the slash skills from `.cursor/skills/`: `orchestrate`,
+`plan-phases`, `next-phase`, `design`, `doc-check`, `refactor-review`. The `.claude/` copies stay
+for Claude Code.

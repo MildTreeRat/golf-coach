@@ -1,5 +1,5 @@
 {
-  "career_version": 3,
+  "career_version": 5,
   "expected": {
     "profile": {
       "clubs": [
@@ -57,7 +57,7 @@
                     "have_sessions": 2,
                     "need_n": 12,
                     "need_sessions": 3,
-                    "reason": "a claim that this has moved needs 12 samples (there are 9) and 3 sessions (there are 2) \u2014 repeated swings in one bay hour are one occasion, not several"
+                    "reason": "a claim that this has moved needs 12 samples (there are 9) and 3 sessions (there are 2) — repeated swings in one bay hour are one occasion, not several"
                   }
                 ]
               },
@@ -1200,6 +1200,26 @@
     "kind": "profile",
     "note": "9 tracked 7i shots on hd_golf, fundamentals, each printing the Impact Position word (CENTER, TOE, HEEL), which is shown and never graded (decision 3). One topic exists, consistency, and its 9 judged shots are below the floor of 10, so it is withheld and named (decision 2). Strike location is absent (hd_golf prints no impact offset), low point is absent (not printed), and no shape is declared, so none is present (ADR-034 5.5). With nothing graded, the club blend and the player blend are absent, never 0, and both lists are empty. Working. 7i consistency: 9 judged; typical carry 150.0 yd and start-line offline 0.0 yd, the medians of the 9 non-mishit judged shots; window 15.0 yd; consistent 9, missed none. 7i consistency grade withheld (9 of the 10 it needs). 7i blend absent (nothing graded). player consistency: pooled over 7i, 9 judged, grade withheld (9 of the 10 it needs). player blend absent (nothing graded). 7i list: empty, nothing established either way. player list: empty, nothing established either way.",
     "oracle": "hand",
+    "rerecords": [
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 4,
+        "declaration": "spec/declarations/career-v4.json",
+        "moved": [
+          "career_version"
+        ]
+      },
+      {
+        "added": [],
+        "by": "golf-core rerecord",
+        "career_version": 5,
+        "declaration": "spec/declarations/career-v5.json",
+        "moved": [
+          "career_version"
+        ]
+      }
+    ],
     "source": "worked by hand in M37 P5, against the M37 plan's decisions 1-8 and calls 2-12 and its P1-P4 findings, before P6-P9 build the code that must meet it. The grades, shares, Wilson intervals (z = 1.959963984540054, each bound clamped to the share and to [0, 1]), the medians, the grid, heel/toe's counts, the blends and the list's kinds, order and ratios are the hand's. Three kinds of number are carried rather than worked, each from the Rust function the plan says P6-P9 read it from, and gated elsewhere: strike.ball_speed and strike.dispersion, and the dispersion each list is ranked from, are analysis::club_profile::build_bag_profile's per club and analysis::dispersion::build_dispersion's over the whole corpus for the player (the career family gates both); heel/toe's mean_offset_mm and its interval are analysis::stats' mean_and_sd and mean_ci over the listed offsets. The corpus is hand-built as crates/storage::read_corpus writes one: each shot a whole ShotData, each launch_monitor row shot_measure's over the analysed view, and each flight or pose row a hand stand-in (detail 'hand'). The rules as worked: a club's topic exists when its every input is printed on one of the club's shots (capability::printed_on), low point only for an iron, wedge or hybrid, and a shape only when one of the club's shots declared it (call 7); its judged shots count toward metrics, are not shot_needs_review, and hold the inputs in the analysed view, and one whose input is printed on it and blank is unscored under its shot_unscored reason, else printed_blank (call 8); the player pools each topic over the clubs it exists for, and over the untagged shots for strike location and the shapes (call 9); a blend is the left-to-right sum of its graded shares in topic order over their count (call 11). The list (call 12) reads each club's ClubProfile.dispersion, and for the player the whole corpus' kept to club-independent metrics, over launch_monitor rows only: a weakness is an established bias, ratio |offset| / tolerance, or scatter, ratio sd / tolerance, largest first, ties in METRIC_TARGETS order and bias before scatter; a strength is a metric with a target whose center_ci lies inside target +/- tolerance (inclusive) and whose sd_ci.high is below the tolerance (strict), ratio max(|center_ci end - target|, sd_ci.high) / tolerance, smallest first, after every weakness"
   }
 }

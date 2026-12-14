@@ -42,6 +42,7 @@ use std::path::{Path, PathBuf};
 use contracts::club::ClubId;
 use contracts::swing::{ANALYSIS_VERSION, COMPARABLE_FROM};
 use contracts::Timestamp;
+use serde::{Deserialize, Serialize};
 use storage::corpus::EngineVersions;
 
 pub mod api;
@@ -54,6 +55,10 @@ mod ball_view;
 /// `golf-bay-report`'s arithmetic, `pub` for the bin and outside [`api`], so the codegen never meets it.
 pub mod bay;
 mod card;
+// One session photo, sent to that capture's reader (M50 P6). `pub` for
+// `record_capture_with`, the seam a test uses to stand in for the tape and powder
+// readers. Outside `api`, so the codegen never meets it.
+pub mod capture_record;
 // The club view's left drawer (M45 P25): the spec's and the finding's rows, each with its source.
 // Private, as `bag_scene` is.
 mod club_specs;
@@ -81,8 +86,32 @@ mod record;
 // gear file. Private, as `gear` is.
 mod scan;
 mod state;
+// The tempo cycle Record will play (M51 P3). Private, as `profile` is: the one call is
+// `api::tempo`, and the corpus read stays out of the codegen.
+mod tempo;
 
 pub use profile::profile_view;
+
+/// Whether a tape or powder strike joins the club's block. [M50 P4]
+///
+/// [`Ladder::Count`] is the path the drills had: a strike that counts joins the block, and a full
+/// block is judged. [`Ladder::Leave`] stores the strike and leaves the stage, the block and any
+/// waiting suggestion where they were (the M50 plan's D17). Record passes `Leave`. Improve passes
+/// `Count`.
+///
+/// **The default is `Count`**, today's path, so a caller that does not name the flag still counts.
+/// A strike that waits carries the same value: the tap, the miss, the two taps or "No divot" that
+/// stores it leaves the block where the photo did. The label's place and the reference still
+/// advance on `Leave`, because those are how the next photo is read, not the ladder.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Ladder {
+    /// Joins the block. Today's path, and the value every current caller keeps.
+    #[default]
+    Count,
+    /// Stored on the club, off the ladder.
+    Leave,
+}
 
 /// The launch monitor the phone reads, as `crates/contracts/devices.json` and
 /// `crates/screen/profiles.json` spell it.

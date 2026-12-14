@@ -1,6 +1,6 @@
 # Roadmap: AI Golf Swing Trainer
 
-## Last Updated: 2026-12-10
+## Last Updated: 2026-12-14
 
 Grouped by **state**, not by number, because the numbers no longer run in order: the pose-only
 slices (M4-PoC, M4-PoC+, M4-REF, M5-FB) delivered the mechanics half of M4 and the ranking half
@@ -66,8 +66,10 @@ It is not the next thing to work on. Reopen one only when you decide to finish i
 | **M46** Impact drill — impact tape first | ✅ **Closed, its range session failed** *(2026-11-14)*, 32 phases (P29 failed, P30 folded into M47). Built: the tape reader, the drill history, the ladder, the Drills page, the progress views and the golf-ball navigation, the whole drill run on the Simulator over synthetic photos. **The user's range session read none of 30 real photos** (29 `no_label`, one `no_new_mark`): the finder looked for a clean white region and the mark finder for a dark spot, where a real label sits against bright steel and a real strike is blue ink. Exit items 1 and 2 failed and are [M47](#m47-the-tape-reader-on-real-strikes)'s. [The plan](docs/plans/m46-impact-drill.md)'s D18 and P29 findings hold the session. **Raised 2026-11-09** by the user. Tape is the first **method** behind an impact-location interface (ADR-037) | — | [§M46](#m46-impact-drill--impact-tape-first) |
 | **M47** The tape reader on real strikes | ✅ Done *(2026-12-10)*, **12/12 phases**. Built 2026-11-14: the label found by its red circle and cross, a strike read as blue ink and turf, camera-roll import, the counted miss and numbered strikes. The phone already held the sessions (142 tape strikes through 2026-11-29). Nothing is waiting on a tap. The close ran no verify sweep. `drill_flow.sh` still fails at its fixture check and was left there. [The plan](docs/plans/m47-tape-on-real-strikes.md) | — (done) | [§M47](#m47-the-tape-reader-on-real-strikes) |
 | **M48** Peely — the app's icon, its launch screen and its welcome | ✅ Done *(2026-11-15)*, **7/7 phases** — the phases and what each found are in [m48-peely.md](docs/plans/m48-peely.md). **Raised 2026-11-14** by the user, with a picture of Peely, Fortnite's banana in the *Peelosopher* outfit, on the Desktop. That picture becomes the app's icon as it is, a full-length Peelosopher goes on the launch screen over the app's dark surface, and Peely waves above "Who is swinging?" on setup. The repo is public, so no Peely image enters git: a committed manifest pins each one by hash and a fetch tool writes them into ignored places, and a clone without them still builds and passes. For the user's own phone only, and any distribution replaces all three first (§M40). The user looked on their iPhone 15 Pro Max and said yes to all four checks: the icon, the launch screen, the welcome, and every shot and strike still there. The welcome is 48 points tall, not the planned 160, so that the keyboard leaves Continue clear | The Mac and its Simulator, then the iPhone for one look (P5). No range, no launch monitor | [§M48](#m48-peely--the-apps-icon-its-launch-screen-and-its-welcome) |
-| **M49** The tape, seen better — before and after, and a reader that learns | ⬜ Not started, a TODO. **Raised 2026-11-14** by the user, for **much later**. Two parts. **A**: when the drill asks for a tap, show the label as it was before this strike and as it is now, as a before/after the golfer flips between or side by side, whichever they choose. **B**: the reader sees what the golfer sees, above all a strike landed on old ink, which it now asks about; "if it's obvious to me it should be obvious to the app". B waits for data, and every tap the golfer makes is a labelled example of it | A: the Mac and the phone. B: many sessions of kept strikes first | [§M49](#m49-the-tape-seen-better--before-and-after-and-a-reader-that-learns) |
+| **M49** The tape comparison — a new patch on old ink | ✅ Done *(2026-12-13)*, **7/7 phases**. [The plan](docs/plans/m49-tape-comparison.md) holds the phases. The diff of two found labels places a visible new patch on old ink. The label finder is unchanged. A photo with no new ink still asks. The range-photo table was not moved onto taps, and that gate stays red. `TAPE_READER_VERSION` is 6. The before/after card and a learned reader were not built | — (done) | [§M49](#m49-the-tape-comparison--a-new-patch-on-old-ink) |
 | **M50** Session captures — switches, one prompt, the club on Profile | ✅ Done *(2026-12-10)*, **29/29 phases**. [The plan](docs/plans/m50-session-captures.md) holds the phases. **Raised 2026-11-30** by the user: too many taps to photograph impact tape, the pages feel like separate products, and the screens should be prettier. A session is the captures turned on for one club, asked for in order on the camera. The ball is Record, Improve, Profile, Settings. Record records, Improve is the ladder, and Profile owns the club. The shot list lives on the club. Perform, on-course play compared with practice, is a later iteration this plan does not build | The Mac | [§M50](#m50-session-captures--switches-one-prompt-the-club-on-profile) |
+| **M51** Tempo on Record | ✅ Done *(2026-12-10)*, **9/9 phases**. [The plan](docs/plans/m51-tempo-on-record.md) holds the phases. Record plays a three-beep cycle while the toggle is on — the tour pair, or this golfer's measured downswing when one exists — and pauses when the golfer leaves the tab. Nothing is stored and no version key moves | The Mac | [§M51](#m51-tempo-on-record) |
+| **M52** You and your clubs | ✅ Done *(2026-12-14)*, **12/12 phases**. [The plan](docs/plans/m52-you-and-your-clubs.md) holds the phases. Profile hosts the bag and the cards. Setup is the remaining bag screen. The opened club is the drawn club over the grade body, with one drawer | The Mac | [§M52](#m52-you-and-your-clubs) |
 | **M44** Low-point and angle-of-attack drill — foot powder first | 📦 **Archived** *(2026-12-10)*. Closed 2026-11-18, **35/35 phases**, **its range session deferred** (the plan's D22) — the phases and what each found are in [the plan](docs/plans/m44-low-point-drill.md). **Raised 2026-11-09** by the user. On range grass, one foot-powder line across the target line with many balls hit off it: after each swing the next ball goes on the line and a photo is taken from address. Built: `impact::powder`, which finds the line, scales by the ball, takes the target's side from the photo and finds the newest divot against the line's last photo, its start and end in guesstimated inches from the line with an estimated low point at its middle (`POWDER_READER_VERSION` 3); the 10-strike baseline and the blocks of 10 that move the club's window in or out; the two-tap pick and "No divot"; the progress view; the export with `golf-lab import-export`'s merge; and `golf-lab read-powder`. M46's drill framework is a shared core under both drills, the tape drill unchanged, and powder is the first **method** behind a low-point interface (ADR-038). The user's 12 photos of 2026-11-14 are the reader's gate, and their by-eye check flagged nothing. **Exit item 2 holds in part**: P29 ran those photos through the iPhone rather than a range session, so PW's baseline has 5 of its 10 strikes, no block is judged and no second category has a baseline. That, the camera and P28b's bare-turf count wait for a range session if this milestone is reopened | — (not next) | [§M44](#m44-low-point-and-angle-of-attack-drill--foot-powder-first) |
 | **M45** The player's gear — find each club, and keep everything about it | 📦 **Archived** *(2026-12-10)*. Closed 2026-12-08, **50/50 phases** — [the plan](docs/plans/m45-players-gear.md) holds the phases. The findings database, the spec-built 3D bag and club view, and the scan fallback are in. The sweep that landed is 2026 for the major makers, plus every year already on the list for PXG and Takomo; older rows stay `todo`. On the Simulator, Aaron's named clubs were chosen. **Exit item 3 holds in part**: no bag, colourway or ball was named, and no request rode an export. A real scan on the iPhone is the leftover (D17), not next. `drill_flow.sh` still fails at its fixture check. M47 closed on 2026-12-10 without re-pinning it. Raised 2026-11-09 to keep every fact a source gives, and re-scoped 2026-11-18 to add the visuals | — (not next) | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
 | **M29** The lab port | ✅ Done *(2026-10-29)*, **37/37 phases** — the phases and what each found are in [m29-lab-port.md](docs/plans/m29-lab-port.md). The lab is Rust, in three new crates: `crates/ocr` (the screen's recognizer through `ort`, the only crate that reaches it), `crates/mcp` (`golf-mcp`, the `rmcp` server, carrying M37's `get_strike_profile`) and `crates/lab` (`golf-lab`, the lab CLI over `crates/trigger`, ffmpeg, `crates/pose`, the reader and the engine). The OCR gate passed 12 of the 13 bay photos exactly, and the thirteenth's one value is declared. Two families, `mcp/` and `selection/`, were recorded once from frozen Python and pass. `data/` was backed up and rewritten once: the 13 shots stamped, the 15 bundles re-run at engine 17, and the frozen server reads every artifact. The LLM reaches its tools through `golf-mcp` over stdio, the frozen server's eight write routes answer 410 naming their verbs, the research record is in `archive/`, and the lab scripts, `detection/` and `frontend/` are deleted. [ADR-035's M29 addendum](docs/decisions/035-rust-everywhere-python-where-required.md) answers its four deferred questions. No engine, stage, shot, screen, audio, format, storage, career or profile vector moved, and no version key | — (desk work; done) | [§M29](#m29-the-lab-port--a-rust-lab-cli-the-rmcp-server-and-the-archive-move) |
@@ -91,7 +93,7 @@ served live `call_tool` requests including the not-found path. It is registered 
 (`claude mcp add`, per the README) and reports `✔ Connected`, which is a second client completing
 the same handshake independently.
 
-**NEXT ACTION — nothing in M38, M44 or M45.** Archived 2026-12-10. Each stays in the table above, with the work it left, and none of them is next. [M47](#m47-the-tape-reader-on-real-strikes) and [M50](#m50-session-captures--switches-one-prompt-the-club-on-profile) closed the same day. Perform (on-course play compared with practice) is the later iteration that section named and did not plan. What follows is as of 2026-11-03.
+**NEXT ACTION — nothing in M38, M44 or M45.** Archived 2026-12-10. Each stays in the table above, with the work it left, and none of them is next. [M47](#m47-the-tape-reader-on-real-strikes), [M50](#m50-session-captures--switches-one-prompt-the-club-on-profile) and [M51](#m51-tempo-on-record) closed the same day. Perform (on-course play compared with practice) is the later iteration that section named and did not plan. What follows is as of 2026-11-03.
 [ADR-034](docs/decisions/034-shot-first-phone-first.md) moved the product to the shot and the phone.
 The user then redirected M32's planning, and
 [ADR-035](docs/decisions/035-rust-everywhere-python-where-required.md) makes the project Rust
@@ -2381,44 +2383,28 @@ its Simulator, then the iPhone for one look, installed over the app's data.
 
 ---
 
-## M49: The tape, seen better — before and after, and a reader that learns
+## M49: The tape comparison — a new patch on old ink
 
-**Status**: ⬜ Not started, a TODO raised by the user on 2026-11-14, after M47, **for much later**. Not
-planned yet: plan-phases writes its plan, and that plan sets the exit.
+**Status**: ✅ Done *(2026-12-13)*, 7/7 phases. **[The
+plan](docs/plans/m49-tape-comparison.md) holds the phases, the decisions and what each phase
+found**, and where it and this section disagree, the plan wins. The documentation count moves in
+the commit that first tracks the plan.
 
-**The ask, in the user's words**: "it's asking me to click on where I think the ball hit, but I would like
-it if it could show me both images side by side as an option. Like have a before and after and also a side
-by side view and I can select either of those. Also the app should probably get better in the future at
-reading where the ball hit. Sometimes the app misses it when I use the same tape for a while but its obvious
-to me. If its obvious to me we should make it obvious to the app. We should do this wayyy later though. This
-will likely be way more easy with more data."
+**The ask.** The two photos already show the strike. The comparison of the label as it was with the
+label as it is places a visible new patch of ink, so the golfer does not have to tap a strike the
+photos show. A strike that adds no detectable new ink still asks.
 
-**A — before and after, for the tap.** When a strike waits for the golfer (a pick, "Missed the tape?", a
-mark cut by the edge), the card shows the crop to tap on alone. This shows the label **as it was before this
-strike** beside it, two ways the golfer chooses between: a before/after the golfer flips between on one
-label, and the two side by side. The tap is still taken on the "after". It needs no new reading and could be
-pulled forward on the user's word.
-- **The "before" exists already**: the club's reference crop (`last/<club>.rgb`, `crates/app/src/drill.rs`),
-  which every strike is diffed against, and every stored strike's own crop (`crops/<strike_id>.jpg`). Both
-  are cut in the label's printed frame on one grid, so they line up pixel for pixel. What is missing is
-  handing the before to the card: `TapeOutcome` names one crop today.
+**What it does.** `impact::tape` diffs two crops of a label both photos found, and reads the centre
+of the new ink. The label finder is M47's, the red circle and cross, and did not change. A `no_label`
+is still a `no_label`. `TAPE_READER_VERSION` is 6; the ledger on the const records 3, 4, 5 and 6.
+Stored strikes keep the position and the version they were read at. On the phone pull, six of 59
+picked strikes land within 5 mm of the tap. A pick the comparison still cannot place stays an ask.
 
-**B — a reader that sees what the golfer sees.** On M47's 30 range photos, 15 strikes came out "no new
-mark", and many look like strikes landed on old ink, plain to the eye and under the change the diff looks
-for (the M47 plan's P4 findings, item 6). The reader should catch more of these, and refuse rather than
-guess where it cannot (ADR-010 §2).
-- **Why later**: what tells a new strike on old ink from no strike is not yet known, and the way to learn it
-  is many real examples with the answer beside them. **Every tap the golfer makes on a "no new mark" is
-  exactly that**: a before crop, an after crop and where the ball hit, kept under the user's theme, "we can
-  never have too much data". So B is planned once enough sessions are kept, and A makes those taps better.
-- **What is kept today**: every strike, read or not, with its crop and its source (read, picked, declared);
-  every original photo, in `.app/tape_originals/`, carried by the export; and the strike-tape gate
-  (`crates/lab/tests/strike_tape.rs`) as the floor a new reader must hold.
-- **Rules that stand**: a reading is never a guess (ADR-037 clause 4), a change to what the reader answers
-  moves `TAPE_READER_VERSION`, and the gate's table moves only on the user's flags.
+**What it does not build.** The before/after card. A learned model. Finding the sticker. Rewriting
+stored strikes. A Dart or facade change. Moving `crates/lab/tests/strike_tape.rs` onto a tap: that
+table stayed as M47's eye table, and the gate stays red.
 
-**Depends on**: M47. **Where it runs**: A on the Mac and the phone; B at the desk on kept sessions, then
-the phone.
+**Depends on**: M47. **Where it runs**: the Mac. The user tests on the phone after (the plan's D1).
 
 ---
 
@@ -2438,6 +2424,46 @@ is the ladder. Profile owns the club, and the shot list lives on the club.
 practice) is a later iteration that this plan does not build.
 
 **Depends on**: the app as it stands after M45. **Where it runs**: the Mac.
+
+---
+
+## M51: Tempo on Record
+
+**Status**: ✅ Done *(2026-12-10)*, 9/9 phases. **[The
+plan](docs/plans/m51-tempo-on-record.md) holds the phases, the decisions and what each phase
+found**, and where it and this section disagree, the plan wins. The documentation count moves in
+the commit that first tracks the plan.
+
+**The ask.** A tempo the golfer can hear while training, started from a button on Record. Three
+beeps — start the backswing, start the downswing, make contact — then a wait, then the same three
+again, until the toggle goes off. Generic is the tour pair. Yours is offered only when this golfer
+has a usable measured downswing. Slower and Faster scale the whole pattern for this session.
+Leaving Record pauses the beeps and leaves the toggle on. Nothing is stored and nothing is scored.
+
+**What it does not build.** Video, a scored swing tempo, a fourth photo capture, a change to
+Improve, GRID, or the two-pattern trainer. `analysis/tempo_trainer.py` stays as it is. The schedule
+is `analysis::tempo`.
+
+**Depends on**: the app as it stands after M50. **Where it runs**: the Mac.
+
+---
+
+## M52: You and your clubs
+
+**Status**: ✅ Done *(2026-12-14)*, 12/12 phases. **[The
+plan](docs/plans/m52-you-and-your-clubs.md) holds the phases, the decisions and what each phase
+found**, and where it and this section disagree, the plan wins. The documentation count moves in
+the commit that first tracks the plan.
+
+**The ask.** Profile's home is the golfer, then the bag, then one card per club. The header is the
+name, the shot sentence, and the blend mean when Rust sent one. A tap pushes the player grades. A
+card opens the club: the drawn club, then the grades. The bag sits on that home, under the header
+and above the cards. Settings' bag row selects this tab. Setup keeps the bag editor.
+
+**What it does not build.** Perform, a new grade or sentence, a change to what the bag draws, the
+ladder, the ball's screen, or a new visual system. No version key moves.
+
+**Depends on**: the app as it stands after M51. **Where it runs**: the Mac.
 
 ---
 

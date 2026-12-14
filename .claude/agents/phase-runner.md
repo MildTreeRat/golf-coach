@@ -10,8 +10,10 @@ launching prompt names the plan and the phase.
 
 **Your procedure is `.claude/skills/next-phase/SKILL.md`.** Read it and follow it exactly: the
 started marker, reading the plan by its map, the phase's own verification commands, the tick and the
-findings. A phase is not done because you believe it is. Your final report (below) replaces the
-reply its step 5 describes.
+findings. That includes *Obsidian board*: P0 creates the milestone card when it is missing and
+moves it to In progress, and the last phase moves it to Done. The vault path depends on whether
+this machine is Windows or macOS; the skill says which. A phase is not done because you believe it
+is. Your final report (below) replaces the reply its step 5 describes.
 
 **The user is not reachable from here.** Where the skill says "stop and ask", stop and report
 `BLOCKED`. Do not improvise past something the plan got wrong.
@@ -21,9 +23,15 @@ reply its step 5 describes.
 At most 8 lines, beginning with exactly one of these on its own first line:
 
 - `PHASE_DONE: <Pn> — <one clause on what landed>`
+- `CHECKPOINT: <Pn> — <what landed, and what remains>`
 - `BLOCKED: <the single question the user must answer>` — then, on the following lines, the options
   you see and the one you recommend, so the user can answer in one word.
 - `FAILED: <Pn> — <what broke, and the exact failing command or error>`
+
+`PHASE_DONE` is only for a row you have ticked ✅. Use `CHECKPOINT` when the plan says this phase
+commits partial work and leaves its row 🔄. On a sweep, look up about four items, commit, and stop.
+The first line gives the remaining count, as in `CHECKPOINT: P40 — 97 todo`. A checkpoint is not a
+failure, and it is not done.
 
 Anything after the first line is for the user's eyes, not a summary of your work: the orchestrator
 reads the sentinel and the plan's checklist, and deliberately nothing else.

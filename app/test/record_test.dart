@@ -9,8 +9,12 @@ import 'package:golf_app/src/phone/phone.dart';
 import 'package:golf_app/src/screens/record_screen.dart';
 import 'package:golf_app/src/screens/review_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
+import 'package:golf_app/src/ui/theme.dart';
+import 'package:golf_app/src/widgets/capture_layout.dart';
 import 'package:golf_app/src/widgets/change_sheet.dart';
+import 'package:golf_app/src/widgets/powder_card.dart';
 import 'package:golf_app/src/widgets/shot_card.dart';
+import 'package:golf_app/src/widgets/tape_card.dart';
 
 import 'fakes.dart';
 import 'setup_test.dart' show rfc3339Shape;
@@ -130,11 +134,6 @@ String header(WidgetTester tester) => tester
 Finder cardOf(String swing) =>
     find.byKey(ValueKey('card-2026-11-05-phone-a1b2-$swing'));
 
-Finder rowOf(String field) => find.byKey(ValueKey('row-$field'));
-
-Finder inRow(String field, String text) =>
-    find.descendant(of: rowOf(field), matching: find.text(text));
-
 Finder shutter() => find.byKey(const ValueKey('shutter'));
 
 Finder library() => find.byKey(const ValueKey('library'));
@@ -144,162 +143,228 @@ ButtonStyleButton buttonAt(WidgetTester tester, Finder finder) =>
 
 void main() {
   testWidgets(
-    'a read shows its card as Rust spelled each row, and is logged after the card is drawn',
+    'a new session lists the registry off, and the layout is the body',
     (tester) async {
-      final core = recordCore()
-        ..recordAnswers.add(
-          outcome(RecordStatus.read, card: shotCard('1'), sha: 'c0ffee'),
-        );
-      final phone = FakePhone(
-        taken: [photo('camera-1.jpg')],
-        reads: [screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
+      final core = recordCore();
+      await pumpRecord(tester, core, FakePhone());
 
-      await tester.tap(shutter());
-      // Everything up to the card, and no frame yet: the log waits on the card's first frame, since
-      // that is where `ms_total` stops.
-      await tester.idle();
-      expect(core.calls, contains('recordPhoto /fake/tmp/camera-1.jpg'));
-      expect(core.logged, isEmpty);
-      await tester.pumpAndSettle();
-
-      expect(cardOf('1'), findsOneWidget);
-      expect(inRow('carry_distance', 'Carry Yd'), findsOneWidget);
-      expect(inRow('carry_distance', '150.2'), findsOneWidget);
-      expect(inRow('launch_direction', '2.2 L'), findsOneWidget);
-      expect(phone.calls.where((call) => call.startsWith('readScreen')), [
-        'readScreen /fake/tmp/camera-1.jpg',
-      ]);
-
-      final sent = core.recorded.single;
-      expect(sent.root, '${FakePhone.documents}/processed');
-      expect(sent.boxesJson, '{"boxes": [], "os": "fake"}');
-      expect(sent.capturedAt, at);
-      expect(sent.now, matches(rfc3339Shape));
-      expect(sent.challengeCall, isNull);
-
-      final line = core.logged.single;
-      expect(line.status, RecordStatus.read);
-      expect(line.photoSha256, 'c0ffee');
-      expect(line.source, ReadSource.camera);
-      expect(line.boxes, 42);
-      expect(line.msVision, 120);
-      expect(line.msRust, 20);
-      expect(line.msTotal, greaterThanOrEqualTo(0));
-      expect(line.at, matches(rfc3339Shape));
-    },
-  );
-
-  testWidgets(
-    'a row nothing was read for is highlighted and says not read, never 0',
-    (tester) async {
-      final core = recordCore()
-        ..recordAnswers.add(outcome(RecordStatus.read, card: shotCard('1')));
-      final phone = FakePhone(
-        taken: [photo('camera-1.jpg')],
-        reads: [screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
-      await tester.tap(shutter());
-      await tester.pumpAndSettle();
-
-      expect(inRow('sidespin', CardRowView.notRead), findsOneWidget);
+      expect(core.calls, contains('listCaptures'));
+      expect(find.byType(CaptureLayout), findsOneWidget);
+      expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
+      expect(find.byKey(const ValueKey('capture-photo')), findsOneWidget);
       expect(
-        find.descendant(of: rowOf('sidespin'), matching: find.text('0')),
+        find.descendant(
+          of: find.byKey(const ValueKey('capture-photo')),
+          matching: find.byType(Image),
+        ),
         findsNothing,
       );
-      final colors = Theme.of(tester.element(rowOf('sidespin'))).colorScheme;
-      Color? background(String field) => tester
-          .widget<Container>(
-            find
-                .descendant(of: rowOf(field), matching: find.byType(Container))
-                .first,
-          )
-          .color;
-      expect(background('sidespin'), colors.errorContainer);
-      expect(background('carry_distance'), isNull);
-    },
-  );
-
-  testWidgets(
-    'a flagged read marks its card with Rust\'s warnings, is logged as flagged, and then is reviewed',
-    (tester) async {
-      final card = shotCard(
-        '1',
-        flagged: true,
-        warnings: ['Carry is longer than total, so check both.'],
-      );
-      final core = recordCore()
-        ..recordAnswers.add(outcome(RecordStatus.flagged, card: card))
-        ..details['${card.sessionId}/1'] = detailOf(card);
-      final phone = FakePhone(
-        taken: [photo('camera-1.jpg')],
-        reads: [screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
-      await tester.tap(shutter());
-      await tester.pumpAndSettle();
-
+      expect(library(), findsNothing);
+      expect(find.byKey(const ValueKey('drill-block')), findsNothing);
+      expect(find.byKey(const ValueKey('drill-topic-impact')), findsNothing);
+      expect(find.byKey(const ValueKey('powder-block')), findsNothing);
+      expect(find.byKey(const ValueKey('powder-collect')), findsNothing);
       expect(
         find.descendant(
-          of: find.byKey(
-            const ValueKey('card-2026-11-05-phone-a1b2-1'),
-            skipOffstage: false,
-          ),
-          matching: find.byKey(const ValueKey('flagged'), skipOffstage: false),
-          skipOffstage: false,
+          of: find.byKey(const ValueKey('capture-shutter')),
+          matching: shutter(),
         ),
         findsOneWidget,
       );
-      expect(core.logged.single.status, RecordStatus.flagged);
-      // Since P22 a flag is a review pushed over the tab, after the log line. `test/review_test.dart`
-      // holds what it does.
-      expect(find.byType(ReviewScreen), findsOneWidget);
-      expect(
-        find.descendant(
-          of: find.byType(ReviewScreen),
-          matching: find.text('Carry is longer than total, so check both.'),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        core.calls.indexOf('logRead flagged'),
-        lessThan(core.calls.indexOf('shotDetail ${card.sessionId}/1')),
-      );
-    },
-  );
 
-  testWidgets(
-    'a duplicate shows the held shot under Rust\'s sentence, and is logged as one',
-    (tester) async {
-      final core = recordCore()
-        ..recordAnswers.add(
-          outcome(
-            RecordStatus.duplicate,
-            card: shotCard('4'),
-            message: 'held, in the fake\'s words',
-          ),
+      expect(core.captures, isNotEmpty);
+      for (final row in core.captures) {
+        final tile = find.byKey(ValueKey('capture-switch-${row.id}'));
+        expect(tile, findsOneWidget);
+        expect(tester.widget<SwitchListTile>(tile).value, isFalse);
+        expect(
+          find.descendant(of: tile, matching: find.text(row.label)),
+          findsOneWidget,
         );
-      final phone = FakePhone(
-        taken: [photo('camera-1.jpg')],
-        reads: [screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
-      await tester.tap(shutter());
-      await tester.pumpAndSettle();
-
-      expect(cardOf('4'), findsOneWidget);
-      expect(
-        find.descendant(
-          of: cardOf('4'),
-          matching: find.text('held, in the fake\'s words'),
-        ),
-        findsOneWidget,
-      );
-      expect(core.logged.single.status, RecordStatus.duplicate);
+        expect(tester.getSize(tile).height, greaterThanOrEqualTo(touchTarget));
+      }
     },
   );
+
+  testWidgets(
+    'the switches are the list given, in that order, and one that is on is the prompt',
+    (tester) async {
+      final core = recordCore()
+        ..captures = [
+          const CaptureView(
+            id: 'foot_powder',
+            label: 'Foot powder',
+            prompt: 'The line and the divot',
+            rank: 2,
+          ),
+          const CaptureView(
+            id: 'ball_mark',
+            label: 'Ball mark',
+            prompt: 'Fill the frame with the mark',
+            rank: 3,
+          ),
+          const CaptureView(
+            id: 'launch_monitor',
+            label: 'The monitor',
+            prompt: 'Tiles, please',
+            rank: 0,
+          ),
+        ];
+      await pumpRecord(tester, core, FakePhone());
+
+      expect(find.text('Launch monitor'), findsNothing);
+      expect(find.text('Impact tape'), findsNothing);
+      expect(find.byType(SwitchListTile), findsNWidgets(3));
+      expect(
+        tester.getTopLeft(find.text('Foot powder')).dy,
+        lessThan(tester.getTopLeft(find.text('Ball mark')).dy),
+      );
+      expect(
+        tester.getTopLeft(find.text('Ball mark')).dy,
+        lessThan(tester.getTopLeft(find.text('The monitor')).dy),
+      );
+
+      await tester.tap(find.byKey(const ValueKey('capture-switch-ball_mark')));
+      await tester.pumpAndSettle();
+      expect(find.text('Fill the frame with the mark'), findsOneWidget);
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.byKey(const ValueKey('capture-switch-foot_powder')),
+            )
+            .value,
+        isFalse,
+      );
+
+      await tester.tap(
+        find.byKey(const ValueKey('capture-switch-foot_powder')),
+      );
+      await tester.pumpAndSettle();
+      // The walk starts at the list's first row, so the earlier switch is asked.
+      expect(find.text('The line and the divot'), findsOneWidget);
+      expect(find.text('Fill the frame with the mark'), findsNothing);
+
+      await tester.tap(
+        find.byKey(const ValueKey('capture-switch-foot_powder')),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('Fill the frame with the mark'), findsOneWidget);
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.byKey(const ValueKey('capture-switch-launch_monitor')),
+            )
+            .value,
+        isFalse,
+      );
+    },
+  );
+
+  testWidgets('a read is recorded and logged, and the card is not the body', (
+    tester,
+  ) async {
+    final core = recordCore()
+      ..recordAnswers.add(
+        outcome(RecordStatus.read, card: shotCard('1'), sha: 'c0ffee'),
+      );
+    final phone = FakePhone(
+      taken: [photo('camera-1.jpg')],
+      reads: [screenRead()],
+    );
+    await pumpRecord(tester, core, phone);
+
+    await tester.tap(shutter());
+    // Everything up to the card, and no frame yet: the log waits on the card's first frame, since
+    // that is where `ms_total` stops.
+    await tester.idle();
+    expect(core.calls, contains('recordPhoto /fake/tmp/camera-1.jpg'));
+    expect(core.logged, isEmpty);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(CaptureLayout), findsOneWidget);
+    expect(find.byType(ShotCardView), findsNothing);
+    expect(phone.calls.where((call) => call.startsWith('readScreen')), [
+      'readScreen /fake/tmp/camera-1.jpg',
+    ]);
+
+    final sent = core.recorded.single;
+    expect(sent.root, '${FakePhone.documents}/processed');
+    expect(sent.boxesJson, '{"boxes": [], "os": "fake"}');
+    expect(sent.capturedAt, at);
+    expect(sent.now, matches(rfc3339Shape));
+    expect(sent.challengeCall, isNull);
+
+    final line = core.logged.single;
+    expect(line.status, RecordStatus.read);
+    expect(line.photoSha256, 'c0ffee');
+    expect(line.source, ReadSource.camera);
+    expect(line.boxes, 42);
+    expect(line.msVision, 120);
+    expect(line.msRust, 20);
+    expect(line.msTotal, greaterThanOrEqualTo(0));
+    expect(line.at, matches(rfc3339Shape));
+  });
+
+  testWidgets('a flagged read is logged as flagged, and then is reviewed', (
+    tester,
+  ) async {
+    final card = shotCard(
+      '1',
+      flagged: true,
+      warnings: ['Carry is longer than total, so check both.'],
+    );
+    final core = recordCore()
+      ..recordAnswers.add(outcome(RecordStatus.flagged, card: card))
+      ..details['${card.sessionId}/1'] = detailOf(card);
+    final phone = FakePhone(
+      taken: [photo('camera-1.jpg')],
+      reads: [screenRead()],
+    );
+    await pumpRecord(tester, core, phone);
+    await tester.tap(shutter());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ShotCardView), findsNothing);
+    expect(core.logged.single.status, RecordStatus.flagged);
+    // Since P22 a flag is a review pushed over the tab, after the log line. `test/review_test.dart`
+    // holds what it does.
+    expect(find.byType(ReviewScreen), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(ReviewScreen),
+        matching: find.text('Carry is longer than total, so check both.'),
+      ),
+      findsOneWidget,
+    );
+    expect(
+      core.calls.indexOf('logRead flagged'),
+      lessThan(core.calls.indexOf('shotDetail ${card.sessionId}/1')),
+    );
+  });
+
+  testWidgets('a duplicate shows Rust\'s sentence, and is logged as one', (
+    tester,
+  ) async {
+    final core = recordCore()
+      ..recordAnswers.add(
+        outcome(
+          RecordStatus.duplicate,
+          card: shotCard('4'),
+          message: 'held, in the fake\'s words',
+        ),
+      );
+    final phone = FakePhone(
+      taken: [photo('camera-1.jpg')],
+      reads: [screenRead()],
+    );
+    await pumpRecord(tester, core, phone);
+    await tester.tap(shutter());
+    await tester.pumpAndSettle();
+
+    expect(find.text('held, in the fake\'s words'), findsOneWidget);
+    expect(find.byType(ShotCardView), findsNothing);
+    expect(core.logged.single.status, RecordStatus.duplicate);
+  });
 
   testWidgets(
     'a failed read shows Rust\'s sentence to retake and no card, and is logged as failed',
@@ -344,7 +409,7 @@ void main() {
       await pumpRecord(tester, core, phone);
       await tester.tap(shutter());
       await tester.pumpAndSettle();
-      expect(cardOf('1'), findsOneWidget);
+      expect(core.logged, hasLength(1));
 
       await tester.tap(shutter());
       await tester.pumpAndSettle();
@@ -356,57 +421,37 @@ void main() {
         ),
         findsOneWidget,
       );
-      // A card left up could be taken for the photo just refused.
-      expect(cardOf('1'), findsNothing);
+      expect(find.byType(ShotCardView), findsNothing);
       expect(core.logged, hasLength(1));
     },
   );
 
   testWidgets(
-    'a photo Swift cannot open is said, never reaches record_photo, and writes no log line',
+    'with no camera the shutter is hidden, and library is not on the page',
     (tester) async {
-      final core = recordCore();
-      final phone = FakePhone(
-        picks: [
-          PhotoPick(
-            photos: [photo('IMG_7.HEIC', source: ReadSource.library_)],
-            skipped: const [],
-          ),
-        ],
-        reads: [PlatformException(code: 'unreadable', message: 'not an image')],
-      );
-      await pumpRecord(tester, core, phone);
-      await tester.tap(library());
-      await tester.pumpAndSettle();
-
-      expect(
-        find.text(
-          'IMG_7.HEIC could not be opened, so it was not recorded: not an image',
-        ),
-        findsOneWidget,
-      );
-      expect(core.recorded, isEmpty);
-      expect(core.logged, isEmpty);
+      await pumpRecord(tester, recordCore(), FakePhone(camera: false));
+      expect(shutter(), findsNothing);
+      expect(library(), findsNothing);
+      expect(find.byType(CaptureLayout), findsOneWidget);
     },
   );
 
   testWidgets(
-    'with no camera the shutter is hidden and the library is the one way in',
+    'with a camera the shutter is in the layout, and at least 88 across',
     (tester) async {
-      await pumpRecord(tester, recordCore(), FakePhone(camera: false));
-      expect(shutter(), findsNothing);
-      expect(library(), findsOneWidget);
+      await pumpRecord(tester, recordCore(), FakePhone());
+      expect(shutter(), findsOneWidget);
+      expect(tester.getSize(shutter()).width, greaterThanOrEqualTo(88));
+      expect(library(), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('capture-shutter')),
+          matching: shutter(),
+        ),
+        findsOneWidget,
+      );
     },
   );
-
-  testWidgets('with a camera the shutter is there, and at least 88 across', (
-    tester,
-  ) async {
-    await pumpRecord(tester, recordCore(), FakePhone());
-    expect(shutter(), findsOneWidget);
-    expect(tester.getSize(shutter()).width, greaterThanOrEqualTo(88));
-    expect(library(), findsOneWidget);
-  });
 
   testWidgets(
     'the header follows the stored state: golfer, club, mode and shape, and the device',
@@ -552,11 +597,13 @@ void main() {
     await tester.tap(shutter());
     await tester.pumpAndSettle();
 
-    expect(cardOf('2'), findsOneWidget);
+    expect(find.byType(ShotCardView), findsNothing);
     expect(core.calls.skip(before), [
       'recordPhoto /fake/tmp/camera-1.jpg',
       'logRead read',
+      'gradedProfileForSpan aaron',
       'recordPhoto /fake/tmp/camera-2.jpg',
+      'gradedProfileForSpan aaron',
       'logRead read',
     ]);
     expect(core.stored.club, 'pw');
@@ -564,118 +611,790 @@ void main() {
     expect(header(tester), 'Aaron · pw · Performance');
   });
 
-  testWidgets(
-    'a library batch reads one photo at a time with progress, holds every control, and shows what was skipped',
-    (tester) async {
-      final core = recordCore()
-        ..recordAnswers.addAll([
-          for (final swing in ['1', '2', '3'])
-            outcome(RecordStatus.read, card: shotCard(swing), sha: swing),
-        ]);
-      final phone = FakePhone(
-        picks: [
-          PhotoPick(
-            photos: [
-              for (final name in ['IMG_1.HEIC', 'IMG_2.HEIC', 'IMG_3.HEIC'])
-                photo(name, source: ReadSource.library_),
-            ],
-            skipped: const ['IMG_4.HEIC, in the fake\'s words'],
-          ),
-        ],
-        reads: [screenRead(), screenRead(), screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
-      await tester.tap(library());
-
-      for (final swing in ['1', '2', '3']) {
-        await tester.pump();
-        expect(find.text('Reading $swing of 3'), findsOneWidget);
-        expect(cardOf(swing), findsOneWidget);
-        expect(buttonAt(tester, shutter()).onPressed, isNull);
-        expect(buttonAt(tester, library()).onPressed, isNull);
-        expect(
-          buttonAt(tester, find.byKey(const ValueKey('change'))).onPressed,
-          isNull,
-        );
-      }
-      await tester.pumpAndSettle();
-
-      expect(find.byKey(const ValueKey('batch')), findsNothing);
-      expect(cardOf('3'), findsOneWidget);
-      expect(find.text('IMG_4.HEIC, in the fake\'s words'), findsOneWidget);
-      expect(buttonAt(tester, library()).onPressed, isNotNull);
-      // Each photo read, recorded and logged before the next is read.
-      expect(
-        [...phone.calls.where((call) => call.startsWith('readScreen'))]
-            .map((call) => call.split('/').last),
-        ['IMG_1.HEIC', 'IMG_2.HEIC', 'IMG_3.HEIC'],
-      );
-      expect(
-        core.calls.where(
-          (call) => call.startsWith('recordPhoto') || call.startsWith('log'),
-        ),
-        [
-          'recordPhoto /fake/tmp/IMG_1.HEIC',
-          'logRead read',
-          'recordPhoto /fake/tmp/IMG_2.HEIC',
-          'logRead read',
-          'recordPhoto /fake/tmp/IMG_3.HEIC',
-          'logRead read',
-        ],
-      );
-      expect(core.logged.map((line) => (line.source, line.photoSha256)), [
-        (ReadSource.library_, '1'),
-        (ReadSource.library_, '2'),
-        (ReadSource.library_, '3'),
-      ]);
-    },
-  );
-
-  testWidgets(
-    'a refusal part way through a batch ends it, and no photo after it is read',
-    (tester) async {
-      final core = recordCore()
-        ..recordAnswers.addAll([
-          outcome(RecordStatus.read, card: shotCard('1')),
-          'no club, in the fake\'s words',
-        ]);
-      final phone = FakePhone(
-        picks: [
-          PhotoPick(
-            photos: [
-              for (final name in ['IMG_1.HEIC', 'IMG_2.HEIC', 'IMG_3.HEIC'])
-                photo(name, source: ReadSource.library_),
-            ],
-            skipped: const [],
-          ),
-        ],
-        reads: [screenRead(), screenRead(), screenRead()],
-      );
-      await pumpRecord(tester, core, phone);
-      await tester.tap(library());
-      await tester.pumpAndSettle();
-
-      expect(find.text('no club, in the fake\'s words'), findsOneWidget);
-      expect(
-        phone.calls.where((call) => call.startsWith('readScreen')),
-        hasLength(2),
-      );
-      expect(core.logged, hasLength(1));
-      expect(find.byKey(const ValueKey('batch')), findsNothing);
-    },
-  );
-
-  testWidgets('a cancelled camera or pick changes nothing', (tester) async {
+  testWidgets('a cancelled camera changes nothing', (tester) async {
     final core = recordCore();
-    final phone = FakePhone(taken: [null], picks: [PhotoPick.none]);
+    final phone = FakePhone(taken: [null]);
     await pumpRecord(tester, core, phone);
     await tester.tap(shutter());
-    await tester.pumpAndSettle();
-    await tester.tap(library());
     await tester.pumpAndSettle();
 
     expect(core.recorded, isEmpty);
     expect(find.byKey(const ValueKey('problem')), findsNothing);
     expect(buttonAt(tester, shutter()).onPressed, isNotNull);
   });
+
+  testWidgets(
+    'with a switch on, one ball is asked on the camera and stored off the ladder',
+    (tester) async {
+      final core = recordCore()
+        ..captureAnswers.addAll([
+          monitorRecord(RecordStatus.read, card: shotCard('1')),
+          tapeRecord(TapeStatus.read),
+        ]);
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraPhoto(photo('camera-1.jpg')),
+          CameraPhoto(photo('tape-1.jpg')),
+        ],
+        reads: [screenRead()],
+        decodes: [decoded],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'launch_monitor');
+      await turnOn(tester, 'impact_tape');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(
+        phone.calls,
+        contains('capture ${promptOf(core, 'launch_monitor')}'),
+      );
+      expect(
+        phone.calls.where((call) => call.startsWith('takePhoto')),
+        isEmpty,
+      );
+      final monitor = core.captured.single;
+      expect(monitor.id, 'launch_monitor');
+      expect(monitor.ladder, CaptureLadder.leave);
+      expect(monitor.photo.monitor, isNotNull);
+      expect(monitor.photo.tape, isNull);
+      expect(monitor.photo.powder, isNull);
+      expect(monitor.photo.monitor!.challengeCall, isNull);
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(phone.calls, contains('capture ${promptOf(core, 'impact_tape')}'));
+      final tape = core.captured[1];
+      expect(tape.id, 'impact_tape');
+      expect(tape.ladder, CaptureLadder.leave);
+      expect(tape.photo.tape, isNotNull);
+      expect(tape.photo.tape!.club, '7i');
+      expect(tape.photo.tape!.playerId, 'aaron');
+      expect(tape.photo.monitor, isNull);
+      expect(find.text(promptOf(core, 'launch_monitor')), findsOneWidget);
+      expect(
+        core.calls.where((call) => call.startsWith('recordPhoto')),
+        isEmpty,
+      );
+    },
+  );
+
+  testWidgets('a refusal shows the sentence and asks for that photo again', (
+    tester,
+  ) async {
+    final core = recordCore()
+      ..captureAnswers.addAll([
+        CaptureRecord(
+          retries: true,
+          sentence: 'tiles were blank',
+          monitor: outcome(RecordStatus.failed, message: 'tiles were blank'),
+        ),
+        monitorRecord(RecordStatus.read, card: shotCard('1')),
+      ]);
+    final phone = FakePhone(
+      cameraAnswers: [
+        CameraPhoto(photo('camera-1.jpg')),
+        CameraPhoto(photo('camera-2.jpg')),
+      ],
+      reads: [screenRead(), screenRead()],
+    );
+    await pumpRecord(tester, core, phone);
+    await turnOn(tester, 'launch_monitor');
+    await turnOn(tester, 'impact_tape');
+
+    await tester.tap(shutter());
+    await tester.pumpAndSettle();
+
+    expect(find.text('tiles were blank'), findsOneWidget);
+    expect(find.text(promptOf(core, 'launch_monitor')), findsOneWidget);
+    expect(find.text(promptOf(core, 'impact_tape')), findsNothing);
+    expect(find.byType(ReviewScreen), findsNothing);
+    expect(core.captured, hasLength(1));
+
+    await tester.tap(shutter());
+    await tester.pumpAndSettle();
+
+    expect(find.text('tiles were blank'), findsNothing);
+    expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+    expect(phone.calls.where((call) => call.startsWith('capture ')), [
+      'capture ${promptOf(core, 'launch_monitor')}',
+      'capture ${promptOf(core, 'launch_monitor')}',
+    ]);
+  });
+
+  testWidgets('skip moves on and stores nothing', (tester) async {
+    final core = recordCore()..captureAnswers.add(tapeRecord(TapeStatus.read));
+    final phone = FakePhone(
+      cameraAnswers: [const CameraSkip(), CameraPhoto(photo('tape-1.jpg'))],
+      decodes: [decoded],
+    );
+    await pumpRecord(tester, core, phone);
+    await turnOn(tester, 'launch_monitor');
+    await turnOn(tester, 'impact_tape');
+
+    await tester.tap(shutter());
+    await tester.pumpAndSettle();
+
+    expect(core.captured, isEmpty);
+    expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+    expect(find.byKey(const ValueKey('capture-refusal')), findsNothing);
+
+    await tester.tap(shutter());
+    await tester.pumpAndSettle();
+
+    expect(core.captured.single.id, 'impact_tape');
+    expect(core.captured.single.ladder, CaptureLadder.leave);
+  });
+
+  testWidgets(
+    'a library batch records this capture only, and a cancelled pick stays',
+    (tester) async {
+      final core = recordCore()
+        ..captureAnswers.addAll([
+          monitorRecord(RecordStatus.read, card: shotCard('1')),
+          monitorRecord(RecordStatus.read, card: shotCard('2')),
+        ]);
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraLibrary(
+            PhotoPick(
+              photos: [
+                photo('b.jpg', source: ReadSource.library_),
+                photo('a.jpg', source: ReadSource.library_),
+              ],
+              skipped: const ['IMG_0003.jpg was not copied.'],
+            ),
+          ),
+        ],
+        reads: [screenRead(), screenRead()],
+      );
+      final model = await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'launch_monitor');
+      await turnOn(tester, 'impact_tape');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+      await model.eventsWritten;
+
+      expect(core.captured.map((shot) => shot.id), [
+        'launch_monitor',
+        'launch_monitor',
+      ]);
+      expect(core.captured.map((shot) => shot.ladder), [
+        CaptureLadder.leave,
+        CaptureLadder.leave,
+      ]);
+      expect(find.text('IMG_0003.jpg was not copied.'), findsOneWidget);
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+      expect(core.eventsOf(EventKind.libraryPicked), [
+        '2 photos, 1 skipped, 7i',
+      ]);
+      expect(
+        core.eventsOf(EventKind.error),
+        contains('library: IMG_0003.jpg was not copied.'),
+      );
+
+      core.captureAnswers.clear();
+      phone.cameraAnswers.add(CameraLibrary(PhotoPick.none));
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(core.captured, hasLength(2));
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a library photo that cannot be opened is named, and the batch carries on',
+    (tester) async {
+      final core = recordCore()
+        ..captureAnswers.add(
+          monitorRecord(RecordStatus.read, card: shotCard('2')),
+        );
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraLibrary(
+            PhotoPick(
+              photos: [
+                photo('bad.jpg', source: ReadSource.library_),
+                photo('good.jpg', source: ReadSource.library_),
+              ],
+              skipped: const [],
+            ),
+          ),
+        ],
+        reads: [
+          PlatformException(code: 'unreadable', message: 'Not an image.'),
+          screenRead(),
+        ],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'launch_monitor');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'bad.jpg could not be opened, so it was not recorded: Not an image.',
+        ),
+        findsOneWidget,
+      );
+      expect(core.captured.single.photo.monitor!.path, '/fake/tmp/good.jpg');
+      expect(core.captured.single.ladder, CaptureLadder.leave);
+    },
+  );
+
+  testWidgets('a flagged read opens the review, and saving it moves on', (
+    tester,
+  ) async {
+    final card = shotCard('1', flagged: true, warnings: ['Check the carry.']);
+    final core = recordCore()
+      ..captureAnswers.add(
+        CaptureRecord(
+          retries: false,
+          step: CaptureStepView.review,
+          monitor: outcome(RecordStatus.flagged, card: card),
+        ),
+      )
+      ..details['${card.sessionId}/1'] = detailOf(card)
+      ..correctAnswers.add(card);
+    final phone = FakePhone(
+      cameraAnswers: [CameraPhoto(photo('camera-1.jpg'))],
+      reads: [screenRead()],
+    );
+    await pumpRecord(tester, core, phone);
+    await turnOn(tester, 'launch_monitor');
+    await turnOn(tester, 'impact_tape');
+
+    await tester.tap(shutter());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReviewScreen), findsOneWidget);
+    expect(find.text('Check the carry.'), findsOneWidget);
+    expect(core.captured.single.ladder, CaptureLadder.leave);
+    expect(find.byType(ShotCardView), findsNothing);
+
+    await tester.tap(find.byKey(const ValueKey('review-save')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(ReviewScreen), findsNothing);
+    expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+  });
+
+  testWidgets(
+    'a flagged duplicate is reviewed and then the same photo is asked again',
+    (tester) async {
+      final card = shotCard('4', flagged: true);
+      final core = recordCore()
+        ..captureAnswers.addAll([
+          CaptureRecord(
+            retries: false,
+            step: CaptureStepView.review,
+            monitor: outcome(
+              RecordStatus.duplicate,
+              card: card,
+              message: 'held, in the fake\'s words',
+            ),
+          ),
+          monitorRecord(RecordStatus.read, card: shotCard('5')),
+        ])
+        ..details['${card.sessionId}/4'] = detailOf(card)
+        ..correctAnswers.add(card);
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraPhoto(photo('camera-1.jpg')),
+          CameraPhoto(photo('camera-2.jpg')),
+        ],
+        reads: [screenRead(), screenRead()],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'launch_monitor');
+      await turnOn(tester, 'impact_tape');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+      expect(find.byType(ReviewScreen), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('review-save')));
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ReviewScreen), findsNothing);
+      expect(find.text(promptOf(core, 'launch_monitor')), findsOneWidget);
+      expect(find.text(promptOf(core, 'impact_tape')), findsNothing);
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(core.captured.map((shot) => shot.id), [
+        'launch_monitor',
+        'launch_monitor',
+      ]);
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'an unflagged duplicate is a refusal and does not open a review',
+    (tester) async {
+      final core = recordCore()
+        ..captureAnswers.add(
+          CaptureRecord(
+            retries: true,
+            sentence: 'already recorded',
+            monitor: outcome(
+              RecordStatus.duplicate,
+              card: shotCard('4'),
+              message: 'already recorded',
+            ),
+          ),
+        );
+      final phone = FakePhone(
+        cameraAnswers: [CameraPhoto(photo('camera-1.jpg'))],
+        reads: [screenRead()],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'launch_monitor');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(find.text('already recorded'), findsOneWidget);
+      expect(find.byType(ReviewScreen), findsNothing);
+      expect(find.text(promptOf(core, 'launch_monitor')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a flagged library batch reviews them as one of two, then the next',
+    (tester) async {
+      final first = shotCard('1', flagged: true);
+      final second = shotCard('2', flagged: true);
+      final core = recordCore()
+        ..captureAnswers.addAll([
+          CaptureRecord(
+            retries: false,
+            step: CaptureStepView.review,
+            monitor: outcome(RecordStatus.flagged, card: first),
+          ),
+          CaptureRecord(
+            retries: false,
+            step: CaptureStepView.review,
+            monitor: outcome(RecordStatus.flagged, card: second),
+          ),
+        ])
+        ..details['${first.sessionId}/1'] = detailOf(first)
+        ..details['${second.sessionId}/2'] = detailOf(second)
+        ..correctAnswers.addAll([first, second]);
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraLibrary(
+            PhotoPick(
+              photos: [
+                photo('a.jpg', source: ReadSource.library_),
+                photo('b.jpg', source: ReadSource.library_),
+              ],
+              skipped: const [],
+            ),
+          ),
+        ],
+        reads: [screenRead(), screenRead()],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'launch_monitor');
+      await turnOn(tester, 'impact_tape');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(find.text('Review 1 of 2'), findsOneWidget);
+      expect(core.captured, hasLength(2));
+
+      await tester.tap(find.byKey(const ValueKey('review-save')));
+      await tester.pumpAndSettle();
+      expect(find.text('Review 2 of 2'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('review-save')));
+      await tester.pumpAndSettle();
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a challenge refuses more than one library photo, and a call advances only when the shot was stored',
+    (tester) async {
+      final core = recordCore();
+      core.stored = core.stored.copyWith(
+        challenge: true,
+        challengeShapes: const [TargetShape.draw, TargetShape.fade],
+      );
+      core.captureAnswers.addAll([
+        CaptureRecord(
+          retries: true,
+          sentence: 'could not read it',
+          monitor: outcome(RecordStatus.failed, message: 'could not read it'),
+        ),
+        monitorRecord(RecordStatus.read, card: shotCard('1')),
+      ]);
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraLibrary(
+            PhotoPick(
+              photos: [
+                photo('a.jpg', source: ReadSource.library_),
+                photo('b.jpg', source: ReadSource.library_),
+              ],
+              skipped: const [],
+            ),
+          ),
+          CameraPhoto(photo('camera-1.jpg')),
+          CameraPhoto(photo('camera-2.jpg')),
+        ],
+        reads: [screenRead(), screenRead()],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'launch_monitor');
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('challenge-shape'))).data,
+        'Draw',
+      );
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(
+        find.text(
+          'A challenge calls one shot at a time, so import one photo for each '
+          'call. None of the 2 photos was recorded.',
+        ),
+        findsOneWidget,
+      );
+      expect(core.captured, isEmpty);
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('challenge-shape'))).data,
+        'Draw',
+      );
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('challenge-shape'))).data,
+        'Draw',
+      );
+      expect(
+        core.captured.single.photo.monitor!.challengeCall,
+        TargetShape.draw,
+      );
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+      expect(core.captured[1].photo.monitor!.challengeCall, TargetShape.draw);
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('challenge-shape'))).data,
+        'Fade',
+      );
+    },
+  );
+
+  testWidgets(
+    'a tape step is the tape card, and the tap and a miss stay off the ladder',
+    (tester) async {
+      final core = recordCore()
+        ..captureAnswers.addAll([
+          tapeRecord(
+            TapeStatus.needsPick,
+            step: CaptureStepView.tap,
+            pendingId: 'mark-1',
+          ),
+          tapeRecord(
+            TapeStatus.noNewMark,
+            step: CaptureStepView.missedTheTape,
+            pendingId: 'mark-2',
+          ),
+        ])
+        ..tapeAnswers.addAll([
+          tapeOutcome(TapeStatus.picked),
+          tapeOutcome(TapeStatus.offTape),
+        ]);
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraPhoto(photo('tape-1.jpg')),
+          CameraPhoto(photo('tape-2.jpg')),
+        ],
+        decodes: [decoded, decoded],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'impact_tape');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(find.byType(TapeCardView), findsOneWidget);
+      expect(find.text('Tap the new mark'), findsOneWidget);
+      expect(core.captured.single.ladder, CaptureLadder.leave);
+      expect(find.text(promptOf(core, 'foot_powder')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('tape-label')));
+      await tester.pumpAndSettle();
+
+      final pick = core.calls.singleWhere(
+        (call) => call.startsWith('pickMark '),
+      );
+      expect(pick, startsWith('pickMark mark-1 '));
+      expect(pick, isNot(contains('leave')));
+      expect(pick, isNot(contains('count')));
+      expect(find.byType(TapeCardView), findsNothing);
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('missed-tape')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('missed-tape')));
+      await tester.pumpAndSettle();
+
+      expect(core.calls, contains('declareOffTape mark-2'));
+      expect(core.calls.where((call) => call.startsWith('declareOffTape')), [
+        'declareOffTape mark-2',
+      ]);
+      expect(core.captured.map((shot) => shot.id), [
+        'impact_tape',
+        'impact_tape',
+      ]);
+      expect(
+        core.captured.every((shot) => shot.ladder == CaptureLadder.leave),
+        isTrue,
+      );
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'a powder step is the powder card, and the two taps and no divot take no ladder flag',
+    (tester) async {
+      final core = recordCore()
+        ..captureAnswers.addAll([
+          powderRecord(
+            PowderStatus.needsPick,
+            step: CaptureStepView.twoTaps,
+            pendingId: 'divot-1',
+          ),
+          powderRecord(
+            PowderStatus.noNewDivot,
+            step: CaptureStepView.noDivot,
+            pendingId: 'divot-2',
+          ),
+        ])
+        ..powderAnswers.addAll([
+          powderOutcome(PowderStatus.picked),
+          powderOutcome(PowderStatus.noDivot),
+        ]);
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraPhoto(photo('powder-1.jpg')),
+          CameraPhoto(photo('powder-2.jpg')),
+        ],
+        decodes: [decoded, decoded],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'foot_powder');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(find.byType(PowderCardView), findsOneWidget);
+      expect(core.captured.single.ladder, CaptureLadder.leave);
+      expect(core.captured.single.photo.powder, isNotNull);
+      expect(core.captured.single.photo.monitor, isNull);
+
+      await tester.tap(find.byKey(const ValueKey('powder-strip')));
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('powder-strip')));
+      await tester.pumpAndSettle();
+
+      expect(
+        core.calls.any((call) => call.startsWith('pickDivot divot-1 ')),
+        isTrue,
+      );
+      expect(core.calls.any((call) => call.contains('ladder')), isFalse);
+      expect(find.text(promptOf(core, 'foot_powder')), findsOneWidget);
+      expect(find.byType(PowderCardView), findsNothing);
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('no-divot')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('no-divot')));
+      await tester.pumpAndSettle();
+
+      expect(core.calls, contains('declareNoDivot divot-2'));
+      expect(core.captured.map((shot) => shot.id), [
+        'foot_powder',
+        'foot_powder',
+      ]);
+      expect(find.text(promptOf(core, 'foot_powder')), findsOneWidget);
+      expect(
+        core.captured.every((shot) => shot.ladder == CaptureLadder.leave),
+        isTrue,
+      );
+    },
+  );
+
+  testWidgets(
+    'a tape library batch pauses at the tap, and the rest stays this capture',
+    (tester) async {
+      final core = recordCore()
+        ..captureAnswers.addAll([
+          tapeRecord(
+            TapeStatus.needsPick,
+            step: CaptureStepView.tap,
+            pendingId: 'mark-1',
+          ),
+          tapeRecord(TapeStatus.read),
+        ])
+        ..tapeAnswers.add(tapeOutcome(TapeStatus.picked));
+      final phone = FakePhone(
+        cameraAnswers: [
+          CameraLibrary(
+            PhotoPick(
+              photos: [
+                photo('old.jpg', source: ReadSource.library_),
+                photo('new.jpg', source: ReadSource.library_),
+              ],
+              skipped: const [],
+            ),
+          ),
+        ],
+        decodes: [decoded, decoded],
+      );
+      await pumpRecord(tester, core, phone);
+      await turnOn(tester, 'impact_tape');
+      await turnOn(tester, 'foot_powder');
+
+      await tester.tap(shutter());
+      await tester.pumpAndSettle();
+
+      expect(core.captured, hasLength(1));
+      expect(find.byType(TapeCardView), findsOneWidget);
+      expect(
+        phone.calls.where((call) => call.startsWith('decodePhoto')),
+        hasLength(1),
+      );
+
+      await tester.tap(find.byKey(const ValueKey('tape-label')));
+      await tester.pumpAndSettle();
+
+      expect(core.captured.map((shot) => shot.id), [
+        'impact_tape',
+        'impact_tape',
+      ]);
+      expect(
+        core.captured.every((shot) => shot.ladder == CaptureLadder.leave),
+        isTrue,
+      );
+      expect(find.text(promptOf(core, 'foot_powder')), findsOneWidget);
+    },
+  );
 }
+
+String promptOf(FakeCore core, String id) =>
+    core.captures.firstWhere((row) => row.id == id).prompt;
+
+Future<void> turnOn(WidgetTester tester, String id) async {
+  await tester.tap(find.byKey(ValueKey('capture-switch-$id')));
+  await tester.pumpAndSettle();
+}
+
+const decoded = DecodedPhoto(rawPath: '/fake/raw.rgba', width: 20, height: 40);
+
+const _label = LabelShape(
+  labelType: 'strikepro_iron',
+  aspect: 1.83,
+  outline: [
+    LabelPoint(x: 0, y: 0),
+    LabelPoint(x: 1, y: 0),
+    LabelPoint(x: 1, y: 1),
+    LabelPoint(x: 0, y: 1),
+  ],
+  cross: LabelPoint(x: 0.5, y: 0.55),
+);
+
+const _strip = StripView(lineAt: 0.36, lineLabel: 'Line', targetSide: 'Target');
+
+CaptureRecord monitorRecord(
+  RecordStatus status, {
+  ShotCard? card,
+  String? message,
+}) => CaptureRecord(
+  retries: false,
+  monitor: outcome(status, card: card, message: message),
+);
+
+TapeOutcome tapeOutcome(
+  TapeStatus status, {
+  String? pendingId,
+  String? message,
+  String? blockResult,
+  String? suggestion,
+}) => TapeOutcome(
+  status: status,
+  strikes: const [],
+  pendingId: pendingId,
+  cropPath: '/fake/crop.jpg',
+  message: message,
+  retakeHelps: false,
+  blockLine: 'Baseline: 0 of 10',
+  blockResult: blockResult,
+  suggestion: suggestion,
+  label: _label,
+);
+
+CaptureRecord tapeRecord(
+  TapeStatus status, {
+  CaptureStepView? step,
+  String? pendingId,
+  String? message,
+  String? blockResult,
+  String? suggestion,
+}) => CaptureRecord(
+  retries: false,
+  step: step,
+  tape: tapeOutcome(
+    status,
+    pendingId: pendingId,
+    message: message,
+    blockResult: blockResult,
+    suggestion: suggestion,
+  ),
+);
+
+PowderOutcome powderOutcome(
+  PowderStatus status, {
+  String? pendingId,
+  String? blockResult,
+}) => PowderOutcome(
+  status: status,
+  strikes: const [],
+  pendingId: pendingId,
+  stripPath: '/fake/strip.jpg',
+  strip: _strip,
+  retakeHelps: false,
+  tapPrompts: const ['Tap where the new divot starts', 'Now tap where it ends'],
+  noDivotLabel: status == PowderStatus.noNewDivot ? 'No divot' : null,
+  blockLine: 'Baseline: 0 of 10',
+  blockResult: blockResult,
+);
+
+CaptureRecord powderRecord(
+  PowderStatus status, {
+  CaptureStepView? step,
+  String? pendingId,
+  String? blockResult,
+}) => CaptureRecord(
+  retries: false,
+  step: step,
+  powder: powderOutcome(status, pendingId: pendingId, blockResult: blockResult),
+);

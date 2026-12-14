@@ -706,9 +706,15 @@ impl Validate for Blend {
 
 /// The topics in [`Topic::ALL`] order, each once and valid, none judging more shots than its owner
 /// holds, and the blend exactly the graded ones averaged and the withheld ones excluded.
+///
+/// Strike location's room is `n_shots + tape_strikes` and low point's is
+/// `n_shots + powder_strikes`: a tape offset and a powder position are judged and are not tracked
+/// shots (ADR-034's M50 addenda). Every other topic's room is `n_shots`.
 fn check_topics(
     owner: &str,
     n_shots: i64,
+    tape_strikes: i64,
+    powder_strikes: i64,
     topics: &[TopicGrade],
     blend: Option<&Blend>,
 ) -> Result<(), ContractError> {
@@ -725,13 +731,19 @@ fn check_topics(
             ));
         }
     }
-    if let Some(over) = topics.iter().find(|grade| grade.judged > n_shots) {
+    let room = |topic: Topic| match topic {
+        Topic::StrikeLocation => n_shots + tape_strikes,
+        Topic::LowPoint => n_shots + powder_strikes,
+        _ => n_shots,
+    };
+    if let Some(over) = topics.iter().find(|grade| grade.judged > room(grade.topic)) {
         return Err(refuse(
             &format!("{owner}.topics"),
             format!(
-                "{} judged {} of {n_shots} shots",
+                "{} judged {} of {} shots",
                 over.topic.as_str(),
-                over.judged
+                over.judged,
+                room(over.topic)
             ),
         ));
     }
@@ -1018,8 +1030,20 @@ fn check_impacts(
 pub struct ClubGrades {
     pub club: ClubId,
     /// Distinct tracked shot photos of this club, whatever each topic then judged: the evidence
-    /// every topic's `judged` is drawn from. Never gated.
+    /// every topic's `judged` is drawn from, except strike location, which also judges
+    /// [`Self::tape_strikes`], and low point, which also judges [`Self::powder_strikes`]. Never
+    /// gated.
     pub n_shots: i64,
+    /// Tape strikes judged on strike location. They are not tracked shots (ADR-034's M50
+    /// addendum), so strike location's `judged` may exceed [`Self::n_shots`] by this many. Absent
+    /// when none: a profile with no tape serializes as it did at 3.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub tape_strikes: i64,
+    /// Powder strikes judged on low point. They are not tracked shots (ADR-034's M50 addendum),
+    /// so low point's `judged` may exceed [`Self::n_shots`] by this many. Absent when none: a
+    /// profile with no powder serializes as it did at 4.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub powder_strikes: i64,
     pub strike: StrikeProfile,
     /// The topics that exist for this club, in topic order. A topic not here is absent.
     #[serde(default)]
@@ -1037,8 +1061,27 @@ impl Validate for ClubGrades {
         if self.n_shots < 0 {
             return Err(refuse(&owner, format!("n_shots is {}", self.n_shots)));
         }
+        if self.tape_strikes < 0 {
+            return Err(refuse(
+                &owner,
+                format!("tape_strikes is {}", self.tape_strikes),
+            ));
+        }
+        if self.powder_strikes < 0 {
+            return Err(refuse(
+                &owner,
+                format!("powder_strikes is {}", self.powder_strikes),
+            ));
+        }
         nested(&format!("{owner}.strike"), Some(&self.strike))?;
-        check_topics(&owner, self.n_shots, &self.topics, self.blend.as_ref())?;
+        check_topics(
+            &owner,
+            self.n_shots,
+            self.tape_strikes,
+            self.powder_strikes,
+            &self.topics,
+            self.blend.as_ref(),
+        )?;
         check_impacts(&owner, &self.strike, &self.topics)?;
         let category = category_of(self.club);
         let low_point = self
@@ -1068,8 +1111,18 @@ impl Validate for ClubGrades {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(remote = "Self")]
 pub struct PlayerGrades {
-    /// Distinct tracked shot photos across the bag, the untagged ones included.
+    /// Distinct tracked shot photos across the bag, the untagged ones included. Strike location
+    /// also judges [`Self::tape_strikes`], and low point [`Self::powder_strikes`], which are not
+    /// among them.
     pub n_shots: i64,
+    /// Tape strikes pooled into the player's strike location. The same rule as a club's
+    /// [`ClubGrades::tape_strikes`], and absent when none.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub tape_strikes: i64,
+    /// Powder strikes pooled into the player's low point. The same rule as a club's
+    /// [`ClubGrades::powder_strikes`], and absent when none.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub powder_strikes: i64,
     /// Of them, the ones whose swing names no club (call 9). They count toward strike location and
     /// the shapes, whose criteria need no club, and toward nothing else, so they are named.
     #[serde(default)]
@@ -1094,6 +1147,18 @@ impl Validate for PlayerGrades {
                 format!("{} untagged of {} shots", self.untagged_shots, self.n_shots),
             ));
         }
+        if self.tape_strikes < 0 {
+            return Err(refuse(
+                owner,
+                format!("tape_strikes is {}", self.tape_strikes),
+            ));
+        }
+        if self.powder_strikes < 0 {
+            return Err(refuse(
+                owner,
+                format!("powder_strikes is {}", self.powder_strikes),
+            ));
+        }
         nested("PlayerGrades.strike", Some(&self.strike))?;
         let club_only = self
             .strike
@@ -1108,7 +1173,14 @@ impl Validate for PlayerGrades {
                 format!("{metric} is club-only, so the player has no raw number for it"),
             ));
         }
-        check_topics(owner, self.n_shots, &self.topics, self.blend.as_ref())?;
+        check_topics(
+            owner,
+            self.n_shots,
+            self.tape_strikes,
+            self.powder_strikes,
+            &self.topics,
+            self.blend.as_ref(),
+        )?;
         check_impacts(owner, &self.strike, &self.topics)
     }
 }
@@ -1288,8 +1360,9 @@ impl Validate for GradedPlayer {
 #[serde(remote = "Self")]
 pub struct GradedProfile {
     pub player_id: String,
-    /// One per club with a tracked shot, in canonical bag order ([`ClubId`]'s declaration order),
-    /// which [`Validate`] holds for `BagProfile`'s reason: an alphabetised bag reads as a bug.
+    /// One per club with a tracked shot or a tape offset, in canonical bag order ([`ClubId`]'s
+    /// declaration order), which [`Validate`] holds for `BagProfile`'s reason: an alphabetised bag
+    /// reads as a bug.
     #[serde(default)]
     pub clubs: Vec<GradedClub>,
     pub player: GradedPlayer,
@@ -1311,6 +1384,10 @@ impl Validate for GradedProfile {
         }
         nested("GradedProfile.player", Some(&self.player))
     }
+}
+
+fn is_zero(n: &i64) -> bool {
+    *n == 0
 }
 
 fn refuse(field: &str, problem: impl Into<String>) -> ContractError {

@@ -10,7 +10,7 @@ import 'package:golf_app/src/ui/theme.dart';
 // host holds the page shown, as the shell will, so a selection moves the marked flag. Under the ball
 // sits a page with a button of its own, which is what says the ball takes no touch it should not.
 
-const pages = ['Record', 'Drills', 'History', 'Profile', 'Settings'];
+const pages = ['Record', 'Improve', 'Profile', 'Settings'];
 
 const pageButton = 'On the page';
 
@@ -132,11 +132,10 @@ void main() {
       for (var i = 1; i < centres.length; i++) {
         expect(centres[i].dx, greaterThan(centres[i - 1].dx));
       }
-      // An arc: the middle green highest, and the outer two lowest.
-      expect(centres[2].dy, lessThan(centres[1].dy));
+      // An arc: the inner greens highest and level, the outer two lowest and level.
       expect(centres[1].dy, lessThan(centres[0].dy));
-      expect(centres[3].dy, centres[1].dy);
-      expect(centres[4].dy, centres[0].dy);
+      expect(centres[2].dy, centres[1].dy);
+      expect(centres[3].dy, centres[0].dy);
 
       for (final (i, page) in pages.indexed) {
         expect(
@@ -156,10 +155,10 @@ void main() {
         );
       }
       final marked = tester.widget<Text>(
-        find.descendant(of: green('Drills'), matching: find.text('Drills')),
+        find.descendant(of: green('Improve'), matching: find.text('Improve')),
       );
       final plain = tester.widget<Text>(
-        find.descendant(of: green('History'), matching: find.text('History')),
+        find.descendant(of: green('Profile'), matching: find.text('Profile')),
       );
       expect(marked.style?.fontWeight, FontWeight.w800);
       expect(plain.style?.fontWeight, FontWeight.w500);
@@ -192,12 +191,12 @@ void main() {
   ) async {
     final log = await pumpNav(tester);
     await open(tester);
-    expect(green('History'), findsOneWidget);
+    expect(green('Profile'), findsOneWidget);
 
     await tester.tap(ball);
     await tester.pumpAndSettle();
 
-    expect(green('History'), findsNothing);
+    expect(green('Profile'), findsNothing);
     expect(log.chosen, isEmpty);
   });
 
@@ -213,13 +212,13 @@ void main() {
       tester.semantics.tap(find.semantics.byLabel(GolfNav.ballLabel));
       await tester.pumpAndSettle();
       expect(onPage, findsNothing);
-      expect(find.semantics.byLabel('History'), findsOne);
+      expect(find.semantics.byLabel('Profile'), findsOne);
 
-      tester.semantics.tap(find.semantics.byLabel('History'));
+      tester.semantics.tap(find.semantics.byLabel('Profile'));
       await tester.pumpAndSettle();
       expect(log.chosen, [2]);
       expect(onPage, findsOne);
-      expect(find.semantics.byLabel('History'), findsNothing);
+      expect(find.semantics.byLabel('Profile'), findsNothing);
     },
   );
 
@@ -246,7 +245,7 @@ void main() {
       await tester.pump(
         GolfNav.rollDuration ~/ 2 + const Duration(milliseconds: 16),
       );
-      expect(log.chosen, [4]);
+      expect(log.chosen, [3]);
 
       await tester.pumpAndSettle();
       expect(green('Settings'), findsNothing);
@@ -280,7 +279,7 @@ void main() {
       expect(log.chosen, isEmpty);
       await tester.pumpAndSettle();
 
-      expect(log.chosen, [4]);
+      expect(log.chosen, [3]);
       expect(log.pageTaps, 0);
     },
   );
@@ -307,20 +306,20 @@ void main() {
         await tester.tap(ball);
         await tester.pump();
         expect(tester.hasRunningAnimations, isFalse);
-        expect(green('History'), findsOneWidget);
+        expect(green('Profile'), findsOneWidget);
 
-        await tester.tap(green('History'));
+        await tester.tap(green('Profile'));
         expect(log.chosen, [2]);
         await tester.pump();
         expect(tester.hasRunningAnimations, isFalse);
-        expect(green('History'), findsNothing);
+        expect(green('Profile'), findsNothing);
 
         await tester.tap(ball);
         await tester.pump();
         await tester.tapAt(const Offset(10, 10));
         await tester.pump();
         expect(tester.hasRunningAnimations, isFalse);
-        expect(green('History'), findsNothing);
+        expect(green('Profile'), findsNothing);
       },
     );
   }

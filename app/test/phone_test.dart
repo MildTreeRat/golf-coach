@@ -3,6 +3,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golf_app/src/phone/phone.dart';
+import 'package:golf_app/src/rust/third_party/app/api/capture.dart';
+import 'package:golf_app/src/state/session.dart';
+
+import 'fakes.dart';
 
 // `ChannelPhone` against a mocked `golf/phone`, with no Swift: what each answer Swift writes becomes in
 // Dart, and `Photo.discard`. [M38 P20] The tape camera's overlay and `decodePhoto` [M46 P22], and the
@@ -104,6 +108,288 @@ void main() {
       ['screen', 'tape', 'powder'],
     );
   });
+
+  test('the capture camera is told the prompt and answers a photo, a skip or a cancel', () async {
+    final calls = mock({
+      'takePhoto': (call) {
+        final prompt = (call.arguments! as Map)['prompt'];
+        return switch (prompt) {
+          'Fill the frame with the tiles' => {
+            'outcome': 'photo',
+            'path': '/tmp/camera/camera-20261209-132500.jpg',
+            'capturedAt': '2026-12-09T13:25:00-06:00',
+          },
+          'tape sentence' => {'outcome': 'skip'},
+          'powder sentence' => {'outcome': 'cancel'},
+          _ => throw StateError('$prompt'),
+        };
+      },
+    });
+
+    final photo = await phone.capture(prompt: 'Fill the frame with the tiles');
+    final skipped = await phone.capture(prompt: 'tape sentence');
+    final cancelled = await phone.capture(prompt: 'powder sentence');
+
+    expect(photo, isA<CameraPhoto>());
+    final taken = photo as CameraPhoto;
+    expect(taken.photo.path, '/tmp/camera/camera-20261209-132500.jpg');
+    expect(taken.photo.capturedAt, '2026-12-09T13:25:00-06:00');
+    expect(taken.photo.source, ReadSource.camera);
+    expect(skipped, isA<CameraSkip>());
+    expect(cancelled, isA<CameraCancel>());
+    expect(calls.map((call) => call.arguments), [
+      {'prompt': 'Fill the frame with the tiles'},
+      {'prompt': 'tape sentence'},
+      {'prompt': 'powder sentence'},
+    ]);
+  });
+
+  test('an answer that is not a photo, a skip, a cancel or a library pick is not taken for one', () async {
+    mock({
+      'takePhoto': (_) => {'outcome': 'retake'},
+    });
+
+    await expectLater(
+      phone.capture(prompt: 'Fill the frame with the tiles'),
+      throwsA(
+        isA<StateError>().having(
+          (error) => error.message,
+          'message',
+          contains('retake'),
+        ),
+      ),
+    );
+  });
+
+  test('from library on the capture camera returns those photos oldest first', () async {
+    final calls = mock({
+      'takePhoto': (_) => {
+        'outcome': 'library',
+        'photos': [
+          {
+            'path': '/tmp/library/a1-1/IMG_2889.heic',
+            'capturedAt': '2026-10-07T17:30:00-05:00',
+          },
+          {
+            'path': '/tmp/library/a1-2/IMG_2891.heic',
+            'capturedAt': '2026-10-07T18:03:04-04:00',
+          },
+          {
+            'path': '/tmp/library/a1-3/IMG_2892.heic',
+            'capturedAt': '2026-10-07T18:03:04-04:00',
+          },
+        ],
+        'skipped': ['IMG_2890: iOS gave no file.'],
+      },
+    });
+
+    final answer = await phone.capture(prompt: 'Fill the frame with the tiles');
+
+    // 18:03-04 is 22:03 UTC, before 17:30-05 which is 22:30 UTC, so the
+    // clock hour is not the order. The two at 18:03-04 keep the picker's order.
+    expect(calls.single.arguments, {'prompt': 'Fill the frame with the tiles'});
+    final pick = (answer as CameraLibrary).pick;
+    expect(pick.photos.map((photo) => photo.path), [
+      '/tmp/library/a1-2/IMG_2891.heic',
+      '/tmp/library/a1-3/IMG_2892.heic',
+      '/tmp/library/a1-1/IMG_2889.heic',
+    ]);
+    expect(
+      pick.photos.map((photo) => photo.source),
+      everyElement(ReadSource.library_),
+    );
+    expect(pick.skipped, ['IMG_2890: iOS gave no file.']);
+  });
+
+  test(
+    'a cancelled library pick is empty, and not a cancel of the camera',
+    () async {
+      mock({
+        'takePhoto': (_) => {
+          'outcome': 'library',
+          'photos': <Object?>[],
+          'skipped': <Object?>[],
+        },
+      });
+
+      final answer = await phone.capture(
+        prompt: 'Fill the frame with the tiles',
+      );
+
+      expect(answer, isA<CameraLibrary>());
+      final pick = (answer as CameraLibrary).pick;
+      expect(pick.photos, isEmpty);
+      expect(pick.skipped, isEmpty);
+    },
+  );
+
+  test(
+    'a library answer with no photos is not taken for an empty pick',
+    () async {
+      mock({
+        'takePhoto': (_) => {'outcome': 'library'},
+      });
+
+      await expectLater(
+        phone.capture(prompt: 'Fill the frame with the tiles'),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            contains('no photos'),
+          ),
+        ),
+      );
+    },
+  );
+
+  test(
+    'a library photo with no time is refused rather than ordered by its text',
+    () async {
+      mock({
+        'takePhoto': (_) => {
+          'outcome': 'library',
+          'photos': [
+            {
+              'path': '/tmp/library/a1-1/IMG_1.heic',
+              'capturedAt': 'not-a-time',
+            },
+          ],
+          'skipped': <Object?>[],
+        },
+      });
+
+      await expectLater(
+        phone.capture(prompt: 'Fill the frame with the tiles'),
+        throwsA(
+          isA<StateError>().having(
+            (error) => error.message,
+            'message',
+            contains('no time'),
+          ),
+        ),
+      );
+    },
+  );
+
+  test('a fake phone returns each of the three, and the session loop consumes them', () async {
+    const tiles = 'Fill the frame with the tiles';
+    const tape =
+        'Fill the frame with the club head. Keep the hosel in view, shaft up.';
+    final camera = FakePhone();
+    final session = CaptureSession([
+      capture('launch_monitor', prompt: tiles),
+      capture('impact_tape', prompt: tape),
+    ]);
+    session.setOn('launch_monitor', on: true);
+    session.setOn('impact_tape', on: true);
+
+    camera.cameraAnswers.add(
+      const CameraPhoto(
+        Photo(
+          path: '/tmp/camera/tiles.jpg',
+          capturedAt: '2026-12-09T13:25:00-06:00',
+          source: ReadSource.camera,
+        ),
+      ),
+    );
+    final taken = await session.openCamera(camera.capture);
+
+    expect(taken?.path, '/tmp/camera/tiles.jpg');
+    expect(session.ask!.id, 'launch_monitor');
+    expect(session.started, isNull);
+    expect(camera.calls, ['capture $tiles']);
+
+    camera.cameraAnswers.add(const CameraSkip());
+    expect(await session.openCamera(camera.capture), isNull);
+    expect(session.ask!.id, 'impact_tape');
+    expect(session.started, isNull);
+    expect(session.isOn('launch_monitor'), isTrue);
+
+    session.answer(const CapturePhotoAnswer.refused('no mark'));
+    camera.cameraAnswers.add(const CameraCancel());
+    expect(await session.openCamera(camera.capture), isNull);
+    expect(session.ask!.id, 'impact_tape');
+    expect(session.refusal, 'no mark');
+    expect(session.started, isNull);
+    expect(camera.calls.last, 'capture $tape');
+
+    session.answer(
+      const CapturePhotoAnswer.step(CaptureStepView.tap, stored: false),
+    );
+    var opened = false;
+    expect(
+      await session.openCamera(({required prompt}) async {
+        opened = true;
+        return const CameraCancel();
+      }),
+      isNull,
+    );
+    expect(opened, isFalse);
+    expect(session.step, CaptureStepView.tap);
+
+    final idle = CaptureSession([capture('launch_monitor', prompt: tiles)]);
+    opened = false;
+    expect(
+      await idle.openCamera(({required prompt}) async {
+        opened = true;
+        return const CameraSkip();
+      }),
+      isNull,
+    );
+    expect(opened, isFalse);
+    expect(idle.ask, isNull);
+  });
+
+  test(
+    'from library does not move the ask, and the photos are oldest first',
+    () async {
+      const tiles = 'Fill the frame with the tiles';
+      final camera = FakePhone();
+      final session = CaptureSession([
+        capture('launch_monitor', prompt: tiles),
+        capture('impact_tape', prompt: 'tape sentence'),
+      ]);
+      session.setOn('launch_monitor', on: true);
+      session.setOn('impact_tape', on: true);
+      camera.cameraAnswers.add(
+        CameraLibrary(
+          const PhotoPick(
+            photos: [
+              Photo(
+                path: '/tmp/library/late.heic',
+                capturedAt: '2026-10-07T18:03:04-04:00',
+                source: ReadSource.library_,
+              ),
+              Photo(
+                path: '/tmp/library/early.heic',
+                capturedAt: '2026-10-07T17:00:00-04:00',
+                source: ReadSource.library_,
+              ),
+            ],
+            skipped: ['IMG_2890: iOS gave no file.'],
+          ),
+        ),
+      );
+
+      expect(await session.openCamera(camera.capture), isNull);
+
+      expect(session.ask!.id, 'launch_monitor');
+      expect(session.started, isNull);
+      expect(session.libraryPick!.photos.map((photo) => photo.path), [
+        '/tmp/library/early.heic',
+        '/tmp/library/late.heic',
+      ]);
+      expect(session.libraryPick!.skipped, ['IMG_2890: iOS gave no file.']);
+      expect(camera.calls, ['capture $tiles']);
+
+      camera.cameraAnswers.add(const CameraCancel());
+      expect(await session.openCamera(camera.capture), isNull);
+      expect(session.libraryPick, isNull);
+      expect(session.ask!.id, 'launch_monitor');
+      expect(session.started, isNull);
+    },
+  );
 
   test('a decode sends the photo and the data root, and answers Swift\'s path and size as they stand', () async {
     final calls = mock({
@@ -353,4 +639,34 @@ void main() {
       expect(await Directory(kept).list().isEmpty, isTrue);
     });
   });
+
+  test('playClick is one call and carries no beat', () async {
+    final calls = mock({'playClick': (_) => null});
+
+    phone.playClick();
+    await Future<void>.delayed(Duration.zero);
+
+    expect(calls, hasLength(1));
+    expect(calls.single.method, 'playClick');
+    expect(calls.single.arguments, isNull);
+  });
+
+  test(
+    'playback is held while tempo is on and released when it is off',
+    () async {
+      final calls = mock({'setTempoPlayback': (_) => null});
+
+      phone.setTempoPlayback(true);
+      phone.setTempoPlayback(false);
+      await Future<void>.delayed(Duration.zero);
+
+      expect(calls.map((call) => call.arguments), [
+        {'on': true},
+        {'on': false},
+      ]);
+    },
+  );
 }
+
+CaptureView capture(String id, {required String prompt}) =>
+    CaptureView(id: id, label: id, prompt: prompt, rank: 0);

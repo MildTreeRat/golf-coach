@@ -33,6 +33,8 @@ latency-only miss, P34's last step, and rule 11's two hard stops. P33, P35 and P
 
 ## Status checklist
 
+**Archived *(2026-12-10)*.** Not the next milestone. Do not start a phase unless asked to finish this one. The rows below are the leftover.
+
 **Stop after every phase. Every time.** A phase is one session. When it is done:
 1. tick its row here, in the same change as the phase;
 2. append what it *found* under "Phase findings" at the foot, and address anything a later phase must

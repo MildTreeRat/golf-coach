@@ -192,10 +192,9 @@ void main() {
     await tester.pumpWidget(GolfApp(model: model));
     await waitFor(tester, () => navBall.evaluate().isNotEmpty);
     await tester.pumpAndSettle();
-    await goTo(tester, 'Drills');
-    await tester.tap(byKey('drill-topic-impact'));
+    await goTo(tester, 'Improve');
+    await tester.tap(byKey('capture-switch-impact_tape'));
     await tester.pumpAndSettle();
-    await tester.tap(byKey('drill-method-tape'));
 
     final report = <String>[];
     var wrong = 0;

@@ -27,12 +27,22 @@ import 'setup_screen.dart';
 /// every shot written ([AppModel.shotsChanged]), since a library batch runs on while the golfer looks
 /// here. `about` is read once, on the first entry, since a build does not change under a running app.
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key, required this.model, required this.active});
+  const SettingsScreen({
+    super.key,
+    required this.model,
+    required this.active,
+    required this.onSelectProfile,
+  });
 
   final AppModel model;
 
   /// Whether this is the tab shown. Becoming it is what reads the export's status again.
   final bool active;
+
+  /// The bag row. The bag lives on Profile, so the row selects that tab. Add a
+  /// golfer still opens the bag screen over the tabs, as setup does, so the
+  /// new golfer can tick clubs before coming back. [M52 P5]
+  final VoidCallback onSelectProfile;
 
   /// Dart's own sentences and labels, under rule 8: none is about a value.
   static const title = 'Settings';
@@ -274,12 +284,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
-  void _openBag() {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(builder: (_) => BagScreen(model: widget.model)),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final model = widget.model;
@@ -332,7 +336,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           subtitle: const Text(SettingsScreen.bagHint),
           trailing: const Icon(Icons.chevron_right),
           enabled: golfer != null,
-          onTap: _openBag,
+          onTap: widget.onSelectProfile,
         ),
         const _Heading('Appearance'),
         Padding(
