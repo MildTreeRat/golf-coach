@@ -38,7 +38,7 @@
 | **P11** | 🪟 Profile compares two windows | ✅ Done *(2026-12-27)* |
 | **P12** | 🍎 Settings holds the default window | ✅ Done *(2026-12-27)* |
 | **P13** | 🍎 Profile shows the window and the comparison | ✅ Done *(2026-12-27)* |
-| **P14** | 🍎 The club page follows Profile’s window | ⬜ |
+| **P14** | 🍎 The club page follows Profile’s window | ✅ Done *(2026-12-27)* |
 | **P15** | 🍎 Record shows Today’s performance | ⬜ |
 | **P16** | 🍎 Tape progress shows the window and the comparison | ⬜ |
 | **P17** | 🍎 Powder progress shows the window and the comparison | ⬜ |
@@ -498,3 +498,9 @@ Profile opens at `getTimeWindow`'s answer. A first open is All time. A visit pic
 **For P14**: wrap `listSessionsForWindow` on `GolfCore`. Profile's current window is the visit pick, or the saved default. Club grades already come from that windowed read. Cut the shot list with `listSessionsForWindow` at the same window, `now` and offset. Do not add a second picker. Do not parse `ShotRow.time` in Dart. The club page does not compare (D12).
 
 **For P15**: a tap that opens Profile on This day is a visit pick of `ThisDay`, not `setTimeWindow`. Entering Profile from the ball still starts at the saved default. `gradedProfileForSpan` stays for callers that already use the session clock.
+
+### P14 (2026-12-27)
+
+The club page follows Profile's current window. Grades still come from `gradedProfileForWindow`. The shot list is `listSessionsForWindow` at the same window, `now` and offset, then that club's rows as before. All time is today's `listSessions`. There is no second picker on the club page. A visit pick does not call `setTimeWindow`. Dart does not parse `ShotRow.time`. `listSessionsForWindow` is on `GolfCore`. Bindings were not regenerated. The strip's tail walks that same windowed list; at the saved default of All time it is still every shot. `cd app && flutter test test/profile_test.dart` passed (23 tests), including a shot outside Profile's window off the club list.
+
+**For P15**: a tap that opens Profile on This day is a visit pick of `ThisDay`. That pick also cuts the club list through `listSessionsForWindow`. Entering Profile from the ball still starts at the saved default. `listSessions` is still all time. `profile_span_test` counts `listSessions` with `startsWith`, which still matches `listSessionsForWindow`.

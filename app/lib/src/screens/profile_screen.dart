@@ -41,7 +41,7 @@ class ProfileSpanOpen {
   final int id;
 }
 
-/// What the club route draws from the home's last all-time read.
+/// What the club route draws from the home's last windowed read.
 ///
 /// [view] is null when the bag holds the club and the profile does not. The
 /// route then draws no body: a sentence for nothing stored would be Dart
@@ -97,7 +97,9 @@ class ClubGradeLook {
 /// visit and does not call `setTimeWindow` (D6). The grades are `gradedProfileForWindow` at that
 /// window, `now` and the phone's offset east of UTC. Compare takes any two windows, defaulting to
 /// This day vs Last week (D8), and shows Rust's sentences: a withhold, each side's line, and the
-/// change. Dart works out no percentage or yard (C4).
+/// change. Dart works out no percentage or yard (C4). The club page follows that same window:
+/// grades from `gradedProfileForWindow`, the shot list from `listSessionsForWindow`. There is
+/// no second picker, and the shot list is filtered rather than compared (D12).
 ///
 /// **It reads the stores again on entering the tab, and while it is the tab shown, after every shot
 /// written** ([AppModel.shotsChanged]) or another golfer chosen, as History does (P24 finding 6), since
@@ -149,7 +151,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   /// The last profile Rust answered, or none before the first.
   ProfileView? _view;
 
-  /// The last `list_sessions` answer, walked for the open club's rows. Read with the profile.
+  /// The last `list_sessions_for_window` answer, walked for the open club's rows. Read with
+  /// the profile, at the same window. All time is today's `list_sessions`.
   List<SessionView>? _sessions;
 
   /// The last `drill_clubs` answer. A club whose row has a stage has a stored strike, and that
@@ -284,13 +287,19 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _window = windows.window;
       }
       final window = _window ?? windows.window;
-      // The shot list is the walk History uses. Read with the profile so a
-      // refresh replaces both. The profile stays the last call, so a successful
-      // read's last one is still it. The window is this visit's pick, or the
-      // saved default. The shot list stays all time until P14 cuts it.
-      final sessions = await model.core.listSessions(
+      // The shot list is the walk History uses, cut to this visit's window.
+      // Read with the profile so a refresh replaces both. The profile stays
+      // the last call, so a successful read's last one is still it. The window
+      // is this visit's pick, or the saved default. Dart does not parse
+      // [ShotRow.time] to close a stamp gap with the grades.
+      final now = model.now();
+      final offsetMinutes = model.clock().timeZoneOffset.inMinutes;
+      final sessions = await model.core.listSessionsForWindow(
         root: model.root,
         playerId: golfer,
+        window: window,
+        now: now,
+        offsetMinutes: offsetMinutes,
       );
       // A drill record that cannot be read leaves the grades up and offers no
       // progress. The profile's own refusal is the one this page shows.
@@ -318,8 +327,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         root: model.root,
         playerId: golfer,
         window: window,
-        now: model.now(),
-        offsetMinutes: model.clock().timeZoneOffset.inMinutes,
+        now: now,
+        offsetMinutes: offsetMinutes,
       );
       // A newer read happened while this was out. Applying it would put the older answer up.
       if (!mounted || ticket != _ticket) {
@@ -435,8 +444,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showPowderProgress(context, widget.model, playerId: playerId, club: club);
   }
 
-  /// [club]'s rows from the last `list_sessions`, in that walk's order. A row with no club matches
-  /// nothing. Another golfer's list is not this one's.
+  /// [club]'s rows from the last `list_sessions_for_window`, in that walk's order. A row with
+  /// no club matches nothing. Another golfer's list is not this one's.
   List<ShotRow> _shotsFor(String club) {
     final sessions = _shownFor == widget.model.golfer?.playerId
         ? _sessions
@@ -536,7 +545,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
   );
 
   /// The strip's club. Grades come from the session window. The shot list and
-  /// the two progress buttons come from the home's last all-time read, so this
+  /// the two progress buttons come from the home's last windowed read, so this
   /// path adds no `list_sessions` of its own.
   void _pushSpan(ProfileSpanOpen span) {
     showClubGrades(
@@ -577,9 +586,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
   }
 
-  /// The all-time shot list and progress buttons. A window does not cut them:
-  /// that would parse [ShotRow.time] here. [view] stays null; the span read
-  /// supplies the grades.
+  /// The home's windowed shot list and the progress buttons. The session clock
+  /// does not cut the list: that would parse [ShotRow.time] here. [view] stays
+  /// null; the span read supplies the grades.
   ClubGradeLook _spanTail(String club) => ClubGradeLook(
     club: club,
     shots: _shotsFor(club),
@@ -936,7 +945,7 @@ class ClubGradeScreen extends StatefulWidget {
   /// The home bumps this after each read, and this screen draws [look] again.
   final ValueListenable<int> revision;
 
-  /// The club from the home's last all-time read. With [spanGrades] set, [ClubGradeLook.view] is
+  /// The club from the home's last windowed read. With [spanGrades] set, [ClubGradeLook.view] is
   /// unused and [ClubGradeLook.shots], [ClubGradeLook.tape] and [ClubGradeLook.powder] are the tail.
   final ClubGradeLook Function() look;
 

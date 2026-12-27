@@ -953,8 +953,10 @@ void main() {
         'gradedProfileForWindow bea allTime',
       );
       expect(
-        core.calls.where((call) => call.startsWith('listSessions')).last,
-        'listSessions bea',
+        core.calls
+            .where((call) => call.startsWith('listSessionsForWindow'))
+            .last,
+        'listSessionsForWindow bea allTime',
       );
     });
 
@@ -1040,7 +1042,7 @@ void main() {
         );
 
         final listed = core.calls
-            .where((call) => call.startsWith('listSessions'))
+            .where((call) => call.startsWith('listSessionsForWindow'))
             .length;
         await tester.tap(rowFor('3'));
         await tester.pumpAndSettle();
@@ -1048,7 +1050,9 @@ void main() {
         expect(find.byKey(ValueKey('card-$today-3')), findsOneWidget);
         expect(textAt(tester, byKey('detail-heading')), '10:00 · 7i');
         expect(
-          core.calls.where((call) => call.startsWith('listSessions')).length,
+          core.calls
+              .where((call) => call.startsWith('listSessionsForWindow'))
+              .length,
           listed,
           reason: 'not while the detail is up',
         );
@@ -1057,7 +1061,9 @@ void main() {
         await tester.pumpAndSettle();
         expect(rowFor('3'), findsOneWidget);
         expect(
-          core.calls.where((call) => call.startsWith('listSessions')).length,
+          core.calls
+              .where((call) => call.startsWith('listSessionsForWindow'))
+              .length,
           listed + 1,
           reason: 'the list is read again on the way back',
         );
@@ -1076,6 +1082,76 @@ void main() {
         expect(find.byType(HistoryRow), findsNothing);
       },
     );
+
+    testWidgets('a shot outside Profile\'s window is off the club list', (
+      tester,
+    ) async {
+      final core = profileCore(profileOf([clubView('7i')]), bag: const ['7i']);
+      core.sessions['aaron'] = [
+        sessionOf(today, [tagged('3', '7i')]),
+        sessionOf(yesterday, [tagged('9', '7i', session: yesterday)]),
+      ];
+      core.windowSessions[NamedWindow.thisDay] = [
+        sessionOf(today, [tagged('3', '7i')]),
+      ];
+      core.windowProfiles[NamedWindow.thisDay] = profileOf([
+        clubView('7i', shots: 1),
+      ], player: playerView(shots: 1));
+      await pumpApp(tester, core);
+      await enterProfile(tester);
+      await pick(tester, 'pick-club-7i');
+
+      await scrollTo(tester, byKey('profile-shot-list'));
+      expect(shotKeys(tester), ['shot-$today-3', 'shot-$yesterday-9']);
+      expect(
+        find.descendant(
+          of: find.byType(ClubGradeScreen),
+          matching: find.byKey(const ValueKey('profile-window-thisDay')),
+        ),
+        findsNothing,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('profile-window-thisDay'));
+      await tester.pumpAndSettle();
+      await pick(tester, 'pick-club-7i');
+
+      expect(
+        core.calls
+            .where((call) => call.startsWith('listSessionsForWindow'))
+            .last,
+        'listSessionsForWindow aaron thisDay',
+      );
+      expect(
+        core.calls
+            .where((call) => call.startsWith('gradedProfileForWindow'))
+            .last,
+        'gradedProfileForWindow aaron thisDay',
+      );
+      expect(
+        find.descendant(
+          of: byKey('profile-card-7i'),
+          matching: find.text('1 tracked shot photos', skipOffstage: false),
+          skipOffstage: false,
+        ),
+        findsOneWidget,
+      );
+      await scrollTo(tester, byKey('profile-shot-list'));
+      expect(shotKeys(tester), ['shot-$today-3']);
+      expect(rowFor('9', session: yesterday), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(ClubGradeScreen),
+          matching: find.byKey(const ValueKey('profile-window-thisDay')),
+        ),
+        findsNothing,
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('setTimeWindow')),
+        isEmpty,
+      );
+    });
   });
 
   group('a club\'s tape progress', () {

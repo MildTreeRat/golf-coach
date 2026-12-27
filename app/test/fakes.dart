@@ -178,6 +178,11 @@ class FakeCore implements GolfCore {
   /// time is today's `graded_profile`. A [String] is the refusal. [M55 P13]
   final Map<NamedWindow, Object> windowProfiles = {};
 
+  /// A windowed session list by [NamedWindow], when a test wants a cut to differ
+  /// from [sessions]. A window with nothing here falls through to [sessions], as
+  /// All time is today's `list_sessions`. A [String] is the refusal. [M55 P14]
+  final Map<NamedWindow, Object> windowSessions = {};
+
   /// What `profile_compare` answers. A [String] is the refusal. Unset fails the
   /// test, since the comparison's sentences are Rust's and the test has to say
   /// them. [M55 P13]
@@ -647,6 +652,23 @@ class FakeCore implements GolfCore {
   }) async {
     calls.add('listSessions $playerId');
     final answer = sessions[playerId];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return List.of(answer as List<SessionView>? ?? const []);
+  }
+
+  @override
+  Future<List<SessionView>> listSessionsForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('listSessionsForWindow $playerId ${window.name}');
+    nows.add(now);
+    final answer = windowSessions[window] ?? sessions[playerId];
     if (answer is String) {
       throw Refusal(answer);
     }

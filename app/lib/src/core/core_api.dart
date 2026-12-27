@@ -228,7 +228,8 @@ export '../rust/third_party/app/api/tempo.dart'
 /// view, and P36 the scan's four. M51 P5 added `tempoPattern`, the cycle Record's
 /// toggle asks for. M55 P12 added `getTimeWindow` and `setTimeWindow`, the default
 /// Settings stores. M55 P13 added `gradedProfileForWindow`, `profileCompare` and
-/// `profileClubCompare`, the windowed profile and its comparison.
+/// `profileClubCompare`, the windowed profile and its comparison. M55 P14 added
+/// `listSessionsForWindow`, the club page's shot list at Profile's window.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -334,6 +335,19 @@ abstract class GolfCore {
   Future<List<SessionView>> listSessions({
     required String root,
     required String playerId,
+  });
+
+  /// [listSessions] inside a named window at [now], in the phone's [offsetMinutes] east of
+  /// UTC. All time is [listSessions]: no cut. The window is the caller's, not the saved
+  /// default: a visit pick does not read `.app/time_window.json`. [listSessions] stays the
+  /// all-time list. A [Refusal] is a time the facade cannot read, or a build whose device
+  /// table has lost a tile. [M55 P4, M55 P14]
+  Future<List<SessionView>> listSessionsForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   /// One shot's detail: here for the review's photo and the intent it was stamped with, and P25's
@@ -1029,6 +1043,23 @@ class RustCore implements GolfCore {
     required String playerId,
   }) => _refusing(
     () => rust_history.listSessions(root: root, playerId: playerId),
+  );
+
+  @override
+  Future<List<SessionView>> listSessionsForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_history.listSessionsForWindow(
+      root: root,
+      playerId: playerId,
+      window: window,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
   );
 
   @override
