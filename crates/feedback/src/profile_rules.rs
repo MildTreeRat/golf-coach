@@ -90,7 +90,9 @@ use std::cmp::Ordering;
 use contracts::career::LAUNCH_MONITOR_SOURCE_PREFIX;
 use contracts::club_profile::ClubProfile;
 use contracts::dispersion::{Finding, GolferDispersion, MetricDispersion, METRIC_TARGETS};
-use contracts::strike::{is_club_independent, scope_of, FindingKind, ProfileFinding};
+use contracts::strike::{
+    is_club_independent, scope_of, FindingKind, ProfileFinding, RATE_MINIMUM_N,
+};
 
 /// One club's list, read off its `ClubProfile.dispersion`: club-only rows included, since yards
 /// and mph mean something within one club.
@@ -216,4 +218,126 @@ fn strength_ratio(metric: &MetricDispersion, tolerance: f64) -> Option<f64> {
         .max((center_ci.high - target).abs())
         .max(sd_ci.high);
     Some(nearest_to_failing / tolerance)
+}
+
+// --- A comparison of two windows [M55 P11] -----------------------------------------------------------
+
+/// One side of a blend comparison: "This day: blend 58%". `mean` is [`contracts::strike::Blend::mean`].
+/// [M55 P11]
+pub fn blend_side_line(window: &str, mean: f64) -> String {
+    format!("{window}: blend {}", percent(mean))
+}
+
+/// One side of a topic-grade comparison: "This day: consistency 70%". `share` is the graded
+/// topic's [`contracts::strike::RateEstimate::share`]. [M55 P11]
+pub fn grade_side_line(window: &str, topic: &str, share: f64) -> String {
+    format!("{window}: {topic} {}", percent(share))
+}
+
+/// One side of a carry or offline comparison: "This day: carry spread 4.2 yards". `sd` is the
+/// dispersion's own, the number Profile already shows. [M55 P11]
+pub fn spread_side_line(window: &str, name: &str, sd: f64, unit: &str) -> String {
+    format!("{window}: {name} spread {} {unit}", spread_text(sd, unit))
+}
+
+/// The change from the first window's share to the second's. "Blend rose 8 points.",
+/// "Consistency fell 10 points.", or "Blend is unchanged." when the two shares are the same bits.
+/// `what` is "Blend" or the topic's name with its first letter capitalised. [M55 P11]
+pub fn share_change_line(what: &str, from: f64, to: f64) -> String {
+    if to == from {
+        format!("{what} is unchanged.")
+    } else if to < from {
+        format!("{what} fell {}.", points(from - to))
+    } else {
+        format!("{what} rose {}.", points(to - from))
+    }
+}
+
+/// The change from the first window's spread to the second's. "Carry spread fell 1.3 yards.",
+/// "Offline spread rose 0.4 yards.", or "Carry spread is unchanged." [M55 P11]
+pub fn spread_change_line(what: &str, from: f64, to: f64, unit: &str) -> String {
+    if to == from {
+        format!("{what} is unchanged.")
+    } else if to < from {
+        format!("{what} fell {} {unit}.", spread_text(from - to, unit))
+    } else {
+        format!("{what} rose {} {unit}.", spread_text(to - from, unit))
+    }
+}
+
+/// Why a profile comparison is withheld, or `None` when both windows hold at least
+/// [`RATE_MINIMUM_N`] shots. Each pair is a window's title and that count. A window named twice
+/// is named once. "This day has 9 shots; the comparison needs 10." [M55 P11]
+///
+/// The floor is the share's, which is also the spread's default: a comparison of Profile waits
+/// on the same 10 judged items the grades and the dispersions already wait on.
+pub fn compare_withheld(left: (&str, usize), right: (&str, usize)) -> Option<String> {
+    let minimum = usize::try_from(RATE_MINIMUM_N).unwrap_or(usize::MAX);
+    withheld_below(left, right, minimum, "shot", "shots")
+}
+
+/// Why one number's comparison is withheld, or `None` when both windows clear `need`. Used when
+/// a window holds 10 shots and a topic or a spread is still short of the floor that number
+/// already uses. [M55 P11]
+pub fn number_withheld(
+    left: (&str, usize),
+    right: (&str, usize),
+    need: usize,
+    one: &str,
+    many: &str,
+) -> Option<String> {
+    withheld_below(left, right, need, one, many)
+}
+
+fn withheld_below(
+    left: (&str, usize),
+    right: (&str, usize),
+    minimum: usize,
+    one: &str,
+    many: &str,
+) -> Option<String> {
+    let mut short: Vec<(&str, usize)> = Vec::new();
+    for side in [left, right] {
+        if side.1 < minimum && !short.iter().any(|(name, _)| *name == side.0) {
+            short.push(side);
+        }
+    }
+    if short.is_empty() {
+        return None;
+    }
+    let named: Vec<String> = short
+        .iter()
+        .map(|(name, n)| format!("{name} has {}", plural(*n, one, many)))
+        .collect();
+    let names = match named.as_slice() {
+        [one] => one.clone(),
+        [first, second] => format!("{first} and {second}"),
+        _ => named.join(" and "),
+    };
+    Some(format!("{names}; the comparison needs {minimum}."))
+}
+
+/// A share as a whole percentage, the same rounding `golf-core profile` prints.
+fn percent(share: f64) -> String {
+    format!("{}%", pyfmt::fixed(share * 100.0 + 0.0, 0))
+}
+
+/// A share difference as whole percentage points.
+fn points(delta: f64) -> String {
+    let n = pyfmt::fixed(delta * 100.0 + 0.0, 0);
+    if n == "1" {
+        "1 point".to_string()
+    } else {
+        format!("{n} points")
+    }
+}
+
+/// A spread in its unit: one place, as the profile report prints a yard.
+fn spread_text(sd: f64, _unit: &str) -> String {
+    pyfmt::fixed(sd, 1)
+}
+
+/// `n` with its noun, singular at exactly one.
+fn plural(n: usize, one: &str, many: &str) -> String {
+    format!("{n} {}", if n == 1 { one } else { many })
 }

@@ -35,7 +35,7 @@
 | **P8** | 🪟 Powder club progress reads a window | ✅ Done *(2026-12-27)* |
 | **P9** | 🪟 Powder category progress reads a window | ✅ Done *(2026-12-27)* |
 | **P10** | 🪟 Powder compares two windows | ✅ Done *(2026-12-27)* |
-| **P11** | 🪟 Profile compares two windows | ⬜ |
+| **P11** | 🪟 Profile compares two windows | ✅ Done *(2026-12-27)* |
 | **P12** | 🍎 Settings holds the default window | ⬜ |
 | **P13** | 🍎 Profile shows the window and the comparison | ⬜ |
 | **P14** | 🍎 The club page follows Profile’s window | ⬜ |
@@ -470,3 +470,11 @@ The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.
 **For P11**: each side of a profile comparison is one `graded_profile_for_window` (or the same span path). All time stays today's all-time profile. Withhold if either side is short of the grade floor already used for that number.
 
 **For P17**: call `powder_compare` and `powder_category_compare`. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store. Default Compare picks are This day vs Last week (D8). `PowderCompareView` carries each side's spread, the change, the sentences, and `withheld` when a side is short. Dart shows those strings and works out no inch. The side line always says "(estimated)".
+
+### P11 (2026-12-27)
+
+`profile_compare` takes two named windows, `now`, and offset minutes east of UTC, and answers the player's blend, topic grades, and the changes. `profile_club_compare` does the same for one club and adds carry and start-line offline dispersion, read off that club's bag profile (`start_line_offline_yds`; Profile's number rows still show `start_line_deg`). Each side is one `span_for_window` call, then the same graded profile `graded_profile_for_window` builds. All time is today's all-time profile. Withheld if either side has fewer than 10 shots; the sentence names the short window. A topic still short of `RATE_MINIMUM_N` judged shots, a blend with no graded topic, or a spread short of its own `Spread` floor, is withheld on that number alone. The same window twice is allowed, and the change is then zero. The windows are the caller's; the store is not read. Bindings were not regenerated. `cargo test -p app profile_compare` passed, including `profile_compare_pins_a_comparison`, `profile_compare_same_window_twice`, and `profile_compare_withhold_names_the_short_side`.
+
+**For P13**: call `profile_compare` for the player and `profile_club_compare` for a club. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store. Default Compare picks are This day vs Last week (D8). `ProfileCompareView` carries each side's blend, topics, and, for a club, carry and offline, the sentences, and `withheld` when a side is short of 10 shots. A number can still be withheld on its own after that is `None`. Dart shows those strings and works out no percentage or yard.
+
+**For P14**: the club page follows Profile's window and does not compare (D12). Club grades still come from `graded_profile_for_window`.
