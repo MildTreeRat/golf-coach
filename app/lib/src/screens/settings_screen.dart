@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 
 import '../core/core_api.dart';
 import '../state/app_model.dart';
+import '../widgets/tutorial_mark.dart';
 import 'bag_screen.dart';
 import 'past_clubs_screen.dart';
 import 'setup_screen.dart';
@@ -304,7 +305,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             style: text.headlineSmall,
           ),
         ),
-        const _Heading('Golfer'),
+        // Both Settings marks open the one clip that covers export and
+        // golfers (D7). Distinct keys so a tap can name which heading it
+        // sits next to. Add a golfer already shows setup's own marks (P14).
+        _Heading(
+          'Golfer',
+          mark: TutorialMark(
+            core: model.core,
+            tutorialId: 'settings_export_golfers',
+            label: 'Golfer',
+            buttonKey: const ValueKey(
+              'tutorial-mark-settings_export_golfers-golfers',
+            ),
+          ),
+        ),
         for (final each in model.golfers)
           ListTile(
             key: ValueKey('golfer-${each.playerId}'),
@@ -371,7 +385,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 : (picked) => _save(() => model.setAppearance(picked.single)),
           ),
         ),
-        const _Heading('Export'),
+        _Heading(
+          'Export',
+          mark: TutorialMark(
+            core: model.core,
+            tutorialId: 'settings_export_golfers',
+            label: 'Export',
+            buttonKey: const ValueKey(
+              'tutorial-mark-settings_export_golfers-export',
+            ),
+          ),
+        ),
         _Padded(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -487,15 +511,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
 }
 
 class _Heading extends StatelessWidget {
-  const _Heading(this.text);
+  const _Heading(this.text, {this.mark});
 
   final String text;
 
+  /// The question mark for this section, when a clip covers it (D7). Null
+  /// on Bag, Appearance, and About, which no M56 clip covers.
+  final Widget? mark;
+
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-    child: Text(text, style: Theme.of(context).textTheme.titleSmall),
-  );
+  Widget build(BuildContext context) {
+    final title = Text(text, style: Theme.of(context).textTheme.titleSmall);
+    if (mark == null) {
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+        child: title,
+      );
+    }
+    // The mark is already a tap target tall, so the heading row does not
+    // grow past it (P13). explicitChildNodes so the heading does not merge
+    // into the mark's button, the same as the bag ticks (P14).
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 16, 8, 0),
+      child: Semantics(
+        explicitChildNodes: true,
+        child: Row(
+          children: [
+            Expanded(child: title),
+            mark!,
+          ],
+        ),
+      ),
+    );
+  }
 }
 
 class _Padded extends StatelessWidget {

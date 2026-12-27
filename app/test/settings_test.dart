@@ -11,8 +11,16 @@ import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/settings_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/ui/shell.dart';
+import 'package:golf_app/src/ui/theme.dart';
+import 'package:golf_app/src/widgets/tutorial_mark.dart';
+import 'package:golf_app/src/widgets/tutorial_player.dart';
+// The fake platform lives on the interface package (P5). Tests that tap a
+// mark set the instance; they do not add a third pin.
+// ignore: depend_on_referenced_packages
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'fakes.dart';
+import 'tutorial_mark_test.dart' show FakeVideoPlayerPlatform;
 
 // The Settings tab over fakes, with no Rust and no Swift (C22): each row, and the export's three calls
 // in their order (P13 finding 13). [M38 P27]
@@ -736,5 +744,89 @@ void main() {
 
       expect(core.calls.where((call) => call == 'about'), hasLength(1));
     });
+  });
+
+  group('tutorial marks', () {
+    testWidgets(
+      'golfers and export each open settings_export_golfers, and export still works',
+      (tester) async {
+        VideoPlayerPlatform.instance = FakeVideoPlayerPlatform();
+        final core = setUpCore();
+        core.exportAnswers.add(summaryAt(fakeZip));
+        await pumpSettings(tester, core, phone: OrderedPhone(core));
+
+        final golfersMark = byKey(
+          'tutorial-mark-settings_export_golfers-golfers',
+        );
+        final golfersWidget = find.byWidgetPredicate(
+          (widget) =>
+              widget is TutorialMark &&
+              widget.buttonKey ==
+                  const ValueKey(
+                    'tutorial-mark-settings_export_golfers-golfers',
+                  ),
+        );
+        expect(golfersMark, findsOneWidget);
+        expect(
+          tester.getSize(golfersWidget).height,
+          greaterThanOrEqualTo(touchTarget),
+        );
+        expect(
+          tester.getSemantics(golfersWidget),
+          isSemantics(label: 'Golfer', isButton: true),
+        );
+
+        await tester.tap(golfersMark);
+        await tester.pump();
+        await tester.pump();
+        expect(find.byType(TutorialPlayer), findsOneWidget);
+        expect(
+          tester
+              .widget<TutorialPlayer>(find.byType(TutorialPlayer))
+              .tutorial
+              .id,
+          'settings_export_golfers',
+        );
+        await tester.tap(byKey('tutorial-close'));
+        await tester.pump();
+        await tester.pump();
+
+        final exportMark = byKey(
+          'tutorial-mark-settings_export_golfers-export',
+        );
+        final exportWidget = find.byWidgetPredicate(
+          (widget) =>
+              widget is TutorialMark &&
+              widget.buttonKey ==
+                  const ValueKey(
+                    'tutorial-mark-settings_export_golfers-export',
+                  ),
+        );
+        await scrollTo(tester, exportMark);
+        expect(exportMark, findsOneWidget);
+        expect(
+          tester.getSemantics(exportWidget),
+          isSemantics(label: 'Export', isButton: true),
+        );
+
+        await tester.tap(exportMark);
+        await tester.pump();
+        await tester.pump();
+        expect(
+          tester
+              .widget<TutorialPlayer>(find.byType(TutorialPlayer))
+              .tutorial
+              .id,
+          'settings_export_golfers',
+        );
+        await tester.tap(byKey('tutorial-close'));
+        await tester.pump();
+        await tester.pump();
+
+        await tapExport(tester);
+        expect(core.stored.lastExportAt, exportedAt);
+        expect(core.stored.lastExportShots, 6);
+      },
+    );
   });
 }
