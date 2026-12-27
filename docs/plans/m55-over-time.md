@@ -25,7 +25,7 @@
 | Phase | What | State |
 |---|---|---|
 | **P0** | 🪟 This plan, folder `M55`, branch `m55`, and the board card | ✅ Done *(2026-12-27)* |
-| **P1** | 🪟 Named windows become a closed span | ⬜ |
+| **P1** | 🪟 Named windows become a closed span | ✅ Done *(2026-12-27)* |
 | **P2** | 🪟 The default window is stored | ⬜ |
 | **P3** | 🪟 Profile reads a named window | ⬜ |
 | **P4** | 🪟 The shot list reads that window | ⬜ |
@@ -368,3 +368,13 @@ Clone of committed `HEAD` `7167c42` is `/Users/aaron/repo/M55` on branch `m55`. 
 **For P19**: merge from `golf-coach` with C9. Do not stash M54. If git refuses, stop.
 
 **For P20**: run from `golf-coach`, not from inside `M55`.
+
+### P1 (2026-12-27)
+
+`golf_core::window::span_for_window` turns `NamedWindow` + `now` + offset minutes east of UTC into `Option<ProfileSpan>`. All time is `None`. This day starts at local midnight; last week six midnights back; last month twenty-nine. The end is `now`, rewritten into that offset. `Timestamp` gained `with_offset`, `local_midnight` and `add_local_days` so callers do not invent midnight. The crate package is `golf-core`, not `core`. `cargo test -p golf-core --lib window` passed (the six `window_*` tests, plus an older lib test whose name contains `window`). `cargo test -p golf-core window` also matches `a_moved_pick_moves_the_windows_chosen_from_it` in `tests/rerecord.rs`, which needs `golf-mcp` built.
+
+**For P2**: `NamedWindow` is in `crates/core/src/window.rs` and is not serde yet. The store can match the four variants or add serde there. Absent still means All time.
+
+**For P3**, **P4**, **P5**, **P6**, **P8**, **P9**: call `span_for_window`. Do not compute midnight in the facade. Offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`. A stamp at either end is inside.
+
+**For P7**, **P10**, **P11**: each side of a comparison is one `span_for_window` call. All time stays `None`.

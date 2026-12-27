@@ -227,6 +227,47 @@ impl Timestamp {
         self.offset_minutes
     }
 
+    /// This instant, spelled in `offset_minutes`. The instant does not move.
+    ///
+    /// Equality is by instant, so a rewrite is invisible to a comparison and visible only in the
+    /// spelling. The window function uses it so a span's ends can be written in the phone's offset
+    /// even when `now` arrived in another.
+    pub fn with_offset(self, offset_minutes: i16) -> Self {
+        Self {
+            utc_micros: self.utc_micros,
+            offset_minutes,
+        }
+    }
+
+    /// Local midnight of the calendar day this instant falls on in `offset_minutes`.
+    ///
+    /// A fixed offset, not a timezone: DST is the caller's, and the phone passes the offset it has
+    /// at `now` (M55 D5). The returned stamp is spelled in that offset, so a later reader of the
+    /// lexeme sees the same local day the window used.
+    pub fn local_midnight(self, offset_minutes: i16) -> Self {
+        let local = self.with_offset(offset_minutes);
+        let (days, _) = local.local_day_and_micros();
+        let utc_micros = days * MICROS_PER_DAY - i64::from(offset_minutes) * MICROS_PER_MINUTE;
+        Self {
+            utc_micros,
+            offset_minutes,
+        }
+    }
+
+    /// This instant moved by `days` local calendar days, keeping the time of day in
+    /// `offset_minutes`.
+    ///
+    /// Under a fixed offset a local day is 86,400 seconds, so this is exact. Last week's start is
+    /// today's midnight moved back six days this way, rather than each caller subtracting
+    /// `6 * 86_400` from an instant it first had to turn into midnight.
+    pub fn add_local_days(self, days: i64, offset_minutes: i16) -> Self {
+        Self {
+            utc_micros: self.utc_micros + days * MICROS_PER_DAY,
+            offset_minutes,
+        }
+        .with_offset(offset_minutes)
+    }
+
     /// CPython's `datetime.isoformat()`: pydantic's spelling with `+00:00` where pydantic writes
     /// `Z`.
     ///
@@ -442,5 +483,22 @@ mod tests {
             };
         }
         assert_eq!(days_from_civil(1970, 1, 1), 0);
+    }
+
+    /// Local midnight follows the offset the caller names, not the offset the stamp was read in.
+    #[test]
+    fn local_midnight_follows_the_named_offset() {
+        let now = Timestamp::parse("2026-12-27T02:00:00Z").expect("an instant");
+        let midnight = now.local_midnight(-300);
+        assert_eq!(
+            midnight,
+            Timestamp::parse("2026-12-26T00:00:00-05:00").unwrap()
+        );
+        assert_eq!(midnight.offset_minutes(), -300);
+        let week_start = midnight.add_local_days(-6, -300);
+        assert_eq!(
+            week_start,
+            Timestamp::parse("2026-12-20T00:00:00-05:00").unwrap()
+        );
     }
 }

@@ -147,6 +147,7 @@ pub mod session;
 pub mod stages;
 pub mod storage_family;
 pub mod textwrap;
+pub mod window;
 
 use serde::Deserialize;
 
