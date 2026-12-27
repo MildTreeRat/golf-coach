@@ -436,6 +436,47 @@ class FakeCore implements GolfCore {
     return golfer;
   }
 
+  /// The stored default. Absent on a first launch, which is All time (D6).
+  NamedWindow storedWindow = NamedWindow.allTime;
+
+  /// When set, `get_time_window` throws this, as a bad stored value does.
+  String? refusedTimeWindow;
+
+  /// Rust's four titles, in the order Settings lists them.
+  static const timeWindowChoices = [
+    TimeWindowChoice(window: NamedWindow.allTime, title: 'All time'),
+    TimeWindowChoice(window: NamedWindow.thisDay, title: 'This day'),
+    TimeWindowChoice(window: NamedWindow.lastWeek, title: 'Last week'),
+    TimeWindowChoice(window: NamedWindow.lastMonth, title: 'Last month'),
+  ];
+
+  TimeWindowView timeWindowView() => TimeWindowView(
+    heading: 'Time window',
+    hint: 'Each screen opens at this window. A change on a screen lasts for that visit.',
+    window: storedWindow,
+    choices: timeWindowChoices,
+  );
+
+  @override
+  Future<TimeWindowView> getTimeWindow({required String root}) async {
+    calls.add('getTimeWindow');
+    final refused = refusedTimeWindow;
+    if (refused != null) {
+      throw Refusal(refused);
+    }
+    return timeWindowView();
+  }
+
+  @override
+  Future<TimeWindowView> setTimeWindow({
+    required String root,
+    required NamedWindow window,
+  }) async {
+    calls.add('setTimeWindow ${window.name}');
+    storedWindow = window;
+    return timeWindowView();
+  }
+
   @override
   Future<List<String>> allClubs() async => clubs;
 

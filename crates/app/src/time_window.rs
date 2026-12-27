@@ -48,8 +48,6 @@ fn path_under(root: &Path) -> PathBuf {
 /// A missing file is the first launch (D6). Anything else that cannot be read as one of the
 /// four windows is refused, and the message names the path so a later screen can show it.
 ///
-/// P12's Settings call is the first non-test caller. Until then the tests below are the gate.
-#[allow(dead_code)]
 pub(crate) fn read(root: &Path) -> Result<NamedWindow, String> {
     let path = path_under(root);
     let bytes = match fs::read(&path) {
@@ -67,9 +65,6 @@ pub(crate) fn read(root: &Path) -> Result<NamedWindow, String> {
 }
 
 /// Store `window` and answer what was stored.
-///
-/// P12's Settings call is the first non-test caller, as [`read`] is.
-#[allow(dead_code)]
 pub(crate) fn write(root: &Path, window: NamedWindow) -> Result<NamedWindow, String> {
     let _writer = writer();
     let path = path_under(root);
@@ -82,6 +77,17 @@ pub(crate) fn write(root: &Path, window: NamedWindow) -> Result<NamedWindow, Str
     fs::write(&tmp, text).map_err(|error| error.to_string())?;
     fs::rename(&tmp, &path).map_err(|error| error.to_string())?;
     Ok(window)
+}
+
+/// The four titles Settings and every stored view share. Exhaustive, so a fifth variant
+/// stops the build.
+pub(crate) fn title(window: NamedWindow) -> &'static str {
+    match window {
+        NamedWindow::AllTime => "All time",
+        NamedWindow::ThisDay => "This day",
+        NamedWindow::LastWeek => "Last week",
+        NamedWindow::LastMonth => "Last month",
+    }
 }
 
 #[cfg(test)]

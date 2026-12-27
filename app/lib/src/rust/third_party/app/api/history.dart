@@ -7,6 +7,7 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
+import 'profile.dart';
 import 'record.dart';
 import 'setup.dart';
 
@@ -20,6 +21,29 @@ Future<List<SessionView>> listSessions({
 }) => RustLib.instance.api.appApiHistoryListSessions(
   root: root,
   playerId: playerId,
+);
+
+/// [`list_sessions`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P4]
+///
+/// All time is [`list_sessions`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. A row is kept when the stamp it already sorts by is inside:
+/// `shot.timestamp` when a shot is held, `manifest.created_at` when none is. The window is the
+/// caller's, not the saved default: a visit pick does not read `.app/time_window.json`. A session
+/// whose rows all fall outside is omitted, as a session with none of this golfer's is. A time that
+/// is not RFC 3339 with an offset is the refusal, as every other `now` is.
+Future<List<SessionView>> listSessionsForWindow({
+  required String root,
+  required String playerId,
+  required NamedWindow window,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiHistoryListSessionsForWindow(
+  root: root,
+  playerId: playerId,
+  window: window,
+  now: now,
+  offsetMinutes: offsetMinutes,
 );
 
 /// One shot's detail. `Err` is an entry that is not on this phone, and everything an entry can have

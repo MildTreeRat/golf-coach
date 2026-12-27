@@ -36,7 +36,7 @@
 | **P9** | 🪟 Powder category progress reads a window | ✅ Done *(2026-12-27)* |
 | **P10** | 🪟 Powder compares two windows | ✅ Done *(2026-12-27)* |
 | **P11** | 🪟 Profile compares two windows | ✅ Done *(2026-12-27)* |
-| **P12** | 🍎 Settings holds the default window | ⬜ |
+| **P12** | 🍎 Settings holds the default window | ✅ Done *(2026-12-27)* |
 | **P13** | 🍎 Profile shows the window and the comparison | ⬜ |
 | **P14** | 🍎 The club page follows Profile’s window | ⬜ |
 | **P15** | 🍎 Record shows Today’s performance | ⬜ |
@@ -478,3 +478,15 @@ The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.
 **For P13**: call `profile_compare` for the player and `profile_club_compare` for a club. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store. Default Compare picks are This day vs Last week (D8). `ProfileCompareView` carries each side's blend, topics, and, for a club, carry and offline, the sentences, and `withheld` when a side is short of 10 shots. A number can still be withheld on its own after that is `None`. Dart shows those strings and works out no percentage or yard.
 
 **For P14**: the club page follows Profile's window and does not compare (D12). Club grades still come from `graded_profile_for_window`.
+
+### P12 (2026-12-27)
+
+`get_time_window` and `set_time_window` call `crate::time_window::{read, write}`. Absent is All time. A bad stored value is an error, not All time. Settings shows the four windows under Rust's heading, hint and titles, writes the default on a tap, and reads it again on the next entry. A first launch ticks All time. A widget test changes the default to Last week and a relaunch over the same fake reads Last week back. Bindings were regenerated (`codegen_check.sh`: settled, compiling, 86 functions bound). `NamedWindow` is on the Dart side as `allTime`, `thisDay`, `lastWeek`, `lastMonth`. The windowed profile, history, drill and powder calls from P3–P11 are in the generated files and are not yet on `GolfCore`. `cd app && flutter test test/settings_test.dart` passed (26 tests).
+
+**For P13**: call `getTimeWindow` for the saved default. A visit pick does not call `setTimeWindow`. Wrap `gradedProfileForWindow`, `profileCompare` and `profileClubCompare` on `GolfCore`. Bindings were regenerated at P12; do not hand-edit `app/lib/src/rust/`. Dart `NamedWindow` names are camelCase. Offset is minutes east of UTC. Default Compare picks are This day vs Last week (D8).
+
+**For P14**: wrap `listSessionsForWindow` and `gradedProfileForWindow` on `GolfCore`. Bindings were regenerated at P12.
+
+**For P16**: call `getTimeWindow` for the saved default. A visit pick does not call `setTimeWindow`. Wrap `drillProgressForWindow`, `categoryProgressForWindow`, `drillCompare` and `categoryCompare` on `GolfCore`. Bindings were regenerated at P12.
+
+**For P17**: call `getTimeWindow` for the saved default. A visit pick does not call `setTimeWindow`. Wrap `powderProgressForWindow`, `powderCategoryProgressForWindow`, `powderCompare` and `powderCategoryCompare` on `GolfCore`. Bindings were regenerated at P12.

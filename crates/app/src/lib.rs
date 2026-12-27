@@ -86,8 +86,8 @@ mod record;
 // gear file. Private, as `gear` is.
 mod scan;
 mod state;
-// The phone's default time window (M55 P2). Private, as `state` is: P12's Settings call will
-// sit in `api`, and the store stays out of the codegen until then.
+// The phone's default time window (M55 P2). Private, as `state` is: Settings reads and writes
+// it through `api::setup`, and the store stays out of the codegen.
 mod time_window;
 // The tempo cycle Record will play (M51 P3). Private, as `profile` is: the one call is
 // `api::tempo`, and the corpus read stays out of the codegen.

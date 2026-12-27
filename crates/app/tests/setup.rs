@@ -4,10 +4,11 @@
 use std::fs;
 use std::path::PathBuf;
 
+use app::api::profile::NamedWindow;
 use app::api::setup::{
-    all_clubs, bag_slots, create_golfer, get_state, init_state, list_golfers, remove_bag_slot,
-    set_bag_slot, set_state, AppState, Appearance, BagSlot, GolferView, Handedness, PracticeMode,
-    TargetShape,
+    all_clubs, bag_slots, create_golfer, get_state, get_time_window, init_state, list_golfers,
+    remove_bag_slot, set_bag_slot, set_state, set_time_window, AppState, Appearance, BagSlot,
+    GolferView, Handedness, PracticeMode, TargetShape,
 };
 use app::Dirs;
 use contracts::club::ClubId;
@@ -636,4 +637,50 @@ fn each_plain_enum_is_spelled_as_contracts_spells_it() {
     ] {
         assert_eq!(serde_json::to_value(appearance).unwrap(), spelled);
     }
+}
+
+/// A first launch has no preference file, and Settings reads All time (D6, C3).
+#[test]
+fn time_window_api_missing_file_reads_all_time() {
+    let (_dir, root) = scratch();
+    let view = get_time_window(root).expect("a missing file is All time");
+    assert_eq!(view.window, NamedWindow::AllTime);
+    assert_eq!(view.heading, "Time window");
+    assert_eq!(
+        view.choices
+            .iter()
+            .map(|choice| (choice.window, choice.title.as_str()))
+            .collect::<Vec<_>>(),
+        vec![
+            (NamedWindow::AllTime, "All time"),
+            (NamedWindow::ThisDay, "This day"),
+            (NamedWindow::LastWeek, "Last week"),
+            (NamedWindow::LastMonth, "Last month"),
+        ]
+    );
+}
+
+/// Last week written through the facade is Last week read back.
+#[test]
+fn time_window_api_write_of_last_week_reads_back_last_week() {
+    let (_dir, root) = scratch();
+    let written =
+        set_time_window(root.clone(), NamedWindow::LastWeek).expect("Last week is a window");
+    assert_eq!(written.window, NamedWindow::LastWeek);
+    let read = get_time_window(root).expect("the stored window");
+    assert_eq!(read.window, NamedWindow::LastWeek);
+}
+
+/// A stored value that is not one of the four is an error, not All time.
+#[test]
+fn time_window_api_bad_value_is_refused() {
+    let (_dir, root) = scratch();
+    fs::create_dir_all(Dirs::of(&root).app).expect("the app directory");
+    fs::write(
+        PathBuf::from(&root).join(".app").join("time_window.json"),
+        r#"{"window":"yesterday"}"#,
+    )
+    .expect("a bad preference");
+    let refused = get_time_window(root).expect_err("yesterday is not a window");
+    assert!(refused.contains("time_window.json"), "{refused}");
 }

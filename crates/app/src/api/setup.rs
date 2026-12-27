@@ -25,7 +25,8 @@ use serde::{Deserialize, Serialize};
 use storage::bag_store::BagStore;
 use storage::golfer_store::GolferStore;
 
-use crate::{club_id, parse_now, state, Dirs};
+use crate::api::profile::NamedWindow;
+use crate::{club_id, parse_now, state, time_window, Dirs};
 
 /// Which side a golfer swings from, as `contracts::golfer::Handedness` spells it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
@@ -261,5 +262,80 @@ pub fn remove_bag_slot(
         Ok(Some(bag)) => Ok(slots_of(&bag)),
         Ok(None) => Ok(bag_slots(root, player_id)),
         Err(refused) => Err(refused.to_string()),
+    }
+}
+
+/// One of the four windows Settings offers, with the title Rust spells. [M55 P12]
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TimeWindowChoice {
+    pub window: NamedWindow,
+    /// "All time", "This day", "Last week" or "Last month".
+    pub title: String,
+}
+
+/// The phone's default window, as Settings shows it. [M55 P12]
+///
+/// The heading, the hint and each title are Rust's (C4). [`window`] is the stored default, or
+/// All time when the file is absent (D6, C3). A visit pick on another screen does not write
+/// this file.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TimeWindowView {
+    pub heading: String,
+    pub hint: String,
+    pub window: NamedWindow,
+    pub choices: Vec<TimeWindowChoice>,
+}
+
+/// The stored default, or All time when `.app/time_window.json` is absent. A file that is
+/// there and is not one of the four windows is refused, and the file is left as it was.
+pub fn get_time_window(root: String) -> Result<TimeWindowView, String> {
+    time_window::read(Path::new(&root)).map(|window| view_of(api_window(window)))
+}
+
+/// Store `window` as the phone's default and answer what Settings now shows. A visit pick
+/// on another screen does not call this.
+pub fn set_time_window(root: String, window: NamedWindow) -> Result<TimeWindowView, String> {
+    time_window::write(Path::new(&root), core_window(window))
+        .map(|stored| view_of(api_window(stored)))
+}
+
+fn view_of(window: NamedWindow) -> TimeWindowView {
+    TimeWindowView {
+        heading: "Time window".to_string(),
+        hint: "Each screen opens at this window. A change on a screen lasts for that visit."
+            .to_string(),
+        window,
+        choices: [
+            NamedWindow::AllTime,
+            NamedWindow::ThisDay,
+            NamedWindow::LastWeek,
+            NamedWindow::LastMonth,
+        ]
+        .into_iter()
+        .map(|choice| TimeWindowChoice {
+            window: choice,
+            title: time_window::title(core_window(choice)).to_string(),
+        })
+        .collect(),
+    }
+}
+
+/// The facade's window as the store holds it. Exhaustive, so a fifth variant stops the build.
+fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
+    match window {
+        NamedWindow::AllTime => golf_core::window::NamedWindow::AllTime,
+        NamedWindow::ThisDay => golf_core::window::NamedWindow::ThisDay,
+        NamedWindow::LastWeek => golf_core::window::NamedWindow::LastWeek,
+        NamedWindow::LastMonth => golf_core::window::NamedWindow::LastMonth,
+    }
+}
+
+/// The store's window as the facade spells it. Exhaustive, so a fifth variant stops the build.
+fn api_window(window: golf_core::window::NamedWindow) -> NamedWindow {
+    match window {
+        golf_core::window::NamedWindow::AllTime => NamedWindow::AllTime,
+        golf_core::window::NamedWindow::ThisDay => NamedWindow::ThisDay,
+        golf_core::window::NamedWindow::LastWeek => NamedWindow::LastWeek,
+        golf_core::window::NamedWindow::LastMonth => NamedWindow::LastMonth,
     }
 }

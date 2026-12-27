@@ -81,7 +81,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => 282908388;
+  int get rustContentHash => -1807132567;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -129,10 +129,29 @@ abstract class RustLibApi extends BaseApi {
     required String now,
   });
 
+  Future<TapeCompareView> appApiDrillCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
   Future<ProgressView> appApiDrillCategoryProgress({
     required String root,
     required String playerId,
     required String category,
+  });
+
+  Future<ProgressView> appApiDrillCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   Future<GearChoices> appApiGearChooseBag({
@@ -245,10 +264,29 @@ abstract class RustLibApi extends BaseApi {
     required String playerId,
   });
 
+  Future<TapeCompareView> appApiDrillDrillCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
   Future<ProgressView> appApiDrillDrillProgress({
     required String root,
     required String playerId,
     required String club,
+  });
+
+  Future<ProgressView> appApiDrillDrillProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   Future<ExportSummary> appApiExportExportSessions({
@@ -308,6 +346,8 @@ abstract class RustLibApi extends BaseApi {
 
   Future<AppState> appApiSetupGetState({required String root});
 
+  Future<TimeWindowView> appApiSetupGetTimeWindow({required String root});
+
   Future<ProfileView> appApiProfileGradedProfile({
     required String root,
     required String playerId,
@@ -318,6 +358,14 @@ abstract class RustLibApi extends BaseApi {
     required String playerId,
     required String start,
     required String end,
+  });
+
+  Future<ProfileView> appApiProfileGradedProfileForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   Future<ClubScansView> appApiGearImportScan({
@@ -353,6 +401,14 @@ abstract class RustLibApi extends BaseApi {
   Future<List<SessionView>> appApiHistoryListSessions({
     required String root,
     required String playerId,
+  });
+
+  Future<List<SessionView>> appApiHistoryListSessionsForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   Future<void> appApiRecordLogEvent({
@@ -393,10 +449,29 @@ abstract class RustLibApi extends BaseApi {
     required String now,
   });
 
+  Future<PowderCompareView> appApiPowderPowderCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
   Future<PowderProgressView> appApiPowderPowderCategoryProgress({
     required String root,
     required String playerId,
     required String category,
+  });
+
+  Future<PowderProgressView> appApiPowderPowderCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   Future<List<PowderClubView>> appApiPowderPowderClubs({
@@ -404,10 +479,48 @@ abstract class RustLibApi extends BaseApi {
     required String playerId,
   });
 
+  Future<PowderCompareView> appApiPowderPowderCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
   Future<PowderProgressView> appApiPowderPowderProgress({
     required String root,
     required String playerId,
     required String club,
+  });
+
+  Future<PowderProgressView> appApiPowderPowderProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  Future<ProfileCompareView> appApiProfileProfileClubCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  Future<ProfileCompareView> appApiProfileProfileCompare({
+    required String root,
+    required String playerId,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   Future<CaptureRecord> appApiCaptureRecordCapture({
@@ -492,6 +605,11 @@ abstract class RustLibApi extends BaseApi {
   Future<AppState> appApiSetupSetState({
     required String root,
     required AppState state,
+  });
+
+  Future<TimeWindowView> appApiSetupSetTimeWindow({
+    required String root,
+    required NamedWindow window,
   });
 
   Future<ShotDetail> appApiHistoryShotDetail({
@@ -776,6 +894,58 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<TapeCompareView> appApiDrillCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(category, serializer);
+          sse_encode_named_window(left, serializer);
+          sse_encode_named_window(right, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 8,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_tape_compare_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillCategoryCompareConstMeta,
+        argValues: [root, playerId, category, left, right, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillCategoryCompareConstMeta => const TaskConstMeta(
+    debugName: "category_compare",
+    argNames: [
+      "root",
+      "playerId",
+      "category",
+      "left",
+      "right",
+      "now",
+      "offsetMinutes",
+    ],
+  );
+
+  @override
   Future<ProgressView> appApiDrillCategoryProgress({
     required String root,
     required String playerId,
@@ -791,7 +961,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 8,
+            funcId: 9,
             port: port_,
           );
         },
@@ -810,6 +980,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(
         debugName: "category_progress",
         argNames: ["root", "playerId", "category"],
+      );
+
+  @override
+  Future<ProgressView> appApiDrillCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(category, serializer);
+          sse_encode_named_window(window, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 10,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillCategoryProgressForWindowConstMeta,
+        argValues: [root, playerId, category, window, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillCategoryProgressForWindowConstMeta =>
+      const TaskConstMeta(
+        debugName: "category_progress_for_window",
+        argNames: [
+          "root",
+          "playerId",
+          "category",
+          "window",
+          "now",
+          "offsetMinutes",
+        ],
       );
 
   @override
@@ -832,7 +1052,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 9,
+            funcId: 11,
             port: port_,
           );
         },
@@ -872,7 +1092,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 10,
+            funcId: 12,
             port: port_,
           );
         },
@@ -914,7 +1134,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 11,
+            funcId: 13,
             port: port_,
           );
         },
@@ -956,7 +1176,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 12,
+            funcId: 14,
             port: port_,
           );
         },
@@ -994,7 +1214,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 13,
+            funcId: 15,
             port: port_,
           );
         },
@@ -1032,7 +1252,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 14,
+            funcId: 16,
             port: port_,
           );
         },
@@ -1070,7 +1290,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 15,
+            funcId: 17,
             port: port_,
           );
         },
@@ -1110,7 +1330,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 16,
+            funcId: 18,
             port: port_,
           );
         },
@@ -1150,7 +1370,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 17,
+            funcId: 19,
             port: port_,
           );
         },
@@ -1188,7 +1408,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 18,
+            funcId: 20,
             port: port_,
           );
         },
@@ -1224,7 +1444,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 19,
+            funcId: 21,
             port: port_,
           );
         },
@@ -1260,7 +1480,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 20,
+            funcId: 22,
             port: port_,
           );
         },
@@ -1296,7 +1516,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 21,
+            funcId: 23,
             port: port_,
           );
         },
@@ -1338,7 +1558,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 22,
+            funcId: 24,
             port: port_,
           );
         },
@@ -1372,7 +1592,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 23,
+            funcId: 25,
             port: port_,
           );
         },
@@ -1393,6 +1613,58 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<TapeCompareView> appApiDrillDrillCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_named_window(left, serializer);
+          sse_encode_named_window(right, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 26,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_tape_compare_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillDrillCompareConstMeta,
+        argValues: [root, playerId, club, left, right, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillDrillCompareConstMeta => const TaskConstMeta(
+    debugName: "drill_compare",
+    argNames: [
+      "root",
+      "playerId",
+      "club",
+      "left",
+      "right",
+      "now",
+      "offsetMinutes",
+    ],
+  );
+
+  @override
   Future<ProgressView> appApiDrillDrillProgress({
     required String root,
     required String playerId,
@@ -1408,7 +1680,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 24,
+            funcId: 27,
             port: port_,
           );
         },
@@ -1429,6 +1701,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<ProgressView> appApiDrillDrillProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_named_window(window, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 28,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiDrillDrillProgressForWindowConstMeta,
+        argValues: [root, playerId, club, window, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiDrillDrillProgressForWindowConstMeta =>
+      const TaskConstMeta(
+        debugName: "drill_progress_for_window",
+        argNames: [
+          "root",
+          "playerId",
+          "club",
+          "window",
+          "now",
+          "offsetMinutes",
+        ],
+      );
+
+  @override
   Future<ExportSummary> appApiExportExportSessions({
     required String root,
     required String outPath,
@@ -1444,7 +1766,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 25,
+            funcId: 29,
             port: port_,
           );
         },
@@ -1474,7 +1796,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 26,
+            funcId: 30,
             port: port_,
           );
         },
@@ -1510,7 +1832,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 27,
+            funcId: 31,
             port: port_,
           );
         },
@@ -1554,7 +1876,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 28,
+            funcId: 32,
             port: port_,
           );
         },
@@ -1600,7 +1922,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 29,
+            funcId: 33,
             port: port_,
           );
         },
@@ -1635,7 +1957,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 30,
+            funcId: 34,
             port: port_,
           );
         },
@@ -1665,7 +1987,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 31,
+            funcId: 35,
             port: port_,
           );
         },
@@ -1697,7 +2019,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 32,
+            funcId: 36,
             port: port_,
           );
         },
@@ -1731,7 +2053,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 33,
+            funcId: 37,
             port: port_,
           );
         },
@@ -1767,7 +2089,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 34,
+            funcId: 38,
             port: port_,
           );
         },
@@ -1797,7 +2119,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 35,
+            funcId: 39,
             port: port_,
           );
         },
@@ -1816,6 +2138,34 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "get_state", argNames: ["root"]);
 
   @override
+  Future<TimeWindowView> appApiSetupGetTimeWindow({required String root}) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 40,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_time_window_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiSetupGetTimeWindowConstMeta,
+        argValues: [root],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiSetupGetTimeWindowConstMeta =>
+      const TaskConstMeta(debugName: "get_time_window", argNames: ["root"]);
+
+  @override
   Future<ProfileView> appApiProfileGradedProfile({
     required String root,
     required String playerId,
@@ -1829,7 +2179,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 36,
+            funcId: 41,
             port: port_,
           );
         },
@@ -1867,7 +2217,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 37,
+            funcId: 42,
             port: port_,
           );
         },
@@ -1886,6 +2236,47 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(
         debugName: "graded_profile_for_span",
         argNames: ["root", "playerId", "start", "end"],
+      );
+
+  @override
+  Future<ProfileView> appApiProfileGradedProfileForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_named_window(window, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 43,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_profile_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiProfileGradedProfileForWindowConstMeta,
+        argValues: [root, playerId, window, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiProfileGradedProfileForWindowConstMeta =>
+      const TaskConstMeta(
+        debugName: "graded_profile_for_window",
+        argNames: ["root", "playerId", "window", "now", "offsetMinutes"],
       );
 
   @override
@@ -1910,7 +2301,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 38,
+            funcId: 44,
             port: port_,
           );
         },
@@ -1939,7 +2330,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 39,
+            funcId: 45,
             port: port_,
           );
         },
@@ -1971,7 +2362,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 40,
+            funcId: 46,
             port: port_,
           );
         },
@@ -2015,7 +2406,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 41,
+            funcId: 47,
             port: port_,
           );
         },
@@ -2052,7 +2443,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 42,
+            funcId: 48,
             port: port_,
           );
         },
@@ -2080,7 +2471,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 43,
+            funcId: 49,
             port: port_,
           );
         },
@@ -2112,7 +2503,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 44,
+            funcId: 50,
             port: port_,
           );
         },
@@ -2133,6 +2524,47 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<List<SessionView>> appApiHistoryListSessionsForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_named_window(window, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 51,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_list_session_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiHistoryListSessionsForWindowConstMeta,
+        argValues: [root, playerId, window, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiHistoryListSessionsForWindowConstMeta =>
+      const TaskConstMeta(
+        debugName: "list_sessions_for_window",
+        argNames: ["root", "playerId", "window", "now", "offsetMinutes"],
+      );
+
+  @override
   Future<void> appApiRecordLogEvent({
     required String root,
     required AppEvent event,
@@ -2146,7 +2578,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 45,
+            funcId: 52,
             port: port_,
           );
         },
@@ -2178,7 +2610,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 46,
+            funcId: 53,
             port: port_,
           );
         },
@@ -2220,7 +2652,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 47,
+            funcId: 54,
             port: port_,
           );
         },
@@ -2258,7 +2690,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 48,
+            funcId: 55,
             port: port_,
           );
         },
@@ -2296,7 +2728,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 49,
+            funcId: 56,
             port: port_,
           );
         },
@@ -2336,7 +2768,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 50,
+            funcId: 57,
             port: port_,
           );
         },
@@ -2357,6 +2789,59 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<PowderCompareView> appApiPowderPowderCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(category, serializer);
+          sse_encode_named_window(left, serializer);
+          sse_encode_named_window(right, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 58,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_compare_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPowderCategoryCompareConstMeta,
+        argValues: [root, playerId, category, left, right, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPowderCategoryCompareConstMeta =>
+      const TaskConstMeta(
+        debugName: "powder_category_compare",
+        argNames: [
+          "root",
+          "playerId",
+          "category",
+          "left",
+          "right",
+          "now",
+          "offsetMinutes",
+        ],
+      );
+
+  @override
   Future<PowderProgressView> appApiPowderPowderCategoryProgress({
     required String root,
     required String playerId,
@@ -2372,7 +2857,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 51,
+            funcId: 59,
             port: port_,
           );
         },
@@ -2394,6 +2879,56 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<PowderProgressView> appApiPowderPowderCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(category, serializer);
+          sse_encode_named_window(window, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 60,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPowderCategoryProgressForWindowConstMeta,
+        argValues: [root, playerId, category, window, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPowderCategoryProgressForWindowConstMeta =>
+      const TaskConstMeta(
+        debugName: "powder_category_progress_for_window",
+        argNames: [
+          "root",
+          "playerId",
+          "category",
+          "window",
+          "now",
+          "offsetMinutes",
+        ],
+      );
+
+  @override
   Future<List<PowderClubView>> appApiPowderPowderClubs({
     required String root,
     required String playerId,
@@ -2407,7 +2942,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 52,
+            funcId: 61,
             port: port_,
           );
         },
@@ -2428,6 +2963,58 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<PowderCompareView> appApiPowderPowderCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_named_window(left, serializer);
+          sse_encode_named_window(right, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 62,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_compare_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPowderCompareConstMeta,
+        argValues: [root, playerId, club, left, right, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPowderCompareConstMeta => const TaskConstMeta(
+    debugName: "powder_compare",
+    argNames: [
+      "root",
+      "playerId",
+      "club",
+      "left",
+      "right",
+      "now",
+      "offsetMinutes",
+    ],
+  );
+
+  @override
   Future<PowderProgressView> appApiPowderPowderProgress({
     required String root,
     required String playerId,
@@ -2443,7 +3030,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 53,
+            funcId: 63,
             port: port_,
           );
         },
@@ -2464,6 +3051,152 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   );
 
   @override
+  Future<PowderProgressView> appApiPowderPowderProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_named_window(window, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 64,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_powder_progress_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiPowderPowderProgressForWindowConstMeta,
+        argValues: [root, playerId, club, window, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiPowderPowderProgressForWindowConstMeta =>
+      const TaskConstMeta(
+        debugName: "powder_progress_for_window",
+        argNames: [
+          "root",
+          "playerId",
+          "club",
+          "window",
+          "now",
+          "offsetMinutes",
+        ],
+      );
+
+  @override
+  Future<ProfileCompareView> appApiProfileProfileClubCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_String(club, serializer);
+          sse_encode_named_window(left, serializer);
+          sse_encode_named_window(right, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 65,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_profile_compare_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiProfileProfileClubCompareConstMeta,
+        argValues: [root, playerId, club, left, right, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiProfileProfileClubCompareConstMeta =>
+      const TaskConstMeta(
+        debugName: "profile_club_compare",
+        argNames: [
+          "root",
+          "playerId",
+          "club",
+          "left",
+          "right",
+          "now",
+          "offsetMinutes",
+        ],
+      );
+
+  @override
+  Future<ProfileCompareView> appApiProfileProfileCompare({
+    required String root,
+    required String playerId,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_String(playerId, serializer);
+          sse_encode_named_window(left, serializer);
+          sse_encode_named_window(right, serializer);
+          sse_encode_String(now, serializer);
+          sse_encode_i_64(offsetMinutes, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 66,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_profile_compare_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiProfileProfileCompareConstMeta,
+        argValues: [root, playerId, left, right, now, offsetMinutes],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiProfileProfileCompareConstMeta =>
+      const TaskConstMeta(
+        debugName: "profile_compare",
+        argNames: ["root", "playerId", "left", "right", "now", "offsetMinutes"],
+      );
+
+  @override
   Future<CaptureRecord> appApiCaptureRecordCapture({
     required String id,
     required CapturePhoto photo,
@@ -2479,7 +3212,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 54,
+            funcId: 67,
             port: port_,
           );
         },
@@ -2509,7 +3242,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 55,
+            funcId: 68,
             port: port_,
           );
         },
@@ -2539,7 +3272,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 56,
+            funcId: 69,
             port: port_,
           );
         },
@@ -2570,7 +3303,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 57,
+            funcId: 70,
             port: port_,
           );
         },
@@ -2606,7 +3339,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 58,
+            funcId: 71,
             port: port_,
           );
         },
@@ -2636,7 +3369,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 59,
+            funcId: 72,
             port: port_,
           );
         },
@@ -2674,7 +3407,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 60,
+            funcId: 73,
             port: port_,
           );
         },
@@ -2714,7 +3447,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 61,
+            funcId: 74,
             port: port_,
           );
         },
@@ -2752,7 +3485,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 62,
+            funcId: 75,
             port: port_,
           );
         },
@@ -2792,7 +3525,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 63,
+            funcId: 76,
             port: port_,
           );
         },
@@ -2834,7 +3567,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 64,
+            funcId: 77,
             port: port_,
           );
         },
@@ -2874,7 +3607,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 65,
+            funcId: 78,
             port: port_,
           );
         },
@@ -2914,7 +3647,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 66,
+            funcId: 79,
             port: port_,
           );
         },
@@ -2948,7 +3681,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 67,
+            funcId: 80,
             port: port_,
           );
         },
@@ -2967,6 +3700,40 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       const TaskConstMeta(debugName: "set_state", argNames: ["root", "state"]);
 
   @override
+  Future<TimeWindowView> appApiSetupSetTimeWindow({
+    required String root,
+    required NamedWindow window,
+  }) {
+    return handler.executeNormal(
+      NormalTask(
+        callFfi: (port_) {
+          final serializer = SseSerializer(generalizedFrbRustBinding);
+          sse_encode_String(root, serializer);
+          sse_encode_named_window(window, serializer);
+          pdeCallFfi(
+            generalizedFrbRustBinding,
+            serializer,
+            funcId: 81,
+            port: port_,
+          );
+        },
+        codec: SseCodec(
+          decodeSuccessData: sse_decode_time_window_view,
+          decodeErrorData: sse_decode_String,
+        ),
+        constMeta: kAppApiSetupSetTimeWindowConstMeta,
+        argValues: [root, window],
+        apiImpl: this,
+      ),
+    );
+  }
+
+  TaskConstMeta get kAppApiSetupSetTimeWindowConstMeta => const TaskConstMeta(
+    debugName: "set_time_window",
+    argNames: ["root", "window"],
+  );
+
+  @override
   Future<ShotDetail> appApiHistoryShotDetail({
     required String root,
     required String sessionId,
@@ -2982,7 +3749,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 68,
+            funcId: 82,
             port: port_,
           );
         },
@@ -3020,7 +3787,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 69,
+            funcId: 83,
             port: port_,
           );
         },
@@ -3058,7 +3825,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 70,
+            funcId: 84,
             port: port_,
           );
         },
@@ -3096,7 +3863,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 71,
+            funcId: 85,
             port: port_,
           );
         },
@@ -3132,7 +3899,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
           pdeCallFfi(
             generalizedFrbRustBinding,
             serializer,
-            funcId: 72,
+            funcId: 86,
             port: port_,
           );
         },
@@ -3418,6 +4185,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   MishitVerdict dco_decode_box_autoadd_mishit_verdict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return dco_decode_mishit_verdict(raw);
+  }
+
+  @protected
+  NumberCompare dco_decode_box_autoadd_number_compare(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_number_compare(raw);
   }
 
   @protected
@@ -4346,6 +5119,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<NumberCompare> dco_decode_list_number_compare(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_number_compare).toList();
+  }
+
+  @protected
   List<NumberRow> dco_decode_list_number_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_number_row).toList();
@@ -4490,6 +5269,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<TimeWindowChoice> dco_decode_list_time_window_choice(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_time_window_choice).toList();
+  }
+
+  @protected
   List<TopicView> dco_decode_list_topic_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_topic_view).toList();
@@ -4537,6 +5322,30 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   MishitVerdict dco_decode_mishit_verdict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return MishitVerdict.values[raw as int];
+  }
+
+  @protected
+  NamedWindow dco_decode_named_window(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return NamedWindow.values[raw as int];
+  }
+
+  @protected
+  NumberCompare dco_decode_number_compare(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return NumberCompare(
+      name: dco_decode_String(arr[0]),
+      left: dco_decode_opt_box_autoadd_f_64(arr[1]),
+      right: dco_decode_opt_box_autoadd_f_64(arr[2]),
+      leftLine: dco_decode_opt_String(arr[3]),
+      rightLine: dco_decode_opt_String(arr[4]),
+      change: dco_decode_opt_box_autoadd_f_64(arr[5]),
+      changeLine: dco_decode_opt_String(arr[6]),
+      withheld: dco_decode_opt_String(arr[7]),
+    );
   }
 
   @protected
@@ -4660,6 +5469,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   MishitVerdict? dco_decode_opt_box_autoadd_mishit_verdict(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_mishit_verdict(raw);
+  }
+
+  @protected
+  NumberCompare? dco_decode_opt_box_autoadd_number_compare(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null ? null : dco_decode_box_autoadd_number_compare(raw);
   }
 
   @protected
@@ -4900,6 +5715,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderCompareView dco_decode_powder_compare_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return PowderCompareView(
+      leftWindow: dco_decode_String(arr[0]),
+      rightWindow: dco_decode_String(arr[1]),
+      leftSpread: dco_decode_opt_box_autoadd_f_64(arr[2]),
+      rightSpread: dco_decode_opt_box_autoadd_f_64(arr[3]),
+      leftLine: dco_decode_opt_String(arr[4]),
+      rightLine: dco_decode_opt_String(arr[5]),
+      change: dco_decode_opt_box_autoadd_f_64(arr[6]),
+      changeLine: dco_decode_opt_String(arr[7]),
+      withheld: dco_decode_opt_String(arr[8]),
+    );
+  }
+
+  @protected
   PowderHistoryRow dco_decode_powder_history_row(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -5025,6 +5859,24 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   PracticeMode dco_decode_practice_mode(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return PracticeMode.values[raw as int];
+  }
+
+  @protected
+  ProfileCompareView dco_decode_profile_compare_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 8)
+      throw Exception('unexpected arr length: expect 8 but see ${arr.length}');
+    return ProfileCompareView(
+      leftWindow: dco_decode_String(arr[0]),
+      rightWindow: dco_decode_String(arr[1]),
+      club: dco_decode_opt_String(arr[2]),
+      blend: dco_decode_number_compare(arr[3]),
+      topics: dco_decode_list_number_compare(arr[4]),
+      carry: dco_decode_opt_box_autoadd_number_compare(arr[5]),
+      offline: dco_decode_opt_box_autoadd_number_compare(arr[6]),
+      withheld: dco_decode_opt_String(arr[7]),
+    );
   }
 
   @protected
@@ -5442,6 +6294,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TapeCompareView dco_decode_tape_compare_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 9)
+      throw Exception('unexpected arr length: expect 9 but see ${arr.length}');
+    return TapeCompareView(
+      leftWindow: dco_decode_String(arr[0]),
+      rightWindow: dco_decode_String(arr[1]),
+      leftSpread: dco_decode_opt_box_autoadd_f_64(arr[2]),
+      rightSpread: dco_decode_opt_box_autoadd_f_64(arr[3]),
+      leftLine: dco_decode_opt_String(arr[4]),
+      rightLine: dco_decode_opt_String(arr[5]),
+      change: dco_decode_opt_box_autoadd_f_64(arr[6]),
+      changeLine: dco_decode_opt_String(arr[7]),
+      withheld: dco_decode_opt_String(arr[8]),
+    );
+  }
+
+  @protected
   TapeIn dco_decode_tape_in(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
@@ -5537,6 +6408,32 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TempoSource dco_decode_tempo_source(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return TempoSource.values[raw as int];
+  }
+
+  @protected
+  TimeWindowChoice dco_decode_time_window_choice(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return TimeWindowChoice(
+      window: dco_decode_named_window(arr[0]),
+      title: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
+  TimeWindowView dco_decode_time_window_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 4)
+      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    return TimeWindowView(
+      heading: dco_decode_String(arr[0]),
+      hint: dco_decode_String(arr[1]),
+      window: dco_decode_named_window(arr[2]),
+      choices: dco_decode_list_time_window_choice(arr[3]),
+    );
   }
 
   @protected
@@ -5967,6 +6864,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_mishit_verdict(deserializer));
+  }
+
+  @protected
+  NumberCompare sse_decode_box_autoadd_number_compare(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_number_compare(deserializer));
   }
 
   @protected
@@ -7154,6 +8059,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<NumberCompare> sse_decode_list_number_compare(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <NumberCompare>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_number_compare(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<NumberRow> sse_decode_list_number_row(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -7446,6 +8365,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<TimeWindowChoice> sse_decode_list_time_window_choice(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <TimeWindowChoice>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_time_window_choice(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<TopicView> sse_decode_list_topic_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -7525,6 +8458,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return MishitVerdict.values[inner];
+  }
+
+  @protected
+  NamedWindow sse_decode_named_window(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var inner = sse_decode_i_32(deserializer);
+    return NamedWindow.values[inner];
+  }
+
+  @protected
+  NumberCompare sse_decode_number_compare(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_name = sse_decode_String(deserializer);
+    var var_left = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_right = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_leftLine = sse_decode_opt_String(deserializer);
+    var var_rightLine = sse_decode_opt_String(deserializer);
+    var var_change = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_changeLine = sse_decode_opt_String(deserializer);
+    var var_withheld = sse_decode_opt_String(deserializer);
+    return NumberCompare(
+      name: var_name,
+      left: var_left,
+      right: var_right,
+      leftLine: var_leftLine,
+      rightLine: var_rightLine,
+      change: var_change,
+      changeLine: var_changeLine,
+      withheld: var_withheld,
+    );
   }
 
   @protected
@@ -7767,6 +8730,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
 
     if (sse_decode_bool(deserializer)) {
       return (sse_decode_box_autoadd_mishit_verdict(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
+  NumberCompare? sse_decode_opt_box_autoadd_number_compare(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_number_compare(deserializer));
     } else {
       return null;
     }
@@ -8156,6 +9132,33 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  PowderCompareView sse_decode_powder_compare_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_leftWindow = sse_decode_String(deserializer);
+    var var_rightWindow = sse_decode_String(deserializer);
+    var var_leftSpread = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_rightSpread = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_leftLine = sse_decode_opt_String(deserializer);
+    var var_rightLine = sse_decode_opt_String(deserializer);
+    var var_change = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_changeLine = sse_decode_opt_String(deserializer);
+    var var_withheld = sse_decode_opt_String(deserializer);
+    return PowderCompareView(
+      leftWindow: var_leftWindow,
+      rightWindow: var_rightWindow,
+      leftSpread: var_leftSpread,
+      rightSpread: var_rightSpread,
+      leftLine: var_leftLine,
+      rightLine: var_rightLine,
+      change: var_change,
+      changeLine: var_changeLine,
+      withheld: var_withheld,
+    );
+  }
+
+  @protected
   PowderHistoryRow sse_decode_powder_history_row(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_date = sse_decode_String(deserializer);
@@ -8318,6 +9321,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return PracticeMode.values[inner];
+  }
+
+  @protected
+  ProfileCompareView sse_decode_profile_compare_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_leftWindow = sse_decode_String(deserializer);
+    var var_rightWindow = sse_decode_String(deserializer);
+    var var_club = sse_decode_opt_String(deserializer);
+    var var_blend = sse_decode_number_compare(deserializer);
+    var var_topics = sse_decode_list_number_compare(deserializer);
+    var var_carry = sse_decode_opt_box_autoadd_number_compare(deserializer);
+    var var_offline = sse_decode_opt_box_autoadd_number_compare(deserializer);
+    var var_withheld = sse_decode_opt_String(deserializer);
+    return ProfileCompareView(
+      leftWindow: var_leftWindow,
+      rightWindow: var_rightWindow,
+      club: var_club,
+      blend: var_blend,
+      topics: var_topics,
+      carry: var_carry,
+      offline: var_offline,
+      withheld: var_withheld,
+    );
   }
 
   @protected
@@ -8789,6 +9817,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TapeCompareView sse_decode_tape_compare_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_leftWindow = sse_decode_String(deserializer);
+    var var_rightWindow = sse_decode_String(deserializer);
+    var var_leftSpread = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_rightSpread = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_leftLine = sse_decode_opt_String(deserializer);
+    var var_rightLine = sse_decode_opt_String(deserializer);
+    var var_change = sse_decode_opt_box_autoadd_f_64(deserializer);
+    var var_changeLine = sse_decode_opt_String(deserializer);
+    var var_withheld = sse_decode_opt_String(deserializer);
+    return TapeCompareView(
+      leftWindow: var_leftWindow,
+      rightWindow: var_rightWindow,
+      leftSpread: var_leftSpread,
+      rightSpread: var_rightSpread,
+      leftLine: var_leftLine,
+      rightLine: var_rightLine,
+      change: var_change,
+      changeLine: var_changeLine,
+      withheld: var_withheld,
+    );
+  }
+
+  @protected
   TapeIn sse_decode_tape_in(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_root = sse_decode_String(deserializer);
@@ -8899,6 +9952,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var inner = sse_decode_i_32(deserializer);
     return TempoSource.values[inner];
+  }
+
+  @protected
+  TimeWindowChoice sse_decode_time_window_choice(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_window = sse_decode_named_window(deserializer);
+    var var_title = sse_decode_String(deserializer);
+    return TimeWindowChoice(window: var_window, title: var_title);
+  }
+
+  @protected
+  TimeWindowView sse_decode_time_window_view(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_heading = sse_decode_String(deserializer);
+    var var_hint = sse_decode_String(deserializer);
+    var var_window = sse_decode_named_window(deserializer);
+    var var_choices = sse_decode_list_time_window_choice(deserializer);
+    return TimeWindowView(
+      heading: var_heading,
+      hint: var_hint,
+      window: var_window,
+      choices: var_choices,
+    );
   }
 
   @protected
@@ -9323,6 +10399,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   ) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_mishit_verdict(self, serializer);
+  }
+
+  @protected
+  void sse_encode_box_autoadd_number_compare(
+    NumberCompare self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_number_compare(self, serializer);
   }
 
   @protected
@@ -10286,6 +11371,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_number_compare(
+    List<NumberCompare> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_number_compare(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_number_row(
     List<NumberRow> self,
     SseSerializer serializer,
@@ -10565,6 +11662,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_time_window_choice(
+    List<TimeWindowChoice> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_time_window_choice(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_topic_view(
     List<TopicView> self,
     SseSerializer serializer,
@@ -10640,6 +11749,25 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_mishit_verdict(MishitVerdict self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_named_window(NamedWindow self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_number_compare(NumberCompare self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.name, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.left, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.right, serializer);
+    sse_encode_opt_String(self.leftLine, serializer);
+    sse_encode_opt_String(self.rightLine, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.change, serializer);
+    sse_encode_opt_String(self.changeLine, serializer);
+    sse_encode_opt_String(self.withheld, serializer);
   }
 
   @protected
@@ -10877,6 +12005,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_bool(self != null, serializer);
     if (self != null) {
       sse_encode_box_autoadd_mishit_verdict(self, serializer);
+    }
+  }
+
+  @protected
+  void sse_encode_opt_box_autoadd_number_compare(
+    NumberCompare? self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_number_compare(self, serializer);
     }
   }
 
@@ -11231,6 +12372,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_powder_compare_view(
+    PowderCompareView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.leftWindow, serializer);
+    sse_encode_String(self.rightWindow, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.leftSpread, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.rightSpread, serializer);
+    sse_encode_opt_String(self.leftLine, serializer);
+    sse_encode_opt_String(self.rightLine, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.change, serializer);
+    sse_encode_opt_String(self.changeLine, serializer);
+    sse_encode_opt_String(self.withheld, serializer);
+  }
+
+  @protected
   void sse_encode_powder_history_row(
     PowderHistoryRow self,
     SseSerializer serializer,
@@ -11335,6 +12493,22 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_practice_mode(PracticeMode self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_profile_compare_view(
+    ProfileCompareView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.leftWindow, serializer);
+    sse_encode_String(self.rightWindow, serializer);
+    sse_encode_opt_String(self.club, serializer);
+    sse_encode_number_compare(self.blend, serializer);
+    sse_encode_list_number_compare(self.topics, serializer);
+    sse_encode_opt_box_autoadd_number_compare(self.carry, serializer);
+    sse_encode_opt_box_autoadd_number_compare(self.offline, serializer);
+    sse_encode_opt_String(self.withheld, serializer);
   }
 
   @protected
@@ -11647,6 +12821,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_tape_compare_view(
+    TapeCompareView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.leftWindow, serializer);
+    sse_encode_String(self.rightWindow, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.leftSpread, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.rightSpread, serializer);
+    sse_encode_opt_String(self.leftLine, serializer);
+    sse_encode_opt_String(self.rightLine, serializer);
+    sse_encode_opt_box_autoadd_f_64(self.change, serializer);
+    sse_encode_opt_String(self.changeLine, serializer);
+    sse_encode_opt_String(self.withheld, serializer);
+  }
+
+  @protected
   void sse_encode_tape_in(TapeIn self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.root, serializer);
@@ -11720,6 +12911,28 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_tempo_source(TempoSource self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_i_32(self.index, serializer);
+  }
+
+  @protected
+  void sse_encode_time_window_choice(
+    TimeWindowChoice self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_named_window(self.window, serializer);
+    sse_encode_String(self.title, serializer);
+  }
+
+  @protected
+  void sse_encode_time_window_view(
+    TimeWindowView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_String(self.heading, serializer);
+    sse_encode_String(self.hint, serializer);
+    sse_encode_named_window(self.window, serializer);
+    sse_encode_list_time_window_choice(self.choices, serializer);
   }
 
   @protected

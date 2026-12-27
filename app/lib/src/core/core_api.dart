@@ -48,7 +48,7 @@ import '../rust/third_party/app/api/powder.dart'
         PowderProgressView,
         PowderView;
 import '../rust/third_party/app/api/profile.dart' as rust_profile;
-import '../rust/third_party/app/api/profile.dart' show ProfileView;
+import '../rust/third_party/app/api/profile.dart' show NamedWindow, ProfileView;
 import '../rust/third_party/app/api/history.dart'
     show MishitVerdict, SessionView, ShotDetail;
 import '../rust/third_party/app/api/record.dart' as rust_record;
@@ -65,7 +65,8 @@ import '../rust/third_party/app/api/setup.dart'
         GolferView,
         Handedness,
         PracticeMode,
-        TargetShape;
+        TargetShape,
+        TimeWindowView;
 import '../rust/third_party/app/api/tempo.dart' as rust_tempo;
 import '../rust/third_party/app/api/tempo.dart'
     show TempoBeeps, TempoPattern, TempoSource;
@@ -78,7 +79,9 @@ export '../rust/third_party/app/api/setup.dart'
         GolferView,
         Handedness,
         PracticeMode,
-        TargetShape;
+        TargetShape,
+        TimeWindowChoice,
+        TimeWindowView;
 export '../rust/third_party/app/api/record.dart'
     show
         AppEvent,
@@ -201,6 +204,7 @@ export '../rust/third_party/app/api/profile.dart'
         NumberRow,
         PlayerView,
         ProfileView,
+        NamedWindow,
         ShapeView,
         ShareView,
         TopicView;
@@ -219,7 +223,8 @@ export '../rust/third_party/app/api/tempo.dart'
 /// drill's club picker, its P25 the strike loop's five, and its P27 the two progress views. M45 P31
 /// added the bag screen's scene, P32 the gear picker's eleven, P33 the club view's three, P34 the ball
 /// view, and P36 the scan's four. M51 P5 added `tempoPattern`, the cycle Record's
-/// toggle asks for.
+/// toggle asks for. M55 P12 added `getTimeWindow` and `setTimeWindow`, the default
+/// Settings stores.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -260,6 +265,18 @@ abstract class GolfCore {
     required String playerId,
     required String club,
     required String now,
+  });
+
+  /// The stored default window, or All time when the preference file is absent. A file that
+  /// is there and is not one of the four windows is a [Refusal]. The heading, the hint and
+  /// each title are Rust's. [M55 P12]
+  Future<TimeWindowView> getTimeWindow({required String root});
+
+  /// Store [window] as the phone's default and answer what Settings now shows. A visit pick
+  /// on another screen does not call this. [M55 P12]
+  Future<TimeWindowView> setTimeWindow({
+    required String root,
+    required NamedWindow window,
   });
 
   /// The registered captures, in ask order (D8, D10). [M50 P14]
@@ -911,6 +928,16 @@ class RustCore implements GolfCore {
       now: now,
     ),
   );
+
+  @override
+  Future<TimeWindowView> getTimeWindow({required String root}) =>
+      _refusing(() => rust.getTimeWindow(root: root));
+
+  @override
+  Future<TimeWindowView> setTimeWindow({
+    required String root,
+    required NamedWindow window,
+  }) => _refusing(() => rust.setTimeWindow(root: root, window: window));
 
   @override
   Future<List<CaptureView>> listCaptures() => rust_capture.listCaptures();
