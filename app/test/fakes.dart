@@ -173,6 +173,19 @@ class FakeCore implements GolfCore {
   /// The span answer when [spanAnswers] is empty. A [String] is the refusal.
   Object? spanProfile;
 
+  /// A windowed profile by [NamedWindow], when a test wants a cut to differ from
+  /// [profiles]. A window with nothing here falls through to [profiles], as All
+  /// time is today's `graded_profile`. A [String] is the refusal. [M55 P13]
+  final Map<NamedWindow, Object> windowProfiles = {};
+
+  /// What `profile_compare` answers. A [String] is the refusal. Unset fails the
+  /// test, since the comparison's sentences are Rust's and the test has to say
+  /// them. [M55 P13]
+  Object? profileCompareAnswer;
+
+  /// What `profile_club_compare` answers, on the same terms. [M55 P13]
+  Object? profileClubCompareAnswer;
+
   /// The window each span read asked for, oldest first.
   final List<String> spanStarts = [];
   final List<String> spanEnds = [];
@@ -799,6 +812,65 @@ class FakeCore implements GolfCore {
       return answer;
     }
     return ProfileView(playerId: playerId, preamble: '', clubs: const []);
+  }
+
+  @override
+  Future<ProfileView> gradedProfileForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('gradedProfileForWindow $playerId ${window.name}');
+    nows.add(now);
+    final answer = windowProfiles[window] ?? profiles[playerId];
+    if (answer == null) {
+      throw StateError('no profile for $playerId');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as ProfileView;
+  }
+
+  @override
+  Future<ProfileCompareView> profileCompare({
+    required String root,
+    required String playerId,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('profileCompare $playerId ${left.name} ${right.name}');
+    nows.add(now);
+    return _compareAnswer(profileCompareAnswer, 'profileCompare');
+  }
+
+  @override
+  Future<ProfileCompareView> profileClubCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('profileClubCompare $playerId $club ${left.name} ${right.name}');
+    nows.add(now);
+    return _compareAnswer(profileClubCompareAnswer, 'profileClubCompare');
+  }
+
+  ProfileCompareView _compareAnswer(Object? answer, String call) {
+    if (answer == null) {
+      throw StateError('no $call answer');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as ProfileCompareView;
   }
 
   @override

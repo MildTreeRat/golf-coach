@@ -119,7 +119,7 @@ void main() {
       final started = await storeOne(tester, core);
       expect(core.spanStarts, [rfc3339(started)]);
       expect(counted(core, 'listSessions'), 0);
-      expect(counted(core, 'gradedProfile aaron'), 0);
+      expect(counted(core, 'gradedProfileForWindow aaron'), 0);
 
       await tester.tap(find.byKey(const ValueKey('session-strip')));
       await tester.pumpAndSettle();
@@ -177,7 +177,7 @@ void main() {
       );
       expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
       expect(core.spanEnds, hasLength(2));
-      expect(counted(core, 'gradedProfile aaron'), 1);
+      expect(counted(core, 'gradedProfileForWindow aaron'), 1);
       expect(counted(core, 'gradedProfileForSpan'), 2);
       expect(counted(core, 'listSessions'), 1);
 
@@ -280,7 +280,7 @@ void main() {
       expect(find.byKey(const ValueKey('drill-progress')), findsNothing);
       expect(find.byKey(const ValueKey('powder-progress')), findsNothing);
       expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
-      expect(counted(core, 'gradedProfile aaron'), 1);
+      expect(counted(core, 'gradedProfileForWindow aaron'), 1);
 
       await tester.pageBack();
       await tester.pumpAndSettle();

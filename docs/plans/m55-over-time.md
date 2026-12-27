@@ -37,7 +37,7 @@
 | **P10** | 🪟 Powder compares two windows | ✅ Done *(2026-12-27)* |
 | **P11** | 🪟 Profile compares two windows | ✅ Done *(2026-12-27)* |
 | **P12** | 🍎 Settings holds the default window | ✅ Done *(2026-12-27)* |
-| **P13** | 🍎 Profile shows the window and the comparison | ⬜ |
+| **P13** | 🍎 Profile shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P14** | 🍎 The club page follows Profile’s window | ⬜ |
 | **P15** | 🍎 Record shows Today’s performance | ⬜ |
 | **P16** | 🍎 Tape progress shows the window and the comparison | ⬜ |
@@ -490,3 +490,11 @@ The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.
 **For P16**: call `getTimeWindow` for the saved default. A visit pick does not call `setTimeWindow`. Wrap `drillProgressForWindow`, `categoryProgressForWindow`, `drillCompare` and `categoryCompare` on `GolfCore`. Bindings were regenerated at P12.
 
 **For P17**: call `getTimeWindow` for the saved default. A visit pick does not call `setTimeWindow`. Wrap `powderProgressForWindow`, `powderCategoryProgressForWindow`, `powderCompare` and `powderCategoryCompare` on `GolfCore`. Bindings were regenerated at P12.
+
+### P13 (2026-12-27)
+
+Profile opens at `getTimeWindow`'s answer. A first open is All time. A visit pick re-reads `gradedProfileForWindow` and does not call `setTimeWindow`; Settings still holds All time. Entering the tab again starts at the saved default. Compare defaults to This day vs Last week, takes any two windows, and shows `ProfileCompareView`'s strings. A withhold below the floor is Rust's sentence, with no blend lines and never a 0. The player Compare is `profileCompare`; a club's Compare is `profileClubCompare`, so carry and offline can show (D9). `gradedProfileForWindow`, `profileCompare` and `profileClubCompare` are on `GolfCore`. Bindings were not regenerated. The shot list is still `listSessions`. Offset is `model.clock().timeZoneOffset.inMinutes`. `cd app && flutter test test/profile_test.dart` passed (22 tests).
+
+**For P14**: wrap `listSessionsForWindow` on `GolfCore`. Profile's current window is the visit pick, or the saved default. Club grades already come from that windowed read. Cut the shot list with `listSessionsForWindow` at the same window, `now` and offset. Do not add a second picker. Do not parse `ShotRow.time` in Dart. The club page does not compare (D12).
+
+**For P15**: a tap that opens Profile on This day is a visit pick of `ThisDay`, not `setTimeWindow`. Entering Profile from the ball still starts at the saved default. `gradedProfileForSpan` stays for callers that already use the session clock.

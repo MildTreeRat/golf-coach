@@ -48,7 +48,8 @@ import '../rust/third_party/app/api/powder.dart'
         PowderProgressView,
         PowderView;
 import '../rust/third_party/app/api/profile.dart' as rust_profile;
-import '../rust/third_party/app/api/profile.dart' show NamedWindow, ProfileView;
+import '../rust/third_party/app/api/profile.dart'
+    show NamedWindow, ProfileCompareView, ProfileView;
 import '../rust/third_party/app/api/history.dart'
     show MishitVerdict, SessionView, ShotDetail;
 import '../rust/third_party/app/api/record.dart' as rust_record;
@@ -205,6 +206,8 @@ export '../rust/third_party/app/api/profile.dart'
         PlayerView,
         ProfileView,
         NamedWindow,
+        NumberCompare,
+        ProfileCompareView,
         ShapeView,
         ShareView,
         TopicView;
@@ -224,7 +227,8 @@ export '../rust/third_party/app/api/tempo.dart'
 /// added the bag screen's scene, P32 the gear picker's eleven, P33 the club view's three, P34 the ball
 /// view, and P36 the scan's four. M51 P5 added `tempoPattern`, the cycle Record's
 /// toggle asks for. M55 P12 added `getTimeWindow` and `setTimeWindow`, the default
-/// Settings stores.
+/// Settings stores. M55 P13 added `gradedProfileForWindow`, `profileCompare` and
+/// `profileClubCompare`, the windowed profile and its comparison.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -395,6 +399,45 @@ abstract class GolfCore {
     required String playerId,
     required String start,
     required String end,
+  });
+
+  /// [gradedProfile] inside a named window at [now], in the phone's [offsetMinutes] east of
+  /// UTC. All time is [gradedProfile]: no cut. The window is the caller's, not the saved
+  /// default: a visit pick does not read `.app/time_window.json`. [gradedProfile] stays the
+  /// all-time profile. A [Refusal] is a time the facade cannot read, or a profile that fails
+  /// its own check. [M55 P3, M55 P13]
+  Future<ProfileView> gradedProfileForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// The player's blend and topic grades in two named windows, and the changes. Writes
+  /// nothing. Default Compare picks are This day vs Last week (D8). Dart shows the strings
+  /// and works out no percentage. A [Refusal] is a time the facade cannot read, or a profile
+  /// that fails its own check. [M55 P11, M55 P13]
+  Future<ProfileCompareView> profileCompare({
+    required String root,
+    required String playerId,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// One club's blend, topic grades, carry and offline dispersion in two named windows, and
+  /// the changes. The same floors and withhold as [profileCompare]. Writes nothing. [M55 P11,
+  /// M55 P13]
+  Future<ProfileCompareView> profileClubCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   /// Everything C16 names, in one cumulative zip at [outPath], which it replaces. **It changes nothing
@@ -1087,6 +1130,63 @@ class RustCore implements GolfCore {
       playerId: playerId,
       start: start,
       end: end,
+    ),
+  );
+
+  @override
+  Future<ProfileView> gradedProfileForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_profile.gradedProfileForWindow(
+      root: root,
+      playerId: playerId,
+      window: window,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<ProfileCompareView> profileCompare({
+    required String root,
+    required String playerId,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_profile.profileCompare(
+      root: root,
+      playerId: playerId,
+      left: left,
+      right: right,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<ProfileCompareView> profileClubCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_profile.profileClubCompare(
+      root: root,
+      playerId: playerId,
+      club: club,
+      left: left,
+      right: right,
+      now: now,
+      offsetMinutes: offsetMinutes,
     ),
   );
 

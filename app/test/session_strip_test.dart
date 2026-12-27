@@ -156,7 +156,9 @@ void main() {
       expect(core.spanStarts, [rfc3339(started!)]);
       expect(core.spanEnds, isNotEmpty);
       expect(
-        core.calls.where((call) => call == 'gradedProfile aaron'),
+        core.calls.where(
+          (call) => call == 'gradedProfileForWindow aaron allTime',
+        ),
         isEmpty,
       );
 
@@ -321,8 +323,9 @@ const allTimeGrade = 'the all-time grade';
 const sevenCarry = 'the seven carry';
 const sevenGrade = 'the seven sentence';
 
-int graded(FakeCore core) =>
-    core.calls.where((call) => call == 'gradedProfile aaron').length;
+int graded(FakeCore core) => core.calls
+    .where((call) => call == 'gradedProfileForWindow aaron allTime')
+    .length;
 
 String heading(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const ValueKey('profile-heading'))).data!;
