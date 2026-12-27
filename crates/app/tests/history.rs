@@ -9,7 +9,10 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::thread;
 
-use app::api::history::{list_sessions, shot_detail, MishitVerdict, SessionView, ShotRow};
+use app::api::history::{
+    list_sessions, list_sessions_for_window, shot_detail, MishitVerdict, SessionView, ShotRow,
+};
+use app::api::profile::NamedWindow;
 use app::api::record::{record_photo, CardRow, PhotoIn, RecordStatus, RowState, ShotCard};
 use app::api::review::{correct_shot, FieldEdit};
 use app::api::setup::{
@@ -978,6 +981,70 @@ fn a_list_is_one_golfers_and_a_session_with_none_of_theirs_is_not_shown() {
     assert_eq!(
         list_sessions(phone.root.clone(), "nobody".to_string()),
         Ok(Vec::<SessionView>::new())
+    );
+}
+
+/// The club's rows from a session list, in that walk's order. A row with no club matches nothing.
+fn club_rows(sessions: &[SessionView], club: &str) -> Vec<ShotRow> {
+    sessions
+        .iter()
+        .flat_map(|session| session.rows.iter())
+        .filter(|row| row.club.as_deref() == Some(club))
+        .cloned()
+        .collect()
+}
+
+/// A shot outside This day is absent from that club's list and present in All time. The all-time
+/// window matches today's `list_sessions`. The cut is the stamp the row already sorts by.
+/// provisional: pasted copies. [M55 P4]
+#[test]
+fn history_this_day_drops_a_shot_outside_and_all_time_keeps_it() {
+    let phone = Phone::new();
+    let yesterday = phone.feed_at("IMG_2889", "2026-11-03T20:42:00-05:00");
+    let today_card = phone.feed_at("IMG_2891", TAKEN);
+
+    let all_time = phone.sessions();
+    let club_all = club_rows(&all_time, "7i");
+    assert_eq!(club_all.len(), 2);
+    assert!(
+        club_all
+            .iter()
+            .any(|row| row.session_id == yesterday.session_id && row.swing_id == yesterday.swing_id),
+        "yesterday is on the all-time club list"
+    );
+
+    let named_all = list_sessions_for_window(
+        phone.root.clone(),
+        "aaron".to_string(),
+        NamedWindow::AllTime,
+        NOW.to_string(),
+        -300,
+    )
+    .expect("the all-time window");
+    assert_eq!(named_all, all_time, "All time is today's list_sessions");
+
+    let today = list_sessions_for_window(
+        phone.root.clone(),
+        "aaron".to_string(),
+        NamedWindow::ThisDay,
+        NOW.to_string(),
+        -300,
+    )
+    .expect("this day's list");
+    let club_today = club_rows(&today, "7i");
+    assert_eq!(club_today.len(), 1, "yesterday is out of This day");
+    assert_eq!(club_today[0].session_id, today_card.session_id);
+    assert_eq!(club_today[0].swing_id, today_card.swing_id);
+    assert!(
+        !club_today.iter().any(|row| row.session_id == yesterday.session_id
+            && row.swing_id == yesterday.swing_id),
+        "yesterday is absent from this day's club list"
+    );
+    assert!(
+        club_rows(&all_time, "7i")
+            .iter()
+            .any(|row| row.session_id == yesterday.session_id && row.swing_id == yesterday.swing_id),
+        "yesterday is still on the all-time club list"
     );
 }
 

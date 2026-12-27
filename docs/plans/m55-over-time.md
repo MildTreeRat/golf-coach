@@ -28,7 +28,7 @@
 | **P1** | 🪟 Named windows become a closed span | ✅ Done *(2026-12-27)* |
 | **P2** | 🪟 The default window is stored | ✅ Done *(2026-12-27)* |
 | **P3** | 🪟 Profile reads a named window | ✅ Done *(2026-12-27)* |
-| **P4** | 🪟 The shot list reads that window | ⬜ |
+| **P4** | 🪟 The shot list reads that window | ✅ Done *(2026-12-27)* |
 | **P5** | 🪟 Tape club progress reads a window | ⬜ |
 | **P6** | 🪟 Tape category progress reads a window | ⬜ |
 | **P7** | 🪟 Tape compares two windows | ⬜ |
@@ -404,3 +404,13 @@ The profile's span still cuts the corpus stamp `CareerCorpus` fills from `manife
 **For P14**: the club page follows Profile's window. Club grades come from the same windowed profile. The shot list is P4's cut.
 
 **For P15**: This day grades are `graded_profile_for_window` with `ThisDay`. `graded_profile_for_span` stays for callers that already use the session clock.
+
+### P4 (2026-12-27)
+
+`list_sessions_for_window` takes a named window, `now`, and offset minutes east of UTC, and cuts each row through `span_for_window`. All time is today's `list_sessions`. `list_sessions` itself is unchanged. The cut is the stamp the row already sorts by: `shot.timestamp` when a shot is held, `manifest.created_at` when none is. A session whose rows all fall outside is omitted. The window is the caller's; the store is not read. The club list is still that club's rows from the session walk. Bindings were not regenerated. `cargo test -p app history` passed, including `history_this_day_drops_a_shot_outside_and_all_time_keeps_it`. `cargo test -p app --test history` also passed (35 tests).
+
+The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.created_at`. A photo captured yesterday and recorded today is out of today's club list and still in today's profile. `CAREER_VERSION` was not moved.
+
+**For P5**, **P6**, **P8**, **P9**: call `span_for_window`. Do not compute midnight in the facade. The window a read takes is still the caller's. Do not read `.app/time_window.json` inside a drill cut.
+
+**For P14**: call `list_sessions_for_window` with Profile's current window, then walk that club's rows as today. `list_sessions` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. A visit pick does not read or write the store. Club grades come from `graded_profile_for_window`. A late-recorded photo can sit on the grades and not the list, or the reverse, until the corpus stamp and the shot stamp agree. Do not parse `ShotRow.time` in Dart to close that gap.
