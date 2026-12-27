@@ -42,7 +42,7 @@
 | **P15** | 🍎 Record shows Today’s performance | ✅ Done *(2026-12-27)* |
 | **P16** | 🍎 Tape progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P17** | 🍎 Powder progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
-| **P18** | 🪟 The docs point here | ⬜ |
+| **P18** | 🪟 The docs point here | ✅ Done *(2026-12-27)* |
 | **P19** | 🪟 Merge `m55` into `golf-coach` `main` | ⬜ |
 | **P20** | 🪟 Delete `/Users/aaron/repo/M55` | ⬜ |
 
@@ -526,3 +526,11 @@ Tape progress opens at `getTimeWindow`'s answer. A first open is All time. A vis
 Powder progress opens at `getTimeWindow`'s answer. A first open is All time. A visit pick re-reads `powderProgressForWindow` or `powderCategoryProgressForWindow` and does not call `setTimeWindow`. The diagram is that window's divots. Progress shows no `Baseline:` count. Compare defaults to This day vs Last week, takes any two windows, and shows `PowderCompareView`'s strings. A club Compare is `powderCompare`; a category Compare is `powderCategoryCompare`. A withhold below the floor is Rust's sentence, with no spread lines. The side lines say "(estimated)". `powderProgressForWindow`, `powderCategoryProgressForWindow`, `powderCompare` and `powderCategoryCompare` are on `GolfCore`. Bindings were not regenerated. Offset is `model.clock().timeZoneOffset.inMinutes`. `cd app && flutter test test/powder_progress_test.dart` passed (15 tests).
 
 **For P18**: powder progress is windowed. `powderProgress` and `powderCategoryProgress` stay the all-time reads. Profile's club page opens the same windowed powder progress.
+
+### P18 (2026-12-27)
+
+`tests/test_docs_truth.py` exited 0 (91 passed). ROADMAP has an M55 row, in progress, 19/21, and a short section after M52. ARCHITECTURE §2 names the four windows, `span_for_window`, `.app/time_window.json`, the visit pick, the all-time reads, Compare, and Today's performance; §4 stores the default window file. WORKLOG's top entry is this milestone. The plan was already tracked at P0, so the markdown count stays 110 documents, 91 in `docs/`, 26 in `plans/`. No version key moved. The clone had no `.venv`; one was created here so the verify command could run, and it is gitignored.
+
+**For P19**: merge from `golf-coach` with C9. Do not stash M54. If git refuses, stop. Stay on `golf-coach` `main` after the merge.
+
+**For P20**: run from `golf-coach`, not from inside `M55`. Move the board card to Done.
