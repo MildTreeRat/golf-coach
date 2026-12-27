@@ -189,8 +189,12 @@ void main() {
       expect(find.byType(ClubGradeScreen), findsNothing);
       expect(find.byKey(const ValueKey('profile-heading')), findsNothing);
       expect(find.text(sessionGrade), findsNothing);
-      expect(under('profile-list', find.text(allTimeShots)), findsOneWidget);
-      expect(under('profile-list', find.text(pwAllTime)), findsOneWidget);
+      // M53: the home line is the club id. The shot sentence stays on the
+      // opened club.
+      expect(under('profile-list', find.text(allTimeShots)), findsNothing);
+      expect(under('profile-list', find.text(pwAllTime)), findsNothing);
+      expect(find.byKey(const ValueKey('profile-card-7i')), findsOneWidget);
+      expect(find.byKey(const ValueKey('profile-card-pw')), findsOneWidget);
       expect(under('profile-list', find.text(sessionShots)), findsNothing);
       expect(under('profile-list', find.text(pwSession)), findsNothing);
       expect(under('profile-list', find.text(playerSession)), findsNothing);
@@ -243,7 +247,8 @@ void main() {
     expect(find.byType(ClubGradeScreen), findsNothing);
     expect(find.byKey(const ValueKey('profile-heading')), findsNothing);
     expect(find.text(sessionGrade), findsNothing);
-    expect(under('profile-list', find.text(allTimeShots)), findsOneWidget);
+    expect(under('profile-list', find.text(allTimeShots)), findsNothing);
+    expect(find.byKey(const ValueKey('profile-card-7i')), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('profile-you-shots'))).data,
       playerAllTime,
@@ -286,7 +291,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(ClubGradeScreen), findsNothing);
-      expect(under('profile-list', find.text(allTimeShots)), findsOneWidget);
+      expect(under('profile-list', find.text(allTimeShots)), findsNothing);
+      expect(find.byKey(const ValueKey('profile-card-7i')), findsOneWidget);
       expect(find.text(sessionGrade), findsNothing);
     },
   );

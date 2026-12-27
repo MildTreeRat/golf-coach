@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../core/core_api.dart';
 import '../state/app_model.dart';
 import 'bag_screen.dart';
+import 'past_clubs_screen.dart';
 import 'setup_screen.dart';
 
 /// The Settings tab: who is swinging, their bag, the app's look, how the shots leave the phone, and
@@ -337,6 +338,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
           trailing: const Icon(Icons.chevron_right),
           enabled: golfer != null,
           onTap: widget.onSelectProfile,
+        ),
+        ListTile(
+          key: const ValueKey('past-clubs'),
+          title: const Text('Past clubs'),
+          subtitle: const Text('Clubs and balls that have left the bag'),
+          trailing: const Icon(Icons.chevron_right),
+          enabled: golfer != null,
+          onTap: golfer == null
+              ? null
+              : () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PastClubsScreen(model: model),
+                    ),
+                  );
+                },
         ),
         const _Heading('Appearance'),
         Padding(

@@ -18,6 +18,7 @@
 		03975EFCC5A4A874ECAEA70F /* PhotoSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4B30CE910CD58EFE611A064 /* PhotoSource.swift */; };
 		DCB01B8CD6ACD8EE056CBCCA /* PhotoDecode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 73F0F4FA93D8E22102B4FCE8 /* PhotoDecode.swift */; };
 		0A634168653DECD85FA65D16 /* GearView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C93B955B2B5A43224C66BDDA /* GearView.swift */; };
+		B82D5F8C3E9A47B1C4D6F2E8 /* HeadStill.swift in Sources */ = {isa = PBXBuildFile; fileRef = A91C4E7B2D8F46A0B3C5E1D7 /* HeadStill.swift */; };
 		604661997601D0E192ECDD1A /* GearLook.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A7FF40242781AF01F8D0BFB /* GearLook.swift */; };
 		5C3A9D2E71B84F06A1D3E8F4 /* ScanSource.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B2E4C9A1F3D5E8061A2B4C7 /* ScanSource.swift */; };
 		78A318202AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage in Frameworks */ = {isa = PBXBuildFile; productRef = 78A3181F2AECB46A00862997 /* FlutterGeneratedPluginSwiftPackage */; };
@@ -64,6 +65,7 @@
 		E4B30CE910CD58EFE611A064 /* PhotoSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoSource.swift; sourceTree = "<group>"; };
 		73F0F4FA93D8E22102B4FCE8 /* PhotoDecode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDecode.swift; sourceTree = "<group>"; };
 		C93B955B2B5A43224C66BDDA /* GearView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GearView.swift; sourceTree = "<group>"; };
+		A91C4E7B2D8F46A0B3C5E1D7 /* HeadStill.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeadStill.swift; sourceTree = "<group>"; };
 		0A7FF40242781AF01F8D0BFB /* GearLook.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GearLook.swift; sourceTree = "<group>"; };
 		7B2E4C9A1F3D5E8061A2B4C7 /* ScanSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScanSource.swift; sourceTree = "<group>"; };
 		78E0A7A72DC9AD7400C4905E /* FlutterGeneratedPluginSwiftPackage */ = {isa = PBXFileReference; lastKnownFileType = wrapper; name = FlutterGeneratedPluginSwiftPackage; path = Flutter/ephemeral/Packages/FlutterGeneratedPluginSwiftPackage; sourceTree = "<group>"; };
@@ -145,6 +147,7 @@
 				E4B30CE910CD58EFE611A064 /* PhotoSource.swift */,
 				73F0F4FA93D8E22102B4FCE8 /* PhotoDecode.swift */,
 				C93B955B2B5A43224C66BDDA /* GearView.swift */,
+				A91C4E7B2D8F46A0B3C5E1D7 /* HeadStill.swift */,
 				0A7FF40242781AF01F8D0BFB /* GearLook.swift */,
 				7B2E4C9A1F3D5E8061A2B4C7 /* ScanSource.swift */,
 				74858FAD1ED2DC5600515810 /* Runner-Bridging-Header.h */,
@@ -314,6 +317,7 @@
 				03975EFCC5A4A874ECAEA70F /* PhotoSource.swift in Sources */,
 				DCB01B8CD6ACD8EE056CBCCA /* PhotoDecode.swift in Sources */,
 				0A634168653DECD85FA65D16 /* GearView.swift in Sources */,
+				B82D5F8C3E9A47B1C4D6F2E8 /* HeadStill.swift in Sources */,
 				604661997601D0E192ECDD1A /* GearLook.swift in Sources */,
 				5C3A9D2E71B84F06A1D3E8F4 /* ScanSource.swift in Sources */,
 			);

@@ -9,12 +9,19 @@ import 'package:golf_app/src/screens/shot_detail_screen.dart';
 import 'package:golf_app/src/ui/theme.dart';
 import 'package:golf_app/src/widgets/blend_card.dart';
 import 'package:golf_app/src/widgets/finding_list.dart';
+import 'package:golf_app/src/widgets/head_still.dart';
 import 'package:golf_app/src/widgets/topic_tile.dart';
+import 'package:golf_app/src/widgets/tutorial_player.dart';
+// The fake platform lives on the interface package (P5). Tests that tap a
+// mark set the instance; they do not add a third pin.
+// ignore: depend_on_referenced_packages
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'fakes.dart';
 import 'history_test.dart'
     show pumpApp, rowFor, sessionOf, shotRow, today, yesterday;
 import 'shot_detail_test.dart' show detailFor;
+import 'tutorial_mark_test.dart' show FakeVideoPlayerPlatform;
 
 // The Profile tab over `ProfileView` fixtures, with no Rust and no Swift (C22). [M38 P26]
 //
@@ -188,9 +195,15 @@ FakeCore profileCore(Object profile, {List<String> bag = const ['7i']}) {
 
 Future<void> enterProfile(WidgetTester tester) => goTo(tester, 'Profile');
 
-/// Offstage included: a card under the shelf is built with the list and still
-/// outside the phone's viewport, which the default finder skips.
+/// Offstage included: a card the viewport has not reached is still built with
+/// the list, and the default finder skips it.
 Finder byKey(String key) => find.byKey(ValueKey(key), skipOffstage: false);
+
+/// The png [HeadStillView] shows once a still has arrived.
+bool isHeadStill(Widget widget) {
+  final key = widget.key;
+  return key is ValueKey<(String, String)> && key.value.$1 == 'head-still';
+}
 
 Finder inside(String key, Finder matching) =>
     find.descendant(of: byKey(key), matching: matching);
@@ -276,7 +289,46 @@ int reads(FakeCore core) =>
 void main() {
   group('the home', () {
     testWidgets(
-      'lists the golfer, then every bag club, then a graded club the bag lacks',
+      'a carried club the scene did not draw shows its words and no picture',
+      (tester) async {
+        var asked = 0;
+        HeadStills.fake = (_) async {
+          asked++;
+          return null;
+        };
+        addTearDown(() => HeadStills.fake = null);
+
+        final core = profileCore(
+          profileOf([clubView('7i')]),
+          bag: const ['7i'],
+        );
+        await pumpApp(tester, core);
+        await enterProfile(tester);
+
+        expect(byKey('profile-card-7i'), findsOneWidget);
+        expect(
+          find.descendant(
+            of: byKey('profile-card-7i'),
+            matching: find.text('7i', skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: byKey('profile-card-7i'),
+            matching: find.text('13 tracked shot photos', skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsNothing,
+        );
+        expect(asked, 0);
+        expect(find.byWidgetPredicate(isHeadStill), findsNothing);
+      },
+    );
+
+    testWidgets(
+      'lists one card per club carried, and none for a graded club the bag lacks',
       (tester) async {
         final core = profileCore(
           profileOf([
@@ -294,16 +346,38 @@ void main() {
           'profile-card-3w',
           'profile-card-7i',
           'profile-card-pw',
-          'profile-card-4i',
         ];
         for (final key in cards) {
           expect(byKey(key), findsOneWidget, reason: key);
         }
+        expect(byKey('profile-card-4i'), findsNothing);
         expect(inReadingOrder(tester, cards), cards);
+        expect(
+          find.text(
+            'Tick the clubs you carry. A loft is optional.',
+            skipOffstage: false,
+          ),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey('club-7i'), skipOffstage: false),
+          findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey(('in-bag', '7i')), skipOffstage: false),
+          findsNothing,
+        );
         expect(byKey('pick-club-driver'), findsNothing);
         expect(byKey('pick-player'), findsNothing);
         expect(byKey('profile-unhit'), findsNothing);
-        expect(textAt(tester, byKey('profile-you')), 'Aaron');
+        expect(textAt(tester, byKey('profile-title')), "Aaron's profile");
+        expect(
+          find.descendant(
+            of: byKey('profile-you'),
+            matching: find.text('Aaron'),
+          ),
+          findsNothing,
+        );
         expect(
           textAt(tester, byKey('profile-you-shots')),
           '13 tracked shot photos across the bag',
@@ -312,31 +386,81 @@ void main() {
         expect(byKey('blend-card'), findsNothing);
         expect(find.text(blendWithDrawLeftOut.text), findsNothing);
         expect(byKey('profile-heading'), findsNothing);
-        expect(
-          tester.getTopLeft(byKey('profile-preamble')).dy,
-          lessThan(tester.getTopLeft(byKey('profile-you')).dy),
-        );
+        expect(byKey('profile-preamble'), findsNothing);
         expect(
           tester.getTopLeft(byKey('profile-you')).dy,
           lessThan(tester.getTopLeft(byKey('profile-card-driver')).dy),
         );
-        expect(textAt(tester, byKey('profile-preamble')), preamble);
+        expect(
+          tester.getBottomLeft(byKey('profile-card-pw')).dy,
+          lessThanOrEqualTo(
+            tester
+                .getTopLeft(
+                  find.byKey(
+                    const ValueKey(('gear', 'hand')),
+                    skipOffstage: false,
+                  ),
+                )
+                .dy,
+          ),
+        );
+        expect(
+          tester.getBottomLeft(byKey('profile-card-pw')).dy,
+          lessThanOrEqualTo(
+            tester
+                .getTopLeft(
+                  find.byKey(
+                    const ValueKey(('gear', 'bag')),
+                    skipOffstage: false,
+                  ),
+                )
+                .dy,
+          ),
+        );
         expect(find.text("Aaron's profile"), findsOneWidget);
         expect(
           tester.getSize(byKey('profile-card-3w')).height,
           greaterThanOrEqualTo(touchTarget),
         );
 
-        // A bag club with no grade is the name only, and its body is empty.
+        // No grade: the id, and not the scene title, the dates or a shot sentence.
         expect(
           find.descendant(
             of: byKey('profile-card-3w'),
-            matching: find.byType(Text, skipOffstage: false),
+            matching: find.text('3w', skipOffstage: false),
             skipOffstage: false,
           ),
           findsOneWidget,
         );
+        expect(
+          find.descendant(
+            of: byKey('profile-card-3w'),
+            matching: find.text('Typed in, with no loft', skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: byKey('profile-card-3w'),
+            matching: find.text(
+              'In the bag since 2026-11-25',
+              skipOffstage: false,
+            ),
+            skipOffstage: false,
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: byKey('profile-card-3w'),
+            matching: find.textContaining('tracked', skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsNothing,
+        );
         await pick(tester, 'pick-club-3w');
+        expect(find.text('Typed in, with no loft'), findsOneWidget);
         expect(find.byType(ClubGradeScreen), findsOneWidget);
         expect(byKey('profile-heading'), findsNothing);
         expect(byKey('profile-shots'), findsNothing);
@@ -352,10 +476,6 @@ void main() {
           textAt(tester, byKey('profile-shots')),
           '13 tracked shot photos',
         );
-
-        await pick(tester, 'pick-club-4i');
-        expect(textAt(tester, byKey('profile-heading')), '4i');
-        expect(byKey('topic-consistency'), findsOneWidget);
       },
     );
 
@@ -378,9 +498,12 @@ void main() {
             matching: find.text('6 tracked shot photos', skipOffstage: false),
             skipOffstage: false,
           ),
-          findsOneWidget,
+          findsNothing,
         );
         expect(byKey('profile-card-driver-blend'), findsNothing);
+
+        await pick(tester, 'pick-club-driver');
+        expect(textAt(tester, byKey('profile-shots')), '6 tracked shot photos');
 
         await pick(tester, 'pick-club-7i');
         expect(textAt(tester, byKey('profile-heading')), '7i');
@@ -396,6 +519,11 @@ void main() {
 
         await pick(tester, 'pick-player');
         expect(find.byType(PlayerGradeScreen), findsOneWidget);
+        expect(textAt(tester, byKey('profile-preamble')), preamble);
+        expect(
+          tester.getTopLeft(byKey('profile-preamble')).dy,
+          lessThan(tester.getTopLeft(byKey('profile-heading')).dy),
+        );
         expect(textAt(tester, byKey('profile-heading')), ProfileScreen.player);
         expect(
           textAt(tester, byKey('profile-shots')),
@@ -410,7 +538,7 @@ void main() {
     );
 
     testWidgets(
-      'with no tracked shot the header is the name only, and it does not push',
+      'with no tracked shot the scoreboard is absent, and nothing pushes',
       (tester) async {
         const note =
             'nothing to grade yet: no tracked shot photo is on record for this '
@@ -422,20 +550,20 @@ void main() {
         await enterProfile(tester);
 
         expect(textAt(tester, byKey('profile-no-clubs')), note);
-        expect(textAt(tester, byKey('profile-you')), 'Aaron');
+        expect(textAt(tester, byKey('profile-title')), "Aaron's profile");
+        expect(byKey('profile-you'), findsNothing);
         expect(byKey('profile-you-shots'), findsNothing);
         expect(byKey('profile-you-blend'), findsNothing);
+        expect(find.text('Aaron'), findsNothing);
         expect(byKey('pick-player'), findsNothing);
         expect(byKey('profile-card-7i'), findsOneWidget);
         expect(byKey('profile-heading'), findsNothing);
         expect(byKey('topic-consistency'), findsNothing);
         expect(byKey('blend-card'), findsNothing);
         expect(byKey('profile-unhit'), findsNothing);
-
-        await tester.tap(byKey('profile-you'));
-        await tester.pumpAndSettle();
         expect(find.byType(PlayerGradeScreen), findsNothing);
         expect(find.byType(ClubGradeScreen), findsNothing);
+        expect(byKey('profile-preamble'), findsNothing);
       },
     );
 
@@ -452,12 +580,9 @@ void main() {
         await enterProfile(tester);
 
         expect(textAt(tester, byKey('profile-no-clubs')), note);
+        expect(byKey('profile-preamble'), findsNothing);
         expect(byKey('profile-card-7i'), findsOneWidget);
         expect(byKey('profile-heading'), findsNothing);
-        expect(
-          tester.getTopLeft(byKey('profile-preamble')).dy,
-          lessThan(tester.getTopLeft(byKey('profile-no-clubs')).dy),
-        );
         expect(
           tester.getTopLeft(byKey('profile-no-clubs')).dy,
           lessThan(tester.getTopLeft(byKey('profile-you')).dy),
@@ -468,6 +593,11 @@ void main() {
         );
 
         await pick(tester, 'pick-player');
+        expect(textAt(tester, byKey('profile-preamble')), preamble);
+        expect(
+          tester.getTopLeft(byKey('profile-preamble')).dy,
+          lessThan(tester.getTopLeft(byKey('profile-heading')).dy),
+        );
         expect(textAt(tester, byKey('profile-heading')), ProfileScreen.player);
       },
     );
@@ -888,10 +1018,26 @@ void main() {
         expect(
           find.descendant(
             of: byKey('profile-card-7i'),
-            matching: find.byType(Text, skipOffstage: false),
+            matching: find.text('7i', skipOffstage: false),
             skipOffstage: false,
           ),
           findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: byKey('profile-card-7i'),
+            matching: find.text('Typed in, with no loft', skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: byKey('profile-card-7i'),
+            matching: find.textContaining('tracked', skipOffstage: false),
+            skipOffstage: false,
+          ),
+          findsNothing,
         );
 
         // Gone from the bag as well: the card leaves, and the home does not open another club.
@@ -921,28 +1067,38 @@ void main() {
       core.powderClubLists['bea'] = const <PowderClubView>[];
       final model = await pumpApp(tester, core);
       await enterProfile(tester);
-      expect(textAt(tester, byKey('profile-you')), 'Aaron');
+      expect(textAt(tester, byKey('profile-title')), "Aaron's profile");
+      expect(
+        find.descendant(of: byKey('profile-you'), matching: find.text('Aaron')),
+        findsNothing,
+      );
       expect(
         find.descendant(
           of: byKey('profile-card-7i'),
           matching: find.text('13 tracked shot photos', skipOffstage: false),
           skipOffstage: false,
         ),
-        findsOneWidget,
+        findsNothing,
       );
 
       await model.chooseGolfer('bea');
       await tester.pumpAndSettle();
-      expect(find.text("Bea's profile"), findsOneWidget);
-      expect(textAt(tester, byKey('profile-you')), 'Bea');
+      expect(textAt(tester, byKey('profile-title')), "Bea's profile");
+      expect(
+        find.descendant(of: byKey('profile-you'), matching: find.text('Bea')),
+        findsNothing,
+      );
+      expect(byKey('profile-card-driver'), findsOneWidget);
       expect(
         find.descendant(
           of: byKey('profile-card-driver'),
           matching: find.text('3 tracked shot photos', skipOffstage: false),
           skipOffstage: false,
         ),
-        findsOneWidget,
+        findsNothing,
       );
+      await pick(tester, 'pick-club-driver');
+      expect(textAt(tester, byKey('profile-shots')), '3 tracked shot photos');
       expect(
         core.calls.where((call) => call.startsWith('gradedProfile')).last,
         'gradedProfile bea',
@@ -1290,6 +1446,90 @@ void main() {
         await pick(tester, 'pick-club-3w');
         expect(byKey('profile-heading'), findsNothing);
         expect(byKey('powder-progress'), findsNothing);
+      },
+    );
+  });
+
+  group('tutorial marks', () {
+    testWidgets(
+      'the scoreboard, a club line, and the bag each open their clip',
+      (tester) async {
+        VideoPlayerPlatform.instance = FakeVideoPlayerPlatform();
+        final core = profileCore(
+          profileOf([clubView('7i')], player: playerView()),
+          bag: const ['7i'],
+        );
+        await pumpApp(tester, core);
+        await enterProfile(tester);
+
+        expect(
+          find.byKey(const ValueKey('tutorial-mark-profile_scoreboard')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('tutorial-mark-club_grades-7i')),
+          findsOneWidget,
+        );
+        expect(
+          find.byKey(const ValueKey('tutorial-mark-setup_bag')),
+          findsNothing,
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey('tutorial-mark-profile_scoreboard')),
+        );
+        await tester.pump();
+        await tester.pump();
+        expect(find.byType(TutorialPlayer), findsOneWidget);
+        expect(
+          tester
+              .widget<TutorialPlayer>(find.byType(TutorialPlayer))
+              .tutorial
+              .id,
+          'profile_scoreboard',
+        );
+        await tester.tap(find.byKey(const ValueKey('tutorial-close')));
+        await tester.pump();
+        await tester.pump();
+
+        await tester.tap(
+          find.byKey(const ValueKey('tutorial-mark-club_grades-7i')),
+        );
+        await tester.pump();
+        await tester.pump();
+        expect(
+          tester
+              .widget<TutorialPlayer>(find.byType(TutorialPlayer))
+              .tutorial
+              .id,
+          'club_grades',
+        );
+        await tester.tap(find.byKey(const ValueKey('tutorial-close')));
+        await tester.pump();
+        await tester.pump();
+
+        final bagMark = find.byKey(
+          const ValueKey('tutorial-mark-bag_ball_gear'),
+        );
+        await tester.scrollUntilVisible(
+          bagMark,
+          100,
+          scrollable: find.descendant(
+            of: byKey('profile-list'),
+            matching: find.byType(Scrollable),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(bagMark);
+        await tester.pump();
+        await tester.pump();
+        expect(
+          tester
+              .widget<TutorialPlayer>(find.byType(TutorialPlayer))
+              .tutorial
+              .id,
+          'bag_ball_gear',
+        );
       },
     );
   });
