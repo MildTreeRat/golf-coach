@@ -69,6 +69,8 @@ import '../rust/third_party/app/api/setup.dart'
 import '../rust/third_party/app/api/tempo.dart' as rust_tempo;
 import '../rust/third_party/app/api/tempo.dart'
     show TempoBeeps, TempoPattern, TempoSource;
+import '../rust/third_party/app/api/tutorial.dart' as rust_tutorial;
+import '../rust/third_party/app/api/tutorial.dart' show TutorialView;
 
 export '../rust/third_party/app/api/setup.dart'
     show
@@ -206,6 +208,7 @@ export '../rust/third_party/app/api/profile.dart'
         TopicView;
 export '../rust/third_party/app/api/tempo.dart'
     show TempoBeeps, TempoPattern, TempoSource;
+export '../rust/third_party/app/api/tutorial.dart' show TutorialView;
 
 /// The facade as the app's Dart sees it, behind one interface so that a widget test runs with no Rust
 /// (the plan's C22). [M38 P19]
@@ -267,6 +270,13 @@ abstract class GolfCore {
   /// Labels and prompts are the rows'. Record lists a switch per row and does
   /// not keep a second copy of the names. This call does not refuse.
   Future<List<CaptureView>> listCaptures();
+
+  /// The registered tutorials, in D4's order. [M56 P2]
+  ///
+  /// Titles and group headings are the rows'. The Tutorials page lists them
+  /// and does not keep a second copy of the names (D14, C8). This call does
+  /// not refuse.
+  Future<List<TutorialView>> listTutorials();
 
   /// One photo of the capture [id] names, through that row's reader. [M50 P15]
   ///
@@ -914,6 +924,9 @@ class RustCore implements GolfCore {
 
   @override
   Future<List<CaptureView>> listCaptures() => rust_capture.listCaptures();
+
+  @override
+  Future<List<TutorialView>> listTutorials() => rust_tutorial.listTutorials();
 
   @override
   Future<CaptureRecord> recordCapture({

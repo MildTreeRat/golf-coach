@@ -62,6 +62,108 @@ class FakeCore implements GolfCore {
     ),
   ];
 
+  /// What `list_tutorials` answers, in D4's order. The sixteen rows are the
+  /// registry's titles, groups and clips. A test that wants another row
+  /// replaces the list. The page shows these words and keeps no copy of its own.
+  List<TutorialView> tutorials = const [
+    TutorialView(
+      id: 'getting_started',
+      title: 'Getting started',
+      group: 'Getting started',
+      clip: 'getting_started.mp4',
+    ),
+    TutorialView(
+      id: 'setup_golfer',
+      title: 'Who is swinging',
+      group: 'Setup and Settings',
+      clip: 'setup_golfer.mp4',
+    ),
+    TutorialView(
+      id: 'setup_bag',
+      title: 'Your bag',
+      group: 'Setup and Settings',
+      clip: 'setup_bag.mp4',
+    ),
+    TutorialView(
+      id: 'launch_monitor',
+      title: 'Launch monitor',
+      group: 'Captures',
+      clip: 'launch_monitor.mp4',
+    ),
+    TutorialView(
+      id: 'impact_tape',
+      title: 'Impact tape',
+      group: 'Captures',
+      clip: 'impact_tape.mp4',
+    ),
+    TutorialView(
+      id: 'foot_powder',
+      title: 'Foot powder',
+      group: 'Captures',
+      clip: 'foot_powder.mp4',
+    ),
+    TutorialView(
+      id: 'towel',
+      title: 'Towel',
+      group: 'Captures',
+      clip: 'towel.mp4',
+    ),
+    TutorialView(
+      id: 'low_point_method',
+      title: 'Low-point method',
+      group: 'Captures',
+      clip: 'low_point_method.mp4',
+    ),
+    TutorialView(
+      id: 'record_session',
+      title: 'Record a session',
+      group: 'Record and Improve',
+      clip: 'record_session.mp4',
+    ),
+    TutorialView(
+      id: 'tempo',
+      title: 'Tempo',
+      group: 'Record and Improve',
+      clip: 'tempo.mp4',
+    ),
+    TutorialView(
+      id: 'improve_ladder',
+      title: 'Improve ladder',
+      group: 'Record and Improve',
+      clip: 'improve_ladder.mp4',
+    ),
+    TutorialView(
+      id: 'skip_library',
+      title: 'Skip and library',
+      group: 'Record and Improve',
+      clip: 'skip_library.mp4',
+    ),
+    TutorialView(
+      id: 'profile_scoreboard',
+      title: 'Scoreboard',
+      group: 'Profile',
+      clip: 'profile_scoreboard.mp4',
+    ),
+    TutorialView(
+      id: 'club_grades',
+      title: 'Club grades',
+      group: 'Profile',
+      clip: 'club_grades.mp4',
+    ),
+    TutorialView(
+      id: 'bag_ball_gear',
+      title: 'Bag, ball, and gear',
+      group: 'Profile',
+      clip: 'bag_ball_gear.mp4',
+    ),
+    TutorialView(
+      id: 'settings_export_golfers',
+      title: 'Export and golfers',
+      group: 'Setup and Settings',
+      clip: 'settings_export_golfers.mp4',
+    ),
+  ];
+
   /// A name to the refusal `create_golfer` answers for it.
   final Map<String, String> refusedNames = {};
 
@@ -496,6 +598,12 @@ class FakeCore implements GolfCore {
   Future<List<CaptureView>> listCaptures() async {
     calls.add('listCaptures');
     return List.of(captures);
+  }
+
+  @override
+  Future<List<TutorialView>> listTutorials() async {
+    calls.add('listTutorials');
+    return List.of(tutorials);
   }
 
   @override

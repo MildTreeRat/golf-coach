@@ -26,6 +26,7 @@ import 'third_party/app/api/record.dart';
 import 'third_party/app/api/review.dart';
 import 'third_party/app/api/setup.dart';
 import 'third_party/app/api/tempo.dart';
+import 'third_party/app/api/tutorial.dart';
 
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   RustLibApiImplPlatform({
@@ -501,6 +502,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TruthPhoto> dco_decode_list_truth_photo(dynamic raw);
 
   @protected
+  List<TutorialView> dco_decode_list_tutorial_view(dynamic raw);
+
+  @protected
   List<UnscoredRow> dco_decode_list_unscored_row(dynamic raw);
 
   @protected
@@ -812,6 +816,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TruthRoute dco_decode_truth_route(dynamic raw);
+
+  @protected
+  TutorialView dco_decode_tutorial_view(dynamic raw);
 
   @protected
   int dco_decode_u_8(dynamic raw);
@@ -1362,6 +1369,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TruthPhoto> sse_decode_list_truth_photo(SseDeserializer deserializer);
 
   @protected
+  List<TutorialView> sse_decode_list_tutorial_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<UnscoredRow> sse_decode_list_unscored_row(SseDeserializer deserializer);
 
   @protected
@@ -1733,6 +1745,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TruthRoute sse_decode_truth_route(SseDeserializer deserializer);
+
+  @protected
+  TutorialView sse_decode_tutorial_view(SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_8(SseDeserializer deserializer);
@@ -2476,6 +2491,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_tutorial_view(
+    List<TutorialView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_unscored_row(
     List<UnscoredRow> self,
     SseSerializer serializer,
@@ -2927,6 +2948,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_truth_route(TruthRoute self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tutorial_view(TutorialView self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_8(int self, SseSerializer serializer);
