@@ -14,6 +14,7 @@ import '../rust/third_party/app/api/drill.dart'
         DrillStage,
         DrillView,
         ProgressView,
+        TapeCompareView,
         TapeIn,
         TapeOutcome;
 import '../rust/third_party/app/api/export.dart' as rust_export;
@@ -130,6 +131,7 @@ export '../rust/third_party/app/api/drill.dart'
         ProgressView,
         StrikeDot,
         StrikeRow,
+        TapeCompareView,
         TapeIn,
         TapeOutcome,
         TapeStatus,
@@ -229,7 +231,9 @@ export '../rust/third_party/app/api/tempo.dart'
 /// toggle asks for. M55 P12 added `getTimeWindow` and `setTimeWindow`, the default
 /// Settings stores. M55 P13 added `gradedProfileForWindow`, `profileCompare` and
 /// `profileClubCompare`, the windowed profile and its comparison. M55 P14 added
-/// `listSessionsForWindow`, the club page's shot list at Profile's window.
+/// `listSessionsForWindow`, the club page's shot list at Profile's window. M55 P16
+/// added `drillProgressForWindow`, `categoryProgressForWindow`, `drillCompare`
+/// and `categoryCompare`, tape progress at a named window and its comparison.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -561,6 +565,59 @@ abstract class GolfCore {
     required String root,
     required String playerId,
     required String category,
+  });
+
+  /// [drillProgress] inside a named window at [now], in the phone's [offsetMinutes] east of
+  /// UTC. All time is [drillProgress]: no cut. Dots, the pattern, the heat map and the strike
+  /// list use only strikes in the window. The circle, the level line and the judged history
+  /// stay the club's current drill. The window is the caller's, not the saved default: a visit
+  /// pick does not read `.app/time_window.json`. [drillProgress] stays the all-time view.
+  /// Writes nothing. [M55 P5, M55 P16]
+  Future<ProgressView> drillProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// [categoryProgress] inside a named window, on the same terms as [drillProgressForWindow].
+  /// Each club's level row stays that club's current drill. [categoryProgress] stays the
+  /// all-time view. Writes nothing. [M55 P6, M55 P16]
+  Future<ProgressView> categoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// One club's pattern spread in two named windows, and the change. Writes nothing. Default
+  /// Compare picks are This day vs Last week (D8). Dart shows the strings and works out no
+  /// millimetre. Withheld if either side has fewer than 10 placed strikes aimed at centre.
+  /// [M55 P7, M55 P16]
+  Future<TapeCompareView> drillCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// A category's pattern spread in two named windows, pooled as [categoryProgress] pools.
+  /// The same floor, withhold and cuts as [drillCompare]. Writes nothing. [M55 P7, M55 P16]
+  Future<TapeCompareView> categoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   /// Every club in the golfer's bag, in bag order, with where each stands in the low-point drill. The
@@ -1351,6 +1408,86 @@ class RustCore implements GolfCore {
       root: root,
       playerId: playerId,
       category: category,
+    ),
+  );
+
+  @override
+  Future<ProgressView> drillProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_drill.drillProgressForWindow(
+      root: root,
+      playerId: playerId,
+      club: club,
+      window: window,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<ProgressView> categoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_drill.categoryProgressForWindow(
+      root: root,
+      playerId: playerId,
+      category: category,
+      window: window,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<TapeCompareView> drillCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_drill.drillCompare(
+      root: root,
+      playerId: playerId,
+      club: club,
+      left: left,
+      right: right,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<TapeCompareView> categoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_drill.categoryCompare(
+      root: root,
+      playerId: playerId,
+      category: category,
+      left: left,
+      right: right,
+      now: now,
+      offsetMinutes: offsetMinutes,
     ),
   );
 

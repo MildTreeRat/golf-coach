@@ -40,7 +40,7 @@
 | **P13** | 🍎 Profile shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P14** | 🍎 The club page follows Profile’s window | ✅ Done *(2026-12-27)* |
 | **P15** | 🍎 Record shows Today’s performance | ✅ Done *(2026-12-27)* |
-| **P16** | 🍎 Tape progress shows the window and the comparison | ⬜ |
+| **P16** | 🍎 Tape progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P17** | 🍎 Powder progress shows the window and the comparison | ⬜ |
 | **P18** | 🪟 The docs point here | ⬜ |
 | **P19** | 🪟 Merge `m55` into `golf-coach` `main` | ⬜ |
@@ -512,3 +512,11 @@ The strip title is `Today’s performance`. Record reads `gradedProfileForWindow
 **For P16**: tape progress still opens at the saved default. Record’s strip is This day only; it does not pick a window for the drill screens. A visit pick on Profile does not write `.app/time_window.json`.
 
 **For P18**: Record’s strip no longer grades from the session clock. `graded_profile_for_span` remains for callers that already use it.
+
+### P16 (2026-12-27)
+
+Tape progress opens at `getTimeWindow`'s answer. A first open is All time. A visit pick re-reads `drillProgressForWindow` or `categoryProgressForWindow` and does not call `setTimeWindow`. The heat map from 10 is Rust's sentence on that window's strikes. Progress shows no `Baseline:` count; Improve still shows `Baseline: n of 10`. Compare defaults to This day vs Last week, takes any two windows, and shows `TapeCompareView`'s strings. A club Compare is `drillCompare`; a category Compare is `categoryCompare`. A withhold below the floor is Rust's sentence, with no spread lines. `drillProgressForWindow`, `categoryProgressForWindow`, `drillCompare` and `categoryCompare` are on `GolfCore`. Bindings were not regenerated. Offset is `model.clock().timeZoneOffset.inMinutes`. `cd app && flutter test test/drill_progress_test.dart test/improve_test.dart` passed (24 tests).
+
+**For P17**: call `getTimeWindow` for the saved default. A visit pick does not call `setTimeWindow`. Wrap `powderProgressForWindow`, `powderCategoryProgressForWindow`, `powderCompare` and `powderCategoryCompare` on `GolfCore`. Bindings were regenerated at P12. Follow this phase's progress screen: window chips, Compare, and Dart showing Rust's strings. Powder progress still calls `powderProgress` and `powderCategoryProgress`. Improve still shows the baseline.
+
+**For P18**: tape progress is windowed. `drillProgress` and `categoryProgress` stay the all-time reads.

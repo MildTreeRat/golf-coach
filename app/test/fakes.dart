@@ -241,6 +241,22 @@ class FakeCore implements GolfCore {
   /// spelling: a [ProgressView], or a `String` it refuses with. [M46 P25]
   final Map<String, Object> categoryProgresses = {};
 
+  /// A windowed club progress by [NamedWindow], then club. A window with nothing here falls
+  /// through to [drillProgresses], as All time is today's `drill_progress`. A [String] is the
+  /// refusal. [M55 P16]
+  final Map<NamedWindow, Map<String, Object>> windowDrillProgresses = {};
+
+  /// A windowed category progress by [NamedWindow], then `DrillClubView.category`. A window
+  /// with nothing here falls through to [categoryProgresses]. [M55 P16]
+  final Map<NamedWindow, Map<String, Object>> windowCategoryProgresses = {};
+
+  /// What `drill_compare` answers. A [String] is the refusal. Unset fails the test, since the
+  /// comparison's sentences are Rust's and the test has to say them. [M55 P16]
+  Object? drillCompareAnswer;
+
+  /// What `category_compare` answers, on the same terms. [M55 P16]
+  Object? categoryCompareAnswer;
+
   /// Each golfer's powder drill clubs by player id: a list of [PowderClubView], or a `String` it
   /// refuses with. A golfer with nothing here fails the test, since even an empty list is Rust's to
   /// say. [M44 P15]
@@ -1066,6 +1082,79 @@ class FakeCore implements GolfCore {
   }) async {
     calls.add('categoryProgress $playerId $category');
     return _progress(categoryProgresses[category], 'category $category');
+  }
+
+  @override
+  Future<ProgressView> drillProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('drillProgressForWindow $playerId $club ${window.name}');
+    nows.add(now);
+    final answer =
+        windowDrillProgresses[window]?[club] ?? drillProgresses[club];
+    return _progress(answer, 'club $club');
+  }
+
+  @override
+  Future<ProgressView> categoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('categoryProgressForWindow $playerId $category ${window.name}');
+    nows.add(now);
+    final answer =
+        windowCategoryProgresses[window]?[category] ??
+        categoryProgresses[category];
+    return _progress(answer, 'category $category');
+  }
+
+  @override
+  Future<TapeCompareView> drillCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('drillCompare $playerId $club ${left.name} ${right.name}');
+    nows.add(now);
+    return _tapeCompare(drillCompareAnswer, 'drillCompare');
+  }
+
+  @override
+  Future<TapeCompareView> categoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('categoryCompare $playerId $category ${left.name} ${right.name}');
+    nows.add(now);
+    return _tapeCompare(categoryCompareAnswer, 'categoryCompare');
+  }
+
+  TapeCompareView _tapeCompare(Object? answer, String call) {
+    if (answer == null) {
+      throw StateError('no $call answer');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as TapeCompareView;
   }
 
   ProgressView _progress(Object? answer, String what) {

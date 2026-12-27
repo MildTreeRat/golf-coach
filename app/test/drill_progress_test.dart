@@ -240,7 +240,27 @@ String textsUnder(WidgetTester tester, String key) => tester
     .map((text) => text.data)
     .join(' | ');
 
+/// The window bar made the list taller, so a row below the fold is scrolled
+/// into view before a test reads or taps it. A later reveal may need to
+/// scroll back up, so both directions are tried.
+Future<void> reveal(WidgetTester tester, Finder finder) async {
+  final scrollable = find.descendant(
+    of: find.byKey(const ValueKey('progress-list')),
+    matching: find.byType(Scrollable),
+  );
+  if (finder.evaluate().isEmpty) {
+    try {
+      await tester.scrollUntilVisible(finder, 120, scrollable: scrollable);
+    } on Object {
+      await tester.scrollUntilVisible(finder, -120, scrollable: scrollable);
+    }
+  }
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+}
+
 Future<void> show(WidgetTester tester, String label) async {
+  await reveal(tester, find.byKey(const ValueKey('progress-toggle')));
   await tester.tap(
     find.descendant(
       of: find.byKey(const ValueKey('progress-toggle')),
@@ -270,9 +290,11 @@ void main() {
       core.drillProgresses['7i'] = emptyClub;
       await openProgress(tester, core);
 
-      expect(core.calls.where((c) => c.startsWith('drillProgress')), [
-        'drillProgress aaron 7i',
+      expect(core.calls, contains('getTimeWindow'));
+      expect(core.calls.where((c) => c.startsWith('drillProgressForWindow')), [
+        'drillProgressForWindow aaron 7i allTime',
       ]);
+      expect(find.textContaining('Baseline:'), findsNothing);
       expect(textOf(tester, 'progress-title'), '7i');
       expect(
         textOf(tester, 'progress-level'),
@@ -350,6 +372,7 @@ void main() {
       expect(textOf(tester, 'pattern-r50'), pattern.r50Line);
       expect(find.byKey(const ValueKey('pattern-needs')), findsNothing);
 
+      await reveal(tester, find.byKey(const ValueKey('history-0')));
       expect(
         textsUnder(tester, 'history-0'),
         '2026-11-12 · Baseline | no level → 12 mm',
@@ -427,9 +450,16 @@ void main() {
       await openProgress(tester, core);
       await show(tester, DrillProgressScreen.heatLabel);
 
+      await reveal(
+        tester,
+        find.byKey(const ValueKey('progress-pick-category')),
+      );
       await tester.tap(find.byKey(const ValueKey('progress-pick-category')));
       await tester.pumpAndSettle();
-      expect(core.calls.last, 'categoryProgress aaron mid_iron');
+      expect(
+        core.calls.last,
+        'categoryProgressForWindow aaron mid_iron allTime',
+      );
       expect(textOf(tester, 'progress-title'), 'Mid irons');
       expect(find.byKey(const ValueKey('progress-level')), findsNothing);
       expect(
@@ -457,9 +487,10 @@ void main() {
       );
       expect(label.dots, isEmpty);
 
+      await reveal(tester, find.byKey(const ValueKey('progress-pick-club')));
       await tester.tap(find.byKey(const ValueKey('progress-pick-club')));
       await tester.pumpAndSettle();
-      expect(core.calls.last, 'drillProgress aaron 7i');
+      expect(core.calls.last, 'drillProgressForWindow aaron 7i allTime');
       expect(textOf(tester, 'progress-title'), '7i');
       expect(find.byKey(const ValueKey('progress-club-7i')), findsNothing);
     },
@@ -499,6 +530,197 @@ void main() {
     },
   );
 
+  group('the time window', () {
+    const withheld = 'This day has 9 placed strikes; the comparison needs 10.';
+
+    const withheldCompare = TapeCompareView(
+      leftWindow: 'This day',
+      rightWindow: 'Last week',
+      withheld: withheld,
+    );
+
+    const compared = TapeCompareView(
+      leftWindow: 'This day',
+      rightWindow: 'Last week',
+      leftLine: "This day: half within 8.0 mm of the pattern's centre",
+      rightLine: "Last week: half within 6.5 mm of the pattern's centre",
+      changeLine: 'Spread fell 1.5 mm.',
+    );
+
+    /// Nine placed strikes: the heat map still needs one more (D10).
+    final nineDots = [
+      for (var n = 1; n <= 9; n++)
+        StrikeDot(
+          number: n,
+          at: LabelPoint(x: 0.4 + n * 0.01, y: 0.5),
+          stage: DrillStage.ladder,
+        ),
+    ];
+
+    ProgressView nineToday() => ProgressView(
+      title: '7i',
+      label: iron,
+      leftSide: 'Toe',
+      rightSide: 'Heel',
+      circle: circle,
+      levelLine: 'Level 4 of 8: 12 mm',
+      dots: nineDots,
+      patternNeeds: 'The pattern needs 1 more strike placed on the label.',
+      heatMapNeeds: 'The heat map needs 1 more strike placed on the label.',
+      history: const [],
+      strikes: const [],
+      clubs: const [],
+    );
+
+    ProgressView oneToday() => ProgressView(
+      title: '7i',
+      label: iron,
+      leftSide: 'Toe',
+      rightSide: 'Heel',
+      circle: circle,
+      levelLine: 'Level 4 of 8: 12 mm',
+      dots: const [
+        StrikeDot(
+          number: 1,
+          at: LabelPoint(x: 0.4, y: 0.5),
+          stage: DrillStage.ladder,
+        ),
+      ],
+      patternNeeds: patternNeedsTen,
+      heatMapNeeds: heatNeedsTen,
+      history: const [],
+      strikes: const [],
+      clubs: const [],
+    );
+
+    bool chipSelected(WidgetTester tester, String key) =>
+        tester.widget<ChoiceChip>(find.byKey(ValueKey(key))).selected;
+
+    testWidgets('a first open is All time', (tester) async {
+      final core = drillCore();
+      core.drillProgresses['7i'] = clubView();
+      await openProgress(tester, core);
+
+      expect(chipSelected(tester, 'progress-window-allTime'), isTrue);
+      expect(chipSelected(tester, 'progress-window-thisDay'), isFalse);
+      expect(chipSelected(tester, 'progress-window-lastWeek'), isFalse);
+      expect(chipSelected(tester, 'progress-window-lastMonth'), isFalse);
+      expect(core.calls.where((c) => c.startsWith('drillProgressForWindow')), [
+        'drillProgressForWindow aaron 7i allTime',
+      ]);
+      expect(core.calls.where((c) => c.startsWith('setTimeWindow')), isEmpty);
+      expect(labelShown(tester).dots, hasLength(3));
+    });
+
+    testWidgets('a visit pick cuts the window and does not rewrite Settings', (
+      tester,
+    ) async {
+      final core = drillCore();
+      core.drillProgresses['7i'] = clubView();
+      core.windowDrillProgresses[NamedWindow.thisDay] = {'7i': oneToday()};
+      await openProgress(tester, core);
+      expect(labelShown(tester).dots, hasLength(3));
+
+      await tester.tap(find.byKey(const ValueKey('progress-window-thisDay')));
+      await tester.pumpAndSettle();
+
+      expect(chipSelected(tester, 'progress-window-thisDay'), isTrue);
+      expect(chipSelected(tester, 'progress-window-allTime'), isFalse);
+      expect(
+        core.calls.where((c) => c.startsWith('drillProgressForWindow')).last,
+        'drillProgressForWindow aaron 7i thisDay',
+      );
+      expect(labelShown(tester).dots, hasLength(1));
+      expect(textOf(tester, 'pattern-needs'), patternNeedsTen);
+      expect(core.calls.where((c) => c.startsWith('setTimeWindow')), isEmpty);
+      expect(core.storedWindow, NamedWindow.allTime);
+      expect(find.textContaining('Baseline:'), findsNothing);
+    });
+
+    testWidgets('nine placed strikes in the window withhold the heat map', (
+      tester,
+    ) async {
+      final core = drillCore();
+      core.drillProgresses['7i'] = clubView();
+      core.windowDrillProgresses[NamedWindow.thisDay] = {'7i': nineToday()};
+      await openProgress(tester, core);
+
+      await tester.tap(find.byKey(const ValueKey('progress-window-thisDay')));
+      await tester.pumpAndSettle();
+      expect(labelShown(tester).dots, hasLength(9));
+
+      await show(tester, DrillProgressScreen.heatLabel);
+      expect(
+        textOf(tester, 'heat-needs'),
+        'The heat map needs 1 more strike placed on the label.',
+      );
+      expect(labelShown(tester).heat, isNull);
+    });
+
+    testWidgets(
+      'a comparison withheld below the floor shows Rust\'s sentence',
+      (tester) async {
+        final core = drillCore();
+        core.drillProgresses['7i'] = clubView();
+        core.drillCompareAnswer = withheldCompare;
+        await openProgress(tester, core);
+
+        await tester.tap(find.byKey(const ValueKey('progress-compare')));
+        await tester.pumpAndSettle();
+
+        expect(core.calls.where((c) => c.startsWith('drillCompare')), [
+          'drillCompare aaron 7i thisDay lastWeek',
+        ]);
+        expect(chipSelected(tester, 'tape-compare-left-thisDay'), isTrue);
+        expect(chipSelected(tester, 'tape-compare-right-lastWeek'), isTrue);
+        expect(textOf(tester, 'tape-compare-withheld'), withheld);
+        expect(
+          find.byKey(const ValueKey('tape-compare-left-line')),
+          findsNothing,
+        );
+        expect(find.text('0'), findsNothing);
+        expect(core.calls.where((c) => c.startsWith('setTimeWindow')), isEmpty);
+      },
+    );
+
+    testWidgets('Compare shows each side\'s spread and the change', (
+      tester,
+    ) async {
+      final core = drillCore();
+      core.drillProgresses['7i'] = clubView();
+      core.drillCompareAnswer = compared;
+      await openProgress(tester, core);
+
+      await tester.tap(find.byKey(const ValueKey('progress-compare')));
+      await tester.pumpAndSettle();
+
+      expect(textOf(tester, 'tape-compare-windows'), 'This day · Last week');
+      expect(textOf(tester, 'tape-compare-left-line'), compared.leftLine);
+      expect(textOf(tester, 'tape-compare-right-line'), compared.rightLine);
+      expect(textOf(tester, 'tape-compare-change'), compared.changeLine);
+      expect(find.byKey(const ValueKey('tape-compare-withheld')), findsNothing);
+    });
+
+    testWidgets('a category Compare uses the pool', (tester) async {
+      final core = drillCore();
+      core.drillProgresses['7i'] = clubView();
+      core.categoryProgresses['mid_iron'] = midIrons();
+      core.categoryCompareAnswer = compared;
+      await openProgress(tester, core);
+
+      await tester.tap(find.byKey(const ValueKey('progress-pick-category')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('progress-compare')));
+      await tester.pumpAndSettle();
+
+      expect(core.calls.where((c) => c.startsWith('categoryCompare')), [
+        'categoryCompare aaron mid_iron thisDay lastWeek',
+      ]);
+      expect(core.calls.where((c) => c.startsWith('drillCompare')), isEmpty);
+      expect(textOf(tester, 'tape-compare-change'), compared.changeLine);
+    });
+  });
+
   testWidgets('no part of the view overflows at 320 points wide', (
     tester,
   ) async {
@@ -514,6 +736,7 @@ void main() {
       ..devicePixelRatio = 3;
     await tester.pumpAndSettle();
     await show(tester, DrillProgressScreen.heatLabel);
+    await reveal(tester, find.byKey(const ValueKey('progress-pick-category')));
     await tester.tap(find.byKey(const ValueKey('progress-pick-category')));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
@@ -703,6 +926,7 @@ void main() {
           startsWith('Pattern centre: '),
         );
         expect(find.byKey(const ValueKey('pattern-needs')), findsNothing);
+        await reveal(tester, find.byKey(const ValueKey('history-0')));
         expect(textsUnder(tester, 'history-0'), contains('Baseline'));
         expect(find.byKey(const ValueKey('history-1')), findsNothing);
 
@@ -718,6 +942,10 @@ void main() {
         expect(find.byKey(const ValueKey('heat-needs')), findsNothing);
         expect(tester.takeException(), isNull);
 
+        await reveal(
+          tester,
+          find.byKey(const ValueKey('progress-pick-category')),
+        );
         await tester.tap(find.byKey(const ValueKey('progress-pick-category')));
         await pumpUntil(
           tester,
