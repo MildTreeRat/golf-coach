@@ -34,3 +34,5 @@ flutter:
   # either way and the screen draws nothing when welcome.png is absent (the M48 plan's D6).
   assets:
     - assets/peely/
+    # Tutorial clips (M56 P19, C3, D15). Silent H.264, one file per tutorial id.
+    - assets/tutorials/
