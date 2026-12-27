@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../core/core_api.dart';
 import '../state/app_model.dart';
+import '../widgets/tutorial_mark.dart';
 
 /// First-run setup's first step: who is swinging. [M38 P19]
 ///
@@ -69,18 +70,33 @@ class _SetupScreenState extends State<SetupScreen> {
             const PeelyWelcome(),
             Text('Who is swinging?', style: text.headlineSmall),
             const SizedBox(height: 24),
-            TextField(
-              controller: _name,
-              autofocus: true,
-              textCapitalization: TextCapitalization.words,
-              textInputAction: TextInputAction.done,
-              onSubmitted: _busy ? null : (_) => _continue(),
-              decoration: InputDecoration(
-                labelText: 'Name',
-                border: const OutlineInputBorder(),
-                errorText: _refusal,
-                errorMaxLines: 3,
-              ),
+            // The mark sits beside Name, the first of name and hand (D7). The
+            // field is already a tap target tall, so the mark does not push
+            // Continue under the keyboard Peely left ten points of clearance for.
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _name,
+                    autofocus: true,
+                    textCapitalization: TextCapitalization.words,
+                    textInputAction: TextInputAction.done,
+                    onSubmitted: _busy ? null : (_) => _continue(),
+                    decoration: InputDecoration(
+                      labelText: 'Name',
+                      border: const OutlineInputBorder(),
+                      errorText: _refusal,
+                      errorMaxLines: 3,
+                    ),
+                  ),
+                ),
+                TutorialMark(
+                  core: widget.model.core,
+                  tutorialId: 'setup_golfer',
+                  label: 'Who is swinging?',
+                ),
+              ],
             ),
             const SizedBox(height: 24),
             Text('Swings', style: text.titleMedium),

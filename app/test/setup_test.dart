@@ -8,8 +8,16 @@ import 'package:golf_app/src/screens/bag_screen.dart';
 import 'package:golf_app/src/screens/setup_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/ui/shell.dart';
+import 'package:golf_app/src/ui/theme.dart';
+import 'package:golf_app/src/widgets/tutorial_mark.dart';
+import 'package:golf_app/src/widgets/tutorial_player.dart';
+// The fake platform lives on the interface package (P5). Tests that tap a
+// mark set the instance; they do not add a third pin.
+// ignore: depend_on_referenced_packages
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'fakes.dart';
+import 'tutorial_mark_test.dart' show FakeVideoPlayerPlatform;
 
 // First-run setup over fakes, with no Rust and no Swift (C22). [M38 P19]
 //
@@ -207,6 +215,75 @@ void main() {
         );
       },
     );
+
+    testWidgets(
+      'who is swinging has a mark, and creating a golfer still works',
+      (tester) async {
+        VideoPlayerPlatform.instance = FakeVideoPlayerPlatform();
+        final core = FakeCore();
+        await pumpApp(tester, core);
+
+        expect(
+          find.byKey(const ValueKey('tutorial-mark-setup_golfer')),
+          findsOneWidget,
+        );
+        expect(
+          tester.getSemantics(
+            find.byWidgetPredicate(
+              (widget) =>
+                  widget is TutorialMark && widget.tutorialId == 'setup_golfer',
+            ),
+          ),
+          isSemantics(
+            label: 'Who is swinging?',
+            isButton: true,
+            hasTapAction: true,
+          ),
+        );
+        expect(
+          tester
+              .getSize(
+                find.byWidgetPredicate(
+                  (widget) =>
+                      widget is TutorialMark &&
+                      widget.tutorialId == 'setup_golfer',
+                ),
+              )
+              .height,
+          greaterThanOrEqualTo(touchTarget),
+        );
+
+        await tester.tap(
+          find.byKey(const ValueKey('tutorial-mark-setup_golfer')),
+        );
+        await tester.pump();
+        await tester.pump();
+
+        expect(core.calls, contains('listTutorials'));
+        expect(find.byType(TutorialPlayer), findsOneWidget);
+        expect(
+          tester
+              .widget<TutorialPlayer>(find.byType(TutorialPlayer))
+              .tutorial
+              .id,
+          'setup_golfer',
+        );
+        expect(find.byKey(const ValueKey('tutorial-skip')), findsNothing);
+
+        await tester.tap(find.byKey(const ValueKey('tutorial-close')));
+        await tester.pump();
+        await tester.pump();
+        expect(find.byType(TutorialPlayer), findsNothing);
+
+        await tester.enterText(find.byType(TextField), 'Aaron');
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
+
+        expect(core.calls, contains('createGolfer Aaron right'));
+        expect(core.stored.playerId, 'aaron');
+        expect(find.byType(BagScreen), findsOneWidget);
+      },
+    );
   });
 
   group('the bag', () {
@@ -348,6 +425,63 @@ void main() {
       await tester.tap(find.text('Done'));
       await tester.pumpAndSettle();
       expect(find.byType(Shell), findsOneWidget);
+    });
+
+    testWidgets('the bag ticks have a mark, and a tick still puts a club in', (
+      tester,
+    ) async {
+      VideoPlayerPlatform.instance = FakeVideoPlayerPlatform();
+      final core = await pumpBag(tester);
+
+      expect(
+        find.byKey(const ValueKey('tutorial-mark-setup_bag')),
+        findsOneWidget,
+      );
+      expect(
+        tester.getSemantics(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is TutorialMark && widget.tutorialId == 'setup_bag',
+          ),
+        ),
+        isSemantics(label: 'Your bag', isButton: true, hasTapAction: true),
+      );
+      expect(
+        tester
+            .getSize(
+              find.byWidgetPredicate(
+                (widget) =>
+                    widget is TutorialMark && widget.tutorialId == 'setup_bag',
+              ),
+            )
+            .height,
+        greaterThanOrEqualTo(touchTarget),
+      );
+      expect(
+        find.text('Tick the clubs you carry. A loft is optional.'),
+        findsOneWidget,
+      );
+
+      await tester.tap(find.byKey(const ValueKey('tutorial-mark-setup_bag')));
+      await tester.pump();
+      await tester.pump();
+
+      expect(core.calls, contains('listTutorials'));
+      expect(find.byType(TutorialPlayer), findsOneWidget);
+      expect(
+        tester.widget<TutorialPlayer>(find.byType(TutorialPlayer)).tutorial.id,
+        'setup_bag',
+      );
+
+      await tester.tap(find.byKey(const ValueKey('tutorial-close')));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(TutorialPlayer), findsNothing);
+
+      await tester.tap(clubRow('7i'));
+      await tester.pumpAndSettle();
+      expect(core.calls.last, 'setBagSlot 7i null');
+      expect(core.bags['aaron']!.map((slot) => slot.club), ['7i']);
     });
   });
 

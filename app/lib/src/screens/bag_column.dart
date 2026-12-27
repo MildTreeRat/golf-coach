@@ -79,6 +79,7 @@ class BagColumn extends StatefulWidget {
     this.openClub,
     this.below = const <Widget>[],
     this.shown = true,
+    this.tickMark,
   });
 
   final AppModel model;
@@ -94,6 +95,11 @@ class BagColumn extends StatefulWidget {
 
   /// False while another screen is the one showing. The pin's box stays and no view is built.
   final bool shown;
+
+  /// The question mark beside the tick instruction. Setup's [BagScreen] passes
+  /// it; Profile hosts this column and leaves it null, so a setup clip is not
+  /// offered on the bag Profile already shows. [M56 P14]
+  final Widget? tickMark;
 
   /// Where the eye starts on the bag: a little round to the golfer's left and a little above, so the
   /// bag reads as a body with the clubs standing in it. P28's view of the bag, chosen by eye.
@@ -569,10 +575,22 @@ class _BagColumnState extends State<BagColumn> {
                             club: described,
                             onOpen: _open,
                           ),
-                    const Padding(
-                      padding: EdgeInsets.fromLTRB(16, 8, 16, 8),
-                      child: Text(
-                        'Tick the clubs you carry. A loft is optional.',
+                    Padding(
+                      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+                      // The mark's name is its own. Without this the row
+                      // merges the tick sentence into the button (D7).
+                      child: Semantics(
+                        explicitChildNodes: true,
+                        child: Row(
+                          children: [
+                            const Expanded(
+                              child: Text(
+                                'Tick the clubs you carry. A loft is optional.',
+                              ),
+                            ),
+                            if (widget.tickMark case final mark?) mark,
+                          ],
+                        ),
                       ),
                     ),
                     for (final club in model.clubs)

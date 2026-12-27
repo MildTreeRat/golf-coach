@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../state/app_model.dart';
+import '../widgets/tutorial_mark.dart';
 import 'bag_column.dart';
 
 export 'bag_column.dart' show LoftDialog;
@@ -65,7 +66,17 @@ class _BagScreenState extends State<BagScreen> {
             ],
           ),
           body: SafeArea(
-            child: BagColumn(model: model, controller: _column),
+            child: BagColumn(
+              model: model,
+              controller: _column,
+              // Setup's bag, and a new golfer from Settings. Profile hosts the
+              // same column and leaves this unset: its bag mark is P15's. [M56 P14]
+              tickMark: TutorialMark(
+                core: model.core,
+                tutorialId: 'setup_bag',
+                label: 'Your bag',
+              ),
+            ),
           ),
           bottomNavigationBar: widget.onDone == null
               ? null
