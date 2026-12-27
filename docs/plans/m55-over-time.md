@@ -4,7 +4,7 @@
 
 **Planned**: 2026-12-27, on the Mac, by interview. **Milestone**: M55. The board card is `M55 - Over time`. The old card `Drill - Impact over time` continues as that. This file is the phase list. Where it and the ROADMAP disagree, **this file wins**.
 
-**Workspace**: `/Users/aaron/repo/M55` on branch `m55`. `/Users/aaron/repo/golf-coach` stays the M54 tree and is not edited by M55 phases, except the last phase’s merge.
+**Workspace**: `/Users/aaron/repo/M55` on branch `m55`. `/Users/aaron/repo/golf-coach` stays the M54 tree and is not edited by M55 phases. The last phase opens a PR; it does not merge into `main`.
 
 **Level: L2.** A shared time window, a saved default, windowed reads of Profile and both drills, a comparison of two windows, and the screens that show them. No new stored strike field. `ANALYSIS_VERSION`, `CAREER_VERSION`, `SCREEN_PARSER_VERSION`, `TAPE_READER_VERSION` and `POWDER_READER_VERSION` do not move. A phase that cannot pass without moving one stops and asks.
 
@@ -43,8 +43,8 @@
 | **P16** | 🍎 Tape progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P17** | 🍎 Powder progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P18** | 🪟 The docs point here | ✅ Done *(2026-12-27)* |
-| **P19** | 🪟 Merge `m55` into `golf-coach` `main` | ⬜ |
-| **P20** | 🪟 Delete `/Users/aaron/repo/M55` | ⬜ |
+| **P19** | 🪟 Open a PR for `m55`; do not merge into `main` | ✅ Done *(2026-12-27)* |
+| **P20** | 🪟 Last phase: leave the clone; do not merge or delete | ⬜ |
 
 ---
 
@@ -78,8 +78,8 @@ Any stored number the app shows can be cut to a timeframe. The windows are All t
 - **D13 — Player numbers window too.**
 - **D14 — Each phase commits on `m55`.** No push unless asked.
 - **D15 — Later phases run in `/Users/aaron/repo/M55`.**
-- **D16 — P19 merges `m55` into `golf-coach` `main`**, even if that tree is dirty. If git refuses, stop.
-- **D17 — P20 deletes `/Users/aaron/repo/M55`** after that merge.
+- **D16 — P19 opens a PR for `m55` and does not merge into `main`.** Decided 2026-12-27 after P19 blocked: do not merge until the very end, and the last phase makes a PR rather than merging. Do not stash M54. Do not merge into `golf-coach` `main`.
+- **D17 — P20 is the last phase.** It does not merge into `main` and does not delete `/Users/aaron/repo/M55` while that PR is unmerged.
 
 ## Calls
 
@@ -91,7 +91,7 @@ Any stored number the app shows can be cut to a timeframe. The windows are All t
 - **C6 — Record-stored and Improve-counted strikes both enter a window.** The cut is `captured_at`, not the ladder.
 - **C7 — Python stays frozen.**
 - **C8 — Clone command.** `git clone /Users/aaron/repo/golf-coach /Users/aaron/repo/M55` then `git -C /Users/aaron/repo/M55 switch -c m55`. Remotes stay as the clone set them. Do not copy the dirty working tree.
-- **C9 — Merge command.** From `golf-coach`: `git fetch /Users/aaron/repo/M55 m55` then `git merge --no-ff FETCH_HEAD`. Do not stash. If the merge refuses, stop.
+- **C9 — PR, not a merge.** Push `m55` and open a PR against `MildTreeRat/golf-coach` `main`. Do not merge. Do not stash. Do not run the old merge: `git fetch /Users/aaron/repo/M55 m55` then `git merge --no-ff FETCH_HEAD`.
 
 ## Rules
 
@@ -325,34 +325,32 @@ test -d /Users/aaron/repo/M55 && test "$(git -C /Users/aaron/repo/M55 branch --s
 
 **Verify**: `.venv/bin/python -m pytest tests/test_docs_truth.py`
 
-### P19 — 🪟 Merge `m55` into `golf-coach` `main`
+### P19 — 🪟 Open a PR for `m55`; do not merge into `main`
 
-**Goal**: `m55` is on `golf-coach` `main`.
+**Goal**: a PR exists for `m55`. `golf-coach` `main` is not merged.
 
-**Precondition**: P18 is done. If `golf-coach` merge refuses because of M54’s dirty files, stop. Do not stash.
+**Decided 2026-12-27 (the user, after P19 blocked on M54’s dirty files)**: do not merge until the very end, and the last phase makes a PR rather than merging into `main`. Do not stash. Do not merge.
 
-**Do**: C9 from `/Users/aaron/repo/golf-coach`. Stay on `golf-coach` `main` after the merge.
+**Decided 2026-12-27 (the user, after P19 blocked on `gh auth`)**: GitHub CLI should be signed in. The agent makes the PR. Do not ask the user to open it. Do not merge.
 
-**Verify**:
+**Precondition**: P18 is done. Do not edit `golf-coach`. Do not stash M54.
 
-```bash
-git -C /Users/aaron/repo/golf-coach merge-base --is-ancestor m55 main
-```
+**Do**: C9. Push `m55` if needed for the PR. Open the PR against `MildTreeRat/golf-coach` `main`. Do not merge it.
 
-If `m55` is not a local branch in `golf-coach`, verify with `git -C /Users/aaron/repo/golf-coach log -1 --oneline` showing the merge, and `git -C /Users/aaron/repo/M55 rev-parse m55` as an ancestor of `golf-coach` `HEAD`.
+**Verify**: the PR URL exists and `git -C /Users/aaron/repo/golf-coach rev-parse main` is unchanged by this phase.
 
-### P20 — 🪟 Delete `/Users/aaron/repo/M55`
+### P20 — 🪟 Last phase: leave the clone; do not merge or delete
 
-**Goal**: the clone is gone. `golf-coach` remains.
+**Goal**: the PR is the landing. The clone stays. `main` is not merged.
 
-**Precondition**: P19 merged. Run this phase from `/Users/aaron/repo/golf-coach`, not from inside `M55`.
+**Precondition**: P19 opened the PR. Do not merge it. Do not delete `/Users/aaron/repo/M55` while that PR is unmerged.
 
-**Do**: `rm -rf /Users/aaron/repo/M55`. Move the board card to Done.
+**Do**: confirm the PR is open. Do not merge. Do not `rm -rf` the clone. Move the board card only if the plan’s last-phase board rule still applies without a merge.
 
 **Verify**:
 
 ```bash
-test ! -d /Users/aaron/repo/M55 && test -d /Users/aaron/repo/golf-coach
+test -d /Users/aaron/repo/M55 && test -d /Users/aaron/repo/golf-coach
 ```
 
 ---
@@ -534,3 +532,27 @@ Powder progress opens at `getTimeWindow`'s answer. A first open is All time. A v
 **For P19**: merge from `golf-coach` with C9. Do not stash M54. If git refuses, stop. Stay on `golf-coach` `main` after the merge.
 
 **For P20**: run from `golf-coach`, not from inside `M55`. Move the board card to Done.
+
+### P19 blocked (2026-12-27)
+
+Git refused the merge: M54’s dirty files in `golf-coach` overlap `m55`. Nothing was stashed or merged. `golf-coach` stayed on `main` at `7167c42`. `m55` stayed at `d94b5ea`.
+
+**User, 2026-12-27**: do not merge until the very end. Last phase. Just make a PR; do not try to merge into `main`.
+
+**For P19**: open a PR for `m55` against `MildTreeRat/golf-coach` `main`. Do not merge. Do not stash. Do not edit `golf-coach`. Push is allowed for the PR.
+
+**For P20**: last phase. Do not merge into `main`. Do not delete `/Users/aaron/repo/M55` while the PR is unmerged.
+
+### P19 blocked again (2026-12-27)
+
+P19 could not open the PR: `gh` at `~/.local/bin/gh` was not logged in. SSH already authenticated as MildTreeRat. `golf-coach` `main` stayed `7167c42`. Nothing was merged, stashed, or edited there.
+
+**User, 2026-12-27**: should be good to go now. You make the PR.
+
+**For P19**: `gh` should now be signed in. The agent pushes `m55` if needed and opens the PR against `MildTreeRat/golf-coach` `main`. Do not merge. Do not stash. Do not edit `golf-coach`. If `gh` is still unsigned, stop and ask.
+
+### P19 (2026-12-27)
+
+Resumed after the 13:49 start was cut off. `gh` was signed in as MildTreeRat. `m55` was pushed to `git@github.com:MildTreeRat/golf-coach.git` (the clone’s `origin` is the local `golf-coach` tree, which was not edited). PR: https://github.com/MildTreeRat/golf-coach/pull/1 — open, not merged. `golf-coach` stayed on `main` at `7167c42`. Nothing was stashed.
+
+**For P20**: confirm https://github.com/MildTreeRat/golf-coach/pull/1 is still open. Do not merge. Do not delete `/Users/aaron/repo/M55`. Move the board card only if the last-phase board rule still applies without a merge.
