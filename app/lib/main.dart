@@ -4,8 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/phone/phone.dart';
 import 'package:golf_app/src/rust/frb_generated.dart';
-import 'package:golf_app/src/screens/bag_screen.dart';
-import 'package:golf_app/src/screens/setup_screen.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/ui/shell.dart';
 import 'package:golf_app/src/ui/theme.dart';
@@ -102,8 +100,11 @@ class _Home extends StatelessWidget {
           body: Center(child: CircularProgressIndicator()),
         ),
         Stage.failed => _Failed(failure: model.failure ?? ''),
-        Stage.golfer => SetupScreen(model: model),
-        Stage.bag => BagScreen(model: model, onDone: model.finishSetup),
+        // Setup is no longer a lone screen: the shell and the ball are up, and
+        // Tutorials opens (D12). The name-and-hand screen is still reachable
+        // on the shell. [M56 P9]
+        Stage.golfer => Shell(model: model),
+        Stage.bag => Shell(model: model),
         Stage.ready => Shell(model: model),
       },
     );

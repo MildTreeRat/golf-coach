@@ -97,10 +97,11 @@ void main() {
   });
 
   group('the first screen', () {
-    testWidgets('with no golfer is setup', (tester) async {
+    testWidgets('with no golfer is setup, and the ball is up', (tester) async {
       await pumpApp(tester, FakeCore());
       expect(find.byType(SetupScreen), findsOneWidget);
-      expect(navBall, findsNothing);
+      expect(find.byType(Shell), findsOneWidget);
+      expect(navBall, findsOneWidget);
     });
 
     testWidgets(
