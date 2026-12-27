@@ -26,7 +26,7 @@
 |---|---|---|
 | **P0** | 🪟 This plan, folder `M55`, branch `m55`, and the board card | ✅ Done *(2026-12-27)* |
 | **P1** | 🪟 Named windows become a closed span | ✅ Done *(2026-12-27)* |
-| **P2** | 🪟 The default window is stored | ⬜ |
+| **P2** | 🪟 The default window is stored | ✅ Done *(2026-12-27)* |
 | **P3** | 🪟 Profile reads a named window | ⬜ |
 | **P4** | 🪟 The shot list reads that window | ⬜ |
 | **P5** | 🪟 Tape club progress reads a window | ⬜ |
@@ -378,3 +378,13 @@ Clone of committed `HEAD` `7167c42` is `/Users/aaron/repo/M55` on branch `m55`. 
 **For P3**, **P4**, **P5**, **P6**, **P8**, **P9**: call `span_for_window`. Do not compute midnight in the facade. Offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`. A stamp at either end is inside.
 
 **For P7**, **P10**, **P11**: each side of a comparison is one `span_for_window` call. All time stays `None`.
+
+### P2 (2026-12-27)
+
+`crate::time_window::{read, write}` stores the phone's default in `.app/time_window.json` as `{"window":"<name>"}`. A missing file reads All time. Last week writes and reads back Last week. A value that is not one of the four, or JSON that will not parse, is refused and the file is left as it was. `NamedWindow` is serde now, snake_case: `all_time`, `this_day`, `last_week`, `last_month`. The store is private, as `state` is; nothing in `api` calls it yet. The file stays home: the export walks `.app/` by name. `cargo test -p app time_window` passed (the five `time_window_*` lib tests).
+
+**For P3**, **P4**, **P5**, **P6**, **P8**, **P9**: the window a read takes is still the caller's. This store is the saved default, not the visit pick. Do not read the file inside a profile or drill cut.
+
+**For P12**: call `crate::time_window::read` and `write` from a new `api` function. The four serde names are the wire spellings. Absent is All time. A bad stored value is an error, not All time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. Settings words stay Rust's (C4).
+
+**For P13**, **P16**, **P17**: each visit starts at `read`'s answer. A visit pick does not call `write`.

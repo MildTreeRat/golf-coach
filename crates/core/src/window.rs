@@ -9,6 +9,7 @@
 //! spelled in. A stamp stored as `Z` and a phone at `-05:00` still share one local today.
 
 use contracts::Timestamp;
+use serde::{Deserialize, Serialize};
 
 use crate::profile::ProfileSpan;
 
@@ -17,7 +18,12 @@ use crate::profile::ProfileSpan;
 /// Last week is today and the six local days before it. Last month is today and the twenty-nine
 /// local days before it. Both counts include today, which is why the start is six and twenty-nine
 /// midnights back rather than seven and thirty.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+///
+/// Serde is here so the phone's preference file can name a window (M55 P2). The store matches
+/// these four spellings and refuses anything else; a missing file is still All time, which is
+/// the store's rule and not this enum's.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
 pub enum NamedWindow {
     AllTime,
     ThisDay,
