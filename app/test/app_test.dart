@@ -35,14 +35,20 @@ ThemeData themeOf(WidgetTester tester) =>
 
 void main() {
   testWidgets(
-    'the pages are Record, Improve, Profile and Settings, under the ball with no tab bar, and Record opens first',
+    'the pages are Record, Improve, Profile, Tutorials and Settings, under the ball with no tab bar, and Record opens first',
     (tester) async {
       await pumpReady(tester);
 
       expect(find.byType(NavigationBar), findsNothing);
       expect(navBall, findsOneWidget);
       final nav = tester.widget<GolfNav>(find.byType(GolfNav));
-      expect(nav.pages, ['Record', 'Improve', 'Profile', 'Settings']);
+      expect(nav.pages, [
+        'Record',
+        'Improve',
+        'Profile',
+        'Tutorials',
+        'Settings',
+      ]);
       expect(nav.current, 0);
       expect(tester.widget<IndexedStack>(find.byType(IndexedStack)).index, 0);
     },
@@ -55,10 +61,10 @@ void main() {
 
       await goTo(tester, 'Settings');
 
-      expect(tester.widget<GolfNav>(find.byType(GolfNav)).current, 3);
+      expect(tester.widget<GolfNav>(find.byType(GolfNav)).current, 4);
       final stack = tester.widget<IndexedStack>(find.byType(IndexedStack));
       expect(stack.index, ShellTab.settings.index);
-      expect(stack.children, hasLength(4));
+      expect(stack.children, hasLength(5));
       expect(find.byType(SettingsScreen), findsOneWidget);
 
       await goTo(tester, 'Record');

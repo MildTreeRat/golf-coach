@@ -12,8 +12,8 @@ import 'package:golf_app/src/ui/theme.dart';
 
 const pages = ['Record', 'Improve', 'Profile', 'Settings'];
 
-/// D6's five, Tutorials between Profile and Settings. The shell still has four until P8; this
-/// widget is measured for five on its own (M56 C4).
+/// D6's five, Tutorials between Profile and Settings. The shell has these five since P8; this
+/// widget was measured for five on its own (M56 C4).
 const fivePages = ['Record', 'Improve', 'Profile', 'Tutorials', 'Settings'];
 
 const pageButton = 'On the page';

@@ -4,11 +4,12 @@ import '../screens/improve_screen.dart';
 import '../screens/profile_screen.dart';
 import '../screens/record_screen.dart';
 import '../screens/settings_screen.dart';
+import '../screens/tutorials_screen.dart';
 import '../state/app_model.dart';
 import '../state/session.dart';
 import 'golf_nav.dart';
 
-/// The four pages (D6), Record first. [M50 P27]
+/// The five pages (D6), Record first. [M50 P27] [M56 P8]
 ///
 /// Each page is kept alive in an [IndexedStack], so a half-typed field or a scrolled list survives a
 /// look at another page, and the Record page's last card is still there after one. A club's shot on
@@ -16,6 +17,9 @@ import 'golf_nav.dart';
 ///
 /// **Improve is the second page** [M50 P17], in the place Drills held. The topic wizard and Collect
 /// photos are gone with that page (D5, D20).
+///
+/// **Tutorials is the fourth page** [M56 P8], between Profile and Settings (D6). The page is P6's
+/// [TutorialsScreen]; the ball already lays out five greens (P7, C4).
 ///
 /// **The golf ball is the navigation** [M46 P27], in place of the tab bar that stood in until then
 /// (the M46 plan's D15 and C18). [GolfNav] lies over the whole [Scaffold], so the open arc's scrim
@@ -48,6 +52,7 @@ enum ShellTab {
   record('Record'),
   improve('Improve'),
   profile('Profile'),
+  tutorials('Tutorials'),
   settings('Settings');
 
   const ShellTab(this.label);
@@ -127,6 +132,11 @@ class _ShellState extends State<Shell> {
                       model: widget.model,
                       active: _tab == ShellTab.profile,
                       span: _span,
+                    ),
+                    // The page lists `listTutorials` and opens the player. Titles come from the
+                    // rows, not from this shell (P6, C8).
+                    ShellTab.tutorials => TutorialsScreen(
+                      core: widget.model.core,
                     ),
                     // Told the same, since the shots since the last export move with every shot
                     // written.
