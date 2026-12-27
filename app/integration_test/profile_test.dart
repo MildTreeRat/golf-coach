@@ -159,6 +159,8 @@ void main() {
       expect(view.clubs.map((club) => club.club), ['7i']);
 
       final model = AppModel(core: core, phone: TestPhone(scratch.path));
+      // A fresh root is unseen, and P11 would cover the shell with the clip.
+      await core.markGettingStartedSeen(root: root);
       await tester.pumpWidget(GolfApp(model: model));
       await pumpUntil(tester, find.text('Aaron · 7i · Fundamentals'));
       await tester.pumpAndSettle();

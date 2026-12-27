@@ -179,6 +179,8 @@ void main() {
 
       final phone = TestPhone(scratch.path);
       final model = AppModel(core: const RustCore(), phone: phone);
+      // A fresh root is unseen, and P11 would cover the shell with the clip.
+      await const RustCore().markGettingStartedSeen(root: root);
       await tester.pumpWidget(GolfApp(model: model));
       await pumpUntil(tester, find.byType(RecordScreen));
       await pumpUntil(tester, find.text('Aaron · No club · Fundamentals'));

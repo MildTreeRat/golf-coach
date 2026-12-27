@@ -488,6 +488,8 @@ void main() {
           final root = '${scratch.path}/processed';
           const core = RustCore();
           await core.initState(root: root, installId: 'a1b2');
+          // A fresh root is unseen, and P11 would cover the shell with the clip.
+          await core.markGettingStartedSeen(root: root);
           final golfer = await core.createGolfer(
             root: root,
             name: 'Aaron',

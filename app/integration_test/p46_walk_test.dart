@@ -212,6 +212,8 @@ void main() {
         phone: const ChannelPhone(),
         random: Random(46),
       );
+      // A fresh root is unseen, and P11 would cover setup with the clip.
+      await core.markGettingStartedSeen(root: root);
       await tester.pumpWidget(GolfApp(model: model));
       await pumpUntil(tester, find.byType(SetupScreen));
       await tester.enterText(find.byType(TextField), name);

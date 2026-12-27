@@ -480,6 +480,8 @@ void main() {
         final phone = GearFlowPhone(scratch.path)
           ..photo = await greyPhoto(scratch);
         final model = AppModel(core: core, phone: phone, random: Random(38));
+        // A fresh root is unseen, and P11 would cover setup with the clip.
+        await skipGettingStarted(scratch.path);
         await tester.pumpWidget(GolfApp(model: model));
 
         // Setup: a golfer, and the 7 iron typed in as the usual golfer does first.
@@ -894,9 +896,7 @@ void main() {
         );
         await tester.pumpAndSettle();
         expect(grades, findsOneWidget);
-        report.writeln(
-          '- grade body: $heading, $shotsLine; no stats drawer',
-        );
+        report.writeln('- grade body: $heading, $shotsLine; no stats drawer');
         await screenshot(tester, binding, 'gear_flow_grades');
 
         // Impact: Rust's face map of the ten placed strikes, laid on the drawn face.

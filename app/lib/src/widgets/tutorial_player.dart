@@ -33,20 +33,27 @@ String? captionAt(Duration position, List<TutorialCaption> captions) {
   return current.text;
 }
 
-/// Push the player full screen. Completes when Close pops it.
+/// Push the player full screen. Completes when Close pops it, or Skip when
+/// [offerSkip] is set.
 ///
 /// Later phases open a clip this way: P6 from the Tutorials page, P11 on
-/// first launch, P12 from a question mark. Skip, and writing C2, stay with
-/// those callers (D5).
+/// first launch, P12 from a question mark. Writing C2 stays with those
+/// callers (D5). First launch offers Skip beside Close; a replay from the
+/// Tutorials tab does not, because that phone has already seen the clip.
 Future<void> openTutorialPlayer(
   BuildContext context, {
   required TutorialView tutorial,
   List<TutorialCaption> captions = const [],
+  bool offerSkip = false,
 }) {
   return Navigator.of(context).push<void>(
     MaterialPageRoute(
       fullscreenDialog: true,
-      builder: (_) => TutorialPlayer(tutorial: tutorial, captions: captions),
+      builder: (_) => TutorialPlayer(
+        tutorial: tutorial,
+        captions: captions,
+        offerSkip: offerSkip,
+      ),
     ),
   );
 }
@@ -68,12 +75,17 @@ class TutorialPlayer extends StatefulWidget {
     super.key = const ValueKey('tutorial-player'),
     required this.tutorial,
     this.captions = const [],
+    this.offerSkip = false,
   });
 
   final TutorialView tutorial;
   final List<TutorialCaption> captions;
 
+  /// First launch offers Skip as well as Close (D5). A replay does not.
+  final bool offerSkip;
+
   static const closeLabel = 'Close';
+  static const skipLabel = 'Skip';
   static const replayLabel = 'Replay';
 
   @override
@@ -141,13 +153,20 @@ class _TutorialPlayerState extends State<TutorialPlayer> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Align(
-              alignment: Alignment.centerLeft,
-              child: TextButton(
-                key: const ValueKey('tutorial-close'),
-                onPressed: _close,
-                child: const Text(TutorialPlayer.closeLabel),
-              ),
+            Row(
+              children: [
+                TextButton(
+                  key: const ValueKey('tutorial-close'),
+                  onPressed: _close,
+                  child: const Text(TutorialPlayer.closeLabel),
+                ),
+                if (widget.offerSkip)
+                  TextButton(
+                    key: const ValueKey('tutorial-skip'),
+                    onPressed: _close,
+                    child: const Text(TutorialPlayer.skipLabel),
+                  ),
+              ],
             ),
             Expanded(
               child: Center(

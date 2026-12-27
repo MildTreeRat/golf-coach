@@ -7,6 +7,7 @@ import 'package:golf_app/src/rust/frb_generated.dart';
 import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/ui/shell.dart';
 import 'package:golf_app/src/ui/theme.dart';
+import 'package:golf_app/src/widgets/tutorial_player.dart';
 
 Future<void> main() async {
   await RustLib.init();
@@ -103,11 +104,80 @@ class _Home extends StatelessWidget {
         // Setup is no longer a lone screen: the shell and the ball are up, and
         // Tutorials opens (D12). The name-and-hand screen is still reachable
         // on the shell. [M56 P9]
-        Stage.golfer => Shell(model: model),
-        Stage.bag => Shell(model: model),
-        Stage.ready => Shell(model: model),
+        // Getting-started plays full screen before that shell, once, even if
+        // a golfer already exists (D5). [M56 P11]
+        Stage.golfer => _FirstLaunch(model: model),
+        Stage.bag => _FirstLaunch(model: model),
+        Stage.ready => _FirstLaunch(model: model),
       },
     );
+  }
+}
+
+/// Plays getting-started once on an unseen phone, then the shell (D5). [M56 P11]
+///
+/// Unseen is [GolfCore.gettingStartedSeen] answering `false`. Skip or Close
+/// writes C2, and a later launch that reads `true` does not auto-play. A
+/// refused file is a [Refusal], not unseen: this does not guess, and does
+/// not rewrite until Skip or Close (P3). The Tutorials tab can still play
+/// the clip after it has been seen.
+class _FirstLaunch extends StatefulWidget {
+  const _FirstLaunch({required this.model});
+
+  final AppModel model;
+
+  @override
+  State<_FirstLaunch> createState() => _FirstLaunchState();
+}
+
+class _FirstLaunchState extends State<_FirstLaunch> {
+  var _ready = false;
+  var _started = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _open());
+  }
+
+  Future<void> _open() async {
+    if (_started) return;
+    _started = true;
+    final model = widget.model;
+    try {
+      final seen = await model.core.gettingStartedSeen(root: model.root);
+      if (!seen && mounted) {
+        final rows = await model.core.listTutorials();
+        TutorialView? row;
+        for (final candidate in rows) {
+          if (candidate.id == 'getting_started') {
+            row = candidate;
+            break;
+          }
+        }
+        if (row != null && mounted) {
+          await openTutorialPlayer(context, tutorial: row, offerSkip: true);
+          try {
+            await model.core.markGettingStartedSeen(root: model.root);
+          } on Refusal {
+            // The clip was dismissed. A failed write leaves the next launch
+            // unseen rather than guessing that it was stored.
+          }
+        }
+      }
+    } on Refusal {
+      // A refused seen-file is not unseen. Do not auto-play, and do not
+      // rewrite (P3).
+    }
+    if (mounted) setState(() => _ready = true);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_ready) {
+      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+    }
+    return Shell(model: widget.model);
   }
 }
 

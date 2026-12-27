@@ -152,6 +152,8 @@ void main() {
 
       final phone = WholeFlowPhone(scratch.path);
       final model = AppModel(core: core, phone: phone);
+      // A fresh root is unseen, and P11 would cover setup with the clip.
+      await skipGettingStarted(scratch.path);
       await tester.pumpWidget(GolfApp(model: model));
 
       // Setup, from nothing: the install id is minted, then a golfer and a bag through the widgets.

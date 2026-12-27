@@ -182,6 +182,8 @@ void main() {
 
       final phone = ExportPhone(scratch.path);
       final model = AppModel(core: core, phone: phone);
+      // A fresh root is unseen, and P11 would cover the shell with the clip.
+      await core.markGettingStartedSeen(root: root);
       await tester.pumpWidget(GolfApp(model: model));
       await pumpUntil(tester, find.text('Aaron · 7i · Fundamentals'));
       await tester.pumpAndSettle();

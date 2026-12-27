@@ -291,6 +291,8 @@ void main() {
 
       final phone = DrillPhone(scratch.path);
       final model = AppModel(core: core, phone: phone);
+      // A fresh root is unseen, and P11 would cover the shell with the clip.
+      await skipGettingStarted(scratch.path);
       await tester.pumpWidget(GolfApp(model: model));
       await waitFor(tester, () => navBall.evaluate().isNotEmpty);
       await tester.pumpAndSettle();

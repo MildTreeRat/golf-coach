@@ -62,9 +62,11 @@ class FakeCore implements GolfCore {
     ),
   ];
 
-  /// Whether getting-started has been seen. Absent is unseen (C2). A test
-  /// that wants a phone that already closed the clip sets this true.
-  bool gettingStartedSeenStored = false;
+  /// Whether getting-started has been seen. Absent is unseen (C2). Widget
+  /// tests of the rest of the app start seen: P11 auto-plays on an unseen
+  /// phone, and the player's position timer never settles, so
+  /// `pumpAndSettle` would hang. A first-launch test sets this false.
+  bool gettingStartedSeenStored = true;
 
   /// What `list_tutorials` answers, in D4's order. The sixteen rows are the
   /// registry's titles, groups and clips. A test that wants another row

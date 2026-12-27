@@ -3,6 +3,8 @@
 
 import 'dart:io';
 
+import 'package:golf_app/src/core/core_api.dart';
+
 // Where an integration test finds the repo's inputs and leaves its outputs, and what it calls the host it
 // ran on. [M38 P30]
 //
@@ -35,4 +37,11 @@ void printReport(Object report) {
   for (final line in '$report'.split('\n')) {
     print(line);
   }
+}
+
+/// Existing walks are not the first-launch clip. A fresh root is unseen, so a
+/// test that pumps the app marks seen first, or P11 covers the screen it is
+/// testing. [M56 P11]
+Future<void> skipGettingStarted(String documents) {
+  return const RustCore().markGettingStartedSeen(root: '$documents/processed');
 }

@@ -78,6 +78,10 @@ void main() {
       addTearDown(() => scratch.delete(recursive: true));
       final phone = ScratchPhone(scratch.path);
       final model = AppModel(core: const RustCore(), phone: phone);
+      // A fresh root is unseen, and P11 would cover setup with the clip.
+      await const RustCore().markGettingStartedSeen(
+        root: '${scratch.path}/processed',
+      );
 
       await tester.pumpWidget(GolfApp(model: model));
       await pumpUntil(tester, find.byType(SetupScreen));
