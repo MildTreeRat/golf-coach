@@ -451,3 +451,31 @@ pub fn powder_category_progress(
 ) -> Result<PowderProgressView, String> {
     crate::powder::category_progress(&root, &player_id, &category)
 }
+
+/// [`powder_category_progress`] inside a named window at `now`, in the phone's `offset_minutes` east
+/// of UTC. [M55 P9]
+///
+/// All time is [`powder_category_progress`]: no cut. Every other window is `span_for_window`'s closed
+/// span, so this call does not invent midnight. A divot is kept when its `captured_at` is inside,
+/// whether Record stored it or Improve counted it (C6). The pool and the diagram use only those
+/// divots. Each club's level row stays that club's current drill, because the ladder still scores
+/// the baseline (D7). The window is the caller's, not the saved default: a visit pick does not read
+/// `.app/time_window.json`. A time that is not RFC 3339 with an offset is the refusal, as every
+/// other `now` is.
+pub fn powder_category_progress_for_window(
+    root: String,
+    player_id: String,
+    category: String,
+    window: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<PowderProgressView, String> {
+    crate::powder::category_progress_for_window(
+        &root,
+        &player_id,
+        &category,
+        window,
+        &now,
+        offset_minutes,
+    )
+}

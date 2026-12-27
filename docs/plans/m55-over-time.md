@@ -33,7 +33,7 @@
 | **P6** | 🪟 Tape category progress reads a window | ✅ Done *(2026-12-27)* |
 | **P7** | 🪟 Tape compares two windows | ✅ Done *(2026-12-27)* |
 | **P8** | 🪟 Powder club progress reads a window | ✅ Done *(2026-12-27)* |
-| **P9** | 🪟 Powder category progress reads a window | ⬜ |
+| **P9** | 🪟 Powder category progress reads a window | ✅ Done *(2026-12-27)* |
 | **P10** | 🪟 Powder compares two windows | ⬜ |
 | **P11** | 🪟 Profile compares two windows | ⬜ |
 | **P12** | 🍎 Settings holds the default window | ⬜ |
@@ -454,3 +454,11 @@ The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.
 **For P10**: each side of a powder comparison is one `span_for_window` call, then that club's divots (or the category pool) cut on `captured_at`. All time stays `None`. Withhold if either side is short of the same floor of 10, naming which.
 
 **For P17**: call `powder_progress_for_window`. `powder_progress` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store. Improve still shows `Baseline: n of 10`; progress never did. Hide nothing extra on the progress view for that line. Category progress is P9's cut.
+
+### P9 (2026-12-27)
+
+`powder_category_progress_for_window` takes a named window, `now`, and offset minutes east of UTC, and cuts a category's pooled divots through `span_for_window` on `captured_at`. All time is today's `powder_category_progress`. `powder_category_progress` itself is unchanged. The diagram uses only divots in the window. Each club's level row stays that club's current drill, because the ladder still scores the baseline. A category has no judged history of its own. The window is the caller's; the store is not read. Bindings were not regenerated. `cargo test -p app powder_progress` passed, including `powder_progress_category_this_day_pools_only_divots_inside_and_all_time_keeps_them`. `cargo test -p app --test powder_progress` also passed (16 tests).
+
+**For P10**: each side of a powder comparison is one `span_for_window` call, then that club's divots (or the category pool) cut on `captured_at`. All time stays `None`. Withhold if either side is short of the same floor of 10, naming which. Club progress and category progress both cut on `captured_at`; a comparison of a club uses that club's divots, a comparison of a category uses the pool.
+
+**For P17**: call `powder_category_progress_for_window` as well as `powder_progress_for_window`. `powder_category_progress` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store.

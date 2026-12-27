@@ -12,10 +12,11 @@ use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
 use app::api::powder::{
-    declare_no_divot, fresh_powder_baseline, pick_divot, powder_category_progress, powder_clubs,
-    powder_progress, powder_progress_for_window, start_powder, PowderBar, PowderClubRow,
-    PowderClubView, PowderHistoryRow, PowderIn, PowderOutcome, PowderProgressView,
-    PowderStage as StageView, PowderStatus, PowderView, StripSpan, StripView,
+    declare_no_divot, fresh_powder_baseline, pick_divot, powder_category_progress,
+    powder_category_progress_for_window, powder_clubs, powder_progress, powder_progress_for_window,
+    start_powder, PowderBar, PowderClubRow, PowderClubView, PowderHistoryRow, PowderIn,
+    PowderOutcome, PowderProgressView, PowderStage as StageView, PowderStatus, PowderView,
+    StripSpan, StripView,
 };
 use app::api::profile::NamedWindow;
 use app::api::setup::{create_golfer, init_state, set_bag_slot, Handedness as Hand};
@@ -153,6 +154,18 @@ impl Phone {
     fn category_view(&self, category: &str) -> PowderProgressView {
         powder_category_progress(self.root.clone(), "aaron".into(), category.into())
             .expect("a category's view")
+    }
+
+    fn category_window(&self, category: &str, window: NamedWindow) -> PowderProgressView {
+        powder_category_progress_for_window(
+            self.root.clone(),
+            "aaron".into(),
+            category.into(),
+            window,
+            NOW.into(),
+            -300,
+        )
+        .expect("a category's windowed view")
     }
 
     fn store(&self) -> PowderStore {
@@ -884,4 +897,40 @@ fn powder_progress_this_day_drops_a_divot_outside_and_all_time_keeps_it() {
     );
     assert_eq!(today.window_line, all_time.window_line);
     assert_eq!(today.history, all_time.history);
+}
+
+/// A category window pools only divots inside it. All time matches today's category view. Each
+/// club's level row stays current, because the ladder still scores the baseline. [M55 P9]
+#[test]
+fn powder_progress_category_this_day_pools_only_divots_inside_and_all_time_keeps_them() {
+    let phone = Phone::new(Hand::Right, &["6i", "7i"]);
+    phone.photo_at("7i", "2026-11-13T18:00:00-05:00", read(&[(1.0, 3.0)]));
+    for n in 1..10 {
+        let club = if n % 2 == 0 { "7i" } else { "6i" };
+        phone.photo_at(
+            club,
+            &format!("2026-11-14T08:{:02}:00-05:00", n),
+            read(&[(1.0, 3.0)]),
+        );
+    }
+
+    let all_time = phone.category_view("mid_iron");
+    assert_eq!(all_time.bars.len(), 10);
+
+    let named_all = phone.category_window("mid_iron", NamedWindow::AllTime);
+    assert_eq!(
+        named_all, all_time,
+        "All time is today's powder_category_progress"
+    );
+
+    let today = phone.category_window("mid_iron", NamedWindow::ThisDay);
+    assert_eq!(today.bars.len(), 9, "yesterday is not a This day bar");
+    assert!(
+        today.bars.iter().all(|bar| bar.strike_id != "a1b2-1"),
+        "yesterday's divot is off the diagram"
+    );
+    assert_eq!(
+        today.clubs, all_time.clubs,
+        "each club's level row stays current"
+    );
 }
