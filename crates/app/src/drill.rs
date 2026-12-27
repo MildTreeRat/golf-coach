@@ -1985,6 +1985,41 @@ pub(crate) fn category_progress(
     player_id: &str,
     category: &str,
 ) -> Result<ProgressView, String> {
+    category_progress_cut(root, player_id, category, None)
+}
+
+/// [`category_progress`] inside a named window. All time is [`category_progress`]. Every other
+/// window is [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P6]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+/// The cut is the strike's `captured_at`. A stamp at either end is inside.
+pub(crate) fn category_progress_for_window(
+    root: &str,
+    player_id: &str,
+    category: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<ProgressView, String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => category_progress(root, player_id, category),
+        Some(span) => category_progress_cut(root, player_id, category, Some(span)),
+    }
+}
+
+/// The walk [`category_progress`] and [`category_progress_for_window`] share. `span` of `None` is
+/// all time. A category has no judged history of its own; its clubs' level rows stay current, as a
+/// club's circle and level line do.
+fn category_progress_cut(
+    root: &str,
+    player_id: &str,
+    category: &str,
+    span: Option<ProfileSpan>,
+) -> Result<ProgressView, String> {
     let _one_at_a_time = one_writer();
     let wire = category;
     let category: ClubCategory = serde_json::from_value(serde_json::Value::from(wire))
@@ -1994,11 +2029,12 @@ pub(crate) fn category_progress(
     // Pooled across clubs, store order is not quite photo order: a strike waiting for a tap is
     // stored when it is resolved, which can follow another club's photo (the plan's P18 finding 6).
     // So the pool is put in the order the photos were taken, stably, before the pattern's window
-    // reads its last 20.
+    // reads its last 20. The window cuts that pool on `captured_at`; a stamp at either end is inside.
     let mut strikes: Vec<&TapeStrike> = record
         .strikes
         .iter()
         .filter(|strike| category_of(strike.club) == category)
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
         .collect();
     strikes.sort_by(|a, b| a.captured_at.cmp(&b.captured_at));
     let mut view = progress(

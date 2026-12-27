@@ -30,7 +30,7 @@
 | **P3** | 🪟 Profile reads a named window | ✅ Done *(2026-12-27)* |
 | **P4** | 🪟 The shot list reads that window | ✅ Done *(2026-12-27)* |
 | **P5** | 🪟 Tape club progress reads a window | ✅ Done *(2026-12-27)* |
-| **P6** | 🪟 Tape category progress reads a window | ⬜ |
+| **P6** | 🪟 Tape category progress reads a window | ✅ Done *(2026-12-27)* |
 | **P7** | 🪟 Tape compares two windows | ⬜ |
 | **P8** | 🪟 Powder club progress reads a window | ⬜ |
 | **P9** | 🪟 Powder category progress reads a window | ⬜ |
@@ -424,3 +424,13 @@ The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.
 **For P7**: each side of a comparison is one `span_for_window` call, then the same placed-and-aimed strikes the pattern reads. All time stays `None`. Withhold if either side has fewer than 10 placed strikes aimed at centre.
 
 **For P16**: call `drill_progress_for_window`. `drill_progress` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store. Improve still shows `Baseline: n of 10`; progress never did. Hide nothing extra on the progress view for that line. Category progress is P6's cut.
+
+### P6 (2026-12-27)
+
+`category_progress_for_window` takes a named window, `now`, and offset minutes east of UTC, and cuts a category's pooled strikes through `span_for_window` on `captured_at`. All time is today's `category_progress`. `category_progress` itself is unchanged. Dots, the pattern and the heat map use only strikes in the window. Each club's level row stays that club's current drill, because the ladder still scores the baseline. A category has no judged history of its own. The window is the caller's; the store is not read. Bindings were not regenerated. `cargo test -p app drill_progress` passed, including `drill_progress_category_this_day_pools_only_strikes_inside_and_all_time_keeps_them`. `cargo test -p app --test drill_progress` also passed (15 tests).
+
+**For P7**: each side of a comparison is one `span_for_window` call, then the same placed-and-aimed strikes the pattern reads. All time stays `None`. Withhold if either side has fewer than 10 placed strikes aimed at centre. Club progress and category progress both cut on `captured_at`; a comparison of a club uses that club's strikes, a comparison of a category uses the pool.
+
+**For P9**: `powder_category_progress` is still all time. Cut the pool with `span_for_window` on each divot's capture stamp, the same way this phase cut tape's category pool. Do not compute midnight in the facade. The window a read takes is still the caller's. Do not read `.app/time_window.json` inside a drill cut. A category has no judged history of its own; its clubs' level rows stay current.
+
+**For P16**: call `category_progress_for_window` as well as `drill_progress_for_window`. `category_progress` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store.
