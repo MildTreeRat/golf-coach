@@ -12,14 +12,24 @@ import 'package:golf_app/src/ui/theme.dart';
 
 const pages = ['Record', 'Improve', 'Profile', 'Settings'];
 
+/// D6's five, Tutorials between Profile and Settings. The shell still has four until P8; this
+/// widget is measured for five on its own (M56 C4).
+const fivePages = ['Record', 'Improve', 'Profile', 'Tutorials', 'Settings'];
+
 const pageButton = 'On the page';
 
 /// The ball and a page under it, in the shell's arrangement: the page first, the ball over it.
 class Host extends StatefulWidget {
-  const Host({super.key, required this.current, required this.log});
+  const Host({
+    super.key,
+    required this.current,
+    required this.log,
+    required this.pages,
+  });
 
   final int current;
   final Log log;
+  final List<String> pages;
 
   @override
   State<Host> createState() => _HostState();
@@ -45,7 +55,7 @@ class _HostState extends State<Host> {
           ),
         ),
         GolfNav(
-          pages: pages,
+          pages: widget.pages,
           current: _current,
           onSelected: (index) {
             widget.log.chosen.add(index);
@@ -63,6 +73,7 @@ Future<Log> pumpNav(
   int current = 0,
   Size size = const Size(375, 812),
   double bottom = 34,
+  List<String> shown = pages,
 }) async {
   tester.view
     ..physicalSize = size * 3
@@ -73,7 +84,7 @@ Future<Log> pumpNav(
   await tester.pumpWidget(
     MaterialApp(
       theme: golfTheme(Brightness.dark),
-      home: Host(current: current, log: log),
+      home: Host(current: current, log: log, pages: shown),
     ),
   );
   return log;
@@ -367,6 +378,135 @@ void main() {
 
       expect(tester.takeException(), isNull);
       for (final page in pages) {
+        expect(
+          tester.getRect(find.text(page)).width,
+          lessThanOrEqualTo(tester.getRect(green(page)).width),
+          reason: page,
+        );
+      }
+    },
+  );
+
+  testWidgets(
+    'five greens fan left to right, each a button VoiceOver names, and a tap on each chooses that page',
+    (tester) async {
+      final log = await pumpNav(tester, shown: fivePages, current: 3);
+      await open(tester);
+
+      final centres = [
+        for (final page in fivePages) tester.getCenter(green(page)),
+      ];
+      for (var i = 1; i < centres.length; i++) {
+        expect(centres[i].dx, greaterThan(centres[i - 1].dx));
+      }
+      // An arc: the middle green highest, the pair beside it level, the outer two lowest and level.
+      expect(centres[2].dy, lessThan(centres[1].dy));
+      expect(centres[1].dy, lessThan(centres[0].dy));
+      expect(centres[3].dy, centres[1].dy);
+      expect(centres[4].dy, centres[0].dy);
+
+      for (final (i, page) in fivePages.indexed) {
+        expect(
+          tester.getSemantics(green(page)),
+          isSemantics(
+            label: page,
+            isButton: true,
+            isSelected: i == 3,
+            hasTapAction: true,
+          ),
+          reason: page,
+        );
+        expect(
+          find.descendant(of: green(page), matching: find.text(page)),
+          findsOneWidget,
+          reason: '$page\'s flag',
+        );
+      }
+
+      for (final (i, page) in fivePages.indexed) {
+        if (i > 0) {
+          await open(tester);
+        }
+        await tester.tap(green(page));
+        await tester.pumpAndSettle();
+        expect(log.chosen.last, i, reason: page);
+        expect(green(page), findsNothing);
+      }
+      expect(log.chosen, [0, 1, 2, 3, 4]);
+    },
+  );
+
+  testWidgets(
+    'while five greens are open, VoiceOver finds each page name on its green and not on the page under the scrim',
+    (tester) async {
+      final onPage = find.semantics.byLabel(pageButton);
+      await pumpNav(tester, shown: fivePages);
+      expect(onPage, findsOne);
+
+      tester.semantics.tap(find.semantics.byLabel(GolfNav.ballLabel));
+      await tester.pumpAndSettle();
+      expect(onPage, findsNothing);
+      for (final page in fivePages) {
+        expect(find.semantics.byLabel(page), findsOne, reason: page);
+      }
+    },
+  );
+
+  for (final (width, height, bottom) in [
+    (320.0, 568.0, 0.0),
+    (375.0, 812.0, 34.0),
+    (430.0, 932.0, 34.0),
+  ]) {
+    testWidgets(
+      'at $width points wide, five greens overflow nothing, and every green is a whole touch target on the screen, clear of the others and of the ball',
+      (tester) async {
+        await pumpNav(
+          tester,
+          size: Size(width, height),
+          bottom: bottom,
+          shown: fivePages,
+        );
+        await open(tester);
+        expect(tester.takeException(), isNull);
+
+        final screen = Offset.zero & Size(width, height - bottom);
+        final ballBox = tester.getRect(
+          find.byKey(const ValueKey('golf-nav-ball')),
+        );
+        expect(screen.contains(ballBox.bottomRight), isTrue);
+        final boxes = [
+          for (final page in fivePages) tester.getRect(green(page)),
+        ];
+        for (final (i, box) in boxes.indexed) {
+          expect(box.width, greaterThanOrEqualTo(touchTarget), reason: '$i');
+          expect(box.height, greaterThanOrEqualTo(touchTarget), reason: '$i');
+          expect(box.left, greaterThanOrEqualTo(0), reason: '$i');
+          expect(box.right, lessThanOrEqualTo(width), reason: '$i');
+          expect(box.top, greaterThanOrEqualTo(0), reason: '$i');
+          expect(box.overlaps(ballBox), isFalse, reason: '$i and the ball');
+          for (final other in boxes.skip(i + 1)) {
+            expect(box.overlaps(other), isFalse, reason: '$i and another');
+          }
+        }
+      },
+    );
+  }
+
+  testWidgets(
+    'at 320 points wide, twice the text size, and five greens, the flags shrink their names rather than overflow',
+    (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpNav(
+        tester,
+        size: const Size(320, 568),
+        bottom: 0,
+        shown: fivePages,
+      );
+      await open(tester);
+
+      expect(tester.takeException(), isNull);
+      for (final page in fivePages) {
         expect(
           tester.getRect(find.text(page)).width,
           lessThanOrEqualTo(tester.getRect(green(page)).width),

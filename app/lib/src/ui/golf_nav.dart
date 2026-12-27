@@ -45,7 +45,8 @@ class GolfNav extends StatefulWidget {
   });
 
   /// Each page's name, in the arc's order from left to right. Each green's flag shows it, and it is
-  /// the green's semantics label (C18). The layout is measured for four; more are not checked to fit.
+  /// the green's semantics label (C18). The layout is measured for four and for five (M56 C4); more
+  /// are not checked to fit.
   final List<String> pages;
 
   /// The index into [pages] of the page shown, whose flag is marked.
@@ -88,6 +89,12 @@ const _edge = 4.0;
 /// these sizes, each outer green's box overlaps its neighbour's by 16 pt across and 13 pt down, so a
 /// tap near the edge could be answered by the wrong page. Spaced across, no box reaches the next for any width, and the circle
 /// still makes the arc.
+///
+/// **Five greens still fit that spacing** (M56 C4). At 320 pt the five share `(320 - 8) / 5 = 62.4`
+/// pt, so each green is 60.4 across, still a [touchTarget]. The outer cups sit 124.8 pt either side
+/// of the ball and 70.9 pt above it, so the green's foot clears the ball's 56 pt target. A sixth
+/// would be `(320 - 8) / 6 = 52` pt of spacing and a 50 pt green, under the target, which is why
+/// five is the count this measurement stops at.
 const _greenWidthMost = 64.0;
 const _spacingMost = 76.0;
 
