@@ -76,12 +76,23 @@
 //!
 //! **Not here** (D14): no pattern, no suggestion, and no recentre or differential stage. So
 //! [`BlockResult::at_widest_out`] is set for a powder block as for a tape one, and means nothing here.
+//!
+//! # The low-point spread is a comparison's number, not a pattern
+//!
+//! [`low_point_spread`] is the median distance of each estimated low point from their mean, the
+//! one-axis analogue of the tape's [`crate::drill::pattern`] spread (M55 D9). It is taken over every
+//! divot it is given, not a last-20 window: the powder drill has no pattern, and the progress
+//! diagram draws every divot in a named window. `None` below [`RATE_MINIMUM_N`] divots, never an
+//! estimate of a spread (ADR-010 §2). A strike with no divot, declared or not read, has no low
+//! point and is left out. The ladder still judges the start, never this number.
 
 use contracts::intent::ClubCategory;
 use contracts::powder::{offers, window_in, PowderSource, PowderStrike, WINDOWS_IN};
+use contracts::strike::RATE_MINIMUM_N;
 use contracts::ContractError;
 
 use crate::drill::{judge_block_by, start_level_by, BlockResult};
+use crate::stats;
 
 /// Did the strike's divot start inside a window of `window_in` inches after the line (C5)? Inside is
 /// `0 ≤ divot_start_in ≤ window_in`, **inclusive** at both edges, and reads the start alone (the module
@@ -126,6 +137,22 @@ pub fn low_point_estimate(strike: &PowderStrike) -> Option<f64> {
         }
         Some(PowderSource::DeclaredNoDivot) | None => None,
     }
+}
+
+/// How widely the estimated low points sit, inches: the median of each one's distance from their
+/// mean (the module doc). `None` below [`RATE_MINIMUM_N`] divots.
+///
+/// Takes whatever strikes it is given, so a club's comparison passes the club's and a category's
+/// passes the pool. [M55 P10]
+pub fn low_point_spread<'a>(strikes: impl IntoIterator<Item = &'a PowderStrike>) -> Option<f64> {
+    let points: Vec<f64> = strikes.into_iter().filter_map(low_point_estimate).collect();
+    let minimum = usize::try_from(RATE_MINIMUM_N).unwrap_or(usize::MAX);
+    if points.len() < minimum {
+        return None;
+    }
+    let (mean, _) = stats::mean_and_sd(&points)?;
+    let from_centre: Vec<f64> = points.iter().map(|point| (point - mean).abs()).collect();
+    stats::percentile(&from_centre, 0.5)
 }
 
 /// The level a club's baseline starts its ladder at (C6, ADR-038 clause 8): the **narrowest** window

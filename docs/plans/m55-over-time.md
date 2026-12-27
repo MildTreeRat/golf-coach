@@ -34,7 +34,7 @@
 | **P7** | 🪟 Tape compares two windows | ✅ Done *(2026-12-27)* |
 | **P8** | 🪟 Powder club progress reads a window | ✅ Done *(2026-12-27)* |
 | **P9** | 🪟 Powder category progress reads a window | ✅ Done *(2026-12-27)* |
-| **P10** | 🪟 Powder compares two windows | ⬜ |
+| **P10** | 🪟 Powder compares two windows | ✅ Done *(2026-12-27)* |
 | **P11** | 🪟 Profile compares two windows | ⬜ |
 | **P12** | 🍎 Settings holds the default window | ⬜ |
 | **P13** | 🍎 Profile shows the window and the comparison | ⬜ |
@@ -462,3 +462,11 @@ The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.
 **For P10**: each side of a powder comparison is one `span_for_window` call, then that club's divots (or the category pool) cut on `captured_at`. All time stays `None`. Withhold if either side is short of the same floor of 10, naming which. Club progress and category progress both cut on `captured_at`; a comparison of a club uses that club's divots, a comparison of a category uses the pool.
 
 **For P17**: call `powder_category_progress_for_window` as well as `powder_progress_for_window`. `powder_category_progress` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store.
+
+### P10 (2026-12-27)
+
+`powder_compare` takes two named windows, `now`, and offset minutes east of UTC, and answers each side's low-point spread and the change. `powder_category_compare` does the same over a category's pool. Each side is one `span_for_window` call, then that club's divots (or the category pool) cut on `captured_at`. All time is no cut. The spread is `analysis::powder::low_point_spread`: the median distance of each estimated low point from their mean, over every divot in the window. There is no last-20 cap, because the powder drill has no pattern and the diagram draws every divot. A "No divot" and a strike not read have no low point and do not count. Withheld if either side has fewer than 10 divots; the sentence names the short window. The same window twice is allowed, and the change is then zero. The windows are the caller's; the store is not read. Bindings were not regenerated. `cargo test -p app powder_compare` passed, including `powder_compare_pins_a_drop_in_spread`, `powder_compare_same_window_twice`, and `powder_compare_withhold_names_the_short_side`. `cargo test -p app --test powder_compare` also passed (4 tests).
+
+**For P11**: each side of a profile comparison is one `graded_profile_for_window` (or the same span path). All time stays today's all-time profile. Withhold if either side is short of the grade floor already used for that number.
+
+**For P17**: call `powder_compare` and `powder_category_compare`. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store. Default Compare picks are This day vs Last week (D8). `PowderCompareView` carries each side's spread, the change, the sentences, and `withheld` when a side is short. Dart shows those strings and works out no inch. The side line always says "(estimated)".

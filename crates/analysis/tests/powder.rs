@@ -14,7 +14,9 @@
 use analysis::drill::{
     counted, judge_block_by, level_or_widest, start_level_by, BlockResult, LadderStep,
 };
-use analysis::powder::{ball_first, inside, judge_block, low_point_estimate, start_level};
+use analysis::powder::{
+    ball_first, inside, judge_block, low_point_estimate, low_point_spread, start_level,
+};
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{crop_file, strike_id, BASELINE_HOLDS, BLOCK_SIZE, MOVE_IN_AT, MOVE_OUT_AT};
 use contracts::intent::ClubCategory;
@@ -602,5 +604,41 @@ fn the_powder_block_and_baseline_are_the_shared_rhythm_over_the_table_and_inside
             WINDOWS_IN.len(),
             powder_inside
         )
+    );
+}
+
+/// Nine divots have no spread; ten do. A "No divot" and a strike not read add nothing. A pick
+/// counts as a divot. [M55 P10]
+#[test]
+fn low_point_spread_needs_ten_divots_and_leaves_out_a_strike_with_none() {
+    let nine: Vec<PowderStrike> = (1..=9).map(|n| divot(n, 1.0)).collect();
+    assert_eq!(low_point_spread(nine.iter()), None);
+
+    let ten: Vec<PowderStrike> = (1..=10).map(|n| divot(n, 1.0)).collect();
+    assert_eq!(
+        low_point_spread(ten.iter()),
+        Some(0.0),
+        "ten identical low points sit on their mean"
+    );
+
+    let mut mixed = ten.clone();
+    mixed.push(declared(11));
+    mixed.push(not_read(12, PowderNotRead::NoNewDivot));
+    assert_eq!(
+        low_point_spread(mixed.iter()),
+        Some(0.0),
+        "a strike with no divot is left out, and the ten still stand"
+    );
+
+    let mut with_pick = nine;
+    with_pick.push(picked(10, 1.0, 4.0));
+    assert_eq!(low_point_spread(with_pick.iter()), Some(0.0));
+
+    // Wide low points: starts 0.0 through 4.5, each ending 3.0 on, so the middles run 1.5 to 6.0.
+    let wide: Vec<PowderStrike> = (0..10).map(|n| divot(n + 1, n as f64 * 0.5)).collect();
+    let spread = low_point_spread(wide.iter()).expect("ten divots");
+    assert!(
+        spread > 0.0,
+        "a spread of identical points is the only zero"
     );
 }
