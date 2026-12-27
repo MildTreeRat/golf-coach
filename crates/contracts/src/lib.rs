@@ -91,6 +91,9 @@
 //! asks — launch monitor, then impact tape, then foot powder — each with the switch's label and
 //! the sentence the camera shows. Its own table, because the monitor is not a
 //! [`drill::DrillTopic`].
+//! **[`tutorial`] is the eleventh** (M56 P1): the sixteen clips the Tutorials page lists, each
+//! with its title, its group, and its `<id>.mp4`. Its own table, because most of those clips are
+//! not a capture.
 //!
 //! **M29 P20 brought [`audio`]**, `contracts/audio.py`: the strike cache `{role}.audio.json`, which
 //! the lab writes once it stops being Python's (`crates/lab`). No vector family holds it, because no
@@ -172,6 +175,7 @@ pub mod shot_result;
 pub mod strike;
 pub mod swing;
 pub mod time;
+pub mod tutorial;
 pub mod unscored;
 
 /// A value a contract refuses, naming the field the way pydantic's error does.
