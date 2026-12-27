@@ -1,0 +1,370 @@
+# Plan: M55 — Stored views over time
+
+**Tier: TARGET.** A plan, not a record of what was built. Verify every claim against code before acting on it. A phase finding that contradicts the plan wins. A decision (D-number) moves only with the user's word.
+
+**Planned**: 2026-12-27, on the Mac, by interview. **Milestone**: M55. The board card is `M55 - Over time`. The old card `Drill - Impact over time` continues as that. This file is the phase list. Where it and the ROADMAP disagree, **this file wins**.
+
+**Workspace**: `/Users/aaron/repo/M55` on branch `m55`. `/Users/aaron/repo/golf-coach` stays the M54 tree and is not edited by M55 phases, except the last phase’s merge.
+
+**Level: L2.** A shared time window, a saved default, windowed reads of Profile and both drills, a comparison of two windows, and the screens that show them. No new stored strike field. `ANALYSIS_VERSION`, `CAREER_VERSION`, `SCREEN_PARSER_VERSION`, `TAPE_READER_VERSION` and `POWDER_READER_VERSION` do not move. A phase that cannot pass without moving one stops and asks.
+
+**Governing decisions**: [ADR-010](../decisions/010-benchmark-ranges.md) §2 (no score beats a wrong one), [ADR-034](../decisions/034-shot-first-phone-first.md) §3 (a drill stays off the shot corpus), [the M50 plan](m50-session-captures.md) (`ProfileSpan`, Record stores, Improve moves a ladder), [the M46 plan](m46-impact-drill.md) (tape progress, heat map from 10), [the M44 plan](m44-low-point-drill.md) (powder progress).
+
+**How this runs.** One phase, one gate, then stop. Every time. If the work grows a second outcome that could go green on its own, stop and split it in the findings instead of finishing both.
+- 🪟 **any desk**: the plan, Rust, docs.
+- 🍎 **the Mac**: Flutter. Every 🍎 phase starts with `. app/tool/env.sh`.
+- Every phase after P0 runs in `/Users/aaron/repo/M55` on branch `m55`. Any other root or branch: stop and ask.
+- Each phase commits its own paths on `m55` and does not push.
+
+**Stop after every phase. Every time.**
+
+---
+
+## Status checklist
+
+| Phase | What | State |
+|---|---|---|
+| **P0** | 🪟 This plan, folder `M55`, branch `m55`, and the board card | ✅ Done *(2026-12-27)* |
+| **P1** | 🪟 Named windows become a closed span | ⬜ |
+| **P2** | 🪟 The default window is stored | ⬜ |
+| **P3** | 🪟 Profile reads a named window | ⬜ |
+| **P4** | 🪟 The shot list reads that window | ⬜ |
+| **P5** | 🪟 Tape club progress reads a window | ⬜ |
+| **P6** | 🪟 Tape category progress reads a window | ⬜ |
+| **P7** | 🪟 Tape compares two windows | ⬜ |
+| **P8** | 🪟 Powder club progress reads a window | ⬜ |
+| **P9** | 🪟 Powder category progress reads a window | ⬜ |
+| **P10** | 🪟 Powder compares two windows | ⬜ |
+| **P11** | 🪟 Profile compares two windows | ⬜ |
+| **P12** | 🍎 Settings holds the default window | ⬜ |
+| **P13** | 🍎 Profile shows the window and the comparison | ⬜ |
+| **P14** | 🍎 The club page follows Profile’s window | ⬜ |
+| **P15** | 🍎 Record shows Today’s performance | ⬜ |
+| **P16** | 🍎 Tape progress shows the window and the comparison | ⬜ |
+| **P17** | 🍎 Powder progress shows the window and the comparison | ⬜ |
+| **P18** | 🪟 The docs point here | ⬜ |
+| **P19** | 🪟 Merge `m55` into `golf-coach` `main` | ⬜ |
+| **P20** | 🪟 Delete `/Users/aaron/repo/M55` | ⬜ |
+
+---
+
+## The ask, in one paragraph
+
+Any stored number the app shows can be cut to a timeframe. The windows are All time, This day, Last week (today and the six local days before it), and Last month (today and the twenty-nine local days before it), in the phone’s local time. Settings holds the default; its default is All time. Each screen opens at that default and may change the window for this visit only. Profile’s window cuts the player scoreboard, the club lines, the club grades, and that club’s shot list. Tape progress shows that window’s dots and, from 10 placed strikes, its heat map. Powder progress shows that window’s divot diagram. A Compare control takes any two of those windows, including the same window twice, and states each surface’s own spread and the change: tape pattern spread, powder low-point spread, Profile blend, topic grades, and carry and offline dispersion. Either window below 10 judged items withholds the comparison. The ladder still scores a baseline of 10, and Improve still shows that count; progress and time-window views do not. Record’s strip is **Today’s performance**: this club’s This day grades, shown whenever the club has anything stored today, and a tap opens Profile on This day. Towel is out of this milestone. M55 is built in its own clone so M54 can keep going in `golf-coach`.
+
+## Non-goals
+
+- **Towel.** M54 is unfinished and is not in the `HEAD` this clone starts from.
+- **A new heat map for powder or for shots.** Powder keeps its diagram. Shots keep their list and Profile’s numbers.
+- **Changing the ladder.** Baseline of 10, blocks of 10, and Improve’s live count stay.
+- **A session clock window.** Record no longer grades from the session start. `graded_profile_for_span` may stay for callers that already use it.
+- **Editing `golf-coach` during P1–P18.**
+- **Stashing M54.**
+
+## Decisions
+
+- **D1 — Folder and branch.** Clone committed `HEAD` to `/Users/aaron/repo/M55`. Branch `m55` there.
+- **D2 — M54 stays in `golf-coach`.** No stash. The clone does not include uncommitted files.
+- **D3 — Towel later.**
+- **D4 — Every stored view on this branch.** Profile, shot list, tape, powder, both category roll-ups.
+- **D5 — Local calendar windows.** This day = local today. Last week = 7 local days including today. Last month = 30 local days including today. All time = no cut. Day bounds use the phone’s local offset on `now`.
+- **D6 — Default in Settings.** Default’s default is All time. The phone remembers the chosen default. A visit pick does not change it. Each visit starts at the saved default.
+- **D7 — Baseline.** Ladder still scores it. Improve still shows `Baseline: n of 10`. Progress and windowed views do not.
+- **D8 — Compare any two windows.** Including All time, and including the same window twice. Default picks: This day vs Last week.
+- **D9 — Native spread.** Tape: pattern spread. Powder: low-point spread. Profile: blend, topic grades, carry and offline dispersion.
+- **D10 — Floor of 10.** Heat map, pattern, and comparison keep today’s floor. Below it, Rust’s “needs N more”. Comparison withheld if either window is short, naming which.
+- **D11 — Session span replaced.** Strip title `Today’s performance`. This day grades. Shown whenever this club has anything stored today. Tap opens Profile on This day.
+- **D12 — Club page follows Profile.** No second picker. Shot list is filtered, not compared.
+- **D13 — Player numbers window too.**
+- **D14 — Each phase commits on `m55`.** No push unless asked.
+- **D15 — Later phases run in `/Users/aaron/repo/M55`.**
+- **D16 — P19 merges `m55` into `golf-coach` `main`**, even if that tree is dirty. If git refuses, stop.
+- **D17 — P20 deletes `/Users/aaron/repo/M55`** after that merge.
+
+## Calls
+
+- **C1 — One window function.** Named window + `now` + offset → `Option<ProfileSpan>`. All time is `None`. Callers do not each invent midnight.
+- **C2 — `ProfileSpan` stays the closed window.** A stamp at either end is inside.
+- **C3 — Preference file.** `.app/time_window.json` under the data root. Absent means All time. One file for the phone.
+- **C4 — Dart holds layout and no golf.** Rust hands the words, the cuts, and the comparison sentences.
+- **C5 — Generated bindings stay generated.**
+- **C6 — Record-stored and Improve-counted strikes both enter a window.** The cut is `captured_at`, not the ladder.
+- **C7 — Python stays frozen.**
+- **C8 — Clone command.** `git clone /Users/aaron/repo/golf-coach /Users/aaron/repo/M55` then `git -C /Users/aaron/repo/M55 switch -c m55`. Remotes stay as the clone set them. Do not copy the dirty working tree.
+- **C9 — Merge command.** From `golf-coach`: `git fetch /Users/aaron/repo/M55 m55` then `git merge --no-ff FETCH_HEAD`. Do not stash. If the merge refuses, stop.
+
+## Rules
+
+- **Stop after every phase.** Update this checklist when the phase is done, and append a finding. Address anything a later phase must know to that phase by number.
+- **P1–P18 do not edit `/Users/aaron/repo/golf-coach`.**
+- **The first commit that tracks this file** updates `docs/README.md`'s markdown count in that same commit. Until `git ls-files` lists this file, the count stays.
+- **Pipe test output through `tail`.**
+- **Dart decides no value.** A missing picture, mean, shot line or title is omitted.
+
+## Verify
+
+```bash
+test "$(pwd)" = "/Users/aaron/repo/M55" && test "$(git branch --show-current)" = "m55"
+cargo test -p <crate> <filter>
+cd app && flutter test <files>
+```
+
+P0 may run from `golf-coach`. Its verify is the folder, the branch, and this file.
+
+P0 verify:
+
+```bash
+test -d /Users/aaron/repo/M55 && test "$(git -C /Users/aaron/repo/M55 branch --show-current)" = "m55" && test -f /Users/aaron/repo/M55/docs/plans/m55-over-time.md
+```
+
+Board: vault `projects/Golf coach/Task Board.md` has `[[M55 - Over time]]` under In progress.
+
+---
+
+## Phases
+
+### P0 — 🪟 This plan, folder `M55`, branch `m55`, and the board card
+
+**Goal**: clone, branch, this file in the clone, board card, M54 tree untouched.
+
+**Read**: D1, D2, D15, C8. *Obsidian board* in `.cursor/skills/next-phase/SKILL.md`.
+
+**Do**: if `/Users/aaron/repo/M55` already exists, stop and ask. Clone as C8. Write this plan into the clone. Create `M55 - Over time` on the board, In progress. On `Drill - Impact over time`, add `Continued as [[M55 - Over time]]`. Commit the plan on `m55` in the clone. Do not edit `golf-coach` files. Tell the user to open `/Users/aaron/repo/M55` and run `/next-phase` there.
+
+**Files**: `docs/plans/m55-over-time.md`. `docs/README.md` count, in the same commit that first tracks this file. Vault board and cards.
+
+**Done when**: the folder exists, branch is `m55`, this file is in the clone, `golf-coach` still has M54’s dirty work, the board has the card.
+
+**Verify**:
+
+```bash
+test -d /Users/aaron/repo/M55 && test "$(git -C /Users/aaron/repo/M55 branch --show-current)" = "m55" && test -f /Users/aaron/repo/M55/docs/plans/m55-over-time.md
+```
+
+### P1 — 🪟 Named windows become a closed span
+
+**Goal**: one function turns All time / This day / Last week / Last month, plus `now` and a local offset, into `Option<ProfileSpan>`.
+
+**Read**: D5, C1, C2. `crates/core/src/profile.rs` `ProfileSpan`. `crates/contracts/src/time.rs`. P0 findings.
+
+**Files**: a small module beside `ProfileSpan` (or in `contracts` if both `core` and `app` must see it). Tests.
+
+**Done when**: tests pin local midnight, a stamp at each end, last week as 7 local days, last month as 30, All time as `None`, and a negative offset.
+
+**Verify**: `cargo test -p core window` or the crate that owns the function, with a filter that names these tests.
+
+### P2 — 🪟 The default window is stored
+
+**Goal**: read and write the phone’s default window. Absent means All time.
+
+**Read**: P1 findings. D6, C3.
+
+**Files**: store + `crates/app` tests.
+
+**Done when**: a missing file reads All time; a write of Last week reads back Last week; a bad value is refused.
+
+**Verify**: `cargo test -p app time_window`
+
+### P3 — 🪟 Profile reads a named window
+
+**Goal**: `graded_profile` can take a named window and `now`, and cuts player and club grades to it.
+
+**Read**: P1. D4, D13. `crates/app/src/api/profile.rs`. `graded_profile_for_span`.
+
+**Done when**: a shot outside This day is out of that window’s profile and still in All time. The all-time call matches today’s `graded_profile`.
+
+**Verify**: `cargo test -p app profile`
+
+### P4 — 🪟 The shot list reads that window
+
+**Goal**: the club shot list can be cut to the same named window.
+
+**Read**: P3. D12. `crates/app/src/api/history.rs` `list_sessions`.
+
+**Done when**: a shot outside the window is absent from that club’s list and present in All time.
+
+**Verify**: `cargo test -p app history`
+
+### P5 — 🪟 Tape club progress reads a window
+
+**Goal**: `drill_progress` takes a named window. Dots, pattern, and heat map use only strikes in it. The progress view does not carry the baseline count.
+
+**Read**: P1. D7, D10. `crates/app/src/api/drill.rs`. `crates/app/src/drill.rs` `progress`. `crates/app/tests/drill_progress.rs`.
+
+**Done when**: a strike outside the window is not a dot; 9 placed strikes in the window withhold the heat map; All time still matches today’s view aside from the hidden baseline line.
+
+**Verify**: `cargo test -p app drill_progress`
+
+### P6 — 🪟 Tape category progress reads a window
+
+**Goal**: the same cut on `category_progress`.
+
+**Read**: P5. D4.
+
+**Done when**: a category window pools only strikes inside it.
+
+**Verify**: `cargo test -p app drill_progress`
+
+### P7 — 🪟 Tape compares two windows
+
+**Goal**: two named windows in, each side’s pattern spread and the change out. Withhold if either side has fewer than 10 placed strikes.
+
+**Read**: P5. D8–D10. `analysis::drill::pattern`.
+
+**Done when**: tests pin a drop in spread, the same window twice, and a withhold that names the short side.
+
+**Verify**: `cargo test -p app tape_compare`
+
+### P8 — 🪟 Powder club progress reads a window
+
+**Goal**: `powder_progress` takes a named window. The diagram uses only divots in it. No baseline count on that view.
+
+**Read**: P1. D7. `crates/app/src/api/powder.rs`. `crates/app/tests/powder_progress.rs`.
+
+**Done when**: a divot outside the window is off the diagram; All time still matches today’s view aside from the hidden baseline line.
+
+**Verify**: `cargo test -p app powder_progress`
+
+### P9 — 🪟 Powder category progress reads a window
+
+**Goal**: the same cut on `powder_category_progress`.
+
+**Read**: P8.
+
+**Done when**: a category window pools only divots inside it.
+
+**Verify**: `cargo test -p app powder_progress`
+
+### P10 — 🪟 Powder compares two windows
+
+**Goal**: two windows in, each side’s low-point spread and the change out. Same floor and withhold as tape.
+
+**Read**: P8. D8–D10.
+
+**Done when**: tests pin a change, the same window twice, and a withhold.
+
+**Verify**: `cargo test -p app powder_compare`
+
+### P11 — 🪟 Profile compares two windows
+
+**Goal**: two windows in, each side’s blend, topic grades, carry and offline dispersion, and the changes. Withhold if either side is short of the grade floor already used for that number.
+
+**Read**: P3. D9, D10.
+
+**Done when**: tests pin a comparison, the same window twice, and a withhold.
+
+**Verify**: `cargo test -p app profile_compare`
+
+### P12 — 🍎 Settings holds the default window
+
+**Goal**: Settings shows the four windows and writes the default. A relaunch reads it. First launch is All time.
+
+**Read**: P2. D6. `app/lib/src/screens/settings_screen.dart`. After facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`.
+
+**Done when**: a widget test changes the default and reads it back.
+
+**Verify**: `cd app && flutter test test/settings_test.dart`
+
+### P13 — 🍎 Profile shows the window and the comparison
+
+**Goal**: Profile opens at the saved default, can change the window for this visit, and can Compare two windows.
+
+**Read**: P3, P11, P12. D6, D8, D13. `app/lib/src/screens/profile_screen.dart`. `app/test/profile_test.dart`.
+
+**Done when**: widget tests pin All time on first open, a visit pick that does not rewrite Settings, and a comparison withheld below the floor.
+
+**Verify**: `cd app && flutter test test/profile_test.dart`
+
+### P14 — 🍎 The club page follows Profile’s window
+
+**Goal**: club grades and the shot list use Profile’s current window. No second picker.
+
+**Read**: P4, P13. D12. `app/lib/src/screens/club_screen.dart`.
+
+**Done when**: a shot outside Profile’s window is off the club list.
+
+**Verify**: `cd app && flutter test test/profile_test.dart`
+
+### P15 — 🍎 Record shows Today’s performance
+
+**Goal**: the strip title is `Today’s performance`. It shows this club’s This day grades whenever the club has anything stored today. A tap opens Profile on This day.
+
+**Read**: P3, P13. D11. `app/lib/src/screens/record_screen.dart`. `app/test/record_test.dart`. `app/test/profile_span_test.dart`.
+
+**Done when**: widget tests pin the new title, This day numbers, the strip with no session clock, and the tap opening Profile on This day.
+
+**Verify**: `cd app && flutter test test/record_test.dart test/profile_span_test.dart`
+
+### P16 — 🍎 Tape progress shows the window and the comparison
+
+**Goal**: tape progress opens at the default, visit-picks a window, shows that window’s heat map from 10, hides the baseline count, and Compare takes two windows.
+
+**Read**: P5–P7, P12. D7, D8. `app/lib/src/screens/drill_progress_screen.dart`. `app/test/drill_progress_test.dart`. Improve’s live baseline stays; `app/test/improve_test.dart` still expects it.
+
+**Done when**: widget tests pin the window cut, the hidden baseline on progress, Compare, and Improve still showing the baseline.
+
+**Verify**: `cd app && flutter test test/drill_progress_test.dart test/improve_test.dart`
+
+### P17 — 🍎 Powder progress shows the window and the comparison
+
+**Goal**: the same for powder’s diagram and comparison.
+
+**Read**: P8–P10, P16. `app/lib/src/screens/powder_progress_screen.dart`. `app/test/powder_progress_test.dart`.
+
+**Done when**: widget tests pin the window cut, Compare, and the hidden baseline on progress.
+
+**Verify**: `cd app && flutter test test/powder_progress_test.dart`
+
+### P18 — 🪟 The docs point here
+
+**Goal**: ROADMAP row, ARCHITECTURE pointers, README plan count if this file is tracked, WORKLOG top entry. Old board card already points here.
+
+**Read**: P0–P17 findings. `docs/README.md` count rule.
+
+**Done when**: those docs name M55 and the windows. No version key moved.
+
+**Verify**: `.venv/bin/python -m pytest tests/test_docs_truth.py`
+
+### P19 — 🪟 Merge `m55` into `golf-coach` `main`
+
+**Goal**: `m55` is on `golf-coach` `main`.
+
+**Precondition**: P18 is done. If `golf-coach` merge refuses because of M54’s dirty files, stop. Do not stash.
+
+**Do**: C9 from `/Users/aaron/repo/golf-coach`. Stay on `golf-coach` `main` after the merge.
+
+**Verify**:
+
+```bash
+git -C /Users/aaron/repo/golf-coach merge-base --is-ancestor m55 main
+```
+
+If `m55` is not a local branch in `golf-coach`, verify with `git -C /Users/aaron/repo/golf-coach log -1 --oneline` showing the merge, and `git -C /Users/aaron/repo/M55 rev-parse m55` as an ancestor of `golf-coach` `HEAD`.
+
+### P20 — 🪟 Delete `/Users/aaron/repo/M55`
+
+**Goal**: the clone is gone. `golf-coach` remains.
+
+**Precondition**: P19 merged. Run this phase from `/Users/aaron/repo/golf-coach`, not from inside `M55`.
+
+**Do**: `rm -rf /Users/aaron/repo/M55`. Move the board card to Done.
+
+**Verify**:
+
+```bash
+test ! -d /Users/aaron/repo/M55 && test -d /Users/aaron/repo/golf-coach
+```
+
+---
+
+## Phase findings
+
+### P0 (2026-12-27)
+
+Clone of committed `HEAD` `7167c42` is `/Users/aaron/repo/M55` on branch `m55`. Uncommitted M54 work stayed in `/Users/aaron/repo/golf-coach`. This file is tracked in the P0 commit, so `docs/README.md` now counts 110 markdown documents, 91 in `docs/`, 26 in `plans/`.
+
+**For P1**: later phases run in `/Users/aaron/repo/M55`. `ProfileSpan` is in `crates/core/src/profile.rs`. The clone has no towel code.
+
+**For P19**: merge from `golf-coach` with C9. Do not stash M54. If git refuses, stop.
+
+**For P20**: run from `golf-coach`, not from inside `M55`.
