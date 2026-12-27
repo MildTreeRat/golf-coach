@@ -189,6 +189,10 @@ class CaptureWalk extends ChangeNotifier {
     _ui();
     try {
       if (session.step != null) return;
+      // The overlay mark stops the camera, plays the clip, and opens the
+      // same camera again (M56 P18, D13). [Phone.capture] stays open until
+      // that returning camera answers, so this walk stays on the same ask
+      // and [busy] holds the shutter.
       final photo = await session.openCamera(model.phone.capture);
       if (!isMounted()) return;
       final pick = session.libraryPick;

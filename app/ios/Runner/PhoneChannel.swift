@@ -13,8 +13,9 @@
 // overlay answers `library` with the pick (M50 P11). M51 P7 landed `playClick` and
 // `setTempoPlayback`: one click, replayed at each beat, with the session in playback while Tempo
 // is on so the ringer switch does not mute it. M56 P17 gave the overlay a question mark: Dart
-// passes the current capture's tutorial id, and a tap dismisses the camera as a cancel and then
-// calls Dart `openTutorial` with that id (C5).
+// passes the current capture's tutorial id, and a tap dismisses the camera and then calls Dart
+// `openTutorial` with that id (C5). M56 P18 answers that tap as `tutorial`, so Dart can open
+// the same camera again after Close (D13).
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
 // Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
@@ -173,15 +174,34 @@ enum PhoneChannel {
             tutorialLabel: tutorialLabel(arguments)
         ) { taken in
             answer(result, taken.map { taken -> Any in
+                if takeCameraTutorial() {
+                    return ["outcome": "tutorial"] as [String: Any]
+                }
                 guard let taken else { return NSNull() }
                 return photo(taken)
             })
         }
     }
 
+    /// Set before the camera replies a tutorial stop, so [takePhoto] and
+    /// [captureAnswer] can tell that stop from a cancel (M56 P18).
+    private static var cameraTutorial = false
+
+    /// The overlay mark was tapped. The next camera reply is `tutorial`.
+    static func noteCameraTutorial() {
+        cameraTutorial = true
+    }
+
+    /// True once for the reply that follows [noteCameraTutorial].
+    private static func takeCameraTutorial() -> Bool {
+        let noted = cameraTutorial
+        cameraTutorial = false
+        return noted
+    }
+
     /// Dart `openTutorial {id}`: the overlay mark was tapped, the camera has
     /// gone, and Dart opens that clip (M56 P17, C5). No answer: the camera
-    /// already replied cancel, so the same ask stays.
+    /// already replied `tutorial`, so the same ask stays.
     static func openTutorial(id: String) {
         channel?.invokeMethod("openTutorial", arguments: ["id": id])
     }
@@ -222,7 +242,9 @@ enum PhoneChannel {
     /// The session camera's answer: `photo` carries the path and time [photo] writes, and `skip`
     /// and `cancel` carry nothing else. Skip is the overlay's Skip (M50 P10). `library` is From
     /// library (M50 P11): the photos and skipped sentences in the order [pickPhotos] answered.
-    /// Dart puts the photos oldest first. It is not a photo, a skip or a cancel.
+    /// Dart puts the photos oldest first. It is not a photo, a skip or a cancel. `tutorial` is
+    /// the overlay mark (M56 P18): the camera stopped so the clip can play, and Dart opens it
+    /// again after Close.
     private static func captureAnswer(_ shot: PhotoSource.CaptureShot) -> [String: Any] {
         switch shot {
         case .photo(let taken):
@@ -232,6 +254,9 @@ enum PhoneChannel {
         case .skip:
             return ["outcome": "skip"]
         case .cancel:
+            if takeCameraTutorial() {
+                return ["outcome": "tutorial"]
+            }
             return ["outcome": "cancel"]
         case .library(let pick):
             return [

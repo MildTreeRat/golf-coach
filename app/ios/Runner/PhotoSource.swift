@@ -22,9 +22,9 @@
 // that path: Record and the drills keep their own words and have no Skip and no From library.
 //
 // **The overlay mark is a question mark Swift draws** (M56 P17, C5). Dart passes the current
-// capture's tutorial id. A tap dismisses the camera as a cancel, then tells Dart to open that
-// clip. The Flutter player cannot sit over this native camera, so the camera has to go first.
-// Returning to the same ask after Close is M56 P18.
+// capture's tutorial id. A tap dismisses the camera as a tutorial stop, then tells Dart to open
+// that clip. The Flutter player cannot sit over this native camera, so the camera has to go
+// first. Dart opens the same camera again after Close (M56 P18, D13).
 //
 // **The library is `PHPickerViewController`**, any number of images, `.current` and
 // `loadFileRepresentation`, so an original HEIC stays a HEIC and its bytes are what is stored and
@@ -600,15 +600,16 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
 
     @objc private func tutorialTapped() {
         // The Flutter player cannot sit over this native camera, so the camera
-        // answers cancel first (the same ask stays) and Dart is told the clip
-        // only after the camera has gone and `active` is cleared (M56 P17).
-        // Returning to the camera after Close is P18.
+        // stops first and Dart is told the clip only after the camera has gone
+        // and `active` is cleared (M56 P17). The reply is a tutorial stop, not
+        // a cancel: Dart opens the same camera again after Close (M56 P18).
         guard let tutorialId, !answered else { return }
         answered = true
         shutter?.isEnabled = false
         skipButton?.isEnabled = false
         libraryButton?.isEnabled = false
         tutorialButton?.isEnabled = false
+        PhoneChannel.noteCameraTutorial()
         reply(.success(nil))
         picker.dismiss(animated: true) {
             self.closed()

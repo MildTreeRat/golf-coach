@@ -105,6 +105,7 @@ void main() {
   });
 
   tearDown(() {
+    ChannelPhone.resetCameraTutorialPause();
     ChannelPhone.channel.setMethodCallHandler(null);
     messenger.setMockMethodCallHandler(ChannelPhone.channel, null);
   });

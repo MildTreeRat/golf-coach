@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
@@ -66,6 +67,11 @@ abstract class Phone {
   ///
   /// Throws as [takePhoto] does. A library photo whose time will not parse
   /// throws a [StateError] instead, and the order is not guessed.
+  ///
+  /// A tap on the overlay mark stops the camera, plays that clip, and then
+  /// opens the same camera again (M56 P18, D13). This call stays open until
+  /// the golfer answers the camera that returns, so the walk stays on the
+  /// same ask.
   Future<CameraAnswer> capture({
     required String prompt,
     String? tutorialId,
@@ -317,6 +323,13 @@ class CameraCancel extends CameraAnswer {
   const CameraCancel();
 }
 
+/// The overlay mark was tapped. Not a [CameraAnswer]: the camera stopped so
+/// the clip can play, and [Phone.capture] opens the same camera again after
+/// Close (M56 P18, D13). A fake queues this; [ChannelPhone] never returns it.
+class CameraTutorial {
+  const CameraTutorial();
+}
+
 /// From library was chosen on the session camera (M50 P11, D21).
 ///
 /// Not a photo, a skip or a cancel. [pick]'s photos are oldest first, ties
@@ -418,11 +431,20 @@ class ChannelPhone implements Phone {
   Future<Photo?> takePhoto({
     CameraOverlay overlay = CameraOverlay.screen,
   }) async {
-    final answer = await channel.invokeMapMethod<String, Object?>('takePhoto', {
-      'overlay': overlay.name,
-      'tutorialId': overlay.tutorialId,
-    });
-    return answer == null ? null : photoFrom(answer, ReadSource.camera);
+    for (;;) {
+      final answer = await channel.invokeMapMethod<String, Object?>(
+        'takePhoto',
+        {'overlay': overlay.name, 'tutorialId': overlay.tutorialId},
+      );
+      if (answer?['outcome'] == 'tutorial') {
+        // The overlay mark stopped the camera. Wait for Close, then open
+        // the same camera again (M56 P18, D13).
+        beginCameraTutorialPause();
+        await cameraTutorialClosed();
+        continue;
+      }
+      return answer == null ? null : photoFrom(answer, ReadSource.camera);
+    }
   }
 
   /// `{prompt}` on the same `takePhoto` call. Swift answers `{outcome}` of
@@ -433,25 +455,86 @@ class ChannelPhone implements Phone {
   ///
   /// [tutorialId] and [tutorialLabel], when passed, ride on the same call so
   /// the overlay can draw the mark (M56 P17).
+  ///
+  /// `tutorial` is the overlay mark: the camera has gone, the clip plays,
+  /// and this opens the same camera again after Close (M56 P18, D13).
   @override
   Future<CameraAnswer> capture({
     required String prompt,
     String? tutorialId,
     String? tutorialLabel,
   }) async {
-    final answer = await channel.invokeMapMethod<String, Object?>('takePhoto', {
-      'prompt': prompt,
-      if (tutorialId != null && tutorialId.isNotEmpty) 'tutorialId': tutorialId,
-      if (tutorialLabel != null && tutorialLabel.isNotEmpty)
-        'tutorialLabel': tutorialLabel,
-    });
-    return switch (answer?['outcome']) {
-      'photo' => CameraPhoto(photoFrom(answer!, ReadSource.camera)),
-      'skip' => const CameraSkip(),
-      'cancel' => const CameraCancel(),
-      'library' => CameraLibrary(_libraryPick(answer!)),
-      final outcome => throw StateError('the camera answered "$outcome"'),
-    };
+    for (;;) {
+      final answer = await channel.invokeMapMethod<String, Object?>(
+        'takePhoto',
+        {
+          'prompt': prompt,
+          if (tutorialId != null && tutorialId.isNotEmpty)
+            'tutorialId': tutorialId,
+          if (tutorialLabel != null && tutorialLabel.isNotEmpty)
+            'tutorialLabel': tutorialLabel,
+        },
+      );
+      switch (answer?['outcome']) {
+        case 'photo':
+          return CameraPhoto(photoFrom(answer!, ReadSource.camera));
+        case 'skip':
+          return const CameraSkip();
+        case 'cancel':
+          return const CameraCancel();
+        case 'library':
+          return CameraLibrary(_libraryPick(answer!));
+        case 'tutorial':
+          beginCameraTutorialPause();
+          await cameraTutorialClosed();
+          continue;
+        default:
+          throw StateError('the camera answered "${answer?['outcome']}"');
+      }
+    }
+  }
+
+  /// The camera stopped for a tutorial. [wait]ers created here complete on
+  /// Close, or at once if Close already happened (M56 P18).
+  static var _tutorialClosedEarly = false;
+  static Completer<void>? _tutorialClosed;
+
+  /// Start waiting for the tutorial that the overlay mark just opened.
+  static void beginCameraTutorialPause() {
+    if (_tutorialClosedEarly) {
+      _tutorialClosedEarly = false;
+      _tutorialClosed = null;
+      return;
+    }
+    _tutorialClosed = Completer<void>();
+  }
+
+  /// Completes when Close pops the camera's tutorial, or at once if it
+  /// already has.
+  static Future<void> cameraTutorialClosed() async {
+    final wait = _tutorialClosed;
+    if (wait == null) return;
+    await wait.future;
+  }
+
+  /// Close (or a mark that opened nothing) ends the pause so the camera
+  /// can return.
+  static void endCameraTutorialPause() {
+    final wait = _tutorialClosed;
+    if (wait == null) {
+      _tutorialClosedEarly = true;
+      return;
+    }
+    if (!wait.isCompleted) wait.complete();
+    _tutorialClosed = null;
+  }
+
+  /// Clears the pause between tests. Production never calls this.
+  static void resetCameraTutorialPause() {
+    _tutorialClosedEarly = false;
+    final wait = _tutorialClosed;
+    if (wait != null && !wait.isCompleted) wait.complete();
+    _tutorialClosed = null;
   }
 
   /// Hear Swift's overlay-mark tap and open that clip (M56 P17, C5).
@@ -466,11 +549,25 @@ class ChannelPhone implements Phone {
   }) {
     channel.setMethodCallHandler((call) async {
       if (call.method != 'openTutorial') return null;
+      // Return at once: Swift already answered, and holding this call open
+      // would keep the channel waiting until the player pops (P17). Close
+      // ends the pause so the camera can return (M56 P18, D13).
+      unawaited(_openCameraTutorial(call, core: core, navigator: navigator));
+      return null;
+    });
+  }
+
+  static Future<void> _openCameraTutorial(
+    MethodCall call, {
+    required GolfCore core,
+    required GlobalKey<NavigatorState> navigator,
+  }) async {
+    try {
       final arguments = call.arguments;
       final id = arguments is Map ? arguments['id'] : null;
-      if (id is! String || id.isEmpty) return null;
+      if (id is! String || id.isEmpty) return;
       final context = navigator.currentContext;
-      if (context == null) return null;
+      if (context == null) return;
       final rows = await core.listTutorials();
       TutorialView? row;
       for (final candidate in rows) {
@@ -479,13 +576,11 @@ class ChannelPhone implements Phone {
           break;
         }
       }
-      if (row == null || !context.mounted) return null;
-      // Do not wait for Close: Swift already answered cancel, and holding
-      // this call open would keep the channel waiting until the player pops.
-      // P18 waits for Close to return to the camera.
-      openTutorialPlayer(context, tutorial: row).ignore();
-      return null;
-    });
+      if (row == null || !context.mounted) return;
+      await openTutorialPlayer(context, tutorial: row);
+    } finally {
+      endCameraTutorialPause();
+    }
   }
 
   /// `library`'s `{photos, skipped}`, the shape [pickPhotos] already answers.

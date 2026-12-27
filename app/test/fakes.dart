@@ -1816,12 +1816,24 @@ class FakePhone implements Phone {
   Future<Photo?> takePhoto({
     CameraOverlay overlay = CameraOverlay.screen,
   }) async {
-    calls.add('takePhoto ${overlay.name}');
-    if (taken.isEmpty) {
-      throw StateError('takePhoto with no photo queued');
+    for (;;) {
+      calls.add('takePhoto ${overlay.name}');
+      if (takePhotoTutorials > 0) {
+        takePhotoTutorials--;
+        ChannelPhone.beginCameraTutorialPause();
+        await ChannelPhone.cameraTutorialClosed();
+        continue;
+      }
+      if (taken.isEmpty) {
+        throw StateError('takePhoto with no photo queued');
+      }
+      return taken.removeAt(0);
     }
-    return taken.removeAt(0);
   }
+
+  /// How many idle or drill camera calls stop for a tutorial before [taken]
+  /// is read (M56 P18). Each one waits for Close, then [takePhoto] runs again.
+  int takePhotoTutorials = 0;
 
   /// The tutorial id and label the last [capture] was passed, so a test can
   /// say the overlay mark was told the capture being asked (M56 P17).
@@ -1844,6 +1856,17 @@ class FakePhone implements Phone {
     final answer = cameraAnswers.removeAt(0);
     if (answer is PlatformException) {
       throw answer;
+    }
+    if (answer is CameraTutorial) {
+      // The overlay mark stopped the camera. Wait for Close, then open the
+      // same camera again, as [ChannelPhone.capture] does (M56 P18, D13).
+      ChannelPhone.beginCameraTutorialPause();
+      await ChannelPhone.cameraTutorialClosed();
+      return capture(
+        prompt: prompt,
+        tutorialId: tutorialId,
+        tutorialLabel: tutorialLabel,
+      );
     }
     return answer as CameraAnswer;
   }
