@@ -461,6 +461,27 @@ pub fn drill_progress(
     crate::drill::club_progress(&root, &player_id, &club)
 }
 
+/// [`drill_progress`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P5]
+///
+/// All time is [`drill_progress`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. A strike is kept when its `captured_at` is inside, whether
+/// Record stored it or Improve counted it (C6). Dots, the pattern, the heat map and the strike list
+/// use only those strikes. The circle, the level line and the judged history stay the club's
+/// current drill, because the ladder still scores the baseline (D7). The window is the caller's,
+/// not the saved default: a visit pick does not read `.app/time_window.json`. A time that is not
+/// RFC 3339 with an offset is the refusal, as every other `now` is.
+pub fn drill_progress_for_window(
+    root: String,
+    player_id: String,
+    club: String,
+    window: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<ProgressView, String> {
+    crate::drill::club_progress_for_window(&root, &player_id, &club, window, &now, offset_minutes)
+}
+
 /// A category's progress (D10): every club of it with a drill, their strikes pooled on the category's
 /// label, and each club's level listed. `category` is [`DrillClubView::category`]'s spelling.
 /// **Writes nothing.**

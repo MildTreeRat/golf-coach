@@ -214,8 +214,10 @@ use crate::api::drill::{
     HistoryRow, LabelCircle, LabelPoint, LabelShape, PatternView, ProgressView, StrikeDot,
     StrikeRow, TapeIn, TapeOutcome, TapeStatus, TapeStrikeCard,
 };
+use crate::api::profile::NamedWindow;
 use crate::record::one_writer;
 use crate::{club_id, parse_now, state, Dirs};
+use golf_core::profile::ProfileSpan;
 
 /// The JPEG quality a strike's crop is kept at (D6). **P18's, provisional**: P7 measured the three
 /// label types' crops at 36 to 58 KB at 75 and 47 to 76 KB at 85, D6's "tens of KB", and 80 is the
@@ -1781,6 +1783,50 @@ pub(crate) fn club_progress(
     player_id: &str,
     club: &str,
 ) -> Result<ProgressView, String> {
+    club_progress_cut(root, player_id, club, None)
+}
+
+/// [`club_progress`] inside a named window. All time is [`club_progress`]. Every other window is
+/// [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P5]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+/// The cut is the strike's `captured_at`. A stamp at either end is inside.
+pub(crate) fn club_progress_for_window(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<ProgressView, String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => club_progress(root, player_id, club),
+        Some(span) => club_progress_cut(root, player_id, club, Some(span)),
+    }
+}
+
+/// The facade's window as the one `span_for_window` takes. Exhaustive, so a fifth variant
+/// stops the build.
+fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
+    match window {
+        NamedWindow::AllTime => golf_core::window::NamedWindow::AllTime,
+        NamedWindow::ThisDay => golf_core::window::NamedWindow::ThisDay,
+        NamedWindow::LastWeek => golf_core::window::NamedWindow::LastWeek,
+        NamedWindow::LastMonth => golf_core::window::NamedWindow::LastMonth,
+    }
+}
+
+/// The walk [`club_progress`] and [`club_progress_for_window`] share. `span` of `None` is all time.
+fn club_progress_cut(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    span: Option<ProfileSpan>,
+) -> Result<ProgressView, String> {
     let _one_at_a_time = one_writer();
     let club = club_id(club)?;
     let label =
@@ -1789,23 +1835,33 @@ pub(crate) fn club_progress(
     // In the order they were stored, which for one club is the order its photos were taken: a
     // waiting strike is stored before the club's next photo is read. So this is the pattern the
     // drill judged by.
-    let strikes: Vec<&TapeStrike> = record
+    let all: Vec<&TapeStrike> = record
         .strikes
         .iter()
         .filter(|strike| strike.club == club)
+        .collect();
+    let strikes: Vec<&TapeStrike> = all
+        .iter()
+        .copied()
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
         .collect();
     let held = record
         .state
         .as_ref()
         .and_then(|state| state.clubs.get(&club));
-    Ok(club_view(
+    let judged = held.map(|held| held.history.as_slice()).unwrap_or_default();
+    let mut view = club_view(
         &record,
         club,
         label,
         &strikes,
         held.and_then(|held| held.level),
-        held.map(|held| held.history.as_slice()).unwrap_or_default(),
-    ))
+        judged,
+    );
+    // History names a judged block from the strikes it holds. A window that dropped those
+    // strikes would leave the stage blank, so the lookup stays on every strike of the club.
+    view.history = history(judged, &all, category_of(club));
+    Ok(view)
 }
 
 /// One club's progress over `strikes`, the club's own in store order, at `level`, with `judged`'s
