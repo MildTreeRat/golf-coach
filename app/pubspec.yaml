@@ -8,15 +8,17 @@ version: 1.0.0+1
 environment:
   sdk: ^3.13.7
 
-# The M38 plan's rule 10: the Flutter SDK and the bridge alone at run time, each version exact, and
-# `pubspec.lock` committed. Native work goes through this repo's Swift channel and not a plugin. The
-# template's `cupertino_icons` is gone for that reason, since nothing here draws one. `_hooks` is the
+# The M38 plan's rule 10: the Flutter SDK and the bridge at run time, each version exact, and
+# `pubspec.lock` committed. Native work goes through this repo's Swift channel. `video_player` is
+# M56's knowing exception (D16): the tutorials play through it, pinned exact like the other two.
+# The template's `cupertino_icons` is gone, since nothing here draws one. `_hooks` is the
 # build hook's own, in `dependencies` because the template runs it from there and it ships nothing.
 dependencies:
   flutter:
     sdk: flutter
   flutter_rust_bridge: 2.13.0
   flutter_rust_bridge_hooks: 2.13.0
+  video_player: 2.14.1
 
 dev_dependencies:
   flutter_test:
