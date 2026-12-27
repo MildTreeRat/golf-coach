@@ -12,7 +12,9 @@
 // shows the sentence it was told, with Skip beside the shutter (M50 P10). From library on that
 // overlay answers `library` with the pick (M50 P11). M51 P7 landed `playClick` and
 // `setTempoPlayback`: one click, replayed at each beat, with the session in playback while Tempo
-// is on so the ringer switch does not mute it.
+// is on so the ringer switch does not mute it. M56 P17 gave the overlay a question mark: Dart
+// passes the current capture's tutorial id, and a tap dismisses the camera as a cancel and then
+// calls Dart `openTutorial` with that id (C5).
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
 // Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
@@ -26,11 +28,16 @@ import Foundation
 enum PhoneChannel {
     static let name = "golf/phone"
 
+    /// The channel Dart calls, kept so a tap on the overlay mark can call Dart (M56 P17).
+    /// Nil until [register].
+    private static var channel: FlutterMethodChannel?
+
     /// Registered once, from `didInitializeImplicitFlutterEngine`, on the application registrar's
-    /// messenger (C4, as the planning spike ran it). The messenger keeps the handler, so the channel
-    /// object itself need not be kept.
+    /// messenger (C4, as the planning spike ran it). The messenger keeps the handler, and this
+    /// type keeps the channel so [openTutorial] can call Dart after the camera has gone.
     static func register(with messenger: FlutterBinaryMessenger) {
         let channel = FlutterMethodChannel(name: name, binaryMessenger: messenger)
+        self.channel = channel
         channel.setMethodCallHandler { call, result in
             switch call.method {
             case "documentsDir":
@@ -46,7 +53,11 @@ enum PhoneChannel {
                 // overlay Record and the drills already make, and a cancel is still null.
                 switch capturePrompt(call.arguments) {
                 case .sentence(let prompt):
-                    PhotoSource.capture(prompt: prompt) { shot in
+                    PhotoSource.capture(
+                        prompt: prompt,
+                        tutorialId: tutorialId(call.arguments),
+                        tutorialLabel: tutorialLabel(call.arguments)
+                    ) { shot in
                         answer(result, shot.map(captureAnswer))
                     }
                 case .invalid:
@@ -156,12 +167,40 @@ enum PhoneChannel {
                     details: nil))
             return
         }
-        PhotoSource.takePhoto(overlay: overlay) { taken in
+        PhotoSource.takePhoto(
+            overlay: overlay,
+            tutorialId: tutorialId(arguments),
+            tutorialLabel: tutorialLabel(arguments)
+        ) { taken in
             answer(result, taken.map { taken -> Any in
                 guard let taken else { return NSNull() }
                 return photo(taken)
             })
         }
+    }
+
+    /// Dart `openTutorial {id}`: the overlay mark was tapped, the camera has
+    /// gone, and Dart opens that clip (M56 P17, C5). No answer: the camera
+    /// already replied cancel, so the same ask stays.
+    static func openTutorial(id: String) {
+        channel?.invokeMethod("openTutorial", arguments: ["id": id])
+    }
+
+    /// The tutorial id Dart passed for the overlay mark. Absent or empty: no mark.
+    private static func tutorialId(_ arguments: Any?) -> String? {
+        guard let arguments = arguments as? [String: Any] else { return nil }
+        guard let id = arguments["tutorialId"] as? String, !id.isEmpty else { return nil }
+        return id
+    }
+
+    /// The VoiceOver name Dart passed for that mark. Absent: Swift uses a
+    /// layout word, and P38 names the item.
+    private static func tutorialLabel(_ arguments: Any?) -> String? {
+        guard let arguments = arguments as? [String: Any] else { return nil }
+        guard let label = arguments["tutorialLabel"] as? String, !label.isEmpty else {
+            return nil
+        }
+        return label
     }
 
     /// `takePhoto`'s prompt, when the session's camera is the caller. Absent when the key is not

@@ -182,17 +182,28 @@ class CaptureSession {
   /// Not opened when nothing is on, or when [step] is set: that capture is
   /// already showing its own step. Otherwise [camera] is called with the
   /// registry prompt, [CaptureView.prompt], including on a retry. [refusal]
-  /// stays beside that call and is not the sentence passed. Skip and cancel
-  /// are the other two results. A photo is returned and not accepted: this
-  /// loop does not take a bare photo. From library is not one of those three:
-  /// it is left on [libraryPick] and this returns null.
+  /// stays beside that call and is not the sentence passed. The capture's
+  /// id and label go with it so the overlay mark can open that clip (M56
+  /// P17). Skip and cancel are the other two results. A photo is returned
+  /// and not accepted: this loop does not take a bare photo. From library
+  /// is not one of those three: it is left on [libraryPick] and this
+  /// returns null.
   Future<Photo?> openCamera(
-    Future<CameraAnswer> Function({required String prompt}) camera,
+    Future<CameraAnswer> Function({
+      required String prompt,
+      String? tutorialId,
+      String? tutorialLabel,
+    })
+    camera,
   ) async {
     _libraryPick = null;
     final current = ask;
     if (current == null || step != null) return null;
-    switch (await camera(prompt: current.capture.prompt)) {
+    switch (await camera(
+      prompt: current.capture.prompt,
+      tutorialId: current.id,
+      tutorialLabel: current.capture.label,
+    )) {
       case CameraSkip():
         skip();
         return null;

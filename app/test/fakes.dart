@@ -1823,9 +1823,20 @@ class FakePhone implements Phone {
     return taken.removeAt(0);
   }
 
+  /// The tutorial id and label the last [capture] was passed, so a test can
+  /// say the overlay mark was told the capture being asked (M56 P17).
+  String? lastTutorialId;
+  String? lastTutorialLabel;
+
   /// Logged as `capture <prompt>`, so a test can say the sentence that was passed.
   @override
-  Future<CameraAnswer> capture({required String prompt}) async {
+  Future<CameraAnswer> capture({
+    required String prompt,
+    String? tutorialId,
+    String? tutorialLabel,
+  }) async {
+    lastTutorialId = tutorialId;
+    lastTutorialLabel = tutorialLabel;
     calls.add('capture $prompt');
     if (cameraAnswers.isEmpty) {
       throw StateError('capture with no answer queued');

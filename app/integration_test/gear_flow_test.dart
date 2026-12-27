@@ -177,7 +177,11 @@ class GearFlowPhone extends ChannelPhone {
   /// The launch monitor's From library, or one tape photo. Improve's shutter asks
   /// [capture] for both. [takePhoto] stays the tape camera.
   @override
-  Future<CameraAnswer> capture({required String prompt}) async {
+  Future<CameraAnswer> capture({
+    required String prompt,
+    String? tutorialId,
+    String? tutorialLabel,
+  }) async {
     if (prompt == _monitorPrompt) {
       return CameraLibrary(await pickPhotos());
     }

@@ -21,6 +21,11 @@
 // `pickPhotos` once the camera has gone: a pick, not a photo, a skip or a cancel. `takePhoto` is not
 // that path: Record and the drills keep their own words and have no Skip and no From library.
 //
+// **The overlay mark is a question mark Swift draws** (M56 P17, C5). Dart passes the current
+// capture's tutorial id. A tap dismisses the camera as a cancel, then tells Dart to open that
+// clip. The Flutter player cannot sit over this native camera, so the camera has to go first.
+// Returning to the same ask after Close is M56 P18.
+//
 // **The library is `PHPickerViewController`**, any number of images, `.current` and
 // `loadFileRepresentation`, so an original HEIC stays a HEIC and its bytes are what is stored and
 // hashed. It needs no photo-library permission, since the picker runs outside the app and hands over
@@ -152,7 +157,12 @@ enum PhotoSource {
     /// and does not offer the library: that control belongs on this overlay, which is not
     /// presented when the camera cannot open. From library reuses [pickPhotos] after the camera
     /// has gone, so it is not a second picker.
-    static func capture(prompt: String, _ done: @escaping (Result<CaptureShot, Failure>) -> Void) {
+    static func capture(
+        prompt: String,
+        tutorialId: String? = nil,
+        tutorialLabel: String? = nil,
+        _ done: @escaping (Result<CaptureShot, Failure>) -> Void
+    ) {
         guard !prompt.isEmpty else {
             done(.failure(Failure(code: "bad_arguments", message: "takePhoto takes {prompt: a sentence}")))
             return
@@ -171,12 +181,15 @@ enum PhotoSource {
         guard active == nil else { return done(.failure(busy)) }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
-            presentPrompt(prompt, done)
+            presentPrompt(prompt, tutorialId: tutorialId, tutorialLabel: tutorialLabel, done)
         case .notDetermined:
             // The prompt answers on a queue of its own, and the picker has to be made on the main one.
             AVCaptureDevice.requestAccess(for: .video) { granted in
                 DispatchQueue.main.async {
-                    granted ? presentPrompt(prompt, done) : done(.failure(denied))
+                    granted
+                        ? presentPrompt(
+                            prompt, tutorialId: tutorialId, tutorialLabel: tutorialLabel, done)
+                        : done(.failure(denied))
                 }
             }
         default:
@@ -186,7 +199,10 @@ enum PhotoSource {
 
     /// The camera, behind C10's overlay with `overlay`'s words. Answers `nil` if the golfer cancels.
     static func takePhoto(
-        overlay: Overlay = .screen, _ done: @escaping (Result<Photo?, Failure>) -> Void
+        overlay: Overlay = .screen,
+        tutorialId: String? = nil,
+        tutorialLabel: String? = nil,
+        _ done: @escaping (Result<Photo?, Failure>) -> Void
     ) {
         guard cameraAvailable else {
             done(
@@ -200,12 +216,16 @@ enum PhotoSource {
         guard active == nil else { return done(.failure(busy)) }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
-            presentCamera(overlay, done)
+            presentCamera(
+                overlay, tutorialId: tutorialId, tutorialLabel: tutorialLabel, done)
         case .notDetermined:
             // The prompt answers on a queue of its own, and the picker has to be made on the main one.
             AVCaptureDevice.requestAccess(for: .video) { granted in
                 DispatchQueue.main.async {
-                    granted ? presentCamera(overlay, done) : done(.failure(cameraDenied(overlay)))
+                    granted
+                        ? presentCamera(
+                            overlay, tutorialId: tutorialId, tutorialLabel: tutorialLabel, done)
+                        : done(.failure(cameraDenied(overlay)))
                 }
             }
         default:
@@ -214,11 +234,19 @@ enum PhotoSource {
     }
 
     private static func presentCamera(
-        _ overlay: Overlay, _ done: @escaping (Result<Photo?, Failure>) -> Void
+        _ overlay: Overlay,
+        tutorialId: String?,
+        tutorialLabel: String?,
+        _ done: @escaping (Result<Photo?, Failure>) -> Void
     ) {
         guard active == nil else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
-        let session = CameraSession(sentence: overlay.hint, reply: done, closed: { active = nil })
+        let session = CameraSession(
+            sentence: overlay.hint,
+            tutorialId: tutorialId,
+            tutorialLabel: tutorialLabel,
+            reply: done,
+            closed: { active = nil })
         active = session
         session.present(from: top)
     }
@@ -226,12 +254,17 @@ enum PhotoSource {
     /// The session camera. [prompt] is the plate's sentence. Skip answers `.skip` and does not
     /// go through the photo reply: that reply is a photo or a cancel, as `takePhoto`'s is.
     private static func presentPrompt(
-        _ prompt: String, _ done: @escaping (Result<CaptureShot, Failure>) -> Void
+        _ prompt: String,
+        tutorialId: String?,
+        tutorialLabel: String?,
+        _ done: @escaping (Result<CaptureShot, Failure>) -> Void
     ) {
         guard active == nil else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
         let session = CameraSession(
             sentence: prompt,
+            tutorialId: tutorialId,
+            tutorialLabel: tutorialLabel,
             reply: { result in
                 done(result.map { photo in photo.map(CaptureShot.photo) ?? .cancel })
             },
@@ -346,6 +379,10 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
     /// The plate's words. Record and the drills pass `Overlay.hint`. The session camera passes
     /// the prompt it was told.
     private let sentence: String
+    /// The clip a tap on the overlay mark opens. Nil: no mark (M56 P17).
+    private let tutorialId: String?
+    /// VoiceOver's name for that mark. Nil: the layout word below.
+    private let tutorialLabel: String?
     private let reply: (Result<PhotoSource.Photo?, PhotoSource.Failure>) -> Void
     /// The session camera's Skip. Not [reply]: that is a photo or a cancel, and `takePhoto` has
     /// no skip. Nil on Record and the drills, and then the overlay has no Skip control.
@@ -361,15 +398,20 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
     private weak var shutter: UIButton?
     private weak var skipButton: UIButton?
     private weak var libraryButton: UIButton?
+    private weak var tutorialButton: UIButton?
 
     init(
         sentence: String,
+        tutorialId: String? = nil,
+        tutorialLabel: String? = nil,
         reply: @escaping (Result<PhotoSource.Photo?, PhotoSource.Failure>) -> Void,
         skipped: (() -> Void)? = nil,
         library: (() -> Void)? = nil,
         closed: @escaping () -> Void
     ) {
         self.sentence = sentence
+        self.tutorialId = tutorialId
+        self.tutorialLabel = tutorialLabel
         self.reply = reply
         self.skipped = skipped
         self.library = library
@@ -466,6 +508,28 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
                 skip.widthAnchor.constraint(greaterThanOrEqualToConstant: 56),
             ])
         }
+        // The overlay mark (M56 P17, C5). Drawn only when Dart passed a tutorial id.
+        // Top trailing, 56 points, so it clears the hint plate. Record, the drills
+        // and the session camera all get it when that id is there.
+        if tutorialId != nil {
+            let mark = UIButton(type: .system)
+            mark.setTitle("?", for: .normal)
+            mark.titleLabel?.font = .preferredFont(forTextStyle: .title2)
+            mark.tintColor = .white
+            mark.accessibilityLabel = tutorialLabel ?? "Tutorial"
+            mark.addTarget(self, action: #selector(tutorialTapped), for: .touchUpInside)
+            mark.translatesAutoresizingMaskIntoConstraints = false
+            view.addSubview(mark)
+            self.tutorialButton = mark
+            NSLayoutConstraint.activate([
+                mark.topAnchor.constraint(equalTo: guide.topAnchor, constant: 16),
+                mark.trailingAnchor.constraint(equalTo: guide.trailingAnchor, constant: -16),
+                mark.heightAnchor.constraint(greaterThanOrEqualToConstant: 56),
+                mark.widthAnchor.constraint(greaterThanOrEqualToConstant: 56),
+                hint.trailingAnchor.constraint(
+                    lessThanOrEqualTo: mark.leadingAnchor, constant: -8),
+            ])
+        }
         // From library is the session camera's, above the shutter. The row already holds Cancel
         // and Skip, and neither the shutter nor Skip moves to make room. Record and the drills
         // leave [library] nil, and this block does not run.
@@ -500,6 +564,7 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
         shutter?.isEnabled = false
         skipButton?.isEnabled = false
         libraryButton?.isEnabled = false
+        tutorialButton?.isEnabled = false
         shutterAt = Date()
         picker.takePicture()
     }
@@ -526,9 +591,28 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
         shutter?.isEnabled = false
         skipButton?.isEnabled = false
         libraryButton?.isEnabled = false
+        tutorialButton?.isEnabled = false
         picker.dismiss(animated: true) {
             self.closed()
             library()
+        }
+    }
+
+    @objc private func tutorialTapped() {
+        // The Flutter player cannot sit over this native camera, so the camera
+        // answers cancel first (the same ask stays) and Dart is told the clip
+        // only after the camera has gone and `active` is cleared (M56 P17).
+        // Returning to the camera after Close is P18.
+        guard let tutorialId, !answered else { return }
+        answered = true
+        shutter?.isEnabled = false
+        skipButton?.isEnabled = false
+        libraryButton?.isEnabled = false
+        tutorialButton?.isEnabled = false
+        reply(.success(nil))
+        picker.dismiss(animated: true) {
+            self.closed()
+            PhoneChannel.openTutorial(id: tutorialId)
         }
     }
 

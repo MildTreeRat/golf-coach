@@ -1,8 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
 
+import '../core/core_api.dart';
 import '../rust/third_party/app/api/record.dart' show ReadSource;
+import '../widgets/tutorial_player.dart';
 
 export '../rust/third_party/app/api/record.dart' show ReadSource;
 
@@ -50,6 +53,12 @@ abstract class Phone {
   /// preview (M50 P9, D7, D19). A photo, a skip, a cancel, or the photos From
   /// library handed over for this capture (M50 P11, D21).
   ///
+  /// [tutorialId] is the capture being asked, which is also the tutorial's
+  /// (M56 P13). Swift draws the overlay mark for that id and, on a tap,
+  /// dismisses as a cancel and calls Dart `openTutorial` (M56 P17, C5).
+  /// [tutorialLabel] is the VoiceOver name, the capture's label. Both omitted:
+  /// no mark.
+  ///
   /// [takePhoto] stays the call Record and the drills already make, which
   /// answers a photo or a cancel and is not told a sentence. Skip is not a
   /// cancel: it drops this capture for this ball. A photo is not yet stored.
@@ -57,7 +66,11 @@ abstract class Phone {
   ///
   /// Throws as [takePhoto] does. A library photo whose time will not parse
   /// throws a [StateError] instead, and the order is not guessed.
-  Future<CameraAnswer> capture({required String prompt});
+  Future<CameraAnswer> capture({
+    required String prompt,
+    String? tutorialId,
+    String? tutorialLabel,
+  });
 
   /// The photo at [path] decoded as [readScreen] decodes it, upright and in sRGB, and its pixels
   /// written as raw RGBA directly under `<root>/.app/tmp/`, which is the one place
@@ -164,7 +177,16 @@ enum CameraOverlay {
   /// scale, in frame. The hand says nothing of the target's side: the reader finds the line at any
   /// turn and takes the side from the line's first divot, and when it cannot (`no_direction`) the
   /// drill's loop asks the golfer for one tap on the photo (the M44 plan's D21). [M44 P25]
-  powder,
+  powder;
+
+  /// The tutorial the overlay mark opens (M56 P17). The capture id is the
+  /// tutorial id (P13): the screen camera is the launch monitor, the tape
+  /// camera is impact tape, the powder camera is foot powder.
+  String get tutorialId => switch (this) {
+    CameraOverlay.screen => 'launch_monitor',
+    CameraOverlay.tape => 'impact_tape',
+    CameraOverlay.powder => 'foot_powder',
+  };
 }
 
 /// A photo's pixels as Swift wrote them for Rust: [width] × [height] pixels, 4 bytes each, in the
@@ -398,6 +420,7 @@ class ChannelPhone implements Phone {
   }) async {
     final answer = await channel.invokeMapMethod<String, Object?>('takePhoto', {
       'overlay': overlay.name,
+      'tutorialId': overlay.tutorialId,
     });
     return answer == null ? null : photoFrom(answer, ReadSource.camera);
   }
@@ -407,10 +430,20 @@ class ChannelPhone implements Phone {
   /// `library` (the picker's photos and skipped sentences, in the order
   /// picked). A library pick is put oldest first here. An outcome that is
   /// none of those is not taken for a cancel.
+  ///
+  /// [tutorialId] and [tutorialLabel], when passed, ride on the same call so
+  /// the overlay can draw the mark (M56 P17).
   @override
-  Future<CameraAnswer> capture({required String prompt}) async {
+  Future<CameraAnswer> capture({
+    required String prompt,
+    String? tutorialId,
+    String? tutorialLabel,
+  }) async {
     final answer = await channel.invokeMapMethod<String, Object?>('takePhoto', {
       'prompt': prompt,
+      if (tutorialId != null && tutorialId.isNotEmpty) 'tutorialId': tutorialId,
+      if (tutorialLabel != null && tutorialLabel.isNotEmpty)
+        'tutorialLabel': tutorialLabel,
     });
     return switch (answer?['outcome']) {
       'photo' => CameraPhoto(photoFrom(answer!, ReadSource.camera)),
@@ -419,6 +452,40 @@ class ChannelPhone implements Phone {
       'library' => CameraLibrary(_libraryPick(answer!)),
       final outcome => throw StateError('the camera answered "$outcome"'),
     };
+  }
+
+  /// Hear Swift's overlay-mark tap and open that clip (M56 P17, C5).
+  ///
+  /// [core] looks the row up. [navigator] is the app's, because the camera
+  /// has already gone and the walk's own context may not be the one to push
+  /// from. A missing id or a missing row opens nothing. Close does not write
+  /// C2. Returning to the camera is P18.
+  static void listenForCameraTutorial({
+    required GolfCore core,
+    required GlobalKey<NavigatorState> navigator,
+  }) {
+    channel.setMethodCallHandler((call) async {
+      if (call.method != 'openTutorial') return null;
+      final arguments = call.arguments;
+      final id = arguments is Map ? arguments['id'] : null;
+      if (id is! String || id.isEmpty) return null;
+      final context = navigator.currentContext;
+      if (context == null) return null;
+      final rows = await core.listTutorials();
+      TutorialView? row;
+      for (final candidate in rows) {
+        if (candidate.id == id) {
+          row = candidate;
+          break;
+        }
+      }
+      if (row == null || !context.mounted) return null;
+      // Do not wait for Close: Swift already answered cancel, and holding
+      // this call open would keep the channel waiting until the player pops.
+      // P18 waits for Close to return to the camera.
+      openTutorialPlayer(context, tutorial: row).ignore();
+      return null;
+    });
   }
 
   /// `library`'s `{photos, skipped}`, the shape [pickPhotos] already answers.

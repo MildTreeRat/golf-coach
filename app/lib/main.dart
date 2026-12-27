@@ -9,6 +9,11 @@ import 'package:golf_app/src/ui/shell.dart';
 import 'package:golf_app/src/ui/theme.dart';
 import 'package:golf_app/src/widgets/tutorial_player.dart';
 
+/// The app's navigator, so the camera overlay mark can open a clip after
+/// the native camera has gone (M56 P17). The walk's own context is not
+/// the one to push from: the camera was presented over it.
+final golfNavigatorKey = GlobalKey<NavigatorState>();
+
 Future<void> main() async {
   await RustLib.init();
   final model = AppModel(core: const RustCore(), phone: const ChannelPhone());
@@ -63,6 +68,11 @@ class _GolfAppState extends State<GolfApp> {
   @override
   void initState() {
     super.initState();
+    // Swift calls Dart when the overlay mark is tapped (M56 P17, C5).
+    ChannelPhone.listenForCameraTutorial(
+      core: widget.model.core,
+      navigator: golfNavigatorKey,
+    );
     widget.model.start();
   }
 
@@ -72,6 +82,7 @@ class _GolfAppState extends State<GolfApp> {
     return ListenableBuilder(
       listenable: model,
       builder: (context, _) => MaterialApp(
+        navigatorKey: golfNavigatorKey,
         title: 'Golf Coach',
         theme: golfTheme(Brightness.light),
         darkTheme: golfTheme(Brightness.dark),

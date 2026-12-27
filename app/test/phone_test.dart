@@ -89,8 +89,8 @@ void main() {
       await phone.takePhoto(overlay: CameraOverlay.tape);
 
       expect(calls.map((call) => call.arguments), [
-        {'overlay': 'screen'},
-        {'overlay': 'tape'},
+        {'overlay': 'screen', 'tutorialId': 'launch_monitor'},
+        {'overlay': 'tape', 'tutorialId': 'impact_tape'},
       ]);
     },
   );
@@ -100,7 +100,10 @@ void main() {
 
     await phone.takePhoto(overlay: CameraOverlay.powder);
 
-    expect(calls.single.arguments, {'overlay': 'powder'});
+    expect(calls.single.arguments, {
+      'overlay': 'powder',
+      'tutorialId': 'foot_powder',
+    });
     // Swift's `PhotoSource.Overlay` raw values, in its order: a name added on one side alone is
     // refused by the other as `bad_arguments`, which the Simulator's test reaches.
     expect(
@@ -319,7 +322,11 @@ void main() {
     );
     var opened = false;
     expect(
-      await session.openCamera(({required prompt}) async {
+      await session.openCamera(({
+        required prompt,
+        tutorialId,
+        tutorialLabel,
+      }) async {
         opened = true;
         return const CameraCancel();
       }),
@@ -331,7 +338,11 @@ void main() {
     final idle = CaptureSession([capture('launch_monitor', prompt: tiles)]);
     opened = false;
     expect(
-      await idle.openCamera(({required prompt}) async {
+      await idle.openCamera(({
+        required prompt,
+        tutorialId,
+        tutorialLabel,
+      }) async {
         opened = true;
         return const CameraSkip();
       }),

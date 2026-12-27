@@ -77,8 +77,11 @@ class WholeFlowPhone extends TestPhone {
 
   /// The launch-monitor camera's From library: the copies [picks] names, oldest as queued.
   @override
-  Future<CameraAnswer> capture({required String prompt}) async =>
-      CameraLibrary(await pickPhotos());
+  Future<CameraAnswer> capture({
+    required String prompt,
+    String? tutorialId,
+    String? tutorialLabel,
+  }) async => CameraLibrary(await pickPhotos());
 
   @override
   Future<String> documentsDir() async => '$scratch/Documents';
