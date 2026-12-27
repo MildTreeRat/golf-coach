@@ -489,11 +489,7 @@ void main() {
             body: ProfileScreen(
               model: model,
               active: true,
-              span: ProfileSpanOpen(
-                club: 'pw',
-                start: DateTime.utc(2026, 12, 13, 18),
-                id: 1,
-              ),
+              span: ProfileSpanOpen(club: 'pw', id: 1),
             ),
           ),
         ),

@@ -178,6 +178,11 @@ class FakeCore implements GolfCore {
   /// time is today's `graded_profile`. A [String] is the refusal. [M55 P13]
   final Map<NamedWindow, Object> windowProfiles = {};
 
+  /// What `graded_profile_for_window` answers for one window, in call order.
+  /// Empty falls through to [windowProfiles], then [profiles]. A [String] is
+  /// the refusal. [M55 P15]
+  final Map<NamedWindow, List<Object>> windowProfileAnswers = {};
+
   /// A windowed session list by [NamedWindow], when a test wants a cut to differ
   /// from [sessions]. A window with nothing here falls through to [sessions], as
   /// All time is today's `list_sessions`. A [String] is the refusal. [M55 P14]
@@ -846,14 +851,19 @@ class FakeCore implements GolfCore {
   }) async {
     calls.add('gradedProfileForWindow $playerId ${window.name}');
     nows.add(now);
-    final answer = windowProfiles[window] ?? profiles[playerId];
-    if (answer == null) {
-      throw StateError('no profile for $playerId');
-    }
+    final queued = windowProfileAnswers[window];
+    final answer = queued != null && queued.isNotEmpty
+        ? queued.removeAt(0)
+        : windowProfiles[window] ?? profiles[playerId];
     if (answer is String) {
       throw Refusal(answer);
     }
-    return answer as ProfileView;
+    if (answer is ProfileView) {
+      return answer;
+    }
+    // Record asks This day on launch, before a test has queued a profile. An
+    // empty answer is no club stored today, so the strip stays off.
+    return ProfileView(playerId: playerId, preamble: '', clubs: const []);
   }
 
   @override

@@ -39,7 +39,7 @@
 | **P12** | 🍎 Settings holds the default window | ✅ Done *(2026-12-27)* |
 | **P13** | 🍎 Profile shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P14** | 🍎 The club page follows Profile’s window | ✅ Done *(2026-12-27)* |
-| **P15** | 🍎 Record shows Today’s performance | ⬜ |
+| **P15** | 🍎 Record shows Today’s performance | ✅ Done *(2026-12-27)* |
 | **P16** | 🍎 Tape progress shows the window and the comparison | ⬜ |
 | **P17** | 🍎 Powder progress shows the window and the comparison | ⬜ |
 | **P18** | 🪟 The docs point here | ⬜ |
@@ -504,3 +504,11 @@ Profile opens at `getTimeWindow`'s answer. A first open is All time. A visit pic
 The club page follows Profile's current window. Grades still come from `gradedProfileForWindow`. The shot list is `listSessionsForWindow` at the same window, `now` and offset, then that club's rows as before. All time is today's `listSessions`. There is no second picker on the club page. A visit pick does not call `setTimeWindow`. Dart does not parse `ShotRow.time`. `listSessionsForWindow` is on `GolfCore`. Bindings were not regenerated. The strip's tail walks that same windowed list; at the saved default of All time it is still every shot. `cd app && flutter test test/profile_test.dart` passed (23 tests), including a shot outside Profile's window off the club list.
 
 **For P15**: a tap that opens Profile on This day is a visit pick of `ThisDay`. That pick also cuts the club list through `listSessionsForWindow`. Entering Profile from the ball still starts at the saved default. `listSessions` is still all time. `profile_span_test` counts `listSessions` with `startsWith`, which still matches `listSessionsForWindow`.
+
+### P15 (2026-12-27)
+
+The strip title is `Today’s performance`. Record reads `gradedProfileForWindow` with `ThisDay`, `now` and the phone’s offset east of UTC, and shows the strip whenever that profile has a row for the header’s club. The session clock does not gate it. A tap is a visit pick of This day: Profile opens on that window, the club route draws the home’s This day grades and shot list, and Settings is not written. The ball still starts Profile at the saved default. `gradedProfileForSpan` stays on the facade and is no longer called from Record or Profile. Bindings were not regenerated. `cd app && flutter test test/record_test.dart test/profile_span_test.dart` passed (32 tests).
+
+**For P16**: tape progress still opens at the saved default. Record’s strip is This day only; it does not pick a window for the drill screens. A visit pick on Profile does not write `.app/time_window.json`.
+
+**For P18**: Record’s strip no longer grades from the session clock. `graded_profile_for_span` remains for callers that already use it.

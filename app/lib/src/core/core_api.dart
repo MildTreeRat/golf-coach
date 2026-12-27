@@ -405,9 +405,11 @@ abstract class GolfCore {
 
   /// [gradedProfile] for the shots captured from [start] through [end], both included.
   ///
-  /// The session strip's read. [start] is the session clock and [end] is now, each RFC 3339 with
-  /// an offset. The sentences are the report's. [gradedProfile] stays the all-time profile. A
-  /// [Refusal] is a time the facade cannot read, or a profile that fails its own check. [M50 P20]
+  /// [start] and [end] are each RFC 3339 with an offset. The sentences are the report's.
+  /// [gradedProfile] stays the all-time profile. Record's strip reads This day through
+  /// [gradedProfileForWindow]; this stays for callers that already use the session clock. A
+  /// [Refusal] is a time the facade cannot read, or a profile that fails its own check. [M50 P20,
+  /// M55 P15]
   Future<ProfileView> gradedProfileForSpan({
     required String root,
     required String playerId,

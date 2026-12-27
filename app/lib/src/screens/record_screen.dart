@@ -32,10 +32,10 @@ const deviceName = 'Full Swing';
 /// stays on that photo. Skip moves on and stores nothing. The capture's own step, when the outcome
 /// names one, is the screen that capture already has (D14).
 ///
-/// **After the first stored photo** the strip is this club's grades for the session span (D15).
-/// The sentences are the spanned profile's, shown the way Profile shows a grade. Nothing here
-/// formats a number. Before that photo the strip is absent. A tap opens Profile on the header's
-/// club and that span; the numbers stay on Profile. [M50 P20, M50 P21]
+/// **Today's performance** is this club's This day grades, shown whenever the club has anything
+/// stored today (D11). The sentences are that windowed profile's, shown the way Profile shows a
+/// grade. Nothing here formats a number. The session clock does not gate the strip. A tap opens
+/// Profile on This day for the header's club; the numbers stay on Profile. [M50 P20, M55 P15]
 ///
 /// **A flagged read is reviewed before the next photo** [M38 P22]: the flow pushes a forced review
 /// over this tab, which only Save or Delete leaves (D9), and holds the shutter until it has.
@@ -71,9 +71,9 @@ class RecordScreen extends StatefulWidget {
   /// Hands the session to the shell, which keeps it (D11). Called once.
   final ValueChanged<CaptureSession> onSession;
 
-  /// A tap on the strip. [club] is the header's club and [started] is the
-  /// session clock. The shell opens Profile on that club and that span. [M50 P21]
-  final void Function(String club, DateTime started) onOpenProfile;
+  /// A tap on the strip. [club] is the header's club. The shell opens Profile
+  /// on This day for that club. [M50 P21, M55 P15]
+  final void Function(String club) onOpenProfile;
 
   /// Whether this is the page shown. Tempo plays only while it is (D8).
   final bool active;
@@ -91,19 +91,18 @@ class _RecordScreenState extends State<RecordScreen> {
 
   /// The session's walk, storing off the ladder (D17). Improve uses the same
   /// walk with the flag on.
-  /// The spanned profile last read, for the club it was read under.
+  /// The This day profile last read, for the club it was read under.
   ProfileView? _view;
   String? _shownFor;
   String? _shownClub;
   String? _problem;
 
-  /// What the last span read asked, so a rebuild does not ask again.
-  DateTime? _askedStart;
+  /// What the last This day read asked, so a rebuild does not ask again.
   String? _askedClub;
   String? _askedFor;
   int? _askedVersion;
   int _ticket = 0;
-  bool _spanQueued = false;
+  bool _todayQueued = false;
 
   /// Plays while this page is shown and Tempo is on (D8). A test's onBeep is
   /// the sink when one was passed. The app passes none, so each beat is one
@@ -202,7 +201,7 @@ class _RecordScreenState extends State<RecordScreen> {
       ]),
       builder: (context, _) {
         final session = widget.session;
-        _scheduleSpan();
+        _scheduleToday();
         // A non-flex child of a column is given no height, so the cap has to
         // be told how much of this page it may take. The frame keeps its
         // floor, and the tempo bar keeps its rows between them (D2).
@@ -246,7 +245,7 @@ class _RecordScreenState extends State<RecordScreen> {
                           refusal: session?.refusal,
                           notes: _walk.notes,
                         ),
-                        if (session?.started != null)
+                        if (_stripVisible())
                           _SessionStrip(
                             club: _stripClub(),
                             problem: _problem,
@@ -354,57 +353,59 @@ class _RecordScreenState extends State<RecordScreen> {
     setState(() => _yoursExists = pattern.yoursExists);
   }
 
-  /// Ask for the spanned profile once the session clock, the club, the golfer
-  /// or a stored shot has moved. A rebuild that changes none of those does
-  /// not ask again. The read itself is after this frame: it cannot
-  /// [setState] from the build that noticed the change.
-  void _scheduleSpan() {
-    final started = widget.session?.started;
+  /// Ask for This day's profile once the club, the golfer or a stored shot
+  /// has moved. A rebuild that changes none of those does not ask again.
+  /// The session clock is not one of them (D11). The read itself is after
+  /// this frame: it cannot [setState] from the build that noticed the change.
+  void _scheduleToday() {
     final model = widget.model;
-    if (started == null ||
-        (started == _askedStart &&
-            model.state.club == _askedClub &&
-            model.golfer?.playerId == _askedFor &&
-            model.shotsVersion == _askedVersion)) {
+    if (model.state.club == _askedClub &&
+        model.golfer?.playerId == _askedFor &&
+        model.shotsVersion == _askedVersion) {
       return;
     }
-    if (_spanQueued) return;
-    _spanQueued = true;
+    if (_todayQueued) return;
+    _todayQueued = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _spanQueued = false;
+      _todayQueued = false;
       if (!mounted) return;
-      final again = widget.session?.started;
       final model = widget.model;
-      if (again == null ||
-          (again == _askedStart &&
-              model.state.club == _askedClub &&
-              model.golfer?.playerId == _askedFor &&
-              model.shotsVersion == _askedVersion)) {
+      if (model.state.club == _askedClub &&
+          model.golfer?.playerId == _askedFor &&
+          model.shotsVersion == _askedVersion) {
         return;
       }
-      _readSpan();
+      _readToday();
     });
   }
 
-  /// This club's profile from the session clock to now. The sentences come
-  /// back as the report wrote them. [M50 P20]
-  Future<void> _readSpan() async {
-    final started = widget.session?.started;
+  /// This club's This day grades. The sentences come back as the report
+  /// wrote them. Offset is minutes east of UTC. [M55 P15]
+  Future<void> _readToday() async {
     final model = widget.model;
     final golfer = model.golfer?.playerId;
     final club = model.state.club;
-    if (started == null || golfer == null || club == null) return;
     final ticket = ++_ticket;
-    _askedStart = started;
     _askedClub = club;
     _askedFor = golfer;
     _askedVersion = model.shotsVersion;
+    if (golfer == null || club == null) {
+      if (!mounted || ticket != _ticket) return;
+      setState(() {
+        _view = null;
+        _shownFor = golfer;
+        _shownClub = club;
+        _problem = null;
+      });
+      return;
+    }
     try {
-      final view = await model.core.gradedProfileForSpan(
+      final view = await model.core.gradedProfileForWindow(
         root: model.root,
         playerId: golfer,
-        start: rfc3339(started),
-        end: model.now(),
+        window: NamedWindow.thisDay,
+        now: model.now(),
+        offsetMinutes: model.clock().timeZoneOffset.inMinutes,
       );
       if (!mounted || ticket != _ticket) return;
       setState(() {
@@ -414,24 +415,28 @@ class _RecordScreenState extends State<RecordScreen> {
         _problem = null;
       });
     } on Refusal catch (refusal) {
-      model.logProblem('session', refusal.message);
+      model.logProblem('today', refusal.message);
       if (!mounted || ticket != _ticket) return;
       setState(() => _problem = refusal.message);
     }
   }
 
-  /// The strip tapped. The shell opens Profile; this page does not keep a
-  /// second set of numbers for that screen.
+  /// The strip tapped. The shell opens Profile on This day; this page does
+  /// not keep a second set of numbers for that screen.
   void _openProfile() {
-    final started = widget.session?.started;
     final club = widget.model.state.club;
-    if (started == null || club == null) return;
-    widget.onOpenProfile(club, started);
+    if (club == null) return;
+    widget.onOpenProfile(club);
   }
 
-  /// The club the header names, from the span last read for it. Null when
-  /// that read has not landed, or when the profile has no row for the club:
-  /// a sentence for nothing stored would be Dart deciding a value.
+  /// Shown whenever this club has a This day row, or the read refused.
+  /// Nothing stored today is no strip: a sentence for nothing stored would
+  /// be Dart deciding a value.
+  bool _stripVisible() => _problem != null || _stripClub() != null;
+
+  /// The club the header names, from the This day profile last read for it.
+  /// Null when that read has not landed, or when the profile has no row for
+  /// the club.
   ClubView? _stripClub() {
     final view = _view;
     final club = widget.model.state.club;
@@ -480,24 +485,24 @@ class _RecordScreenState extends State<RecordScreen> {
   }
 }
 
-/// This club's grades for the session span, after the first stored photo (D15).
+/// This club's This day grades, whenever the club has anything stored today (D11).
 ///
-/// The title is a label. Every sentence under it is the spanned profile's, and
+/// The title is a label. Every sentence under it is the windowed profile's, and
 /// a grade is [TopicTile], the same presentation Profile uses. A percent is
 /// the string Rust returned. A club the profile does not list draws nothing
-/// under the title. The whole strip is the control that opens Profile, and a
-/// [TextButton] so the tap target is the theme's 56. [M50 P20, M50 P21]
+/// under the title. The whole strip is the control that opens Profile on This
+/// day, and a [TextButton] so the tap target is the theme's 56. [M50 P20, M55 P15]
 class _SessionStrip extends StatelessWidget {
   const _SessionStrip({required this.club, this.problem, required this.onOpen});
 
   /// Dart's label, not a value.
-  static const title = 'This session';
+  static const title = 'Today’s performance';
 
   final ClubView? club;
   final String? problem;
 
-  /// Opens Profile on the header's club and the session span. Null when no
-  /// club is chosen, so there is nothing to open on.
+  /// Opens Profile on This day for the header's club. Null when no club is
+  /// chosen, so there is nothing to open on.
   final VoidCallback? onOpen;
 
   @override

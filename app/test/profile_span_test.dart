@@ -8,23 +8,23 @@ import 'fakes.dart';
 import 'history_test.dart' show scrollToCard, sessionOf, shotRow, today;
 import 'record_test.dart';
 
-// The session strip opens one club's grade route (M52 P2). The grades are the
-// window from the session clock through now. The shot list and the two
-// progress buttons are the home's all-time read. The home underneath does not
-// change, and the ball's Profile carries no window.
+// Record's strip opens Profile on This day (M55 P15). The grades are This day's.
+// The shot list is that same window. The session clock does not gate the strip.
+// The ball's Profile starts at the saved default.
 
-const sessionShots = '3 tracked shots this session';
+const todayShots = '3 tracked shots this day';
 const allTimeShots = '12 tracked shots, all-time';
-const sessionGrade = 'the session grade';
+const todayGrade = 'the this day grade';
 const allTimeGrade = 'the all-time grade';
-const sessionCarry = 'the session carry';
+const todayCarry = 'the this day carry';
 const allTimeCarry = 'the all-time carry';
-const pwSession = 'pw in the window';
+const pwToday = 'pw in the window';
 const pwAllTime = 'pw all-time shots';
-const playerSession = 'the session across the bag';
+const playerToday = 'the this day across the bag';
 const playerAllTime = 'all-time across the bag';
 const olderCarry = 'the older 7i';
 const pwCarry = 'the pw ball';
+const stripTitle = 'Today’s performance';
 
 const tape = DrillClubView(
   club: '7i',
@@ -63,10 +63,10 @@ Finder under(String list, Finder match) => find.byElementPredicate((element) {
 int counted(FakeCore core, String prefix) =>
     core.calls.where((call) => call.startsWith(prefix)).length;
 
-FakeCore prepared(ProfileView window) {
+FakeCore prepared(ProfileView todayView) {
   final core = recordCore()
     ..profiles['aaron'] = life
-    ..spanProfile = window
+    ..windowProfiles[NamedWindow.thisDay] = todayView
     ..recordAnswers.add(outcome(RecordStatus.read, card: shotCard('1')));
   core.sessions['aaron'] = [
     sessionOf(today, [
@@ -89,37 +89,44 @@ FakeCore prepared(ProfileView window) {
       ),
     ]),
   ];
+  core.windowSessions[NamedWindow.thisDay] = [
+    sessionOf(today, [shotRow('1', carry: olderCarry)]),
+  ];
   core.drillClubLists['aaron'] = const [tape];
   core.powderClubLists['aaron'] = const [powder];
   return core;
 }
 
-/// Stores one photo so the strip exists, and returns the session clock.
-Future<DateTime> storeOne(WidgetTester tester, FakeCore core) async {
-  await pumpRecord(
-    tester,
-    core,
-    FakePhone(taken: [photo('camera-1.jpg')], reads: [screenRead()]),
-  );
-  await tester.tap(shutter());
-  await tester.pumpAndSettle();
-  final started = tester
-      .widget<RecordScreen>(find.byType(RecordScreen))
-      .session!
-      .started;
-  expect(started, isNotNull);
-  return started!;
+/// Pumps Record. The strip does not wait on a stored photo.
+Future<void> openRecord(WidgetTester tester, FakeCore core) async {
+  await pumpRecord(tester, core, FakePhone());
 }
 
 void main() {
   testWidgets(
-    'the strip opens the session grades, and the tail and the home stay all-time',
+    'the strip shows This day with no session clock, and a tap opens Profile on This day',
     (tester) async {
       final core = prepared(window);
-      final started = await storeOne(tester, core);
-      expect(core.spanStarts, [rfc3339(started)]);
+      await openRecord(tester, core);
+
+      expect(
+        tester.widget<RecordScreen>(find.byType(RecordScreen)).session!.started,
+        isNull,
+      );
+      expect(find.text(stripTitle), findsOneWidget);
+      expect(find.text('This session'), findsNothing);
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('session-shots'))).data,
+        todayShots,
+      );
+      expect(
+        tester.widget<Text>(find.byKey(const ValueKey('grade-text'))).data,
+        todayGrade,
+      );
+      expect(find.text(allTimeGrade), findsNothing);
+      expect(counted(core, 'gradedProfileForWindow aaron thisDay'), 1);
+      expect(counted(core, 'gradedProfileForSpan'), 0);
       expect(counted(core, 'listSessions'), 0);
-      expect(counted(core, 'gradedProfileForWindow aaron'), 0);
 
       await tester.tap(find.byKey(const ValueKey('session-strip')));
       await tester.pumpAndSettle();
@@ -131,18 +138,18 @@ void main() {
         '7i',
       );
       expect(
-        under('profile-grade-list', find.text(sessionShots)),
+        under('profile-grade-list', find.text(todayShots)),
         findsOneWidget,
       );
       expect(
-        under('profile-grade-list', find.text(sessionGrade)),
+        under('profile-grade-list', find.text(todayGrade)),
         findsOneWidget,
       );
       expect(
-        under('profile-grade-list', find.text(sessionCarry)),
+        under('profile-grade-list', find.text(todayCarry)),
         findsOneWidget,
       );
-      expect(under('profile-grade-list', find.text(pwSession)), findsNothing);
+      expect(under('profile-grade-list', find.text(pwToday)), findsNothing);
       expect(
         under('profile-grade-list', find.text(allTimeShots)),
         findsNothing,
@@ -175,81 +182,91 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
-      expect(core.spanEnds, hasLength(2));
-      expect(counted(core, 'gradedProfileForWindow aaron'), 1);
-      expect(counted(core, 'gradedProfileForSpan'), 2);
-      expect(counted(core, 'listSessions'), 1);
+      expect(counted(core, 'gradedProfileForSpan'), 0);
+      expect(
+        core.calls.where(
+          (call) => call == 'gradedProfileForWindow aaron thisDay',
+        ),
+        [
+          'gradedProfileForWindow aaron thisDay',
+          'gradedProfileForWindow aaron thisDay',
+        ],
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('listSessionsForWindow')),
+        ['listSessionsForWindow aaron thisDay'],
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('setTimeWindow')),
+        isEmpty,
+      );
 
       await tester.pageBack();
       await tester.pumpAndSettle();
 
-      // The span is still the one the strip set. The home shows the all-time
-      // cards anyway: a covered list builds no rows, so this is where they show.
+      // The visit is still This day. The home underneath is that window too.
       expect(find.byType(ClubGradeScreen), findsNothing);
       expect(find.byKey(const ValueKey('profile-heading')), findsNothing);
-      expect(find.text(sessionGrade), findsNothing);
+      expect(under('profile-list', find.text(todayShots)), findsOneWidget);
+      expect(
+        under('profile-list', find.text('pw session shots')),
+        findsOneWidget,
+      );
+      expect(under('profile-list', find.text(allTimeShots)), findsNothing);
+      expect(under('profile-list', find.text(pwAllTime)), findsNothing);
+      expect(
+        tester
+            .widget<Text>(find.byKey(const ValueKey('profile-you-shots')))
+            .data,
+        playerToday,
+      );
+      expect(
+        tester
+            .widget<ChoiceChip>(
+              find.byKey(const ValueKey('profile-window-thisDay')),
+            )
+            .selected,
+        isTrue,
+      );
+
+      await goTo(tester, 'Record');
+      await goTo(tester, 'Profile');
+
+      expect(find.byType(ClubGradeScreen), findsNothing);
       expect(under('profile-list', find.text(allTimeShots)), findsOneWidget);
-      expect(under('profile-list', find.text(pwAllTime)), findsOneWidget);
-      expect(under('profile-list', find.text(sessionShots)), findsNothing);
-      expect(under('profile-list', find.text(pwSession)), findsNothing);
-      expect(under('profile-list', find.text(playerSession)), findsNothing);
+      expect(under('profile-list', find.text(todayShots)), findsNothing);
       expect(
         tester
             .widget<Text>(find.byKey(const ValueKey('profile-you-shots')))
             .data,
         playerAllTime,
       );
-
-      await scrollToCard(tester, '7i');
-      await tester.tap(find.byKey(const ValueKey('profile-card-7i')));
-      await tester.pumpAndSettle();
-
       expect(
-        tester.widget<Text>(find.byKey(const ValueKey('profile-heading'))).data,
-        '7i',
+        tester
+            .widget<ChoiceChip>(
+              find.byKey(const ValueKey('profile-window-allTime')),
+            )
+            .selected,
+        isTrue,
       );
-      expect(
-        under('profile-grade-list', find.text(allTimeShots)),
-        findsOneWidget,
-      );
-      expect(
-        under('profile-grade-list', find.text(allTimeGrade)),
-        findsOneWidget,
-      );
-      expect(
-        under('profile-grade-list', find.text(allTimeCarry)),
-        findsOneWidget,
-      );
-      expect(
-        under('profile-grade-list', find.text(sessionGrade)),
-        findsNothing,
-      );
-      expect(
-        under('profile-grade-list', find.byKey(ValueKey('shot-$today-1'))),
-        findsOneWidget,
-      );
-      expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
-      expect(counted(core, 'listSessions'), 1);
     },
   );
 
-  testWidgets('the ball opens Profile with no span', (tester) async {
+  testWidgets('the ball opens Profile with no This day visit', (tester) async {
     final core = prepared(window);
-    final started = await storeOne(tester, core);
+    await openRecord(tester, core);
 
     await goTo(tester, 'Profile');
 
     expect(find.byType(ClubGradeScreen), findsNothing);
     expect(find.byKey(const ValueKey('profile-heading')), findsNothing);
-    expect(find.text(sessionGrade), findsNothing);
+    expect(find.text(todayGrade), findsNothing);
     expect(under('profile-list', find.text(allTimeShots)), findsOneWidget);
     expect(
       tester.widget<Text>(find.byKey(const ValueKey('profile-you-shots'))).data,
       playerAllTime,
     );
-    expect(core.spanStarts, [rfc3339(started)]);
-    expect(counted(core, 'gradedProfileForSpan'), 1);
+    expect(counted(core, 'gradedProfileForSpan'), 0);
 
     await scrollToCard(tester, '7i');
     await tester.tap(find.byKey(const ValueKey('profile-card-7i')));
@@ -259,15 +276,30 @@ void main() {
       under('profile-grade-list', find.text(allTimeGrade)),
       findsOneWidget,
     );
-    expect(under('profile-grade-list', find.text(sessionGrade)), findsNothing);
-    expect(core.spanStarts, [rfc3339(started)]);
+    expect(under('profile-grade-list', find.text(todayGrade)), findsNothing);
+  });
+
+  testWidgets('nothing stored today hides the strip, with no session clock', (
+    tester,
+  ) async {
+    final core = prepared(emptyWindow);
+    await openRecord(tester, core);
+
+    expect(find.byKey(const ValueKey('session-strip')), findsNothing);
+    expect(find.text(stripTitle), findsNothing);
+    expect(
+      tester.widget<RecordScreen>(find.byType(RecordScreen)).session!.started,
+      isNull,
+    );
   });
 
   testWidgets(
-    'a window with no row for the club draws no body and no all-time grades',
+    'a This day window with no row for the club draws no body and no all-time grades',
     (tester) async {
-      final core = prepared(emptyWindow);
-      final started = await storeOne(tester, core);
+      final core = prepared(window);
+      core.windowProfileAnswers[NamedWindow.thisDay] = [window, emptyWindow];
+      await openRecord(tester, core);
+      expect(find.byKey(const ValueKey('session-strip')), findsOneWidget);
 
       await tester.tap(find.byKey(const ValueKey('session-strip')));
       await tester.pumpAndSettle();
@@ -279,15 +311,13 @@ void main() {
       expect(find.text(olderCarry), findsNothing);
       expect(find.byKey(const ValueKey('drill-progress')), findsNothing);
       expect(find.byKey(const ValueKey('powder-progress')), findsNothing);
-      expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
-      expect(counted(core, 'gradedProfileForWindow aaron'), 1);
+      expect(counted(core, 'gradedProfileForSpan'), 0);
 
       await tester.pageBack();
       await tester.pumpAndSettle();
 
       expect(find.byType(ClubGradeScreen), findsNothing);
-      expect(under('profile-list', find.text(allTimeShots)), findsOneWidget);
-      expect(find.text(sessionGrade), findsNothing);
+      expect(find.text(todayGrade), findsNothing);
     },
   );
 }
@@ -297,15 +327,10 @@ final window = ProfileView(
   playerId: 'aaron',
   preamble: 'what a grade is, and what it leaves out',
   clubs: [
-    _club(
-      'pw',
-      shots: 'pw session shots',
-      grade: pwSession,
-      center: 'pw carry',
-    ),
-    _club('7i', shots: sessionShots, grade: sessionGrade, center: sessionCarry),
+    _club('pw', shots: 'pw session shots', grade: pwToday, center: 'pw carry'),
+    _club('7i', shots: todayShots, grade: todayGrade, center: todayCarry),
   ],
-  player: _player(playerSession),
+  player: _player(playerToday),
 );
 
 final life = ProfileView(

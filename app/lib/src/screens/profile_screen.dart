@@ -17,25 +17,17 @@ import 'powder_progress_screen.dart';
 import 'scan_screen.dart';
 import 'shot_detail_screen.dart';
 
-/// A tap on Record's session strip: push [club]'s grade route for the shots
-/// captured from [start] through now. The home underneath stays the all-time
-/// profile.
+/// A tap on Record's strip: open Profile on This day and push [club]'s grade
+/// route. The pick lasts for this visit and does not write Settings (D6, D11).
 ///
-/// [id] is a new number on every tap, so the same club and clock still open
-/// again. The ball passes no open, and that choice pushes no route.
-/// [M50 P21, M52 P2]
+/// [id] is a new number on every tap, so the same club still opens again. The
+/// ball passes no open, and that choice pushes no route.
+/// [M50 P21, M52 P2, M55 P15]
 class ProfileSpanOpen {
-  const ProfileSpanOpen({
-    required this.club,
-    required this.start,
-    required this.id,
-  });
+  const ProfileSpanOpen({required this.club, required this.id});
 
   /// The header's club, the one the strip was showing.
   final String club;
-
-  /// The session clock. The grade route asks the window's end when it reads.
-  final DateTime start;
 
   /// Which tap this is. Compared, so a later tap is not the one already shown.
   final int id;
@@ -89,9 +81,10 @@ class ClubGradeLook {
 /// column pushes that page, so this screen does not push it again. Setup's bag screen is the other
 /// host, and it is not this one. [M52 P4]
 ///
-/// **The home does not read [span].** A new [ProfileSpanOpen.id] pushes that club's grade route for
-/// the window, and the list underneath stays this visit's windowed read. The ball clears the span, so
-/// choosing Profile there pushes no route.
+/// **The home does not read [span] on the first frame.** A new [ProfileSpanOpen.id] is a visit
+/// pick of This day: the home and the club route both read that window, and the shot list is
+/// `listSessionsForWindow` at the same cut. The ball clears the open, so choosing Profile there
+/// starts at the saved default and pushes no route.
 ///
 /// **Each visit opens at the saved default** (`getTimeWindow`). A pick on this screen lasts for the
 /// visit and does not call `setTimeWindow` (D6). The grades are `gradedProfileForWindow` at that
@@ -119,9 +112,9 @@ class ProfileScreen extends StatefulWidget {
   /// Whether this is the tab shown. Becoming it is what reads the stores again.
   final bool active;
 
-  /// The strip's open, or null when the ball showed this page. The home's list
-  /// does not consult it. A changed [ProfileSpanOpen.id] pushes the grade route.
-  /// [M52 P1, M52 P2]
+  /// The strip's open, or null when the ball showed this page. A changed
+  /// [ProfileSpanOpen.id] is a visit pick of This day and pushes the grade
+  /// route. [M52 P1, M52 P2, M55 P15]
   final ProfileSpanOpen? span;
 
   /// Dart's own sentences and labels, under rule 8: none is about a value.
@@ -178,6 +171,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   /// Each read's number. Only the latest's answer is shown, since two can be out at once.
   int _ticket = 0;
 
+  /// The read in flight, so a strip open can wait for This day's answer before
+  /// it pushes the club route.
+  Future<void>? _reading;
+
   /// Bumped after every read, so a grade route still on the navigator draws the new answer.
   final _revision = ValueNotifier<int>(0);
 
@@ -207,7 +204,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     super.initState();
     widget.model.addListener(_follow);
     if (widget.active) {
-      _read();
+      _reading = _read();
     }
   }
 
@@ -219,24 +216,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
       widget.model.addListener(_follow);
     }
     if (widget.active && !old.active) {
-      // A new visit starts at the saved default. A pick from the last visit does not carry.
-      _visitPicked = false;
-      _read();
+      // A strip tap is a visit pick of This day. Any other entry starts at
+      // the saved default. A pick from the last visit does not carry (D6).
+      final open = widget.span;
+      if (open != null && open.id != _pushedSpan) {
+        _visitPicked = true;
+        _window = NamedWindow.thisDay;
+      } else {
+        _visitPicked = false;
+      }
+      _reading = _read();
     }
     _followSpan(old.span?.id);
   }
 
   /// A new strip tap pushes the grade route after this frame. Pushing during
   /// [didUpdateWidget] would mark the navigator dirty inside the build that
-  /// delivered the span. The shell mounts this tab with no span; the id a tap
-  /// sets is the open, and a span already on the first frame is left unread.
+  /// delivered the open. The shell mounts this tab with no open; the id a tap
+  /// sets is the open, and an open already on the first frame is left unread.
   void _followSpan(int? previous) {
     final span = widget.span;
     if (span == null || span.id == previous || span.id == _pushedSpan) {
       return;
     }
     _pushedSpan = span.id;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || widget.span?.id != span.id) return;
+      final pending = _reading;
+      if (pending != null) {
+        await pending;
+      }
       if (!mounted || widget.span?.id != span.id) return;
       _pushSpan(span);
     });
@@ -257,7 +266,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (widget.active &&
         (model.shotsVersion != _askedVersion ||
             model.golfer?.playerId != _askedFor)) {
-      _read();
+      _reading = _read();
     }
   }
 
@@ -360,7 +369,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     }
     _visitPicked = true;
     _window = window;
-    _read();
+    _reading = _read();
   }
 
   /// Compare the player, defaulting to This day vs Last week (D8).
@@ -544,17 +553,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
     onCompare: () => _openClubCompare(club.club),
   );
 
-  /// The strip's club. Grades come from the session window. The shot list and
-  /// the two progress buttons come from the home's last windowed read, so this
-  /// path adds no `list_sessions` of its own.
+  /// The strip's club. The visit is already This day, so the grades, the shot
+  /// list and the two progress buttons are the home's last windowed read.
   void _pushSpan(ProfileSpanOpen span) {
     showClubGrades(
       context,
       model: widget.model,
       club: span.club,
       revision: _revision,
-      look: () => _spanTail(span.club),
-      spanGrades: () => _gradesForSpan(span),
+      look: () => _look(span.club),
       onOpenShot: _openShot,
       onOpenTape: _openTape,
       onOpenPowder: _openPowder,
@@ -562,39 +569,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
       onStatus: _noteCover,
     );
   }
-
-  /// The header club's row in the window from the session clock through now.
-  /// Null when the window has no row for it: the route then draws no body.
-  Future<ClubView?> _gradesForSpan(ProfileSpanOpen span) async {
-    final model = widget.model;
-    final golfer = model.golfer?.playerId;
-    if (golfer == null) return null;
-    try {
-      final view = await model.core.gradedProfileForSpan(
-        root: model.root,
-        playerId: golfer,
-        start: rfc3339(span.start),
-        end: model.now(),
-      );
-      for (final club in view.clubs) {
-        if (club.club == span.club) return club;
-      }
-      return null;
-    } on Refusal catch (refusal) {
-      model.logProblem('profile', refusal.message);
-      return null;
-    }
-  }
-
-  /// The home's windowed shot list and the progress buttons. The session clock
-  /// does not cut the list: that would parse [ShotRow.time] here. [view] stays
-  /// null; the span read supplies the grades.
-  ClubGradeLook _spanTail(String club) => ClubGradeLook(
-    club: club,
-    shots: _shotsFor(club),
-    tape: _tapeFor(club),
-    powder: _powderFor(club),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -861,15 +835,14 @@ class _PlayerGradeScreenState extends State<PlayerGradeScreen> {
 ///
 /// **The body is the club section the tab used to show**, keys included: the heading, the shots
 /// sentence, the blend card, the numbers, the grades, the established list, the shot list, and the
-/// tape and powder buttons. A null grade draws none of that. On a card, the grade is
-/// [ClubGradeLook.view]. On the strip's route, [ClubGradeScreen.spanGrades] supplies it and the
-/// look's view is left unused: the window narrows the grades, and the shot list and the two buttons
-/// stay the look's all-time ones. [M52 P2]
+/// tape and powder buttons. A null grade draws none of that. The grade is
+/// [ClubGradeLook.view], from the home's last windowed read. The strip's route
+/// is that same look, after a visit pick of This day. [M52 P2, M55 P15]
 ///
-/// **A club's shots** are that club's rows from `list_sessions`, in the order History walks: each
-/// session as Rust ordered it, then that session's rows. The row is History's, and a tap opens the
-/// same detail. The list is the home's all-time read. Cutting it to a window would parse
-/// `ShotRow.time` here. [M50 P24]
+/// **A club's shots** are that club's rows from `list_sessions_for_window`, in the order History
+/// walks: each session as Rust ordered it, then that session's rows. The row is History's, and a
+/// tap opens the same detail. The list is the home's windowed read. Dart does not parse
+/// `ShotRow.time` to cut it. [M50 P24, M55 P14]
 ///
 /// **A club's tape** is the progress Improve opens (`showDrillProgress` with that club's
 /// `DrillClubView`). `drill_clubs` leaves `stage` unset until the first stored strike, so a club
@@ -893,7 +866,6 @@ Future<void> showClubGrades(
   required void Function(PowderClubView club) onOpenPowder,
   VoidCallback? onCompare,
   SceneClubView? focus,
-  Future<ClubView?> Function()? spanGrades,
   void Function(AnimationStatus status)? onStatus,
 }) {
   final route = MaterialPageRoute<void>(
@@ -907,7 +879,6 @@ Future<void> showClubGrades(
       onOpenTape: onOpenTape,
       onOpenPowder: onOpenPowder,
       onCompare: onCompare,
-      spanGrades: spanGrades,
     ),
   );
   final pushed = Navigator.of(context).push<void>(route);
@@ -931,7 +902,6 @@ class ClubGradeScreen extends StatefulWidget {
     required this.onOpenPowder,
     this.onCompare,
     this.focus,
-    this.spanGrades,
   });
 
   final AppModel model;
@@ -945,8 +915,7 @@ class ClubGradeScreen extends StatefulWidget {
   /// The home bumps this after each read, and this screen draws [look] again.
   final ValueListenable<int> revision;
 
-  /// The club from the home's last windowed read. With [spanGrades] set, [ClubGradeLook.view] is
-  /// unused and [ClubGradeLook.shots], [ClubGradeLook.tape] and [ClubGradeLook.powder] are the tail.
+  /// The club from the home's last windowed read.
   final ClubGradeLook Function() look;
 
   final Future<void> Function(ShotRow row) onOpenShot;
@@ -956,44 +925,20 @@ class ClubGradeScreen extends StatefulWidget {
   /// Compare this club's two windows. Null when the host has no titles yet.
   final VoidCallback? onCompare;
 
-  /// The strip's window. Null on a card, which draws [look]'s grade. Asked once, when the route
-  /// opens. A null club is a window with no row, and the body stays empty.
-  final Future<ClubView?> Function()? spanGrades;
-
   @override
   State<ClubGradeScreen> createState() => _ClubGradeScreenState();
 }
 
 class _ClubGradeScreenState extends State<ClubGradeScreen> {
-  ClubView? _spanClub;
-
   /// The scene the drawn club is taken from. Null until the read answers, and null when it refuses:
   /// the grade body still shows, with no drawn club.
   BagSceneView? _scene;
-
-  /// True while [ClubGradeScreen.spanGrades] is still out. The reading line is the home's, so a
-  /// window in flight is not drawn as an empty club, and the drawn club waits with it.
-  var _awaitingSpan = false;
 
   @override
   void initState() {
     super.initState();
     widget.revision.addListener(_onRevision);
-    final ask = widget.spanGrades;
-    if (ask != null) {
-      _awaitingSpan = true;
-      _loadSpan(ask);
-    }
     _loadScene();
-  }
-
-  Future<void> _loadSpan(Future<ClubView?> Function() ask) async {
-    final club = await ask();
-    if (!mounted) return;
-    setState(() {
-      _spanClub = club;
-      _awaitingSpan = false;
-    });
   }
 
   Future<void> _loadScene() async {
@@ -1036,13 +981,10 @@ class _ClubGradeScreenState extends State<ClubGradeScreen> {
     }
   }
 
-  /// The club the scene holds, or null when it does not, or when a span window has no row for it.
-  /// A tap from the scene matches that club's key. A card or the strip takes the one in the bag,
+  /// The club the scene holds, or null when it does not. A tap from the scene
+  /// matches that club's key. A card or the strip takes the one in the bag,
   /// and the shelf only when the bag does not hold it.
   SceneClubView? _held(BagSceneView scene) {
-    if (widget.spanGrades != null && (_awaitingSpan || _spanClub == null)) {
-      return null;
-    }
     final focus = widget.focus;
     if (focus != null) {
       return [...scene.clubs, ...scene.shelfClubs]
@@ -1086,15 +1028,12 @@ class _ClubGradeScreenState extends State<ClubGradeScreen> {
   @override
   Widget build(BuildContext context) {
     final look = widget.look();
-    final spanned = widget.spanGrades != null;
-    final view = spanned ? _spanClub : look.view;
+    final view = look.view;
     final grades = ListView(
       key: const ValueKey('profile-grade-list'),
       padding: const EdgeInsets.only(bottom: 24),
       children: [
-        if (spanned && _awaitingSpan)
-          const _Plain(text: ProfileScreen.reading)
-        else if (view != null)
+        if (view != null)
           ..._clubBody(
             club: view,
             shots: look.shots,
