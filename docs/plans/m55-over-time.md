@@ -27,7 +27,7 @@
 | **P0** | 🪟 This plan, folder `M55`, branch `m55`, and the board card | ✅ Done *(2026-12-27)* |
 | **P1** | 🪟 Named windows become a closed span | ✅ Done *(2026-12-27)* |
 | **P2** | 🪟 The default window is stored | ✅ Done *(2026-12-27)* |
-| **P3** | 🪟 Profile reads a named window | ⬜ |
+| **P3** | 🪟 Profile reads a named window | ✅ Done *(2026-12-27)* |
 | **P4** | 🪟 The shot list reads that window | ⬜ |
 | **P5** | 🪟 Tape club progress reads a window | ⬜ |
 | **P6** | 🪟 Tape category progress reads a window | ⬜ |
@@ -388,3 +388,19 @@ Clone of committed `HEAD` `7167c42` is `/Users/aaron/repo/M55` on branch `m55`. 
 **For P12**: call `crate::time_window::read` and `write` from a new `api` function. The four serde names are the wire spellings. Absent is All time. A bad stored value is an error, not All time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. Settings words stay Rust's (C4).
 
 **For P13**, **P16**, **P17**: each visit starts at `read`'s answer. A visit pick does not call `write`.
+
+### P3 (2026-12-27)
+
+`graded_profile_for_window` takes a named window, `now`, and offset minutes east of UTC, and cuts player and club grades through `span_for_window`. All time is today's `graded_profile`. `graded_profile` itself is unchanged. The window is the caller's; the store is not read. `NamedWindow` is declared again in `api::profile` so the bridge can bind it; `crate::profile` matches it onto `golf_core::window::NamedWindow`. Bindings were not regenerated. `cargo test -p app profile` passed, including `profile_this_day_drops_a_shot_outside_and_all_time_keeps_it`. `cargo test -p app --test profile` also passed (30 tests).
+
+The profile's span still cuts the corpus stamp `CareerCorpus` fills from `manifest.created_at`, which `record_photo` writes from `now`. The shot's own `timestamp` is `captured_at`. A photo captured yesterday and recorded today is still in today's profile. The shot list already sorts by `shot.timestamp`.
+
+**For P4**: cut the club list with `span_for_window`. History rows already take `shot.timestamp` when a shot is held, and `manifest.created_at` only when none is. If the list follows `shot.timestamp` and Profile follows `created_at`, a late-recorded photo can sit on one surface and not the other. Do not move `CAREER_VERSION` to change the corpus stamp.
+
+**For P11**: each side of a comparison is one `graded_profile_for_window` (or the same span path). All time stays today's all-time profile.
+
+**For P13**: call `graded_profile_for_window`. `graded_profile` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store.
+
+**For P14**: the club page follows Profile's window. Club grades come from the same windowed profile. The shot list is P4's cut.
+
+**For P15**: This day grades are `graded_profile_for_window` with `ThisDay`. `graded_profile_for_span` stays for callers that already use the session clock.

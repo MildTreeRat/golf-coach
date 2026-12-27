@@ -72,8 +72,8 @@ use storage::bag_store::BagStore;
 use storage::corpus::read_corpus;
 
 use crate::api::profile::{
-    BlendView, ClubView, FindingView, NumberRow, PlayerView, ProfileView, ShapeView, ShareView,
-    TopicView,
+    BlendView, ClubView, FindingView, NamedWindow, NumberRow, PlayerView, ProfileView, ShapeView,
+    ShareView, TopicView,
 };
 use crate::record::one_writer;
 use crate::{engine_versions, Dirs};
@@ -104,6 +104,41 @@ pub(crate) fn graded_for_span(
     };
     let (corpus, bag, tape, powder) = load(root, player_id);
     profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder)
+}
+
+/// [`graded`] inside a named window. All time is [`graded`]. Every other window is
+/// [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P3]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+pub(crate) fn graded_for_window(
+    root: &str,
+    player_id: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<ProfileView, String> {
+    let now = crate::parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => graded(root, player_id),
+        Some(span) => {
+            let (corpus, bag, tape, powder) = load(root, player_id);
+            profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder)
+        }
+    }
+}
+
+/// The facade's window as the one `span_for_window` takes. Exhaustive, so a fifth variant
+/// stops the build.
+fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
+    match window {
+        NamedWindow::AllTime => golf_core::window::NamedWindow::AllTime,
+        NamedWindow::ThisDay => golf_core::window::NamedWindow::ThisDay,
+        NamedWindow::LastWeek => golf_core::window::NamedWindow::LastWeek,
+        NamedWindow::LastMonth => golf_core::window::NamedWindow::LastMonth,
+    }
 }
 
 /// The stores, under the one moment the module doc names. Tape and powder are read inside it,

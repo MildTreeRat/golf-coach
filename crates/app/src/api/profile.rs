@@ -161,11 +161,41 @@ pub struct FindingView {
     pub text: String,
 }
 
+/// The four windows Profile and every stored view share. [M55 P3]
+///
+/// Declared here rather than taken from `golf_core::window`, because the codegen binds only what
+/// `app::api` holds (C1). The conversion is an exhaustive `match` in `crate::profile`, so a fifth
+/// window stops the build until someone says what it means.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NamedWindow {
+    AllTime,
+    ThisDay,
+    LastWeek,
+    LastMonth,
+}
+
 /// One golfer's graded profile, each club in bag order and then the player. A golfer with no shots, or
 /// an id nobody holds, answers an empty profile. `Err` is only a profile that fails its own check, which
 /// is a bug in a builder and not a fact about the golfer.
 pub fn graded_profile(root: String, player_id: String) -> Result<ProfileView, String> {
     crate::profile::graded(&root, &player_id)
+}
+
+/// [`graded_profile`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P3]
+///
+/// All time is [`graded_profile`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. The window is the caller's, not the saved default: a visit
+/// pick does not read `.app/time_window.json`. Player grades and club grades are the same cut
+/// (D13). A time that is not RFC 3339 with an offset is the refusal, as every other `now` is.
+pub fn graded_profile_for_window(
+    root: String,
+    player_id: String,
+    window: NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<ProfileView, String> {
+    crate::profile::graded_for_window(&root, &player_id, window, &now, offset_minutes)
 }
 
 /// [`graded_profile`] for the shots captured from `start` through `end`, both included.
