@@ -10,6 +10,7 @@ import '../screens/tutorials_screen.dart';
 import '../state/app_model.dart';
 import '../state/session.dart';
 import 'golf_nav.dart';
+import 'unfinished_setup.dart';
 
 /// The five pages (D6), Record first. [M50 P27] [M56 P8]
 ///
@@ -25,7 +26,8 @@ import 'golf_nav.dart';
 ///
 /// **Setup shows this shell** [M56 P9], with no golfer and with an empty bag (D12). The five tabs
 /// are up, Tutorials opens, and the name-and-hand screen (then the bag) is the page shown until a
-/// green is chosen. The unfinished-setup pane on the other four tabs is P10.
+/// green is chosen. Record, Improve, Profile, and Settings then show [UnfinishedSetup] and a way
+/// back; Tutorials stays the real page. [M56 P10]
 ///
 /// **The golf ball is the navigation** [M46 P27], in place of the tab bar that stood in until then
 /// (the M46 plan's D15 and C18). [GolfNav] lies over the whole [Scaffold], so the open arc's scrim
@@ -119,6 +121,12 @@ class _ShellState extends State<Shell> {
     });
   }
 
+  /// The unfinished pane's way back. Name-and-hand or the bag returns,
+  /// whichever step [widget.model.stage] is on. [M56 P10]
+  void _returnToSetup() {
+    setState(() => _showingSetup = true);
+  }
+
   @override
   void didUpdateWidget(Shell old) {
     super.didUpdateWidget(old);
@@ -138,6 +146,50 @@ class _ShellState extends State<Shell> {
         _span = null;
       }
     }
+  }
+
+  /// One tab's page. During setup, Tutorials is still the list (P9); the
+  /// other four wait, with a way back to the step that is open (D12). [M56 P10]
+  Widget _page(ShellTab tab) {
+    if (_setupStage(widget.model.stage) && tab != ShellTab.tutorials) {
+      return UnfinishedSetup(onBack: _returnToSetup);
+    }
+    return switch (tab) {
+      // Told whether it is the page shown, as Profile is. Tempo plays
+      // while it is and pauses on another tab. The camera is not
+      // a tab, so opening it does not clear the flag (D8). [M51 P6]
+      ShellTab.record => RecordScreen(
+        model: widget.model,
+        session: _session,
+        onSession: _holdSession,
+        onOpenProfile: _openSpan,
+        active: _tab == ShellTab.record,
+        onBeep: widget.onTempoBeep,
+      ),
+      ShellTab.improve => ImproveScreen(
+        model: widget.model,
+        session: _session,
+        onSession: _holdSession,
+      ),
+      // Told whether it is the page shown, since entering it is when it reads the stores
+      // again. A page changes from the ball's green, and Profile also from the strip.
+      // A grade moves with every shot written.
+      ShellTab.profile => ProfileScreen(
+        model: widget.model,
+        active: _tab == ShellTab.profile,
+        span: _span,
+      ),
+      // The page lists `listTutorials` and opens the player. Titles come from the
+      // rows, not from this shell (P6, C8).
+      ShellTab.tutorials => TutorialsScreen(core: widget.model.core),
+      // Told the same, since the shots since the last export move with every shot
+      // written.
+      ShellTab.settings => SettingsScreen(
+        model: widget.model,
+        active: _tab == ShellTab.settings,
+        onSelectProfile: () => _select(ShellTab.profile.index),
+      ),
+    };
   }
 
   @override
@@ -160,48 +212,7 @@ class _ShellState extends State<Shell> {
                   }
                 : IndexedStack(
                     index: _tab.index,
-                    children: [
-                      for (final tab in ShellTab.values)
-                        switch (tab) {
-                          // Told whether it is the page shown, as Profile is. Tempo plays
-                          // while it is and pauses on another tab. The camera is not
-                          // a tab, so opening it does not clear the flag (D8). [M51 P6]
-                          ShellTab.record => RecordScreen(
-                            model: widget.model,
-                            session: _session,
-                            onSession: _holdSession,
-                            onOpenProfile: _openSpan,
-                            active: _tab == ShellTab.record,
-                            onBeep: widget.onTempoBeep,
-                          ),
-                          ShellTab.improve => ImproveScreen(
-                            model: widget.model,
-                            session: _session,
-                            onSession: _holdSession,
-                          ),
-                          // Told whether it is the page shown, since entering it is when it reads the stores
-                          // again. A page changes from the ball's green, and Profile also from the strip.
-                          // A grade moves with every shot written.
-                          ShellTab.profile => ProfileScreen(
-                            model: widget.model,
-                            active: _tab == ShellTab.profile,
-                            span: _span,
-                          ),
-                          // The page lists `listTutorials` and opens the player. Titles come from the
-                          // rows, not from this shell (P6, C8).
-                          ShellTab.tutorials => TutorialsScreen(
-                            core: widget.model.core,
-                          ),
-                          // Told the same, since the shots since the last export move with every shot
-                          // written.
-                          ShellTab.settings => SettingsScreen(
-                            model: widget.model,
-                            active: _tab == ShellTab.settings,
-                            onSelectProfile: () =>
-                                _select(ShellTab.profile.index),
-                          ),
-                        },
-                    ],
+                    children: [for (final tab in ShellTab.values) _page(tab)],
                   ),
           ),
           // The ball's strip: in the bottom bar's slot, so the body and a snackbar both stop above it.
