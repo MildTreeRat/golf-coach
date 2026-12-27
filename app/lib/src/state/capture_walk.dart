@@ -937,10 +937,14 @@ class CaptureFrame extends StatelessWidget {
     required this.shutter,
     this.landed,
     this.step,
+    this.promptTrailing,
   });
 
   final String? prompt;
   final Widget? shutter;
+
+  /// Next to the prompt. Record and Improve pass the capture's mark (M56 P13).
+  final Widget? promptTrailing;
 
   /// Set once a read has stored a monitor card.
   final Key? landed;
@@ -952,7 +956,12 @@ class CaptureFrame extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        CaptureLayout(key: landed, prompt: prompt, shutter: shutter),
+        CaptureLayout(
+          key: landed,
+          prompt: prompt,
+          shutter: shutter,
+          promptTrailing: promptTrailing,
+        ),
         if (step case final card?)
           Positioned.fill(
             child: ColoredBox(

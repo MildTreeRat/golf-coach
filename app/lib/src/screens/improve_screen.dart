@@ -9,6 +9,7 @@ import '../state/record_flow.dart';
 import '../state/session.dart';
 import '../widgets/capture_layout.dart';
 import '../widgets/suggestion_sheet.dart';
+import '../widgets/tutorial_mark.dart';
 import 'drill_progress_screen.dart';
 import 'drills_screen.dart';
 import 'powder_progress_screen.dart';
@@ -292,6 +293,7 @@ class _ImproveScreenState extends State<ImproveScreen> {
           children: [
             if (session != null)
               CaptureSwitches(
+                core: widget.model.core,
                 session: session,
                 enabled: !busy,
                 onChanged: (id, on) {
@@ -338,6 +340,7 @@ class _ImproveScreenState extends State<ImproveScreen> {
             Expanded(
               child: CaptureFrame(
                 prompt: session?.ask?.capture.prompt,
+                promptTrailing: _promptMark(session),
                 shutter: _shutter(busy),
                 step: _walk.stepCard(),
               ),
@@ -345,6 +348,19 @@ class _ImproveScreenState extends State<ImproveScreen> {
           ],
         );
       },
+    );
+  }
+
+  /// The mark next to the prompt of the capture being asked (D7). Same id
+  /// and label as Record: the capture's. The prompt sentence stays (D17).
+  Widget? _promptMark(CaptureSession? session) {
+    final ask = session?.ask;
+    if (ask == null) return null;
+    return TutorialMark(
+      core: widget.model.core,
+      tutorialId: ask.id,
+      label: ask.capture.label,
+      buttonKey: ValueKey('tutorial-mark-${ask.id}-prompt'),
     );
   }
 

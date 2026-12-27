@@ -18,11 +18,22 @@ import '../ui/theme.dart';
 /// bounds its card, so the photo stays large and the shutter stays put. The shell's [SafeArea] is
 /// outside this widget.
 class CaptureLayout extends StatelessWidget {
-  const CaptureLayout({super.key, this.prompt, this.photo, this.shutter});
+  const CaptureLayout({
+    super.key,
+    this.prompt,
+    this.photo,
+    this.shutter,
+    this.promptTrailing,
+  });
 
   /// The sentence for the capture being asked, shown as given. None leaves the
   /// line out, which is a session with nothing on: this widget has no idle sentence.
   final String? prompt;
+
+  /// Sits next to the prompt when one is shown. Record and Improve pass the
+  /// question mark for the capture being asked (M56 P13, D7). Null leaves the
+  /// sentence as it was. The sentence itself is unchanged (D17).
+  final Widget? promptTrailing;
 
   /// The last photo, or none before one has been stored. A [FileImage] of the file the page kept.
   final ImageProvider? photo;
@@ -52,12 +63,28 @@ class CaptureLayout extends StatelessWidget {
           if (prompt != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-              child: Text(
-                prompt,
-                key: const ValueKey('capture-prompt'),
-                textAlign: TextAlign.center,
-                style: captureType.copyWith(color: colors.primary),
-              ),
+              child: promptTrailing == null
+                  ? Text(
+                      prompt,
+                      key: const ValueKey('capture-prompt'),
+                      textAlign: TextAlign.center,
+                      style: captureType.copyWith(color: colors.primary),
+                    )
+                  : Stack(
+                      alignment: Alignment.centerRight,
+                      children: [
+                        SizedBox(
+                          width: double.infinity,
+                          child: Text(
+                            prompt,
+                            key: const ValueKey('capture-prompt'),
+                            textAlign: TextAlign.center,
+                            style: captureType.copyWith(color: colors.primary),
+                          ),
+                        ),
+                        promptTrailing!,
+                      ],
+                    ),
             ),
           Expanded(
             child: Padding(

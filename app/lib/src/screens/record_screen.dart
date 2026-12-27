@@ -12,6 +12,7 @@ import '../ui/theme.dart';
 import '../widgets/capture_layout.dart';
 import '../widgets/change_sheet.dart';
 import '../widgets/topic_tile.dart';
+import '../widgets/tutorial_mark.dart';
 import 'review_screen.dart';
 
 /// The one launch monitor this app reads (D3). A label, since nothing on the phone chooses it:
@@ -234,6 +235,7 @@ class _RecordScreenState extends State<RecordScreen> {
                           _Call(call: call),
                         if (session != null)
                           CaptureSwitches(
+                            core: widget.model.core,
                             session: session,
                             enabled: !_flow.busy && !_walk.busy,
                             onChanged: (id, on) {
@@ -259,6 +261,7 @@ class _RecordScreenState extends State<RecordScreen> {
                   ),
                 ),
                 _TempoBar(
+                  core: widget.model.core,
                   on: _tempo.on,
                   yours: _tempo.aim?.yours ?? false,
                   yoursExists: _yoursExists,
@@ -273,6 +276,7 @@ class _RecordScreenState extends State<RecordScreen> {
                   child: CaptureFrame(
                     landed: _landed(),
                     prompt: session?.ask?.capture.prompt,
+                    promptTrailing: _promptMark(session),
                     shutter: _shutter(),
                     step: _walk.stepCard(),
                   ),
@@ -455,6 +459,20 @@ class _RecordScreenState extends State<RecordScreen> {
     return ValueKey('landed-${card.sessionId}-${card.swingId}');
   }
 
+  /// The mark next to the prompt of the capture being asked (D7). The id is
+  /// the capture's, which is also the tutorial's. The prompt sentence stays
+  /// the registry's (D17). Null when nothing is asked.
+  Widget? _promptMark(CaptureSession? session) {
+    final ask = session?.ask;
+    if (ask == null) return null;
+    return TutorialMark(
+      core: widget.model.core,
+      tutorialId: ask.id,
+      label: ask.capture.label,
+      buttonKey: ValueKey('tutorial-mark-${ask.id}-prompt'),
+    );
+  }
+
   /// The shutter, or none when the phone has no camera: hidden rather than
   /// there and refusing (D5). It is the one control in the layout (D3).
   ///
@@ -545,14 +563,20 @@ class _SessionStrip extends StatelessWidget {
 /// One switch per registry row, in the list's order, off until turned on (D1, D2).
 ///
 /// The label is the row's. This widget names no capture, so a fourth row is a
-/// switch with no edit here (D8).
+/// switch with no edit here (D8). Each row also carries a question mark keyed
+/// by that row's id (M56 P13, D7): the capture id is the tutorial id, so a
+/// later row is a mark with no second list of names.
 class CaptureSwitches extends StatelessWidget {
   const CaptureSwitches({
     super.key,
+    required this.core,
     required this.session,
     required this.enabled,
     required this.onChanged,
   });
+
+  /// Looks the tutorial row up when a mark is tapped.
+  final GolfCore core;
 
   final CaptureSession session;
 
@@ -567,11 +591,25 @@ class CaptureSwitches extends StatelessWidget {
     return Column(
       children: [
         for (final row in session.switches)
-          SwitchListTile(
-            key: ValueKey('capture-switch-${row.id}'),
-            title: Text(row.capture.label),
-            value: row.on,
-            onChanged: enabled ? (on) => onChanged(row.id, on) : null,
+          SizedBox(
+            height: touchTarget,
+            child: Row(
+              children: [
+                Expanded(
+                  child: SwitchListTile(
+                    key: ValueKey('capture-switch-${row.id}'),
+                    title: Text(row.capture.label),
+                    value: row.on,
+                    onChanged: enabled ? (on) => onChanged(row.id, on) : null,
+                  ),
+                ),
+                TutorialMark(
+                  core: core,
+                  tutorialId: row.id,
+                  label: row.capture.label,
+                ),
+              ],
+            ),
           ),
       ],
     );
@@ -764,6 +802,7 @@ class _Sentences extends StatelessWidget {
 /// armed now. Slower and Faster are taps, not a position.
 class _TempoBar extends StatelessWidget {
   const _TempoBar({
+    required this.core,
     required this.on,
     required this.yours,
     required this.yoursExists,
@@ -771,6 +810,8 @@ class _TempoBar extends StatelessWidget {
     required this.onSource,
     required this.onPace,
   });
+
+  final GolfCore core;
 
   /// Tempo alone. The page subtracts this from the cap while the toggle is off.
   static const height = touchTarget;
@@ -811,6 +852,7 @@ class _TempoBar extends StatelessWidget {
                   filled: on,
                   onPressed: onTempo,
                 ),
+                TutorialMark(core: core, tutorialId: 'tempo', label: 'Tempo'),
                 if (on) ...[
                   _word(
                     word: 'Slower',

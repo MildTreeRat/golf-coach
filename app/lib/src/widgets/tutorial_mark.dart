@@ -21,6 +21,7 @@ class TutorialMark extends StatelessWidget {
     required this.core,
     required this.tutorialId,
     required this.label,
+    this.buttonKey,
   });
 
   final GolfCore core;
@@ -30,6 +31,11 @@ class TutorialMark extends StatelessWidget {
 
   /// The VoiceOver name for this item. Passed in, never written here.
   final String label;
+
+  /// The inner button's key. Null is `tutorial-mark-<id>`. A second mark for
+  /// the same id on one screen (the capture prompt beside its switch) passes
+  /// its own, so a tap can name which control it sits next to.
+  final Key? buttonKey;
 
   Future<void> _open(BuildContext context) async {
     final rows = await core.listTutorials();
@@ -52,12 +58,14 @@ class TutorialMark extends StatelessWidget {
       excludeSemantics: true,
       onTap: () => _open(context),
       child: IconButton(
-        key: ValueKey('tutorial-mark-$tutorialId'),
+        key: buttonKey ?? ValueKey('tutorial-mark-$tutorialId'),
         onPressed: () => _open(context),
         icon: const Icon(Icons.help_outline),
         style: IconButton.styleFrom(
           minimumSize: const Size(touchTarget, touchTarget),
-          tapTargetSize: MaterialTapTargetSize.padded,
+          // 56 already clears Material's 48. Padded would grow the layout
+          // past the switch row and steal height from Improve's capture frame.
+          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
         ),
       ),
     );

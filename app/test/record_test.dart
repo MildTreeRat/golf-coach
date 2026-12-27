@@ -15,9 +15,16 @@ import 'package:golf_app/src/widgets/change_sheet.dart';
 import 'package:golf_app/src/widgets/powder_card.dart';
 import 'package:golf_app/src/widgets/shot_card.dart';
 import 'package:golf_app/src/widgets/tape_card.dart';
+import 'package:golf_app/src/widgets/tutorial_mark.dart';
+import 'package:golf_app/src/widgets/tutorial_player.dart';
+// The fake platform lives on the interface package (P5). Tests that tap a
+// mark set the instance; they do not add a third pin.
+// ignore: depend_on_referenced_packages
+import 'package:video_player_platform_interface/video_player_platform_interface.dart';
 
 import 'fakes.dart';
 import 'setup_test.dart' show rfc3339Shape;
+import 'tutorial_mark_test.dart' show FakeVideoPlayerPlatform;
 
 // The Record tab over fakes, with no Rust and no Swift (C22). [M38 P21]
 //
@@ -1296,6 +1303,117 @@ void main() {
         isTrue,
       );
       expect(find.text(promptOf(core, 'foot_powder')), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'each capture switch, tempo, and the asked prompt have a mark; sentences stay',
+    (tester) async {
+      final core = recordCore();
+      await pumpRecord(tester, core, FakePhone());
+
+      for (final row in core.captures) {
+        final mark = find.byKey(ValueKey('tutorial-mark-${row.id}'));
+        expect(mark, findsOneWidget);
+        expect(
+          tester.getSemantics(
+            find.byWidgetPredicate(
+              (widget) => widget is TutorialMark && widget.tutorialId == row.id,
+            ),
+          ),
+          isSemantics(label: row.label, isButton: true, hasTapAction: true),
+        );
+        expect(
+          tester
+              .getSize(
+                find.byWidgetPredicate(
+                  (widget) =>
+                      widget is TutorialMark && widget.tutorialId == row.id,
+                ),
+              )
+              .height,
+          greaterThanOrEqualTo(touchTarget),
+        );
+      }
+      expect(find.byKey(const ValueKey('tutorial-mark-tempo')), findsOneWidget);
+      expect(
+        tester.getSemantics(
+          find.byWidgetPredicate(
+            (widget) => widget is TutorialMark && widget.tutorialId == 'tempo',
+          ),
+        ),
+        isSemantics(label: 'Tempo', isButton: true, hasTapAction: true),
+      );
+      expect(
+        find.byKey(const ValueKey('tutorial-mark-low_point_method')),
+        findsNothing,
+      );
+      expect(find.byKey(const ValueKey('tutorial-mark-towel')), findsNothing);
+      expect(find.text('Low point'), findsNothing);
+      expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
+
+      await turnOn(tester, 'launch_monitor');
+      expect(find.text(promptOf(core, 'launch_monitor')), findsOneWidget);
+      expect(
+        find.byKey(const ValueKey('tutorial-mark-launch_monitor-prompt')),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.byKey(const ValueKey('capture-switch-launch_monitor')),
+            )
+            .value,
+        isTrue,
+      );
+
+      await turnOn(tester, 'launch_monitor');
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.byKey(const ValueKey('capture-switch-launch_monitor')),
+            )
+            .value,
+        isFalse,
+      );
+      expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
+    },
+  );
+
+  testWidgets(
+    'tapping a capture mark opens that clip and the switch still toggles',
+    (tester) async {
+      VideoPlayerPlatform.instance = FakeVideoPlayerPlatform();
+      final core = recordCore();
+      await pumpRecord(tester, core, FakePhone());
+
+      await tester.tap(find.byKey(const ValueKey('tutorial-mark-impact_tape')));
+      await tester.pump();
+      await tester.pump();
+
+      expect(core.calls, contains('listTutorials'));
+      expect(find.byType(TutorialPlayer), findsOneWidget);
+      expect(
+        tester.widget<TutorialPlayer>(find.byType(TutorialPlayer)).tutorial.id,
+        'impact_tape',
+      );
+      expect(find.byKey(const ValueKey('tutorial-skip')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('tutorial-close')));
+      await tester.pump();
+      await tester.pump();
+      expect(find.byType(TutorialPlayer), findsNothing);
+
+      await turnOn(tester, 'impact_tape');
+      expect(find.text(promptOf(core, 'impact_tape')), findsOneWidget);
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.byKey(const ValueKey('capture-switch-impact_tape')),
+            )
+            .value,
+        isTrue,
+      );
     },
   );
 }
