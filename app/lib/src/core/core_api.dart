@@ -44,6 +44,7 @@ import '../rust/third_party/app/api/powder.dart' as rust_powder;
 import '../rust/third_party/app/api/powder.dart'
     show
         PowderClubView,
+        PowderCompareView,
         PowderIn,
         PowderOutcome,
         PowderProgressView,
@@ -147,6 +148,7 @@ export '../rust/third_party/app/api/powder.dart'
         PowderClubRow,
         PowderClubView,
         PowderHistoryRow,
+        PowderCompareView,
         PowderIn,
         PowderOutcome,
         PowderProgressView,
@@ -234,6 +236,9 @@ export '../rust/third_party/app/api/tempo.dart'
 /// `listSessionsForWindow`, the club page's shot list at Profile's window. M55 P16
 /// added `drillProgressForWindow`, `categoryProgressForWindow`, `drillCompare`
 /// and `categoryCompare`, tape progress at a named window and its comparison.
+/// M55 P17 added `powderProgressForWindow`, `powderCategoryProgressForWindow`,
+/// `powderCompare` and `powderCategoryCompare`, powder progress at a named
+/// window and its comparison.
 ///
 /// A facade call that can refuse throws a [Refusal] carrying Rust's sentence, and the screens show
 /// that sentence as it stands (rule 8). The ones that never refuse (`get_state`, `list_golfers`,
@@ -693,6 +698,60 @@ abstract class GolfCore {
     required String root,
     required String playerId,
     required String category,
+  });
+
+  /// [powderProgress] inside a named window at [now], in the phone's [offsetMinutes] east of
+  /// UTC. All time is [powderProgress]: no cut. The diagram uses only divots in the window.
+  /// The window, the level line and the judged history stay the club's current drill. The
+  /// window is the caller's, not the saved default: a visit pick does not read
+  /// `.app/time_window.json`. [powderProgress] stays the all-time view. Writes nothing.
+  /// [M55 P8, M55 P17]
+  Future<PowderProgressView> powderProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// [powderCategoryProgress] inside a named window, on the same terms as
+  /// [powderProgressForWindow]. Each club's level row stays that club's current drill.
+  /// [powderCategoryProgress] stays the all-time view. Writes nothing. [M55 P9, M55 P17]
+  Future<PowderProgressView> powderCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// One club's low-point spread in two named windows, and the change. Writes nothing.
+  /// Default Compare picks are This day vs Last week (D8). Dart shows the strings and works
+  /// out no inch. Withheld if either side has fewer than 10 divots. The side line always
+  /// says "(estimated)". [M55 P10, M55 P17]
+  Future<PowderCompareView> powderCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  });
+
+  /// A category's low-point spread in two named windows, pooled as [powderCategoryProgress]
+  /// pools. The same floor, withhold and cuts as [powderCompare]. Writes nothing.
+  /// [M55 P10, M55 P17]
+  Future<PowderCompareView> powderCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
   });
 
   /// The golfer's bag drawn (D1, D7, D14): every mesh made, or found already made, in the cache under
@@ -1579,6 +1638,86 @@ class RustCore implements GolfCore {
       root: root,
       playerId: playerId,
       category: category,
+    ),
+  );
+
+  @override
+  Future<PowderProgressView> powderProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_powder.powderProgressForWindow(
+      root: root,
+      playerId: playerId,
+      club: club,
+      window: window,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<PowderProgressView> powderCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_powder.powderCategoryProgressForWindow(
+      root: root,
+      playerId: playerId,
+      category: category,
+      window: window,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<PowderCompareView> powderCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_powder.powderCompare(
+      root: root,
+      playerId: playerId,
+      club: club,
+      left: left,
+      right: right,
+      now: now,
+      offsetMinutes: offsetMinutes,
+    ),
+  );
+
+  @override
+  Future<PowderCompareView> powderCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) => _refusing(
+    () => rust_powder.powderCategoryCompare(
+      root: root,
+      playerId: playerId,
+      category: category,
+      left: left,
+      right: right,
+      now: now,
+      offsetMinutes: offsetMinutes,
     ),
   );
 

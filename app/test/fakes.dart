@@ -291,6 +291,24 @@ class FakeCore implements GolfCore {
   /// [M44 P27]
   final Map<String, Object> powderCategoryProgresses = {};
 
+  /// A windowed club powder progress by [NamedWindow], then club. A window with nothing here
+  /// falls through to [powderProgresses], as All time is today's `powder_progress`. A
+  /// [String] is the refusal. [M55 P17]
+  final Map<NamedWindow, Map<String, Object>> windowPowderProgresses = {};
+
+  /// A windowed category powder progress by [NamedWindow], then
+  /// `PowderClubView.category`. A window with nothing here falls through to
+  /// [powderCategoryProgresses]. [M55 P17]
+  final Map<NamedWindow, Map<String, Object>> windowPowderCategoryProgresses =
+      {};
+
+  /// What `powder_compare` answers. A [String] is the refusal. Unset fails the test, since
+  /// the comparison's sentences are Rust's and the test has to say them. [M55 P17]
+  Object? powderCompareAnswer;
+
+  /// What `powder_category_compare` answers, on the same terms. [M55 P17]
+  Object? powderCategoryCompareAnswer;
+
   /// Each golfer's bag scene by player id, as `bag_scene` answers it: a [BagSceneView], or a `String`
   /// it refuses with. A golfer with nothing here is answered [plainScene] of the fake's bag, **with no
   /// node**, so a screen over the fake makes no platform view unless a test gives it one and mocks
@@ -1280,6 +1298,83 @@ class FakeCore implements GolfCore {
       powderCategoryProgresses[category],
       'category $category',
     );
+  }
+
+  @override
+  Future<PowderProgressView> powderProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('powderProgressForWindow $playerId $club ${window.name}');
+    nows.add(now);
+    final answer =
+        windowPowderProgresses[window]?[club] ?? powderProgresses[club];
+    return _powderProgress(answer, 'club $club');
+  }
+
+  @override
+  Future<PowderProgressView> powderCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add(
+      'powderCategoryProgressForWindow $playerId $category ${window.name}',
+    );
+    nows.add(now);
+    final answer =
+        windowPowderCategoryProgresses[window]?[category] ??
+        powderCategoryProgresses[category];
+    return _powderProgress(answer, 'category $category');
+  }
+
+  @override
+  Future<PowderCompareView> powderCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('powderCompare $playerId $club ${left.name} ${right.name}');
+    nows.add(now);
+    return _powderCompare(powderCompareAnswer, 'powderCompare');
+  }
+
+  @override
+  Future<PowderCompareView> powderCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add(
+      'powderCategoryCompare $playerId $category ${left.name} ${right.name}',
+    );
+    nows.add(now);
+    return _powderCompare(powderCategoryCompareAnswer, 'powderCategoryCompare');
+  }
+
+  PowderCompareView _powderCompare(Object? answer, String call) {
+    if (answer == null) {
+      throw StateError('no $call answer');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as PowderCompareView;
   }
 
   PowderProgressView _powderProgress(Object? answer, String what) {

@@ -1350,8 +1350,10 @@ void main() {
         expect(screen.club, started);
         expect(screen.playerId, 'aaron');
         expect(
-          core.calls.where((call) => call.startsWith('powderProgress')).last,
-          'powderProgress aaron 7i',
+          core.calls
+              .where((call) => call.startsWith('powderProgressForWindow'))
+              .last,
+          'powderProgressForWindow aaron 7i allTime',
         );
 
         await tester.pageBack();

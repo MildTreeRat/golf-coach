@@ -41,7 +41,7 @@
 | **P14** | 🍎 The club page follows Profile’s window | ✅ Done *(2026-12-27)* |
 | **P15** | 🍎 Record shows Today’s performance | ✅ Done *(2026-12-27)* |
 | **P16** | 🍎 Tape progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
-| **P17** | 🍎 Powder progress shows the window and the comparison | ⬜ |
+| **P17** | 🍎 Powder progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P18** | 🪟 The docs point here | ⬜ |
 | **P19** | 🪟 Merge `m55` into `golf-coach` `main` | ⬜ |
 | **P20** | 🪟 Delete `/Users/aaron/repo/M55` | ⬜ |
@@ -520,3 +520,9 @@ Tape progress opens at `getTimeWindow`'s answer. A first open is All time. A vis
 **For P17**: call `getTimeWindow` for the saved default. A visit pick does not call `setTimeWindow`. Wrap `powderProgressForWindow`, `powderCategoryProgressForWindow`, `powderCompare` and `powderCategoryCompare` on `GolfCore`. Bindings were regenerated at P12. Follow this phase's progress screen: window chips, Compare, and Dart showing Rust's strings. Powder progress still calls `powderProgress` and `powderCategoryProgress`. Improve still shows the baseline.
 
 **For P18**: tape progress is windowed. `drillProgress` and `categoryProgress` stay the all-time reads.
+
+### P17 (2026-12-27)
+
+Powder progress opens at `getTimeWindow`'s answer. A first open is All time. A visit pick re-reads `powderProgressForWindow` or `powderCategoryProgressForWindow` and does not call `setTimeWindow`. The diagram is that window's divots. Progress shows no `Baseline:` count. Compare defaults to This day vs Last week, takes any two windows, and shows `PowderCompareView`'s strings. A club Compare is `powderCompare`; a category Compare is `powderCategoryCompare`. A withhold below the floor is Rust's sentence, with no spread lines. The side lines say "(estimated)". `powderProgressForWindow`, `powderCategoryProgressForWindow`, `powderCompare` and `powderCategoryCompare` are on `GolfCore`. Bindings were not regenerated. Offset is `model.clock().timeZoneOffset.inMinutes`. `cd app && flutter test test/powder_progress_test.dart` passed (15 tests).
+
+**For P18**: powder progress is windowed. `powderProgress` and `powderCategoryProgress` stay the all-time reads. Profile's club page opens the same windowed powder progress.
