@@ -523,3 +523,73 @@ pub fn category_progress_for_window(
         offset_minutes,
     )
 }
+
+/// Two named windows of tape pattern spread, and the change. [M55 P7]
+///
+/// Each side is that window's pattern spread, the same number [`ProgressView::pattern`] shows.
+/// Below 10 placed strikes aimed at centre on either side, [`TapeCompareView::withheld`] names
+/// the short window and the change is absent. The same window twice is allowed (D8).
+#[derive(Debug, Clone, PartialEq)]
+pub struct TapeCompareView {
+    /// "This day", as Compare names the first window.
+    pub left_window: String,
+    /// "Last week", as Compare names the second.
+    pub right_window: String,
+    /// The first window's pattern spread in millimetres, or `None` below the floor.
+    pub left_spread: Option<f64>,
+    /// The second window's, or `None` below the floor.
+    pub right_spread: Option<f64>,
+    /// "This day: half within 6.5 mm of the pattern's centre", or `None` below the floor.
+    pub left_line: Option<String>,
+    /// As [`TapeCompareView::left_line`], for the second window.
+    pub right_line: Option<String>,
+    /// Second spread minus first, or `None` when the comparison is withheld.
+    pub change: Option<f64>,
+    /// "Spread fell 4.4 mm.", or `None` when withheld.
+    pub change_line: Option<String>,
+    /// Names the short window, or `None` when both sides clear the floor.
+    pub withheld: Option<String>,
+}
+
+/// One club's pattern spread in two named windows, and the change. **Writes nothing.**
+///
+/// Each side is one `span_for_window` call, then the same placed-and-aimed strikes the pattern
+/// reads, cut on `captured_at`. All time is no cut. Withheld if either side has fewer than 10
+/// placed strikes aimed at centre, naming which. The windows are the caller's; the store is not
+/// read. A time that is not RFC 3339 with an offset is the refusal, as every other `now` is.
+pub fn drill_compare(
+    root: String,
+    player_id: String,
+    club: String,
+    left: crate::api::profile::NamedWindow,
+    right: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<TapeCompareView, String> {
+    crate::drill::club_compare(&root, &player_id, &club, left, right, &now, offset_minutes)
+}
+
+/// A category's pattern spread in two named windows, pooled as [`category_progress`] pools.
+/// **Writes nothing.**
+///
+/// The same floor, withhold and cuts as [`drill_compare`]. A comparison of a category uses the
+/// pool; a comparison of a club uses that club's strikes.
+pub fn category_compare(
+    root: String,
+    player_id: String,
+    category: String,
+    left: crate::api::profile::NamedWindow,
+    right: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<TapeCompareView, String> {
+    crate::drill::category_compare(
+        &root,
+        &player_id,
+        &category,
+        left,
+        right,
+        &now,
+        offset_minutes,
+    )
+}

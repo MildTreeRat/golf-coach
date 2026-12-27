@@ -17,11 +17,12 @@ use contracts::face_impact::TAPE_READER_VERSION;
 use contracts::intent::ClubCategory;
 use contracts::{Timestamp, Validate};
 use feedback::drill_rules::{
-    baseline_progress, baseline_tip, call_name, call_verdict, category_name, differential_progress,
-    differential_result, differential_suggestion, fresh_baseline_suggestion, heat_map_needs,
-    inside_verdict, ladder_progress, ladder_result, level_line, offset_line, pattern_centre_line,
-    pattern_needs, position_line, r50_line, radius_text, recentre_progress, recentre_result,
-    recentre_suggestion, return_to_ladder_suggestion, skipped_lines, spread_line, stage_name,
+    baseline_progress, baseline_tip, call_name, call_verdict, category_name, compare_side_line,
+    compare_withheld, differential_progress, differential_result, differential_suggestion,
+    fresh_baseline_suggestion, heat_map_needs, inside_verdict, ladder_progress, ladder_result,
+    level_line, offset_line, pattern_centre_line, pattern_needs, position_line, r50_line,
+    radius_text, recentre_progress, recentre_result, recentre_suggestion,
+    return_to_ladder_suggestion, skipped_lines, spread_change_line, spread_line, stage_name,
     DifferentialWhy, DEAD_CENTRE_MM, HEEL_SIDE, NO_LABEL_FITS, NO_LEVEL, NO_LEVEL_YET, TOE_SIDE,
 };
 
@@ -471,6 +472,37 @@ fn the_pattern_and_heat_map_say_how_many_more_they_need_until_they_show() {
     assert_eq!(heat_map_needs(10), None);
 }
 
+/// A comparison's side line, the change, and the withhold that names the short window. [M55 P7]
+#[test]
+fn a_comparison_says_each_spread_the_change_and_which_side_is_short() {
+    assert_eq!(
+        compare_side_line("This day", 6.54),
+        "This day: half within 6.5 mm of the pattern's centre"
+    );
+    assert_eq!(spread_change_line(6.5, 2.1), "Spread fell 4.4 mm.");
+    assert_eq!(spread_change_line(2.1, 6.5), "Spread rose 4.4 mm.");
+    assert_eq!(spread_change_line(6.5, 6.5), "Spread is unchanged.");
+    assert_eq!(compare_withheld(("Last week", 10), ("This day", 10)), None);
+    assert_eq!(
+        compare_withheld(("Last week", 10), ("This day", 9)).as_deref(),
+        Some("This day has 9 placed strikes aimed at centre; the comparison needs 10.")
+    );
+    assert_eq!(
+        compare_withheld(("This day", 1), ("Last week", 10)).as_deref(),
+        Some("This day has 1 placed strike aimed at centre; the comparison needs 10.")
+    );
+    assert_eq!(
+        compare_withheld(("This day", 4), ("Last week", 9)).as_deref(),
+        Some(
+            "This day has 4 placed strikes aimed at centre and Last week has 9 placed strikes aimed at centre; the comparison needs 10."
+        )
+    );
+    assert_eq!(
+        compare_withheld(("This day", 9), ("This day", 9)).as_deref(),
+        Some("This day has 9 placed strikes aimed at centre; the comparison needs 10.")
+    );
+}
+
 /// Each category's title, and the putter and `all` named though no drill view is titled by them. The
 /// side words and a history row's absent level are lines. [M46 P20]
 #[test]
@@ -535,6 +567,7 @@ fn every_line() -> Vec<String> {
         }
         lines.push(spread_line(h.abs()));
         lines.push(r50_line(h.abs()));
+        lines.push(compare_side_line("This day", h.abs()));
     }
     for category in EVERY_CATEGORY {
         for (level, &radius) in ladder_radii(category).iter().enumerate() {
@@ -613,6 +646,11 @@ fn every_sentence() -> Vec<String> {
         heat_map_needs(9).unwrap(),
         skipped_lines(1).unwrap(),
         skipped_lines(3).unwrap(),
+        spread_change_line(8.444_444_4, 2.155_555_5),
+        spread_change_line(2.155_555_5, 8.444_444_4),
+        spread_change_line(6.5, 6.5),
+        compare_withheld(("This day", 9), ("Last week", 10)).unwrap(),
+        compare_withheld(("This day", 4), ("Last week", 9)).unwrap(),
     ]);
     sentences.extend(
         EVERY_REASON

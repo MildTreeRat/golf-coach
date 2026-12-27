@@ -442,6 +442,64 @@ pub fn heat_map_needs(placed: usize) -> Option<String> {
     needs("The heat map", placed)
 }
 
+/// One side of a tape comparison: "This day: half within 6.5 mm of the pattern's centre".
+/// `spread_mm` is `Pattern::spread`, the same number [`spread_line`] prints. [M55 P7]
+pub fn compare_side_line(window: &str, spread_mm: f64) -> String {
+    format!(
+        "{window}: half within {} mm of the pattern's centre",
+        mm(spread_mm)
+    )
+}
+
+/// The change from the first window's spread to the second's. "Spread fell 4.4 mm.",
+/// "Spread rose 1.2 mm.", or "Spread is unchanged." when the two spreads are the same bits.
+/// [M55 P7]
+pub fn spread_change_line(from_mm: f64, to_mm: f64) -> String {
+    if to_mm == from_mm {
+        "Spread is unchanged.".to_string()
+    } else if to_mm < from_mm {
+        format!("Spread fell {} mm.", mm(from_mm - to_mm))
+    } else {
+        format!("Spread rose {} mm.", mm(to_mm - from_mm))
+    }
+}
+
+/// Why a tape comparison is withheld, or `None` when both windows hold at least
+/// [`RATE_MINIMUM_N`] placed strikes aimed at centre. Each pair is a window's title and that
+/// count. A window named twice (the same window compared with itself) is named once.
+/// "This day has 9 placed strikes aimed at centre; the comparison needs 10." [M55 P7]
+pub fn compare_withheld(left: (&str, usize), right: (&str, usize)) -> Option<String> {
+    let minimum = usize::try_from(RATE_MINIMUM_N).unwrap_or(usize::MAX);
+    let mut short: Vec<(&str, usize)> = Vec::new();
+    for side in [left, right] {
+        if side.1 < minimum && !short.iter().any(|(name, _)| *name == side.0) {
+            short.push(side);
+        }
+    }
+    if short.is_empty() {
+        return None;
+    }
+    let named: Vec<String> = short
+        .iter()
+        .map(|(name, n)| {
+            format!(
+                "{name} has {}",
+                plural(
+                    *n,
+                    "placed strike aimed at centre",
+                    "placed strikes aimed at centre"
+                )
+            )
+        })
+        .collect();
+    let names = match named.as_slice() {
+        [one] => one.clone(),
+        [first, second] => format!("{first} and {second}"),
+        _ => named.join(" and "),
+    };
+    Some(format!("{names}; the comparison needs {minimum}."))
+}
+
 /// The two ends of the label as the progress view draws them, heel to toe: the toe's word and the
 /// heel's. Which end is on which side is the facade's, from the golfer's hand (C4). [M46 P20]
 pub const TOE_SIDE: &str = "Toe";

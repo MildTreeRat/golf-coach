@@ -192,12 +192,13 @@ use contracts::golfer::Handedness as GolferHand;
 use contracts::intent::ClubCategory;
 use contracts::Timestamp;
 use feedback::drill_rules::{
-    baseline_progress, baseline_tip, call_verdict, category_name, differential_progress,
-    differential_result, differential_suggestion, fresh_baseline_suggestion, heat_map_needs,
-    inside_verdict, ladder_progress, ladder_result, level_line, pattern_centre_line, pattern_needs,
-    position_line, r50_line, radius_text, recentre_progress, recentre_result, recentre_suggestion,
-    return_to_ladder_suggestion, skipped_lines, spread_line, stage_name, DifferentialWhy,
-    HEEL_SIDE, NO_LABEL_FITS, NO_LEVEL, NO_LEVEL_YET, TOE_SIDE,
+    baseline_progress, baseline_tip, call_verdict, category_name, compare_side_line,
+    compare_withheld, differential_progress, differential_result, differential_suggestion,
+    fresh_baseline_suggestion, heat_map_needs, inside_verdict, ladder_progress, ladder_result,
+    level_line, pattern_centre_line, pattern_needs, position_line, r50_line, radius_text,
+    recentre_progress, recentre_result, recentre_suggestion, return_to_ladder_suggestion,
+    skipped_lines, spread_change_line, spread_line, stage_name, DifferentialWhy, HEEL_SIDE,
+    NO_LABEL_FITS, NO_LEVEL, NO_LEVEL_YET, TOE_SIDE,
 };
 use impact::tape::{
     self, CategoryLabel, CropGrid, Handedness, LabelType, Orientation, TapeRefusal, CROP_PX_PER_MM,
@@ -212,7 +213,7 @@ use storage::StoreError;
 use crate::api::drill::{
     ClubLevelRow, DrillCall, DrillClubView, DrillStage as StageView, DrillView, HeatMapView,
     HistoryRow, LabelCircle, LabelPoint, LabelShape, PatternView, ProgressView, StrikeDot,
-    StrikeRow, TapeIn, TapeOutcome, TapeStatus, TapeStrikeCard,
+    StrikeRow, TapeCompareView, TapeIn, TapeOutcome, TapeStatus, TapeStrikeCard,
 };
 use crate::api::profile::NamedWindow;
 use crate::record::one_writer;
@@ -2059,6 +2060,150 @@ fn category_progress_cut(
             .collect();
     }
     Ok(view)
+}
+
+/// The four titles Compare names a window by. Exhaustive, so a fifth variant stops the build.
+fn window_title(window: NamedWindow) -> &'static str {
+    match window {
+        NamedWindow::AllTime => "All time",
+        NamedWindow::ThisDay => "This day",
+        NamedWindow::LastWeek => "Last week",
+        NamedWindow::LastMonth => "Last month",
+    }
+}
+
+/// How many of `strikes` the pattern would take before its last-20 window: placed, and aimed at
+/// centre (C12). The floor of 10 is this count, as the progress view's `pattern_needs` is.
+fn aimed_placed(strikes: &[&TapeStrike]) -> usize {
+    strikes
+        .iter()
+        .filter(|strike| in_pattern(strike.stage))
+        .filter(|strike| strike.position().is_some())
+        .count()
+}
+
+/// One window's pattern spread, or `None` below the floor of 10.
+fn window_spread(strikes: &[&TapeStrike]) -> Option<f64> {
+    pattern(strikes.iter().copied()).map(|found| found.spread)
+}
+
+/// The comparison of two windows' spreads. Withheld if either side is short, naming which.
+fn compare_spreads(
+    left: NamedWindow,
+    right: NamedWindow,
+    left_strikes: &[&TapeStrike],
+    right_strikes: &[&TapeStrike],
+) -> TapeCompareView {
+    let left_n = aimed_placed(left_strikes);
+    let right_n = aimed_placed(right_strikes);
+    let left_title = window_title(left);
+    let right_title = window_title(right);
+    let left_spread = window_spread(left_strikes);
+    let right_spread = window_spread(right_strikes);
+    let withheld = compare_withheld((left_title, left_n), (right_title, right_n));
+    let (change, change_line) = match (withheld.as_ref(), left_spread, right_spread) {
+        (None, Some(from), Some(to)) => (Some(to - from), Some(spread_change_line(from, to))),
+        _ => (None, None),
+    };
+    TapeCompareView {
+        left_window: left_title.to_string(),
+        right_window: right_title.to_string(),
+        left_spread,
+        right_spread,
+        left_line: left_spread.map(|spread| compare_side_line(left_title, spread)),
+        right_line: right_spread.map(|spread| compare_side_line(right_title, spread)),
+        change,
+        change_line,
+        withheld,
+    }
+}
+
+/// `now` and the offset as each windowed read takes them, even for All time, so a caller cannot
+/// pass a time the rest of the facade would refuse.
+fn window_now(now: &str, offset_minutes: i64) -> Result<(Timestamp, i16), String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    Ok((now, offset))
+}
+
+/// A club's strikes inside `window`, in store order, as [`club_progress_cut`] keeps them.
+fn club_strikes_in_window<'a>(
+    record: &'a Record,
+    club: ClubId,
+    window: NamedWindow,
+    now: Timestamp,
+    offset: i16,
+) -> Vec<&'a TapeStrike> {
+    let span = golf_core::window::span_for_window(core_window(window), now, offset);
+    record
+        .strikes
+        .iter()
+        .filter(|strike| strike.club == club)
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
+        .collect()
+}
+
+/// A category's pooled strikes inside `window`, in photo order, as [`category_progress_cut`]
+/// keeps them.
+fn category_strikes_in_window<'a>(
+    record: &'a Record,
+    category: ClubCategory,
+    window: NamedWindow,
+    now: Timestamp,
+    offset: i16,
+) -> Vec<&'a TapeStrike> {
+    let span = golf_core::window::span_for_window(core_window(window), now, offset);
+    let mut strikes: Vec<&TapeStrike> = record
+        .strikes
+        .iter()
+        .filter(|strike| category_of(strike.club) == category)
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
+        .collect();
+    strikes.sort_by(|a, b| a.captured_at.cmp(&b.captured_at));
+    strikes
+}
+
+/// [`crate::api::drill::drill_compare`]'s body. Writes nothing. [M55 P7]
+pub(crate) fn club_compare(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    left: NamedWindow,
+    right: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<TapeCompareView, String> {
+    let _one_at_a_time = one_writer();
+    let (now, offset) = window_now(now, offset_minutes)?;
+    let club = club_id(club)?;
+    tape_label(category_of(club)).ok_or_else(|| format!("{NO_LABEL_FITS} ({club})."))?;
+    let record = Record::read(Path::new(root), player_id)?;
+    let left_strikes = club_strikes_in_window(&record, club, left, now, offset);
+    let right_strikes = club_strikes_in_window(&record, club, right, now, offset);
+    Ok(compare_spreads(left, right, &left_strikes, &right_strikes))
+}
+
+/// [`crate::api::drill::category_compare`]'s body. Writes nothing. [M55 P7]
+pub(crate) fn category_compare(
+    root: &str,
+    player_id: &str,
+    category: &str,
+    left: NamedWindow,
+    right: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<TapeCompareView, String> {
+    let _one_at_a_time = one_writer();
+    let (now, offset) = window_now(now, offset_minutes)?;
+    let wire = category;
+    let category: ClubCategory = serde_json::from_value(serde_json::Value::from(wire))
+        .map_err(|_| format!("'{wire}' is not a club category"))?;
+    tape_label(category).ok_or_else(|| format!("{NO_LABEL_FITS} ({wire})."))?;
+    let record = Record::read(Path::new(root), player_id)?;
+    let left_strikes = category_strikes_in_window(&record, category, left, now, offset);
+    let right_strikes = category_strikes_in_window(&record, category, right, now, offset);
+    Ok(compare_spreads(left, right, &left_strikes, &right_strikes))
 }
 
 // --- Pending strikes ------------------------------------------------------------------------------

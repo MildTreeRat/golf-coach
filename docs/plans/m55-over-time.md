@@ -31,7 +31,7 @@
 | **P4** | 🪟 The shot list reads that window | ✅ Done *(2026-12-27)* |
 | **P5** | 🪟 Tape club progress reads a window | ✅ Done *(2026-12-27)* |
 | **P6** | 🪟 Tape category progress reads a window | ✅ Done *(2026-12-27)* |
-| **P7** | 🪟 Tape compares two windows | ⬜ |
+| **P7** | 🪟 Tape compares two windows | ✅ Done *(2026-12-27)* |
 | **P8** | 🪟 Powder club progress reads a window | ⬜ |
 | **P9** | 🪟 Powder category progress reads a window | ⬜ |
 | **P10** | 🪟 Powder compares two windows | ⬜ |
@@ -434,3 +434,13 @@ The list follows `shot.timestamp` (`captured_at`). Profile still cuts `manifest.
 **For P9**: `powder_category_progress` is still all time. Cut the pool with `span_for_window` on each divot's capture stamp, the same way this phase cut tape's category pool. Do not compute midnight in the facade. The window a read takes is still the caller's. Do not read `.app/time_window.json` inside a drill cut. A category has no judged history of its own; its clubs' level rows stay current.
 
 **For P16**: call `category_progress_for_window` as well as `drill_progress_for_window`. `category_progress` is still all time. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store.
+
+### P7 (2026-12-27)
+
+`drill_compare` takes two named windows, `now`, and offset minutes east of UTC, and answers each side's pattern spread and the change. `category_compare` does the same over a category's pool. Each side is one `span_for_window` call, then the same placed-and-aimed strikes the pattern reads, cut on `captured_at`. All time is no cut. The spread is `analysis::drill::pattern`'s, over that window's last 20, as the progress view's is. Withheld if either side has fewer than 10 placed strikes aimed at centre; the sentence names the short window. The same window twice is allowed, and the change is then zero. The windows are the caller's; the store is not read. Bindings were not regenerated. `cargo test -p app tape_compare` passed, including `tape_compare_pins_a_drop_in_spread`, `tape_compare_same_window_twice`, and `tape_compare_withhold_names_the_short_side`.
+
+**For P8**, **P9**: call `span_for_window`. Do not compute midnight in the facade. The window a read takes is still the caller's. Do not read `.app/time_window.json` inside a drill cut.
+
+**For P10**: each side of a powder comparison is one `span_for_window` call. All time stays `None`. Withhold if either side is short of the same floor of 10, naming which. A comparison of a club uses that club's divots; a comparison of a category uses the pool. The words can follow `drill_rules`' `compare_side_line`, `spread_change_line` and `compare_withheld`, in `powder_rules`.
+
+**For P16**: call `drill_compare` and `category_compare`. After the facade change, regenerate bindings; do not hand-edit `app/lib/src/rust/`. The four `NamedWindow` variants are the wire names. Offset is minutes east of UTC. A visit pick does not read or write the store. Default Compare picks are This day vs Last week (D8). `TapeCompareView` carries each side's spread, the change, the sentences, and `withheld` when a side is short. Dart shows those strings and works out no millimetre.
