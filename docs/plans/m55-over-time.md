@@ -44,7 +44,7 @@
 | **P17** | 🍎 Powder progress shows the window and the comparison | ✅ Done *(2026-12-27)* |
 | **P18** | 🪟 The docs point here | ✅ Done *(2026-12-27)* |
 | **P19** | 🪟 Open a PR for `m55`; do not merge into `main` | ✅ Done *(2026-12-27)* |
-| **P20** | 🪟 Last phase: leave the clone; do not merge or delete | ⬜ |
+| **P20** | 🪟 Last phase: leave the clone; do not merge or delete | ✅ Done *(2026-12-27)* |
 
 ---
 
@@ -556,3 +556,7 @@ P19 could not open the PR: `gh` at `~/.local/bin/gh` was not logged in. SSH alre
 Resumed after the 13:49 start was cut off. `gh` was signed in as MildTreeRat. `m55` was pushed to `git@github.com:MildTreeRat/golf-coach.git` (the clone’s `origin` is the local `golf-coach` tree, which was not edited). PR: https://github.com/MildTreeRat/golf-coach/pull/1 — open, not merged. `golf-coach` stayed on `main` at `7167c42`. Nothing was stashed.
 
 **For P20**: confirm https://github.com/MildTreeRat/golf-coach/pull/1 is still open. Do not merge. Do not delete `/Users/aaron/repo/M55`. Move the board card only if the last-phase board rule still applies without a merge.
+
+### P20 (2026-12-27)
+
+PR https://github.com/MildTreeRat/golf-coach/pull/1 is still open, not merged. `/Users/aaron/repo/M55` and `/Users/aaron/repo/golf-coach` both remain. `golf-coach` stayed on `main` at `7167c42`. Nothing was merged, stashed, or deleted. P0 and P18 said to run from `golf-coach`; this phase ran in `/Users/aaron/repo/M55` on `m55`, as every phase after P0 and as P19’s later finding. The last-phase board rule applies without a merge: the PR is the landing, so `[[M55 - Over time]]` moved to Done.
