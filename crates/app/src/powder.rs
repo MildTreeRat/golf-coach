@@ -207,6 +207,9 @@
 //! - **A club's view is also one physical club's** (since M45 P26): the club view's right drawer
 //!   cuts the strikes and the judged blocks to the club's stint ([`stint_progress`]) and draws them
 //!   through the builder `powder_progress` uses.
+//! - **A named window cuts the diagram** (M55 P8): `powder_progress_for_window` keeps a divot whose
+//!   `captured_at` is inside `span_for_window`'s closed span. The window, the level line and the
+//!   judged history stay the club's current drill, because the ladder still scores the baseline.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -244,12 +247,14 @@ use crate::api::powder::{
     PowderProgressView, PowderStage as StageView, PowderStatus, PowderStrikeCard, PowderView,
     StripSpan, StripView,
 };
+use crate::api::profile::NamedWindow;
 use crate::drill::{
     decode_raw, golfer_hand, jpeg, write_file, TakenPhoto, CROP_JPEG_QUALITY, UNREADABLE,
     UNREADABLE_PROGRESS,
 };
 use crate::record::one_writer;
 use crate::{club_id, parse_now, state, Dirs, Ladder};
+use golf_core::profile::ProfileSpan;
 
 /// The pending strikes' directory, under `Dirs::app` (the module doc), apart from the tape's.
 pub const PENDING_DIR: &str = "powder_pending";
@@ -1436,28 +1441,82 @@ pub(crate) fn club_progress(
     player_id: &str,
     club: &str,
 ) -> Result<PowderProgressView, String> {
+    club_progress_cut(root, player_id, club, None)
+}
+
+/// [`club_progress`] inside a named window. All time is [`club_progress`]. Every other window is
+/// [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P8]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+/// The cut is the strike's `captured_at`. A stamp at either end is inside.
+pub(crate) fn club_progress_for_window(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<PowderProgressView, String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => club_progress(root, player_id, club),
+        Some(span) => club_progress_cut(root, player_id, club, Some(span)),
+    }
+}
+
+/// The facade's window as the one `span_for_window` takes. Exhaustive, so a fifth variant
+/// stops the build.
+fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
+    match window {
+        NamedWindow::AllTime => golf_core::window::NamedWindow::AllTime,
+        NamedWindow::ThisDay => golf_core::window::NamedWindow::ThisDay,
+        NamedWindow::LastWeek => golf_core::window::NamedWindow::LastWeek,
+        NamedWindow::LastMonth => golf_core::window::NamedWindow::LastMonth,
+    }
+}
+
+/// The walk [`club_progress`] and [`club_progress_for_window`] share. `span` of `None` is all time.
+fn club_progress_cut(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    span: Option<ProfileSpan>,
+) -> Result<PowderProgressView, String> {
     let _one_at_a_time = one_writer();
     let club = club_id(club)?;
     if !offers(category_of(club)) {
         return Err(format!("{NOT_OFFERED} ({club})."));
     }
     let record = Record::read(Path::new(root), player_id)?;
-    let strikes: Vec<&PowderStrike> = record
+    let all: Vec<&PowderStrike> = record
         .strikes
         .iter()
         .filter(|strike| strike.club == club)
+        .collect();
+    let strikes: Vec<&PowderStrike> = all
+        .iter()
+        .copied()
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
         .collect();
     let held = record
         .state
         .as_ref()
         .and_then(|state| state.clubs.get(&club));
-    Ok(club_view(
+    let judged = held.map(|held| held.history.as_slice()).unwrap_or_default();
+    let mut view = club_view(
         &record,
         club,
         &strikes,
         held.and_then(|held| held.level),
-        held.map(|held| held.history.as_slice()).unwrap_or_default(),
-    ))
+        judged,
+    );
+    // History names a judged block from the strikes it holds. A window that dropped those
+    // strikes would leave the stage blank, so the lookup stays on every strike of the club.
+    view.history = history(judged, &all);
+    Ok(view)
 }
 
 /// One club's progress over `strikes`, the club's own in store order, at `level`, with `judged`'s

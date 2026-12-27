@@ -13,10 +13,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use app::api::powder::{
     declare_no_divot, fresh_powder_baseline, pick_divot, powder_category_progress, powder_clubs,
-    powder_progress, start_powder, PowderBar, PowderClubRow, PowderClubView, PowderHistoryRow,
-    PowderIn, PowderOutcome, PowderProgressView, PowderStage as StageView, PowderStatus,
-    PowderView, StripSpan, StripView,
+    powder_progress, powder_progress_for_window, start_powder, PowderBar, PowderClubRow,
+    PowderClubView, PowderHistoryRow, PowderIn, PowderOutcome, PowderProgressView,
+    PowderStage as StageView, PowderStatus, PowderView, StripSpan, StripView,
 };
+use app::api::profile::NamedWindow;
 use app::api::setup::{create_golfer, init_state, set_bag_slot, Handedness as Hand};
 use app::powder::{
     record_powder_photo_with, Reading, SeenDivot, Strip, DIAGRAM_AFTER_IN, DIAGRAM_BEFORE_IN,
@@ -135,6 +136,18 @@ impl Phone {
 
     fn club_view(&self, club: &str) -> PowderProgressView {
         powder_progress(self.root.clone(), "aaron".into(), club.into()).expect("a club's view")
+    }
+
+    fn club_window(&self, club: &str, window: NamedWindow) -> PowderProgressView {
+        powder_progress_for_window(
+            self.root.clone(),
+            "aaron".into(),
+            club.into(),
+            window,
+            NOW.into(),
+            -300,
+        )
+        .expect("a club's windowed view")
     }
 
     fn category_view(&self, category: &str) -> PowderProgressView {
@@ -835,4 +848,40 @@ fn a_view_is_refused_where_the_drill_is_not_offered_or_the_record_cannot_be_read
     assert!(phone.start("7i").is_err());
     assert!(phone.fresh("7i").is_err());
     assert_eq!(fs::read(&state).unwrap(), b"{ not json");
+}
+
+/// A divot outside This day is off the diagram; All time matches today's view. The progress view
+/// never carried a baseline count, so All time matches exactly. The window, the level line and the
+/// judged history stay current, because the ladder still scores the baseline. [M55 P8]
+#[test]
+fn powder_progress_this_day_drops_a_divot_outside_and_all_time_keeps_it() {
+    let phone = Phone::new(Hand::Right, &["7i"]);
+    phone.photo_at("7i", "2026-11-13T18:00:00-05:00", read(&[(1.0, 3.0)]));
+    for (n, &start) in BASELINE.iter().enumerate() {
+        phone.photo_at(
+            "7i",
+            &format!("2026-11-14T08:{:02}:00-05:00", n + 1),
+            read(&[(start, start + 2.0)]),
+        );
+    }
+
+    let all_time = phone.club_view("7i");
+    assert_eq!(all_time.bars.len(), 11);
+    assert_eq!(all_time.history.len(), 1);
+
+    let named_all = phone.club_window("7i", NamedWindow::AllTime);
+    assert_eq!(named_all, all_time, "All time is today's powder_progress");
+
+    let today = phone.club_window("7i", NamedWindow::ThisDay);
+    assert_eq!(today.bars.len(), 10, "yesterday is not a This day bar");
+    assert!(
+        today.bars.iter().all(|bar| bar.strike_id != "a1b2-1"),
+        "yesterday's divot is off the diagram"
+    );
+    assert_eq!(
+        today.level_line, all_time.level_line,
+        "the ladder still scores the baseline"
+    );
+    assert_eq!(today.window_line, all_time.window_line);
+    assert_eq!(today.history, all_time.history);
 }
