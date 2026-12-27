@@ -62,6 +62,10 @@ class FakeCore implements GolfCore {
     ),
   ];
 
+  /// Whether getting-started has been seen. Absent is unseen (C2). A test
+  /// that wants a phone that already closed the clip sets this true.
+  bool gettingStartedSeenStored = false;
+
   /// What `list_tutorials` answers, in D4's order. The sixteen rows are the
   /// registry's titles, groups and clips. A test that wants another row
   /// replaces the list. The page shows these words and keeps no copy of its own.
@@ -604,6 +608,18 @@ class FakeCore implements GolfCore {
   Future<List<TutorialView>> listTutorials() async {
     calls.add('listTutorials');
     return List.of(tutorials);
+  }
+
+  @override
+  Future<bool> gettingStartedSeen({required String root}) async {
+    calls.add('gettingStartedSeen');
+    return gettingStartedSeenStored;
+  }
+
+  @override
+  Future<void> markGettingStartedSeen({required String root}) async {
+    calls.add('markGettingStartedSeen');
+    gettingStartedSeenStored = true;
   }
 
   @override

@@ -56,11 +56,16 @@
 //!   (ADR-039 clause 4): the bag carried, the balls played, each entry's finding, its scans and
 //!   their fits, every write held to the bag and the findings it names;
 //! - [`request_store`] — what golfers asked the lab to find, `gear/requests/<request_id>.json` with
-//!   the photo beside it (D6), the id minted here because a request is an event.
+//!   the photo beside it (D6), the id minted here because a request is an event;
+//! - [`tutorial_pref`] — whether this phone has seen the getting-started clip,
+//!   `.app/tutorials.json` under the data root, one file for the phone and not one per golfer
+//!   (M56 P3). Absent means unseen. A file that names anything else is refused and left as stored.
 //!
 //! **The three gear modules have no Python twin**, and their shapes refuse a key they do not know
-//! where every reader above ignores one: `contracts::gear`'s module doc says why (a rewrite by an
-//! older build would drop a newer build's field).
+//! where every reader above ignores one, apart from [`tutorial_pref`], which refuses one too:
+//! `contracts::gear`'s module doc says why a finding does (a rewrite by an older build would drop a
+//! newer build's field). The preference refuses one because the file is the phone's, and a player
+//! id in it would be a golfer's.
 //!
 //! # ADR-008's exception is not carried over
 //!
@@ -136,6 +141,7 @@ pub mod request_store;
 pub mod session_meta;
 pub mod shot_store;
 pub mod state;
+pub mod tutorial_pref;
 
 /// What a store call can fail with, named for the Python exception it stands for.
 #[derive(Debug)]

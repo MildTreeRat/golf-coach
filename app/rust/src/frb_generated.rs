@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -313063972;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1170038879;
 
 // Section: executor
 
@@ -1387,6 +1387,39 @@ fn wire__app__api__setup__get_state_impl(
         },
     )
 }
+fn wire__app__api__tutorial__getting_started_seen_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "getting_started_seen",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::tutorial::getting_started_seen(api_root)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__profile__graded_profile_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1815,6 +1848,39 @@ fn wire__app__api__record__log_read_impl(
             move |context| {
                 transform_result_sse::<_, String>((move || {
                     let output_ok = app::api::record::log_read(api_root, api_read)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__tutorial__mark_getting_started_seen_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "mark_getting_started_seen",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::tutorial::mark_getting_started_seen(api_root)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -7053,48 +7119,57 @@ fn pde_ffi_dispatcher_primary_impl(
         33 => wire__app__api__gear__gear_requests_impl(port, ptr, rust_vec_len, data_len),
         34 => wire__app__api__gear__gear_search_impl(port, ptr, rust_vec_len, data_len),
         35 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
-        37 => {
+        36 => {
+            wire__app__api__tutorial__getting_started_seen_impl(port, ptr, rust_vec_len, data_len)
+        }
+        37 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
+        38 => {
             wire__app__api__profile__graded_profile_for_span_impl(port, ptr, rust_vec_len, data_len)
         }
-        38 => wire__app__api__gear__import_scan_impl(port, ptr, rust_vec_len, data_len),
-        39 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
-        40 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
-        41 => wire__app__api__gear__keep_scan_impl(port, ptr, rust_vec_len, data_len),
-        42 => wire__app__api__capture__list_captures_impl(port, ptr, rust_vec_len, data_len),
-        43 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
-        44 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        45 => wire__app__api__tutorial__list_tutorials_impl(port, ptr, rust_vec_len, data_len),
-        46 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__app__api__gear__nudge_scan_impl(port, ptr, rust_vec_len, data_len),
-        49 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
-        50 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
-        51 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
-        52 => {
+        39 => wire__app__api__gear__import_scan_impl(port, ptr, rust_vec_len, data_len),
+        40 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
+        42 => wire__app__api__gear__keep_scan_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__app__api__capture__list_captures_impl(port, ptr, rust_vec_len, data_len),
+        44 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
+        45 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        46 => wire__app__api__tutorial__list_tutorials_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
+        49 => wire__app__api__tutorial__mark_getting_started_seen_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        50 => wire__app__api__gear__nudge_scan_impl(port, ptr, rust_vec_len, data_len),
+        51 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
+        53 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
+        54 => {
             wire__app__api__powder__powder_category_progress_impl(port, ptr, rust_vec_len, data_len)
         }
-        53 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__app__api__capture__record_capture_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__app__api__gear__scan_fit_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__app__api__gear__set_club_hand_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
-        70 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
-        71 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
-        72 => wire__app__api__tempo__tempo_pattern_impl(port, ptr, rust_vec_len, data_len),
-        73 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
+        55 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__app__api__capture__record_capture_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
+        61 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        62 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__app__api__gear__scan_fit_impl(port, ptr, rust_vec_len, data_len),
+        64 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__app__api__gear__set_club_hand_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
+        72 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
+        73 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
+        74 => wire__app__api__tempo__tempo_pattern_impl(port, ptr, rust_vec_len, data_len),
+        75 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }

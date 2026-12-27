@@ -1,4 +1,5 @@
-//! The clips the Tutorials page lists, in D4's order. [M56 P2]
+//! The clips the Tutorials page lists, in D4's order, and whether this phone has seen
+//! getting-started. [M56 P2, P3]
 //!
 //! The phone's list. The words and the order are [`contracts::tutorial::TUTORIALS`], so Dart holds
 //! no second copy of the titles (the M56 plan's D14 and C8). A later clip is a row in that table;
@@ -6,8 +7,14 @@
 //!
 //! The view is declared here rather than taken from `contracts`, because the codegen binds only
 //! what `app::api` holds (C1), and a row there is borrowed `'static` text that does not cross.
+//!
+//! Seeing the clip is C2's file, [`storage::tutorial_pref`]. Absent is unseen. Skip or Close
+//! writes seen. A relaunch reads the same file.
+
+use std::path::Path;
 
 use contracts::tutorial::TUTORIALS;
+use storage::tutorial_pref;
 
 /// One clip, as the phone lists it.
 ///
@@ -35,6 +42,21 @@ pub fn list_tutorials() -> Vec<TutorialView> {
             clip: row.clip.to_string(),
         })
         .collect()
+}
+
+/// Whether getting-started has been seen on this phone.
+///
+/// A missing file is `false` (C2). A file [`tutorial_pref::read`] refuses is the `Err`, and this
+/// does not write.
+pub fn getting_started_seen(root: String) -> Result<bool, String> {
+    tutorial_pref::read(Path::new(&root))
+        .map(|pref| pref.getting_started_seen)
+        .map_err(|error| error.to_string())
+}
+
+/// Mark getting-started seen. Skip or Close (D5). Replaces a file the read refused.
+pub fn mark_getting_started_seen(root: String) -> Result<(), String> {
+    tutorial_pref::mark_getting_started_seen(Path::new(&root)).map_err(|error| error.to_string())
 }
 
 #[cfg(test)]
@@ -78,5 +100,19 @@ mod tests {
         assert_eq!(got[0].title, "Getting started");
         assert_eq!(got[0].group, "Getting started");
         assert_eq!(got[0].clip, "getting_started.mp4");
+    }
+
+    /// Absent is unseen. A write marks seen. A second read, the relaunch, stays seen.
+    #[test]
+    fn getting_started_unseen_then_seen_survives_a_second_read() {
+        let dir = tempfile::tempdir().expect("a scratch root");
+        let root = dir.path().to_string_lossy().into_owned();
+
+        assert!(!getting_started_seen(root.clone()).unwrap());
+        assert!(!storage::tutorial_pref::path(dir.path()).exists());
+
+        mark_getting_started_seen(root.clone()).unwrap();
+        assert!(getting_started_seen(root.clone()).unwrap());
+        assert!(getting_started_seen(root).unwrap());
     }
 }

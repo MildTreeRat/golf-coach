@@ -15,6 +15,17 @@ import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 Future<List<TutorialView>> listTutorials() =>
     RustLib.instance.api.appApiTutorialListTutorials();
 
+/// Whether getting-started has been seen on this phone.
+///
+/// A missing file is `false` (C2). A file [`tutorial_pref::read`] refuses is the `Err`, and this
+/// does not write.
+Future<bool> gettingStartedSeen({required String root}) =>
+    RustLib.instance.api.appApiTutorialGettingStartedSeen(root: root);
+
+/// Mark getting-started seen. Skip or Close (D5). Replaces a file the read refused.
+Future<void> markGettingStartedSeen({required String root}) =>
+    RustLib.instance.api.appApiTutorialMarkGettingStartedSeen(root: root);
+
 /// One clip, as the phone lists it.
 ///
 /// `id` is [`contracts::tutorial::TutorialId::as_str`], the stable wire spelling. `group` is

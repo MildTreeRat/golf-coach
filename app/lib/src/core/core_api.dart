@@ -278,6 +278,15 @@ abstract class GolfCore {
   /// not refuse.
   Future<List<TutorialView>> listTutorials();
 
+  /// Whether this phone has seen getting-started. [M56 P3]
+  ///
+  /// A missing `.app/tutorials.json` is unseen (C2). A file the store refuses
+  /// is a [Refusal].
+  Future<bool> gettingStartedSeen({required String root});
+
+  /// Mark getting-started seen. Skip or Close (D5). A relaunch stays seen.
+  Future<void> markGettingStartedSeen({required String root});
+
   /// One photo of the capture [id] names, through that row's reader. [M50 P15]
   ///
   /// [id] is [CaptureView.id]. One slot of [photo] is set. [ladder] is
@@ -927,6 +936,14 @@ class RustCore implements GolfCore {
 
   @override
   Future<List<TutorialView>> listTutorials() => rust_tutorial.listTutorials();
+
+  @override
+  Future<bool> gettingStartedSeen({required String root}) =>
+      _refusing(() => rust_tutorial.gettingStartedSeen(root: root));
+
+  @override
+  Future<void> markGettingStartedSeen({required String root}) =>
+      _refusing(() => rust_tutorial.markGettingStartedSeen(root: root));
 
   @override
   Future<CaptureRecord> recordCapture({
