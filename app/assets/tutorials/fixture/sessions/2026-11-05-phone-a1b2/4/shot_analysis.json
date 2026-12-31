@@ -1,0 +1,140 @@
+{
+  "swing_id": "4",
+  "session_id": "2026-11-05-phone-a1b2",
+  "analysis_version": 17,
+  "photo_sha256": "240a6cd2caf98e42e90626070f925e6b8bc6ac5d49d1093807d0fb6a22c87d17",
+  "intent": {
+    "mode": "fundamentals",
+    "target_shape": null,
+    "club": "mid_iron",
+    "focus_checkpoint": null
+  },
+  "shot": {
+    "shot_id": "2026-11-05-phone-a1b2-4",
+    "session_id": "2026-11-05-phone-a1b2",
+    "timestamp": "2026-11-05T10:03:00-05:00",
+    "source": "screen",
+    "club_head_speed": 107.6,
+    "club_face_angle": 3.2,
+    "club_path": -1.7,
+    "ball_speed": 134.0,
+    "launch_angle": 5.5,
+    "launch_direction": 2.2,
+    "spin_rate": null,
+    "spin_axis": null,
+    "smash_factor": 1.25,
+    "carry_distance": 184.0,
+    "total_distance": 224.0,
+    "bounce_and_roll": null,
+    "apex_height": 5.166666666666667,
+    "shot_type": null,
+    "impact_position": null,
+    "attack_angle": null,
+    "dynamic_loft": null,
+    "low_point": null,
+    "impact_offset_h": null,
+    "impact_offset_v": null,
+    "impact_position_v": null,
+    "carry_offline": null,
+    "backspin": 2284.0,
+    "provenance": {
+      "device": "full_swing",
+      "parse_confidence": 1.0,
+      "needs_review": false,
+      "warnings": [
+        "Sidespin Rpm: neither D nor F could be read as lit - sign unknown, not stored"
+      ],
+      "image_sha256": "240a6cd2caf98e42e90626070f925e6b8bc6ac5d49d1093807d0fb6a22c87d17",
+      "image_path": "sessions/2026-11-05-phone-a1b2/4/shot_screen.240a6cd2caf9.jpg",
+      "raw_fields": {
+        "Apex Ft": "15.5 SHOT DATA",
+        "Backspin Rpm": "2284",
+        "Ball Direction Deg": "R 2.2",
+        "Ball Speed Mph": "134 14",
+        "Carry Yd": "184",
+        "Club Speed Mph": "107.6",
+        "Face Deg": "3.2°",
+        "Launch Angle": "5.5°",
+        "Path Deg": "-1.7°",
+        "Sidespin Rpm": "638",
+        "Smash Factor": "1.25",
+        "Total Yd": "224 | 224"
+      },
+      "parser_version": 1,
+      "fields_present": [
+        "total_distance",
+        "carry_distance",
+        "club_head_speed",
+        "ball_speed",
+        "club_path",
+        "club_face_angle",
+        "launch_direction",
+        "launch_angle",
+        "apex_height",
+        "smash_factor",
+        "backspin",
+        "sidespin"
+      ],
+      "corrections": {}
+    }
+  },
+  "measurements": [
+    {
+      "name": "face_to_path_deg",
+      "value": 4.9,
+      "unit": "degrees",
+      "source": "launch_monitor:full_swing",
+      "detail": "club face angle minus club path; + is face open to path (fade shape)"
+    },
+    {
+      "name": "start_line_deg",
+      "value": 2.2,
+      "unit": "degrees",
+      "source": "launch_monitor:full_swing",
+      "detail": "initial horizontal launch direction; + is right of target"
+    },
+    {
+      "name": "carry_distance_yds",
+      "value": 184.0,
+      "unit": "yards",
+      "source": "launch_monitor:full_swing",
+      "detail": "carry as printed by the launch monitor; meaningful per club, not across a bag"
+    },
+    {
+      "name": "total_distance_yds",
+      "value": 224.0,
+      "unit": "yards",
+      "source": "launch_monitor:full_swing",
+      "detail": "carry plus roll as printed; the gap to carry is the ground, not the swing"
+    },
+    {
+      "name": "start_line_offline_yds",
+      "value": 7.0634,
+      "unit": "yards",
+      "source": "launch_monitor:full_swing",
+      "detail": "yards right (+) or left of target the ball started, projected to the carry; not where it finished - the curve is face_to_path_deg"
+    },
+    {
+      "name": "ball_speed_mph",
+      "value": 134.0,
+      "unit": "mph",
+      "source": "launch_monitor:full_swing",
+      "detail": "ball speed off the face as printed by the launch monitor; a fitting input, judged by nothing"
+    },
+    {
+      "name": "launch_angle_deg",
+      "value": 5.5,
+      "unit": "degrees",
+      "source": "launch_monitor:full_swing",
+      "detail": "vertical launch angle as printed; start_line_deg is the horizontal one"
+    }
+  ],
+  "unscored": [
+    {
+      "name": "flight_carry_yds",
+      "reason": "spin_not_recoverable",
+      "detail": "184.0 yd, case between_plateaus: the only spin that flies it is 3034 rpm, below the 3958 rpm peak, and a 30.5 deg club spins above the peak - no flight, so none of the flight_* measurements recorded"
+    }
+  ],
+  "notes": []
+}

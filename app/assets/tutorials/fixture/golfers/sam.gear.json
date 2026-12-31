@@ -1,0 +1,22 @@
+{
+  "player_id": "sam",
+  "bag": {
+    "finding_id": "bag-titleist-players-4-2023",
+    "chosen_at": "2026-12-31T01:48:17.413359-06:00"
+  },
+  "balls": [
+    {
+      "finding_id": "ball-titleist-pro-v1-2025",
+      "variant": "white",
+      "from": "2026-12-31T01:48:17.414072-06:00"
+    }
+  ],
+  "slots": [
+    {
+      "club": "7i",
+      "recorded_at": "2026-12-31T01:48:17.293428-06:00",
+      "finding_id": "club-set-titleist-t250-2025"
+    }
+  ],
+  "updated_at": "2026-12-31T01:48:17.414072-06:00"
+}

@@ -1,0 +1,139 @@
+{
+  "swing_id": "5",
+  "session_id": "2026-11-05-phone-a1b2",
+  "analysis_version": 17,
+  "photo_sha256": "4f1e91006ad356fb5d7eb1fd7ef68731216ea9e905756cac0f7ba441453d0a5e",
+  "intent": {
+    "mode": "fundamentals",
+    "target_shape": null,
+    "club": "mid_iron",
+    "focus_checkpoint": null
+  },
+  "shot": {
+    "shot_id": "2026-11-05-phone-a1b2-5",
+    "session_id": "2026-11-05-phone-a1b2",
+    "timestamp": "2026-11-05T10:04:00-05:00",
+    "source": "screen",
+    "club_head_speed": 81.3,
+    "club_face_angle": 7.5,
+    "club_path": -1.7,
+    "ball_speed": 87.2,
+    "launch_angle": 31.4,
+    "launch_direction": 5.7,
+    "spin_rate": null,
+    "spin_axis": null,
+    "smash_factor": 1.07,
+    "carry_distance": 105.0,
+    "total_distance": 107.0,
+    "bounce_and_roll": null,
+    "apex_height": 26.866666666666664,
+    "shot_type": null,
+    "impact_position": null,
+    "attack_angle": null,
+    "dynamic_loft": null,
+    "low_point": null,
+    "impact_offset_h": null,
+    "impact_offset_v": null,
+    "impact_position_v": null,
+    "carry_offline": null,
+    "backspin": 9985.0,
+    "sidespin": -2209.0,
+    "provenance": {
+      "device": "full_swing",
+      "parse_confidence": 1.0,
+      "needs_review": false,
+      "warnings": [],
+      "image_sha256": "4f1e91006ad356fb5d7eb1fd7ef68731216ea9e905756cac0f7ba441453d0a5e",
+      "image_path": "sessions/2026-11-05-phone-a1b2/5/shot_screen.4f1e91006ad3.jpg",
+      "raw_fields": {
+        "Apex Ft": "80.6 SHOT DATA",
+        "Backspin Rpm": "9985",
+        "Ball Direction Deg": "L R 5.7",
+        "Ball Speed Mph": "87.2",
+        "Carry Yd": "105",
+        "Club Speed Mph": "81.3",
+        "Face Deg": "7.5°",
+        "Launch Angle": "31.4°",
+        "Path Deg": "-1.7°",
+        "Sidespin Rpm": "D F 2209",
+        "Smash Factor": "1.07",
+        "Total Yd": "107 | 107"
+      },
+      "parser_version": 1,
+      "fields_present": [
+        "total_distance",
+        "carry_distance",
+        "club_head_speed",
+        "ball_speed",
+        "club_path",
+        "club_face_angle",
+        "launch_direction",
+        "launch_angle",
+        "apex_height",
+        "smash_factor",
+        "backspin",
+        "sidespin"
+      ],
+      "corrections": {}
+    }
+  },
+  "measurements": [
+    {
+      "name": "face_to_path_deg",
+      "value": 9.2,
+      "unit": "degrees",
+      "source": "launch_monitor:full_swing",
+      "detail": "club face angle minus club path; + is face open to path (fade shape)"
+    },
+    {
+      "name": "start_line_deg",
+      "value": 5.7,
+      "unit": "degrees",
+      "source": "launch_monitor:full_swing",
+      "detail": "initial horizontal launch direction; + is right of target"
+    },
+    {
+      "name": "carry_distance_yds",
+      "value": 105.0,
+      "unit": "yards",
+      "source": "launch_monitor:full_swing",
+      "detail": "carry as printed by the launch monitor; meaningful per club, not across a bag"
+    },
+    {
+      "name": "total_distance_yds",
+      "value": 107.0,
+      "unit": "yards",
+      "source": "launch_monitor:full_swing",
+      "detail": "carry plus roll as printed; the gap to carry is the ground, not the swing"
+    },
+    {
+      "name": "start_line_offline_yds",
+      "value": 10.4286,
+      "unit": "yards",
+      "source": "launch_monitor:full_swing",
+      "detail": "yards right (+) or left of target the ball started, projected to the carry; not where it finished - the curve is face_to_path_deg"
+    },
+    {
+      "name": "ball_speed_mph",
+      "value": 87.2,
+      "unit": "mph",
+      "source": "launch_monitor:full_swing",
+      "detail": "ball speed off the face as printed by the launch monitor; a fitting input, judged by nothing"
+    },
+    {
+      "name": "launch_angle_deg",
+      "value": 31.4,
+      "unit": "degrees",
+      "source": "launch_monitor:full_swing",
+      "detail": "vertical launch angle as printed; start_line_deg is the horizontal one"
+    }
+  ],
+  "unscored": [
+    {
+      "name": "flight_carry_yds",
+      "reason": "carry_unreachable",
+      "detail": "105.0 yd, case below_floor: 118.63 yd is the floor of what these launch conditions can fly - no flight, so none of the flight_* measurements recorded"
+    }
+  ],
+  "notes": []
+}

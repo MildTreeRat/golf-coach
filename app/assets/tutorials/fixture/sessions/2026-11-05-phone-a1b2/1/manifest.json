@@ -1,0 +1,27 @@
+{
+  "swing_id": "1",
+  "session_id": "2026-11-05-phone-a1b2",
+  "created_at": "2026-12-31T01:48:17.423559-06:00",
+  "updated_at": "2026-12-31T01:48:17.423559-06:00",
+  "roles": {
+    "shot_screen": {
+      "role": "shot_screen",
+      "filename": "shot_screen.6f22661840a5.jpg",
+      "content_sha256": "6f22661840a5e698d0b1c72a10fd7214b0b37fa0301f4af4129223f87cff951b",
+      "original_filename": "IMG_2889.jpg",
+      "content_type": "image/jpeg",
+      "size_bytes": 1685223,
+      "received_at": "2026-12-31T01:48:17.423559-06:00",
+      "warnings": []
+    }
+  },
+  "player_id": "sam",
+  "club": "7i",
+  "mishit": null,
+  "intent": {
+    "mode": "fundamentals",
+    "target_shape": null,
+    "club": "all",
+    "focus_checkpoint": null
+  }
+}
