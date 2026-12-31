@@ -5,7 +5,8 @@
 //! state by when it was written, its crops where the lab lacks one, and its last crops never.
 //! [M46 P21] A golfer's low-point drill by foot powder merges by the same rules through its own
 //! store, beside the tape's, its line's last strip never imported, and a drill tree no rule is
-//! written for still goes by bytes. [M44 P13]
+//! written for still goes by bytes. [M44 P13] A golfer's low-point drill by towel merges by those
+//! rules too, each clip with its strike, beside powder in the same zip. [M54 P19]
 //!
 //! No Python twin, and no committed vector: the phone does not exist yet (M38). So the export is
 //! what M38's phone will write, a `data/processed` subtree as `crates/storage` writes it (the M29
@@ -27,13 +28,16 @@ use contracts::drill::{
     TapeStrike,
 };
 use contracts::face_impact::TAPE_READER_VERSION;
-use contracts::low_point::POWDER_READER_VERSION;
+use contracts::low_point::{POWDER_READER_VERSION, TOWEL_READER_VERSION};
 use contracts::powder::{
     line_id, PowderClubState, PowderLine, PowderNotRead, PowderSource, PowderStage, PowderState,
     PowderStrike,
 };
 use contracts::shot::ShotData;
 use contracts::swing::{ANALYSIS_VERSION, COMPARABLE_FROM};
+use contracts::towel::{
+    TowelClubState, TowelFlag, TowelSource, TowelStage, TowelState, TowelStrike,
+};
 use contracts::Timestamp;
 use golf_lab::import::{import_photos, IntoSession, Request as PhotoRequest};
 use golf_lab::import_export::{import_export, Request};
@@ -43,13 +47,13 @@ use screen::ScreenInput;
 use serde_json::Value;
 use storage::bag_store::BagStore;
 use storage::corpus::{read_corpus, EngineVersions};
-use storage::drill_store::{DrillStore, PowderStore};
+use storage::drill_store::{DrillStore, PowderStore, TowelStore};
 use storage::golfer_store::GolferStore;
 use storage::manifest::{load_manifest, manifest_path, save_manifest};
 use storage::session_meta::set_current_club;
 use storage::shot_store::{hash_image, ShotStore};
 use zip::write::{FullFileOptions, ZipWriter};
-use zip::CompressionMethod;
+use zip::{CompressionMethod, ZipArchive};
 
 const PHOTO: &[u8] = b"a stand-in for a bay photo the phone took, which only a reader would open";
 const SESSION: &str = "2026-11-02";
@@ -1413,6 +1417,208 @@ fn a_tape_line_or_state_in_the_powder_drill_is_not_its_and_a_name_that_does_not_
     assert!(
         err.contains("\n  drills/Dave Smith/low_point/foot_powder: not a golfer's drill ("),
         "{err}"
+    );
+}
+
+// ---------------------------------------------------------------------- the low-point drill by towel (M54)
+
+/// `aaron`'s low-point drill by towel below `drills/`, as each line of the report names it.
+const TOWEL: &str = "drills/aaron/low_point/towel";
+
+/// The `n`th towel strike on the 7 iron, contacted 1.5 in behind the ball: what a flagged clip
+/// stores.
+fn towel_strike(n: i64) -> TowelStrike {
+    TowelStrike {
+        strike_id: strike_id("a1b2", n),
+        player_id: "aaron".into(),
+        club: ClubId::SevenIron,
+        category: category_of(ClubId::SevenIron),
+        captured_at: EARLIER.parse().unwrap(),
+        flag: TowelFlag::Contacted,
+        low_point_in: Some(-1.5),
+        source: TowelSource::Golfer,
+        reader_version: TOWEL_READER_VERSION,
+    }
+}
+
+/// The towel drill's state after `strikes` clips of the 7 iron's baseline, written at `at`.
+fn towel_state(strikes: i64, at: &str) -> TowelState {
+    TowelState {
+        player_id: "aaron".into(),
+        strikes_issued: strikes,
+        clubs: BTreeMap::from([(
+            ClubId::SevenIron,
+            TowelClubState {
+                stage: TowelStage::Baseline,
+                level: None,
+                block: (1..=strikes).map(|n| strike_id("a1b2", n)).collect(),
+                history: Vec::new(),
+            },
+        )]),
+        updated_at: at.parse().unwrap(),
+    }
+}
+
+/// The towel drill under the data root `root`.
+fn towel_store(root: &Path) -> TowelStore {
+    TowelStore::open_towel(root, "aaron").unwrap()
+}
+
+/// Towel clips `from..=to` stored through the towel store's own writers, each strike with its
+/// clip, then the state written at `at`: the files a flagged clip leaves, including the state
+/// Improve writes when it counts.
+fn towel_on(root: &Path, from: i64, to: i64, at: &str) {
+    let store = towel_store(root);
+    for n in from..=to {
+        let strike = towel_strike(n);
+        store
+            .put_clip(
+                &strike.strike_id,
+                format!("the clip of {}", strike.strike_id).as_bytes(),
+            )
+            .unwrap();
+        store.append_strike(&strike).unwrap();
+    }
+    store.put_state(&towel_state(to, at)).unwrap();
+}
+
+/// The names a zip holds, in the order the archive lists them.
+fn zip_names(archive: &Path) -> Vec<String> {
+    let mut zip = ZipArchive::new(fs::File::open(archive).unwrap()).unwrap();
+    (0..zip.len())
+        .map(|index| zip.by_index(index).unwrap().name().to_string())
+        .collect()
+}
+
+/// P19: a zip of the phone's tree holds the towel store and each clip, import merges by strike id,
+/// a second import of the same zip changes nothing, and powder in that zip still merges as it does
+/// today.
+#[test]
+fn towel_export_zip_holds_the_store_and_each_clip_and_a_second_import_changes_nothing() {
+    let phone = Phone::new();
+    powder_on(phone.path(), 1, 3, EARLIER);
+    towel_on(phone.path(), 1, 3, EARLIER);
+    fs::create_dir_all(phone.path().join(".app")).unwrap();
+    fs::write(
+        phone.path().join(".app").join("low_point.json"),
+        br#"{"method":"towel","continuous":false}"#,
+    )
+    .unwrap();
+    let scratch = tempfile::tempdir().unwrap();
+    let archive = zip_of(phone.path(), scratch.path());
+    let names = zip_names(&archive);
+    for want in [
+        format!("processed/{TOWEL}/clips/a1b2-1.mp4"),
+        format!("processed/{TOWEL}/clips/a1b2-2.mp4"),
+        format!("processed/{TOWEL}/clips/a1b2-3.mp4"),
+        format!("processed/{TOWEL}/state.json"),
+        format!("processed/{TOWEL}/strikes.jsonl"),
+        format!("processed/{POWDER}/strikes.jsonl"),
+    ] {
+        assert!(names.iter().any(|name| name == &want), "{want}: {names:?}");
+    }
+    assert!(
+        names
+            .iter()
+            .all(|name| !name.contains("low_point.json") && !name.contains(".app/")),
+        "the phone's method stayed home: {names:?}"
+    );
+
+    let lab = tempfile::tempdir().unwrap();
+    let (code, out, err) = run(&request(&archive, lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    for want in [
+        line("new", &format!("{POWDER}/crops (3 file(s))")),
+        line("new", &format!("{POWDER}/strikes.jsonl (3 strike(s))")),
+        line("new", &format!("{POWDER}/state.json")),
+        line("new", &format!("{TOWEL}/clips (3 file(s))")),
+        line("new", &format!("{TOWEL}/strikes.jsonl (3 strike(s))")),
+        line("new", &format!("{TOWEL}/state.json")),
+    ] {
+        assert!(out.contains(&want), "{want:?}: {out}");
+    }
+    let (ours, theirs) = (towel_store(lab.path()), towel_store(phone.path()));
+    assert_eq!(ours.all_strikes().unwrap(), theirs.all_strikes().unwrap());
+    assert_eq!(ours.state().unwrap(), Some(towel_state(3, EARLIER)));
+    for n in 1..=3 {
+        let id = strike_id("a1b2", n);
+        assert_eq!(
+            ours.clip(&id).unwrap(),
+            theirs.clip(&id).unwrap(),
+            "clip {id}"
+        );
+    }
+    assert_eq!(
+        powder_store(lab.path()).all_strikes().unwrap(),
+        powder_store(phone.path()).all_strikes().unwrap()
+    );
+    assert!(!powder_store(lab.path()).last_line_path().exists());
+    assert!(!lab.path().join(".app").join("low_point.json").exists());
+
+    let held = files(lab.path());
+    let written = modified(&ours.strikes_path());
+    let (code, out, err) = run(&request(&archive, lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    for want in [
+        line("identical", &format!("{TOWEL}/clips (3 file(s))")),
+        line("identical", &format!("{TOWEL}/strikes.jsonl (3 strike(s))")),
+        line("identical", &format!("{TOWEL}/state.json")),
+        line("identical", &format!("{POWDER}/crops (3 file(s))")),
+        line(
+            "identical",
+            &format!("{POWDER}/strikes.jsonl (3 strike(s))"),
+        ),
+        line("identical", &format!("{POWDER}/state.json")),
+    ] {
+        assert!(out.contains(&want), "{want:?}: {out}");
+    }
+    assert_eq!(
+        (files(lab.path()), modified(&ours.strikes_path())),
+        (held, written)
+    );
+}
+
+/// A later zip appends the towel strikes the lab lacks, by strike id, and a held id stays.
+#[test]
+fn towel_export_later_zip_appends_new_strikes_by_id() {
+    let phone = Phone::new();
+    towel_on(phone.path(), 1, 2, EARLIER);
+    let lab = tempfile::tempdir().unwrap();
+    let scratch = tempfile::tempdir().unwrap();
+    let first = zip_of(phone.path(), scratch.path());
+    assert_eq!(run(&request(&first, lab.path())).0, 0);
+    towel_on(phone.path(), 3, 3, LATER);
+    let later_dir = tempfile::tempdir().unwrap();
+    let later = zip_of(phone.path(), later_dir.path());
+
+    let (code, out, err) = run(&request(&later, lab.path()));
+    assert_eq!((code, err.as_str()), (0, ""), "{out}");
+    for want in [
+        line(
+            "added",
+            &format!("{TOWEL}/clips (1 new file(s), 2 identical)"),
+        ),
+        line(
+            "added",
+            &format!("{TOWEL}/strikes.jsonl (1 new strike(s), 2 held)"),
+        ),
+        line(
+            "replaced",
+            &format!(
+                "{TOWEL}/state.json: the export's was written later ({LATER}, the store's \
+                 {EARLIER})"
+            ),
+        ),
+    ] {
+        assert!(out.contains(&want), "{want:?}: {out}");
+    }
+    assert_eq!(
+        towel_store(lab.path()).all_strikes().unwrap(),
+        towel_store(phone.path()).all_strikes().unwrap()
+    );
+    assert_eq!(
+        towel_store(lab.path()).clip("a1b2-3").unwrap(),
+        towel_store(phone.path()).clip("a1b2-3").unwrap()
     );
 }
 

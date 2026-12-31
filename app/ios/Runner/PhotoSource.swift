@@ -91,6 +91,12 @@ enum PhotoSource {
     /// from a controller on its way out, which UIKit ignores. Read and written on the main thread only.
     private static var active: NSObject?
 
+    /// The towel recorder holds the camera too. A photo, the library and the share sheet wait.
+    private static var cameraFree: Bool { active == nil && !TowelRecorder.isOpen }
+
+    /// Whether a photo, the library or the share sheet is up. The towel recorder refuses while it is.
+    static var isPresenting: Bool { active != nil }
+
     // MARK: - Camera
 
     static var cameraAvailable: Bool { UIImagePickerController.isSourceTypeAvailable(.camera) }
@@ -178,7 +184,7 @@ enum PhotoSource {
                         message: "This device has no camera to take this photo with.")))
             return
         }
-        guard active == nil else { return done(.failure(busy)) }
+        guard cameraFree else { return done(.failure(busy)) }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
             presentPrompt(prompt, tutorialId: tutorialId, tutorialLabel: tutorialLabel, done)
@@ -213,7 +219,7 @@ enum PhotoSource {
                             + overlay.otherwise)))
             return
         }
-        guard active == nil else { return done(.failure(busy)) }
+        guard cameraFree else { return done(.failure(busy)) }
         switch AVCaptureDevice.authorizationStatus(for: .video) {
         case .authorized:
             presentCamera(
@@ -239,7 +245,7 @@ enum PhotoSource {
         tutorialLabel: String?,
         _ done: @escaping (Result<Photo?, Failure>) -> Void
     ) {
-        guard active == nil else { return done(.failure(busy)) }
+        guard cameraFree else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
         let session = CameraSession(
             sentence: overlay.hint,
@@ -259,7 +265,7 @@ enum PhotoSource {
         tutorialLabel: String?,
         _ done: @escaping (Result<CaptureShot, Failure>) -> Void
     ) {
-        guard active == nil else { return done(.failure(busy)) }
+        guard cameraFree else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
         let session = CameraSession(
             sentence: prompt,
@@ -287,7 +293,7 @@ enum PhotoSource {
     /// request's photo is one (the M45 plan's P32), and with a limit of 1 the picker closes on the
     /// first tap. Answers an empty pick if the golfer cancels.
     static func pickPhotos(limit: Int = 0, _ done: @escaping (Result<Pick, Failure>) -> Void) {
-        guard active == nil else { return done(.failure(busy)) }
+        guard cameraFree else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
         let session = LibrarySession(
             limit: limit, reply: { done(.success($0)) }, closed: { active = nil })
@@ -304,7 +310,7 @@ enum PhotoSource {
             done(.failure(Failure(code: "no_file", message: "There is no file at \(path) to share.")))
             return
         }
-        guard active == nil else { return done(.failure(busy)) }
+        guard cameraFree else { return done(.failure(busy)) }
         guard let top = topController() else { return done(.failure(noWindow)) }
         let sheet = UIActivityViewController(
             activityItems: [URL(fileURLWithPath: path)], applicationActivities: nil)
@@ -730,7 +736,7 @@ private final class CameraSession: NSObject, UIImagePickerControllerDelegate,
 /// The room is taken out of the text's own rectangle, which UIKit measures a wrapped label by, and
 /// not added to `intrinsicContentSize` after it: added afterwards, the words would be wrapped to the
 /// plate's full width and then drawn into a narrower one, and a two-line hint would lose its end.
-private final class PaddedLabel: UILabel {
+final class PaddedLabel: UILabel {
     private let inset = UIEdgeInsets(top: 8, left: 16, bottom: 8, right: 16)
 
     override func textRect(forBounds bounds: CGRect, limitedToNumberOfLines numberOfLines: Int)

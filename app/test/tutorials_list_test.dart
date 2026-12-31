@@ -17,7 +17,13 @@ const _titlesAlreadyOnScreen = {
   'Who is swinging',
   'Your bag',
   'Launch monitor',
+  'Impact tape',
+  'Foot powder',
+  'Towel',
   'Tempo',
+  'Scoreboard',
+  'Club grades',
+  'Bag, ball, and gear',
 };
 
 void main() {

@@ -175,6 +175,7 @@ pub mod shot_result;
 pub mod strike;
 pub mod swing;
 pub mod time;
+pub mod towel;
 pub mod tutorial;
 pub mod unscored;
 

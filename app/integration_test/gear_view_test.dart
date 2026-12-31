@@ -374,11 +374,11 @@ void main() {
       );
       expect(share, inInclusiveRange(0.02, 0.9));
 
-      // The channel's round trip, and Swift's clamp: a pitch past straight down is taken as 89°.
+      // The channel's round trip, and Swift's clamp: a pitch past the turntable's stop is 30°.
       await view.setCamera(const GearCamera(pitchDeg: 120, zoom: 2));
       expect(
         (await view.report()).camera,
-        const GearCamera(pitchDeg: 89, zoom: 2),
+        const GearCamera(pitchDeg: 30, zoom: 2),
       );
     },
   );
@@ -805,7 +805,7 @@ void main() {
         reason: 'the picture turned with the camera',
       );
 
-      // Far down: the eye stops at 89° in Dart and in Swift alike.
+      // Far down: the eye stops at 30° in Dart and in Swift alike.
       (fingers, started) = await begin(tester, view, [
         centre.translate(0, -300),
       ], const Offset(0, 40));
@@ -814,7 +814,7 @@ void main() {
       }
       await lift(tester, fingers);
       report = await view.report();
-      expect(report.camera.pitchDeg, 89);
+      expect(report.camera.pitchDeg, 30);
       expect(report.camera, view.camera);
 
       // A pinch: the fingers from 90 points either side of their midpoint, 10 left of the centre

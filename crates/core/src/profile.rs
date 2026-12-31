@@ -58,14 +58,14 @@ use std::path::Path;
 use analysis::club_profile::build_bag_profile;
 use analysis::dispersion::build_dispersion;
 use analysis::powder::low_point_estimate;
-use analysis::strike::{build_grades, PowderPosition, TapeOffset};
+use analysis::strike::{build_grades_with_towel, PowderPosition, TapeOffset, TowelPosition};
 use contracts::bag::Bag;
 use contracts::career::CareerCorpus;
 use contracts::club_profile::BagProfile;
 use contracts::strike::{GradedClub, GradedPlayer, GradedProfile};
 use contracts::{ContractError, Timestamp, Validate};
 use feedback::profile_rules::{rank_player, rank_profile};
-use storage::drill_store::{DrillStore, PowderStore};
+use storage::drill_store::{DrillStore, PowderStore, TowelStore};
 
 /// A closed window on a swing's `captured_at`. [M50 P19]
 ///
@@ -143,20 +143,24 @@ pub fn run_profile_and_bag_profile_for_span(
     bag: Option<&Bag>,
     span: Option<ProfileSpan>,
 ) -> Result<(GradedProfile, BagProfile), ContractError> {
-    assemble(corpus, bag, span, &[], &[])
+    // Tape, powder and towel stay empty. This is the profile the vectors record: a towel
+    // position is not one of them, and an empty slice grades as `build_grades` does.
+    assemble(corpus, bag, span, &[], &[], &[])
 }
 
 /// [`run_profile_and_bag_profile_for_span`] with the golfer's tape offsets joined into strike
-/// location and powder positions joined into low point. A span keeps a mark whose `captured_at`
-/// is inside it and drops the rest, the same window the swings are kept by. [M50 P22, M50 P23]
+/// location, powder positions joined into low point, and towel positions joined into low point
+/// after the powder. A span keeps a mark whose `captured_at` is inside it and drops the rest,
+/// the same window the swings are kept by. [M50 P22, M50 P23, M54 P9]
 pub fn run_profile_and_bag_profile_for_span_with_tape(
     corpus: &CareerCorpus,
     bag: Option<&Bag>,
     span: Option<ProfileSpan>,
     tape: &[TapeOffset],
     powder: &[PowderPosition],
+    towel: &[TowelPosition],
 ) -> Result<(GradedProfile, BagProfile), ContractError> {
-    assemble(corpus, bag, span, tape, powder)
+    assemble(corpus, bag, span, tape, powder, towel)
 }
 
 /// The positions in `player_id`'s tape store under the data root `root`. A strike with no
@@ -207,12 +211,37 @@ pub fn stored_powder_positions(root: &Path, player_id: &str) -> Vec<PowderPositi
         .collect()
 }
 
+/// The positions in `player_id`'s towel store under the data root `root`. Unclear is not a
+/// position, and neither is a number that is not finite ([`TowelPosition::from_flag`]): `None`
+/// is left out, not counted as a miss. The ladder is not read: a strike stored off it is the
+/// same position (D17). An absent store is no towel.
+pub fn stored_towel_positions(root: &Path, player_id: &str) -> Vec<TowelPosition> {
+    let Ok(store) = TowelStore::open_towel(root, player_id) else {
+        return Vec::new();
+    };
+    let Ok(log) = store.all_strikes() else {
+        return Vec::new();
+    };
+    log.strikes
+        .into_iter()
+        .filter_map(|strike| {
+            TowelPosition::from_flag(
+                strike.club,
+                strike.flag,
+                strike.low_point_in,
+                strike.captured_at,
+            )
+        })
+        .collect()
+}
+
 fn assemble(
     corpus: &CareerCorpus,
     bag: Option<&Bag>,
     span: Option<ProfileSpan>,
     tape: &[TapeOffset],
     powder: &[PowderPosition],
+    towel: &[TowelPosition],
 ) -> Result<(GradedProfile, BagProfile), ContractError> {
     let spanned = span.map(|span| corpus.retained(|swing| span.contains(swing.captured_at)));
     let corpus = spanned.as_ref().unwrap_or(corpus);
@@ -226,14 +255,20 @@ fn assemble(
         .copied()
         .filter(|position| span.is_none_or(|span| span.contains(position.captured_at)))
         .collect();
+    let towel: Vec<TowelPosition> = towel
+        .iter()
+        .copied()
+        .filter(|position| span.is_none_or(|span| span.contains(position.captured_at)))
+        .collect();
     let bag_profile = build_bag_profile(corpus, bag);
-    let grades = build_grades(corpus, &bag_profile, &tape, &powder);
+    let grades = build_grades_with_towel(corpus, &bag_profile, &tape, &powder, &towel);
     let clubs = grades
         .clubs
         .into_iter()
         .map(|club| {
-            // A tape-only or powder-only club the bag never declared has no `ClubProfile`, and so
-            // no list: the list ranks a dispersion, and neither capture has one.
+            // A tape-only, powder-only or towel-only club the bag never declared has no
+            // `ClubProfile`, and so no list: the list ranks a dispersion, and none of those
+            // captures has one.
             let list = bag_profile
                 .profile_for(club.club)
                 .map(rank_profile)
@@ -392,9 +427,10 @@ mod tests {
                 captured_at: late,
             },
         ];
-        let all = run_profile_and_bag_profile_for_span_with_tape(&corpus, None, None, &tape, &[])
-            .expect("both marks validate")
-            .0;
+        let all =
+            run_profile_and_bag_profile_for_span_with_tape(&corpus, None, None, &tape, &[], &[])
+                .expect("both marks validate")
+                .0;
         assert_eq!(clubs_of(&all), vec![ClubId::Driver, ClubId::SevenIron]);
         assert!(all
             .clubs
@@ -409,6 +445,7 @@ mod tests {
                 end: early,
             }),
             &tape,
+            &[],
             &[],
         )
         .expect("the early window validates")
@@ -451,9 +488,10 @@ mod tests {
                 captured_at: early,
             },
         ];
-        let all = run_profile_and_bag_profile_for_span_with_tape(&corpus, None, None, &[], &powder)
-            .expect("the positions validate")
-            .0;
+        let all =
+            run_profile_and_bag_profile_for_span_with_tape(&corpus, None, None, &[], &powder, &[])
+                .expect("the positions validate")
+                .0;
         assert_eq!(
             clubs_of(&all),
             vec![ClubId::SevenIron, ClubId::PitchingWedge],
@@ -473,6 +511,7 @@ mod tests {
             }),
             &[],
             &powder,
+            &[],
         )
         .expect("the early window validates")
         .0;
@@ -483,6 +522,85 @@ mod tests {
             .topics
             .iter()
             .any(|topic| topic.topic == Topic::LowPoint));
+        assert!(only.clubs[0].grades.strike.dispersion.is_empty());
+    }
+
+    /// A window keeps the towel position it covers and drops the one it does not. A clear with
+    /// no inches and a contact with no inches are both positions. A driver inside the window is
+    /// still refused, and the vector profile, which passes no towel, does not list the club.
+    /// [M54 P9]
+    #[test]
+    fn a_span_keeps_the_towel_inside_it_and_drops_the_one_outside() {
+        use analysis::strike::TowelPosition;
+        use contracts::club::ClubId;
+        use contracts::strike::Topic;
+
+        let early = Timestamp::parse("2026-06-01T12:00:00Z").expect("the early instant");
+        let late = Timestamp::parse("2026-06-01T12:00:01Z").expect("the late instant");
+        let corpus = empty_corpus();
+        let towel = [
+            TowelPosition {
+                club: ClubId::SevenIron,
+                ahead: true,
+                low_point_in: None,
+                captured_at: early,
+            },
+            TowelPosition {
+                club: ClubId::PitchingWedge,
+                ahead: false,
+                low_point_in: None,
+                captured_at: late,
+            },
+            TowelPosition {
+                club: ClubId::Driver,
+                ahead: true,
+                low_point_in: None,
+                captured_at: early,
+            },
+        ];
+        let bare = run_profile(&corpus, None).expect("the vector profile validates");
+        assert!(
+            bare.clubs.is_empty(),
+            "a towel position does not reach the profile the vectors record"
+        );
+
+        let all =
+            run_profile_and_bag_profile_for_span_with_tape(&corpus, None, None, &[], &[], &towel)
+                .expect("the positions validate")
+                .0;
+        assert_eq!(
+            clubs_of(&all),
+            vec![ClubId::SevenIron, ClubId::PitchingWedge],
+            "a driver stays ungraded on low point"
+        );
+        assert!(all
+            .clubs
+            .iter()
+            .all(|club| club.grades.strike.dispersion.is_empty()));
+
+        let only = run_profile_and_bag_profile_for_span_with_tape(
+            &corpus,
+            None,
+            Some(ProfileSpan {
+                start: early,
+                end: early,
+            }),
+            &[],
+            &[],
+            &towel,
+        )
+        .expect("the early window validates")
+        .0;
+        assert_eq!(clubs_of(&only), vec![ClubId::SevenIron]);
+        assert_eq!(only.clubs[0].grades.towel_strikes, 1);
+        assert_eq!(only.clubs[0].grades.powder_strikes, 0);
+        let low_point = only.clubs[0]
+            .grades
+            .topics
+            .iter()
+            .find(|topic| topic.topic == Topic::LowPoint)
+            .expect("the towel is the grade");
+        assert_eq!(low_point.judged, 1);
         assert!(only.clubs[0].grades.strike.dispersion.is_empty());
     }
 

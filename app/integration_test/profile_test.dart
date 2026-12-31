@@ -166,22 +166,22 @@ void main() {
       await tester.pumpAndSettle();
       await goTo(tester, 'Profile', settle: false);
       await pumpUntil(tester, byKey('profile-you'));
-      // The scene pins under the header once it answers. The cards are below that list.
+      // The hand is in the scroll once the scene answers. The home builds no live view.
       await waitFor(
         tester,
         find.byKey(const ValueKey(('gear', 'hand')), skipOffstage: false),
       );
       await tester.pumpAndSettle();
 
-      // The home: the golfer, then the 7 iron, then the unhit wedge. No chips, and no blend.
+      // The home: the title, the scoreboard, then the 7 iron, then the unhit wedge.
       final player = view.player!;
       expect(byKey('pick-club-7i'), findsNothing);
       expect(byKey('pick-club-pw'), findsNothing);
       expect(byKey('pick-player'), findsNothing);
       expect(byKey('profile-heading'), findsNothing);
       expect(byKey('profile-unhit'), findsNothing);
-      expect(textAt(tester, byKey('profile-preamble')), view.preamble);
-      expect(textAt(tester, byKey('profile-you')), 'Aaron');
+      expect(byKey('profile-preamble'), findsNothing);
+      expect(textAt(tester, byKey('profile-title')), "Aaron's profile");
       expect(textAt(tester, byKey('profile-you-shots')), player.shots);
       expect(byKey('profile-you-blend'), findsNothing);
       expect(player.blend, isNull);
@@ -202,7 +202,7 @@ void main() {
           of: byKey('profile-card-7i'),
           matching: find.text(club.shots),
         ),
-        findsOneWidget,
+        findsNothing,
       );
       expect(byKey('profile-card-7i-blend'), findsNothing);
       expect(
@@ -276,12 +276,17 @@ void main() {
       expect(club.nothingListed, isNotNull);
       expect(textAt(tester, byKey('nothing-listed')), club.nothingListed);
 
-      // The header opens the player: the same six, and no numbers.
+      // The header opens the player: the grade sentence first, then the same six, and no numbers.
       await tester.pageBack();
       await tester.pumpAndSettle();
       await tester.tap(byKey('profile-you'));
       await waitFor(tester, byKey('profile-heading'));
       await tester.pumpAndSettle();
+      expect(textAt(tester, byKey('profile-preamble')), view.preamble);
+      expect(
+        tester.getTopLeft(byKey('profile-preamble')).dy,
+        lessThan(tester.getTopLeft(byKey('profile-heading')).dy),
+      );
       expect(textAt(tester, byKey('profile-heading')), ProfileScreen.player);
       expect(textAt(tester, byKey('profile-shots')), player.shots);
       expect(textAt(tester, byKey('profile-basis')), player.basis);

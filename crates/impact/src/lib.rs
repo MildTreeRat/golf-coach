@@ -97,6 +97,13 @@
 //! line (`powder::Strip::reference`), and since P28b the registration lines up the turf with the
 //! soil left out (`contracts::low_point::POWDER_READER_VERSION` 3). Its callers are `golf-lab
 //! read-powder` and `crates/app`'s `powder::read_photo`.
+//!
+//! # A third method: a towel behind the ball (M54)
+//!
+//! [`towel`] is the same low-point question from a profile clip: a towel a few inches behind the
+//! ball, the phone on the toe side (the M54 plan, ADR-038's M54 addendum). P20 gates it on drawn
+//! frames and P22 on the real clips. It answers contacted, cleared, or unclear, and it depends on
+//! nothing, as the rest of this crate does.
 
 mod ball;
 mod component;
@@ -107,6 +114,7 @@ mod mask;
 pub mod powder;
 mod shaft;
 pub mod tape;
+pub mod towel;
 
 pub use ball::{find_ball, Ball};
 pub use frame::{sharpest_frame, Frame};

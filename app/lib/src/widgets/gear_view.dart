@@ -163,7 +163,8 @@ class GearCamera {
   /// club's heel).
   final double yawDeg;
 
-  /// The eye raised above the centre, positive looking down. Swift stops it at 89° either way.
+  /// The eye raised above the centre, positive looking down. A turntable: Swift stops it 30° from
+  /// level, either way.
   final double pitchDeg;
 
   /// 1 frames everything drawn, and 2 is twice as close. Swift keeps it above zero.
@@ -207,15 +208,15 @@ class GearCamera {
   String toString() =>
       'GearCamera(yaw $yawDeg°, pitch $pitchDeg°, zoom $zoom, pan $panX, $panY)';
 
-  /// How far a one-finger drag turns the eye: across the view's width is half a turn, and the same
-  /// rate up and down, so a turn follows the finger alike both ways. P30's, by feel: about half a
-  /// degree a point on a phone held upright, as product viewers turn. P46 is where it is revised.
+  /// How far a one-finger drag spins the eye about the vertical: across the view's width is half a
+  /// turn, and the picture turns with the finger. P30's, by feel: about half a degree a point on a
+  /// phone held upright, as product viewers turn. Pitch tilts at a third of this rate.
   static const degreesPerWidth = 180.0;
 
-  /// Swift's own stop on the pitch (`GearView.Camera`), kept here too so that a drag past the pole
-  /// builds up no turn Swift would not show, which the finger would have to undo before the
+  /// The turntable's tilt stop, the same one `GearView.Camera` applies. Kept here so a drag past
+  /// it builds up no tilt Swift would not show, which the finger would have to undo before the
   /// picture moved again.
-  static const maxPitchDeg = 89.0;
+  static const maxPitchDeg = 30.0;
 
   /// The zooms a pinch stays between: from half the size that frames everything to close enough
   /// that, with a whole club framed, its head is several times a phone's width and a strike on its
@@ -245,15 +246,18 @@ class GearCamera {
     (size.height / 2 - at.dy) / size.height,
   );
 
-  /// One finger moved [delta] logical pixels over a view of [size]: what is drawn turns with it, as
-  /// a club held at its centre would. A finger moving right turns its face to the right, so the eye
-  /// goes the other way (yaw toward `-x`), and a finger moving down tips its top toward the viewer,
-  /// so the eye rises.
+  /// One finger moved [delta] logical pixels over a view of [size]: a turntable. A finger moving
+  /// right turns the face to the right, so the eye goes the other way (yaw toward `-x`). A finger
+  /// moving down tips the top toward the viewer, so the eye rises, at a third of that rate, and
+  /// the tilt stops at [maxPitchDeg].
   GearCamera turnedBy(Offset delta, Size size) {
     final rate = degreesPerWidth / size.width;
     return _with(
       yawDeg: yawDeg - delta.dx * rate,
-      pitchDeg: (pitchDeg + delta.dy * rate).clamp(-maxPitchDeg, maxPitchDeg),
+      pitchDeg: (pitchDeg + delta.dy * rate / 3).clamp(
+        -maxPitchDeg,
+        maxPitchDeg,
+      ),
     );
   }
 

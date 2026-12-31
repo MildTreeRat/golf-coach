@@ -6,7 +6,15 @@ import '../rust/third_party/app/api/about.dart' as rust_about;
 import '../rust/third_party/app/api/about.dart' show AboutView;
 import '../rust/third_party/app/api/capture.dart' as rust_capture;
 import '../rust/third_party/app/api/capture.dart'
-    show CaptureLadder, CapturePhoto, CaptureRecord, CaptureView;
+    show
+        AskOn,
+        CaptureLadder,
+        CapturePhoto,
+        CaptureRecord,
+        CaptureView,
+        LowPointPrefView,
+        MethodChoice,
+        SwitchView;
 import '../rust/third_party/app/api/drill.dart' as rust_drill;
 import '../rust/third_party/app/api/drill.dart'
     show
@@ -69,6 +77,16 @@ import '../rust/third_party/app/api/setup.dart'
 import '../rust/third_party/app/api/tempo.dart' as rust_tempo;
 import '../rust/third_party/app/api/tempo.dart'
     show TempoBeeps, TempoPattern, TempoSource;
+import '../rust/third_party/app/api/towel.dart' as rust_towel;
+import '../rust/third_party/app/api/towel.dart'
+    show
+        TowelClipIn,
+        TowelCounted,
+        TowelCountIn,
+        TowelFlag,
+        TowelRewrite,
+        TowelSource,
+        TowelStored;
 import '../rust/third_party/app/api/tutorial.dart' as rust_tutorial;
 import '../rust/third_party/app/api/tutorial.dart' show TutorialView;
 
@@ -95,11 +113,15 @@ export '../rust/third_party/app/api/record.dart'
         ShotCard;
 export '../rust/third_party/app/api/capture.dart'
     show
+        AskOn,
         CaptureLadder,
         CapturePhoto,
         CaptureRecord,
         CaptureStepView,
-        CaptureView;
+        CaptureView,
+        LowPointPrefView,
+        MethodChoice,
+        SwitchView;
 export '../rust/third_party/app/api/review.dart' show FieldEdit;
 export '../rust/third_party/app/api/history.dart'
     show
@@ -208,6 +230,16 @@ export '../rust/third_party/app/api/profile.dart'
         TopicView;
 export '../rust/third_party/app/api/tempo.dart'
     show TempoBeeps, TempoPattern, TempoSource;
+// The towel review's: the stored flag, a change of it, and the clip that was stored. [M54 P15]
+export '../rust/third_party/app/api/towel.dart'
+    show
+        TowelClipIn,
+        TowelCounted,
+        TowelCountIn,
+        TowelFlag,
+        TowelRewrite,
+        TowelSource,
+        TowelStored;
 export '../rust/third_party/app/api/tutorial.dart' show TutorialView;
 
 /// The facade as the app's Dart sees it, behind one interface so that a widget test runs with no Rust
@@ -286,6 +318,52 @@ abstract class GolfCore {
 
   /// Mark getting-started seen. Skip or Close (D5). A relaunch stays seen.
   Future<void> markGettingStartedSeen({required String root});
+
+  /// The switches drawn on Record and Improve. Low point is one row. [M54 P11]
+  Future<List<SwitchView>> listSwitches();
+
+  /// The ask list for [method] and the switches that are on. Empty [method] is
+  /// an unread file: refused when Low point is on. [M54 P11]
+  Future<List<CaptureView>> askCaptures({
+    required String method,
+    required AskOn on_,
+  });
+
+  /// The phone's method and continuous setting. An unreadable file has no method. [M54 P11]
+  Future<LowPointPrefView> readLowPointPref({required String root});
+
+  /// Store the method and continuous setting. A new choice replaces a file the read refused.
+  Future<void> writeLowPointPref({
+    required String root,
+    required String method,
+    required bool continuous,
+  });
+
+  /// Store one clip and its flag, and leave the ladder where it was. [M54 P14]
+  ///
+  /// A [Refusal] is inches the flag does not allow, a club the drill does not
+  /// offer, or a clip that is not the recorder's file. Nothing is written then.
+  Future<TowelStored> storeTowelClip({required TowelClipIn clip});
+
+  /// Replace the flag and the inches on a strike already stored. [M54 P15]
+  ///
+  /// Not a second [storeTowelClip]: that call refuses an id already held, and
+  /// this one does not write the clip again. A [Refusal] leaves the line as it was.
+  Future<TowelStored> rewriteTowelStrike({required TowelRewrite edit});
+
+  /// The stored clip, `clips/<strike_id>.mp4`, for playback. A [Refusal] is a
+  /// strike with no clip, and no other path is named. [M54 P15]
+  Future<String> towelClipPath({
+    required String root,
+    required String playerId,
+    required String strikeId,
+  });
+
+  /// Count a strike already stored toward Improve's block. [M54 P18]
+  ///
+  /// Record and continuous do not call this. A [Refusal] is a strike that is
+  /// not stored, one already counted, or a club the drill does not offer.
+  Future<TowelCounted> countTowelStrike({required TowelCountIn count});
 
   /// One photo of the capture [id] names, through that row's reader. [M50 P15]
   ///
@@ -944,6 +1022,57 @@ class RustCore implements GolfCore {
   @override
   Future<void> markGettingStartedSeen({required String root}) =>
       _refusing(() => rust_tutorial.markGettingStartedSeen(root: root));
+
+  @override
+  Future<List<SwitchView>> listSwitches() => rust_capture.listSwitches();
+
+  @override
+  Future<List<CaptureView>> askCaptures({
+    required String method,
+    required AskOn on_,
+  }) => _refusing(() => rust_capture.askCaptures(method: method, on_: on_));
+
+  @override
+  Future<LowPointPrefView> readLowPointPref({required String root}) =>
+      _refusing(() => rust_capture.readLowPointPref(root: root));
+
+  @override
+  Future<void> writeLowPointPref({
+    required String root,
+    required String method,
+    required bool continuous,
+  }) => _refusing(
+    () => rust_capture.writeLowPointPref(
+      root: root,
+      method: method,
+      continuous: continuous,
+    ),
+  );
+
+  @override
+  Future<TowelStored> storeTowelClip({required TowelClipIn clip}) =>
+      _refusing(() => rust_towel.storeTowelClip(clip: clip));
+
+  @override
+  Future<TowelStored> rewriteTowelStrike({required TowelRewrite edit}) =>
+      _refusing(() => rust_towel.rewriteTowelStrike(edit: edit));
+
+  @override
+  Future<String> towelClipPath({
+    required String root,
+    required String playerId,
+    required String strikeId,
+  }) => _refusing(
+    () => rust_towel.towelClipPath(
+      root: root,
+      playerId: playerId,
+      strikeId: strikeId,
+    ),
+  );
+
+  @override
+  Future<TowelCounted> countTowelStrike({required TowelCountIn count}) =>
+      _refusing(() => rust_towel.countTowelStrike(count: count));
 
   @override
   Future<CaptureRecord> recordCapture({

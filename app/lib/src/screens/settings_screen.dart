@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../core/core_api.dart';
 import '../state/app_model.dart';
 import '../widgets/tutorial_mark.dart';
+import 'record_screen.dart' show LowPointMethods;
 import 'bag_screen.dart';
 import 'past_clubs_screen.dart';
 import 'setup_screen.dart';
@@ -385,6 +386,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 : (picked) => _save(() => model.setAppearance(picked.single)),
           ),
         ),
+        if (model.lowPoint case final pref?) ...[
+          _Heading(pref.switchLabel),
+          if (pref.unreadable case final reason?)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                reason,
+                key: const ValueKey('settings-low-point-unreadable'),
+              ),
+            ),
+          LowPointMethods(
+            pref: pref,
+            enabled: !_saving,
+            onMethod: (method) =>
+                _save(() => model.chooseLowPointMethod(method)),
+            buttonKey: const ValueKey('settings-low-point-method'),
+          ),
+          SwitchListTile(
+            key: const ValueKey('low-point-continuous'),
+            title: const Text('Continuous'),
+            value: pref.unreadable == null && pref.continuous,
+            onChanged: pref.method == null || pref.unreadable != null || _saving
+                ? null
+                : (on) => _save(
+                    () =>
+                        model.setLowPoint(method: pref.method!, continuous: on),
+                  ),
+          ),
+        ],
         _Heading(
           'Export',
           mark: TutorialMark(

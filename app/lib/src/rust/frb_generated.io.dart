@@ -24,6 +24,7 @@ import 'third_party/app/api/record.dart';
 import 'third_party/app/api/review.dart';
 import 'third_party/app/api/setup.dart';
 import 'third_party/app/api/tempo.dart';
+import 'third_party/app/api/towel.dart';
 import 'third_party/app/api/tutorial.dart';
 
 abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
@@ -50,6 +51,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Appearance dco_decode_appearance(dynamic raw);
 
   @protected
+  AskOn dco_decode_ask_on(dynamic raw);
+
+  @protected
   BagSceneView dco_decode_bag_scene_view(dynamic raw);
 
   @protected
@@ -72,6 +76,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   AppState dco_decode_box_autoadd_app_state(dynamic raw);
+
+  @protected
+  AskOn dco_decode_box_autoadd_ask_on(dynamic raw);
 
   @protected
   BlendView dco_decode_box_autoadd_blend_view(dynamic raw);
@@ -192,6 +199,15 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TempoBeeps dco_decode_box_autoadd_tempo_beeps(dynamic raw);
+
+  @protected
+  TowelClipIn dco_decode_box_autoadd_towel_clip_in(dynamic raw);
+
+  @protected
+  TowelCountIn dco_decode_box_autoadd_towel_count_in(dynamic raw);
+
+  @protected
+  TowelRewrite dco_decode_box_autoadd_towel_rewrite(dynamic raw);
 
   @protected
   CaptureLadder dco_decode_capture_ladder(dynamic raw);
@@ -416,6 +432,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MeasurementRow> dco_decode_list_measurement_row(dynamic raw);
 
   @protected
+  List<MethodChoice> dco_decode_list_method_choice(dynamic raw);
+
+  @protected
   List<NumberRow> dco_decode_list_number_row(dynamic raw);
 
   @protected
@@ -482,6 +501,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<StrikeRow> dco_decode_list_strike_row(dynamic raw);
 
   @protected
+  List<SwitchView> dco_decode_list_switch_view(dynamic raw);
+
+  @protected
   List<TapeStrikeCard> dco_decode_list_tape_strike_card(dynamic raw);
 
   @protected
@@ -506,7 +528,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<UnscoredRow> dco_decode_list_unscored_row(dynamic raw);
 
   @protected
+  LowPointPrefView dco_decode_low_point_pref_view(dynamic raw);
+
+  @protected
   MeasurementRow dco_decode_measurement_row(dynamic raw);
+
+  @protected
+  MethodChoice dco_decode_method_choice(dynamic raw);
 
   @protected
   MishitVerdict dco_decode_mishit_verdict(dynamic raw);
@@ -771,6 +799,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   StripView dco_decode_strip_view(dynamic raw);
 
   @protected
+  SwitchView dco_decode_switch_view(dynamic raw);
+
+  @protected
   TapeIn dco_decode_tape_in(dynamic raw);
 
   @protected
@@ -796,6 +827,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TopicView dco_decode_topic_view(dynamic raw);
+
+  @protected
+  TowelClipIn dco_decode_towel_clip_in(dynamic raw);
+
+  @protected
+  TowelCountIn dco_decode_towel_count_in(dynamic raw);
+
+  @protected
+  TowelCounted dco_decode_towel_counted(dynamic raw);
+
+  @protected
+  TowelFlag dco_decode_towel_flag(dynamic raw);
+
+  @protected
+  TowelRewrite dco_decode_towel_rewrite(dynamic raw);
+
+  @protected
+  TowelSource dco_decode_towel_source(dynamic raw);
+
+  @protected
+  TowelStored dco_decode_towel_stored(dynamic raw);
 
   @protected
   TruthCell dco_decode_truth_cell(dynamic raw);
@@ -843,6 +895,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   Appearance sse_decode_appearance(SseDeserializer deserializer);
 
   @protected
+  AskOn sse_decode_ask_on(SseDeserializer deserializer);
+
+  @protected
   BagSceneView sse_decode_bag_scene_view(SseDeserializer deserializer);
 
   @protected
@@ -865,6 +920,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   AppState sse_decode_box_autoadd_app_state(SseDeserializer deserializer);
+
+  @protected
+  AskOn sse_decode_box_autoadd_ask_on(SseDeserializer deserializer);
 
   @protected
   BlendView sse_decode_box_autoadd_blend_view(SseDeserializer deserializer);
@@ -1015,6 +1073,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TempoBeeps sse_decode_box_autoadd_tempo_beeps(SseDeserializer deserializer);
+
+  @protected
+  TowelClipIn sse_decode_box_autoadd_towel_clip_in(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TowelCountIn sse_decode_box_autoadd_towel_count_in(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  TowelRewrite sse_decode_box_autoadd_towel_rewrite(
+    SseDeserializer deserializer,
+  );
 
   @protected
   CaptureLadder sse_decode_capture_ladder(SseDeserializer deserializer);
@@ -1261,6 +1334,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<MethodChoice> sse_decode_list_method_choice(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<NumberRow> sse_decode_list_number_row(SseDeserializer deserializer);
 
   @protected
@@ -1347,6 +1425,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<StrikeRow> sse_decode_list_strike_row(SseDeserializer deserializer);
 
   @protected
+  List<SwitchView> sse_decode_list_switch_view(SseDeserializer deserializer);
+
+  @protected
   List<TapeStrikeCard> sse_decode_list_tape_strike_card(
     SseDeserializer deserializer,
   );
@@ -1375,7 +1456,13 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<UnscoredRow> sse_decode_list_unscored_row(SseDeserializer deserializer);
 
   @protected
+  LowPointPrefView sse_decode_low_point_pref_view(SseDeserializer deserializer);
+
+  @protected
   MeasurementRow sse_decode_measurement_row(SseDeserializer deserializer);
+
+  @protected
+  MethodChoice sse_decode_method_choice(SseDeserializer deserializer);
 
   @protected
   MishitVerdict sse_decode_mishit_verdict(SseDeserializer deserializer);
@@ -1700,6 +1787,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   StripView sse_decode_strip_view(SseDeserializer deserializer);
 
   @protected
+  SwitchView sse_decode_switch_view(SseDeserializer deserializer);
+
+  @protected
   TapeIn sse_decode_tape_in(SseDeserializer deserializer);
 
   @protected
@@ -1725,6 +1815,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TopicView sse_decode_topic_view(SseDeserializer deserializer);
+
+  @protected
+  TowelClipIn sse_decode_towel_clip_in(SseDeserializer deserializer);
+
+  @protected
+  TowelCountIn sse_decode_towel_count_in(SseDeserializer deserializer);
+
+  @protected
+  TowelCounted sse_decode_towel_counted(SseDeserializer deserializer);
+
+  @protected
+  TowelFlag sse_decode_towel_flag(SseDeserializer deserializer);
+
+  @protected
+  TowelRewrite sse_decode_towel_rewrite(SseDeserializer deserializer);
+
+  @protected
+  TowelSource sse_decode_towel_source(SseDeserializer deserializer);
+
+  @protected
+  TowelStored sse_decode_towel_stored(SseDeserializer deserializer);
 
   @protected
   TruthCell sse_decode_truth_cell(SseDeserializer deserializer);
@@ -1772,6 +1883,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_appearance(Appearance self, SseSerializer serializer);
 
   @protected
+  void sse_encode_ask_on(AskOn self, SseSerializer serializer);
+
+  @protected
   void sse_encode_bag_scene_view(BagSceneView self, SseSerializer serializer);
 
   @protected
@@ -1800,6 +1914,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
     AppState self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_box_autoadd_ask_on(AskOn self, SseSerializer serializer);
 
   @protected
   void sse_encode_box_autoadd_blend_view(
@@ -2023,6 +2140,24 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_tempo_beeps(
     TempoBeeps self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_towel_clip_in(
+    TowelClipIn self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_towel_count_in(
+    TowelCountIn self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_towel_rewrite(
+    TowelRewrite self,
     SseSerializer serializer,
   );
 
@@ -2327,6 +2462,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_method_choice(
+    List<MethodChoice> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_number_row(
     List<NumberRow> self,
     SseSerializer serializer,
@@ -2453,6 +2594,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_switch_view(
+    List<SwitchView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_tape_strike_card(
     List<TapeStrikeCard> self,
     SseSerializer serializer,
@@ -2501,10 +2648,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_low_point_pref_view(
+    LowPointPrefView self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_measurement_row(
     MeasurementRow self,
     SseSerializer serializer,
   );
+
+  @protected
+  void sse_encode_method_choice(MethodChoice self, SseSerializer serializer);
 
   @protected
   void sse_encode_mishit_verdict(MishitVerdict self, SseSerializer serializer);
@@ -2900,6 +3056,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_strip_view(StripView self, SseSerializer serializer);
 
   @protected
+  void sse_encode_switch_view(SwitchView self, SseSerializer serializer);
+
+  @protected
   void sse_encode_tape_in(TapeIn self, SseSerializer serializer);
 
   @protected
@@ -2928,6 +3087,27 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_topic_view(TopicView self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_towel_clip_in(TowelClipIn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_towel_count_in(TowelCountIn self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_towel_counted(TowelCounted self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_towel_flag(TowelFlag self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_towel_rewrite(TowelRewrite self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_towel_source(TowelSource self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_towel_stored(TowelStored self, SseSerializer serializer);
 
   @protected
   void sse_encode_truth_cell(TruthCell self, SseSerializer serializer);

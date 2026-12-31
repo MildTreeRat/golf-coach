@@ -1,6 +1,6 @@
 # Roadmap: AI Golf Swing Trainer
 
-## Last Updated: 2026-12-14
+## Last Updated: 2026-12-27
 
 Grouped by **state**, not by number, because the numbers no longer run in order: the pose-only
 slices (M4-PoC, M4-PoC+, M4-REF, M5-FB) delivered the mechanics half of M4 and the ranking half
@@ -70,6 +70,7 @@ It is not the next thing to work on. Reopen one only when you decide to finish i
 | **M50** Session captures — switches, one prompt, the club on Profile | ✅ Done *(2026-12-10)*, **29/29 phases**. [The plan](docs/plans/m50-session-captures.md) holds the phases. **Raised 2026-11-30** by the user: too many taps to photograph impact tape, the pages feel like separate products, and the screens should be prettier. A session is the captures turned on for one club, asked for in order on the camera. The ball is Record, Improve, Profile, Settings. Record records, Improve is the ladder, and Profile owns the club. The shot list lives on the club. Perform, on-course play compared with practice, is a later iteration this plan does not build | The Mac | [§M50](#m50-session-captures--switches-one-prompt-the-club-on-profile) |
 | **M51** Tempo on Record | ✅ Done *(2026-12-10)*, **9/9 phases**. [The plan](docs/plans/m51-tempo-on-record.md) holds the phases. Record plays a three-beep cycle while the toggle is on — the tour pair, or this golfer's measured downswing when one exists — and pauses when the golfer leaves the tab. Nothing is stored and no version key moves | The Mac | [§M51](#m51-tempo-on-record) |
 | **M52** You and your clubs | ✅ Done *(2026-12-14)*, **12/12 phases**. [The plan](docs/plans/m52-you-and-your-clubs.md) holds the phases. Profile hosts the bag and the cards. Setup is the remaining bag screen. The opened club is the drawn club over the grade body, with one drawer | The Mac | [§M52](#m52-you-and-your-clubs) |
+| **M54** Towel low point | ✅ Done *(2026-12-27)*, **25/25 phases**. [The plan](docs/plans/m54-towel-low-point.md) holds the phases. Low point is one switch. The method is foot powder or a towel camera, remembered on the phone. A toe-side clip is trimmed around a close-mic onset. The reader says contacted, cleared, or unclear. Improve's prompted walk moves the ladder. `TOWEL_READER_VERSION` is 2 | The Mac | [§M54](#m54-towel-low-point) |
 | **M44** Low-point and angle-of-attack drill — foot powder first | 📦 **Archived** *(2026-12-10)*. Closed 2026-11-18, **35/35 phases**, **its range session deferred** (the plan's D22) — the phases and what each found are in [the plan](docs/plans/m44-low-point-drill.md). **Raised 2026-11-09** by the user. On range grass, one foot-powder line across the target line with many balls hit off it: after each swing the next ball goes on the line and a photo is taken from address. Built: `impact::powder`, which finds the line, scales by the ball, takes the target's side from the photo and finds the newest divot against the line's last photo, its start and end in guesstimated inches from the line with an estimated low point at its middle (`POWDER_READER_VERSION` 3); the 10-strike baseline and the blocks of 10 that move the club's window in or out; the two-tap pick and "No divot"; the progress view; the export with `golf-lab import-export`'s merge; and `golf-lab read-powder`. M46's drill framework is a shared core under both drills, the tape drill unchanged, and powder is the first **method** behind a low-point interface (ADR-038). The user's 12 photos of 2026-11-14 are the reader's gate, and their by-eye check flagged nothing. **Exit item 2 holds in part**: P29 ran those photos through the iPhone rather than a range session, so PW's baseline has 5 of its 10 strikes, no block is judged and no second category has a baseline. That, the camera and P28b's bare-turf count wait for a range session if this milestone is reopened | — (not next) | [§M44](#m44-low-point-and-angle-of-attack-drill--foot-powder-first) |
 | **M45** The player's gear — find each club, and keep everything about it | 📦 **Archived** *(2026-12-10)*. Closed 2026-12-08, **50/50 phases** — [the plan](docs/plans/m45-players-gear.md) holds the phases. The findings database, the spec-built 3D bag and club view, and the scan fallback are in. The sweep that landed is 2026 for the major makers, plus every year already on the list for PXG and Takomo; older rows stay `todo`. On the Simulator, Aaron's named clubs were chosen. **Exit item 3 holds in part**: no bag, colourway or ball was named, and no request rode an export. A real scan on the iPhone is the leftover (D17), not next. `drill_flow.sh` still fails at its fixture check. M47 closed on 2026-12-10 without re-pinning it. Raised 2026-11-09 to keep every fact a source gives, and re-scoped 2026-11-18 to add the visuals | — (not next) | [§M45](#m45-the-players-gear--find-each-club-and-keep-everything-about-it) |
 | **M29** The lab port | ✅ Done *(2026-10-29)*, **37/37 phases** — the phases and what each found are in [m29-lab-port.md](docs/plans/m29-lab-port.md). The lab is Rust, in three new crates: `crates/ocr` (the screen's recognizer through `ort`, the only crate that reaches it), `crates/mcp` (`golf-mcp`, the `rmcp` server, carrying M37's `get_strike_profile`) and `crates/lab` (`golf-lab`, the lab CLI over `crates/trigger`, ffmpeg, `crates/pose`, the reader and the engine). The OCR gate passed 12 of the 13 bay photos exactly, and the thirteenth's one value is declared. Two families, `mcp/` and `selection/`, were recorded once from frozen Python and pass. `data/` was backed up and rewritten once: the 13 shots stamped, the 15 bundles re-run at engine 17, and the frozen server reads every artifact. The LLM reaches its tools through `golf-mcp` over stdio, the frozen server's eight write routes answer 410 naming their verbs, the research record is in `archive/`, and the lab scripts, `detection/` and `frontend/` are deleted. [ADR-035's M29 addendum](docs/decisions/035-rust-everywhere-python-where-required.md) answers its four deferred questions. No engine, stage, shot, screen, audio, format, storage, career or profile vector moved, and no version key | — (desk work; done) | [§M29](#m29-the-lab-port--a-rust-lab-cli-the-rmcp-server-and-the-archive-move) |
@@ -2464,6 +2465,23 @@ and above the cards. Settings' bag row selects this tab. Setup keeps the bag edi
 ladder, the ball's screen, or a new visual system. No version key moves.
 
 **Depends on**: the app as it stands after M51. **Where it runs**: the Mac.
+
+---
+
+## M54: Towel low point
+
+**Status**: ✅ Done *(2026-12-27)*, 25/25 phases. **[The
+plan](docs/plans/m54-towel-low-point.md) holds the phases, the decisions and what each phase
+found**, and where it and this section disagree, the plan wins. The documentation count moves in
+the commit that first tracks the plan.
+
+**The ask.** Low point is one switch on Record and on Improve. The golfer picks foot powder or a
+towel camera once, and the phone remembers it. The towel sits a few inches behind the ball. The
+phone sits on the toe side and records the strike. The reader says whether the club hit the towel
+or cleared it. Record and continuous mode store. Improve's prompted walk moves the ladder.
+
+**Depends on**: the app as it stands after M52, and M44's low-point question. **Where it runs**:
+the desk, then the Mac.
 
 ---
 

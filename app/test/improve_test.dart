@@ -132,6 +132,7 @@ void main() {
       await pumpImprove(tester, core, FakePhone());
 
       expect(core.calls, contains('listCaptures'));
+      expect(core.calls, contains('listSwitches'));
       expect(find.byType(CaptureLayout), findsOneWidget);
       expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
       expect(find.byKey(const ValueKey('drill-block')), findsNothing);
@@ -149,7 +150,12 @@ void main() {
         findsOneWidget,
       );
 
-      for (final row in core.captures) {
+      expect(core.shownSwitches.map((row) => row.id), [
+        'launch_monitor',
+        'impact_tape',
+        'low_point',
+      ]);
+      for (final row in core.shownSwitches) {
         final tile = find.byKey(ValueKey('capture-switch-${row.id}'));
         expect(tile, findsOneWidget);
         expect(tester.widget<SwitchListTile>(tile).value, isFalse);
@@ -212,7 +218,7 @@ void main() {
       final core = recordCore();
       givePowder(core);
       await pumpImprove(tester, core, FakePhone());
-      await turnOn(tester, 'foot_powder');
+      await turnOn(tester, 'low_point');
 
       expect(find.text(promptOf(core, 'foot_powder')), findsOneWidget);
       expect(find.byKey(const ValueKey('powder-block')), findsOneWidget);
@@ -320,7 +326,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('block-sheet')), findsNothing);
 
-    await turnOn(tester, 'foot_powder');
+    await turnOn(tester, 'low_point');
     await tester.tap(find.byKey(const ValueKey('shutter')));
     await tester.pumpAndSettle();
 
@@ -337,23 +343,31 @@ void main() {
       final core = recordCore();
       await pumpImprove(tester, core, FakePhone());
 
-      for (final row in core.captures) {
-        expect(find.byKey(ValueKey('tutorial-mark-${row.id}')), findsOneWidget);
+      for (final id in ['launch_monitor', 'impact_tape']) {
+        expect(find.byKey(ValueKey('tutorial-mark-$id')), findsOneWidget);
         expect(
           tester.getSemantics(
             find.byWidgetPredicate(
-              (widget) => widget is TutorialMark && widget.tutorialId == row.id,
+              (widget) => widget is TutorialMark && widget.tutorialId == id,
             ),
           ),
-          isSemantics(label: row.label, isButton: true, hasTapAction: true),
+          isSemantics(
+            label: core.captures.firstWhere((row) => row.id == id).label,
+            isButton: true,
+            hasTapAction: true,
+          ),
         );
       }
       expect(find.byKey(const ValueKey('tutorial-mark-tempo')), findsNothing);
       expect(
         find.byKey(const ValueKey('tutorial-mark-low_point_method')),
-        findsNothing,
+        findsOneWidget,
       );
       expect(find.byKey(const ValueKey('tutorial-mark-towel')), findsNothing);
+      expect(
+        find.byKey(const ValueKey('tutorial-mark-foot_powder')),
+        findsNothing,
+      );
       expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
 
       await turnOn(tester, 'launch_monitor');

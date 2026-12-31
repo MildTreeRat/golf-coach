@@ -85,7 +85,13 @@ void main() {
       expect(find.text('Tempo'), findsOneWidget);
       // Not asked until the golfer turns it on, and not a fourth capture.
       expect(core.tempoAsked, isEmpty);
-      expect(find.byType(SwitchListTile), findsNWidgets(3));
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('record-cap')),
+          matching: find.byType(SwitchListTile),
+        ),
+        findsNWidgets(3),
+      );
       expect(
         find.descendant(
           of: find.byKey(const ValueKey('capture-shutter')),
@@ -295,7 +301,13 @@ void main() {
       expect(core.tempoAsked.last.steps, 0);
       expect(tester.widget(word('generic')), isA<FilledButton>());
 
-      expect(find.byType(SwitchListTile), findsNWidgets(3));
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('record-cap')),
+          matching: find.byType(SwitchListTile),
+        ),
+        findsNWidgets(3),
+      );
       expect(buttonAt(tester, shutter()).onPressed, isNotNull);
       expect(find.byKey(const ValueKey('session-strip')), findsNothing);
       expect(core.recorded, isEmpty);

@@ -78,6 +78,39 @@ abstract class Phone {
     String? tutorialLabel,
   });
 
+  /// The towel clip. [prompt] is the sentence over the preview, `TOWEL.prompt`, and this side
+  /// does not keep another copy of it. [leftHanded] draws the phone on the other side of the
+  /// target line.
+  ///
+  /// A clip, a skip, a cancel, a stop, or a library file. Skip is not a cancel: it drops this
+  /// capture for this ball. Stop ends a continuous loop. A library file is not yet trimmed:
+  /// [trimTowelLibrary] is that call.
+  ///
+  /// [continuous] puts Stop on the overlay. [autoStart] begins the take when the camera is
+  /// running, so the next clip after a sure flag does not wait for Start again.
+  ///
+  /// The recorded file is H.264 in an MPEG-4 container. [TowelClip.unclear] is set when the onset
+  /// was not one strike, and the file is then the whole take for the golfer to flag.
+  ///
+  /// Throws a [PlatformException] as [takePhoto] does, and `mic_denied` when the microphone was
+  /// refused, `onset_unreachable` when the strike detector is not in the build, and `audio_format`
+  /// when the microphone's samples are not what that detector reads.
+  Future<TowelAnswer> recordTowel({
+    required String prompt,
+    required bool leftHanded,
+    bool continuous = false,
+    bool autoStart = false,
+  });
+
+  /// One library clip, judged by the close-mic onset and written under `tmp/towel/`.
+  ///
+  /// One strike cuts `[trim.start, trim.end)`. No audio, two onsets, or audio with no strike
+  /// leaves the whole clip and sets [TowelClip.unclear]: there is no span to invent, and the
+  /// golfer flags it. The detector is the one the live take already calls.
+  ///
+  /// Throws a [PlatformException] coded `unreadable`, `unwritable` or `onset_unreachable`.
+  Future<TowelClip> trimTowelLibrary(String path);
+
   /// The photo at [path] decoded as [readScreen] decodes it, upright and in sRGB, and its pixels
   /// written as raw RGBA directly under `<root>/.app/tmp/`, which is the one place
   /// `record_tape_photo` takes a photo from (the M46 plan's C16). [root] is the data root.
@@ -210,6 +243,62 @@ class DecodedPhoto {
   /// The upright image's, after the photo's Orientation tag, so that a portrait is taller than wide.
   final int width;
   final int height;
+}
+
+/// One towel clip under `tmp/towel/`. Not yet stored: the walk stores it.
+class TowelClip {
+  const TowelClip({
+    required this.path,
+    required this.unclear,
+    required this.capturedAt,
+  });
+
+  /// The H.264 MPEG-4 file.
+  final String path;
+
+  /// The onset was not one strike. The file is the whole take, and the golfer flags it.
+  final bool unclear;
+
+  /// RFC 3339 with an offset, the time the clip was filmed or the library file's time.
+  final String capturedAt;
+}
+
+/// What the towel recorder answered. [M54 P16]
+///
+/// A clip the loop has not stored, a skip, a cancel, a stop, or a library file. Skip is not a
+/// cancel. Stop ends continuous. A library file is not yet trimmed.
+sealed class TowelAnswer {
+  const TowelAnswer();
+}
+
+/// A take finished. The loop does not treat this as stored.
+class TowelRecorded extends TowelAnswer {
+  const TowelRecorded(this.clip);
+
+  final TowelClip clip;
+}
+
+/// Skip was chosen. This capture is dropped for this ball.
+class TowelSkip extends TowelAnswer {
+  const TowelSkip();
+}
+
+/// The recorder was closed. The same capture is asked again.
+class TowelCancel extends TowelAnswer {
+  const TowelCancel();
+}
+
+/// Continuous was stopped. The loop ends, and the same capture is asked again.
+class TowelStop extends TowelAnswer {
+  const TowelStop();
+}
+
+/// From library was chosen. [path] is the copied file, or null when the picker was cancelled.
+class TowelLibrary extends TowelAnswer {
+  const TowelLibrary({this.path, this.capturedAt});
+
+  final String? path;
+  final String? capturedAt;
 }
 
 /// One photo to read: a copy the app owns under its `tmp/`, and when it was taken.
@@ -581,6 +670,56 @@ class ChannelPhone implements Phone {
     } finally {
       endCameraTutorialPause();
     }
+  }
+
+  @override
+  Future<TowelAnswer> recordTowel({
+    required String prompt,
+    required bool leftHanded,
+    bool continuous = false,
+    bool autoStart = false,
+  }) async {
+    final answer = await channel.invokeMapMethod<String, Object?>(
+      'recordTowel',
+      {
+        'prompt': prompt,
+        'leftHanded': leftHanded,
+        'continuous': continuous,
+        'autoStart': autoStart,
+      },
+    );
+    return switch (answer?['outcome']) {
+      'clip' => TowelRecorded(
+        TowelClip(
+          path: answer!['path']! as String,
+          unclear: answer['unclear']! as bool,
+          capturedAt: answer['capturedAt']! as String,
+        ),
+      ),
+      'skip' => const TowelSkip(),
+      'cancel' => const TowelCancel(),
+      'stop' => const TowelStop(),
+      'library' => TowelLibrary(
+        path: answer!['path'] as String?,
+        capturedAt: answer['capturedAt'] as String?,
+      ),
+      final outcome => throw StateError(
+        'the towel recorder answered "$outcome"',
+      ),
+    };
+  }
+
+  @override
+  Future<TowelClip> trimTowelLibrary(String path) async {
+    final answer = await channel.invokeMapMethod<String, Object?>(
+      'trimTowelLibrary',
+      {'path': path},
+    );
+    return TowelClip(
+      path: answer!['path']! as String,
+      unclear: answer['unclear']! as bool,
+      capturedAt: answer['capturedAt']! as String,
+    );
   }
 
   /// `library`'s `{photos, skipped}`, the shape [pickPhotos] already answers.

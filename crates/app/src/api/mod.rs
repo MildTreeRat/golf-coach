@@ -17,4 +17,5 @@ pub mod record;
 pub mod review;
 pub mod setup;
 pub mod tempo;
+pub mod towel;
 pub mod tutorial;

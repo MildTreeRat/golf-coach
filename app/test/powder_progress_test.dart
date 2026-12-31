@@ -146,7 +146,7 @@ Future<void> openProgress(WidgetTester tester, FakeCore core) async {
   await tester.pumpWidget(GolfApp(model: model));
   await tester.pumpAndSettle();
   await goTo(tester, 'Improve');
-  await tester.tap(find.byKey(const ValueKey('capture-switch-foot_powder')));
+  await tester.tap(find.byKey(const ValueKey('capture-switch-low_point')));
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const ValueKey('powder-progress')));
   await tester.pumpAndSettle();
@@ -187,9 +187,7 @@ void main() {
       await tester.pumpAndSettle();
       await goTo(tester, 'Improve');
       expect(find.byKey(const ValueKey('powder-progress')), findsNothing);
-      await tester.tap(
-        find.byKey(const ValueKey('capture-switch-foot_powder')),
-      );
+      await tester.tap(find.byKey(const ValueKey('capture-switch-low_point')));
       await tester.pumpAndSettle();
       expect(
         tester.getTopLeft(find.byKey(const ValueKey('powder-progress'))).dx,
@@ -576,7 +574,7 @@ void main() {
         await pumpUntil(tester, () => navBall.evaluate().isNotEmpty);
         await goTo(tester, 'Improve', settle: false);
         final powderSwitch = find.byKey(
-          const ValueKey('capture-switch-foot_powder'),
+          const ValueKey('capture-switch-low_point'),
         );
         await pumpUntil(tester, () => powderSwitch.evaluate().isNotEmpty);
         await tester.tap(powderSwitch);

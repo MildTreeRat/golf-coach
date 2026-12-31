@@ -156,6 +156,8 @@ void main() {
       await pumpRecord(tester, core, FakePhone());
 
       expect(core.calls, contains('listCaptures'));
+      expect(core.calls, contains('listSwitches'));
+      expect(core.calls, contains('askCaptures foot_powder true true true'));
       expect(find.byType(CaptureLayout), findsOneWidget);
       expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
       expect(find.byKey(const ValueKey('capture-photo')), findsOneWidget);
@@ -179,8 +181,13 @@ void main() {
         findsOneWidget,
       );
 
-      expect(core.captures, isNotEmpty);
-      for (final row in core.captures) {
+      expect(core.shownSwitches, isNotEmpty);
+      expect(core.shownSwitches.map((row) => row.id), [
+        'launch_monitor',
+        'impact_tape',
+        'low_point',
+      ]);
+      for (final row in core.shownSwitches) {
         final tile = find.byKey(ValueKey('capture-switch-${row.id}'));
         expect(tile, findsOneWidget);
         expect(tester.widget<SwitchListTile>(tile).value, isFalse);
@@ -221,14 +228,43 @@ void main() {
 
       expect(find.text('Launch monitor'), findsNothing);
       expect(find.text('Impact tape'), findsNothing);
-      expect(find.byType(SwitchListTile), findsNWidgets(3));
       expect(
-        tester.getTopLeft(find.text('Foot powder')).dy,
-        lessThan(tester.getTopLeft(find.text('Ball mark')).dy),
+        find.descendant(
+          of: find.byType(RecordScreen),
+          matching: find.byType(SwitchListTile),
+        ),
+        findsNWidgets(3),
       );
       expect(
-        tester.getTopLeft(find.text('Ball mark')).dy,
-        lessThan(tester.getTopLeft(find.text('The monitor')).dy),
+        tester
+            .getTopLeft(find.byKey(const ValueKey('capture-switch-low_point')))
+            .dy,
+        lessThan(
+          tester
+              .getTopLeft(
+                find.byKey(const ValueKey('capture-switch-ball_mark')),
+              )
+              .dy,
+        ),
+      );
+      expect(
+        tester
+            .getTopLeft(find.byKey(const ValueKey('capture-switch-ball_mark')))
+            .dy,
+        lessThan(
+          tester
+              .getTopLeft(
+                find.byKey(const ValueKey('capture-switch-launch_monitor')),
+              )
+              .dy,
+        ),
+      );
+      expect(
+        find.descendant(
+          of: find.byKey(const ValueKey('capture-switch-low_point')),
+          matching: find.text('Low point'),
+        ),
+        findsOneWidget,
       );
 
       await tester.tap(find.byKey(const ValueKey('capture-switch-ball_mark')));
@@ -237,23 +273,19 @@ void main() {
       expect(
         tester
             .widget<SwitchListTile>(
-              find.byKey(const ValueKey('capture-switch-foot_powder')),
+              find.byKey(const ValueKey('capture-switch-low_point')),
             )
             .value,
         isFalse,
       );
 
-      await tester.tap(
-        find.byKey(const ValueKey('capture-switch-foot_powder')),
-      );
+      await tester.tap(find.byKey(const ValueKey('capture-switch-low_point')));
       await tester.pumpAndSettle();
       // The walk starts at the list's first row, so the earlier switch is asked.
       expect(find.text('The line and the divot'), findsOneWidget);
       expect(find.text('Fill the frame with the mark'), findsNothing);
 
-      await tester.tap(
-        find.byKey(const ValueKey('capture-switch-foot_powder')),
-      );
+      await tester.tap(find.byKey(const ValueKey('capture-switch-low_point')));
       await tester.pumpAndSettle();
       expect(find.text('Fill the frame with the mark'), findsOneWidget);
       expect(
@@ -1207,7 +1239,7 @@ void main() {
         decodes: [decoded, decoded],
       );
       await pumpRecord(tester, core, phone);
-      await turnOn(tester, 'foot_powder');
+      await turnOn(tester, 'low_point');
 
       await tester.tap(shutter());
       await tester.pumpAndSettle();
@@ -1279,7 +1311,7 @@ void main() {
       );
       await pumpRecord(tester, core, phone);
       await turnOn(tester, 'impact_tape');
-      await turnOn(tester, 'foot_powder');
+      await turnOn(tester, 'low_point');
 
       await tester.tap(shutter());
       await tester.pumpAndSettle();
@@ -1312,29 +1344,36 @@ void main() {
       final core = recordCore();
       await pumpRecord(tester, core, FakePhone());
 
-      for (final row in core.captures) {
-        final mark = find.byKey(ValueKey('tutorial-mark-${row.id}'));
+      for (final id in ['launch_monitor', 'impact_tape']) {
+        final mark = find.byKey(ValueKey('tutorial-mark-$id'));
         expect(mark, findsOneWidget);
         expect(
           tester.getSemantics(
             find.byWidgetPredicate(
-              (widget) => widget is TutorialMark && widget.tutorialId == row.id,
+              (widget) => widget is TutorialMark && widget.tutorialId == id,
             ),
           ),
-          isSemantics(label: row.label, isButton: true, hasTapAction: true),
+          isSemantics(
+            label: core.captures.firstWhere((row) => row.id == id).label,
+            isButton: true,
+            hasTapAction: true,
+          ),
         );
         expect(
           tester
               .getSize(
                 find.byWidgetPredicate(
-                  (widget) =>
-                      widget is TutorialMark && widget.tutorialId == row.id,
+                  (widget) => widget is TutorialMark && widget.tutorialId == id,
                 ),
               )
               .height,
           greaterThanOrEqualTo(touchTarget),
         );
       }
+      expect(
+        find.byKey(const ValueKey('tutorial-mark-low_point_method')),
+        findsOneWidget,
+      );
       expect(find.byKey(const ValueKey('tutorial-mark-tempo')), findsOneWidget);
       expect(
         tester.getSemantics(
@@ -1344,12 +1383,9 @@ void main() {
         ),
         isSemantics(label: 'Tempo', isButton: true, hasTapAction: true),
       );
-      expect(
-        find.byKey(const ValueKey('tutorial-mark-low_point_method')),
-        findsNothing,
-      );
       expect(find.byKey(const ValueKey('tutorial-mark-towel')), findsNothing);
-      expect(find.text('Low point'), findsNothing);
+      expect(find.byKey(const ValueKey('tutorial-mark-foot_powder')), findsNothing);
+      expect(find.text('Low point'), findsOneWidget);
       expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
 
       await turnOn(tester, 'launch_monitor');
@@ -1414,6 +1450,80 @@ void main() {
             .value,
         isTrue,
       );
+    },
+  );
+
+  testWidgets(
+    'low point shows the method, and Settings keeps the same choice and continuous',
+    (tester) async {
+      final core = recordCore();
+      await pumpRecord(tester, core, FakePhone());
+
+      final method = find.descendant(
+        of: find.byType(RecordScreen),
+        matching: find.byKey(const ValueKey('low-point-method-label')),
+      );
+      expect(tester.widget<Text>(method).data, 'Foot powder');
+
+      await tester.tap(
+        find.descendant(
+          of: find.byType(RecordScreen),
+          matching: find.byKey(const ValueKey('low-point-method')),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(PopupMenuItem<String>, 'Towel'));
+      await tester.pumpAndSettle();
+      expect(core.calls, contains('writeLowPointPref towel false'));
+      expect(tester.widget<Text>(method).data, 'Towel');
+
+      await turnOn(tester, 'low_point');
+      expect(find.text(core.towel.prompt), findsOneWidget);
+      expect(find.text(promptOf(core, 'foot_powder')), findsNothing);
+
+      expect(
+        find.descendant(
+          of: find.byType(RecordScreen),
+          matching: find.text('Low point'),
+        ),
+        findsOneWidget,
+      );
+
+      await goTo(tester, 'Settings');
+      final settingsList = find.descendant(
+        of: find.byKey(const ValueKey('settings-list')),
+        matching: find.byType(Scrollable),
+      );
+      final settingsMethod = find.byKey(
+        const ValueKey('settings-low-point-method'),
+      );
+      await tester.scrollUntilVisible(
+        settingsMethod,
+        100,
+        scrollable: settingsList,
+      );
+      expect(tester.widget<SegmentedButton<String>>(settingsMethod).selected, {
+        'towel',
+      });
+      final continuous = find.byKey(const ValueKey('low-point-continuous'));
+      await tester.scrollUntilVisible(
+        continuous,
+        100,
+        scrollable: settingsList,
+      );
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.byKey(const ValueKey('low-point-continuous')),
+            )
+            .value,
+        isFalse,
+      );
+      await tester.tap(find.byKey(const ValueKey('low-point-continuous')));
+      await tester.pumpAndSettle();
+      expect(core.calls, contains('writeLowPointPref towel true'));
+      expect(core.lowPoint.continuous, isTrue);
+      expect(core.lowPoint.method, 'towel');
     },
   );
 }

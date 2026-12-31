@@ -22,6 +22,7 @@ import 'session.dart';
 const monitorCaptureId = 'launch_monitor';
 const tapeCaptureId = 'impact_tape';
 const powderCaptureId = 'foot_powder';
+const towelCaptureId = 'towel';
 
 /// A block a counted read just finished, for Improve's sheet.
 ///
@@ -33,6 +34,7 @@ class JudgedBlock {
     required this.result,
     this.suggestion,
     required this.powder,
+    this.towel = false,
   });
 
   /// Rust's result and the next target.
@@ -43,6 +45,9 @@ class JudgedBlock {
 
   /// The powder drill's block. The sheet then has no suggestion to answer.
   final bool powder;
+
+  /// The towel drill's block. The sheet then has no suggestion to answer.
+  final bool towel;
 }
 
 /// The session's walk, shared by Record and Improve. [M50 P15, M50 P16]
@@ -84,6 +89,10 @@ class CaptureWalk extends ChangeNotifier {
 
   /// How a monitor review is shown. The screen sets it, as [RecordFlow.review].
   PresentReview? presentReview;
+
+  /// How a stored towel clip is reviewed. The screen sets it. The walk stores
+  /// first, then this, because playback is the stored file and not the scratch.
+  Future<void> Function(TowelStored stored)? presentTowelReview;
 
   /// A capture photo is in flight, including its own step.
   bool busy = false;
@@ -193,6 +202,10 @@ class CaptureWalk extends ChangeNotifier {
       // same camera again (M56 P18, D13). [Phone.capture] stays open until
       // that returning camera answers, so this walk stays on the same ask
       // and [busy] holds the shutter.
+      if (session.ask?.id == towelCaptureId) {
+        await _towel(session);
+        return;
+      }
       final photo = await session.openCamera(model.phone.capture);
       if (!isMounted()) return;
       final pick = session.libraryPick;
@@ -205,6 +218,212 @@ class CaptureWalk extends ChangeNotifier {
       busy = false;
       _ui();
     }
+  }
+
+  /// The towel ask: the recorder, or a library clip trimmed by the onset.
+  ///
+  /// Skip stores nothing and asks the next capture. Cancel stays. A clip is
+  /// stored as unclear until the golfer flags it: the reader is not this walk.
+  /// A library file is trimmed first. Quiet, no audio and two onsets have no
+  /// span, so the whole clip is stored unclear. [storeTowelClip] leaves the
+  /// level where it was. Improve's prompted walk then counts the strike after
+  /// the review, because that is when the flag stands (D13, D18). Continuous
+  /// and Record do not count.
+  ///
+  /// Continuous runs only when the method is towel, Low point is the only
+  /// switch on, and the preference says so. A sure stored flag arms the next
+  /// clip. An unclear flag pauses on the review. Any other switch on is this
+  /// walk, one clip at a time (D10).
+  Future<void> _towel(CaptureSession session) async {
+    if (_continuousOn(session)) {
+      await _continuous(session);
+      return;
+    }
+    await _oneTowel(session, continuous: false, autoStart: false, review: true);
+  }
+
+  /// Towel, continuous, and no other switch. An unread preference is off.
+  bool _continuousOn(CaptureSession session) {
+    final pref = model.lowPoint;
+    if (pref == null || pref.unreadable != null || !pref.continuous) {
+      return false;
+    }
+    if (pref.method != 'towel') return false;
+    if (session.ask?.id != towelCaptureId) return false;
+    final on = session.enabled;
+    return on.length == 1 && on.single.lowPoint;
+  }
+
+  /// One start, then another clip after a sure flag, until Stop or a pause
+  /// that the golfer has not answered. The ladder is not moved: this stores
+  /// through [storeTowelClip], the same call Record's walk uses, and does not
+  /// count (D13).
+  Future<void> _continuous(CaptureSession session) async {
+    var autoStart = false;
+    while (isMounted() && _continuousOn(session)) {
+      final ended = await _oneTowel(
+        session,
+        continuous: true,
+        autoStart: autoStart,
+        review: false,
+      );
+      if (ended) return;
+      autoStart = true;
+    }
+  }
+
+  /// One towel presentation. True when the continuous loop should stop:
+  /// cancel, stop, a refused store, a recorder failure, or an empty library
+  /// pick. Skip and a stored clip leave the loop running.
+  Future<bool> _oneTowel(
+    CaptureSession session, {
+    required bool continuous,
+    required bool autoStart,
+    required bool review,
+  }) async {
+    final ask = session.ask;
+    if (ask == null) return true;
+    final leftHanded = model.golfer?.handedness == Handedness.left;
+    final TowelAnswer answer;
+    try {
+      answer = await model.phone.recordTowel(
+        prompt: ask.capture.prompt,
+        leftHanded: leftHanded,
+        continuous: continuous,
+        autoStart: autoStart,
+      );
+    } on PlatformException catch (error) {
+      final sentence = _sentenceOf(error);
+      notes = [...notes, sentence];
+      model.logProblem('towel', sentence);
+      return true;
+    }
+    if (!isMounted()) return true;
+    switch (answer) {
+      case TowelSkip():
+        session.skip();
+        return false;
+      case TowelCancel():
+      case TowelStop():
+        session.cancel();
+        return true;
+      case TowelLibrary(:final path, :final capturedAt):
+        if (path == null || path.isEmpty) return true;
+        return _storeLibrary(
+          session,
+          path,
+          capturedAt,
+          review: review,
+          continuous: continuous,
+        );
+      case TowelRecorded(:final clip):
+        return _storeTowel(
+          session,
+          clip,
+          review: review,
+          continuous: continuous,
+        );
+    }
+  }
+
+  /// A library file, judged once on its own audio, then stored as the take is.
+  Future<bool> _storeLibrary(
+    CaptureSession session,
+    String path,
+    String? capturedAt, {
+    required bool review,
+    required bool continuous,
+  }) async {
+    final TowelClip clip;
+    try {
+      clip = await model.phone.trimTowelLibrary(path);
+    } on PlatformException catch (error) {
+      final sentence = _sentenceOf(error);
+      notes = [...notes, sentence];
+      model.logProblem('towel library', sentence);
+      return true;
+    }
+    if (!isMounted()) return true;
+    return _storeTowel(
+      session,
+      TowelClip(
+        path: clip.path,
+        unclear: clip.unclear,
+        capturedAt: clip.capturedAt.isNotEmpty
+            ? clip.capturedAt
+            : (capturedAt ?? model.now()),
+      ),
+      review: review,
+      continuous: continuous,
+    );
+  }
+
+  /// Store the clip as unclear. The walk does not invent a sure flag: the
+  /// reader is not this phase, and a sure result is whatever the store
+  /// answered. [review] is the P16 walk, which always opens the review. A
+  /// continuous sure flag does not. The scratch path is gone after the store,
+  /// so playback is the stored file. A second store of that id is not this
+  /// call: a change of flag is the review's rewrite.
+  ///
+  /// Improve's prompted walk counts after that review, so the block reads the
+  /// flag the golfer left. Continuous and Record leave the level (D13).
+  ///
+  /// True when a continuous loop should stop: the store was refused.
+  Future<bool> _storeTowel(
+    CaptureSession session,
+    TowelClip clip, {
+    required bool review,
+    required bool continuous,
+  }) async {
+    final playerId = model.state.playerId ?? '';
+    final club = model.state.club ?? '';
+    final TowelStored stored;
+    try {
+      stored = await model.core.storeTowelClip(
+        clip: TowelClipIn(
+          root: model.root,
+          playerId: playerId,
+          club: club,
+          flag: TowelFlag.unclear,
+          source: TowelSource.golfer,
+          clipPath: clip.path,
+          capturedAt: clip.capturedAt,
+          now: model.now(),
+        ),
+      );
+    } on Refusal catch (refusal) {
+      session.answer(CapturePhotoAnswer.refused(refusal.message));
+      model.logProblem('towel', refusal.message);
+      return true;
+    }
+    if (!isMounted()) return true;
+    final sure =
+        stored.flag == TowelFlag.contacted || stored.flag == TowelFlag.cleared;
+    if (review || !sure) {
+      final present = presentTowelReview;
+      if (present != null) await present(stored);
+      if (!isMounted()) return true;
+    }
+    if (ladder == CaptureLadder.count && !continuous) {
+      try {
+        final counted = await model.core.countTowelStrike(
+          count: TowelCountIn(
+            root: model.root,
+            playerId: playerId,
+            strikeId: stored.strikeId,
+            now: model.now(),
+          ),
+        );
+        if (!isMounted()) return true;
+        _noteTowel(counted);
+      } on Refusal catch (refusal) {
+        session.answer(CapturePhotoAnswer.refused(refusal.message));
+        model.logProblem('towel', refusal.message);
+        return true;
+      }
+    }
+    session.answer(const CapturePhotoAnswer.accepted());
+    return false;
   }
 
   /// From library, for the capture being asked and no other (D21).
@@ -463,6 +682,13 @@ class CaptureWalk extends ChangeNotifier {
     if (ladder != CaptureLadder.count) return;
     if (outcome?.blockResult case final result?) {
       judged.add(JudgedBlock(result: result, powder: true));
+    }
+  }
+
+  void _noteTowel(TowelCounted counted) {
+    if (ladder != CaptureLadder.count) return;
+    if (counted.blockResult case final result?) {
+      judged.add(JudgedBlock(result: result, powder: false, towel: true));
     }
   }
 

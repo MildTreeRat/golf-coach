@@ -124,11 +124,12 @@
 //! count, which landed inside a circle, the level a baseline starts the ladder at, the step a block
 //! of ten earns, the pattern, a recentre block's goal, a differential call, and what the drill
 //! suggests after each block. Since M44 P5 it also holds the ladder's rhythm every drill shares, and
-//! [`powder`] (M44 P8) judges the low-point drill by it over `contracts::powder`'s strikes: inside a
-//! window, ball first, the estimated low point, a baseline's start level and a block's step. Rust
-//! first, as [`strike`] was, with no oracle but each plan's calls. A drill is untracked (ADR-034
-//! §3), so neither reads a corpus, and nothing in either reaches [`strike`]'s grades or the career
-//! half.
+//! [`powder`] (M44 P8) judges the low-point drill by foot powder over `contracts::powder`'s strikes:
+//! inside a window, ball first, the estimated low point, a baseline's start level and a block's step.
+//! [`towel`] (M54 P6) judges the same question by towel over `contracts::towel`'s strikes: inside a
+//! window read as inches behind the ball, a baseline's start level and a block's step. Rust first,
+//! as [`strike`] was, with no oracle but each plan's calls. A drill is untracked (ADR-034 §3), so
+//! none of them reads a corpus, and nothing in them reaches [`strike`]'s grades or the career half.
 //!
 //! # M45 credits gear, and judges none of it
 //!
@@ -176,6 +177,7 @@ pub mod spin_solve;
 pub mod stats;
 pub mod strike;
 pub mod tempo;
+pub mod towel;
 pub mod trajectory;
 
 #[cfg(test)]
