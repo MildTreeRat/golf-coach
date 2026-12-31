@@ -9,8 +9,9 @@ import 'fakes.dart';
 import 'history_test.dart' show scrollToCard;
 import 'record_test.dart';
 
-// Record's session strip over fakes (M50 P20). The sentences are the ones the
-// test handed the span read. Dart shows them and does not format a number.
+// Record's Today’s performance strip over fakes (M55 P15). The sentences are
+// the ones the test handed the This day read. Dart shows them and does not
+// format a number.
 
 const gradeSentence =
     '58% of shots within 10% of its club\'s typical carry, 7 of 12';
@@ -86,18 +87,19 @@ ProfileView spanOf({
 );
 
 void main() {
-  testWidgets('before the first stored photo the strip is empty', (
-    tester,
-  ) async {
+  testWidgets('with nothing stored today the strip is empty', (tester) async {
     final core = recordCore();
     await pumpRecord(tester, core, FakePhone());
 
     expect(find.byKey(const ValueKey('session-strip')), findsNothing);
+    expect(find.text('Today’s performance'), findsNothing);
     expect(find.text('This session'), findsNothing);
     expect(core.spanStarts, isEmpty);
     expect(
-      core.calls.where((call) => call.startsWith('gradedProfile')),
-      isEmpty,
+      core.calls.where(
+        (call) => call == 'gradedProfileForWindow aaron thisDay',
+      ),
+      ['gradedProfileForWindow aaron thisDay'],
     );
   });
 
@@ -127,40 +129,42 @@ void main() {
   });
 
   testWidgets(
-    'after a stored photo the strip shows this club\'s spanned sentences',
+    'This day sentences show with no session clock, and a later photo refreshes them',
     (tester) async {
       final core = recordCore()
-        ..spanProfile = spanOf()
         ..recordAnswers.addAll([
           outcome(RecordStatus.read, card: shotCard('1')),
           outcome(RecordStatus.read, card: shotCard('2')),
         ]);
-      core.spanAnswers.addAll([
+      core.windowProfileAnswers[NamedWindow.thisDay] = [
+        ProfileView(playerId: 'aaron', preamble: '', clubs: const []),
         spanOf(),
         spanOf(sentence: 'the second ball\'s sentence', percent: '40%'),
-      ]);
+      ];
       final phone = FakePhone(
         taken: [photo('camera-1.jpg'), photo('camera-2.jpg')],
         reads: [screenRead(), screenRead()],
       );
       await pumpRecord(tester, core, phone);
 
+      expect(find.byKey(const ValueKey('session-strip')), findsNothing);
+      expect(
+        tester.widget<RecordScreen>(find.byType(RecordScreen)).session!.started,
+        isNull,
+      );
+
       await tester.tap(shutter());
       await tester.pumpAndSettle();
 
-      final session = tester
-          .widget<RecordScreen>(find.byType(RecordScreen))
-          .session!;
-      final started = session.started;
-      expect(started, isNotNull);
-      expect(core.spanStarts, [rfc3339(started!)]);
-      expect(core.spanEnds, isNotEmpty);
+      expect(core.spanStarts, isEmpty);
       expect(
-        core.calls.where((call) => call == 'gradedProfile aaron'),
+        core.calls.where(
+          (call) => call == 'gradedProfileForWindow aaron allTime',
+        ),
         isEmpty,
       );
 
-      expect(find.text('This session'), findsOneWidget);
+      expect(find.text('Today’s performance'), findsOneWidget);
       expect(
         tester.widget<Text>(find.byKey(const ValueKey('session-shots'))).data,
         shotsSentence,
@@ -180,7 +184,7 @@ void main() {
       await tester.tap(shutter());
       await tester.pumpAndSettle();
 
-      expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
+      expect(core.spanStarts, isEmpty);
       expect(
         tester.widget<Text>(find.byKey(const ValueKey('grade-text'))).data,
         'the second ball\'s sentence',
@@ -189,13 +193,12 @@ void main() {
         tester.widget<Text>(find.byKey(const ValueKey('grade-percent'))).data,
         '40%',
       );
-      expect(session.started, started);
     },
   );
 
   testWidgets('the ball opens the all-time profile', (tester) async {
     final core = recordCore()
-      ..spanProfile = spanOf()
+      ..windowProfiles[NamedWindow.thisDay] = spanOf()
       ..profiles['aaron'] = twoClubs(
         sevenGrade: allTimeGrade,
         sevenCenter: allTimeCarry,
@@ -217,17 +220,17 @@ void main() {
     expect(find.text(gradeSentence), findsOneWidget);
     expect(find.text(carryCenter), findsNothing);
     expect(graded(core), 0);
-    expect(core.spanStarts, hasLength(1));
+    expect(core.spanStarts, isEmpty);
 
     await goTo(tester, 'Profile');
 
-    // The home is the all-time profile. The span's sentences stay on the strip.
+    // The home is the saved default. This day's sentences stay on the strip.
     expect(find.text("Aaron's profile"), findsOneWidget);
     expect(find.byKey(const ValueKey('profile-heading')), findsNothing);
     expect(find.text(gradeSentence), findsNothing);
     expect(find.text(carryCenter), findsNothing);
     expect(graded(core), 1);
-    expect(core.spanStarts, hasLength(1));
+    expect(core.spanStarts, isEmpty);
 
     await scrollToCard(tester, '7i');
     await tester.tap(find.byKey(const ValueKey('profile-card-7i')));
@@ -238,14 +241,14 @@ void main() {
     expect(find.text(gradeSentence), findsNothing);
     expect(find.text(carryCenter), findsNothing);
     expect(graded(core), 1);
-    expect(core.spanStarts, hasLength(1));
+    expect(core.spanStarts, isEmpty);
   });
 
   testWidgets(
-    'a tap on the strip opens that club for the session, and closing it shows the all-time home',
+    'a tap on the strip opens that club on This day, and the ball starts at the saved default',
     (tester) async {
       final core = recordCore(club: 'pw')
-        ..spanProfile = twoClubs(
+        ..windowProfiles[NamedWindow.thisDay] = twoClubs(
           sevenGrade: sevenGrade,
           sevenCenter: sevenCarry,
           wedgeGrade: gradeSentence,
@@ -266,18 +269,15 @@ void main() {
       );
       await pumpRecord(tester, core, phone);
 
-      await tester.tap(shutter());
-      await tester.pumpAndSettle();
-
-      final started = tester
-          .widget<RecordScreen>(find.byType(RecordScreen))
-          .session!
-          .started!;
       final strip = tester.getSize(find.byKey(const ValueKey('session-strip')));
       expect(strip.width, greaterThanOrEqualTo(touchTarget));
       expect(strip.height, greaterThanOrEqualTo(touchTarget));
       expect(find.text(carryCenter), findsNothing);
       expect(graded(core), 0);
+      expect(
+        tester.widget<RecordScreen>(find.byType(RecordScreen)).session!.started,
+        isNull,
+      );
 
       await tester.tap(find.byKey(const ValueKey('session-strip')));
       await tester.pumpAndSettle();
@@ -290,8 +290,13 @@ void main() {
       expect(find.text(allTimeGrade), findsNothing);
       expect(find.text(allTimeCarry), findsNothing);
       expect(find.text(sevenGrade), findsNothing);
-      expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
-      expect(graded(core), 1);
+      expect(core.spanStarts, isEmpty);
+      expect(
+        core.calls.where(
+          (call) => call == 'gradedProfileForWindow aaron thisDay',
+        ),
+        isNotEmpty,
+      );
 
       await tester.pageBack();
       await tester.pumpAndSettle();
@@ -302,6 +307,9 @@ void main() {
       expect(find.text(gradeSentence), findsNothing);
       expect(find.text(carryCenter), findsNothing);
 
+      await goTo(tester, 'Record');
+      await goTo(tester, 'Profile');
+
       await scrollToCard(tester, 'pw');
       await tester.tap(find.byKey(const ValueKey('profile-card-pw')));
       await tester.pumpAndSettle();
@@ -311,7 +319,7 @@ void main() {
       expect(find.text(gradeSentence), findsNothing);
       expect(find.text(carryCenter), findsNothing);
       expect(graded(core), 1);
-      expect(core.spanStarts, [rfc3339(started), rfc3339(started)]);
+      expect(core.spanStarts, isEmpty);
     },
   );
 }
@@ -321,8 +329,9 @@ const allTimeGrade = 'the all-time grade';
 const sevenCarry = 'the seven carry';
 const sevenGrade = 'the seven sentence';
 
-int graded(FakeCore core) =>
-    core.calls.where((call) => call == 'gradedProfile aaron').length;
+int graded(FakeCore core) => core.calls
+    .where((call) => call == 'gradedProfileForWindow aaron allTime')
+    .length;
 
 String heading(WidgetTester tester) =>
     tester.widget<Text>(find.byKey(const ValueKey('profile-heading'))).data!;

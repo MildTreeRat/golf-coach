@@ -317,8 +317,8 @@ cargo run --bin golf-core -- profile [--name NAME | --player-id ID] [--club CLUB
 #   Golf, no intent recorded) strike location, low point and every shape are absent, and only the
 #   player's consistency reaches the floor (the M37 plan's P10 finding 5). Since M50 a stored
 #   powder position joins the low-point grade through stored_powder_positions, and since M54 a
-#   stored towel position joins it through stored_towel_positions. graded and graded_for_span,
-#   this verb, and get_strike_profile all read both. The vector profile does not. Low point's
+#   stored towel position joins it through stored_towel_positions. graded, graded_for_span and
+#   graded_for_window, this verb, and get_strike_profile all read both. The vector profile does not. Low point's
 #   room is n_shots + powder_strikes + towel_strikes; towel_strikes is omitted when zero
 
 # Shot-first sessions in Rust (M35): two more verbs that write into a session, beside flag-mishit.
@@ -783,7 +783,7 @@ mechanics is a separate panel). Since M50 a stored powder position joins the low
 since M54 a stored towel position joins it beside that: `build_grades_with_towel` takes the towel
 slice, and `stored_towel_positions` builds each with `TowelPosition::from_flag`. A clear with no
 inches counts as ahead. A contact with no inches counts as behind. Unclear is not a miss.
-`graded` and `graded_for_span`, `golf-core profile`, and `get_strike_profile` all read
+`graded`, `graded_for_span` and `graded_for_window`, `golf-core profile`, and `get_strike_profile` all read
 `stored_powder_positions` and `stored_towel_positions`. `run_profile` and
 `run_profile_and_bag_profile_for_span` still pass empty slices: that is the profile the vectors
 record. Low point's room is `n_shots + powder_strikes + towel_strikes`. `towel_strikes` is omitted
@@ -866,6 +866,24 @@ method is foot powder or towel, remembered in `.app/low_point.json` with the con
 Absent means foot powder and continuous off. The method sits on the switch and in Settings. With
 towel selected, that ball asks for the towel clip, then the launch monitor, then the impact tape.
 With foot powder selected, the order is unchanged. Rust builds the ask list. Dart renders it.
+
+**Stored views over time are named windows** (M55). `golf_core::window::span_for_window`
+turns All time, This day, Last week (today and the six local days before it) or Last month
+(today and the twenty-nine), plus `now` and a local offset in minutes east of UTC, into
+`Option<ProfileSpan>`. All time is `None`. A stamp at either end is inside. The phone's
+default lives in `.app/time_window.json`; absent is All time. Profile, the club page's
+shot list, tape progress and powder progress open at that default and may pick another
+window for the visit; a visit pick does not write the file. `graded_profile`,
+`list_sessions`, `drill_progress`, `category_progress`, `powder_progress` and
+`powder_category_progress` stay the all-time reads. Compare takes any two windows,
+including the same window twice, and withholds below 10 judged items, naming the short
+side. Tape compares pattern spread; powder compares low-point spread; Profile compares
+blend, topic grades, and a club's carry and offline dispersion. Record's strip is
+**Today's performance**: this club's This day grades, shown whenever the club has anything
+stored today, and a tap opens Profile on This day. The session clock no longer gates it.
+`graded_profile_for_span` remains for callers that already use it. The ladder still scores
+a baseline of 10, and Improve still shows that count. `golf-core profile` stays all time.
+No version key moved.
 
 **Record's tempo is `analysis::tempo`, and it is not a drill and not the trainer** (M51). The phone plays one cycle while Record is the page shown: a beep at the start, one at the top, one at contact, then the pause the schedule returns, then the same three again. Generic reads the `all/all/all` `p50` of `backswing_ms` and `downswing_ms` through `load_distribution`. Yours takes this golfer's `downswing_ms` samples — not stale, not outdated, inside `phases::POSSIBLE_DOWNSWING_S` — and the floor is `minimum_n("tempo_ratio", Center)`, read on the call. Below it the downswing is the latest measurement; at the floor and above it, the mean; the backswing is that downswing times the tour ratio. Pace is `PACE_PER_STEP` raised to the session's tap count, and a step that would leave the downswing window is refused rather than clamped. A missing distribution is no schedule (ADR-010 §2). Nothing is stored and no version key moves. `crates/app::tempo::pattern` reads that golfer's corpus, and `api::tempo::tempo_pattern` is the one call Dart makes: `TempoPattern` carries the four times, or none, and whether Yours exists. `TempoClock` (`app/lib/src/state/tempo_clock.dart`) schedules those numbers and does not format a duration. The toggle is `_TempoBar` on `app/lib/src/screens/record_screen.dart`, fixed between the scrolling cap and the capture frame and outside that frame: Tempo, and while it is on Generic, Yours when the schedule says it exists, and Slower and Faster. The shell passes `active` for whether Record is the page shown; leaving the tab pauses the cycle and leaves the toggle on, and opening the camera does not. Each beep is `Phone.playClick`, one buffer replayed by `TempoClick` in `PhoneChannel.swift`, and `Phone.setTempoPlayback` holds the audio session at playback while the toggle is on. `analysis/tempo_trainer.py` is a different module: it fits a plan to a swing that already happened, and the phone does not call it.
 
@@ -952,7 +970,8 @@ the ticks, the in-bag rows, the pinned bag and the shelf's live view, and a tap 
 still opens the club. The club opened from Profile is the drawn
 club (`ClubDrawing` in `screens/club_screen.dart`) over the grade body, with one drawer, the specs
 drawer, and the Actual / Impact toggle. Setup's `ClubScreen` is that drawing filling the screen,
-the same drawer. `screens/gear_pick_screen.dart` is `GearPickScreen`, `GearFindingScreen` and
+the same drawer. Profile, the club page, tape progress and powder progress each open at
+the saved time window (M55, above); Settings holds that default. `screens/gear_pick_screen.dart` is `GearPickScreen`, `GearFindingScreen` and
 `AskLabScreen`. `screens/ball_screen.dart` is the ball, opened from the bag's ball row.
 `screens/scan_screen.dart` is the scan, opened from the club view's prompt, and
 `screens/scan_fit_screen.dart` is opened from a kept scan's row. `widgets/gear_view.dart` is
@@ -1476,6 +1495,7 @@ gitignored and never created. Everything persists as files:
 | Gear findings | `gear/` at the repo root (`findings/`, `raw/`, `sweep.json`, `requests/`, `README.md`), and the phone's bundle `crates/app/gear_db.json` | ✅ committed (M45, ADR-039 clause 3). `golf-lab gear-bundle` writes the bundle from the tree, raw folders left out, and a test pins that the bundle is that tree. The phone also reads `gear/findings.json` under its data root (`storage::findings::PUSHED_FILE`) when that copy's revision is newer. Not under `data/` |
 | Gear requests and scans, at the lab | `data/processed/gear/requests/` and `data/processed/gear/scans/` | ✅ gitignored. `golf-lab import-export` merges a phone's `gear/requests/` and `gear/scans/` here (`--gear-dir`, else `GOLF_GEAR_DIR`, else this directory). An answered request is copied back into `gear/requests/` to be committed with its finding. A scan's images stay under the phone's `.app/scans/` and ride the export as the drill originals do |
 | Mesh cache | `<data root>/.app/meshes/<MESH_VERSION>/<hash>.gmesh` | ✅ written on the phone by `bag_scene` (M45, ADR-039's C18). `MESH_VERSION` is the directory, not a stored fact. Tests use a scratch root |
+| Default time window | `<data root>/.app/time_window.json` | ✅ written on the phone by `crate::time_window` (M55). `{"window":"<name>"}`. Absent means All time. One file for the phone. The export walks `.app/` by name and leaves it home |
 | Low-point preference | `<data root>/.app/low_point.json` | ✅ `storage::low_point_pref` (M54). The phone's method (`foot_powder` or `towel`) and continuous setting. Absent means foot powder and continuous off. One file for the phone, not one per golfer. An export does not carry it |
 | Drill history | `data/processed/drills/<player_id>/<topic>/<method>/`: the impact drill's `impact/strike_tape/` with `strikes.jsonl` (one `TapeStrike` a line, every strike kept, read or not), `state.json` (each club's stage, level and history), `crops/<strike_id>.jpg` and `last/<club>.rgb` (the club's reference crop) | ✅ written on the phone by `crates/app::drill` (M46, ADR-037), and at the lab by `golf-lab import-export`, which merges an export by `strike_id`. **Untracked**: no drill strike reaches the corpus or the baselines (ADR-034 §3). A powder position and a towel position join the low-point grade. Each strike carries `reader_version`, `TAPE_READER_VERSION` when it was read (6 since M49, the comparison of two found labels; the label is still found by its print, as at 2 in M47). **Beside it since M44, the low-point drill's `low_point/foot_powder/`** (ADR-038 clause 9): `strikes.jsonl` (one `PowderStrike` a line, read, picked, declared "No divot" or not read, each with its divot's start and end in inches from the line and never a verdict, which is derived), `state.json` (the strike and line counters, the current line, and each club's stage, level, block and history), `crops/<strike_id>.jpg` (the 24 in strip the golfer sees and picks on, for every strike whose photo cut one) and `last/line.rgb`, **one per drill and not per club**, since every club is hit off one line: the last photo's whole line as raw RGB, the reference the next photo registers to, stamped by `POWDER_READER_VERSION` (3 since P28b). Both drills are written through one store, `storage::drill_store`. On the phone every drill photo's original is kept under `.app/`, in `tape_originals/`, `powder_originals/` and `powder_collect/` (collect mode's), which ride the export and which the lab counts ignored and copies nowhere; a strike waiting for the golfer, in `powder_pending/` as in the tape's, stays home. **Beside it since M54, the towel method's `low_point/towel/`** (ADR-038's M54 addendum, D17): `strikes.jsonl` (one `TowelStrike` a line: the flag `contacted`, `cleared` or `unclear`, optional `low_point_in`, the source `reader` or `golfer`, and `reader_version`, `TOWEL_READER_VERSION` when it was stored, 2 since P22), `state.json` (the strike counter, and each club's stage, level, block and history), and `clips/<strike_id>.mp4`. A towel has no crop and no `last/`. `store_towel_clip` writes the strike and the clip; `count_towel_strike` writes the club entry when Improve counts. The real-clip sources are the Downloads files `golf-towel.MOV` and `golf-towel-2.MOV`; the cut clips sit under gitignored `data/raw/towel/clips/`, and the committed list is `crates/lab/tests/towel_manifest.json`. Do not commit the video unless the user asks |
 | Conversations | `data/processed/conversations/<conversation-id>.json` | ✅ `storage/transcript_store.py` (ADR-020) — one follow-up conversation per file, holding the model's own content blocks **verbatim**, thinking blocks included. Not a rendering: they are replayed to the API on the next turn, and thinking blocks are only legal replayed unchanged and only into the model that produced them, which is why `model` is recorded beside them. Beside `sessions/` for `golfers/`'s reason — a conversation seeded from one swing is asking about another by its second turn |

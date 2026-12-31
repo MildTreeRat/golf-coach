@@ -613,11 +613,7 @@ void main() {
             body: ProfileScreen(
               model: model,
               active: true,
-              span: ProfileSpanOpen(
-                club: 'pw',
-                start: DateTime.utc(2026, 12, 13, 18),
-                id: 1,
-              ),
+              span: ProfileSpanOpen(club: 'pw', id: 1),
             ),
           ),
         ),
@@ -628,9 +624,12 @@ void main() {
         core.calls.where((call) => call.startsWith('gradedProfileForSpan')),
         isEmpty,
       );
-      expect(core.calls.where((call) => call == 'gradedProfile aaron'), [
-        'gradedProfile aaron',
-      ]);
+      expect(
+        core.calls.where(
+          (call) => call == 'gradedProfileForWindow aaron allTime',
+        ),
+        ['gradedProfileForWindow aaron allTime'],
+      );
       expect(byKey('profile-card-7i'), findsOneWidget);
       expect(byKey('profile-card-pw'), findsOneWidget);
       expect(find.text('4 tracked shot photos'), findsNothing);
@@ -1094,12 +1093,16 @@ void main() {
       await pick(tester, 'pick-club-driver');
       expect(textAt(tester, byKey('profile-shots')), '3 tracked shot photos');
       expect(
-        core.calls.where((call) => call.startsWith('gradedProfile')).last,
-        'gradedProfile bea',
+        core.calls
+            .where((call) => call.startsWith('gradedProfileForWindow'))
+            .last,
+        'gradedProfileForWindow bea allTime',
       );
       expect(
-        core.calls.where((call) => call.startsWith('listSessions')).last,
-        'listSessions bea',
+        core.calls
+            .where((call) => call.startsWith('listSessionsForWindow'))
+            .last,
+        'listSessionsForWindow bea allTime',
       );
     });
 
@@ -1185,7 +1188,7 @@ void main() {
         );
 
         final listed = core.calls
-            .where((call) => call.startsWith('listSessions'))
+            .where((call) => call.startsWith('listSessionsForWindow'))
             .length;
         await tester.tap(rowFor('3'));
         await tester.pumpAndSettle();
@@ -1193,7 +1196,9 @@ void main() {
         expect(find.byKey(ValueKey('card-$today-3')), findsOneWidget);
         expect(textAt(tester, byKey('detail-heading')), '10:00 · 7i');
         expect(
-          core.calls.where((call) => call.startsWith('listSessions')).length,
+          core.calls
+              .where((call) => call.startsWith('listSessionsForWindow'))
+              .length,
           listed,
           reason: 'not while the detail is up',
         );
@@ -1202,7 +1207,9 @@ void main() {
         await tester.pumpAndSettle();
         expect(rowFor('3'), findsOneWidget);
         expect(
-          core.calls.where((call) => call.startsWith('listSessions')).length,
+          core.calls
+              .where((call) => call.startsWith('listSessionsForWindow'))
+              .length,
           listed + 1,
           reason: 'the list is read again on the way back',
         );
@@ -1221,6 +1228,69 @@ void main() {
         expect(find.byType(HistoryRow), findsNothing);
       },
     );
+
+    testWidgets('a shot outside Profile\'s window is off the club list', (
+      tester,
+    ) async {
+      final core = profileCore(profileOf([clubView('7i')]), bag: const ['7i']);
+      core.sessions['aaron'] = [
+        sessionOf(today, [tagged('3', '7i')]),
+        sessionOf(yesterday, [tagged('9', '7i', session: yesterday)]),
+      ];
+      core.windowSessions[NamedWindow.thisDay] = [
+        sessionOf(today, [tagged('3', '7i')]),
+      ];
+      core.windowProfiles[NamedWindow.thisDay] = profileOf([
+        clubView('7i', shots: 1),
+      ], player: playerView(shots: 1));
+      await pumpApp(tester, core);
+      await enterProfile(tester);
+      await pick(tester, 'pick-club-7i');
+
+      await scrollTo(tester, byKey('profile-shot-list'));
+      expect(shotKeys(tester), ['shot-$today-3', 'shot-$yesterday-9']);
+      expect(
+        find.descendant(
+          of: find.byType(ClubGradeScreen),
+          matching: find.byKey(const ValueKey('profile-window-thisDay')),
+        ),
+        findsNothing,
+      );
+
+      await tester.pageBack();
+      await tester.pumpAndSettle();
+      await tester.tap(byKey('profile-window-thisDay'));
+      await tester.pumpAndSettle();
+      await pick(tester, 'pick-club-7i');
+
+      expect(
+        core.calls
+            .where((call) => call.startsWith('listSessionsForWindow'))
+            .last,
+        'listSessionsForWindow aaron thisDay',
+      );
+      expect(
+        core.calls
+            .where((call) => call.startsWith('gradedProfileForWindow'))
+            .last,
+        'gradedProfileForWindow aaron thisDay',
+      );
+      expect(textAt(tester, byKey('profile-shots')), '1 tracked shot photos');
+      await scrollTo(tester, byKey('profile-shot-list'));
+      expect(shotKeys(tester), ['shot-$today-3']);
+      expect(rowFor('9', session: yesterday), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byType(ClubGradeScreen),
+          matching: find.byKey(const ValueKey('profile-window-thisDay')),
+        ),
+        findsNothing,
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('setTimeWindow')),
+        isEmpty,
+      );
+    });
   });
 
   group('a club\'s tape progress', () {
@@ -1310,8 +1380,10 @@ void main() {
         expect(screen.club, started);
         expect(screen.playerId, 'aaron');
         expect(
-          core.calls.where((call) => call.startsWith('drillProgress')).last,
-          'drillProgress aaron 7i',
+          core.calls
+              .where((call) => call.startsWith('drillProgressForWindow'))
+              .last,
+          'drillProgressForWindow aaron 7i allTime',
         );
 
         await tester.pageBack();
@@ -1421,8 +1493,10 @@ void main() {
         expect(screen.club, started);
         expect(screen.playerId, 'aaron');
         expect(
-          core.calls.where((call) => call.startsWith('powderProgress')).last,
-          'powderProgress aaron 7i',
+          core.calls
+              .where((call) => call.startsWith('powderProgressForWindow'))
+              .last,
+          'powderProgressForWindow aaron 7i allTime',
         );
 
         await tester.pageBack();
@@ -1440,6 +1514,118 @@ void main() {
         await pick(tester, 'pick-club-3w');
         expect(byKey('profile-heading'), findsNothing);
         expect(byKey('powder-progress'), findsNothing);
+      },
+    );
+  });
+
+  group('the time window', () {
+    const withheld = 'This day has 9 shots; the comparison needs 10.';
+
+    const withheldBlend = NumberCompare(name: 'blend', withheld: withheld);
+
+    const withheldCompare = ProfileCompareView(
+      leftWindow: 'This day',
+      rightWindow: 'Last week',
+      blend: withheldBlend,
+      topics: [],
+      withheld: withheld,
+    );
+
+    bool chipSelected(WidgetTester tester, String key) =>
+        tester.widget<ChoiceChip>(byKey(key)).selected;
+
+    testWidgets('a first open is All time', (tester) async {
+      final core = profileCore(profileOf([clubView('7i')]));
+      await pumpApp(tester, core);
+      await enterProfile(tester);
+
+      expect(core.calls, contains('getTimeWindow'));
+      expect(chipSelected(tester, 'profile-window-allTime'), isTrue);
+      expect(chipSelected(tester, 'profile-window-thisDay'), isFalse);
+      expect(chipSelected(tester, 'profile-window-lastWeek'), isFalse);
+      expect(chipSelected(tester, 'profile-window-lastMonth'), isFalse);
+      expect(
+        core.calls.where((call) => call.startsWith('gradedProfileForWindow')),
+        ['gradedProfileForWindow aaron allTime'],
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('setTimeWindow')),
+        isEmpty,
+      );
+    });
+
+    testWidgets('a visit pick does not rewrite Settings', (tester) async {
+      final core = profileCore(profileOf([clubView('7i')]));
+      core.windowProfiles[NamedWindow.lastWeek] = profileOf([
+        clubView('7i', shots: 4),
+      ], player: playerView(shots: 4));
+      await pumpApp(tester, core);
+      await enterProfile(tester);
+
+      await tester.tap(byKey('profile-window-lastWeek'));
+      await tester.pumpAndSettle();
+
+      expect(chipSelected(tester, 'profile-window-lastWeek'), isTrue);
+      expect(chipSelected(tester, 'profile-window-allTime'), isFalse);
+      expect(
+        core.calls
+            .where((call) => call.startsWith('gradedProfileForWindow'))
+            .last,
+        'gradedProfileForWindow aaron lastWeek',
+      );
+      expect(
+        textAt(tester, byKey('profile-you-shots')),
+        '4 tracked shot photos across the bag',
+      );
+      expect(
+        core.calls.where((call) => call.startsWith('setTimeWindow')),
+        isEmpty,
+      );
+      expect(core.storedWindow, NamedWindow.allTime);
+
+      await goTo(tester, 'Settings');
+      await tester.scrollUntilVisible(
+        byKey('time-window-allTime'),
+        100,
+        scrollable: find.descendant(
+          of: byKey('settings-list'),
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.descendant(
+          of: byKey('time-window-allTime'),
+          matching: find.byIcon(Icons.check),
+        ),
+        findsOneWidget,
+      );
+      expect(core.storedWindow, NamedWindow.allTime);
+    });
+
+    testWidgets(
+      'a comparison withheld below the floor shows Rust\'s sentence',
+      (tester) async {
+        final core = profileCore(profileOf([clubView('7i')]));
+        core.profileCompareAnswer = withheldCompare;
+        await pumpApp(tester, core);
+        await enterProfile(tester);
+
+        await tester.tap(byKey('profile-compare'));
+        await tester.pumpAndSettle();
+
+        expect(core.calls.where((call) => call.startsWith('profileCompare')), [
+          'profileCompare aaron thisDay lastWeek',
+        ]);
+        expect(chipSelected(tester, 'profile-compare-left-thisDay'), isTrue);
+        expect(chipSelected(tester, 'profile-compare-right-lastWeek'), isTrue);
+        expect(textAt(tester, byKey('profile-compare-withheld')), withheld);
+        expect(byKey('profile-compare-blend-left'), findsNothing);
+        expect(find.text('0%'), findsNothing);
+        expect(
+          core.calls.where((call) => call.startsWith('setTimeWindow')),
+          isEmpty,
+        );
       },
     );
   });

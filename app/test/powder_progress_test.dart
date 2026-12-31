@@ -14,7 +14,7 @@ import 'package:golf_app/src/state/app_model.dart';
 import 'package:golf_app/src/widgets/strip_painter.dart';
 
 import 'challenge_test.dart' show ScratchFakePhone, hostBridge;
-import 'drill_progress_test.dart' show callsOf, textOf, textsUnder;
+import 'drill_progress_test.dart' show callsOf, reveal, textOf, textsUnder;
 import 'drills_test.dart' show enabled, pumpUntil;
 import 'fakes.dart';
 import 'powder_test.dart' show loopCore;
@@ -206,9 +206,11 @@ void main() {
         findsNothing,
         reason: 'the powder drill\'s view, not the tape\'s',
       );
+      expect(core.calls, contains('getTimeWindow'));
       expect(core.calls.where((c) => c.contains('Progress')), [
-        'powderProgress aaron 7i',
+        'powderProgressForWindow aaron 7i allTime',
       ]);
+      expect(find.textContaining('Baseline:'), findsNothing);
       expect(textOf(tester, 'progress-title'), '7i');
       expect(
         textOf(tester, 'progress-level'),
@@ -304,8 +306,8 @@ void main() {
       expect(find.text(PowderProgressScreen.reading), findsNothing);
       expect(
         textsUnder(tester, 'progress-list'),
-        '7i | Mid irons | 7i | No level yet: the baseline sets it',
-        reason: 'the two picks, then Rust\'s title and level line, and nothing else',
+        '7i | Mid irons | All time | This day | Last week | Last month | Compare | 7i | No level yet: the baseline sets it',
+        reason: 'the two picks, the window chips, Compare, then Rust\'s title and level line, and nothing else',
       );
     },
   );
@@ -320,7 +322,10 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('progress-pick-category')));
       await tester.pumpAndSettle();
-      expect(core.calls.last, 'powderCategoryProgress aaron mid_iron');
+      expect(
+        core.calls.last,
+        'powderCategoryProgressForWindow aaron mid_iron allTime',
+      );
       expect(textOf(tester, 'progress-title'), 'Mid irons');
       expect(find.byKey(const ValueKey('progress-level')), findsNothing);
       expect(find.byKey(const ValueKey('progress-window')), findsNothing);
@@ -349,7 +354,7 @@ void main() {
 
       await tester.tap(find.byKey(const ValueKey('progress-pick-club')));
       await tester.pumpAndSettle();
-      expect(core.calls.last, 'powderProgress aaron 7i');
+      expect(core.calls.last, 'powderProgressForWindow aaron 7i allTime');
       expect(textOf(tester, 'progress-title'), '7i');
       expect(diagram(tester).strip, clubStrip);
       expect(find.byKey(const ValueKey('progress-club-7i')), findsNothing);
@@ -389,6 +394,146 @@ void main() {
       expect(textOf(tester, 'progress-title'), '7i');
     },
   );
+
+  group('the time window', () {
+    const withheld = 'This day has 9 divots; the comparison needs 10.';
+
+    const withheldCompare = PowderCompareView(
+      leftWindow: 'This day',
+      rightWindow: 'Last week',
+      withheld: withheld,
+    );
+
+    const compared = PowderCompareView(
+      leftWindow: 'This day',
+      rightWindow: 'Last week',
+      leftLine:
+          "This day: half within 0.4 in of the low points' centre (estimated)",
+      rightLine:
+          "Last week: half within 0.8 in of the low points' centre (estimated)",
+      changeLine: 'Spread fell 0.4 in.',
+    );
+
+    /// One divot today: the window cut dropped the other two.
+    PowderProgressView oneToday() => PowderProgressView(
+      title: '7i',
+      strip: clubStrip,
+      windowLine:
+          'Window: the divot starts between the line and 2.5 in after it',
+      levelLine: 'Level 3 of 6: 2.5 in',
+      bars: [bars.first],
+      guesstimateNote: guesstimate,
+      estimateNote: estimate,
+      history: clubView().history,
+      clubs: const [],
+    );
+
+    bool chipSelected(WidgetTester tester, String key) =>
+        tester.widget<ChoiceChip>(find.byKey(ValueKey(key))).selected;
+
+    testWidgets('a first open is All time', (tester) async {
+      final core = loopCore([])..powderProgresses['7i'] = clubView();
+      await openProgress(tester, core);
+
+      expect(chipSelected(tester, 'progress-window-allTime'), isTrue);
+      expect(chipSelected(tester, 'progress-window-thisDay'), isFalse);
+      expect(chipSelected(tester, 'progress-window-lastWeek'), isFalse);
+      expect(chipSelected(tester, 'progress-window-lastMonth'), isFalse);
+      expect(core.calls.where((c) => c.startsWith('powderProgressForWindow')), [
+        'powderProgressForWindow aaron 7i allTime',
+      ]);
+      expect(core.calls.where((c) => c.startsWith('setTimeWindow')), isEmpty);
+      expect(diagram(tester).bars, hasLength(3));
+      expect(find.textContaining('Baseline:'), findsNothing);
+    });
+
+    testWidgets('a visit pick cuts the window and does not rewrite Settings', (
+      tester,
+    ) async {
+      final core = loopCore([])..powderProgresses['7i'] = clubView();
+      core.windowPowderProgresses[NamedWindow.thisDay] = {'7i': oneToday()};
+      await openProgress(tester, core);
+      expect(diagram(tester).bars, hasLength(3));
+
+      await tester.tap(find.byKey(const ValueKey('progress-window-thisDay')));
+      await tester.pumpAndSettle();
+
+      expect(chipSelected(tester, 'progress-window-thisDay'), isTrue);
+      expect(chipSelected(tester, 'progress-window-allTime'), isFalse);
+      expect(
+        core.calls.where((c) => c.startsWith('powderProgressForWindow')).last,
+        'powderProgressForWindow aaron 7i thisDay',
+      );
+      expect(diagram(tester).bars, hasLength(1));
+      expect(core.calls.where((c) => c.startsWith('setTimeWindow')), isEmpty);
+      expect(core.storedWindow, NamedWindow.allTime);
+      expect(find.textContaining('Baseline:'), findsNothing);
+    });
+
+    testWidgets(
+      'a comparison withheld below the floor shows Rust\'s sentence',
+      (tester) async {
+        final core = loopCore([])..powderProgresses['7i'] = clubView();
+        core.powderCompareAnswer = withheldCompare;
+        await openProgress(tester, core);
+
+        await tester.tap(find.byKey(const ValueKey('progress-compare')));
+        await tester.pumpAndSettle();
+
+        expect(core.calls.where((c) => c.startsWith('powderCompare')), [
+          'powderCompare aaron 7i thisDay lastWeek',
+        ]);
+        expect(chipSelected(tester, 'powder-compare-left-thisDay'), isTrue);
+        expect(chipSelected(tester, 'powder-compare-right-lastWeek'), isTrue);
+        expect(textOf(tester, 'powder-compare-withheld'), withheld);
+        expect(
+          find.byKey(const ValueKey('powder-compare-left-line')),
+          findsNothing,
+        );
+        expect(find.text('0'), findsNothing);
+        expect(core.calls.where((c) => c.startsWith('setTimeWindow')), isEmpty);
+      },
+    );
+
+    testWidgets('Compare shows each side\'s spread and the change', (
+      tester,
+    ) async {
+      final core = loopCore([])..powderProgresses['7i'] = clubView();
+      core.powderCompareAnswer = compared;
+      await openProgress(tester, core);
+
+      await tester.tap(find.byKey(const ValueKey('progress-compare')));
+      await tester.pumpAndSettle();
+
+      expect(textOf(tester, 'powder-compare-windows'), 'This day · Last week');
+      expect(textOf(tester, 'powder-compare-left-line'), compared.leftLine);
+      expect(textOf(tester, 'powder-compare-right-line'), compared.rightLine);
+      expect(textOf(tester, 'powder-compare-change'), compared.changeLine);
+      expect(
+        find.byKey(const ValueKey('powder-compare-withheld')),
+        findsNothing,
+      );
+    });
+
+    testWidgets('a category Compare uses the pool', (tester) async {
+      final core = loopCore([])
+        ..powderProgresses['7i'] = clubView()
+        ..powderCategoryProgresses['mid_iron'] = midIrons;
+      core.powderCategoryCompareAnswer = compared;
+      await openProgress(tester, core);
+
+      await tester.tap(find.byKey(const ValueKey('progress-pick-category')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('progress-compare')));
+      await tester.pumpAndSettle();
+
+      expect(core.calls.where((c) => c.startsWith('powderCategoryCompare')), [
+        'powderCategoryCompare aaron mid_iron thisDay lastWeek',
+      ]);
+      expect(core.calls.where((c) => c.startsWith('powderCompare')), isEmpty);
+      expect(textOf(tester, 'powder-compare-change'), compared.changeLine);
+    });
+  });
 
   test('a bar\'s row is the card\'s until the bars fill 320 points, then shrinks, to 6 points at the least', () {
     expect(StripDiagram.rowFor(0), 0);
@@ -433,12 +578,17 @@ void main() {
         ..physicalSize = const Size(960, 1704)
         ..devicePixelRatio = 3;
       await tester.pumpAndSettle();
+      await reveal(tester, find.byKey(const ValueKey('progress-strip')));
       expect(diagram(tester).bars, hasLength(60));
       expect(
         tester.getSize(find.byKey(const ValueKey('diagram-bars'))).height,
         60 * StripDiagram.minRow,
       );
       expect(tester.takeException(), isNull);
+      await reveal(
+        tester,
+        find.byKey(const ValueKey('progress-pick-category')),
+      );
       await tester.tap(find.byKey(const ValueKey('progress-pick-category')));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);

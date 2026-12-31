@@ -3,7 +3,8 @@
 //! Outside `api` because the codegen binds what is `pub` there (rule 7). This grades nothing and words
 //! nothing: the grades and the list are `golf_core::profile::run_profile`'s (C23), and every sentence is
 //! a helper of `golf_core::reports::profile`, the one `golf-core profile` itself prints through, but a
-//! club's mean, which is `golf_core::reports::club_profile`'s (below).
+//! club's mean, which is `golf_core::reports::club_profile`'s (below), and a comparison's sentences
+//! (M55 P11), which are `feedback::profile_rules`', because the report prints no comparison.
 //!
 //! # Why [`profile_view`] is `pub` at the crate root
 //!
@@ -55,10 +56,19 @@
 use std::path::Path;
 
 use contracts::bag::Bag;
+use contracts::baseline::{minimum_n, BaselineClaim};
 use contracts::career::CareerCorpus;
+use contracts::club::ClubId;
 use contracts::club_profile::{BagProfile, ClubProfile};
-use contracts::strike::{Blend, GradedProfile, ProfileFinding, Share, TopicGrade};
+use contracts::strike::{
+    Blend, ClubGrades, GradedProfile, PlayerGrades, ProfileFinding, Share, Topic, TopicGrade,
+    RATE_MINIMUM_N,
+};
 use contracts::ContractError;
+use feedback::profile_rules::{
+    blend_side_line, compare_withheld, grade_side_line, number_withheld, share_change_line,
+    spread_change_line, spread_side_line,
+};
 use golf_core::profile::{
     run_profile_and_bag_profile, run_profile_and_bag_profile_for_span_with_tape,
     stored_powder_positions, stored_tape_offsets, stored_towel_positions, ProfileSpan,
@@ -73,8 +83,8 @@ use storage::bag_store::BagStore;
 use storage::corpus::read_corpus;
 
 use crate::api::profile::{
-    BlendView, ClubView, FindingView, NumberRow, PlayerView, ProfileView, ShapeView, ShareView,
-    TopicView,
+    BlendView, ClubView, FindingView, NamedWindow, NumberCompare, NumberRow, PlayerView,
+    ProfileCompareView, ProfileView, ShapeView, ShareView, TopicView,
 };
 use crate::record::one_writer;
 use crate::{engine_versions, Dirs};
@@ -106,6 +116,41 @@ pub(crate) fn graded_for_span(
     };
     let (corpus, bag, tape, powder, towel) = load(root, player_id);
     profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder, &towel)
+}
+
+/// [`graded`] inside a named window. All time is [`graded`]. Every other window is
+/// [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P3]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+pub(crate) fn graded_for_window(
+    root: &str,
+    player_id: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<ProfileView, String> {
+    let now = crate::parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => graded(root, player_id),
+        Some(span) => {
+            let (corpus, bag, tape, powder, towel) = load(root, player_id);
+            profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder, &towel)
+        }
+    }
+}
+
+/// The facade's window as the one `span_for_window` takes. Exhaustive, so a fifth variant
+/// stops the build.
+fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
+    match window {
+        NamedWindow::AllTime => golf_core::window::NamedWindow::AllTime,
+        NamedWindow::ThisDay => golf_core::window::NamedWindow::ThisDay,
+        NamedWindow::LastWeek => golf_core::window::NamedWindow::LastWeek,
+        NamedWindow::LastMonth => golf_core::window::NamedWindow::LastMonth,
+    }
 }
 
 /// The stores, under the one moment the module doc names. Tape, powder and towel are read inside
@@ -296,4 +341,387 @@ fn list_of(list: &[ProfileFinding]) -> (Vec<FindingView>, Vec<FindingView>, Opti
     };
     let nothing = list.is_empty().then(|| NOTHING_LISTED.to_string());
     (side(false), side(true), nothing)
+}
+
+/// Carry, the first of D9's two Profile dispersions.
+const CARRY: &str = "carry_distance_yds";
+/// Start-line offline, the second. Profile's number rows show `start_line_deg`; the plan named
+/// offline, which is this metric, held on the club's bag profile.
+const OFFLINE: &str = "start_line_offline_yds";
+
+/// [`crate::api::profile::profile_compare`] and [`crate::api::profile::profile_club_compare`]'s
+/// body. Writes nothing. [M55 P11]
+///
+/// Each side is one `span_for_window` call, then the same graded profile that window's read
+/// builds. All time is today's all-time profile. The window is the caller's; the store is not
+/// read.
+pub(crate) fn compare(
+    root: &str,
+    player_id: &str,
+    club: Option<&str>,
+    left: NamedWindow,
+    right: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<ProfileCompareView, String> {
+    let now = crate::parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    let club = club.map(crate::club_id).transpose()?;
+    let (corpus, bag, tape, powder, towel) = load(root, player_id);
+    let left_built = build_window(
+        &corpus,
+        bag.as_ref(),
+        left,
+        now,
+        offset,
+        &tape,
+        &powder,
+        &towel,
+    )?;
+    let right_built = build_window(
+        &corpus,
+        bag.as_ref(),
+        right,
+        now,
+        offset,
+        &tape,
+        &powder,
+        &towel,
+    )?;
+    Ok(compare_built(left, right, club, &left_built, &right_built))
+}
+
+/// One window's graded profile and the bag profile it was built from. All time is no cut.
+fn build_window(
+    corpus: &CareerCorpus,
+    bag: Option<&Bag>,
+    window: NamedWindow,
+    now: contracts::Timestamp,
+    offset: i16,
+    tape: &[analysis::strike::TapeOffset],
+    powder: &[analysis::strike::PowderPosition],
+    towel: &[analysis::strike::TowelPosition],
+) -> Result<(GradedProfile, BagProfile), String> {
+    let span = golf_core::window::span_for_window(core_window(window), now, offset);
+    run_profile_and_bag_profile_for_span_with_tape(corpus, bag, span, tape, powder, towel).map_err(
+        |refused| {
+            format!(
+                "the graded profile failed its own check, {refused}. That is a bug in a builder, not a \
+             fact about the golfer."
+            )
+        },
+    )
+}
+
+/// The four titles Compare names a window by. Exhaustive, so a fifth variant stops the build.
+fn window_title(window: NamedWindow) -> &'static str {
+    match window {
+        NamedWindow::AllTime => "All time",
+        NamedWindow::ThisDay => "This day",
+        NamedWindow::LastWeek => "Last week",
+        NamedWindow::LastMonth => "Last month",
+    }
+}
+
+fn compare_built(
+    left: NamedWindow,
+    right: NamedWindow,
+    club: Option<ClubId>,
+    left_built: &(GradedProfile, BagProfile),
+    right_built: &(GradedProfile, BagProfile),
+) -> ProfileCompareView {
+    let left_title = window_title(left);
+    let right_title = window_title(right);
+    let (left_n, right_n, blend, topics, carry, offline) = match club {
+        None => {
+            let left_grades = &left_built.0.player.grades;
+            let right_grades = &right_built.0.player.grades;
+            (
+                usize_n(left_grades.n_shots),
+                usize_n(right_grades.n_shots),
+                compare_blend(
+                    left_title,
+                    right_title,
+                    left_grades.blend.as_ref(),
+                    right_grades.blend.as_ref(),
+                    left_grades,
+                    right_grades,
+                ),
+                compare_topics(
+                    left_title,
+                    right_title,
+                    &left_grades.topics,
+                    &right_grades.topics,
+                ),
+                None,
+                None,
+            )
+        }
+        Some(club) => {
+            let left_grades = club_grades(&left_built.0, club);
+            let right_grades = club_grades(&right_built.0, club);
+            (
+                left_grades.map(|g| usize_n(g.n_shots)).unwrap_or(0),
+                right_grades.map(|g| usize_n(g.n_shots)).unwrap_or(0),
+                compare_blend(
+                    left_title,
+                    right_title,
+                    left_grades.and_then(|g| g.blend.as_ref()),
+                    right_grades.and_then(|g| g.blend.as_ref()),
+                    left_grades,
+                    right_grades,
+                ),
+                compare_topics(
+                    left_title,
+                    right_title,
+                    left_grades.map(|g| g.topics.as_slice()).unwrap_or(&[]),
+                    right_grades.map(|g| g.topics.as_slice()).unwrap_or(&[]),
+                ),
+                Some(compare_spread(
+                    left_title,
+                    right_title,
+                    "Carry",
+                    CARRY,
+                    spread_of(&left_built.1, club, CARRY),
+                    spread_of(&right_built.1, club, CARRY),
+                )),
+                Some(compare_spread(
+                    left_title,
+                    right_title,
+                    "Offline",
+                    OFFLINE,
+                    spread_of(&left_built.1, club, OFFLINE),
+                    spread_of(&right_built.1, club, OFFLINE),
+                )),
+            )
+        }
+    };
+    ProfileCompareView {
+        left_window: left_title.to_string(),
+        right_window: right_title.to_string(),
+        club: club.map(|club| club.as_str().to_string()),
+        blend,
+        topics,
+        carry,
+        offline,
+        withheld: compare_withheld((left_title, left_n), (right_title, right_n)),
+    }
+}
+
+fn club_grades(profile: &GradedProfile, club: ClubId) -> Option<&ClubGrades> {
+    profile
+        .clubs
+        .iter()
+        .find(|graded| graded.grades.club == club)
+        .map(|graded| &graded.grades)
+}
+
+fn usize_n(n: i64) -> usize {
+    usize::try_from(n).unwrap_or(0)
+}
+
+/// Blend is withheld when either side has none.
+fn compare_blend(
+    left_title: &str,
+    right_title: &str,
+    left: Option<&Blend>,
+    right: Option<&Blend>,
+    left_n: impl BlendCount,
+    right_n: impl BlendCount,
+) -> NumberCompare {
+    // A blend has no n of its own: it is absent when no topic is graded. A side with no blend
+    // is short of the share floor even when it holds 10 shots that graded nothing.
+    let need = usize_n(RATE_MINIMUM_N);
+    let left_have = if left.is_some() {
+        need
+    } else {
+        left_n.shot_count().min(need.saturating_sub(1))
+    };
+    let right_have = if right.is_some() {
+        need
+    } else {
+        right_n.shot_count().min(need.saturating_sub(1))
+    };
+    let withheld = number_withheld(
+        (left_title, left_have),
+        (right_title, right_have),
+        need,
+        "shot",
+        "shots",
+    );
+    let left_mean = left.map(|blend| blend.mean);
+    let right_mean = right.map(|blend| blend.mean);
+    number_compare(
+        "blend",
+        left_mean,
+        right_mean,
+        left_mean.map(|mean| blend_side_line(left_title, mean)),
+        right_mean.map(|mean| blend_side_line(right_title, mean)),
+        withheld,
+        |from, to| share_change_line("Blend", from, to),
+    )
+}
+
+trait BlendCount {
+    fn shot_count(&self) -> usize;
+}
+
+impl BlendCount for &ClubGrades {
+    fn shot_count(&self) -> usize {
+        usize_n(self.n_shots)
+    }
+}
+
+impl BlendCount for &PlayerGrades {
+    fn shot_count(&self) -> usize {
+        usize_n(self.n_shots)
+    }
+}
+
+impl BlendCount for Option<&ClubGrades> {
+    fn shot_count(&self) -> usize {
+        self.map(|grades| usize_n(grades.n_shots)).unwrap_or(0)
+    }
+}
+
+fn compare_topics(
+    left_title: &str,
+    right_title: &str,
+    left: &[TopicGrade],
+    right: &[TopicGrade],
+) -> Vec<NumberCompare> {
+    Topic::ALL
+        .into_iter()
+        .filter(|topic| {
+            left.iter().any(|grade| grade.topic == *topic)
+                || right.iter().any(|grade| grade.topic == *topic)
+        })
+        .map(|topic| {
+            compare_topic(
+                left_title,
+                right_title,
+                topic,
+                left.iter().find(|grade| grade.topic == topic),
+                right.iter().find(|grade| grade.topic == topic),
+            )
+        })
+        .collect()
+}
+
+fn compare_topic(
+    left_title: &str,
+    right_title: &str,
+    topic: Topic,
+    left: Option<&TopicGrade>,
+    right: Option<&TopicGrade>,
+) -> NumberCompare {
+    let name = topic_name(topic);
+    let left_share = left.and_then(|grade| grade.grade.graded().map(|rate| rate.share));
+    let right_share = right.and_then(|grade| grade.grade.graded().map(|rate| rate.share));
+    let left_n = left.map(|grade| usize_n(grade.grade.n())).unwrap_or(0);
+    let right_n = right.map(|grade| usize_n(grade.grade.n())).unwrap_or(0);
+    let need = usize_n(RATE_MINIMUM_N);
+    let withheld = number_withheld(
+        (left_title, left_n),
+        (right_title, right_n),
+        need,
+        "judged shot",
+        "judged shots",
+    );
+    number_compare(
+        topic.as_str(),
+        left_share,
+        right_share,
+        left_share.map(|share| grade_side_line(left_title, &name, share)),
+        right_share.map(|share| grade_side_line(right_title, &name, share)),
+        withheld,
+        |from, to| share_change_line(&capitalise(&name), from, to),
+    )
+}
+
+fn spread_of(bag: &BagProfile, club: ClubId, metric: &str) -> (usize, Option<f64>, String) {
+    let Some(profile) = bag.profile_for(club) else {
+        return (0, None, "yards".to_string());
+    };
+    if let Some(dispersion) = profile.dispersion.get(metric) {
+        return (
+            usize_n(dispersion.n),
+            dispersion.sd,
+            dispersion.unit.clone(),
+        );
+    }
+    if let Some(baseline) = profile.metrics.get(metric) {
+        return (usize_n(baseline.n), baseline.sd, baseline.unit.clone());
+    }
+    (0, None, "yards".to_string())
+}
+
+fn compare_spread(
+    left_title: &str,
+    right_title: &str,
+    what: &str,
+    metric: &str,
+    left: (usize, Option<f64>, String),
+    right: (usize, Option<f64>, String),
+) -> NumberCompare {
+    let need = usize_n(minimum_n(metric, BaselineClaim::Spread));
+    let withheld = number_withheld(
+        (left_title, left.0),
+        (right_title, right.0),
+        need,
+        "shot",
+        "shots",
+    );
+    let unit = if left.2.is_empty() {
+        right.2.clone()
+    } else {
+        left.2.clone()
+    };
+    let label = what.to_lowercase();
+    number_compare(
+        metric,
+        left.1,
+        right.1,
+        left.1
+            .map(|sd| spread_side_line(left_title, &label, sd, &unit)),
+        right
+            .1
+            .map(|sd| spread_side_line(right_title, &label, sd, &unit)),
+        withheld,
+        |from, to| spread_change_line(&format!("{what} spread"), from, to, &unit),
+    )
+}
+
+fn number_compare(
+    name: &str,
+    left: Option<f64>,
+    right: Option<f64>,
+    left_line: Option<String>,
+    right_line: Option<String>,
+    withheld: Option<String>,
+    change_line: impl Fn(f64, f64) -> String,
+) -> NumberCompare {
+    let (change, change_line) = match (withheld.as_ref(), left, right) {
+        (None, Some(from), Some(to)) => (Some(to - from), Some(change_line(from, to))),
+        _ => (None, None),
+    };
+    NumberCompare {
+        name: name.to_string(),
+        left,
+        right,
+        left_line,
+        right_line,
+        change,
+        change_line,
+        withheld,
+    }
+}
+
+fn capitalise(name: &str) -> String {
+    let mut chars = name.chars();
+    match chars.next() {
+        Some(first) => first.to_uppercase().collect::<String>() + chars.as_str(),
+        None => String::new(),
+    }
 }

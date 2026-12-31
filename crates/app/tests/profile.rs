@@ -21,8 +21,8 @@ use std::thread;
 
 use app::api::history::{delete_shot, set_shot_club, set_shot_mishit, MishitVerdict};
 use app::api::profile::{
-    graded_profile, graded_profile_for_span, BlendView, ClubView, FindingView, NumberRow,
-    PlayerView, ProfileView, ShapeView, ShareView, TopicView,
+    graded_profile, graded_profile_for_span, graded_profile_for_window, BlendView, ClubView,
+    FindingView, NamedWindow, NumberRow, PlayerView, ProfileView, ShapeView, ShareView, TopicView,
 };
 use app::api::record::{record_photo, PhotoIn, RecordStatus, ShotCard};
 use app::api::review::{correct_shot, FieldEdit};
@@ -1043,6 +1043,17 @@ impl Phone {
     }
 
     fn feed(&self, id: &str) -> ShotCard {
+        self.feed_at_now(id, TAKEN, NOW)
+    }
+
+    fn feed_at(&self, id: &str, captured_at: &str) -> ShotCard {
+        // The corpus stamps `created_at` from `now`, and the profile's window cuts that stamp.
+        // A shot recorded today and captured yesterday would still be today's, so this helper
+        // records at the same instant it captures.
+        self.feed_at_now(id, captured_at, captured_at)
+    }
+
+    fn feed_at_now(&self, id: &str, captured_at: &str, now: &str) -> ShotCard {
         let tmp = self.dir.path().join("tmp");
         fs::create_dir_all(&tmp).expect("tmp");
         let to = tmp.join(format!("{id}.jpg"));
@@ -1052,8 +1063,8 @@ impl Phone {
             root: self.root.clone(),
             path: to.display().to_string(),
             boxes_json: fs::read_to_string(boxes).expect("the capture's boxes"),
-            captured_at: TAKEN.to_string(),
-            now: NOW.to_string(),
+            captured_at: captured_at.to_string(),
+            now: now.to_string(),
             challenge_call: None,
         })
         .expect("a recorded photo");
@@ -1210,6 +1221,46 @@ fn a_drill_and_another_golfers_shot_count_for_nothing_here() {
     assert_eq!(player_of(&view).n_shots, 1);
     let beth = graded_profile(phone.root.clone(), "beth".to_string()).expect("a profile");
     assert_eq!(player_of(&beth).n_shots, 1);
+}
+
+/// A shot outside This day is out of that window's profile and still in All time. The all-time
+/// window matches today's `graded_profile`. Player grades take the same cut (D13). provisional:
+/// pasted copies. [M55 P3]
+#[test]
+fn profile_this_day_drops_a_shot_outside_and_all_time_keeps_it() {
+    let phone = Phone::new();
+    phone.feed_at("IMG_2889", "2026-11-03T20:42:00-05:00");
+    phone.feed_at("IMG_2891", TAKEN);
+
+    let all_time = phone.profile();
+    assert_eq!(all_time.clubs[0].n_shots, 2);
+    assert_eq!(player_of(&all_time).n_shots, 2);
+
+    let named_all = graded_profile_for_window(
+        phone.root.clone(),
+        "aaron".to_string(),
+        NamedWindow::AllTime,
+        NOW.to_string(),
+        -300,
+    )
+    .expect("the all-time window");
+    assert_eq!(named_all, all_time, "All time is today's graded_profile");
+
+    let today = graded_profile_for_window(
+        phone.root.clone(),
+        "aaron".to_string(),
+        NamedWindow::ThisDay,
+        NOW.to_string(),
+        -300,
+    )
+    .expect("this day's profile");
+    assert_eq!(today.clubs.len(), 1);
+    assert_eq!(today.clubs[0].n_shots, 1, "yesterday is out of This day");
+    assert_eq!(
+        player_of(&today).n_shots,
+        1,
+        "the player takes the same cut"
+    );
 }
 
 /// What a person does on a shot's detail screen reaches the profile through the stores, each by the rule it

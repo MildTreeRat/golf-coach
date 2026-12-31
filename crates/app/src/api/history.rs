@@ -1,11 +1,12 @@
 //! What the History tab and a shot's detail screen show, as plain data [M38 P9], and what a person can
 //! do to a shot from there [M38 P10].
 //!
-//! The shapes Dart sees and six one-line calls (rule 7). `crate::history` holds what they read and in
+//! The shapes Dart sees and seven one-line calls (rule 7). `crate::history` holds what they read and in
 //! what order, whose words each sentence is, and what each writer moves. **A row is every entry, drills
 //! and refused ones included**, because History is where a person finds a shot the numbers do not count
 //! and asks why.
 
+use crate::api::profile::NamedWindow;
 use crate::api::record::ShotCard;
 use crate::api::setup::{PracticeMode, TargetShape};
 
@@ -122,6 +123,25 @@ pub struct UnscoredRow {
 /// only a build whose device table has lost a tile.
 pub fn list_sessions(root: String, player_id: String) -> Result<Vec<SessionView>, String> {
     crate::history::list(&root, &player_id)
+}
+
+/// [`list_sessions`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P4]
+///
+/// All time is [`list_sessions`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. A row is kept when the stamp it already sorts by is inside:
+/// `shot.timestamp` when a shot is held, `manifest.created_at` when none is. The window is the
+/// caller's, not the saved default: a visit pick does not read `.app/time_window.json`. A session
+/// whose rows all fall outside is omitted, as a session with none of this golfer's is. A time that
+/// is not RFC 3339 with an offset is the refusal, as every other `now` is.
+pub fn list_sessions_for_window(
+    root: String,
+    player_id: String,
+    window: NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<Vec<SessionView>, String> {
+    crate::history::list_for_window(&root, &player_id, window, &now, offset_minutes)
 }
 
 /// One shot's detail. `Err` is an entry that is not on this phone, and everything an entry can have

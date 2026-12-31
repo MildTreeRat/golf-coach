@@ -207,6 +207,15 @@
 //! - **A club's view is also one physical club's** (since M45 P26): the club view's right drawer
 //!   cuts the strikes and the judged blocks to the club's stint ([`stint_progress`]) and draws them
 //!   through the builder `powder_progress` uses.
+//! - **A named window cuts the diagram** (M55 P8, P9): `powder_progress_for_window` and
+//!   `powder_category_progress_for_window` keep a divot whose `captured_at` is inside
+//!   `span_for_window`'s closed span. A club's window, level line and judged history stay the
+//!   club's current drill, because the ladder still scores the baseline. A category has no judged
+//!   history of its own; its clubs' level rows stay current.
+//! - **Two named windows compare** (M55 P10): `powder_compare` and `powder_category_compare` take
+//!   each side as one `span_for_window` call, then that club's divots or the category pool cut on
+//!   `captured_at`. The spread is `analysis::powder::low_point_spread`. Withheld if either side
+//!   has fewer than 10 divots, naming which.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -215,7 +224,9 @@ use std::path::{Path, PathBuf};
 
 use analysis::drill::level_or_widest;
 use analysis::gear::{blocks_of, Credits, Stint};
-use analysis::powder::{ball_first, inside, judge_block, low_point_estimate, start_level};
+use analysis::powder::{
+    ball_first, inside, judge_block, low_point_estimate, low_point_spread, start_level,
+};
 use contracts::club::{category_of, ClubId};
 use contracts::drill::{crop_file, strike_id, LevelEntry, BLOCK_SIZE};
 use contracts::intent::ClubCategory;
@@ -227,10 +238,10 @@ use contracts::powder::{
 use contracts::Timestamp;
 use feedback::drill_rules::{category_name, skipped_lines, NO_LEVEL, NO_LEVEL_YET};
 use feedback::powder_rules::{
-    ball_first_line, baseline_progress, baseline_tip, block_result, ladder_progress, level_line,
-    low_point_line, stage_name, strike_line, window_line, window_text, window_verdict,
-    ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END,
-    TAP_START, TARGET_SIDE, WHICH_DIRECTION,
+    ball_first_line, baseline_progress, baseline_tip, block_result, compare_side_line,
+    compare_withheld, ladder_progress, level_line, low_point_line, spread_change_line, stage_name,
+    strike_line, window_line, window_text, window_verdict, ESTIMATE_NOTE, GUESSTIMATE_NOTE,
+    LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END, TAP_START, TARGET_SIDE, WHICH_DIRECTION,
 };
 use impact::powder::{self as reader, PowderRefusal, STRIP_WIDTH_PX};
 use impact::Frame;
@@ -240,16 +251,18 @@ use storage::drill_store::PowderStore;
 use storage::StoreError;
 
 use crate::api::powder::{
-    PhotoTap, PowderBar, PowderClubRow, PowderClubView, PowderHistoryRow, PowderIn, PowderOutcome,
-    PowderProgressView, PowderStage as StageView, PowderStatus, PowderStrikeCard, PowderView,
-    StripSpan, StripView,
+    PhotoTap, PowderBar, PowderClubRow, PowderClubView, PowderCompareView, PowderHistoryRow,
+    PowderIn, PowderOutcome, PowderProgressView, PowderStage as StageView, PowderStatus,
+    PowderStrikeCard, PowderView, StripSpan, StripView,
 };
+use crate::api::profile::NamedWindow;
 use crate::drill::{
     decode_raw, golfer_hand, jpeg, write_file, TakenPhoto, CROP_JPEG_QUALITY, UNREADABLE,
     UNREADABLE_PROGRESS,
 };
 use crate::record::one_writer;
 use crate::{club_id, parse_now, state, Dirs, Ladder};
+use golf_core::profile::ProfileSpan;
 
 /// The pending strikes' directory, under `Dirs::app` (the module doc), apart from the tape's.
 pub const PENDING_DIR: &str = "powder_pending";
@@ -1436,28 +1449,82 @@ pub(crate) fn club_progress(
     player_id: &str,
     club: &str,
 ) -> Result<PowderProgressView, String> {
+    club_progress_cut(root, player_id, club, None)
+}
+
+/// [`club_progress`] inside a named window. All time is [`club_progress`]. Every other window is
+/// [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P8]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+/// The cut is the strike's `captured_at`. A stamp at either end is inside.
+pub(crate) fn club_progress_for_window(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<PowderProgressView, String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => club_progress(root, player_id, club),
+        Some(span) => club_progress_cut(root, player_id, club, Some(span)),
+    }
+}
+
+/// The facade's window as the one `span_for_window` takes. Exhaustive, so a fifth variant
+/// stops the build.
+fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
+    match window {
+        NamedWindow::AllTime => golf_core::window::NamedWindow::AllTime,
+        NamedWindow::ThisDay => golf_core::window::NamedWindow::ThisDay,
+        NamedWindow::LastWeek => golf_core::window::NamedWindow::LastWeek,
+        NamedWindow::LastMonth => golf_core::window::NamedWindow::LastMonth,
+    }
+}
+
+/// The walk [`club_progress`] and [`club_progress_for_window`] share. `span` of `None` is all time.
+fn club_progress_cut(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    span: Option<ProfileSpan>,
+) -> Result<PowderProgressView, String> {
     let _one_at_a_time = one_writer();
     let club = club_id(club)?;
     if !offers(category_of(club)) {
         return Err(format!("{NOT_OFFERED} ({club})."));
     }
     let record = Record::read(Path::new(root), player_id)?;
-    let strikes: Vec<&PowderStrike> = record
+    let all: Vec<&PowderStrike> = record
         .strikes
         .iter()
         .filter(|strike| strike.club == club)
+        .collect();
+    let strikes: Vec<&PowderStrike> = all
+        .iter()
+        .copied()
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
         .collect();
     let held = record
         .state
         .as_ref()
         .and_then(|state| state.clubs.get(&club));
-    Ok(club_view(
+    let judged = held.map(|held| held.history.as_slice()).unwrap_or_default();
+    let mut view = club_view(
         &record,
         club,
         &strikes,
         held.and_then(|held| held.level),
-        held.map(|held| held.history.as_slice()).unwrap_or_default(),
-    ))
+        judged,
+    );
+    // History names a judged block from the strikes it holds. A window that dropped those
+    // strikes would leave the stage blank, so the lookup stays on every strike of the club.
+    view.history = history(judged, &all);
+    Ok(view)
 }
 
 /// One club's progress over `strikes`, the club's own in store order, at `level`, with `judged`'s
@@ -1516,6 +1583,41 @@ pub(crate) fn category_progress(
     player_id: &str,
     category: &str,
 ) -> Result<PowderProgressView, String> {
+    category_progress_cut(root, player_id, category, None)
+}
+
+/// [`category_progress`] inside a named window. All time is [`category_progress`]. Every other
+/// window is [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P9]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+/// The cut is the strike's `captured_at`. A stamp at either end is inside.
+pub(crate) fn category_progress_for_window(
+    root: &str,
+    player_id: &str,
+    category: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<PowderProgressView, String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => category_progress(root, player_id, category),
+        Some(span) => category_progress_cut(root, player_id, category, Some(span)),
+    }
+}
+
+/// The walk [`category_progress`] and [`category_progress_for_window`] share. `span` of `None` is
+/// all time. A category has no judged history of its own; its clubs' level rows stay current, as a
+/// club's window and level line do.
+fn category_progress_cut(
+    root: &str,
+    player_id: &str,
+    category: &str,
+    span: Option<ProfileSpan>,
+) -> Result<PowderProgressView, String> {
     let _one_at_a_time = one_writer();
     let wire = category;
     let category: ClubCategory = serde_json::from_value(serde_json::Value::from(wire))
@@ -1524,10 +1626,15 @@ pub(crate) fn category_progress(
         return Err(format!("{NOT_OFFERED} ({wire})."));
     }
     let record = Record::read(Path::new(root), player_id)?;
+    // Pooled across clubs, store order is not quite photo order: a strike waiting for a tap is
+    // stored when it is resolved, which can follow another club's photo (the tape's reason).
+    // So the pool is put in the order the photos were taken, stably, before the diagram draws.
+    // The window cuts that pool on `captured_at`; a stamp at either end is inside.
     let mut strikes: Vec<&PowderStrike> = record
         .strikes
         .iter()
         .filter(|strike| category_of(strike.club) == category)
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
         .collect();
     strikes.sort_by_key(|strike| strike.captured_at);
     let mut view = progress(
@@ -1551,6 +1658,149 @@ pub(crate) fn category_progress(
             .collect();
     }
     Ok(view)
+}
+
+/// The four titles Compare names a window by. Exhaustive, so a fifth variant stops the build.
+fn window_title(window: NamedWindow) -> &'static str {
+    match window {
+        NamedWindow::AllTime => "All time",
+        NamedWindow::ThisDay => "This day",
+        NamedWindow::LastWeek => "Last week",
+        NamedWindow::LastMonth => "Last month",
+    }
+}
+
+/// How many of `strikes` have an estimated low point: a read or picked divot. The floor of 10 is
+/// this count, as [`low_point_spread`] takes.
+fn divot_count(strikes: &[&PowderStrike]) -> usize {
+    strikes
+        .iter()
+        .filter(|strike| low_point_estimate(strike).is_some())
+        .count()
+}
+
+/// The comparison of two windows' low-point spreads. Withheld if either side is short, naming
+/// which.
+fn compare_spreads(
+    left: NamedWindow,
+    right: NamedWindow,
+    left_strikes: &[&PowderStrike],
+    right_strikes: &[&PowderStrike],
+) -> PowderCompareView {
+    let left_n = divot_count(left_strikes);
+    let right_n = divot_count(right_strikes);
+    let left_title = window_title(left);
+    let right_title = window_title(right);
+    let left_spread = low_point_spread(left_strikes.iter().copied());
+    let right_spread = low_point_spread(right_strikes.iter().copied());
+    let withheld = compare_withheld((left_title, left_n), (right_title, right_n));
+    let (change, change_line) = match (withheld.as_ref(), left_spread, right_spread) {
+        (None, Some(from), Some(to)) => (Some(to - from), Some(spread_change_line(from, to))),
+        _ => (None, None),
+    };
+    PowderCompareView {
+        left_window: left_title.to_string(),
+        right_window: right_title.to_string(),
+        left_spread,
+        right_spread,
+        left_line: left_spread.map(|spread| compare_side_line(left_title, spread)),
+        right_line: right_spread.map(|spread| compare_side_line(right_title, spread)),
+        change,
+        change_line,
+        withheld,
+    }
+}
+
+/// `now` and the offset as each windowed read takes them, even for All time, so a caller cannot
+/// pass a time the rest of the facade would refuse.
+fn window_now(now: &str, offset_minutes: i64) -> Result<(Timestamp, i16), String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    Ok((now, offset))
+}
+
+/// A club's strikes inside `window`, in store order, as [`club_progress_cut`] keeps them.
+fn club_strikes_in_window<'a>(
+    record: &'a Record,
+    club: ClubId,
+    window: NamedWindow,
+    now: Timestamp,
+    offset: i16,
+) -> Vec<&'a PowderStrike> {
+    let span = golf_core::window::span_for_window(core_window(window), now, offset);
+    record
+        .strikes
+        .iter()
+        .filter(|strike| strike.club == club)
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
+        .collect()
+}
+
+/// A category's pooled strikes inside `window`, in photo order, as [`category_progress_cut`]
+/// keeps them.
+fn category_strikes_in_window<'a>(
+    record: &'a Record,
+    category: ClubCategory,
+    window: NamedWindow,
+    now: Timestamp,
+    offset: i16,
+) -> Vec<&'a PowderStrike> {
+    let span = golf_core::window::span_for_window(core_window(window), now, offset);
+    let mut strikes: Vec<&PowderStrike> = record
+        .strikes
+        .iter()
+        .filter(|strike| category_of(strike.club) == category)
+        .filter(|strike| span.is_none_or(|span| span.contains(strike.captured_at)))
+        .collect();
+    strikes.sort_by_key(|strike| strike.captured_at);
+    strikes
+}
+
+/// [`crate::api::powder::powder_compare`]'s body. Writes nothing. [M55 P10]
+pub(crate) fn club_compare(
+    root: &str,
+    player_id: &str,
+    club: &str,
+    left: NamedWindow,
+    right: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<PowderCompareView, String> {
+    let _one_at_a_time = one_writer();
+    let (now, offset) = window_now(now, offset_minutes)?;
+    let club = club_id(club)?;
+    if !offers(category_of(club)) {
+        return Err(format!("{NOT_OFFERED} ({club})."));
+    }
+    let record = Record::read(Path::new(root), player_id)?;
+    let left_strikes = club_strikes_in_window(&record, club, left, now, offset);
+    let right_strikes = club_strikes_in_window(&record, club, right, now, offset);
+    Ok(compare_spreads(left, right, &left_strikes, &right_strikes))
+}
+
+/// [`crate::api::powder::powder_category_compare`]'s body. Writes nothing. [M55 P10]
+pub(crate) fn category_compare(
+    root: &str,
+    player_id: &str,
+    category: &str,
+    left: NamedWindow,
+    right: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<PowderCompareView, String> {
+    let _one_at_a_time = one_writer();
+    let (now, offset) = window_now(now, offset_minutes)?;
+    let wire = category;
+    let category: ClubCategory = serde_json::from_value(serde_json::Value::from(wire))
+        .map_err(|_| format!("'{wire}' is not a club category"))?;
+    if !offers(category) {
+        return Err(format!("{NOT_OFFERED} ({wire})."));
+    }
+    let record = Record::read(Path::new(root), player_id)?;
+    let left_strikes = category_strikes_in_window(&record, category, left, now, offset);
+    let right_strikes = category_strikes_in_window(&record, category, right, now, offset);
+    Ok(compare_spreads(left, right, &left_strikes, &right_strikes))
 }
 
 // --- Pending strikes ------------------------------------------------------------------------------

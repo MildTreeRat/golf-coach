@@ -25,12 +25,20 @@ enum ProgressShows { dots, heat }
 
 /// A club's impact drill progress, or its category's (D10 and D13). [M46 P25]
 ///
-/// **Everything about a strike is Rust's** (rule 8): `drill_progress` and `category_progress` hand
-/// over the label's outline, every dot and whether it was aimed off centre, the level's circle, the
-/// pattern's centre and spread, the heat map's grid, every line and every sentence saying what is not
-/// shown yet, each in the label's own frame (C20). So this places nothing, counts nothing and decides
-/// no absence: a pattern or a heat map Rust withholds shows Rust's sentence in its place, never an
-/// estimate, and a stage Rust no longer knows is left blank.
+/// **Everything about a strike is Rust's** (rule 8): `drill_progress_for_window` and
+/// `category_progress_for_window` hand over the label's outline, every dot and whether it was aimed
+/// off centre, the level's circle, the pattern's centre and spread, the heat map's grid, every line
+/// and every sentence saying what is not shown yet, each in the label's own frame (C20). So this
+/// places nothing, counts nothing and decides no absence: a pattern or a heat map Rust withholds
+/// shows Rust's sentence in its place, never an estimate, and a stage Rust no longer knows is left
+/// blank.
+///
+/// **Each visit opens at the saved default** (`getTimeWindow`). A pick on this screen lasts for the
+/// visit and does not call `setTimeWindow` (D6). The view is the windowed read at that window,
+/// `now` and the phone's offset east of UTC. Compare takes any two windows, defaulting to This day
+/// vs Last week (D8), and shows Rust's sentences: a withhold, each side's line, and the change.
+/// Dart works out no millimetre (C4). The heat map from 10 is Rust's floor on that window's
+/// strikes (D10). Progress never carried the baseline count; Improve still shows it (D7).
 ///
 /// **The selector** is the club and its category, by `DrillClubView`'s names, since the category is the
 /// club's roll-up and the club is where the golfer came from. A category lists its clubs' levels over
@@ -77,6 +85,9 @@ class DrillProgressScreen extends StatefulWidget {
   /// The club's strikes, numbered by when each photo was taken (the M47 plan's D4). [M47 P7]
   static const strikesTitle = 'Strikes';
 
+  /// Dart's own control label, under rule 8: none is about a value.
+  static const compare = 'Compare';
+
   @override
   State<DrillProgressScreen> createState() => _DrillProgressScreenState();
 }
@@ -97,6 +108,12 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
   /// Each read's number. Only the latest's answer is shown, since a pick can be tapped while one is out.
   int _ticket = 0;
 
+  /// The window this visit is showing. Null until the first `getTimeWindow` answers.
+  NamedWindow? _window;
+
+  /// Rust's heading, hint and titles for the four windows. The titles are the picker's words.
+  TimeWindowView? _windows;
+
   @override
   void initState() {
     super.initState();
@@ -108,21 +125,35 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
     final ticket = ++_ticket;
     final category = _category;
     try {
+      // The saved default, and the titles the picker shows. A visit pick keeps
+      // its window. A bad stored value is an error, not All time.
+      final windows = await model.core.getTimeWindow(root: model.root);
+      final window = _window ?? windows.window;
+      final now = model.now();
+      final offsetMinutes = model.clock().timeZoneOffset.inMinutes;
       final view = category
-          ? await model.core.categoryProgress(
+          ? await model.core.categoryProgressForWindow(
               root: model.root,
               playerId: widget.playerId,
               category: widget.club.category,
+              window: window,
+              now: now,
+              offsetMinutes: offsetMinutes,
             )
-          : await model.core.drillProgress(
+          : await model.core.drillProgressForWindow(
               root: model.root,
               playerId: widget.playerId,
               club: widget.club.club,
+              window: window,
+              now: now,
+              offsetMinutes: offsetMinutes,
             );
       if (mounted && ticket == _ticket) {
         setState(() {
           _view = view;
           _viewIsCategory = category;
+          _windows = windows;
+          _window = window;
           _problem = null;
         });
       }
@@ -143,6 +174,32 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
       _problem = null;
     });
     _read();
+  }
+
+  /// A pick for this visit. It does not write Settings (D6).
+  void _pickWindow(NamedWindow window) {
+    if (window == _window) {
+      return;
+    }
+    _window = window;
+    _read();
+  }
+
+  /// Compare the club, or its category when that is the pick. Default picks
+  /// are This day vs Last week (D8).
+  void _openCompare() {
+    final windows = _windows;
+    if (windows == null) {
+      return;
+    }
+    showTapeCompare(
+      context,
+      model: widget.model,
+      playerId: widget.playerId,
+      club: widget.club.club,
+      category: _category ? widget.club.category : null,
+      choices: windows.choices,
+    );
   }
 
   @override
@@ -177,6 +234,7 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
               ],
             ),
           ),
+          _windowBar(),
           if (problem != null)
             ProgressNotice(
               key: const ValueKey('progress-problem'),
@@ -188,6 +246,44 @@ class _DrillProgressScreenState extends State<DrillProgressScreen> {
             const ProgressPlain(text: DrillProgressScreen.reading)
           else
             ..._progress(context, view),
+        ],
+      ),
+    );
+  }
+
+  /// The four windows and Compare. Titles are Rust's. A tap is a visit pick.
+  Widget _windowBar() {
+    final windows = _windows;
+    final window = _window;
+    if (windows == null || window == null) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 8, 8, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final choice in windows.choices)
+                ChoiceChip(
+                  key: ValueKey('progress-window-${choice.window.name}'),
+                  label: Text(choice.title),
+                  selected: choice.window == window,
+                  onSelected: (_) => _pickWindow(choice.window),
+                ),
+            ],
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              key: const ValueKey('progress-compare'),
+              onPressed: _openCompare,
+              child: const Text(DrillProgressScreen.compare),
+            ),
+          ),
         ],
       ),
     );
@@ -409,3 +505,188 @@ class _StrikeRowView extends StatelessWidget {
     );
   }
 }
+
+/// Compare two windows of a club, or of [category] when it is set. [M55 P16]
+///
+/// Default picks are This day vs Last week (D8). Any two windows are allowed, including the
+/// same window twice. Dart shows [TapeCompareView]'s strings and works out no millimetre.
+Future<void> showTapeCompare(
+  BuildContext context, {
+  required AppModel model,
+  required String playerId,
+  required String club,
+  required List<TimeWindowChoice> choices,
+  String? category,
+}) => Navigator.of(context).push<void>(
+  MaterialPageRoute(
+    builder: (_) => TapeCompareScreen(
+      model: model,
+      playerId: playerId,
+      club: club,
+      category: category,
+      choices: choices,
+    ),
+  ),
+);
+
+class TapeCompareScreen extends StatefulWidget {
+  const TapeCompareScreen({
+    super.key,
+    required this.model,
+    required this.playerId,
+    required this.club,
+    required this.choices,
+    this.category,
+  });
+
+  final AppModel model;
+  final String playerId;
+  final String club;
+  final String? category;
+  final List<TimeWindowChoice> choices;
+
+  @override
+  State<TapeCompareScreen> createState() => _TapeCompareScreenState();
+}
+
+class _TapeCompareScreenState extends State<TapeCompareScreen> {
+  NamedWindow _left = NamedWindow.thisDay;
+  NamedWindow _right = NamedWindow.lastWeek;
+  TapeCompareView? _view;
+  String? _problem;
+  int _ticket = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _read();
+  }
+
+  Future<void> _read() async {
+    final model = widget.model;
+    final ticket = ++_ticket;
+    try {
+      final now = model.now();
+      final offset = model.clock().timeZoneOffset.inMinutes;
+      final category = widget.category;
+      final view = category == null
+          ? await model.core.drillCompare(
+              root: model.root,
+              playerId: widget.playerId,
+              club: widget.club,
+              left: _left,
+              right: _right,
+              now: now,
+              offsetMinutes: offset,
+            )
+          : await model.core.categoryCompare(
+              root: model.root,
+              playerId: widget.playerId,
+              category: category,
+              left: _left,
+              right: _right,
+              now: now,
+              offsetMinutes: offset,
+            );
+      if (!mounted || ticket != _ticket) {
+        return;
+      }
+      setState(() {
+        _view = view;
+        _problem = null;
+      });
+    } on Refusal catch (refusal) {
+      model.logProblem('drill progress', refusal.message);
+      if (mounted && ticket == _ticket) {
+        setState(() => _problem = refusal.message);
+      }
+    }
+  }
+
+  void _pickLeft(NamedWindow window) {
+    if (window == _left) {
+      return;
+    }
+    setState(() => _left = window);
+    _read();
+  }
+
+  void _pickRight(NamedWindow window) {
+    if (window == _right) {
+      return;
+    }
+    setState(() => _right = window);
+    _read();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final view = _view;
+    final problem = _problem;
+    return Scaffold(
+      appBar: AppBar(title: const Text(DrillProgressScreen.compare)),
+      body: ListView(
+        key: const ValueKey('tape-compare-list'),
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          _comparePicks(
+            prefix: 'tape-compare-left',
+            selected: _left,
+            onPick: _pickLeft,
+          ),
+          _comparePicks(
+            prefix: 'tape-compare-right',
+            selected: _right,
+            onPick: _pickRight,
+          ),
+          if (problem != null)
+            ProgressNotice(
+              key: const ValueKey('tape-compare-problem'),
+              text: problem,
+            ),
+          if (view != null) ..._compareBody(view),
+        ],
+      ),
+    );
+  }
+
+  Widget _comparePicks({
+    required String prefix,
+    required NamedWindow selected,
+    required void Function(NamedWindow window) onPick,
+  }) => Padding(
+    padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
+    child: Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final choice in widget.choices)
+          ChoiceChip(
+            key: ValueKey('$prefix-${choice.window.name}'),
+            label: Text(choice.title),
+            selected: choice.window == selected,
+            onSelected: (_) => onPick(choice.window),
+          ),
+      ],
+    ),
+  );
+}
+
+List<Widget> _compareBody(TapeCompareView view) => [
+  Padding(
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+    child: Text(
+      '${view.leftWindow} · ${view.rightWindow}',
+      key: const ValueKey('tape-compare-windows'),
+      style: const TextStyle(fontSize: 16),
+    ),
+  ),
+  if (view.withheld case final withheld?)
+    ProgressPlain(key: const ValueKey('tape-compare-withheld'), text: withheld),
+  if (view.leftLine case final line?)
+    ProgressPlain(key: const ValueKey('tape-compare-left-line'), text: line),
+  if (view.rightLine case final line?)
+    ProgressPlain(key: const ValueKey('tape-compare-right-line'), text: line),
+  if (view.changeLine case final line?)
+    ProgressPlain(key: const ValueKey('tape-compare-change'), text: line),
+];

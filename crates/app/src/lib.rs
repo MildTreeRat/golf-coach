@@ -86,6 +86,9 @@ mod record;
 // gear file. Private, as `gear` is.
 mod scan;
 mod state;
+// The phone's default time window (M55 P2). Private, as `state` is: Settings reads and writes
+// it through `api::setup`, and the store stays out of the codegen.
+mod time_window;
 // The tempo cycle Record will play (M51 P3). Private, as `profile` is: the one call is
 // `api::tempo`, and the corpus read stays out of the codegen.
 mod tempo;
@@ -189,8 +192,8 @@ pub struct Dirs {
     /// export walks the first two by name and never the folder whole, since the third is the lab's
     /// own (the M45 plan's C17, P22's finding 2). [M45 P23]
     pub gear: PathBuf,
-    /// The app's own directory: `state.json`, the numbers deleted (`crate::record`'s module doc), and
-    /// the read diagnostics.
+    /// The app's own directory: `state.json`, `time_window.json` (M55 C3), the numbers deleted
+    /// (`crate::record`'s module doc), and the read diagnostics.
     ///
     /// **Dotted on purpose**: `golf-lab import-export` ignores and counts a dotted name, so the
     /// diagnostics travel in an export and never reach the lab's stores.

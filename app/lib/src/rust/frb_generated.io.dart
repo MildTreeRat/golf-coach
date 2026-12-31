@@ -137,6 +137,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   MishitVerdict dco_decode_box_autoadd_mishit_verdict(dynamic raw);
 
   @protected
+  NumberCompare dco_decode_box_autoadd_number_compare(dynamic raw);
+
+  @protected
   PatternView dco_decode_box_autoadd_pattern_view(dynamic raw);
 
   @protected
@@ -434,6 +437,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<MethodChoice> dco_decode_list_method_choice(dynamic raw);
 
   @protected
+  List<NumberCompare> dco_decode_list_number_compare(dynamic raw);
+
+  @protected
   List<NumberRow> dco_decode_list_number_row(dynamic raw);
 
   @protected
@@ -509,6 +515,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TargetShape> dco_decode_list_target_shape(dynamic raw);
 
   @protected
+  List<TimeWindowChoice> dco_decode_list_time_window_choice(dynamic raw);
+
+  @protected
   List<TopicView> dco_decode_list_topic_view(dynamic raw);
 
   @protected
@@ -534,6 +543,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MishitVerdict dco_decode_mishit_verdict(dynamic raw);
+
+  @protected
+  NamedWindow dco_decode_named_window(dynamic raw);
+
+  @protected
+  NumberCompare dco_decode_number_compare(dynamic raw);
 
   @protected
   NumberRow dco_decode_number_row(dynamic raw);
@@ -591,6 +606,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MishitVerdict? dco_decode_opt_box_autoadd_mishit_verdict(dynamic raw);
+
+  @protected
+  NumberCompare? dco_decode_opt_box_autoadd_number_compare(dynamic raw);
 
   @protected
   PatternView? dco_decode_opt_box_autoadd_pattern_view(dynamic raw);
@@ -681,6 +699,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PowderClubView dco_decode_powder_club_view(dynamic raw);
 
   @protected
+  PowderCompareView dco_decode_powder_compare_view(dynamic raw);
+
+  @protected
   PowderHistoryRow dco_decode_powder_history_row(dynamic raw);
 
   @protected
@@ -706,6 +727,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PracticeMode dco_decode_practice_mode(dynamic raw);
+
+  @protected
+  ProfileCompareView dco_decode_profile_compare_view(dynamic raw);
 
   @protected
   ProfileView dco_decode_profile_view(dynamic raw);
@@ -798,6 +822,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SwitchView dco_decode_switch_view(dynamic raw);
 
   @protected
+  TapeCompareView dco_decode_tape_compare_view(dynamic raw);
+
+  @protected
   TapeIn dco_decode_tape_in(dynamic raw);
 
   @protected
@@ -820,6 +847,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TempoSource dco_decode_tempo_source(dynamic raw);
+
+  @protected
+  TimeWindowChoice dco_decode_time_window_choice(dynamic raw);
+
+  @protected
+  TimeWindowView dco_decode_time_window_view(dynamic raw);
 
   @protected
   TopicView dco_decode_topic_view(dynamic raw);
@@ -989,6 +1022,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MishitVerdict sse_decode_box_autoadd_mishit_verdict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NumberCompare sse_decode_box_autoadd_number_compare(
     SseDeserializer deserializer,
   );
 
@@ -1332,6 +1370,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  List<NumberCompare> sse_decode_list_number_compare(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<NumberRow> sse_decode_list_number_row(SseDeserializer deserializer);
 
   @protected
@@ -1429,6 +1472,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TargetShape> sse_decode_list_target_shape(SseDeserializer deserializer);
 
   @protected
+  List<TimeWindowChoice> sse_decode_list_time_window_choice(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<TopicView> sse_decode_list_topic_view(SseDeserializer deserializer);
 
   @protected
@@ -1454,6 +1502,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MishitVerdict sse_decode_mishit_verdict(SseDeserializer deserializer);
+
+  @protected
+  NamedWindow sse_decode_named_window(SseDeserializer deserializer);
+
+  @protected
+  NumberCompare sse_decode_number_compare(SseDeserializer deserializer);
 
   @protected
   NumberRow sse_decode_number_row(SseDeserializer deserializer);
@@ -1539,6 +1593,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   MishitVerdict? sse_decode_opt_box_autoadd_mishit_verdict(
+    SseDeserializer deserializer,
+  );
+
+  @protected
+  NumberCompare? sse_decode_opt_box_autoadd_number_compare(
     SseDeserializer deserializer,
   );
 
@@ -1657,6 +1716,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   PowderClubView sse_decode_powder_club_view(SseDeserializer deserializer);
 
   @protected
+  PowderCompareView sse_decode_powder_compare_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   PowderHistoryRow sse_decode_powder_history_row(SseDeserializer deserializer);
 
   @protected
@@ -1684,6 +1748,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   PracticeMode sse_decode_practice_mode(SseDeserializer deserializer);
+
+  @protected
+  ProfileCompareView sse_decode_profile_compare_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   ProfileView sse_decode_profile_view(SseDeserializer deserializer);
@@ -1778,6 +1847,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   SwitchView sse_decode_switch_view(SseDeserializer deserializer);
 
   @protected
+  TapeCompareView sse_decode_tape_compare_view(SseDeserializer deserializer);
+
+  @protected
   TapeIn sse_decode_tape_in(SseDeserializer deserializer);
 
   @protected
@@ -1800,6 +1872,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TempoSource sse_decode_tempo_source(SseDeserializer deserializer);
+
+  @protected
+  TimeWindowChoice sse_decode_time_window_choice(SseDeserializer deserializer);
+
+  @protected
+  TimeWindowView sse_decode_time_window_view(SseDeserializer deserializer);
 
   @protected
   TopicView sse_decode_topic_view(SseDeserializer deserializer);
@@ -2008,6 +2086,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_box_autoadd_mishit_verdict(
     MishitVerdict self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_box_autoadd_number_compare(
+    NumberCompare self,
     SseSerializer serializer,
   );
 
@@ -2453,6 +2537,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_number_compare(
+    List<NumberCompare> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_number_row(
     List<NumberRow> self,
     SseSerializer serializer,
@@ -2597,6 +2687,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_time_window_choice(
+    List<TimeWindowChoice> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_topic_view(
     List<TopicView> self,
     SseSerializer serializer,
@@ -2643,6 +2739,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_mishit_verdict(MishitVerdict self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_named_window(NamedWindow self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_number_compare(NumberCompare self, SseSerializer serializer);
 
   @protected
   void sse_encode_number_row(NumberRow self, SseSerializer serializer);
@@ -2746,6 +2848,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_opt_box_autoadd_mishit_verdict(
     MishitVerdict? self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_opt_box_autoadd_number_compare(
+    NumberCompare? self,
     SseSerializer serializer,
   );
 
@@ -2900,6 +3008,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_powder_compare_view(
+    PowderCompareView self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_powder_history_row(
     PowderHistoryRow self,
     SseSerializer serializer,
@@ -2934,6 +3048,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_practice_mode(PracticeMode self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_profile_compare_view(
+    ProfileCompareView self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_profile_view(ProfileView self, SseSerializer serializer);
@@ -3038,6 +3158,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_switch_view(SwitchView self, SseSerializer serializer);
 
   @protected
+  void sse_encode_tape_compare_view(
+    TapeCompareView self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_tape_in(TapeIn self, SseSerializer serializer);
 
   @protected
@@ -3063,6 +3189,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_tempo_source(TempoSource self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_time_window_choice(
+    TimeWindowChoice self,
+    SseSerializer serializer,
+  );
+
+  @protected
+  void sse_encode_time_window_view(
+    TimeWindowView self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_topic_view(TopicView self, SseSerializer serializer);

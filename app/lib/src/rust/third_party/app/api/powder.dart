@@ -7,7 +7,9 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+import 'profile.dart';
+
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Read one photo of the powder line, store what it shows, and judge the club's baseline or block
 /// when it is full (`crate::powder`'s doc).
@@ -124,6 +126,32 @@ Future<PowderProgressView> powderProgress({
   club: club,
 );
 
+/// [`powder_progress`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P8]
+///
+/// All time is [`powder_progress`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. A divot is kept when its `captured_at` is inside, whether
+/// Record stored it or Improve counted it (C6). The diagram uses only those divots. The window, the
+/// level line and the judged history stay the club's current drill, because the ladder still scores
+/// the baseline (D7). The window is the caller's, not the saved default: a visit pick does not read
+/// `.app/time_window.json`. A time that is not RFC 3339 with an offset is the refusal, as every
+/// other `now` is.
+Future<PowderProgressView> powderProgressForWindow({
+  required String root,
+  required String playerId,
+  required String club,
+  required NamedWindow window,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiPowderPowderProgressForWindow(
+  root: root,
+  playerId: playerId,
+  club: club,
+  window: window,
+  now: now,
+  offsetMinutes: offsetMinutes,
+);
+
 /// A category's progress: every club of it with a drill, their divots pooled on one diagram, and
 /// each club's level listed. `category` is [`PowderClubView::category`]'s spelling. **Writes
 /// nothing.**
@@ -138,6 +166,79 @@ Future<PowderProgressView> powderCategoryProgress({
   root: root,
   playerId: playerId,
   category: category,
+);
+
+/// [`powder_category_progress`] inside a named window at `now`, in the phone's `offset_minutes` east
+/// of UTC. [M55 P9]
+///
+/// All time is [`powder_category_progress`]: no cut. Every other window is `span_for_window`'s closed
+/// span, so this call does not invent midnight. A divot is kept when its `captured_at` is inside,
+/// whether Record stored it or Improve counted it (C6). The pool and the diagram use only those
+/// divots. Each club's level row stays that club's current drill, because the ladder still scores
+/// the baseline (D7). The window is the caller's, not the saved default: a visit pick does not read
+/// `.app/time_window.json`. A time that is not RFC 3339 with an offset is the refusal, as every
+/// other `now` is.
+Future<PowderProgressView> powderCategoryProgressForWindow({
+  required String root,
+  required String playerId,
+  required String category,
+  required NamedWindow window,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiPowderPowderCategoryProgressForWindow(
+  root: root,
+  playerId: playerId,
+  category: category,
+  window: window,
+  now: now,
+  offsetMinutes: offsetMinutes,
+);
+
+/// One club's low-point spread in two named windows, and the change. **Writes nothing.**
+///
+/// Each side is one `span_for_window` call, then that club's divots cut on `captured_at`. All time
+/// is no cut. Withheld if either side has fewer than 10 divots, naming which. The windows are the
+/// caller's; the store is not read. A time that is not RFC 3339 with an offset is the refusal, as
+/// every other `now` is.
+Future<PowderCompareView> powderCompare({
+  required String root,
+  required String playerId,
+  required String club,
+  required NamedWindow left,
+  required NamedWindow right,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiPowderPowderCompare(
+  root: root,
+  playerId: playerId,
+  club: club,
+  left: left,
+  right: right,
+  now: now,
+  offsetMinutes: offsetMinutes,
+);
+
+/// A category's low-point spread in two named windows, pooled as [`powder_category_progress`]
+/// pools. **Writes nothing.**
+///
+/// The same floor, withhold and cuts as [`powder_compare`]. A comparison of a category uses the
+/// pool; a comparison of a club uses that club's divots.
+Future<PowderCompareView> powderCategoryCompare({
+  required String root,
+  required String playerId,
+  required String category,
+  required NamedWindow left,
+  required NamedWindow right,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiPowderPowderCategoryCompare(
+  root: root,
+  playerId: playerId,
+  category: category,
+  left: left,
+  right: right,
+  now: now,
+  offsetMinutes: offsetMinutes,
 );
 
 /// A tap on the photo itself, as decoded into [`PowderIn::raw_path`]: `x` from 0 at its left edge
@@ -286,6 +387,80 @@ class PowderClubView {
           stage == other.stage &&
           stageName == other.stageName &&
           line == other.line;
+}
+
+/// Two named windows of powder low-point spread, and the change. [M55 P10]
+///
+/// Each side is that window's low-point spread, `analysis::powder::low_point_spread` over the
+/// divots the named window keeps. Below 10 divots on either side, [`PowderCompareView::withheld`]
+/// names the short window and the change is absent. The same window twice is allowed (D8).
+class PowderCompareView {
+  /// "This day", as Compare names the first window.
+  final String leftWindow;
+
+  /// "Last week", as Compare names the second.
+  final String rightWindow;
+
+  /// The first window's low-point spread in inches, or `None` below the floor.
+  final double? leftSpread;
+
+  /// The second window's, or `None` below the floor.
+  final double? rightSpread;
+
+  /// "This day: half within 0.4 in of the low points' centre (estimated)", or `None` below the
+  /// floor.
+  final String? leftLine;
+
+  /// As [`PowderCompareView::left_line`], for the second window.
+  final String? rightLine;
+
+  /// Second spread minus first, or `None` when the comparison is withheld.
+  final double? change;
+
+  /// "Spread fell 0.4 in.", or `None` when withheld.
+  final String? changeLine;
+
+  /// Names the short window, or `None` when both sides clear the floor.
+  final String? withheld;
+
+  const PowderCompareView({
+    required this.leftWindow,
+    required this.rightWindow,
+    this.leftSpread,
+    this.rightSpread,
+    this.leftLine,
+    this.rightLine,
+    this.change,
+    this.changeLine,
+    this.withheld,
+  });
+
+  @override
+  int get hashCode =>
+      leftWindow.hashCode ^
+      rightWindow.hashCode ^
+      leftSpread.hashCode ^
+      rightSpread.hashCode ^
+      leftLine.hashCode ^
+      rightLine.hashCode ^
+      change.hashCode ^
+      changeLine.hashCode ^
+      withheld.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is PowderCompareView &&
+          runtimeType == other.runtimeType &&
+          leftWindow == other.leftWindow &&
+          rightWindow == other.rightWindow &&
+          leftSpread == other.leftSpread &&
+          rightSpread == other.rightSpread &&
+          leftLine == other.leftLine &&
+          rightLine == other.rightLine &&
+          change == other.change &&
+          changeLine == other.changeLine &&
+          withheld == other.withheld;
 }
 
 /// One judged baseline or block in a club's level history, in words.

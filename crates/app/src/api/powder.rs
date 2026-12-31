@@ -4,7 +4,8 @@
 //! actions, the clubs it runs on, a club's drill opened and the golfer's fresh baseline, and the
 //! progress views, a club's and its category's, with the strip diagram they draw [M44 P12]. Then
 //! the photo read by `impact::powder`, and the golfer's answer to "Which direction were you hitting
-//! in?" [M44 P24].
+//! in?" [M44 P24]. Then two named windows compared, each side's low-point spread and the change
+//! [M55 P10].
 //!
 //! The shapes Dart sees and one-line calls (the M38 plan's rule 7). `crate::powder` holds what they
 //! do, in what order and why, and every word on the card is `feedback::powder_rules`' or
@@ -417,6 +418,27 @@ pub fn powder_progress(
     crate::powder::club_progress(&root, &player_id, &club)
 }
 
+/// [`powder_progress`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P8]
+///
+/// All time is [`powder_progress`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. A divot is kept when its `captured_at` is inside, whether
+/// Record stored it or Improve counted it (C6). The diagram uses only those divots. The window, the
+/// level line and the judged history stay the club's current drill, because the ladder still scores
+/// the baseline (D7). The window is the caller's, not the saved default: a visit pick does not read
+/// `.app/time_window.json`. A time that is not RFC 3339 with an offset is the refusal, as every
+/// other `now` is.
+pub fn powder_progress_for_window(
+    root: String,
+    player_id: String,
+    club: String,
+    window: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<PowderProgressView, String> {
+    crate::powder::club_progress_for_window(&root, &player_id, &club, window, &now, offset_minutes)
+}
+
 /// A category's progress: every club of it with a drill, their divots pooled on one diagram, and
 /// each club's level listed. `category` is [`PowderClubView::category`]'s spelling. **Writes
 /// nothing.**
@@ -429,4 +451,103 @@ pub fn powder_category_progress(
     category: String,
 ) -> Result<PowderProgressView, String> {
     crate::powder::category_progress(&root, &player_id, &category)
+}
+
+/// [`powder_category_progress`] inside a named window at `now`, in the phone's `offset_minutes` east
+/// of UTC. [M55 P9]
+///
+/// All time is [`powder_category_progress`]: no cut. Every other window is `span_for_window`'s closed
+/// span, so this call does not invent midnight. A divot is kept when its `captured_at` is inside,
+/// whether Record stored it or Improve counted it (C6). The pool and the diagram use only those
+/// divots. Each club's level row stays that club's current drill, because the ladder still scores
+/// the baseline (D7). The window is the caller's, not the saved default: a visit pick does not read
+/// `.app/time_window.json`. A time that is not RFC 3339 with an offset is the refusal, as every
+/// other `now` is.
+pub fn powder_category_progress_for_window(
+    root: String,
+    player_id: String,
+    category: String,
+    window: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<PowderProgressView, String> {
+    crate::powder::category_progress_for_window(
+        &root,
+        &player_id,
+        &category,
+        window,
+        &now,
+        offset_minutes,
+    )
+}
+
+/// Two named windows of powder low-point spread, and the change. [M55 P10]
+///
+/// Each side is that window's low-point spread, `analysis::powder::low_point_spread` over the
+/// divots the named window keeps. Below 10 divots on either side, [`PowderCompareView::withheld`]
+/// names the short window and the change is absent. The same window twice is allowed (D8).
+#[derive(Debug, Clone, PartialEq)]
+pub struct PowderCompareView {
+    /// "This day", as Compare names the first window.
+    pub left_window: String,
+    /// "Last week", as Compare names the second.
+    pub right_window: String,
+    /// The first window's low-point spread in inches, or `None` below the floor.
+    pub left_spread: Option<f64>,
+    /// The second window's, or `None` below the floor.
+    pub right_spread: Option<f64>,
+    /// "This day: half within 0.4 in of the low points' centre (estimated)", or `None` below the
+    /// floor.
+    pub left_line: Option<String>,
+    /// As [`PowderCompareView::left_line`], for the second window.
+    pub right_line: Option<String>,
+    /// Second spread minus first, or `None` when the comparison is withheld.
+    pub change: Option<f64>,
+    /// "Spread fell 0.4 in.", or `None` when withheld.
+    pub change_line: Option<String>,
+    /// Names the short window, or `None` when both sides clear the floor.
+    pub withheld: Option<String>,
+}
+
+/// One club's low-point spread in two named windows, and the change. **Writes nothing.**
+///
+/// Each side is one `span_for_window` call, then that club's divots cut on `captured_at`. All time
+/// is no cut. Withheld if either side has fewer than 10 divots, naming which. The windows are the
+/// caller's; the store is not read. A time that is not RFC 3339 with an offset is the refusal, as
+/// every other `now` is.
+pub fn powder_compare(
+    root: String,
+    player_id: String,
+    club: String,
+    left: crate::api::profile::NamedWindow,
+    right: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<PowderCompareView, String> {
+    crate::powder::club_compare(&root, &player_id, &club, left, right, &now, offset_minutes)
+}
+
+/// A category's low-point spread in two named windows, pooled as [`powder_category_progress`]
+/// pools. **Writes nothing.**
+///
+/// The same floor, withhold and cuts as [`powder_compare`]. A comparison of a category uses the
+/// pool; a comparison of a club uses that club's divots.
+pub fn powder_category_compare(
+    root: String,
+    player_id: String,
+    category: String,
+    left: crate::api::profile::NamedWindow,
+    right: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<PowderCompareView, String> {
+    crate::powder::category_compare(
+        &root,
+        &player_id,
+        &category,
+        left,
+        right,
+        &now,
+        offset_minutes,
+    )
 }

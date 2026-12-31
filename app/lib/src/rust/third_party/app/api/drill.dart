@@ -7,7 +7,9 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+import 'profile.dart';
+
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// Read one photo of the label on the club, store what it shows, and judge the block when it is
 /// full (`crate::drill`'s doc).
@@ -135,6 +137,32 @@ Future<ProgressView> drillProgress({
   club: club,
 );
 
+/// [`drill_progress`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P5]
+///
+/// All time is [`drill_progress`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. A strike is kept when its `captured_at` is inside, whether
+/// Record stored it or Improve counted it (C6). Dots, the pattern, the heat map and the strike list
+/// use only those strikes. The circle, the level line and the judged history stay the club's
+/// current drill, because the ladder still scores the baseline (D7). The window is the caller's,
+/// not the saved default: a visit pick does not read `.app/time_window.json`. A time that is not
+/// RFC 3339 with an offset is the refusal, as every other `now` is.
+Future<ProgressView> drillProgressForWindow({
+  required String root,
+  required String playerId,
+  required String club,
+  required NamedWindow window,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiDrillDrillProgressForWindow(
+  root: root,
+  playerId: playerId,
+  club: club,
+  window: window,
+  now: now,
+  offsetMinutes: offsetMinutes,
+);
+
 /// A category's progress (D10): every club of it with a drill, their strikes pooled on the category's
 /// label, and each club's level listed. `category` is [`DrillClubView::category`]'s spelling.
 /// **Writes nothing.**
@@ -149,6 +177,79 @@ Future<ProgressView> categoryProgress({
   root: root,
   playerId: playerId,
   category: category,
+);
+
+/// [`category_progress`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P6]
+///
+/// All time is [`category_progress`]: no cut. Every other window is `span_for_window`'s closed span,
+/// so this call does not invent midnight. A strike is kept when its `captured_at` is inside, whether
+/// Record stored it or Improve counted it (C6). The pool, the pattern and the heat map use only
+/// those strikes. Each club's level row stays that club's current drill, because the ladder still
+/// scores the baseline (D7). The window is the caller's, not the saved default: a visit pick does
+/// not read `.app/time_window.json`. A time that is not RFC 3339 with an offset is the refusal, as
+/// every other `now` is.
+Future<ProgressView> categoryProgressForWindow({
+  required String root,
+  required String playerId,
+  required String category,
+  required NamedWindow window,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiDrillCategoryProgressForWindow(
+  root: root,
+  playerId: playerId,
+  category: category,
+  window: window,
+  now: now,
+  offsetMinutes: offsetMinutes,
+);
+
+/// One club's pattern spread in two named windows, and the change. **Writes nothing.**
+///
+/// Each side is one `span_for_window` call, then the same placed-and-aimed strikes the pattern
+/// reads, cut on `captured_at`. All time is no cut. Withheld if either side has fewer than 10
+/// placed strikes aimed at centre, naming which. The windows are the caller's; the store is not
+/// read. A time that is not RFC 3339 with an offset is the refusal, as every other `now` is.
+Future<TapeCompareView> drillCompare({
+  required String root,
+  required String playerId,
+  required String club,
+  required NamedWindow left,
+  required NamedWindow right,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiDrillDrillCompare(
+  root: root,
+  playerId: playerId,
+  club: club,
+  left: left,
+  right: right,
+  now: now,
+  offsetMinutes: offsetMinutes,
+);
+
+/// A category's pattern spread in two named windows, pooled as [`category_progress`] pools.
+/// **Writes nothing.**
+///
+/// The same floor, withhold and cuts as [`drill_compare`]. A comparison of a category uses the
+/// pool; a comparison of a club uses that club's strikes.
+Future<TapeCompareView> categoryCompare({
+  required String root,
+  required String playerId,
+  required String category,
+  required NamedWindow left,
+  required NamedWindow right,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiDrillCategoryCompare(
+  root: root,
+  playerId: playerId,
+  category: category,
+  left: left,
+  right: right,
+  now: now,
+  offsetMinutes: offsetMinutes,
 );
 
 /// One club in a category's view.
@@ -726,6 +827,79 @@ class StrikeRow {
           verdict == other.verdict &&
           dot == other.dot &&
           cropPath == other.cropPath;
+}
+
+/// Two named windows of tape pattern spread, and the change. [M55 P7]
+///
+/// Each side is that window's pattern spread, the same number [`ProgressView::pattern`] shows.
+/// Below 10 placed strikes aimed at centre on either side, [`TapeCompareView::withheld`] names
+/// the short window and the change is absent. The same window twice is allowed (D8).
+class TapeCompareView {
+  /// "This day", as Compare names the first window.
+  final String leftWindow;
+
+  /// "Last week", as Compare names the second.
+  final String rightWindow;
+
+  /// The first window's pattern spread in millimetres, or `None` below the floor.
+  final double? leftSpread;
+
+  /// The second window's, or `None` below the floor.
+  final double? rightSpread;
+
+  /// "This day: half within 6.5 mm of the pattern's centre", or `None` below the floor.
+  final String? leftLine;
+
+  /// As [`TapeCompareView::left_line`], for the second window.
+  final String? rightLine;
+
+  /// Second spread minus first, or `None` when the comparison is withheld.
+  final double? change;
+
+  /// "Spread fell 4.4 mm.", or `None` when withheld.
+  final String? changeLine;
+
+  /// Names the short window, or `None` when both sides clear the floor.
+  final String? withheld;
+
+  const TapeCompareView({
+    required this.leftWindow,
+    required this.rightWindow,
+    this.leftSpread,
+    this.rightSpread,
+    this.leftLine,
+    this.rightLine,
+    this.change,
+    this.changeLine,
+    this.withheld,
+  });
+
+  @override
+  int get hashCode =>
+      leftWindow.hashCode ^
+      rightWindow.hashCode ^
+      leftSpread.hashCode ^
+      rightSpread.hashCode ^
+      leftLine.hashCode ^
+      rightLine.hashCode ^
+      change.hashCode ^
+      changeLine.hashCode ^
+      withheld.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TapeCompareView &&
+          runtimeType == other.runtimeType &&
+          leftWindow == other.leftWindow &&
+          rightWindow == other.rightWindow &&
+          leftSpread == other.leftSpread &&
+          rightSpread == other.rightSpread &&
+          leftLine == other.leftLine &&
+          rightLine == other.rightLine &&
+          change == other.change &&
+          changeLine == other.changeLine &&
+          withheld == other.withheld;
 }
 
 /// One photo of the label on the club, decoded by Swift (C16).

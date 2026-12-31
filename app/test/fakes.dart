@@ -223,6 +223,29 @@ class FakeCore implements GolfCore {
   /// The span answer when [spanAnswers] is empty. A [String] is the refusal.
   Object? spanProfile;
 
+  /// A windowed profile by [NamedWindow], when a test wants a cut to differ from
+  /// [profiles]. A window with nothing here falls through to [profiles], as All
+  /// time is today's `graded_profile`. A [String] is the refusal. [M55 P13]
+  final Map<NamedWindow, Object> windowProfiles = {};
+
+  /// What `graded_profile_for_window` answers for one window, in call order.
+  /// Empty falls through to [windowProfiles], then [profiles]. A [String] is
+  /// the refusal. [M55 P15]
+  final Map<NamedWindow, List<Object>> windowProfileAnswers = {};
+
+  /// A windowed session list by [NamedWindow], when a test wants a cut to differ
+  /// from [sessions]. A window with nothing here falls through to [sessions], as
+  /// All time is today's `list_sessions`. A [String] is the refusal. [M55 P14]
+  final Map<NamedWindow, Object> windowSessions = {};
+
+  /// What `profile_compare` answers. A [String] is the refusal. Unset fails the
+  /// test, since the comparison's sentences are Rust's and the test has to say
+  /// them. [M55 P13]
+  Object? profileCompareAnswer;
+
+  /// What `profile_club_compare` answers, on the same terms. [M55 P13]
+  Object? profileClubCompareAnswer;
+
   /// The window each span read asked for, oldest first.
   final List<String> spanStarts = [];
   final List<String> spanEnds = [];
@@ -268,6 +291,22 @@ class FakeCore implements GolfCore {
   /// spelling: a [ProgressView], or a `String` it refuses with. [M46 P25]
   final Map<String, Object> categoryProgresses = {};
 
+  /// A windowed club progress by [NamedWindow], then club. A window with nothing here falls
+  /// through to [drillProgresses], as All time is today's `drill_progress`. A [String] is the
+  /// refusal. [M55 P16]
+  final Map<NamedWindow, Map<String, Object>> windowDrillProgresses = {};
+
+  /// A windowed category progress by [NamedWindow], then `DrillClubView.category`. A window
+  /// with nothing here falls through to [categoryProgresses]. [M55 P16]
+  final Map<NamedWindow, Map<String, Object>> windowCategoryProgresses = {};
+
+  /// What `drill_compare` answers. A [String] is the refusal. Unset fails the test, since the
+  /// comparison's sentences are Rust's and the test has to say them. [M55 P16]
+  Object? drillCompareAnswer;
+
+  /// What `category_compare` answers, on the same terms. [M55 P16]
+  Object? categoryCompareAnswer;
+
   /// Each golfer's powder drill clubs by player id: a list of [PowderClubView], or a `String` it
   /// refuses with. A golfer with nothing here fails the test, since even an empty list is Rust's to
   /// say. [M44 P15]
@@ -301,6 +340,24 @@ class FakeCore implements GolfCore {
   /// `PowderClubView.category`'s spelling: a [PowderProgressView], or a `String` it refuses with.
   /// [M44 P27]
   final Map<String, Object> powderCategoryProgresses = {};
+
+  /// A windowed club powder progress by [NamedWindow], then club. A window with nothing here
+  /// falls through to [powderProgresses], as All time is today's `powder_progress`. A
+  /// [String] is the refusal. [M55 P17]
+  final Map<NamedWindow, Map<String, Object>> windowPowderProgresses = {};
+
+  /// A windowed category powder progress by [NamedWindow], then
+  /// `PowderClubView.category`. A window with nothing here falls through to
+  /// [powderCategoryProgresses]. [M55 P17]
+  final Map<NamedWindow, Map<String, Object>> windowPowderCategoryProgresses =
+      {};
+
+  /// What `powder_compare` answers. A [String] is the refusal. Unset fails the test, since
+  /// the comparison's sentences are Rust's and the test has to say them. [M55 P17]
+  Object? powderCompareAnswer;
+
+  /// What `powder_category_compare` answers, on the same terms. [M55 P17]
+  Object? powderCategoryCompareAnswer;
 
   /// Each golfer's bag scene by player id, as `bag_scene` answers it: a [BagSceneView], or a `String`
   /// it refuses with. A golfer with nothing here is answered [plainScene] of the fake's bag, **with no
@@ -484,6 +541,47 @@ class FakeCore implements GolfCore {
     );
     golfers.add(golfer);
     return golfer;
+  }
+
+  /// The stored default. Absent on a first launch, which is All time (D6).
+  NamedWindow storedWindow = NamedWindow.allTime;
+
+  /// When set, `get_time_window` throws this, as a bad stored value does.
+  String? refusedTimeWindow;
+
+  /// Rust's four titles, in the order Settings lists them.
+  static const timeWindowChoices = [
+    TimeWindowChoice(window: NamedWindow.allTime, title: 'All time'),
+    TimeWindowChoice(window: NamedWindow.thisDay, title: 'This day'),
+    TimeWindowChoice(window: NamedWindow.lastWeek, title: 'Last week'),
+    TimeWindowChoice(window: NamedWindow.lastMonth, title: 'Last month'),
+  ];
+
+  TimeWindowView timeWindowView() => TimeWindowView(
+    heading: 'Time window',
+    hint: 'Each screen opens at this window. A change on a screen lasts for that visit.',
+    window: storedWindow,
+    choices: timeWindowChoices,
+  );
+
+  @override
+  Future<TimeWindowView> getTimeWindow({required String root}) async {
+    calls.add('getTimeWindow');
+    final refused = refusedTimeWindow;
+    if (refused != null) {
+      throw Refusal(refused);
+    }
+    return timeWindowView();
+  }
+
+  @override
+  Future<TimeWindowView> setTimeWindow({
+    required String root,
+    required NamedWindow window,
+  }) async {
+    calls.add('setTimeWindow ${window.name}');
+    storedWindow = window;
+    return timeWindowView();
   }
 
   @override
@@ -776,6 +874,23 @@ class FakeCore implements GolfCore {
   }
 
   @override
+  Future<List<SessionView>> listSessionsForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('listSessionsForWindow $playerId ${window.name}');
+    nows.add(now);
+    final answer = windowSessions[window] ?? sessions[playerId];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return List.of(answer as List<SessionView>? ?? const []);
+  }
+
+  @override
   Future<ShotDetail> shotDetail({
     required String root,
     required String sessionId,
@@ -934,6 +1049,70 @@ class FakeCore implements GolfCore {
       return answer;
     }
     return ProfileView(playerId: playerId, preamble: '', clubs: const []);
+  }
+
+  @override
+  Future<ProfileView> gradedProfileForWindow({
+    required String root,
+    required String playerId,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('gradedProfileForWindow $playerId ${window.name}');
+    nows.add(now);
+    final queued = windowProfileAnswers[window];
+    final answer = queued != null && queued.isNotEmpty
+        ? queued.removeAt(0)
+        : windowProfiles[window] ?? profiles[playerId];
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    if (answer is ProfileView) {
+      return answer;
+    }
+    // Record asks This day on launch, before a test has queued a profile. An
+    // empty answer is no club stored today, so the strip stays off.
+    return ProfileView(playerId: playerId, preamble: '', clubs: const []);
+  }
+
+  @override
+  Future<ProfileCompareView> profileCompare({
+    required String root,
+    required String playerId,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('profileCompare $playerId ${left.name} ${right.name}');
+    nows.add(now);
+    return _compareAnswer(profileCompareAnswer, 'profileCompare');
+  }
+
+  @override
+  Future<ProfileCompareView> profileClubCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('profileClubCompare $playerId $club ${left.name} ${right.name}');
+    nows.add(now);
+    return _compareAnswer(profileClubCompareAnswer, 'profileClubCompare');
+  }
+
+  ProfileCompareView _compareAnswer(Object? answer, String call) {
+    if (answer == null) {
+      throw StateError('no $call answer');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as ProfileCompareView;
   }
 
   @override
@@ -1099,6 +1278,79 @@ class FakeCore implements GolfCore {
     return _progress(categoryProgresses[category], 'category $category');
   }
 
+  @override
+  Future<ProgressView> drillProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('drillProgressForWindow $playerId $club ${window.name}');
+    nows.add(now);
+    final answer =
+        windowDrillProgresses[window]?[club] ?? drillProgresses[club];
+    return _progress(answer, 'club $club');
+  }
+
+  @override
+  Future<ProgressView> categoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('categoryProgressForWindow $playerId $category ${window.name}');
+    nows.add(now);
+    final answer =
+        windowCategoryProgresses[window]?[category] ??
+        categoryProgresses[category];
+    return _progress(answer, 'category $category');
+  }
+
+  @override
+  Future<TapeCompareView> drillCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('drillCompare $playerId $club ${left.name} ${right.name}');
+    nows.add(now);
+    return _tapeCompare(drillCompareAnswer, 'drillCompare');
+  }
+
+  @override
+  Future<TapeCompareView> categoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('categoryCompare $playerId $category ${left.name} ${right.name}');
+    nows.add(now);
+    return _tapeCompare(categoryCompareAnswer, 'categoryCompare');
+  }
+
+  TapeCompareView _tapeCompare(Object? answer, String call) {
+    if (answer == null) {
+      throw StateError('no $call answer');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as TapeCompareView;
+  }
+
   ProgressView _progress(Object? answer, String what) {
     if (answer == null) {
       throw StateError('no progress for $what');
@@ -1222,6 +1474,83 @@ class FakeCore implements GolfCore {
       powderCategoryProgresses[category],
       'category $category',
     );
+  }
+
+  @override
+  Future<PowderProgressView> powderProgressForWindow({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('powderProgressForWindow $playerId $club ${window.name}');
+    nows.add(now);
+    final answer =
+        windowPowderProgresses[window]?[club] ?? powderProgresses[club];
+    return _powderProgress(answer, 'club $club');
+  }
+
+  @override
+  Future<PowderProgressView> powderCategoryProgressForWindow({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow window,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add(
+      'powderCategoryProgressForWindow $playerId $category ${window.name}',
+    );
+    nows.add(now);
+    final answer =
+        windowPowderCategoryProgresses[window]?[category] ??
+        powderCategoryProgresses[category];
+    return _powderProgress(answer, 'category $category');
+  }
+
+  @override
+  Future<PowderCompareView> powderCompare({
+    required String root,
+    required String playerId,
+    required String club,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add('powderCompare $playerId $club ${left.name} ${right.name}');
+    nows.add(now);
+    return _powderCompare(powderCompareAnswer, 'powderCompare');
+  }
+
+  @override
+  Future<PowderCompareView> powderCategoryCompare({
+    required String root,
+    required String playerId,
+    required String category,
+    required NamedWindow left,
+    required NamedWindow right,
+    required String now,
+    required PlatformInt64 offsetMinutes,
+  }) async {
+    calls.add(
+      'powderCategoryCompare $playerId $category ${left.name} ${right.name}',
+    );
+    nows.add(now);
+    return _powderCompare(powderCategoryCompareAnswer, 'powderCategoryCompare');
+  }
+
+  PowderCompareView _powderCompare(Object? answer, String call) {
+    if (answer == null) {
+      throw StateError('no $call answer');
+    }
+    if (answer is String) {
+      throw Refusal(answer);
+    }
+    return answer as PowderCompareView;
   }
 
   PowderProgressView _powderProgress(Object? answer, String what) {

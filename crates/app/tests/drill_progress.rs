@@ -14,10 +14,11 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 
 use analysis::drill::pattern;
 use app::api::drill::{
-    category_progress, drill_progress, photo_order, pick_mark, set_stage, ClubLevelRow, DrillCall,
-    DrillStage as StageView, HistoryRow, LabelCircle, LabelPoint, ProgressView, TapeIn,
-    TapeOutcome, TapeStatus,
+    category_progress, category_progress_for_window, drill_progress, drill_progress_for_window,
+    photo_order, pick_mark, set_stage, ClubLevelRow, DrillCall, DrillStage as StageView,
+    HistoryRow, LabelCircle, LabelPoint, ProgressView, TapeIn, TapeOutcome, TapeStatus,
 };
+use app::api::profile::NamedWindow;
 use app::api::setup::{create_golfer, init_state, set_bag_slot, Handedness};
 use app::drill::{record_tape_photo_with, Reading, HEAT_CELL_MM};
 use app::Dirs;
@@ -140,9 +141,33 @@ impl Phone {
             .unwrap_or_else(|refused| panic!("{refused}"))
     }
 
+    fn club_window(&self, club: &str, window: NamedWindow) -> ProgressView {
+        drill_progress_for_window(
+            self.root.clone(),
+            "aaron".into(),
+            club.into(),
+            window,
+            NOW.into(),
+            -300,
+        )
+        .unwrap_or_else(|refused| panic!("{refused}"))
+    }
+
     fn category(&self, category: &str) -> ProgressView {
         category_progress(self.root.clone(), "aaron".into(), category.into())
             .unwrap_or_else(|refused| panic!("{refused}"))
+    }
+
+    fn category_window(&self, category: &str, window: NamedWindow) -> ProgressView {
+        category_progress_for_window(
+            self.root.clone(),
+            "aaron".into(),
+            category.into(),
+            window,
+            NOW.into(),
+            -300,
+        )
+        .unwrap_or_else(|refused| panic!("{refused}"))
     }
 
     /// The 7 iron on the ladder at `level`, as an earlier session would have left it.
@@ -797,6 +822,99 @@ fn a_clubs_strikes_are_numbered_by_when_their_photos_were_taken() {
     assert_eq!(numbers, [2, 3, 1]);
     // A category's view lists no strikes of its own.
     assert!(phone.category("mid_iron").strikes.is_empty());
+}
+
+/// A strike outside This day is not a dot; nine placed strikes in the window withhold the heat
+/// map even when All time has ten; All time matches today's view. The progress view never
+/// carried a baseline count, so All time matches exactly. [M55 P5]
+#[test]
+fn drill_progress_this_day_drops_a_strike_outside_and_all_time_keeps_it() {
+    let phone = Phone::new(Handedness::Right, &["7i"]);
+    phone.photo_at(
+        "7i",
+        None,
+        "2026-11-12T18:00:00-05:00",
+        read(baseline_at(0), SIDES),
+    );
+    for n in 1..10 {
+        phone.photo_at(
+            "7i",
+            None,
+            &format!("2026-11-13T08:{:02}:00-05:00", n),
+            read(baseline_at(n), SIDES),
+        );
+    }
+
+    let all_time = phone.club("7i");
+    assert_eq!(all_time.dots.len(), 10);
+    assert!(
+        all_time.heat_map.is_some(),
+        "ten placed strikes show the heat map"
+    );
+
+    let named_all = phone.club_window("7i", NamedWindow::AllTime);
+    assert_eq!(named_all, all_time, "All time is today's drill_progress");
+
+    let today = phone.club_window("7i", NamedWindow::ThisDay);
+    assert_eq!(today.dots.len(), 9, "yesterday is not a This day dot");
+    assert_eq!(today.strikes.len(), 9);
+    assert_eq!(
+        (today.pattern.clone(), today.heat_map.clone()),
+        (None, None)
+    );
+    assert_eq!(today.heat_map_needs, heat_map_needs(9));
+    assert_eq!(today.pattern_needs, pattern_needs(9));
+    assert_eq!(
+        today.level_line, all_time.level_line,
+        "the ladder still scores the baseline"
+    );
+    assert_eq!(today.history, all_time.history);
+}
+
+/// A category window pools only strikes inside it. Yesterday's strike is out of This day and still
+/// in All time; nine placed strikes in the window withhold the heat map even when All time has ten;
+/// each club's level row stays current. [M55 P6]
+#[test]
+fn drill_progress_category_this_day_pools_only_strikes_inside_and_all_time_keeps_them() {
+    let phone = Phone::new(Handedness::Right, &["6i", "7i"]);
+    phone.photo_at(
+        "7i",
+        None,
+        "2026-11-12T18:00:00-05:00",
+        read(baseline_at(0), SIDES),
+    );
+    for n in 1..10 {
+        let club = if n % 2 == 0 { "7i" } else { "6i" };
+        phone.photo_at(
+            club,
+            None,
+            &format!("2026-11-13T08:{:02}:00-05:00", n),
+            read(baseline_at(n), SIDES),
+        );
+    }
+
+    let all_time = phone.category("mid_iron");
+    assert_eq!(all_time.dots.len(), 10);
+    assert!(
+        all_time.heat_map.is_some(),
+        "ten placed strikes show the heat map"
+    );
+
+    let named_all = phone.category_window("mid_iron", NamedWindow::AllTime);
+    assert_eq!(named_all, all_time, "All time is today's category_progress");
+
+    let today = phone.category_window("mid_iron", NamedWindow::ThisDay);
+    assert_eq!(today.dots.len(), 9, "yesterday is not a This day dot");
+    assert_eq!(
+        (today.pattern.clone(), today.heat_map.clone()),
+        (None, None)
+    );
+    assert_eq!(today.heat_map_needs, heat_map_needs(9));
+    assert_eq!(today.pattern_needs, pattern_needs(9));
+    assert_eq!(
+        today.clubs, all_time.clubs,
+        "each club's level row stays current"
+    );
 }
 
 /// A library batch is read oldest first, whatever offset each time is written in and whatever order

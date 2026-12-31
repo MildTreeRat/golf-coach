@@ -461,6 +461,27 @@ pub fn drill_progress(
     crate::drill::club_progress(&root, &player_id, &club)
 }
 
+/// [`drill_progress`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P5]
+///
+/// All time is [`drill_progress`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. A strike is kept when its `captured_at` is inside, whether
+/// Record stored it or Improve counted it (C6). Dots, the pattern, the heat map and the strike list
+/// use only those strikes. The circle, the level line and the judged history stay the club's
+/// current drill, because the ladder still scores the baseline (D7). The window is the caller's,
+/// not the saved default: a visit pick does not read `.app/time_window.json`. A time that is not
+/// RFC 3339 with an offset is the refusal, as every other `now` is.
+pub fn drill_progress_for_window(
+    root: String,
+    player_id: String,
+    club: String,
+    window: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<ProgressView, String> {
+    crate::drill::club_progress_for_window(&root, &player_id, &club, window, &now, offset_minutes)
+}
+
 /// A category's progress (D10): every club of it with a drill, their strikes pooled on the category's
 /// label, and each club's level listed. `category` is [`DrillClubView::category`]'s spelling.
 /// **Writes nothing.**
@@ -473,4 +494,102 @@ pub fn category_progress(
     category: String,
 ) -> Result<ProgressView, String> {
     crate::drill::category_progress(&root, &player_id, &category)
+}
+
+/// [`category_progress`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P6]
+///
+/// All time is [`category_progress`]: no cut. Every other window is `span_for_window`'s closed span,
+/// so this call does not invent midnight. A strike is kept when its `captured_at` is inside, whether
+/// Record stored it or Improve counted it (C6). The pool, the pattern and the heat map use only
+/// those strikes. Each club's level row stays that club's current drill, because the ladder still
+/// scores the baseline (D7). The window is the caller's, not the saved default: a visit pick does
+/// not read `.app/time_window.json`. A time that is not RFC 3339 with an offset is the refusal, as
+/// every other `now` is.
+pub fn category_progress_for_window(
+    root: String,
+    player_id: String,
+    category: String,
+    window: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<ProgressView, String> {
+    crate::drill::category_progress_for_window(
+        &root,
+        &player_id,
+        &category,
+        window,
+        &now,
+        offset_minutes,
+    )
+}
+
+/// Two named windows of tape pattern spread, and the change. [M55 P7]
+///
+/// Each side is that window's pattern spread, the same number [`ProgressView::pattern`] shows.
+/// Below 10 placed strikes aimed at centre on either side, [`TapeCompareView::withheld`] names
+/// the short window and the change is absent. The same window twice is allowed (D8).
+#[derive(Debug, Clone, PartialEq)]
+pub struct TapeCompareView {
+    /// "This day", as Compare names the first window.
+    pub left_window: String,
+    /// "Last week", as Compare names the second.
+    pub right_window: String,
+    /// The first window's pattern spread in millimetres, or `None` below the floor.
+    pub left_spread: Option<f64>,
+    /// The second window's, or `None` below the floor.
+    pub right_spread: Option<f64>,
+    /// "This day: half within 6.5 mm of the pattern's centre", or `None` below the floor.
+    pub left_line: Option<String>,
+    /// As [`TapeCompareView::left_line`], for the second window.
+    pub right_line: Option<String>,
+    /// Second spread minus first, or `None` when the comparison is withheld.
+    pub change: Option<f64>,
+    /// "Spread fell 4.4 mm.", or `None` when withheld.
+    pub change_line: Option<String>,
+    /// Names the short window, or `None` when both sides clear the floor.
+    pub withheld: Option<String>,
+}
+
+/// One club's pattern spread in two named windows, and the change. **Writes nothing.**
+///
+/// Each side is one `span_for_window` call, then the same placed-and-aimed strikes the pattern
+/// reads, cut on `captured_at`. All time is no cut. Withheld if either side has fewer than 10
+/// placed strikes aimed at centre, naming which. The windows are the caller's; the store is not
+/// read. A time that is not RFC 3339 with an offset is the refusal, as every other `now` is.
+pub fn drill_compare(
+    root: String,
+    player_id: String,
+    club: String,
+    left: crate::api::profile::NamedWindow,
+    right: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<TapeCompareView, String> {
+    crate::drill::club_compare(&root, &player_id, &club, left, right, &now, offset_minutes)
+}
+
+/// A category's pattern spread in two named windows, pooled as [`category_progress`] pools.
+/// **Writes nothing.**
+///
+/// The same floor, withhold and cuts as [`drill_compare`]. A comparison of a category uses the
+/// pool; a comparison of a club uses that club's strikes.
+pub fn category_compare(
+    root: String,
+    player_id: String,
+    category: String,
+    left: crate::api::profile::NamedWindow,
+    right: crate::api::profile::NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<TapeCompareView, String> {
+    crate::drill::category_compare(
+        &root,
+        &player_id,
+        &category,
+        left,
+        right,
+        &now,
+        offset_minutes,
+    )
 }

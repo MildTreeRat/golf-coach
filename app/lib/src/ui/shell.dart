@@ -20,11 +20,11 @@ import 'golf_nav.dart';
 /// **The golf ball is the navigation** [M46 P27], in place of the tab bar that stood in until then
 /// (the M46 plan's D15 and C18). [GolfNav] lies over the whole [Scaffold], so the open arc's scrim
 /// covers every page, and a page changes once the ball is in its green's cup, which is when each
-/// page's `active` turns. Record's session strip is the other way onto Profile: that tap pushes the
-/// header's club's grade route for the session span, and the home underneath stays the all-time
-/// profile. The ball's next choice clears the span, so Profile from the ball pushes no route (D15).
-/// Settings' bag row selects Profile the same way, so a span the strip left is cleared and the
-/// home, where the ticks are, is what the row opens. [M52 P5]
+/// page's `active` turns. Record's strip is the other way onto Profile: that tap opens Profile on
+/// This day and pushes the header's club's grade route. The ball's next choice clears the open, so
+/// Profile from the ball starts at the saved default (D6, D11).
+/// Settings' bag row selects Profile the same way, so a This day visit the strip left is cleared
+/// and the home, where the ticks are, is what the row opens. [M52 P5, M55 P15]
 /// The [Scaffold] keeps an empty strip at its foot, [GolfNav.clearance] tall
 /// above the safe area, and the ball rests in it. So no page's last row, nor the Record and Improve
 /// shutters, sits under the ball, and a [SnackBar] shows above the ball rather than over it. Padding
@@ -63,9 +63,10 @@ class _ShellState extends State<Shell> {
   /// Tab state would not survive a resume on Improve or Profile (P7).
   CaptureSession? _session;
 
-  /// The strip's open, or null when the ball last chose a page. The home does
-  /// not read it. A new [ProfileSpanOpen.id] pushes the grade route, and null
-  /// pushes nothing, so Profile from the ball is the all-time home (D15).
+  /// The strip's open, or null when the ball last chose a page. A new
+  /// [ProfileSpanOpen.id] is a visit pick of This day and pushes the grade
+  /// route. Null pushes nothing, so Profile from the ball starts at the saved
+  /// default (D6, D11).
   ProfileSpanOpen? _span;
   int _spanId = 0;
 
@@ -74,18 +75,18 @@ class _ShellState extends State<Shell> {
     setState(() => _session = session);
   }
 
-  /// The strip tapped. Profile comes forward, and the new span id pushes
-  /// [club]'s grade route from [started] through now. The home stays all-time.
-  void _openSpan(String club, DateTime started) {
+  /// The strip tapped. Profile comes forward on This day, and the new id
+  /// pushes [club]'s grade route. The pick is this visit's, not Settings'.
+  void _openToday(String club) {
     setState(() {
       _spanId += 1;
-      _span = ProfileSpanOpen(club: club, start: started, id: _spanId);
+      _span = ProfileSpanOpen(club: club, id: _spanId);
       _tab = ShellTab.profile;
     });
   }
 
-  /// The ball chose a page. That choice carries no span, so Profile reads
-  /// the all-time profile even when the strip had opened one.
+  /// The ball chose a page. That choice carries no open, so Profile starts
+  /// at the saved default even when the strip had opened This day.
   void _select(int index) {
     setState(() {
       _tab = ShellTab.values[index];
@@ -111,7 +112,7 @@ class _ShellState extends State<Shell> {
                       model: widget.model,
                       session: _session,
                       onSession: _holdSession,
-                      onOpenProfile: _openSpan,
+                      onOpenProfile: _openToday,
                       active: _tab == ShellTab.record,
                       onBeep: widget.onTempoBeep,
                     ),

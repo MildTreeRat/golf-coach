@@ -7,7 +7,7 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// One golfer's graded profile, each club in bag order and then the player. A golfer with no shots, or
 /// an id nobody holds, answers an empty profile. `Err` is only a profile that fails its own check, which
@@ -18,6 +18,27 @@ Future<ProfileView> gradedProfile({
 }) => RustLib.instance.api.appApiProfileGradedProfile(
   root: root,
   playerId: playerId,
+);
+
+/// [`graded_profile`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P3]
+///
+/// All time is [`graded_profile`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. The window is the caller's, not the saved default: a visit
+/// pick does not read `.app/time_window.json`. Player grades and club grades are the same cut
+/// (D13). A time that is not RFC 3339 with an offset is the refusal, as every other `now` is.
+Future<ProfileView> gradedProfileForWindow({
+  required String root,
+  required String playerId,
+  required NamedWindow window,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiProfileGradedProfileForWindow(
+  root: root,
+  playerId: playerId,
+  window: window,
+  now: now,
+  offsetMinutes: offsetMinutes,
 );
 
 /// [`graded_profile`] for the shots captured from `start` through `end`, both included.
@@ -36,6 +57,51 @@ Future<ProfileView> gradedProfileForSpan({
   playerId: playerId,
   start: start,
   end: end,
+);
+
+/// The player's blend and topic grades in two named windows, and the changes. **Writes nothing.**
+///
+/// Each side is one [`graded_profile_for_window`] (the same span path). All time is today's
+/// all-time profile. Carry and offline are club numbers and are not on this view (D9, D13).
+/// The windows are the caller's; the store is not read. A time that is not RFC 3339 with an
+/// offset is the refusal, as every other `now` is.
+Future<ProfileCompareView> profileCompare({
+  required String root,
+  required String playerId,
+  required NamedWindow left,
+  required NamedWindow right,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiProfileProfileCompare(
+  root: root,
+  playerId: playerId,
+  left: left,
+  right: right,
+  now: now,
+  offsetMinutes: offsetMinutes,
+);
+
+/// One club's blend, topic grades, carry and offline dispersion in two named windows, and the
+/// changes. **Writes nothing.**
+///
+/// The same floors, withhold and cuts as [`profile_compare`]. A club with no shots in a window
+/// is short of the floor on that side.
+Future<ProfileCompareView> profileClubCompare({
+  required String root,
+  required String playerId,
+  required String club,
+  required NamedWindow left,
+  required NamedWindow right,
+  required String now,
+  required PlatformInt64 offsetMinutes,
+}) => RustLib.instance.api.appApiProfileProfileClubCompare(
+  root: root,
+  playerId: playerId,
+  club: club,
+  left: left,
+  right: right,
+  now: now,
+  offsetMinutes: offsetMinutes,
 );
 
 /// A blend of a club's or the player's graded topics. No interval, because none has been derived.
@@ -172,6 +238,79 @@ class FindingView {
           text == other.text;
 }
 
+/// The four windows Profile and every stored view share. [M55 P3]
+///
+/// Declared here rather than taken from `golf_core::window`, because the codegen binds only what
+/// `app::api` holds (C1). The conversion is an exhaustive `match` in `crate::profile`, so a fifth
+/// window stops the build until someone says what it means.
+enum NamedWindow { allTime, thisDay, lastWeek, lastMonth }
+
+/// One share or spread compared across two windows. [M55 P11]
+///
+/// A side is `None` when that window is short of the floor the number already uses. The change
+/// is absent when either side is. Dart shows the strings and works out no percentage or yard.
+class NumberCompare {
+  /// `blend`, a topic's name (`consistency`), or a metric (`carry_distance_yds`).
+  final String name;
+
+  /// The first window's value: a share in [0, 1], or a spread in the metric's unit.
+  final double? left;
+
+  /// The second window's, on the same terms.
+  final double? right;
+
+  /// "This day: blend 58%", or `None` below the floor.
+  final String? leftLine;
+
+  /// As [`NumberCompare::left_line`], for the second window.
+  final String? rightLine;
+
+  /// Second minus first, or `None` when this number's comparison is withheld.
+  final double? change;
+
+  /// "Blend rose 8 points.", or `None` when withheld.
+  final String? changeLine;
+
+  /// Names the short window, or `None` when both sides clear this number's floor.
+  final String? withheld;
+
+  const NumberCompare({
+    required this.name,
+    this.left,
+    this.right,
+    this.leftLine,
+    this.rightLine,
+    this.change,
+    this.changeLine,
+    this.withheld,
+  });
+
+  @override
+  int get hashCode =>
+      name.hashCode ^
+      left.hashCode ^
+      right.hashCode ^
+      leftLine.hashCode ^
+      rightLine.hashCode ^
+      change.hashCode ^
+      changeLine.hashCode ^
+      withheld.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is NumberCompare &&
+          runtimeType == other.runtimeType &&
+          name == other.name &&
+          left == other.left &&
+          right == other.right &&
+          leftLine == other.leftLine &&
+          rightLine == other.rightLine &&
+          change == other.change &&
+          changeLine == other.changeLine &&
+          withheld == other.withheld;
+}
+
 /// One raw number beside the grades.
 class NumberRow {
   /// The contract's name, `carry_distance_yds`, as the report's key column prints it. No label table
@@ -286,6 +425,75 @@ class PlayerView {
           strengths == other.strengths &&
           weaknesses == other.weaknesses &&
           nothingListed == other.nothingListed;
+}
+
+/// Two named windows of Profile, and the changes. [M55 P11]
+///
+/// Each side is that window's blend, topic grades, and, for a club, carry and offline
+/// dispersion. Below 10 shots on either side, [`ProfileCompareView::withheld`] names the short
+/// window. A number whose own floor is higher, or whose judged count is thinner than the shot
+/// count, is withheld on that number alone. The same window twice is allowed (D8).
+class ProfileCompareView {
+  /// "This day", as Compare names the first window.
+  final String leftWindow;
+
+  /// "Last week", as Compare names the second.
+  final String rightWindow;
+
+  /// The club compared, or `None` for the player.
+  final String? club;
+
+  /// The blend, withheld when either side has none.
+  final NumberCompare blend;
+
+  /// Each topic present on either side, in topic order.
+  final List<NumberCompare> topics;
+
+  /// Carry dispersion. `None` on a player comparison: carry scales with the club.
+  final NumberCompare? carry;
+
+  /// Start-line offline dispersion. `None` on a player comparison, as [`Self::carry`].
+  final NumberCompare? offline;
+
+  /// Names the short window when either side has fewer than 10 shots, or `None` when both
+  /// clear that floor. A number can still be withheld on its own after this is `None`.
+  final String? withheld;
+
+  const ProfileCompareView({
+    required this.leftWindow,
+    required this.rightWindow,
+    this.club,
+    required this.blend,
+    required this.topics,
+    this.carry,
+    this.offline,
+    this.withheld,
+  });
+
+  @override
+  int get hashCode =>
+      leftWindow.hashCode ^
+      rightWindow.hashCode ^
+      club.hashCode ^
+      blend.hashCode ^
+      topics.hashCode ^
+      carry.hashCode ^
+      offline.hashCode ^
+      withheld.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is ProfileCompareView &&
+          runtimeType == other.runtimeType &&
+          leftWindow == other.leftWindow &&
+          rightWindow == other.rightWindow &&
+          club == other.club &&
+          blend == other.blend &&
+          topics == other.topics &&
+          carry == other.carry &&
+          offline == other.offline &&
+          withheld == other.withheld;
 }
 
 /// One golfer's graded profile. A golfer with nothing recorded answers this too, with no clubs and no

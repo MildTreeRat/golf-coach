@@ -632,10 +632,10 @@ void main() {
     expect(find.byType(ShotCardView), findsNothing);
     expect(core.calls.skip(before), [
       'recordPhoto /fake/tmp/camera-1.jpg',
+      'gradedProfileForWindow aaron thisDay',
       'logRead read',
-      'gradedProfileForSpan aaron',
       'recordPhoto /fake/tmp/camera-2.jpg',
-      'gradedProfileForSpan aaron',
+      'gradedProfileForWindow aaron thisDay',
       'logRead read',
     ]);
     expect(core.stored.club, 'pw');

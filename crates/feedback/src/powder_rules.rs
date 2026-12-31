@@ -78,6 +78,7 @@
 
 use contracts::drill::{BASELINE_HOLDS, BLOCK_SIZE, MOVE_IN_AT};
 use contracts::powder::{PowderSource, PowderStage, PowderStrike, WINDOWS_IN};
+use contracts::strike::RATE_MINIMUM_N;
 
 // --- The fixed words -------------------------------------------------------------------------------
 
@@ -317,7 +318,64 @@ pub fn block_result(
     )
 }
 
+// --- A comparison of two windows [M55 P10] -----------------------------------------------------------
+
+/// One side of a powder comparison: "This day: half within 0.4 in of the low points' centre
+/// (estimated)". `spread_in` is `analysis::powder::low_point_spread`'s. Always "(estimated)",
+/// because the low point is (rule 6). [M55 P10]
+pub fn compare_side_line(window: &str, spread_in: f64) -> String {
+    format!(
+        "{window}: half within {} in of the low points' centre (estimated)",
+        inches(spread_in)
+    )
+}
+
+/// The change from the first window's low-point spread to the second's. "Spread fell 0.4 in.",
+/// "Spread rose 0.4 in.", or "Spread is unchanged." when the two spreads are the same bits.
+/// [M55 P10]
+pub fn spread_change_line(from_in: f64, to_in: f64) -> String {
+    if to_in == from_in {
+        "Spread is unchanged.".to_string()
+    } else if to_in < from_in {
+        format!("Spread fell {} in.", inches(from_in - to_in))
+    } else {
+        format!("Spread rose {} in.", inches(to_in - from_in))
+    }
+}
+
+/// Why a powder comparison is withheld, or `None` when both windows hold at least
+/// [`RATE_MINIMUM_N`] divots. Each pair is a window's title and that count. A window named twice
+/// (the same window compared with itself) is named once. "This day has 9 divots; the comparison
+/// needs 10." [M55 P10]
+pub fn compare_withheld(left: (&str, usize), right: (&str, usize)) -> Option<String> {
+    let minimum = usize::try_from(RATE_MINIMUM_N).unwrap_or(usize::MAX);
+    let mut short: Vec<(&str, usize)> = Vec::new();
+    for side in [left, right] {
+        if side.1 < minimum && !short.iter().any(|(name, _)| *name == side.0) {
+            short.push(side);
+        }
+    }
+    if short.is_empty() {
+        return None;
+    }
+    let named: Vec<String> = short
+        .iter()
+        .map(|(name, n)| format!("{name} has {}", plural(*n, "divot", "divots")))
+        .collect();
+    let names = match named.as_slice() {
+        [one] => one.clone(),
+        [first, second] => format!("{first} and {second}"),
+        _ => named.join(" and "),
+    };
+    Some(format!("{names}; the comparison needs {minimum}."))
+}
+
 // --- Helpers -------------------------------------------------------------------------------------------
+
+/// `n` with its noun, singular at exactly one.
+fn plural(n: usize, one: &str, many: &str) -> String {
+    format!("{n} {}", if n == 1 { one } else { many })
+}
 
 /// A distance from the line by its side, however small (the module doc's *The side of nothing*):
 /// "on the line" at exactly 0 (and at -0, which the ladder reads as inside), "under 0.1 in before the

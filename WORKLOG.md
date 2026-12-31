@@ -5,6 +5,29 @@ This is your "pick up where I left off" document.
 
 ---
 
+## 2026-12-27 — M55 P0–P18: stored views over time
+
+**To pick up where this left off**: M55 is in `/Users/aaron/repo/M55` on branch `m55`. P0–P18
+are done. Next is P19: merge `m55` into `golf-coach` `main` from that tree, without stashing
+M54. If git refuses, stop. Then P20 deletes the clone. Read `docs/plans/m55-over-time.md`,
+not this entry, and not the plan end to end.
+
+**What was built.** Any stored number the app shows can be cut to All time, This day, Last
+week or Last month, in the phone's local time. Settings holds the default; its default is
+All time. Profile, the club's shot list, tape progress and powder progress open at that
+default and may pick another window for the visit. Compare takes any two windows and
+withholds below 10 judged items. Record's strip is Today's performance: This day grades,
+and a tap opens Profile on This day. The all-time reads stay. `graded_profile_for_span`
+remains for callers that already use the session clock. No version key moved.
+
+**How it is known to work.** Each phase ran its own verify. P18 ran
+`.venv/bin/python -m pytest tests/test_docs_truth.py`.
+
+**Left open.** P19's merge, and P20's delete of the clone. Towel is M54 and is not in this
+clone.
+
+---
+
 ## 2026-12-10 — M47 closed, 12/12
 
 **To pick up where this left off**: not M47. The phone already held the tape sessions, and nothing

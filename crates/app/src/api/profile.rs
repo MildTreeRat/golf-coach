@@ -5,7 +5,9 @@
 //! not, so the phone cannot say what the lab's report does not.
 //!
 //! The one exception is [`NumberRow::center`], which is `golf-core club-profile`'s, since `golf-core
-//! profile` prints no mean, and `tests/profile.rs` holds it to that verb's line instead.
+//! profile` prints no mean, and `tests/profile.rs` holds it to that verb's line instead. A
+//! comparison's sentences (M55 P11) are `feedback::profile_rules`', because `golf-core profile`
+//! prints no comparison.
 //!
 //! Three states, spelled three ways, as the report spells them (ADR-034 §5.5): a **graded** share has a
 //! `percent`; a **withheld** one has `None` there and says what it waits for in `text`; and an **absent**
@@ -161,11 +163,41 @@ pub struct FindingView {
     pub text: String,
 }
 
+/// The four windows Profile and every stored view share. [M55 P3]
+///
+/// Declared here rather than taken from `golf_core::window`, because the codegen binds only what
+/// `app::api` holds (C1). The conversion is an exhaustive `match` in `crate::profile`, so a fifth
+/// window stops the build until someone says what it means.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum NamedWindow {
+    AllTime,
+    ThisDay,
+    LastWeek,
+    LastMonth,
+}
+
 /// One golfer's graded profile, each club in bag order and then the player. A golfer with no shots, or
 /// an id nobody holds, answers an empty profile. `Err` is only a profile that fails its own check, which
 /// is a bug in a builder and not a fact about the golfer.
 pub fn graded_profile(root: String, player_id: String) -> Result<ProfileView, String> {
     crate::profile::graded(&root, &player_id)
+}
+
+/// [`graded_profile`] inside a named window at `now`, in the phone's `offset_minutes` east of UTC.
+/// [M55 P3]
+///
+/// All time is [`graded_profile`]: no cut. Every other window is `span_for_window`'s closed span, so
+/// this call does not invent midnight. The window is the caller's, not the saved default: a visit
+/// pick does not read `.app/time_window.json`. Player grades and club grades are the same cut
+/// (D13). A time that is not RFC 3339 with an offset is the refusal, as every other `now` is.
+pub fn graded_profile_for_window(
+    root: String,
+    player_id: String,
+    window: NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<ProfileView, String> {
+    crate::profile::graded_for_window(&root, &player_id, window, &now, offset_minutes)
 }
 
 /// [`graded_profile`] for the shots captured from `start` through `end`, both included.
@@ -181,4 +213,97 @@ pub fn graded_profile_for_span(
     end: String,
 ) -> Result<ProfileView, String> {
     crate::profile::graded_for_span(&root, &player_id, &start, &end)
+}
+
+/// One share or spread compared across two windows. [M55 P11]
+///
+/// A side is `None` when that window is short of the floor the number already uses. The change
+/// is absent when either side is. Dart shows the strings and works out no percentage or yard.
+#[derive(Debug, Clone, PartialEq)]
+pub struct NumberCompare {
+    /// `blend`, a topic's name (`consistency`), or a metric (`carry_distance_yds`).
+    pub name: String,
+    /// The first window's value: a share in [0, 1], or a spread in the metric's unit.
+    pub left: Option<f64>,
+    /// The second window's, on the same terms.
+    pub right: Option<f64>,
+    /// "This day: blend 58%", or `None` below the floor.
+    pub left_line: Option<String>,
+    /// As [`NumberCompare::left_line`], for the second window.
+    pub right_line: Option<String>,
+    /// Second minus first, or `None` when this number's comparison is withheld.
+    pub change: Option<f64>,
+    /// "Blend rose 8 points.", or `None` when withheld.
+    pub change_line: Option<String>,
+    /// Names the short window, or `None` when both sides clear this number's floor.
+    pub withheld: Option<String>,
+}
+
+/// Two named windows of Profile, and the changes. [M55 P11]
+///
+/// Each side is that window's blend, topic grades, and, for a club, carry and offline
+/// dispersion. Below 10 shots on either side, [`ProfileCompareView::withheld`] names the short
+/// window. A number whose own floor is higher, or whose judged count is thinner than the shot
+/// count, is withheld on that number alone. The same window twice is allowed (D8).
+#[derive(Debug, Clone, PartialEq)]
+pub struct ProfileCompareView {
+    /// "This day", as Compare names the first window.
+    pub left_window: String,
+    /// "Last week", as Compare names the second.
+    pub right_window: String,
+    /// The club compared, or `None` for the player.
+    pub club: Option<String>,
+    /// The blend, withheld when either side has none.
+    pub blend: NumberCompare,
+    /// Each topic present on either side, in topic order.
+    pub topics: Vec<NumberCompare>,
+    /// Carry dispersion. `None` on a player comparison: carry scales with the club.
+    pub carry: Option<NumberCompare>,
+    /// Start-line offline dispersion. `None` on a player comparison, as [`Self::carry`].
+    pub offline: Option<NumberCompare>,
+    /// Names the short window when either side has fewer than 10 shots, or `None` when both
+    /// clear that floor. A number can still be withheld on its own after this is `None`.
+    pub withheld: Option<String>,
+}
+
+/// The player's blend and topic grades in two named windows, and the changes. **Writes nothing.**
+///
+/// Each side is one [`graded_profile_for_window`] (the same span path). All time is today's
+/// all-time profile. Carry and offline are club numbers and are not on this view (D9, D13).
+/// The windows are the caller's; the store is not read. A time that is not RFC 3339 with an
+/// offset is the refusal, as every other `now` is.
+pub fn profile_compare(
+    root: String,
+    player_id: String,
+    left: NamedWindow,
+    right: NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<ProfileCompareView, String> {
+    crate::profile::compare(&root, &player_id, None, left, right, &now, offset_minutes)
+}
+
+/// One club's blend, topic grades, carry and offline dispersion in two named windows, and the
+/// changes. **Writes nothing.**
+///
+/// The same floors, withhold and cuts as [`profile_compare`]. A club with no shots in a window
+/// is short of the floor on that side.
+pub fn profile_club_compare(
+    root: String,
+    player_id: String,
+    club: String,
+    left: NamedWindow,
+    right: NamedWindow,
+    now: String,
+    offset_minutes: i64,
+) -> Result<ProfileCompareView, String> {
+    crate::profile::compare(
+        &root,
+        &player_id,
+        Some(&club),
+        left,
+        right,
+        &now,
+        offset_minutes,
+    )
 }

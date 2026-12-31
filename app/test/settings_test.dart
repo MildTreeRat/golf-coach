@@ -444,6 +444,107 @@ void main() {
     },
   );
 
+  group('the default window', () {
+    testWidgets('a first launch is All time, with Rust\'s four titles', (
+      tester,
+    ) async {
+      final core = setUpCore();
+      await pumpSettings(tester, core);
+      await scrollTo(tester, byKey('time-window-hint'));
+
+      expect(core.calls, contains('getTimeWindow'));
+      expect(find.text('Time window', skipOffstage: false), findsOneWidget);
+      expect(
+        textAt(tester, byKey('time-window-hint')),
+        'Each screen opens at this window. A change on a screen lasts for that visit.',
+      );
+      await scrollTo(tester, byKey('time-window-allTime'));
+      expect(inside('time-window-allTime', find.byIcon(Icons.check)), findsOne);
+      expect(inside('time-window-allTime', find.text('All time')), findsOne);
+      await scrollTo(tester, byKey('time-window-thisDay'));
+      expect(inside('time-window-thisDay', find.text('This day')), findsOne);
+      await scrollTo(tester, byKey('time-window-lastWeek'));
+      expect(inside('time-window-lastWeek', find.text('Last week')), findsOne);
+      await scrollTo(tester, byKey('time-window-lastMonth'));
+      expect(
+        inside('time-window-lastMonth', find.text('Last month')),
+        findsOne,
+      );
+      expect(core.storedWindow, NamedWindow.allTime);
+    });
+
+    testWidgets('a tap stores the default, and a relaunch reads it back', (
+      tester,
+    ) async {
+      final core = setUpCore();
+      await pumpSettings(tester, core);
+      await scrollTo(tester, byKey('time-window-lastWeek'));
+
+      await tester.tap(byKey('time-window-lastWeek'));
+      await tester.pumpAndSettle();
+
+      expect(core.calls, contains('setTimeWindow lastWeek'));
+      expect(core.storedWindow, NamedWindow.lastWeek);
+      expect(
+        inside('time-window-lastWeek', find.byIcon(Icons.check)),
+        findsOne,
+      );
+      await scrollTo(tester, byKey('time-window-allTime'), up: true);
+      expect(
+        inside('time-window-allTime', find.byIcon(Icons.check)),
+        findsNothing,
+      );
+
+      // A relaunch is a new app over the same store: the fake still holds Last week.
+      await tester.pumpWidget(const SizedBox.shrink());
+      await pumpSettings(tester, core);
+      await scrollTo(tester, byKey('time-window-lastWeek'));
+      expect(core.storedWindow, NamedWindow.lastWeek);
+      expect(
+        inside('time-window-lastWeek', find.byIcon(Icons.check)),
+        findsOne,
+      );
+      await scrollTo(tester, byKey('time-window-allTime'), up: true);
+      expect(
+        inside('time-window-allTime', find.byIcon(Icons.check)),
+        findsNothing,
+      );
+    });
+
+    testWidgets('a tap on the current default writes nothing', (tester) async {
+      final core = setUpCore();
+      await pumpSettings(tester, core);
+      await scrollTo(tester, byKey('time-window-allTime'));
+      core.calls.clear();
+
+      await tester.tap(byKey('time-window-allTime'));
+      await tester.pumpAndSettle();
+
+      expect(
+        core.calls.where((call) => call.startsWith('setTimeWindow')),
+        isEmpty,
+      );
+      expect(core.storedWindow, NamedWindow.allTime);
+    });
+
+    testWidgets('a bad stored value shows Rust\'s sentence, not All time', (
+      tester,
+    ) async {
+      final core = setUpCore()
+        ..refusedTimeWindow =
+            'processed/.app/time_window.json: unknown variant';
+      await pumpSettings(tester, core);
+      await scrollTo(tester, byKey('time-window-problem'));
+
+      expect(
+        textAt(tester, byKey('time-window-problem')),
+        'processed/.app/time_window.json: unknown variant',
+      );
+      expect(find.text('All time'), findsNothing);
+      expect(byKey('time-window-allTime'), findsNothing);
+    });
+  });
+
   testWidgets('a tap on an appearance stores it, and the app follows', (
     tester,
   ) async {

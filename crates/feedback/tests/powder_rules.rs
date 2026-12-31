@@ -18,10 +18,11 @@ use contracts::powder::{
 use contracts::{Timestamp, Validate};
 use feedback::drill_rules;
 use feedback::powder_rules::{
-    ball_first_line, baseline_progress, baseline_tip, block_result, divot_line, ladder_progress,
-    level_line, low_point_line, stage_name, strike_line, window_line, window_text, window_verdict,
-    ESTIMATE_NOTE, GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END,
-    TAP_START, TARGET_SIDE, WHICH_DIRECTION,
+    ball_first_line, baseline_progress, baseline_tip, block_result, compare_side_line,
+    compare_withheld, divot_line, ladder_progress, level_line, low_point_line, spread_change_line,
+    stage_name, strike_line, window_line, window_text, window_verdict, ESTIMATE_NOTE,
+    GUESSTIMATE_NOTE, LINE_LABEL, NEW_LINE, NOT_OFFERED, NO_DIVOT, TAP_END, TAP_START, TARGET_SIDE,
+    WHICH_DIRECTION,
 };
 
 const INSTALL: &str = "3fa2";
@@ -399,6 +400,35 @@ fn a_block_result_names_its_step_and_the_next_target() {
     );
 }
 
+/// A comparison's side line, the change, and the withhold that names the short window. [M55 P10]
+#[test]
+fn a_comparison_says_each_spread_the_change_and_which_side_is_short() {
+    assert_eq!(
+        compare_side_line("This day", 0.44),
+        "This day: half within 0.4 in of the low points' centre (estimated)"
+    );
+    assert_eq!(spread_change_line(0.8, 0.4), "Spread fell 0.4 in.");
+    assert_eq!(spread_change_line(0.4, 0.8), "Spread rose 0.4 in.");
+    assert_eq!(spread_change_line(0.4, 0.4), "Spread is unchanged.");
+    assert_eq!(compare_withheld(("Last week", 10), ("This day", 10)), None);
+    assert_eq!(
+        compare_withheld(("Last week", 10), ("This day", 9)).as_deref(),
+        Some("This day has 9 divots; the comparison needs 10.")
+    );
+    assert_eq!(
+        compare_withheld(("This day", 1), ("Last week", 10)).as_deref(),
+        Some("This day has 1 divot; the comparison needs 10.")
+    );
+    assert_eq!(
+        compare_withheld(("This day", 4), ("Last week", 9)).as_deref(),
+        Some("This day has 4 divots and Last week has 9 divots; the comparison needs 10.")
+    );
+    assert_eq!(
+        compare_withheld(("This day", 9), ("This day", 9)).as_deref(),
+        Some("This day has 9 divots; the comparison needs 10.")
+    );
+}
+
 #[test]
 fn a_block_result_at_a_table_end_says_why_the_level_stayed() {
     assert_eq!(
@@ -456,6 +486,11 @@ fn every_line() -> Vec<String> {
             }
         }
         lines.push(low_point_line(start));
+        // A spread of 0.0 is honest ("half within 0.0 in"); the sweep's "0.0 in" ban is the
+        // side-of-nothing rule for a distance from the line, so a zero spread stays out of it.
+        if start.abs() >= 0.1 {
+            lines.push(compare_side_line("This day", start.abs()));
+        }
     }
     for (level, &window) in WINDOWS_IN.iter().enumerate() {
         lines.push(level_line(level).unwrap());
@@ -482,6 +517,11 @@ fn every_sentence() -> Vec<String> {
         sentences.push(block_result(5, 10, window, window, false, false));
     }
     sentences.extend(EVERY_REASON.iter().map(|r| r.sentence().to_string()));
+    sentences.push(spread_change_line(0.8, 0.4));
+    sentences.push(spread_change_line(0.4, 0.8));
+    sentences.push(spread_change_line(0.4, 0.4));
+    sentences.push(compare_withheld(("This day", 9), ("Last week", 10)).unwrap());
+    sentences.push(compare_withheld(("This day", 4), ("Last week", 9)).unwrap());
     sentences
 }
 

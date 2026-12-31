@@ -109,6 +109,10 @@ String exportPath(String root, String installId, String now) {
 class _SettingsScreenState extends State<SettingsScreen> {
   ExportStatus? _status;
   AboutView? _about;
+  TimeWindowView? _timeWindow;
+
+  /// A refused read of the default window, in Rust's words. None after a read that answered.
+  String? _timeWindowProblem;
 
   /// Each status read's number. Only the latest's answer is shown, since two can be out at once.
   int _ticket = 0;
@@ -155,6 +159,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   void _enter() {
     _readStatus();
+    _readTimeWindow();
     if (_about == null) {
       _readAbout();
     }
@@ -184,6 +189,41 @@ class _SettingsScreenState extends State<SettingsScreen> {
       setState(() => _about = about);
     }
   }
+
+  Future<void> _readTimeWindow() async {
+    try {
+      final view = await widget.model.core.getTimeWindow(
+        root: widget.model.root,
+      );
+      if (mounted) {
+        setState(() {
+          _timeWindow = view;
+          _timeWindowProblem = null;
+        });
+      }
+    } on Refusal catch (refusal) {
+      widget.model.logProblem('settings', refusal.message);
+      if (mounted) {
+        setState(() {
+          _timeWindow = null;
+          _timeWindowProblem = refusal.message;
+        });
+      }
+    }
+  }
+
+  Future<void> _setTimeWindow(NamedWindow window) => _save(() async {
+    final view = await widget.model.core.setTimeWindow(
+      root: widget.model.root,
+      window: window,
+    );
+    if (mounted) {
+      setState(() {
+        _timeWindow = view;
+        _timeWindowProblem = null;
+      });
+    }
+  });
 
   Future<void> _export() async {
     final model = widget.model;
@@ -372,6 +412,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 : (picked) => _save(() => model.setAppearance(picked.single)),
           ),
         ),
+        ..._timeWindowRows(),
         if (model.lowPoint case final pref?) ...[
           _Heading(pref.switchLabel),
           if (pref.unreadable case final reason?)
@@ -487,6 +528,50 @@ class _SettingsScreenState extends State<SettingsScreen> {
         key: const ValueKey('export-shots'),
         style: text.bodyLarge,
       ),
+    ];
+  }
+
+  List<Widget> _timeWindowRows() {
+    final problem = _timeWindowProblem;
+    if (problem != null) {
+      return [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
+          child: Text(
+            problem,
+            key: const ValueKey('time-window-problem'),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: Theme.of(context).colorScheme.error),
+          ),
+        ),
+      ];
+    }
+    final view = _timeWindow;
+    if (view == null) {
+      return const [];
+    }
+    return [
+      _Heading(view.heading),
+      Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+        child: Text(
+          view.hint,
+          key: const ValueKey('time-window-hint'),
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      ),
+      for (final choice in view.choices)
+        ListTile(
+          key: ValueKey('time-window-${choice.window.name}'),
+          title: Text(choice.title),
+          selected: choice.window == view.window,
+          trailing: choice.window == view.window
+              ? const Icon(Icons.check)
+              : null,
+          onTap: _saving || choice.window == view.window
+              ? null
+              : () => _setTimeWindow(choice.window),
+        ),
     ];
   }
 

@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -300861841;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1965438056;
 
 // Section: executor
 
@@ -335,6 +335,53 @@ fn wire__app__api__gear__begin_scan_impl(
         },
     )
 }
+fn wire__app__api__drill__category_compare_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "category_compare",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_category = <String>::sse_decode(&mut deserializer);
+            let api_left = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_right = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::drill::category_compare(
+                        api_root,
+                        api_player_id,
+                        api_category,
+                        api_left,
+                        api_right,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__drill__category_progress_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -365,6 +412,51 @@ fn wire__app__api__drill__category_progress_impl(
                 transform_result_sse::<_, String>((move || {
                     let output_ok =
                         app::api::drill::category_progress(api_root, api_player_id, api_category)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__drill__category_progress_for_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "category_progress_for_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_category = <String>::sse_decode(&mut deserializer);
+            let api_window = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::drill::category_progress_for_window(
+                        api_root,
+                        api_player_id,
+                        api_category,
+                        api_window,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1017,6 +1109,53 @@ fn wire__app__api__drill__drill_clubs_impl(
         },
     )
 }
+fn wire__app__api__drill__drill_compare_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "drill_compare",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_left = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_right = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::drill::drill_compare(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_left,
+                        api_right,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__drill__drill_progress_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1047,6 +1186,51 @@ fn wire__app__api__drill__drill_progress_impl(
                 transform_result_sse::<_, String>((move || {
                     let output_ok =
                         app::api::drill::drill_progress(api_root, api_player_id, api_club)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__drill__drill_progress_for_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "drill_progress_for_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_window = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::drill::drill_progress_for_window(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_window,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -1454,6 +1638,39 @@ fn wire__app__api__setup__get_state_impl(
         },
     )
 }
+fn wire__app__api__setup__get_time_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "get_time_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::setup::get_time_window(api_root)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__profile__graded_profile_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -1522,6 +1739,49 @@ fn wire__app__api__profile__graded_profile_for_span_impl(
                         api_player_id,
                         api_start,
                         api_end,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__profile__graded_profile_for_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "graded_profile_for_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_window = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::profile::graded_profile_for_window(
+                        api_root,
+                        api_player_id,
+                        api_window,
+                        api_now,
+                        api_offset_minutes,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -1782,6 +2042,49 @@ fn wire__app__api__history__list_sessions_impl(
             move |context| {
                 transform_result_sse::<_, String>((move || {
                     let output_ok = app::api::history::list_sessions(api_root, api_player_id)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__history__list_sessions_for_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "list_sessions_for_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_window = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::history::list_sessions_for_window(
+                        api_root,
+                        api_player_id,
+                        api_window,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2054,6 +2357,53 @@ fn wire__app__api__drill__pick_mark_impl(
         },
     )
 }
+fn wire__app__api__powder__powder_category_compare_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "powder_category_compare",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_category = <String>::sse_decode(&mut deserializer);
+            let api_left = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_right = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::powder_category_compare(
+                        api_root,
+                        api_player_id,
+                        api_category,
+                        api_left,
+                        api_right,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__powder__powder_category_progress_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2086,6 +2436,51 @@ fn wire__app__api__powder__powder_category_progress_impl(
                         api_root,
                         api_player_id,
                         api_category,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__powder__powder_category_progress_for_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "powder_category_progress_for_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_category = <String>::sse_decode(&mut deserializer);
+            let api_window = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::powder_category_progress_for_window(
+                        api_root,
+                        api_player_id,
+                        api_category,
+                        api_window,
+                        api_now,
+                        api_offset_minutes,
                     )?;
                     std::result::Result::Ok(output_ok)
                 })())
@@ -2127,6 +2522,53 @@ fn wire__app__api__powder__powder_clubs_impl(
         },
     )
 }
+fn wire__app__api__powder__powder_compare_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "powder_compare",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_left = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_right = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::powder_compare(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_left,
+                        api_right,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__powder__powder_progress_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2157,6 +2599,143 @@ fn wire__app__api__powder__powder_progress_impl(
                 transform_result_sse::<_, String>((move || {
                     let output_ok =
                         app::api::powder::powder_progress(api_root, api_player_id, api_club)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__powder__powder_progress_for_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "powder_progress_for_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_window = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::powder::powder_progress_for_window(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_window,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__profile__profile_club_compare_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "profile_club_compare",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_club = <String>::sse_decode(&mut deserializer);
+            let api_left = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_right = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::profile::profile_club_compare(
+                        api_root,
+                        api_player_id,
+                        api_club,
+                        api_left,
+                        api_right,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__profile__profile_compare_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "profile_compare",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_left = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_right = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            let api_now = <String>::sse_decode(&mut deserializer);
+            let api_offset_minutes = <i64>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::profile::profile_compare(
+                        api_root,
+                        api_player_id,
+                        api_left,
+                        api_right,
+                        api_now,
+                        api_offset_minutes,
+                    )?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2770,6 +3349,40 @@ fn wire__app__api__setup__set_state_impl(
             move |context| {
                 transform_result_sse::<_, String>((move || {
                     let output_ok = app::api::setup::set_state(api_root, api_state)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__setup__set_time_window_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "set_time_window",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_window = <app::api::profile::NamedWindow>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::setup::set_time_window(api_root, api_window)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -3487,6 +4100,17 @@ const _: fn() = || {
         let _: String = MethodChoice.label;
     }
     {
+        let NumberCompare = None::<app::api::profile::NumberCompare>.unwrap();
+        let _: String = NumberCompare.name;
+        let _: Option<f64> = NumberCompare.left;
+        let _: Option<f64> = NumberCompare.right;
+        let _: Option<String> = NumberCompare.left_line;
+        let _: Option<String> = NumberCompare.right_line;
+        let _: Option<f64> = NumberCompare.change;
+        let _: Option<String> = NumberCompare.change_line;
+        let _: Option<String> = NumberCompare.withheld;
+    }
+    {
         let NumberRow = None::<app::api::profile::NumberRow>.unwrap();
         let _: String = NumberRow.name;
         let _: i64 = NumberRow.n;
@@ -3550,6 +4174,18 @@ const _: fn() = || {
         let _: Option<app::api::powder::PowderStage> = PowderClubView.stage;
         let _: Option<String> = PowderClubView.stage_name;
         let _: String = PowderClubView.line;
+    }
+    {
+        let PowderCompareView = None::<app::api::powder::PowderCompareView>.unwrap();
+        let _: String = PowderCompareView.left_window;
+        let _: String = PowderCompareView.right_window;
+        let _: Option<f64> = PowderCompareView.left_spread;
+        let _: Option<f64> = PowderCompareView.right_spread;
+        let _: Option<String> = PowderCompareView.left_line;
+        let _: Option<String> = PowderCompareView.right_line;
+        let _: Option<f64> = PowderCompareView.change;
+        let _: Option<String> = PowderCompareView.change_line;
+        let _: Option<String> = PowderCompareView.withheld;
     }
     {
         let PowderHistoryRow = None::<app::api::powder::PowderHistoryRow>.unwrap();
@@ -3618,6 +4254,17 @@ const _: fn() = || {
         let _: String = PowderView.level_line;
         let _: Option<String> = PowderView.window_line;
         let _: String = PowderView.block_line;
+    }
+    {
+        let ProfileCompareView = None::<app::api::profile::ProfileCompareView>.unwrap();
+        let _: String = ProfileCompareView.left_window;
+        let _: String = ProfileCompareView.right_window;
+        let _: Option<String> = ProfileCompareView.club;
+        let _: app::api::profile::NumberCompare = ProfileCompareView.blend;
+        let _: Vec<app::api::profile::NumberCompare> = ProfileCompareView.topics;
+        let _: Option<app::api::profile::NumberCompare> = ProfileCompareView.carry;
+        let _: Option<app::api::profile::NumberCompare> = ProfileCompareView.offline;
+        let _: Option<String> = ProfileCompareView.withheld;
     }
     {
         let ProfileView = None::<app::api::profile::ProfileView>.unwrap();
@@ -3838,6 +4485,18 @@ const _: fn() = || {
         let _: bool = SwitchView.low_point;
     }
     {
+        let TapeCompareView = None::<app::api::drill::TapeCompareView>.unwrap();
+        let _: String = TapeCompareView.left_window;
+        let _: String = TapeCompareView.right_window;
+        let _: Option<f64> = TapeCompareView.left_spread;
+        let _: Option<f64> = TapeCompareView.right_spread;
+        let _: Option<String> = TapeCompareView.left_line;
+        let _: Option<String> = TapeCompareView.right_line;
+        let _: Option<f64> = TapeCompareView.change;
+        let _: Option<String> = TapeCompareView.change_line;
+        let _: Option<String> = TapeCompareView.withheld;
+    }
+    {
         let TapeIn = None::<app::api::drill::TapeIn>.unwrap();
         let _: String = TapeIn.root;
         let _: String = TapeIn.player_id;
@@ -3881,6 +4540,18 @@ const _: fn() = || {
         let TempoPattern = None::<app::api::tempo::TempoPattern>.unwrap();
         let _: Option<app::api::tempo::TempoBeeps> = TempoPattern.beeps;
         let _: bool = TempoPattern.yours_exists;
+    }
+    {
+        let TimeWindowChoice = None::<app::api::setup::TimeWindowChoice>.unwrap();
+        let _: app::api::profile::NamedWindow = TimeWindowChoice.window;
+        let _: String = TimeWindowChoice.title;
+    }
+    {
+        let TimeWindowView = None::<app::api::setup::TimeWindowView>.unwrap();
+        let _: String = TimeWindowView.heading;
+        let _: String = TimeWindowView.hint;
+        let _: app::api::profile::NamedWindow = TimeWindowView.window;
+        let _: Vec<app::api::setup::TimeWindowChoice> = TimeWindowView.choices;
     }
     {
         let TopicView = None::<app::api::profile::TopicView>.unwrap();
@@ -5325,6 +5996,18 @@ impl SseDecode for Vec<app::api::capture::MethodChoice> {
     }
 }
 
+impl SseDecode for Vec<app::api::profile::NumberCompare> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::profile::NumberCompare>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<app::api::profile::NumberRow> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5617,6 +6300,20 @@ impl SseDecode for Vec<app::api::setup::TargetShape> {
     }
 }
 
+impl SseDecode for Vec<app::api::setup::TimeWindowChoice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::setup::TimeWindowChoice>::sse_decode(
+                deserializer,
+            ));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<app::api::profile::TopicView> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5733,6 +6430,44 @@ impl SseDecode for app::api::history::MishitVerdict {
             0 => app::api::history::MishitVerdict::Confirmed,
             1 => app::api::history::MishitVerdict::Cleared,
             _ => unreachable!("Invalid variant for MishitVerdict: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::profile::NamedWindow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => app::api::profile::NamedWindow::AllTime,
+            1 => app::api::profile::NamedWindow::ThisDay,
+            2 => app::api::profile::NamedWindow::LastWeek,
+            3 => app::api::profile::NamedWindow::LastMonth,
+            _ => unreachable!("Invalid variant for NamedWindow: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::profile::NumberCompare {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_name = <String>::sse_decode(deserializer);
+        let mut var_left = <Option<f64>>::sse_decode(deserializer);
+        let mut var_right = <Option<f64>>::sse_decode(deserializer);
+        let mut var_leftLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_rightLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_change = <Option<f64>>::sse_decode(deserializer);
+        let mut var_changeLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_withheld = <Option<String>>::sse_decode(deserializer);
+        return app::api::profile::NumberCompare {
+            name: var_name,
+            left: var_left,
+            right: var_right,
+            left_line: var_leftLine,
+            right_line: var_rightLine,
+            change: var_change,
+            change_line: var_changeLine,
+            withheld: var_withheld,
         };
     }
 }
@@ -5949,6 +6684,17 @@ impl SseDecode for Option<app::api::history::MishitVerdict> {
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
         if (<bool>::sse_decode(deserializer)) {
             return Some(<app::api::history::MishitVerdict>::sse_decode(deserializer));
+        } else {
+            return None;
+        }
+    }
+}
+
+impl SseDecode for Option<app::api::profile::NumberCompare> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        if (<bool>::sse_decode(deserializer)) {
+            return Some(<app::api::profile::NumberCompare>::sse_decode(deserializer));
         } else {
             return None;
         }
@@ -6314,6 +7060,32 @@ impl SseDecode for app::api::powder::PowderClubView {
     }
 }
 
+impl SseDecode for app::api::powder::PowderCompareView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_leftWindow = <String>::sse_decode(deserializer);
+        let mut var_rightWindow = <String>::sse_decode(deserializer);
+        let mut var_leftSpread = <Option<f64>>::sse_decode(deserializer);
+        let mut var_rightSpread = <Option<f64>>::sse_decode(deserializer);
+        let mut var_leftLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_rightLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_change = <Option<f64>>::sse_decode(deserializer);
+        let mut var_changeLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_withheld = <Option<String>>::sse_decode(deserializer);
+        return app::api::powder::PowderCompareView {
+            left_window: var_leftWindow,
+            right_window: var_rightWindow,
+            left_spread: var_leftSpread,
+            right_spread: var_rightSpread,
+            left_line: var_leftLine,
+            right_line: var_rightLine,
+            change: var_change,
+            change_line: var_changeLine,
+            withheld: var_withheld,
+        };
+    }
+}
+
 impl SseDecode for app::api::powder::PowderHistoryRow {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6500,6 +7272,30 @@ impl SseDecode for app::api::setup::PracticeMode {
             2 => app::api::setup::PracticeMode::Performance,
             3 => app::api::setup::PracticeMode::Drill,
             _ => unreachable!("Invalid variant for PracticeMode: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::profile::ProfileCompareView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_leftWindow = <String>::sse_decode(deserializer);
+        let mut var_rightWindow = <String>::sse_decode(deserializer);
+        let mut var_club = <Option<String>>::sse_decode(deserializer);
+        let mut var_blend = <app::api::profile::NumberCompare>::sse_decode(deserializer);
+        let mut var_topics = <Vec<app::api::profile::NumberCompare>>::sse_decode(deserializer);
+        let mut var_carry = <Option<app::api::profile::NumberCompare>>::sse_decode(deserializer);
+        let mut var_offline = <Option<app::api::profile::NumberCompare>>::sse_decode(deserializer);
+        let mut var_withheld = <Option<String>>::sse_decode(deserializer);
+        return app::api::profile::ProfileCompareView {
+            left_window: var_leftWindow,
+            right_window: var_rightWindow,
+            club: var_club,
+            blend: var_blend,
+            topics: var_topics,
+            carry: var_carry,
+            offline: var_offline,
+            withheld: var_withheld,
         };
     }
 }
@@ -7055,6 +7851,32 @@ impl SseDecode for app::api::capture::SwitchView {
     }
 }
 
+impl SseDecode for app::api::drill::TapeCompareView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_leftWindow = <String>::sse_decode(deserializer);
+        let mut var_rightWindow = <String>::sse_decode(deserializer);
+        let mut var_leftSpread = <Option<f64>>::sse_decode(deserializer);
+        let mut var_rightSpread = <Option<f64>>::sse_decode(deserializer);
+        let mut var_leftLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_rightLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_change = <Option<f64>>::sse_decode(deserializer);
+        let mut var_changeLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_withheld = <Option<String>>::sse_decode(deserializer);
+        return app::api::drill::TapeCompareView {
+            left_window: var_leftWindow,
+            right_window: var_rightWindow,
+            left_spread: var_leftSpread,
+            right_spread: var_rightSpread,
+            left_line: var_leftLine,
+            right_line: var_rightLine,
+            change: var_change,
+            change_line: var_changeLine,
+            withheld: var_withheld,
+        };
+    }
+}
+
 impl SseDecode for app::api::drill::TapeIn {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -7192,6 +8014,34 @@ impl SseDecode for app::api::tempo::TempoSource {
             0 => app::api::tempo::TempoSource::Generic,
             1 => app::api::tempo::TempoSource::Yours,
             _ => unreachable!("Invalid variant for TempoSource: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::setup::TimeWindowChoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_window = <app::api::profile::NamedWindow>::sse_decode(deserializer);
+        let mut var_title = <String>::sse_decode(deserializer);
+        return app::api::setup::TimeWindowChoice {
+            window: var_window,
+            title: var_title,
+        };
+    }
+}
+
+impl SseDecode for app::api::setup::TimeWindowView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_heading = <String>::sse_decode(deserializer);
+        let mut var_hint = <String>::sse_decode(deserializer);
+        let mut var_window = <app::api::profile::NamedWindow>::sse_decode(deserializer);
+        let mut var_choices = <Vec<app::api::setup::TimeWindowChoice>>::sse_decode(deserializer);
+        return app::api::setup::TimeWindowView {
+            heading: var_heading,
+            hint: var_hint,
+            window: var_window,
+            choices: var_choices,
         };
     }
 }
@@ -7497,82 +8347,125 @@ fn pde_ffi_dispatcher_primary_impl(
         6 => wire__app__api__setup__bag_slots_impl(port, ptr, rust_vec_len, data_len),
         7 => wire__app__api__gear__ball_view_impl(port, ptr, rust_vec_len, data_len),
         8 => wire__app__api__gear__begin_scan_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__app__api__drill__category_progress_impl(port, ptr, rust_vec_len, data_len),
-        10 => wire__app__api__gear__choose_bag_impl(port, ptr, rust_vec_len, data_len),
-        11 => wire__app__api__gear__choose_ball_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__app__api__gear__choose_club_impl(port, ptr, rust_vec_len, data_len),
-        13 => wire__app__api__gear__choose_set_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__app__api__gear__club_scans_impl(port, ptr, rust_vec_len, data_len),
-        15 => wire__app__api__gear__club_view_specs_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__app__api__gear__club_view_stats_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__app__api__gear__confirm_same_club_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__app__api__review__correct_shot_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__app__api__towel__count_towel_strike_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__app__api__setup__create_golfer_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__app__api__powder__declare_no_divot_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
-        24 => wire__app__api__gear__draw_scan_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
-        26 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
-        28 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
-        29 => wire__app__api__gear__face_map_impl(port, ptr, rust_vec_len, data_len),
-        30 => wire__app__api__gear__fit_scan_impl(port, ptr, rust_vec_len, data_len),
-        31 => wire__app__api__powder__fresh_powder_baseline_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__app__api__gear__gear_choices_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__app__api__gear__gear_database_impl(port, ptr, rust_vec_len, data_len),
-        34 => wire__app__api__gear__gear_finding_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__app__api__gear__gear_requests_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__app__api__gear__gear_search_impl(port, ptr, rust_vec_len, data_len),
-        37 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
-        38 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
-        39 => {
+        9 => wire__app__api__drill__category_compare_impl(port, ptr, rust_vec_len, data_len),
+        10 => wire__app__api__drill__category_progress_impl(port, ptr, rust_vec_len, data_len),
+        11 => wire__app__api__drill__category_progress_for_window_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        12 => wire__app__api__gear__choose_bag_impl(port, ptr, rust_vec_len, data_len),
+        13 => wire__app__api__gear__choose_ball_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__app__api__gear__choose_club_impl(port, ptr, rust_vec_len, data_len),
+        15 => wire__app__api__gear__choose_set_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__app__api__gear__club_scans_impl(port, ptr, rust_vec_len, data_len),
+        17 => wire__app__api__gear__club_view_specs_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__app__api__gear__club_view_stats_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__app__api__gear__confirm_same_club_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__app__api__review__correct_shot_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__app__api__towel__count_towel_strike_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__app__api__setup__create_golfer_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__app__api__powder__declare_no_divot_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
+        25 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__app__api__gear__draw_scan_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
+        28 => wire__app__api__drill__drill_compare_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
+        30 => {
+            wire__app__api__drill__drill_progress_for_window_impl(port, ptr, rust_vec_len, data_len)
+        }
+        31 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__app__api__gear__face_map_impl(port, ptr, rust_vec_len, data_len),
+        34 => wire__app__api__gear__fit_scan_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__app__api__powder__fresh_powder_baseline_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__app__api__gear__gear_choices_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__app__api__gear__gear_database_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__app__api__gear__gear_finding_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__app__api__gear__gear_requests_impl(port, ptr, rust_vec_len, data_len),
+        40 => wire__app__api__gear__gear_search_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
+        42 => wire__app__api__setup__get_time_window_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
+        44 => {
             wire__app__api__profile__graded_profile_for_span_impl(port, ptr, rust_vec_len, data_len)
         }
-        40 => wire__app__api__gear__import_scan_impl(port, ptr, rust_vec_len, data_len),
-        41 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
-        42 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
-        43 => wire__app__api__gear__keep_scan_impl(port, ptr, rust_vec_len, data_len),
-        44 => wire__app__api__capture__list_captures_impl(port, ptr, rust_vec_len, data_len),
-        45 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
-        46 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__app__api__capture__list_switches_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
-        49 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
-        50 => wire__app__api__gear__nudge_scan_impl(port, ptr, rust_vec_len, data_len),
-        51 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
-        52 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
-        53 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
-        54 => {
+        45 => wire__app__api__profile__graded_profile_for_window_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        46 => wire__app__api__gear__import_scan_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
+        49 => wire__app__api__gear__keep_scan_impl(port, ptr, rust_vec_len, data_len),
+        50 => wire__app__api__capture__list_captures_impl(port, ptr, rust_vec_len, data_len),
+        51 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        53 => wire__app__api__history__list_sessions_for_window_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        54 => wire__app__api__capture__list_switches_impl(port, ptr, rust_vec_len, data_len),
+        55 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__app__api__gear__nudge_scan_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
+        61 => {
+            wire__app__api__powder__powder_category_compare_impl(port, ptr, rust_vec_len, data_len)
+        }
+        62 => {
             wire__app__api__powder__powder_category_progress_impl(port, ptr, rust_vec_len, data_len)
         }
-        55 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__app__api__capture__read_low_point_pref_impl(port, ptr, rust_vec_len, data_len),
-        58 => wire__app__api__capture__record_capture_impl(port, ptr, rust_vec_len, data_len),
-        59 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
-        60 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
-        61 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__app__api__towel__rewrite_towel_strike_impl(port, ptr, rust_vec_len, data_len),
-        65 => wire__app__api__gear__scan_fit_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__app__api__gear__set_club_hand_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
-        70 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
-        71 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
-        72 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
-        73 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
-        74 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
-        75 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
-        76 => wire__app__api__towel__store_towel_clip_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__app__api__tempo__tempo_pattern_impl(port, ptr, rust_vec_len, data_len),
-        78 => wire__app__api__towel__towel_clip_path_impl(port, ptr, rust_vec_len, data_len),
-        79 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
-        80 => wire__app__api__capture__write_low_point_pref_impl(port, ptr, rust_vec_len, data_len),
+        63 => wire__app__api__powder__powder_category_progress_for_window_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        64 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__app__api__powder__powder_compare_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__app__api__powder__powder_progress_for_window_impl(
+            port,
+            ptr,
+            rust_vec_len,
+            data_len,
+        ),
+        68 => wire__app__api__profile__profile_club_compare_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__app__api__profile__profile_compare_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__app__api__capture__read_low_point_pref_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__app__api__capture__record_capture_impl(port, ptr, rust_vec_len, data_len),
+        72 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
+        73 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
+        74 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
+        75 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        76 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__app__api__towel__rewrite_towel_strike_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__app__api__gear__scan_fit_impl(port, ptr, rust_vec_len, data_len),
+        79 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        80 => wire__app__api__gear__set_club_hand_impl(port, ptr, rust_vec_len, data_len),
+        81 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
+        82 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
+        83 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
+        84 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
+        85 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
+        86 => wire__app__api__setup__set_time_window_impl(port, ptr, rust_vec_len, data_len),
+        87 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
+        88 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
+        89 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
+        90 => wire__app__api__towel__store_towel_clip_impl(port, ptr, rust_vec_len, data_len),
+        91 => wire__app__api__tempo__tempo_pattern_impl(port, ptr, rust_vec_len, data_len),
+        92 => wire__app__api__towel__towel_clip_path_impl(port, ptr, rust_vec_len, data_len),
+        93 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__app__api__capture__write_low_point_pref_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -9051,6 +9944,56 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::history::MishitVerdi
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::profile::NamedWindow> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            app::api::profile::NamedWindow::AllTime => 0.into_dart(),
+            app::api::profile::NamedWindow::ThisDay => 1.into_dart(),
+            app::api::profile::NamedWindow::LastWeek => 2.into_dart(),
+            app::api::profile::NamedWindow::LastMonth => 3.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::profile::NamedWindow>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::profile::NamedWindow>>
+    for app::api::profile::NamedWindow
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::profile::NamedWindow> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::profile::NumberCompare> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.name.into_into_dart().into_dart(),
+            self.0.left.into_into_dart().into_dart(),
+            self.0.right.into_into_dart().into_dart(),
+            self.0.left_line.into_into_dart().into_dart(),
+            self.0.right_line.into_into_dart().into_dart(),
+            self.0.change.into_into_dart().into_dart(),
+            self.0.change_line.into_into_dart().into_dart(),
+            self.0.withheld.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::profile::NumberCompare>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::profile::NumberCompare>>
+    for app::api::profile::NumberCompare
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::profile::NumberCompare> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::profile::NumberRow> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -9240,6 +10183,34 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderClubVi
     for app::api::powder::PowderClubView
 {
     fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderClubView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::powder::PowderCompareView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.left_window.into_into_dart().into_dart(),
+            self.0.right_window.into_into_dart().into_dart(),
+            self.0.left_spread.into_into_dart().into_dart(),
+            self.0.right_spread.into_into_dart().into_dart(),
+            self.0.left_line.into_into_dart().into_dart(),
+            self.0.right_line.into_into_dart().into_dart(),
+            self.0.change.into_into_dart().into_dart(),
+            self.0.change_line.into_into_dart().into_dart(),
+            self.0.withheld.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::powder::PowderCompareView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::PowderCompareView>>
+    for app::api::powder::PowderCompareView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::powder::PowderCompareView> {
         self.into()
     }
 }
@@ -9473,6 +10444,33 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::setup::PracticeMode>
     for app::api::setup::PracticeMode
 {
     fn into_into_dart(self) -> FrbWrapper<app::api::setup::PracticeMode> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::profile::ProfileCompareView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.left_window.into_into_dart().into_dart(),
+            self.0.right_window.into_into_dart().into_dart(),
+            self.0.club.into_into_dart().into_dart(),
+            self.0.blend.into_into_dart().into_dart(),
+            self.0.topics.into_into_dart().into_dart(),
+            self.0.carry.into_into_dart().into_dart(),
+            self.0.offline.into_into_dart().into_dart(),
+            self.0.withheld.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::profile::ProfileCompareView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::profile::ProfileCompareView>>
+    for app::api::profile::ProfileCompareView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::profile::ProfileCompareView> {
         self.into()
     }
 }
@@ -10185,6 +11183,34 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::capture::SwitchView>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::drill::TapeCompareView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.left_window.into_into_dart().into_dart(),
+            self.0.right_window.into_into_dart().into_dart(),
+            self.0.left_spread.into_into_dart().into_dart(),
+            self.0.right_spread.into_into_dart().into_dart(),
+            self.0.left_line.into_into_dart().into_dart(),
+            self.0.right_line.into_into_dart().into_dart(),
+            self.0.change.into_into_dart().into_dart(),
+            self.0.change_line.into_into_dart().into_dart(),
+            self.0.withheld.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::drill::TapeCompareView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::drill::TapeCompareView>>
+    for app::api::drill::TapeCompareView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::drill::TapeCompareView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::drill::TapeIn> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -10374,6 +11400,50 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::tempo::TempoSource>>
     for app::api::tempo::TempoSource
 {
     fn into_into_dart(self) -> FrbWrapper<app::api::tempo::TempoSource> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::setup::TimeWindowChoice> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.window.into_into_dart().into_dart(),
+            self.0.title.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::setup::TimeWindowChoice>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::setup::TimeWindowChoice>>
+    for app::api::setup::TimeWindowChoice
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::setup::TimeWindowChoice> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::setup::TimeWindowView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.heading.into_into_dart().into_dart(),
+            self.0.hint.into_into_dart().into_dart(),
+            self.0.window.into_into_dart().into_dart(),
+            self.0.choices.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::setup::TimeWindowView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::setup::TimeWindowView>>
+    for app::api::setup::TimeWindowView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::setup::TimeWindowView> {
         self.into()
     }
 }
@@ -11727,6 +12797,16 @@ impl SseEncode for Vec<app::api::capture::MethodChoice> {
     }
 }
 
+impl SseEncode for Vec<app::api::profile::NumberCompare> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::profile::NumberCompare>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<app::api::profile::NumberRow> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -11967,6 +13047,16 @@ impl SseEncode for Vec<app::api::setup::TargetShape> {
     }
 }
 
+impl SseEncode for Vec<app::api::setup::TimeWindowChoice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::setup::TimeWindowChoice>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<app::api::profile::TopicView> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -12060,6 +13150,38 @@ impl SseEncode for app::api::history::MishitVerdict {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for app::api::profile::NamedWindow {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                app::api::profile::NamedWindow::AllTime => 0,
+                app::api::profile::NamedWindow::ThisDay => 1,
+                app::api::profile::NamedWindow::LastWeek => 2,
+                app::api::profile::NamedWindow::LastMonth => 3,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for app::api::profile::NumberCompare {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.name, serializer);
+        <Option<f64>>::sse_encode(self.left, serializer);
+        <Option<f64>>::sse_encode(self.right, serializer);
+        <Option<String>>::sse_encode(self.left_line, serializer);
+        <Option<String>>::sse_encode(self.right_line, serializer);
+        <Option<f64>>::sse_encode(self.change, serializer);
+        <Option<String>>::sse_encode(self.change_line, serializer);
+        <Option<String>>::sse_encode(self.withheld, serializer);
     }
 }
 
@@ -12250,6 +13372,16 @@ impl SseEncode for Option<app::api::history::MishitVerdict> {
         <bool>::sse_encode(self.is_some(), serializer);
         if let Some(value) = self {
             <app::api::history::MishitVerdict>::sse_encode(value, serializer);
+        }
+    }
+}
+
+impl SseEncode for Option<app::api::profile::NumberCompare> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.is_some(), serializer);
+        if let Some(value) = self {
+            <app::api::profile::NumberCompare>::sse_encode(value, serializer);
         }
     }
 }
@@ -12542,6 +13674,21 @@ impl SseEncode for app::api::powder::PowderClubView {
     }
 }
 
+impl SseEncode for app::api::powder::PowderCompareView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.left_window, serializer);
+        <String>::sse_encode(self.right_window, serializer);
+        <Option<f64>>::sse_encode(self.left_spread, serializer);
+        <Option<f64>>::sse_encode(self.right_spread, serializer);
+        <Option<String>>::sse_encode(self.left_line, serializer);
+        <Option<String>>::sse_encode(self.right_line, serializer);
+        <Option<f64>>::sse_encode(self.change, serializer);
+        <Option<String>>::sse_encode(self.change_line, serializer);
+        <Option<String>>::sse_encode(self.withheld, serializer);
+    }
+}
+
 impl SseEncode for app::api::powder::PowderHistoryRow {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -12679,6 +13826,20 @@ impl SseEncode for app::api::setup::PracticeMode {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for app::api::profile::ProfileCompareView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.left_window, serializer);
+        <String>::sse_encode(self.right_window, serializer);
+        <Option<String>>::sse_encode(self.club, serializer);
+        <app::api::profile::NumberCompare>::sse_encode(self.blend, serializer);
+        <Vec<app::api::profile::NumberCompare>>::sse_encode(self.topics, serializer);
+        <Option<app::api::profile::NumberCompare>>::sse_encode(self.carry, serializer);
+        <Option<app::api::profile::NumberCompare>>::sse_encode(self.offline, serializer);
+        <Option<String>>::sse_encode(self.withheld, serializer);
     }
 }
 
@@ -13053,6 +14214,21 @@ impl SseEncode for app::api::capture::SwitchView {
     }
 }
 
+impl SseEncode for app::api::drill::TapeCompareView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.left_window, serializer);
+        <String>::sse_encode(self.right_window, serializer);
+        <Option<f64>>::sse_encode(self.left_spread, serializer);
+        <Option<f64>>::sse_encode(self.right_spread, serializer);
+        <Option<String>>::sse_encode(self.left_line, serializer);
+        <Option<String>>::sse_encode(self.right_line, serializer);
+        <Option<f64>>::sse_encode(self.change, serializer);
+        <Option<String>>::sse_encode(self.change_line, serializer);
+        <Option<String>>::sse_encode(self.withheld, serializer);
+    }
+}
+
 impl SseEncode for app::api::drill::TapeIn {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -13163,6 +14339,24 @@ impl SseEncode for app::api::tempo::TempoSource {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for app::api::setup::TimeWindowChoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <app::api::profile::NamedWindow>::sse_encode(self.window, serializer);
+        <String>::sse_encode(self.title, serializer);
+    }
+}
+
+impl SseEncode for app::api::setup::TimeWindowView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.heading, serializer);
+        <String>::sse_encode(self.hint, serializer);
+        <app::api::profile::NamedWindow>::sse_encode(self.window, serializer);
+        <Vec<app::api::setup::TimeWindowChoice>>::sse_encode(self.choices, serializer);
     }
 }
 

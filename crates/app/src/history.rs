@@ -102,6 +102,7 @@ use contracts::career::{ExcludedSwing, ExclusionReason};
 use contracts::mishit::MishitVerdict as ContractVerdict;
 use contracts::shot::ShotData;
 use contracts::Timestamp;
+use golf_core::profile::ProfileSpan;
 use golf_core::session::{
     analyse_entry, check_segments, entry_to_change, session_holding, EntryToChange, Outcome,
     ShotDirs, RERUN_SHOT,
@@ -116,6 +117,7 @@ use storage::state::load_shot_analysis;
 use crate::api::history::{
     MeasurementRow, MishitVerdict, SessionView, ShotDetail, ShotRow, UnscoredRow,
 };
+use crate::api::profile::NamedWindow;
 use crate::api::record::RowState;
 use crate::api::setup::{PracticeMode, TargetShape};
 use crate::card::{card_of, display_of, tile_for};
@@ -246,6 +248,50 @@ impl RowTiles {
 /// `list_sessions`' body: newest session first, by id, since C8's ids sort by date and two phones on
 /// one date have no order but their names.
 pub(crate) fn list(root: &str, player_id: &str) -> Result<Vec<SessionView>, String> {
+    list_cut(root, player_id, None)
+}
+
+/// [`list`] inside a named window. All time is [`list`]. Every other window is
+/// [`golf_core::window::span_for_window`], so this body does not invent midnight. [M55 P4]
+///
+/// `now` is parsed even for All time, so a caller cannot pass a time the rest of the facade
+/// would refuse. The offset is minutes east of UTC, the same unit as `Timestamp::offset_minutes`.
+/// The cut is the stamp [`row_of`] already sorts by, which is `shot.timestamp` when a shot is
+/// held. A stamp at either end is inside.
+pub(crate) fn list_for_window(
+    root: &str,
+    player_id: &str,
+    window: NamedWindow,
+    now: &str,
+    offset_minutes: i64,
+) -> Result<Vec<SessionView>, String> {
+    let now = parse_now(now)?;
+    let offset = i16::try_from(offset_minutes)
+        .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
+    match golf_core::window::span_for_window(core_window(window), now, offset) {
+        None => list(root, player_id),
+        Some(span) => list_cut(root, player_id, Some(span)),
+    }
+}
+
+/// The facade's window as the one `span_for_window` takes. Exhaustive, so a fifth variant
+/// stops the build.
+fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
+    match window {
+        NamedWindow::AllTime => golf_core::window::NamedWindow::AllTime,
+        NamedWindow::ThisDay => golf_core::window::NamedWindow::ThisDay,
+        NamedWindow::LastWeek => golf_core::window::NamedWindow::LastWeek,
+        NamedWindow::LastMonth => golf_core::window::NamedWindow::LastMonth,
+    }
+}
+
+/// The walk [`list`] and [`list_for_window`] share. `span` of `None` is all time. A session
+/// whose rows the span drops entirely is omitted, as one with none of this golfer's is.
+fn list_cut(
+    root: &str,
+    player_id: &str,
+    span: Option<ProfileSpan>,
+) -> Result<Vec<SessionView>, String> {
     let _one_moment = one_writer();
     let dirs = Dirs::of(root);
     let tiles = RowTiles::of_device()?;
@@ -265,6 +311,7 @@ pub(crate) fn list(root: &str, player_id: &str) -> Result<Vec<SessionView>, Stri
                 let shot = shot_of(&dirs, manifest).ok().flatten();
                 row_of(manifest, shot.as_ref(), &dirs, &tiles, &corpus)
             })
+            .filter(|(taken, _)| span.is_none_or(|span| span.contains(*taken)))
             .collect();
         if rows.is_empty() {
             continue;

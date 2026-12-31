@@ -20,31 +20,23 @@ import 'powder_progress_screen.dart';
 import 'scan_screen.dart';
 import 'shot_detail_screen.dart';
 
-/// A tap on Record's session strip: push [club]'s grade route for the shots
-/// captured from [start] through now. The home underneath stays the all-time
-/// profile.
+/// A tap on Record's strip: open Profile on This day and push [club]'s grade
+/// route. The pick lasts for this visit and does not write Settings (D6, D11).
 ///
-/// [id] is a new number on every tap, so the same club and clock still open
-/// again. The ball passes no open, and that choice pushes no route.
-/// [M50 P21, M52 P2]
+/// [id] is a new number on every tap, so the same club still opens again. The
+/// ball passes no open, and that choice pushes no route.
+/// [M50 P21, M52 P2, M55 P15]
 class ProfileSpanOpen {
-  const ProfileSpanOpen({
-    required this.club,
-    required this.start,
-    required this.id,
-  });
+  const ProfileSpanOpen({required this.club, required this.id});
 
   /// The header's club, the one the strip was showing.
   final String club;
-
-  /// The session clock. The grade route asks the window's end when it reads.
-  final DateTime start;
 
   /// Which tap this is. Compared, so a later tap is not the one already shown.
   final int id;
 }
 
-/// What the club route draws from the home's last all-time read.
+/// What the club route draws from the home's last windowed read.
 ///
 /// [view] is null when the bag holds the club and the profile does not. The
 /// route then draws no body: a sentence for nothing stored would be Dart
@@ -101,9 +93,18 @@ class ClubGradeLook {
 /// one showing and no route this screen pushed covers the home. Setup's bag screen is the other
 /// host, and it is not this one. [M52 P4, M53 P3]
 ///
-/// **The home does not read [span].** A new [ProfileSpanOpen.id] pushes that club's grade route for
-/// the window, and the list underneath stays this all-time read. The ball clears the span, so choosing
-/// Profile there pushes no route.
+/// **The home does not read [span] on the first frame.** A new [ProfileSpanOpen.id] is a visit
+/// pick of This day: the home and the club route both read that window, and the shot list is
+/// `listSessionsForWindow` at the same cut. The ball clears the open, so choosing Profile there
+/// starts at the saved default and pushes no route.
+///
+/// **Each visit opens at the saved default** (`getTimeWindow`). A pick on this screen lasts for the
+/// visit and does not call `setTimeWindow` (D6). The grades are `gradedProfileForWindow` at that
+/// window, `now` and the phone's offset east of UTC. Compare takes any two windows, defaulting to
+/// This day vs Last week (D8), and shows Rust's sentences: a withhold, each side's line, and the
+/// change. Dart works out no percentage or yard (C4). The club page follows that same window:
+/// grades from `gradedProfileForWindow`, the shot list from `listSessionsForWindow`. There is
+/// no second picker, and the shot list is filtered rather than compared (D12).
 ///
 /// **It reads the stores again on entering the tab, and while it is the tab shown, after every shot
 /// written** ([AppModel.shotsChanged]) or another golfer chosen, as History does (P24 finding 6), since
@@ -123,9 +124,9 @@ class ProfileScreen extends StatefulWidget {
   /// Whether this is the tab shown. Becoming it is what reads the stores again.
   final bool active;
 
-  /// The strip's open, or null when the ball showed this page. The home's list
-  /// does not consult it. A changed [ProfileSpanOpen.id] pushes the grade route.
-  /// [M52 P1, M52 P2]
+  /// The strip's open, or null when the ball showed this page. A changed
+  /// [ProfileSpanOpen.id] is a visit pick of This day and pushes the grade
+  /// route. [M52 P1, M52 P2, M55 P15]
   final ProfileSpanOpen? span;
 
   /// Dart's own sentences and labels, under rule 8: none is about a value.
@@ -142,6 +143,9 @@ class ProfileScreen extends StatefulWidget {
 
   static const listTitle = 'Established';
 
+  /// Dart's own control label, under rule 8: none is about a value.
+  static const compare = 'Compare';
+
   static String title(GolferView golfer) => "${golfer.displayName}'s profile";
 
   @override
@@ -152,7 +156,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   /// The last profile Rust answered, or none before the first.
   ProfileView? _view;
 
-  /// The last `list_sessions` answer, walked for the open club's rows. Read with the profile.
+  /// The last `list_sessions_for_window` answer, walked for the open club's rows. Read with
+  /// the profile, at the same window. All time is today's `list_sessions`.
   List<SessionView>? _sessions;
 
   /// The last `drill_clubs` answer. A club whose row has a stage has a stored strike, and that
@@ -178,6 +183,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
   /// Each read's number. Only the latest's answer is shown, since two can be out at once.
   int _ticket = 0;
 
+  /// The read in flight, so a strip open can wait for This day's answer before
+  /// it pushes the club route.
+  Future<void>? _reading;
+
   /// Bumped after every read, so a grade route still on the navigator draws the new answer.
   final _revision = ValueNotifier<int>(0);
 
@@ -192,12 +201,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
   /// scene is left out until that route starts to slide away. [M52 P4]
   var _homeCovered = false;
 
+  /// The window this visit is showing. Null until the first `getTimeWindow` answers.
+  NamedWindow? _window;
+
+  /// True after a pick on this screen. A shot written keeps that pick. Entering the tab clears it,
+  /// so the next visit starts at the saved default (D6).
+  var _visitPicked = false;
+
+  /// Rust's heading, hint and titles for the four windows. The titles are the picker's words.
+  TimeWindowView? _windows;
+
   @override
   void initState() {
     super.initState();
     widget.model.addListener(_follow);
     if (widget.active) {
-      _read();
+      _reading = _read();
     }
   }
 
@@ -209,22 +228,36 @@ class _ProfileScreenState extends State<ProfileScreen> {
       widget.model.addListener(_follow);
     }
     if (widget.active && !old.active) {
-      _read();
+      // A strip tap is a visit pick of This day. Any other entry starts at
+      // the saved default. A pick from the last visit does not carry (D6).
+      final open = widget.span;
+      if (open != null && open.id != _pushedSpan) {
+        _visitPicked = true;
+        _window = NamedWindow.thisDay;
+      } else {
+        _visitPicked = false;
+      }
+      _reading = _read();
     }
     _followSpan(old.span?.id);
   }
 
   /// A new strip tap pushes the grade route after this frame. Pushing during
   /// [didUpdateWidget] would mark the navigator dirty inside the build that
-  /// delivered the span. The shell mounts this tab with no span; the id a tap
-  /// sets is the open, and a span already on the first frame is left unread.
+  /// delivered the open. The shell mounts this tab with no open; the id a tap
+  /// sets is the open, and an open already on the first frame is left unread.
   void _followSpan(int? previous) {
     final span = widget.span;
     if (span == null || span.id == previous || span.id == _pushedSpan) {
       return;
     }
     _pushedSpan = span.id;
-    WidgetsBinding.instance.addPostFrameCallback((_) {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || widget.span?.id != span.id) return;
+      final pending = _reading;
+      if (pending != null) {
+        await pending;
+      }
       if (!mounted || widget.span?.id != span.id) return;
       _pushSpan(span);
     });
@@ -245,7 +278,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     if (widget.active &&
         (model.shotsVersion != _askedVersion ||
             model.golfer?.playerId != _askedFor)) {
-      _read();
+      _reading = _read();
     }
   }
 
@@ -263,16 +296,31 @@ class _ProfileScreenState extends State<ProfileScreen> {
       _powder = null;
       _shownFor = null;
       _problem = null;
+      _windows = null;
       return;
     }
     try {
-      // The shot list is the walk History uses. Read with the profile so a
-      // refresh replaces both. The profile stays the last call, so a successful
-      // read's last one is still it. The window is not asked: this page is the
-      // all-time profile.
-      final sessions = await model.core.listSessions(
+      // The saved default, and the titles the picker shows. A visit pick keeps
+      // its window; a new visit takes this answer. A bad stored value is an
+      // error, not All time.
+      final windows = await model.core.getTimeWindow(root: model.root);
+      if (!_visitPicked) {
+        _window = windows.window;
+      }
+      final window = _window ?? windows.window;
+      // The shot list is the walk History uses, cut to this visit's window.
+      // Read with the profile so a refresh replaces both. The profile stays
+      // the last call, so a successful read's last one is still it. The window
+      // is this visit's pick, or the saved default. Dart does not parse
+      // [ShotRow.time] to close a stamp gap with the grades.
+      final now = model.now();
+      final offsetMinutes = model.clock().timeZoneOffset.inMinutes;
+      final sessions = await model.core.listSessionsForWindow(
         root: model.root,
         playerId: golfer,
+        window: window,
+        now: now,
+        offsetMinutes: offsetMinutes,
       );
       // A drill record that cannot be read leaves the grades up and offers no
       // progress. The profile's own refusal is the one this page shows.
@@ -296,9 +344,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       } on Refusal catch (refusal) {
         model.logProblem('powder', refusal.message);
       }
-      final view = await model.core.gradedProfile(
+      final view = await model.core.gradedProfileForWindow(
         root: model.root,
         playerId: golfer,
+        window: window,
+        now: now,
+        offsetMinutes: offsetMinutes,
       );
       // A newer read happened while this was out. Applying it would put the older answer up.
       if (!mounted || ticket != _ticket) {
@@ -310,6 +361,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
         _drills = drills;
         _powder = powder;
         _shownFor = golfer;
+        _windows = windows;
+        _window = window;
         _problem = null;
       });
       _revision.value++;
@@ -319,6 +372,49 @@ class _ProfileScreenState extends State<ProfileScreen> {
         setState(() => _problem = refusal.message);
       }
     }
+  }
+
+  /// A pick for this visit. It does not write Settings (D6).
+  void _pickWindow(NamedWindow window) {
+    if (window == _window) {
+      return;
+    }
+    _visitPicked = true;
+    _window = window;
+    _reading = _read();
+  }
+
+  /// Compare the player, defaulting to This day vs Last week (D8).
+  void _openCompare() {
+    final windows = _windows;
+    final golfer = widget.model.golfer?.playerId;
+    if (windows == null || golfer == null) {
+      return;
+    }
+    showProfileCompare(
+      context,
+      model: widget.model,
+      playerId: golfer,
+      choices: windows.choices,
+      onStatus: _noteCover,
+    );
+  }
+
+  /// Compare one club, with carry and offline on the view (D9).
+  void _openClubCompare(String club) {
+    final windows = _windows;
+    final golfer = widget.model.golfer?.playerId;
+    if (windows == null || golfer == null) {
+      return;
+    }
+    showProfileCompare(
+      context,
+      model: widget.model,
+      playerId: golfer,
+      club: club,
+      choices: windows.choices,
+      onStatus: _noteCover,
+    );
   }
 
   /// [club]'s drill row once a strike is stored. `stage` is unset before that, including a club
@@ -369,8 +465,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
     showPowderProgress(context, widget.model, playerId: playerId, club: club);
   }
 
-  /// [club]'s rows from the last `list_sessions`, in that walk's order. A row with no club matches
-  /// nothing. Another golfer's list is not this one's.
+  /// [club]'s rows from the last `list_sessions_for_window`, in that walk's order. A row with
+  /// no club matches nothing. Another golfer's list is not this one's.
   List<ShotRow> _shotsFor(String club) {
     final sessions = _shownFor == widget.model.golfer?.playerId
         ? _sessions
@@ -450,6 +546,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       onOpenShot: _openShot,
       onOpenTape: _openTape,
       onOpenPowder: _openPowder,
+      onCompare: () => _openClubCompare(club),
       onStatus: _noteCover,
     );
   }
@@ -466,58 +563,25 @@ class _ProfileScreenState extends State<ProfileScreen> {
     onOpenShot: _openShot,
     onOpenTape: _openTape,
     onOpenPowder: _openPowder,
+    onCompare: () => _openClubCompare(club.club),
   );
 
-  /// The strip's club. Grades come from the session window. The shot list and
-  /// the two progress buttons come from the home's last all-time read, so this
-  /// path adds no `list_sessions` of its own.
+  /// The strip's club. The visit is already This day, so the grades, the shot
+  /// list and the two progress buttons are the home's last windowed read.
   void _pushSpan(ProfileSpanOpen span) {
     showClubGrades(
       context,
       model: widget.model,
       club: span.club,
       revision: _revision,
-      look: () => _spanTail(span.club),
-      spanGrades: () => _gradesForSpan(span),
+      look: () => _look(span.club),
       onOpenShot: _openShot,
       onOpenTape: _openTape,
       onOpenPowder: _openPowder,
+      onCompare: () => _openClubCompare(span.club),
       onStatus: _noteCover,
     );
   }
-
-  /// The header club's row in the window from the session clock through now.
-  /// Null when the window has no row for it: the route then draws no body.
-  Future<ClubView?> _gradesForSpan(ProfileSpanOpen span) async {
-    final model = widget.model;
-    final golfer = model.golfer?.playerId;
-    if (golfer == null) return null;
-    try {
-      final view = await model.core.gradedProfileForSpan(
-        root: model.root,
-        playerId: golfer,
-        start: rfc3339(span.start),
-        end: model.now(),
-      );
-      for (final club in view.clubs) {
-        if (club.club == span.club) return club;
-      }
-      return null;
-    } on Refusal catch (refusal) {
-      model.logProblem('profile', refusal.message);
-      return null;
-    }
-  }
-
-  /// The all-time shot list and progress buttons. A window does not cut them:
-  /// that would parse [ShotRow.time] here. [view] stays null; the span read
-  /// supplies the grades.
-  ClubGradeLook _spanTail(String club) => ClubGradeLook(
-    club: club,
-    shots: _shotsFor(club),
-    tape: _tapeFor(club),
-    powder: _powderFor(club),
-  );
 
   @override
   Widget build(BuildContext context) {
@@ -556,6 +620,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             ],
           ),
         ),
+        if (home) _windowBar(),
         const Divider(height: 1),
         Expanded(
           child: home
@@ -582,6 +647,44 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ),
         ),
       ],
+    );
+  }
+
+  /// The four windows and Compare. Titles are Rust's. A tap is a visit pick.
+  Widget _windowBar() {
+    final windows = _windows;
+    final window = _window;
+    if (windows == null || window == null) {
+      return const SizedBox.shrink();
+    }
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final choice in windows.choices)
+                ChoiceChip(
+                  key: ValueKey('profile-window-${choice.window.name}'),
+                  label: Text(choice.title),
+                  selected: choice.window == window,
+                  onSelected: (_) => _pickWindow(choice.window),
+                ),
+            ],
+          ),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton(
+              key: const ValueKey('profile-compare'),
+              onPressed: _openCompare,
+              child: const Text(ProfileScreen.compare),
+            ),
+          ),
+        ],
+      ),
     );
   }
 
@@ -743,15 +846,14 @@ class _PlayerGradeScreenState extends State<PlayerGradeScreen> {
 ///
 /// **The body is the club section the tab used to show**, keys included: the heading, the shots
 /// sentence, the blend card, the numbers, the grades, the established list, the shot list, and the
-/// tape and powder buttons. A null grade draws none of that. On a card, the grade is
-/// [ClubGradeLook.view]. On the strip's route, [ClubGradeScreen.spanGrades] supplies it and the
-/// look's view is left unused: the window narrows the grades, and the shot list and the two buttons
-/// stay the look's all-time ones. [M52 P2]
+/// tape and powder buttons. A null grade draws none of that. The grade is
+/// [ClubGradeLook.view], from the home's last windowed read. The strip's route
+/// is that same look, after a visit pick of This day. [M52 P2, M55 P15]
 ///
-/// **A club's shots** are that club's rows from `list_sessions`, in the order History walks: each
-/// session as Rust ordered it, then that session's rows. The row is History's, and a tap opens the
-/// same detail. The list is the home's all-time read. Cutting it to a window would parse
-/// `ShotRow.time` here. [M50 P24]
+/// **A club's shots** are that club's rows from `list_sessions_for_window`, in the order History
+/// walks: each session as Rust ordered it, then that session's rows. The row is History's, and a
+/// tap opens the same detail. The list is the home's windowed read. Dart does not parse
+/// `ShotRow.time` to cut it. [M50 P24, M55 P14]
 ///
 /// **A club's tape** is the progress Improve opens (`showDrillProgress` with that club's
 /// `DrillClubView`). `drill_clubs` leaves `stage` unset until the first stored strike, so a club
@@ -773,8 +875,8 @@ Future<void> showClubGrades(
   required Future<void> Function(ShotRow row) onOpenShot,
   required void Function(DrillClubView club) onOpenTape,
   required void Function(PowderClubView club) onOpenPowder,
+  VoidCallback? onCompare,
   SceneClubView? focus,
-  Future<ClubView?> Function()? spanGrades,
   void Function(AnimationStatus status)? onStatus,
 }) {
   final route = MaterialPageRoute<void>(
@@ -787,7 +889,7 @@ Future<void> showClubGrades(
       onOpenShot: onOpenShot,
       onOpenTape: onOpenTape,
       onOpenPowder: onOpenPowder,
-      spanGrades: spanGrades,
+      onCompare: onCompare,
     ),
   );
   final pushed = Navigator.of(context).push<void>(route);
@@ -809,8 +911,8 @@ class ClubGradeScreen extends StatefulWidget {
     required this.onOpenShot,
     required this.onOpenTape,
     required this.onOpenPowder,
+    this.onCompare,
     this.focus,
-    this.spanGrades,
   });
 
   final AppModel model;
@@ -824,52 +926,30 @@ class ClubGradeScreen extends StatefulWidget {
   /// The home bumps this after each read, and this screen draws [look] again.
   final ValueListenable<int> revision;
 
-  /// The club from the home's last all-time read. With [spanGrades] set, [ClubGradeLook.view] is
-  /// unused and [ClubGradeLook.shots], [ClubGradeLook.tape] and [ClubGradeLook.powder] are the tail.
+  /// The club from the home's last windowed read.
   final ClubGradeLook Function() look;
 
   final Future<void> Function(ShotRow row) onOpenShot;
   final void Function(DrillClubView club) onOpenTape;
   final void Function(PowderClubView club) onOpenPowder;
 
-  /// The strip's window. Null on a card, which draws [look]'s grade. Asked once, when the route
-  /// opens. A null club is a window with no row, and the body stays empty.
-  final Future<ClubView?> Function()? spanGrades;
+  /// Compare this club's two windows. Null when the host has no titles yet.
+  final VoidCallback? onCompare;
 
   @override
   State<ClubGradeScreen> createState() => _ClubGradeScreenState();
 }
 
 class _ClubGradeScreenState extends State<ClubGradeScreen> {
-  ClubView? _spanClub;
-
   /// The scene the drawn club is taken from. Null until the read answers, and null when it refuses:
   /// the grade body still shows, with no drawn club.
   BagSceneView? _scene;
-
-  /// True while [ClubGradeScreen.spanGrades] is still out. The reading line is the home's, so a
-  /// window in flight is not drawn as an empty club, and the drawn club waits with it.
-  var _awaitingSpan = false;
 
   @override
   void initState() {
     super.initState();
     widget.revision.addListener(_onRevision);
-    final ask = widget.spanGrades;
-    if (ask != null) {
-      _awaitingSpan = true;
-      _loadSpan(ask);
-    }
     _loadScene();
-  }
-
-  Future<void> _loadSpan(Future<ClubView?> Function() ask) async {
-    final club = await ask();
-    if (!mounted) return;
-    setState(() {
-      _spanClub = club;
-      _awaitingSpan = false;
-    });
   }
 
   Future<void> _loadScene() async {
@@ -912,13 +992,10 @@ class _ClubGradeScreenState extends State<ClubGradeScreen> {
     }
   }
 
-  /// The club the scene holds, or null when it does not, or when a span window has no row for it.
-  /// A tap from the scene matches that club's key. A card or the strip takes the one in the bag,
+  /// The club the scene holds, or null when it does not. A tap from the scene
+  /// matches that club's key. A card or the strip takes the one in the bag,
   /// and the shelf only when the bag does not hold it.
   SceneClubView? _held(BagSceneView scene) {
-    if (widget.spanGrades != null && (_awaitingSpan || _spanClub == null)) {
-      return null;
-    }
     final focus = widget.focus;
     if (focus != null) {
       return [...scene.clubs, ...scene.shelfClubs]
@@ -962,15 +1039,12 @@ class _ClubGradeScreenState extends State<ClubGradeScreen> {
   @override
   Widget build(BuildContext context) {
     final look = widget.look();
-    final spanned = widget.spanGrades != null;
-    final view = spanned ? _spanClub : look.view;
+    final view = look.view;
     final grades = ListView(
       key: const ValueKey('profile-grade-list'),
       padding: const EdgeInsets.only(bottom: 24),
       children: [
-        if (spanned && _awaitingSpan)
-          const _Plain(text: ProfileScreen.reading)
-        else if (view != null)
+        if (view != null)
           ..._clubBody(
             club: view,
             shots: look.shots,
@@ -979,6 +1053,7 @@ class _ClubGradeScreenState extends State<ClubGradeScreen> {
             onTape: widget.onOpenTape,
             onPowder: widget.onOpenPowder,
             onShot: (row) => widget.onOpenShot(row),
+            onCompare: widget.onCompare,
           ),
       ],
     );
@@ -1120,8 +1195,18 @@ List<Widget> _clubBody({
   required void Function(DrillClubView club) onTape,
   required void Function(PowderClubView club) onPowder,
   required void Function(ShotRow row) onShot,
+  VoidCallback? onCompare,
 }) => [
   _Heading(title: club.club, shots: club.shots),
+  if (onCompare != null)
+    Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton(
+        key: const ValueKey('profile-club-compare'),
+        onPressed: onCompare,
+        child: const Text(ProfileScreen.compare),
+      ),
+    ),
   if (tape != null)
     Align(
       alignment: Alignment.centerLeft,
@@ -1368,3 +1453,200 @@ class _Notice extends StatelessWidget {
     );
   }
 }
+
+/// Compare two windows of the player, or of [club] when it is set. [M55 P13]
+///
+/// Default picks are This day vs Last week (D8). Any two windows are allowed, including the
+/// same window twice. Dart shows [ProfileCompareView]'s strings and works out no percentage
+/// or yard. A number withheld on its own still shows that number's sentence.
+Future<void> showProfileCompare(
+  BuildContext context, {
+  required AppModel model,
+  required String playerId,
+  required List<TimeWindowChoice> choices,
+  String? club,
+  void Function(AnimationStatus status)? onStatus,
+}) {
+  final route = MaterialPageRoute<void>(
+    builder: (_) => ProfileCompareScreen(
+      model: model,
+      playerId: playerId,
+      club: club,
+      choices: choices,
+    ),
+  );
+  final pushed = Navigator.of(context).push<void>(route);
+  if (onStatus != null) {
+    route.animation?.addStatusListener(onStatus);
+  }
+  return pushed;
+}
+
+class ProfileCompareScreen extends StatefulWidget {
+  const ProfileCompareScreen({
+    super.key,
+    required this.model,
+    required this.playerId,
+    required this.choices,
+    this.club,
+  });
+
+  final AppModel model;
+  final String playerId;
+  final String? club;
+  final List<TimeWindowChoice> choices;
+
+  @override
+  State<ProfileCompareScreen> createState() => _ProfileCompareScreenState();
+}
+
+class _ProfileCompareScreenState extends State<ProfileCompareScreen> {
+  NamedWindow _left = NamedWindow.thisDay;
+  NamedWindow _right = NamedWindow.lastWeek;
+  ProfileCompareView? _view;
+  String? _problem;
+  int _ticket = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    _read();
+  }
+
+  Future<void> _read() async {
+    final model = widget.model;
+    final ticket = ++_ticket;
+    try {
+      final now = model.now();
+      final offset = model.clock().timeZoneOffset.inMinutes;
+      final club = widget.club;
+      final view = club == null
+          ? await model.core.profileCompare(
+              root: model.root,
+              playerId: widget.playerId,
+              left: _left,
+              right: _right,
+              now: now,
+              offsetMinutes: offset,
+            )
+          : await model.core.profileClubCompare(
+              root: model.root,
+              playerId: widget.playerId,
+              club: club,
+              left: _left,
+              right: _right,
+              now: now,
+              offsetMinutes: offset,
+            );
+      if (!mounted || ticket != _ticket) {
+        return;
+      }
+      setState(() {
+        _view = view;
+        _problem = null;
+      });
+    } on Refusal catch (refusal) {
+      model.logProblem('profile', refusal.message);
+      if (mounted && ticket == _ticket) {
+        setState(() => _problem = refusal.message);
+      }
+    }
+  }
+
+  void _pickLeft(NamedWindow window) {
+    if (window == _left) {
+      return;
+    }
+    setState(() => _left = window);
+    _read();
+  }
+
+  void _pickRight(NamedWindow window) {
+    if (window == _right) {
+      return;
+    }
+    setState(() => _right = window);
+    _read();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final view = _view;
+    final problem = _problem;
+    return Scaffold(
+      appBar: AppBar(title: const Text(ProfileScreen.compare)),
+      body: ListView(
+        key: const ValueKey('profile-compare-list'),
+        padding: const EdgeInsets.only(bottom: 24),
+        children: [
+          _comparePicks(
+            prefix: 'profile-compare-left',
+            selected: _left,
+            onPick: _pickLeft,
+          ),
+          _comparePicks(
+            prefix: 'profile-compare-right',
+            selected: _right,
+            onPick: _pickRight,
+          ),
+          if (problem != null)
+            _Notice(
+              key: const ValueKey('profile-compare-problem'),
+              text: problem,
+            ),
+          if (view != null) ..._compareBody(view),
+        ],
+      ),
+    );
+  }
+
+  Widget _comparePicks({
+    required String prefix,
+    required NamedWindow selected,
+    required void Function(NamedWindow window) onPick,
+  }) => Padding(
+    padding: const EdgeInsets.fromLTRB(8, 12, 8, 0),
+    child: Wrap(
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final choice in widget.choices)
+          ChoiceChip(
+            key: ValueKey('$prefix-${choice.window.name}'),
+            label: Text(choice.title),
+            selected: choice.window == selected,
+            onSelected: (_) => onPick(choice.window),
+          ),
+      ],
+    ),
+  );
+}
+
+List<Widget> _compareBody(ProfileCompareView view) => [
+  Padding(
+    padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+    child: Text(
+      '${view.leftWindow} · ${view.rightWindow}',
+      key: const ValueKey('profile-compare-windows'),
+      style: const TextStyle(fontSize: 16),
+    ),
+  ),
+  if (view.withheld case final withheld?)
+    _Plain(key: const ValueKey('profile-compare-withheld'), text: withheld),
+  ..._numberCompare('blend', view.blend),
+  for (final topic in view.topics) ..._numberCompare(topic.name, topic),
+  if (view.carry case final carry?) ..._numberCompare(carry.name, carry),
+  if (view.offline case final offline?)
+    ..._numberCompare(offline.name, offline),
+];
+
+List<Widget> _numberCompare(String key, NumberCompare row) => [
+  if (row.leftLine case final line?)
+    _Plain(key: ValueKey('profile-compare-$key-left'), text: line),
+  if (row.rightLine case final line?)
+    _Plain(key: ValueKey('profile-compare-$key-right'), text: line),
+  if (row.changeLine case final line?)
+    _Plain(key: ValueKey('profile-compare-$key-change'), text: line),
+  if (row.withheld case final line?)
+    _Plain(key: ValueKey('profile-compare-$key-withheld'), text: line),
+];

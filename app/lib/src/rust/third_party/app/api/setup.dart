@@ -7,7 +7,9 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+import 'profile.dart';
+
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// The first run's call, and every launch's: stores `install_id` if the phone has none, and answers
 /// the settings. An id already stored stands, so Dart may mint a fresh one on every launch.
@@ -99,6 +101,18 @@ Future<List<BagSlot>> removeBagSlot({
   club: club,
   now: now,
 );
+
+/// The stored default, or All time when `.app/time_window.json` is absent. A file that is
+/// there and is not one of the four windows is refused, and the file is left as it was.
+Future<TimeWindowView> getTimeWindow({required String root}) =>
+    RustLib.instance.api.appApiSetupGetTimeWindow(root: root);
+
+/// Store `window` as the phone's default and answer what Settings now shows. A visit pick
+/// on another screen does not call this.
+Future<TimeWindowView> setTimeWindow({
+  required String root,
+  required NamedWindow window,
+}) => RustLib.instance.api.appApiSetupSetTimeWindow(root: root, window: window);
 
 /// The settings `.app/state.json` holds (C7). What the phone stamps on a shot lives here and not in
 /// a `session.json`, which is what stops changing clubs conflicting at the lab (C8).
@@ -226,3 +240,57 @@ enum PracticeMode { fundamentals, shotShaping, performance, drill }
 
 /// A declared ball flight, as `contracts::intent::TargetShape` spells it.
 enum TargetShape { straight, draw, fade }
+
+/// One of the four windows Settings offers, with the title Rust spells. [M55 P12]
+class TimeWindowChoice {
+  final NamedWindow window;
+
+  /// "All time", "This day", "Last week" or "Last month".
+  final String title;
+
+  const TimeWindowChoice({required this.window, required this.title});
+
+  @override
+  int get hashCode => window.hashCode ^ title.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TimeWindowChoice &&
+          runtimeType == other.runtimeType &&
+          window == other.window &&
+          title == other.title;
+}
+
+/// The phone's default window, as Settings shows it. [M55 P12]
+///
+/// The heading, the hint and each title are Rust's (C4). [`window`] is the stored default, or
+/// All time when the file is absent (D6, C3). A visit pick on another screen does not write
+/// this file.
+class TimeWindowView {
+  final String heading;
+  final String hint;
+  final NamedWindow window;
+  final List<TimeWindowChoice> choices;
+
+  const TimeWindowView({
+    required this.heading,
+    required this.hint,
+    required this.window,
+    required this.choices,
+  });
+
+  @override
+  int get hashCode =>
+      heading.hashCode ^ hint.hashCode ^ window.hashCode ^ choices.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TimeWindowView &&
+          runtimeType == other.runtimeType &&
+          heading == other.heading &&
+          hint == other.hint &&
+          window == other.window &&
+          choices == other.choices;
+}
