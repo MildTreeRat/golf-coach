@@ -108,6 +108,64 @@ void main() {
     );
   });
 
+  test(
+    'low point is one switch, and the walk asks the capture it is bound to',
+    () {
+      final session = CaptureSession.bound(
+        switches: const [
+          CaptureSwitchSpec(
+            id: 'launch_monitor',
+            label: 'Launch monitor',
+            lowPoint: false,
+          ),
+          CaptureSwitchSpec(
+            id: 'impact_tape',
+            label: 'Impact tape',
+            lowPoint: false,
+          ),
+          CaptureSwitchSpec(
+            id: 'low_point',
+            label: 'Low point',
+            lowPoint: true,
+          ),
+        ],
+        asks: [
+          capture('launch_monitor', 0, prompt: 'tiles'),
+          capture('impact_tape', 1, prompt: 'tape'),
+          capture('foot_powder', 2, label: 'Foot powder', prompt: 'powder'),
+        ],
+      );
+
+      expect(session.switches.map((row) => row.id), [
+        'launch_monitor',
+        'impact_tape',
+        'low_point',
+      ]);
+      expect(session.switches.last.label, 'Low point');
+      expect(session.switches.every((row) => !row.on), isTrue);
+
+      session.setOn('launch_monitor', on: true);
+      session.setOn('impact_tape', on: true);
+      session.setOn('low_point', on: true);
+      expect(session.ask!.id, 'launch_monitor');
+      session.answer(const CapturePhotoAnswer.accepted());
+      session.answer(const CapturePhotoAnswer.accepted());
+      expect(session.ask!.id, 'foot_powder');
+      expect(session.ask!.capture.prompt, 'powder');
+      expect(session.shows('foot_powder'), isTrue);
+
+      session.retarget([
+        capture('towel', 0, label: 'Towel', prompt: 'towel'),
+        capture('launch_monitor', 1, prompt: 'tiles'),
+        capture('impact_tape', 2, prompt: 'tape'),
+      ]);
+      expect(session.isOn('low_point'), isTrue);
+      expect(session.ask!.id, 'towel');
+      expect(session.shows('foot_powder'), isFalse);
+      expect(session.shows('towel'), isTrue);
+    },
+  );
+
   test('an empty list is a session with no switches and no path', () {
     // The constructor takes the list alone (D11). A write would need a path,
     // a core or a phone, and none of those is in reach.

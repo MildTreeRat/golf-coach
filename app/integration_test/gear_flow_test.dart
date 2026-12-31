@@ -237,10 +237,17 @@ Finder byKey<T extends Object>(T key) => find.byKey(ValueKey<T>(key));
 bool shutterIdle(WidgetTester tester) =>
     tester.widget<ButtonStyleButton>(byKey('shutter')).onPressed != null;
 
+/// Profile's list. The shell keeps every tab mounted, so a scroll that does not
+/// name this one lands on another page.
+Finder profileList() => find
+    .descendant(of: find.byType(BagColumn), matching: find.byType(Scrollable))
+    .first;
+
 /// Profile's bag, which Settings' row selects. [BagScreen] is setup's, and a direct pump's.
 ///
 /// A pop leaves the screen it leaves until the slide is over, and that screen's view would pass for
-/// the bag's. Wait until those routes are gone, then the column's own view.
+/// the bag's. Wait until those routes are gone. The 3D bag is not on the home: reaching the list's
+/// current end appends the section below that end, and the next scroll onto it mounts the view.
 Future<void> profileBag(WidgetTester tester) async {
   final until = DateTime.now().add(const Duration(seconds: 60));
   while (find.byType(BallScreen).evaluate().isNotEmpty ||
@@ -254,7 +261,24 @@ Future<void> profileBag(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 50));
   }
   await pumpUntil(tester, find.byType(BagColumn));
-  await pumpUntil(tester, byKey('profile-you'));
+  // The scoreboard stays at the top. A return visit is still scrolled to the
+  // bag, so the block is built and off screen.
+  await pumpUntil(
+    tester,
+    find.byKey(const ValueKey('profile-you'), skipOffstage: false),
+  );
+  final list = profileList();
+  final position = tester.state<ScrollableState>(list).position;
+  // The end appends the section just below it. A drag from the list's centre
+  // would land on the platform view once that section is on screen, and the
+  // view keeps frames scheduled, so this moves the position and pumps.
+  position.jumpTo(position.maxScrollExtent);
+  await tester.pump();
+  await tester.scrollUntilVisible(
+    find.byKey(const ValueKey('bag-fan')),
+    200,
+    scrollable: list,
+  );
   await pumpUntil(
     tester,
     find.descendant(
@@ -536,7 +560,24 @@ void main() {
             matching: find.textContaining('Titleist T150'),
           ),
         );
-        expect(model.bag.map((slot) => slot.club), [club, '8i', '9i']);
+        // Three irons end above the bottom of an iPhone 17, so the home never
+        // scrolls and the 3D bag never mounts. Carry every club, in bag order.
+        final carried = await core.allClubs();
+        for (final id in carried) {
+          if (model.bag.any((slot) => slot.club == id)) continue;
+          await tester.scrollUntilVisible(clubRow(id), 200);
+          await tester.tap(clubRow(id));
+          // A tick inserts an in-bag row above this one, so "Add loft" can
+          // leave the screen before a finder sees it. The bag is the record.
+          final until = DateTime.now().add(const Duration(seconds: 30));
+          while (!model.bag.any((slot) => slot.club == id)) {
+            if (DateTime.now().isAfter(until)) {
+              fail('$id was not ticked into the bag');
+            }
+            await tester.pump(const Duration(milliseconds: 50));
+          }
+        }
+        expect(model.bag.map((slot) => slot.club), carried);
 
         // The bag in its colourway, and the ball.
         const hoofer = ('gear-hit', bagId);
@@ -1029,17 +1070,12 @@ void main() {
         await tester.pageBack();
         await profileBag(tester);
         final ballRow = byKey(('gear', 'ball'));
-        // The shell keeps every tab mounted, so the page has more than one list.
-        await tester.scrollUntilVisible(
-          ballRow,
-          200,
-          scrollable: find
-              .descendant(
-                of: find.byType(BagColumn),
-                matching: find.byType(Scrollable),
-              )
-              .first,
-        );
+        // profileBag left the list at its end, under the platform view. Back to
+        // the top, then the same scroll down to the ball the walk already used.
+        final list = profileList();
+        tester.state<ScrollableState>(list).position.jumpTo(0);
+        await tester.pump();
+        await tester.scrollUntilVisible(ballRow, 200, scrollable: list);
         await tester.pumpAndSettle();
         await tester.tap(ballRow);
         await ballShown(tester);
@@ -1186,7 +1222,12 @@ void main() {
       expect(model.root, root);
       expect(model.golfer?.playerId, playerId);
       await tester.pumpWidget(MaterialApp(home: BagScreen(model: model)));
-      await pumpUntil(tester, byKey(('in-bag', club)));
+      // The 7 iron is the fifteenth carried club, below this screen's fold.
+      // The row is built; it does not have to be on screen to know the bag loaded.
+      await pumpUntil(
+        tester,
+        find.byKey(const ValueKey(('in-bag', club)), skipOffstage: false),
+      );
       await tester.tap(byKey(('gear', 'find')));
       await opened(tester, GearPickScreen);
       await tester.tap(find.text('Balls'));

@@ -6,6 +6,13 @@
 //! list of names (D8). What a row holds is the label, the prompt sentence and the place (D14).
 //! How the photo is taken and stored stays that capture's, and arrives with its handler.
 //!
+//! The towel is a fourth capture, and it is not a fourth row. Appending it would ask it on the
+//! foot-powder method and put it last. [`ask_list`] answers the ball for the selected method:
+//! the towel first, then the two stills, or the slice's order when the method is foot powder,
+//! and only the switches that are on (the M54 plan's D8). A whole-swing video is not a capture
+//! here, so the list never offers one beside the towel (D7). Dart renders the rows [`ask_list`]
+//! returns and does not keep a second list of names (C6).
+//!
 //! What the loop does with one answer is [`CaptureOutcome`] (M50 P3). A refusal is the only
 //! answer it asks for again (D19). The review, the tap, "Missed the tape?", the two taps and
 //! "No divot" stay that capture's own screen (D14).
@@ -19,10 +26,12 @@
 //! (`app/ios/Runner/PhotoSource.swift`, `Overlay.hint`), copied here so the registry is the one
 //! wording. The label is the switch's name.
 
+use crate::low_point::LowPointMethod;
+
 /// Which capture a row is.
 ///
-/// The stable id is [`CaptureId::as_str`]. Three variants, and the test locks those three strings
-/// in ask order.
+/// The stable id is [`CaptureId::as_str`]. The test on [`CAPTURES`] locks that slice's three
+/// strings in ask order. [`CaptureId::Towel`] is asked by [`ask_list`] and is not one of those rows.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum CaptureId {
     /// The launch monitor's screen.
@@ -31,6 +40,8 @@ pub enum CaptureId {
     ImpactTape,
     /// The foot-powder line on the grass.
     FootPowder,
+    /// The towel behind the ball, filmed from the toe side.
+    Towel,
 }
 
 impl CaptureId {
@@ -39,12 +50,14 @@ impl CaptureId {
     /// Spelled for the capture rather than for a drill directory. `launch_monitor` has no drill
     /// id. `impact_tape` is this capture, where `DrillTopic::Impact` is `impact` and the tape
     /// method is `strike_tape`. `foot_powder` is the capture's own name, the same spelling the
-    /// powder method uses for its directory, and it is not `low_point`.
+    /// powder method uses for its directory, and it is not `low_point`. `towel` is the towel
+    /// capture, the same spelling its method uses, and it is not a row of [`CAPTURES`].
     pub const fn as_str(self) -> &'static str {
         match self {
             CaptureId::LaunchMonitor => "launch_monitor",
             CaptureId::ImpactTape => "impact_tape",
             CaptureId::FootPowder => "foot_powder",
+            CaptureId::Towel => "towel",
         }
     }
 }
@@ -70,7 +83,8 @@ pub struct Capture {
 /// Launch monitor, then impact tape, then foot powder.
 ///
 /// Append a later capture at the end with the next rank. Inserting reorders what the golfer is
-/// asked, which D10 fixes.
+/// asked, which D10 fixes. The towel is [`TOWEL`], not a row here: its place depends on the
+/// method, and [`ask_list`] is what answers it.
 pub static CAPTURES: &[Capture] = &[
     Capture {
         id: CaptureId::LaunchMonitor,
@@ -92,6 +106,95 @@ pub static CAPTURES: &[Capture] = &[
         rank: 2,
     },
 ];
+
+/// The switch the golfer toggles for either low-point method (the M54 plan's C1).
+///
+/// It is not a [`CaptureId`]. Foot powder stays `foot_powder` and the towel stays `towel`;
+/// [`ask_list`] chooses which of those a ball asks for.
+pub const LOW_POINT_SWITCH_ID: &str = "low_point";
+
+/// The label on that switch.
+pub const LOW_POINT_SWITCH_LABEL: &str = "Low point";
+
+/// Which of the ball's three switches are on.
+///
+/// Low point is one switch. [`ask_list`] reads the method and asks foot powder or the towel,
+/// never both (the M54 plan's D8). The launch monitor and the impact tape are the stills, and
+/// they combine with either method (D7).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct AskSwitches {
+    /// The launch monitor's screen.
+    pub launch_monitor: bool,
+    /// The impact label on the club.
+    pub impact_tape: bool,
+    /// Low point, by whichever method is selected.
+    pub low_point: bool,
+}
+
+/// The towel clip.
+///
+/// Kept beside [`CAPTURES`] rather than in it, so the foot-powder order stays that slice.
+/// [`ask_list`] copies this row and sets [`Capture::rank`] to the place in the list it returns.
+/// The sentence is written here so the overlay shows it and does not keep a second copy (D16):
+/// the phone on the toe side, and the towel behind the ball. It names no left or right.
+pub static TOWEL: Capture = Capture {
+    id: CaptureId::Towel,
+    label: "Towel",
+    prompt: "Set the phone on the toe side, a few inches above the mat, \
+             looking across the target line. The towel sits a few inches behind the ball.",
+    // No place in `CAPTURES`. `ask_list` writes the place in the list it returns.
+    rank: 0,
+};
+
+/// The captures this ball asks for, in the order it asks, for the switches that are on.
+///
+/// Towel selected: the towel, then the launch monitor, then the impact tape. Foot powder
+/// selected: the launch monitor, then the impact tape, then foot powder, which is [`CAPTURES`]
+/// when all three are on. A switch that is off is absent. The returned [`Capture::rank`] is the
+/// place in this list, so a walker reads the vec and does not sort.
+pub fn ask_list(method: LowPointMethod, switches: AskSwitches) -> Vec<Capture> {
+    let mut rows: Vec<&Capture> = Vec::with_capacity(3);
+    match method {
+        LowPointMethod::Towel => {
+            if switches.low_point {
+                rows.push(&TOWEL);
+            }
+            push_stills(&mut rows, switches);
+        }
+        LowPointMethod::FootPowder => {
+            push_stills(&mut rows, switches);
+            if switches.low_point {
+                rows.push(registered(CaptureId::FootPowder));
+            }
+        }
+    }
+    rows.into_iter()
+        .enumerate()
+        .map(|(place, row)| {
+            let mut copy = *row;
+            copy.rank = u8::try_from(place).expect("at most three captures");
+            copy
+        })
+        .collect()
+}
+
+/// The two stills, in the order both methods ask them. Low point is the caller's to place.
+fn push_stills(rows: &mut Vec<&Capture>, switches: AskSwitches) {
+    if switches.launch_monitor {
+        rows.push(registered(CaptureId::LaunchMonitor));
+    }
+    if switches.impact_tape {
+        rows.push(registered(CaptureId::ImpactTape));
+    }
+}
+
+/// A row of [`CAPTURES`]. The towel is [`TOWEL`], and passing it here is a mistake.
+fn registered(id: CaptureId) -> &'static Capture {
+    CAPTURES
+        .iter()
+        .find(|row| row.id == id)
+        .expect("launch monitor, impact tape and foot powder are rows of CAPTURES")
+}
 
 /// What the loop does with one photo.
 ///
@@ -312,6 +415,144 @@ mod tests {
         assert_eq!(ids.len(), count, "two captures share an id");
         for (place, row) in CAPTURES.iter().enumerate() {
             assert_eq!(row.rank as usize, place);
+        }
+    }
+
+    fn ids(rows: &[Capture]) -> Vec<&str> {
+        rows.iter().map(|row| row.id.as_str()).collect()
+    }
+
+    fn ranks_are_places(rows: &[Capture]) {
+        for (place, row) in rows.iter().enumerate() {
+            assert_eq!(row.rank as usize, place, "{}", row.id.as_str());
+        }
+    }
+
+    fn switches(launch_monitor: bool, impact_tape: bool, low_point: bool) -> AskSwitches {
+        AskSwitches {
+            launch_monitor,
+            impact_tape,
+            low_point,
+        }
+    }
+
+    /// Towel selected asks the clip, then the two stills. Powder selected is the registry.
+    /// Neither list contains the other method's low point.
+    #[test]
+    fn ask_list_puts_the_towel_first_and_leaves_powder_in_registry_order() {
+        use crate::low_point::LowPointMethod;
+        let all = switches(true, true, true);
+        let towel = ask_list(LowPointMethod::Towel, all);
+        assert_eq!(ids(&towel), ["towel", "launch_monitor", "impact_tape"]);
+        assert_eq!(towel[0].label, "Towel");
+        assert_eq!(
+            towel[0].prompt,
+            "Set the phone on the toe side, a few inches above the mat, \
+             looking across the target line. The towel sits a few inches behind the ball."
+        );
+        assert!(towel.iter().all(|row| row.id != CaptureId::FootPowder));
+        let powder = ask_list(LowPointMethod::FootPowder, all);
+        assert_eq!(powder, CAPTURES.to_vec());
+        assert!(powder.iter().all(|row| row.id != CaptureId::Towel));
+        ranks_are_places(&towel);
+        ranks_are_places(&powder);
+    }
+
+    /// A switch that is off is absent, and the method's order holds for every subset.
+    #[test]
+    fn ask_list_omits_a_switch_that_is_off() {
+        use crate::low_point::LowPointMethod;
+        let cases: [(LowPointMethod, AskSwitches, &[&str]); 16] = [
+            (
+                LowPointMethod::Towel,
+                switches(true, true, true),
+                &["towel", "launch_monitor", "impact_tape"],
+            ),
+            (
+                LowPointMethod::Towel,
+                switches(false, true, true),
+                &["towel", "impact_tape"],
+            ),
+            (
+                LowPointMethod::Towel,
+                switches(true, false, true),
+                &["towel", "launch_monitor"],
+            ),
+            (
+                LowPointMethod::Towel,
+                switches(true, true, false),
+                &["launch_monitor", "impact_tape"],
+            ),
+            (
+                LowPointMethod::Towel,
+                switches(true, false, false),
+                &["launch_monitor"],
+            ),
+            (
+                LowPointMethod::Towel,
+                switches(false, true, false),
+                &["impact_tape"],
+            ),
+            (
+                LowPointMethod::Towel,
+                switches(false, false, true),
+                &["towel"],
+            ),
+            (LowPointMethod::Towel, switches(false, false, false), &[]),
+            (
+                LowPointMethod::FootPowder,
+                switches(true, true, true),
+                &["launch_monitor", "impact_tape", "foot_powder"],
+            ),
+            (
+                LowPointMethod::FootPowder,
+                switches(false, true, true),
+                &["impact_tape", "foot_powder"],
+            ),
+            (
+                LowPointMethod::FootPowder,
+                switches(true, false, true),
+                &["launch_monitor", "foot_powder"],
+            ),
+            (
+                LowPointMethod::FootPowder,
+                switches(true, true, false),
+                &["launch_monitor", "impact_tape"],
+            ),
+            (
+                LowPointMethod::FootPowder,
+                switches(true, false, false),
+                &["launch_monitor"],
+            ),
+            (
+                LowPointMethod::FootPowder,
+                switches(false, true, false),
+                &["impact_tape"],
+            ),
+            (
+                LowPointMethod::FootPowder,
+                switches(false, false, true),
+                &["foot_powder"],
+            ),
+            (
+                LowPointMethod::FootPowder,
+                switches(false, false, false),
+                &[],
+            ),
+        ];
+        for (method, on, want) in cases {
+            let got = ask_list(method, on);
+            assert_eq!(ids(&got), want, "{method:?} {on:?}");
+            ranks_are_places(&got);
+            for row in &got {
+                let source = if row.id == CaptureId::Towel {
+                    &TOWEL
+                } else {
+                    registered(row.id)
+                };
+                assert_eq!(row.label, source.label);
+                assert_eq!(row.prompt, source.prompt);
+            }
         }
     }
 }

@@ -98,11 +98,13 @@
 //!
 //! Each golfer's drill of a kind this verb knows is **merged** rather than copied, through the lab's
 //! own [`DrillStore`] for that drill, whose readers judge the export's bytes as they judge the
-//! store's own files ([`DrillStore::parse_strikes`], [`DrillStore::parse_state`]). Two are known:
-//! the tape drill, `drills/<player_id>/impact/strike_tape/` (M46 P21), and since M44 P13 the
+//! store's own files ([`DrillStore::parse_strikes`], [`DrillStore::parse_state`]). Three are known:
+//! the tape drill, `drills/<player_id>/impact/strike_tape/` (M46 P21), since M44 P13 the
 //! low-point drill by foot powder, `drills/<player_id>/low_point/foot_powder/`, through
-//! [`PowderStore`]. **Both go by one set of rules**, written once over the shared core's two traits
-//! ([`DrillRecord`], [`DrillStateDoc`]), so the second drill is a store opened and nothing else: each
+//! [`PowderStore`], and since M54 P19 the low-point drill by towel,
+//! `drills/<player_id>/low_point/towel/`, through [`TowelStore`]. **All three go by one set of
+//! rules**, written once over the shared core's two traits
+//! ([`DrillRecord`], [`DrillStateDoc`]), so a later drill is a store opened and nothing else: each
 //! store's reader decides what is a strike of its own drill, so a tape strike's line in the powder
 //! drill's file is skipped and counted, and a tape state in its place does not read. Any other tree
 //! below `drills/` goes by bytes, file by file, until its own rule is written:
@@ -118,13 +120,17 @@
 //!   conflict, since the store's writer refuses to write over it and so does this verb: it holds the
 //!   counters every id is drawn from (`storage::drill_store`'s module doc).
 //! - **`crops/`.** A crop the store lacks is copied, and one it holds stays, by the held id's rule.
+//! - **`clips/`**, the towel's, `clips/<strike_id>.mp4` (D11). A clip the store lacks is copied, and
+//!   one it holds stays, as a crop does: the file is addressed by the strike id, and a held id is
+//!   kept.
 //! - **`last/`**, the phone's reference for the next photo: each club's last crop for the tape, and
 //!   the line's last strip (`last/line.rgb`) for foot powder. It is ignored and counted, since the
-//!   lab takes no photo and the crops are the strikes' record.
+//!   lab takes no photo and the crops are the strikes' record. A towel has no `last/`.
 //!
-//! Each of the first three prints one line with its counts, and any other file of the tree goes by
-//! bytes. The strikes and the state are written after every copied file, the drill's crops among
-//! them, and the state last, so a strike never names a crop not yet stored, nor a state a strike.
+//! Each of the first three prints one line with its counts, a towel's clips print one of their own,
+//! and any other file of the tree goes by bytes. The strikes and the state are written after every
+//! copied file, the drill's crops and clips among them, and the state last, so a strike never names
+//! a crop or a clip not yet stored, nor a state a strike.
 //! A re-run after a failure part way appends what is missing.
 //!
 //! # What is refused before anything is compared
@@ -174,7 +180,8 @@ use golf_core::session::session_holding;
 use storage::bag_store;
 use storage::bundle_store::SwingBundleStore;
 use storage::drill_store::{
-    DrillStore, PowderStore, DRILLS_DIR, LAST_DIR, STATE_NAME, STRIKES_NAME,
+    DrillStore, PowderStore, TowelStore, CLIPS_DIR, CLIP_SUFFIX, DRILLS_DIR, LAST_DIR, STATE_NAME,
+    STRIKES_NAME,
 };
 use storage::gear_store::{self, GearStore};
 use storage::golfer_store::{self, GolferStore};
@@ -1092,6 +1099,10 @@ impl Plan {
                     let store = PowderStore::powder_in_drills(drills_dir, &player_id);
                     self.drill(export, store, indices, root);
                 }
+                KnownDrill::Towel => {
+                    let store = TowelStore::towel_in_drills(drills_dir, &player_id);
+                    self.drill(export, store, indices, root);
+                }
             }
         }
     }
@@ -1118,7 +1129,7 @@ impl Plan {
                     .push(format!("{rel}: not a golfer's drill ({why})"))
             }
         };
-        let (mut strikes, mut state, mut crops) = (None, None, Vec::new());
+        let (mut strikes, mut state, mut crops, mut clips) = (None, None, Vec::new(), Vec::new());
         for index in indices {
             let rest = &export.items[index].parts[4..];
             match rest {
@@ -1126,6 +1137,7 @@ impl Plan {
                 [name] if name == STATE_NAME => state = Some(index),
                 [dir, ..] if dir == LAST_DIR => self.ignored += 1,
                 _ if is_crop(rest) => crops.push(index),
+                _ if is_clip(rest) => clips.push(index),
                 _ => {
                     let dest = below(root, &export.items[index].parts[1..]);
                     self.file(export, index, dest);
@@ -1133,6 +1145,7 @@ impl Plan {
             }
         }
         self.crops(export, crops, root);
+        self.crops(export, clips, root);
         if let Some(index) = strikes {
             self.strikes(export, index, &store);
         }
@@ -1462,10 +1475,12 @@ enum KnownDrill {
     Tape,
     /// `low_point/foot_powder/`, the M44 plan's C16.
     Powder,
+    /// `low_point/towel/`, the M54 plan's D17.
+    Towel,
 }
 
 impl KnownDrill {
-    const ALL: [KnownDrill; 2] = [KnownDrill::Tape, KnownDrill::Powder];
+    const ALL: [KnownDrill; 3] = [KnownDrill::Tape, KnownDrill::Powder, KnownDrill::Towel];
 
     /// Its `<topic>/<method>` below a golfer's directory, in the contract's wire names, which are
     /// what each store's constructor joins.
@@ -1476,6 +1491,7 @@ impl KnownDrill {
                 DrillTopic::LowPoint.as_str(),
                 PowderMethod::FootPowder.as_str(),
             ),
+            KnownDrill::Towel => (DrillTopic::LowPoint.as_str(), PowderMethod::Towel.as_str()),
         }
     }
 
@@ -1497,6 +1513,19 @@ fn is_crop(rest: &[String]) -> bool {
         .file_stem()
         .and_then(|stem| stem.to_str())
         .is_some_and(|id| crop_file(id) == rest.join("/"))
+}
+
+/// A towel clip, `clips/<strike_id>.mp4` below the method's directory, by [`CLIPS_DIR`] and
+/// [`CLIP_SUFFIX`], so the name the store writes and the name judged here cannot drift apart.
+fn is_clip(rest: &[String]) -> bool {
+    let [dir, name] = rest else {
+        return false;
+    };
+    dir == CLIPS_DIR
+        && Path::new(name)
+            .file_stem()
+            .and_then(|stem| stem.to_str())
+            .is_some_and(|id| name == &format!("{id}{CLIP_SUFFIX}"))
 }
 
 /// A write a merge makes through one of the lab's stores, after every copy (the module doc): a

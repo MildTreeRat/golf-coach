@@ -394,15 +394,16 @@ void main() {
       expect(rows['1']!.carryDisplay, contains('123'));
 
       // The home, then that same grade list, then the player. Six Vision reads, so
-      // neither the header nor the card has a blend mean. Player's heading is on the
-      // body the header pushes; the route covers the ball, so it closes before Settings.
+      // neither the scoreboard nor the card has a blend mean. The name is the title.
+      // Player's heading is on the body the scoreboard pushes; the route covers the
+      // ball, so it closes before Settings.
       final profile = await core.gradedProfile(root: root, playerId: playerId);
       expect(profile.clubs.map((club) => club.club), ['7i']);
       final club = profile.clubs.single;
       expect(club.nShots, captures.length);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      expect(textOf(tester, byKey('profile-you')), name);
+      expect(textOf(tester, byKey('profile-title')), "$name's profile");
       expect(byKey('profile-you-blend'), findsNothing);
       expect(byKey('profile-heading'), findsNothing);
       expect(byKey('pick-player'), findsNothing);

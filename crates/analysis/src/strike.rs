@@ -75,6 +75,7 @@ use contracts::strike::{
     STRIKE_DISPERSION_METRICS,
 };
 use contracts::swing::Measurement;
+use contracts::towel::TowelFlag;
 use contracts::unscored::{UnscoredCheckpoint, UnscoredReason};
 use contracts::{ContractError, Timestamp};
 
@@ -395,6 +396,60 @@ pub struct PowderPosition {
     pub captured_at: Timestamp,
 }
 
+/// One towel strike the low-point grade can take (M54 P8, D15, C5).
+///
+/// Not a stored strike. The strike keeps a flag and optional inches; this is the pair the grade
+/// reads, so a missing measurement is [`Self::low_point_in`] absent rather than a sentinel inch.
+/// [`Self::ahead`] answers only when the inches are absent: a clear is ahead, a contact is behind.
+/// When the inches are present they are the position, and ahead is [`ahead_of_the_ball`], the
+/// comparison a [`PowderPosition`] already uses. An unclear strike is not a position: the clip
+/// could not be judged, and counting it behind would be a guess (ADR-010 §2). A driver, a wood and
+/// a putter stay ungraded ([`low_point_graded_for`]).
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct TowelPosition {
+    pub club: ClubId,
+    /// The side of the ball when [`Self::low_point_in`] is absent. `true` is ahead.
+    pub ahead: bool,
+    /// Inches from the ball, `+` ahead. Absent when the flag stands without a number.
+    pub low_point_in: Option<f64>,
+    pub captured_at: Timestamp,
+}
+
+impl TowelPosition {
+    /// The position a stored flag is, or `None` when it is not one.
+    ///
+    /// Unclear is not one. A non-finite number is not one either: it is not a measurement, and
+    /// the flag's side does not fill in for it. Inches, when finite, set [`Self::ahead`] by
+    /// [`ahead_of_the_ball`], so the pair agrees. The grade still judges a present number by that
+    /// comparison rather than by the bool, which is how a hand-built pair cannot smuggle a
+    /// sentinel.
+    pub fn from_flag(
+        club: ClubId,
+        flag: TowelFlag,
+        low_point_in: Option<f64>,
+        captured_at: Timestamp,
+    ) -> Option<Self> {
+        let by_flag = match flag {
+            TowelFlag::Cleared => true,
+            TowelFlag::Contacted => false,
+            TowelFlag::Unclear => return None,
+        };
+        if low_point_in.is_some_and(|inches| !inches.is_finite()) {
+            return None;
+        }
+        let ahead = match low_point_in {
+            Some(inches) => ahead_of_the_ball(inches),
+            None => by_flag,
+        };
+        Some(Self {
+            club,
+            ahead,
+            low_point_in,
+            captured_at,
+        })
+    }
+}
+
 /// One club's strike profile, the grades of every topic that exists for it, and their blend.
 /// [M37 P6]
 ///
@@ -453,7 +508,7 @@ pub fn build_club_grades(
     tape: &[TapeOffset],
     powder: &[PowderPosition],
 ) -> ClubGrades {
-    grade_club(corpus, profile.club, Some(profile), tape, powder)
+    grade_club(corpus, profile.club, Some(profile), tape, powder, &[])
 }
 
 /// [`build_club_grades`] for a club the bag profile may not hold. A tape-only or powder-only club
@@ -465,6 +520,7 @@ fn grade_club(
     profile: Option<&ClubProfile>,
     tape: &[TapeOffset],
     powder: &[PowderPosition],
+    towel: &[TowelPosition],
 ) -> ClubGrades {
     let narrowed = corpus.narrowed_to(&Narrowing {
         club: Some(club),
@@ -473,7 +529,14 @@ fn grade_club(
     let shots = candidates(&narrowed.swings);
     let mine = offsets_for(tape, Some(club));
     let ground = positions_for(powder, Some(club));
-    let owner = Criteria::of(&shots, Some(club), !mine.is_empty(), !ground.is_empty());
+    let cloth = towel_for(towel, Some(club));
+    let owner = Criteria::of(
+        &shots,
+        Some(club),
+        !mine.is_empty(),
+        !ground.is_empty(),
+        !cloth.is_empty(),
+    );
     let owned: Vec<Owned> = shots
         .iter()
         .map(|shot| Owned {
@@ -481,13 +544,14 @@ fn grade_club(
             owner: &owner,
         })
         .collect();
-    let tally = PoolTally::of(owner.topics.iter().copied(), &owned, &mine, &ground);
+    let tally = PoolTally::of(owner.topics.iter().copied(), &owned, &mine, &ground, &cloth);
     let topics: Vec<TopicGrade> = tally.topics.iter().map(Tally::grade).collect();
     ClubGrades {
         club,
         n_shots: count(narrowed.distinct_shots()),
         tape_strikes: count(mine.len()),
         powder_strikes: count(ground.len()),
+        towel_strikes: count(cloth.len()),
         strike: StrikeProfile {
             impacts: tally.impact_map(),
             ball_speed: profile.and_then(|profile| profile.metrics.get(BALL_SPEED_METRIC).cloned()),
@@ -538,14 +602,29 @@ pub fn build_player_grades(
     tape: &[TapeOffset],
     powder: &[PowderPosition],
 ) -> PlayerGrades {
+    player_grades(corpus, tape, powder, &[])
+}
+
+/// [`build_player_grades`] with towel positions joined into low point after the powder. An empty
+/// slice is that function: no topic opens for a towel, and `towel_strikes` stays 0.
+fn player_grades(
+    corpus: &CareerCorpus,
+    tape: &[TapeOffset],
+    powder: &[PowderPosition],
+    towel: &[TowelPosition],
+) -> PlayerGrades {
     let tape = offsets_for(tape, None);
     let powder = positions_for(powder, None);
+    let towel = towel_for(towel, None);
     let mut owner_ids: BTreeSet<Option<ClubId>> =
         corpus.swings.iter().map(|swing| swing.club).collect();
     for offset in &tape {
         owner_ids.insert(Some(offset.club));
     }
     for position in &powder {
+        owner_ids.insert(Some(position.club));
+    }
+    for position in &towel {
         owner_ids.insert(Some(position.club));
     }
     let owners: BTreeMap<Option<ClubId>, Criteria> = owner_ids
@@ -555,9 +634,11 @@ pub fn build_player_grades(
             let has_tape = club.is_some_and(|club| tape.iter().any(|offset| offset.club == club));
             let has_powder =
                 club.is_some_and(|club| powder.iter().any(|position| position.club == club));
+            let has_towel =
+                club.is_some_and(|club| towel.iter().any(|position| position.club == club));
             (
                 club,
-                Criteria::of(&candidates(own), club, has_tape, has_powder),
+                Criteria::of(&candidates(own), club, has_tape, has_powder, has_towel),
             )
         })
         .collect();
@@ -572,7 +653,7 @@ pub fn build_player_grades(
     let topics = Topic::ALL
         .into_iter()
         .filter(|topic| owners.values().any(|owner| owner.has(*topic)));
-    let tally = PoolTally::of(topics, &owned, &tape, &powder);
+    let tally = PoolTally::of(topics, &owned, &tape, &powder, &towel);
     let topics: Vec<TopicGrade> = tally.topics.iter().map(Tally::grade).collect();
     let untagged_shots = corpus
         .swings
@@ -585,6 +666,7 @@ pub fn build_player_grades(
         n_shots: count(corpus.distinct_shots()),
         tape_strikes: count(tape.len()),
         powder_strikes: count(powder.len()),
+        towel_strikes: count(towel.len()),
         untagged_shots: count(untagged_shots),
         strike: StrikeProfile {
             impacts: tally.impact_map(),
@@ -604,7 +686,8 @@ pub fn build_player_grades(
 /// spelling of the same grades would be a second thing for the phone to read.
 #[derive(Debug, Clone, PartialEq)]
 pub struct ProfileGrades {
-    /// One per club with a shot photo, a tape offset, or a graded powder position, in bag order.
+    /// One per club with a shot photo, a tape offset, a graded powder position, or a graded towel
+    /// position, in bag order.
     pub clubs: Vec<ClubGrades>,
     pub player: PlayerGrades,
 }
@@ -629,6 +712,23 @@ pub fn build_grades(
     tape: &[TapeOffset],
     powder: &[PowderPosition],
 ) -> ProfileGrades {
+    build_grades_with_towel(corpus, bag, tape, powder, &[])
+}
+
+/// [`build_grades`] with towel positions joined into low point. An empty slice is that function,
+/// including which clubs are listed and every count: `towel_strikes` stays 0 and is absent on the
+/// wire, so a profile with no towel serializes as one built without this function.
+///
+/// A graded towel position lists its club the way a powder position does, including a club with
+/// no monitor shot. A driver, a wood and a putter are dropped before the topic exists. The
+/// positions are judged after the powder, and inches, when present, by [`ahead_of_the_ball`].
+pub fn build_grades_with_towel(
+    corpus: &CareerCorpus,
+    bag: &BagProfile,
+    tape: &[TapeOffset],
+    powder: &[PowderPosition],
+    towel: &[TowelPosition],
+) -> ProfileGrades {
     let clubs = ClubId::ALL
         .into_iter()
         .filter(|club| {
@@ -636,12 +736,13 @@ pub fn build_grades(
                 .is_some_and(|profile| profile.n_shots > 0)
                 || !offsets_for(tape, Some(*club)).is_empty()
                 || !positions_for(powder, Some(*club)).is_empty()
+                || !towel_for(towel, Some(*club)).is_empty()
         })
-        .map(|club| grade_club(corpus, club, bag.profile_for(club), tape, powder))
+        .map(|club| grade_club(corpus, club, bag.profile_for(club), tape, powder, towel))
         .collect();
     ProfileGrades {
         clubs,
-        player: build_player_grades(corpus, tape, powder),
+        player: player_grades(corpus, tape, powder, towel),
     }
 }
 
@@ -666,6 +767,46 @@ fn positions_for(powder: &[PowderPosition], club: Option<ClubId>) -> Vec<PowderP
             .then(a.low_point_in.total_cmp(&b.low_point_in))
     });
     kept
+}
+
+/// The towel positions for `club`, or every club low point is graded for when `club` is `None`,
+/// in `captured_at` order.
+///
+/// A driver, a wood and a putter are dropped here, so a position on one cannot open the topic the
+/// category refuses (decision 7). A non-finite number is not a position, and the flag's side does
+/// not stand in for it. Inches that are absent are kept: that is a clear or a contact the grade
+/// reads from [`TowelPosition::ahead`]. The order is the order the positions are judged in, after
+/// the powder.
+fn towel_for(towel: &[TowelPosition], club: Option<ClubId>) -> Vec<TowelPosition> {
+    let mut kept: Vec<TowelPosition> = towel
+        .iter()
+        .copied()
+        .filter(|position| position.low_point_in.is_none_or(f64::is_finite))
+        .filter(|position| low_point_graded_for(category_of(position.club)))
+        .filter(|position| club.is_none_or(|club| position.club == club))
+        .collect();
+    kept.sort_by(|a, b| {
+        a.captured_at
+            .cmp(&b.captured_at)
+            .then(a.club.cmp(&b.club))
+            .then(a.ahead.cmp(&b.ahead))
+            .then(match (a.low_point_in, b.low_point_in) {
+                (None, None) => Ordering::Equal,
+                (None, Some(_)) => Ordering::Less,
+                (Some(_), None) => Ordering::Greater,
+                (Some(left), Some(right)) => left.total_cmp(&right),
+            })
+    });
+    kept
+}
+
+/// Ahead of the ball for a towel position. Inches, when present, are [`ahead_of_the_ball`]. The
+/// bool answers only when they are absent (C5): a clear is ahead, a contact is behind.
+fn towel_ahead(position: &TowelPosition) -> bool {
+    match position.low_point_in {
+        Some(inches) => ahead_of_the_ball(inches),
+        None => position.ahead,
+    }
 }
 
 /// The finite offsets for `club`, or every club when `club` is `None`, in `captured_at` order.
@@ -934,11 +1075,17 @@ struct Criteria {
 }
 
 impl Criteria {
-    fn of(shots: &[Candidate], club: Option<ClubId>, has_tape: bool, has_powder: bool) -> Self {
+    fn of(
+        shots: &[Candidate],
+        club: Option<ClubId>,
+        has_tape: bool,
+        has_powder: bool,
+        has_towel: bool,
+    ) -> Self {
         let category = club.map(category_of);
         let topics: Vec<Topic> = Topic::ALL
             .into_iter()
-            .filter(|topic| exists(*topic, shots, category, has_tape, has_powder))
+            .filter(|topic| exists(*topic, shots, category, has_tape, has_powder, has_towel))
             .collect();
         // The shots consistency judges: those that see it and hold both numbers. A mishit among them
         // is judged and missed, and kept out of the median (call 4).
@@ -984,13 +1131,14 @@ struct PoolTally {
 impl PoolTally {
     /// `topics` are those that exist for the pool, in topic order; `shots` the pool in corpus order.
     /// Each topic sees only the shots whose owner it exists for. `tape` is judged on strike
-    /// location after those shots, and `powder` on low point after those shots. Each is ignored
-    /// by every other topic.
+    /// location after those shots, `powder` on low point after those shots, and `towel` on low
+    /// point after the powder. Each is ignored by every other topic.
     fn of(
         topics: impl IntoIterator<Item = Topic>,
         shots: &[Owned],
         tape: &[TapeOffset],
         powder: &[PowderPosition],
+        towel: &[TowelPosition],
     ) -> Self {
         let mut tally = PoolTally {
             topics: Vec::new(),
@@ -1009,7 +1157,7 @@ impl PoolTally {
                     counted
                 }
                 Topic::Consistency => tally_consistency(&shots),
-                Topic::LowPoint => tally_low_point(&shots, powder),
+                Topic::LowPoint => tally_low_point(&shots, powder, towel),
                 Topic::Fade | Topic::Draw | Topic::Straight => tally_shape(topic, &shots),
             };
             tally.topics.push(counted);
@@ -1030,6 +1178,7 @@ fn exists(
     category: Option<ClubCategory>,
     has_tape: bool,
     has_powder: bool,
+    has_towel: bool,
 ) -> bool {
     let analysed: BTreeSet<&str> = shots
         .iter()
@@ -1037,7 +1186,7 @@ fn exists(
         .collect();
     let printed = topic.inputs().iter().all(|input| analysed.contains(input))
         || (topic == Topic::StrikeLocation && has_tape)
-        || (topic == Topic::LowPoint && has_powder);
+        || (topic == Topic::LowPoint && (has_powder || has_towel));
     let owner_can = match (topic, category) {
         (_, None) if topic.needs_a_club() => false,
         (Topic::LowPoint, Some(category)) => low_point_graded_for(category),
@@ -1071,9 +1220,10 @@ fn judge_each<'c, 'a, T>(
 }
 
 /// Low point ahead of the ball, each shot by its own club's category (decision 7), then each
-/// powder position by the same edge. A position is an estimate, so it is judged, never unscored:
-/// there is no blank tile to name.
-fn tally_low_point(shots: &[Owned], powder: &[PowderPosition]) -> Tally {
+/// powder position by the same edge, then each towel position. A position is judged, never
+/// unscored: there is no blank tile to name. A towel's inches, when present, use that same edge;
+/// absent, the flag's side ([`towel_ahead`]).
+fn tally_low_point(shots: &[Owned], powder: &[PowderPosition], towel: &[TowelPosition]) -> Tally {
     let mut tally = Tally::new(Topic::LowPoint);
     let judged = judge_each(&mut tally, shots.iter().copied(), |owned| {
         let category = owned
@@ -1089,6 +1239,12 @@ fn tally_low_point(shots: &[Owned], powder: &[PowderPosition]) -> Tally {
         }
     }
     tally.judged += powder.len();
+    for position in towel {
+        if towel_ahead(position) {
+            tally.successes += 1;
+        }
+    }
+    tally.judged += towel.len();
     tally
 }
 

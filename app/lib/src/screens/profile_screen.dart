@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
@@ -6,6 +8,7 @@ import '../state/app_model.dart';
 import '../ui/theme.dart';
 import '../widgets/blend_card.dart';
 import '../widgets/finding_list.dart';
+import '../widgets/head_still.dart';
 import '../widgets/number_tile.dart';
 import '../widgets/topic_tile.dart';
 import 'bag_column.dart';
@@ -72,22 +75,31 @@ class ClubGradeLook {
 /// blend has no blend mean and never a 0, and an empty list is Rust's `nothing_listed` sentence and
 /// never a strength (ADR-034 §5.5 and §5.7).
 ///
-/// **The home** is the preamble, then the golfer, then the bag, then the cards. The header is the
-/// display name, `PlayerView.shots` when Rust sent a player, and `BlendView.mean` when a blend exists.
-/// It does not show `BlendView.text`: the full blend card stays on the body. A header with a player
-/// pushes that body. A header without one does not. A card is the club's id, `ClubView.shots`, and the
-/// mean on the same terms, and a tap pushes that club's grade body. The cards are every bag club, in
-/// the bag's order, then any graded club the bag does not hold, in the order Rust gave. A bag club
-/// Rust did not grade is still a card, the name only.
+/// **The home** is a fixed title and one scroll. The title row is the profile picture, [title]
+/// and the search button, and it stays put. A tap on the picture replaces it. The scroll is the
+/// scoreboard, then one line per club carried, then the hand control, the ball and the bag's
+/// text row. Past clubs are not in it. The sentence that explains a grade,
+/// [ProfileView.preamble], is not here: it is the first child of the player grades page. The
+/// scoreboard is `PlayerView.shots` when Rust sent a player, and `BlendView.mean` when a blend
+/// exists. It does not repeat the display name: the title is the only place that name is shown,
+/// and [BagColumn]'s name tile stays on Setup. It does not show `BlendView.text`: the full blend
+/// card stays on the body. The scoreboard pushes that body. When Rust sent no player the block is
+/// absent, and nothing pushes. A line is the club's id, a [HeadStillView.rowSide] still when the
+/// scene drew that head, and the mean when Rust sent one. The scene's title and `ClubView.shots`
+/// are not on the line: they stay on the opened club, with the dates and the draw note. A club
+/// with no head has no picture, and a club with no mean omits it. The list is built without
+/// waiting for the png. A tap pushes that club's grade body. The lines are the clubs in the bag,
+/// in the bag's order. A graded club the bag does not hold has no line. A bag club Rust did not
+/// grade is still a line: the id, and the still when the scene drew a head.
 ///
-/// **The bag is [BagColumn]**, in the space under the header. The scene stays pinned, out of the
-/// scroll, and the shelf, the ball, the hand control, the ticks and the cards scroll under it. The
-/// column repeats the golfer's name on its own tile. Search is the title row's control: it asks the
-/// column to open the gear database, and the column lets the views go while that route covers the
-/// home. The scene is built only while this tab is the one showing and no route this screen pushed
-/// covers the home. A club in the scene or on the shelf opens the same grade route as its card. The
-/// column pushes that page, so this screen does not push it again. Setup's bag screen is the other
-/// host, and it is not this one. [M52 P4]
+/// **The bag is [BagColumn]**, and that column is the scroll. Profile builds no [GearView]. The
+/// scene is still read, so a line can draw its head. The ticks, the in-bag rows, the name tile
+/// and the shelf's live view stay on Setup. Past clubs are a Settings page, and a row there
+/// shows the head still. Search
+/// is the title row's control: it asks the column to open the gear database, and the column lets
+/// the views go while that route covers the home. The scene is read only while this tab is the
+/// one showing and no route this screen pushed covers the home. Setup's bag screen is the other
+/// host, and it is not this one. [M52 P4, M53 P3]
 ///
 /// **The home does not read [span].** A new [ProfileSpanOpen.id] pushes that club's grade route for
 /// the window, and the list underneath stays this all-time read. The ball clears the span, so choosing
@@ -423,6 +435,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
       context,
       revision: _revision,
       player: () => _shown?.player,
+      preamble: () => _shown?.preamble,
       onStatus: _noteCover,
     );
   }
@@ -520,6 +533,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           padding: const EdgeInsets.fromLTRB(4, 4, 4, 4),
           child: Row(
             children: [
+              if (golfer != null)
+                _ProfilePhoto(model: widget.model, playerId: golfer.playerId),
               Expanded(
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(12, 8, 8, 8),
@@ -544,7 +559,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         const Divider(height: 1),
         Expanded(
           child: home
-              ? _loaded(golfer!, view!, problem)
+              ? _loaded(view!, problem)
               : ListView(
                   key: const ValueKey('profile-list'),
                   padding: const EdgeInsets.only(bottom: 24),
@@ -570,74 +585,56 @@ class _ProfileScreenState extends State<ProfileScreen> {
     );
   }
 
-  /// Bag order, then a graded club the bag does not hold, in Rust's order. One card per club.
+  /// The clubs in the bag, in the bag's order. A graded club the bag does not hold has no card.
   List<_ClubRow> _rows(ProfileView view) {
     final graded = {for (final club in view.clubs) club.club: club};
     final seen = <String>{};
-    final rows = <_ClubRow>[
+    return [
       for (final slot in widget.model.bag)
         if (seen.add(slot.club)) _ClubRow(slot.club, graded[slot.club]),
     ];
-    for (final club in view.clubs) {
-      if (seen.add(club.club)) {
-        rows.add(_ClubRow(club.club, club));
-      }
-    }
-    return rows;
   }
 
-  /// The preamble and the header stay put. The scene is pinned under them, and everything from the
-  /// shelf down to the cards scrolls. The column needs a bounded height: its view is a share of it.
-  Widget _loaded(GolferView golfer, ProfileView view, String? problem) {
-    final theme = Theme.of(context);
+  /// The title stays put, above this. Everything else is the column's one scroll: the notice,
+  /// the scoreboard when Rust sent a player, the lines, the hand, the ball and the
+  /// bag's text row. No name tile. The [GearView] is the column's, appended when that scroll
+  /// reaches the end. The grade sentence is not in this column: the player page shows it.
+  Widget _loaded(ProfileView view, String? problem) {
     final noClubs = view.noClubs;
     final player = view.player;
     return Column(
       key: const ValueKey('profile-list'),
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (problem != null)
-          _Notice(key: const ValueKey('profile-problem'), text: problem),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-          child: Text(
-            view.preamble,
-            key: const ValueKey('profile-preamble'),
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ),
-        if (noClubs != null)
-          _Plain(key: const ValueKey('profile-no-clubs'), text: noClubs),
-        _YouHeader(
-          name: golfer.displayName,
-          shots: player?.shots,
-          blendMean: player?.blend?.mean,
-          onTap: player == null ? null : _openYou,
-        ),
         Expanded(
           child: BagColumn(
             model: widget.model,
             controller: _bagColumn,
             openClub: _gradePage,
             shown: widget.active && !_homeCovered,
-            below: [
-              // One block under the shelf. A list builds a child whole, so the
-              // cards lay out together once the block is reached.
-              Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  for (final row in _rows(view))
-                    _ClubCard(
-                      club: row.club,
-                      shots: row.view?.shots,
-                      blendMean: row.view?.blend?.mean,
-                      onTap: () => _openCard(row.club),
-                    ),
-                  const SizedBox(height: 24),
-                ],
-              ),
+            editing: false,
+            pastClubs: false,
+            leading: [
+              if (problem != null)
+                _Notice(key: const ValueKey('profile-problem'), text: problem),
+              if (noClubs != null)
+                _Plain(key: const ValueKey('profile-no-clubs'), text: noClubs),
+              if (player != null)
+                _YouHeader(
+                  shots: player.shots,
+                  blendMean: player.blend?.mean,
+                  onTap: _openYou,
+                ),
+            ],
+            carried: (scene) => [
+              for (final row in _rows(view))
+                _ClubCard(
+                  club: row.club,
+                  gmesh: carriedHeadGmesh(scene, row.club),
+                  blendMean: row.view?.blend?.mean,
+                  onTap: () => _openCard(row.club),
+                ),
+              const SizedBox(height: 24),
             ],
           ),
         ),
@@ -648,17 +645,23 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
 /// The player's grades, pushed over the home the way a shot's detail is. [M52 P1]
 ///
-/// The body is the one the tab used to show for Player: the heading, the basis, the blend card, the
-/// grades and the established list. No numbers, no shot list and no drill buttons. An empty [player]
-/// draws no body.
+/// [preamble] is [ProfileView.preamble], the first child, above the heading. The body under it is
+/// the one the tab used to show for Player: the heading, the basis, the blend card, the grades and
+/// the established list. No numbers, no shot list and no drill buttons. An empty [player] draws no
+/// body. A home with no player does not push this page, so the sentence is not shown there. [M53 P1]
 Future<void> showPlayerGrades(
   BuildContext context, {
   required ValueListenable<int> revision,
   required PlayerView? Function() player,
+  required String? Function() preamble,
   void Function(AnimationStatus status)? onStatus,
 }) {
   final route = MaterialPageRoute<void>(
-    builder: (_) => PlayerGradeScreen(revision: revision, player: player),
+    builder: (_) => PlayerGradeScreen(
+      revision: revision,
+      player: player,
+      preamble: preamble,
+    ),
   );
   final pushed = Navigator.of(context).push<void>(route);
   // Attached after the push, which is when the route has an animation. The host
@@ -674,6 +677,7 @@ class PlayerGradeScreen extends StatefulWidget {
     super.key,
     required this.revision,
     required this.player,
+    required this.preamble,
   });
 
   /// The home bumps this after each read, and this screen draws [player] again.
@@ -681,6 +685,9 @@ class PlayerGradeScreen extends StatefulWidget {
 
   /// The player from the home's last read, or null once that read has none.
   final PlayerView? Function() player;
+
+  /// [ProfileView.preamble] from that same read, or null once the read is gone.
+  final String? Function() preamble;
 
   @override
   State<PlayerGradeScreen> createState() => _PlayerGradeScreenState();
@@ -717,12 +724,16 @@ class _PlayerGradeScreenState extends State<PlayerGradeScreen> {
   @override
   Widget build(BuildContext context) {
     final player = widget.player();
+    final preamble = widget.preamble();
     return Scaffold(
       appBar: AppBar(),
       body: ListView(
         key: const ValueKey('profile-grade-list'),
         padding: const EdgeInsets.only(bottom: 24),
-        children: [if (player != null) ..._playerBody(player)],
+        children: [
+          if (preamble != null) _Preamble(preamble),
+          if (player != null) ..._playerBody(player),
+        ],
       ),
     );
   }
@@ -990,7 +1001,7 @@ class _ClubGradeScreenState extends State<ClubGradeScreen> {
 }
 
 /// One club the home offers. [view] is Rust's grade when the profile has this club, and null when
-/// the bag holds it and the profile does not. Null draws the name only.
+/// the bag holds it and the profile does not. Null draws no shot sentence and no blend.
 class _ClubRow {
   const _ClubRow(this.club, this.view);
 
@@ -998,83 +1009,72 @@ class _ClubRow {
   final ClubView? view;
 }
 
-/// The golfer, at the head of the home. The mean is [BlendView.mean] alone: the sentence stays on
-/// the player body. No [onTap] when Rust sent no player, so the name does not push. [M52 P1]
+/// The scoreboard, first in the home's scroll when Rust sent a player. The shot line, and
+/// [BlendView.mean] when a blend exists: the sentence stays on the player body, and the display
+/// name stays on the title. Absent when Rust sent no player, so nothing here pushes. [M52 P1, M53 P3]
 class _YouHeader extends StatelessWidget {
-  const _YouHeader({
-    required this.name,
-    this.shots,
-    this.blendMean,
-    this.onTap,
-  });
+  const _YouHeader({required this.shots, this.blendMean, required this.onTap});
 
-  final String name;
-  final String? shots;
-  final String? blendMean;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final shots = this.shots;
-    final mean = blendMean;
-    final column = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          name,
-          key: const ValueKey('profile-you'),
-          style: theme.textTheme.headlineSmall,
-        ),
-        if (shots != null)
-          Text(
-            shots,
-            key: const ValueKey('profile-you-shots'),
-            style: theme.textTheme.bodyMedium,
-          ),
-        if (mean != null)
-          Text(
-            mean,
-            key: const ValueKey('profile-you-blend'),
-            style: theme.textTheme.titleLarge,
-          ),
-      ],
-    );
-    final onTap = this.onTap;
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
-      child: onTap == null
-          ? column
-          : InkWell(
-              onTap: onTap,
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(minHeight: touchTarget),
-                child: column,
-              ),
-            ),
-    );
-  }
-}
-
-/// One club on the home. The mean is [BlendView.mean] alone. A card with no grade is the id only,
-/// and still opens, onto an empty body. [M52 P1]
-class _ClubCard extends StatelessWidget {
-  const _ClubCard({
-    required this.club,
-    this.shots,
-    this.blendMean,
-    required this.onTap,
-  });
-
-  final String club;
-  final String? shots;
+  final String shots;
   final String? blendMean;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final shots = this.shots;
+    final mean = blendMean;
+    return Padding(
+      key: const ValueKey('profile-you'),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+      child: InkWell(
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: touchTarget),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                shots,
+                key: const ValueKey('profile-you-shots'),
+                style: theme.textTheme.bodyMedium,
+              ),
+              if (mean != null)
+                Text(
+                  mean,
+                  key: const ValueKey('profile-you-blend'),
+                  style: theme.textTheme.titleLarge,
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// One club on the home, one line: a [HeadStillView.rowSide] still when the scene drew a head, the
+/// id, and [BlendView.mean] when Rust sent one. The scene title and the shot sentence stay on the
+/// opened club, with the dates and the draw note. The still is asked for after this line is built,
+/// so the list does not wait on it. A missing still or mean is omitted. A line with neither is the
+/// id, and still opens, onto an empty body. [M52 P1, M53 P2]
+class _ClubCard extends StatelessWidget {
+  const _ClubCard({
+    required this.club,
+    this.gmesh,
+    this.blendMean,
+    required this.onTap,
+  });
+
+  final String club;
+
+  /// The in-bag head's `.gmesh`, or null when the scene drew no head.
+  final String? gmesh;
+  final String? blendMean;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     final mean = blendMean;
     return Card(
       key: ValueKey('profile-card-$club'),
@@ -1084,19 +1084,25 @@ class _ClubCard extends StatelessWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(minHeight: touchTarget),
           child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            child: Row(
               children: [
+                // Not a [GearView]: a live view in this list is what stuck. The gap is on the
+                // still, so a club with no head has no empty space where the picture was.
+                HeadStillView(
+                  gmesh: gmesh,
+                  size: HeadStillView.rowSide,
+                  padding: const EdgeInsets.only(right: 12),
+                ),
                 Text(club, style: theme.textTheme.titleLarge),
-                if (shots != null)
-                  Text(shots, style: theme.textTheme.bodyMedium),
-                if (mean != null)
+                if (mean != null) ...[
+                  const SizedBox(width: 12),
                   Text(
                     mean,
                     key: ValueKey('profile-card-$club-blend'),
                     style: theme.textTheme.titleLarge,
                   ),
+                ],
               ],
             ),
           ),
@@ -1179,6 +1185,29 @@ Widget _list(
   ],
 );
 
+/// [ProfileView.preamble], keyed `profile-preamble`. The player page's first child, above the heading.
+/// The home does not show it. [M53 P1]
+class _Preamble extends StatelessWidget {
+  const _Preamble(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+      child: Text(
+        text,
+        key: const ValueKey('profile-preamble'),
+        style: theme.textTheme.bodySmall?.copyWith(
+          color: theme.colorScheme.onSurfaceVariant,
+        ),
+      ),
+    );
+  }
+}
+
 /// What is shown: a club's id or Player, with how many shots stand behind it, and for the player what
 /// its grades pool. Keyed `profile-heading`, `profile-shots` and `profile-basis`.
 class _Heading extends StatelessWidget {
@@ -1259,6 +1288,65 @@ class _Plain extends StatelessWidget {
     padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
     child: Text(text, style: Theme.of(context).textTheme.bodyLarge),
   );
+}
+
+/// The golfer's picture, beside the title. A tap replaces it. The file sits next to the
+/// golfer record, and a missing one is the person icon.
+class _ProfilePhoto extends StatefulWidget {
+  const _ProfilePhoto({required this.model, required this.playerId});
+
+  final AppModel model;
+  final String playerId;
+
+  @override
+  State<_ProfilePhoto> createState() => _ProfilePhotoState();
+}
+
+class _ProfilePhotoState extends State<_ProfilePhoto> {
+  var _generation = 0;
+
+  String get _path =>
+      '${widget.model.root}/golfers/${widget.playerId}.photo.jpg';
+
+  Future<void> _change() async {
+    final model = widget.model;
+    try {
+      final pick = await model.phone.pickPhoto();
+      final photo = pick.photos.firstOrNull;
+      if (photo == null) return;
+      final dest = File(_path);
+      await dest.parent.create(recursive: true);
+      await File(photo.path).copy(dest.path);
+      await photo.discard();
+      if (mounted) setState(() => _generation += 1);
+    } on Object catch (error) {
+      model.logProblem('profile photo', '$error');
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final file = File(_path);
+    final ready = file.existsSync();
+    final colors = Theme.of(context).colorScheme;
+    return Padding(
+      padding: const EdgeInsets.only(left: 12),
+      child: InkWell(
+        key: const ValueKey('profile-photo'),
+        customBorder: const CircleBorder(),
+        onTap: _change,
+        child: CircleAvatar(
+          key: ValueKey(('profile-photo', _generation, ready)),
+          radius: 20,
+          backgroundColor: colors.surfaceContainerHighest,
+          backgroundImage: ready ? FileImage(file) : null,
+          child: ready
+              ? null
+              : Icon(Icons.person, color: colors.onSurfaceVariant),
+        ),
+      ),
+    );
+  }
 }
 
 class _Notice extends StatelessWidget {

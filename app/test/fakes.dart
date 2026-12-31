@@ -62,6 +62,56 @@ class FakeCore implements GolfCore {
     ),
   ];
 
+  /// The towel capture `askCaptures` inserts when the method is towel.
+  CaptureView towel = const CaptureView(
+    id: 'towel',
+    label: 'Towel',
+    prompt:
+        'Set the phone on the toe side, a few inches above the mat, '
+        'looking across the target line. The towel sits a few inches behind the ball.',
+    rank: 0,
+  );
+
+  /// What each `store_towel_clip` answers, in order: a [TowelStored], or a
+  /// `String` it refuses with. A call with nothing queued fails the test. [M54 P15]
+  final List<Object> towelAnswers = [];
+
+  /// Every clip `store_towel_clip` was given, in order.
+  final List<TowelClipIn> towelClips = [];
+
+  /// What each `rewrite_towel_strike` answers, in order: a [TowelStored], or a
+  /// `String` it refuses with. A call with nothing queued fails the test. [M54 P15]
+  final List<Object> towelRewrites = [];
+
+  /// Every flag change the review wrote, in order.
+  final List<TowelRewrite> towelEdits = [];
+
+  /// What `towel_clip_path` answers. Empty is a strike with no clip.
+  String towelClip = '';
+
+  /// What each `count_towel_strike` answers, in order: a [TowelCounted], or a
+  /// `String` it refuses with. A call with nothing queued fails the test. [M54 P18]
+  final List<Object> towelCounts = [];
+
+  /// Every strike `count_towel_strike` was given, in order.
+  final List<TowelCountIn> towelCounted = [];
+
+  /// The phone's method. Absent [LowPointPrefView.method] is an unreadable file,
+  /// and it is not read back as foot powder.
+  LowPointPrefView lowPoint = const LowPointPrefView(
+    method: 'foot_powder',
+    methodLabel: 'Foot powder',
+    continuous: false,
+    choices: [
+      MethodChoice(id: 'foot_powder', label: 'Foot powder'),
+      MethodChoice(id: 'towel', label: 'Towel'),
+    ],
+    switchLabel: 'Low point',
+  );
+
+  /// The switches the last [listSwitches] returned, so a test can walk the same rows.
+  List<SwitchView> shownSwitches = const [];
+
   /// A name to the refusal `create_golfer` answers for it.
   final Map<String, String> refusedNames = {};
 
@@ -496,6 +546,132 @@ class FakeCore implements GolfCore {
   Future<List<CaptureView>> listCaptures() async {
     calls.add('listCaptures');
     return List.of(captures);
+  }
+
+  @override
+  Future<List<SwitchView>> listSwitches() async {
+    calls.add('listSwitches');
+    shownSwitches = [
+      for (final row in captures)
+        if (row.id == 'foot_powder')
+          const SwitchView(id: 'low_point', label: 'Low point', lowPoint: true)
+        else
+          SwitchView(id: row.id, label: row.label, lowPoint: false),
+    ];
+    return List.of(shownSwitches);
+  }
+
+  @override
+  Future<List<CaptureView>> askCaptures({
+    required String method,
+    required AskOn on_,
+  }) async {
+    calls.add(
+      'askCaptures $method ${on_.launchMonitor} ${on_.impactTape} ${on_.lowPoint}',
+    );
+    if (method.isEmpty && on_.lowPoint) {
+      throw Refusal('the low-point method could not be read');
+    }
+    final universe = method == 'towel'
+        ? [
+            towel,
+            for (final row in captures)
+              if (row.id != 'foot_powder' && row.id != 'towel') row,
+          ]
+        : List.of(captures);
+    return [
+      for (final row in universe)
+        if (_asked(row.id, on_)) row,
+    ];
+  }
+
+  bool _asked(String id, AskOn on_) {
+    switch (id) {
+      case 'launch_monitor':
+        return on_.launchMonitor;
+      case 'impact_tape':
+        return on_.impactTape;
+      default:
+        return on_.lowPoint;
+    }
+  }
+
+  @override
+  Future<LowPointPrefView> readLowPointPref({required String root}) async {
+    calls.add('readLowPointPref');
+    return lowPoint;
+  }
+
+  @override
+  Future<void> writeLowPointPref({
+    required String root,
+    required String method,
+    required bool continuous,
+  }) async {
+    calls.add('writeLowPointPref $method $continuous');
+    if (method != 'foot_powder' && method != 'towel') {
+      throw Refusal("unknown low-point method '$method'");
+    }
+    final label = lowPoint.choices
+        .where((choice) => choice.id == method)
+        .map((choice) => choice.label)
+        .firstOrNull;
+    lowPoint = LowPointPrefView(
+      method: method,
+      methodLabel: label ?? method,
+      continuous: continuous,
+      choices: lowPoint.choices,
+      switchLabel: lowPoint.switchLabel,
+    );
+  }
+
+  @override
+  Future<TowelStored> storeTowelClip({required TowelClipIn clip}) async {
+    calls.add('storeTowelClip ${clip.flag.name}');
+    towelClips.add(clip);
+    if (towelAnswers.isEmpty) {
+      throw StateError('storeTowelClip with nothing queued');
+    }
+    final next = towelAnswers.removeAt(0);
+    if (next is String) throw Refusal(next);
+    return next as TowelStored;
+  }
+
+  @override
+  Future<TowelStored> rewriteTowelStrike({required TowelRewrite edit}) async {
+    calls.add(
+      'rewriteTowelStrike ${edit.strikeId} ${edit.flag.name} ${edit.lowPointIn}',
+    );
+    towelEdits.add(edit);
+    if (towelRewrites.isEmpty) {
+      throw StateError('rewriteTowelStrike with nothing queued');
+    }
+    final next = towelRewrites.removeAt(0);
+    if (next is String) throw Refusal(next);
+    return next as TowelStored;
+  }
+
+  @override
+  Future<String> towelClipPath({
+    required String root,
+    required String playerId,
+    required String strikeId,
+  }) async {
+    calls.add('towelClipPath $strikeId');
+    if (towelClip.isEmpty) throw Refusal('this strike has no clip');
+    return towelClip;
+  }
+
+  @override
+  Future<TowelCounted> countTowelStrike({required TowelCountIn count}) async {
+    calls.add('countTowelStrike ${count.strikeId}');
+    towelCounted.add(count);
+    if (towelCounts.isEmpty) {
+      throw StateError('countTowelStrike with nothing queued');
+    }
+    final next = towelCounts.removeAt(0);
+    if (next is String) throw Refusal(next);
+    return next as TowelCounted;
   }
 
   @override
@@ -1654,6 +1830,14 @@ class FakePhone implements Phone {
   /// hands the answer to real Rust writes the pixels itself. [M46 P22]
   final List<Object> decodes;
 
+  /// What each [recordTowel] answers, in order: a [TowelAnswer], or a
+  /// [PlatformException] it throws. A call with nothing queued fails the test.
+  final List<Object> towelAnswers = [];
+
+  /// What each [trimTowelLibrary] answers, in order: a [TowelClip], or a
+  /// [PlatformException] it throws. A call with nothing queued fails the test.
+  final List<Object> towelTrims = [];
+
   /// What [share] answers: whether the golfer finished an action with the file.
   bool shareCompletes = true;
 
@@ -1709,6 +1893,46 @@ class FakePhone implements Phone {
       throw answer;
     }
     return answer as CameraAnswer;
+  }
+
+  /// Logged as `recordTowel <prompt> left` or `right`. Continuous adds ` continuous`, and a
+  /// take that does not wait for Start adds ` auto`. A call with nothing queued fails the test.
+  @override
+  Future<TowelAnswer> recordTowel({
+    required String prompt,
+    required bool leftHanded,
+    bool continuous = false,
+    bool autoStart = false,
+  }) async {
+    calls.add(
+      [
+        'recordTowel $prompt ${leftHanded ? 'left' : 'right'}',
+        if (continuous) 'continuous',
+        if (autoStart) 'auto',
+      ].join(' '),
+    );
+    if (towelAnswers.isEmpty) {
+      throw StateError('recordTowel with no clip queued');
+    }
+    final answer = towelAnswers.removeAt(0);
+    if (answer is PlatformException) {
+      throw answer;
+    }
+    return answer as TowelAnswer;
+  }
+
+  /// Logged as `trimTowelLibrary <path>`. A call with nothing queued fails the test.
+  @override
+  Future<TowelClip> trimTowelLibrary(String path) async {
+    calls.add('trimTowelLibrary $path');
+    if (towelTrims.isEmpty) {
+      throw StateError('trimTowelLibrary with no clip queued');
+    }
+    final answer = towelTrims.removeAt(0);
+    if (answer is PlatformException) {
+      throw answer;
+    }
+    return answer as TowelClip;
   }
 
   /// Logged as `decodePhoto <path> <root>`.

@@ -106,6 +106,25 @@ already run.
 Reading the parsed shots back needs no extras at all — `ScreenShotDataSource` serves them
 from the store on the base install.
 
+### Installing the iPhone app via USB
+
+To build the latest release app from this repo and install it on whichever iPhone is plugged in via
+USB (preserving existing app data if `dev.golfcoach.lab` is already installed under the same signing
+team):
+
+```sh
+app/tool/device_install.sh
+```
+
+- Pass `--device <id|udid|name>` if more than one USB iPhone is connected.
+- Unlike `app/tool/device_restore.sh` (which picks the first paired device and can restore a
+  `Documents/` backup), this ignores Wi-Fi-paired phones and runs `xcodebuild -allowProvisioningUpdates`
+  so a newly plugged-in phone gets added to the provisioning profile in
+  `app/ios/Flutter/Signing.xcconfig`.
+- First time on a phone: tap **Trust This Computer**, turn on **Settings → Privacy & Security →
+  Developer Mode** (reboots), and after install trust the profile under **Settings → General →
+  VPN & Device Management**.
+
 ### Uploading swings from a phone
 
 **Closed since M29.** `POST /api/uploads` and every other route that wrote under `sessions/` or

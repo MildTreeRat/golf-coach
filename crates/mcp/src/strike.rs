@@ -23,8 +23,9 @@
 //! what the career and club tools pool) and the golfer's `BagStore` entry, then
 //! `golf_core::profile::run_profile_and_bag_profile_for_span_with_tape`, the one join of
 //! `analysis::strike`'s grades and `feedback`'s list (M37 P9), with the tape offsets and powder
-//! positions beside the sessions directory when those stores exist (M50 P22, M50 P23). That is
-//! exactly `golf_core::reports::answer`'s `profile` arm, and `tests/tools.rs` holds the two to one
+//! positions beside the sessions directory when those stores exist (M50 P22, M50 P23), and the
+//! towel positions the same way (M54 P9). That is exactly `golf_core::reports::answer`'s
+//! `profile` arm, and `tests/tools.rs` holds the two to one
 //! answer over every tree the family's strike cases read. A tree with no drills answers the corpus
 //! alone.
 
@@ -34,6 +35,7 @@ use contracts::strike::GradedProfile;
 use contracts::ContractError;
 use golf_core::profile::{
     run_profile_and_bag_profile_for_span_with_tape, stored_powder_positions, stored_tape_offsets,
+    stored_towel_positions,
 };
 use serde::Serialize;
 use storage::bag_store::BagStore;
@@ -74,21 +76,30 @@ pub fn strike_profile(
     let corpus = read_corpus(sessions_dir, &golfer.player_id, career::versions());
     let bag = BagStore::new(golfers_dir).get(&golfer.player_id);
     // The drill stores sit beside `sessions/`, the layout `Dirs` and `data/processed` share.
-    // A sessions directory with no parent, or no drills under it, is no tape and no powder.
-    let (tape, powder) = sessions_dir
+    // A sessions directory with no parent, or no drills under it, is no tape, no powder and
+    // no towel.
+    let (tape, powder, towel) = sessions_dir
         .parent()
         .map(|root| {
             (
                 stored_tape_offsets(root, &golfer.player_id),
                 stored_powder_positions(root, &golfer.player_id),
+                stored_towel_positions(root, &golfer.player_id),
             )
         })
         .unwrap_or_default();
     Some(
-        run_profile_and_bag_profile_for_span_with_tape(&corpus, bag.as_ref(), None, &tape, &powder)
-            .map(|(profile, _)| StrikeProfileView {
-                display_name: golfer.display_name,
-                profile,
-            }),
+        run_profile_and_bag_profile_for_span_with_tape(
+            &corpus,
+            bag.as_ref(),
+            None,
+            &tape,
+            &powder,
+            &towel,
+        )
+        .map(|(profile, _)| StrikeProfileView {
+            display_name: golfer.display_name,
+            profile,
+        }),
     )
 }

@@ -1,5 +1,6 @@
-//! A drill's history on disk: every strike, the drill's state, each strike's crop and the diff's
-//! references. [M46 P17, every drill's since M44 P4, and the low-point drill's since M44 P7]
+//! A drill's history on disk: every strike, the drill's state, each strike's crop, the diff's
+//! references, and, for the towel, each strike's clip. [M46 P17, every drill's since M44 P4, the
+//! low-point drill's since M44 P7, and the towel's since M54 P4]
 //!
 //! **No Python twin**, as `contracts::drill`, whose shapes this writes, has none: the drill was
 //! designed after the pivot (ADR-034), and frozen Python never gains it (ADR-035 clause 4). Nor is
@@ -21,6 +22,11 @@
 //!                          block and history
 //!   crops/<strike_id>.jpg  the strike's strip crop, as JPEG (C10)
 //!   last/line.rgb          the line's last strip as raw RGB, the diff's reference (C12)
+//!
+//! <root>/drills/<player_id>/low_point/towel/
+//!   strikes.jsonl           one TowelStrike per line; a changed flag replaces that line
+//!   state.json              the TowelState: each club's stage, level, block and history
+//!   clips/<strike_id>.mp4   the strike's clip, H.264, addressed by the strike id (D11)
 //! ```
 //!
 //! `<root>` is the data root, where `sessions/`, `shots/` and `golfers/` are, so a drill sits
@@ -76,12 +82,27 @@
 //! itself, so a club changed mid-line is diffed against the strip the last club left, which is the
 //! line as it now is, and a reference per club would show the other club's divots as new.
 //!
+//! # The low-point drill by towel (M54 P4)
+//!
+//! [`TowelStore`] is the store for [`TowelStrike`] and [`TowelState`], the generic store with
+//! nothing restated, at `low_point/towel/`. Its constructors are [`DrillStore::open_towel`] and
+//! [`DrillStore::towel_in_drills`], named apart from the tape's `open` and the powder's
+//! `open_powder`: a second `open` would leave every `DrillStore::open(..)` ambiguous (the section
+//! above).
+//!
+//! **A towel has no line, so the directory has no `last/` and the state has no second counter.**
+//! The strike stores no path (P3). Each clip is one file, [`DrillStore::clip_path`]'s
+//! `clips/<strike_id>.mp4`, and the strike id is the address (D11). The bytes are the caller's
+//! H.264 file, taken as given, the way a crop's JPEG is.
+//!
 //! # Append-only, and tolerant of a torn line
 //!
-//! A strike is one line of `strikes.jsonl`, appended and never rewritten. Making the append atomic
-//! by rewriting the whole file through a rename would put every strike already held at risk in
-//! order to store one more. The cost is that a write cut off mid-line leaves a torn last line. A
-//! read skips it and counts it in [`StrikeLog::skipped`], as the shot store's `all` skips a file it
+//! A strike is one line of `strikes.jsonl`, appended. The append does not rewrite the file: making
+//! it atomic by a rename would put every strike already held at risk in order to store one more.
+//! A towel flag is the exception, [`DrillStore::rewrite_strike`]: the line already held is the one
+//! that changes, and a second line under its id is refused. The cost of an append is that a write
+//! cut off mid-line leaves a torn last line. A read skips it and counts it in
+//! [`StrikeLog::skipped`], as the shot store's `all` skips a file it
 //! cannot read. The next append starts a fresh line first, so the fragment stays a line of its own
 //! and never swallows the strike after it.
 //!
@@ -147,6 +168,8 @@ use contracts::drill::{
 };
 use contracts::golfer::check_player_id;
 use contracts::powder::{PowderState, PowderStrike};
+use contracts::towel::{TowelState, TowelStrike};
+use contracts::Validate;
 use pyfmt::str_repr;
 
 use crate::StoreError;
@@ -171,6 +194,13 @@ pub const LAST_SUFFIX: &str = ".rgb";
 /// The powder drill's one reference, `last/line.rgb`: the line's last strip (the M44 plan's C12,
 /// the module doc's "The low-point drill by foot powder").
 pub const LINE_REFERENCE: &str = "line";
+
+/// The towel drill's clips, one file a strike, under the method's directory (D11, D17).
+pub const CLIPS_DIR: &str = "clips";
+
+/// A towel clip's suffix. The bytes are the caller's H.264 recording, taken as given (D9), and
+/// `.mp4` is the container they are stored in, so the file a strike id names is one a player opens.
+pub const CLIP_SUFFIX: &str = ".mp4";
 
 /// One call here at a time, in this process (the module doc's "The lock").
 static STORING: Mutex<()> = Mutex::new(());
@@ -594,6 +624,146 @@ impl DrillStore<PowderStrike, PowderState> {
     }
 }
 
+/// The low-point drill by towel, under `low_point/towel/` (D17): the generic store for
+/// [`TowelStrike`] and [`TowelState`], so that a caller can name it without spelling both.
+pub type TowelStore = DrillStore<TowelStrike, TowelState>;
+
+/// The low-point drill by towel: its constructors and its clips (the module doc's "The low-point
+/// drill by towel"). **No name here is one the tape's `impl` or the powder's holds**, since a
+/// second `open` or `open_powder` would leave those calls ambiguous.
+impl DrillStore<TowelStrike, TowelState> {
+    /// The low-point drill by towel of `player_id` under the data root `root`, at
+    /// `low_point/towel/`: [`Self::open_at`] for [`DrillTopic::LowPoint`] and
+    /// [`PowderMethod::Towel`].
+    pub fn open_towel(root: impl AsRef<Path>, player_id: &str) -> Result<Self, StoreError> {
+        Self::open_at(
+            root,
+            player_id,
+            DrillTopic::LowPoint,
+            PowderMethod::Towel.as_str(),
+        )
+    }
+
+    /// [`Self::open_towel`] named by the `drills/` directory: [`Self::in_drills_at`] for the towel,
+    /// which is what a later merge opens, as [`Self::powder_in_drills`] is for foot powder.
+    pub fn towel_in_drills(
+        drills_dir: impl AsRef<Path>,
+        player_id: &str,
+    ) -> Result<Self, StoreError> {
+        Self::in_drills_at(
+            drills_dir,
+            player_id,
+            DrillTopic::LowPoint,
+            PowderMethod::Towel.as_str(),
+        )
+    }
+
+    /// Where a strike's clip is, `clips/<strike_id>.mp4`. The strike stores no path, so the id is
+    /// the address (D11). The id is held to the file-name rule by [`Self::put_clip`] and
+    /// [`Self::clip`], as [`Self::put_crop`] holds a crop's.
+    pub fn clip_path(&self, strike_id: &str) -> PathBuf {
+        self.dir
+            .join(CLIPS_DIR)
+            .join(format!("{strike_id}{CLIP_SUFFIX}"))
+    }
+
+    /// The strike's clip, as the bytes it was written with, or `None` when this id has none yet.
+    ///
+    /// **The bytes are the caller's H.264 file**, taken as given. A clip the reader cannot judge is
+    /// still this file: the flag lives on the strike, and an absent file is a strike with no clip,
+    /// which is [`None`] here rather than a guessed reading (ADR-010 §2).
+    pub fn clip(&self, strike_id: &str) -> Result<Option<Vec<u8>>, StoreError> {
+        check_file_name(strike_id)?;
+        let _held = one_at_a_time();
+        match fs::read(self.clip_path(strike_id)) {
+            Ok(bytes) => Ok(Some(bytes)),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+            Err(error) => Err(error.into()),
+        }
+    }
+
+    /// The path of the strike's clip when that file is there, or `None` when it is not.
+    ///
+    /// This does not read the bytes. Playback needs the path [`Self::clip_path`] names, and an
+    /// absent file is no clip to play (ADR-010 §2), not a path invented beside it. A strike id
+    /// that is not a file name is refused, as [`Self::clip`] refuses it.
+    pub fn clip_file(&self, strike_id: &str) -> Result<Option<PathBuf>, StoreError> {
+        check_file_name(strike_id)?;
+        let path = self.clip_path(strike_id);
+        match path.metadata() {
+            Ok(meta) if meta.is_file() => Ok(Some(path)),
+            Ok(_) => Ok(None),
+            Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(None),
+            Err(error) => Err(error.into()),
+        }
+    }
+
+    /// Replace the line of `strike.strike_id` with `strike`, and leave the clip where it is.
+    ///
+    /// Append refuses a second line under an id the file holds, so a changed flag cannot be a
+    /// second store. The line sits in the middle of the file, so this writes the file whole
+    /// through a rename: the one line whose id is this strike's, and every other line as it was,
+    /// a torn line included. An id the file does not hold is refused and nothing is written.
+    /// [`Self::put_clip`] is not called.
+    pub fn rewrite_strike(&self, strike: &TowelStrike) -> Result<(), StoreError> {
+        strike.validate().map_err(StoreError::Invalid)?;
+        self.check_owner(strike.player_id(), "strike")?;
+        check_file_name(strike.strike_id())?;
+        let _held = one_at_a_time();
+        let path = self.strikes_path();
+        let held = read_or_empty(&path)?;
+        let replacement = serde_json::to_vec(strike).expect("a strike serializes");
+        let mut out = Vec::with_capacity(held.len() + replacement.len());
+        let mut found = false;
+        let mut rest = held.as_slice();
+        while !rest.is_empty() {
+            let (line, next, newline) = match rest.iter().position(|byte| *byte == b'\n') {
+                Some(at) => (&rest[..at], &rest[at + 1..], true),
+                None => (rest, &rest[rest.len()..], false),
+            };
+            let replaces = !found
+                && !line.iter().all(u8::is_ascii_whitespace)
+                && matches!(
+                    serde_json::from_slice::<TowelStrike>(line),
+                    Ok(stored)
+                        if stored.validate().is_ok()
+                            && stored.player_id() == self.player_id
+                            && stored.strike_id() == strike.strike_id()
+                );
+            if replaces {
+                out.extend_from_slice(&replacement);
+                found = true;
+            } else {
+                out.extend_from_slice(line);
+            }
+            if newline {
+                out.push(b'\n');
+            }
+            rest = next;
+        }
+        if !found {
+            return Err(StoreError::Refused(format!(
+                "strike {} is not stored; refusing to rewrite it",
+                str_repr(strike.strike_id())
+            )));
+        }
+        crate::write_bytes_atomically(&out, &path)?;
+        Ok(())
+    }
+
+    /// Write a strike's clip, atomically, and answer where it went. A later write of the same id
+    /// replaces the file whole. The strike is stored separately, by [`Self::append_strike`]: this
+    /// does not append one, and a held id is that call's refusal.
+    pub fn put_clip(&self, strike_id: &str, bytes: &[u8]) -> Result<PathBuf, StoreError> {
+        check_file_name(strike_id)?;
+        let path = self.clip_path(strike_id);
+        let _held = one_at_a_time();
+        fs::create_dir_all(self.dir.join(CLIPS_DIR))?;
+        crate::write_bytes_atomically(bytes, &path)?;
+        Ok(path)
+    }
+}
+
 /// A file's bytes, or none when there is no file.
 fn read_or_empty(path: &Path) -> io::Result<Vec<u8>> {
     match fs::read(path) {
@@ -603,8 +773,8 @@ fn read_or_empty(path: &Path) -> io::Result<Vec<u8>> {
 }
 
 /// Refuse a strike id that is not a plain file name. The facade's ids are `<install>-<N>`, four hex
-/// digits and a count (C8), and a crop is named by the id, so a `/` or a `..` in one would put the
-/// crop outside `crops/`.
+/// digits and a count (C8). A crop and a towel clip are both named by the id, so a `/` or a `..`
+/// in one would put the file outside its directory.
 fn check_file_name(strike_id: &str) -> Result<(), StoreError> {
     let plain = !strike_id.is_empty()
         && strike_id

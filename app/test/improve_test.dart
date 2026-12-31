@@ -125,6 +125,7 @@ void main() {
       await pumpImprove(tester, core, FakePhone());
 
       expect(core.calls, contains('listCaptures'));
+      expect(core.calls, contains('listSwitches'));
       expect(find.byType(CaptureLayout), findsOneWidget);
       expect(find.byKey(const ValueKey('capture-prompt')), findsNothing);
       expect(find.byKey(const ValueKey('drill-block')), findsNothing);
@@ -142,7 +143,12 @@ void main() {
         findsOneWidget,
       );
 
-      for (final row in core.captures) {
+      expect(core.shownSwitches.map((row) => row.id), [
+        'launch_monitor',
+        'impact_tape',
+        'low_point',
+      ]);
+      for (final row in core.shownSwitches) {
         final tile = find.byKey(ValueKey('capture-switch-${row.id}'));
         expect(tile, findsOneWidget);
         expect(tester.widget<SwitchListTile>(tile).value, isFalse);
@@ -205,7 +211,7 @@ void main() {
       final core = recordCore();
       givePowder(core);
       await pumpImprove(tester, core, FakePhone());
-      await turnOn(tester, 'foot_powder');
+      await turnOn(tester, 'low_point');
 
       expect(find.text(promptOf(core, 'foot_powder')), findsOneWidget);
       expect(find.byKey(const ValueKey('powder-block')), findsOneWidget);
@@ -313,7 +319,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const ValueKey('block-sheet')), findsNothing);
 
-    await turnOn(tester, 'foot_powder');
+    await turnOn(tester, 'low_point');
     await tester.tap(find.byKey(const ValueKey('shutter')));
     await tester.pumpAndSettle();
 

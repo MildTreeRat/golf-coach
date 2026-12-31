@@ -994,7 +994,7 @@ fn every_club_but_the_putter_has_a_ladder() {
 #[allow(dead_code)]
 fn every_powder_method_is_listed(method: PowderMethod) {
     match method {
-        PowderMethod::FootPowder => {}
+        PowderMethod::FootPowder | PowderMethod::Towel => {}
     }
 }
 
@@ -1003,7 +1003,10 @@ fn every_powder_method_is_listed(method: PowderMethod) {
 #[test]
 fn the_low_point_drills_directory_names_are_its_wire_names() {
     pins_wire_names(&[(DrillTopic::LowPoint, "low_point")]);
-    pins_wire_names(&[(PowderMethod::FootPowder, "foot_powder")]);
+    pins_wire_names(&[
+        (PowderMethod::FootPowder, "foot_powder"),
+        (PowderMethod::Towel, "towel"),
+    ]);
     assert_eq!(
         serde_json::to_value(DrillTopic::LowPoint).unwrap(),
         json!(DrillTopic::LowPoint.as_str())
@@ -1011,6 +1014,10 @@ fn the_low_point_drills_directory_names_are_its_wire_names() {
     assert_eq!(
         serde_json::to_value(PowderMethod::FootPowder).unwrap(),
         json!(PowderMethod::FootPowder.as_str())
+    );
+    assert_eq!(
+        serde_json::to_value(PowderMethod::Towel).unwrap(),
+        json!(PowderMethod::Towel.as_str())
     );
     assert_ne!(DrillTopic::LowPoint.as_str(), DrillTopic::Impact.as_str());
 }
@@ -1026,6 +1033,21 @@ fn a_powder_drill_reads_by_the_foot_powder_method() {
     assert_eq!(
         serde_json::to_value(PowderMethod::FootPowder).unwrap(),
         serde_json::to_value(LowPointMethod::FootPowder).unwrap()
+    );
+}
+
+/// The towel method's directory segment is `towel`, and its readings are `low_point`'s towel
+/// readings, spelled the same (the M54 plan's C1, P2's finding). [M54 P3]
+#[test]
+fn a_towel_drill_reads_by_the_towel_method() {
+    assert_eq!(
+        PowderMethod::Towel.low_point_method(),
+        LowPointMethod::Towel
+    );
+    assert_eq!(PowderMethod::Towel.as_str(), "towel");
+    assert_eq!(
+        serde_json::to_value(PowderMethod::Towel).unwrap(),
+        serde_json::to_value(LowPointMethod::Towel).unwrap()
     );
 }
 

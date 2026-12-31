@@ -208,7 +208,7 @@ enum GearView {
         var panX = 0.0
         var panY = 0.0
 
-        /// Pitch stops short of straight up and down, where "up" stops naming a direction, and zoom
+        /// Pitch stops 30° from level, the same stop as Dart's `GearCamera.maxPitchDeg`, and zoom
         /// stays positive so the eye never passes through what it looks at.
         init(_ arguments: Any?) {
             let map = arguments as? [String: Any] ?? [:]
@@ -219,7 +219,7 @@ enum GearView {
                 return value
             }
             yawDeg = number("yawDeg", 0)
-            pitchDeg = min(max(number("pitchDeg", 0), -89), 89)
+            pitchDeg = min(max(number("pitchDeg", 0), -30), 30)
             zoom = max(number("zoom", 1), 0.01)
             panX = number("panX", 0)
             panY = number("panY", 0)

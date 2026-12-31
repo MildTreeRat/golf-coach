@@ -19,6 +19,10 @@ crate-type = ["cdylib", "staticlib"]
 [dependencies]
 flutter_rust_bridge = "=2.13.0"
 app = { path = "../../crates/app" }
+# The towel recorder's audio callback calls `detect_onset` directly (M54 P13). The bridge is
+# asynchronous and Dart's, and that callback cannot wait on it. `trigger` is the crate the
+# callback reaches; the body is `onset.rs`, a C result of that one function.
+trigger = { path = "../../crates/trigger" }
 
 [lints.rust]
 unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

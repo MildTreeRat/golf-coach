@@ -33,6 +33,12 @@
 //! and D16). Both are under `.app/`, so the lab counts them ignored, as the tape's originals are. A
 //! strike waiting for the golfer under `.app/powder_pending/` stays home, as the tape's does.
 //!
+//! **Since M54 P19 the towel rides that same walk** (D11, D17). Its tree,
+//! `drills/<player_id>/low_point/towel/`, is under `drills/` and so walked whole already, each
+//! clip `clips/<strike_id>.mp4` with it, and the lab merges it by the tape's rules through its own
+//! store. The phone's method lives in `.app/low_point.json` (C2): `.app/` itself is never walked,
+//! so that file stays home, as `state.json` does.
+//!
 //! **Since M45 P23 the gear tree rides it too** (the M45 plan's C17), by its two folders' names and
 //! never `gear/` whole: `gear/requests/`, each request a golfer made with its photo beside it, and
 //! `gear/scans/`, each scanned head's model. The database pushed from the lab, `gear/findings.json`,

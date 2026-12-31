@@ -55,6 +55,7 @@ class AppModel extends ChangeNotifier {
   List<GolferView> _golfers = const [];
   GolferView? _golfer;
   List<BagSlot> _bag = const [];
+  LowPointPrefView? _lowPoint;
   bool _keptHandedness = false;
 
   Stage get stage => _stage;
@@ -77,6 +78,10 @@ class AppModel extends ChangeNotifier {
 
   /// The current golfer's bag, in bag order.
   List<BagSlot> get bag => _bag;
+
+  /// The phone's low-point method and continuous setting. Null until [start] has read it.
+  /// An unreadable file has no method: that is not foot powder.
+  LowPointPrefView? get lowPoint => _lowPoint;
 
   /// The model's one source of chance: the install id's mint, and since P23 a challenge's calls, each
   /// `nextInt(n)` over its ticks. Injected so a test can name every draw (C15). [M38 P23]
@@ -108,6 +113,7 @@ class AppModel extends ChangeNotifier {
       _state = state;
       _clubs = await core.allClubs();
       await _readGolfers();
+      _lowPoint = await core.readLowPointPref(root: root);
       _stage = _golfer == null
           ? Stage.golfer
           : _bag.isEmpty
@@ -166,6 +172,40 @@ class AppModel extends ChangeNotifier {
       loftDeg: loftDeg,
       now: _now(),
     );
+    notifyListeners();
+  }
+
+  /// Store [method], keeping continuous when the file was readable. An unreadable
+  /// file is replaced, and continuous starts off, because the file did not say.
+  Future<void> chooseLowPointMethod(String method) {
+    final pref = _lowPoint;
+    final continuous = pref != null && pref.unreadable == null
+        ? pref.continuous
+        : false;
+    return setLowPoint(method: method, continuous: continuous);
+  }
+
+  /// Store continuous. Refuses when the method could not be read, so a write
+  /// does not invent foot powder beside it.
+  Future<void> setLowPointContinuous(bool continuous) {
+    final method = _lowPoint?.unreadable == null ? _lowPoint?.method : null;
+    if (method == null) {
+      return Future.error(Refusal('the low-point method could not be read'));
+    }
+    return setLowPoint(method: method, continuous: continuous);
+  }
+
+  /// Write the preference and read it back, so the model holds Rust's copy.
+  Future<void> setLowPoint({
+    required String method,
+    required bool continuous,
+  }) async {
+    await core.writeLowPointPref(
+      root: root,
+      method: method,
+      continuous: continuous,
+    );
+    _lowPoint = await core.readLowPointPref(root: root);
     notifyListeners();
   }
 

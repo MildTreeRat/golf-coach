@@ -89,6 +89,10 @@ mod state;
 // The tempo cycle Record will play (M51 P3). Private, as `profile` is: the one call is
 // `api::tempo`, and the corpus read stays out of the codegen.
 mod tempo;
+// A flagged towel clip Record stores (M54 P14), and the counted strike Improve's prompted walk
+// joins to the block (M54 P18). Private, as `tempo` is: the calls are `api::towel`. Record's store
+// still does not judge the ladder.
+mod towel;
 
 pub use profile::profile_view;
 

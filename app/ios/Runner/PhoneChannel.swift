@@ -12,7 +12,11 @@
 // shows the sentence it was told, with Skip beside the shutter (M50 P10). From library on that
 // overlay answers `library` with the pick (M50 P11). M51 P7 landed `playClick` and
 // `setTempoPlayback`: one click, replayed at each beat, with the session in playback while Tempo
-// is on so the ringer switch does not mute it.
+// is on so the ringer switch does not mute it. M54 P13 landed `recordTowel`, which `TowelRecorder`
+// answers: an H.264 clip, or a cancel, and whether the onset left it for the golfer to flag.
+// M54 P16 gave that call Skip and From library, and `trimTowelLibrary`, the onset on a library
+// file's PCM. M54 P17 gave it `continuous` and `autoStart`: Stop ends the loop, and a later take
+// begins without another Start.
 //
 // What crosses is strings and integers. The boxes cross as the JSON text `ScreenReader` wrote, and
 // Dart hands that text to Rust unparsed (rule 9), so no box number is ever a Dart double. A decoded
@@ -88,6 +92,44 @@ enum PhoneChannel {
                 // not marked so, though Flutter calls it on the main thread: the hop is one turn of
                 // the run loop.
                 Task { @MainActor in scan(call, result) }
+            case "recordTowel":
+                guard let arguments = call.arguments as? [String: Any],
+                    let prompt = arguments["prompt"] as? String,
+                    let leftHanded = arguments["leftHanded"] as? Bool
+                else {
+                    result(FlutterError(
+                        code: "bad_arguments",
+                        message: "recordTowel takes {prompt: String, leftHanded: Bool}",
+                        details: nil))
+                    return
+                }
+                let continuous = arguments["continuous"] as? Bool ?? false
+                let autoStart = arguments["autoStart"] as? Bool ?? false
+                TowelRecorder.record(
+                    prompt: prompt, leftHanded: leftHanded, continuous: continuous,
+                    autoStart: autoStart
+                ) { outcome in
+                    answer(result, outcome.map(towelAnswer))
+                }
+            case "trimTowelLibrary":
+                guard let arguments = call.arguments as? [String: Any],
+                    let path = arguments["path"] as? String
+                else {
+                    result(FlutterError(
+                        code: "bad_arguments",
+                        message: "trimTowelLibrary takes {path: String}",
+                        details: nil))
+                    return
+                }
+                TowelRecorder.trimLibrary(path: path) { outcome in
+                    answer(result, outcome.map { clip -> Any in
+                        [
+                            "path": clip.path,
+                            "unclear": clip.unclear,
+                            "capturedAt": clip.capturedAt,
+                        ] as [String: Any]
+                    })
+                }
             case "playClick":
                 // No arguments and no answer. The same buffer, three times a cycle (D3).
                 TempoClick.play()
@@ -178,6 +220,33 @@ enum PhoneChannel {
         guard let value = arguments["prompt"] else { return .absent }
         guard let prompt = value as? String, !prompt.isEmpty else { return .invalid }
         return .sentence(prompt)
+    }
+
+    /// The towel recorder's answer. `clip` is the take. `skip`, `cancel` and `stop` carry nothing
+    /// else. `library` is the copied file, or neither path nor time when the picker was cancelled.
+    private static func towelAnswer(_ shot: TowelRecorder.Shot) -> [String: Any] {
+        switch shot {
+        case .clip(let clip):
+            return [
+                "outcome": "clip",
+                "path": clip.path,
+                "unclear": clip.unclear,
+                "capturedAt": clip.capturedAt,
+            ]
+        case .skip:
+            return ["outcome": "skip"]
+        case .cancel:
+            return ["outcome": "cancel"]
+        case .stop:
+            return ["outcome": "stop"]
+        case .library(let path, let capturedAt):
+            var body: [String: Any] = ["outcome": "library"]
+            if let path { body["path"] = path }
+            if let capturedAt { body["capturedAt"] = capturedAt }
+            return body
+        case .pickLibrary:
+            return ["outcome": "cancel"]
+        }
     }
 
     /// The session camera's answer: `photo` carries the path and time [photo] writes, and `skip`

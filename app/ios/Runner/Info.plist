@@ -27,7 +27,9 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSCameraUsageDescription</key>
-	<string>Photographs the launch monitor's screen to read each shot's numbers, the impact label on the club to see where each strike landed, and the foot-powder line on the grass to see where each divot starts and ends.</string>
+	<string>Photographs the launch monitor's screen to read each shot's numbers, the impact label on the club to see where each strike landed, and the foot-powder line on the grass to see where each divot starts and ends. Records the towel beside the ball to see where the club met the ground.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Listens for the strike so the towel clip can stop one second after it.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

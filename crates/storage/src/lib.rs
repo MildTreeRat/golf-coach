@@ -47,8 +47,13 @@
 //!   and never inside it (M46 P17). Generic over a drill's record and state since M44 P4: the
 //!   impact drill's `impact/strike_tape/` is the default, and since M44 P7 the low-point drill's
 //!   `low_point/foot_powder/` is the second, with one `last/line.rgb` for the line every club is hit
-//!   off. **No Python twin**: the drills were designed after the pivot (ADR-034), and nothing here
-//!   reads them into the corpus (ADR-037, ADR-038).
+//!   off. Since M54 the towel method is `low_point/towel/`, with one `clips/<strike_id>.mp4` a
+//!   strike and no line. **No Python twin**: the drills were designed after the pivot (ADR-034),
+//!   and nothing here reads them into the corpus (ADR-037, ADR-038).
+//! - [`low_point_pref`] — the phone's low-point method and whether continuous is on,
+//!   `.app/low_point.json` under the data root, one file for the phone and not one per golfer
+//!   (M54 P5). Absent means foot powder and continuous off. A file that names anything else is
+//!   refused and left as stored;
 //! - [`findings`] — the player's gear database (M45 P4, ADR-039 clause 3): the committed tree,
 //!   `gear/findings/<kind>/<finding_id>.json`, the phone's bundle of it, and which of the bundled
 //!   and pushed copies the phone reads;
@@ -59,8 +64,10 @@
 //!   the photo beside it (D6), the id minted here because a request is an event.
 //!
 //! **The three gear modules have no Python twin**, and their shapes refuse a key they do not know
-//! where every reader above ignores one: `contracts::gear`'s module doc says why (a rewrite by an
-//! older build would drop a newer build's field).
+//! where every reader above ignores one, apart from [`low_point_pref`], which refuses one too:
+//! `contracts::gear`'s module doc says why a finding does (a rewrite by an older build would drop a
+//! newer build's field). The preference refuses one because the file is the phone's choice, and a
+//! player id in it would be a golfer's.
 //!
 //! # ADR-008's exception is not carried over
 //!
@@ -131,6 +138,7 @@ pub mod flight_inputs;
 pub mod gear_store;
 pub mod golfer_store;
 pub mod keypoints_io;
+pub mod low_point_pref;
 pub mod manifest;
 pub mod request_store;
 pub mod session_meta;

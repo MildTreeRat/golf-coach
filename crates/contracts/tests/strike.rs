@@ -174,6 +174,7 @@ fn seven_iron() -> ClubGrades {
         n_shots: 14,
         tape_strikes: 0,
         powder_strikes: 0,
+        towel_strikes: 0,
         strike: StrikeProfile {
             impacts: Some(impacts()),
             ball_speed: Some(baseline("ball_speed_mph")),
@@ -199,6 +200,7 @@ fn driver() -> ClubGrades {
         n_shots: 3,
         tape_strikes: 0,
         powder_strikes: 0,
+        towel_strikes: 0,
         strike: StrikeProfile {
             impacts: None,
             ball_speed: None,
@@ -214,6 +216,7 @@ fn player() -> PlayerGrades {
         n_shots: 20,
         tape_strikes: 0,
         powder_strikes: 0,
+        towel_strikes: 0,
         untagged_shots: 3,
         strike: StrikeProfile {
             impacts: Some(impacts()),
