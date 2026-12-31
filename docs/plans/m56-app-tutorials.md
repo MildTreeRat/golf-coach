@@ -65,7 +65,7 @@
 | **P39** | 🍎 Simulator walk | ✅ Done *(2026-12-31)* |
 | **P40** | 🪟 Docs | ✅ Done *(2026-12-31)* |
 | **P41** | 🍎 Run the deferred gates | ✅ Done *(2026-12-31)* |
-| **P42** | 🪟 Open the pull request | ⬜ |
+| **P42** | 🪟 Open the pull request | ✅ Done *(2026-12-31)* |
 
 ---
 
@@ -1204,3 +1204,7 @@ ARCHITECTURE's screens paragraph now names the Tutorials tab, the marks, and the
 Every deferred gate exited 0. `towel.mp4` is still absent, so P36 gated `impact_tape.mp4` and `foot_powder.mp4` only: both have a video stream and no audio, 21.96 s and 25.29 s. This Mac still has `~/.local/share/golf-coach/ffmpeg-7.1` and no `ffprobe` on PATH (P19); the clip gate ran with a shim that answers `-show_streams -of json`. `cargo test -p contracts --test tutorial` passed (3 tests). `flutter test test/tutorial_player_test.dart` passed (8 tests). `flutter test test/tutorial_mark_test.dart test/tutorial_player_test.dart` passed (12 tests). The walk passed on iPhone 17: Tutorials played getting-started, Close returned to the list, Record's Tempo mark opened that clip, Close returned to the same mark. Towel was listed and not played. The clone had no `.venv`; one was made here (gitignored) so P40's command could run. `.venv/bin/python -m pytest tests/test_docs_truth.py -q` passed. No tree file changed except this plan.
 
 **For P42**: P41 is ✅. Towel is still absent. Open the PR from branch `M56`.
+
+### P42 (2026-12-31)
+
+`M56` was pushed to `origin` (`git@github.com:MildTreeRat/golf-coach.git`) and tracks `origin/M56`. PR: https://github.com/MildTreeRat/golf-coach/pull/2 — open against `main`, not merged. Towel is still absent. Verify exited 0. `main` has since taken M55, so GitHub reports the PR as conflicting in `ROADMAP.md`, the generated bindings, `app/lib/src/ui/shell.dart`, `app/test/profile_span_test.dart`, and `app/test/profile_test.dart`. D18 leaves landing for a later ask; this phase did not merge `main` into `M56`.
