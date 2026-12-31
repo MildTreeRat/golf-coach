@@ -96,10 +96,11 @@ Finder _bagList() => find
 
 /// Profile's bag, once a pick has left it.
 ///
-/// The column is already in the tree while the picker is sliding off, and the
-/// bag's view is made again as that slide starts, so a [GearView] during the
-/// pop is not yet the bag's. Wait until the picker is gone, then the column's
-/// own view.
+/// The column is already in the tree while the picker is sliding off. The 3D
+/// bag is not on the home: reaching the list's current end appends the section
+/// below that end, and the next scroll onto it mounts the view. A return visit
+/// is still scrolled to the bag, so the 7-iron line is waited on off screen.
+/// This walk has no tracked shot, so there is no scoreboard to wait for.
 Future<void> _profileBag(WidgetTester tester) async {
   final until = DateTime.now().add(const Duration(seconds: 60));
   while (find.byType(GearPickScreen).evaluate().isNotEmpty ||
@@ -110,7 +111,25 @@ Future<void> _profileBag(WidgetTester tester) async {
     await tester.pump(const Duration(milliseconds: 50));
   }
   await pumpUntil(tester, find.byType(BagColumn));
-  await pumpUntil(tester, byKey('profile-you'));
+  // This walk records no shot, so Rust sends no player and the scoreboard is
+  // absent. The 7-iron line is the loaded home, including one built off screen
+  // when a return visit is still scrolled to the bag.
+  await pumpUntil(
+    tester,
+    find.byKey(const ValueKey('profile-card-7i'), skipOffstage: false),
+  );
+  final list = _bagList();
+  final position = tester.state<ScrollableState>(list).position;
+  // The end appends the section just below it. A drag from the list's centre
+  // would land on the platform view once that section is on screen, and the
+  // view keeps frames scheduled, so this moves the position and pumps.
+  position.jumpTo(position.maxScrollExtent);
+  await tester.pump();
+  await tester.scrollUntilVisible(
+    find.byKey(const ValueKey('bag-fan')),
+    200,
+    scrollable: list,
+  );
   await pumpUntil(
     tester,
     find.descendant(
@@ -442,13 +461,20 @@ void main() {
       await _tick(tester, 'driver');
       await _putInBag(tester, yes: false, onProfile: true);
       expect(model.bag.map((slot) => slot.club), contains('driver'));
-      final driverRow = byKey(('in-bag', 'driver'));
-      await tester.scrollUntilVisible(driverRow, 200, scrollable: _bagList());
+      // Profile has no in-bag row. The card is how a carried club opens.
+      // _profileBag left the list at its end, under the platform view. Back to
+      // the top, then the same scroll down to the card the walk already used.
+      final list = _bagList();
+      tester.state<ScrollableState>(list).position.jumpTo(0);
+      await tester.pump();
+      final driverRow = byKey('profile-card-driver');
+      await tester.scrollUntilVisible(driverRow, 200, scrollable: list);
       await tester.pumpAndSettle();
-      expect(find.textContaining('R9 460'), findsWidgets);
-      expect(find.textContaining('10.5'), findsWidgets);
       await _tapInList(tester, driverRow);
       await opened(tester, ClubGradeScreen);
+      // The line is the club id. The model and the loft stay on the opened club.
+      expect(find.textContaining('R9 460'), findsWidgets);
+      expect(find.textContaining('10.5'), findsWidgets);
       final driverView = find.descendant(
         of: find.byType(ClubGradeScreen),
         matching: find.byType(GearView),

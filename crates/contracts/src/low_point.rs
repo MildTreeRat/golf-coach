@@ -31,11 +31,12 @@
 //!
 //! # A method later is a new variant
 //!
-//! [`LowPointMethod::sees`] is a `match` with one arm per variant and no wildcard, so a second method
-//! (a launch monitor's printed `low_point` and `attack_angle`, the day a real device in `devices.json`
-//! prints them) does not compile until it says what it sees. So is the version rule in
-//! [`GroundContact`]'s [`Validate`], so it does not compile until it says which ledger its
-//! `method_version` is on.
+//! [`LowPointMethod::sees`] is a `match` with one arm per variant and no wildcard.
+//! [`LowPointMethod::Towel`] is the second (M54): a towel behind the ball estimates the low point and
+//! sees neither a divot nor an angle of attack, and the match did not compile until it said so. A
+//! later method (a launch monitor's printed `low_point` and `attack_angle`, the day a real device in
+//! `devices.json` prints them) is the same. So is the version rule in [`GroundContact`]'s
+//! [`Validate`], so a method does not compile until it says which ledger its `method_version` is on.
 
 use serde::{Deserialize, Serialize};
 
@@ -79,11 +80,32 @@ use crate::{ge, ContractError, Validate};
 ///   drill): no phone read one.
 pub const POWDER_READER_VERSION: i64 = 3;
 
+/// The towel reader's version: which generation of the towel reader made a reading. [M54 P2]
+///
+/// Every stored towel strike carries it (ADR-038's M54 addendum, D20), as a powder strike carries
+/// [`POWDER_READER_VERSION`]. **Bump it whenever a re-read of the same clip could produce a different
+/// reading**, in the same change, on the terms the powder ledger already states.
+///
+/// 0 (M54 P2): no reader has answered. Unlike powder, 0 is a legal stamp: the key is published
+/// before the reader, so a contact may carry it. A negative names nothing. The validation floor
+/// stays 0 when this constant moves, so a contact stamped before the reader still names this ledger.
+///
+/// 1 (M54 P20): the towel reader as P20 gated it on drawn frames (`impact::towel::read_towel`).
+/// A club that meets the towel before the ball is contacted, with inches behind the ball when the
+/// ball's width can scale them. A club that reaches the ball with the towel untouched is cleared,
+/// inches blank. No ball, or no towel, is unclear and carries no flag and no inches.
+///
+/// 2 (M54 P22): the same reader on the real clips. A cream ball and a brown or grey towel on a
+/// bright mat are found, and a clip the drawn detectors cannot judge is contacted when the towel
+/// lifts or cleared when the ball leaves with the towel still. Drawn frames still answer as 1 did.
+pub const TOWEL_READER_VERSION: i64 = 2;
+
 /// How a reading of where the club met the ground was made.
 ///
 /// The wire spelling is `snake_case`, [`crate::face_impact::ImpactMethod`]'s (the plan's P1 finding
 /// 5), so `FootPowder` is `"foot_powder"`, the spelling `contracts::drill`'s powder drill method takes
-/// for its directory (the plan's C2 and C13).
+/// for its directory (the plan's C2 and C13). `Towel` is `"towel"`, the towel method's directory
+/// segment (the M54 plan's C1).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum LowPointMethod {
@@ -92,6 +114,11 @@ pub enum LowPointMethod {
     /// found against the line's previous photo, and the ball in frame is the scale (ADR-038 clauses 3
     /// and 6).
     FootPowder,
+    /// A towel a few inches behind the ball on the mat, filmed from the toe side, a few inches above
+    /// the mat, looking across the target line (ADR-038's M54 addendum). The reader estimates where
+    /// the club met the ground, in `ShotData.low_point`'s inches, and sees no divot and no angle of
+    /// attack. [`TOWEL_READER_VERSION`] is the reader that answers.
+    Towel,
 }
 
 impl LowPointMethod {
@@ -104,6 +131,12 @@ impl LowPointMethod {
                 low_point: Sight::Estimated,
                 attack_angle: Sight::Unseen,
             },
+            LowPointMethod::Towel => LowPointSight {
+                divot_start: Sight::Unseen,
+                divot_end: Sight::Unseen,
+                low_point: Sight::Estimated,
+                attack_angle: Sight::Unseen,
+            },
         }
     }
 
@@ -111,6 +144,7 @@ impl LowPointMethod {
     fn as_str(self) -> &'static str {
         match self {
             LowPointMethod::FootPowder => "foot_powder",
+            LowPointMethod::Towel => "towel",
         }
     }
 }
@@ -162,6 +196,8 @@ pub struct LowPointSight {
 /// whether an estimated low point is the middle of the divot it was estimated from. Those are rules of
 /// one method, and they live with it: the powder strike's (`contracts::powder`, P6) and the estimate's
 /// derivation (`analysis::powder`, P8, the plan's C9). This shape holds each method to what it sees.
+/// Towel's estimate is the one presence rule that lives here rather than on a strike: it is the only
+/// quantity that method holds, so omitting the inches is refused in [`Validate`].
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize)]
 #[serde(remote = "Self")]
 pub struct GroundContact {
@@ -173,17 +209,20 @@ pub struct GroundContact {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub divot_end_in: Option<f64>,
     /// The low point, inches, + ahead of the ball: `ShotData.low_point`'s units. For
-    /// [`LowPointMethod::FootPowder`] an estimate ([`Sight::Estimated`]), the divot's middle.
+    /// [`LowPointMethod::FootPowder`] an estimate ([`Sight::Estimated`]), the divot's middle, which
+    /// a reading may still omit while the divot carries the measurement. For
+    /// [`LowPointMethod::Towel`] the same sight, and the only quantity the method holds, so omitting
+    /// it is refused: an estimate with no number is not an estimate.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub low_point_in: Option<f64>,
     /// The angle of attack, degrees, + up (hitting up on the ball): `ShotData.attack_angle`'s units.
     /// Refused on a method whose [`LowPointSight::attack_angle`] is [`Sight::Unseen`], which foot
-    /// powder's is.
+    /// powder's is, and towel's.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub attack_angle_deg: Option<f64>,
     pub method: LowPointMethod,
     /// The version of the reader that made this: [`POWDER_READER_VERSION`] for
-    /// [`LowPointMethod::FootPowder`].
+    /// [`LowPointMethod::FootPowder`], [`TOWEL_READER_VERSION`] for [`LowPointMethod::Towel`].
     ///
     /// Checked against its method, unlike [`crate::face_impact::FaceImpact::method_version`]: there
     /// the replay has no version key to check against, and here every method has one (`Validate`'s
@@ -226,10 +265,27 @@ impl Validate for GroundContact {
             ("the angle of attack", "degrees"),
         )?;
         // A `match`, so a method added says which ledger its version is on (the module doc). The
-        // powder ledger starts at 1, so 0 would name a reader that never existed.
+        // powder ledger starts at 1, so 0 would name a reader that never existed. Towel's key is
+        // published at 0 before any reader, so 0 is a legal stamp there and a negative is not.
         match method {
             LowPointMethod::FootPowder => {
                 ge("GroundContact.method_version", self.method_version, 1)
+            }
+            LowPointMethod::Towel => {
+                // Powder may omit its estimate: the divot is the measurement, and the middle is
+                // derived later. A towel contact's only quantity is that estimate, so an absent
+                // number is not a reading (ADR-038's M54 addendum). The check follows the sight,
+                // so it is the estimated answer that requires the inches.
+                if sight.low_point == Sight::Estimated && self.low_point_in.is_none() {
+                    return Err(ContractError {
+                        field: "GroundContact.low_point_in".to_string(),
+                        problem: format!(
+                            "{} estimates the low point, so the inches are required",
+                            method.as_str()
+                        ),
+                    });
+                }
+                ge("GroundContact.method_version", self.method_version, 0)
             }
         }
     }
@@ -276,12 +332,13 @@ mod tests {
     /// A refusal names the method by its wire name, so the two spellings must be one.
     #[test]
     fn a_refusal_spells_the_method_as_the_wire_does() {
-        // One method in M44, so no loop yet: the second variant turns this into one.
-        let method = LowPointMethod::FootPowder;
-        assert_eq!(
-            serde_json::to_value(method).unwrap(),
-            serde_json::Value::from(method.as_str())
-        );
+        // The refusal message spells the method by `as_str`, so that spelling is the wire's.
+        for method in [LowPointMethod::FootPowder, LowPointMethod::Towel] {
+            assert_eq!(
+                serde_json::to_value(method).unwrap(),
+                serde_json::Value::from(method.as_str())
+            );
+        }
     }
 
     #[test]

@@ -392,7 +392,8 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(byKey('bag-row'));
         await tester.pumpAndSettle();
-        expect(find.text('right-handed'), findsOneWidget);
+        expect(find.text('Clubs drawn right-handed'), findsOneWidget);
+        expect(find.text('right-handed'), findsNothing);
         expect(find.textContaining('Already known'), findsNothing);
       },
     );
@@ -421,7 +422,7 @@ void main() {
   });
 
   testWidgets(
-    'the bag row selects Profile, and a tick there shows back on the row',
+    'the bag row selects Profile, and past clubs stay on this screen',
     (tester) async {
       final core = setUpCore();
       armProfileHome(core);
@@ -432,15 +433,14 @@ void main() {
       expect(find.byType(BagScreen), findsNothing);
       expect(find.text('Your bag'), findsNothing);
       expect(find.text('Done'), findsNothing);
-      expect(byKey('profile-you'), findsOneWidget);
-
-      await tester.scrollUntilVisible(byKey('club-pw'), 200);
-      await tester.tap(byKey('club-pw'));
-      await tester.pumpAndSettle();
-      expect(core.calls, contains('setBagSlot pw null'));
+      expect(textAt(tester, byKey('profile-title')), "Aaron's profile");
+      expect(byKey('profile-you'), findsNothing);
+      expect(find.text('Past clubs'), findsNothing);
+      expect(byKey('club-pw'), findsNothing);
 
       await goTo(tester, 'Settings');
-      expect(inside('bag-row', find.text('7i, pw')), findsOneWidget);
+      expect(byKey('past-clubs'), findsOneWidget);
+      expect(inside('bag-row', find.text('7i')), findsOneWidget);
     },
   );
 

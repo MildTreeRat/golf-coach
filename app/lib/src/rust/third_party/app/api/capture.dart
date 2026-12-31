@@ -12,13 +12,52 @@ import 'powder.dart';
 import 'record.dart';
 import 'setup.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`
 
 /// P1's table, in ask order.
 ///
 /// A walker reads the slice and does not sort (D10). The registry is the order.
+/// Foot powder stays a row here. The switch the golfer toggles is [`list_switches`].
 Future<List<CaptureView>> listCaptures() =>
     RustLib.instance.api.appApiCaptureListCaptures();
+
+/// Launch monitor, impact tape, then Low point.
+///
+/// Built from [`CAPTURES`] so a later still is a switch here too. Foot powder's place becomes
+/// the Low point switch rather than a second low-point row.
+Future<List<SwitchView>> listSwitches() =>
+    RustLib.instance.api.appApiCaptureListSwitches();
+
+/// The captures this ball asks for, in the order it asks.
+///
+/// [`ask_list`] builds the vec. This does not sort. An empty `method` is "not read": with Low
+/// point on, that is a refusal, because guessing foot powder would practise the wrong drill.
+/// With Low point off, the stills do not depend on the method, so the empty string is not stored
+/// and not shown.
+Future<List<CaptureView>> askCaptures({
+  required String method,
+  required AskOn on_,
+}) => RustLib.instance.api.appApiCaptureAskCaptures(method: method, on_: on_);
+
+/// The stored preference, or foot powder and continuous off when the file is absent.
+///
+/// A file [`low_point_pref::read`] refuses is [`LowPointPrefView::unreadable`], and this does
+/// not write. Any other error is the `Err`.
+Future<LowPointPrefView> readLowPointPref({required String root}) =>
+    RustLib.instance.api.appApiCaptureReadLowPointPref(root: root);
+
+/// Store the method and continuous setting. Replaces a file the read refused.
+///
+/// An unknown method is refused and writes nothing.
+Future<void> writeLowPointPref({
+  required String root,
+  required String method,
+  required bool continuous,
+}) => RustLib.instance.api.appApiCaptureWriteLowPointPref(
+  root: root,
+  method: method,
+  continuous: continuous,
+);
 
 /// Store one photo of the capture `id` names, through that capture's reader.
 ///
@@ -35,6 +74,33 @@ Future<CaptureRecord> recordCapture({
   photo: photo,
   ladder: ladder,
 );
+
+/// Which switches are on, as [`AskSwitches`] spells them. The bridge binds this struct, not
+/// the one in `contracts`.
+class AskOn {
+  final bool launchMonitor;
+  final bool impactTape;
+  final bool lowPoint;
+
+  const AskOn({
+    required this.launchMonitor,
+    required this.impactTape,
+    required this.lowPoint,
+  });
+
+  @override
+  int get hashCode =>
+      launchMonitor.hashCode ^ impactTape.hashCode ^ lowPoint.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is AskOn &&
+          runtimeType == other.runtimeType &&
+          launchMonitor == other.launchMonitor &&
+          impactTape == other.impactTape &&
+          lowPoint == other.lowPoint;
+}
 
 /// Whether a tape or powder strike joins the block, as [`crate::Ladder`] spells it.
 ///
@@ -184,4 +250,102 @@ class CaptureView {
           label == other.label &&
           prompt == other.prompt &&
           rank == other.rank;
+}
+
+/// The phone's low-point preference, plus the words the switch and Settings show.
+///
+/// `method` is absent when the file could not be read. That is not foot powder: the choices
+/// are still here so a new pick can replace the file. `continuous` is false in that case and
+/// is not a reading of the file.
+class LowPointPrefView {
+  final String? method;
+  final String? methodLabel;
+  final bool continuous;
+  final List<MethodChoice> choices;
+
+  /// Why the file was refused. Absent when [`read_low_point_pref`] has a method.
+  final String? unreadable;
+
+  /// [`LOW_POINT_SWITCH_LABEL`], so Settings does not keep a second copy.
+  final String switchLabel;
+
+  const LowPointPrefView({
+    this.method,
+    this.methodLabel,
+    required this.continuous,
+    required this.choices,
+    this.unreadable,
+    required this.switchLabel,
+  });
+
+  @override
+  int get hashCode =>
+      method.hashCode ^
+      methodLabel.hashCode ^
+      continuous.hashCode ^
+      choices.hashCode ^
+      unreadable.hashCode ^
+      switchLabel.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is LowPointPrefView &&
+          runtimeType == other.runtimeType &&
+          method == other.method &&
+          methodLabel == other.methodLabel &&
+          continuous == other.continuous &&
+          choices == other.choices &&
+          unreadable == other.unreadable &&
+          switchLabel == other.switchLabel;
+}
+
+/// One method the golfer can pick. `id` is the wire name. `label` is the capture's own.
+class MethodChoice {
+  final String id;
+  final String label;
+
+  const MethodChoice({required this.id, required this.label});
+
+  @override
+  int get hashCode => id.hashCode ^ label.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is MethodChoice &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          label == other.label;
+}
+
+/// One switch on Record and Improve, in the order the rows are drawn.
+///
+/// The stills keep their capture ids. Foot powder's row is the Low point switch: one id,
+/// `low_point`, whichever method is selected (the M54 plan's C1). The towel is not a row.
+/// [`ask_captures`] is the walk, and it is not this list.
+class SwitchView {
+  final String id;
+  final String label;
+
+  /// This row shows the method and can change it.
+  final bool lowPoint;
+
+  const SwitchView({
+    required this.id,
+    required this.label,
+    required this.lowPoint,
+  });
+
+  @override
+  int get hashCode => id.hashCode ^ label.hashCode ^ lowPoint.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SwitchView &&
+          runtimeType == other.runtimeType &&
+          id == other.id &&
+          label == other.label &&
+          lowPoint == other.lowPoint;
 }

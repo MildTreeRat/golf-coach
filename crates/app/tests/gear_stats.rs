@@ -24,10 +24,17 @@ use app::api::gear::{choose_club, club_view_stats, confirm_same_club, ClubStatsV
 use app::api::powder::{powder_progress, PowderIn};
 use app::api::profile::{graded_profile, ClubView};
 use app::api::record::{record_photo, PhotoIn, RecordStatus};
-use app::api::setup::{create_golfer, get_state, init_state, set_bag_slot, set_state, Handedness};
+use app::api::setup::{
+    bag_slots, create_golfer, get_state, init_state, remove_bag_slot, set_bag_slot, set_state,
+    Handedness,
+};
 use app::drill::{record_tape_photo_with, Reading as TapeReadingStub};
 use app::powder::{record_powder_photo_with, Reading as PowderReading, SeenDivot, Strip};
 use app::Dirs;
+use contracts::bag::BagEntry;
+use contracts::club::ClubId;
+use contracts::club_spec::ClubSpec;
+use contracts::gear::EntryKey;
 use contracts::intent::ClubCategory;
 use feedback::drill_rules::level_line;
 use impact::tape::{
@@ -35,14 +42,18 @@ use impact::tape::{
     CROP_PX_PER_MM, STRIKEPRO_IRON,
 };
 use impact::Frame;
+use storage::bag_store::BagStore;
 use storage::drill_store::{DrillStore, PowderStore};
+use storage::gear_store::GearStore;
 use tempfile::TempDir;
 
 const INSTALL: &str = "a1b2";
 
-/// The 7 iron is typed in at the first, swapped or chosen over at the second.
+/// The 7 iron is typed in at the first, swapped or chosen over at the second, and a removed club
+/// is declared again an hour after that.
 const FIRST: &str = "2026-11-13T09:00:00-05:00";
 const SWAP: &str = "2026-11-13T10:00:00-05:00";
+const BACK: &str = "2026-11-13T11:00:00-05:00";
 
 /// The hour before the bag held anything, and the two hours after each entry, when photos are taken.
 const BEFORE: u32 = 8;
@@ -105,6 +116,12 @@ impl Phone {
             now.into(),
         )
         .expect("a bag slot");
+    }
+
+    /// Take `club` out at `now`. The entry is shelved, not dropped.
+    fn removed(&self, club: &str, now: &str) {
+        remove_bag_slot(self.root.clone(), "aaron".into(), club.into(), now.into())
+            .expect("a club taken out");
     }
 
     fn stats(&self, club: &str, recorded_at: &str) -> ClubStatsView {
@@ -472,6 +489,282 @@ fn a_yes_keeps_the_earlier_entrys_strikes_with_the_club() {
     assert_eq!(phone.stats("7i", FIRST), joined);
     assert_eq!(joined.recorded_at, SWAP);
     assert_eq!(joined.impact.as_ref(), Some(&tab(&phone)));
+}
+
+/// An empty slot filled again at the same loft is the shelved entry, not a new stretch. The drawer
+/// opened on that entry still shows the strikes, the divots and the number rows from before it
+/// left.
+#[test]
+fn a_club_put_back_keeps_the_numbers_and_both_drills_it_had() {
+    let phone = Phone::new();
+    phone.typed("7i", 34.0, FIRST);
+    phone.tape("7i", UNDER_FIRST, &BASELINE);
+    phone.powder("7i", UNDER_FIRST, &DIVOTS);
+    phone.shots(UNDER_FIRST, 0);
+    phone.shots(UNDER_FIRST, 1);
+    let before = phone.stats("7i", FIRST);
+    assert!(before.impact.is_some(), "the pattern");
+    assert!(before.low_point.is_some(), "the window");
+    assert!(before.numbers.is_some(), "the rows");
+
+    phone.removed("7i", SWAP);
+    phone.typed("7i", 34.0, BACK);
+
+    let bag = BagStore::new(Dirs::of(&phone.root).golfers)
+        .get("aaron")
+        .expect("a bag");
+    let live = &bag.entries[&ClubId::SevenIron];
+    assert_eq!(live.recorded_at, FIRST.parse().unwrap());
+    assert_eq!(live.spec.loft_deg, Some(34.0));
+    assert!(
+        bag.retired_for(ClubId::SevenIron).is_empty(),
+        "the returned stint has left the shelf"
+    );
+    let refused = club_view_stats(phone.root.clone(), "aaron".into(), "7i".into(), BACK.into())
+        .expect_err("the re-tick's instant was not stored");
+    assert!(refused.contains("holds no 7i declared at"), "{refused}");
+
+    let after = phone.stats("7i", FIRST);
+    assert_eq!(after, before);
+}
+
+/// The 6-iron that left and was typed back in before `put_back` existed: the hand-typed entry is
+/// dropped and the shelved one is live again, with the strikes, the divots and the rows it had.
+/// A 7-iron split the same way is left split.
+#[test]
+fn a_hand_typed_6_iron_already_put_back_is_the_shelved_entry_and_a_7_iron_stays_split() {
+    let phone = Phone::new();
+    let mut state = get_state(phone.root.clone());
+    state.club = Some("6i".to_string());
+    set_state(phone.root.clone(), state).expect("the club");
+    phone.typed("6i", 31.0, FIRST);
+    phone.tape("6i", UNDER_FIRST, &BASELINE);
+    phone.powder("6i", UNDER_FIRST, &DIVOTS);
+    phone.shots(UNDER_FIRST, 0);
+    phone.shots(UNDER_FIRST, 1);
+    let before = phone.stats("6i", FIRST);
+    assert!(before.impact.is_some(), "the pattern");
+    assert!(before.low_point.is_some(), "the window");
+    assert!(before.numbers.is_some(), "the rows");
+
+    phone.removed("6i", SWAP);
+    // `set_bag_slot` would put the shelved entry back. This is the entry it used to mint.
+    split_again(&phone, ClubId::SixIron, 31.0, BACK);
+    phone.typed("7i", 34.0, FIRST);
+    phone.removed("7i", SWAP);
+    split_again(&phone, ClubId::SevenIron, 34.0, BACK);
+
+    bag_slots(phone.root.clone(), "aaron".into());
+
+    let bag = bag_of(&phone);
+    let live = &bag.entries[&ClubId::SixIron];
+    assert_eq!(live.recorded_at, FIRST.parse().unwrap());
+    assert_eq!(live.spec.loft_deg, Some(31.0));
+    assert!(
+        bag.retired_for(ClubId::SixIron).is_empty(),
+        "the returned stint has left the shelf"
+    );
+    assert!(
+        bag.entries
+            .values()
+            .chain(&bag.retired)
+            .all(|entry| entry.recorded_at != BACK.parse().unwrap()
+                || entry.spec.club != ClubId::SixIron),
+        "the hand-typed 6-iron is gone"
+    );
+    let refused = club_view_stats(phone.root.clone(), "aaron".into(), "6i".into(), BACK.into())
+        .expect_err("the hand-typed instant was not stored");
+    assert!(refused.contains("holds no 6i declared at"), "{refused}");
+    assert_eq!(phone.stats("6i", FIRST), before);
+
+    let seven = &bag.entries[&ClubId::SevenIron];
+    assert_eq!(seven.recorded_at, BACK.parse().unwrap());
+    let shelved = bag.retired_for(ClubId::SevenIron);
+    assert_eq!(shelved.len(), 1, "the 7-iron stays split");
+    assert_eq!(shelved[0].recorded_at, FIRST.parse().unwrap());
+
+    let files = phone.files();
+    bag_slots(phone.root.clone(), "aaron".into());
+    assert_eq!(phone.files(), files, "a second read writes nothing");
+}
+
+/// The same 6-iron chosen from a finding, with no `continues` yet: the live entry stays and the
+/// link names the shelved one, so the drawer opened on either key is that stint.
+#[test]
+fn a_chosen_6_iron_already_put_back_continues_the_shelved_entry() {
+    let phone = Phone::new();
+    let mut state = get_state(phone.root.clone());
+    state.club = Some("6i".to_string());
+    set_state(phone.root.clone(), state).expect("the club");
+    phone.typed("6i", 31.0, FIRST);
+    phone.tape("6i", UNDER_FIRST, &BASELINE);
+    phone.powder("6i", UNDER_FIRST, &DIVOTS);
+    phone.shots(UNDER_FIRST, 0);
+    phone.shots(UNDER_FIRST, 1);
+    let before = phone.stats("6i", FIRST);
+
+    phone.removed("6i", SWAP);
+    let chosen = choose_club(
+        phone.root.clone(),
+        "aaron".into(),
+        "6i".into(),
+        T150.into(),
+        None,
+        BACK.into(),
+    )
+    .expect("a choice");
+    assert!(chosen.ask.is_empty(), "an empty slot asks nothing");
+
+    bag_slots(phone.root.clone(), "aaron".into());
+
+    let bag = bag_of(&phone);
+    let live = &bag.entries[&ClubId::SixIron];
+    assert_eq!(live.recorded_at, BACK.parse().unwrap());
+    let shelved = bag.retired_for(ClubId::SixIron);
+    assert_eq!(shelved.len(), 1);
+    assert_eq!(shelved[0].recorded_at, FIRST.parse().unwrap());
+    let link = GearStore::new(Dirs::of(&phone.root).golfers)
+        .get("aaron")
+        .expect("the gear file")
+        .link_for(EntryKey {
+            club: ClubId::SixIron,
+            recorded_at: live.recorded_at,
+        })
+        .expect("the finding link")
+        .clone();
+    assert_eq!(link.continues, Some(FIRST.parse().unwrap()));
+
+    let after = phone.stats("6i", BACK);
+    assert_eq!(
+        (&after.impact, &after.low_point, &after.numbers),
+        (&before.impact, &before.low_point, &before.numbers)
+    );
+    assert_eq!(phone.stats("6i", FIRST), after);
+    assert_eq!(after.recorded_at, BACK);
+
+    let files = phone.files();
+    bag_slots(phone.root.clone(), "aaron".into());
+    assert_eq!(phone.files(), files, "a second read writes nothing");
+}
+
+/// The 6-iron came back through a hand-typed blank, so the live link named the blank and the
+/// strikes stayed on the earlier entry of the same loft. The read points the link at that entry.
+#[test]
+fn a_6_iron_linked_to_a_blank_is_rejoined_to_the_same_loft() {
+    let phone = Phone::new();
+    let mut state = get_state(phone.root.clone());
+    state.club = Some("6i".to_string());
+    set_state(phone.root.clone(), state).expect("the club");
+    phone.typed("6i", 28.0, FIRST);
+    phone.tape("6i", UNDER_FIRST, &BASELINE);
+    let before = phone.stats("6i", FIRST);
+    assert!(before.impact.is_some(), "the pattern");
+
+    phone.removed("6i", SWAP);
+    choose_club(
+        phone.root.clone(),
+        "aaron".into(),
+        "6i".into(),
+        "club-set-takomo-201-mkii-2026".into(),
+        None,
+        BACK.into(),
+    )
+    .expect("the same loft, chosen");
+    bag_slots(phone.root.clone(), "aaron".into());
+
+    phone.removed("6i", "2026-11-13T11:20:00-05:00");
+    let blank = "2026-11-13T11:30:00-05:00";
+    let blank_at = blank.parse().unwrap();
+    BagStore::new(Dirs::of(&phone.root).golfers)
+        .set_entry(
+            "aaron",
+            &BagEntry {
+                spec: ClubSpec::blank(ClubId::SixIron),
+                recorded_at: blank_at,
+                retired_at: None,
+                provenance: None,
+            },
+            blank_at,
+        )
+        .expect("a blank");
+    phone.removed("6i", "2026-11-13T11:40:00-05:00");
+    let later = "2026-11-13T12:00:00-05:00";
+    choose_club(
+        phone.root.clone(),
+        "aaron".into(),
+        "6i".into(),
+        "club-set-takomo-201-mkii-2026".into(),
+        None,
+        later.into(),
+    )
+    .expect("chosen again");
+
+    bag_slots(phone.root.clone(), "aaron".into());
+
+    let bag = bag_of(&phone);
+    let live = &bag.entries[&ClubId::SixIron];
+    assert_eq!(live.recorded_at, later.parse().unwrap());
+    let link = GearStore::new(Dirs::of(&phone.root).golfers)
+        .get("aaron")
+        .expect("the gear file")
+        .link_for(EntryKey {
+            club: ClubId::SixIron,
+            recorded_at: live.recorded_at,
+        })
+        .expect("the finding link")
+        .clone();
+    assert_ne!(link.continues, Some(blank_at), "not the blank");
+    let after = phone.stats("6i", later);
+    assert_eq!(after.impact, before.impact);
+
+    let files = phone.files();
+    bag_slots(phone.root.clone(), "aaron".into());
+    assert_eq!(phone.files(), files, "a second read writes nothing");
+}
+
+/// A loft changed while the 6-iron is in the bag is a new entry. The repair is the club that
+/// came back into an empty slot, and this one did not.
+#[test]
+fn a_6_iron_loft_edit_is_left_as_its_own_entry() {
+    let phone = Phone::new();
+    phone.typed("6i", 31.0, FIRST);
+    phone.typed("6i", 30.0, SWAP);
+    let files = phone.files();
+    bag_slots(phone.root.clone(), "aaron".into());
+    assert_eq!(phone.files(), files, "a loft edit is not rewritten");
+    let bag = bag_of(&phone);
+    assert_eq!(
+        bag.entries[&ClubId::SixIron].recorded_at,
+        SWAP.parse().unwrap()
+    );
+    assert_eq!(
+        bag.retired_for(ClubId::SixIron)[0].recorded_at,
+        FIRST.parse().unwrap()
+    );
+}
+
+/// A later entry through `BagStore::set_entry`: the stretch `set_bag_slot` minted before it
+/// learned to put a shelved club back.
+fn split_again(phone: &Phone, club: ClubId, loft: f64, now: &str) {
+    let now = now.parse().unwrap();
+    let entry = BagEntry {
+        spec: ClubSpec {
+            loft_deg: Some(loft),
+            ..ClubSpec::blank(club)
+        },
+        recorded_at: now,
+        retired_at: None,
+        provenance: None,
+    };
+    BagStore::new(Dirs::of(&phone.root).golfers)
+        .set_entry("aaron", &entry, now)
+        .expect("a later entry");
+}
+
+fn bag_of(phone: &Phone) -> contracts::bag::Bag {
+    BagStore::new(Dirs::of(&phone.root).golfers)
+        .get("aaron")
+        .expect("a bag")
 }
 
 /// A strike before the slot's first entry is no club's (C8, ADR-010 §2): the drill tab draws the

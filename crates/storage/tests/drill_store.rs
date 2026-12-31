@@ -16,6 +16,10 @@
 //! **The last four are M44 P7's**, the low-point drill's own store (`PowderStore`, the M44 plan's
 //! C13) on the real `PowderStrike` and `PowderState`: its layout, its strikes, its state, crops and
 //! one line reference, and the tape's files left as they were beside it.
+//!
+//! **Since M54 P4 the towel method has its own store** (`TowelStore`) at `low_point/towel/`: the
+//! strikes, the state, and one clip file per strike, addressed by the strike id. The tape's files
+//! and the powder's are left as they were beside it.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -31,14 +35,19 @@ use contracts::drill::{
     Suggestion, TapeMethod, TapeNotRead, TapeStrike,
 };
 use contracts::face_impact::TAPE_READER_VERSION;
-use contracts::low_point::POWDER_READER_VERSION;
+use contracts::low_point::{POWDER_READER_VERSION, TOWEL_READER_VERSION};
 use contracts::powder::{
     line_id, PowderClubState, PowderLine, PowderNotRead, PowderSource, PowderStage, PowderState,
     PowderStrike,
 };
+use contracts::towel::{
+    TowelClubState, TowelFlag, TowelSource, TowelStage, TowelState, TowelStrike,
+};
 use contracts::{ge, ContractError, Timestamp, Validate};
 use serde::{Deserialize, Serialize};
-use storage::drill_store::{DrillStore, PowderStore, StrikeLog, LINE_REFERENCE};
+use storage::drill_store::{
+    DrillStore, PowderStore, StrikeLog, TowelStore, CLIPS_DIR, CLIP_SUFFIX, LINE_REFERENCE,
+};
 use storage::StoreError;
 
 const INSTALL: &str = "a1b2";
@@ -1547,4 +1556,412 @@ fn the_powder_store_sits_beside_the_tapes_and_leaves_the_tapes_bytes_as_they_wer
         .iter()
         .all(|name| name.starts_with("drills/aaron/impact/strike_tape/")
             || name.starts_with("drills/aaron/low_point/foot_powder/")));
+}
+
+// --- The low-point drill by towel (M54 P4) --------------------------------------------------------
+
+/// The `n`th towel strike, contacted 1.5 in behind the ball. The others vary the flag.
+fn towel_contacted(n: i64, club: ClubId) -> TowelStrike {
+    TowelStrike {
+        strike_id: strike_id(INSTALL, n),
+        player_id: PLAYER.into(),
+        club,
+        category: category_of(club),
+        captured_at: when(),
+        flag: TowelFlag::Contacted,
+        low_point_in: Some(-1.5),
+        source: TowelSource::Reader,
+        reader_version: TOWEL_READER_VERSION,
+    }
+}
+
+/// Cleared, and the inches ahead of the ball.
+fn towel_cleared(n: i64, club: ClubId) -> TowelStrike {
+    TowelStrike {
+        flag: TowelFlag::Cleared,
+        low_point_in: Some(0.5),
+        ..towel_contacted(n, club)
+    }
+}
+
+/// Cleared with no inches: the flag stands without a number, and the golfer set it.
+fn towel_cleared_blank(n: i64, club: ClubId) -> TowelStrike {
+    TowelStrike {
+        flag: TowelFlag::Cleared,
+        low_point_in: None,
+        source: TowelSource::Golfer,
+        ..towel_contacted(n, club)
+    }
+}
+
+/// Unclear: no inches, and it still counts.
+fn towel_unclear(n: i64, club: ClubId) -> TowelStrike {
+    TowelStrike {
+        flag: TowelFlag::Unclear,
+        low_point_in: None,
+        ..towel_contacted(n, club)
+    }
+}
+
+/// A seven iron on the ladder and a five wood in its first baseline. No line: a towel is not one.
+fn towel_state() -> TowelState {
+    let mut clubs = BTreeMap::new();
+    clubs.insert(
+        ClubId::SevenIron,
+        TowelClubState {
+            stage: TowelStage::Ladder,
+            level: Some(3),
+            block: vec![strike_id(INSTALL, 11)],
+            history: vec![LevelEntry {
+                at: when(),
+                from: None,
+                to: Some(3),
+                block: (1..=10).map(|n| strike_id(INSTALL, n)).collect(),
+            }],
+        },
+    );
+    clubs.insert(
+        ClubId::FiveWood,
+        TowelClubState {
+            stage: TowelStage::Baseline,
+            level: None,
+            block: Vec::new(),
+            history: Vec::new(),
+        },
+    );
+    TowelState {
+        player_id: PLAYER.into(),
+        strikes_issued: 11,
+        clubs,
+        updated_at: when(),
+    }
+}
+
+fn open_towel(root: &Path) -> TowelStore {
+    TowelStore::open_towel(root, PLAYER).unwrap()
+}
+
+/// Append raw text to a towel store's `strikes.jsonl`, as `append_raw_powder` does.
+fn append_raw_towel(store: &TowelStore, text: &str) {
+    fs::create_dir_all(store.dir()).unwrap();
+    fs::File::options()
+        .create(true)
+        .append(true)
+        .open(store.strikes_path())
+        .unwrap()
+        .write_all(text.as_bytes())
+        .unwrap();
+}
+
+/// The bytes of every file under `prefix`, in path order, so a later write can be shown not to
+/// have touched them.
+fn files_named(root: &Path, prefix: &str) -> Vec<(String, Vec<u8>)> {
+    files_under(root)
+        .into_iter()
+        .filter(|name| name.starts_with(prefix))
+        .map(|name| {
+            let bytes = fs::read(root.join(&name)).unwrap();
+            (name, bytes)
+        })
+        .collect()
+}
+
+/// D17: the towel drill's paths, its two constructors one directory, and nothing made until a
+/// write. The directory segment is the method's wire name.
+#[test]
+fn the_towel_layout_is_low_point_towel_and_nothing_is_made_until_a_write() {
+    let root = tempfile::tempdir().unwrap();
+    let store = open_towel(root.path());
+    let dir = root
+        .path()
+        .join("drills")
+        .join("aaron")
+        .join("low_point")
+        .join("towel");
+    assert_eq!(store.dir(), dir);
+    assert_eq!(
+        store.dir().file_name().unwrap(),
+        PowderMethod::Towel.as_str()
+    );
+    assert_eq!(store.strikes_path(), dir.join("strikes.jsonl"));
+    assert_eq!(store.state_path(), dir.join("state.json"));
+    assert_eq!(
+        store.clip_path("a1b2-1").as_os_str(),
+        dir.join(CLIPS_DIR)
+            .join(format!("a1b2-1{CLIP_SUFFIX}"))
+            .as_os_str()
+    );
+    assert_eq!(
+        TowelStore::towel_in_drills(root.path().join("drills"), PLAYER)
+            .unwrap()
+            .dir(),
+        dir
+    );
+    for bad in ["../aaron", "Dave Smith", "", "aaron/../dave"] {
+        assert!(matches!(
+            TowelStore::open_towel(root.path(), bad),
+            Err(StoreError::Invalid(_))
+        ));
+        assert!(matches!(
+            TowelStore::towel_in_drills(root.path().join("drills"), bad),
+            Err(StoreError::Invalid(_))
+        ));
+    }
+    assert!(files_under(root.path()).is_empty());
+
+    store
+        .append_strike(&towel_contacted(1, ClubId::SevenIron))
+        .unwrap();
+    store.put_state(&towel_state()).unwrap();
+    let clip = store.put_clip("a1b2-1", b"a clip").unwrap();
+    assert_eq!(clip, store.clip_path("a1b2-1"));
+    assert_eq!(
+        files_under(root.path()),
+        [
+            "drills/aaron/low_point/towel/clips/a1b2-1.mp4",
+            "drills/aaron/low_point/towel/state.json",
+            "drills/aaron/low_point/towel/strikes.jsonl",
+        ]
+    );
+}
+
+/// The four flags round trip in the order appended, each club's apart, with absent inches an
+/// absent key and no clip path on the line. A held id, a strike the contract refuses and another
+/// golfer's are refused with the file untouched. A torn line and a powder strike's line are
+/// skipped and counted, and neither swallows the strike after it.
+#[test]
+fn towel_strikes_round_trip_a_held_id_is_refused_and_a_torn_line_is_skipped() {
+    let root = tempfile::tempdir().unwrap();
+    let store = open_towel(root.path());
+    assert_eq!(store.all_strikes().unwrap(), StrikeLog::default());
+
+    let made = [
+        towel_contacted(1, ClubId::SevenIron),
+        towel_cleared(2, ClubId::SevenIron),
+        towel_cleared_blank(3, ClubId::PitchingWedge),
+        towel_unclear(4, ClubId::SevenIron),
+    ];
+    for one in &made {
+        store.append_strike(one).unwrap();
+    }
+    let log = store.all_strikes().unwrap();
+    assert_eq!(log.strikes, made);
+    assert_eq!(log.skipped, 0);
+    assert!(made.iter().all(|strike| strike.counts()));
+    let seven = store.strikes(ClubId::SevenIron).unwrap();
+    assert_eq!(
+        seven.strikes,
+        [made[0].clone(), made[1].clone(), made[3].clone()]
+    );
+    assert_eq!(seven.skipped, 0);
+    assert_eq!(
+        store.strikes(ClubId::PitchingWedge).unwrap().strikes,
+        [made[2].clone()]
+    );
+
+    let text = fs::read_to_string(store.strikes_path()).unwrap();
+    let lines: Vec<serde_json::Value> = text
+        .lines()
+        .map(|line| serde_json::from_str(line).unwrap())
+        .collect();
+    assert_eq!(lines.len(), 4);
+    assert!(text.ends_with('\n'));
+    assert_eq!(lines[0]["flag"], "contacted");
+    assert_eq!(lines[0]["low_point_in"], -1.5);
+    assert_eq!(lines[0]["reader_version"], TOWEL_READER_VERSION);
+    assert_eq!(lines[1]["flag"], "cleared");
+    assert_eq!(lines[1]["low_point_in"], 0.5);
+    assert_eq!(lines[2]["source"], "golfer");
+    assert_eq!(lines[3]["flag"], "unclear");
+    for key in ["low_point_in", "clip", "crop", "line_id", "counts"] {
+        assert!(lines[2].get(key).is_none(), "{key}");
+        assert!(lines[3].get(key).is_none(), "{key}");
+    }
+
+    let before = fs::read(store.strikes_path()).unwrap();
+    match store.append_strike(&towel_contacted(1, ClubId::PitchingWedge)) {
+        Err(StoreError::Refused(message)) => assert_eq!(
+            message,
+            "strike 'a1b2-1' is already stored; refusing to store it twice"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    let behind = TowelStrike {
+        flag: TowelFlag::Cleared,
+        low_point_in: Some(-0.5),
+        ..towel_contacted(5, ClubId::SevenIron)
+    };
+    assert!(matches!(
+        store.append_strike(&behind),
+        Err(StoreError::Invalid(_))
+    ));
+    let dave = TowelStrike {
+        player_id: "dave".into(),
+        ..towel_contacted(5, ClubId::SevenIron)
+    };
+    assert!(matches!(
+        store.append_strike(&dave),
+        Err(StoreError::Refused(_))
+    ));
+    assert_eq!(fs::read(store.strikes_path()).unwrap(), before);
+
+    let torn = serde_json::to_string(&towel_contacted(6, ClubId::Driver)).unwrap();
+    append_raw_towel(
+        &store,
+        &format!(
+            "{}\n",
+            serde_json::to_string(&powder(7, ClubId::SevenIron)).unwrap()
+        ),
+    );
+    append_raw_towel(&store, &torn[..torn.len() / 2]);
+    store
+        .append_strike(&towel_cleared(5, ClubId::PitchingWedge))
+        .unwrap();
+    let log = store.all_strikes().unwrap();
+    assert_eq!(log.strikes.len(), 5);
+    assert_eq!(log.strikes[4], towel_cleared(5, ClubId::PitchingWedge));
+    assert_eq!(log.skipped, 2);
+    let wedge = store.strikes(ClubId::PitchingWedge).unwrap();
+    assert_eq!(wedge.strikes.len(), 2);
+    assert_eq!(wedge.skipped, 2);
+}
+
+/// The state round trips and is absent before the first. A driver is refused, and the file is not
+/// written over. The written state has no line. Each clip is the bytes stored for its strike id,
+/// replaced whole, and an id that is not a file name is refused.
+#[test]
+fn the_towel_state_round_trips_and_a_clip_is_addressed_by_its_strike_id() {
+    let root = tempfile::tempdir().unwrap();
+    let store = open_towel(root.path());
+
+    assert_eq!(store.state().unwrap(), None);
+    assert_eq!(store.clip("a1b2-1").unwrap(), None);
+    store.put_state(&towel_state()).unwrap();
+    assert_eq!(store.state().unwrap(), Some(towel_state()));
+    assert_eq!(
+        store.parse_state(&fs::read(store.state_path()).unwrap()),
+        Ok(towel_state())
+    );
+    let written: serde_json::Value =
+        serde_json::from_slice(&fs::read(store.state_path()).unwrap()).unwrap();
+    assert!(written.get("line").is_none());
+    assert!(written.get("lines_issued").is_none());
+
+    let mut with_driver = towel_state();
+    with_driver
+        .clubs
+        .insert(ClubId::Driver, with_driver.clubs[&ClubId::FiveWood].clone());
+    let held = fs::read(store.state_path()).unwrap();
+    assert!(matches!(
+        store.put_state(&with_driver),
+        Err(StoreError::Invalid(_))
+    ));
+    assert_eq!(fs::read(store.state_path()).unwrap(), held);
+
+    let first: Vec<u8> = (0..=255).collect();
+    let path = store.put_clip("a1b2-1", &first).unwrap();
+    assert_eq!(fs::read(&path).unwrap(), first);
+    assert_eq!(store.clip("a1b2-1").unwrap(), Some(first.clone()));
+    store.put_clip("a1b2-1", &first[..5]).unwrap();
+    assert_eq!(store.clip("a1b2-1").unwrap(), Some(first[..5].to_vec()));
+    let second = b"second clip".to_vec();
+    store.put_clip("a1b2-2", &second).unwrap();
+    assert_eq!(store.clip("a1b2-2").unwrap(), Some(second));
+    assert_eq!(store.clip("a1b2-1").unwrap(), Some(first[..5].to_vec()));
+
+    let files = files_under(root.path());
+    match store.put_clip("../a1b2-1", b"nope") {
+        Err(StoreError::Refused(message)) => assert_eq!(
+            message,
+            "strike id '../a1b2-1' is not a file name; refusing to store it"
+        ),
+        other => panic!("expected a refusal, got {other:?}"),
+    }
+    assert!(matches!(
+        store.clip("../a1b2-1"),
+        Err(StoreError::Refused(_))
+    ));
+    assert_eq!(files_under(root.path()), files);
+    assert_eq!(store.clip("a1b2-3").unwrap(), None);
+}
+
+/// Opening the powder store and the tape store still reads and writes those drills' own bytes.
+/// Writing the towel, and writing them again after it, leaves the other drill's files as they were.
+#[test]
+fn the_towel_store_leaves_powder_and_tape_bytes_unchanged() {
+    let root = tempfile::tempdir().unwrap();
+    let tape = DrillStore::open(root.path(), PLAYER).unwrap();
+    let powder_store = open_powder(root.path());
+    let tape_made = [strike(1, ClubId::SevenIron), not_read(2, ClubId::Driver)];
+    for one in &tape_made {
+        tape.append_strike(one).unwrap();
+    }
+    tape.put_state(&state()).unwrap();
+    tape.put_last(ClubId::SevenIron, &[7, 7, 7]).unwrap();
+    powder_store
+        .append_strike(&powder(1, ClubId::SevenIron))
+        .unwrap();
+    powder_store.put_state(&powder_state()).unwrap();
+    powder_store.put_crop("a1b2-1", b"\xff\xd8 strip").unwrap();
+    powder_store.put_last_line(&[1, 2, 3]).unwrap();
+
+    let tape_before = files_named(root.path(), "drills/aaron/impact/strike_tape/");
+    let powder_before = files_named(root.path(), "drills/aaron/low_point/foot_powder/");
+
+    let towel = open_towel(root.path());
+    towel
+        .append_strike(&towel_contacted(1, ClubId::SevenIron))
+        .unwrap();
+    towel.put_state(&towel_state()).unwrap();
+    towel.put_clip("a1b2-1", b"h264-bytes").unwrap();
+
+    assert_eq!(
+        files_named(root.path(), "drills/aaron/impact/strike_tape/"),
+        tape_before
+    );
+    assert_eq!(
+        files_named(root.path(), "drills/aaron/low_point/foot_powder/"),
+        powder_before
+    );
+    assert_eq!(towel.clip("a1b2-1").unwrap(), Some(b"h264-bytes".to_vec()));
+
+    let tape = DrillStore::open(root.path(), PLAYER).unwrap();
+    let powder_store = open_powder(root.path());
+    let tape_log = tape.all_strikes().unwrap();
+    assert_eq!(tape_log.strikes, tape_made);
+    assert_eq!(tape_log.skipped, 0);
+    assert_eq!(tape.state().unwrap(), Some(state()));
+    assert_eq!(tape.last(ClubId::SevenIron).unwrap(), Some(vec![7, 7, 7]));
+    let powder_log = powder_store.all_strikes().unwrap();
+    assert_eq!(powder_log.strikes, vec![powder(1, ClubId::SevenIron)]);
+    assert_eq!(powder_log.skipped, 0);
+    assert_eq!(powder_store.state().unwrap(), Some(powder_state()));
+    assert_eq!(powder_store.last_line().unwrap(), Some(vec![1, 2, 3]));
+
+    let towel_before = files_named(root.path(), "drills/aaron/low_point/towel/");
+    tape.append_strike(&strike(3, ClubId::SevenIron)).unwrap();
+    powder_store
+        .append_strike(&powder(2, ClubId::PitchingWedge))
+        .unwrap();
+    assert_eq!(
+        files_named(root.path(), "drills/aaron/low_point/towel/"),
+        towel_before
+    );
+
+    // A towel strike's line is not a powder strike: the powder reader skips it and keeps its own.
+    append_raw_powder(
+        &powder_store,
+        &format!(
+            "{}\n",
+            serde_json::to_string(&towel_contacted(9, ClubId::SevenIron)).unwrap()
+        ),
+    );
+    let powder_log = powder_store.all_strikes().unwrap();
+    assert_eq!(powder_log.strikes.len(), 2);
+    assert_eq!(powder_log.strikes[1], powder(2, ClubId::PitchingWedge));
+    assert_eq!(powder_log.skipped, 1);
+    assert_eq!(
+        files_named(root.path(), "drills/aaron/low_point/towel/"),
+        towel_before
+    );
 }

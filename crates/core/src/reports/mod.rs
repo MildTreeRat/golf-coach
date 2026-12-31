@@ -64,6 +64,7 @@ use storage::golfer_store::{slugify, GolferStore};
 
 use crate::profile::{
     run_profile_and_bag_profile_for_span_with_tape, stored_powder_positions, stored_tape_offsets,
+    stored_towel_positions,
 };
 
 /// What a report prints, as Python's `print` writes it into a `StringIO`: one line per call, each
@@ -478,7 +479,7 @@ pub fn answer(verb: Verb, request: &Request, versions: EngineVersions) -> Answer
                 }
             }
             Verb::Profile => {
-                let (tape, powder) = request
+                let (tape, powder, towel) = request
                     .dirs
                     .sessions
                     .parent()
@@ -486,6 +487,7 @@ pub fn answer(verb: Verb, request: &Request, versions: EngineVersions) -> Answer
                         (
                             stored_tape_offsets(root, player_id),
                             stored_powder_positions(root, player_id),
+                            stored_towel_positions(root, player_id),
                         )
                     })
                     .unwrap_or_default();
@@ -495,6 +497,7 @@ pub fn answer(verb: Verb, request: &Request, versions: EngineVersions) -> Answer
                     None,
                     &tape,
                     &powder,
+                    &towel,
                 ) {
                     Ok((built, _)) if request.json => {
                         documents.push(json!({"display_name": display_name, "profile": built}));

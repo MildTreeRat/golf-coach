@@ -15,14 +15,17 @@
 //! what `app::api` holds (C1). `crate::state` holds the conversions both ways, each an exhaustive
 //! `match`, so a variant added to either side stops the build until someone says what it means.
 
+use std::collections::HashSet;
 use std::path::Path;
 
 use contracts::bag::{Bag, BagEntry};
 use contracts::club::ClubId;
 use contracts::club_spec::ClubSpec;
+use contracts::gear::EntryKey;
 use contracts::golfer::Golfer;
 use serde::{Deserialize, Serialize};
 use storage::bag_store::BagStore;
+use storage::gear_store::GearStore;
 use storage::golfer_store::GolferStore;
 
 use crate::api::profile::NamedWindow;
@@ -193,11 +196,207 @@ pub fn all_clubs() -> Vec<String> {
 }
 
 /// A golfer's bag in bag order, empty if none is declared or it cannot be read.
+///
+/// A live 6-iron that already came back as a new entry is repaired on this read (D13). A live
+/// club whose link names an entry of a different loft is rejoined to the shelved entry of its
+/// own loft, which is where that club's strikes sit. A 7-iron loft edit stays its own entry.
 pub fn bag_slots(root: String, player_id: String) -> Vec<BagSlot> {
-    bags_at(&root)
-        .get(&player_id)
+    let bags = bags_at(&root);
+    if let Some(bag) = bags.get(&player_id) {
+        repair_returned_six_iron(&root, &player_id, &bag);
+    }
+    // After the 6-iron repair, which may have just written a link. A live club
+    // whose link names a blank of a different loft is the same club as the
+    // shelved entry of its own loft, and the strikes are on that one.
+    if let Some(bag) = bags.get(&player_id) {
+        rejoin_same_loft(&root, &player_id, &bag);
+    }
+    bags.get(&player_id)
         .map(|bag| slots_of(&bag))
         .unwrap_or_default()
+}
+
+/// The 6-iron that left and was declared again into the empty slot, before [`BagStore::put_back`]
+/// existed.
+///
+/// A loft edit and a swap retire the old entry at the same instant the new one is declared, so
+/// the new `recorded_at` is not after the old `retired_at`. Coming back is. A hand-typed return
+/// has no finding link: it is dropped, not shelved, and `put_back` returns the shelved entry
+/// under its own `recorded_at`. Shelving it first would make it the latest same loft, and
+/// `put_back` would return it. A return chosen from a finding keeps the live entry and sets
+/// `continues` at the shelved one. A link that already continues is done. This read is handed no
+/// clock, and the repair is not a new declaration, so a hand-typed return keeps the bag's
+/// `updated_at` and a linked one stamps the later of the bag and the gear file, never an earlier
+/// instant and never one made up here. A second read finds the repair already done and writes
+/// nothing.
+fn repair_returned_six_iron(root: &str, player_id: &str, bag: &Bag) {
+    let club = ClubId::SixIron;
+    let Some(live) = bag.entries.get(&club).cloned() else {
+        return;
+    };
+    let Some(previous) = bag.retired_for(club).last().cloned() else {
+        return;
+    };
+    let Some(left_at) = previous.retired_at else {
+        return;
+    };
+    if live.recorded_at <= left_at {
+        return;
+    }
+
+    let gears = GearStore::new(Dirs::of(root).golfers);
+    let gear = gears.get(player_id);
+    let key = EntryKey {
+        club,
+        recorded_at: live.recorded_at,
+    };
+    let continues = gear
+        .as_ref()
+        .and_then(|held| held.link_for(key))
+        .map(|link| link.continues);
+    if continues.is_some_and(|earlier| earlier.is_some()) {
+        return;
+    }
+
+    if continues.is_some() {
+        if previous.recorded_at >= live.recorded_at {
+            return;
+        }
+        let now = gear
+            .as_ref()
+            .map(|held| held.updated_at.max(bag.updated_at))
+            .unwrap_or(bag.updated_at);
+        let _ = gears.set_continues(player_id, key, Some(previous.recorded_at), now);
+        return;
+    }
+
+    // A different loft into an empty slot is a new install (`set_bag_slot`), not this club back.
+    if live.spec.loft_deg != previous.spec.loft_deg {
+        return;
+    }
+    let mut entries = bag.entries.clone();
+    entries.remove(&club);
+    let emptied = Bag {
+        player_id: bag.player_id.clone(),
+        entries,
+        retired: bag.retired.clone(),
+        updated_at: bag.updated_at,
+    };
+    let bags = bags_at(root);
+    if bags.save(&emptied).is_err() {
+        return;
+    }
+    let probe = BagEntry {
+        spec: ClubSpec {
+            loft_deg: previous.spec.loft_deg,
+            ..ClubSpec::blank(club)
+        },
+        recorded_at: bag.updated_at,
+        retired_at: None,
+        provenance: None,
+    };
+    if bags
+        .put_back(player_id, &probe, bag.updated_at)
+        .ok()
+        .flatten()
+        .is_none()
+    {
+        let _ = bags.save(bag);
+    }
+}
+
+/// A live club linked to an entry of a different loft is rejoined to the shelved
+/// entry of its own loft, the one whose own link reaches furthest back.
+///
+/// Putting a club back through a hand-typed blank leaves the strikes on the
+/// earlier entry and the live link pointing at the blank, so the club view has
+/// no face map. The 4-iron never went through that blank. A link that already
+/// names the same loft is left alone, and a live club with no same-loft entry
+/// on the shelf is too. A second read finds them joined and writes nothing.
+fn rejoin_same_loft(root: &str, player_id: &str, bag: &Bag) {
+    let gears = GearStore::new(Dirs::of(root).golfers);
+    let Some(gear) = gears.get(player_id) else {
+        return;
+    };
+    for (club, live) in &bag.entries {
+        let Some(loft) = live.spec.loft_deg else {
+            continue;
+        };
+        let key = EntryKey {
+            club: *club,
+            recorded_at: live.recorded_at,
+        };
+        let Some(link) = gear.link_for(EntryKey {
+            club: *club,
+            recorded_at: live.recorded_at,
+        }) else {
+            continue;
+        };
+        let Some(target) = link.continues else {
+            continue;
+        };
+        let target_loft = bag
+            .retired_for(*club)
+            .into_iter()
+            .find(|entry| entry.recorded_at == target)
+            .and_then(|entry| entry.spec.loft_deg);
+        if target_loft == Some(loft) {
+            continue;
+        }
+        let same: Vec<_> = bag
+            .retired_for(*club)
+            .into_iter()
+            .filter(|entry| {
+                entry.spec.loft_deg == Some(loft) && entry.recorded_at < live.recorded_at
+            })
+            .collect();
+        let Some(anchor) = same.into_iter().min_by_key(|entry| {
+            gear.link_for(EntryKey {
+                club: *club,
+                recorded_at: entry.recorded_at,
+            })
+            .and_then(|link| link.continues)
+            .unwrap_or(entry.recorded_at)
+        }) else {
+            continue;
+        };
+        if joined(&gear, *club, live.recorded_at, anchor.recorded_at) {
+            continue;
+        }
+        let now = gear.updated_at.max(bag.updated_at);
+        let _ = gears.set_continues(player_id, key, Some(anchor.recorded_at), now);
+    }
+}
+
+/// Whether `from` and `to` are one club, following `continues` in either direction.
+fn joined(
+    gear: &contracts::gear::PlayerGear,
+    club: ClubId,
+    from: contracts::time::Timestamp,
+    to: contracts::time::Timestamp,
+) -> bool {
+    let links: Vec<_> = gear.slots.iter().filter(|link| link.club == club).collect();
+    let mut seen = HashSet::new();
+    let mut stack = vec![from];
+    while let Some(at) = stack.pop() {
+        if !seen.insert(at) {
+            continue;
+        }
+        if at == to {
+            return true;
+        }
+        for link in &links {
+            if link.recorded_at == at {
+                if let Some(earlier) = link.continues {
+                    stack.push(earlier);
+                }
+            }
+            if link.continues == Some(at) {
+                stack.push(link.recorded_at);
+            }
+        }
+    }
+    false
 }
 
 /// Refuse a loft JSON cannot hold. Stored, it would say `NaN°` to the screen and `null` in the file,
@@ -212,9 +411,18 @@ fn refuse_a_loft_that_is_not_finite(loft_deg: Option<f64>) -> Result<(), String>
     }
 }
 
-/// Declare a slot and its loft if known, and answer the bag. Changing a loft is a different club as
-/// far as the store can see, so the old value goes to the shelf, and the same loft again writes
-/// nothing.
+/// Declare a slot and its loft if known, and answer the bag.
+///
+/// An empty slot whose shelf holds this club at this loft gets that entry back
+/// (`BagStore::put_back`): its own `recorded_at` and its spec, so the club view's numbers and both
+/// drills are the ones from before it left. That answer is the bag. It does not also go through
+/// `set_entry`, which would mint a new stretch, and a hand-typed re-tick has no finding link, so
+/// this does not go through `set_continues`.
+///
+/// Anything else is `set_entry`. Changing a loft while the club is in the bag is a different club
+/// as far as the store can see, so the old value goes to the shelf and a new entry starts. A loft
+/// the shelf does not hold is a new install. The same loft again, while the club is in the bag,
+/// writes nothing. An occupied slot never takes the put-back path.
 ///
 /// **Finite is the only thing asked of a loft, which is the user's call on the M38 plan's P5**: `340`,
 /// `-5` and `3.4` all stand. No contract bounds a loft, here or in frozen Python, and a bound there
@@ -236,15 +444,21 @@ pub fn set_bag_slot(
             loft_deg,
             ..ClubSpec::blank(club)
         },
-        // The store stamps it, discarding this, as its doc says.
+        // Discarded either way. `put_back` keeps the shelved entry's instant; `set_entry` stamps
+        // `now`.
         recorded_at: now,
         retired_at: None,
         provenance: None,
     };
-    bags_at(&root)
-        .set_entry(&player_id, &entry, now)
-        .map(|bag| slots_of(&bag))
-        .map_err(|refused| refused.to_string())
+    let bags = bags_at(&root);
+    match bags.put_back(&player_id, &entry, now) {
+        Ok(Some(bag)) => Ok(slots_of(&bag)),
+        Ok(None) => bags
+            .set_entry(&player_id, &entry, now)
+            .map(|bag| slots_of(&bag))
+            .map_err(|refused| refused.to_string()),
+        Err(refused) => Err(refused.to_string()),
+    }
 }
 
 /// Take a club out of the bag, and answer the bag. The club is shelved rather than lost, and an empty

@@ -13,6 +13,7 @@ import '../widgets/capture_layout.dart';
 import '../widgets/change_sheet.dart';
 import '../widgets/topic_tile.dart';
 import 'review_screen.dart';
+import 'towel_review_screen.dart';
 
 /// The one launch monitor this app reads (D3). A label, since nothing on the phone chooses it:
 /// `app::DEVICE` is the constant behind it.
@@ -119,6 +120,11 @@ class _RecordScreenState extends State<RecordScreen> {
   /// A later tap drops an answer that was already in flight.
   var _tempoTicket = 0;
 
+  /// The method the session was built for. A later change retargets the asks.
+  String? _appliedMethod;
+  var _appliedReady = false;
+  var _applyGen = 0;
+
   late final CaptureWalk _walk = CaptureWalk(
     model: widget.model,
     flow: _flow,
@@ -137,9 +143,14 @@ class _RecordScreenState extends State<RecordScreen> {
     final present = _present;
     _flow.review = present;
     _walk.presentReview = present;
+    _walk.presentTowelReview = _presentTowel;
     _flow.start();
+    widget.model.addListener(_applyPref);
     if (widget.session == null) {
       _loadCaptures();
+    } else {
+      _appliedMethod = widget.model.lowPoint?.method;
+      _appliedReady = true;
     }
   }
 
@@ -154,9 +165,38 @@ class _RecordScreenState extends State<RecordScreen> {
   /// The registry, once, into the shell's session. A later visit reads that
   /// session, so the switches stay as the golfer left them (D9, D11).
   Future<void> _loadCaptures() async {
-    final rows = await widget.model.core.listCaptures();
-    if (!mounted || widget.session != null) return;
-    widget.onSession(CaptureSession(rows, clock: widget.model.clock));
+    final pref = widget.model.lowPoint;
+    final session = await openCaptureSession(
+      widget.model.core,
+      pref,
+      clock: widget.model.clock,
+    );
+    if (!mounted) return;
+    if (widget.session != null) {
+      _appliedMethod = widget.model.lowPoint?.method;
+      _appliedReady = true;
+      return;
+    }
+    _appliedMethod = pref?.method;
+    _appliedReady = true;
+    widget.onSession(session);
+    if (widget.model.lowPoint?.method != _appliedMethod) {
+      _applyPref();
+    }
+  }
+
+  /// The method changed in Settings or on the switch. The ask list follows it.
+  void _applyPref() {
+    if (!_appliedReady || widget.session == null) return;
+    final pref = widget.model.lowPoint;
+    if (pref?.method == _appliedMethod) return;
+    final gen = ++_applyGen;
+    asksFor(widget.model.core, pref).then((asks) {
+      if (!mounted || gen != _applyGen || widget.session == null) return;
+      _appliedMethod = pref?.method;
+      widget.session!.retarget(asks);
+      widget.model.notifyListeners();
+    });
   }
 
   Future<ReviewEnd?> _present(
@@ -176,8 +216,14 @@ class _RecordScreenState extends State<RecordScreen> {
     );
   }
 
+  Future<void> _presentTowel(TowelStored stored) async {
+    if (!mounted) return;
+    await showTowelReview(context, widget.model, stored);
+  }
+
   @override
   void dispose() {
+    widget.model.removeListener(_applyPref);
     // Alarms first, so a last click cannot turn the session back on after
     // the release below.
     final tempoOn = _tempo.on;
@@ -235,6 +281,8 @@ class _RecordScreenState extends State<RecordScreen> {
                           CaptureSwitches(
                             session: session,
                             enabled: !_flow.busy && !_walk.busy,
+                            pref: widget.model.lowPoint,
+                            onMethod: _chooseMethod,
                             onChanged: (id, on) {
                               session.setOn(id, on: on);
                               setState(() {});
@@ -282,6 +330,10 @@ class _RecordScreenState extends State<RecordScreen> {
         );
       },
     );
+  }
+
+  void _chooseMethod(String method) {
+    widget.model.chooseLowPointMethod(method);
   }
 
   /// Flip the toggle. The first time it comes on, ask for Generic. After that
@@ -547,16 +599,19 @@ class _SessionStrip extends StatelessWidget {
   }
 }
 
-/// One switch per registry row, in the list's order, off until turned on (D1, D2).
+/// One switch per row, in the list's order, off until turned on (D1, D2).
 ///
-/// The label is the row's. This widget names no capture, so a fourth row is a
-/// switch with no edit here (D8).
+/// The label is the row's. Low point, when the preference is known, shows the
+/// method under its switch and can change it while the switch is off (D5).
+/// This widget names no capture (D8).
 class CaptureSwitches extends StatelessWidget {
   const CaptureSwitches({
     super.key,
     required this.session,
     required this.enabled,
     required this.onChanged,
+    this.pref,
+    this.onMethod,
   });
 
   final CaptureSession session;
@@ -567,18 +622,105 @@ class CaptureSwitches extends StatelessWidget {
 
   final void Function(String id, bool on) onChanged;
 
+  /// The method under the Low point switch. Null hides the choice.
+  final LowPointPrefView? pref;
+
+  /// A new method. Null leaves the choice visible and not tappable.
+  final ValueChanged<String>? onMethod;
+
   @override
   Widget build(BuildContext context) {
+    final pref = this.pref;
     return Column(
       children: [
         for (final row in session.switches)
           SwitchListTile(
             key: ValueKey('capture-switch-${row.id}'),
-            title: Text(row.capture.label),
+            title: Text(row.label),
+            secondary: row.lowPoint && pref != null
+                ? _MethodMenu(pref: pref, enabled: enabled, onMethod: onMethod)
+                : null,
             value: row.on,
             onChanged: enabled ? (on) => onChanged(row.id, on) : null,
           ),
       ],
+    );
+  }
+}
+
+/// The method, on the Low point switch. A menu, so the row stays one line.
+class _MethodMenu extends StatelessWidget {
+  const _MethodMenu({
+    required this.pref,
+    required this.enabled,
+    required this.onMethod,
+  });
+
+  final LowPointPrefView pref;
+  final bool enabled;
+  final ValueChanged<String>? onMethod;
+
+  @override
+  Widget build(BuildContext context) {
+    final unread = pref.unreadable != null;
+    final label = unread ? 'Unread' : (pref.methodLabel ?? '');
+    return PopupMenuButton<String>(
+      key: const ValueKey('low-point-method'),
+      tooltip: pref.switchLabel,
+      padding: EdgeInsets.zero,
+      initialValue: unread ? null : pref.method,
+      enabled: enabled && onMethod != null,
+      onSelected: onMethod,
+      itemBuilder: (context) => [
+        for (final choice in pref.choices)
+          PopupMenuItem<String>(value: choice.id, child: Text(choice.label)),
+      ],
+      child: SizedBox(
+        width: 96,
+        child: Text(
+          label,
+          key: const ValueKey('low-point-method-label'),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+      ),
+    );
+  }
+}
+
+/// Foot powder or towel, the words the preference carried. Settings lays this
+/// out in its list, which scrolls.
+class LowPointMethods extends StatelessWidget {
+  const LowPointMethods({
+    super.key,
+    required this.pref,
+    required this.enabled,
+    required this.onMethod,
+    this.buttonKey = const ValueKey('low-point-method'),
+  });
+
+  final LowPointPrefView pref;
+  final bool enabled;
+  final ValueChanged<String>? onMethod;
+  final Key buttonKey;
+
+  @override
+  Widget build(BuildContext context) {
+    final method = pref.unreadable == null ? pref.method : null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: SegmentedButton<String>(
+        key: buttonKey,
+        emptySelectionAllowed: true,
+        segments: [
+          for (final choice in pref.choices)
+            ButtonSegment<String>(value: choice.id, label: Text(choice.label)),
+        ],
+        selected: {if (method != null) method},
+        onSelectionChanged: !enabled || onMethod == null
+            ? null
+            : (picked) => onMethod!(picked.single),
+      ),
     );
   }
 }

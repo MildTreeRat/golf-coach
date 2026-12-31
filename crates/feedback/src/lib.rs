@@ -20,6 +20,11 @@
 //! progress and results. It takes `analysis::powder`'s verdicts as `drill_rules` takes the tape's,
 //! and is a module of its own so that rewording one drill never edits the other's strings.
 //!
+//! [`towel_rules`] (M54 P7) is the fifth, with no Python twin either: the towel method's words, a
+//! flag, the window and a block's result. It takes `analysis::towel`'s verdicts as `powder_rules`
+//! takes the powder drill's, and is a module of its own so that rewording one method never edits
+//! the other's strings.
+//!
 //! # Why this is a crate and not a module of `analysis`
 //!
 //! ADR-008: modules never import each other, everything imports `contracts`. `analysis` may not
@@ -41,3 +46,4 @@ pub mod drill_rules;
 pub mod powder_rules;
 pub mod profile_rules;
 pub mod rules;
+pub mod towel_rules;

@@ -88,6 +88,10 @@ fn dispatch(
             Some(photo) => pack_powder(record_powder_photo_with_ladder(photo, powder_read, stored)),
             None => missing(id),
         },
+        // The towel is a clip, not one of these three photos. `ask_list` names it. The id is
+        // not a row of `CAPTURES`, so `record_capture_with` refuses it before this arm; the
+        // arm is here so the match names the variant. The store replaces it.
+        CaptureId::Towel => refused(format!("{} has no handler", id.as_str())),
     }
 }
 

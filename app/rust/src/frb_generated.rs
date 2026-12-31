@@ -39,7 +39,7 @@ flutter_rust_bridge::frb_generated_boilerplate!(
     default_rust_auto_opaque = RustAutoOpaqueMoi,
 );
 pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_VERSION: &str = "2.13.0";
-pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1807132567;
+pub(crate) const FLUTTER_RUST_BRIDGE_CODEGEN_CONTENT_HASH: i32 = -1965438056;
 
 // Section: executor
 
@@ -148,6 +148,40 @@ fn wire__app__api__drill__answer_suggestion_impl(
                         api_accept,
                         api_now,
                     )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__capture__ask_captures_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "ask_captures",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_method = <String>::sse_decode(&mut deserializer);
+            let api_on = <app::api::capture::AskOn>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::capture::ask_captures(api_method, api_on)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -808,6 +842,39 @@ fn wire__app__api__review__correct_shot_impl(
                         api_edits,
                         api_now,
                     )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__towel__count_towel_strike_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "count_towel_strike",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_count = <app::api::towel::TowelCountIn>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::towel::count_towel_strike(api_count)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -2024,6 +2091,38 @@ fn wire__app__api__history__list_sessions_for_window_impl(
         },
     )
 }
+fn wire__app__api__capture__list_switches_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "list_switches",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, ()>((move || {
+                    let output_ok = Ok::<_, ()>(app::api::capture::list_switches())?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__record__log_event_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2643,6 +2742,39 @@ fn wire__app__api__profile__profile_compare_impl(
         },
     )
 }
+fn wire__app__api__capture__read_low_point_pref_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "read_low_point_pref",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::capture::read_low_point_pref(api_root)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__capture__record_capture_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -2847,6 +2979,39 @@ fn wire__app__api__gear__request_gear_impl(
             move |context| {
                 transform_result_sse::<_, String>((move || {
                     let output_ok = app::api::gear::request_gear(api_ask)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__towel__rewrite_towel_strike_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "rewrite_towel_strike",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_edit = <app::api::towel::TowelRewrite>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::towel::rewrite_towel_strike(api_edit)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -3334,6 +3499,39 @@ fn wire__app__api__powder__start_powder_impl(
         },
     )
 }
+fn wire__app__api__towel__store_towel_clip_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "store_towel_clip",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_clip = <app::api::towel::TowelClipIn>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::towel::store_towel_clip(api_clip)?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 fn wire__app__api__tempo__tempo_pattern_impl(
     port_: flutter_rust_bridge::for_generated::MessagePort,
     ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
@@ -3369,6 +3567,42 @@ fn wire__app__api__tempo__tempo_pattern_impl(
                         api_source,
                         api_steps,
                     ))?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
+fn wire__app__api__towel__towel_clip_path_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "towel_clip_path",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_player_id = <String>::sse_decode(&mut deserializer);
+            let api_strike_id = <String>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok =
+                        app::api::towel::towel_clip_path(api_root, api_player_id, api_strike_id)?;
                     std::result::Result::Ok(output_ok)
                 })())
             }
@@ -3411,6 +3645,45 @@ fn wire__app__api__bay__truth_report_impl(
         },
     )
 }
+fn wire__app__api__capture__write_low_point_pref_impl(
+    port_: flutter_rust_bridge::for_generated::MessagePort,
+    ptr_: flutter_rust_bridge::for_generated::PlatformGeneralizedUint8ListPtr,
+    rust_vec_len_: i32,
+    data_len_: i32,
+) {
+    FLUTTER_RUST_BRIDGE_HANDLER.wrap_normal::<flutter_rust_bridge::for_generated::SseCodec, _, _>(
+        flutter_rust_bridge::for_generated::TaskInfo {
+            debug_name: "write_low_point_pref",
+            port: Some(port_),
+            mode: flutter_rust_bridge::for_generated::FfiCallMode::Normal,
+        },
+        move || {
+            let message = unsafe {
+                flutter_rust_bridge::for_generated::Dart2RustMessageSse::from_wire(
+                    ptr_,
+                    rust_vec_len_,
+                    data_len_,
+                )
+            };
+            let mut deserializer =
+                flutter_rust_bridge::for_generated::SseDeserializer::new(message);
+            let api_root = <String>::sse_decode(&mut deserializer);
+            let api_method = <String>::sse_decode(&mut deserializer);
+            let api_continuous = <bool>::sse_decode(&mut deserializer);
+            deserializer.end();
+            move |context| {
+                transform_result_sse::<_, String>((move || {
+                    let output_ok = app::api::capture::write_low_point_pref(
+                        api_root,
+                        api_method,
+                        api_continuous,
+                    )?;
+                    std::result::Result::Ok(output_ok)
+                })())
+            }
+        },
+    )
+}
 
 // Section: static_checks
 
@@ -3442,6 +3715,12 @@ const _: fn() = || {
         let _: app::api::setup::Appearance = AppState.appearance;
         let _: Option<String> = AppState.last_export_at;
         let _: Option<i64> = AppState.last_export_shots;
+    }
+    {
+        let AskOn = None::<app::api::capture::AskOn>.unwrap();
+        let _: bool = AskOn.launch_monitor;
+        let _: bool = AskOn.impact_tape;
+        let _: bool = AskOn.low_point;
     }
     {
         let BagSceneView = None::<app::api::gear::BagSceneView>.unwrap();
@@ -3800,11 +4079,25 @@ const _: fn() = || {
         let _: app::api::drill::LabelPoint = LabelShape.cross;
     }
     {
+        let LowPointPrefView = None::<app::api::capture::LowPointPrefView>.unwrap();
+        let _: Option<String> = LowPointPrefView.method;
+        let _: Option<String> = LowPointPrefView.method_label;
+        let _: bool = LowPointPrefView.continuous;
+        let _: Vec<app::api::capture::MethodChoice> = LowPointPrefView.choices;
+        let _: Option<String> = LowPointPrefView.unreadable;
+        let _: String = LowPointPrefView.switch_label;
+    }
+    {
         let MeasurementRow = None::<app::api::history::MeasurementRow>.unwrap();
         let _: String = MeasurementRow.name;
         let _: String = MeasurementRow.display;
         let _: String = MeasurementRow.unit;
         let _: String = MeasurementRow.detail;
+    }
+    {
+        let MethodChoice = None::<app::api::capture::MethodChoice>.unwrap();
+        let _: String = MethodChoice.id;
+        let _: String = MethodChoice.label;
     }
     {
         let NumberCompare = None::<app::api::profile::NumberCompare>.unwrap();
@@ -4186,6 +4479,12 @@ const _: fn() = || {
         let _: String = StripView.target_side;
     }
     {
+        let SwitchView = None::<app::api::capture::SwitchView>.unwrap();
+        let _: String = SwitchView.id;
+        let _: String = SwitchView.label;
+        let _: bool = SwitchView.low_point;
+    }
+    {
         let TapeCompareView = None::<app::api::drill::TapeCompareView>.unwrap();
         let _: String = TapeCompareView.left_window;
         let _: String = TapeCompareView.right_window;
@@ -4261,6 +4560,46 @@ const _: fn() = || {
         let _: app::api::profile::ShareView = TopicView.grade;
         let _: Vec<String> = TopicView.unscored;
         let _: Option<app::api::profile::ShapeView> = TopicView.shape;
+    }
+    {
+        let TowelClipIn = None::<app::api::towel::TowelClipIn>.unwrap();
+        let _: String = TowelClipIn.root;
+        let _: String = TowelClipIn.player_id;
+        let _: String = TowelClipIn.club;
+        let _: app::api::towel::TowelFlag = TowelClipIn.flag;
+        let _: Option<f64> = TowelClipIn.low_point_in;
+        let _: app::api::towel::TowelSource = TowelClipIn.source;
+        let _: String = TowelClipIn.clip_path;
+        let _: String = TowelClipIn.captured_at;
+        let _: String = TowelClipIn.now;
+    }
+    {
+        let TowelCountIn = None::<app::api::towel::TowelCountIn>.unwrap();
+        let _: String = TowelCountIn.root;
+        let _: String = TowelCountIn.player_id;
+        let _: String = TowelCountIn.strike_id;
+        let _: String = TowelCountIn.now;
+    }
+    {
+        let TowelCounted = None::<app::api::towel::TowelCounted>.unwrap();
+        let _: String = TowelCounted.strike_id;
+        let _: Option<String> = TowelCounted.window_line;
+        let _: Option<String> = TowelCounted.block_result;
+    }
+    {
+        let TowelRewrite = None::<app::api::towel::TowelRewrite>.unwrap();
+        let _: String = TowelRewrite.root;
+        let _: String = TowelRewrite.player_id;
+        let _: String = TowelRewrite.strike_id;
+        let _: app::api::towel::TowelFlag = TowelRewrite.flag;
+        let _: Option<f64> = TowelRewrite.low_point_in;
+    }
+    {
+        let TowelStored = None::<app::api::towel::TowelStored>.unwrap();
+        let _: String = TowelStored.strike_id;
+        let _: String = TowelStored.sentence;
+        let _: app::api::towel::TowelFlag = TowelStored.flag;
+        let _: Option<f64> = TowelStored.low_point_in;
     }
     {
         let TruthCell = None::<app::api::bay::TruthCell>.unwrap();
@@ -4393,6 +4732,20 @@ impl SseDecode for app::api::setup::Appearance {
             1 => app::api::setup::Appearance::System,
             2 => app::api::setup::Appearance::Light,
             _ => unreachable!("Invalid variant for Appearance: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::capture::AskOn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_launchMonitor = <bool>::sse_decode(deserializer);
+        let mut var_impactTape = <bool>::sse_decode(deserializer);
+        let mut var_lowPoint = <bool>::sse_decode(deserializer);
+        return app::api::capture::AskOn {
+            launch_monitor: var_launchMonitor,
+            impact_tape: var_impactTape,
+            low_point: var_lowPoint,
         };
     }
 }
@@ -5631,6 +5984,18 @@ impl SseDecode for Vec<app::api::history::MeasurementRow> {
     }
 }
 
+impl SseDecode for Vec<app::api::capture::MethodChoice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::capture::MethodChoice>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<app::api::profile::NumberCompare> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5899,6 +6264,18 @@ impl SseDecode for Vec<app::api::drill::StrikeRow> {
     }
 }
 
+impl SseDecode for Vec<app::api::capture::SwitchView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::capture::SwitchView>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
 impl SseDecode for Vec<app::api::drill::TapeStrikeCard> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -5997,6 +6374,26 @@ impl SseDecode for Vec<app::api::history::UnscoredRow> {
     }
 }
 
+impl SseDecode for app::api::capture::LowPointPrefView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_method = <Option<String>>::sse_decode(deserializer);
+        let mut var_methodLabel = <Option<String>>::sse_decode(deserializer);
+        let mut var_continuous = <bool>::sse_decode(deserializer);
+        let mut var_choices = <Vec<app::api::capture::MethodChoice>>::sse_decode(deserializer);
+        let mut var_unreadable = <Option<String>>::sse_decode(deserializer);
+        let mut var_switchLabel = <String>::sse_decode(deserializer);
+        return app::api::capture::LowPointPrefView {
+            method: var_method,
+            method_label: var_methodLabel,
+            continuous: var_continuous,
+            choices: var_choices,
+            unreadable: var_unreadable,
+            switch_label: var_switchLabel,
+        };
+    }
+}
+
 impl SseDecode for app::api::history::MeasurementRow {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -6009,6 +6406,18 @@ impl SseDecode for app::api::history::MeasurementRow {
             display: var_display,
             unit: var_unit,
             detail: var_detail,
+        };
+    }
+}
+
+impl SseDecode for app::api::capture::MethodChoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_label = <String>::sse_decode(deserializer);
+        return app::api::capture::MethodChoice {
+            id: var_id,
+            label: var_label,
         };
     }
 }
@@ -7428,6 +7837,20 @@ impl SseDecode for app::api::powder::StripView {
     }
 }
 
+impl SseDecode for app::api::capture::SwitchView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_id = <String>::sse_decode(deserializer);
+        let mut var_label = <String>::sse_decode(deserializer);
+        let mut var_lowPoint = <bool>::sse_decode(deserializer);
+        return app::api::capture::SwitchView {
+            id: var_id,
+            label: var_label,
+            low_point: var_lowPoint,
+        };
+    }
+}
+
 impl SseDecode for app::api::drill::TapeCompareView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -7641,6 +8064,121 @@ impl SseDecode for app::api::profile::TopicView {
     }
 }
 
+impl SseDecode for app::api::towel::TowelClipIn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_root = <String>::sse_decode(deserializer);
+        let mut var_playerId = <String>::sse_decode(deserializer);
+        let mut var_club = <String>::sse_decode(deserializer);
+        let mut var_flag = <app::api::towel::TowelFlag>::sse_decode(deserializer);
+        let mut var_lowPointIn = <Option<f64>>::sse_decode(deserializer);
+        let mut var_source = <app::api::towel::TowelSource>::sse_decode(deserializer);
+        let mut var_clipPath = <String>::sse_decode(deserializer);
+        let mut var_capturedAt = <String>::sse_decode(deserializer);
+        let mut var_now = <String>::sse_decode(deserializer);
+        return app::api::towel::TowelClipIn {
+            root: var_root,
+            player_id: var_playerId,
+            club: var_club,
+            flag: var_flag,
+            low_point_in: var_lowPointIn,
+            source: var_source,
+            clip_path: var_clipPath,
+            captured_at: var_capturedAt,
+            now: var_now,
+        };
+    }
+}
+
+impl SseDecode for app::api::towel::TowelCountIn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_root = <String>::sse_decode(deserializer);
+        let mut var_playerId = <String>::sse_decode(deserializer);
+        let mut var_strikeId = <String>::sse_decode(deserializer);
+        let mut var_now = <String>::sse_decode(deserializer);
+        return app::api::towel::TowelCountIn {
+            root: var_root,
+            player_id: var_playerId,
+            strike_id: var_strikeId,
+            now: var_now,
+        };
+    }
+}
+
+impl SseDecode for app::api::towel::TowelCounted {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_strikeId = <String>::sse_decode(deserializer);
+        let mut var_windowLine = <Option<String>>::sse_decode(deserializer);
+        let mut var_blockResult = <Option<String>>::sse_decode(deserializer);
+        return app::api::towel::TowelCounted {
+            strike_id: var_strikeId,
+            window_line: var_windowLine,
+            block_result: var_blockResult,
+        };
+    }
+}
+
+impl SseDecode for app::api::towel::TowelFlag {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => app::api::towel::TowelFlag::Contacted,
+            1 => app::api::towel::TowelFlag::Cleared,
+            2 => app::api::towel::TowelFlag::Unclear,
+            _ => unreachable!("Invalid variant for TowelFlag: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::towel::TowelRewrite {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_root = <String>::sse_decode(deserializer);
+        let mut var_playerId = <String>::sse_decode(deserializer);
+        let mut var_strikeId = <String>::sse_decode(deserializer);
+        let mut var_flag = <app::api::towel::TowelFlag>::sse_decode(deserializer);
+        let mut var_lowPointIn = <Option<f64>>::sse_decode(deserializer);
+        return app::api::towel::TowelRewrite {
+            root: var_root,
+            player_id: var_playerId,
+            strike_id: var_strikeId,
+            flag: var_flag,
+            low_point_in: var_lowPointIn,
+        };
+    }
+}
+
+impl SseDecode for app::api::towel::TowelSource {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut inner = <i32>::sse_decode(deserializer);
+        return match inner {
+            0 => app::api::towel::TowelSource::Reader,
+            1 => app::api::towel::TowelSource::Golfer,
+            _ => unreachable!("Invalid variant for TowelSource: {}", inner),
+        };
+    }
+}
+
+impl SseDecode for app::api::towel::TowelStored {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_strikeId = <String>::sse_decode(deserializer);
+        let mut var_sentence = <String>::sse_decode(deserializer);
+        let mut var_flag = <app::api::towel::TowelFlag>::sse_decode(deserializer);
+        let mut var_lowPointIn = <Option<f64>>::sse_decode(deserializer);
+        return app::api::towel::TowelStored {
+            strike_id: var_strikeId,
+            sentence: var_sentence,
+            flag: var_flag,
+            low_point_in: var_lowPointIn,
+        };
+    }
+}
+
 impl SseDecode for app::api::bay::TruthCell {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -7804,122 +8342,130 @@ fn pde_ffi_dispatcher_primary_impl(
         1 => wire__app__api__about__about_impl(port, ptr, rust_vec_len, data_len),
         2 => wire__app__api__setup__all_clubs_impl(port, ptr, rust_vec_len, data_len),
         3 => wire__app__api__drill__answer_suggestion_impl(port, ptr, rust_vec_len, data_len),
-        4 => wire__app__api__gear__bag_scene_impl(port, ptr, rust_vec_len, data_len),
-        5 => wire__app__api__setup__bag_slots_impl(port, ptr, rust_vec_len, data_len),
-        6 => wire__app__api__gear__ball_view_impl(port, ptr, rust_vec_len, data_len),
-        7 => wire__app__api__gear__begin_scan_impl(port, ptr, rust_vec_len, data_len),
-        8 => wire__app__api__drill__category_compare_impl(port, ptr, rust_vec_len, data_len),
-        9 => wire__app__api__drill__category_progress_impl(port, ptr, rust_vec_len, data_len),
-        10 => wire__app__api__drill__category_progress_for_window_impl(
+        4 => wire__app__api__capture__ask_captures_impl(port, ptr, rust_vec_len, data_len),
+        5 => wire__app__api__gear__bag_scene_impl(port, ptr, rust_vec_len, data_len),
+        6 => wire__app__api__setup__bag_slots_impl(port, ptr, rust_vec_len, data_len),
+        7 => wire__app__api__gear__ball_view_impl(port, ptr, rust_vec_len, data_len),
+        8 => wire__app__api__gear__begin_scan_impl(port, ptr, rust_vec_len, data_len),
+        9 => wire__app__api__drill__category_compare_impl(port, ptr, rust_vec_len, data_len),
+        10 => wire__app__api__drill__category_progress_impl(port, ptr, rust_vec_len, data_len),
+        11 => wire__app__api__drill__category_progress_for_window_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        11 => wire__app__api__gear__choose_bag_impl(port, ptr, rust_vec_len, data_len),
-        12 => wire__app__api__gear__choose_ball_impl(port, ptr, rust_vec_len, data_len),
-        13 => wire__app__api__gear__choose_club_impl(port, ptr, rust_vec_len, data_len),
-        14 => wire__app__api__gear__choose_set_impl(port, ptr, rust_vec_len, data_len),
-        15 => wire__app__api__gear__club_scans_impl(port, ptr, rust_vec_len, data_len),
-        16 => wire__app__api__gear__club_view_specs_impl(port, ptr, rust_vec_len, data_len),
-        17 => wire__app__api__gear__club_view_stats_impl(port, ptr, rust_vec_len, data_len),
-        18 => wire__app__api__gear__confirm_same_club_impl(port, ptr, rust_vec_len, data_len),
-        19 => wire__app__api__review__correct_shot_impl(port, ptr, rust_vec_len, data_len),
-        20 => wire__app__api__setup__create_golfer_impl(port, ptr, rust_vec_len, data_len),
-        21 => wire__app__api__powder__declare_no_divot_impl(port, ptr, rust_vec_len, data_len),
-        22 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
-        23 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
-        24 => wire__app__api__gear__draw_scan_impl(port, ptr, rust_vec_len, data_len),
-        25 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
-        26 => wire__app__api__drill__drill_compare_impl(port, ptr, rust_vec_len, data_len),
-        27 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
-        28 => {
+        12 => wire__app__api__gear__choose_bag_impl(port, ptr, rust_vec_len, data_len),
+        13 => wire__app__api__gear__choose_ball_impl(port, ptr, rust_vec_len, data_len),
+        14 => wire__app__api__gear__choose_club_impl(port, ptr, rust_vec_len, data_len),
+        15 => wire__app__api__gear__choose_set_impl(port, ptr, rust_vec_len, data_len),
+        16 => wire__app__api__gear__club_scans_impl(port, ptr, rust_vec_len, data_len),
+        17 => wire__app__api__gear__club_view_specs_impl(port, ptr, rust_vec_len, data_len),
+        18 => wire__app__api__gear__club_view_stats_impl(port, ptr, rust_vec_len, data_len),
+        19 => wire__app__api__gear__confirm_same_club_impl(port, ptr, rust_vec_len, data_len),
+        20 => wire__app__api__review__correct_shot_impl(port, ptr, rust_vec_len, data_len),
+        21 => wire__app__api__towel__count_towel_strike_impl(port, ptr, rust_vec_len, data_len),
+        22 => wire__app__api__setup__create_golfer_impl(port, ptr, rust_vec_len, data_len),
+        23 => wire__app__api__powder__declare_no_divot_impl(port, ptr, rust_vec_len, data_len),
+        24 => wire__app__api__drill__declare_off_tape_impl(port, ptr, rust_vec_len, data_len),
+        25 => wire__app__api__history__delete_shot_impl(port, ptr, rust_vec_len, data_len),
+        26 => wire__app__api__gear__draw_scan_impl(port, ptr, rust_vec_len, data_len),
+        27 => wire__app__api__drill__drill_clubs_impl(port, ptr, rust_vec_len, data_len),
+        28 => wire__app__api__drill__drill_compare_impl(port, ptr, rust_vec_len, data_len),
+        29 => wire__app__api__drill__drill_progress_impl(port, ptr, rust_vec_len, data_len),
+        30 => {
             wire__app__api__drill__drill_progress_for_window_impl(port, ptr, rust_vec_len, data_len)
         }
-        29 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
-        30 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
-        31 => wire__app__api__gear__face_map_impl(port, ptr, rust_vec_len, data_len),
-        32 => wire__app__api__gear__fit_scan_impl(port, ptr, rust_vec_len, data_len),
-        33 => wire__app__api__powder__fresh_powder_baseline_impl(port, ptr, rust_vec_len, data_len),
-        34 => wire__app__api__gear__gear_choices_impl(port, ptr, rust_vec_len, data_len),
-        35 => wire__app__api__gear__gear_database_impl(port, ptr, rust_vec_len, data_len),
-        36 => wire__app__api__gear__gear_finding_impl(port, ptr, rust_vec_len, data_len),
-        37 => wire__app__api__gear__gear_requests_impl(port, ptr, rust_vec_len, data_len),
-        38 => wire__app__api__gear__gear_search_impl(port, ptr, rust_vec_len, data_len),
-        39 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
-        40 => wire__app__api__setup__get_time_window_impl(port, ptr, rust_vec_len, data_len),
-        41 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
-        42 => {
+        31 => wire__app__api__export__export_sessions_impl(port, ptr, rust_vec_len, data_len),
+        32 => wire__app__api__export__export_status_impl(port, ptr, rust_vec_len, data_len),
+        33 => wire__app__api__gear__face_map_impl(port, ptr, rust_vec_len, data_len),
+        34 => wire__app__api__gear__fit_scan_impl(port, ptr, rust_vec_len, data_len),
+        35 => wire__app__api__powder__fresh_powder_baseline_impl(port, ptr, rust_vec_len, data_len),
+        36 => wire__app__api__gear__gear_choices_impl(port, ptr, rust_vec_len, data_len),
+        37 => wire__app__api__gear__gear_database_impl(port, ptr, rust_vec_len, data_len),
+        38 => wire__app__api__gear__gear_finding_impl(port, ptr, rust_vec_len, data_len),
+        39 => wire__app__api__gear__gear_requests_impl(port, ptr, rust_vec_len, data_len),
+        40 => wire__app__api__gear__gear_search_impl(port, ptr, rust_vec_len, data_len),
+        41 => wire__app__api__setup__get_state_impl(port, ptr, rust_vec_len, data_len),
+        42 => wire__app__api__setup__get_time_window_impl(port, ptr, rust_vec_len, data_len),
+        43 => wire__app__api__profile__graded_profile_impl(port, ptr, rust_vec_len, data_len),
+        44 => {
             wire__app__api__profile__graded_profile_for_span_impl(port, ptr, rust_vec_len, data_len)
         }
-        43 => wire__app__api__profile__graded_profile_for_window_impl(
+        45 => wire__app__api__profile__graded_profile_for_window_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        44 => wire__app__api__gear__import_scan_impl(port, ptr, rust_vec_len, data_len),
-        45 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
-        46 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
-        47 => wire__app__api__gear__keep_scan_impl(port, ptr, rust_vec_len, data_len),
-        48 => wire__app__api__capture__list_captures_impl(port, ptr, rust_vec_len, data_len),
-        49 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
-        50 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
-        51 => wire__app__api__history__list_sessions_for_window_impl(
+        46 => wire__app__api__gear__import_scan_impl(port, ptr, rust_vec_len, data_len),
+        47 => wire__crate__api__init_app_impl(port, ptr, rust_vec_len, data_len),
+        48 => wire__app__api__setup__init_state_impl(port, ptr, rust_vec_len, data_len),
+        49 => wire__app__api__gear__keep_scan_impl(port, ptr, rust_vec_len, data_len),
+        50 => wire__app__api__capture__list_captures_impl(port, ptr, rust_vec_len, data_len),
+        51 => wire__app__api__setup__list_golfers_impl(port, ptr, rust_vec_len, data_len),
+        52 => wire__app__api__history__list_sessions_impl(port, ptr, rust_vec_len, data_len),
+        53 => wire__app__api__history__list_sessions_for_window_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        52 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
-        53 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
-        54 => wire__app__api__gear__nudge_scan_impl(port, ptr, rust_vec_len, data_len),
-        55 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
-        56 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
-        57 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
-        58 => {
+        54 => wire__app__api__capture__list_switches_impl(port, ptr, rust_vec_len, data_len),
+        55 => wire__app__api__record__log_event_impl(port, ptr, rust_vec_len, data_len),
+        56 => wire__app__api__record__log_read_impl(port, ptr, rust_vec_len, data_len),
+        57 => wire__app__api__gear__nudge_scan_impl(port, ptr, rust_vec_len, data_len),
+        58 => wire__app__api__drill__photo_order_impl(port, ptr, rust_vec_len, data_len),
+        59 => wire__app__api__powder__pick_divot_impl(port, ptr, rust_vec_len, data_len),
+        60 => wire__app__api__drill__pick_mark_impl(port, ptr, rust_vec_len, data_len),
+        61 => {
             wire__app__api__powder__powder_category_compare_impl(port, ptr, rust_vec_len, data_len)
         }
-        59 => {
+        62 => {
             wire__app__api__powder__powder_category_progress_impl(port, ptr, rust_vec_len, data_len)
         }
-        60 => wire__app__api__powder__powder_category_progress_for_window_impl(
+        63 => wire__app__api__powder__powder_category_progress_for_window_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        61 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
-        62 => wire__app__api__powder__powder_compare_impl(port, ptr, rust_vec_len, data_len),
-        63 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
-        64 => wire__app__api__powder__powder_progress_for_window_impl(
+        64 => wire__app__api__powder__powder_clubs_impl(port, ptr, rust_vec_len, data_len),
+        65 => wire__app__api__powder__powder_compare_impl(port, ptr, rust_vec_len, data_len),
+        66 => wire__app__api__powder__powder_progress_impl(port, ptr, rust_vec_len, data_len),
+        67 => wire__app__api__powder__powder_progress_for_window_impl(
             port,
             ptr,
             rust_vec_len,
             data_len,
         ),
-        65 => wire__app__api__profile__profile_club_compare_impl(port, ptr, rust_vec_len, data_len),
-        66 => wire__app__api__profile__profile_compare_impl(port, ptr, rust_vec_len, data_len),
-        67 => wire__app__api__capture__record_capture_impl(port, ptr, rust_vec_len, data_len),
-        68 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
-        69 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
-        70 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
-        71 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        72 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
-        73 => wire__app__api__gear__scan_fit_impl(port, ptr, rust_vec_len, data_len),
-        74 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
-        75 => wire__app__api__gear__set_club_hand_impl(port, ptr, rust_vec_len, data_len),
-        76 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
-        77 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
-        78 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
-        79 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
-        80 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
-        81 => wire__app__api__setup__set_time_window_impl(port, ptr, rust_vec_len, data_len),
-        82 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
-        83 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
-        84 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
-        85 => wire__app__api__tempo__tempo_pattern_impl(port, ptr, rust_vec_len, data_len),
-        86 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
+        68 => wire__app__api__profile__profile_club_compare_impl(port, ptr, rust_vec_len, data_len),
+        69 => wire__app__api__profile__profile_compare_impl(port, ptr, rust_vec_len, data_len),
+        70 => wire__app__api__capture__read_low_point_pref_impl(port, ptr, rust_vec_len, data_len),
+        71 => wire__app__api__capture__record_capture_impl(port, ptr, rust_vec_len, data_len),
+        72 => wire__app__api__record__record_photo_impl(port, ptr, rust_vec_len, data_len),
+        73 => wire__app__api__powder__record_powder_photo_impl(port, ptr, rust_vec_len, data_len),
+        74 => wire__app__api__drill__record_tape_photo_impl(port, ptr, rust_vec_len, data_len),
+        75 => wire__app__api__setup__remove_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        76 => wire__app__api__gear__request_gear_impl(port, ptr, rust_vec_len, data_len),
+        77 => wire__app__api__towel__rewrite_towel_strike_impl(port, ptr, rust_vec_len, data_len),
+        78 => wire__app__api__gear__scan_fit_impl(port, ptr, rust_vec_len, data_len),
+        79 => wire__app__api__setup__set_bag_slot_impl(port, ptr, rust_vec_len, data_len),
+        80 => wire__app__api__gear__set_club_hand_impl(port, ptr, rust_vec_len, data_len),
+        81 => wire__app__api__history__set_shot_club_impl(port, ptr, rust_vec_len, data_len),
+        82 => wire__app__api__history__set_shot_intent_impl(port, ptr, rust_vec_len, data_len),
+        83 => wire__app__api__history__set_shot_mishit_impl(port, ptr, rust_vec_len, data_len),
+        84 => wire__app__api__drill__set_stage_impl(port, ptr, rust_vec_len, data_len),
+        85 => wire__app__api__setup__set_state_impl(port, ptr, rust_vec_len, data_len),
+        86 => wire__app__api__setup__set_time_window_impl(port, ptr, rust_vec_len, data_len),
+        87 => wire__app__api__history__shot_detail_impl(port, ptr, rust_vec_len, data_len),
+        88 => wire__app__api__drill__start_drill_impl(port, ptr, rust_vec_len, data_len),
+        89 => wire__app__api__powder__start_powder_impl(port, ptr, rust_vec_len, data_len),
+        90 => wire__app__api__towel__store_towel_clip_impl(port, ptr, rust_vec_len, data_len),
+        91 => wire__app__api__tempo__tempo_pattern_impl(port, ptr, rust_vec_len, data_len),
+        92 => wire__app__api__towel__towel_clip_path_impl(port, ptr, rust_vec_len, data_len),
+        93 => wire__app__api__bay__truth_report_impl(port, ptr, rust_vec_len, data_len),
+        94 => wire__app__api__capture__write_low_point_pref_impl(port, ptr, rust_vec_len, data_len),
         _ => unreachable!(),
     }
 }
@@ -8032,6 +8578,28 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::setup::Appearance>>
     for app::api::setup::Appearance
 {
     fn into_into_dart(self) -> FrbWrapper<app::api::setup::Appearance> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::capture::AskOn> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.launch_monitor.into_into_dart().into_dart(),
+            self.0.impact_tape.into_into_dart().into_dart(),
+            self.0.low_point.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::capture::AskOn>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::capture::AskOn>>
+    for app::api::capture::AskOn
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::capture::AskOn> {
         self.into()
     }
 }
@@ -9286,6 +9854,31 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::drill::LabelShape>>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::capture::LowPointPrefView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.method.into_into_dart().into_dart(),
+            self.0.method_label.into_into_dart().into_dart(),
+            self.0.continuous.into_into_dart().into_dart(),
+            self.0.choices.into_into_dart().into_dart(),
+            self.0.unreadable.into_into_dart().into_dart(),
+            self.0.switch_label.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::capture::LowPointPrefView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::capture::LowPointPrefView>>
+    for app::api::capture::LowPointPrefView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::capture::LowPointPrefView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::history::MeasurementRow> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -9305,6 +9898,27 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::history::Measurement
     for app::api::history::MeasurementRow
 {
     fn into_into_dart(self) -> FrbWrapper<app::api::history::MeasurementRow> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::capture::MethodChoice> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.label.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::capture::MethodChoice>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::capture::MethodChoice>>
+    for app::api::capture::MethodChoice
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::capture::MethodChoice> {
         self.into()
     }
 }
@@ -10547,6 +11161,28 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::powder::StripView>>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::capture::SwitchView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.id.into_into_dart().into_dart(),
+            self.0.label.into_into_dart().into_dart(),
+            self.0.low_point.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::capture::SwitchView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::capture::SwitchView>>
+    for app::api::capture::SwitchView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::capture::SwitchView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::drill::TapeCompareView> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -10836,6 +11472,169 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::profile::TopicView>>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::towel::TowelClipIn> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.root.into_into_dart().into_dart(),
+            self.0.player_id.into_into_dart().into_dart(),
+            self.0.club.into_into_dart().into_dart(),
+            self.0.flag.into_into_dart().into_dart(),
+            self.0.low_point_in.into_into_dart().into_dart(),
+            self.0.source.into_into_dart().into_dart(),
+            self.0.clip_path.into_into_dart().into_dart(),
+            self.0.captured_at.into_into_dart().into_dart(),
+            self.0.now.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::towel::TowelClipIn>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::towel::TowelClipIn>>
+    for app::api::towel::TowelClipIn
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::towel::TowelClipIn> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::towel::TowelCountIn> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.root.into_into_dart().into_dart(),
+            self.0.player_id.into_into_dart().into_dart(),
+            self.0.strike_id.into_into_dart().into_dart(),
+            self.0.now.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::towel::TowelCountIn>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::towel::TowelCountIn>>
+    for app::api::towel::TowelCountIn
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::towel::TowelCountIn> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::towel::TowelCounted> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.strike_id.into_into_dart().into_dart(),
+            self.0.window_line.into_into_dart().into_dart(),
+            self.0.block_result.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::towel::TowelCounted>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::towel::TowelCounted>>
+    for app::api::towel::TowelCounted
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::towel::TowelCounted> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::towel::TowelFlag> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            app::api::towel::TowelFlag::Contacted => 0.into_dart(),
+            app::api::towel::TowelFlag::Cleared => 1.into_dart(),
+            app::api::towel::TowelFlag::Unclear => 2.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::towel::TowelFlag>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::towel::TowelFlag>>
+    for app::api::towel::TowelFlag
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::towel::TowelFlag> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::towel::TowelRewrite> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.root.into_into_dart().into_dart(),
+            self.0.player_id.into_into_dart().into_dart(),
+            self.0.strike_id.into_into_dart().into_dart(),
+            self.0.flag.into_into_dart().into_dart(),
+            self.0.low_point_in.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::towel::TowelRewrite>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::towel::TowelRewrite>>
+    for app::api::towel::TowelRewrite
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::towel::TowelRewrite> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::towel::TowelSource> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        match self.0 {
+            app::api::towel::TowelSource::Reader => 0.into_dart(),
+            app::api::towel::TowelSource::Golfer => 1.into_dart(),
+            _ => unreachable!(),
+        }
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::towel::TowelSource>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::towel::TowelSource>>
+    for app::api::towel::TowelSource
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::towel::TowelSource> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::towel::TowelStored> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.strike_id.into_into_dart().into_dart(),
+            self.0.sentence.into_into_dart().into_dart(),
+            self.0.flag.into_into_dart().into_dart(),
+            self.0.low_point_in.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::towel::TowelStored>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::towel::TowelStored>>
+    for app::api::towel::TowelStored
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::towel::TowelStored> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::bay::TruthCell> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -11070,6 +11869,15 @@ impl SseEncode for app::api::setup::Appearance {
             },
             serializer,
         );
+    }
+}
+
+impl SseEncode for app::api::capture::AskOn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <bool>::sse_encode(self.launch_monitor, serializer);
+        <bool>::sse_encode(self.impact_tape, serializer);
+        <bool>::sse_encode(self.low_point, serializer);
     }
 }
 
@@ -11979,6 +12787,16 @@ impl SseEncode for Vec<app::api::history::MeasurementRow> {
     }
 }
 
+impl SseEncode for Vec<app::api::capture::MethodChoice> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::capture::MethodChoice>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<app::api::profile::NumberCompare> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -12199,6 +13017,16 @@ impl SseEncode for Vec<app::api::drill::StrikeRow> {
     }
 }
 
+impl SseEncode for Vec<app::api::capture::SwitchView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::capture::SwitchView>::sse_encode(item, serializer);
+        }
+    }
+}
+
 impl SseEncode for Vec<app::api::drill::TapeStrikeCard> {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -12279,6 +13107,18 @@ impl SseEncode for Vec<app::api::history::UnscoredRow> {
     }
 }
 
+impl SseEncode for app::api::capture::LowPointPrefView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <Option<String>>::sse_encode(self.method, serializer);
+        <Option<String>>::sse_encode(self.method_label, serializer);
+        <bool>::sse_encode(self.continuous, serializer);
+        <Vec<app::api::capture::MethodChoice>>::sse_encode(self.choices, serializer);
+        <Option<String>>::sse_encode(self.unreadable, serializer);
+        <String>::sse_encode(self.switch_label, serializer);
+    }
+}
+
 impl SseEncode for app::api::history::MeasurementRow {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -12286,6 +13126,14 @@ impl SseEncode for app::api::history::MeasurementRow {
         <String>::sse_encode(self.display, serializer);
         <String>::sse_encode(self.unit, serializer);
         <String>::sse_encode(self.detail, serializer);
+    }
+}
+
+impl SseEncode for app::api::capture::MethodChoice {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.label, serializer);
     }
 }
 
@@ -13357,6 +14205,15 @@ impl SseEncode for app::api::powder::StripView {
     }
 }
 
+impl SseEncode for app::api::capture::SwitchView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.id, serializer);
+        <String>::sse_encode(self.label, serializer);
+        <bool>::sse_encode(self.low_point, serializer);
+    }
+}
+
 impl SseEncode for app::api::drill::TapeCompareView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -13511,6 +14368,94 @@ impl SseEncode for app::api::profile::TopicView {
         <app::api::profile::ShareView>::sse_encode(self.grade, serializer);
         <Vec<String>>::sse_encode(self.unscored, serializer);
         <Option<app::api::profile::ShapeView>>::sse_encode(self.shape, serializer);
+    }
+}
+
+impl SseEncode for app::api::towel::TowelClipIn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.root, serializer);
+        <String>::sse_encode(self.player_id, serializer);
+        <String>::sse_encode(self.club, serializer);
+        <app::api::towel::TowelFlag>::sse_encode(self.flag, serializer);
+        <Option<f64>>::sse_encode(self.low_point_in, serializer);
+        <app::api::towel::TowelSource>::sse_encode(self.source, serializer);
+        <String>::sse_encode(self.clip_path, serializer);
+        <String>::sse_encode(self.captured_at, serializer);
+        <String>::sse_encode(self.now, serializer);
+    }
+}
+
+impl SseEncode for app::api::towel::TowelCountIn {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.root, serializer);
+        <String>::sse_encode(self.player_id, serializer);
+        <String>::sse_encode(self.strike_id, serializer);
+        <String>::sse_encode(self.now, serializer);
+    }
+}
+
+impl SseEncode for app::api::towel::TowelCounted {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.strike_id, serializer);
+        <Option<String>>::sse_encode(self.window_line, serializer);
+        <Option<String>>::sse_encode(self.block_result, serializer);
+    }
+}
+
+impl SseEncode for app::api::towel::TowelFlag {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                app::api::towel::TowelFlag::Contacted => 0,
+                app::api::towel::TowelFlag::Cleared => 1,
+                app::api::towel::TowelFlag::Unclear => 2,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for app::api::towel::TowelRewrite {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.root, serializer);
+        <String>::sse_encode(self.player_id, serializer);
+        <String>::sse_encode(self.strike_id, serializer);
+        <app::api::towel::TowelFlag>::sse_encode(self.flag, serializer);
+        <Option<f64>>::sse_encode(self.low_point_in, serializer);
+    }
+}
+
+impl SseEncode for app::api::towel::TowelSource {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(
+            match self {
+                app::api::towel::TowelSource::Reader => 0,
+                app::api::towel::TowelSource::Golfer => 1,
+                _ => {
+                    unimplemented!("");
+                }
+            },
+            serializer,
+        );
+    }
+}
+
+impl SseEncode for app::api::towel::TowelStored {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <String>::sse_encode(self.strike_id, serializer);
+        <String>::sse_encode(self.sentence, serializer);
+        <app::api::towel::TowelFlag>::sse_encode(self.flag, serializer);
+        <Option<f64>>::sse_encode(self.low_point_in, serializer);
     }
 }
 

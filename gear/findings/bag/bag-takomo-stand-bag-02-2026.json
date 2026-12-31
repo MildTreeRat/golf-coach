@@ -1,0 +1,57 @@
+{
+  "finding_id": "bag-takomo-stand-bag-02-2026",
+  "kind": "bag",
+  "make": "Takomo",
+  "model": "Stand Bag 02",
+  "model_year": 2026,
+  "variants": [
+    {
+      "id": "black",
+      "name": "Black"
+    },
+    {
+      "id": "off-white",
+      "name": "Off-White"
+    }
+  ],
+  "bag": {
+    "bag_type": "stand",
+    "dividers": 6,
+    "weight_kg": 3.3,
+    "straps": 2,
+    "stand_legs": true
+  },
+  "sources": [
+    {
+      "url": "https://takomogolf.com/products/stand-bag-02",
+      "title": "Stand Bag 02 – Takomo Golf",
+      "retrieved_at": "2026-12-17T04:03:47Z",
+      "fields": [
+        "bag.bag_type",
+        "bag.dividers",
+        "bag.weight_kg",
+        "bag.straps",
+        "bag.stand_legs",
+        "variants.black",
+        "variants.off-white"
+      ]
+    },
+    {
+      "url": "https://takomogolf.com/products/stand-bag-02.js",
+      "title": "Stand Bag 02",
+      "retrieved_at": "2026-12-17T04:03:47Z",
+      "fields": [
+        "variants.black",
+        "variants.off-white"
+      ]
+    }
+  ],
+  "method": {
+    "kind": "agent",
+    "tool": "claude-code",
+    "model": "grok-4.7"
+  },
+  "retrieved_at": "2026-12-17T04:03:47Z",
+  "raw_dir": "raw/bag-takomo-stand-bag-02-2026",
+  "notes": "The product page prints Type: Golf stand bag, a full-length 6-way divider, bag weight 3.3 kg / 7.3 lbs, and 2 padded and removable carrying straps. Legs spring out and prop the bag up, so stand legs are true. The features list names a large side pocket, 2 small side pockets, an insulated cooler pouch, a detachable front pocket, a magnetic front pocket and a rain cover pocket, and prints no total, so pockets are blank. 7.3 lbs would convert to 3.31 kg; the stored weight is the printed 3.3 kg, which the page's reply also states as 3.3kg. Colour options are Black and Off-White; the prose says Black or off-white. No colour value is printed, so panel colours are blank. The product data published_at is 2026-05-06T15:02:54+03:00 (created_at 2026-04-30), which dates the year. The store vendor string is Takomo Golf; the finding's make stays Takomo. Dimensions, materials, the $279 price and the product data's variant weight 4500 are not bag fields. This is Stand Bag 02, not Stand Bag 01."
+}

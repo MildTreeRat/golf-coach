@@ -26,8 +26,10 @@
 //!   [`RECENTRE_FRACTION`], [`DIFFERENTIAL_AFTER_BLOCKS`], [`FRESH_BASELINE_AT`] and [`label_id`] are
 //!   the tape's alone, because the powder drill has no pattern, no suggestion and no label (D14).
 //! - **The second drill's directory**: [`DrillTopic::LowPoint`] and [`PowderMethod`], so that
-//!   `drills/<player_id>/low_point/foot_powder/` sits beside the tape's (C13). The powder drill's own
-//!   record and state are `contracts::powder`'s (P6), not this module's.
+//!   `drills/<player_id>/low_point/foot_powder/` sits beside the tape's (C13). Since M54 a towel is
+//!   the second method, `drills/<player_id>/low_point/towel/` (the M54 plan's D17), and its record
+//!   and state are `contracts::towel`'s. The powder drill's own record and state are
+//!   `contracts::powder`'s (P6), not this module's.
 //!
 //! **Each trait holds only what code shared by two drills reads**, so that no drill has to fake a
 //! member. The second counter is not on [`DrillStateDoc`] because it counts a different thing in
@@ -295,16 +297,21 @@ impl TapeMethod {
 /// How the low-point drill collects its strikes. The third segment of its directory,
 /// `drills/<player_id>/low_point/<method>/` (the M44 plan's C13). [M44 P3]
 ///
-/// **One variant in M44**: a line of foot powder on grass (ADR-038 clause 3). A mat is not in M44
-/// (D1), and a launch monitor's printed low point would be a [`LowPointMethod`] and not a drill.
-/// Named for the powder rather than the topic, as [`TapeMethod`] is for the tape, because each
-/// drill's methods are their own enum.
+/// **Foot powder since M44, and a towel since M54.** Foot powder is a line on grass (ADR-038 clause
+/// 3). Towel is a towel a few inches behind the ball on the mat, and its directory segment is
+/// `towel` (the M54 plan's C1 and D17). A launch monitor's printed low point would be a
+/// [`LowPointMethod`] and not a drill. Named for the powder rather than the topic, as [`TapeMethod`]
+/// is for the tape, because each drill's methods are their own enum: renaming this now would move
+/// the foot-powder directory's home, and the wire names are what the store keys on.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub enum PowderMethod {
     /// One straight line of foot powder sprayed across the target line, hit off one ball after
     /// another, and photographed from address before each swing (ADR-038 clause 3).
     FootPowder,
+    /// A towel a few inches behind the ball on the mat, filmed from the toe side (ADR-038's M54
+    /// addendum). The directory is `low_point/towel/`.
+    Towel,
 }
 
 impl PowderMethod {
@@ -314,6 +321,7 @@ impl PowderMethod {
     pub const fn as_str(self) -> &'static str {
         match self {
             PowderMethod::FootPowder => "foot_powder",
+            PowderMethod::Towel => "towel",
         }
     }
 
@@ -324,6 +332,7 @@ impl PowderMethod {
     pub const fn low_point_method(self) -> LowPointMethod {
         match self {
             PowderMethod::FootPowder => LowPointMethod::FootPowder,
+            PowderMethod::Towel => LowPointMethod::Towel,
         }
     }
 }
@@ -725,8 +734,8 @@ pub struct LevelEntry {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub to: Option<usize>,
     /// The judged block's counted strikes, by [`DrillRecord::strike_id`] (a [`TapeStrike`]'s, or since
-    /// M44 a `contracts::powder::PowderStrike`'s, whose state keeps this same history), in the order
-    /// they landed.
+    /// M44 a `contracts::powder::PowderStrike`'s, or since M54 a `contracts::towel::TowelStrike`'s,
+    /// whose states keep this same history), in the order they landed.
     pub block: Vec<String>,
 }
 

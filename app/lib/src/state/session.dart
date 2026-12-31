@@ -1,22 +1,60 @@
+import '../core/core_api.dart';
 import '../phone/phone.dart';
-import '../rust/third_party/app/api/capture.dart';
 
-/// One capture the golfer can turn on.
+/// One switch the golfer can turn on.
 ///
-/// The label and the prompt are the [CaptureView] the list gave, so this file
-/// keeps no second copy of the names (D14). Off until [CaptureSession.setOn].
+/// [id] is the switch. [label] is the words on it. [capture] is what turning it
+/// on asks for: the same row, except Low point, whose capture is foot powder or
+/// the towel. Off until [CaptureSession.setOn]. The words come from the list
+/// this was built from (D14).
 class CaptureSwitch {
-  CaptureSwitch._(this.capture);
+  CaptureSwitch._({
+    required this.id,
+    required this.label,
+    required this.lowPoint,
+    required CaptureView capture,
+  }) : _capture = capture;
 
-  /// The row as [listCaptures] returned it, in the place that list had it.
-  final CaptureView capture;
+  /// The switch id. [setOn] and the tile's key use this.
+  final String id;
+
+  /// The switch's name.
+  final String label;
+
+  /// This row shows the method and can change it.
+  final bool lowPoint;
+
+  CaptureView _capture;
 
   bool _on = false;
 
-  String get id => capture.id;
+  /// The capture this switch asks for.
+  CaptureView get capture => _capture;
 
-  /// Whether this capture is asked for. A new session has every one off (D2).
+  /// Whether this switch is on. A new session has every one off (D2).
   bool get on => _on;
+}
+
+/// The capture being asked. [id] is the capture's, which is what a photo is stored as.
+class CaptureAsk {
+  CaptureAsk(this.capture);
+
+  final CaptureView capture;
+
+  String get id => capture.id;
+}
+
+/// A switch, before it is bound to the capture it asks for.
+class CaptureSwitchSpec {
+  const CaptureSwitchSpec({
+    required this.id,
+    required this.label,
+    required this.lowPoint,
+  });
+
+  final String id;
+  final String label;
+  final bool lowPoint;
 }
 
 /// What one photo did, as the loop sees it.
@@ -64,23 +102,52 @@ class CapturePhotoAnswer {
 
 /// The session's switches, held in memory for as long as the shell is (D11).
 ///
-/// [captures] is the registry list, already in ask order. The order is kept as
-/// given, and no capture is named here, so a fourth row is a switch with no
-/// edit in this file (D8, D10). The club is the golfer's current club and is
-/// not a field (D2). The constructor takes the list and no path, so a write
-/// has nowhere to go. [clock] is the session clock's source, so a test can pin
-/// the instant; the phone uses [DateTime.now].
+/// The plain constructor takes one list and that list is both the switches and
+/// the ask order: each row is its own switch, and the walk follows the list
+/// (D8, D10). [CaptureSession.bound] is the phone's: the switches are drawn in
+/// one order, and [ask] walks a separate list, which is what `ask_list` returned.
+/// No capture is named here. The club is the golfer's current club and is not a
+/// field (D2). Neither constructor takes a path, so a write has nowhere to go.
+/// [clock] is the session clock's source, so a test can pin the instant; the
+/// phone uses [DateTime.now].
 ///
-/// The shell holds one (D11). [ask] walks [enabled] from the cursor. [skip]
-/// and [cancel] are the camera closing without a photo. [answer] and [library]
-/// take the reader's outcome. [finishStep] is that capture's own screen
-/// closing. Nothing here calls the reader.
+/// The shell holds one (D11). [ask] walks the ask list from the cursor, skipping
+/// a capture whose switch is off. [skip] and [cancel] are the camera closing
+/// without a photo. [answer] and [library] take the reader's outcome.
+/// [finishStep] is that capture's own screen closing. Nothing here calls the reader.
 class CaptureSession {
   CaptureSession(List<CaptureView> captures, {DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now,
-      switches = List.unmodifiable([
-        for (final capture in captures) CaptureSwitch._(capture),
-      ]) {
+    : this._build(
+        [
+          for (final capture in captures)
+            CaptureSwitch._(
+              id: capture.id,
+              label: capture.label,
+              lowPoint: false,
+              capture: capture,
+            ),
+        ],
+        captures,
+        clock,
+      );
+
+  /// Switches in display order, asks in walk order.
+  ///
+  /// A switch that is not Low point gates the ask with its id. The Low point
+  /// switch gates the ask whose id is not one of those, foot powder or the towel.
+  CaptureSession.bound({
+    required List<CaptureSwitchSpec> switches,
+    required List<CaptureView> asks,
+    DateTime Function()? clock,
+  }) : this._build(_bind(switches, asks), asks, clock);
+
+  CaptureSession._build(
+    List<CaptureSwitch> rows,
+    List<CaptureView> asks,
+    DateTime Function()? clock,
+  ) : _clock = clock ?? DateTime.now,
+      switches = List.unmodifiable(rows),
+      _asks = List<CaptureView>.of(asks) {
     final seen = <String>{};
     for (final row in switches) {
       if (!seen.add(row.id)) {
@@ -91,12 +158,15 @@ class CaptureSession {
 
   final DateTime Function() _clock;
 
+  /// The ask list, in walk order. Not sorted here.
+  List<CaptureView> _asks;
+
   /// The session clock. Null until the first stored photo, and a refusal does
   /// not set it (D11).
   DateTime? _started;
 
-  /// Index into [switches]. [ask] starts here and skips a switch that is off,
-  /// so the cursor is the registry's place, not a sorted rank.
+  /// Index into the ask list. [ask] starts here and skips a capture whose
+  /// switch is off, so the cursor is that list's place, not a sorted rank.
   int _at = 0;
 
   /// The pick [openCamera] just took from From library. Cleared at the start
@@ -123,6 +193,39 @@ class CaptureSession {
 
   bool isOn(String id) => _row(id).on;
 
+  /// Whether an on switch asks for [captureId]. The powder block reads this:
+  /// Low point's switch id is not the capture it asks for.
+  bool shows(String captureId) {
+    if (captureId.isEmpty) return false;
+    for (final row in switches) {
+      if (row.on && row.capture.id == captureId) return true;
+    }
+    return false;
+  }
+
+  /// Replace the ask list. Switches that are on stay on. The cursor restarts,
+  /// because the order may have changed with the method.
+  ///
+  /// The same ids in the same order leave the cursor where it is.
+  void retarget(List<CaptureView> asks) {
+    if (_sameAsks(asks)) return;
+    _asks = List<CaptureView>.of(asks);
+    final plain = {
+      for (final row in switches)
+        if (!row.lowPoint) row.id,
+    };
+    for (final row in switches) {
+      row._capture = _captureFor(
+        lowPoint: row.lowPoint,
+        id: row.id,
+        asks: _asks,
+        plain: plain,
+      );
+    }
+    _at = 0;
+    _clearHold();
+  }
+
   /// Turn one capture on or off. The others stay as they are (D9).
   ///
   /// [ask] reads [enabled] live, so a switch turned off is no longer asked and
@@ -133,12 +236,12 @@ class CaptureSession {
 
   /// The capture being asked, or null when none is on.
   ///
-  /// The walk starts at the cursor and takes the next switch that is on, in
-  /// the list's order, wrapping to the next ball (D9, D10). It does not sort.
-  CaptureSwitch? get ask {
+  /// The walk starts at the cursor and takes the next ask whose switch is on,
+  /// in the list's order, wrapping to the next ball (D9, D10). It does not sort.
+  CaptureAsk? get ask {
     final index = _askIndex;
     if (index == null) return null;
-    return switches[index];
+    return CaptureAsk(_asks[index]);
   }
 
   /// The reader's sentence, when the photo being asked was refused.
@@ -214,12 +317,13 @@ class CaptureSession {
   /// a step that was stored, and not on a refusal.
   void answer(CapturePhotoAnswer photo) {
     final index = _require();
+    final id = _asks[index].id;
     if (photo.retries) {
-      _hold(switches[index].id, sentence: photo.sentence, step: null);
+      _hold(id, sentence: photo.sentence, step: null);
       return;
     }
     if (photo.step != null) {
-      _hold(switches[index].id, sentence: null, step: photo.step);
+      _hold(id, sentence: null, step: photo.step);
       if (photo.stored) _start();
       return;
     }
@@ -282,12 +386,31 @@ class CaptureSession {
 
   /// The index [ask] names, or null when nothing is on.
   int? get _askIndex {
-    if (switches.isEmpty || enabled.isEmpty) return null;
-    for (var hop = 0; hop < switches.length; hop++) {
-      final index = (_at + hop) % switches.length;
-      if (switches[index].on) return index;
+    if (_asks.isEmpty || enabled.isEmpty) return null;
+    for (var hop = 0; hop < _asks.length; hop++) {
+      final index = (_at + hop) % _asks.length;
+      if (_gateOn(_asks[index])) return index;
     }
     return null;
+  }
+
+  bool _gateOn(CaptureView ask) {
+    for (final row in switches) {
+      if (row.capture.id.isNotEmpty && row.capture.id == ask.id) {
+        return row.on;
+      }
+    }
+    return false;
+  }
+
+  bool _sameAsks(List<CaptureView> asks) {
+    if (asks.length != _asks.length) return false;
+    for (var i = 0; i < asks.length; i++) {
+      if (asks[i].id != _asks[i].id || asks[i].prompt != _asks[i].prompt) {
+        return false;
+      }
+    }
+    return true;
   }
 
   int _require() {
@@ -315,11 +438,83 @@ class CaptureSession {
   }
 
   void _advanceFrom(int index) {
-    _at = (index + 1) % switches.length;
+    _at = (index + 1) % _asks.length;
     _clearHold();
+  }
+
+  static List<CaptureSwitch> _bind(
+    List<CaptureSwitchSpec> specs,
+    List<CaptureView> asks,
+  ) {
+    final plain = {
+      for (final spec in specs)
+        if (!spec.lowPoint) spec.id,
+    };
+    return [
+      for (final spec in specs)
+        CaptureSwitch._(
+          id: spec.id,
+          label: spec.label,
+          lowPoint: spec.lowPoint,
+          capture: _captureFor(
+            lowPoint: spec.lowPoint,
+            id: spec.id,
+            asks: asks,
+            plain: plain,
+          ),
+        ),
+    ];
+  }
+
+  static CaptureView _captureFor({
+    required bool lowPoint,
+    required String id,
+    required List<CaptureView> asks,
+    required Set<String> plain,
+  }) {
+    if (!lowPoint) {
+      for (final ask in asks) {
+        if (ask.id == id) return ask;
+      }
+      return CaptureView(id: id, label: '', prompt: '', rank: 0);
+    }
+    for (final ask in asks) {
+      if (!plain.contains(ask.id)) return ask;
+    }
+    return const CaptureView(id: '', label: '', prompt: '', rank: 0);
   }
 
   void _start() {
     _started ??= _clock();
   }
+}
+
+/// The shell's session: the registry, the switches, and the ask list for [pref].
+///
+/// [GolfCore.listCaptures] is still called. The walk is [GolfCore.askCaptures],
+/// and it is not sorted here. An unread method asks for the stills only.
+Future<CaptureSession> openCaptureSession(
+  GolfCore core,
+  LowPointPrefView? pref, {
+  DateTime Function()? clock,
+}) async {
+  await core.listCaptures();
+  final rows = await core.listSwitches();
+  return CaptureSession.bound(
+    switches: [
+      for (final row in rows)
+        CaptureSwitchSpec(id: row.id, label: row.label, lowPoint: row.lowPoint),
+    ],
+    asks: await asksFor(core, pref),
+    clock: clock,
+  );
+}
+
+/// The ask list [openCaptureSession] walks, for a method change after the session exists.
+Future<List<CaptureView>> asksFor(GolfCore core, LowPointPrefView? pref) {
+  final method = pref?.unreadable == null ? pref?.method : null;
+  return core.askCaptures(
+    method: method ?? '',
+    on_: AskOn(launchMonitor: true, impactTape: true, lowPoint: method != null),
+  );
 }

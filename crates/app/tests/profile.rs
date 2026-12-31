@@ -21,8 +21,8 @@ use std::thread;
 
 use app::api::history::{delete_shot, set_shot_club, set_shot_mishit, MishitVerdict};
 use app::api::profile::{
-    graded_profile, graded_profile_for_window, BlendView, ClubView, FindingView, NamedWindow,
-    NumberRow, PlayerView, ProfileView, ShapeView, ShareView, TopicView,
+    graded_profile, graded_profile_for_span, graded_profile_for_window, BlendView, ClubView,
+    FindingView, NamedWindow, NumberRow, PlayerView, ProfileView, ShapeView, ShareView, TopicView,
 };
 use app::api::record::{record_photo, PhotoIn, RecordStatus, ShotCard};
 use app::api::review::{correct_shot, FieldEdit};
@@ -39,9 +39,10 @@ use contracts::drill::{
     crop_file, label_id, strike_id, DrillStage, StrikeSource, TapeNotRead, TapeStrike,
 };
 use contracts::face_impact::TAPE_READER_VERSION;
-use contracts::low_point::POWDER_READER_VERSION;
+use contracts::low_point::{POWDER_READER_VERSION, TOWEL_READER_VERSION};
 use contracts::powder::{line_id, PowderNotRead, PowderSource, PowderStage, PowderStrike};
 use contracts::strike::{Topic, RATE_MINIMUM_N};
+use contracts::towel::{TowelFlag, TowelSource, TowelStrike};
 use contracts::Timestamp;
 use golf_core::profile::{run_profile, run_profile_and_bag_profile};
 use golf_core::reports::club_profile::club_profile as club_report;
@@ -50,7 +51,7 @@ use golf_core::reports::{answer, DataDirs, Request, Verb};
 use serde_json::{json, Value};
 use storage::bag_store::BagStore;
 use storage::corpus::read_corpus;
-use storage::drill_store::{DrillStore, PowderStore};
+use storage::drill_store::{DrillStore, PowderStore, TowelStore};
 use tempfile::TempDir;
 
 const CAPTURES: [&str; 6] = [
@@ -1444,6 +1445,119 @@ fn a_record_stored_powder_strike_enters_low_point() {
     );
 }
 
+/// A towel strike stored with no ladder state — the way Record stores one, off the block (D17) —
+/// moves that club's low point. A clear with no inches and a contact with no inches both count.
+/// An unclear strike is not a position, so it is not a miss. A driver is stored and stays
+/// ungraded, and there is no carry. A window keeps the strike stamped inside it.
+#[test]
+fn a_record_stored_towel_strike_enters_low_point() {
+    let phone = Phone::new();
+    assert!(phone.profile().clubs.is_empty());
+    let early = "2026-09-01T18:00:00Z";
+    let late = "2026-09-01T19:00:00Z";
+    let store = TowelStore::open_towel(&phone.root, "aaron").expect("the towel store");
+    store
+        .append_strike(&stored_towel(
+            1,
+            ClubId::SevenIron,
+            TowelFlag::Cleared,
+            None,
+            early,
+        ))
+        .expect("a clear stored");
+    store
+        .append_strike(&stored_towel(
+            2,
+            ClubId::SevenIron,
+            TowelFlag::Unclear,
+            None,
+            early,
+        ))
+        .expect("an unclear strike stored");
+    store
+        .append_strike(&stored_towel(
+            3,
+            ClubId::SevenIron,
+            TowelFlag::Contacted,
+            None,
+            late,
+        ))
+        .expect("a contact stored");
+    store
+        .append_strike(&stored_towel(
+            4,
+            ClubId::Driver,
+            TowelFlag::Cleared,
+            None,
+            early,
+        ))
+        .expect("a driver strike stored");
+    assert!(
+        store.state().expect("state reads").is_none(),
+        "the ladder was not written"
+    );
+    let stored = store.all_strikes().expect("strikes read");
+    assert_eq!(
+        stored.strikes.len(),
+        4,
+        "the driver is stored with the rest"
+    );
+    assert!(stored
+        .strikes
+        .iter()
+        .any(|strike| strike.club == ClubId::Driver));
+
+    let line = |view: &ProfileView| -> String {
+        let club = view
+            .clubs
+            .iter()
+            .find(|club| club.club == "7i")
+            .expect("the 7 iron");
+        assert_eq!(view.clubs.len(), 1, "the driver stays ungraded: {view:#?}");
+        assert_eq!(club.n_shots, 0);
+        assert!(club.numbers.is_empty(), "a towel is not a carry: {club:?}");
+        let low_point = club
+            .topics
+            .iter()
+            .find(|topic| topic.name == "low point")
+            .expect("the towel is the grade");
+        assert!(low_point.grade.percent.is_none());
+        low_point.grade.text.clone()
+    };
+
+    let all = line(&phone.profile());
+    assert!(
+        all.contains("2 of the 10"),
+        "the clear and the contact count, and the unclear strike does not: {all}"
+    );
+
+    let early_view = graded_profile_for_span(
+        phone.root.clone(),
+        "aaron".to_string(),
+        early.to_string(),
+        early.to_string(),
+    )
+    .expect("the early window");
+    let early_line = line(&early_view);
+    assert!(
+        early_line.contains("1 of the 10"),
+        "the window keeps the clear and drops the contact: {early_line}"
+    );
+
+    let late_view = graded_profile_for_span(
+        phone.root.clone(),
+        "aaron".to_string(),
+        late.to_string(),
+        late.to_string(),
+    )
+    .expect("the late window");
+    let late_line = line(&late_view);
+    assert!(
+        late_line.contains("1 of the 10"),
+        "the window keeps the contact and drops the clear: {late_line}"
+    );
+}
+
 /// A baseline powder strike. `divot` is the start and the end, or neither for a strike the reader
 /// did not place. The estimated low point is their middle, derived when the profile is read.
 fn stored_powder(n: i64, club: ClubId, divot: Option<(f64, f64)>) -> PowderStrike {
@@ -1474,6 +1588,28 @@ fn stored_powder(n: i64, club: ClubId, divot: Option<(f64, f64)>) -> PowderStrik
         not_read,
         reader_version: POWDER_READER_VERSION,
         crop,
+    }
+}
+
+/// A stored towel strike. `low_point_in` is absent when the flag stands without a number. Unclear
+/// holds none: the profile does not turn that into a miss.
+fn stored_towel(
+    n: i64,
+    club: ClubId,
+    flag: TowelFlag,
+    low_point_in: Option<f64>,
+    captured_at: &str,
+) -> TowelStrike {
+    TowelStrike {
+        strike_id: strike_id("a1b2", n),
+        player_id: "aaron".into(),
+        club,
+        category: category_of(club),
+        captured_at: Timestamp::parse(captured_at).expect("an instant"),
+        flag,
+        low_point_in,
+        source: TowelSource::Golfer,
+        reader_version: TOWEL_READER_VERSION,
     }
 }
 

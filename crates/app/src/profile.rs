@@ -35,10 +35,11 @@
 //!
 //! `run_profile` takes it, `golf-core profile` passes it, and so does [`profile_view`]: a grade that
 //! came to read the bag would otherwise differ between the phone and the lab with nothing to say so.
-//! A club in the bag with no shots, no tape and no powder is no club of this profile (M38 P11's
-//! finding). A club with tape and no shots is one, graded on strike location alone (M50 P22). A
-//! club with powder and no shots is one, graded on low point alone, unless low point refuses its
-//! category (M50 P23). [`graded`] reads both stores; [`profile_view`] does not, because its caller
+//! A club in the bag with no shots, no tape, no powder and no towel is no club of this profile
+//! (M38 P11's finding). A club with tape and no shots is one, graded on strike location alone
+//! (M50 P22). A club with powder and no shots is one, graded on low point alone, unless low point
+//! refuses its category (M50 P23). A club with a towel position and no shots is one, on the same
+//! terms (M54 P9). [`graded`] reads the three stores; [`profile_view`] does not, because its caller
 //! is a corpus vector with no store.
 //!
 //! # One moment
@@ -70,7 +71,7 @@ use feedback::profile_rules::{
 };
 use golf_core::profile::{
     run_profile_and_bag_profile, run_profile_and_bag_profile_for_span_with_tape,
-    stored_powder_positions, stored_tape_offsets, ProfileSpan,
+    stored_powder_positions, stored_tape_offsets, stored_towel_positions, ProfileSpan,
 };
 use golf_core::reports::club_profile::center_text;
 use golf_core::reports::profile::{
@@ -90,13 +91,14 @@ use crate::{engine_versions, Dirs};
 
 /// `graded_profile`'s body: the module doc's one moment, then the all-time view.
 pub(crate) fn graded(root: &str, player_id: &str) -> Result<ProfileView, String> {
-    let (corpus, bag, tape, powder) = load(root, player_id);
+    let (corpus, bag, tape, powder, towel) = load(root, player_id);
     view_of(run_profile_and_bag_profile_for_span_with_tape(
         &corpus,
         bag.as_ref(),
         None,
         &tape,
         &powder,
+        &towel,
     ))
 }
 
@@ -112,8 +114,8 @@ pub(crate) fn graded_for_span(
         start: crate::parse_now(start)?,
         end: crate::parse_now(end)?,
     };
-    let (corpus, bag, tape, powder) = load(root, player_id);
-    profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder)
+    let (corpus, bag, tape, powder, towel) = load(root, player_id);
+    profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder, &towel)
 }
 
 /// [`graded`] inside a named window. All time is [`graded`]. Every other window is
@@ -134,8 +136,8 @@ pub(crate) fn graded_for_window(
     match golf_core::window::span_for_window(core_window(window), now, offset) {
         None => graded(root, player_id),
         Some(span) => {
-            let (corpus, bag, tape, powder) = load(root, player_id);
-            profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder)
+            let (corpus, bag, tape, powder, towel) = load(root, player_id);
+            profile_for_span(&corpus, bag.as_ref(), span, &tape, &powder, &towel)
         }
     }
 }
@@ -151,8 +153,8 @@ fn core_window(window: NamedWindow) -> golf_core::window::NamedWindow {
     }
 }
 
-/// The stores, under the one moment the module doc names. Tape and powder are read inside it,
-/// after the corpus: a writer holds this lock and then the drill store's, so the same order
+/// The stores, under the one moment the module doc names. Tape, powder and towel are read inside
+/// it, after the corpus: a writer holds this lock and then the drill store's, so the same order
 /// cannot deadlock.
 fn load(
     root: &str,
@@ -162,6 +164,7 @@ fn load(
     Option<Bag>,
     Vec<analysis::strike::TapeOffset>,
     Vec<analysis::strike::PowderPosition>,
+    Vec<analysis::strike::TowelPosition>,
 ) {
     let dirs = Dirs::of(root);
     let _one_moment = one_writer();
@@ -170,6 +173,7 @@ fn load(
         BagStore::new(&dirs.golfers).get(player_id),
         stored_tape_offsets(Path::new(root), player_id),
         stored_powder_positions(Path::new(root), player_id),
+        stored_towel_positions(Path::new(root), player_id),
     )
 }
 
@@ -191,6 +195,7 @@ fn profile_for_span(
     span: ProfileSpan,
     tape: &[analysis::strike::TapeOffset],
     powder: &[analysis::strike::PowderPosition],
+    towel: &[analysis::strike::TowelPosition],
 ) -> Result<ProfileView, String> {
     view_of(run_profile_and_bag_profile_for_span_with_tape(
         corpus,
@@ -198,6 +203,7 @@ fn profile_for_span(
         Some(span),
         tape,
         powder,
+        towel,
     ))
 }
 
@@ -218,9 +224,9 @@ fn view_of(
         .map(|graded| {
             let grades = &graded.grades;
             let (strengths, weaknesses, nothing_listed) = list_of(&graded.list);
-            // A tape-only or powder-only club the bag never declared has no `ClubProfile`. Its
-            // strike profile carries no dispersion, so the rows below are empty and the mean is
-            // never asked.
+            // A tape-only, powder-only or towel-only club the bag never declared has no
+            // `ClubProfile`. Its strike profile carries no dispersion, so the rows below are
+            // empty and the mean is never asked.
             let club_profile = bag_profile.profile_for(grades.club);
             ClubView {
                 club: grades.club.as_str().to_string(),
@@ -362,9 +368,27 @@ pub(crate) fn compare(
     let offset = i16::try_from(offset_minutes)
         .map_err(|_| format!("offset {offset_minutes} is not minutes east of UTC"))?;
     let club = club.map(crate::club_id).transpose()?;
-    let (corpus, bag, tape, powder) = load(root, player_id);
-    let left_built = build_window(&corpus, bag.as_ref(), left, now, offset, &tape, &powder)?;
-    let right_built = build_window(&corpus, bag.as_ref(), right, now, offset, &tape, &powder)?;
+    let (corpus, bag, tape, powder, towel) = load(root, player_id);
+    let left_built = build_window(
+        &corpus,
+        bag.as_ref(),
+        left,
+        now,
+        offset,
+        &tape,
+        &powder,
+        &towel,
+    )?;
+    let right_built = build_window(
+        &corpus,
+        bag.as_ref(),
+        right,
+        now,
+        offset,
+        &tape,
+        &powder,
+        &towel,
+    )?;
     Ok(compare_built(left, right, club, &left_built, &right_built))
 }
 
@@ -377,9 +401,10 @@ fn build_window(
     offset: i16,
     tape: &[analysis::strike::TapeOffset],
     powder: &[analysis::strike::PowderPosition],
+    towel: &[analysis::strike::TowelPosition],
 ) -> Result<(GradedProfile, BagProfile), String> {
     let span = golf_core::window::span_for_window(core_window(window), now, offset);
-    run_profile_and_bag_profile_for_span_with_tape(corpus, bag, span, tape, powder).map_err(
+    run_profile_and_bag_profile_for_span_with_tape(corpus, bag, span, tape, powder, towel).map_err(
         |refused| {
             format!(
                 "the graded profile failed its own check, {refused}. That is a bug in a builder, not a \

@@ -36,11 +36,19 @@
 //! recent past, and the rules deciding how much of it a strike is worth. Those rules are not this
 //! crate's to choose — they are read out of `analysis/phases.py::window_around`, because a clip
 //! the analysis cannot frame a swing in is a clip that was not worth cutting.
+//!
+//! # The close mic
+//!
+//! [`onset`] is not a third answer to the bay's question. The towel drill puts the phone a few
+//! inches from the ball, and the only thing wanted from the microphone is whether one strike
+//! happened, so a two-second clip can be cut around it. More than one onset, or no audio, is left
+//! unclear. It does not call [`detect_strikes`], and that function's tests are not its.
 
 pub mod clip;
 pub mod flux;
 pub mod offline;
 pub mod offset;
+pub mod onset;
 pub mod ring;
 pub mod stream;
 pub mod strike;
@@ -51,6 +59,7 @@ pub use clip::{extract, Clip, Cutter};
 pub use flux::{envelope, Geometry};
 pub use offline::{detect_in_envelope, detect_strikes};
 pub use offset::{offset_between, ClipOffset};
+pub use onset::{detect_onset, Onset, Trim};
 pub use ring::Ring;
 pub use stream::{OnlineDetector, Trigger};
 pub use strike::Strike;

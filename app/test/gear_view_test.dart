@@ -141,7 +141,7 @@ void main() {
           'box': [-40.5, 0, -12, 38, 71.25, 20],
           'camera': {
             'yawDeg': 0.0,
-            'pitchDeg': 89.0,
+            'pitchDeg': 30.0,
             'zoom': 2.0,
             'panX': 0.0,
             'panY': 0.5,
@@ -169,7 +169,7 @@ void main() {
     expect(report.fps, 60);
     expect(report.frames, 300);
     expect(report.box, [-40.5, 0, -12, 38, 71.25, 20]);
-    expect(report.camera, const GearCamera(pitchDeg: 89, zoom: 2, panY: 0.5));
+    expect(report.camera, const GearCamera(pitchDeg: 30, zoom: 2, panY: 0.5));
     final [head, broken] = report.nodes;
     expect(head.groups, ['face', 'body', 'grooves']);
     expect(head.materials, ['face', 'head', 'groove']);
@@ -505,7 +505,7 @@ void main() {
   }
 
   testWidgets(
-    'a one-finger drag turns what is drawn with the finger, half a turn across the view\'s width, and the pitch stops at 89° with nothing to undo',
+    'a one-finger drag turns what is drawn with the finger, half a turn across the view\'s width, and the pitch stops at 30° with nothing to undo',
     (tester) async {
       final (controller, sent, _) = await gestured(tester);
 
@@ -517,21 +517,22 @@ void main() {
       expect(sent.last, GearCamera(yawDeg: started.yawDeg - 27));
       final yaw = sent.last.yawDeg;
 
-      // Down tips the top toward the viewer, so the eye rises, and stops at Swift's 89°.
+      // Down tips the top toward the viewer at a third of that rate, 0.075° a pixel, and stops
+      // 30° from level.
       await drag(tester, controller, const Offset(400, 100), [
         for (var i = 0; i < 6; i++) const Offset(0, 100),
       ], start: const Offset(0, 40));
-      expect(sent.last, GearCamera(yawDeg: yaw, pitchDeg: 89));
-      // Back up 100 pixels is 22.5° from wherever the finger started, 89° at most: the drag past
-      // the pole was not kept.
+      expect(sent.last, GearCamera(yawDeg: yaw, pitchDeg: 30));
+      // Back up 100 pixels is 7.5° from wherever the finger started, 30° at most: the drag past
+      // the stop was not kept.
       started = await drag(tester, controller, const Offset(400, 300), [
         const Offset(0, -60),
         const Offset(0, -40),
       ], start: const Offset(0, -40));
-      expect(started.pitchDeg, lessThanOrEqualTo(89));
+      expect(started.pitchDeg, lessThanOrEqualTo(30));
       expect(
         sent.last,
-        GearCamera(yawDeg: yaw, pitchDeg: started.pitchDeg - 22.5),
+        GearCamera(yawDeg: yaw, pitchDeg: started.pitchDeg - 7.5),
       );
     },
   );

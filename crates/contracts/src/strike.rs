@@ -708,13 +708,15 @@ impl Validate for Blend {
 /// holds, and the blend exactly the graded ones averaged and the withheld ones excluded.
 ///
 /// Strike location's room is `n_shots + tape_strikes` and low point's is
-/// `n_shots + powder_strikes`: a tape offset and a powder position are judged and are not tracked
-/// shots (ADR-034's M50 addenda). Every other topic's room is `n_shots`.
+/// `n_shots + powder_strikes + towel_strikes`: a tape offset, a powder position and a towel
+/// position are judged and are not tracked shots (ADR-034's M50 addenda, ADR-038's M54 addendum).
+/// Every other topic's room is `n_shots`.
 fn check_topics(
     owner: &str,
     n_shots: i64,
     tape_strikes: i64,
     powder_strikes: i64,
+    towel_strikes: i64,
     topics: &[TopicGrade],
     blend: Option<&Blend>,
 ) -> Result<(), ContractError> {
@@ -733,7 +735,7 @@ fn check_topics(
     }
     let room = |topic: Topic| match topic {
         Topic::StrikeLocation => n_shots + tape_strikes,
-        Topic::LowPoint => n_shots + powder_strikes,
+        Topic::LowPoint => n_shots + powder_strikes + towel_strikes,
         _ => n_shots,
     };
     if let Some(over) = topics.iter().find(|grade| grade.judged > room(grade.topic)) {
@@ -1031,8 +1033,8 @@ pub struct ClubGrades {
     pub club: ClubId,
     /// Distinct tracked shot photos of this club, whatever each topic then judged: the evidence
     /// every topic's `judged` is drawn from, except strike location, which also judges
-    /// [`Self::tape_strikes`], and low point, which also judges [`Self::powder_strikes`]. Never
-    /// gated.
+    /// [`Self::tape_strikes`], and low point, which also judges [`Self::powder_strikes`] and
+    /// [`Self::towel_strikes`]. Never gated.
     pub n_shots: i64,
     /// Tape strikes judged on strike location. They are not tracked shots (ADR-034's M50
     /// addendum), so strike location's `judged` may exceed [`Self::n_shots`] by this many. Absent
@@ -1044,6 +1046,12 @@ pub struct ClubGrades {
     /// profile with no powder serializes as it did at 4.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub powder_strikes: i64,
+    /// Towel strikes judged on low point. They are not tracked shots (ADR-038's M54 addendum),
+    /// so low point's `judged` may exceed [`Self::n_shots`] by this many on top of
+    /// [`Self::powder_strikes`]. Absent when none: a profile with no towel serializes as it did
+    /// at 5.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub towel_strikes: i64,
     pub strike: StrikeProfile,
     /// The topics that exist for this club, in topic order. A topic not here is absent.
     #[serde(default)]
@@ -1073,12 +1081,19 @@ impl Validate for ClubGrades {
                 format!("powder_strikes is {}", self.powder_strikes),
             ));
         }
+        if self.towel_strikes < 0 {
+            return Err(refuse(
+                &owner,
+                format!("towel_strikes is {}", self.towel_strikes),
+            ));
+        }
         nested(&format!("{owner}.strike"), Some(&self.strike))?;
         check_topics(
             &owner,
             self.n_shots,
             self.tape_strikes,
             self.powder_strikes,
+            self.towel_strikes,
             &self.topics,
             self.blend.as_ref(),
         )?;
@@ -1112,8 +1127,8 @@ impl Validate for ClubGrades {
 #[serde(remote = "Self")]
 pub struct PlayerGrades {
     /// Distinct tracked shot photos across the bag, the untagged ones included. Strike location
-    /// also judges [`Self::tape_strikes`], and low point [`Self::powder_strikes`], which are not
-    /// among them.
+    /// also judges [`Self::tape_strikes`], and low point [`Self::powder_strikes`] and
+    /// [`Self::towel_strikes`], which are not among them.
     pub n_shots: i64,
     /// Tape strikes pooled into the player's strike location. The same rule as a club's
     /// [`ClubGrades::tape_strikes`], and absent when none.
@@ -1123,6 +1138,10 @@ pub struct PlayerGrades {
     /// [`ClubGrades::powder_strikes`], and absent when none.
     #[serde(default, skip_serializing_if = "is_zero")]
     pub powder_strikes: i64,
+    /// Towel strikes pooled into the player's low point. The same rule as a club's
+    /// [`ClubGrades::towel_strikes`], and absent when none.
+    #[serde(default, skip_serializing_if = "is_zero")]
+    pub towel_strikes: i64,
     /// Of them, the ones whose swing names no club (call 9). They count toward strike location and
     /// the shapes, whose criteria need no club, and toward nothing else, so they are named.
     #[serde(default)]
@@ -1159,6 +1178,12 @@ impl Validate for PlayerGrades {
                 format!("powder_strikes is {}", self.powder_strikes),
             ));
         }
+        if self.towel_strikes < 0 {
+            return Err(refuse(
+                owner,
+                format!("towel_strikes is {}", self.towel_strikes),
+            ));
+        }
         nested("PlayerGrades.strike", Some(&self.strike))?;
         let club_only = self
             .strike
@@ -1178,6 +1203,7 @@ impl Validate for PlayerGrades {
             self.n_shots,
             self.tape_strikes,
             self.powder_strikes,
+            self.towel_strikes,
             &self.topics,
             self.blend.as_ref(),
         )?;

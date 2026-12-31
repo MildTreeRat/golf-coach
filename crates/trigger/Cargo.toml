@@ -4,7 +4,7 @@ version = "0.1.0"
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
-description = "Ball-strike detection: the offline detector this repo's Python reference defines, and the online one that cuts a clip live."
+description = "Ball-strike detection: the offline detector this repo's Python reference defines, the online one that cuts a clip live, and the close-mic onset that trims a towel clip."
 
 [[bin]]
 name = "golf-trigger"

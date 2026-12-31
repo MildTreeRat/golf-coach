@@ -6,7 +6,9 @@ import 'package:flutter/services.dart';
 
 import '../core/core_api.dart';
 import '../state/app_model.dart';
+import 'record_screen.dart' show LowPointMethods;
 import 'bag_screen.dart';
+import 'past_clubs_screen.dart';
 import 'setup_screen.dart';
 
 /// The Settings tab: who is swinging, their bag, the app's look, how the shots leave the phone, and
@@ -378,6 +380,22 @@ class _SettingsScreenState extends State<SettingsScreen> {
           enabled: golfer != null,
           onTap: widget.onSelectProfile,
         ),
+        ListTile(
+          key: const ValueKey('past-clubs'),
+          title: const Text('Past clubs'),
+          subtitle: const Text('Clubs and balls that have left the bag'),
+          trailing: const Icon(Icons.chevron_right),
+          enabled: golfer != null,
+          onTap: golfer == null
+              ? null
+              : () {
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => PastClubsScreen(model: model),
+                    ),
+                  );
+                },
+        ),
         const _Heading('Appearance'),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -395,6 +413,35 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
         ..._timeWindowRows(),
+        if (model.lowPoint case final pref?) ...[
+          _Heading(pref.switchLabel),
+          if (pref.unreadable case final reason?)
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Text(
+                reason,
+                key: const ValueKey('settings-low-point-unreadable'),
+              ),
+            ),
+          LowPointMethods(
+            pref: pref,
+            enabled: !_saving,
+            onMethod: (method) =>
+                _save(() => model.chooseLowPointMethod(method)),
+            buttonKey: const ValueKey('settings-low-point-method'),
+          ),
+          SwitchListTile(
+            key: const ValueKey('low-point-continuous'),
+            title: const Text('Continuous'),
+            value: pref.unreadable == null && pref.continuous,
+            onChanged: pref.method == null || pref.unreadable != null || _saving
+                ? null
+                : (on) => _save(
+                    () =>
+                        model.setLowPoint(method: pref.method!, continuous: on),
+                  ),
+          ),
+        ],
         const _Heading('Export'),
         _Padded(
           child: Column(

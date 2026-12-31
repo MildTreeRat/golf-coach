@@ -29,10 +29,11 @@ use analysis::flight_measure::{FLIGHT_MEASUREMENTS, FLIGHT_SOURCE};
 use analysis::shot_measure::{measure_carry_distance, measure_start_line_offline};
 use analysis::stats::{mean_and_sd, mean_ci};
 use analysis::strike::{
-    build_club_grades, build_grades, build_player_grades, carry_and_offline, impact_cell,
-    is_centered, is_consistent, low_point_ahead, offline_basis, on_line, shape_of, AnalysedShot,
-    CarryAndOffline, Landing, PowderPosition, TapeOffset, FLIGHT_REFUSAL_ROW, IMPACT_OFFSET_H,
-    PRINTED_LANDING_FIELD, PROJECTED_LANDING_ROW,
+    build_club_grades, build_grades, build_grades_with_towel, build_player_grades,
+    carry_and_offline, impact_cell, is_centered, is_consistent, low_point_ahead, offline_basis,
+    on_line, shape_of, AnalysedShot, CarryAndOffline, Landing, PowderPosition, ProfileGrades,
+    TapeOffset, TowelPosition, FLIGHT_REFUSAL_ROW, IMPACT_OFFSET_H, PRINTED_LANDING_FIELD,
+    PROJECTED_LANDING_ROW,
 };
 use contracts::bag::Bag;
 use contracts::capability::{devices, FieldUse};
@@ -45,6 +46,7 @@ use contracts::strike::{
     ImpactCell, OfflineBasis, PlayerGrades, Share, Topic, TopicGrade, UnscoredCount,
 };
 use contracts::swing::Measurement;
+use contracts::towel::TowelFlag;
 use contracts::unscored::{UnscoredCheckpoint, UnscoredReason};
 use contracts::Timestamp;
 use contracts::Validate;
@@ -1689,6 +1691,354 @@ fn powder_is_refused_for_a_driver_a_wood_and_a_putter() {
     assert!(topic_of(&driver, Topic::LowPoint).is_none());
     assert_eq!(driver.powder_strikes, 0);
     assert_eq!(driver.n_shots, 1);
+}
+
+fn towel_at(club: ClubId, ahead: bool, low_point_in: Option<f64>, at: &str) -> TowelPosition {
+    TowelPosition {
+        club,
+        ahead,
+        low_point_in,
+        captured_at: Timestamp::parse(at).expect("an instant"),
+    }
+}
+
+fn flagged(club: ClubId, flag: TowelFlag, low_point_in: Option<f64>, at: &str) -> TowelPosition {
+    TowelPosition::from_flag(
+        club,
+        flag,
+        low_point_in,
+        Timestamp::parse(at).expect("an instant"),
+    )
+    .expect("a graded flag")
+}
+
+/// An empty towel list is the grade [`build_grades`] already builds, and the wire still omits
+/// `towel_strikes`.
+#[test]
+fn an_empty_towel_list_leaves_the_strike_grade() {
+    let shots = corpus(
+        (1..=3)
+            .map(|i| {
+                swing(
+                    i,
+                    "hd_golf",
+                    json!({"carry_distance": 150.0, "launch_direction": 0.0}),
+                    json!({}),
+                )
+            })
+            .collect(),
+    );
+    let bag = build_bag_profile(&shots, None);
+    let powder = [powder_at(ClubId::SevenIron, 2.0, "2026-09-01T18:00:00Z")];
+    let today = build_grades(&shots, &bag, &[], &powder);
+    let empty = build_grades_with_towel(&shots, &bag, &[], &powder, &[]);
+    assert_eq!(today, empty);
+    let club = serde_json::to_value(&today.clubs[0]).expect("serializes");
+    let player = serde_json::to_value(&today.player).expect("serializes");
+    assert!(club.get("towel_strikes").is_none());
+    assert!(player.get("towel_strikes").is_none());
+    assert_eq!(
+        club,
+        serde_json::to_value(&empty.clubs[0]).expect("serializes")
+    );
+}
+
+/// A clear with no inches is ahead, a contact with no inches is behind, and inches use the same
+/// edge as a powder position. The bool does not override a number. Unclear and a non-finite
+/// number are not positions.
+#[test]
+fn a_towel_strike_is_ahead_by_its_flag_or_by_its_inches() {
+    let printed = corpus(
+        (1..=10)
+            .map(|i| swing(i, "synthetic", json!({"low_point": 2.0}), json!({})))
+            .collect(),
+    );
+    let bag = build_bag_profile(&printed, None);
+    let before = build_grades(&printed, &bag, &[], &[]);
+    let seven = &before.clubs[0];
+    assert_eq!(
+        graded(&topic_of(seven, Topic::LowPoint).expect("printed").grade),
+        (10, 10)
+    );
+
+    let with = |towel: &[TowelPosition]| build_grades_with_towel(&printed, &bag, &[], &[], towel);
+    let share_of = |grades: &ProfileGrades| {
+        let club = grades
+            .clubs
+            .iter()
+            .find(|club| club.club == ClubId::SevenIron)
+            .expect("the 7 iron");
+        graded(&topic_of(club, Topic::LowPoint).expect("low point").grade)
+    };
+
+    let clear = with(&[flagged(
+        ClubId::SevenIron,
+        TowelFlag::Cleared,
+        None,
+        "2026-09-01T18:00:00Z",
+    )]);
+    assert_eq!(
+        share_of(&clear),
+        (11, 11),
+        "a clear with no inches is ahead"
+    );
+    let clear_club = clear
+        .clubs
+        .iter()
+        .find(|club| club.club == ClubId::SevenIron)
+        .expect("the 7 iron");
+    assert_eq!(clear_club.towel_strikes, 1);
+    assert_eq!(clear_club.powder_strikes, 0);
+    assert_eq!(clear_club.n_shots, seven.n_shots);
+    assert_eq!(clear_club.strike.dispersion, seven.strike.dispersion);
+    assert_eq!(clear_club.strike.ball_speed, seven.strike.ball_speed);
+
+    let contact = with(&[flagged(
+        ClubId::SevenIron,
+        TowelFlag::Contacted,
+        None,
+        "2026-09-01T18:01:00Z",
+    )]);
+    assert_eq!(
+        share_of(&contact),
+        (10, 11),
+        "a contact with no inches is behind"
+    );
+
+    let inches_behind = with(&[towel_at(
+        ClubId::SevenIron,
+        true,
+        Some(-1.5),
+        "2026-09-01T18:02:00Z",
+    )]);
+    assert_eq!(
+        share_of(&inches_behind),
+        (10, 11),
+        "inches behind the ball are not ahead, whatever the bool says"
+    );
+
+    let inches_ahead = with(&[towel_at(
+        ClubId::SevenIron,
+        false,
+        Some(1.0),
+        "2026-09-01T18:03:00Z",
+    )]);
+    assert_eq!(
+        share_of(&inches_ahead),
+        (11, 11),
+        "inches ahead of the ball are ahead, whatever the bool says"
+    );
+
+    let at_the_ball = with(&[towel_at(
+        ClubId::SevenIron,
+        true,
+        Some(0.0),
+        "2026-09-01T18:04:00Z",
+    )]);
+    assert_eq!(
+        share_of(&at_the_ball),
+        (10, 11),
+        "a low point at the ball is not ahead of it"
+    );
+
+    let elsewhere = with(&[flagged(
+        ClubId::EightIron,
+        TowelFlag::Cleared,
+        None,
+        "2026-09-01T18:05:00Z",
+    )]);
+    assert_eq!(share_of(&elsewhere), (10, 10));
+
+    let not_a_number = with(&[towel_at(
+        ClubId::SevenIron,
+        true,
+        Some(f64::NAN),
+        "2026-09-01T18:06:00Z",
+    )]);
+    assert_eq!(share_of(&not_a_number), (10, 10));
+    assert_eq!(
+        not_a_number
+            .clubs
+            .iter()
+            .find(|club| club.club == ClubId::SevenIron)
+            .expect("the 7 iron")
+            .towel_strikes,
+        0
+    );
+
+    let at = "2026-09-01T18:07:00Z";
+    let instant = Timestamp::parse(at).expect("an instant");
+    assert!(
+        TowelPosition::from_flag(ClubId::SevenIron, TowelFlag::Unclear, None, instant).is_none()
+    );
+    assert!(
+        TowelPosition::from_flag(ClubId::SevenIron, TowelFlag::Unclear, Some(1.0), instant)
+            .is_none()
+    );
+    assert!(TowelPosition::from_flag(
+        ClubId::SevenIron,
+        TowelFlag::Cleared,
+        Some(f64::NAN),
+        instant
+    )
+    .is_none());
+    assert!(TowelPosition::from_flag(
+        ClubId::SevenIron,
+        TowelFlag::Contacted,
+        Some(f64::INFINITY),
+        instant
+    )
+    .is_none());
+
+    let clear_none = flagged(ClubId::SevenIron, TowelFlag::Cleared, None, at);
+    assert!(clear_none.ahead && clear_none.low_point_in.is_none());
+    let contact_none = flagged(ClubId::SevenIron, TowelFlag::Contacted, None, at);
+    assert!(!contact_none.ahead && contact_none.low_point_in.is_none());
+    let measured = flagged(ClubId::SevenIron, TowelFlag::Contacted, Some(-2.0), at);
+    assert!(!measured.ahead && measured.low_point_in == Some(-2.0));
+
+    let powder = [powder_at(ClubId::SevenIron, 0.0, "2026-09-01T18:08:00Z")];
+    let both = build_grades_with_towel(
+        &printed,
+        &bag,
+        &[],
+        &powder,
+        &[flagged(
+            ClubId::SevenIron,
+            TowelFlag::Cleared,
+            None,
+            "2026-09-01T18:09:00Z",
+        )],
+    );
+    let both_club = both
+        .clubs
+        .iter()
+        .find(|club| club.club == ClubId::SevenIron)
+        .expect("the 7 iron");
+    assert_eq!(
+        graded(
+            &topic_of(both_club, Topic::LowPoint)
+                .expect("printed, powder and towel")
+                .grade
+        ),
+        (11, 12)
+    );
+    assert_eq!(both_club.powder_strikes, 1);
+    assert_eq!(both_club.towel_strikes, 1);
+    both_club.validate().expect("the club validates");
+}
+
+/// A driver, a wood and a putter stay ungraded on low point. A club with no monitor shot still
+/// appears when its towel is graded, with no carry.
+#[test]
+fn a_towel_strike_on_a_driver_a_wood_or_a_putter_stays_ungraded() {
+    let empty = corpus(Vec::new());
+    let bag = build_bag_profile(&empty, None);
+    let grades = build_grades_with_towel(
+        &empty,
+        &bag,
+        &[],
+        &[],
+        &[
+            flagged(
+                ClubId::Driver,
+                TowelFlag::Cleared,
+                None,
+                "2026-09-01T18:00:00Z",
+            ),
+            flagged(
+                ClubId::ThreeWood,
+                TowelFlag::Cleared,
+                None,
+                "2026-09-01T18:01:00Z",
+            ),
+            flagged(
+                ClubId::Putter,
+                TowelFlag::Cleared,
+                None,
+                "2026-09-01T18:02:00Z",
+            ),
+            flagged(
+                ClubId::SevenIron,
+                TowelFlag::Cleared,
+                None,
+                "2026-09-01T18:03:00Z",
+            ),
+        ],
+    );
+    assert_eq!(
+        grades
+            .clubs
+            .iter()
+            .map(|club| club.club)
+            .collect::<Vec<_>>(),
+        [ClubId::SevenIron]
+    );
+    let club = &grades.clubs[0];
+    assert_eq!(club.n_shots, 0);
+    assert_eq!(club.powder_strikes, 0);
+    assert_eq!(club.towel_strikes, 1);
+    assert!(club.strike.dispersion.is_empty());
+    assert!(club.strike.ball_speed.is_none());
+    assert_eq!(
+        topic_of(club, Topic::LowPoint).expect("the towel").judged,
+        1
+    );
+    assert!(topic_of(club, Topic::StrikeLocation).is_none());
+    assert_eq!(grades.player.n_shots, 0);
+    assert_eq!(grades.player.powder_strikes, 0);
+    assert_eq!(grades.player.towel_strikes, 1);
+    assert_eq!(
+        player_topic(&grades.player, Topic::LowPoint)
+            .expect("pooled")
+            .judged,
+        1
+    );
+    grades.player.validate().expect("the player validates");
+    club.validate().expect("the club validates");
+
+    let printed = corpus(vec![swing(
+        1,
+        "synthetic",
+        json!({"low_point": 2.0, "carry_distance": 200.0, "launch_direction": 0.0}),
+        json!({"club": "driver"}),
+    )]);
+    let driver_bag = build_bag_profile(&printed, None);
+    let driver = build_grades_with_towel(
+        &printed,
+        &driver_bag,
+        &[],
+        &[],
+        &[flagged(
+            ClubId::Driver,
+            TowelFlag::Cleared,
+            Some(2.0),
+            "2026-09-01T18:04:00Z",
+        )],
+    );
+    let driver = driver
+        .clubs
+        .iter()
+        .find(|club| club.club == ClubId::Driver)
+        .expect("the driver");
+    assert!(topic_of(driver, Topic::LowPoint).is_none());
+    assert_eq!(driver.towel_strikes, 0);
+    assert_eq!(driver.n_shots, 1);
+
+    let bare = build_grades(&empty, &bag, &[], &[]);
+    let only_driver = build_grades_with_towel(
+        &empty,
+        &bag,
+        &[],
+        &[],
+        &[flagged(
+            ClubId::Driver,
+            TowelFlag::Contacted,
+            None,
+            "2026-09-01T18:05:00Z",
+        )],
+    );
+    assert_eq!(bare, only_driver);
 }
 
 // --- The hand cases, as a preview of P9's gate ----------------------------------------------------

@@ -14,6 +14,7 @@ import 'drills_screen.dart';
 import 'powder_progress_screen.dart';
 import 'record_screen.dart';
 import 'review_screen.dart';
+import 'towel_review_screen.dart';
 
 /// Improve: the same session and the same walk as Record, with the ladder on.
 /// [M50 P16]
@@ -69,6 +70,7 @@ class _ImproveScreenState extends State<ImproveScreen> {
     final present = _present;
     _flow.review = present;
     _walk.presentReview = present;
+    _walk.presentTowelReview = _presentTowel;
     _flow.start();
     _walk.addListener(_afterWalk);
     _club = widget.model.state.club;
@@ -111,12 +113,21 @@ class _ImproveScreenState extends State<ImproveScreen> {
     );
   }
 
+  Future<void> _presentTowel(TowelStored stored) async {
+    if (!mounted) return;
+    await showTowelReview(context, widget.model, stored);
+  }
+
   /// The registry, once, into the shell's session. A session already held is
   /// the one used (D11).
   Future<void> _loadCaptures() async {
-    final rows = await widget.model.core.listCaptures();
+    final session = await openCaptureSession(
+      widget.model.core,
+      widget.model.lowPoint,
+      clock: widget.model.clock,
+    );
     if (!mounted || widget.session != null) return;
-    widget.onSession(CaptureSession(rows, clock: widget.model.clock));
+    widget.onSession(session);
   }
 
   void _followClub() {
@@ -146,7 +157,9 @@ class _ImproveScreenState extends State<ImproveScreen> {
     if (_sheetUp || _walk.busy || _walk.judged.isEmpty || !mounted) return;
     final ended = _walk.judged.removeAt(0);
     final String? next;
-    if (ended.powder) {
+    if (ended.towel) {
+      next = null;
+    } else if (ended.powder) {
       final view = _drills.powder.view;
       next = view == null ? null : '${view.stageName} · ${view.levelLine}';
     } else {
@@ -178,8 +191,7 @@ class _ImproveScreenState extends State<ImproveScreen> {
     });
   }
 
-  bool _on(String id) =>
-      widget.session?.switches.any((row) => row.id == id && row.on) ?? false;
+  bool _on(String id) => widget.session?.shows(id) ?? false;
 
   Future<void> _openLadders() async {
     final session = widget.session;
@@ -294,6 +306,8 @@ class _ImproveScreenState extends State<ImproveScreen> {
               CaptureSwitches(
                 session: session,
                 enabled: !busy,
+                pref: widget.model.lowPoint,
+                onMethod: widget.model.chooseLowPointMethod,
                 onChanged: (id, on) {
                   session.setOn(id, on: on);
                   setState(() {});

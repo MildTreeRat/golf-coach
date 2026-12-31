@@ -450,3 +450,132 @@ phase by phase. What moved, as built:
 baseline (the plan's exit item 2, ticked in part at the user's word), the camera and its overlay, how often
 range turf is bare enough to trip the trade above, and the first real evidence on the window table (clause
 8), the estimated low point (clause 6) and the drill's words.
+
+## Addendum — M54: low point by a towel, on the phone (2026-12-17)
+
+**Accepted** 2026-12-17 — M54 P1 ([the plan](../plans/m54-towel-low-point.md)). Written from that plan's
+decisions (D1 to D21) and calls (C1 to C7). **Built by M54.** The powder
+clauses above stand as written, including what the M44 addendum moved. This adds a second method on clause
+1's question. Where the build corrects a sentence here, a later addendum says so.
+
+### A towel is a method on the same question
+
+Clause 1 already says a later method is a new variant of `LowPointMethod`, and `sees()` is a `match` with no
+wildcard. `Towel` is that variant. Its sight is `{Unseen, Unseen, Estimated, Unseen}`: divot start, divot end
+and angle of attack unseen, low point estimated. A towel is not a divot. The club meets a towel laid a few
+inches behind the ball on the mat, or it clears the towel. An angle of attack is not in that record, for the
+same reason powder never writes one (clause 1): the path in is not shown, and an angle inferred from the clip
+would be a guessed score.
+
+The units, where a number exists, are `ShotData`'s `low_point`: inches from the ball, `+` ahead (D2). A towel
+hit is behind the ball. A clear leaves the inches blank unless contact after the ball is visible. A contact
+the reader cannot measure is stored as contact with no inches. Inches the ball cannot scale are not invented.
+The flag stands without a number.
+
+Clause 1's `Validate` still refuses a value on an unseen quantity, so a towel `GroundContact` that carries an
+attack angle is refused. Low point is estimated, so a `GroundContact` that omits the inches is refused too:
+an estimate with no number is not an estimate. A strike may still be stored with no inches (D2). That strike
+is the flag, not a `GroundContact` claiming a distance. A clear may carry inches only when they are ahead of
+the ball. A contacted strike's inches, when present, are behind the ball. The grade takes the pair
+`ahead: bool` and `low_point_in: Option<f64>` (C5). No magic inch stands in for a missing measurement.
+
+The app judges, and the golfer can change the judgment (D1): contacted, cleared, or unclear. Unclear means
+the clip could not be judged. Nothing is stored as a reading until the golfer flags it. The stored inputs are
+the flag, the inches when there are any, and whether they came from the reader or the golfer. The ladder's
+verdict is derived the next time Improve computes it, and it is not a stored field (D18). Changing a flag or
+the inches changes that next computation.
+
+`TOWEL_READER_VERSION` is the new key (D20). It is `2`, the reader P22 gated on the real clips, and a later
+change to what that reader answers bumps it in the same change, on the terms `POWDER_READER_VERSION` and
+`TAPE_READER_VERSION` already have. `ANALYSIS_VERSION`, `CAREER_VERSION`, `SCREEN_PARSER_VERSION`,
+`TAPE_READER_VERSION` and `POWDER_READER_VERSION` do not move for this method. Every stored towel strike
+carries the key, as every powder strike carries powder's.
+
+The reader is proved on drawn frames before anyone records a towel (D21). The real clips are the acceptance
+gate. A wrong reading on a real clip fails that gate.
+
+### One switch, and the method is remembered
+
+Low point is one switch (D3). The method is foot powder or towel. The row the golfer sees is that one row.
+The switch id is `low_point` and the label is `Low point` (C1). `foot_powder` stays the powder method and its
+directory. `towel` is the towel method, its directory segment, and its capture id.
+
+The method sticks (D4). The method and the continuous setting are stored on this phone and survive a
+relaunch. The file is `.app/low_point.json` under the data root (C2). Absent means foot powder, and
+continuous off. One file for the phone, not one per golfer. The capture switches themselves still reset when
+the app closes, as M50 left them.
+
+The method is changed on the Low point switch and in Settings (D5). Both work while the switch is off. Until
+the golfer chooses, the method is foot powder.
+
+When foot powder is the method, the drill is today's: its prompt, its store, its windows, its reader, its
+directory, its ladder and its ask order. The tape drill is unchanged. One method at a time. Both on one ball
+is a later change.
+
+### The clip
+
+One clip per swing, or a clip picked from the library (D6). Towel combines with the launch-monitor still and
+the impact-tape still on the same ball (D7). It does not run beside a video of the whole swing, and it does
+not run beside a second camera.
+
+The golfer taps start (D9). A one-second ring is kept. A close-mic onset marks the strike. Recording
+continues for one second after that onset. The stored clip is that span, H.264. A library clip is trimmed the
+same way from its own audio. More than one onset, or no audio, leaves the clip unclear for the golfer.
+
+The phone sits on the toe side, a few inches above the mat, looking across the target line, so the ball and
+the towel are in profile (D16). A left-hander mirrors that. The overlay says so, including the towel a few
+inches behind the ball.
+
+The close-mic onset is a new function (D19, C4). It takes PCM and a sample rate. It lives in `crates/trigger`
+beside the bay detector, in a new module, unless that crate's own doc forbids a second detector, in which
+case the phase that would place it stops and asks. `detect_strikes` and its tests stay unedited. The bay
+detector stays the bay detector.
+
+### The store
+
+The towel strike has its own store, `drills/<player_id>/low_point/towel/` (D17). Powder stays
+`low_point/foot_powder/`. Every clip is kept, and every clip is exported (D11). The strike is not a field on
+the monitor shot. Carry and dispersion stay the monitor shots. Clause 12 holds: a drill's strikes stay out of
+`sessions/`, `shots/`, the corpus and the baselines.
+
+### The ladder moves only on Improve's prompted walk
+
+The ladder answers how far behind the ball still counts (D12). It has its own window table,
+`TOWEL_WINDOWS_IN` (C3), filled with the steps `WINDOWS_IN` holds on the day that table is written, and read
+as inches behind the ball. It does not alias `WINDOWS_IN`. The rhythm is the shared one: a block of
+`BLOCK_SIZE`, the start level the tightest window that already holds `BASELINE_HOLDS`, in at `MOVE_IN_AT`,
+out at `MOVE_OUT_AT`. A clear is inside every window. A contact farther behind than the window is outside. A
+contact with no inches is outside. Unclear is outside and counts toward the block.
+
+Only Improve's prompted walk moves the ladder (D13). Record stores the strike and leaves the ladder.
+Continuous mode stores, on Record and on Improve, and leaves the ladder. A finished block does not interrupt
+continuous, because continuous does not judge one. Record and continuous mode have no towel block.
+
+The clubs offered are powder's, the `offers` already in `crates/contracts/src/powder.rs` (D14). Driver and
+putter are not offered.
+
+### Continuous mode
+
+Continuous is optional, and it is narrow (D10). It is remembered beside the method. It runs only when the
+method is towel and Low point is the only switch on. A sure reading is stored and the next clip arms. An
+unsure reading pauses. Any other switch on means the usual per-ball prompt, and continuous does not apply.
+The golfer can stop.
+
+### Who is asked, and in what order
+
+With towel selected, that ball asks for the towel clip, then the launch monitor, then the impact tape, and
+only for the switches that are on (D8). With foot powder selected, the order is unchanged: launch monitor,
+impact tape, foot powder. Rust builds the ask list. Dart renders it and does not keep a second list of
+capture names (C6). Generated bindings stay generated. No hand edit under `app/lib/src/rust/` (C7). Dart
+holds layout and no golf. Python stays frozen.
+
+### What the profile does with a towel strike
+
+The low-point grade takes towel strikes (D15). A clear with no inches counts as ahead. A contact with no
+inches counts as behind. Inches, when present, are the position, and ahead is the comparison powder already
+uses. `low_point_graded_for` still leaves driver, wood and putter ungraded. The grade input is C5's pair.
+
+### What this leaves alone
+
+Powder's windows, reader, directory and ladder. The tape drill. An angle of attack. A swing-video capture
+and a second camera. A field on the monitor shot. Inches the ball cannot scale. Both methods on one ball.

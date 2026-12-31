@@ -47,14 +47,27 @@ Future<GolferView> createGolfer({
 Future<List<String>> allClubs() => RustLib.instance.api.appApiSetupAllClubs();
 
 /// A golfer's bag in bag order, empty if none is declared or it cannot be read.
+///
+/// A live 6-iron that already came back as a new entry is repaired on this read (D13). A live
+/// club whose link names an entry of a different loft is rejoined to the shelved entry of its
+/// own loft, which is where that club's strikes sit. A 7-iron loft edit stays its own entry.
 Future<List<BagSlot>> bagSlots({
   required String root,
   required String playerId,
 }) => RustLib.instance.api.appApiSetupBagSlots(root: root, playerId: playerId);
 
-/// Declare a slot and its loft if known, and answer the bag. Changing a loft is a different club as
-/// far as the store can see, so the old value goes to the shelf, and the same loft again writes
-/// nothing.
+/// Declare a slot and its loft if known, and answer the bag.
+///
+/// An empty slot whose shelf holds this club at this loft gets that entry back
+/// (`BagStore::put_back`): its own `recorded_at` and its spec, so the club view's numbers and both
+/// drills are the ones from before it left. That answer is the bag. It does not also go through
+/// `set_entry`, which would mint a new stretch, and a hand-typed re-tick has no finding link, so
+/// this does not go through `set_continues`.
+///
+/// Anything else is `set_entry`. Changing a loft while the club is in the bag is a different club
+/// as far as the store can see, so the old value goes to the shelf and a new entry starts. A loft
+/// the shelf does not hold is a new install. The same loft again, while the club is in the bag,
+/// writes nothing. An occupied slot never takes the put-back path.
 ///
 /// **Finite is the only thing asked of a loft, which is the user's call on the M38 plan's P5**: `340`,
 /// `-5` and `3.4` all stand. No contract bounds a loft, here or in frozen Python, and a bound there

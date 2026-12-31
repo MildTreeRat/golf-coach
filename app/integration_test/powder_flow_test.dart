@@ -399,10 +399,10 @@ void main() {
       await goTo(tester, 'Improve', settle: false);
       await waitFor(
         tester,
-        () => byKey('capture-switch-foot_powder').evaluate().isNotEmpty,
+        () => byKey('capture-switch-low_point').evaluate().isNotEmpty,
       );
       await tester.pumpAndSettle();
-      await tester.tap(byKey('capture-switch-foot_powder'));
+      await tester.tap(byKey('capture-switch-low_point'));
       await waitFor(tester, () => byKey('powder-block').evaluate().isNotEmpty);
       expect(textOf(tester, 'powder-block'), endsWith('Baseline: 0 of 10'));
 

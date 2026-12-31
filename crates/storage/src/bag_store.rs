@@ -16,8 +16,11 @@
 //! argument"), so one call stamps one instant, as Python's single read does.
 //!
 //! **Nothing here deletes a club.** Replacing or removing one moves the outgoing entry to
-//! [`Bag::retired`], which is append-only; `contracts::bag` says why retention is not the bag-entry
-//! versioning ADR-024 defers.
+//! [`Bag::retired`]. [`BagStore::restore_entry`] copies off that list and leaves the stint, so on
+//! that path the shelf stays append-only; `contracts::bag` says why retention is not the bag-entry
+//! versioning ADR-024 defers. [`BagStore::put_back`] is the one path that takes a stint back off
+//! the shelf: an empty slot filled with that club again is the same entry, under the `recorded_at`
+//! it already has, because a gear link names that instant.
 
 use std::collections::BTreeMap;
 use std::fs;
@@ -178,7 +181,8 @@ impl BagStore {
     /// routes through [`Self::set_entry`] rather than reimplementing the upsert: the restored club
     /// is just another declaration, and it takes a fresh `recorded_at` because it re-entered the bag
     /// today. A restore whose stint is the club already in the slot is `set_entry`'s same-club case,
-    /// answered and not written (the storage family's `bag-remove-restore`).
+    /// answered and not written (the storage family's `bag-remove-restore`). Putting that same club
+    /// back into an empty slot, keeping this entry, is [`Self::put_back`].
     ///
     /// [`Bag::retired_for`] is oldest first, so its last is the immediately previous club. Reaching
     /// further back is `set_entry` with an earlier stint, which needs nothing here.
@@ -195,6 +199,47 @@ impl BagStore {
             return Ok(None);
         };
         self.set_entry(player_id, &previous, now).map(Some)
+    }
+
+    /// Return a shelved club to an empty slot as that same entry.
+    ///
+    /// [`Self::restore_entry`] copies the previous stint through [`Self::set_entry`], so out and
+    /// back is two stints and the copy takes a fresh `recorded_at`. This is the other repair. The
+    /// slot is empty, and the shelf holds this club: the same slot and the same loft, which is all
+    /// a hand-typed re-tick carries. The shelved entry itself comes back, its spec and its
+    /// `recorded_at` included, and it leaves the shelf. A gear link names `(club, recorded_at)`, so
+    /// it still names this entry, and nothing here writes the gear file. `now` stamps `updated_at`
+    /// only. The caller's other fields are not installed, so the re-tick does not replace a
+    /// filled-in spec with a blank club, and it does not mint a new stretch.
+    ///
+    /// The latest shelved entry with that loft is the one that left. A different loft, an occupied
+    /// slot, no such stint, or no bag is `None`, and nothing is written. Those stay on
+    /// [`Self::set_entry`], which still stamps `now`. A hand-typed re-tick has no finding link, so
+    /// this does not go through `set_continues`.
+    pub fn put_back(
+        &self,
+        player_id: &str,
+        entry: &BagEntry,
+        now: Timestamp,
+    ) -> Result<Option<Bag>, StoreError> {
+        let Some(bag) = self.load_for_write(player_id)? else {
+            return Ok(None);
+        };
+        let club = entry.spec.club;
+        if bag.entries.contains_key(&club) {
+            return Ok(None);
+        }
+        let Some(index) = bag.retired.iter().rposition(|shelved| {
+            shelved.spec.club == club && shelved.spec.loft_deg == entry.spec.loft_deg
+        }) else {
+            return Ok(None);
+        };
+        let mut retired = bag.retired.clone();
+        let mut returning = retired.remove(index);
+        returning.retired_at = None;
+        let mut entries = bag.entries.clone();
+        entries.insert(club, returning);
+        self.write(&bag, entries, retired, now).map(Some)
     }
 
     /// Read before a write, telling "no bag yet" from "a bag I cannot read".
@@ -249,7 +294,9 @@ impl BagStore {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::gear_store::GearStore;
     use contracts::club_spec::{ClubSpec, SpecProvenance};
+    use contracts::gear::{finding_id, GearKind, PlayerGear, SlotLink};
 
     const STALE: &str = "2020-01-01T00:00:00Z";
 
@@ -503,8 +550,133 @@ mod tests {
         assert_eq!(restored.club_ids(), [ClubId::ThreeWood]);
     }
 
-    /// All three mutators share one reader, and a fourth that reached for `get` instead would
-    /// reintroduce exactly the loss this prevents.
+    /// Out and back through `put_back` is the same entry. `restore_entry` still copies, and this
+    /// does not: the shelved `recorded_at` and spec come back, the shelf loses that stint, and a
+    /// gear link that named the key still does, because the gear file is not rewritten.
+    #[test]
+    fn a_club_put_back_is_its_own_entry() {
+        let (_dir, bags) = store();
+        bags.set_entry("aaron", &made(ClubId::Driver, "Callaway"), tick(0))
+            .unwrap();
+        bags.set_entry(
+            "aaron",
+            &entry(ClubId::SevenIron, |s| {
+                s.make = "Ping".into();
+                s.loft_deg = Some(30.0);
+            }),
+            tick(1),
+        )
+        .unwrap();
+        let mut titleist = entry(ClubId::SevenIron, |s| {
+            s.make = "Titleist".into();
+            s.model = "T150".into();
+            s.loft_deg = Some(34.0);
+        });
+        titleist.provenance = Some(SpecProvenance {
+            source: "llm:claude-opus-5".into(),
+            retrieved_at: at(STALE),
+            notes: String::new(),
+        });
+        bags.set_entry("aaron", &titleist, tick(2)).unwrap();
+        bags.remove_entry("aaron", ClubId::SevenIron, tick(3))
+            .unwrap();
+
+        let gear = GearStore::new(bags.root());
+        let mut player = PlayerGear::new("aaron", tick(0));
+        player.slots.push(SlotLink {
+            club: ClubId::SevenIron,
+            recorded_at: tick(2),
+            finding_id: finding_id(GearKind::ClubSet, "Titleist", "T150", Some(2023)),
+            variant: None,
+            continues: None,
+        });
+        gear.put(&player).unwrap();
+        let gear_bytes = fs::read(gear.path_for("aaron")).unwrap();
+
+        // The re-tick is a blank club with the loft. The shelved spec is what comes back.
+        let returned = bags
+            .put_back(
+                "aaron",
+                &entry(ClubId::SevenIron, |s| s.loft_deg = Some(34.0)),
+                tick(4),
+            )
+            .unwrap()
+            .unwrap();
+        let live = &returned.entries[&ClubId::SevenIron];
+        assert_eq!(live.recorded_at, tick(2));
+        assert_eq!(live.retired_at, None);
+        assert_eq!(
+            (
+                live.spec.make.as_str(),
+                live.spec.model.as_str(),
+                live.spec.loft_deg
+            ),
+            ("Titleist", "T150", Some(34.0))
+        );
+        assert_eq!(live.provenance, titleist.provenance);
+        assert_eq!(returned.updated_at, tick(4));
+        let shelved = returned.retired_for(ClubId::SevenIron);
+        assert_eq!(shelved.len(), 1);
+        assert_eq!(
+            (
+                shelved[0].spec.make.as_str(),
+                shelved[0].spec.loft_deg,
+                shelved[0].recorded_at
+            ),
+            ("Ping", Some(30.0), tick(1))
+        );
+        assert_eq!(
+            returned.entries[&ClubId::Driver].recorded_at,
+            tick(0),
+            "another slot is not restamped"
+        );
+        assert_eq!(fs::read(gear.path_for("aaron")).unwrap(), gear_bytes);
+        let link = &gear.get("aaron").unwrap().slots[0];
+        assert_eq!(
+            (link.club, link.recorded_at),
+            (ClubId::SevenIron, live.recorded_at)
+        );
+        assert_eq!(link.continues, None);
+
+        let written = fs::read(bags.path_for("aaron")).unwrap();
+        assert!(bags
+            .put_back(
+                "aaron",
+                &entry(ClubId::SevenIron, |s| s.loft_deg = Some(34.0)),
+                tick(5),
+            )
+            .unwrap()
+            .is_none());
+        assert_eq!(fs::read(bags.path_for("aaron")).unwrap(), written);
+
+        bags.remove_entry("aaron", ClubId::SevenIron, tick(5))
+            .unwrap();
+        let shelved_again = fs::read(bags.path_for("aaron")).unwrap();
+        assert!(bags
+            .put_back(
+                "aaron",
+                &entry(ClubId::SevenIron, |s| s.loft_deg = Some(28.0)),
+                tick(6),
+            )
+            .unwrap()
+            .is_none());
+        assert_eq!(fs::read(bags.path_for("aaron")).unwrap(), shelved_again);
+        assert_eq!(fs::read(gear.path_for("aaron")).unwrap(), gear_bytes);
+
+        let (_empty, bare) = store();
+        assert!(bare
+            .put_back(
+                "nobody",
+                &entry(ClubId::SevenIron, |s| s.loft_deg = Some(34.0)),
+                tick(0),
+            )
+            .unwrap()
+            .is_none());
+        assert!(!bare.path_for("nobody").exists());
+    }
+
+    /// Every mutator shares one reader. One that reached for `get` instead would reintroduce
+    /// exactly the loss this prevents.
     #[test]
     fn a_corrupt_bag_is_never_written_over() {
         let (_dir, bags) = store();
@@ -528,6 +700,10 @@ mod tests {
         );
         refused(
             bags.restore_entry("aaron", ClubId::SevenIron, tick(1))
+                .map(|_| ()),
+        );
+        refused(
+            bags.put_back("aaron", &made(ClubId::SevenIron, ""), tick(1))
                 .map(|_| ()),
         );
         assert_eq!(
