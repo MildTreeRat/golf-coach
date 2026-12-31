@@ -64,7 +64,7 @@
 | **P38** | 🍎 VoiceOver names and captions | ✅ Done *(2026-12-31)* |
 | **P39** | 🍎 Simulator walk | ✅ Done *(2026-12-31)* |
 | **P40** | 🪟 Docs | ✅ Done *(2026-12-31)* |
-| **P41** | 🍎 Run the deferred gates | ⬜ |
+| **P41** | 🍎 Run the deferred gates | ✅ Done *(2026-12-31)* |
 | **P42** | 🪟 Open the pull request | ⬜ |
 
 ---
@@ -1198,3 +1198,9 @@ Marks already named their item (P12–P17): `TutorialMark` takes the parent's `l
 ARCHITECTURE's screens paragraph now names the Tutorials tab, the marks, and the player (P39). The ball is Record, Improve, Profile, Tutorials, Settings. Words and caption times are `contracts::tutorial::TUTORIALS`. `openTutorialPlayer` is the full-screen player. `TutorialMark` is the question mark; the camera overlay tells Dart `openTutorial`. First launch writes `.app/tutorials.json`. Fifteen clips are committed; `towel` stays a listed row with no clip. §4 records that seen file beside `.app/low_point.json`. ROADMAP has an M56 row and a short §M56, both pointing at this plan, in progress at 41/43. This is the first commit that tracks the plan, so `docs/README.md` now counts 113 markdown documents, 29 in `plans/`. The cheap Verify exited 0. The docs-truth test waits for P41.
 
 **For P41**: P40's gate is `.venv/bin/python -m pytest tests/test_docs_truth.py -q`. The markdown count is 113 once this plan is tracked. Towel is still absent.
+
+### P41 (2026-12-31)
+
+Every deferred gate exited 0. `towel.mp4` is still absent, so P36 gated `impact_tape.mp4` and `foot_powder.mp4` only: both have a video stream and no audio, 21.96 s and 25.29 s. This Mac still has `~/.local/share/golf-coach/ffmpeg-7.1` and no `ffprobe` on PATH (P19); the clip gate ran with a shim that answers `-show_streams -of json`. `cargo test -p contracts --test tutorial` passed (3 tests). `flutter test test/tutorial_player_test.dart` passed (8 tests). `flutter test test/tutorial_mark_test.dart test/tutorial_player_test.dart` passed (12 tests). The walk passed on iPhone 17: Tutorials played getting-started, Close returned to the list, Record's Tempo mark opened that clip, Close returned to the same mark. Towel was listed and not played. The clone had no `.venv`; one was made here (gitignored) so P40's command could run. `.venv/bin/python -m pytest tests/test_docs_truth.py -q` passed. No tree file changed except this plan.
+
+**For P42**: P41 is ✅. Towel is still absent. Open the PR from branch `M56`.
