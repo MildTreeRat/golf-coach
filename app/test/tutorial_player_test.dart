@@ -18,7 +18,8 @@ import 'fakes.dart';
 // The full-screen player on a fake clip (M56 P5, D8). Widget tests have no
 // platform plugin, so [VideoPlayerPlatform.instance] is a fake (P4). Captions
 // and the title come from the row the test passed, not from golf sentences
-// written in the player (C8).
+// written in the player (C8). The caption is a live region so VoiceOver
+// reads the sentence that is current (P38).
 
 /// A caption the player did not write. If this string appears, it came from
 /// the list the test passed.
@@ -158,6 +159,10 @@ void main() {
       expect(find.byType(TutorialPlayer), findsOneWidget);
       expect(find.byKey(const ValueKey('tutorial-caption')), findsOneWidget);
       expect(find.text(_captionFromTheRow), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byKey(const ValueKey('tutorial-caption'))),
+        isSemantics(label: _captionFromTheRow, isLiveRegion: true),
+      );
       expect(find.byKey(const ValueKey('tutorial-close')), findsOneWidget);
       expect(find.text(TutorialPlayer.closeLabel), findsOneWidget);
       expect(find.byKey(const ValueKey('tutorial-replay')), findsOneWidget);
@@ -290,10 +295,18 @@ void main() {
 
     expect(find.text('Caption from the row'), findsOneWidget);
     expect(find.text('Later caption from the row'), findsNothing);
+    expect(
+      tester.getSemantics(find.byKey(const ValueKey('tutorial-caption'))),
+      isSemantics(label: 'Caption from the row', isLiveRegion: true),
+    );
 
     fakePlatform.positions[0] = const Duration(seconds: 1);
     await tester.pump(const Duration(milliseconds: 100));
     expect(find.text('Later caption from the row'), findsOneWidget);
     expect(find.text('Caption from the row'), findsNothing);
+    expect(
+      tester.getSemantics(find.byKey(const ValueKey('tutorial-caption'))),
+      isSemantics(label: 'Later caption from the row', isLiveRegion: true),
+    );
   });
 }

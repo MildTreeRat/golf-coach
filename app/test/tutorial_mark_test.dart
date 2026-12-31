@@ -17,9 +17,9 @@ import 'package:video_player_platform_interface/video_player_platform_interface.
 import 'fakes.dart';
 
 // The question-mark control (M56 P12, D7). Tap opens the player for the
-// tutorial id. The semantics label is the one the parent passed. Widget
-// tests that pump the player set [VideoPlayerPlatform.instance] to a fake
-// (P5).
+// tutorial id. The semantics label is the one the parent passed, which is
+// the VoiceOver name for that item (P38). Widget tests that pump the player
+// set [VideoPlayerPlatform.instance] to a fake (P5).
 
 /// A VoiceOver name the mark did not write. If this string is heard, it
 /// came from the parent.

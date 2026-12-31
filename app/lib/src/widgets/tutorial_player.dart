@@ -71,7 +71,9 @@ Future<void> openTutorialPlayer(
 /// One clip, full screen, looping until Close (D8). [M56 P5]
 ///
 /// Close, Replay, and a scrubber. Captions sit over the picture and change
-/// with the playhead. The clip is silent: words are the captions, not a
+/// with the playhead. The caption is a live region, so VoiceOver reads the
+/// sentence that is current and hears the next one when the playhead moves
+/// (D8, P38). The clip is silent: words are the captions, not a
 /// soundtrack. Reduce Motion still plays it — the clip is the lesson, and
 /// stilling it would hide the steps. iOS reports that setting as
 /// `reduceMotion`, Android as `disableAnimations`; neither is read here,
@@ -191,11 +193,17 @@ class _TutorialPlayerState extends State<TutorialPlayer> {
             if (caption != null)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
-                child: Text(
-                  caption,
-                  key: const ValueKey('tutorial-caption'),
-                  textAlign: TextAlign.center,
-                  style: captureType.copyWith(color: Colors.white),
+                child: Semantics(
+                  // A live region: VoiceOver reads this sentence, and the
+                  // next one when the playhead moves it. The key stays on
+                  // the Text so a test still finds `tutorial-caption`.
+                  liveRegion: true,
+                  child: Text(
+                    caption,
+                    key: const ValueKey('tutorial-caption'),
+                    textAlign: TextAlign.center,
+                    style: captureType.copyWith(color: Colors.white),
+                  ),
                 ),
               ),
             Padding(
