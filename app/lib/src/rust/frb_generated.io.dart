@@ -522,6 +522,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TruthPhoto> dco_decode_list_truth_photo(dynamic raw);
 
   @protected
+  List<TutorialCaptionView> dco_decode_list_tutorial_caption_view(dynamic raw);
+
+  @protected
   List<TutorialView> dco_decode_list_tutorial_view(dynamic raw);
 
   @protected
@@ -866,6 +869,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TruthRoute dco_decode_truth_route(dynamic raw);
+
+  @protected
+  TutorialCaptionView dco_decode_tutorial_caption_view(dynamic raw);
 
   @protected
   TutorialView dco_decode_tutorial_view(dynamic raw);
@@ -1448,6 +1454,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<TruthPhoto> sse_decode_list_truth_photo(SseDeserializer deserializer);
 
   @protected
+  List<TutorialCaptionView> sse_decode_list_tutorial_caption_view(
+    SseDeserializer deserializer,
+  );
+
+  @protected
   List<TutorialView> sse_decode_list_tutorial_view(
     SseDeserializer deserializer,
   );
@@ -1854,6 +1865,11 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   TruthRoute sse_decode_truth_route(SseDeserializer deserializer);
+
+  @protected
+  TutorialCaptionView sse_decode_tutorial_caption_view(
+    SseDeserializer deserializer,
+  );
 
   @protected
   TutorialView sse_decode_tutorial_view(SseDeserializer deserializer);
@@ -2636,6 +2652,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   );
 
   @protected
+  void sse_encode_list_tutorial_caption_view(
+    List<TutorialCaptionView> self,
+    SseSerializer serializer,
+  );
+
+  @protected
   void sse_encode_list_tutorial_view(
     List<TutorialView> self,
     SseSerializer serializer,
@@ -3126,6 +3148,12 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   void sse_encode_truth_route(TruthRoute self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tutorial_caption_view(
+    TutorialCaptionView self,
+    SseSerializer serializer,
+  );
 
   @protected
   void sse_encode_tutorial_view(TutorialView self, SseSerializer serializer);

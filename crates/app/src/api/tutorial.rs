@@ -1,9 +1,9 @@
 //! The clips the Tutorials page lists, in D4's order, and whether this phone has seen
-//! getting-started. [M56 P2, P3]
+//! getting-started. [M56 P2, P3, P37]
 //!
-//! The phone's list. The words and the order are [`contracts::tutorial::TUTORIALS`], so Dart holds
-//! no second copy of the titles (the M56 plan's D14 and C8). A later clip is a row in that table;
-//! this function does not name the sixteen.
+//! The phone's list. The words, the order, and the captions are [`contracts::tutorial::TUTORIALS`],
+//! so Dart holds no second copy of the titles or the sentences (the M56 plan's D14 and C8). A
+//! later clip is a row in that table; this function does not name the sixteen.
 //!
 //! The view is declared here rather than taken from `contracts`, because the codegen binds only
 //! what `app::api` holds (C1), and a row there is borrowed `'static` text that does not cross.
@@ -16,17 +16,28 @@ use std::path::Path;
 use contracts::tutorial::TUTORIALS;
 use storage::tutorial_pref;
 
+/// One caption, as the phone overlays it.
+///
+/// `start_ms` is milliseconds from the start of the clip, `i64` because that is what crosses
+/// (the crate doc). `text` is the sentence the overlay shows (D8, D14).
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct TutorialCaptionView {
+    pub start_ms: i64,
+    pub text: String,
+}
+
 /// One clip, as the phone lists it.
 ///
 /// `id` is [`contracts::tutorial::TutorialId::as_str`], the stable wire spelling. `group` is
 /// [`contracts::tutorial::TutorialGroup::as_str`], the heading Dart shows. `clip` is the file
-/// name under `app/assets/tutorials/`.
+/// name under `app/assets/tutorials/`. `captions` are the row's sentences and start times.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct TutorialView {
     pub id: String,
     pub title: String,
     pub group: String,
     pub clip: String,
+    pub captions: Vec<TutorialCaptionView>,
 }
 
 /// P1's table, in D4's order.
@@ -40,6 +51,14 @@ pub fn list_tutorials() -> Vec<TutorialView> {
             title: row.title.to_string(),
             group: row.group.as_str().to_string(),
             clip: row.clip.to_string(),
+            captions: row
+                .captions
+                .iter()
+                .map(|caption| TutorialCaptionView {
+                    start_ms: i64::from(caption.start_ms),
+                    text: caption.text.to_string(),
+                })
+                .collect(),
         })
         .collect()
 }
@@ -73,6 +92,11 @@ mod tests {
             assert_eq!(row.title, source.title);
             assert_eq!(row.group, source.group.as_str());
             assert_eq!(row.clip, source.clip);
+            assert_eq!(row.captions.len(), source.captions.len());
+            for (got, caption) in row.captions.iter().zip(source.captions.iter()) {
+                assert_eq!(got.start_ms, i64::from(caption.start_ms));
+                assert_eq!(got.text, caption.text);
+            }
         }
         let ids: Vec<&str> = got.iter().map(|row| row.id.as_str()).collect();
         assert_eq!(

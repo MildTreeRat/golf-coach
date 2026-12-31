@@ -6,14 +6,24 @@ import '../ui/theme.dart';
 
 /// One caption, as the player overlays it. [start] is when it becomes current.
 ///
-/// P37 puts the sentences and times on the Rust table (D14). Until then the
-/// caller passes them, and this widget draws whatever it was given (C8).
+/// The sentences and times live on the Rust table (D14). This widget draws
+/// whatever it was given (C8).
 class TutorialCaption {
   const TutorialCaption({required this.start, required this.text});
 
   final Duration start;
   final String text;
 }
+
+/// The row's captions, as the player overlays them. Dart holds no golf
+/// sentence of its own (C8).
+List<TutorialCaption> captionsOf(TutorialView tutorial) => [
+  for (final caption in tutorial.captions)
+    TutorialCaption(
+      start: Duration(milliseconds: caption.startMs),
+      text: caption.text,
+    ),
+];
 
 /// Where a row's clip lives once P19 adds the files. The name is the row's
 /// `clip`, never a second copy in Dart (C3, C8).
@@ -43,7 +53,7 @@ String? captionAt(Duration position, List<TutorialCaption> captions) {
 Future<void> openTutorialPlayer(
   BuildContext context, {
   required TutorialView tutorial,
-  List<TutorialCaption> captions = const [],
+  List<TutorialCaption>? captions,
   bool offerSkip = false,
 }) {
   return Navigator.of(context).push<void>(
@@ -51,7 +61,7 @@ Future<void> openTutorialPlayer(
       fullscreenDialog: true,
       builder: (_) => TutorialPlayer(
         tutorial: tutorial,
-        captions: captions,
+        captions: captions ?? captionsOf(tutorial),
         offerSkip: offerSkip,
       ),
     ),
@@ -67,9 +77,9 @@ Future<void> openTutorialPlayer(
 /// `reduceMotion`, Android as `disableAnimations`; neither is read here,
 /// because either one leaving the player paused would be the same miss.
 ///
-/// The title is the row's. Captions are the list the caller passed. This
-/// widget holds layout and the control words Close and Replay, and no golf
-/// (C8).
+/// The title is the row's. Captions are the list the caller passed, or the
+/// row's when [openTutorialPlayer] filled them in. This widget holds layout
+/// and the control words Close and Replay, and no golf (C8).
 class TutorialPlayer extends StatefulWidget {
   const TutorialPlayer({
     super.key = const ValueKey('tutorial-player'),

@@ -1,8 +1,9 @@
-//! `contracts::tutorial`: D4's sixteen clips, ids, titles, groups, and file names. [M56 P1]
+//! `contracts::tutorial`: D4's sixteen clips, ids, titles, groups, file names, and captions.
+//! [M56 P1, P37]
 //!
 //! No Python twin and no vector: the table is the M56 plan's D4 and D6, and this holds the ids
 //! and the order. A row that moves, or an id that drifts from `<id>.mp4`, fails here. Caption
-//! tables are P37's, once each clip exists.
+//! starts that are empty, out of order, or past the clip's duration fail here too.
 
 use contracts::tutorial::{TutorialGroup, TutorialId, TUTORIALS};
 
@@ -128,6 +129,53 @@ fn each_id_is_once_and_each_clip_is_the_id_mp4() {
             | TutorialGroup::RecordAndImprove
             | TutorialGroup::Profile
             | TutorialGroup::SetupAndSettings => {}
+        }
+    }
+}
+
+/// Sixteen caption tables. Towel has no clip on this clone (P25), so its table is empty and
+/// its duration is 0. Every other row: captions non-empty, starts strictly increasing, last
+/// start less than the clip's duration.
+#[test]
+fn caption_tables_match_each_clip() {
+    assert_eq!(TUTORIALS.len(), 16);
+    for row in TUTORIALS {
+        if row.id == TutorialId::Towel {
+            assert!(
+                row.captions.is_empty(),
+                "towel has no clip, so it has no invented times"
+            );
+            assert_eq!(row.duration_ms, 0);
+            continue;
+        }
+        assert!(
+            !row.captions.is_empty(),
+            "{} has no captions",
+            row.id.as_str()
+        );
+        assert!(row.duration_ms > 0, "{}", row.id.as_str());
+        let mut previous: Option<u32> = None;
+        for caption in row.captions {
+            assert!(
+                !caption.text.is_empty(),
+                "{} has an empty caption",
+                row.id.as_str()
+            );
+            if let Some(prev) = previous {
+                assert!(
+                    caption.start_ms > prev,
+                    "{} caption starts are not strictly increasing",
+                    row.id.as_str()
+                );
+            }
+            previous = Some(caption.start_ms);
+            assert!(
+                caption.start_ms < row.duration_ms,
+                "{} caption at {} ms is not inside {} ms",
+                row.id.as_str(),
+                caption.start_ms,
+                row.duration_ms
+            );
         }
     }
 }

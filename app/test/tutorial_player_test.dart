@@ -265,4 +265,35 @@ void main() {
     expect(captionAt(const Duration(seconds: 1), captions), 'two');
     expect(captionAt(Duration.zero, const []), isNull);
   });
+
+  testWidgets('the player shows the caption for the current time from the row', (
+    tester,
+  ) async {
+    final row = TutorialView(
+      id: _row.id,
+      title: _row.title,
+      group: _row.group,
+      clip: _row.clip,
+      captions: const [
+        TutorialCaptionView(startMs: 0, text: 'Caption from the row'),
+        TutorialCaptionView(startMs: 1000, text: 'Later caption from the row'),
+      ],
+    );
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: golfTheme(Brightness.dark),
+        home: TutorialPlayer(tutorial: row, captions: captionsOf(row)),
+      ),
+    );
+    await tester.pump();
+    await tester.pump();
+
+    expect(find.text('Caption from the row'), findsOneWidget);
+    expect(find.text('Later caption from the row'), findsNothing);
+
+    fakePlatform.positions[0] = const Duration(seconds: 1);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(find.text('Later caption from the row'), findsOneWidget);
+    expect(find.text('Caption from the row'), findsNothing);
+  });
 }

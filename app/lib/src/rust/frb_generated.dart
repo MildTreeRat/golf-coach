@@ -4948,6 +4948,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<TutorialCaptionView> dco_decode_list_tutorial_caption_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>)
+        .map(dco_decode_tutorial_caption_view)
+        .toList();
+  }
+
+  @protected
   List<TutorialView> dco_decode_list_tutorial_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_tutorial_view).toList();
@@ -6207,16 +6215,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TutorialCaptionView dco_decode_tutorial_caption_view(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return TutorialCaptionView(
+      startMs: dco_decode_i_64(arr[0]),
+      text: dco_decode_String(arr[1]),
+    );
+  }
+
+  @protected
   TutorialView dco_decode_tutorial_view(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     final arr = raw as List<dynamic>;
-    if (arr.length != 4)
-      throw Exception('unexpected arr length: expect 4 but see ${arr.length}');
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
     return TutorialView(
       id: dco_decode_String(arr[0]),
       title: dco_decode_String(arr[1]),
       group: dco_decode_String(arr[2]),
       clip: dco_decode_String(arr[3]),
+      captions: dco_decode_list_tutorial_caption_view(arr[4]),
     );
   }
 
@@ -8145,6 +8166,20 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<TutorialCaptionView> sse_decode_list_tutorial_caption_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <TutorialCaptionView>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_tutorial_caption_view(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<TutorialView> sse_decode_list_tutorial_view(
     SseDeserializer deserializer,
   ) {
@@ -9823,17 +9858,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TutorialCaptionView sse_decode_tutorial_caption_view(
+    SseDeserializer deserializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_startMs = sse_decode_i_64(deserializer);
+    var var_text = sse_decode_String(deserializer);
+    return TutorialCaptionView(startMs: var_startMs, text: var_text);
+  }
+
+  @protected
   TutorialView sse_decode_tutorial_view(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_id = sse_decode_String(deserializer);
     var var_title = sse_decode_String(deserializer);
     var var_group = sse_decode_String(deserializer);
     var var_clip = sse_decode_String(deserializer);
+    var var_captions = sse_decode_list_tutorial_caption_view(deserializer);
     return TutorialView(
       id: var_id,
       title: var_title,
       group: var_group,
       clip: var_clip,
+      captions: var_captions,
     );
   }
 
@@ -11495,6 +11542,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_tutorial_caption_view(
+    List<TutorialCaptionView> self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_tutorial_caption_view(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_tutorial_view(
     List<TutorialView> self,
     SseSerializer serializer,
@@ -12785,12 +12844,23 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_tutorial_caption_view(
+    TutorialCaptionView self,
+    SseSerializer serializer,
+  ) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_64(self.startMs, serializer);
+    sse_encode_String(self.text, serializer);
+  }
+
+  @protected
   void sse_encode_tutorial_view(TutorialView self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_String(self.id, serializer);
     sse_encode_String(self.title, serializer);
     sse_encode_String(self.group, serializer);
     sse_encode_String(self.clip, serializer);
+    sse_encode_list_tutorial_caption_view(self.captions, serializer);
   }
 
   @protected

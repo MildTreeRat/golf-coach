@@ -7,7 +7,7 @@ import '../../../frb_generated.dart';
 
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `clone`, `eq`, `fmt`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `eq`, `eq`, `fmt`, `fmt`
 
 /// P1's table, in D4's order.
 ///
@@ -26,27 +26,55 @@ Future<bool> gettingStartedSeen({required String root}) =>
 Future<void> markGettingStartedSeen({required String root}) =>
     RustLib.instance.api.appApiTutorialMarkGettingStartedSeen(root: root);
 
+/// One caption, as the phone overlays it.
+///
+/// `start_ms` is milliseconds from the start of the clip, `i64` because that is what crosses
+/// (the crate doc). `text` is the sentence the overlay shows (D8, D14).
+class TutorialCaptionView {
+  final PlatformInt64 startMs;
+  final String text;
+
+  const TutorialCaptionView({required this.startMs, required this.text});
+
+  @override
+  int get hashCode => startMs.hashCode ^ text.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TutorialCaptionView &&
+          runtimeType == other.runtimeType &&
+          startMs == other.startMs &&
+          text == other.text;
+}
+
 /// One clip, as the phone lists it.
 ///
 /// `id` is [`contracts::tutorial::TutorialId::as_str`], the stable wire spelling. `group` is
 /// [`contracts::tutorial::TutorialGroup::as_str`], the heading Dart shows. `clip` is the file
-/// name under `app/assets/tutorials/`.
+/// name under `app/assets/tutorials/`. `captions` are the row's sentences and start times.
 class TutorialView {
   final String id;
   final String title;
   final String group;
   final String clip;
+  final List<TutorialCaptionView> captions;
 
   const TutorialView({
     required this.id,
     required this.title,
     required this.group,
     required this.clip,
+    required this.captions,
   });
 
   @override
   int get hashCode =>
-      id.hashCode ^ title.hashCode ^ group.hashCode ^ clip.hashCode;
+      id.hashCode ^
+      title.hashCode ^
+      group.hashCode ^
+      clip.hashCode ^
+      captions.hashCode;
 
   @override
   bool operator ==(Object other) =>
@@ -56,5 +84,6 @@ class TutorialView {
           id == other.id &&
           title == other.title &&
           group == other.group &&
-          clip == other.clip;
+          clip == other.clip &&
+          captions == other.captions;
 }

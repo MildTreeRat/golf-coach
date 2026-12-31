@@ -4073,11 +4073,17 @@ const _: fn() = || {
         let _: String = TruthReport.text;
     }
     {
+        let TutorialCaptionView = None::<app::api::tutorial::TutorialCaptionView>.unwrap();
+        let _: i64 = TutorialCaptionView.start_ms;
+        let _: String = TutorialCaptionView.text;
+    }
+    {
         let TutorialView = None::<app::api::tutorial::TutorialView>.unwrap();
         let _: String = TutorialView.id;
         let _: String = TutorialView.title;
         let _: String = TutorialView.group;
         let _: String = TutorialView.clip;
+        let _: Vec<app::api::tutorial::TutorialCaptionView> = TutorialView.captions;
     }
     {
         let UnscoredRow = None::<app::api::history::UnscoredRow>.unwrap();
@@ -5765,6 +5771,20 @@ impl SseDecode for Vec<app::api::bay::TruthPhoto> {
         let mut ans_ = Vec::with_capacity(len_ as usize);
         for idx_ in 0..len_ {
             ans_.push(<app::api::bay::TruthPhoto>::sse_decode(deserializer));
+        }
+        return ans_;
+    }
+}
+
+impl SseDecode for Vec<app::api::tutorial::TutorialCaptionView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut len_ = <i32>::sse_decode(deserializer);
+        let mut ans_ = Vec::with_capacity(len_ as usize);
+        for idx_ in 0..len_ {
+            ans_.push(<app::api::tutorial::TutorialCaptionView>::sse_decode(
+                deserializer,
+            ));
         }
         return ans_;
     }
@@ -7571,6 +7591,18 @@ impl SseDecode for app::api::bay::TruthRoute {
     }
 }
 
+impl SseDecode for app::api::tutorial::TutorialCaptionView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
+        let mut var_startMs = <i64>::sse_decode(deserializer);
+        let mut var_text = <String>::sse_decode(deserializer);
+        return app::api::tutorial::TutorialCaptionView {
+            start_ms: var_startMs,
+            text: var_text,
+        };
+    }
+}
+
 impl SseDecode for app::api::tutorial::TutorialView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_decode(deserializer: &mut flutter_rust_bridge::for_generated::SseDeserializer) -> Self {
@@ -7578,11 +7610,14 @@ impl SseDecode for app::api::tutorial::TutorialView {
         let mut var_title = <String>::sse_decode(deserializer);
         let mut var_group = <String>::sse_decode(deserializer);
         let mut var_clip = <String>::sse_decode(deserializer);
+        let mut var_captions =
+            <Vec<app::api::tutorial::TutorialCaptionView>>::sse_decode(deserializer);
         return app::api::tutorial::TutorialView {
             id: var_id,
             title: var_title,
             group: var_group,
             clip: var_clip,
+            captions: var_captions,
         };
     }
 }
@@ -10863,6 +10898,27 @@ impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::bay::TruthRoute>>
     }
 }
 // Codec=Dco (DartCObject based), see doc to use other codecs
+impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::tutorial::TutorialCaptionView> {
+    fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
+        [
+            self.0.start_ms.into_into_dart().into_dart(),
+            self.0.text.into_into_dart().into_dart(),
+        ]
+        .into_dart()
+    }
+}
+impl flutter_rust_bridge::for_generated::IntoDartExceptPrimitive
+    for FrbWrapper<app::api::tutorial::TutorialCaptionView>
+{
+}
+impl flutter_rust_bridge::IntoIntoDart<FrbWrapper<app::api::tutorial::TutorialCaptionView>>
+    for app::api::tutorial::TutorialCaptionView
+{
+    fn into_into_dart(self) -> FrbWrapper<app::api::tutorial::TutorialCaptionView> {
+        self.into()
+    }
+}
+// Codec=Dco (DartCObject based), see doc to use other codecs
 impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::tutorial::TutorialView> {
     fn into_dart(self) -> flutter_rust_bridge::for_generated::DartAbi {
         [
@@ -10870,6 +10926,7 @@ impl flutter_rust_bridge::IntoDart for FrbWrapper<app::api::tutorial::TutorialVi
             self.0.title.into_into_dart().into_dart(),
             self.0.group.into_into_dart().into_dart(),
             self.0.clip.into_into_dart().into_dart(),
+            self.0.captions.into_into_dart().into_dart(),
         ]
         .into_dart()
     }
@@ -12169,6 +12226,16 @@ impl SseEncode for Vec<app::api::bay::TruthPhoto> {
         <i32>::sse_encode(self.len() as _, serializer);
         for item in self {
             <app::api::bay::TruthPhoto>::sse_encode(item, serializer);
+        }
+    }
+}
+
+impl SseEncode for Vec<app::api::tutorial::TutorialCaptionView> {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i32>::sse_encode(self.len() as _, serializer);
+        for item in self {
+            <app::api::tutorial::TutorialCaptionView>::sse_encode(item, serializer);
         }
     }
 }
@@ -13534,6 +13601,14 @@ impl SseEncode for app::api::bay::TruthRoute {
     }
 }
 
+impl SseEncode for app::api::tutorial::TutorialCaptionView {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
+        <i64>::sse_encode(self.start_ms, serializer);
+        <String>::sse_encode(self.text, serializer);
+    }
+}
+
 impl SseEncode for app::api::tutorial::TutorialView {
     // Codec=Sse (Serialization based), see doc to use other codecs
     fn sse_encode(self, serializer: &mut flutter_rust_bridge::for_generated::SseSerializer) {
@@ -13541,6 +13616,7 @@ impl SseEncode for app::api::tutorial::TutorialView {
         <String>::sse_encode(self.title, serializer);
         <String>::sse_encode(self.group, serializer);
         <String>::sse_encode(self.clip, serializer);
+        <Vec<app::api::tutorial::TutorialCaptionView>>::sse_encode(self.captions, serializer);
     }
 }
 

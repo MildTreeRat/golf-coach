@@ -7,6 +7,12 @@ import 'package:golf_app/src/core/core_api.dart';
 import 'package:golf_app/src/phone/phone.dart';
 import 'package:golf_app/src/ui/golf_nav.dart';
 
+/// A stand-in caption for widget tests. The golf sentences live on the Rust
+/// table (D14); the fake only needs a non-empty list the player can draw.
+const _fakeCaptions = [
+  TutorialCaptionView(startMs: 0, text: 'Caption from the row'),
+];
+
 /// The facade with no Rust behind it, answering what each function's documentation says it answers
 /// (C22). [M38 P19]
 ///
@@ -71,102 +77,119 @@ class FakeCore implements GolfCore {
   /// What `list_tutorials` answers, in D4's order. The sixteen rows are the
   /// registry's titles, groups and clips. A test that wants another row
   /// replaces the list. The page shows these words and keeps no copy of its own.
+  /// Captions here are a stand-in sentence, not the Rust table's golf copy.
   List<TutorialView> tutorials = const [
     TutorialView(
       id: 'getting_started',
       title: 'Getting started',
       group: 'Getting started',
       clip: 'getting_started.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'setup_golfer',
       title: 'Who is swinging',
       group: 'Setup and Settings',
       clip: 'setup_golfer.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'setup_bag',
       title: 'Your bag',
       group: 'Setup and Settings',
       clip: 'setup_bag.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'launch_monitor',
       title: 'Launch monitor',
       group: 'Captures',
       clip: 'launch_monitor.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'impact_tape',
       title: 'Impact tape',
       group: 'Captures',
       clip: 'impact_tape.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'foot_powder',
       title: 'Foot powder',
       group: 'Captures',
       clip: 'foot_powder.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'towel',
       title: 'Towel',
       group: 'Captures',
       clip: 'towel.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'low_point_method',
       title: 'Low-point method',
       group: 'Captures',
       clip: 'low_point_method.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'record_session',
       title: 'Record a session',
       group: 'Record and Improve',
       clip: 'record_session.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'tempo',
       title: 'Tempo',
       group: 'Record and Improve',
       clip: 'tempo.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'improve_ladder',
       title: 'Improve ladder',
       group: 'Record and Improve',
       clip: 'improve_ladder.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'skip_library',
       title: 'Skip and library',
       group: 'Record and Improve',
       clip: 'skip_library.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'profile_scoreboard',
       title: 'Scoreboard',
       group: 'Profile',
       clip: 'profile_scoreboard.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'club_grades',
       title: 'Club grades',
       group: 'Profile',
       clip: 'club_grades.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'bag_ball_gear',
       title: 'Bag, ball, and gear',
       group: 'Profile',
       clip: 'bag_ball_gear.mp4',
+      captions: _fakeCaptions,
     ),
     TutorialView(
       id: 'settings_export_golfers',
       title: 'Export and golfers',
       group: 'Setup and Settings',
       clip: 'settings_export_golfers.mp4',
+      captions: _fakeCaptions,
     ),
   ];
   /// The towel capture `askCaptures` inserts when the method is towel.

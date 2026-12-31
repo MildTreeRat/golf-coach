@@ -9,8 +9,8 @@ import '../widgets/tutorial_player.dart';
 /// rows' (D14, C8). The page groups by [TutorialView.group]: D4's slice puts
 /// setup's rows before the captures and Settings' last row after Profile, so
 /// walking consecutive same-group rows would split Setup and Settings (P1).
-/// A tap opens [openTutorialPlayer] on that row. Captions are not on the row
-/// yet (P37); an empty list draws no overlay (P5).
+/// A tap opens [openTutorialPlayer] on that row. Captions come from the row
+/// (P37, D14).
 class TutorialsScreen extends StatefulWidget {
   const TutorialsScreen({super.key, required this.core});
 

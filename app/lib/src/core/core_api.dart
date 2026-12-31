@@ -88,7 +88,8 @@ import '../rust/third_party/app/api/towel.dart'
         TowelSource,
         TowelStored;
 import '../rust/third_party/app/api/tutorial.dart' as rust_tutorial;
-import '../rust/third_party/app/api/tutorial.dart' show TutorialView;
+import '../rust/third_party/app/api/tutorial.dart'
+    show TutorialCaptionView, TutorialView;
 
 export '../rust/third_party/app/api/setup.dart'
     show
@@ -240,7 +241,8 @@ export '../rust/third_party/app/api/towel.dart'
         TowelRewrite,
         TowelSource,
         TowelStored;
-export '../rust/third_party/app/api/tutorial.dart' show TutorialView;
+export '../rust/third_party/app/api/tutorial.dart'
+    show TutorialCaptionView, TutorialView;
 
 /// The facade as the app's Dart sees it, behind one interface so that a widget test runs with no Rust
 /// (the plan's C22). [M38 P19]
@@ -305,9 +307,9 @@ abstract class GolfCore {
 
   /// The registered tutorials, in D4's order. [M56 P2]
   ///
-  /// Titles and group headings are the rows'. The Tutorials page lists them
-  /// and does not keep a second copy of the names (D14, C8). This call does
-  /// not refuse.
+  /// Titles, group headings, and captions are the rows'. The Tutorials page
+  /// lists them and does not keep a second copy of the names (D14, C8). This
+  /// call does not refuse.
   Future<List<TutorialView>> listTutorials();
 
   /// Whether this phone has seen getting-started. [M56 P3]
